@@ -11,7 +11,7 @@ FocusEnteteModel _$FocusEnteteModelFromJson(Map<String, dynamic> json) =>
       studentId: json['studentId'] as String,
       nom: json['nom'] as String,
       postnom: json['postnom'] as String?,
-      prenom: json['prenom'] as String,
+      prenom: json['prenom'] as String? ?? '',
       genre: json['genre'] as String?,
       moyenneAnnuelle: (json['moyenneAnnuelle'] as num?)?.toDouble(),
       rang: (json['rang'] as num?)?.toInt(),

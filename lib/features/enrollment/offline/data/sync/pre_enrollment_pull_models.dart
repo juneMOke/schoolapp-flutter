@@ -50,7 +50,7 @@ class PreEnrollmentDto {
 
   factory PreEnrollmentDto.fromJson(Map<String, dynamic> j) => PreEnrollmentDto(
     id: j['id'] as String,
-    firstName: j['firstName'] as String,
+    firstName: j['firstName'] as String? ?? '',
     lastName: j['lastName'] as String,
     surname: (j['surname'] as String?) ?? '',
     gender: j['gender'] as String?,

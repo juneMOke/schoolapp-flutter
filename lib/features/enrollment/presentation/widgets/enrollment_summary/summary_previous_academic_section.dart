@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_summary/summary_to_complete_line.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/status/status_badge.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -47,89 +50,94 @@ class SummaryPreviousAcademicSection extends StatelessWidget {
       title: l10n.previousYear,
       icon: Icons.school_outlined,
       onEdit: () => onEditRequested(EnrollmentSummarySteps.previousAcademic),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SummaryFieldGrid(
-            items: [
-              SummaryField(
-                label: l10n.schoolLabel,
-                value: EnrollmentSummaryUtils.fallbackValue(
-                  l10n,
-                  enrollmentData.previousSchoolName,
+      // Étape facultative restée vide (R2, manque PREVIOUS_YEAR de R3).
+      child: enrollmentDetail.dossierGaps.contains(DossierGap.previousYear)
+          ? SummaryToCompleteLine(l10n.summaryToCompleteNotProvided)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SummaryFieldGrid(
+                  items: [
+                    SummaryField(
+                      label: l10n.schoolLabel,
+                      value: EnrollmentSummaryUtils.fallbackValue(
+                        l10n,
+                        enrollmentData.previousSchoolName,
+                      ),
+                    ),
+                    SummaryField(
+                      label: l10n.schoolCycle,
+                      value: EnrollmentSummaryUtils.fallbackValue(
+                        l10n,
+                        enrollmentData.previousSchoolLevelGroup,
+                      ),
+                    ),
+                    SummaryField(
+                      label: l10n.schoolLevelLabel,
+                      value: EnrollmentSummaryUtils.fallbackValue(
+                        l10n,
+                        enrollmentData.previousSchoolLevel,
+                      ),
+                    ),
+                    SummaryField(
+                      label: l10n.averageLabel,
+                      // Une moyenne absente se dit « — », jamais « 0% » : zéro pour
+                      // cent est une note, et le dossier n'en porte aucune.
+                      value: EnrollmentSummaryUtils.fallbackValue(
+                        l10n,
+                        enrollmentData.previousRate == null
+                            ? ''
+                            : '${enrollmentData.previousRate}%',
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              SummaryField(
-                label: l10n.schoolCycle,
-                value: EnrollmentSummaryUtils.fallbackValue(
-                  l10n,
-                  enrollmentData.previousSchoolLevelGroup,
+                const SizedBox(height: AppDimensions.spacingS),
+                Row(
+                  children: [
+                    // Le libellé passe à la ligne plutôt que de pousser la valeur
+                    // hors de la carte sur un téléphone.
+                    Flexible(
+                      child: Text(
+                        l10n.formerStudentLabel,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.textSecondary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppDimensions.spacingS),
+                    Text(
+                      enrollmentData.formerStudent
+                          ? l10n.summaryYes
+                          : l10n.summaryNo,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              SummaryField(
-                label: l10n.schoolLevelLabel,
-                value: EnrollmentSummaryUtils.fallbackValue(
-                  l10n,
-                  enrollmentData.previousSchoolLevel,
+                const SizedBox(height: AppDimensions.spacingS),
+                Row(
+                  children: [
+                    // Le libellé passe à la ligne plutôt que de pousser la valeur
+                    // hors de la carte sur un téléphone.
+                    Flexible(
+                      child: Text(
+                        l10n.yearValidated,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.textSecondary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppDimensions.spacingS),
+                    yearBadge,
+                  ],
                 ),
-              ),
-              SummaryField(
-                label: l10n.averageLabel,
-                // Une moyenne absente se dit « — », jamais « 0% » : zéro pour
-                // cent est une note, et le dossier n'en porte aucune.
-                value: EnrollmentSummaryUtils.fallbackValue(
-                  l10n,
-                  enrollmentData.previousRate == null
-                      ? ''
-                      : '${enrollmentData.previousRate}%',
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppDimensions.spacingS),
-          Row(
-            children: [
-              // Le libellé passe à la ligne plutôt que de pousser la valeur
-              // hors de la carte sur un téléphone.
-              Flexible(
-                child: Text(
-                  l10n.formerStudentLabel,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppDimensions.spacingS),
-              Text(
-                enrollmentData.formerStudent ? l10n.summaryYes : l10n.summaryNo,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppDimensions.spacingS),
-          Row(
-            children: [
-              // Le libellé passe à la ligne plutôt que de pousser la valeur
-              // hors de la carte sur un téléphone.
-              Flexible(
-                child: Text(
-                  l10n.yearValidated,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppDimensions.spacingS),
-              yearBadge,
-            ],
-          ),
-        ],
-      ),
+              ],
+            ),
     );
   }
 }

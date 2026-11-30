@@ -33,9 +33,14 @@ class SummaryStepHandler extends BaseEnrollmentStepHandler {
     if (context.isEnrollmentAlreadyCompleted) {
       return l10n.goToFirstRegistration;
     }
-    return context.savingNow
-        ? l10n.validatingEnrollment
-        : l10n.validateEnrollment;
+    if (context.savingNow) return l10n.validatingEnrollment;
+    // R8 : le bouton dit ce qu'il fait.
+    return switch (context.finalAction) {
+      EnrollmentFinalAction.confirmEnrollment => l10n.enrollmentFinalConfirm,
+      EnrollmentFinalAction.saveChanges => l10n.enrollmentFinalSaveChanges,
+      EnrollmentFinalAction.confirmReenrollment =>
+        l10n.enrollmentFinalConfirmReenrollment,
+    };
   }
 
   @override

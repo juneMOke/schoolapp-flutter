@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_chip.dart';
@@ -148,6 +150,19 @@ class EnrollmentResultCard extends StatelessWidget {
               label: l10n.enrollmentDraftBadge,
               size: StatusBadgeSize.small,
             ),
+          ),
+        // R3 : « À compléter », les manques au survol.
+        if (enrollment.isIncomplete && !enrollment.isSuspended)
+          Tooltip(
+            message: l10n.dossierMissingList(
+              DossierGapLabels.join(l10n, enrollment.dossierGaps),
+            ),
+            child: const DossierIncompletePill(compact: true),
+          ),
+        if (enrollment.classroomName != null)
+          EteeloChip(
+            icon: Icons.meeting_room_outlined,
+            label: enrollment.classroomName!,
           ),
         EteeloChip(
           icon: Icons.cake_outlined,

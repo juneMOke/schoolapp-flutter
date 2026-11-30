@@ -247,7 +247,30 @@ void main() {
             isEnrollmentAlreadyCompleted: false,
           ),
         ),
-        'validate-enrollment',
+        'confirm-enrollment',
+      );
+      // R8 : le bouton final dit son geste.
+      expect(
+        handler.saveLabel(
+          l10n,
+          const SaveLabelContext(
+            savingNow: false,
+            isEnrollmentAlreadyCompleted: false,
+            finalAction: EnrollmentFinalAction.saveChanges,
+          ),
+        ),
+        'save-changes',
+      );
+      expect(
+        handler.saveLabel(
+          l10n,
+          const SaveLabelContext(
+            savingNow: false,
+            isEnrollmentAlreadyCompleted: false,
+            finalAction: EnrollmentFinalAction.confirmReenrollment,
+          ),
+        ),
+        'confirm-reenrollment',
       );
 
       final validation = handler.validate(
@@ -439,6 +462,11 @@ _MockAppLocalizations _mockL10n() {
   when(() => l10n.goToFirstRegistration).thenReturn('go-first-registration');
   when(() => l10n.validatingEnrollment).thenReturn('validating-enrollment');
   when(() => l10n.validateEnrollment).thenReturn('validate-enrollment');
+  when(() => l10n.enrollmentFinalConfirm).thenReturn('confirm-enrollment');
+  when(() => l10n.enrollmentFinalSaveChanges).thenReturn('save-changes');
+  when(
+    () => l10n.enrollmentFinalConfirmReenrollment,
+  ).thenReturn('confirm-reenrollment');
 
   return l10n;
 }

@@ -7,6 +7,8 @@ import 'package:school_app_flutter/features/enrollment/domain/entities/enrollmen
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/get_local_enrollments_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/search_local_enrollments_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_local_list_projector.dart';
+export 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
+import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/contracts/enrollment_load_status.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/contracts/enrollment_summary_query.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/states/enrollment_error_type.dart';
@@ -72,6 +74,16 @@ class EnrollmentLocalListBloc
     on<LocalListRefreshRequested>(_onRefresh);
     on<LocalListPageRequested>(_onPage);
     on<LocalListShowSuspendedChanged>(_onShowSuspended);
+    on<LocalListDossierFilterChanged>(
+      (event, emit) =>
+          _recompose(emit, state.filters.copyWith(dossier: event.filter)),
+    );
+    on<LocalListClassroomFilterChanged>(
+      (event, emit) => _recompose(
+        emit,
+        state.filters.copyWith(classroomId: event.classroomId),
+      ),
+    );
     on<LocalListByStatusRequested>(_onByStatus);
     on<LocalListByStudentNameRequested>(_onByStudentName);
     on<LocalListByStudentNamesAndDateOfBirthRequested>(
@@ -99,16 +111,24 @@ class EnrollmentLocalListBloc
   void _onShowSuspended(
     LocalListShowSuspendedChanged event,
     Emitter<EnrollmentLocalListState> emit,
+  ) => _recompose(emit, state.filters.copyWith(showSuspended: event.show));
+
+  /// Réapplique [filters] au dernier résultat, page 0, sans relire la base.
+  void _recompose(
+    Emitter<EnrollmentLocalListState> emit,
+    EnrollmentListFilters filters,
   ) {
     final last = state.lastSummariesQuery;
+    final withFilters = state.copyWith(
+      showSuspended: filters.showSuspended,
+      dossierFilter: filters.dossier,
+      classroomFilter: filters.classroomId,
+    );
     if (last == null || state.summariesStatus != EnrollmentLoadStatus.success) {
-      emit(state.copyWith(showSuspended: event.show));
+      emit(withFilters);
       return;
     }
-    _cache = EnrollmentLocalListProjector.visible(
-      _all,
-      showSuspended: event.show,
-    );
+    _cache = filters.apply(_all);
     final pageData = EnrollmentLocalListProjector.paginate(
       _cache,
       page: 0,
@@ -118,7 +138,11 @@ class EnrollmentLocalListBloc
       _successState(
         last.copyWithPage(pageData.page),
         pageData,
-      ).copyWith(showSuspended: event.show),
+        base: withFilters,
+      ).copyWith(
+        incompleteCount: filters.incompleteCount(_all),
+        classroomCounts: filters.classroomCounts(_all),
+      ),
     );
   }
 
@@ -441,6 +465,8 @@ class EnrollmentLocalListBloc
           state.copyWith(
             summariesStatus: EnrollmentLoadStatus.failure,
             suspendedCount: 0,
+            incompleteCount: 0,
+            classroomCounts: const <ClassroomCount>[],
             summaries: const <EnrollmentSummary>[],
             summariesTotalElements: 0,
             summariesTotalPages: 0,
@@ -457,10 +483,8 @@ class EnrollmentLocalListBloc
         // (`loadedSummaries`).
         final ordered = EnrollmentLocalListProjector.sortByName(projected);
         _all = ordered;
-        _cache = EnrollmentLocalListProjector.visible(
-          ordered,
-          showSuspended: state.showSuspended,
-        );
+        final filters = state.filters;
+        _cache = filters.apply(ordered);
         final pageData = EnrollmentLocalListProjector.paginate(
           _cache,
           page: query.page,
@@ -469,6 +493,8 @@ class EnrollmentLocalListBloc
         emit(
           _successState(query.copyWithPage(pageData.page), pageData).copyWith(
             suspendedCount: ordered.where((s) => s.isSuspended).length,
+            incompleteCount: filters.incompleteCount(ordered),
+            classroomCounts: filters.classroomCounts(ordered),
           ),
         );
       },
@@ -477,9 +503,10 @@ class EnrollmentLocalListBloc
 
   EnrollmentLocalListState _successState(
     EnrollmentSummariesQuery query,
-    EnrollmentLocalPage page,
-  ) {
-    return state.copyWith(
+    EnrollmentLocalPage page, {
+    EnrollmentLocalListState? base,
+  }) {
+    return (base ?? state).copyWith(
       summariesStatus: EnrollmentLoadStatus.success,
       summaries: page.content,
       summariesPage: page.page,

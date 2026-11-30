@@ -221,8 +221,8 @@ class PersonalInfoStepState extends State<PersonalInfoStep> {
   }
 
   void _recomputeFormState({bool notifyParent = true}) {
+    // Prénom facultatif (R2) : il ne conditionne plus l'étape.
     final validNow =
-        _firstNameController.text.trim().isNotEmpty &&
         _lastNameController.text.trim().isNotEmpty &&
         _surnameController.text.trim().isNotEmpty &&
         _birthPlaceController.text.trim().isNotEmpty &&
@@ -282,15 +282,11 @@ class PersonalInfoStepState extends State<PersonalInfoStep> {
 
   List<String> _buildValidationErrors(AppLocalizations l10n) {
     final errors = <String>[];
-    final firstName = _firstNameController.text.trim();
     final lastName = _lastNameController.text.trim();
     final surname = _surnameController.text.trim();
     final birthPlace = _birthPlaceController.text.trim();
     final nationality = _selectedNationality.trim();
 
-    if (firstName.isEmpty) {
-      errors.add(l10n.requiredFieldError(l10n.firstName));
-    }
     if (lastName.isEmpty) {
       errors.add(l10n.requiredFieldError(l10n.lastName));
     }
@@ -467,12 +463,7 @@ class PersonalInfoStepState extends State<PersonalInfoStep> {
         showInlineSaveButton: widget.showInlineSaveButton,
         canSave: canSubmit,
         isEditable: widget.isEditable,
-        firstNameError: _fieldErrorFor(
-          _firstNameController.text,
-          l10n.firstName,
-          l10n,
-          showValidation,
-        ),
+        firstNameError: null,
         lastNameError: _fieldErrorFor(
           _lastNameController.text,
           l10n.lastName,

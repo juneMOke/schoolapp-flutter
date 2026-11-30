@@ -130,8 +130,9 @@ class GuardianInfoStepBody extends StatelessWidget {
                         ),
                     onFormStateChanged: onItemStateChanged,
                     onValueChanged: onItemValueChanged,
-                    // Corbeille masquée s'il ne reste qu'un seul tuteur.
-                    onRemoveRequested: isEditable && parentDetails.length > 1
+                    // Le dernier tuteur se retire aussi : un dossier sans
+                    // tuteur est permis (R2), il sera « à compléter ».
+                    onRemoveRequested: isEditable
                         ? () => onRemoveParent?.call(parent.id)
                         : null,
                     onLinkExistingRequested:

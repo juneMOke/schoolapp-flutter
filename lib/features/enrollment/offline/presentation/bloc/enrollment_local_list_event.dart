@@ -28,6 +28,26 @@ class LocalListShowSuspendedChanged extends EnrollmentLocalListEvent {
   List<Object?> get props => [show];
 }
 
+/// Filtre « Dossier » (R17) : recompose la liste sans relire la base.
+class LocalListDossierFilterChanged extends EnrollmentLocalListEvent {
+  final DossierFilter filter;
+
+  const LocalListDossierFilterChanged(this.filter);
+
+  @override
+  List<Object?> get props => [filter];
+}
+
+/// Filtre de classe (barre « Par classe ») ; `null` = toutes.
+class LocalListClassroomFilterChanged extends EnrollmentLocalListEvent {
+  final String? classroomId;
+
+  const LocalListClassroomFilterChanged(this.classroomId);
+
+  @override
+  List<Object?> get props => [classroomId];
+}
+
 /// Change de page (pagination client-side sur le cache de la dernière requête).
 class LocalListPageRequested extends EnrollmentLocalListEvent {
   final int page;

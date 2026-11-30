@@ -1,6 +1,6 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_summary/summary_to_complete_line.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_summary/summary_guardian_compact_line.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_summary/summary_section_card.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_summary/summary_step_constants.dart';
@@ -27,12 +27,7 @@ class SummaryGuardiansSection extends StatelessWidget {
       icon: Icons.groups_outlined,
       onEdit: () => onEditRequested(EnrollmentSummarySteps.guardians),
       child: parents.isEmpty
-          ? Text(
-              l10n.noGuardianInfo,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
-            )
+          ? SummaryToCompleteLine(l10n.summaryToCompleteNoGuardian)
           : Column(
               children: List<Widget>.generate(parents.length, (index) {
                 final parent = parents[index];

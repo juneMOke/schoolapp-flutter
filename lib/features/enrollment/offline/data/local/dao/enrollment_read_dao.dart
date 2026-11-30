@@ -2,6 +2,7 @@ import 'package:school_app_flutter/core/database/projections/enrollment_suspensi
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/offline/outbox_dependency_gate.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/models/enrollment_local_models.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_entities.dart';
@@ -45,7 +46,32 @@ class EnrollmentReadDao {
            s.surname AS surname, s.date_of_birth AS date_of_birth,
            s.gender AS gender, s.matriculation_number AS matriculation_number,
            e.academic_year_id AS academic_year_id,
-           es.suspended_at AS suspended_at, es.reason AS suspension_reason
+           es.suspended_at AS suspended_at, es.reason AS suspension_reason,
+           s.municipality AS municipality, s.neighborhood AS neighborhood,
+           e.previous_school_name AS previous_school_name,
+           e.previous_academic_year AS previous_academic_year,
+           e.previous_school_level_group AS previous_school_level_group,
+           e.previous_school_level AS previous_school_level,
+           e.previous_school_level_id AS previous_school_level_id,
+           e.previous_rate AS previous_rate,
+           e.previous_rank AS previous_rank,
+           e.validated_previous_year AS validated_previous_year,
+           (SELECT GROUP_CONCAT(COALESCE(p.phone_number, ''), char(31))
+              FROM student_parent sp JOIN parents p ON p.id = sp.parent_id
+             WHERE sp.student_id = e.student_id) AS guardian_phones,
+           (SELECT COUNT(*) FROM student_parent sp
+             WHERE sp.student_id = e.student_id) AS guardian_count,
+           (SELECT cm.classroom_id FROM ref_classroom_members cm
+             WHERE cm.student_id = e.student_id
+               AND cm.academic_year_id = e.academic_year_id
+               AND cm.status = 'ACTIVE'
+             ORDER BY cm.updated_at DESC LIMIT 1) AS classroom_id,
+           (SELECT rc.name FROM ref_classroom_members cm
+              JOIN ref_classrooms rc ON rc.id = cm.classroom_id
+             WHERE cm.student_id = e.student_id
+               AND cm.academic_year_id = e.academic_year_id
+               AND cm.status = 'ACTIVE'
+             ORDER BY cm.updated_at DESC LIMIT 1) AS classroom_name
     FROM enrollments e
     JOIN students s ON s.id = e.student_id
     LEFT JOIN ref_school_levels sl ON sl.id = e.school_level_id
@@ -83,7 +109,37 @@ class EnrollmentReadDao {
           r['suspended_at'] as String? ?? '',
         )?.toLocal(),
         suspensionReason: r['suspension_reason'] as String?,
+        dossierGaps: DossierCompleteness.missing(_completenessOf(r)),
+        classroomId: r['classroom_id'] as String?,
+        classroomName: r['classroom_name'] as String?,
       );
+
+  /// Entrées de la règle R3 lues sur une ligne de [_listSelect]. Un tuteur
+  /// sans numéro compte comme une liste vide : il ne rend pas le dossier
+  /// joignable.
+  static DossierCompletenessInput _completenessOf(Map<String, Object?> r) {
+    final phones = (r['guardian_phones'] as String? ?? '').split('\x1F');
+    final count = r['guardian_count'] as int? ?? 0;
+    return DossierCompletenessInput(
+      firstName: r['first_name'] as String?,
+      municipality: r['municipality'] as String?,
+      neighborhood: r['neighborhood'] as String?,
+      previousYearValues: [
+        r['previous_school_name'],
+        r['previous_academic_year'],
+        r['previous_school_level_group'],
+        r['previous_school_level'],
+        r['previous_school_level_id'],
+        r['previous_rate'],
+        r['previous_rank'],
+        r['validated_previous_year'],
+      ],
+      guardianPhones: [
+        for (var i = 0; i < count; i++)
+          [if (i < phones.length && phones[i].isNotEmpty) phones[i]],
+      ],
+    );
+  }
 
   /// Liste des dossiers, optionnellement filtrée par statut métier et/ou année
   /// scolaire. Le filtre `academicYearId` restaure la parité avec le listing

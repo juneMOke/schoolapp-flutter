@@ -45,6 +45,9 @@ EnrollmentSummary localItemToEnrollmentSummary(LocalEnrollmentListItem item) =>
       academicYearId: item.academicYearId,
       suspendedAt: item.suspendedAt,
       suspensionReason: item.suspensionReason,
+      dossierGaps: item.dossierGaps,
+      classroomId: item.classroomId,
+      classroomName: item.classroomName,
       student: StudentSummary(
         id: item.studentId,
         firstName: item.firstName,

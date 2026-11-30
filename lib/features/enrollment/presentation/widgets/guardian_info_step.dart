@@ -150,33 +150,15 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     widget.stepController?.bind(submitForm);
   }
 
-  ParentSummary _buildDraftParent() {
-    // Id RÉEL et STABLE (pas un timestamp) : reste identique à travers les
-    // re-sauvegardes de cette ligne UI, condition requise par la garde
-    // d'unicité téléphone (sinon un ré-envoi se comparerait à lui-même sous
-    // un id différent → faux conflit).
-    final draftId = getIt<IdGenerator>().newId();
-    return ParentSummary(
-      id: draftId,
-      firstName: '',
-      lastName: '',
-      surname: null,
-      identificationNumber: '',
-      phoneNumber: '',
-      email: '',
-      relationshipType: RelationshipType.guardian,
-    );
-  }
-
   void _syncFromParentDetails(
     List<ParentSummary> parents, {
     required bool resetSnapshot,
   }) {
     _isHydratingFromDetail = true;
     try {
-      final effectiveParents = parents.isEmpty
-          ? [_buildDraftParent()]
-          : List<ParentSummary>.from(parents);
+      // Aucun tuteur n'est imposé (R2) : un dossier sans tuteur s'ouvre sur
+      // l'état vide, d'où « Ajouter » mène à la saisie ou au rattachement.
+      final effectiveParents = List<ParentSummary>.from(parents);
       _editableParentDetails = effectiveParents;
       _currentValuesByParentId = <String, ParentItemValue>{
         for (final parent in _editableParentDetails)
@@ -296,11 +278,13 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
         .map((p) => p.id)
         .toList(growable: false);
 
+    // Zéro tuteur est valide (R2, dossier « à compléter ») ; un tuteur saisi
+    // doit être complet, et l'un d'eux principal.
     final validNow =
-        parentIds.isNotEmpty &&
-        _primaryParentId != null &&
-        parentIds.contains(_primaryParentId) &&
-        parentIds.every((id) => _itemStatesByParentId[id]?.valid == true);
+        parentIds.isEmpty ||
+        (_primaryParentId != null &&
+            parentIds.contains(_primaryParentId) &&
+            parentIds.every((id) => _itemStatesByParentId[id]?.valid == true));
 
     // La désignation du contact d'urgence compte dans le « modifié », au même
     // titre qu'un champ de carte : elle ne vit dans aucun `ParentItemValue`
@@ -343,11 +327,6 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
   List<String> _buildValidationErrors(AppLocalizations l10n) {
     final errors = <String>[];
 
-    if (_editableParentDetails.isEmpty) {
-      errors.add(l10n.requiredFieldError('Gardien'));
-      return errors;
-    }
-
     for (var i = 0; i < _editableParentDetails.length; i++) {
       final parent = _editableParentDetails[i];
       final value = _currentValuesByParentId[parent.id];
@@ -381,10 +360,11 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
       }
     }
 
-    if (_primaryParentId == null ||
-        !_editableParentDetails.any(
-          (parent) => parent.id == _primaryParentId,
-        )) {
+    if (_editableParentDetails.isNotEmpty &&
+        (_primaryParentId == null ||
+            !_editableParentDetails.any(
+              (parent) => parent.id == _primaryParentId,
+            ))) {
       errors.add(l10n.guardianPrimaryRequiredHint);
     }
 

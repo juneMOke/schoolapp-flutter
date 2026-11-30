@@ -240,7 +240,8 @@ class _AddressSelectField extends StatelessWidget {
         EteeloSelectInput<String>(
           value: selectedValue,
           label: label,
-          required: true,
+          // Étape facultative (R2) : aucun astérisque.
+          required: false,
           errorText: errorText,
           enabled: enabled && options.isNotEmpty,
           readOnly: readOnly,

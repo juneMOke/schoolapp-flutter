@@ -1,0 +1,483 @@
+{
+  "description": "Règle R3 « Inscrit — à compléter » (spec Inscriptions v1). Définition commune front/back : même fichier des deux côtés. missing = manques dans l'ordre FIRST_NAME, ADDRESS, PREVIOUS_YEAR, GUARDIAN. Une chaîne vide ou faite d'espaces vaut absente. previousYear : une seule valeur renseignée suffit (false compte comme renseigné). Un tuteur compte s'il porte au moins un numéro complet : longueur nationale exacte pour CD, CG, AO, RW, UG, ZM, BE, FR (9 chiffres) ; sinon 8 à 15 chiffres ; Lecture d'un numéro : espaces, tirets et parenthèses ignorés ; « 00 » vaut « + » ; un numéro sans + ni 00 commençant par 0 est lu en +243 sans ce 0 ; sans + et de 9 chiffres au plus, il est lu en +243 ; sans + et plus long, il est lu comme international (243816939060 = +243816939060).",
+  "version": 2,
+  "vectors": [
+    {
+      "name": "complet",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "schoolName": "C.S. La Grâce"
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "tout manque",
+      "input": {
+        "firstName": null,
+        "address": {
+          "municipality": null,
+          "neighborhood": null
+        },
+        "previousYear": {},
+        "guardians": []
+      },
+      "missing": [
+        "FIRST_NAME",
+        "ADDRESS",
+        "PREVIOUS_YEAR",
+        "GUARDIAN"
+      ]
+    },
+    {
+      "name": "prénom fait d'espaces",
+      "input": {
+        "firstName": "   ",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "FIRST_NAME"
+      ]
+    },
+    {
+      "name": "commune sans quartier",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": ""
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "ADDRESS"
+      ]
+    },
+    {
+      "name": "quartier sans commune",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": null,
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "ADDRESS"
+      ]
+    },
+    {
+      "name": "année validée à non suffit",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "validated": false
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "moyenne seule suffit",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rate": 72.5
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "école précédente vide",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "schoolName": " "
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "PREVIOUS_YEAR"
+      ]
+    },
+    {
+      "name": "tuteur sans numéro",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": []
+          }
+        ]
+      },
+      "missing": [
+        "GUARDIAN"
+      ]
+    },
+    {
+      "name": "tuteur au numéro incomplet",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+24381693906"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "GUARDIAN"
+      ]
+    },
+    {
+      "name": "second numéro valide suffit",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+24381693906",
+              "+243991234567"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "second tuteur joignable suffit",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": []
+          },
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "Brazzaville, 0 de tête compris",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+242061234567"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "autre pays, 11 chiffres",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+15551234567"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "autre pays, 7 chiffres",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+1555123"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "GUARDIAN"
+      ]
+    },
+    {
+      "name": "ancien format national 08…",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "0816939060"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "espaces et tirets ignorés",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243 816-939 060"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "indicatif sans +, reconnu",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "00 international",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "00243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "Belgique 9 chiffres",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+32470123456"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "Belgique 8 chiffres refusé",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+3247012345"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "GUARDIAN"
+      ]
+    },
+    {
+      "name": "France 9 chiffres",
+      "input": {
+        "firstName": "Daniel",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "rank": 3
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+33612345678"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    }
+  ]
+}

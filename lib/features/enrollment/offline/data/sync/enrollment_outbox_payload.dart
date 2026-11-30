@@ -52,7 +52,7 @@ class StudentPayload {
 
   factory StudentPayload.fromJson(Map<String, dynamic> j) => StudentPayload(
     id: j['id'] as String,
-    firstName: j['firstName'] as String,
+    firstName: j['firstName'] as String? ?? '',
     lastName: j['lastName'] as String,
     surname: (j['surname'] as String?) ?? '',
     gender: j['gender'] as String,
@@ -111,7 +111,7 @@ class ParentPayload {
 
   factory ParentPayload.fromJson(Map<String, dynamic> j) => ParentPayload(
     clientId: j['clientId'] as String,
-    firstName: j['firstName'] as String,
+    firstName: j['firstName'] as String? ?? '',
     lastName: j['lastName'] as String,
     surname: j['surname'] as String?,
     // `as String?` : un payload figé en file par une version ANTÉRIEURE en

@@ -13,6 +13,8 @@ part 'disciplinary_case_summary_model.g.dart';
 class DisciplinaryCaseSummaryModel extends Equatable {
   final String id;
   final String studentId;
+  // Prénom de l'élève facultatif (Inscriptions v1, R2) : absent = vide.
+  @JsonKey(defaultValue: '')
   final String studentFirstName;
   final String studentLastName;
   final String? studentMiddleName;

@@ -12,6 +12,8 @@ class ResultatEleveLigneModel extends Equatable {
   final String studentId;
   final String nom;
   final String? postnom;
+  // Prénom de l'élève facultatif (Inscriptions v1, R2) : absent = vide.
+  @JsonKey(defaultValue: '')
   final String prenom;
 
   // Enum genre partagé conservé en String : converti via `fromApiValue`.

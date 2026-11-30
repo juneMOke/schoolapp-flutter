@@ -26705,4 +26705,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get longDateFirstDay => '1';
+
+  @override
+  String get studentFirstNameOptional => 'First name (optional)';
+
+  @override
+  String get optionalStepLead => 'Optional step.';
+
+  @override
+  String get optionalStepTail =>
+      'You can continue without filling it in: the record will be saved as “Enrolled — to complete” and the student billed as usual.';
+
+  @override
+  String get optionalStepAddress => 'The address can be completed later.';
+
+  @override
+  String get optionalStepPreviousYear =>
+      'The previous year\'s information can be completed later.';
+
+  @override
+  String get optionalStepGuardians =>
+      'Without a guardian, no number is recorded: no reminders and no parent portal access until the record is completed.';
+
+  @override
+  String get optionalStepAttachments =>
+      'Add the birth certificate and report cards if the family brought them.';
+
+  @override
+  String get enrollmentFinalConfirm => 'Confirm enrollment';
+
+  @override
+  String get enrollmentFinalSaveChanges => 'Save changes';
+
+  @override
+  String get enrollmentFinalConfirmReenrollment => 'Confirm re-enrollment';
+
+  @override
+  String get dossierIncompleteStatus => 'Enrolled — to complete';
+
+  @override
+  String get dossierIncompleteShort => 'To complete';
+
+  @override
+  String dossierMissingSentence(String gaps) {
+    return 'Missing: $gaps. The student is billed as usual.';
+  }
+
+  @override
+  String dossierMissingList(String gaps) {
+    return 'Missing: $gaps';
+  }
+
+  @override
+  String get dossierNoGuardianWarning =>
+      'Without a guardian, no number: no payment reminders and no parent portal.';
+
+  @override
+  String get dossierPrintedSheetInvites =>
+      'The printed sheet will invite the parent to complete the record.';
+
+  @override
+  String get dossierGapFirstName => 'Student\'s first name';
+
+  @override
+  String get dossierGapAddress => 'Address';
+
+  @override
+  String get dossierGapPreviousYear => 'Previous year';
+
+  @override
+  String get dossierGapGuardian => 'Guardian';
+
+  @override
+  String get summaryToCompleteNotProvided => 'To complete — not provided';
+
+  @override
+  String get summaryToCompleteNoGuardian =>
+      'To complete — no guardian provided';
+
+  @override
+  String get listIncompleteShortcut => 'Incomplete records';
+
+  @override
+  String get listDeactivatedOnly => 'Deactivated only';
+
+  @override
+  String get listByClassroom => 'By class';
+
+  @override
+  String get listAllClassrooms => 'All';
+
+  @override
+  String get listUnassignedClassroom => 'Not assigned';
+
+  @override
+  String get listIncompleteBilledNote =>
+      'These students are enrolled and billed as usual.';
+
+  @override
+  String get listColumnClassroom => 'Class';
+
+  @override
+  String get listColumnEnrolledOn => 'Enrolled on';
+
+  @override
+  String get listStatusEnrolled => 'Enrolled';
 }

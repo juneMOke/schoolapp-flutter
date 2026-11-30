@@ -485,11 +485,10 @@ class AddressStepState extends State<AddressStep> {
     // quartiers où rien n'est numéroté, l'exiger revenait à faire inventer une
     // ligne pour franchir l'étape. Elle compte toujours dans `dirtyNow` — la
     // saisir reste une modification à enregistrer.
-    final validNow =
-        city.isNotEmpty &&
-        district.isNotEmpty &&
-        municipality.isNotEmpty &&
-        address.isNotEmpty;
+    // Toute l'étape est facultative (R2, spec Inscriptions v1) : une adresse
+    // absente ou partielle rend le dossier « à compléter » (R3), elle ne
+    // bloque plus « Enregistrer » ni « Continuer ».
+    const validNow = true;
 
     final dirtyNow =
         city != _initialCity ||
@@ -546,8 +545,8 @@ class AddressStepState extends State<AddressStep> {
     AppLocalizations l10n,
     bool showValidation,
   ) {
-    if (!showValidation || value.trim().isNotEmpty) return null;
-    return l10n.requiredFieldError(fieldLabel);
+    // Étape facultative (R2) : aucun champ n'est réclamé.
+    return null;
   }
 
   void _onSave() {

@@ -13,7 +13,7 @@ ResultatEleveLigneModel _$ResultatEleveLigneModelFromJson(
   studentId: json['studentId'] as String,
   nom: json['nom'] as String,
   postnom: json['postnom'] as String?,
-  prenom: json['prenom'] as String,
+  prenom: json['prenom'] as String? ?? '',
   genre: json['genre'] as String?,
   nonClasse: json['nonClasse'] as bool,
   pourcentages: (json['pourcentages'] as List<dynamic>)

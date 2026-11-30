@@ -26883,4 +26883,109 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get longDateFirstDay => '1er';
+
+  @override
+  String get studentFirstNameOptional => 'Prénom (facultatif)';
+
+  @override
+  String get optionalStepLead => 'Étape facultative.';
+
+  @override
+  String get optionalStepTail =>
+      'Vous pouvez continuer sans la remplir : le dossier sera enregistré au statut « Inscrit — à compléter » et l\'élève facturé normalement.';
+
+  @override
+  String get optionalStepAddress => 'L\'adresse peut être complétée plus tard.';
+
+  @override
+  String get optionalStepPreviousYear =>
+      'Les informations de l\'année précédente peuvent être complétées plus tard.';
+
+  @override
+  String get optionalStepGuardians =>
+      'Sans tuteur, aucun numéro n\'est enregistré : pas de relance ni d\'accès au portail parent tant que le dossier n\'est pas complété.';
+
+  @override
+  String get optionalStepAttachments =>
+      'Ajoutez l\'acte de naissance et les bulletins si la famille les a apportés.';
+
+  @override
+  String get enrollmentFinalConfirm => 'Confirmer l\'inscription';
+
+  @override
+  String get enrollmentFinalSaveChanges => 'Enregistrer les modifications';
+
+  @override
+  String get enrollmentFinalConfirmReenrollment => 'Confirmer la réinscription';
+
+  @override
+  String get dossierIncompleteStatus => 'Inscrit — à compléter';
+
+  @override
+  String get dossierIncompleteShort => 'À compléter';
+
+  @override
+  String dossierMissingSentence(String gaps) {
+    return 'Il manque : $gaps. L\'élève est facturé normalement.';
+  }
+
+  @override
+  String dossierMissingList(String gaps) {
+    return 'Il manque : $gaps';
+  }
+
+  @override
+  String get dossierNoGuardianWarning =>
+      'Sans tuteur, aucun numéro : ni relance des paiements, ni portail parent.';
+
+  @override
+  String get dossierPrintedSheetInvites =>
+      'La fiche imprimée invitera le parent à compléter le dossier.';
+
+  @override
+  String get dossierGapFirstName => 'Prénom de l\'élève';
+
+  @override
+  String get dossierGapAddress => 'Adresse';
+
+  @override
+  String get dossierGapPreviousYear => 'Année précédente';
+
+  @override
+  String get dossierGapGuardian => 'Tuteur';
+
+  @override
+  String get summaryToCompleteNotProvided => 'À compléter — non renseignée';
+
+  @override
+  String get summaryToCompleteNoGuardian =>
+      'À compléter — aucun tuteur renseigné';
+
+  @override
+  String get listIncompleteShortcut => 'Dossiers incomplets';
+
+  @override
+  String get listDeactivatedOnly => 'Désactivés seulement';
+
+  @override
+  String get listByClassroom => 'Par classe';
+
+  @override
+  String get listAllClassrooms => 'Toutes';
+
+  @override
+  String get listUnassignedClassroom => 'Non affectés';
+
+  @override
+  String get listIncompleteBilledNote =>
+      'Ces élèves sont inscrits et facturés normalement.';
+
+  @override
+  String get listColumnClassroom => 'Classe';
+
+  @override
+  String get listColumnEnrolledOn => 'Inscrit le';
+
+  @override
+  String get listStatusEnrolled => 'Inscrit';
 }

@@ -40517,6 +40517,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'1'**
   String get longDateFirstDay;
+
+  /// No description provided for @studentFirstNameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'First name (optional)'**
+  String get studentFirstNameOptional;
+
+  /// No description provided for @optionalStepLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional step.'**
+  String get optionalStepLead;
+
+  /// No description provided for @optionalStepTail.
+  ///
+  /// In en, this message translates to:
+  /// **'You can continue without filling it in: the record will be saved as “Enrolled — to complete” and the student billed as usual.'**
+  String get optionalStepTail;
+
+  /// No description provided for @optionalStepAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'The address can be completed later.'**
+  String get optionalStepAddress;
+
+  /// No description provided for @optionalStepPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'The previous year\'s information can be completed later.'**
+  String get optionalStepPreviousYear;
+
+  /// No description provided for @optionalStepGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a guardian, no number is recorded: no reminders and no parent portal access until the record is completed.'**
+  String get optionalStepGuardians;
+
+  /// No description provided for @optionalStepAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the birth certificate and report cards if the family brought them.'**
+  String get optionalStepAttachments;
+
+  /// No description provided for @enrollmentFinalConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm enrollment'**
+  String get enrollmentFinalConfirm;
+
+  /// No description provided for @enrollmentFinalSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get enrollmentFinalSaveChanges;
+
+  /// No description provided for @enrollmentFinalConfirmReenrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm re-enrollment'**
+  String get enrollmentFinalConfirmReenrollment;
+
+  /// No description provided for @dossierIncompleteStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled — to complete'**
+  String get dossierIncompleteStatus;
+
+  /// No description provided for @dossierIncompleteShort.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get dossierIncompleteShort;
+
+  /// No description provided for @dossierMissingSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {gaps}. The student is billed as usual.'**
+  String dossierMissingSentence(String gaps);
+
+  /// No description provided for @dossierMissingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {gaps}'**
+  String dossierMissingList(String gaps);
+
+  /// No description provided for @dossierNoGuardianWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a guardian, no number: no payment reminders and no parent portal.'**
+  String get dossierNoGuardianWarning;
+
+  /// No description provided for @dossierPrintedSheetInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'The printed sheet will invite the parent to complete the record.'**
+  String get dossierPrintedSheetInvites;
+
+  /// No description provided for @dossierGapFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'Student\'s first name'**
+  String get dossierGapFirstName;
+
+  /// No description provided for @dossierGapAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get dossierGapAddress;
+
+  /// No description provided for @dossierGapPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get dossierGapPreviousYear;
+
+  /// No description provided for @dossierGapGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get dossierGapGuardian;
+
+  /// No description provided for @summaryToCompleteNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete — not provided'**
+  String get summaryToCompleteNotProvided;
+
+  /// No description provided for @summaryToCompleteNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete — no guardian provided'**
+  String get summaryToCompleteNoGuardian;
+
+  /// No description provided for @listIncompleteShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete records'**
+  String get listIncompleteShortcut;
+
+  /// No description provided for @listDeactivatedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated only'**
+  String get listDeactivatedOnly;
+
+  /// No description provided for @listByClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get listByClassroom;
+
+  /// No description provided for @listAllClassrooms.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get listAllClassrooms;
+
+  /// No description provided for @listUnassignedClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get listUnassignedClassroom;
+
+  /// No description provided for @listIncompleteBilledNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These students are enrolled and billed as usual.'**
+  String get listIncompleteBilledNote;
+
+  /// No description provided for @listColumnClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get listColumnClassroom;
+
+  /// No description provided for @listColumnEnrolledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled on'**
+  String get listColumnEnrolledOn;
+
+  /// No description provided for @listStatusEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get listStatusEnrolled;
 }
 
 class _AppLocalizationsDelegate

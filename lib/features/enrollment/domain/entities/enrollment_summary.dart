@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/student/domain/entities/student_summary.dart';
 
 class EnrollmentSummary extends Equatable {
@@ -47,6 +48,13 @@ class EnrollmentSummary extends Equatable {
   final DateTime? suspendedAt;
   final String? suspensionReason;
 
+  /// Manques du dossier (R3, lecture LOCALE) ; vide = complet.
+  final List<DossierGap> dossierGaps;
+
+  /// Classe de l'année (lecture LOCALE), `null` si non affecté.
+  final String? classroomId;
+  final String? classroomName;
+
   const EnrollmentSummary({
     required this.enrollmentId,
     required this.enrollmentCode,
@@ -60,7 +68,15 @@ class EnrollmentSummary extends Equatable {
     this.academicYearId,
     this.suspendedAt,
     this.suspensionReason,
+    this.dossierGaps = const [],
+    this.classroomId,
+    this.classroomName,
   });
+
+  /// « Inscrit — à compléter » : dossier confirmé (pas un brouillon, pas un
+  /// candidat) avec au moins un manque (R3).
+  bool get isIncomplete =>
+      dossierGaps.isNotEmpty && enrollmentId.isNotEmpty && !isLocalDraft;
 
   /// L'élève est désactivé : toujours inscrit, mis de côté.
   bool get isSuspended => suspendedAt != null;
@@ -112,5 +128,8 @@ class EnrollmentSummary extends Equatable {
     academicYearId,
     suspendedAt,
     suspensionReason,
+    dossierGaps,
+    classroomId,
+    classroomName,
   ];
 }

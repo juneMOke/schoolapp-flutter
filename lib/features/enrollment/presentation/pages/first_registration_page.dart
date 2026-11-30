@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/results/first_registration_dossier_filters.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:flutter/material.dart';
@@ -144,10 +145,12 @@ class _FirstRegistrationPageState extends State<FirstRegistrationPage> {
                   onViewModeChanged: _onViewModeChanged,
                   currentViewMode: _preferredViewMode,
                   extraActions: const [
+                    FirstRegistrationDossierShortcuts(),
                     PhotoSessionButton(),
                     FirstRegistrationSuspensionActions(),
                   ],
                 ),
+                const FirstRegistrationClassroomBar(),
                 const FirstRegistrationSelectionBar(),
               ],
             ),

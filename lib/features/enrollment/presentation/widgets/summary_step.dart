@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -101,6 +103,13 @@ class _SummaryStepState extends State<SummaryStep> {
           ],
           SummaryCompactHeader(enrollmentDetail: widget.enrollmentDetail),
           const SizedBox(height: AppDimensions.spacingM),
+          // R3 : la note « Inscrit — à compléter » dit ce qui manque avant
+          // la confirmation (et, sans tuteur, ce que cela coûte, R5).
+          if (widget.enrollmentDetail.dossierGaps case final gaps
+              when gaps.isNotEmpty) ...[
+            DossierIncompleteNote(gaps: gaps, mentionPrintedSheet: true),
+            const SizedBox(height: AppDimensions.spacingM),
+          ],
           LayoutBuilder(
             builder: (context, constraints) => _sections(
               twoColumns:

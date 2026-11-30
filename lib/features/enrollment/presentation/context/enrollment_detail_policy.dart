@@ -41,8 +41,24 @@ extension EnrollmentWizardStepX on EnrollmentWizardStep {
   }
 }
 
+/// Ce que fait le bouton final du parcours (R8, spec Inscriptions v1) : il
+/// dit son geste.
+enum EnrollmentFinalAction {
+  confirmEnrollment,
+  saveChanges,
+  confirmReenrollment,
+}
+
 abstract class EnrollmentDetailPolicy {
   const EnrollmentDetailPolicy();
+
+  /// Geste du bouton final : « Confirmer la réinscription » pour un dossier
+  /// RE, « Confirmer l'inscription » sinon. La correction d'un dossier déjà
+  /// confirmé le remplace par « Enregistrer les modifications ».
+  EnrollmentFinalAction get finalAction =>
+      draftEnrollmentType == 'RE_ENROLLMENT'
+      ? EnrollmentFinalAction.confirmReenrollment
+      : EnrollmentFinalAction.confirmEnrollment;
 
   void requestLoad(
     EnrollmentBloc bloc,
@@ -273,6 +289,9 @@ class CompletedReeditionDetailPolicy extends EnrollmentDetailPolicy {
   final String? enrollmentType;
 
   const CompletedReeditionDetailPolicy({this.enrollmentType});
+
+  @override
+  EnrollmentFinalAction get finalAction => EnrollmentFinalAction.saveChanges;
 
   @override
   String get draftEnrollmentType => enrollmentType ?? super.draftEnrollmentType;

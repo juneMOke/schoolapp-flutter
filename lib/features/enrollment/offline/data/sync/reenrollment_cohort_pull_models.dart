@@ -88,7 +88,7 @@ class ReenrollmentCandidateDto {
       ReenrollmentCandidateDto(
         studentId: j['studentId'] as String,
         matriculationNumber: j['matriculationNumber'] as String,
-        firstName: j['firstName'] as String,
+        firstName: j['firstName'] as String? ?? '',
         lastName: j['lastName'] as String,
         surname: (j['surname'] as String?) ?? '',
         gender: j['gender'] as String,

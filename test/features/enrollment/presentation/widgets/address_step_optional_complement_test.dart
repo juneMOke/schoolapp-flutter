@@ -212,7 +212,9 @@ void main() {
 
     /// Le quartier, lui, reste exigé : c'est ce qui distingue « un champ
     /// devenu facultatif » de « l'étape ne valide plus rien ».
-    test('« Continuer » reste fermé sans quartier', () {
+    // Étape facultative (R2) : sans quartier, le dossier sera « à compléter »
+    // (manque ADDRESS), mais « Continuer » reste ouvert.
+    test('« Continuer » reste ouvert sans quartier', () {
       final sansQuartier =
           AddressStepHandler(
             controller: EnrollmentStepSubmitController(),
@@ -231,7 +233,7 @@ void main() {
           currentStep: 1,
           stepStates: <int, StepFormState>{1: sansQuartier},
         ),
-        isFalse,
+        isTrue,
       );
     });
   });

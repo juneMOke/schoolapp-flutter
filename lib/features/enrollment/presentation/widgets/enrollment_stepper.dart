@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/optional_step_notice.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/keyboard/eteelo_submit_shortcut.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_offline_event.dart';
@@ -159,6 +160,7 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
                 SaveLabelContext(
                   savingNow: effectiveSavingNow,
                   isEnrollmentAlreadyCompleted: _isEnrollmentAlreadyCompleted,
+                  finalAction: widget.detailPolicy.finalAction,
                 ),
               ),
               onPrevious: () {
@@ -213,6 +215,10 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
                           ),
                         ],
                       )
+                    : stepIsEditable
+                    // Étape facultative en saisie : l'encadré dit ce que
+                    // l'absence coûte (R2, R3).
+                    ? OptionalStepNotice.forStep(currentWizardStep, l10n)
                     : null,
                 controls: controls,
               ),

@@ -164,7 +164,7 @@ class EnrollmentSnapshotDto {
         enrollmentCode: j['enrollmentCode'] as String,
         annualMatriculationNumber: j['annualMatriculationNumber'] as String?,
         enrollmentDate: j['enrollmentDate'] as String,
-        firstName: j['firstName'] as String,
+        firstName: j['firstName'] as String? ?? '',
         lastName: j['lastName'] as String,
         surname: (j['surname'] as String?) ?? '',
         dateOfBirth: j['dateOfBirth'] as String,
@@ -244,7 +244,7 @@ class StudentSnapshotDto {
       StudentSnapshotDto(
         id: j['id'] as String,
         matriculationNumber: j['matriculationNumber'] as String?,
-        firstName: j['firstName'] as String,
+        firstName: j['firstName'] as String? ?? '',
         lastName: j['lastName'] as String,
         surname: (j['surname'] as String?) ?? '',
         gender: j['gender'] as String,

@@ -24,8 +24,10 @@ class EnrollmentAggregateRequest {
         'enrollmentType': e.enrollmentType,
         'status': e.status,
         'enrollmentDate': e.enrollmentDate,
-        // identité snapshottée (exigée sur l'enrollment par le contrat)
-        'firstName': s.firstName,
+        // identité snapshottée (exigée sur l'enrollment par le contrat). Le
+        // prénom est facultatif (R2) : `null` quand vide, jamais `''` — le
+        // serveur le contraint « NULL ou non vide ».
+        'firstName': _nullIfBlank(s.firstName),
         'lastName': s.lastName,
         'surname': s.surname,
         'dateOfBirth': s.dateOfBirth,
@@ -50,7 +52,7 @@ class EnrollmentAggregateRequest {
       },
       'student': <String, dynamic>{
         'id': s.id,
-        'firstName': s.firstName,
+        'firstName': _nullIfBlank(s.firstName),
         'lastName': s.lastName,
         'surname': s.surname,
         'gender': s.gender,
@@ -92,4 +94,9 @@ class EnrollmentAggregateRequest {
           .toList(),
     };
   }
+}
+
+String? _nullIfBlank(String value) {
+  final trimmed = value.trim();
+  return trimmed.isEmpty ? null : trimmed;
 }
