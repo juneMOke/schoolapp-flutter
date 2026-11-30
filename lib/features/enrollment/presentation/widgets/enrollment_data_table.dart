@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
@@ -344,15 +345,12 @@ class _EnrollmentDataTableState extends State<EnrollmentDataTable> {
         )
       : null;
 
-  String _studentFullName(EnrollmentSummary enrollment) {
-    final parts = <String>[
-      enrollment.student.lastName,
-      enrollment.student.surname,
-      enrollment.student.firstName,
-    ].where((value) => value.trim().isNotEmpty);
-
-    return parts.join(' ');
-  }
+  String _studentFullName(EnrollmentSummary enrollment) =>
+      PersonNameFormat.full(
+        lastName: enrollment.student.lastName,
+        surname: enrollment.student.surname,
+        firstName: enrollment.student.firstName,
+      );
 
   core_avatar.AvatarVariant _avatarVariantForStatus(EnrollmentStatus status) {
     return switch (status) {

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
 
@@ -57,11 +58,11 @@ class DayEnrollmentEntry extends Equatable {
   });
 
   /// NOM Post-nom Prénom — l'ordre d'usage en RDC.
-  String get displayName => [
-    lastName,
-    surname,
-    firstName,
-  ].where((p) => p.trim().isNotEmpty).join(' ');
+  String get displayName => PersonNameFormat.full(
+    lastName: lastName,
+    surname: surname,
+    firstName: firstName,
+  );
 
   /// Vrai quand l'heure de saisie tombe le jour déclaré.
   ///

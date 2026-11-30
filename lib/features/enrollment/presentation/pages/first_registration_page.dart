@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -55,14 +57,16 @@ class _FirstRegistrationPageState extends State<FirstRegistrationPage> {
     return PageActionShortcut(
       action: PageAction.create,
       onInvoke: () => _openNewEnrollment(context),
-      isAllowed: () => !SessionWriteGate.blocksWritesOf(context),
+      isAllowed: () =>
+          PermissionGate.allowsAccess(context, kEnrollmentSubmitAccess) &&
+          !SessionWriteGate.blocksWritesOf(context),
       child: AppPageBackground(
         width: PageContentWidth.wide,
         scrollable: true,
         // Gel READ_ONLY (ADR-010) : ouvrir un nouveau dossier est une écriture.
         floatingActionButton: useInlineCreate
             ? null
-            : SessionWriteGate(
+            : _CreateGate(
                 child: EteeloFab(
                   label: l10n.firstRegistrationNewEnrollmentAction,
                   icon: Icons.add,
@@ -164,7 +168,7 @@ class _FirstRegistrationPageState extends State<FirstRegistrationPage> {
   Widget _buildInlineCreateAction(BuildContext context, AppLocalizations l10n) {
     return Align(
       alignment: Alignment.centerRight,
-      child: SessionWriteGate(
+      child: _CreateGate(
         child: EteeloButton.primary(
           label: l10n.firstRegistrationNewEnrollmentAction,
           icon: Icons.add,
@@ -204,4 +208,18 @@ class _FirstRegistrationPageState extends State<FirstRegistrationPage> {
     final uri = Uri(scheme: 'mailto', path: _adminEmail);
     await launchUrl(uri);
   }
+}
+
+/// « Nouvelle inscription » : la liste s'ouvre en lecture (`enrollment.read`),
+/// créer exige le droit de pousser un dossier, hors session gelée.
+class _CreateGate extends StatelessWidget {
+  final Widget child;
+
+  const _CreateGate({required this.child});
+
+  @override
+  Widget build(BuildContext context) => PermissionGate.access(
+    kEnrollmentSubmitAccess,
+    child: SessionWriteGate(child: child),
+  );
 }

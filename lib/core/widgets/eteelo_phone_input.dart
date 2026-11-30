@@ -11,8 +11,10 @@ import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 /// qui part en base et vers le backend, sans qu'aucun appelant n'ait à
 /// recomposer quoi que ce soit.
 ///
-/// V1 : l'indicatif n'est pas modifiable (RDC uniquement, cf.
-/// [PhoneCountry.supported]).
+/// Par défaut l'indicatif n'est pas modifiable ([country], RDC). Un appelant
+/// qui fournit [selectableCountries] rend la case indicatif cliquable : elle
+/// propose ces pays puis « Autre pays », qui bascule en saisie libre (R12 de
+/// la spec Inscriptions v1). Le pays affiché se déduit alors de la valeur.
 ///
 /// Deux cas hérités sont pris en charge sans jamais réécrire le [controller]
 /// tant que l'utilisateur ne touche à rien — une simple mise en forme ne doit
@@ -38,8 +40,13 @@ class EteeloPhoneInput extends StatefulWidget {
   final TextInputAction? textInputAction;
   final PhoneCountry country;
 
-  /// Libellé accessible de la case indicatif (non modifiable en v1).
+  /// Libellé accessible de la case indicatif.
   final String? dialCodeSemanticLabel;
+
+  /// Pays proposés par la case indicatif, ou `null` pour un indicatif figé
+  /// ([country]). Désactivé par défaut : seuls les champs qui le demandent
+  /// changent de comportement.
+  final List<PhoneCountry>? selectableCountries;
 
   const EteeloPhoneInput({
     super.key,
@@ -56,6 +63,7 @@ class EteeloPhoneInput extends StatefulWidget {
     this.textInputAction,
     this.country = PhoneCountry.congoDrc,
     this.dialCodeSemanticLabel,
+    this.selectableCountries,
   });
 
   @override
@@ -75,9 +83,21 @@ class _EteeloPhoneInputState extends State<EteeloPhoneInput> {
   /// La valeur porte un indicatif que la case ne peut pas représenter.
   late bool _foreign;
 
+  /// Pays de la case : [EteeloPhoneInput.country], ou celui qui se lit dans
+  /// la valeur quand le choix est ouvert.
+  late PhoneCountry _country;
+
+  bool get _selectable => widget.selectableCountries != null;
+
+  PhoneCountry _countryFromExternal() {
+    if (!_selectable) return widget.country;
+    return PhoneCountry.ofE164(widget.controller.text) ?? widget.country;
+  }
+
   @override
   void initState() {
     super.initState();
+    _country = _countryFromExternal();
     _foreign = _isForeignExternal();
     _fieldController = TextEditingController(text: _displayFromExternal());
     widget.controller.addListener(_handleExternalChanged);
@@ -92,6 +112,7 @@ class _EteeloPhoneInputState extends State<EteeloPhoneInput> {
       _handleExternalChanged();
     }
     if (oldWidget.country != widget.country) {
+      _country = _countryFromExternal();
       _foreign = _isForeignExternal();
       _fieldController.text = _displayFromExternal();
     }
@@ -104,25 +125,30 @@ class _EteeloPhoneInputState extends State<EteeloPhoneInput> {
     super.dispose();
   }
 
-  bool _isForeignExternal() => PhoneNumberFormat.isForeign(
-    widget.controller.text,
-    country: widget.country,
-  );
+  bool _isForeignExternal() =>
+      PhoneNumberFormat.isForeign(widget.controller.text, country: _country);
 
   String _displayFromExternal() => _foreign
       ? widget.controller.text.trim()
       : PhoneNumberFormat.nationalPartOf(
           widget.controller.text,
-          country: widget.country,
+          country: _country,
         );
 
   /// Le controller externe a été réécrit par l'appelant (hydratation d'une
   /// fiche, réinitialisation d'un formulaire) : on réaligne l'affichage.
   void _handleExternalChanged() {
     if (_pushingToExternal) return;
-    final foreign = _isForeignExternal();
-    if (foreign != _foreign) {
-      setState(() => _foreign = foreign);
+    final country = _countryFromExternal();
+    final foreign = PhoneNumberFormat.isForeign(
+      widget.controller.text,
+      country: country,
+    );
+    if (foreign != _foreign || country != _country) {
+      setState(() {
+        _country = country;
+        _foreign = foreign;
+      });
     }
     final display = _displayFromExternal();
     if (_fieldController.text == display) return;
@@ -138,13 +164,41 @@ class _EteeloPhoneInputState extends State<EteeloPhoneInput> {
     }
     final value = _foreign
         ? text.trim()
-        : PhoneNumberFormat.toE164(text, country: widget.country);
+        : PhoneNumberFormat.toE164(text, country: _country);
+    _push(value);
+  }
+
+  void _push(String value) {
     if (widget.controller.text != value) {
       _pushingToExternal = true;
       widget.controller.text = value;
       _pushingToExternal = false;
     }
     widget.onChanged?.call(value);
+  }
+
+  /// Choix dans la case indicatif : un pays (`null` = « Autre pays »).
+  ///
+  /// La partie nationale déjà tapée est gardée si elle tient dans le plan du
+  /// nouveau pays, vidée sinon (O2). « Autre pays » ouvre la saisie libre,
+  /// amorcée par `+` : l'indicatif fait alors partie du numéro.
+  void _handleCountryPicked(PhoneCountry? picked) {
+    if (picked == null) {
+      setState(() => _foreign = true);
+      _fieldController.text = '+';
+      _push('');
+      return;
+    }
+    final national = _foreign
+        ? ''
+        : PhoneNumberFormat.digitsOnly(_fieldController.text);
+    final kept = national.length <= picked.nationalLength ? national : '';
+    setState(() {
+      _country = picked;
+      _foreign = false;
+    });
+    _fieldController.text = kept;
+    _push(PhoneNumberFormat.toE164(kept, country: picked));
   }
 
   @override
@@ -160,13 +214,13 @@ class _EteeloPhoneInputState extends State<EteeloPhoneInput> {
       autofocus: widget.autofocus,
       textInputAction: widget.textInputAction,
       keyboardType: EteeloTextInputType.phone,
-      placeholder: _foreign ? null : widget.country.exampleNationalNumber,
+      placeholder: _foreign ? null : _country.exampleNationalNumber,
       autofillHints: const [AutofillHints.telephoneNumberNational],
       inputFormatters: [
         if (_foreign)
           const ForeignNumberInputFormatter()
         else
-          NationalNumberInputFormatter(widget.country),
+          NationalNumberInputFormatter(_country),
       ],
       onChanged: _handleFieldChanged,
       // `null` sans appelant : le champ garde alors l'enchaînement par défaut
@@ -174,11 +228,23 @@ class _EteeloPhoneInputState extends State<EteeloPhoneInput> {
       onSubmitted: widget.onSubmitted == null
           ? null
           : (_) => widget.onSubmitted?.call(widget.controller.text),
-      prefix: PhoneDialCodeBox(
-        country: widget.country,
-        semanticLabel: widget.dialCodeSemanticLabel,
-        foreign: _foreign,
-      ),
+      prefix: _selectable && !widget.readOnly && widget.enabled
+          ? PhoneCountryPicker(
+              countries: widget.selectableCountries!,
+              current: _foreign ? null : _country,
+              onPicked: _handleCountryPicked,
+              child: PhoneDialCodeBox(
+                country: _country,
+                semanticLabel: widget.dialCodeSemanticLabel,
+                foreign: _foreign,
+                showChevron: true,
+              ),
+            )
+          : PhoneDialCodeBox(
+              country: _country,
+              semanticLabel: widget.dialCodeSemanticLabel,
+              foreign: _foreign,
+            ),
     );
   }
 }

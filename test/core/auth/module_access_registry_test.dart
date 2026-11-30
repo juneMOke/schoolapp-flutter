@@ -177,38 +177,29 @@ void main() {
 
       expect(ids, isNot(contains(MenuConstants.myCoursesId)));
       expect(ids, isNot(contains(MenuConstants.presencesId)));
-      // `enrollment.read` sans `enrollment.write` : les listes, pas le wizard.
-      // L'assertion porte sur le DROIT, pas sur le menu : les deux listes
-      // d'inscription sont masquées par décision produit (`kHiddenSubMenus`),
-      // ce qui ne retire rien à ce que la comptabilité a le droit de lire.
-      expect(
-        grantedSubMenuIds(_comptabilite),
-        contains(MenuConstants.reInscriptionsId),
-      );
-      expect(ids, isNot(contains(MenuConstants.premiereInscriptionId)));
+      // `enrollment.read` sans `enrollment.write` : les listes s'ouvrent en
+      // consultation (spec Inscriptions v1 §0), créer reste fermé par le geste.
+      expect(ids, contains(MenuConstants.reInscriptionsId));
+      expect(ids, contains(MenuConstants.premiereInscriptionId));
     });
 
-    // Conjonction : créer une inscription scelle une attestation. Sans
-    // `editique.write`, l'écriture partirait à l'outbox pour y être rejetée
-    // définitivement — mieux vaut ne pas ouvrir la porte.
-    test('inscription sans editique.write : le wizard reste fermé', () {
-      const sansEditique = ['enrollment.read', 'enrollment.write'];
-      final ids = menuSubMenuIds(sansEditique);
-      // Le droit de lire les listes est bien là (elles sont masquées ailleurs,
-      // cf. `kHiddenSubMenus`) ; c'est le wizard, et lui seul, qui reste fermé.
-      expect(
-        grantedSubMenuIds(sansEditique),
-        contains(MenuConstants.reInscriptionsId),
-      );
-      expect(ids, isNot(contains(MenuConstants.premiereInscriptionId)));
-
-      final avecEditique = menuSubMenuIds(const [
-        'enrollment.read',
-        'enrollment.write',
-        'editique.write',
-      ]);
-      expect(avecEditique, contains(MenuConstants.premiereInscriptionId));
-    });
+    // La liste Première inscription s'ouvre en LECTURE (spec Inscriptions v1
+    // §0) ; la conjonction `enrollment.write` + `editique.write` garde le
+    // geste de création (`kEnrollmentSubmitAccess`), plus l'écran.
+    test(
+      'enrollment.read seul ouvre les deux listes, pas la pré-inscription',
+      () {
+        final ids = menuSubMenuIds(const ['enrollment.read']);
+        expect(ids, contains(MenuConstants.premiereInscriptionId));
+        expect(ids, contains(MenuConstants.reInscriptionsId));
+        // Pré-inscription reste masquée par décision produit, pas par les droits.
+        expect(ids, isNot(contains(MenuConstants.preInscriptionsId)));
+        expect(
+          grantedSubMenuIds(const ['enrollment.read']),
+          contains(MenuConstants.preInscriptionsId),
+        );
+      },
+    );
 
     // Disjonction : la fiche de facturation montre créances ET paiements, mais
     // le secrétariat n'a que les premières — lui fermer l'écran entier lui

@@ -26800,4 +26800,87 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get desktopUpdateWaitingInstaller =>
       'L\'installateur est lancé. Il fermera l\'application puis la relancera ; Windows peut d\'abord demander l\'autorisation d\'un administrateur.';
+
+  @override
+  String get phoneCountryCD => 'RD Congo';
+
+  @override
+  String get phoneCountryCG => 'Congo-Brazzaville';
+
+  @override
+  String get phoneCountryAO => 'Angola';
+
+  @override
+  String get phoneCountryRW => 'Rwanda';
+
+  @override
+  String get phoneCountryUG => 'Ouganda';
+
+  @override
+  String get phoneCountryZM => 'Zambie';
+
+  @override
+  String get phoneCountryBE => 'Belgique';
+
+  @override
+  String get phoneCountryFR => 'France';
+
+  @override
+  String get phoneCountryOther => 'Autre pays';
+
+  @override
+  String get phoneCountryPickerTooltip => 'Choisir le pays';
+
+  @override
+  String phoneNumberIncomplete(int count) {
+    return 'Numéro incomplet : $count chiffres attendus';
+  }
+
+  @override
+  String get phoneNumberForeignInvalid =>
+      'Numéro incomplet : de 8 à 15 chiffres, indicatif compris';
+
+  @override
+  String get longDateMonth1 => 'janvier';
+
+  @override
+  String get longDateMonth2 => 'février';
+
+  @override
+  String get longDateMonth3 => 'mars';
+
+  @override
+  String get longDateMonth4 => 'avril';
+
+  @override
+  String get longDateMonth5 => 'mai';
+
+  @override
+  String get longDateMonth6 => 'juin';
+
+  @override
+  String get longDateMonth7 => 'juillet';
+
+  @override
+  String get longDateMonth8 => 'août';
+
+  @override
+  String get longDateMonth9 => 'septembre';
+
+  @override
+  String get longDateMonth10 => 'octobre';
+
+  @override
+  String get longDateMonth11 => 'novembre';
+
+  @override
+  String get longDateMonth12 => 'décembre';
+
+  @override
+  String longDatePattern(String day, String month, String year) {
+    return '$day $month $year';
+  }
+
+  @override
+  String get longDateFirstDay => '1er';
 }

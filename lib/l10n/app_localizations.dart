@@ -40361,6 +40361,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The installer is running. It will close the app and restart it; Windows may first ask for an administrator\'s approval.'**
   String get desktopUpdateWaitingInstaller;
+
+  /// No description provided for @phoneCountryCD.
+  ///
+  /// In en, this message translates to:
+  /// **'DR Congo'**
+  String get phoneCountryCD;
+
+  /// No description provided for @phoneCountryCG.
+  ///
+  /// In en, this message translates to:
+  /// **'Congo-Brazzaville'**
+  String get phoneCountryCG;
+
+  /// No description provided for @phoneCountryAO.
+  ///
+  /// In en, this message translates to:
+  /// **'Angola'**
+  String get phoneCountryAO;
+
+  /// No description provided for @phoneCountryRW.
+  ///
+  /// In en, this message translates to:
+  /// **'Rwanda'**
+  String get phoneCountryRW;
+
+  /// No description provided for @phoneCountryUG.
+  ///
+  /// In en, this message translates to:
+  /// **'Uganda'**
+  String get phoneCountryUG;
+
+  /// No description provided for @phoneCountryZM.
+  ///
+  /// In en, this message translates to:
+  /// **'Zambia'**
+  String get phoneCountryZM;
+
+  /// No description provided for @phoneCountryBE.
+  ///
+  /// In en, this message translates to:
+  /// **'Belgium'**
+  String get phoneCountryBE;
+
+  /// No description provided for @phoneCountryFR.
+  ///
+  /// In en, this message translates to:
+  /// **'France'**
+  String get phoneCountryFR;
+
+  /// No description provided for @phoneCountryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other country'**
+  String get phoneCountryOther;
+
+  /// No description provided for @phoneCountryPickerTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the country'**
+  String get phoneCountryPickerTooltip;
+
+  /// No description provided for @phoneNumberIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete number: {count} digits expected'**
+  String phoneNumberIncomplete(int count);
+
+  /// No description provided for @phoneNumberForeignInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete number: 8 to 15 digits, country code included'**
+  String get phoneNumberForeignInvalid;
+
+  /// No description provided for @longDateMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'January'**
+  String get longDateMonth1;
+
+  /// No description provided for @longDateMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'February'**
+  String get longDateMonth2;
+
+  /// No description provided for @longDateMonth3.
+  ///
+  /// In en, this message translates to:
+  /// **'March'**
+  String get longDateMonth3;
+
+  /// No description provided for @longDateMonth4.
+  ///
+  /// In en, this message translates to:
+  /// **'April'**
+  String get longDateMonth4;
+
+  /// No description provided for @longDateMonth5.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get longDateMonth5;
+
+  /// No description provided for @longDateMonth6.
+  ///
+  /// In en, this message translates to:
+  /// **'June'**
+  String get longDateMonth6;
+
+  /// No description provided for @longDateMonth7.
+  ///
+  /// In en, this message translates to:
+  /// **'July'**
+  String get longDateMonth7;
+
+  /// No description provided for @longDateMonth8.
+  ///
+  /// In en, this message translates to:
+  /// **'August'**
+  String get longDateMonth8;
+
+  /// No description provided for @longDateMonth9.
+  ///
+  /// In en, this message translates to:
+  /// **'September'**
+  String get longDateMonth9;
+
+  /// No description provided for @longDateMonth10.
+  ///
+  /// In en, this message translates to:
+  /// **'October'**
+  String get longDateMonth10;
+
+  /// No description provided for @longDateMonth11.
+  ///
+  /// In en, this message translates to:
+  /// **'November'**
+  String get longDateMonth11;
+
+  /// No description provided for @longDateMonth12.
+  ///
+  /// In en, this message translates to:
+  /// **'December'**
+  String get longDateMonth12;
+
+  /// No description provided for @longDatePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} {day}, {year}'**
+  String longDatePattern(String day, String month, String year);
+
+  /// No description provided for @longDateFirstDay.
+  ///
+  /// In en, this message translates to:
+  /// **'1'**
+  String get longDateFirstDay;
 }
 
 class _AppLocalizationsDelegate

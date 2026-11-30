@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/helpers/date_only_json_helper.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_source.dart';
@@ -52,11 +53,12 @@ class EnrollmentDuplicateLines {
   /// Nom, post-nom, prénom — dans cet ordre, et **tels qu'ils sont stockés**.
   /// Les vides s'escamotent : un dossier ancien sans post-nom ne doit pas
   /// laisser un double espace au milieu de son nom.
-  static String displayName(EnrollmentIdentity identity) => [
-    identity.lastName.trim(),
-    identity.surname.trim(),
-    identity.firstName.trim(),
-  ].where((part) => part.isNotEmpty).join(' ');
+  static String displayName(EnrollmentIdentity identity) =>
+      PersonNameFormat.full(
+        lastName: identity.lastName,
+        surname: identity.surname,
+        firstName: identity.firstName,
+      );
 
   /// D'où vient l'élève — et ce que ça implique. Un candidat de l'an dernier
   /// n'annonce pas « doublon » mais « ce dossier relève de la Réinscription ».

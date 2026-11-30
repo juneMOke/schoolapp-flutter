@@ -324,8 +324,10 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     MenuConstants.inscriptionsDashboardId: ModuleAccess([
       Perm.enrollmentStatsRead,
     ]),
-    // Le wizard est une CRÉATION : même exigence que l'action qu'il porte.
-    MenuConstants.premiereInscriptionId: kEnrollmentSubmitAccess,
+    // La liste s'ouvre en lecture (spec Inscriptions v1 §0 : sans droit
+    // d'agir, les dossiers s'ouvrent en consultation). Créer, modifier ou
+    // réinscrire restent gardés par `kEnrollmentSubmitAccess` sur les gestes.
+    MenuConstants.premiereInscriptionId: ModuleAccess([Perm.enrollmentRead]),
     MenuConstants.reInscriptionsId: ModuleAccess([Perm.enrollmentRead]),
     MenuConstants.preInscriptionsId: ModuleAccess([Perm.enrollmentRead]),
   },
@@ -479,7 +481,8 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
 
 /// Sous-modules **retirés de la navigation par décision produit**, sans rapport
 /// avec les droits (2026-09-01 : Réinscription et Pré-inscription, « pour le
-/// moment »).
+/// moment » ; Réinscription rétablie le 2026-11-30 avec la refonte
+/// Inscriptions v1).
 ///
 /// Volontairement séparé de [kModuleAccessRegistry] : un écran masqué n'est pas
 /// un écran interdit. Les mêler dirait à un porteur légitime qu'il n'a pas le
@@ -496,10 +499,7 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
 ///
 /// Pour rétablir un écran : retirer son identifiant de cette liste. Rien
 /// d'autre n'a été démonté.
-const Set<String> kHiddenSubMenus = {
-  MenuConstants.reInscriptionsId,
-  MenuConstants.preInscriptionsId,
-};
+const Set<String> kHiddenSubMenus = {MenuConstants.preInscriptionsId};
 
 /// Vrai si [subMenuId] doit être **offert par la navigation** : ni masqué par
 /// décision produit, ni fermé par les droits.
