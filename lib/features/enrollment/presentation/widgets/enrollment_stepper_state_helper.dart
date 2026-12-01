@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_policy.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_school_detail.dart';
 import 'package:school_app_flutter/features/student/domain/entities/parent_summary.dart';
@@ -93,11 +94,13 @@ class EnrollmentStepperStateHelper {
     );
   }
 
-  static bool isSaveEnabledStep(int step) => step >= 0 && step <= 6;
+  static bool isSaveEnabledStep(int step) =>
+      step >= 0 && step <= EnrollmentWizardStep.summary.index;
 
-  // Le step 6 (récapitulatif) n'a pas d'état de formulaire local —
+  // Le récapitulatif (dernier pas) n'a pas d'état de formulaire local —
   // il est toujours "prêt à valider".
-  static bool _isSummaryStep(int step) => step == 6;
+  static bool _isSummaryStep(int step) =>
+      step == EnrollmentWizardStep.summary.index;
 
   static StepFormState stateForStep(
     Map<int, StepFormState> stepStates,

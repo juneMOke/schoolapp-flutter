@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
 import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
@@ -264,6 +265,10 @@ Future<void> migrateTenantDatabase(
       'previous_enrollment_id',
     );
     await _forgetCohortMarker(db);
+  }
+  if (upTo(93)) {
+    // Pièces jointes du dossier de l'élève (R10). Création pure.
+    await _createTables(db, studentDocumentTables);
   }
 }
 

@@ -27333,4 +27333,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dossierReviewUnknownOwner => 'another parent';
+
+  @override
+  String get attachmentsStepTitle => 'Attachments';
+
+  @override
+  String get attachmentsStepCardTitle => 'Attachments';
+
+  @override
+  String get attachmentsStepSubtitle =>
+      'Birth certificate, report cards and other record documents';
+
+  @override
+  String get attachmentsKindBirth => 'Birth certificate';
+
+  @override
+  String get attachmentsKindReports => 'Report cards';
+
+  @override
+  String get attachmentsKindOther => 'Other document';
+
+  @override
+  String get attachmentsNoFile => 'No file';
+
+  @override
+  String attachmentsFileCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attachmentsTakePhoto => 'Take a photo';
+
+  @override
+  String get attachmentsPickFile => 'Choose a file (PDF or image)';
+
+  @override
+  String attachmentsAddedOn(String size, String date) {
+    return '$size · added on $date';
+  }
+
+  @override
+  String get attachmentsRemove => 'Remove';
+
+  @override
+  String get attachmentsPending => 'Waiting to be sent';
+
+  @override
+  String get attachmentsRefused => 'Refused';
+
+  @override
+  String get attachmentsRefusedFormat =>
+      'Format refused: only PDF, JPEG and PNG are accepted.';
+
+  @override
+  String get attachmentsRefusedQuota =>
+      'Limit reached: 10 MB of documents per student and per year. Remove a document.';
+
+  @override
+  String get attachmentsRefusedOther =>
+      'The server refused this document. Remove it and add it again.';
+
+  @override
+  String get attachmentsAddFailed => 'This file could not be added.';
+
+  @override
+  String attachmentsCaptureTitle(String kind) {
+    return '$kind — add a document';
+  }
+
+  @override
+  String get attachmentsTabletHint =>
+      'On a tablet, “Take a photo” opens the camera; “Choose a file” opens the files already saved.';
+
+  @override
+  String get attachmentsNotProvided => 'Not provided';
+
+  @override
+  String get attachmentsPdf => 'PDF';
 }

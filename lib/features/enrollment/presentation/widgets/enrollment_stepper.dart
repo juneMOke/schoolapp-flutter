@@ -388,6 +388,7 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
       EnrollmentWizardStep.targetAcademic => AppColors.terreCuite,
       EnrollmentWizardStep.studentCharges => AppColors.vertSavane,
       EnrollmentWizardStep.guardian => AppColors.warning,
+      EnrollmentWizardStep.attachments => AppColors.textSecondary,
       EnrollmentWizardStep.summary => AppColors.bleuProfond,
     };
   }
@@ -400,6 +401,7 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
       EnrollmentWizardStep.targetAcademic => Icons.trending_up_rounded,
       EnrollmentWizardStep.studentCharges => Icons.payments_outlined,
       EnrollmentWizardStep.guardian => Icons.family_restroom_outlined,
+      EnrollmentWizardStep.attachments => Icons.attach_file_rounded,
       EnrollmentWizardStep.summary => Icons.fact_check_outlined,
     };
   }

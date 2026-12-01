@@ -1,6 +1,7 @@
 import 'package:school_app_flutter/features/enrollment/presentation/step_handlers/enrollment_step_handler.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_detail.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/step_handlers/address_step_handler.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/step_handlers/attachments_step_handler.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/step_handlers/guardian_step_handler.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/step_handlers/personal_info_step_handler.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/step_handlers/previous_academic_step_handler.dart';
@@ -99,6 +100,7 @@ class EnrollmentStepHandlerRegistry {
         controller: dependencies.studentChargesController,
       ),
       GuardianStepHandler(controller: dependencies.guardianInfoController),
+      AttachmentsStepHandler(),
       SummaryStepHandler(),
     ]..sort((a, b) => a.order.compareTo(b.order));
 

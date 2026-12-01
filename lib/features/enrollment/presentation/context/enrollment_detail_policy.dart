@@ -13,6 +13,8 @@ enum EnrollmentWizardStep {
   previousAcademic,
   targetAcademic,
   guardian,
+  // Pièces jointes (R10, refonte Inscriptions v1) : entre Tuteurs et Frais.
+  attachments,
   studentCharges,
   summary,
 }
@@ -24,8 +26,9 @@ extension EnrollmentWizardStepX on EnrollmentWizardStep {
     EnrollmentWizardStep.previousAcademic => 2,
     EnrollmentWizardStep.targetAcademic => 3,
     EnrollmentWizardStep.guardian => 4,
-    EnrollmentWizardStep.studentCharges => 5,
-    EnrollmentWizardStep.summary => 6,
+    EnrollmentWizardStep.attachments => 5,
+    EnrollmentWizardStep.studentCharges => 6,
+    EnrollmentWizardStep.summary => 7,
   };
 
   static EnrollmentWizardStep fromIndex(int index) {
@@ -35,7 +38,8 @@ extension EnrollmentWizardStepX on EnrollmentWizardStep {
       2 => EnrollmentWizardStep.previousAcademic,
       3 => EnrollmentWizardStep.targetAcademic,
       4 => EnrollmentWizardStep.guardian,
-      5 => EnrollmentWizardStep.studentCharges,
+      5 => EnrollmentWizardStep.attachments,
+      6 => EnrollmentWizardStep.studentCharges,
       _ => EnrollmentWizardStep.summary,
     };
   }

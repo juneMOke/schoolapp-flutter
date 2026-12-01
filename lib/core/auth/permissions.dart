@@ -272,6 +272,11 @@ enum Perm {
   /// sur le rôle.
   studentPhotoWrite('student.photo.write'),
 
+  /// Pièces jointes du dossier d'un élève (refonte Inscriptions v1, R10) :
+  /// les lire, et les verser ou retirer.
+  studentDocumentRead('student.document.read'),
+  studentDocumentWrite('student.document.write'),
+
   // ── Enseignants ───────────────────────────────────────────────────────────
   teacherRead('teacher.read'),
   teacherWrite('teacher.write'),

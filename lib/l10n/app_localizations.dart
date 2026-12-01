@@ -41471,6 +41471,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'another parent'**
   String get dossierReviewUnknownOwner;
+
+  /// No description provided for @attachmentsStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachmentsStepTitle;
+
+  /// No description provided for @attachmentsStepCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachmentsStepCardTitle;
+
+  /// No description provided for @attachmentsStepSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth certificate, report cards and other record documents'**
+  String get attachmentsStepSubtitle;
+
+  /// No description provided for @attachmentsKindBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth certificate'**
+  String get attachmentsKindBirth;
+
+  /// No description provided for @attachmentsKindReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards'**
+  String get attachmentsKindReports;
+
+  /// No description provided for @attachmentsKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other document'**
+  String get attachmentsKindOther;
+
+  /// No description provided for @attachmentsNoFile.
+  ///
+  /// In en, this message translates to:
+  /// **'No file'**
+  String get attachmentsNoFile;
+
+  /// No description provided for @attachmentsFileCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file} other{{count} files}}'**
+  String attachmentsFileCount(int count);
+
+  /// No description provided for @attachmentsTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get attachmentsTakePhoto;
+
+  /// No description provided for @attachmentsPickFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file (PDF or image)'**
+  String get attachmentsPickFile;
+
+  /// No description provided for @attachmentsAddedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · added on {date}'**
+  String attachmentsAddedOn(String size, String date);
+
+  /// No description provided for @attachmentsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get attachmentsRemove;
+
+  /// No description provided for @attachmentsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be sent'**
+  String get attachmentsPending;
+
+  /// No description provided for @attachmentsRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get attachmentsRefused;
+
+  /// No description provided for @attachmentsRefusedFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format refused: only PDF, JPEG and PNG are accepted.'**
+  String get attachmentsRefusedFormat;
+
+  /// No description provided for @attachmentsRefusedQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit reached: 10 MB of documents per student and per year. Remove a document.'**
+  String get attachmentsRefusedQuota;
+
+  /// No description provided for @attachmentsRefusedOther.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused this document. Remove it and add it again.'**
+  String get attachmentsRefusedOther;
+
+  /// No description provided for @attachmentsAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be added.'**
+  String get attachmentsAddFailed;
+
+  /// No description provided for @attachmentsCaptureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} — add a document'**
+  String attachmentsCaptureTitle(String kind);
+
+  /// No description provided for @attachmentsTabletHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On a tablet, “Take a photo” opens the camera; “Choose a file” opens the files already saved.'**
+  String get attachmentsTabletHint;
+
+  /// No description provided for @attachmentsNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not provided'**
+  String get attachmentsNotProvided;
+
+  /// No description provided for @attachmentsPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get attachmentsPdf;
 }
 
 class _AppLocalizationsDelegate

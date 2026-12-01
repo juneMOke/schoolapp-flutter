@@ -21,6 +21,7 @@ class OptionalStepNotice extends StatelessWidget {
       EnrollmentWizardStep.address => l10n.optionalStepAddress,
       EnrollmentWizardStep.previousAcademic => l10n.optionalStepPreviousYear,
       EnrollmentWizardStep.guardian => l10n.optionalStepGuardians,
+      EnrollmentWizardStep.attachments => l10n.optionalStepAttachments,
       _ => null,
     };
     return consequence == null

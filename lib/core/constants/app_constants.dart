@@ -990,7 +990,8 @@ class AppConstants {
   // v90-v92 (2026-12-01) : refonte Inscriptions v1 — cohorte N-1 enrichie
   // (v90), tuteurs à trois numéros et tuteur principal (v91), réinscription
   // par classe et issue N-1 (v92). Paliers d'école.
-  static const int offlineDbSchemaVersion = 92;
+  // v93 (2026-12-01) : pièces jointes du dossier de l'élève (R10).
+  static const int offlineDbSchemaVersion = 93;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1038,6 +1039,20 @@ class AppConstants {
   /// Clé du magasin des pièces du personnel (RH), distincte de celle de
   /// l'éditique : effacer l'une ne rend pas l'autre illisible.
   static const String staffDocumentsKeyStorageKey = 'staff_documents_key';
+
+  /// Clé du secure storage qui scelle les pièces jointes des élèves (R10).
+  static const String studentDocumentsKeyStorageKey = 'student_documents_key';
+
+  /// Sous-répertoire où les pièces jointes des élèves sont scellées.
+  static const String studentDocumentsDirectoryName = 'student_documents';
+
+  /// Pièces jointes du dossier d'un élève (Inscriptions v1, R10).
+  static const String syncStudentDocumentsEndpoint =
+      '/api/v1/sync/students/{studentId}/documents';
+  static const String syncStudentDocumentEndpoint =
+      '/api/v1/sync/students/{studentId}/documents/{documentId}';
+  static const String studentDocumentContentEndpoint =
+      '/api/v1/students/{studentId}/documents/{documentId}/content';
 
   /// Sous-répertoire où les pièces du personnel sont scellées. **Ne se
   /// renomme pas** : un autre nom rendrait orphelines les pièces en attente
