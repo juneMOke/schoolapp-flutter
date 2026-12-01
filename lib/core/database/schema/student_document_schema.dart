@@ -5,6 +5,9 @@ import 'package:school_app_flutter/core/database/table_schema.dart';
 /// les octets vivent chiffrés dans le magasin du module, sous l'`id` de la
 /// pièce.
 ///
+/// `school_level_id`, `level_key`, `level_name` : la classe d'un bulletin
+/// (pièces jointes v2, palier v95), nulle pour les autres pièces.
+///
 /// `sync_status` : `PENDING_SYNC` (en attente d'envoi), `SYNCED`,
 /// `SYNC_ERROR` (refusée, avec son code), `DELETE_PENDING` (retrait en
 /// attente d'envoi : la ligne ne se montre plus).
@@ -17,6 +20,9 @@ const TableSchema studentDocumentsTable = TableSchema(
       student_id TEXT NOT NULL,
       academic_year_id TEXT,
       kind TEXT NOT NULL,
+      school_level_id TEXT,
+      level_key TEXT,
+      level_name TEXT,
       file_name TEXT,
       mime_type TEXT NOT NULL,
       size_bytes INTEGER NOT NULL,

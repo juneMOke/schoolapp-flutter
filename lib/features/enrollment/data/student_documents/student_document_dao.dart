@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/student_document.dart';
+import 'package:school_app_flutter/features/enrollment/data/student_documents/student_document_wire.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Ce qui part avec une pièce : ses métadonnées, sans les octets (relus dans
@@ -13,6 +14,9 @@ class StudentDocumentUpload {
   final String studentId;
   final String? academicYearId;
   final StudentDocumentKind kind;
+
+  /// La classe d'un bulletin (obligatoire pour un bulletin, v2).
+  final ReportCardLevel? level;
   final String? fileName;
   final String mimeType;
   final int sizeBytes;
@@ -25,6 +29,7 @@ class StudentDocumentUpload {
     required this.studentId,
     required this.academicYearId,
     required this.kind,
+    this.level,
     required this.fileName,
     required this.mimeType,
     required this.sizeBytes,
@@ -38,6 +43,9 @@ class StudentDocumentUpload {
     'studentId': studentId,
     'academicYearId': academicYearId,
     'kind': kind.wire,
+    'schoolLevelId': level?.schoolLevelId,
+    'levelKey': level?.levelKey,
+    'levelName': level?.levelName,
     'fileName': fileName,
     'mimeType': mimeType,
     'sizeBytes': sizeBytes,
@@ -57,6 +65,11 @@ class StudentDocumentUpload {
       studentId: studentId,
       academicYearId: raw['academicYearId'] as String?,
       kind: StudentDocumentKind.fromWire(raw['kind'] as String?),
+      level: reportCardLevelOf(
+        raw['schoolLevelId'],
+        raw['levelKey'],
+        raw['levelName'],
+      ),
       fileName: raw['fileName'] as String?,
       mimeType: mime,
       sizeBytes: (raw['sizeBytes'] as num?)?.toInt() ?? 0,
@@ -139,6 +152,9 @@ class StudentDocumentDao {
       'student_id': upload.studentId,
       'academic_year_id': upload.academicYearId,
       'kind': upload.kind.wire,
+      'school_level_id': upload.level?.schoolLevelId,
+      'level_key': upload.level?.levelKey,
+      'level_name': upload.level?.levelName,
       'file_name': upload.fileName,
       'mime_type': upload.mimeType,
       'size_bytes': upload.sizeBytes,
@@ -253,7 +269,13 @@ class StudentDocumentDao {
   static StudentDocument _entity(Map<String, Object?> r) => StudentDocument(
     id: r['id']! as String,
     studentId: r['student_id']! as String,
+    academicYearId: r['academic_year_id'] as String?,
     kind: StudentDocumentKind.fromWire(r['kind'] as String?),
+    level: reportCardLevelOf(
+      r['school_level_id'],
+      r['level_key'],
+      r['level_name'],
+    ),
     fileName: r['file_name'] as String?,
     mimeType: r['mime_type']! as String,
     sizeBytes: r['size_bytes'] as int? ?? 0,

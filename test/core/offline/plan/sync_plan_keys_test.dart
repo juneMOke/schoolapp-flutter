@@ -98,6 +98,7 @@ const List<String> _kDeclaredPlanKeys = [
   SyncPlanKeys.hrPayrollDisbursements,
   SyncPlanKeys.hrPayrollArrearsPriorities,
   SyncPlanKeys.studentPhotos,
+  SyncPlanKeys.studentDocuments,
   SyncPlanKeys.enrollmentSuspensions,
   SyncPlanKeys.treasuryClosures,
   SyncPlanKeys.scheduleTimeGrids,
@@ -151,6 +152,7 @@ const Set<String> _kSuffixedCursorResources = {
   'payroll_arrear_priorities',
   'enrollment_reenrollment_cohort',
   'student_photos',
+  'student_documents',
   'enrollment_suspensions',
   'treasury_closures',
   'schedule_time_grids',
@@ -286,7 +288,7 @@ void main() {
 
   // ── Le compte : vingt et une clés, vingt-deux ressources ──────────────────
 
-  test('quarante-huit clés de plan pour quarante-neuf ressources de handler', () {
+  test('quarante-neuf clés de plan pour cinquante ressources de handler', () {
     // Vingt et une depuis le registre des disparitions (V121), second flux de
     // socle : sans lui, une base locale garde indéfiniment ce que le serveur a
     // retiré. Vingt-deux avec le registre des dépenses (`expense.expenses`).
@@ -301,13 +303,13 @@ void main() {
     // avec les trois flux du calendrier scolaire, quarante-cinq avec les
     // grilles horaires, quarante-huit avec le programme, les en-têtes et les
     // cases de l'emploi du temps par classe.
-    expect(kSyncPlanAliases.length, 48);
-    expect(registeredResources.length, 49);
+    expect(kSyncPlanAliases.length, 49);
+    expect(registeredResources.length, 50);
 
     final aliased = [
       for (final resources in kSyncPlanAliases.values) ...resources,
     ];
-    expect(aliased.length, 49);
+    expect(aliased.length, 50);
     // Vingt et une ressources aliasées ET autant de handlers : les deux
     // ensembles coïncident donc exactement (F-I1a + F-I1b + ce compte).
     expect(aliased.toSet(), registeredResources.toSet());
@@ -325,12 +327,12 @@ void main() {
   });
 
   test(
-    'les quarante-huit constantes déclarées sont exactement les clés de la table',
+    'les quarante-neuf constantes déclarées sont exactement les clés de la table',
     () {
-      expect(_kDeclaredPlanKeys.length, 48);
+      expect(_kDeclaredPlanKeys.length, 49);
       expect(
         _kDeclaredPlanKeys.toSet().length,
-        48,
+        49,
         reason: 'deux constantes de SyncPlanKeys portent la même chaîne',
       );
       expect(_kDeclaredPlanKeys.toSet(), kSyncPlanAliases.keys.toSet());

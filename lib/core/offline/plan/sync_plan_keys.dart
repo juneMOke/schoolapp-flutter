@@ -212,6 +212,10 @@ abstract final class SyncPlanKeys {
   /// l'affichage ou au préchargement des vignettes.
   static const String studentPhotos = 'student.photos';
 
+  /// Les pièces jointes des élèves, toutes années, métadonnées seules,
+  /// accordées par `student.document.read` (pièces jointes v2).
+  static const String studentDocuments = 'student.documents';
+
   /// Les périodes de désactivation des élèves (ouvertes et fermées), accordées
   /// par `enrollment.read`.
   static const String enrollmentSuspensions = 'enrollment.suspensions';
@@ -283,6 +287,7 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.hrPayrollDisbursements: ['payroll_disbursements'],
   SyncPlanKeys.hrPayrollArrearsPriorities: ['payroll_arrear_priorities'],
   SyncPlanKeys.studentPhotos: ['student_photos'],
+  SyncPlanKeys.studentDocuments: ['student_documents'],
   SyncPlanKeys.enrollmentSuspensions: ['enrollment_suspensions'],
   SyncPlanKeys.treasuryClosures: ['treasury_closures'],
   SyncPlanKeys.calendarFramework: ['calendar_framework'],
@@ -406,6 +411,7 @@ const Set<String> _kCursorKeyPrefixes = {
   'enrollment_reenrollment_cohort',
   // Cadré par l'école du jeton, comme les flux RH.
   'student_photos',
+  'student_documents',
   'enrollment_suspensions',
   // Les clôtures de caisse, cadrées par l'école du jeton.
   'treasury_closures',

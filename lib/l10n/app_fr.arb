@@ -14252,5 +14252,18 @@
   "wizardExitEyebrow": "Dossier en cours",
   "wizardExitKeptMessage": "Les étapes déjà enregistrées restent en brouillon ; seules les modifications non enregistrées de l'étape actuelle seront perdues.",
   "wizardExitFindHint": "Pour reprendre ce dossier : Inscriptions › Première inscription, filtrez sur le statut « {status} ».",
-  "@wizardExitFindHint": {"placeholders": {"status": {"type": "String"}}}
+  "@wizardExitFindHint": {"placeholders": {"status": {"type": "String"}}},
+  "attachmentsReportCardsTitle": "Bulletins des classes précédentes",
+  "attachmentsReportCardsHint": "Jusqu'à {max} fichiers par classe.",
+  "@attachmentsReportCardsHint": {"placeholders": {"max": {"type": "int"}}},
+  "attachmentsReportCardOf": "Bulletin · {level}",
+  "@attachmentsReportCardOf": {"placeholders": {"level": {"type": "String"}}},
+  "attachmentsReportCardsNone": "Aucune classe précédente dans ce cycle : pas de bulletin à demander.",
+  "attachmentsReportCardsOther": "Autres bulletins",
+  "attachmentsAlreadyOnFile": "Déjà au dossier",
+  "attachmentsFileCountOf": "{count} sur {max}",
+  "@attachmentsFileCountOf": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
+  "attachmentsRefusedLevelQuota": "Plafond atteint : 10 Mo de bulletins pour cette classe. Retirez un bulletin.",
+  "attachmentsRefusedPerLevel": "Cette classe a déjà 5 bulletins. Retirez-en un.",
+  "attachmentsRefusedLevel": "La classe de ce bulletin n'est pas reconnue. Retirez-le et ajoutez-le de nouveau."
 }

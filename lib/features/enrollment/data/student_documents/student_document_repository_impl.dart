@@ -8,12 +8,14 @@ import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/core/storage/encrypted_blob/encrypted_blob_store.dart';
+import 'package:school_app_flutter/features/enrollment/data/student_documents/report_card_levels_dao.dart';
 import 'package:school_app_flutter/features/enrollment/data/student_documents/student_document_dao.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/student_document.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/student_document_repository.dart';
 
 class StudentDocumentRepositoryImpl implements StudentDocumentRepository {
   final StudentDocumentDao _dao;
+  final ReportCardLevelsDao? _levels;
   final EncryptedBlobStore _store;
   final CurrentUserContext _currentUser;
   final IdGenerator _ids;
@@ -22,12 +24,14 @@ class StudentDocumentRepositoryImpl implements StudentDocumentRepository {
 
   const StudentDocumentRepositoryImpl({
     required StudentDocumentDao dao,
+    ReportCardLevelsDao? levels,
     required EncryptedBlobStore store,
     required CurrentUserContext currentUser,
     required IdGenerator ids,
     SyncEngine? syncEngine,
     DateTime Function() now = DateTime.now,
   }) : _dao = dao,
+       _levels = levels,
        _store = store,
        _currentUser = currentUser,
        _ids = ids,
@@ -50,6 +54,7 @@ class StudentDocumentRepositoryImpl implements StudentDocumentRepository {
     required String studentId,
     required String? academicYearId,
     required StudentDocumentKind kind,
+    ReportCardLevel? level,
     required CapturedDocument document,
   }) async {
     final schoolId = _currentUser.schoolId ?? '';
@@ -70,6 +75,7 @@ class StudentDocumentRepositoryImpl implements StudentDocumentRepository {
           studentId: studentId,
           academicYearId: academicYearId,
           kind: kind,
+          level: kind == StudentDocumentKind.reportCard ? level : null,
           fileName: document.fileName,
           mimeType: document.mimeType.value,
           sizeBytes: document.sizeBytes,
@@ -105,6 +111,17 @@ class StudentDocumentRepositoryImpl implements StudentDocumentRepository {
       return const Right(unit);
     } catch (e) {
       return Left(StorageFailure('Retrait de la pièce : $e'));
+    }
+  }
+
+  @override
+  Future<List<ReportCardLevel>> reportCardLevelsBelow(
+    String? targetLevelId,
+  ) async {
+    try {
+      return await _levels?.below(targetLevelId) ?? const [];
+    } catch (_) {
+      return const [];
     }
   }
 

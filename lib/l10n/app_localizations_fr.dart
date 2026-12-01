@@ -27687,4 +27687,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String wizardExitFindHint(String status) {
     return 'Pour reprendre ce dossier : Inscriptions › Première inscription, filtrez sur le statut « $status ».';
   }
+
+  @override
+  String get attachmentsReportCardsTitle => 'Bulletins des classes précédentes';
+
+  @override
+  String attachmentsReportCardsHint(int max) {
+    return 'Jusqu\'à $max fichiers par classe.';
+  }
+
+  @override
+  String attachmentsReportCardOf(String level) {
+    return 'Bulletin · $level';
+  }
+
+  @override
+  String get attachmentsReportCardsNone =>
+      'Aucune classe précédente dans ce cycle : pas de bulletin à demander.';
+
+  @override
+  String get attachmentsReportCardsOther => 'Autres bulletins';
+
+  @override
+  String get attachmentsAlreadyOnFile => 'Déjà au dossier';
+
+  @override
+  String attachmentsFileCountOf(int count, int max) {
+    return '$count sur $max';
+  }
+
+  @override
+  String get attachmentsRefusedLevelQuota =>
+      'Plafond atteint : 10 Mo de bulletins pour cette classe. Retirez un bulletin.';
+
+  @override
+  String get attachmentsRefusedPerLevel =>
+      'Cette classe a déjà 5 bulletins. Retirez-en un.';
+
+  @override
+  String get attachmentsRefusedLevel =>
+      'La classe de ce bulletin n\'est pas reconnue. Retirez-le et ajoutez-le de nouveau.';
 }

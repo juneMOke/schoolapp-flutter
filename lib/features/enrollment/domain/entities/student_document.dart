@@ -15,6 +15,27 @@ enum StudentDocumentKind {
       values.firstWhere((k) => k.wire == value, orElse: () => other);
 }
 
+/// La classe d'un bulletin (pièces jointes v2) : un niveau de l'école, propre
+/// à une année. [levelKey] fait la correspondance d'une année à l'autre :
+/// code catalogue du niveau, sinon son code dans l'école (`P3`).
+class ReportCardLevel extends Equatable {
+  final String schoolLevelId;
+  final String levelKey;
+  final String levelName;
+
+  const ReportCardLevel({
+    required this.schoolLevelId,
+    required this.levelKey,
+    required this.levelName,
+  });
+
+  /// Bulletins vivants au plus, par classe (contrat back).
+  static const int maxReportCards = 5;
+
+  @override
+  List<Object?> get props => [schoolLevelId, levelKey, levelName];
+}
+
 /// Où en est une pièce : en attente d'envoi, envoyée, ou refusée.
 enum StudentDocumentState { pending, synced, refused }
 
@@ -23,7 +44,14 @@ enum StudentDocumentState { pending, synced, refused }
 class StudentDocument extends Equatable {
   final String id;
   final String studentId;
+
+  /// L'année de la pièce : une année passée dit « Déjà au dossier ».
+  final String? academicYearId;
   final StudentDocumentKind kind;
+
+  /// La classe d'un bulletin ; `null` pour les autres pièces et pour les
+  /// bulletins d'avant les pièces jointes v2.
+  final ReportCardLevel? level;
   final String? fileName;
   final String mimeType;
   final int sizeBytes;
@@ -39,7 +67,9 @@ class StudentDocument extends Equatable {
   const StudentDocument({
     required this.id,
     required this.studentId,
+    this.academicYearId,
     required this.kind,
+    this.level,
     this.fileName,
     required this.mimeType,
     required this.sizeBytes,
@@ -51,5 +81,13 @@ class StudentDocument extends Equatable {
   bool get isPdf => mimeType == 'application/pdf';
 
   @override
-  List<Object?> get props => [id, kind, state, refusalCode, sizeBytes];
+  List<Object?> get props => [
+    id,
+    kind,
+    state,
+    refusalCode,
+    sizeBytes,
+    academicYearId,
+    level,
+  ];
 }

@@ -17,7 +17,15 @@ class AttachmentTile extends StatelessWidget {
   final StudentDocument document;
   final VoidCallback? onRemove;
 
-  const AttachmentTile({super.key, required this.document, this.onRemove});
+  /// Pièce d'une année passée, déjà au serveur : « Déjà au dossier ».
+  final bool alreadyOnFile;
+
+  const AttachmentTile({
+    super.key,
+    required this.document,
+    this.onRemove,
+    this.alreadyOnFile = false,
+  });
 
   static const double _thumb = 48;
 
@@ -30,7 +38,14 @@ class AttachmentTile extends StatelessWidget {
 
   String _refusal(AppLocalizations l10n) => switch (document.refusalCode) {
     'UNSUPPORTED_DOCUMENT_FORMAT' => l10n.attachmentsRefusedFormat,
-    'STUDENT_DOCUMENTS_QUOTA_EXCEEDED' => l10n.attachmentsRefusedQuota,
+    'STUDENT_DOCUMENTS_QUOTA_EXCEEDED' =>
+      document.kind == StudentDocumentKind.reportCard
+          ? l10n.attachmentsRefusedLevelQuota
+          : l10n.attachmentsRefusedQuota,
+    'REPORT_CARDS_PER_LEVEL_EXCEEDED' => l10n.attachmentsRefusedPerLevel,
+    'SCHOOL_LEVEL_REQUIRED' ||
+    'SCHOOL_LEVEL_NOT_ALLOWED' ||
+    'UNKNOWN_SCHOOL_LEVEL' => l10n.attachmentsRefusedLevel,
     _ => l10n.attachmentsRefusedOther,
   };
 
@@ -66,6 +81,14 @@ class AttachmentTile extends StatelessWidget {
                   ),
                   style: meta,
                 ),
+                if (alreadyOnFile)
+                  Text(
+                    l10n.attachmentsAlreadyOnFile,
+                    style: meta.copyWith(
+                      color: AppColors.success,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 if (document.state == StudentDocumentState.pending)
                   Text(
                     l10n.attachmentsPending,

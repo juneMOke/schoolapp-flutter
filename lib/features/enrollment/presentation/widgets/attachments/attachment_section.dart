@@ -21,6 +21,20 @@ class AttachmentSection extends StatelessWidget {
   final VoidCallback onPickFile;
   final ValueChanged<StudentDocument> onRemove;
 
+  /// Titre propre (bulletin d'une classe) ; sinon celui du type.
+  final String? title;
+
+  /// Nombre de fichiers au plus ; `null` : 1 pour un type unique, sinon
+  /// sans limite.
+  final int? maxFiles;
+
+  /// Faux : rubrique en lecture (autres bulletins) — pas d'ajout.
+  final bool acceptsNew;
+
+  /// L'année du dossier : une pièce d'une autre année, déjà au serveur, dit
+  /// « Déjà au dossier ».
+  final String? academicYearId;
+
   const AttachmentSection({
     super.key,
     required this.kind,
@@ -30,7 +44,16 @@ class AttachmentSection extends StatelessWidget {
     required this.onTakePhoto,
     required this.onPickFile,
     required this.onRemove,
+    this.title,
+    this.maxFiles,
+    this.acceptsNew = true,
+    this.academicYearId,
   });
+
+  bool _alreadyOnFile(StudentDocument d) =>
+      d.state == StudentDocumentState.synced &&
+      d.academicYearId != null &&
+      d.academicYearId != academicYearId;
 
   static String titleOf(AppLocalizations l10n, StudentDocumentKind kind) =>
       switch (kind) {
@@ -48,8 +71,9 @@ class AttachmentSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final full = kind.single && documents.isNotEmpty;
-    final canAdd = editable && !full;
+    final max = maxFiles ?? (kind.single ? 1 : null);
+    final full = max != null && documents.length >= max;
+    final canAdd = editable && acceptsNew && !full;
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -66,13 +90,15 @@ class AttachmentSection extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  titleOf(l10n, kind),
+                  title ?? titleOf(l10n, kind),
                   style: AppTypography.titleSmall,
                 ),
               ),
               Text(
                 documents.isEmpty
                     ? l10n.attachmentsNoFile
+                    : maxFiles != null
+                    ? l10n.attachmentsFileCountOf(documents.length, maxFiles!)
                     : l10n.attachmentsFileCount(documents.length),
                 style: AppTypography.bodySmall.copyWith(
                   color: AppColors.textSecondary,
@@ -83,6 +109,7 @@ class AttachmentSection extends StatelessWidget {
           for (final document in documents)
             AttachmentTile(
               document: document,
+              alreadyOnFile: _alreadyOnFile(document),
               onRemove: editable && !busy ? () => onRemove(document) : null,
             ),
           if (canAdd) ...[

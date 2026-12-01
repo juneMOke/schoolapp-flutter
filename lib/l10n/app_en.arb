@@ -14082,5 +14082,18 @@
   "wizardExitEyebrow": "Record in progress",
   "wizardExitKeptMessage": "Steps already saved stay as a draft; only unsaved changes on the current step will be lost.",
   "wizardExitFindHint": "To resume this record: Enrolments › First registration, filter on the « {status} » status.",
-  "@wizardExitFindHint": {"placeholders": {"status": {"type": "String"}}}
+  "@wizardExitFindHint": {"placeholders": {"status": {"type": "String"}}},
+  "attachmentsReportCardsTitle": "Report cards for previous classes",
+  "attachmentsReportCardsHint": "Up to {max} files per class.",
+  "@attachmentsReportCardsHint": {"placeholders": {"max": {"type": "int"}}},
+  "attachmentsReportCardOf": "Report card · {level}",
+  "@attachmentsReportCardOf": {"placeholders": {"level": {"type": "String"}}},
+  "attachmentsReportCardsNone": "No previous class in this cycle: no report card to ask for.",
+  "attachmentsReportCardsOther": "Other report cards",
+  "attachmentsAlreadyOnFile": "Already on file",
+  "attachmentsFileCountOf": "{count} of {max}",
+  "@attachmentsFileCountOf": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
+  "attachmentsRefusedLevelQuota": "Limit reached: 10 MB of report cards for this class. Remove one.",
+  "attachmentsRefusedPerLevel": "This class already has 5 report cards. Remove one.",
+  "attachmentsRefusedLevel": "This report card's class is not recognised. Remove it and add it again."
 }

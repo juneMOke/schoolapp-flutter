@@ -996,7 +996,7 @@ class AppConstants {
   // par classe et issue N-1 (v92). Paliers d'école.
   // v93 (2026-12-01) : pièces jointes du dossier de l'élève (R10) ; v94 :
   // source de « Ancien élève » sur l'école (R9).
-  static const int offlineDbSchemaVersion = 94;
+  static const int offlineDbSchemaVersion = 95;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1052,6 +1052,10 @@ class AppConstants {
   static const String studentDocumentsDirectoryName = 'student_documents';
 
   /// Pièces jointes du dossier d'un élève (Inscriptions v1, R10).
+  /// Flux des pièces jointes de l'école, toutes années (pièces jointes v2,
+  /// stream `student.documents`, sous `student.document.read`).
+  static const String syncStudentDocumentsFeedEndpoint =
+      '/api/v1/sync/student-documents';
   static const String syncStudentDocumentsEndpoint =
       '/api/v1/sync/students/{studentId}/documents';
   static const String syncStudentDocumentEndpoint =

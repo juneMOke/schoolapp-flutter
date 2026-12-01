@@ -32,13 +32,26 @@ StudentDocument _doc(
   refusalCode: refusalCode,
 );
 
+class _Levels extends Mock implements LoadReportCardLevelsUseCase {}
+
 void main() {
   late _Load load;
   late StudentDocumentsCubit cubit;
 
   setUp(() {
     load = _Load();
-    cubit = StudentDocumentsCubit(load: load, add: _Add(), remove: _Remove());
+    final levels = _Levels();
+    when(() => levels(any())).thenAnswer(
+      (_) async => const [
+        ReportCardLevel(schoolLevelId: 'p3', levelKey: 'P3', levelName: '3ème'),
+      ],
+    );
+    cubit = StudentDocumentsCubit(
+      load: load,
+      add: _Add(),
+      remove: _Remove(),
+      levels: levels,
+    );
   });
   tearDown(() => cubit.close());
 
@@ -60,6 +73,7 @@ void main() {
             child: AttachmentsStep(
               studentId: 'stu-1',
               academicYearId: 'ay-1',
+              targetLevelId: 'p4',
               editable: editable,
               cubit: cubit,
             ),
@@ -76,7 +90,8 @@ void main() {
     when(() => load('stu-1')).thenAnswer((_) async => const Right([]));
     await pump(tester);
     expect(find.text('Acte de naissance'), findsOneWidget);
-    expect(find.text('Bulletins'), findsOneWidget);
+    // Un bulletin par classe précédente du cycle (v2).
+    expect(find.text('Bulletin · 3ème'), findsOneWidget);
     expect(find.text('Autre pièce'), findsOneWidget);
     expect(find.text('Aucun fichier'), findsNWidgets(3));
     expect(find.text('Photographier'), findsNWidgets(3));

@@ -284,6 +284,13 @@ Future<void> migrateTenantDatabase(
       );
     }
   }
+  if (upTo(95)) {
+    // Pièces jointes v2 : la classe d'un bulletin. Le flux
+    // `student.documents` descend désormais : rien à oublier, il part de zéro.
+    for (final column in ['school_level_id', 'level_key', 'level_name']) {
+      await _addColumnIfTable(db, 'student_documents', column);
+    }
+  }
 }
 
 /// v91 — tuteurs, refonte Inscriptions v1 (R11-R13) : numéros secondaires,

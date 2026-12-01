@@ -43,9 +43,15 @@ class AttachmentsStepHandler extends BaseEnrollmentStepHandler {
   @override
   Widget buildContent(HandlerBuildContext context) {
     final yearId = context.detail.enrollmentDetail.academicYearId.trim();
+    // Le niveau visé (étape 4), sinon celui de l'élève.
+    final levelId = context.detail.enrollmentDetail.schoolLevelId.trim();
+    final fallbackLevelId = context.detail.studentDetail.schoolLevel.id.trim();
     return AttachmentsStep(
       studentId: resolveStudentId(context),
       academicYearId: yearId.isEmpty ? null : yearId,
+      targetLevelId: levelId.isNotEmpty
+          ? levelId
+          : (fallbackLevelId.isEmpty ? null : fallbackLevelId),
       editable: !context.detailPolicy.isReadOnlyConsultation,
     );
   }

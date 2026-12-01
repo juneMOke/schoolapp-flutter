@@ -36,6 +36,8 @@ class StudentDocumentApi {
     final metadata = {
       'id': upload.id,
       'kind': upload.kind.wire,
+      // Bulletin : sa classe (obligatoire, v2) ; interdite ailleurs.
+      if (upload.level != null) 'schoolLevelId': upload.level!.schoolLevelId,
       'fileName': upload.fileName,
       'mimeType': upload.mimeType,
       'sizeBytes': upload.sizeBytes,

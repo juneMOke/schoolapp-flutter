@@ -24,13 +24,24 @@ class AddStudentDocumentUseCase {
     required String studentId,
     required String? academicYearId,
     required StudentDocumentKind kind,
+    ReportCardLevel? level,
     required CapturedDocument document,
   }) => _repository.add(
     studentId: studentId,
     academicYearId: academicYearId,
     kind: kind,
+    level: level,
     document: document,
   );
+}
+
+class LoadReportCardLevelsUseCase {
+  final StudentDocumentRepository _repository;
+
+  const LoadReportCardLevelsUseCase(this._repository);
+
+  Future<List<ReportCardLevel>> call(String? targetLevelId) =>
+      _repository.reportCardLevelsBelow(targetLevelId);
 }
 
 class RemoveStudentDocumentUseCase {

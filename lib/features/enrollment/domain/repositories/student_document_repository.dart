@@ -17,8 +17,12 @@ abstract class StudentDocumentRepository {
     required String studentId,
     required String? academicYearId,
     required StudentDocumentKind kind,
+    ReportCardLevel? level,
     required CapturedDocument document,
   });
+
+  /// Les classes dont on demande le bulletin, sous [targetLevelId].
+  Future<List<ReportCardLevel>> reportCardLevelsBelow(String? targetLevelId);
 
   /// Retire une pièce : effacée sur place si elle n'est pas encore partie,
   /// sinon retrait mis en file.

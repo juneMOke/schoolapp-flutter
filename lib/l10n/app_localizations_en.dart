@@ -27505,4 +27505,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String wizardExitFindHint(String status) {
     return 'To resume this record: Enrolments › First registration, filter on the « $status » status.';
   }
+
+  @override
+  String get attachmentsReportCardsTitle => 'Report cards for previous classes';
+
+  @override
+  String attachmentsReportCardsHint(int max) {
+    return 'Up to $max files per class.';
+  }
+
+  @override
+  String attachmentsReportCardOf(String level) {
+    return 'Report card · $level';
+  }
+
+  @override
+  String get attachmentsReportCardsNone =>
+      'No previous class in this cycle: no report card to ask for.';
+
+  @override
+  String get attachmentsReportCardsOther => 'Other report cards';
+
+  @override
+  String get attachmentsAlreadyOnFile => 'Already on file';
+
+  @override
+  String attachmentsFileCountOf(int count, int max) {
+    return '$count of $max';
+  }
+
+  @override
+  String get attachmentsRefusedLevelQuota =>
+      'Limit reached: 10 MB of report cards for this class. Remove one.';
+
+  @override
+  String get attachmentsRefusedPerLevel =>
+      'This class already has 5 report cards. Remove one.';
+
+  @override
+  String get attachmentsRefusedLevel =>
+      'This report card\'s class is not recognised. Remove it and add it again.';
 }

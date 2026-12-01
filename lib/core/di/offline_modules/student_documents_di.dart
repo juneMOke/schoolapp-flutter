@@ -4,7 +4,13 @@ import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
+import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
+import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
+import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
+import 'package:school_app_flutter/features/enrollment/data/student_documents/report_card_levels_dao.dart';
+import 'package:school_app_flutter/features/enrollment/data/student_documents/student_document_pull_dao.dart';
+import 'package:school_app_flutter/features/enrollment/data/student_documents/student_document_puller.dart';
 import 'package:school_app_flutter/core/storage/encrypted_blob/blob_key_service.dart';
 import 'package:school_app_flutter/core/storage/encrypted_blob/encrypted_blob_store.dart';
 import 'package:school_app_flutter/core/storage/encrypted_blob/platform_blob_files.dart';
@@ -45,6 +51,7 @@ void registerStudentDocuments(GetIt getIt) {
   getIt.registerLazySingleton<StudentDocumentRepository>(
     () => StudentDocumentRepositoryImpl(
       dao: getIt<StudentDocumentDao>(),
+      levels: ReportCardLevelsDao(getIt<Database>()),
       store: store(),
       currentUser: getIt<CurrentUserContext>(),
       ids: getIt<IdGenerator>(),
@@ -57,6 +64,9 @@ void registerStudentDocuments(GetIt getIt) {
   getIt.registerFactory<AddStudentDocumentUseCase>(
     () => AddStudentDocumentUseCase(getIt<StudentDocumentRepository>()),
   );
+  getIt.registerFactory<LoadReportCardLevelsUseCase>(
+    () => LoadReportCardLevelsUseCase(getIt<StudentDocumentRepository>()),
+  );
   getIt.registerFactory<RemoveStudentDocumentUseCase>(
     () => RemoveStudentDocumentUseCase(getIt<StudentDocumentRepository>()),
   );
@@ -68,6 +78,20 @@ void registerStudentDocuments(GetIt getIt) {
       load: getIt<LoadStudentDocumentsUseCase>(),
       add: getIt<AddStudentDocumentUseCase>(),
       remove: getIt<RemoveStudentDocumentUseCase>(),
+      levels: getIt<LoadReportCardLevelsUseCase>(),
+    ),
+  );
+  // Les pièces du serveur, toutes années : « Déjà au dossier » (v2).
+  getIt<PullCoordinator>().registerHandler(
+    StudentDocumentPullHandler(
+      StudentDocumentPuller(
+        dio: getIt<Dio>(),
+        runner: KeysetPullRunner(getIt<SyncMetaDao>()),
+        dao: StudentDocumentPullDao(getIt<Database>()),
+        store: store(),
+        currentUser: getIt<CurrentUserContext>(),
+        requiredAuth: getIt<Map<String, dynamic>>(),
+      ),
     ),
   );
   getIt<SyncEngine>()

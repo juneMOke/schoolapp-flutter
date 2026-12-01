@@ -41747,6 +41747,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To resume this record: Enrolments › First registration, filter on the « {status} » status.'**
   String wizardExitFindHint(String status);
+
+  /// No description provided for @attachmentsReportCardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards for previous classes'**
+  String get attachmentsReportCardsTitle;
+
+  /// No description provided for @attachmentsReportCardsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {max} files per class.'**
+  String attachmentsReportCardsHint(int max);
+
+  /// No description provided for @attachmentsReportCardOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Report card · {level}'**
+  String attachmentsReportCardOf(String level);
+
+  /// No description provided for @attachmentsReportCardsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No previous class in this cycle: no report card to ask for.'**
+  String get attachmentsReportCardsNone;
+
+  /// No description provided for @attachmentsReportCardsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other report cards'**
+  String get attachmentsReportCardsOther;
+
+  /// No description provided for @attachmentsAlreadyOnFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Already on file'**
+  String get attachmentsAlreadyOnFile;
+
+  /// No description provided for @attachmentsFileCountOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max}'**
+  String attachmentsFileCountOf(int count, int max);
+
+  /// No description provided for @attachmentsRefusedLevelQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit reached: 10 MB of report cards for this class. Remove one.'**
+  String get attachmentsRefusedLevelQuota;
+
+  /// No description provided for @attachmentsRefusedPerLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'This class already has 5 report cards. Remove one.'**
+  String get attachmentsRefusedPerLevel;
+
+  /// No description provided for @attachmentsRefusedLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'This report card\'s class is not recognised. Remove it and add it again.'**
+  String get attachmentsRefusedLevel;
 }
 
 class _AppLocalizationsDelegate
