@@ -557,6 +557,7 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
                           detailIntent: _effectiveIntent,
                           detailPolicy: _policy,
                           onStepChanged: _onStepChanged,
+                          onCancelRequested: _onExitRequested,
                         ),
                       ),
               ),

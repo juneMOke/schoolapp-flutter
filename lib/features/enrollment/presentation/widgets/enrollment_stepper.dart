@@ -29,6 +29,7 @@ class EnrollmentStepper extends StatefulWidget {
   final EnrollmentDetailPolicy detailPolicy;
   final List<EnrollmentStepHandler> stepHandlers;
   final ValueChanged<int>? onStepChanged;
+  final VoidCallback? onCancelRequested;
 
   /// L'en-tête propose une correction : le bandeau de consultation doit le dire
   /// plutôt qu'annoncer un dossier « non modifiable ».
@@ -45,6 +46,7 @@ class EnrollmentStepper extends StatefulWidget {
     required this.detailPolicy,
     required this.stepHandlers,
     this.onStepChanged,
+    this.onCancelRequested,
     this.correctionOffered = false,
     this.statusBanner,
   });
@@ -163,6 +165,7 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
                   finalAction: widget.detailPolicy.finalAction,
                 ),
               ),
+              onCancel: widget.onCancelRequested,
               onPrevious: () {
                 flowBloc.add(
                   EnrollmentStepperCurrentStepChanged(currentStep - 1),

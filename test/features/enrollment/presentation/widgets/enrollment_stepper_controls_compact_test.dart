@@ -61,7 +61,7 @@ void main() {
 
     // Les trois icônes sont présentes.
     expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.save_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
     expect(find.byIcon(Icons.arrow_forward_rounded), findsOneWidget);
 
     // Aucun overflow de layout.
@@ -84,7 +84,7 @@ void main() {
     );
 
     await tester.tap(find.byIcon(Icons.arrow_back_rounded));
-    await tester.tap(find.byIcon(Icons.save_outlined));
+    await tester.tap(find.byIcon(Icons.check_rounded));
     await tester.tap(find.byIcon(Icons.arrow_forward_rounded));
     await tester.pump();
 
@@ -109,7 +109,7 @@ void main() {
       );
 
       expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
-      expect(find.byIcon(Icons.save_outlined), findsNothing);
+      expect(find.byIcon(Icons.check_rounded), findsNothing);
       expect(find.byIcon(Icons.arrow_forward_rounded), findsNothing);
 
       // Icône blanche = bouton primaire (plein), pas secondaire bordé.
@@ -138,7 +138,7 @@ void main() {
     );
 
     expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
-    expect(find.byIcon(Icons.save_outlined), findsNothing);
+    expect(find.byIcon(Icons.check_rounded), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

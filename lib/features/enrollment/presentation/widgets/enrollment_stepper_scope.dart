@@ -24,6 +24,9 @@ class EnrollmentStepperScope extends StatefulWidget {
   final EnrollmentDetailPolicy detailPolicy;
   final ValueChanged<int>? onStepChanged;
 
+  /// « Annuler » du pied, à la première étape : la même sortie que la croix.
+  final VoidCallback? onCancelRequested;
+
   /// Relayé au stepper : voir [EnrollmentStepper.correctionOffered].
   final bool correctionOffered;
 
@@ -36,6 +39,7 @@ class EnrollmentStepperScope extends StatefulWidget {
     required this.detailIntent,
     required this.detailPolicy,
     this.onStepChanged,
+    this.onCancelRequested,
     this.correctionOffered = false,
     this.statusBanner,
   });
@@ -148,6 +152,7 @@ class _EnrollmentStepperScopeState extends State<EnrollmentStepperScope> {
           detailPolicy: widget.detailPolicy,
           stepHandlers: _stepHandlers,
           onStepChanged: widget.onStepChanged,
+          onCancelRequested: widget.onCancelRequested,
           correctionOffered: widget.correctionOffered,
           statusBanner: widget.statusBanner,
         ),
