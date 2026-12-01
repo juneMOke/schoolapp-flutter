@@ -41471,6 +41471,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'another parent'**
   String get dossierReviewUnknownOwner;
+
+  /// No description provided for @returnDeactivatedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Already a student of the school, deactivated on {date}{classroom}. To avoid creating a second student, open their record and reactivate them: registration number, history, grades and payments are kept.'**
+  String returnDeactivatedLine(String date, String classroom);
+
+  /// No description provided for @returnDeactivatedClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **' · {classroom}'**
+  String returnDeactivatedClassroom(String classroom);
+
+  /// No description provided for @returnOpenRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Open their record'**
+  String get returnOpenRecord;
+
+  /// No description provided for @returnFormerStudentLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year\'s student, not yet re-enrolled: they come back through re-enrollment, which keeps their registration number and history.'**
+  String get returnFormerStudentLine;
+
+  /// No description provided for @returnOpenReenrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enroll them'**
+  String get returnOpenReenrollment;
+
+  /// No description provided for @remapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This student already exists on the server'**
+  String get remapTitle;
+
+  /// No description provided for @remapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The record was refused: the server recognises an existing student{matricule}. Link this record to that student: fees and payments recorded on the tablet follow, then the record is sent again.'**
+  String remapBody(String matricule);
+
+  /// No description provided for @remapMatricule.
+  ///
+  /// In en, this message translates to:
+  /// **' (registration number {number})'**
+  String remapMatricule(String number);
+
+  /// No description provided for @remapAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to this student'**
+  String get remapAction;
+
+  /// No description provided for @remapDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Record linked: it is being sent again.'**
+  String get remapDone;
+
+  /// No description provided for @remapAlreadyEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'This student already has this year\'s record on the tablet: open it and reactivate it if deactivated.'**
+  String get remapAlreadyEnrolled;
+
+  /// No description provided for @remapFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be saved. Try again.'**
+  String get remapFailed;
 }
 
 class _AppLocalizationsDelegate

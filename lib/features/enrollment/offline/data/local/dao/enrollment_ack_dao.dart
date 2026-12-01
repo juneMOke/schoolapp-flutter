@@ -283,6 +283,25 @@ class EnrollmentAckDao {
     );
   }
 
+  /// Refus `DUPLICATE_STUDENT` d'un dossier saisi hors ligne : le serveur a
+  /// reconnu un élève existant. Le dossier passe en erreur et garde, dans sa
+  /// note, les élèves reconnus — l'écran propose de le rattacher à l'un
+  /// d'eux (rien n'existe au serveur de l'élève refusé).
+  Future<void> markDuplicateStudent(
+    String enrollmentId,
+    String message,
+    List<ReviewNoteItem> matches, {
+    required int nowMs,
+  }) async {
+    await markEnrollmentSyncError(enrollmentId, message, nowMs: nowMs);
+    await _db.update(
+      'enrollments',
+      {'review_note': ReviewNote.encode(matches)},
+      where: 'id = ?',
+      whereArgs: [enrollmentId],
+    );
+  }
+
   /// Rejet de validation (HTTP 422) : passe l'inscription et son élève en
   /// SYNC_ERROR (terminal, non rejoué jusqu'à correction + re-push).
   Future<void> markEnrollmentSyncError(

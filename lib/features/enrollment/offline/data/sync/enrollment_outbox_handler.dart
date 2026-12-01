@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/domain/entities/review_note.dart';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -98,11 +99,23 @@ class EnrollmentOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
           status != 409 &&
           status != 429) {
         final message = _validationMessage(e) ?? 'Rejet serveur ($status)';
-        await _dao.markEnrollmentSyncError(
-          entry.aggregateId,
-          message,
-          nowMs: _now(),
-        );
+        final matches = _duplicateMatches(e);
+        if (matches.isNotEmpty) {
+          // Élève déjà connu du serveur : le dossier attend d'être rattaché
+          // (rien de l'élève refusé n'existe là-bas).
+          await _dao.markDuplicateStudent(
+            entry.aggregateId,
+            message,
+            matches,
+            nowMs: _now(),
+          );
+        } else {
+          await _dao.markEnrollmentSyncError(
+            entry.aggregateId,
+            message,
+            nowMs: _now(),
+          );
+        }
         return OutboxDispatchResult.failed(message);
       }
       // Réseau / timeout / 5xx / 401 / 408 / 429 : transitoire → retry (idempotent).
@@ -110,6 +123,27 @@ class EnrollmentOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
     } catch (e) {
       return OutboxDispatchResult.retry(e.toString());
     }
+  }
+
+  /// Les élèves reconnus d'un refus `DUPLICATE_STUDENT`
+  /// (`details.matches[{studentId, matriculationNumber}]`), sinon rien.
+  List<ReviewNoteItem> _duplicateMatches(DioException e) {
+    final data = e.response?.data;
+    if (data is! Map || data['detailCode'] != ReviewNoteItem.duplicateStudent) {
+      return const [];
+    }
+    final details = data['details'];
+    final matches = details is Map ? details['matches'] : null;
+    if (matches is! List) return const [];
+    return [
+      for (final m in matches)
+        if (m is Map && m['studentId'] is String)
+          ReviewNoteItem(
+            ReviewNoteItem.duplicateStudent,
+            studentId: m['studentId'] as String,
+            matriculationNumber: m['matriculationNumber'] as String?,
+          ),
+    ];
   }
 
   /// Extrait le message d'un corps d'erreur `Error {code, message, details}`.

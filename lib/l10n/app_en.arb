@@ -14027,5 +14027,21 @@
   "dossierReviewBadge": "To check",
   "dossierReviewPhoneOwned": "Number {phone} was not saved: it already belongs to {parent}.",
   "@dossierReviewPhoneOwned": {"placeholders": {"phone": {"type": "String"}, "parent": {"type": "String"}}},
-  "dossierReviewUnknownOwner": "another parent"
+  "dossierReviewUnknownOwner": "another parent",
+  "returnDeactivatedLine": "Already a student of the school, deactivated on {date}{classroom}. To avoid creating a second student, open their record and reactivate them: registration number, history, grades and payments are kept.",
+  "@returnDeactivatedLine": {"placeholders": {"date": {"type": "String"}, "classroom": {"type": "String"}}},
+  "returnDeactivatedClassroom": " · {classroom}",
+  "@returnDeactivatedClassroom": {"placeholders": {"classroom": {"type": "String"}}},
+  "returnOpenRecord": "Open their record",
+  "returnFormerStudentLine": "Last year's student, not yet re-enrolled: they come back through re-enrollment, which keeps their registration number and history.",
+  "returnOpenReenrollment": "Re-enroll them",
+  "remapTitle": "This student already exists on the server",
+  "remapBody": "The record was refused: the server recognises an existing student{matricule}. Link this record to that student: fees and payments recorded on the tablet follow, then the record is sent again.",
+  "@remapBody": {"placeholders": {"matricule": {"type": "String"}}},
+  "remapMatricule": " (registration number {number})",
+  "@remapMatricule": {"placeholders": {"number": {"type": "String"}}},
+  "remapAction": "Link to this student",
+  "remapDone": "Record linked: it is being sent again.",
+  "remapAlreadyEnrolled": "This student already has this year's record on the tablet: open it and reactivate it if deactivated.",
+  "remapFailed": "The link could not be saved. Try again."
 }

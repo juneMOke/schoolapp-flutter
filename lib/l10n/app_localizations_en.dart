@@ -27333,4 +27333,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dossierReviewUnknownOwner => 'another parent';
+
+  @override
+  String returnDeactivatedLine(String date, String classroom) {
+    return 'Already a student of the school, deactivated on $date$classroom. To avoid creating a second student, open their record and reactivate them: registration number, history, grades and payments are kept.';
+  }
+
+  @override
+  String returnDeactivatedClassroom(String classroom) {
+    return ' · $classroom';
+  }
+
+  @override
+  String get returnOpenRecord => 'Open their record';
+
+  @override
+  String get returnFormerStudentLine =>
+      'Last year\'s student, not yet re-enrolled: they come back through re-enrollment, which keeps their registration number and history.';
+
+  @override
+  String get returnOpenReenrollment => 'Re-enroll them';
+
+  @override
+  String get remapTitle => 'This student already exists on the server';
+
+  @override
+  String remapBody(String matricule) {
+    return 'The record was refused: the server recognises an existing student$matricule. Link this record to that student: fees and payments recorded on the tablet follow, then the record is sent again.';
+  }
+
+  @override
+  String remapMatricule(String number) {
+    return ' (registration number $number)';
+  }
+
+  @override
+  String get remapAction => 'Link to this student';
+
+  @override
+  String get remapDone => 'Record linked: it is being sent again.';
+
+  @override
+  String get remapAlreadyEnrolled =>
+      'This student already has this year\'s record on the tablet: open it and reactivate it if deactivated.';
+
+  @override
+  String get remapFailed => 'The link could not be saved. Try again.';
 }

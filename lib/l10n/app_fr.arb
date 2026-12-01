@@ -14197,5 +14197,21 @@
   "dossierReviewBadge": "À vérifier",
   "dossierReviewPhoneOwned": "Le numéro {phone} n'a pas été enregistré : il appartient déjà à {parent}.",
   "@dossierReviewPhoneOwned": {"placeholders": {"phone": {"type": "String"}, "parent": {"type": "String"}}},
-  "dossierReviewUnknownOwner": "un autre parent"
+  "dossierReviewUnknownOwner": "un autre parent",
+  "returnDeactivatedLine": "Déjà élève de l'école, désactivé le {date}{classroom}. Pour ne pas créer un deuxième élève, ouvrez son dossier et réactivez-le : matricule, historique, notes et paiements sont conservés.",
+  "@returnDeactivatedLine": {"placeholders": {"date": {"type": "String"}, "classroom": {"type": "String"}}},
+  "returnDeactivatedClassroom": " · {classroom}",
+  "@returnDeactivatedClassroom": {"placeholders": {"classroom": {"type": "String"}}},
+  "returnOpenRecord": "Ouvrir son dossier",
+  "returnFormerStudentLine": "Élève de l'an dernier, pas encore réinscrit : il revient par la réinscription, qui garde son matricule et son historique.",
+  "returnOpenReenrollment": "Le réinscrire",
+  "remapTitle": "Cet élève existe déjà au serveur",
+  "remapBody": "Le dossier a été refusé : le serveur reconnaît un élève existant{matricule}. Rattachez ce dossier à cet élève : frais et paiements enregistrés sur la tablette le suivent, puis le dossier repart.",
+  "@remapBody": {"placeholders": {"matricule": {"type": "String"}}},
+  "remapMatricule": " (matricule {number})",
+  "@remapMatricule": {"placeholders": {"number": {"type": "String"}}},
+  "remapAction": "Rattacher à cet élève",
+  "remapDone": "Dossier rattaché : il repart vers le serveur.",
+  "remapAlreadyEnrolled": "Cet élève a déjà son dossier de l'année sur la tablette : ouvrez-le et réactivez-le s'il est désactivé.",
+  "remapFailed": "Le rattachement n'a pas pu être enregistré. Réessayez."
 }

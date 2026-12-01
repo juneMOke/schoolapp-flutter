@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/domain/repositories/former_student_source_reader.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/academic_referential_rows.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_ref_dao_support.dart';
@@ -9,7 +10,7 @@ import 'package:school_app_flutter/features/enrollment/offline/data/sync/enrollm
 /// alimentée par `EnrollmentPullRepositoryImpl`. La grille tarifaire du
 /// bundle est confiée à `FinanceLocalDao.replaceTariffsForYears` (module
 /// Facturation).
-class EnrollmentReferentialDao {
+class EnrollmentReferentialDao implements FormerStudentSourceReader {
   final Database _db;
 
   const EnrollmentReferentialDao(this._db);
@@ -87,6 +88,7 @@ class EnrollmentReferentialDao {
         'till_phone': bundle.school.tillPhone,
         'ticket_copies': bundle.school.ticketCopies,
         'email': bundle.school.email,
+        'former_student_source': bundle.school.formerStudentSource,
         // Les empreintes seules — les octets vivent dans `school_logo_cache`,
         // que cette purge ne touche pas. C'est ce qui évite de retélécharger le
         // logo à chaque cycle de pull.
@@ -208,6 +210,18 @@ class EnrollmentReferentialDao {
       ticketCopies: r['ticket_copies'] as int?,
       email: r['email'] as String?,
     );
+  }
+
+  /// Source de « Ancien élève » de l'école (R9) : `REENROLLMENT_MODULE` ou
+  /// `CHECKBOX` ; `null` si le référentiel ne l'a pas encore dit.
+  @override
+  Future<String?> formerStudentSource() async {
+    final rows = await _db.query(
+      'ref_school',
+      columns: ['former_student_source'],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : rows.first['former_student_source'] as String?;
   }
 
   /// `id` de l'année **courante** (`is_current = 1`) de [schoolId]. `null` =

@@ -110,7 +110,15 @@ class ReferentialBundleDto {
   factory ReferentialBundleDto.fromJson(
     Map<String, dynamic> j,
   ) => ReferentialBundleDto(
-    school: RefSchoolDto.fromJson(j['school'] as Map<String, dynamic>),
+    // `formerStudentSource` (Inscriptions v1, R9) : lu sur l'école, ou au
+    // niveau du lot s'il y est servi.
+    school: RefSchoolDto.fromJson({
+      ...(j['school'] as Map<String, dynamic>),
+      if ((j['school'] as Map<String, dynamic>)['formerStudentSource'] ==
+              null &&
+          j['formerStudentSource'] != null)
+        'formerStudentSource': j['formerStudentSource'],
+    }),
     current: ReferentialYearBundleDto.fromJson(
       j['current'] as Map<String, dynamic>,
     ),
@@ -374,6 +382,10 @@ class RefSchoolDto {
   /// un `num` : un décodeur JSON peut rendre `2.0` pour un entier.
   final int? ticketCopies;
 
+  /// Source de « Ancien élève » (R9, réglage D4) : `CHECKBOX` ou
+  /// `REENROLLMENT_MODULE`. `null` = serveur d'avant la v1 (case).
+  final String? formerStudentSource;
+
   final String? email;
 
   const RefSchoolDto({
@@ -388,6 +400,7 @@ class RefSchoolDto {
     this.tillPhone,
     this.ticketCopies,
     this.email,
+    this.formerStudentSource,
   });
 
   factory RefSchoolDto.fromJson(Map<String, dynamic> j) => RefSchoolDto(
@@ -402,6 +415,7 @@ class RefSchoolDto {
     tillPhone: j['tillPhone'] as String?,
     ticketCopies: (j['ticketCopies'] as num?)?.toInt(),
     email: j['email'] as String?,
+    formerStudentSource: j['formerStudentSource'] as String?,
   );
 }
 

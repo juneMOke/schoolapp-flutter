@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/enrollment/offline/data/repositories/student_remap_repository_impl.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/student_remap_repository.dart';
+import 'package:school_app_flutter/features/enrollment/domain/repositories/former_student_source_reader.dart';
 import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/guardian_probe_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/repositories/guardian_probe_repository_impl.dart';
@@ -211,6 +214,15 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
     () => SchoolLogoBandLoader(getIt<SchoolLogoCacheDao>()),
   );
 
+  getIt.registerLazySingleton<StudentRemapRepository>(
+    () => StudentRemapRepositoryImpl(
+      getIt<Database>(),
+      syncEngine: getIt<SyncEngine>(),
+    ),
+  );
+  getIt.registerLazySingleton<FormerStudentSourceReader>(
+    () => getIt<EnrollmentReferentialDao>(),
+  );
   getIt.registerLazySingleton<EnrollmentReferentialDao>(
     () => EnrollmentReferentialDao(getIt<Database>()),
   );

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
@@ -132,6 +133,7 @@ class SummaryStepHandler extends BaseEnrollmentStepHandler {
       offlineBloc: offlineBloc,
       enrollmentId: enrollmentId,
       finalStatus: context.detailPolicy.finalizeStatus,
+      gaps: context.detail.dossierGaps,
     );
     if (!context.context.mounted) {
       return const StepSubmitResult.dispatched();

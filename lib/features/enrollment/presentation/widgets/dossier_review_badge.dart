@@ -19,6 +19,7 @@ class DossierReviewBadge extends StatelessWidget {
           item.phone ?? '',
           item.ownerName ?? l10n.dossierReviewUnknownOwner,
         ),
+        ReviewNoteItem.duplicateStudent => l10n.remapTitle,
         _ => item.code,
       };
 

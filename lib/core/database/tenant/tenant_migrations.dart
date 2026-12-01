@@ -265,6 +265,21 @@ Future<void> migrateTenantDatabase(
     );
     await _forgetCohortMarker(db);
   }
+  // v93 : pièces jointes de l'élève (lot L6, branche sœur).
+  if (upTo(94)) {
+    // R9 : la source de « Ancien élève » descend avec l'école. Le marqueur du
+    // référentiel s'efface pour qu'il se re-tire en entier avec elle.
+    await _addColumnIfTable(db, 'ref_school', 'former_student_source');
+    final hasSyncMeta = (await db.rawQuery(
+      'PRAGMA table_info(sync_meta)',
+    )).isNotEmpty;
+    if (hasSyncMeta) {
+      await db.execute(
+        'DELETE FROM sync_meta '
+        "WHERE resource LIKE 'enrollment_referential%'",
+      );
+    }
+  }
 }
 
 /// v91 — tuteurs, refonte Inscriptions v1 (R11-R13) : numéros secondaires,

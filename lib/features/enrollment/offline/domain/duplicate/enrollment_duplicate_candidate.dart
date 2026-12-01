@@ -19,12 +19,18 @@ class EnrollmentDuplicateCandidate extends Equatable {
   final EnrollmentDuplicateSource source;
   final EnrollmentDuplicateLevel level;
 
+  /// R19 : désactivé cette année (dossier de l'année suspendu), sinon `null`.
+  final DateTime? suspendedAt;
+  final String? classroomName;
+
   const EnrollmentDuplicateCandidate({
     required this.studentId,
     required this.identity,
     required this.source,
     required this.level,
     this.enrollmentId,
+    this.suspendedAt,
+    this.classroomName,
   });
 
   factory EnrollmentDuplicateCandidate.from(
@@ -36,8 +42,18 @@ class EnrollmentDuplicateCandidate extends Equatable {
     identity: known.identity,
     source: known.source,
     level: level,
+    suspendedAt: known.suspendedAt,
+    classroomName: known.classroomName,
   );
 
   @override
-  List<Object?> get props => [studentId, enrollmentId, identity, source, level];
+  List<Object?> get props => [
+    studentId,
+    enrollmentId,
+    identity,
+    source,
+    level,
+    suspendedAt,
+    classroomName,
+  ];
 }

@@ -10,12 +10,30 @@ class ReviewNoteItem extends Equatable {
   final String? phone;
   final String? ownerName;
 
-  const ReviewNoteItem(this.code, {this.phone, this.ownerName});
+  /// `DUPLICATE_STUDENT` : l'élève existant que le serveur a reconnu, à
+  /// rattacher (refus d'un dossier saisi hors ligne, Inscriptions v1).
+  final String? studentId;
+  final String? matriculationNumber;
+
+  const ReviewNoteItem(
+    this.code, {
+    this.phone,
+    this.ownerName,
+    this.studentId,
+    this.matriculationNumber,
+  });
 
   static const phoneOwnedByOtherParent = 'PHONE_OWNED_BY_OTHER_PARENT';
+  static const duplicateStudent = 'DUPLICATE_STUDENT';
 
   @override
-  List<Object?> get props => [code, phone, ownerName];
+  List<Object?> get props => [
+    code,
+    phone,
+    ownerName,
+    studentId,
+    matriculationNumber,
+  ];
 }
 
 /// La note stockée dans `enrollments.review_note` : des codes et leurs
@@ -23,7 +41,13 @@ class ReviewNoteItem extends Equatable {
 abstract final class ReviewNote {
   static String encode(List<ReviewNoteItem> items) => jsonEncode([
     for (final item in items)
-      {'code': item.code, 'phone': item.phone, 'ownerName': item.ownerName},
+      {
+        'code': item.code,
+        'phone': item.phone,
+        'ownerName': item.ownerName,
+        'studentId': ?item.studentId,
+        'matriculationNumber': ?item.matriculationNumber,
+      },
   ]);
 
   /// Illisible ou vide : aucune raison (la note ne fait jamais lever).
@@ -39,6 +63,8 @@ abstract final class ReviewNote {
               item['code'] as String,
               phone: item['phone'] as String?,
               ownerName: item['ownerName'] as String?,
+              studentId: item['studentId'] as String?,
+              matriculationNumber: item['matriculationNumber'] as String?,
             ),
       ];
     } on FormatException {

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/academic_info/former_student_source_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -87,12 +88,15 @@ class PreviousYearFields extends StatelessWidget {
         // comment lire tout ce qui suit. Si l'enfant est un ancien de la
         // maison, « l'école précédente », c'est nous.
         WizardGridField(
-          FormerStudentCheckbox(
-            l10n: l10n,
-            value: formerStudent,
-            onChanged: onFormerStudentChanged,
-            editable: isEditable && formerStudentEditable,
-            isChanged: formerStudentChanged,
+          // R9 : masquée quand l'école suit le module Réinscription.
+          FormerStudentSourceGate(
+            child: FormerStudentCheckbox(
+              l10n: l10n,
+              value: formerStudent,
+              onChanged: onFormerStudentChanged,
+              editable: isEditable && formerStudentEditable,
+              isChanged: formerStudentChanged,
+            ),
           ),
           fullWidth: true,
         ),

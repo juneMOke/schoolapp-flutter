@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
@@ -30,6 +32,7 @@ Future<EnrollmentFinalizeOutcome> showEnrollmentFinalizeOverlay({
   required EnrollmentOfflineBloc offlineBloc,
   required String enrollmentId,
   String? finalStatus,
+  List<DossierGap> gaps = const [],
 }) async {
   final outcome = await showDialog<EnrollmentFinalizeOutcome>(
     context: context,
@@ -40,6 +43,7 @@ Future<EnrollmentFinalizeOutcome> showEnrollmentFinalizeOverlay({
       child: _EnrollmentFinalizeOverlay(
         enrollmentId: enrollmentId,
         finalStatus: finalStatus,
+        gaps: gaps,
       ),
     ),
   );
@@ -52,9 +56,13 @@ class _EnrollmentFinalizeOverlay extends StatefulWidget {
   final String enrollmentId;
   final String? finalStatus;
 
+  /// Manques du dossier confirmé (R3) : la note reste visible au succès.
+  final List<DossierGap> gaps;
+
   const _EnrollmentFinalizeOverlay({
     required this.enrollmentId,
     this.finalStatus,
+    this.gaps = const [],
   });
 
   @override
@@ -141,6 +149,7 @@ class _EnrollmentFinalizeOverlayState
                 child: switch (_phase) {
                   _Phase.processing => const _ProcessingBody(),
                   _Phase.success => _SuccessBody(
+                    gaps: widget.gaps,
                     onContinue: () =>
                         _close(EnrollmentFinalizeOutcome.succeeded),
                   ),
@@ -183,8 +192,9 @@ class _ProcessingBody extends StatelessWidget {
 
 class _SuccessBody extends StatelessWidget {
   final VoidCallback onContinue;
+  final List<DossierGap> gaps;
 
-  const _SuccessBody({required this.onContinue});
+  const _SuccessBody({required this.onContinue, this.gaps = const []});
 
   @override
   Widget build(BuildContext context) {
@@ -209,6 +219,12 @@ class _SuccessBody extends StatelessWidget {
           textAlign: TextAlign.center,
           style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
         ),
+        // R3, A2 : « Inscrit — à compléter » et, sans tuteur, ni relance ni
+        // portail parent — dits encore au succès.
+        if (gaps.isNotEmpty) ...[
+          const SizedBox(height: AppDimensions.spacingM),
+          DossierIncompleteNote(gaps: gaps, mentionPrintedSheet: true),
+        ],
         const SizedBox(height: AppDimensions.spacingL),
         EteeloButton.primary(
           label: l10n.enrollmentFinalizeContinueAction,

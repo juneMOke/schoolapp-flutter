@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/duplicate_student_remap_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
@@ -111,6 +112,11 @@ class EnrollmentLocalConsultationView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // Refus DUPLICATE_STUDENT : rattacher à l'élève reconnu.
+                  DuplicateStudentRemapBanner(
+                    enrollmentId: enrollmentId,
+                    onRemapped: onLevelCorrectionSettled,
+                  ),
                   ConsultationSuspendedBanner(candidate: candidate),
                   LevelCorrectionBanner(
                     levelName: levelNameResolver(levelOptions),

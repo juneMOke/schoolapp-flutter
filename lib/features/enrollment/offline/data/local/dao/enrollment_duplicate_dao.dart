@@ -49,9 +49,18 @@ class EnrollmentDuplicateDao {
       '''
       SELECT e.id AS enrollment_id, s.id AS student_id,
              s.first_name AS first_name, s.last_name AS last_name,
-             s.surname AS surname, s.date_of_birth AS date_of_birth
+             s.surname AS surname, s.date_of_birth AS date_of_birth,
+             es.suspended_at AS suspended_at,
+             (SELECT rc.name FROM ref_classroom_members cm
+                JOIN ref_classrooms rc ON rc.id = cm.classroom_id
+               WHERE cm.student_id = e.student_id
+                 AND cm.academic_year_id = e.academic_year_id
+                 AND cm.status = 'ACTIVE'
+               LIMIT 1) AS classroom_name
       FROM enrollments e
       JOIN students s ON s.id = e.student_id
+      LEFT JOIN enrollment_suspensions es
+        ON es.enrollment_id = e.id AND es.reactivated_at IS NULL
       WHERE e.academic_year_id = ?
         AND s.id <> ?
         AND e.id <> ?
@@ -67,6 +76,10 @@ class EnrollmentDuplicateDao {
           enrollmentId: r['enrollment_id'] as String,
           identity: _identity(r),
           source: EnrollmentDuplicateSource.currentYearDossier,
+          suspendedAt: DateTime.tryParse(
+            r['suspended_at'] as String? ?? '',
+          )?.toLocal(),
+          classroomName: r['classroom_name'] as String?,
         ),
     ];
   }

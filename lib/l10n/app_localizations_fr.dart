@@ -27514,4 +27514,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dossierReviewUnknownOwner => 'un autre parent';
+
+  @override
+  String returnDeactivatedLine(String date, String classroom) {
+    return 'Déjà élève de l\'école, désactivé le $date$classroom. Pour ne pas créer un deuxième élève, ouvrez son dossier et réactivez-le : matricule, historique, notes et paiements sont conservés.';
+  }
+
+  @override
+  String returnDeactivatedClassroom(String classroom) {
+    return ' · $classroom';
+  }
+
+  @override
+  String get returnOpenRecord => 'Ouvrir son dossier';
+
+  @override
+  String get returnFormerStudentLine =>
+      'Élève de l\'an dernier, pas encore réinscrit : il revient par la réinscription, qui garde son matricule et son historique.';
+
+  @override
+  String get returnOpenReenrollment => 'Le réinscrire';
+
+  @override
+  String get remapTitle => 'Cet élève existe déjà au serveur';
+
+  @override
+  String remapBody(String matricule) {
+    return 'Le dossier a été refusé : le serveur reconnaît un élève existant$matricule. Rattachez ce dossier à cet élève : frais et paiements enregistrés sur la tablette le suivent, puis le dossier repart.';
+  }
+
+  @override
+  String remapMatricule(String number) {
+    return ' (matricule $number)';
+  }
+
+  @override
+  String get remapAction => 'Rattacher à cet élève';
+
+  @override
+  String get remapDone => 'Dossier rattaché : il repart vers le serveur.';
+
+  @override
+  String get remapAlreadyEnrolled =>
+      'Cet élève a déjà son dossier de l\'année sur la tablette : ouvrez-le et réactivez-le s\'il est désactivé.';
+
+  @override
+  String get remapFailed =>
+      'Le rattachement n\'a pas pu être enregistré. Réessayez.';
 }
