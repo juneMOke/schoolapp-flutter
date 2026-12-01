@@ -1,7 +1,9 @@
 import 'package:school_app_flutter/core/database/projections/enrollment_suspension_sql.dart';
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_dao_support.dart';
 import 'package:school_app_flutter/core/offline/outbox_dependency_gate.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/review_note.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/models/enrollment_local_models.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
@@ -46,6 +48,7 @@ class EnrollmentReadDao {
            s.surname AS surname, s.date_of_birth AS date_of_birth,
            s.gender AS gender, s.matriculation_number AS matriculation_number,
            e.academic_year_id AS academic_year_id,
+           e.review_note AS review_note,
            es.suspended_at AS suspended_at, es.reason AS suspension_reason,
            s.municipality AS municipality, s.neighborhood AS neighborhood,
            e.previous_school_name AS previous_school_name,
@@ -56,7 +59,12 @@ class EnrollmentReadDao {
            e.previous_rate AS previous_rate,
            e.previous_rank AS previous_rank,
            e.validated_previous_year AS validated_previous_year,
-           (SELECT GROUP_CONCAT(COALESCE(p.phone_number, ''), char(31))
+           (SELECT GROUP_CONCAT(
+                     COALESCE(p.phone_number, '') || COALESCE(
+                       (SELECT char(30) || GROUP_CONCAT(x.e164, char(30))
+                          FROM parent_secondary_phones x
+                         WHERE x.parent_id = p.id), ''),
+                     char(31))
               FROM student_parent sp JOIN parents p ON p.id = sp.parent_id
              WHERE sp.student_id = e.student_id) AS guardian_phones,
            (SELECT COUNT(*) FROM student_parent sp
@@ -112,6 +120,7 @@ class EnrollmentReadDao {
         dossierGaps: DossierCompleteness.missing(_completenessOf(r)),
         classroomId: r['classroom_id'] as String?,
         classroomName: r['classroom_name'] as String?,
+        reviewNote: ReviewNote.decode(r['review_note'] as String?),
       );
 
   /// Entrées de la règle R3 lues sur une ligne de [_listSelect]. Un tuteur
@@ -134,9 +143,15 @@ class EnrollmentReadDao {
         r['previous_rank'],
         r['validated_previous_year'],
       ],
+      // Un tuteur par segment (séparateur 31), ses numéros séparés par 30 :
+      // principal puis secondaires (R11) — tous comptent pour R3.
       guardianPhones: [
         for (var i = 0; i < count; i++)
-          [if (i < phones.length && phones[i].isNotEmpty) phones[i]],
+          [
+            if (i < phones.length)
+              for (final phone in phones[i].split('\x1E'))
+                if (phone.isNotEmpty) phone,
+          ],
       ],
     );
   }
@@ -365,6 +380,11 @@ class EnrollmentReadDao {
               link['relationship_type'] as String?,
             ),
             emergencyContact: (link['emergency_contact'] as int? ?? 0) != 0,
+            secondaryPhones: await secondaryPhonesOf(
+              _db,
+              link['parent_id'] as String,
+            ),
+            primaryGuardian: (link['primary_guardian'] as int? ?? 0) != 0,
           ),
         );
       }

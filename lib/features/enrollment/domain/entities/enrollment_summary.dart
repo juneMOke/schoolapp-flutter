@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/reenrollment_info.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/review_note.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/student/domain/entities/student_summary.dart';
 
@@ -60,6 +61,9 @@ class EnrollmentSummary extends Equatable {
   /// `null`.
   final ReenrollmentInfo? reenrollment;
 
+  /// Raisons « à vérifier » posées par un accusé (lecture LOCALE).
+  final List<ReviewNoteItem> reviewNote;
+
   const EnrollmentSummary({
     required this.enrollmentId,
     required this.enrollmentCode,
@@ -77,6 +81,7 @@ class EnrollmentSummary extends Equatable {
     this.classroomId,
     this.classroomName,
     this.reenrollment,
+    this.reviewNote = const [],
   });
 
   /// La même ligne, avec ce que la cohorte N-1 dit de l'élève.
@@ -98,6 +103,7 @@ class EnrollmentSummary extends Equatable {
         classroomId: classroomId,
         classroomName: classroomName,
         reenrollment: info,
+        reviewNote: reviewNote,
       );
 
   /// « Inscrit — à compléter » : dossier confirmé (pas un brouillon, pas un
@@ -159,5 +165,6 @@ class EnrollmentSummary extends Equatable {
     classroomId,
     classroomName,
     reenrollment,
+    reviewNote,
   ];
 }

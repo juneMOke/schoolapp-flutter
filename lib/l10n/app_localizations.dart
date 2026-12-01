@@ -40781,6 +40781,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arrears do not block re-enrollment: they remain due and appear in reminders.'**
   String get previousArrearsNotBlocking;
+
+  /// No description provided for @guardianPhonesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers'**
+  String get guardianPhonesTitle;
+
+  /// No description provided for @guardianPhonesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 3'**
+  String guardianPhonesCount(int count);
+
+  /// No description provided for @guardianPhonePrimaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Main · reminders and parent portal'**
+  String get guardianPhonePrimaryHint;
+
+  /// No description provided for @guardianPhonePrimaryBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get guardianPhonePrimaryBadge;
+
+  /// No description provided for @guardianPhoneAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a number'**
+  String get guardianPhoneAdd;
+
+  /// No description provided for @guardianPhoneMakePrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Make main'**
+  String get guardianPhoneMakePrimary;
+
+  /// No description provided for @guardianPhoneRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get guardianPhoneRemove;
+
+  /// No description provided for @guardianPhoneOneParentRule.
+  ///
+  /// In en, this message translates to:
+  /// **'A number belongs to one parent only: an existing parent\'s number cannot be added to another.'**
+  String get guardianPhoneOneParentRule;
+
+  /// No description provided for @guardianPhoneOwnedInline.
+  ///
+  /// In en, this message translates to:
+  /// **'Already assigned to {parent}: cannot be added here.'**
+  String guardianPhoneOwnedInline(String parent);
+
+  /// No description provided for @guardianPhoneOwnedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number already assigned to another parent'**
+  String get guardianPhoneOwnedTitle;
+
+  /// No description provided for @guardianPhoneOwnedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Number {phone} already belongs to {parent}: it cannot be added to this guardian. Remove it or enter another number.'**
+  String guardianPhoneOwnedBody(String phone, String parent);
+
+  /// No description provided for @guardianPhoneRemoveThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this number'**
+  String get guardianPhoneRemoveThis;
+
+  /// No description provided for @guardianLinkSameParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Same parent: link their record'**
+  String get guardianLinkSameParent;
+
+  /// No description provided for @guardianPhoneSharedInDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'Already entered for another guardian of this student.'**
+  String get guardianPhoneSharedInDossier;
+
+  /// No description provided for @guardianHomonymTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A parent with the same name already exists'**
+  String get guardianHomonymTitle;
+
+  /// No description provided for @guardianHomonymBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{parent} · {phones}. If this is the same person, link their record to avoid a duplicate.'**
+  String guardianHomonymBody(String parent, String phones);
+
+  /// No description provided for @guardianHomonymLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link their record'**
+  String get guardianHomonymLink;
+
+  /// No description provided for @guardianHomonymDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the same person'**
+  String get guardianHomonymDismiss;
+
+  /// No description provided for @guardianAlreadyInDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'This parent is already a guardian of this student.'**
+  String get guardianAlreadyInDossier;
+
+  /// No description provided for @guardianFooterLinkExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an existing parent'**
+  String get guardianFooterLinkExisting;
+
+  /// No description provided for @guardianNewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a new guardian'**
+  String get guardianNewAction;
+
+  /// No description provided for @guardianLinkFooterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A parent already known to the school is linked: their details stay unique and shared between their children.'**
+  String get guardianLinkFooterHint;
+
+  /// No description provided for @dossierReviewBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'To check'**
+  String get dossierReviewBadge;
+
+  /// No description provided for @dossierReviewPhoneOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Number {phone} was not saved: it already belongs to {parent}.'**
+  String dossierReviewPhoneOwned(String phone, String parent);
+
+  /// No description provided for @dossierReviewUnknownOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'another parent'**
+  String get dossierReviewUnknownOwner;
 }
 
 class _AppLocalizationsDelegate

@@ -113,10 +113,17 @@ class EnrollmentOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
   }
 
   /// Extrait le message d'un corps d'erreur `Error {code, message, details}`.
+  ///
+  /// Sans phrase, le `detailCode` tient lieu de motif (contrat v2 : les refus
+  /// des tuteurs — `DUPLICATE_GUARDIAN_IN_DOSSIER`, `TOO_MANY_PHONES`… — en
+  /// portent un) : un refus définitif doit toujours dire pourquoi.
   String? _validationMessage(DioException e) {
     final data = e.response?.data;
     if (data is Map && data['message'] is String) {
       return data['message'] as String;
+    }
+    if (data is Map && data['detailCode'] is String) {
+      return data['detailCode'] as String;
     }
     return null;
   }

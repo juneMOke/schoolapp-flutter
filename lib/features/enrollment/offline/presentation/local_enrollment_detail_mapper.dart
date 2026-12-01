@@ -64,6 +64,8 @@ EnrollmentDetail mapLocalToEnrollmentDetail(
               parent.relationshipType.apiValue,
             ),
             emergencyContact: parent.emergencyContact,
+            secondaryPhones: parent.secondaryPhones,
+            primaryGuardian: parent.primaryGuardian,
           ),
         )
         .toList(growable: false),

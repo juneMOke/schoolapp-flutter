@@ -337,7 +337,7 @@ void main() {
       // Liste initiale VIDE : l'étape s'ouvre sur l'état vide (zéro tuteur
       // permis, R2) ; « Ajouter » crée la carte blanche qu'on rattache.
       await pumpGuardianStep(tester, parents: const []);
-      await tester.tap(find.text('Ajouter un tuteur/responsable'));
+      await tester.tap(find.text('Saisir un nouveau tuteur'));
       await tester.pumpAndSettle();
 
       await ouvrirRechercheDepuisLaCarte(tester);

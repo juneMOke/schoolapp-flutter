@@ -180,6 +180,17 @@ class AmbiguousEmergencyContactFailure extends Failure {
     : super('Un seul tuteur peut être le contact d\'urgence de cet élève.');
 }
 
+/// Saisie de tuteurs contradictoire (Inscriptions v1) : [code] vaut
+/// `PHONE_SHARED_BETWEEN_GUARDIANS` (R13 entre deux tuteurs de l'élève),
+/// `DUPLICATE_GUARDIAN_IN_DOSSIER` (R14) ou `MULTIPLE_PRIMARY_GUARDIANS`.
+class GuardianInputContradictionFailure extends Failure {
+  final String code;
+  final String? phone;
+
+  const GuardianInputContradictionFailure(this.code, {this.phone})
+    : super(code);
+}
+
 /// Cause typée servie par le serveur dans l'enveloppe `ApiErrorResponse`.
 ///
 /// **Le statut seul ne suffit pas à décider.** Deux 400 peuvent appeler des

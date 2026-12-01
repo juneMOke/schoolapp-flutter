@@ -49,6 +49,7 @@ EnrollmentSummary localItemToEnrollmentSummary(LocalEnrollmentListItem item) =>
       dossierGaps: item.dossierGaps,
       classroomId: item.classroomId,
       classroomName: item.classroomName,
+      reviewNote: item.reviewNote,
       student: StudentSummary(
         id: item.studentId,
         firstName: item.firstName,

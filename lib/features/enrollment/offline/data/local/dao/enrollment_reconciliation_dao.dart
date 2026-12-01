@@ -273,6 +273,7 @@ class EnrollmentReconciliationDao {
         await _upsertSnapshotParent(txn, e.studentId, p, lwwMs, syncedAt),
     ];
     await _designateFrom(txn, e.studentId, agg.parents, resolvedParentIds);
+    await _primaryFrom(txn, e.studentId, agg.parents, resolvedParentIds);
     // L'agrégat porte l'ensemble COMPLET des tuteurs (contrat auto-suffisant) →
     // purge des liens vers des tuteurs SYNCED disparus du dossier serveur (les
     // liens vers un tuteur local protégé, non SYNCED, sont préservés).
@@ -476,6 +477,7 @@ class EnrollmentReconciliationDao {
           where: 'id = ? AND sync_status = ?',
           whereArgs: [p.id, SyncState.synced.dbValue],
         );
+        await _secondaryPhonesFrom(txn, p.id, p);
       }
     } else {
       // Rapprochement insensible au format d'écriture : le numéro pullé et
@@ -505,6 +507,7 @@ class EnrollmentReconciliationDao {
           'synced_at': syncedAt,
           'updated_at': lwwMs,
         }, conflictAlgorithm: ConflictAlgorithm.ignore);
+        await _secondaryPhonesFrom(txn, p.id, p);
       }
     }
 
@@ -543,6 +546,57 @@ class EnrollmentReconciliationDao {
       whereArgs: [studentId, parentId],
     );
     return parentId;
+  }
+
+  /// Numéros secondaires d'un tuteur SYNCED descendu (R11). Silence du
+  /// serveur (`phones` absent) = on ne touche à rien.
+  Future<void> _secondaryPhonesFrom(
+    DatabaseExecutor txn,
+    String parentId,
+    ParentSnapshotDto p,
+  ) async {
+    final secondaries = p.secondaryPhones;
+    if (secondaries == null) return;
+    await replaceSecondaryPhones(
+      txn,
+      parentId,
+      secondaries,
+      primary: p.phoneNumber,
+    );
+  }
+
+  /// Tuteur principal porté par l'agrégat, une fois TOUS ses liens écrits —
+  /// même passe démote-puis-promeut que le contact d'urgence, pour la même
+  /// raison (index partiel + `INSERT OR REPLACE`). Que des `null` : serveur
+  /// d'avant le champ, on ne touche à rien.
+  Future<void> _primaryFrom(
+    DatabaseExecutor txn,
+    String studentId,
+    List<ParentSnapshotDto> parents,
+    List<String> resolvedParentIds,
+  ) async {
+    String? designated;
+    var saysSomething = false;
+    for (var i = 0; i < parents.length && i < resolvedParentIds.length; i++) {
+      final flag = parents[i].primaryGuardian;
+      if (flag == null) continue;
+      saysSomething = true;
+      if (flag) designated = resolvedParentIds[i];
+    }
+    if (!saysSomething) return;
+    await txn.update(
+      'student_parent',
+      {'primary_guardian': 0},
+      where: 'student_id = ? AND primary_guardian = 1',
+      whereArgs: [studentId],
+    );
+    if (designated == null) return;
+    await txn.update(
+      'student_parent',
+      {'primary_guardian': 1},
+      where: 'student_id = ? AND parent_id = ?',
+      whereArgs: [studentId, designated],
+    );
   }
 
   /// Applique la désignation « contact d'urgence » portée par l'agrégat, une

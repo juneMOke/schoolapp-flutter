@@ -3,10 +3,7 @@ import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/session_write_gate.dart';
 import 'package:flutter/services.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_phone_input.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/relationship_type.dart';
@@ -17,7 +14,9 @@ class GuardianFieldsGrid extends StatelessWidget {
   final TextEditingController firstNameController;
   final TextEditingController lastNameController;
   final TextEditingController surnameController;
-  final TextEditingController phoneController;
+
+  /// Bloc « Téléphones n sur 3 » (`GuardianPhonesField`).
+  final Widget phonesField;
   final TextEditingController emailController;
   final RelationshipType selectedRelationshipType;
   final ValueChanged<RelationshipType> onRelationshipTypeChanged;
@@ -44,7 +43,7 @@ class GuardianFieldsGrid extends StatelessWidget {
     required this.firstNameController,
     required this.lastNameController,
     required this.surnameController,
-    required this.phoneController,
+    required this.phonesField,
     required this.emailController,
     required this.selectedRelationshipType,
     required this.onRelationshipTypeChanged,
@@ -98,14 +97,7 @@ class GuardianFieldsGrid extends StatelessWidget {
             ),
             fullWidth: true,
           ),
-        WizardGridField(
-          EteeloTextInput(
-            label: l10n.firstName,
-            controller: firstNameController,
-            required: true,
-            readOnly: !isEditable || identityReadOnly,
-          ),
-        ),
+        // R33 : Nom · Post-nom · Prénom, à la saisie aussi.
         WizardGridField(
           EteeloTextInput(
             label: l10n.lastName,
@@ -122,34 +114,15 @@ class GuardianFieldsGrid extends StatelessWidget {
           ),
         ),
         WizardGridField(
-          // **Facultatif (V117).** Un tuteur sans numéro existe au guichet — le
-          // parent qui n'a pas de ligne, celui qui vient inscrire l'enfant d'un
-          // frère — et l'exigence ne laissait qu'une issue : en inventer un.
-          //
-          // La mention dit ce que l'absence coûte, parce que ce n'est pas rien
-          // et que ça ne se devine pas : ni notification, ni portail parent, et
-          // pas de reprise pour la fratrie. L'opérateur tranche en connaissance
-          // de cause au lieu d'être bloqué.
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              EteeloPhoneInput(
-                label: l10n.phoneNumberLabel,
-                controller: phoneController,
-                readOnly: !isEditable || identityReadOnly,
-                dialCodeSemanticLabel: l10n.phoneNumberCountryCodeLabel,
-              ),
-              const SizedBox(height: AppDimensions.spacingXS),
-              Text(
-                l10n.guardianPhoneNumberOptionalNotice,
-                style: AppTextStyles.caption.copyWith(
-                  color: AppColors.textMuted,
-                ),
-              ),
-            ],
+          EteeloTextInput(
+            label: l10n.firstName,
+            controller: firstNameController,
+            required: true,
+            readOnly: !isEditable || identityReadOnly,
           ),
         ),
+        // R11 : jusqu'à trois numéros, dont un principal (bloc dédié).
+        WizardGridField(phonesField, fullWidth: true),
         WizardGridField(
           EteeloTextInput(
             label: l10n.emailLabel,

@@ -60,6 +60,8 @@ class ParentLocalModel {
   LocalParent toEntity(
     OfflineRelationshipType relationshipType, {
     bool emergencyContact = false,
+    List<String> secondaryPhones = const [],
+    bool primaryGuardian = false,
   }) => LocalParent(
     id: id,
     firstName: firstName,
@@ -70,6 +72,8 @@ class ParentLocalModel {
     identificationNumber: identificationNumber,
     relationshipType: relationshipType,
     emergencyContact: emergencyContact,
+    secondaryPhones: secondaryPhones,
+    primaryGuardian: primaryGuardian,
     syncState: SyncState.fromDbValue(syncStatus),
   );
 }

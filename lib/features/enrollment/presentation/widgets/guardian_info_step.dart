@@ -1,5 +1,8 @@
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_step_drafts.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/probe_guardian_use_case.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/parent_item_probe.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
@@ -126,13 +129,16 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
   /// conflit : dans les deux cas, la composition des tuteurs ne bouge pas.
   bool get _isBusy => _isBatchSaving || _isConflictDialogOpen;
 
+  /// Sonde des parents connus (R13, R15) ; absente si non enregistrée (tests
+  /// d'écran sans base).
+  late final ParentItemProbe? _probe =
+      getIt.isRegistered<ProbeGuardianUseCase>()
+      ? ParentItemProbe(getIt<ProbeGuardianUseCase>())
+      : null;
+
   bool get _canSave => _stepState.canSave;
   StepFormState get _stepState =>
       StepFormState(dirty: _isDirty, valid: _isValid, saving: _isSaving);
-
-  String _normalizeEmailForApi(String rawEmail) {
-    return rawEmail.trim().toLowerCase();
-  }
 
   void submitForm() => _onSave();
 
@@ -192,9 +198,17 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
         final primaryStillExists =
             _primaryParentId != null &&
             _editableParentDetails.any((p) => p.id == _primaryParentId);
-        _primaryParentId = primaryStillExists
+        // Le tuteur principal est STOCKÉ (Inscriptions v1) : relu du dossier
+        // au chargement ; sans désignation, le premier — comme le serveur.
+        final storedPrimary = _editableParentDetails
+            .where((p) => p.primaryGuardian)
+            .map((p) => p.id)
+            .firstOrNull;
+        _primaryParentId = resetSnapshot && storedPrimary != null
+            ? storedPrimary
+            : primaryStillExists
             ? _primaryParentId
-            : _editableParentDetails.first.id;
+            : (storedPrimary ?? _editableParentDetails.first.id);
 
         // La désignation vient du dossier, pas d'un défaut : contrairement au
         // tuteur principal, aucune carte n'est désignée d'office. Personne à
@@ -324,52 +338,13 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     _recomputeFormState();
   }
 
-  List<String> _buildValidationErrors(AppLocalizations l10n) {
-    final errors = <String>[];
-
-    for (var i = 0; i < _editableParentDetails.length; i++) {
-      final parent = _editableParentDetails[i];
-      final value = _currentValuesByParentId[parent.id];
-      if (value == null) continue;
-
-      if (value.firstName.trim().isEmpty) {
-        errors.add(
-          'Gardien ${i + 1}: ${l10n.requiredFieldError(l10n.firstName)}',
-        );
-      }
-      if (value.lastName.trim().isEmpty) {
-        errors.add(
-          'Gardien ${i + 1}: ${l10n.requiredFieldError(l10n.lastName)}',
-        );
-      }
-      // Le téléphone VIDE ne se reproche plus (V117) : ne rien mettre est une
-      // décision. Seul un numéro entamé et incomplet reste une faute de frappe,
-      // et c'est la branche ci-dessous qui la dit.
-      if (!ParentItemValue.isPhoneAcceptable(
-        value.phoneNumber,
-        initialPhone: parent.phoneNumber,
-      )) {
-        errors.add(
-          'Gardien ${i + 1}: '
-          '${l10n.phoneNumberInvalidError(PhoneCountry.congoDrc.nationalLength)}',
-        );
-      }
-      if (value.email.trim().isNotEmpty &&
-          !ParentItemValue.isEmailValid(value.email)) {
-        errors.add('Gardien ${i + 1}: ${l10n.pleaseEnterValidEmail}');
-      }
-    }
-
-    if (_editableParentDetails.isNotEmpty &&
-        (_primaryParentId == null ||
-            !_editableParentDetails.any(
-              (parent) => parent.id == _primaryParentId,
-            ))) {
-      errors.add(l10n.guardianPrimaryRequiredHint);
-    }
-
-    return errors;
-  }
+  List<String> _buildValidationErrors(AppLocalizations l10n) =>
+      guardianValidationErrors(
+        l10n,
+        parents: _editableParentDetails,
+        values: _currentValuesByParentId,
+        primaryParentId: _primaryParentId,
+      );
 
   void _onSave() {
     if (!widget.isEditable) return;
@@ -428,43 +403,14 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
   /// d'unicité téléphone et soit polluerait `parents` d'une fiche vide, soit
   /// ferait échouer un rattachement légitime avec un conflit incompréhensible
   /// dès qu'une 2ᵉ ligne vide existe ailleurs en base.
-  List<ConfirmParentDraft> _buildConfirmParentDrafts() {
-    return _editableParentDetails
-        .map((parent) {
-          final value = _currentValuesByParentId[parent.id];
-          if (value == null || !value.isValid) return null;
-          return ConfirmParentDraft(
-            id: parent.id,
-            isLinkedToExisting: _linkedFromSearchParentIds.contains(parent.id),
-            firstName: value.firstName.trim(),
-            lastName: value.lastName.trim(),
-            surname: value.surname.trim().isEmpty ? null : value.surname.trim(),
-            // `null` et non `''` : le formulaire travaille sur des chaînes, la
-            // base et le fil ne connaissent que l'absence. Un `''` écrit ici
-            // annulerait toute la normalisation du palier — et ferait se
-            // reconnaître entre eux tous les tuteurs sans numéro.
-            phoneNumber: value.phoneNumber.trim().isEmpty
-                ? null
-                : value.phoneNumber.trim(),
-            email: value.email.trim().isEmpty
-                ? null
-                : _normalizeEmailForApi(value.email),
-            relationshipType: value.relationshipType.name.toUpperCase(),
-            // **Tri-état.** Tant que l'écran n'a pas touché à la désignation,
-            // il n'en dit rien — `null`, pas `false` : le serveur lit
-            // l'absence comme « ne touche à rien », et un `false` projeté
-            // partout retirerait une désignation faite depuis un autre poste.
-            // Une fois l'écran passé par là, il dit tout : `true` sur le
-            // désigné, `false` sur les autres, ce qui rend le RETRAIT
-            // exprimable.
-            emergencyContact: _emergencyContactTouched
-                ? parent.id == _emergencyContactParentId
-                : null,
-          );
-        })
-        .whereType<ConfirmParentDraft>()
-        .toList(growable: false);
-  }
+  List<ConfirmParentDraft> _buildConfirmParentDrafts() => confirmParentDraftsOf(
+    parents: _editableParentDetails,
+    values: _currentValuesByParentId,
+    linkedFromSearch: _linkedFromSearchParentIds,
+    primaryParentId: _primaryParentId,
+    emergencyContactTouched: _emergencyContactTouched,
+    emergencyContactParentId: _emergencyContactParentId,
+  );
 
   void _onDraftSaved() {
     setState(() {
@@ -548,8 +494,9 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     _linkFoundParent(found, replacedParentId: conflictedParentId);
   }
 
-  void _onAddGuardian() {
-    if (!widget.isEditable || _isBusy) return;
+  /// Ajoute une carte vide et rend son id (`null` si rien n'a été ajouté).
+  String? _onAddGuardian() {
+    if (!widget.isEditable || _isBusy) return null;
 
     final draftId = getIt<IdGenerator>().newId();
     final draftParent = ParentSummary(
@@ -584,6 +531,7 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     });
 
     _recomputeFormState();
+    return draftId;
   }
 
   /// Ouvre la recherche d'une fiche existante POUR LA CARTE [targetParentId].
@@ -600,6 +548,22 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     if (!mounted || found == null) return;
 
     _linkFoundParent(found, replacedParentId: targetParentId);
+  }
+
+  /// Pied d'étape « Rattacher un parent existant » : une carte neuve, aussitôt
+  /// rattachée à la fiche choisie. Recherche abandonnée : la carte vide
+  /// disparaît, rien n'a été écrit.
+  Future<void> _onLinkExistingFromFooter() async {
+    if (!widget.isEditable || _isBusy) return;
+    final cardId = _onAddGuardian();
+    if (cardId == null) return;
+    final found = await showParentSearchDialog(context: context);
+    if (!mounted) return;
+    if (found == null) {
+      _onRemoveGuardian(cardId);
+      return;
+    }
+    _linkFoundParent(found, replacedParentId: cardId);
   }
 
   /// Substitue [found] à la carte [replacedParentId] : identité, téléphone et
@@ -648,6 +612,7 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
       phoneNumber: found.phoneNumber,
       email: found.email ?? '',
       relationshipType: keptRelationshipType,
+      secondaryPhones: found.secondaryPhones,
     );
 
     setState(() {
@@ -936,6 +901,14 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
       onSave: _onSave,
       isEditable: widget.isEditable && _canWrite(context),
       identityLockedParentIds: _linkedFromSearchParentIds,
+      phonesByParentId: {
+        for (final entry in _currentValuesByParentId.entries)
+          entry.key: entry.value.allPhones,
+      },
+      probe: _probe,
+      onLinkParent: (cardId, found) =>
+          _linkFoundParent(found, replacedParentId: cardId),
+      onLinkExistingFromFooter: _onLinkExistingFromFooter,
     );
   }
 }

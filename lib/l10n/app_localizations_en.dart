@@ -26855,4 +26855,95 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get previousArrearsNotBlocking =>
       'Arrears do not block re-enrollment: they remain due and appear in reminders.';
+
+  @override
+  String get guardianPhonesTitle => 'Phone numbers';
+
+  @override
+  String guardianPhonesCount(int count) {
+    return '$count of 3';
+  }
+
+  @override
+  String get guardianPhonePrimaryHint => 'Main · reminders and parent portal';
+
+  @override
+  String get guardianPhonePrimaryBadge => 'Main';
+
+  @override
+  String get guardianPhoneAdd => 'Add a number';
+
+  @override
+  String get guardianPhoneMakePrimary => 'Make main';
+
+  @override
+  String get guardianPhoneRemove => 'Remove';
+
+  @override
+  String get guardianPhoneOneParentRule =>
+      'A number belongs to one parent only: an existing parent\'s number cannot be added to another.';
+
+  @override
+  String guardianPhoneOwnedInline(String parent) {
+    return 'Already assigned to $parent: cannot be added here.';
+  }
+
+  @override
+  String get guardianPhoneOwnedTitle =>
+      'Number already assigned to another parent';
+
+  @override
+  String guardianPhoneOwnedBody(String phone, String parent) {
+    return 'Number $phone already belongs to $parent: it cannot be added to this guardian. Remove it or enter another number.';
+  }
+
+  @override
+  String get guardianPhoneRemoveThis => 'Remove this number';
+
+  @override
+  String get guardianLinkSameParent => 'Same parent: link their record';
+
+  @override
+  String get guardianPhoneSharedInDossier =>
+      'Already entered for another guardian of this student.';
+
+  @override
+  String get guardianHomonymTitle =>
+      'A parent with the same name already exists';
+
+  @override
+  String guardianHomonymBody(String parent, String phones) {
+    return '$parent · $phones. If this is the same person, link their record to avoid a duplicate.';
+  }
+
+  @override
+  String get guardianHomonymLink => 'Link their record';
+
+  @override
+  String get guardianHomonymDismiss => 'Not the same person';
+
+  @override
+  String get guardianAlreadyInDossier =>
+      'This parent is already a guardian of this student.';
+
+  @override
+  String get guardianFooterLinkExisting => 'Link an existing parent';
+
+  @override
+  String get guardianNewAction => 'Enter a new guardian';
+
+  @override
+  String get guardianLinkFooterHint =>
+      'A parent already known to the school is linked: their details stay unique and shared between their children.';
+
+  @override
+  String get dossierReviewBadge => 'To check';
+
+  @override
+  String dossierReviewPhoneOwned(String phone, String parent) {
+    return 'Number $phone was not saved: it already belongs to $parent.';
+  }
+
+  @override
+  String get dossierReviewUnknownOwner => 'another parent';
 }

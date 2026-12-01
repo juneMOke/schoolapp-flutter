@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_review_badge.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/re_registration/reenrollment_badges.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
@@ -160,6 +161,8 @@ class EnrollmentResultCard extends StatelessWidget {
             child: ArrearsBadge(info: info),
           ),
         ],
+        if (enrollment.reviewNote.isNotEmpty)
+          DossierReviewBadge(items: enrollment.reviewNote),
         // R3 : « À compléter », les manques au survol.
         if (enrollment.isIncomplete && !enrollment.isSuspended)
           Tooltip(

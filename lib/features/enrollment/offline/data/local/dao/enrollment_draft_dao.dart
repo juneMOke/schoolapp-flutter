@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_dao_support.dart';
@@ -368,20 +369,33 @@ class EnrollmentDraftDao {
       throw AmbiguousEmergencyContactException(studentId, designatedCount);
     }
 
+    // Tuteur principal, R13 et R14 : contradictions internes à la saisie,
+    // refusées avant toute écriture (sous `INSERT OR REPLACE`, l'index
+    // partiel du tuteur principal supprimerait le lien en conflit).
+    // Le semis RE/PRE (sans garde téléphone) garde sa dédup fratrie
+    // silencieuse : seule l'étape Tuteurs se voit opposer R13/R14.
+    _checkGuardianContradictions(parents, inputGuards: enforcePhoneUniqueness);
+
     // **Lu AVANT la purge.** Ce remplacement efface tous les liens de l'élève
     // pour les réécrire : sans cette photo, un draft qui ne dit rien du contact
     // d'urgence (`null`) effacerait la désignation en place à chaque passage
     // sur l'étape Tuteurs. « Ne rien dire » doit valoir « ne touche à rien »
     // ici comme sur le fil.
+    final previousLinks = await txn.query(
+      'student_parent',
+      columns: const ['parent_id', 'emergency_contact', 'primary_guardian'],
+      where: 'student_id = ?',
+      whereArgs: [studentId],
+    );
     final previousDesignation = <String, bool>{
-      for (final link in await txn.query(
-        'student_parent',
-        columns: const ['parent_id', 'emergency_contact'],
-        where: 'student_id = ?',
-        whereArgs: [studentId],
-      ))
+      for (final link in previousLinks)
         link['parent_id'] as String:
             (link['emergency_contact'] as int? ?? 0) != 0,
+    };
+    final previousPrimary = <String, bool>{
+      for (final link in previousLinks)
+        link['parent_id'] as String:
+            (link['primary_guardian'] as int? ?? 0) != 0,
     };
 
     // **Lue AVANT la purge, elle aussi**, et pour une raison voisine : c'est la
@@ -411,6 +425,7 @@ class EnrollmentDraftDao {
       where: 'student_id = ?',
       whereArgs: [studentId],
     );
+    final primaryChosen = parents.any((d) => d.primaryGuardian == true);
     for (final draft in parents) {
       final resolvedId = enforcePhoneUniqueness
           ? await upsertDraftGuardianParent(
@@ -418,6 +433,7 @@ class EnrollmentDraftDao {
               draft.parent,
               linkedToExisting: draft.linkedToExisting,
               asDraft: true,
+              secondaryPhones: draft.secondaryPhones,
             )
           : await upsertParentByPhone(
               txn,
@@ -427,12 +443,57 @@ class EnrollmentDraftDao {
             );
       final designated =
           draft.emergencyContact ?? previousDesignation[resolvedId] ?? false;
+      // Un `true` explicite ailleurs démote ce tuteur ; `null` garde ce qui
+      // était en base, sauf si un autre vient d'être désigné.
+      final primary = switch (draft.primaryGuardian) {
+        final bool flag => flag,
+        null => !primaryChosen && (previousPrimary[resolvedId] ?? false),
+      };
       await txn.insert('student_parent', {
         'student_id': studentId,
         'parent_id': resolvedId,
         'relationship_type': draft.relationshipType,
         'emergency_contact': designated ? 1 : 0,
+        'primary_guardian': primary ? 1 : 0,
       }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
+  }
+
+  /// R13 entre deux tuteurs d'un même élève, R14 (même fiche deux fois) et
+  /// « au plus un tuteur principal ».
+  static void _checkGuardianContradictions(
+    List<ParentDraft> parents, {
+    required bool inputGuards,
+  }) {
+    if (parents.where((d) => d.primaryGuardian == true).length > 1) {
+      throw const GuardianInputContradictionException(
+        GuardianInputContradictionException.multiplePrimary,
+      );
+    }
+    if (!inputGuards) return;
+    final ids = <String>{};
+    for (final draft in parents) {
+      if (!ids.add(draft.parent.id)) {
+        throw const GuardianInputContradictionException(
+          GuardianInputContradictionException.duplicateGuardian,
+        );
+      }
+    }
+    final seen = <String>[];
+    for (final draft in parents) {
+      final own = <String>[];
+      for (final raw in [draft.parent.phoneNumber, ...draft.secondaryPhones]) {
+        final phone = raw?.trim() ?? '';
+        if (phone.isEmpty) continue;
+        if (seen.any((other) => PhoneNumberFormat.sameNumber(other, phone))) {
+          throw GuardianInputContradictionException(
+            GuardianInputContradictionException.sharedPhone,
+            phone: phone,
+          );
+        }
+        own.add(phone);
+      }
+      seen.addAll(own);
     }
   }
 
@@ -521,6 +582,8 @@ class EnrollmentDraftDao {
             // à `null` veut dire « cette étape n'en parle pas » et laisse la
             // valeur en base intacte — mais ici, la base a déjà tranché.
             emergencyContact: (link['emergency_contact'] as int? ?? 0) != 0,
+            secondaryPhones: await secondaryPhonesOf(txn, parent.id),
+            primaryGuardian: (link['primary_guardian'] as int? ?? 0) != 0,
           ),
         );
       }

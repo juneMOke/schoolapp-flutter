@@ -25,13 +25,8 @@ extension EnrollmentDetailCompleteness on EnrollmentDetail {
           school.previousRank,
           school.validatedPreviousYear,
         ],
-        guardianPhones: [
-          for (final parent in parentDetails)
-            [
-              if ((parent.phoneNumber ?? '').trim().isNotEmpty)
-                parent.phoneNumber!,
-            ],
-        ],
+        // R11 : principal et secondaires comptent tous pour R3.
+        guardianPhones: [for (final parent in parentDetails) parent.allPhones],
       ),
     );
   }

@@ -373,6 +373,9 @@ void main() {
           'lastName',
           'surname',
           'phoneNumber',
+          // R11 (contrat v2) : la liste complète des numéros, principal en
+          // tête, dès qu'il y a un principal.
+          'phones',
           'relationshipType',
           'email',
         ]),

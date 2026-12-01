@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/buttons/secondary_button.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_empty_state.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_parent.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_step_footer.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/parent_item.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/parent_item_probe.dart';
 import 'package:school_app_flutter/features/student/domain/entities/parent_summary.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/session_write_gate.dart';
@@ -42,6 +43,19 @@ class GuardianInfoStepBody extends StatelessWidget {
   /// leurs champs d'identité s'affichent en lecture seule (voir [ParentItem]).
   final Set<String> identityLockedParentIds;
 
+  /// Numéros saisis de chaque carte (principal en tête) : R13 entre deux
+  /// tuteurs du même élève.
+  final Map<String, List<String>> phonesByParentId;
+
+  /// Sonde des parents connus (R13, R15) ; `null` = pas de sonde.
+  final ParentItemProbe? probe;
+
+  /// « Rattacher sa fiche » depuis l'alerte d'une carte.
+  final void Function(String cardId, LocalParent parent)? onLinkParent;
+
+  /// Pied d'étape : « Rattacher un parent existant » (nouvelle carte + recherche).
+  final VoidCallback? onLinkExistingFromFooter;
+
   const GuardianInfoStepBody({
     super.key,
     required this.parentDetails,
@@ -62,7 +76,16 @@ class GuardianInfoStepBody extends StatelessWidget {
     required this.onSave,
     this.isEditable = true,
     this.identityLockedParentIds = const <String>{},
+    this.phonesByParentId = const {},
+    this.probe,
+    this.onLinkParent,
+    this.onLinkExistingFromFooter,
   });
+
+  List<String> _otherPhones(String parentId) => [
+    for (final entry in phonesByParentId.entries)
+      if (entry.key != parentId) ...entry.value,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -141,9 +164,18 @@ class GuardianInfoStepBody extends StatelessWidget {
                         : null,
                     isEditable: isEditable,
                     identityLocked: identityLockedParentIds.contains(parent.id),
+                    otherGuardianPhones: _otherPhones(parent.id),
+                    probe: probe,
+                    onLinkParentRequested: onLinkParent == null
+                        ? null
+                        : (found) => onLinkParent!(parent.id, found),
                   ),
                 );
               }),
+            GuardianStepFooter(
+              onLinkExisting: canAddParent ? onLinkExistingFromFooter : null,
+              onNewGuardian: canAddParent ? onAddParent : null,
+            ),
             if (showInlineSaveButton)
               Padding(
                 padding: const EdgeInsets.only(top: 16),
@@ -205,40 +237,6 @@ class GuardianInfoStepBody extends StatelessWidget {
       ],
     );
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final stack =
-            constraints.maxWidth < AppBreakpoints.guardianHeaderRowMin;
-        // « Ajouter » est désormais la SEULE action de l'en-tête : le
-        // rattachement d'une fiche connue a rejoint la carte qu'il remplace
-        // (voir [GuardianLinkExistingBanner]).
-        final addButton = SecondaryButton(
-          onPressed: canAddParent ? onAddParent : null,
-          icon: Icons.person_add_alt_1_rounded,
-          label: l10n.guardianAddAction,
-          // Empilé (téléphone) : bouton pleine largeur ; en ligne : intrinsèque.
-          fullWidth: stack,
-        );
-
-        if (stack) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              titleBlock,
-              const SizedBox(height: AppSpacing.md),
-              addButton,
-            ],
-          );
-        }
-
-        return Row(
-          children: [
-            Expanded(child: titleBlock),
-            const SizedBox(width: AppSpacing.md),
-            addButton,
-          ],
-        );
-      },
-    );
+    return titleBlock;
   }
 }

@@ -49,48 +49,48 @@ void main() {
     ),
   );
 
+  // Spec Inscriptions v1 §4.8 : les deux gestes vivent au PIED de l'étape,
+  // « Rattacher un parent existant » · « Saisir un nouveau tuteur ».
+  const linkLabel = 'Rattacher un parent existant';
+  const newLabel = 'Saisir un nouveau tuteur';
+
+  testWidgets('Téléphone (<520px) : les deux gestes du pied sont empilés', (
+    tester,
+  ) async {
+    await tester.pumpWidget(harness(360));
+    await tester.pumpAndSettle();
+
+    final linkBottom = tester.getBottomLeft(find.text(linkLabel)).dy;
+    final newTop = tester.getTopLeft(find.text(newLabel)).dy;
+    expect(newTop, greaterThan(linkBottom));
+    expect(
+      tester.getTopLeft(find.text(linkLabel)).dy,
+      greaterThan(tester.getBottomLeft(find.text(title)).dy),
+    );
+  });
+
+  testWidgets('Large (>=520px) : les deux gestes côte à côte', (tester) async {
+    setTestWindow(tester, kDefaultTestWindow);
+    await tester.pumpWidget(harness(800));
+    await tester.pumpAndSettle();
+
+    final linkCenter = tester.getCenter(find.text(linkLabel));
+    final newCenter = tester.getCenter(find.text(newLabel));
+    expect((linkCenter.dy - newCenter.dy).abs(), lessThan(1));
+    expect(newCenter.dx, greaterThan(linkCenter.dx));
+  });
+
   testWidgets(
-    'Téléphone (<520px) : titre et bouton empilés (bouton sous le titre)',
+    'l\'en-tête ne porte plus d\'action : le pied seul ajoute ou rattache',
     (tester) async {
-      await tester.pumpWidget(harness(360));
-      await tester.pumpAndSettle();
-
-      final titleBottom = tester.getBottomLeft(find.text(title)).dy;
-      final buttonTop = tester.getTopLeft(find.text(buttonLabel)).dy;
-      // Empilé : le bouton est sous le bloc titre.
-      expect(buttonTop, greaterThan(titleBottom));
-    },
-  );
-
-  testWidgets(
-    'Large (>=520px) : titre et bouton sur la même ligne (bouton à droite)',
-    (tester) async {
-      setTestWindow(tester, kDefaultTestWindow);
-      await tester.pumpWidget(harness(800));
-      await tester.pumpAndSettle();
-
-      final titleCenterY = tester.getCenter(find.text(title)).dy;
-      final buttonCenterY = tester.getCenter(find.text(buttonLabel)).dy;
-      final titleX = tester.getTopLeft(find.text(title)).dx;
-      final buttonX = tester.getTopLeft(find.text(buttonLabel)).dx;
-
-      // En ligne : même bande verticale (approx.) et bouton à droite du titre.
-      expect((buttonCenterY - titleCenterY).abs(), lessThan(60));
-      expect(buttonX, greaterThan(titleX));
-    },
-  );
-
-  testWidgets(
-    'l\'en-tête ne porte plus de recherche : « Ajouter » est sa seule action',
-    (tester) async {
+      var added = 0;
       await tester.pumpWidget(harness(800, parents: const [parent]));
       await tester.pumpAndSettle();
 
-      // L'ancienne loupe d'en-tête (icône seule + tooltip) a disparu : le
-      // rattachement d'une fiche connue se déclenche depuis la carte.
-      expect(find.byIcon(Icons.search_rounded), findsNothing);
       expect(find.byTooltip('Rechercher un parent'), findsNothing);
-      expect(find.text(buttonLabel), findsOneWidget);
+      expect(find.text(buttonLabel), findsNothing);
+      expect(find.text(newLabel), findsOneWidget);
+      expect(added, 0);
     },
   );
 

@@ -81,6 +81,16 @@ class EnrollmentAggregateRequest {
               // partageraient.
               if ((p.phoneNumber ?? '').trim().isNotEmpty)
                 'phoneNumber': p.phoneNumber!.trim(),
+              // R11 (contrat v2) : la liste complète, principal en tête, un seul
+              // `primary`. `phoneNumber` reste le principal pour les serveurs
+              // d'avant la v1. Omise sans numéro principal : un secondaire seul
+              // n'existe pas.
+              if ((p.phoneNumber ?? '').trim().isNotEmpty)
+                'phones': [
+                  {'number': p.phoneNumber!.trim(), 'primary': true},
+                  for (final phone in p.secondaryPhones)
+                    {'number': phone.trim(), 'primary': false},
+                ],
               'relationshipType': p.relationshipType,
               'email': p.email,
               // **Omis quand nul, jamais aplati en `false`.** Le serveur lit
@@ -89,6 +99,8 @@ class EnrollmentAggregateRequest {
               // désigné depuis un autre poste, sans que personne l'ait demandé.
               if (p.emergencyContact != null)
                 'emergencyContact': p.emergencyContact,
+              if (p.primaryGuardian != null)
+                'primaryGuardian': p.primaryGuardian,
             },
           )
           .toList(),
