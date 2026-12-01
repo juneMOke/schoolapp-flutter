@@ -1,3 +1,8 @@
+import 'dart:async';
+
+import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_repository.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/re_registration/class_reenrollment_banner.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/re_registration/re_registration_arrears_filter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,12 +47,27 @@ class _ReRegistrationsPageState extends State<ReRegistrationsPage> {
       ..add(const LocalListDossierFilterChanged(DossierFilter.all))
       ..add(const LocalListClassroomFilterChanged(null))
       ..add(const LocalListArrearsFilterChanged(ArrearsFilter.all));
+    _batchChanges = getIt<ReenrollmentBatchRepository>().changes.listen((_) {
+      if (!mounted) return;
+      context.read<EnrollmentLocalListBloc>().add(
+        const LocalListRefreshRequested(),
+      );
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<AcademicYearPreviousContextBloc>().add(
         const AcademicYearPreviousContextRequested(),
       );
     });
+  }
+
+  /// Un lot tranché par le serveur (ou mis en file) : la liste se relit.
+  StreamSubscription<void>? _batchChanges;
+
+  @override
+  void dispose() {
+    _batchChanges?.cancel();
+    super.dispose();
   }
 
   @override
@@ -73,14 +93,23 @@ class _ReRegistrationsPageState extends State<ReRegistrationsPage> {
             return const SizedBox.shrink();
           }
 
-          return EnrollmentResultsBar(
-            count: state.summariesTotalElements,
-            isLoading: state.summariesStatus == EnrollmentLoadStatus.loading,
-            onRefresh: screenCtx.onRefreshRequested,
-            showStatusBadge: false,
-            onViewModeChanged: _onViewModeChanged,
-            currentViewMode: _preferredViewMode,
-            extraActions: const [PhotoSessionButton()],
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              EnrollmentResultsBar(
+                count: state.summariesTotalElements,
+                isLoading:
+                    state.summariesStatus == EnrollmentLoadStatus.loading,
+                onRefresh: screenCtx.onRefreshRequested,
+                showStatusBadge: false,
+                onViewModeChanged: _onViewModeChanged,
+                currentViewMode: _preferredViewMode,
+                extraActions: const [PhotoSessionButton()],
+              ),
+              // R23 : la classe entière se réinscrit d'un geste.
+              const ClassReenrollmentBanner(),
+            ],
           );
         },
         // Routage du tap (option b : éditable ⟺ brouillon DRAFT) :

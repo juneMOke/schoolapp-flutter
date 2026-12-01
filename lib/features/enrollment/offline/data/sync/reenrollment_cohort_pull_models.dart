@@ -80,6 +80,9 @@ class ReenrollmentCandidateDto {
   /// Inscription de l'année cible, s'il en a déjà une.
   final String? reenrolledEnrollmentId;
 
+  /// Inscription N-1 : ce que vise le geste d'issue (ajourné).
+  final String? previousEnrollmentId;
+
   /// Reste dû N-1 ligne par frais, dans la devise de la créance.
   final List<PreviousBalanceLineDto> previousBalanceLines;
 
@@ -104,6 +107,7 @@ class ReenrollmentCandidateDto {
     this.adjourned = false,
     this.lastLevel = false,
     this.reenrolledEnrollmentId,
+    this.previousEnrollmentId,
     this.previousBalanceLines = const [],
   });
 
@@ -140,6 +144,7 @@ class ReenrollmentCandidateDto {
         (j['adjourned'] as bool?) ?? (j['outcome'] as String?) == 'ADJOURNED',
     lastLevel: (j['lastLevel'] as bool?) ?? false,
     reenrolledEnrollmentId: j['reenrolledEnrollmentId'] as String?,
+    previousEnrollmentId: j['previousEnrollmentId'] as String?,
     previousBalanceLines: [
       for (final raw
           in (j['previousBalanceLines'] as List<dynamic>? ?? const []))

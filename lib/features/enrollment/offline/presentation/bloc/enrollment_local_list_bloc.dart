@@ -64,6 +64,12 @@ class EnrollmentLocalListBloc
   List<EnrollmentSummary> get loadedSummaries =>
       List<EnrollmentSummary>.unmodifiable(_cache);
 
+  /// Tout le résultat de la dernière requête, AVANT les filtres de résultat
+  /// (désactivés, Dossier, Classe, Arriérés) : la réinscription d'une
+  /// classe porte sur la classe entière, pas sur la vue filtrée.
+  List<EnrollmentSummary> get allSummaries =>
+      List<EnrollmentSummary>.unmodifiable(_all);
+
   EnrollmentLocalListBloc({
     required GetLocalEnrollmentsUseCase getEnrollments,
     required SearchLocalEnrollmentsUseCase search,
@@ -375,6 +381,7 @@ class EnrollmentLocalListBloc
           (r) => EnrollmentLocalListProjector.projectReenrollment(
             candidates: r.candidates,
             localDossiers: r.localDossiers,
+            batchLines: r.batchLines,
             firstName: query.firstName,
             lastName: query.lastName,
             surname: query.surname,

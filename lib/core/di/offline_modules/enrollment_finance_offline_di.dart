@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/repositories/previous_arrears_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/previous_arrears_repository.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/get_previous_arrears_use_case.dart';
@@ -303,6 +304,7 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
       idGenerator: getIt<IdGenerator>(),
       syncEngine: getIt<SyncEngine>(),
       currentUser: getIt<CurrentUserContext>(),
+      batchDao: ReenrollmentBatchDao(getIt<Database>()),
     ),
   );
   getIt.registerLazySingleton<FinanceOfflineRepository>(

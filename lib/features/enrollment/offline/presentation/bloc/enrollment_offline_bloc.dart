@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/domain/rules/reenrollment_ids.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -195,7 +196,19 @@ class EnrollmentOfflineBloc
         candidate: c,
         academicYearId: event.academicYearId,
       );
-      await _seedAndEmit(seed, enrollmentId: null, emit: emit);
+      // Id déterministe (contrat Inscriptions v1) : le même que celui d'un
+      // lot de classe, pour qu'un élève réinscrit seul puis compris dans le
+      // lot converge sur un seul dossier.
+      await _seedAndEmit(
+        seed,
+        enrollmentId: event.academicYearId.isEmpty
+            ? null
+            : ReenrollmentIds.enrollmentId(
+                studentId: event.studentId,
+                targetAcademicYearId: event.academicYearId,
+              ),
+        emit: emit,
+      );
     });
   }
 

@@ -40,6 +40,45 @@ class ArrearsBadge extends StatelessWidget {
   }
 }
 
+/// État de la ligne de réinscription par classe de l'élève (R23) : en
+/// attente d'envoi, réinscrit, ou refusée (le code au survol). Rien sans
+/// ligne.
+class ReenrollmentBatchBadge extends StatelessWidget {
+  final ReenrollmentInfo info;
+
+  const ReenrollmentBatchBadge({super.key, required this.info});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final pill = switch (info.batchStatus) {
+      'PENDING' => _Pill(
+        icon: Icons.schedule_rounded,
+        label: l10n.reenrollBatchPending,
+        ink: AppColors.warningInk,
+        soft: AppColors.feeStatusPartialSoft,
+      ),
+      'APPLIED' || 'ALREADY_ENROLLED' => _Pill(
+        icon: Icons.check_rounded,
+        label: l10n.enrollmentReRegisteredBadge,
+        ink: AppColors.success,
+        soft: AppColors.feeStatusPaidSoft,
+      ),
+      'REJECTED' => Tooltip(
+        message: info.batchCode ?? '',
+        child: _Pill(
+          icon: Icons.block_rounded,
+          label: l10n.reenrollBatchRejected,
+          ink: AppColors.error,
+          soft: AppColors.feeStatusDueSoft,
+        ),
+      ),
+      _ => null,
+    };
+    return pill ?? const SizedBox.shrink();
+  }
+}
+
 /// « Ajourné · en attente » (R24) : seconde session non tranchée.
 class AdjournedBadge extends StatelessWidget {
   const AdjournedBadge({super.key});

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/di/offline_modules/reenrollment_batch_di.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
 import 'package:school_app_flutter/core/money/local/exchange_rate_dao.dart';
@@ -370,6 +371,7 @@ void registerOfflineModules(GetIt getIt) {
   registerDocumentsOffline(getIt); // Éditique — cache de restitution (ADR-012)
   registerStudentPhoto(getIt); // Photo de l'élève — après l'inscription
   registerEnrollmentSuspension(getIt); // Désactivation — après les classes
+  registerReenrollmentBatch(getIt); // Réinscription par classe (lot)
   registerEnrollmentLevelCorrection(getIt); // Correction de niveau — idem
   registerCommunication(getIt); // Communiqués aux parents — en ligne
   registerTreasury(getIt); // Trésorerie — caisses en ligne

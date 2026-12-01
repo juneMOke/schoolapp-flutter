@@ -60,6 +60,9 @@ class ReenrollmentCandidate extends Equatable {
   /// Inscription de l'année cible déjà enregistrée au serveur.
   final String? reenrolledEnrollmentId;
 
+  /// Inscription N-1 (cible du geste d'issue « ajourné »).
+  final String? previousEnrollmentId;
+
   const ReenrollmentCandidate({
     required this.studentId,
     required this.matriculationNumber,
@@ -84,6 +87,7 @@ class ReenrollmentCandidate extends Equatable {
     this.adjourned = false,
     this.lastLevel = false,
     this.reenrolledEnrollmentId,
+    this.previousEnrollmentId,
   });
 
   @override
@@ -104,6 +108,7 @@ class ReenrollmentCandidate extends Equatable {
     adjourned,
     lastLevel,
     reenrolledEnrollmentId,
+    previousEnrollmentId,
     guardianName,
     guardianPhone,
     previousBalances,

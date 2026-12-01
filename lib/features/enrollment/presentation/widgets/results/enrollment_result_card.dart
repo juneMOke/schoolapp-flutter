@@ -153,6 +153,8 @@ class EnrollmentResultCard extends StatelessWidget {
             ),
           ),
         if (enrollment.reenrollment case final info?) ...[
+          if (info.batchStatus != null && enrollment.enrollmentId.isEmpty)
+            ReenrollmentBatchBadge(info: info),
           if (info.adjourned && enrollment.enrollmentId.isEmpty)
             const AdjournedBadge(),
           ConstrainedBox(

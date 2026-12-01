@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/database/app_database.dart';
@@ -249,6 +250,19 @@ Future<void> migrateTenantDatabase(
   if (upTo(90)) {
     await _reenrollmentCohortV1(db);
   }
+  // v91 : tuteurs à trois numéros (lot L3, branche sœur).
+  if (upTo(92)) {
+    // Réinscription par classe (R23) : les lignes d'un lot, en attente puis
+    // tranchées ; l'issue N-1 posée à la main (R24). La cohorte porte le lien
+    // vers l'inscription N-1 : son marqueur s'efface pour la re-tirer.
+    await _createTables(db, reenrollmentBatchTables);
+    await _addColumnIfTable(
+      db,
+      'ref_previous_year_students',
+      'previous_enrollment_id',
+    );
+    await _forgetCohortMarker(db);
+  }
 }
 
 /// v90 — réinscription, refonte Inscriptions v1 : la cohorte N-1 porte sa
@@ -273,6 +287,12 @@ Future<void> _reenrollmentCohortV1(DatabaseExecutor db) async {
   );
   await _addColumnIfTable(db, table, 'reenrolled_enrollment_id');
   await _createTables(db, [refPreviousYearBalanceLinesTable]);
+  await _forgetCohortMarker(db);
+}
+
+/// Efface le marqueur « cohorte complète » : la cohorte se re-tire en entier
+/// au prochain cycle, avec les champs qu'un palier vient d'ajouter.
+Future<void> _forgetCohortMarker(DatabaseExecutor db) async {
   final hasSyncMeta = (await db.rawQuery(
     'PRAGMA table_info(sync_meta)',
   )).isNotEmpty;

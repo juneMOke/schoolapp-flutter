@@ -968,7 +968,7 @@ class AppConstants {
   // v89 (2026-11-25) : la dépense déclarée et son visa — treize colonnes en
   // fin de `expenses` (mode, visa, journée de caisse, fiche de la photo du
   // bon). Ajout pur, sans reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 90;
+  static const int offlineDbSchemaVersion = 92;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1603,6 +1603,13 @@ class AppConstants {
   ///    422 = refus terminal ;
   ///  - **GET** = pull KEYSET des périodes de l'année, ouvertes et fermées
   ///    (`enrollment.read`).
+  /// Réinscription d'une classe en lot (refonte Inscriptions v1, R23).
+  static const String syncReenrollmentsEndpoint = '/api/v1/sync/reenrollments';
+
+  /// Issue N-1 posée à la main (ajourné…), refonte Inscriptions v1, R24.
+  static const String syncEnrollmentOutcomesEndpoint =
+      '/api/v1/sync/enrollment-outcomes';
+
   static const String syncEnrollmentSuspensionsEndpoint =
       '/api/v1/sync/enrollment-suspensions';
 

@@ -26855,4 +26855,144 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get previousArrearsNotBlocking =>
       'Arrears do not block re-enrollment: they remain due and appear in reminders.';
+
+  @override
+  String classReenrollAdmitted(String level, int count, String target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count admitted to re-enroll',
+      one: '1 admitted to re-enroll',
+    );
+    return '$level: $_temp0 in $target';
+  }
+
+  @override
+  String classReenrollAdmittedNoLevel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students admitted to re-enroll',
+      one: '1 student admitted to re-enroll',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classReenrollAdjournedExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adjourned students excluded (second session)',
+      one: '1 adjourned student excluded (second session)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classReenrollAlreadyDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count already re-enrolled',
+      one: '1 already re-enrolled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classReenrollAction(int count) {
+    return 'Re-enroll the class ($count)';
+  }
+
+  @override
+  String get classReenrollDone => 'Class re-enrolled';
+
+  @override
+  String get classReenrollDialogEyebrow => 'Re-enrollment by class';
+
+  @override
+  String classReenrollDialogTitle(int count, String target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Re-enroll $count students',
+      one: 'Re-enroll 1 student',
+    );
+    return '$_temp0$target';
+  }
+
+  @override
+  String classReenrollDialogTargetSuffix(String target) {
+    return ' in $target';
+  }
+
+  @override
+  String classReenrollDialogExcluded(String names) {
+    return 'Excluded: $names — adjourned, to re-enroll one by one after the second session.';
+  }
+
+  @override
+  String get classReenrollDialogRules =>
+      'Records carried over as is (identity, address, guardians, registration number). Fees billed from the target level\'s scale; reductions to select again. Arrears remain due, without blocking.';
+
+  @override
+  String classReenrollConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Re-enroll $count students',
+      one: 'Re-enroll 1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classReenrollQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students re-enrolled',
+      one: '1 student re-enrolled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classReenrollFailed =>
+      'The class re-enrollment could not be saved. Try again.';
+
+  @override
+  String get cancel_reenroll => 'Cancel';
+
+  @override
+  String get reenrollBatchPending => 'Re-enrollment waiting to be sent';
+
+  @override
+  String reenrollBatchDone(String year) {
+    return 'Re-enrolled $year';
+  }
+
+  @override
+  String get reenrollBatchRejected => 'Re-enrollment refused';
+
+  @override
+  String get adjournedManageAction => 'Manage adjourned students';
+
+  @override
+  String get adjournedManageTitle => 'Adjourned students';
+
+  @override
+  String get adjournedManageMessage =>
+      'An adjourned student is waiting for the second session: they are left out of the class re-enrollment and re-enroll alone, after the result.';
+
+  @override
+  String get adjournedManageSave => 'Save';
+
+  @override
+  String get adjournedManageNoLink =>
+      'Link to last year\'s enrollment unavailable: sync the device.';
+
+  @override
+  String get adjournedManageSaved => 'Adjourned students saved.';
 }

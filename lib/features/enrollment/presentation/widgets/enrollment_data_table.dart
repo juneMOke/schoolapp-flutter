@@ -319,6 +319,11 @@ class _EnrollmentDataTableState extends State<EnrollmentDataTable> {
           // Réinscription : l'ajourné est signalé (R24), les arriérés N-1
           // toujours visibles (R20).
           if (enrollment.reenrollment case final info?) ...[
+            if (info.batchStatus != null &&
+                enrollment.enrollmentId.isEmpty) ...[
+              const SizedBox(width: AppSpacing.xs),
+              ReenrollmentBatchBadge(info: info),
+            ],
             if (info.adjourned && enrollment.enrollmentId.isEmpty) ...[
               const SizedBox(width: AppSpacing.xs),
               const AdjournedBadge(),

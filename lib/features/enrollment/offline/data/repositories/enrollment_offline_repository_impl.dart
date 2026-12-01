@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_line.dart';
 import 'dart:async';
 
 import 'package:dartz/dartz.dart';
@@ -30,6 +32,9 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
   final CurrentUserContext? _currentUser;
   final int Function() _now;
 
+  /// Lignes de réinscription par classe (R23), superposées à la cohorte.
+  final ReenrollmentBatchDao? _batchDao;
+
   EnrollmentOfflineRepositoryImpl({
     required EnrollmentReadDao readDao,
     required EnrollmentDraftDao draftDao,
@@ -40,7 +45,9 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     required SyncEngine syncEngine,
     CurrentUserContext? currentUser,
     int Function()? now,
-  }) : _readDao = readDao,
+    ReenrollmentBatchDao? batchDao,
+  }) : _batchDao = batchDao,
+       _readDao = readDao,
        _draftDao = draftDao,
        _seedDao = seedDao,
        _parentSearchDao = parentSearchDao,
@@ -566,9 +573,18 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     final localDossiers = currentYearId == null
         ? const <LocalEnrollmentListItem>[]
         : await _readDao.getEnrollments(academicYearId: currentYearId);
+    final batchDao = _batchDao;
+    final batchLines = currentYearId == null || batchDao == null
+        ? const <String, ReenrollmentBatchLine>{}
+        : await batchDao.linesOfStudents(
+            candidates.map((c) => c.studentId),
+            academicYearId: currentYearId,
+          );
     return ReenrollmentSearchResult(
       candidates: candidates,
       localDossiers: localDossiers,
+      batchLines: batchLines,
+      targetAcademicYearId: currentYearId,
     );
   });
 

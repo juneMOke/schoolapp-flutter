@@ -60,6 +60,7 @@ class EnrollmentSeedDao {
             'adjourned': c.adjourned ? 1 : 0,
             'last_level': c.lastLevel ? 1 : 0,
             'reenrolled_enrollment_id': c.reenrolledEnrollmentId,
+            'previous_enrollment_id': c.previousEnrollmentId,
           },
           conflictAlgorithm: ConflictAlgorithm.replace,
         );
@@ -180,7 +181,10 @@ class EnrollmentSeedDao {
       rpys.*,
       rsl.name AS previous_level_name,
       rslg.name AS previous_level_group_name,
-      (SELECT name FROM ref_school LIMIT 1) AS current_school_name
+      (SELECT name FROM ref_school LIMIT 1) AS current_school_name,
+      (SELECT g.outcome FROM enrollment_outcome_gestures g
+        WHERE g.student_id = rpys.student_id
+        ORDER BY g.recorded_at DESC LIMIT 1) AS pending_outcome
     FROM ref_previous_year_students rpys
     LEFT JOIN ref_school_levels rsl ON rsl.id = rpys.previous_school_level_id
     LEFT JOIN ref_school_level_groups rslg ON rslg.id = rsl.level_group_id
@@ -288,11 +292,24 @@ class EnrollmentSeedDao {
     previousSchoolLevelGroupName: r['previous_level_group_name'] as String?,
     previousSchoolName: r['current_school_name'] as String?,
     previousClassroomName: r['previous_classroom_name'] as String?,
-    outcome: r['outcome'] as String?,
-    adjourned: (r['adjourned'] as int? ?? 0) == 1,
+    // Un geste d'issue en attente d'envoi l'emporte sur la cohorte tirée
+    // (R24) ; `NONE` (« Lever ») efface l'issue.
+    outcome: _effectiveOutcome(r),
+    adjourned: _effectiveOutcome(r) == 'ADJOURNED',
+    previousEnrollmentId: r['previous_enrollment_id'] as String?,
     lastLevel: (r['last_level'] as int? ?? 0) == 1,
     reenrolledEnrollmentId: r['reenrolled_enrollment_id'] as String?,
   );
+
+  static String? _effectiveOutcome(Map<String, Object?> r) {
+    final pending = r['pending_outcome'] as String?;
+    if (pending == null) {
+      final pulled = r['outcome'] as String?;
+      if (pulled != null) return pulled;
+      return (r['adjourned'] as int? ?? 0) == 1 ? 'ADJOURNED' : null;
+    }
+    return pending == 'NONE' ? null : pending;
+  }
 
   /// Reste dû N-1 de [studentId], ligne par frais (R21), ordonné par
   /// échéance. Vide si le serveur n'a pas encore servi les lignes : l'écran

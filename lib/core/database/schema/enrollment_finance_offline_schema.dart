@@ -427,7 +427,8 @@ const TableSchema refPreviousYearStudentsTable = TableSchema(
       outcome TEXT,
       adjourned INTEGER NOT NULL DEFAULT 0,
       last_level INTEGER NOT NULL DEFAULT 0,
-      reenrolled_enrollment_id TEXT
+      reenrolled_enrollment_id TEXT,
+      previous_enrollment_id TEXT
     )
   ''',
   createIndexSql: [

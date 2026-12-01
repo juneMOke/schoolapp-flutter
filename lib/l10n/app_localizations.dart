@@ -40781,6 +40781,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arrears do not block re-enrollment: they remain due and appear in reminders.'**
   String get previousArrearsNotBlocking;
+
+  /// No description provided for @classReenrollAdmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'{level}: {count, plural, =1{1 admitted to re-enroll} other{{count} admitted to re-enroll}} in {target}'**
+  String classReenrollAdmitted(String level, int count, String target);
+
+  /// No description provided for @classReenrollAdmittedNoLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student admitted to re-enroll} other{{count} students admitted to re-enroll}}'**
+  String classReenrollAdmittedNoLevel(int count);
+
+  /// No description provided for @classReenrollAdjournedExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 adjourned student excluded (second session)} other{{count} adjourned students excluded (second session)}}'**
+  String classReenrollAdjournedExcluded(int count);
+
+  /// No description provided for @classReenrollAlreadyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 already re-enrolled} other{{count} already re-enrolled}}'**
+  String classReenrollAlreadyDone(int count);
+
+  /// No description provided for @classReenrollAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enroll the class ({count})'**
+  String classReenrollAction(int count);
+
+  /// No description provided for @classReenrollDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Class re-enrolled'**
+  String get classReenrollDone;
+
+  /// No description provided for @classReenrollDialogEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrollment by class'**
+  String get classReenrollDialogEyebrow;
+
+  /// No description provided for @classReenrollDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Re-enroll 1 student} other{Re-enroll {count} students}}{target}'**
+  String classReenrollDialogTitle(int count, String target);
+
+  /// No description provided for @classReenrollDialogTargetSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **' in {target}'**
+  String classReenrollDialogTargetSuffix(String target);
+
+  /// No description provided for @classReenrollDialogExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Excluded: {names} — adjourned, to re-enroll one by one after the second session.'**
+  String classReenrollDialogExcluded(String names);
+
+  /// No description provided for @classReenrollDialogRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Records carried over as is (identity, address, guardians, registration number). Fees billed from the target level\'s scale; reductions to select again. Arrears remain due, without blocking.'**
+  String get classReenrollDialogRules;
+
+  /// No description provided for @classReenrollConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Re-enroll 1 student} other{Re-enroll {count} students}}'**
+  String classReenrollConfirm(int count);
+
+  /// No description provided for @classReenrollQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student re-enrolled} other{{count} students re-enrolled}}'**
+  String classReenrollQueued(int count);
+
+  /// No description provided for @classReenrollFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The class re-enrollment could not be saved. Try again.'**
+  String get classReenrollFailed;
+
+  /// No description provided for @cancel_reenroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel_reenroll;
+
+  /// No description provided for @reenrollBatchPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrollment waiting to be sent'**
+  String get reenrollBatchPending;
+
+  /// No description provided for @reenrollBatchDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolled {year}'**
+  String reenrollBatchDone(String year);
+
+  /// No description provided for @reenrollBatchRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrollment refused'**
+  String get reenrollBatchRejected;
+
+  /// No description provided for @adjournedManageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage adjourned students'**
+  String get adjournedManageAction;
+
+  /// No description provided for @adjournedManageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjourned students'**
+  String get adjournedManageTitle;
+
+  /// No description provided for @adjournedManageMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'An adjourned student is waiting for the second session: they are left out of the class re-enrollment and re-enroll alone, after the result.'**
+  String get adjournedManageMessage;
+
+  /// No description provided for @adjournedManageSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get adjournedManageSave;
+
+  /// No description provided for @adjournedManageNoLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to last year\'s enrollment unavailable: sync the device.'**
+  String get adjournedManageNoLink;
+
+  /// No description provided for @adjournedManageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjourned students saved.'**
+  String get adjournedManageSaved;
 }
 
 class _AppLocalizationsDelegate

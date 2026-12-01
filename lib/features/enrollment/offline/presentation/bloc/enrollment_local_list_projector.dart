@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_line.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/reenrollment_info.dart';
 import 'package:school_app_flutter/core/helpers/client_side_paginator.dart';
 import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
@@ -89,6 +90,7 @@ class EnrollmentLocalListProjector {
   static List<EnrollmentSummary> projectReenrollment({
     required List<ReenrollmentCandidate> candidates,
     required List<LocalEnrollmentListItem> localDossiers,
+    Map<String, ReenrollmentBatchLine> batchLines = const {},
     String? firstName,
     String? lastName,
     String? surname,
@@ -98,8 +100,14 @@ class EnrollmentLocalListProjector {
     final infoOf = <String, ReenrollmentInfo>{};
     final order = <String>[];
     for (final c in candidates) {
-      byStudent[c.studentId] = reenrollmentCandidateToEnrollmentSummary(c);
-      infoOf[c.studentId] = reenrollmentInfoOf(c);
+      final line = batchLines[c.studentId];
+      final info = reenrollmentInfoOf(
+        c,
+      ).withBatch(line?.status.wire, line?.code);
+      byStudent[c.studentId] = reenrollmentCandidateToEnrollmentSummary(
+        c,
+      ).withReenrollment(info);
+      infoOf[c.studentId] = info;
       order.add(c.studentId);
     }
     // `localDossiers` est trié par `updated_at` DESC (getEnrollments) : on ne
