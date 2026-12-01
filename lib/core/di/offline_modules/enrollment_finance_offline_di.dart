@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/student_photo/data/local/student_photo_blobs.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/repositories/student_remap_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/student_remap_repository.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/former_student_source_reader.dart';
@@ -218,6 +219,9 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
     () => StudentRemapRepositoryImpl(
       getIt<Database>(),
       syncEngine: getIt<SyncEngine>(),
+      photoBlobs: getIt.isRegistered<StudentPhotoBlobs>()
+          ? getIt<StudentPhotoBlobs>()
+          : null,
     ),
   );
   getIt.registerLazySingleton<FormerStudentSourceReader>(

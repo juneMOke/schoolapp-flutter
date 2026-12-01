@@ -226,6 +226,26 @@ class StudentDocumentDao {
     whereArgs: [id],
   );
 
+  /// Retrait refusé pour de bon par le serveur : la pièce y est toujours.
+  /// Elle redevient visible, avec la raison, plutôt que de disparaître de
+  /// l'écran seulement.
+  Future<void> restoreAfterRefusedDelete(
+    String id, {
+    required String? code,
+    required String reason,
+    required int nowMs,
+  }) => _db.update(
+    table,
+    {
+      'sync_status': synced,
+      'sync_error': reason,
+      'sync_error_code': code,
+      'updated_at': nowMs,
+    },
+    where: 'id = ? AND sync_status = ?',
+    whereArgs: [id, deletePending],
+  );
+
   /// Le retrait est accusé : la ligne s'efface.
   Future<void> forget(String id) =>
       _db.delete(table, where: 'id = ?', whereArgs: [id]);

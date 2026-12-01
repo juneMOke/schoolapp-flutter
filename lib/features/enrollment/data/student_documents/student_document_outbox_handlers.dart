@@ -125,6 +125,19 @@ class StudentDocumentUploadHandler
   ) async {
     try {
       await _api.upload(_extras, upload, bytes);
+      // Retirée pendant l'envoi (ligne effacée entre la lecture et
+      // l'accusé) : le serveur la garde. On la retire aussitôt — au mieux :
+      // un échec ici laisse la pièce au serveur, sans plus de dégât.
+      if (await _dao.find(upload.id) == null) {
+        try {
+          await _api.delete(
+            _extras,
+            studentId: upload.studentId,
+            documentId: upload.id,
+          );
+        } catch (_) {}
+        return const OutboxDispatchResult.acked();
+      }
       await _dao.markSynced(upload.id, nowMs: _now());
       return const OutboxDispatchResult.acked();
     } on DioException catch (e) {
@@ -207,9 +220,18 @@ class StudentDocumentDeleteHandler
       final failure = OutboxPushFailure.of(e);
       // Introuvable ou purgée : le retrait a déjà eu lieu.
       if (failure.status != 404 && failure.status != 410) {
-        return failure.isTransient
-            ? OutboxDispatchResult.retry(failure.reason)
-            : OutboxDispatchResult.failed(failure.reason);
+        if (failure.isTransient) {
+          return OutboxDispatchResult.retry(failure.reason);
+        }
+        // Refus définitif : la pièce est toujours au serveur — elle revient
+        // à l'écran au lieu de rester cachée.
+        await _dao.restoreAfterRefusedDelete(
+          id,
+          code: failure.storedCode,
+          reason: failure.reason,
+          nowMs: DateTime.now().millisecondsSinceEpoch,
+        );
+        return OutboxDispatchResult.failed(failure.reason);
       }
     } catch (e) {
       return OutboxDispatchResult.retry(e.toString());

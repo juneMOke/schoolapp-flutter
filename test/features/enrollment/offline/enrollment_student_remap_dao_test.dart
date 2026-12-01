@@ -138,4 +138,58 @@ void main() {
       expect(await payloadOf('pay-1'), contains(oldId));
     },
   );
+
+  test('une entrée refusée de l\'élève existant reste refusée', () async {
+    await db.insert('outbox', {
+      'id': 'old-refusal',
+      'aggregate_type': 'PAYMENT',
+      'aggregate_id': 'payX',
+      'operation': 'CREATE',
+      'payload': '{"studentId":"$newId"}',
+      'status': 'SYNC_ERROR',
+      'created_at': 3,
+    });
+    await EnrollmentStudentRemapDao(
+      db,
+    ).remap(enrollmentId: 'e1', toStudentId: newId, nowMs: 9);
+    final entry = (await db.query(
+      'outbox',
+      where: 'id = ?',
+      whereArgs: ['old-refusal'],
+    )).single;
+    expect(entry['status'], 'SYNC_ERROR');
+  });
+
+  test(
+    'le lien tuteur qui arrive cède le drapeau « principal », il reste',
+    () async {
+      await db.update(
+        'student_parent',
+        {'primary_guardian': 1},
+        where: 'student_id = ?',
+        whereArgs: [oldId],
+      );
+      await db.insert('student_parent', {
+        'student_id': newId,
+        'parent_id': 'p-existing',
+        'primary_guardian': 1,
+      });
+      await EnrollmentStudentRemapDao(
+        db,
+      ).remap(enrollmentId: 'e1', toStudentId: newId, nowMs: 9);
+      final links = await db.query(
+        'student_parent',
+        where: 'student_id = ?',
+        whereArgs: [newId],
+        orderBy: 'parent_id',
+      );
+      expect(links.map((l) => l['parent_id']), ['p-existing', 'p1']);
+      expect(
+        links
+            .where((l) => l['primary_guardian'] == 1)
+            .map((l) => l['parent_id']),
+        ['p-existing'],
+      );
+    },
+  );
 }

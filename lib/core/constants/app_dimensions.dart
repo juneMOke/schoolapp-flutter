@@ -600,6 +600,14 @@ class AppDimensions {
 
   /// Lectures & alertes : cartes qui s'enroulent, jamais rendues « pour remplir
   /// la ligne » — chacune a sa condition.
+  /// Inscriptions v1 : largeur d'un filtre de la liste nominative et du
+  /// filtre « Arriérés » de la Réinscription, chiffre du suivi de
+  /// réinscription, épaisseur de sa barre de taux.
+  static const enrollmentDirectoryFilterWidth = 200.0;
+  static const enrollmentArrearsFilterWidth = 260.0;
+  static const enrollmentReenrollmentFigureMinWidth = 180.0;
+  static const enrollmentReenrollmentRateBarHeight = 8.0;
+
   static const enrollmentDashboardInsightMinWidth = 250.0;
 
   /// Carte « ce que les chiffres veulent dire » de la caisse (`flex 1 1 260`).

@@ -247,6 +247,20 @@ class EnrollmentAckDao {
           [p.canonicalId, p.providedId],
         );
       }
+      // Les numéros secondaires suivent le tuteur (v91) : sans cela, ils
+      // resteraient sous l'id provisoire et le prochain push n'enverrait plus
+      // que le principal. Un numéro déjà connu du canonique est gardé une
+      // fois.
+      await txn.rawUpdate(
+        'UPDATE OR IGNORE parent_secondary_phones SET parent_id = ? '
+        'WHERE parent_id = ?',
+        [p.canonicalId, p.providedId],
+      );
+      await txn.delete(
+        'parent_secondary_phones',
+        where: 'parent_id = ?',
+        whereArgs: [p.providedId],
+      );
     }
   }
 

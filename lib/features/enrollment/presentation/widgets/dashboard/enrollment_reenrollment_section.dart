@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_pickers.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
@@ -89,7 +90,7 @@ class EnrollmentReenrollmentSection extends StatelessWidget {
             borderRadius: AppRadius.brPill,
             child: LinearProgressIndicator(
               value: (p.ratePercent.clamp(0, 100)) / 100,
-              minHeight: 8,
+              minHeight: AppDimensions.enrollmentReenrollmentRateBarHeight,
               backgroundColor: AppColors.surfaceAlt,
               color: AppColors.success,
             ),
@@ -220,7 +221,9 @@ class _Figure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(minWidth: 180),
+    constraints: const BoxConstraints(
+      minWidth: AppDimensions.enrollmentReenrollmentFigureMinWidth,
+    ),
     padding: const EdgeInsets.all(AppSpacing.md),
     decoration: BoxDecoration(
       color: AppColors.surface,

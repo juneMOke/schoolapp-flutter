@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -34,7 +35,7 @@ class ReRegistrationArrearsFilter extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.end,
         children: [
           SizedBox(
-            width: 260,
+            width: AppDimensions.enrollmentArrearsFilterWidth,
             child: EteeloSelectInput<ArrearsFilter>(
               label: year.isEmpty
                   ? l10n.arrearsFilterLabelNoYear

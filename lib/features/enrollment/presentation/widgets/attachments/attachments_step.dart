@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/session_write_gate.dart';
+import 'package:school_app_flutter/features/enrollment/data/student_documents/student_document_outbox_handlers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
@@ -78,6 +81,13 @@ class _AttachmentsStepState extends State<AttachmentsStep> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // Ajouter ou retirer une pièce exige `student.document.write`, hors
+    // session gelée : sans lui, le geste mourrait en 403 dans la file.
+    final canWrite =
+        widget.editable &&
+        widget.studentId.isNotEmpty &&
+        PermissionGate.allowsAccess(context, kStudentDocumentWriteAccess) &&
+        !SessionWriteGate.blocksWritesOf(context);
     return BlocBuilder<StudentDocumentsCubit, StudentDocumentsState>(
       bloc: _cubit,
       builder: (context, state) => Column(
@@ -87,13 +97,13 @@ class _AttachmentsStepState extends State<AttachmentsStep> {
             AttachmentSection(
               kind: kind,
               documents: state.of(kind),
-              editable: widget.editable && widget.studentId.isNotEmpty,
+              editable: canWrite,
               busy: state.busy,
               onTakePhoto: () => _add(kind, camera: true),
               onPickFile: () => _add(kind, camera: false),
               onRemove: _cubit.remove,
             ),
-          if (widget.editable) ...[
+          if (canWrite) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
               l10n.attachmentsTabletHint,

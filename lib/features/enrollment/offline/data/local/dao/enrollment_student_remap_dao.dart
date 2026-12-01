@@ -66,6 +66,40 @@ class EnrollmentStudentRemapDao {
     );
     if (already.isNotEmpty) return StudentRemapOutcome.targetAlreadyEnrolled;
 
+    // Les entrées de la file qui citent l'élève refusé, AVANT réécriture :
+    // seules elles seront remises en file (une entrée refusée de l'élève
+    // existant reste refusée).
+    final affectedEntries = [
+      for (final r in await txn.rawQuery(
+        'SELECT id FROM ${OutboxDao.table} '
+        "WHERE status <> ? AND (payload LIKE '%' || ? || '%' "
+        'OR aggregate_id = ?)',
+        [OutboxStatus.acked.dbValue, from, from],
+      ))
+        r['id'] as String,
+    ];
+
+    // 0. Les liens tuteurs : l'élève existant garde SON tuteur principal et
+    //    SON contact d'urgence (index partiels, au plus un par élève). Le
+    //    lien qui arrive cède le drapeau au lieu d'être perdu.
+    for (final flag in const ['primary_guardian', 'emergency_contact']) {
+      final held = await txn.query(
+        'student_parent',
+        columns: ['parent_id'],
+        where: 'student_id = ? AND $flag = 1',
+        whereArgs: [toStudentId],
+        limit: 1,
+      );
+      if (held.isNotEmpty) {
+        await txn.update(
+          'student_parent',
+          {flag: 0},
+          where: 'student_id = ?',
+          whereArgs: [from],
+        );
+      }
+    }
+
     // 1. Chaque table métier qui cite l'élève. `OR IGNORE` puis purge : un
     //    lien déjà présent pour l'élève existant (tuteur commun) n'est pas
     //    doublé, il est gardé.
@@ -139,16 +173,19 @@ class EnrollmentStudentRemapDao {
       where: 'id = ?',
       whereArgs: [enrollmentId],
     );
-    await txn.rawUpdate(
-      'UPDATE ${OutboxDao.table} '
-      'SET status = ?, attempts = 0, next_attempt_at = 0, last_error = NULL '
-      "WHERE status = ? AND payload LIKE '%' || ? || '%'",
-      [
-        OutboxStatus.pending.dbValue,
-        OutboxStatus.syncError.dbValue,
-        toStudentId,
-      ],
-    );
+    for (final id in affectedEntries) {
+      await txn.update(
+        OutboxDao.table,
+        {
+          'status': OutboxStatus.pending.dbValue,
+          'attempts': 0,
+          'next_attempt_at': 0,
+          'last_error': null,
+        },
+        where: 'id = ? AND status = ?',
+        whereArgs: [id, OutboxStatus.syncError.dbValue],
+      );
+    }
     return StudentRemapOutcome.remapped;
   });
 }

@@ -64,7 +64,7 @@ class ReenrollmentBatchOutboxHandler
 
     try {
       final results = await _api.push(_extras, payload);
-      await _dao.applyResults(results);
+      await _dao.applyResults(results, batchId: payload['batchId'] as String?);
       _changes.add(null);
       return const OutboxDispatchResult.acked();
     } on DioException catch (e) {

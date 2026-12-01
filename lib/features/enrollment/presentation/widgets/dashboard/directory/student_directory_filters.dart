@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -26,7 +27,10 @@ class StudentDirectoryFilters extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final query = context.select((StudentDirectoryCubit c) => c.state.query);
     final cubit = context.read<StudentDirectoryCubit>();
-    Widget box(Widget child) => SizedBox(width: 200, child: child);
+    Widget box(Widget child) => SizedBox(
+      width: AppDimensions.enrollmentDirectoryFilterWidth,
+      child: child,
+    );
     return Wrap(
       spacing: AppSpacing.md,
       runSpacing: AppSpacing.sm,

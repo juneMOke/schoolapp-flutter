@@ -11,8 +11,10 @@ enum ReenrollmentBatchStatus {
   final String wire;
   const ReenrollmentBatchStatus(this.wire);
 
+  /// Un statut inconnu vaut refus : une ligne ne reste jamais « en
+  /// attente » sur une réponse qu'on ne sait pas lire (elle se repropose).
   static ReenrollmentBatchStatus fromWire(String? value) =>
-      values.firstWhere((s) => s.wire == value, orElse: () => pending);
+      values.firstWhere((s) => s.wire == value, orElse: () => rejected);
 
   /// L'élève est réinscrit (ou l'était déjà) : la ligne ne se repropose pas.
   bool get settledEnrolled => this == applied || this == alreadyEnrolled;

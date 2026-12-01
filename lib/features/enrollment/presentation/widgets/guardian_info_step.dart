@@ -119,6 +119,10 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
   /// Désignation telle qu'elle était au chargement — l'ancre du « modifié ».
   String? _initialEmergencyContactParentId;
 
+  /// Tuteur principal au chargement : en changer seul est une modification
+  /// à enregistrer (il est stocké, Inscriptions v1).
+  String? _initialPrimaryParentId;
+
   /// Dernière désignation envoyée par le chemin online, gardée pour pouvoir la
   /// REJOUER : le `409` du serveur signale une course entre deux postes que le
   /// rejeu résout, et « Réessayer » doit renvoyer la même chose, pas la
@@ -223,6 +227,7 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
             : null;
         if (resetSnapshot) {
           _initialEmergencyContactParentId = _emergencyContactParentId;
+          _initialPrimaryParentId = _primaryParentId;
           _emergencyContactTouched = false;
         }
       } else {
@@ -307,7 +312,8 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     // inerte — la désignation ne partirait jamais.
     final dirtyNow =
         parentIds.any((id) => _itemStatesByParentId[id]?.dirty == true) ||
-        _emergencyContactParentId != _initialEmergencyContactParentId;
+        _emergencyContactParentId != _initialEmergencyContactParentId ||
+        (parentIds.isNotEmpty && _primaryParentId != _initialPrimaryParentId);
 
     if (_isValid != validNow || _isDirty != dirtyNow) {
       setState(() {

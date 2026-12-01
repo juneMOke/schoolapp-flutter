@@ -99,22 +99,34 @@ class ReenrollmentBatchDao {
     return kept;
   });
 
-  /// Applique les résultats du serveur, ligne par ligne.
-  Future<void> applyResults(List<ReenrollmentBatchResult> results) =>
-      _db.transaction((txn) async {
-        for (final r in results) {
-          await txn.update(
-            table,
-            {
-              'status': r.status.wire,
-              'code': r.code,
-              'existing_enrollment_id': r.existingEnrollmentId,
-            },
-            where: 'enrollment_id = ?',
-            whereArgs: [r.enrollmentId],
-          );
-        }
-      });
+  /// Applique les résultats du serveur, ligne par ligne ; une ligne du lot
+  /// [batchId] que la réponse ne tranche pas passe refusée (`NO_RESULT`) :
+  /// l'entrée est soldée, la ligne ne doit pas rester en attente.
+  Future<void> applyResults(
+    List<ReenrollmentBatchResult> results, {
+    String? batchId,
+  }) => _db.transaction((txn) async {
+    for (final r in results) {
+      await txn.update(
+        table,
+        {
+          'status': r.status.wire,
+          'code': r.code,
+          'existing_enrollment_id': r.existingEnrollmentId,
+        },
+        where: 'enrollment_id = ?',
+        whereArgs: [r.enrollmentId],
+      );
+    }
+    if (batchId != null) {
+      await txn.update(
+        table,
+        {'status': ReenrollmentBatchStatus.rejected.wire, 'code': 'NO_RESULT'},
+        where: 'batch_id = ? AND status = ?',
+        whereArgs: [batchId, ReenrollmentBatchStatus.pending.wire],
+      );
+    }
+  });
 
   /// Refus du lot ENTIER (4xx déterministe) : chaque ligne encore en
   /// attente est marquée refusée avec [code], pour ne pas rester « en
