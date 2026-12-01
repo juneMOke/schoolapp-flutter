@@ -71,7 +71,7 @@ class EnrollmentAggregateRequest {
           .map(
             (p) => <String, dynamic>{
               'id': p.clientId,
-              'firstName': p.firstName,
+              'firstName': _nullIfBlank(p.firstName),
               'lastName': p.lastName,
               'surname': p.surname ?? p.lastName,
               // **Omis quand nul, jamais aplati en `''`.** Le serveur accepte

@@ -41711,6 +41711,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The server renders one document at a time. Try again in a moment.'**
   String get dirErrorBusyMessage;
+
+  /// No description provided for @optionalFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} (optional)'**
+  String optionalFieldLabel(String label);
+
+  /// No description provided for @addressUnknownFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get addressUnknownFeminine;
+
+  /// No description provided for @addressUnknownMasculine.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get addressUnknownMasculine;
 }
 
 class _AppLocalizationsDelegate

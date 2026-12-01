@@ -123,7 +123,7 @@ void main() {
       'enregistrable', (tester) async {
     await ouvrir(tester, student(address: '10, Avenue La source'));
 
-    await tester.enterText(champ('Adresse complémentaire'), '');
+    await tester.enterText(champ('Adresse complémentaire (facultatif)'), '');
     await tester.pump();
 
     expect(
@@ -140,7 +140,7 @@ void main() {
       find.byWidgetPredicate(
         (widget) =>
             widget is EteeloTextInput &&
-            widget.label == 'Adresse complémentaire',
+            widget.label == 'Adresse complémentaire (facultatif)',
       ),
     );
 
@@ -152,7 +152,7 @@ void main() {
   ) async {
     await ouvrir(tester, student(address: '10, Avenue La source'));
 
-    await tester.enterText(champ('Adresse complémentaire'), '');
+    await tester.enterText(champ('Adresse complémentaire (facultatif)'), '');
     await tester.pump();
 
     // L'écran affiche ses reproches dès qu'il est modifié et invalide : ici il

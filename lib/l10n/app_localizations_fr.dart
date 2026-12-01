@@ -3670,7 +3670,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardStepShortAddress => 'Adresse';
 
   @override
-  String get wizardStepShortPrevious => 'Année préc';
+  String get wizardStepShortPrevious => 'Année préc.';
 
   @override
   String get wizardStepShortTarget => 'Année cible';
@@ -27664,4 +27664,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get dirErrorBusyMessage =>
       'Le serveur compose un document à la fois. Réessayez dans un instant.';
+
+  @override
+  String optionalFieldLabel(String label) {
+    return '$label (facultatif)';
+  }
+
+  @override
+  String get addressUnknownFeminine => 'Inconnue';
+
+  @override
+  String get addressUnknownMasculine => 'Inconnu';
 }

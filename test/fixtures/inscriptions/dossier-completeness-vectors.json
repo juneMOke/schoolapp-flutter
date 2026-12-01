@@ -1,6 +1,6 @@
 {
-  "description": "Règle R3 « Inscrit — à compléter » (spec Inscriptions v1). Définition commune front/back : même fichier des deux côtés. missing = manques dans l'ordre FIRST_NAME, ADDRESS, PREVIOUS_YEAR, GUARDIAN. Une chaîne vide ou faite d'espaces vaut absente. previousYear : une seule valeur renseignée suffit (false compte comme renseigné). Un tuteur compte s'il porte au moins un numéro complet : longueur nationale exacte pour CD, CG, AO, RW, UG, ZM, BE, FR (9 chiffres) ; sinon 8 à 15 chiffres ; Lecture d'un numéro : espaces, tirets et parenthèses ignorés ; « 00 » vaut « + » ; un numéro sans + ni 00 commençant par 0 est lu en +243 sans ce 0 ; sans + et de 9 chiffres au plus, il est lu en +243 ; sans + et plus long, il est lu comme international (243816939060 = +243816939060).",
-  "version": 2,
+  "description": "Règle R3 « Inscrit — à compléter » (spec Inscriptions v1). Définition commune front/back : même fichier des deux côtés. missing = manques dans l'ordre FIRST_NAME, ADDRESS, PREVIOUS_YEAR, GUARDIAN. Une chaîne vide ou faite d'espaces vaut absente. Adresse : la valeur UNKNOWN (« Inconnu(e) », après trim et sans tenir compte de la casse) vaut absente. previousYear : une seule valeur renseignée suffit (false compte comme renseigné). Un tuteur compte s'il porte au moins un numéro complet : longueur nationale exacte pour CD, CG, AO, RW, UG, ZM, BE, FR (9 chiffres) ; sinon 8 à 15 chiffres ; Lecture d'un numéro : espaces, tirets et parenthèses ignorés ; « 00 » vaut « + » ; un numéro sans + ni 00 commençant par 0 est lu en +243 sans ce 0 ; sans + et de 9 chiffres au plus, il est lu en +243 ; sans + et plus long, il est lu comme international (243816939060 = +243816939060).",
+  "version": 3,
   "vectors": [
     {
       "name": "complet",
@@ -478,6 +478,75 @@
         ]
       },
       "missing": []
+    },
+    {
+      "name": "commune inconnue",
+      "input": {
+        "firstName": "Daniel",
+        "previousYear": {
+          "schoolName": "C.S. La Grâce"
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ],
+        "address": {
+          "municipality": "UNKNOWN",
+          "neighborhood": "UNKNOWN"
+        }
+      },
+      "missing": [
+        "ADDRESS"
+      ]
+    },
+    {
+      "name": "quartier inconnu, commune connue",
+      "input": {
+        "firstName": "Daniel",
+        "previousYear": {
+          "schoolName": "C.S. La Grâce"
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ],
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "UNKNOWN"
+        }
+      },
+      "missing": [
+        "ADDRESS"
+      ]
+    },
+    {
+      "name": "inconnu en minuscules",
+      "input": {
+        "firstName": "Daniel",
+        "previousYear": {
+          "schoolName": "C.S. La Grâce"
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ],
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": " unknown "
+        }
+      },
+      "missing": [
+        "ADDRESS"
+      ]
     }
   ]
 }

@@ -90,8 +90,8 @@ class ParentItemValue extends Equatable {
   /// figerait l'inscription.
   bool isValidAgainst(ParentItemValue? initial) {
     final normalizedEmail = email.trim();
-    return firstName.trim().isNotEmpty &&
-        lastName.trim().isNotEmpty &&
+    // Seul le nom est exigé : prénom facultatif (le serveur range NULL).
+    return lastName.trim().isNotEmpty &&
         isPhoneAcceptable(phoneNumber, initialPhone: initial?.phoneNumber) &&
         secondaryPhones.length <= maxSecondaryPhones &&
         secondaryPhones.every(

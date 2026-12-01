@@ -1,5 +1,15 @@
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 
+/// Valeur sentinelle d'un niveau d'adresse « Inconnu(e) » (ville, district,
+/// commune, quartier), contrat back du 2026-12-01 : texte libre `UNKNOWN`,
+/// reconnu après trim et sans tenir compte de la casse. La tablette la pose
+/// en cascade aux niveaux inférieurs.
+abstract final class AddressUnknown {
+  static const String value = 'UNKNOWN';
+
+  static bool matches(String? raw) => raw?.trim().toUpperCase() == value;
+}
+
 /// Ce qui manque à un dossier confirmé pour être « Inscrit » plutôt
 /// qu'« Inscrit — à compléter » (R3, spec Inscriptions v1). L'ordre de
 /// l'énumération est l'ordre d'affichage (« Il manque : Prénom, Adresse… »).
@@ -55,7 +65,7 @@ class DossierCompletenessInput {
 abstract final class DossierCompleteness {
   static List<DossierGap> missing(DossierCompletenessInput input) => [
     if (_blank(input.firstName)) DossierGap.firstName,
-    if (_blank(input.municipality) || _blank(input.neighborhood))
+    if (_blankAddress(input.municipality) || _blankAddress(input.neighborhood))
       DossierGap.address,
     if (!input.previousYearValues.any(_filled)) DossierGap.previousYear,
     if (!input.guardianPhones.any(
@@ -65,6 +75,10 @@ abstract final class DossierCompleteness {
   ];
 
   static bool _blank(String? value) => value == null || value.trim().isEmpty;
+
+  /// Une adresse dite « Inconnue » ([AddressUnknown.value]) reste un manque.
+  static bool _blankAddress(String? value) =>
+      _blank(value) || AddressUnknown.matches(value);
 
   static bool _filled(Object? value) => switch (value) {
     null => false,

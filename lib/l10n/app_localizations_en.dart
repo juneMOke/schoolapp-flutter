@@ -27482,4 +27482,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dirErrorBusyMessage =>
       'The server renders one document at a time. Try again in a moment.';
+
+  @override
+  String optionalFieldLabel(String label) {
+    return '$label (optional)';
+  }
+
+  @override
+  String get addressUnknownFeminine => 'Unknown';
+
+  @override
+  String get addressUnknownMasculine => 'Unknown';
 }

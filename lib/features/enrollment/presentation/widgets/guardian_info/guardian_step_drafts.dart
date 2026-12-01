@@ -18,9 +18,6 @@ List<String> guardianValidationErrors(
     final value = values[parent.id];
     if (value == null) continue;
     final prefix = 'Gardien ${i + 1}: ';
-    if (value.firstName.trim().isEmpty) {
-      errors.add('$prefix${l10n.requiredFieldError(l10n.firstName)}');
-    }
     if (value.lastName.trim().isEmpty) {
       errors.add('$prefix${l10n.requiredFieldError(l10n.lastName)}');
     }

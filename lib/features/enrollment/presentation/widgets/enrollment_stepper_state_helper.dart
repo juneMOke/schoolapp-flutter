@@ -78,11 +78,11 @@ class EnrollmentStepperStateHelper {
   }
 
   /// Aucun tuteur n'est exigé (R2) : sans tuteur joignable, le dossier est
-  /// « à compléter » (R3). Un tuteur SAISI doit en revanche être nommé.
+  /// « à compléter » (R3). Un tuteur SAISI doit en revanche porter un nom.
   static bool isGuardianInfoValid(List<ParentSummary> parents) {
     return parents.every(
       (parent) =>
-          parent.firstName.trim().isNotEmpty &&
+          // Prénom facultatif : seul le nom nomme le tuteur.
           parent.lastName.trim().isNotEmpty &&
           // Le téléphone ne conditionne PLUS l'étape (V117) : un tuteur sans
           // numéro existe, et la seule issue que la contrainte laissait à

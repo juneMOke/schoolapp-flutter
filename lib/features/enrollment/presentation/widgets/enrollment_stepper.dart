@@ -76,15 +76,23 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
     final stepTitles = _stepHandlers
         .map((handler) => handler.title(l10n))
         .toList(growable: false);
-    final breadcrumbTitles = <String>[
-      l10n.wizardStepShortPersonal,
-      l10n.wizardStepShortAddress,
-      l10n.wizardStepShortPrevious,
-      l10n.wizardStepShortTarget,
-      l10n.wizardStepShortGuardian,
-      l10n.wizardStepShortCharges,
-      l10n.wizardStepShortSummary,
-    ];
+    // Dérivés des étapes elles-mêmes : une liste à part avait oublié
+    // « Pièces » (8 étapes, 7 titres — décalage puis lecture hors liste).
+    final breadcrumbTitles = _stepHandlers
+        .map(
+          (handler) => switch (handler.step) {
+            EnrollmentWizardStep.personalInfo => l10n.wizardStepShortPersonal,
+            EnrollmentWizardStep.address => l10n.wizardStepShortAddress,
+            EnrollmentWizardStep.previousAcademic =>
+              l10n.wizardStepShortPrevious,
+            EnrollmentWizardStep.targetAcademic => l10n.wizardStepShortTarget,
+            EnrollmentWizardStep.guardian => l10n.wizardStepShortGuardian,
+            EnrollmentWizardStep.attachments => l10n.attachmentsStepTitle,
+            EnrollmentWizardStep.studentCharges => l10n.wizardStepShortCharges,
+            EnrollmentWizardStep.summary => l10n.wizardStepShortSummary,
+          },
+        )
+        .toList(growable: false);
     final stepCardSubtitles = _stepHandlers
         .map((handler) => handler.subtitle(l10n))
         .toList(growable: false);

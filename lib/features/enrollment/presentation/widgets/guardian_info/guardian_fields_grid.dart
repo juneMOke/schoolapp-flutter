@@ -108,16 +108,16 @@ class GuardianFieldsGrid extends StatelessWidget {
         ),
         WizardGridField(
           EteeloTextInput(
-            label: l10n.surname,
+            label: l10n.optionalFieldLabel(l10n.surname),
             controller: surnameController,
             readOnly: !isEditable || identityReadOnly,
           ),
         ),
         WizardGridField(
           EteeloTextInput(
-            label: l10n.firstName,
+            // Facultatif (recette 2026-12-01), comme celui de l'élève.
+            label: l10n.optionalFieldLabel(l10n.firstName),
             controller: firstNameController,
-            required: true,
             readOnly: !isEditable || identityReadOnly,
           ),
         ),

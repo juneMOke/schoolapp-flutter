@@ -64,75 +64,71 @@ class EnrollmentStepperLayout extends StatelessWidget {
         final density = WizardChromeDensity.forHeight(constraints.maxHeight);
         final roomy = density.usesFullSpacing;
 
-        return Padding(
-          // Barre de steps + pied à pleine largeur (collés aux bords) ; seule
-          // une marge basse subsiste — et elle cède la place la première quand
-          // la hauteur manque.
-          padding: EdgeInsets.only(bottom: roomy ? AppTheme.defaultPadding : 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (density.showsBreadcrumb) ...[
-                WizardBreadcrumb(
-                  titles: stepTitles,
-                  currentStep: currentStep,
-                  progress: progress,
-                  onStepTap: onStepTap,
-                  compact: density.usesCompactBreadcrumb,
-                  contentMaxWidth: _stepCardMaxWidth,
+        // Barre de steps et pied à pleine largeur, collés aux bords — le pied
+        // touche le bas de la fenêtre (maquette v1), sans marge dessous.
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (density.showsBreadcrumb) ...[
+              WizardBreadcrumb(
+                titles: stepTitles,
+                currentStep: currentStep,
+                progress: progress,
+                onStepTap: onStepTap,
+                compact: density.usesCompactBreadcrumb,
+                contentMaxWidth: _stepCardMaxWidth,
+              ),
+              SizedBox(height: roomy ? AppSpacing.md : AppSpacing.xs),
+            ],
+            Expanded(
+              // Carte d'étape large, centrée horizontalement, avec de
+              // l'espace tout autour. Défile si son contenu dépasse la
+              // hauteur disponible.
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppTheme.defaultPadding,
+                  vertical: roomy ? AppTheme.defaultPadding : AppSpacing.sm,
                 ),
-                SizedBox(height: roomy ? AppSpacing.md : AppSpacing.xs),
-              ],
-              Expanded(
-                // Carte d'étape large, centrée horizontalement, avec de
-                // l'espace tout autour. Défile si son contenu dépasse la
-                // hauteur disponible.
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: AppTheme.defaultPadding,
-                    vertical: roomy ? AppTheme.defaultPadding : AppSpacing.sm,
-                  ),
-                  child: ContentMaxWidth(
-                    maxWidth: _stepCardMaxWidth,
-                    child: AnimatedSwitcher(
-                      duration: reduceMotion ? Duration.zero : AppMotion.stepIn,
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeInCubic,
-                      transitionBuilder: (child, animation) {
-                        if (reduceMotion) return child;
-                        // etStepIn : fondu + glissement translateY 10 → 0.
-                        return FadeTransition(
-                          opacity: animation,
-                          child: AnimatedBuilder(
-                            animation: animation,
-                            builder: (context, inner) => Transform.translate(
-                              offset: Offset(0, (1 - animation.value) * 10),
-                              child: inner,
-                            ),
-                            child: child,
+                child: ContentMaxWidth(
+                  maxWidth: _stepCardMaxWidth,
+                  child: AnimatedSwitcher(
+                    duration: reduceMotion ? Duration.zero : AppMotion.stepIn,
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeInCubic,
+                    transitionBuilder: (child, animation) {
+                      if (reduceMotion) return child;
+                      // etStepIn : fondu + glissement translateY 10 → 0.
+                      return FadeTransition(
+                        opacity: animation,
+                        child: AnimatedBuilder(
+                          animation: animation,
+                          builder: (context, inner) => Transform.translate(
+                            offset: Offset(0, (1 - animation.value) * 10),
+                            child: inner,
                           ),
-                        );
-                      },
-                      child: StepPageCard(
-                        key: ValueKey(currentStep),
-                        eyebrow: stepEyebrow,
-                        title: stepTitle,
-                        subtitle: stepSubtitle,
-                        accentColor: stepAccentColor,
-                        icon: stepIcon,
-                        banner: stepBanner,
-                        child: stepContent,
-                      ),
+                          child: child,
+                        ),
+                      );
+                    },
+                    child: StepPageCard(
+                      key: ValueKey(currentStep),
+                      eyebrow: stepEyebrow,
+                      title: stepTitle,
+                      subtitle: stepSubtitle,
+                      accentColor: stepAccentColor,
+                      icon: stepIcon,
+                      banner: stepBanner,
+                      child: stepContent,
                     ),
                   ),
                 ),
               ),
-              // Pied fixe : barre d'actions ancrée hors du défilement, identique
-              // pour toutes les étapes (PARCOURS 21). Dernier chrome à survivre :
-              // sans lui, plus moyen de poursuivre la saisie.
-              controls,
-            ],
-          ),
+            ),
+            // Pied fixe : barre d'actions ancrée hors du défilement, identique
+            // pour toutes les étapes (PARCOURS 21). Dernier chrome à survivre :
+            // sans lui, plus moyen de poursuivre la saisie.
+            controls,
+          ],
         );
       },
     );

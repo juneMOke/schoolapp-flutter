@@ -118,7 +118,7 @@ class PreviousYearFields extends StatelessWidget {
         // Année scolaire
         WizardGridField(
           EteeloSelectInput<String>(
-            label: l10n.academicYearLabel,
+            label: l10n.optionalFieldLabel(l10n.academicYearLabel),
             required: false,
             value: selectedYear,
             items: _itemsFrom(yearOptions),
@@ -132,7 +132,7 @@ class PreviousYearFields extends StatelessWidget {
         WizardGridField(
           EteeloTextInput(
             controller: prevSchoolController,
-            label: l10n.schoolLabel,
+            label: l10n.optionalFieldLabel(l10n.schoolLabel),
             required: false,
             errorText: prevSchoolError,
             readOnly: !isEditable,
@@ -141,7 +141,7 @@ class PreviousYearFields extends StatelessWidget {
         // Cycle — cascade : désactivé tant que l'année est vide.
         WizardGridField(
           EteeloSelectInput<String>(
-            label: l10n.schoolCycle,
+            label: l10n.optionalFieldLabel(l10n.schoolCycle),
             required: false,
             value: selectedCycle,
             items: _itemsFrom(cycleOptions),
@@ -157,7 +157,7 @@ class PreviousYearFields extends StatelessWidget {
         // Niveau — cascade : désactivé tant que le cycle est vide.
         WizardGridField(
           EteeloSelectInput<String>(
-            label: l10n.schoolLevelLabel,
+            label: l10n.optionalFieldLabel(l10n.schoolLevelLabel),
             required: false,
             value: selectedLevel,
             items: _itemsFrom(levelOptions),
@@ -171,7 +171,7 @@ class PreviousYearFields extends StatelessWidget {
         WizardGridField(
           EteeloTextInput(
             controller: prevRateController,
-            label: l10n.averageLabel,
+            label: l10n.optionalFieldLabel(l10n.averageLabel),
             required: false,
             keyboardType: EteeloTextInputType.number,
             inputFormatters: [
@@ -185,7 +185,7 @@ class PreviousYearFields extends StatelessWidget {
         WizardGridField(
           EteeloTextInput(
             controller: prevRankController,
-            label: l10n.rankingLabel,
+            label: l10n.optionalFieldLabel(l10n.rankingLabel),
             required: false,
             keyboardType: EteeloTextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],

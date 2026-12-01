@@ -237,7 +237,7 @@ void main() {
       // Champs identité verrouillés (readOnly) — le lien de parenté reste
       // piloté par isEditable uniquement (non vérifié ici, testé ailleurs).
       final firstNameField = tester.widget<EteeloTextInput>(
-        eteeloInputLabeled(find.byKey(newItemKey), 'Prénom'),
+        eteeloInputLabeled(find.byKey(newItemKey), 'Prénom (facultatif)'),
       );
       expect(firstNameField.readOnly, isTrue);
 

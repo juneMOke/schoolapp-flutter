@@ -170,7 +170,10 @@ void main() {
     final carte = find.byKey(
       ValueKey<String>('parent-item-${_editedParent.id}'),
     );
-    await tester.enterText(textFieldLabeled(carte, 'Prénom'), 'Jean-Pierre');
+    await tester.enterText(
+      textFieldLabeled(carte, 'Prénom (facultatif)'),
+      'Jean-Pierre',
+    );
     await tester.pumpAndSettle();
 
     final enregistrer = find.text('Enregistrer');

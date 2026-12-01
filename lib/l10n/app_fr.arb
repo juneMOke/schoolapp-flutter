@@ -2665,7 +2665,7 @@
   "stepSummarySubtitle": "Récapitulatif final du dossier",
   "wizardStepShortPersonal": "Identité",
   "wizardStepShortAddress": "Adresse",
-  "wizardStepShortPrevious": "Année préc",
+  "wizardStepShortPrevious": "Année préc.",
   "wizardStepShortTarget": "Année cible",
   "wizardStepShortCharges": "Frais",
   "wizardStepShortGuardian": "Tuteurs",
@@ -14244,5 +14244,9 @@
   "attachmentsNotProvided": "Non fournie",
   "attachmentsPdf": "PDF",
   "dirErrorBusyTitle": "Un autre document est en cours de rendu",
-  "dirErrorBusyMessage": "Le serveur compose un document à la fois. Réessayez dans un instant."
+  "dirErrorBusyMessage": "Le serveur compose un document à la fois. Réessayez dans un instant.",
+  "optionalFieldLabel": "{label} (facultatif)",
+  "@optionalFieldLabel": {"placeholders": {"label": {"type": "String"}}},
+  "addressUnknownFeminine": "Inconnue",
+  "addressUnknownMasculine": "Inconnu"
 }
