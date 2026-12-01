@@ -124,7 +124,14 @@ class StudentDocumentUploadHandler
     Uint8List bytes,
   ) async {
     try {
-      await _api.upload(_extras, upload, bytes);
+      final removedOnServer = await _api.upload(_extras, upload, bytes);
+      // Déjà retirée au serveur (rejeu après retrait) : la copie locale se
+      // purge, octets compris — le contenu y répond 404 désormais.
+      if (removedOnServer) {
+        await _dao.forget(upload.id);
+        await _store.delete(upload.id);
+        return const OutboxDispatchResult.acked();
+      }
       // Retirée pendant l'envoi (ligne effacée entre la lecture et
       // l'accusé) : le serveur la garde. On la retire aussitôt — au mieux :
       // un échec ici laisse la pièce au serveur, sans plus de dégât.

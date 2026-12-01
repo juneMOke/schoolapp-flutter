@@ -187,7 +187,9 @@ void main() {
 
     test('200 : la pièce passe envoyée', () async {
       await add(StudentDocumentKind.other);
-      when(() => api.upload(any(), any(), any())).thenAnswer((_) async {});
+      when(
+        () => api.upload(any(), any(), any()),
+      ).thenAnswer((_) async => false);
       final result = await upload.dispatch(await uploadEntry());
       expect(result.outcome, OutboxDispatchOutcome.acked);
       expect(
@@ -199,10 +201,33 @@ void main() {
     test('rejeu d\'une pièce déjà envoyée : rien ne repart', () async {
       await add(StudentDocumentKind.other);
       final entry = await uploadEntry();
-      when(() => api.upload(any(), any(), any())).thenAnswer((_) async {});
+      when(
+        () => api.upload(any(), any(), any()),
+      ).thenAnswer((_) async => false);
       await upload.dispatch(entry);
       await upload.dispatch(entry);
       verify(() => api.upload(any(), any(), any())).called(1);
+    });
+
+    test('rejeu après retrait au serveur : la copie locale se purge', () async {
+      await add(StudentDocumentKind.other);
+      when(() => api.upload(any(), any(), any())).thenAnswer((_) async => true);
+      final result = await upload.dispatch(await uploadEntry());
+      expect(result.outcome, OutboxDispatchOutcome.acked);
+      expect(await dao.live('stu-1'), isEmpty);
+    });
+
+    test('409 STUDENT_NOT_YET_SYNCED : attente, pas refus', () async {
+      await add(StudentDocumentKind.other);
+      when(
+        () => api.upload(any(), any(), any()),
+      ).thenThrow(_http(409, detailCode: 'STUDENT_NOT_YET_SYNCED'));
+      final result = await upload.dispatch(await uploadEntry());
+      expect(result.outcome, OutboxDispatchOutcome.retry);
+      expect(
+        (await dao.live('stu-1')).single.state,
+        StudentDocumentState.pending,
+      );
     });
 
     test('409 DOCUMENT_ID_CONFLICT : refus définitif, malgré le 409', () async {
@@ -253,7 +278,9 @@ void main() {
 
     test('déjà au serveur : retrait mis en file, puis accusé', () async {
       await add(StudentDocumentKind.other);
-      when(() => api.upload(any(), any(), any())).thenAnswer((_) async {});
+      when(
+        () => api.upload(any(), any(), any()),
+      ).thenAnswer((_) async => false);
       await upload.dispatch(await uploadEntry());
       final doc = (await dao.live('stu-1')).single;
       await repo.remove(doc);

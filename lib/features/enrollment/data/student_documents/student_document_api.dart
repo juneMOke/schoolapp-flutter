@@ -26,7 +26,9 @@ class StudentDocumentApi {
     return path;
   }
 
-  Future<void> upload(
+  /// Rend `true` si le serveur dit la pièce déjà RETIRÉE (`removedAt`) :
+  /// un rejeu après retrait ne la ressuscite jamais (contrat B6).
+  Future<bool> upload(
     Map<String, dynamic> extras,
     StudentDocumentUpload upload,
     Uint8List bytes,
@@ -54,13 +56,16 @@ class StudentDocumentApi {
         contentType: DioMediaType.parse(upload.mimeType),
       ),
     });
-    await _dio.post<Object?>(
+    final response = await _dio.post<Object?>(
       _path(AppConstants.syncStudentDocumentsEndpoint, {
         'studentId': upload.studentId,
       }),
       data: form,
       options: Options(extra: extras),
     );
+    final body = response.data;
+    final document = body is Map ? body['document'] : null;
+    return document is Map && document['removedAt'] != null;
   }
 
   Future<void> delete(
