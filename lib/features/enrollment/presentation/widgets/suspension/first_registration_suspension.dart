@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -35,7 +37,11 @@ class _FirstRegistrationSuspensionScopeState
     // filtres Dossier, Classe et Arriérés repartent aussi de zéro.
     context.read<EnrollmentLocalListBloc>()
       ..add(const LocalListShowSuspendedChanged(false))
-      ..add(const LocalListDossierFilterChanged(DossierFilter.all))
+      ..add(
+        LocalListDossierFilterChanged(
+          getIt<EnrollmentListLaunch>().takeDossier() ?? DossierFilter.all,
+        ),
+      )
       ..add(const LocalListClassroomFilterChanged(null))
       ..add(const LocalListArrearsFilterChanged(ArrearsFilter.all));
   }

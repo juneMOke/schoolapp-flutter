@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'dart:async';
 
 import 'package:school_app_flutter/core/di/injection.dart';
@@ -47,6 +48,22 @@ class _ReRegistrationsPageState extends State<ReRegistrationsPage> {
       ..add(const LocalListDossierFilterChanged(DossierFilter.all))
       ..add(const LocalListClassroomFilterChanged(null))
       ..add(const LocalListArrearsFilterChanged(ArrearsFilter.all));
+    // Arrivée depuis l'encart « Élèves avec arriérés » (R30) : la liste
+    // s'ouvre déjà filtrée, toute la cohorte.
+    final launched = getIt<EnrollmentListLaunch>().takeArrears();
+    if (launched != null) {
+      context.read<EnrollmentLocalListBloc>()
+        ..add(LocalListArrearsFilterChanged(launched))
+        ..add(
+          const LocalListByAcademicInfoRequested(
+            firstName: '',
+            lastName: '',
+            surname: '',
+            schoolLevelGroupId: '',
+            schoolLevelId: '',
+          ),
+        );
+    }
     _batchChanges = getIt<ReenrollmentBatchRepository>().changes.listen((_) {
       if (!mounted) return;
       context.read<EnrollmentLocalListBloc>().add(

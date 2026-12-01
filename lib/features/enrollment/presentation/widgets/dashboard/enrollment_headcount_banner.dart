@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/enrollment_dashboard_v1.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_dashboard_format.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -43,16 +44,22 @@ class EnrollmentHeadcountBanner extends StatelessWidget {
 
   final String? schoolYear;
 
+  /// Effectif v1, désactivés compris (R27). `null` = serveur d'avant la v1 :
+  /// le total vient alors de [headcount], hors désactivés.
+  final HeadcountSummary? summary;
+
   const EnrollmentHeadcountBanner({
     super.key,
     required this.headcount,
     this.schoolYear,
+    this.summary,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final total = headcount.total;
+    final total = summary?.total ?? headcount.total;
+    final deactivated = summary?.deactivated ?? 0;
 
     return Semantics(
       container: true,
@@ -101,10 +108,14 @@ class EnrollmentHeadcountBanner extends StatelessWidget {
                     _Total(value: total),
                     const SizedBox(height: AppDimensions.spacingXS),
                     Text(
-                      l10n.enrollmentDashboardHeadcountCaption(
-                        total,
-                        schoolYear ?? '',
-                      ),
+                      [
+                        l10n.enrollmentDashboardHeadcountCaption(
+                          total,
+                          schoolYear ?? '',
+                        ),
+                        if (deactivated > 0)
+                          l10n.tdbHeadcountDeactivated(deactivated),
+                      ].join(' · '),
                       style: AppTextStyles.body.copyWith(
                         color: AppColors.insInkUnit,
                       ),

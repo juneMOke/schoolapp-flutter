@@ -26995,4 +26995,251 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adjournedManageSaved => 'Adjourned students saved.';
+
+  @override
+  String get tdbIncompleteTitle => 'Records to complete';
+
+  @override
+  String tdbIncompleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students are enrolled with a record “to complete”',
+      one: '1 student is enrolled with a record “to complete”',
+    );
+    return '$_temp0 (first name, address, previous year or guardian missing). They are billed as usual; without a guardian, no reminders and no parent portal.';
+  }
+
+  @override
+  String get tdbIncompleteAction => 'See records to complete';
+
+  @override
+  String get tdbArrearsTitle => 'Students with arrears';
+
+  @override
+  String tdbArrearsBody(int count, String year, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students from $year still owe $amount in total.',
+      one: '1 student from $year still owes $amount in total.',
+    );
+    return '$_temp0 Arrears do not block re-enrollment: they are the basis of start-of-year reminders.';
+  }
+
+  @override
+  String get tdbArrearsAction => 'See students with arrears';
+
+  @override
+  String tdbHeadcountDeactivated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'including $count temporarily deactivated',
+      one: 'including 1 temporarily deactivated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tdbKpiNewStudents => 'New students';
+
+  @override
+  String get tdbKpiFormerStudents => 'Former students';
+
+  @override
+  String get tdbSourceModule => 'according to the Re-enrollment module';
+
+  @override
+  String get tdbSourceCheckbox =>
+      'according to the “Former student” box ticked at first enrollment';
+
+  @override
+  String get dirTitle => 'Student list';
+
+  @override
+  String dirSubtitle(int count, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0 · year $year';
+  }
+
+  @override
+  String get dirSearchLabel => 'Search a student';
+
+  @override
+  String get dirSearchHint => 'Last name, post-name or first name';
+
+  @override
+  String get dirFilterClass => 'Class';
+
+  @override
+  String get dirFilterType => 'Type';
+
+  @override
+  String get dirFilterGender => 'Sex';
+
+  @override
+  String get dirFilterDossier => 'Record';
+
+  @override
+  String get dirFilterArrears => 'Arrears';
+
+  @override
+  String get dirAll => 'All';
+
+  @override
+  String get dirAllFeminine => 'All';
+
+  @override
+  String get dirTypeNew => 'New student';
+
+  @override
+  String get dirTypeFormer => 'Former student';
+
+  @override
+  String get dirGenderFemale => 'Girl';
+
+  @override
+  String get dirGenderMale => 'Boy';
+
+  @override
+  String get dirDossierComplete => 'Complete';
+
+  @override
+  String get dirDossierIncomplete => 'To complete';
+
+  @override
+  String get dirDossierDeactivated => 'Deactivated';
+
+  @override
+  String get dirDossierNoGuardian => 'No guardian';
+
+  @override
+  String get dirNoGuardian => 'No guardian';
+
+  @override
+  String get dirUnassigned => 'Not assigned';
+
+  @override
+  String get dirColStudent => 'Student';
+
+  @override
+  String get dirColClass => 'Class';
+
+  @override
+  String get dirColType => 'Type';
+
+  @override
+  String get dirColGuardian => 'Guardian';
+
+  @override
+  String get dirColDossier => 'Record';
+
+  @override
+  String get dirEmpty =>
+      'No student matches these criteria. Remove a filter or widen the time window.';
+
+  @override
+  String get dirReset => 'Reset';
+
+  @override
+  String dirPageRange(int from, int to, int total) {
+    return '$from–$to of $total students';
+  }
+
+  @override
+  String get dirPrevious => 'Previous page';
+
+  @override
+  String get dirNext => 'Next page';
+
+  @override
+  String get dirExportPdf => 'PDF';
+
+  @override
+  String get dirExportExcel => 'Excel';
+
+  @override
+  String get dirExportTitle => 'Student list';
+
+  @override
+  String get dirErrorNetworkTitle => 'List unavailable offline';
+
+  @override
+  String get dirErrorNetworkMessage =>
+      'The student list is computed by the server. Check your connection, then try again.';
+
+  @override
+  String get dirErrorForbiddenTitle => 'Access denied';
+
+  @override
+  String get dirErrorForbiddenMessage =>
+      'Your profile cannot view this list. Contact the administrator.';
+
+  @override
+  String get dirErrorServerTitle => 'The list could not be loaded';
+
+  @override
+  String get dirErrorServerMessage =>
+      'A server error occurred. Try again in a moment.';
+
+  @override
+  String get dirRetry => 'Try again';
+
+  @override
+  String get reinscTitle => 'Re-enrollment of former students';
+
+  @override
+  String reinscSubtitle(String previous) {
+    return 'Students from $previous expected · excluding the school\'s last class';
+  }
+
+  @override
+  String reinscRate(int rate) {
+    return '$rate% · re-enrollment rate';
+  }
+
+  @override
+  String get reinscReenrolled => 'Re-enrolled';
+
+  @override
+  String reinscReenrolledOf(int expected) {
+    return 'of $expected expected students';
+  }
+
+  @override
+  String get reinscPending => 'Not yet re-enrolled';
+
+  @override
+  String get reinscNotReenrolled => 'Not re-enrolled';
+
+  @override
+  String get reinscAdjourned => 'Adjourned';
+
+  @override
+  String get reinscAdjournedHint => 'second session pending · counted apart';
+
+  @override
+  String reinscDeadlineNote(String date) {
+    return 'On $date, students still pending will automatically become “Not re-enrolled” (distinct from “Deactivated”). Adjourned students are not, until the second session is decided.';
+  }
+
+  @override
+  String reinscDeadlinePassed(String date) {
+    return 'Since $date, students who did not return are “Not re-enrolled” (distinct from “Deactivated”).';
+  }
+
+  @override
+  String get reinscOpen => 'Open Re-enrollment';
+
+  @override
+  String get reinscPendingExcel => 'Pending students · Excel';
+
+  @override
+  String get reinscPendingExportTitle => 'Pending re-enrollment';
 }

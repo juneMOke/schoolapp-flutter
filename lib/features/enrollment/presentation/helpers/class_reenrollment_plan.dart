@@ -73,6 +73,9 @@ class ClassReenrollmentPlan {
         continue;
       }
       if (info.batchStatus == ReenrollmentBatchStatus.pending.wire) continue;
+      // Un uuid5 de lot annulé au serveur ne resert pas : l'élève revient
+      // par l'assistant unitaire, sous un id neuf.
+      if (info.batchCode == 'ENROLLMENT_CANCELLED') continue;
       if (info.adjourned) {
         adjourned.add(row);
         continue;

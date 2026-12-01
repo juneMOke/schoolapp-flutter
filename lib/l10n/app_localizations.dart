@@ -40925,6 +40925,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Adjourned students saved.'**
   String get adjournedManageSaved;
+
+  /// No description provided for @tdbIncompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Records to complete'**
+  String get tdbIncompleteTitle;
+
+  /// No description provided for @tdbIncompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student is enrolled with a record “to complete”} other{{count} students are enrolled with a record “to complete”}} (first name, address, previous year or guardian missing). They are billed as usual; without a guardian, no reminders and no parent portal.'**
+  String tdbIncompleteBody(int count);
+
+  /// No description provided for @tdbIncompleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'See records to complete'**
+  String get tdbIncompleteAction;
+
+  /// No description provided for @tdbArrearsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students with arrears'**
+  String get tdbArrearsTitle;
+
+  /// No description provided for @tdbArrearsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student from {year} still owes {amount} in total.} other{{count} students from {year} still owe {amount} in total.}} Arrears do not block re-enrollment: they are the basis of start-of-year reminders.'**
+  String tdbArrearsBody(int count, String year, String amount);
+
+  /// No description provided for @tdbArrearsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'See students with arrears'**
+  String get tdbArrearsAction;
+
+  /// No description provided for @tdbHeadcountDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{including 1 temporarily deactivated} other{including {count} temporarily deactivated}}'**
+  String tdbHeadcountDeactivated(int count);
+
+  /// No description provided for @tdbKpiNewStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'New students'**
+  String get tdbKpiNewStudents;
+
+  /// No description provided for @tdbKpiFormerStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Former students'**
+  String get tdbKpiFormerStudents;
+
+  /// No description provided for @tdbSourceModule.
+  ///
+  /// In en, this message translates to:
+  /// **'according to the Re-enrollment module'**
+  String get tdbSourceModule;
+
+  /// No description provided for @tdbSourceCheckbox.
+  ///
+  /// In en, this message translates to:
+  /// **'according to the “Former student” box ticked at first enrollment'**
+  String get tdbSourceCheckbox;
+
+  /// No description provided for @dirTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student list'**
+  String get dirTitle;
+
+  /// No description provided for @dirSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}} · year {year}'**
+  String dirSubtitle(int count, String year);
+
+  /// No description provided for @dirSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a student'**
+  String get dirSearchLabel;
+
+  /// No description provided for @dirSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name, post-name or first name'**
+  String get dirSearchHint;
+
+  /// No description provided for @dirFilterClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get dirFilterClass;
+
+  /// No description provided for @dirFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get dirFilterType;
+
+  /// No description provided for @dirFilterGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex'**
+  String get dirFilterGender;
+
+  /// No description provided for @dirFilterDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get dirFilterDossier;
+
+  /// No description provided for @dirFilterArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears'**
+  String get dirFilterArrears;
+
+  /// No description provided for @dirAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get dirAll;
+
+  /// No description provided for @dirAllFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get dirAllFeminine;
+
+  /// No description provided for @dirTypeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New student'**
+  String get dirTypeNew;
+
+  /// No description provided for @dirTypeFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Former student'**
+  String get dirTypeFormer;
+
+  /// No description provided for @dirGenderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get dirGenderFemale;
+
+  /// No description provided for @dirGenderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get dirGenderMale;
+
+  /// No description provided for @dirDossierComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get dirDossierComplete;
+
+  /// No description provided for @dirDossierIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get dirDossierIncomplete;
+
+  /// No description provided for @dirDossierDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get dirDossierDeactivated;
+
+  /// No description provided for @dirDossierNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian'**
+  String get dirDossierNoGuardian;
+
+  /// No description provided for @dirNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian'**
+  String get dirNoGuardian;
+
+  /// No description provided for @dirUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get dirUnassigned;
+
+  /// No description provided for @dirColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get dirColStudent;
+
+  /// No description provided for @dirColClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get dirColClass;
+
+  /// No description provided for @dirColType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get dirColType;
+
+  /// No description provided for @dirColGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get dirColGuardian;
+
+  /// No description provided for @dirColDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get dirColDossier;
+
+  /// No description provided for @dirEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches these criteria. Remove a filter or widen the time window.'**
+  String get dirEmpty;
+
+  /// No description provided for @dirReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get dirReset;
+
+  /// No description provided for @dirPageRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} students'**
+  String dirPageRange(int from, int to, int total);
+
+  /// No description provided for @dirPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get dirPrevious;
+
+  /// No description provided for @dirNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get dirNext;
+
+  /// No description provided for @dirExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get dirExportPdf;
+
+  /// No description provided for @dirExportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get dirExportExcel;
+
+  /// No description provided for @dirExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student list'**
+  String get dirExportTitle;
+
+  /// No description provided for @dirErrorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List unavailable offline'**
+  String get dirErrorNetworkTitle;
+
+  /// No description provided for @dirErrorNetworkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The student list is computed by the server. Check your connection, then try again.'**
+  String get dirErrorNetworkMessage;
+
+  /// No description provided for @dirErrorForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied'**
+  String get dirErrorForbiddenTitle;
+
+  /// No description provided for @dirErrorForbiddenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile cannot view this list. Contact the administrator.'**
+  String get dirErrorForbiddenMessage;
+
+  /// No description provided for @dirErrorServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be loaded'**
+  String get dirErrorServerTitle;
+
+  /// No description provided for @dirErrorServerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A server error occurred. Try again in a moment.'**
+  String get dirErrorServerMessage;
+
+  /// No description provided for @dirRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get dirRetry;
+
+  /// No description provided for @reinscTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrollment of former students'**
+  String get reinscTitle;
+
+  /// No description provided for @reinscSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students from {previous} expected · excluding the school\'s last class'**
+  String reinscSubtitle(String previous);
+
+  /// No description provided for @reinscRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate}% · re-enrollment rate'**
+  String reinscRate(int rate);
+
+  /// No description provided for @reinscReenrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolled'**
+  String get reinscReenrolled;
+
+  /// No description provided for @reinscReenrolledOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {expected} expected students'**
+  String reinscReenrolledOf(int expected);
+
+  /// No description provided for @reinscPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet re-enrolled'**
+  String get reinscPending;
+
+  /// No description provided for @reinscNotReenrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not re-enrolled'**
+  String get reinscNotReenrolled;
+
+  /// No description provided for @reinscAdjourned.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjourned'**
+  String get reinscAdjourned;
+
+  /// No description provided for @reinscAdjournedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'second session pending · counted apart'**
+  String get reinscAdjournedHint;
+
+  /// No description provided for @reinscDeadlineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}, students still pending will automatically become “Not re-enrolled” (distinct from “Deactivated”). Adjourned students are not, until the second session is decided.'**
+  String reinscDeadlineNote(String date);
+
+  /// No description provided for @reinscDeadlinePassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}, students who did not return are “Not re-enrolled” (distinct from “Deactivated”).'**
+  String reinscDeadlinePassed(String date);
+
+  /// No description provided for @reinscOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Re-enrollment'**
+  String get reinscOpen;
+
+  /// No description provided for @reinscPendingExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending students · Excel'**
+  String get reinscPendingExcel;
+
+  /// No description provided for @reinscPendingExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending re-enrollment'**
+  String get reinscPendingExportTitle;
 }
 
 class _AppLocalizationsDelegate

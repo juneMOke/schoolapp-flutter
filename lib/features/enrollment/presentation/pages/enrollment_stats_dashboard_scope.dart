@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_entries_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_entries_report_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_stats_bloc.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/bloc/directory/student_directory_cubit.dart';
 
 /// Scope du tableau de bord des inscriptions — **l'agrégat, et deux
 /// subordonnés**.
@@ -38,6 +39,7 @@ class _EnrollmentStatsDashboardScopeState
   late final EnrollmentStatsBloc _statsBloc;
   late final EnrollmentEntriesBloc _entriesBloc;
   late final EnrollmentEntriesReportCubit _reportCubit;
+  late final StudentDirectoryCubit _directoryCubit;
 
   @override
   void initState() {
@@ -45,6 +47,7 @@ class _EnrollmentStatsDashboardScopeState
     _statsBloc = GetIt.instance<EnrollmentStatsBloc>();
     _entriesBloc = GetIt.instance<EnrollmentEntriesBloc>();
     _reportCubit = GetIt.instance<EnrollmentEntriesReportCubit>();
+    _directoryCubit = GetIt.instance<StudentDirectoryCubit>();
   }
 
   @override
@@ -52,6 +55,7 @@ class _EnrollmentStatsDashboardScopeState
     _statsBloc.close();
     _entriesBloc.close();
     _reportCubit.close();
+    _directoryCubit.close();
     super.dispose();
   }
 
@@ -62,6 +66,7 @@ class _EnrollmentStatsDashboardScopeState
         BlocProvider<EnrollmentStatsBloc>.value(value: _statsBloc),
         BlocProvider<EnrollmentEntriesBloc>.value(value: _entriesBloc),
         BlocProvider<EnrollmentEntriesReportCubit>.value(value: _reportCubit),
+        BlocProvider<StudentDirectoryCubit>.value(value: _directoryCubit),
       ],
       child: BlocListener<EnrollmentStatsBloc, EnrollmentStatsState>(
         listenWhen: (prev, curr) =>
@@ -83,6 +88,15 @@ class _EnrollmentStatsDashboardScopeState
           }
 
           _entriesBloc.add(EnrollmentEntriesRequested(state.window));
+          // Liste nominative (R29) : mêmes paramètres de fenêtre que
+          // l'agrégat, filtres gardés, retour en page 1.
+          final window = state.window;
+          _directoryCubit.setWindow({
+            'period': window.apiPeriod,
+            'date': ?window.apiDate,
+            'from': ?window.apiFrom,
+            'to': ?window.apiTo,
+          });
         },
         child: widget.child,
       ),

@@ -1,4 +1,3 @@
-import 'package:school_app_flutter/features/enrollment/domain/rules/reenrollment_ids.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -486,7 +485,7 @@ void main() {
 
     blocTest<EnrollmentOfflineBloc, EnrollmentOfflineState>(
       'SeedFromCohortRequested succès → lit la cohorte, seede un NOUVEAU '
-      'dossier (uuid5 élève + année cible), matricule→sourceRef, tuteur projeté',
+      'dossier (enrollmentId null), matricule→sourceRef, tuteur projeté',
       setUp: () {
         when(
           () => getReenrollmentCandidate(any()),
@@ -522,15 +521,9 @@ void main() {
           ),
         ).captured;
         final seedArg = captured[0] as ConfirmEnrollmentDraft;
-        // RE : l'id du nouveau dossier N est l'uuid5 convenu avec le serveur,
-        // le même qu'un lot de classe (Inscriptions v1).
-        expect(
-          captured[1],
-          ReenrollmentIds.enrollmentId(
-            studentId: 's1',
-            targetAcademicYearId: 'ay-2026',
-          ),
-        );
+        // RE : nouveau dossier N → uuid client (un uuid5 de lot annulé ne
+        // peut pas resservir, contrat Inscriptions v1).
+        expect(captured[1], isNull);
         expect(seedArg.enrollmentType, 'RE_ENROLLMENT');
         expect(seedArg.status, 'IN_PROGRESS');
         expect(seedArg.matriculationNumber, 'KIN-2025-0001');

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/data/models/enrollment_stats_response_model/enrollment_dashboard_v1_model.dart';
 import 'package:school_app_flutter/features/enrollment/data/models/enrollment_stats_response_model/cycle_distribution_model.dart';
 import 'package:school_app_flutter/features/enrollment/data/models/enrollment_stats_response_model/enrollment_evolution_model.dart';
 import 'package:school_app_flutter/features/enrollment/data/models/enrollment_stats_response_model/enrollment_kpis_model.dart';
@@ -13,6 +14,9 @@ class EnrollmentStatsResponseModel {
   final CycleDistributionModel distributionByCycle;
   final GenderDistributionModel distributionByGender;
 
+  /// Blocs B4, lus tels quels (déjà en entités) : rien n'y est réécrit.
+  final Map<String, dynamic> v1Raw;
+
   const EnrollmentStatsResponseModel({
     required this.context,
     required this.headcount,
@@ -20,6 +24,7 @@ class EnrollmentStatsResponseModel {
     required this.evolution,
     required this.distributionByCycle,
     required this.distributionByGender,
+    this.v1Raw = const {},
   });
 
   factory EnrollmentStatsResponseModel.fromJson(Map<String, dynamic> json) {
@@ -45,6 +50,15 @@ class EnrollmentStatsResponseModel {
       distributionByGender: GenderDistributionModel.fromJson(
         json['distributionByGender'] as Map<String, dynamic>,
       ),
+      v1Raw: {
+        for (final key in const [
+          'headcountSummary',
+          'newVsFormer',
+          'alerts',
+          'reenrollment',
+        ])
+          if (json[key] != null) key: json[key],
+      },
     );
   }
 
@@ -55,6 +69,7 @@ class EnrollmentStatsResponseModel {
     'evolution': evolution.toJson(),
     'distributionByCycle': distributionByCycle.toJson(),
     'distributionByGender': distributionByGender.toJson(),
+    ...v1Raw,
   };
 
   EnrollmentStats toEntity() => EnrollmentStats(
@@ -64,5 +79,13 @@ class EnrollmentStatsResponseModel {
     evolution: evolution.toEntity(),
     distributionByCycle: distributionByCycle.toEntity(),
     distributionByGender: distributionByGender.toEntity(),
+    headcountSummary: EnrollmentDashboardV1Model.headcountSummary(
+      v1Raw['headcountSummary'],
+    ),
+    newVsFormer: EnrollmentDashboardV1Model.newVsFormer(v1Raw['newVsFormer']),
+    alerts: EnrollmentDashboardV1Model.alerts(v1Raw['alerts']),
+    reenrollment: EnrollmentDashboardV1Model.reenrollment(
+      v1Raw['reenrollment'],
+    ),
   );
 }

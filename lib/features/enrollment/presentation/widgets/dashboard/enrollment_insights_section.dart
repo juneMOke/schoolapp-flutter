@@ -6,6 +6,8 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_dashboard_format.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_insight_card.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_insights_v1_cards.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Lectures & alertes » — ce que les chiffres au-dessus ne disent pas seuls.
@@ -34,12 +36,20 @@ class EnrollmentInsightsSection extends StatelessWidget {
   /// Ouvre Première inscription, où ils se gèrent.
   final VoidCallback? onOpenSuspended;
 
+  /// Liste Première inscription filtrée « Incomplets » (R30).
+  final VoidCallback? onOpenIncomplete;
+
+  /// Liste Réinscriptions filtrée « Avec arriérés » (R30).
+  final VoidCallback? onOpenArrears;
+
   const EnrollmentInsightsSection({
     super.key,
     required this.stats,
     this.onOpenPreRegistrations,
     this.suspendedCount = 0,
     this.onOpenSuspended,
+    this.onOpenIncomplete,
+    this.onOpenArrears,
   });
 
   @override
@@ -48,6 +58,17 @@ class EnrollmentInsightsSection extends StatelessWidget {
     final cards = <Widget>[
       ..._peakCard(l10n),
       _parityCard(l10n),
+      ...EnrollmentInsightsV1Cards.incomplete(
+        l10n,
+        stats.alerts,
+        onOpen: onOpenIncomplete,
+      ),
+      ...EnrollmentInsightsV1Cards.arrears(
+        l10n,
+        stats.alerts,
+        previousYearName: stats.reenrollment?.previousAcademicYearName,
+        onOpen: onOpenArrears,
+      ),
       ..._suspendedCard(l10n),
       ..._pendingCard(l10n),
     ];
@@ -94,7 +115,7 @@ class EnrollmentInsightsSection extends StatelessWidget {
     };
 
     return [
-      _InsightCard(
+      EnrollmentInsightCard(
         icon: Icons.trending_up_rounded,
         accent: AppColors.enrollmentStatsFirst,
         accentSoft: AppColors.enrollmentStatsFirstSoft,
@@ -119,7 +140,7 @@ class EnrollmentInsightsSection extends StatelessWidget {
     final share = EnrollmentDashboardFormat.share(girls, stats.headcount.total);
     final balanced = share >= 45 && share <= 55;
 
-    return _InsightCard(
+    return EnrollmentInsightCard(
       icon: Icons.balance_rounded,
       accent: balanced ? AppColors.vertSavane : AppColors.terreCuite,
       accentSoft: balanced
@@ -138,7 +159,7 @@ class EnrollmentInsightsSection extends StatelessWidget {
     if (pending <= 0) return const [];
 
     return [
-      _InsightCard(
+      EnrollmentInsightCard(
         icon: Icons.public_rounded,
         accent: AppColors.enrollmentStatsPre,
         accentSoft: AppColors.enrollmentStatsPreSoft,
@@ -163,7 +184,7 @@ extension on EnrollmentInsightsSection {
   List<Widget> _suspendedCard(AppLocalizations l10n) {
     if (suspendedCount <= 0) return const [];
     return [
-      _InsightCard(
+      EnrollmentInsightCard(
         icon: Icons.person_remove_outlined,
         accent: AppColors.suspendedInk,
         accentSoft: AppColors.suspendedSurface,
@@ -179,89 +200,5 @@ extension on EnrollmentInsightsSection {
               ),
       ),
     ];
-  }
-}
-
-class _InsightCard extends StatelessWidget {
-  final IconData icon;
-  final Color accent;
-  final Color accentSoft;
-  final String title;
-  final String body;
-  final Widget? action;
-
-  const _InsightCard({
-    required this.icon,
-    required this.accent,
-    required this.accentSoft,
-    required this.title,
-    required this.body,
-    this.action,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      container: true,
-      label: '$title. $body',
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surfaceRaised,
-          borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
-          border: Border.all(color: AppColors.border),
-        ),
-        padding: const EdgeInsets.all(AppDimensions.spacingM),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ExcludeSemantics(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: AppDimensions.enrollmentDashboardInsightBadgeSize,
-                    height: AppDimensions.enrollmentDashboardInsightBadgeSize,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: accentSoft,
-                      borderRadius: BorderRadius.circular(
-                        AppDimensions.spacingS,
-                      ),
-                    ),
-                    child: Icon(icon, size: 16, color: accent),
-                  ),
-                  const SizedBox(width: AppDimensions.spacingS),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: AppTextStyles.bodyStrong.copyWith(
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: AppDimensions.spacingXS),
-                        Text(
-                          body,
-                          style: AppTextStyles.caption.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (action != null) ...[
-              const SizedBox(height: AppDimensions.spacingS),
-              action!,
-            ],
-          ],
-        ),
-      ),
-    );
   }
 }

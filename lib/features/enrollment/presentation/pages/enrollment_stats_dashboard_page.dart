@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
@@ -107,6 +110,29 @@ class _EnrollmentStatsDashboardPageState
     );
   }
 
+  /// Encart « Dossiers à compléter » : Première inscription filtrée.
+  void _openIncomplete() {
+    getIt<EnrollmentListLaunch>().requestDossier(DossierFilter.incomplete);
+    _openFirstRegistration();
+  }
+
+  /// Encart « Élèves avec arriérés » : Réinscriptions filtrée.
+  void _openArrears() {
+    getIt<EnrollmentListLaunch>().requestArrears(ArrearsFilter.withArrears);
+    _openReenrollment();
+  }
+
+  void _openReenrollment() {
+    final l10n = AppLocalizations.of(context)!;
+    context.read<NavigationBloc>().add(
+      SubMenuItemSelected(
+        menuId: MenuConstants.inscriptionsMenuId,
+        subMenuId: MenuConstants.reInscriptionsId,
+        title: l10n.subMenuReRegistrations,
+      ),
+    );
+  }
+
   void _openFirstRegistration() {
     final l10n = AppLocalizations.of(context)!;
     context.read<NavigationBloc>().add(
@@ -160,6 +186,7 @@ class _EnrollmentStatsDashboardPageState
                 EnrollmentHeadcountBanner(
                   headcount: state.stats!.headcount,
                   schoolYear: state.stats!.context.schoolYear,
+                  summary: state.stats!.headcountSummary,
                 ),
               ],
               // Le sélecteur de fenêtre disparaît en erreur : sans données il
@@ -212,6 +239,9 @@ class _EnrollmentStatsDashboardPageState
           onLevelTap: (_) => _openFirstRegistration(),
           onOpenPreRegistrations: _openPreRegistrations,
           onEntryTap: _openDossier,
+          onOpenIncomplete: _openIncomplete,
+          onOpenArrears: _openArrears,
+          onOpenReenrollment: _openReenrollment,
         ),
       ),
       EnrollmentStatsStatus.empty => EnrollmentDashboardEmptyState(

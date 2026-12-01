@@ -14,7 +14,11 @@ import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batc
 class ReenrollmentBatchDao {
   static const String table = 'reenrollment_batch_lines';
   static const String aggregateType = 'REENROLLMENT_BATCH';
-  static const int maxLines = 100;
+
+  /// Le contrat admet 100 lignes, mais le serveur scelle une attestation
+  /// par ligne (~210 ms) : 40 lignes tiennent en ~8 s, sous le délai de la
+  /// requête, et un échec réseau ne fait rejouer qu'un petit lot.
+  static const int maxLines = 40;
 
   final Database _db;
 

@@ -65,15 +65,15 @@ void main() {
     expect(await OutboxDao(db).pendingAll(), hasLength(1));
   });
 
-  test('au-delà de 100 lignes, plusieurs entrées', () async {
-    await enqueue([for (var i = 0; i < 230; i++) _line('s$i')]);
+  test('au-delà de 40 lignes, plusieurs entrées', () async {
+    await enqueue([for (var i = 0; i < 90; i++) _line('s$i')]);
     final entries = await OutboxDao(db).pendingAll();
     expect(entries, hasLength(3));
     final sizes = [
       for (final e in entries)
         ((jsonDecode(e.payload) as Map)['lines'] as List).length,
     ]..sort();
-    expect(sizes, [30, 100, 100]);
+    expect(sizes, [10, 40, 40]);
   });
 
   test('résultats par ligne ; une ligne refusée se renvoie', () async {

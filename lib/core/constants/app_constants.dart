@@ -58,6 +58,20 @@ class AppConstants {
 
   static const String enrollmentStatsEndpoint = '/api/v1/enrollment-stats';
 
+  /// Liste nominative du tableau de bord et ses exports (Inscriptions v1).
+  static const String enrollmentDirectoryEndpoint =
+      '/api/v1/enrollment-stats/students';
+  static const String enrollmentDirectoryXlsxEndpoint =
+      '/api/v1/enrollment-stats/students.xlsx';
+  static const String enrollmentDirectoryPdfEndpoint =
+      '/api/v1/enrollment-stats/students.pdf';
+
+  /// Élèves de l'an dernier en attente de réinscription (R31).
+  static const String enrollmentReenrollmentPendingEndpoint =
+      '/api/v1/enrollment-stats/reenrollment/pending';
+  static const String enrollmentReenrollmentPendingXlsxEndpoint =
+      '/api/v1/enrollment-stats/reenrollment/pending.xlsx';
+
   /// La liste nominative de la fenêtre, paginée — mêmes paramètres de fenêtre
   /// que l'agrégat, dont elle ne peut donc pas diverger.
   ///
@@ -226,6 +240,11 @@ class AppConstants {
   /// relire le tableau de bord (I8 : le compteur suit sans un calcul serveur
   /// par chiffre).
   static const Duration recoveryAmountDebounce = Duration(milliseconds: 400);
+
+  /// Recherche de la liste nominative du tableau de bord des inscriptions.
+  static const Duration enrollmentDirectorySearchDebounce = Duration(
+    milliseconds: 400,
+  );
 
   /// Taille d'une page de la liste nominative (R9).
   static const int recoveryStudentsPageSize = 10;

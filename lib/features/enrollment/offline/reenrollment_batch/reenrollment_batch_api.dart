@@ -22,7 +22,12 @@ class ReenrollmentBatchApi {
         if (payload['authorId'] != null)
           kOutboxAuthorIdKey: payload['authorId'],
       },
-      options: Options(extra: extras),
+      // Une attestation scellée par ligne : bien plus long qu'un JSON de
+      // guichet.
+      options: Options(
+        extra: extras,
+        receiveTimeout: AppConstants.recouvrementRelanceListTimeout,
+      ),
     );
     final body = response.data;
     if (body is! Map<String, dynamic>) {

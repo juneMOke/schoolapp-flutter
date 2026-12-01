@@ -1,3 +1,8 @@
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
+import 'package:school_app_flutter/features/enrollment/data/datasources/enrollment_directory_api.dart';
+import 'package:school_app_flutter/features/enrollment/data/repositories/enrollment_directory_repository_impl.dart';
+import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_directory_repository.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/bloc/directory/student_directory_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kDebugMode, kIsWeb;
@@ -734,6 +739,16 @@ Future<void> configureDependencies({
     () => EnrollmentStatsBloc(
       getEnrollmentStatsUseCase: getIt<GetEnrollmentStatsUseCase>(),
     ),
+  );
+  // Liste nominative du tableau de bord (Inscriptions v1, R29).
+  getIt.registerLazySingleton<EnrollmentDirectoryRepository>(
+    () => EnrollmentDirectoryRepositoryImpl(
+      EnrollmentDirectoryApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+    ),
+  );
+  getIt.registerLazySingleton<EnrollmentListLaunch>(EnrollmentListLaunch.new);
+  getIt.registerFactory<StudentDirectoryCubit>(
+    () => StudentDirectoryCubit(getIt<EnrollmentDirectoryRepository>()),
   );
 
   // ── Classes ──────────────────────────────────────────────────────────────
