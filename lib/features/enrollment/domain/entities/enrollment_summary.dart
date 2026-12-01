@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/reenrollment_info.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/student/domain/entities/student_summary.dart';
 
@@ -55,6 +56,10 @@ class EnrollmentSummary extends Equatable {
   final String? classroomId;
   final String? classroomName;
 
+  /// Ce que la cohorte N-1 dit de l'élève (liste Réinscriptions), sinon
+  /// `null`.
+  final ReenrollmentInfo? reenrollment;
+
   const EnrollmentSummary({
     required this.enrollmentId,
     required this.enrollmentCode,
@@ -71,7 +76,29 @@ class EnrollmentSummary extends Equatable {
     this.dossierGaps = const [],
     this.classroomId,
     this.classroomName,
+    this.reenrollment,
   });
+
+  /// La même ligne, avec ce que la cohorte N-1 dit de l'élève.
+  EnrollmentSummary withReenrollment(ReenrollmentInfo? info) =>
+      EnrollmentSummary(
+        enrollmentId: enrollmentId,
+        enrollmentCode: enrollmentCode,
+        status: status,
+        student: student,
+        enrollmentType: enrollmentType,
+        syncState: syncState,
+        schoolLevelId: schoolLevelId,
+        schoolLevelName: schoolLevelName,
+        schoolLevelGroupName: schoolLevelGroupName,
+        academicYearId: academicYearId,
+        suspendedAt: suspendedAt,
+        suspensionReason: suspensionReason,
+        dossierGaps: dossierGaps,
+        classroomId: classroomId,
+        classroomName: classroomName,
+        reenrollment: info,
+      );
 
   /// « Inscrit — à compléter » : dossier confirmé (pas un brouillon, pas un
   /// candidat) avec au moins un manque (R3).
@@ -131,5 +158,6 @@ class EnrollmentSummary extends Equatable {
     dossierGaps,
     classroomId,
     classroomName,
+    reenrollment,
   ];
 }

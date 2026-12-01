@@ -14041,5 +14041,20 @@
   "listIncompleteBilledNote": "Ces élèves sont inscrits et facturés normalement.",
   "listColumnClassroom": "Classe",
   "listColumnEnrolledOn": "Inscrit le",
-  "listStatusEnrolled": "Inscrit"
+  "listStatusEnrolled": "Inscrit",
+  "arrearsUpToDate": "À jour",
+  "arrearsAmount": "Arriéré {amount}",
+  "@arrearsAmount": {"placeholders": {"amount": {"type": "String"}}},
+  "arrearsFilterLabel": "Arriérés {year}",
+  "@arrearsFilterLabel": {"placeholders": {"year": {"type": "String"}}},
+  "arrearsFilterLabelNoYear": "Arriérés de l'année précédente",
+  "arrearsFilterAll": "Tous",
+  "arrearsFilterWith": "Avec arriérés",
+  "arrearsFilterUpToDate": "À jour",
+  "arrearsFilterHint": "« Avec arriérés » seul affiche toute la liste des élèves à relancer.",
+  "adjournedPending": "Ajourné · en attente",
+  "previousArrearsTitle": "Reste dû — année précédente",
+  "previousArrearsTotal": "Total des arriérés",
+  "previousArrearsGrandTotal": "Total à régler (arriérés + nouvelle année)",
+  "previousArrearsNotBlocking": "Les arriérés ne bloquent pas la réinscription : ils restent dus et apparaissent dans les relances."
 }

@@ -31,10 +31,13 @@ class _FirstRegistrationSuspensionScopeState
   @override
   void initState() {
     super.initState();
-    // Bascule « Afficher les désactivés » : éteinte à chaque visite.
-    context.read<EnrollmentLocalListBloc>().add(
-      const LocalListShowSuspendedChanged(false),
-    );
+    // Bascule « Afficher les désactivés » : éteinte à chaque visite ; les
+    // filtres Dossier, Classe et Arriérés repartent aussi de zéro.
+    context.read<EnrollmentLocalListBloc>()
+      ..add(const LocalListShowSuspendedChanged(false))
+      ..add(const LocalListDossierFilterChanged(DossierFilter.all))
+      ..add(const LocalListClassroomFilterChanged(null))
+      ..add(const LocalListArrearsFilterChanged(ArrearsFilter.all));
   }
 
   @override

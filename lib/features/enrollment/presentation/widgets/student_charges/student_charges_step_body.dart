@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/student_charges/previous_arrears_section.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -49,6 +50,10 @@ class StudentChargesStepBody extends StatelessWidget {
   /// les rendrait décoratives dans le seul parcours où elles servent.
   final bool reductionsEditable;
 
+  /// Réinscription : l'élève dont on montre le reste dû N-1 sous les frais
+  /// (R21). Vide = pas de section.
+  final String previousArrearsStudentId;
+
   const StudentChargesStepBody({
     super.key,
     required this.l10n,
@@ -65,6 +70,7 @@ class StudentChargesStepBody extends StatelessWidget {
     this.feeGridUnavailable = false,
     this.enrollmentId = '',
     this.reductionsEditable = false,
+    this.previousArrearsStudentId = '',
   });
 
   // Le champ affiche/édite des unités monétaires ; on revient en cents (même
@@ -92,7 +98,7 @@ class StudentChargesStepBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final charges = _buildCharges(context, l10n);
+    final charges = _withPreviousArrears(_buildCharges(context, l10n));
     if (enrollmentId.isEmpty) return charges;
 
     // La section vit HORS du `switch` : elle se lit dans le barème local, pas
@@ -107,6 +113,25 @@ class StudentChargesStepBody extends StatelessWidget {
           isEditable: reductionsEditable,
         ),
         charges,
+      ],
+    );
+  }
+
+  /// R21 : le reste dû N-1 sous les frais, hors du `switch` des créances —
+  /// un barème absent ou en erreur n'efface pas l'arriéré.
+  Widget _withPreviousArrears(Widget charges) {
+    if (previousArrearsStudentId.isEmpty) return charges;
+    final newYear = status == StudentChargesStatus.success
+        ? _totalBag()
+        : MoneyBag.empty;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        charges,
+        PreviousArrearsSection(
+          studentId: previousArrearsStudentId,
+          newYearTotal: newYear,
+        ),
       ],
     );
   }

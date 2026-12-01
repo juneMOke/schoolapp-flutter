@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 
 /// Candidat de **réinscription** lu localement dans `ref_previous_year_students`
@@ -44,6 +45,21 @@ class ReenrollmentCandidate extends Equatable {
   /// porté par la cohorte (qui n'a pas ce champ).
   final String? previousSchoolName;
 
+  /// Classe N-1 (affectation active), `null` = non affecté (contrat v1).
+  final String? previousClassroomName;
+
+  /// Issue N-1 posée à la main (`ADJOURNED | PROMOTED | REPEATING`).
+  final String? outcome;
+
+  /// Ajourné, seconde session en attente : exclu du lot de classe (R24).
+  final bool adjourned;
+
+  /// Élève de la dernière classe de l'école (pas « attendu », R31).
+  final bool lastLevel;
+
+  /// Inscription de l'année cible déjà enregistrée au serveur.
+  final String? reenrolledEnrollmentId;
+
   const ReenrollmentCandidate({
     required this.studentId,
     required this.matriculationNumber,
@@ -63,6 +79,11 @@ class ReenrollmentCandidate extends Equatable {
     this.previousSchoolLevelName,
     this.previousSchoolLevelGroupName,
     this.previousSchoolName,
+    this.previousClassroomName,
+    this.outcome,
+    this.adjourned = false,
+    this.lastLevel = false,
+    this.reenrolledEnrollmentId,
   });
 
   @override
@@ -78,6 +99,11 @@ class ReenrollmentCandidate extends Equatable {
     previousAcademicYearId,
     previousSchoolLevelId,
     previousClassroomId,
+    previousClassroomName,
+    outcome,
+    adjourned,
+    lastLevel,
+    reenrolledEnrollmentId,
     guardianName,
     guardianPhone,
     previousBalances,
@@ -86,4 +112,20 @@ class ReenrollmentCandidate extends Equatable {
     previousSchoolLevelGroupName,
     previousSchoolName,
   ];
+}
+
+/// Une ligne de reste dû N-1 (R21) : frais et montant restant, dans sa devise.
+class PreviousBalanceLine extends Equatable {
+  final String chargeId;
+  final String label;
+  final Money remaining;
+
+  const PreviousBalanceLine({
+    required this.chargeId,
+    required this.label,
+    required this.remaining,
+  });
+
+  @override
+  List<Object?> get props => [chargeId, label, remaining];
 }

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/re_registration/reenrollment_badges.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
@@ -151,6 +152,14 @@ class EnrollmentResultCard extends StatelessWidget {
               size: StatusBadgeSize.small,
             ),
           ),
+        if (enrollment.reenrollment case final info?) ...[
+          if (info.adjourned && enrollment.enrollmentId.isEmpty)
+            const AdjournedBadge(),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 180),
+            child: ArrearsBadge(info: info),
+          ),
+        ],
         // R3 : « À compléter », les manques au survol.
         if (enrollment.isIncomplete && !enrollment.isSuspended)
           Tooltip(

@@ -968,7 +968,7 @@ class AppConstants {
   // v89 (2026-11-25) : la dépense déclarée et son visa — treize colonnes en
   // fin de `expenses` (mode, visa, journée de caisse, fiche de la photo du
   // bon). Ajout pur, sans reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 89;
+  static const int offlineDbSchemaVersion = 90;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

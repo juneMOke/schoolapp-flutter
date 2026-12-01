@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/re_registration/re_registration_arrears_filter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -35,6 +36,12 @@ class _ReRegistrationsPageState extends State<ReRegistrationsPage> {
   @override
   void initState() {
     super.initState();
+    // Les filtres de la Première inscription ne suivent pas ici, et
+    // « Arriérés » repart de « Tous » à chaque visite.
+    context.read<EnrollmentLocalListBloc>()
+      ..add(const LocalListDossierFilterChanged(DossierFilter.all))
+      ..add(const LocalListClassroomFilterChanged(null))
+      ..add(const LocalListArrearsFilterChanged(ArrearsFilter.all));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<AcademicYearPreviousContextBloc>().add(
@@ -173,10 +180,19 @@ class _ReRegistrationsPageState extends State<ReRegistrationsPage> {
       academicYearState.context?.schoolLevelGroups ?? const [],
     );
 
-    return ReRegistrationSearchForm(
-      options: academicOptions,
-      isLoading: ctx.isLoading,
-      dispatch: dispatch,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ReRegistrationSearchForm(
+          options: academicOptions,
+          isLoading: ctx.isLoading,
+          dispatch: dispatch,
+        ),
+        ReRegistrationArrearsFilter(
+          previousYearName: academicYearState.context?.academicYear.name,
+        ),
+      ],
     );
   }
 

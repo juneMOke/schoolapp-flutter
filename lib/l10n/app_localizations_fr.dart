@@ -26988,4 +26988,50 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get listStatusEnrolled => 'Inscrit';
+
+  @override
+  String get arrearsUpToDate => 'À jour';
+
+  @override
+  String arrearsAmount(String amount) {
+    return 'Arriéré $amount';
+  }
+
+  @override
+  String arrearsFilterLabel(String year) {
+    return 'Arriérés $year';
+  }
+
+  @override
+  String get arrearsFilterLabelNoYear => 'Arriérés de l\'année précédente';
+
+  @override
+  String get arrearsFilterAll => 'Tous';
+
+  @override
+  String get arrearsFilterWith => 'Avec arriérés';
+
+  @override
+  String get arrearsFilterUpToDate => 'À jour';
+
+  @override
+  String get arrearsFilterHint =>
+      '« Avec arriérés » seul affiche toute la liste des élèves à relancer.';
+
+  @override
+  String get adjournedPending => 'Ajourné · en attente';
+
+  @override
+  String get previousArrearsTitle => 'Reste dû — année précédente';
+
+  @override
+  String get previousArrearsTotal => 'Total des arriérés';
+
+  @override
+  String get previousArrearsGrandTotal =>
+      'Total à régler (arriérés + nouvelle année)';
+
+  @override
+  String get previousArrearsNotBlocking =>
+      'Les arriérés ne bloquent pas la réinscription : ils restent dus et apparaissent dans les relances.';
 }

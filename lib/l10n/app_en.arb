@@ -13871,5 +13871,20 @@
   "listIncompleteBilledNote": "These students are enrolled and billed as usual.",
   "listColumnClassroom": "Class",
   "listColumnEnrolledOn": "Enrolled on",
-  "listStatusEnrolled": "Enrolled"
+  "listStatusEnrolled": "Enrolled",
+  "arrearsUpToDate": "Up to date",
+  "arrearsAmount": "Arrears {amount}",
+  "@arrearsAmount": {"placeholders": {"amount": {"type": "String"}}},
+  "arrearsFilterLabel": "Arrears {year}",
+  "@arrearsFilterLabel": {"placeholders": {"year": {"type": "String"}}},
+  "arrearsFilterLabelNoYear": "Previous year's arrears",
+  "arrearsFilterAll": "All",
+  "arrearsFilterWith": "With arrears",
+  "arrearsFilterUpToDate": "Up to date",
+  "arrearsFilterHint": "“With arrears” alone shows every student to remind.",
+  "adjournedPending": "Adjourned · pending",
+  "previousArrearsTitle": "Outstanding — previous year",
+  "previousArrearsTotal": "Total arrears",
+  "previousArrearsGrandTotal": "Total due (arrears + new year)",
+  "previousArrearsNotBlocking": "Arrears do not block re-enrollment: they remain due and appear in reminders."
 }

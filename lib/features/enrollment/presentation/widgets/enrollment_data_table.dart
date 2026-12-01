@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/re_registration/reenrollment_badges.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
@@ -256,8 +257,12 @@ class _EnrollmentDataTableState extends State<EnrollmentDataTable> {
         text: _studentFullName(enrollment),
         variant: DataTableCellTextVariant.strong,
         color: _identityColor(enrollment),
-        // Classe de l'année sous l'identité, quand l'élève est affecté.
-        secondaryText: enrollment.classroomName,
+        // Classe de l'année sous l'identité, quand l'élève est affecté ;
+        // en réinscription, la classe (ou le niveau) de l'année précédente.
+        secondaryText:
+            enrollment.classroomName ??
+            enrollment.reenrollment?.previousClassroomName ??
+            enrollment.reenrollment?.previousLevelName,
       ),
       DataTableCellSpec(
         text: formattedDate,
@@ -311,6 +316,19 @@ class _EnrollmentDataTableState extends State<EnrollmentDataTable> {
                   )
                 : EnrollmentStatusBadge(status: status),
           ),
+          // Réinscription : l'ajourné est signalé (R24), les arriérés N-1
+          // toujours visibles (R20).
+          if (enrollment.reenrollment case final info?) ...[
+            if (info.adjourned && enrollment.enrollmentId.isEmpty) ...[
+              const SizedBox(width: AppSpacing.xs),
+              const AdjournedBadge(),
+            ],
+            const SizedBox(width: AppSpacing.xs),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 170),
+              child: ArrearsBadge(info: info),
+            ),
+          ],
           // R3 : « À compléter » à côté du statut ; les manques au survol.
           if (enrollment.isIncomplete && !enrollment.isSuspended) ...[
             const SizedBox(width: AppSpacing.xs),

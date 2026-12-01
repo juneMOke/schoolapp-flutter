@@ -174,6 +174,10 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
   /// Clés de curseur/fraîcheur dans `sync_meta` (une par ressource).
   static const String referentialResource = 'enrollment_referential';
   static const String cohortResource = 'enrollment_reenrollment_cohort';
+
+  /// Durée pendant laquelle une cohorte tirée en entier est tenue pour
+  /// fraîche (arriérés, issue N-1, réinscriptions).
+  static const Duration cohortFreshness = Duration(minutes: 15);
   static const String deltaResource = 'enrollments';
 
   /// Nom de ressource des préinscriptions — **pas** la clé de son curseur, qui
@@ -247,8 +251,15 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
     // réseau. Année non résolue (base fraîche) → clé de repli non scopée.
     final currentYearId = await seedDao.findCurrentAcademicYearId();
     final markerKey = _cohortMarkerKey(currentYearId);
+    // Refonte Inscriptions v1 : la cohorte n'est plus figée sur la saison.
+    // Les arriérés baissent quand on paie, l'issue N-1 se pose à la main et
+    // la réinscription d'un élève se lit sur ses lignes : le marqueur ne vaut
+    // plus que [cohortFreshness]. Au-delà, le roster se re-tire en entier.
     final done = await syncMetaDao.getCursor(markerKey);
-    if (done != null) {
+    final lastSyncedAt = await syncMetaDao.getSyncedAt(markerKey);
+    if (done != null &&
+        lastSyncedAt != null &&
+        syncedAt - lastSyncedAt < cohortFreshness.inMilliseconds) {
       return Right(EnrollmentPullOutcome.notModifiedAt(syncedAt, done));
     }
     try {

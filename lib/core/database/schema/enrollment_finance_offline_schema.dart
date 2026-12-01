@@ -422,7 +422,12 @@ const TableSchema refPreviousYearStudentsTable = TableSchema(
       guardian_name TEXT,
       guardian_phone TEXT,
       medical_notes TEXT,
-      synced_at INTEGER NOT NULL DEFAULT 0
+      synced_at INTEGER NOT NULL DEFAULT 0,
+      previous_classroom_name TEXT,
+      outcome TEXT,
+      adjourned INTEGER NOT NULL DEFAULT 0,
+      last_level INTEGER NOT NULL DEFAULT 0,
+      reenrolled_enrollment_id TEXT
     )
   ''',
   createIndexSql: [
@@ -442,6 +447,32 @@ const TableSchema refPreviousYearStudentsTable = TableSchema(
 ///
 /// **Aucune ligne = ne doit rien**, et jamais un zéro dans une unité que
 /// personne n'a choisie. C'est la même règle que la liste vide du contrat.
+/// `ref_previous_year_balance_lines` — reste dû N-1 **ligne par frais**
+/// (palier v90, contrat Inscriptions v1 : `previousBalanceLines`). Montants
+/// en centimes dans la devise de la créance, jamais convertis ; le total par
+/// devise reste dans `ref_previous_year_student_balances`.
+const TableSchema refPreviousYearBalanceLinesTable = TableSchema(
+  name: 'ref_previous_year_balance_lines',
+  createTableSql: '''
+    CREATE TABLE ref_previous_year_balance_lines (
+      student_id TEXT NOT NULL,
+      charge_id TEXT NOT NULL,
+      fee_code TEXT,
+      label TEXT,
+      currency TEXT NOT NULL,
+      due_cents INTEGER NOT NULL DEFAULT 0,
+      paid_cents INTEGER NOT NULL DEFAULT 0,
+      remaining_cents INTEGER NOT NULL DEFAULT 0,
+      due_at TEXT,
+      PRIMARY KEY (student_id, charge_id)
+    )
+  ''',
+  createIndexSql: [
+    'CREATE INDEX idx_ref_prev_balance_lines_student '
+        'ON ref_previous_year_balance_lines(student_id)',
+  ],
+);
+
 const TableSchema refPreviousYearStudentBalancesTable = TableSchema(
   name: 'ref_previous_year_student_balances',
   createTableSql: '''
@@ -1063,6 +1094,7 @@ const List<TableSchema> enrollmentFinanceOfflineTables = [
   refSchoolLevelsTable,
   refPreviousYearStudentsTable,
   refPreviousYearStudentBalancesTable,
+  refPreviousYearBalanceLinesTable,
   refPreEnrollmentsTable,
   // Facturation
   refFeeTariffsTable,

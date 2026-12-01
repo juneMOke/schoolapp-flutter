@@ -2,6 +2,7 @@ import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/database/app_database.dart';
 import 'package:school_app_flutter/core/database/offline_schema.dart';
+import 'package:school_app_flutter/core/database/schema/enrollment_finance_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/academics_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/attendance_justification_schema.dart';
 import 'package:school_app_flutter/core/database/schema/evaluation_depot_schema.dart';
@@ -244,6 +245,42 @@ Future<void> migrateTenantDatabase(
   }
   if (upTo(89)) {
     await _expenseDeclaration(db);
+  }
+  if (upTo(90)) {
+    await _reenrollmentCohortV1(db);
+  }
+}
+
+/// v90 — réinscription, refonte Inscriptions v1 : la cohorte N-1 porte sa
+/// classe, l'issue N-1 (ajourné), « dernière classe », l'inscription de
+/// l'année cible, et le reste dû ligne par frais. Le marqueur de la cohorte
+/// est effacé pour qu'elle se re-tire avec ces champs.
+Future<void> _reenrollmentCohortV1(DatabaseExecutor db) async {
+  const table = 'ref_previous_year_students';
+  await _addColumnIfTable(db, table, 'previous_classroom_name');
+  await _addColumnIfTable(db, table, 'outcome');
+  await _addColumnIfTable(
+    db,
+    table,
+    'adjourned',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(
+    db,
+    table,
+    'last_level',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(db, table, 'reenrolled_enrollment_id');
+  await _createTables(db, [refPreviousYearBalanceLinesTable]);
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      'DELETE FROM sync_meta '
+      "WHERE resource LIKE 'enrollment_reenrollment_cohort%'",
+    );
   }
 }
 

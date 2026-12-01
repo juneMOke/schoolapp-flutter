@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/enrollment/offline/data/repositories/previous_arrears_repository_impl.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/previous_arrears_repository.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/get_previous_arrears_use_case.dart';
 import 'package:school_app_flutter/core/money/cash_register_lock.dart';
 import 'package:school_app_flutter/features/payroll/data/local/payroll_deduction_type_dao.dart';
 import 'package:school_app_flutter/features/payroll/data/local/payroll_settings_dao.dart';
@@ -531,6 +534,12 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
   );
   getIt.registerFactory<GetLocalEnrollmentDetailUseCase>(
     () => GetLocalEnrollmentDetailUseCase(getIt<EnrollmentOfflineRepository>()),
+  );
+  getIt.registerLazySingleton<PreviousArrearsRepository>(
+    () => PreviousArrearsRepositoryImpl(getIt<EnrollmentSeedDao>()),
+  );
+  getIt.registerFactory<GetPreviousArrearsUseCase>(
+    () => GetPreviousArrearsUseCase(getIt<PreviousArrearsRepository>()),
   );
   getIt.registerFactory<SearchLocalEnrollmentsUseCase>(
     () => SearchLocalEnrollmentsUseCase(getIt<EnrollmentOfflineRepository>()),

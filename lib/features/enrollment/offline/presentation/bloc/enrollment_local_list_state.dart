@@ -32,6 +32,9 @@ class EnrollmentLocalListState extends Equatable {
   final DossierFilter dossierFilter;
   final String? classroomFilter;
 
+  /// Filtre « Arriérés » (Réinscriptions, R22).
+  final ArrearsFilter arrearsFilter;
+
   /// Dossiers incomplets du résultat (bascule des désactivés respectée).
   final int incompleteCount;
 
@@ -42,6 +45,7 @@ class EnrollmentLocalListState extends Equatable {
     showSuspended: showSuspended,
     dossier: dossierFilter,
     classroomId: classroomFilter,
+    arrears: arrearsFilter,
   );
 
   const EnrollmentLocalListState({
@@ -59,6 +63,7 @@ class EnrollmentLocalListState extends Equatable {
     this.suspendedCount = 0,
     this.dossierFilter = DossierFilter.all,
     this.classroomFilter,
+    this.arrearsFilter = ArrearsFilter.all,
     this.incompleteCount = 0,
     this.classroomCounts = const <ClassroomCount>[],
   });
@@ -78,6 +83,7 @@ class EnrollmentLocalListState extends Equatable {
       suspendedCount = 0,
       dossierFilter = DossierFilter.all,
       classroomFilter = null,
+      arrearsFilter = ArrearsFilter.all,
       incompleteCount = 0,
       classroomCounts = const <ClassroomCount>[];
 
@@ -96,6 +102,7 @@ class EnrollmentLocalListState extends Equatable {
     int? suspendedCount,
     DossierFilter? dossierFilter,
     Object? classroomFilter = _undefined,
+    ArrearsFilter? arrearsFilter,
     int? incompleteCount,
     List<ClassroomCount>? classroomCounts,
   }) {
@@ -125,6 +132,7 @@ class EnrollmentLocalListState extends Equatable {
       classroomFilter: identical(classroomFilter, _undefined)
           ? this.classroomFilter
           : classroomFilter as String?,
+      arrearsFilter: arrearsFilter ?? this.arrearsFilter,
       incompleteCount: incompleteCount ?? this.incompleteCount,
       classroomCounts: classroomCounts ?? this.classroomCounts,
     );
@@ -146,6 +154,7 @@ class EnrollmentLocalListState extends Equatable {
     suspendedCount,
     dossierFilter,
     classroomFilter,
+    arrearsFilter,
     incompleteCount,
     classroomCounts,
   ];

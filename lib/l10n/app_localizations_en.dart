@@ -26810,4 +26810,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listStatusEnrolled => 'Enrolled';
+
+  @override
+  String get arrearsUpToDate => 'Up to date';
+
+  @override
+  String arrearsAmount(String amount) {
+    return 'Arrears $amount';
+  }
+
+  @override
+  String arrearsFilterLabel(String year) {
+    return 'Arrears $year';
+  }
+
+  @override
+  String get arrearsFilterLabelNoYear => 'Previous year\'s arrears';
+
+  @override
+  String get arrearsFilterAll => 'All';
+
+  @override
+  String get arrearsFilterWith => 'With arrears';
+
+  @override
+  String get arrearsFilterUpToDate => 'Up to date';
+
+  @override
+  String get arrearsFilterHint =>
+      '“With arrears” alone shows every student to remind.';
+
+  @override
+  String get adjournedPending => 'Adjourned · pending';
+
+  @override
+  String get previousArrearsTitle => 'Outstanding — previous year';
+
+  @override
+  String get previousArrearsTotal => 'Total arrears';
+
+  @override
+  String get previousArrearsGrandTotal => 'Total due (arrears + new year)';
+
+  @override
+  String get previousArrearsNotBlocking =>
+      'Arrears do not block re-enrollment: they remain due and appear in reminders.';
 }

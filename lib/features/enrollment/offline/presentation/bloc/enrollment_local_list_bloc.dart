@@ -78,6 +78,10 @@ class EnrollmentLocalListBloc
       (event, emit) =>
           _recompose(emit, state.filters.copyWith(dossier: event.filter)),
     );
+    on<LocalListArrearsFilterChanged>(
+      (event, emit) =>
+          _recompose(emit, state.filters.copyWith(arrears: event.filter)),
+    );
     on<LocalListClassroomFilterChanged>(
       (event, emit) => _recompose(
         emit,
@@ -123,6 +127,7 @@ class EnrollmentLocalListBloc
       showSuspended: filters.showSuspended,
       dossierFilter: filters.dossier,
       classroomFilter: filters.classroomId,
+      arrearsFilter: filters.arrears,
     );
     if (last == null || state.summariesStatus != EnrollmentLoadStatus.success) {
       emit(withFilters);

@@ -38,6 +38,16 @@ class LocalListDossierFilterChanged extends EnrollmentLocalListEvent {
   List<Object?> get props => [filter];
 }
 
+/// Filtre « Arriérés » de la liste Réinscriptions (R22).
+class LocalListArrearsFilterChanged extends EnrollmentLocalListEvent {
+  final ArrearsFilter filter;
+
+  const LocalListArrearsFilterChanged(this.filter);
+
+  @override
+  List<Object?> get props => [filter];
+}
+
 /// Filtre de classe (barre « Par classe ») ; `null` = toutes.
 class LocalListClassroomFilterChanged extends EnrollmentLocalListEvent {
   final String? classroomId;

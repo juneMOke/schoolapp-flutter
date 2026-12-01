@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/reenrollment_info.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_summary.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
@@ -124,5 +127,34 @@ void main() {
       ),
       ['5'],
     );
+  });
+
+  group('Arriérés (R22)', () {
+    final owing = _row('a').withReenrollment(
+      ReenrollmentInfo(
+        previousBalances: MoneyBag.of([Money.parse(12000, 'USD')]),
+      ),
+    );
+    final clean = _row('b').withReenrollment(const ReenrollmentInfo());
+    final noCohort = _row('c');
+
+    test('Avec arriérés / À jour', () {
+      expect(
+        ids(
+          const EnrollmentListFilters(
+            arrears: ArrearsFilter.withArrears,
+          ).apply([owing, clean, noCohort]),
+        ),
+        ['a', 'c'],
+      );
+      expect(
+        ids(
+          const EnrollmentListFilters(
+            arrears: ArrearsFilter.upToDate,
+          ).apply([owing, clean, noCohort]),
+        ),
+        ['b', 'c'],
+      );
+    });
   });
 }

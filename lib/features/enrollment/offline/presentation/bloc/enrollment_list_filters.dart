@@ -4,6 +4,9 @@ import 'package:school_app_flutter/features/enrollment/domain/entities/enrollmen
 /// Filtre « Dossier » de la liste Première inscription (R17).
 enum DossierFilter { all, incomplete, deactivated }
 
+/// Filtre « Arriérés » de la liste Réinscriptions (R22).
+enum ArrearsFilter { all, withArrears, upToDate }
+
 /// Une classe de la barre « Par classe » et son nombre de dossiers.
 /// [classroomId] vide = élèves pas encore affectés.
 class ClassroomCount extends Equatable {
@@ -35,20 +38,24 @@ class EnrollmentListFilters extends Equatable {
   final bool showSuspended;
   final DossierFilter dossier;
   final String? classroomId;
+  final ArrearsFilter arrears;
 
   const EnrollmentListFilters({
     this.showSuspended = true,
     this.dossier = DossierFilter.all,
     this.classroomId,
+    this.arrears = ArrearsFilter.all,
   });
 
   EnrollmentListFilters copyWith({
     bool? showSuspended,
     DossierFilter? dossier,
     Object? classroomId = _keep,
+    ArrearsFilter? arrears,
   }) => EnrollmentListFilters(
     showSuspended: showSuspended ?? this.showSuspended,
     dossier: dossier ?? this.dossier,
+    arrears: arrears ?? this.arrears,
     classroomId: identical(classroomId, _keep)
         ? this.classroomId
         : classroomId as String?,
@@ -64,9 +71,22 @@ class EnrollmentListFilters extends Equatable {
   static String classroomKey(EnrollmentSummary s) =>
       s.classroomId ?? unassigned;
 
+  /// Une ligne sans information de cohorte (Première inscription) n'est
+  /// jamais écartée par le filtre « Arriérés ».
+  bool _passesArrears(EnrollmentSummary s) {
+    final info = s.reenrollment;
+    if (info == null) return true;
+    return switch (arrears) {
+      ArrearsFilter.all => true,
+      ArrearsFilter.withArrears => info.hasArrears,
+      ArrearsFilter.upToDate => !info.hasArrears,
+    };
+  }
+
   List<EnrollmentSummary> apply(List<EnrollmentSummary> all) => [
     for (final s in all)
       if (_passesDossier(s) &&
+          _passesArrears(s) &&
           (classroomId == null || classroomKey(s) == classroomId))
         s,
   ];
@@ -106,7 +126,7 @@ class EnrollmentListFilters extends Equatable {
   }
 
   @override
-  List<Object?> get props => [showSuspended, dossier, classroomId];
+  List<Object?> get props => [showSuspended, dossier, classroomId, arrears];
 }
 
 const _keep = Object();

@@ -40703,6 +40703,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enrolled'**
   String get listStatusEnrolled;
+
+  /// No description provided for @arrearsUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get arrearsUpToDate;
+
+  /// No description provided for @arrearsAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears {amount}'**
+  String arrearsAmount(String amount);
+
+  /// No description provided for @arrearsFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears {year}'**
+  String arrearsFilterLabel(String year);
+
+  /// No description provided for @arrearsFilterLabelNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year\'s arrears'**
+  String get arrearsFilterLabelNoYear;
+
+  /// No description provided for @arrearsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get arrearsFilterAll;
+
+  /// No description provided for @arrearsFilterWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With arrears'**
+  String get arrearsFilterWith;
+
+  /// No description provided for @arrearsFilterUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get arrearsFilterUpToDate;
+
+  /// No description provided for @arrearsFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'“With arrears” alone shows every student to remind.'**
+  String get arrearsFilterHint;
+
+  /// No description provided for @adjournedPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjourned · pending'**
+  String get adjournedPending;
+
+  /// No description provided for @previousArrearsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding — previous year'**
+  String get previousArrearsTitle;
+
+  /// No description provided for @previousArrearsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total arrears'**
+  String get previousArrearsTotal;
+
+  /// No description provided for @previousArrearsGrandTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total due (arrears + new year)'**
+  String get previousArrearsGrandTotal;
+
+  /// No description provided for @previousArrearsNotBlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears do not block re-enrollment: they remain due and appear in reminders.'**
+  String get previousArrearsNotBlocking;
 }
 
 class _AppLocalizationsDelegate
