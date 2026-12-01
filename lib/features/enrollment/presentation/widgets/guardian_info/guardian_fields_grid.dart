@@ -101,6 +101,7 @@ class GuardianFieldsGrid extends StatelessWidget {
         WizardGridField(
           EteeloTextInput(
             label: l10n.lastName,
+            capitalization: EteeloTextCapitalization.upper,
             controller: lastNameController,
             required: true,
             readOnly: !isEditable || identityReadOnly,
@@ -109,6 +110,7 @@ class GuardianFieldsGrid extends StatelessWidget {
         WizardGridField(
           EteeloTextInput(
             label: l10n.optionalFieldLabel(l10n.surname),
+            capitalization: EteeloTextCapitalization.upper,
             controller: surnameController,
             readOnly: !isEditable || identityReadOnly,
           ),
@@ -117,6 +119,7 @@ class GuardianFieldsGrid extends StatelessWidget {
           EteeloTextInput(
             // Facultatif (recette 2026-12-01), comme celui de l'élève.
             label: l10n.optionalFieldLabel(l10n.firstName),
+            capitalization: EteeloTextCapitalization.upper,
             controller: firstNameController,
             readOnly: !isEditable || identityReadOnly,
           ),

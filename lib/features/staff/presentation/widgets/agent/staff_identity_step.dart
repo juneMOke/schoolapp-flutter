@@ -53,6 +53,7 @@ class StaffIdentityStep extends StatelessWidget {
                 StaffSyncedTextInput(
                   value: draft.lastName,
                   label: l10n.staffFieldLastName,
+                  capitalization: EteeloTextCapitalization.upper,
                   required: !readOnly,
                   readOnly: readOnly,
                   errorText: error(StaffField.lastName),
@@ -61,6 +62,7 @@ class StaffIdentityStep extends StatelessWidget {
                 StaffSyncedTextInput(
                   value: draft.middleName,
                   label: l10n.staffFieldMiddleName,
+                  capitalization: EteeloTextCapitalization.upper,
                   required: !readOnly,
                   readOnly: readOnly,
                   errorText: error(StaffField.middleName),
@@ -69,6 +71,7 @@ class StaffIdentityStep extends StatelessWidget {
                 StaffSyncedTextInput(
                   value: draft.firstName,
                   label: l10n.staffFieldFirstName,
+                  capitalization: EteeloTextCapitalization.upper,
                   required: !readOnly,
                   readOnly: readOnly,
                   errorText: error(StaffField.firstName),

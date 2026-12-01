@@ -201,7 +201,7 @@ void main() {
 
       expect(identity.enrollmentId, 'enr-1');
       expect(identity.studentId, 'stu-1');
-      expect(identity.firstName, 'Johnny');
+      expect(identity.firstName, 'JOHNNY');
       expect(identity.academicYearId, 'ay-1');
       expect(identity.enrollmentType, 'NEW_ENROLLMENT');
       expect(identity.status, 'IN_PROGRESS');

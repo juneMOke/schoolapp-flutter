@@ -74,4 +74,25 @@ void main() {
       expect(_type(formatter, '123 !').text, '123 !');
     });
   });
+
+  group('UpperCaseInputFormatter', () {
+    const formatter = UpperCaseInputFormatter();
+
+    test('met tout le nom en majuscules, accents compris', () {
+      expect(_type(formatter, 'banza ngoy samuel').text, 'BANZA NGOY SAMUEL');
+      expect(_type(formatter, 'mbuyi-kéba').text, 'MBUYI-KÉBA');
+    });
+
+    test('rien à faire quand tout est déjà en capitales', () {
+      expect(_type(formatter, 'KABONGO').text, 'KABONGO');
+    });
+  });
+
+  group('toPersonNameCase', () {
+    test('rogne et met en majuscules ; null reste null', () {
+      expect(toPersonNameCase('  Ngoy  '), 'NGOY');
+      expect(toPersonNameCase(null), isNull);
+      expect(toPersonNameCase(''), '');
+    });
+  });
 }

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/formatters/text_capitalization_formatters.dart';
 import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_line.dart';
 import 'dart:async';
@@ -199,9 +200,11 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     await _draftDao.insertDraftStudent(
       StudentLocalModel(
         id: studentId,
-        firstName: firstName,
-        lastName: lastName,
-        surname: surname,
+        // Noms de personne enregistrés en majuscules, quelle que soit la
+        // saisie (collée, préremplie, brouillon antérieur à la règle).
+        firstName: toPersonNameCase(firstName)!,
+        lastName: toPersonNameCase(lastName)!,
+        surname: toPersonNameCase(surname),
         gender: gender,
         dateOfBirth: dateOfBirth,
         birthPlace: birthPlace,
@@ -343,9 +346,9 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       return ParentDraft(
         parent: ParentLocalModel(
           id: resolvedId ?? _idGenerator.newId(),
-          firstName: p.firstName,
-          lastName: p.lastName,
-          surname: p.surname,
+          firstName: toPersonNameCase(p.firstName)!,
+          lastName: toPersonNameCase(p.lastName)!,
+          surname: toPersonNameCase(p.surname),
           phoneNumber: p.phoneNumber,
           email: p.email,
           updatedAt: now,

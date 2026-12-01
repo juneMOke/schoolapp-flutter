@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -39,7 +40,7 @@ class _FormFieldLabelState extends State<FormFieldLabel> {
             text: TextSpan(
               text: widget.label,
               style: widget.matchesInputLabel
-                  ? AppTypography.labelFormLarge.copyWith(
+                  ? FormFieldTypography.label(context).copyWith(
                       color: widget.labelColor ?? AppColors.textPrimary,
                       height: 1.3,
                     )

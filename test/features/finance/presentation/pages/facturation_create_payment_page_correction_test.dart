@@ -377,7 +377,7 @@ void main() {
     expect(replacement.allocations.single.studentChargeId, 'T1');
     // Même jour : l'instant d'origine est repris (D2).
     expect(replacement.paidAt, '2026-09-25T12:11:41Z');
-    expect(replacement.payerLastName, 'Tshiala');
+    expect(replacement.payerLastName, 'TSHIALA');
 
     // Un succès LOCAL, et le ticket du remplaçant à imprimer.
     await tester.pump();

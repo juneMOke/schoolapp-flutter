@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/formatters/text_capitalization_formatters.dart';
 import 'dart:async';
 
 import 'package:dartz/dartz.dart';
@@ -180,14 +181,15 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
         id: saleId,
         schoolId: schoolId,
         academicYearId: academicYearId,
-        payerLastName: _orNull(payer.lastName),
-        payerMiddleName: _orNull(payer.middleName),
-        payerFirstName: _orNull(payer.firstName),
+        // Noms de personne enregistrés en majuscules.
+        payerLastName: toPersonNameCase(_orNull(payer.lastName)),
+        payerMiddleName: toPersonNameCase(_orNull(payer.middleName)),
+        payerFirstName: toPersonNameCase(_orNull(payer.firstName)),
         payerPhoneNumber: phone,
-        // Composé ICI dans l'ordre du serveur — NOM en capitales, puis post-nom
-        // et prénom. Le serveur le dérivera de son côté ; le recopier permet au
-        // ticket imprimé au guichet de dire la même chose que le reçu scellé,
-        // sans attendre la synchro.
+        // Composé ICI dans l'ordre du serveur — nom, post-nom, prénom, tous en
+        // capitales comme les champs enregistrés. Le serveur le dérivera de
+        // son côté ; le recopier permet au ticket imprimé au guichet de dire
+        // la même chose que le reçu scellé, sans attendre la synchro.
         payerName: _composePayerName(
           payer.lastName,
           payer.middleName,
@@ -328,8 +330,8 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
   ) => _orNull(
     [
       lastName.trim().toUpperCase(),
-      middleName.trim(),
-      firstName.trim(),
+      middleName.trim().toUpperCase(),
+      firstName.trim().toUpperCase(),
     ].where((part) => part.isNotEmpty).join(' '),
   );
 

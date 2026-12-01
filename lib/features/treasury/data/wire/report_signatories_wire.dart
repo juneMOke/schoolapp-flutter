@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/formatters/text_capitalization_formatters.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/report_signatory.dart';
 
 /// Les signataires des rapports sur le fil (`/treasury/report-signatories`).
@@ -40,7 +41,8 @@ abstract final class ReportSignatoriesWire {
         {
           'rank': s.rank,
           'caption': s.caption,
-          'name': s.name,
+          // Nom de personne enregistré en majuscules.
+          'name': toPersonNameCase(s.name),
           'function': s.function,
           'filledByCloser': s.filledByCloser,
         },

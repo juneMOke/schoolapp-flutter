@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/widgets/phone_country_flag.dart';
 import 'package:flutter/services.dart';
@@ -119,10 +120,9 @@ class PhoneDialCodeBox extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Text(
                   country.dialCode,
-                  style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
-                    height: 1.3,
-                  ),
+                  style: FormFieldTypography.value(
+                    context,
+                  ).copyWith(color: AppColors.textSecondary, height: 1.3),
                 ),
               ],
               if (showChevron) ...[

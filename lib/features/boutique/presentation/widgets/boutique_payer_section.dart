@@ -103,6 +103,7 @@ class BoutiquePayerSection extends StatelessWidget {
               child: EteeloTextInput(
                 controller: lastNameController,
                 label: l10n.boutiquePayerLastNameLabel,
+                capitalization: EteeloTextCapitalization.upper,
                 onChanged: onLastNameChanged,
               ),
             ),
@@ -111,6 +112,7 @@ class BoutiquePayerSection extends StatelessWidget {
               child: EteeloTextInput(
                 controller: middleNameController,
                 label: l10n.boutiquePayerMiddleNameLabel,
+                capitalization: EteeloTextCapitalization.upper,
                 onChanged: onMiddleNameChanged,
               ),
             ),
@@ -120,6 +122,7 @@ class BoutiquePayerSection extends StatelessWidget {
         EteeloTextInput(
           controller: firstNameController,
           label: l10n.boutiquePayerFirstNameLabel,
+          capitalization: EteeloTextCapitalization.upper,
           onChanged: onFirstNameChanged,
         ),
         const SizedBox(height: AppDimensions.spacingS),

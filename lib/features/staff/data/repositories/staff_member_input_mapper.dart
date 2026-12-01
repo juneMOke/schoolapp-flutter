@@ -1,9 +1,11 @@
+import 'package:school_app_flutter/core/formatters/text_capitalization_formatters.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_member_dto.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_member_push_dto.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
 
-/// Passe d'une fiche saisie à ce qui part au serveur : champs rognés, facultatifs
+/// Passe d'une fiche saisie à ce qui part au serveur : champs rognés, noms
+/// en majuscules, facultatifs
 /// vides mis à `null`, téléphone en E.164, diplômes entièrement vides écartés,
 /// matières seulement pour un enseignant.
 ///
@@ -25,9 +27,10 @@ abstract final class StaffMemberInputMapper {
 
     return StaffMemberInputDto(
       id: draft.id,
-      lastName: draft.lastName.trim(),
-      middleName: draft.middleName.trim(),
-      firstName: draft.firstName.trim(),
+      // Noms de personne enregistrés en majuscules.
+      lastName: toPersonNameCase(draft.lastName)!,
+      middleName: toPersonNameCase(draft.middleName)!,
+      firstName: toPersonNameCase(draft.firstName)!,
       sex: sex.wire,
       birthDate: draft.birthDate,
       phoneNumber: PhoneNumberFormat.canonicalE164(draft.phone),

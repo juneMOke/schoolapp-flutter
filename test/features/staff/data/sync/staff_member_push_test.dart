@@ -84,7 +84,7 @@ void main() {
   test('le mapper rogne, normalise et écarte ce qui ne part pas', () {
     final input = request('2026-09-29T08:00:00.000Z').staffMember;
 
-    expect(input.lastName, 'Kalala');
+    expect(input.lastName, 'KALALA');
     expect(input.phoneNumber, '+243824401276');
     expect(input.email, isNull);
     // Un administratif ne porte pas de matières ; une ligne vide ne part pas.
@@ -184,7 +184,7 @@ void main() {
       await dispatch('2026-09-29T08:00:00.000Z');
 
       final member = (await StaffMemberDao(db).find('m-1'))!.toEntity();
-      expect(member.firstName, 'Didier');
+      expect(member.firstName, 'DIDIER');
       expect(member.staffNumber, 'CF-AG-0048');
       expect(member.syncState, RecordSyncState.pending);
     });

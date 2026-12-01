@@ -420,8 +420,8 @@ void main() {
 
       expect(find.byType(BoutiqueCartPage), findsNothing);
       expect(find.byType(BoutiquePayerSection), findsOneWidget);
-      expect(fieldText(tester, lastName), 'Mbala');
-      expect(fieldText(tester, firstName), 'Grace');
+      expect(fieldText(tester, lastName), 'MBALA');
+      expect(fieldText(tester, firstName), 'GRACE');
     });
 
     testWidgets('rouvert après un retour : la page montre le payeur saisi', (
@@ -435,8 +435,8 @@ void main() {
       await tester.tap(find.byType(BoutiqueCartButton));
       await tester.pumpAndSettle();
 
-      expect(fieldText(tester, lastName), 'Mbala');
-      expect(fieldText(tester, firstName), 'Grace');
+      expect(fieldText(tester, lastName), 'MBALA');
+      expect(fieldText(tester, firstName), 'GRACE');
     });
   });
 
