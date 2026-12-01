@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/review_note.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
 
@@ -46,6 +47,9 @@ class LocalEnrollmentListItem extends Equatable {
   final String? classroomId;
   final String? classroomName;
 
+  /// Raisons « à vérifier » posées par un accusé (numéro refusé, Q2).
+  final List<ReviewNoteItem> reviewNote;
+
   const LocalEnrollmentListItem({
     required this.enrollmentId,
     required this.studentId,
@@ -69,6 +73,7 @@ class LocalEnrollmentListItem extends Equatable {
     this.dossierGaps = const [],
     this.classroomId,
     this.classroomName,
+    this.reviewNote = const [],
   });
 
   String get fullName => '$firstName $lastName';
@@ -97,5 +102,6 @@ class LocalEnrollmentListItem extends Equatable {
     dossierGaps,
     classroomId,
     classroomName,
+    reviewNote,
   ];
 }

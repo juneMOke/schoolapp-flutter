@@ -250,7 +250,9 @@ Future<void> migrateTenantDatabase(
   if (upTo(90)) {
     await _reenrollmentCohortV1(db);
   }
-  // v91 : tuteurs à trois numéros (lot L3, branche sœur).
+  if (upTo(91)) {
+    await _guardianPhonesV1(db);
+  }
   if (upTo(92)) {
     // Réinscription par classe (R23) : les lignes d'un lot, en attente puis
     // tranchées ; l'issue N-1 posée à la main (R24). La cohorte porte le lien
@@ -263,6 +265,32 @@ Future<void> migrateTenantDatabase(
     );
     await _forgetCohortMarker(db);
   }
+}
+
+/// v91 — tuteurs, refonte Inscriptions v1 (R11-R13) : numéros secondaires,
+/// tuteur principal stocké par élève, et la note « à vérifier » qu'un accusé
+/// pose sur un dossier dont un numéro appartenait déjà à un autre parent.
+///
+/// Aucun tuteur principal n'est déduit pour l'existant : l'écran retombe sur
+/// le premier tuteur tant qu'aucun n'est désigné, comme le serveur.
+Future<void> _guardianPhonesV1(DatabaseExecutor db) async {
+  await _createTables(db, [parentSecondaryPhonesTable]);
+  await _addColumnIfTable(
+    db,
+    'student_parent',
+    'primary_guardian',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final hasLinks = (await db.rawQuery(
+    'PRAGMA table_info(student_parent)',
+  )).isNotEmpty;
+  if (hasLinks) {
+    await db.execute(
+      'CREATE UNIQUE INDEX IF NOT EXISTS ux_primary_guardian_per_student '
+      'ON student_parent(student_id) WHERE primary_guardian = 1',
+    );
+  }
+  await _addColumnIfTable(db, 'enrollments', 'review_note');
 }
 
 /// v90 — réinscription, refonte Inscriptions v1 : la cohorte N-1 porte sa

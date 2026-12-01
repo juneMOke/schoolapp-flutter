@@ -3,10 +3,15 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/relationship_type.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_parent.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_card_header.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_link_existing_banner.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_phones_field.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/parent_item_alerts.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/parent_item_models.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/parent_item_phones.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/parent_item_probe.dart';
 import 'package:school_app_flutter/features/student/domain/entities/parent_summary.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -37,6 +42,17 @@ class ParentItem extends StatefulWidget {
   /// session — verrouille les champs d'identité (voir [GuardianFieldsGrid]).
   final bool identityLocked;
 
+  /// Numéros des AUTRES tuteurs de l'élève : R13 vaut aussi entre deux
+  /// tuteurs d'un même dossier.
+  final List<String> otherGuardianPhones;
+
+  /// Sonde des parents connus (R13, R15) ; `null` = pas de sonde.
+  final ParentItemProbe? probe;
+
+  /// « Rattacher sa fiche » depuis une alerte : la fiche [LocalParent]
+  /// remplace cette carte.
+  final ValueChanged<LocalParent>? onLinkParentRequested;
+
   const ParentItem({
     super.key,
     required this.parent,
@@ -52,6 +68,9 @@ class ParentItem extends StatefulWidget {
     this.onLinkExistingRequested,
     this.isEditable = true,
     this.identityLocked = false,
+    this.otherGuardianPhones = const [],
+    this.probe,
+    this.onLinkParentRequested,
   });
 
   @override
@@ -62,119 +81,136 @@ class _ParentItemState extends State<ParentItem> {
   late final TextEditingController _firstNameController;
   late final TextEditingController _lastNameController;
   late final TextEditingController _surnameController;
-  late final TextEditingController _phoneController;
   late final TextEditingController _emailController;
+  late final ParentItemPhones _phones;
 
   late RelationshipType _selectedRelationshipType;
-
   late ParentItemValue _initialValue;
   bool _isHydratingFromParent = false;
+
+  ParentItemProbeResult _probe = ParentItemProbeResult.empty;
+  int _probeGeneration = 0;
+  bool _homonymDismissed = false;
 
   @override
   void initState() {
     super.initState();
-    _hydrateFromParent(widget.parent, resetSnapshot: true);
-
-    _firstNameController.addListener(_onFieldChanged);
-    _lastNameController.addListener(_onFieldChanged);
-    _surnameController.addListener(_onFieldChanged);
-    _phoneController.addListener(_onFieldChanged);
-    _emailController.addListener(_onFieldChanged);
-
+    final initial = ParentItemValue.fromParent(widget.parent);
+    _firstNameController = TextEditingController(text: initial.firstName);
+    _lastNameController = TextEditingController(text: initial.lastName);
+    _surnameController = TextEditingController(text: initial.surname);
+    _emailController = TextEditingController(text: initial.email);
+    _phones = ParentItemPhones(
+      initialPrimary: initial.phoneNumber,
+      onChanged: _onFieldChanged,
+    )..hydrate(initial.phoneNumber, initial.secondaryPhones);
+    _initialValue = initial;
+    _selectedRelationshipType = initial.relationshipType;
+    for (final c in _textControllers) {
+      c.addListener(_onFieldChanged);
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _emitAll();
+      _runProbe();
     });
   }
+
+  List<TextEditingController> get _textControllers => [
+    _firstNameController,
+    _lastNameController,
+    _surnameController,
+    _emailController,
+  ];
 
   @override
   void didUpdateWidget(covariant ParentItem oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.parent != widget.parent) {
-      _hydrateFromParent(widget.parent, resetSnapshot: true);
+      _hydrate(widget.parent);
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         _emitAll();
+        _runProbe();
+      });
+    } else if (oldWidget.otherGuardianPhones != widget.otherGuardianPhones) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _emitAll();
       });
     }
   }
 
-  void _hydrateFromParent(ParentSummary parent, {required bool resetSnapshot}) {
+  void _hydrate(ParentSummary parent) {
     _isHydratingFromParent = true;
     try {
       final initial = ParentItemValue.fromParent(parent);
-
-      if (!(_isControllerReady)) {
-        _firstNameController = TextEditingController(text: initial.firstName);
-        _lastNameController = TextEditingController(text: initial.lastName);
-        _surnameController = TextEditingController(text: initial.surname);
-        _phoneController = TextEditingController(text: initial.phoneNumber);
-        _emailController = TextEditingController(text: initial.email);
-      } else {
-        _firstNameController.text = initial.firstName;
-        _lastNameController.text = initial.lastName;
-        _surnameController.text = initial.surname;
-        _phoneController.text = initial.phoneNumber;
-        _emailController.text = initial.email;
-      }
-
-      if (resetSnapshot) {
-        _initialValue = initial;
-      }
+      _firstNameController.text = initial.firstName;
+      _lastNameController.text = initial.lastName;
+      _surnameController.text = initial.surname;
+      _emailController.text = initial.email;
+      _phones.hydrate(initial.phoneNumber, initial.secondaryPhones);
+      _initialValue = initial;
       _selectedRelationshipType = initial.relationshipType;
+      _homonymDismissed = false;
     } finally {
       _isHydratingFromParent = false;
     }
   }
 
-  bool get _isControllerReady {
-    try {
-      _firstNameController.text;
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
+  ParentItemValue _currentValue() => ParentItemValue(
+    firstName: _firstNameController.text,
+    lastName: _lastNameController.text,
+    surname: _surnameController.text,
+    phoneNumber: _phones.primary.text,
+    email: _emailController.text,
+    relationshipType: _selectedRelationshipType,
+    secondaryPhones: _phones.secondaryValues,
+  );
 
-  ParentItemValue _currentValue() {
-    return ParentItemValue(
-      firstName: _firstNameController.text,
-      lastName: _lastNameController.text,
-      surname: _surnameController.text,
-      phoneNumber: _phoneController.text,
-      email: _emailController.text,
-      relationshipType: _selectedRelationshipType,
-    );
-  }
+  ParentItemAlerts _alerts(ParentItemValue value) => ParentItemAlerts(
+    value: value,
+    probe: widget.identityLocked ? ParentItemProbeResult.empty : _probe,
+    otherGuardianPhones: widget.otherGuardianPhones,
+    homonymDismissed: _homonymDismissed,
+    initial: _initialValue,
+  );
 
   ParentItemFormState _currentState() {
     final value = _currentValue();
     final changed = value.changedComparedTo(_initialValue);
-
-    // Parent update endpoint does not persist identificationNumber.
-    final dirty =
-        (changed['firstName'] ?? false) ||
-        (changed['lastName'] ?? false) ||
-        (changed['surname'] ?? false) ||
-        (changed['phoneNumber'] ?? false) ||
-        (changed['email'] ?? false) ||
-        (changed['relationshipType'] ?? false);
-
     return ParentItemFormState(
-      valid: value.isValidAgainst(_initialValue),
-      dirty: dirty,
+      // R13/R14 bloquent l'étape tant qu'ils ne sont pas réglés.
+      valid: value.isValidAgainst(_initialValue) && !_alerts(value).blocking,
+      dirty: changed.values.any((v) => v),
       changedFields: changed,
     );
   }
 
   void _emitAll() {
-    final value = _currentValue();
-    widget.onValueChanged?.call(widget.parent.id, value);
+    widget.onValueChanged?.call(widget.parent.id, _currentValue());
     widget.onFormStateChanged?.call(widget.parent.id, _currentState());
   }
 
   void _onFieldChanged() {
     if (_isHydratingFromParent) return;
+    // Les erreurs des numéros se lisent au rendu : la carte se redessine à
+    // chaque frappe, sans attendre que l'étape change d'état.
+    if (mounted) setState(() {});
+    _emitAll();
+    _runProbe();
+  }
+
+  /// Sonde à chaque saisie ; seule la plus récente écrit (génération).
+  Future<void> _runProbe() async {
+    final probe = widget.probe;
+    if (probe == null || widget.identityLocked) return;
+    final generation = ++_probeGeneration;
+    final result = await probe.run(
+      parentId: widget.parent.id,
+      value: _currentValue(),
+    );
+    if (!mounted || generation != _probeGeneration) return;
+    setState(() => _probe = result);
     _emitAll();
   }
 
@@ -184,31 +220,31 @@ class _ParentItemState extends State<ParentItem> {
     _emitAll();
   }
 
+  void _phonesGesture(void Function() gesture) => setState(gesture);
+
   @override
   void dispose() {
-    _firstNameController.removeListener(_onFieldChanged);
-    _lastNameController.removeListener(_onFieldChanged);
-    _surnameController.removeListener(_onFieldChanged);
-    _phoneController.removeListener(_onFieldChanged);
-    _emailController.removeListener(_onFieldChanged);
-
-    _firstNameController.dispose();
-    _lastNameController.dispose();
-    _surnameController.dispose();
-    _phoneController.dispose();
-    _emailController.dispose();
+    for (final c in _textControllers) {
+      c
+        ..removeListener(_onFieldChanged)
+        ..dispose();
+    }
+    _phones.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final value = _currentValue();
     final state = _currentState();
-    // Une carte déjà rattachée n'a plus rien à chercher : ses champs
-    // d'identité sont en lecture seule.
+    final alerts = _alerts(value);
+    final editable = widget.isEditable;
     final showLinkBanner =
-        widget.isEditable &&
+        editable &&
         !widget.identityLocked &&
         widget.onLinkExistingRequested != null;
+    final linkParent = widget.onLinkParentRequested;
 
     return Container(
       decoration: BoxDecoration(
@@ -218,13 +254,6 @@ class _ParentItemState extends State<ParentItem> {
           color: widget.isExpanded ? AppColors.bleuArdoise : AppColors.border,
           width: widget.isExpanded ? 2 : 1,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 4,
-            offset: const Offset(0, 1),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -251,7 +280,7 @@ class _ParentItemState extends State<ParentItem> {
                 if (widget.onRemoveRequested != null)
                   IconButton(
                     onPressed: widget.onRemoveRequested,
-                    tooltip: AppLocalizations.of(context)!.guardianDeleteAction,
+                    tooltip: l10n.guardianDeleteAction,
                     icon: const Icon(
                       Icons.delete_outline_rounded,
                       color: AppColors.error,
@@ -268,15 +297,19 @@ class _ParentItemState extends State<ParentItem> {
               endIndent: AppSpacing.sm,
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                AppSpacing.sm,
-              ),
+              padding: const EdgeInsets.all(AppSpacing.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  ?alerts.buildBanner(
+                    context,
+                    editable: editable,
+                    onRemoveNumber: (phone) =>
+                        _phonesGesture(() => _phones.removeNumber(phone)),
+                    onLinkParent: linkParent,
+                    onDismissHomonym: () =>
+                        setState(() => _homonymDismissed = true),
+                  ),
                   if (showLinkBanner) ...[
                     GuardianLinkExistingBanner(
                       onPressed: widget.onLinkExistingRequested,
@@ -287,11 +320,21 @@ class _ParentItemState extends State<ParentItem> {
                     firstNameController: _firstNameController,
                     lastNameController: _lastNameController,
                     surnameController: _surnameController,
-                    phoneController: _phoneController,
+                    phonesField: GuardianPhonesField(
+                      primaryController: _phones.primary,
+                      secondaryControllers: _phones.secondaries,
+                      errors: alerts.phoneErrors(l10n),
+                      readOnly: !editable || widget.identityLocked,
+                      onAdd: () => _phonesGesture(_phones.add),
+                      onRemoveSecondary: (i) =>
+                          _phonesGesture(() => _phones.removeSecondary(i)),
+                      onMakePrimary: (i) =>
+                          _phonesGesture(() => _phones.makePrimary(i)),
+                    ),
                     emailController: _emailController,
                     selectedRelationshipType: _selectedRelationshipType,
                     onRelationshipTypeChanged: _onRelationshipChanged,
-                    isEditable: widget.isEditable,
+                    isEditable: editable,
                     isPrimary: widget.isPrimary,
                     onPrimaryChanged: widget.onPrimaryChanged,
                     isEmergencyContact: widget.isEmergencyContact,

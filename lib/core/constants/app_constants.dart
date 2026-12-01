@@ -987,6 +987,9 @@ class AppConstants {
   // v89 (2026-11-25) : la dépense déclarée et son visa — treize colonnes en
   // fin de `expenses` (mode, visa, journée de caisse, fiche de la photo du
   // bon). Ajout pur, sans reprise. Palier d'école.
+  // v90-v92 (2026-12-01) : refonte Inscriptions v1 — cohorte N-1 enrichie
+  // (v90), tuteurs à trois numéros et tuteur principal (v91), réinscription
+  // par classe et issue N-1 (v92). Paliers d'école.
   static const int offlineDbSchemaVersion = 92;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier

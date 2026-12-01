@@ -33,11 +33,20 @@ class ParentDraft {
   /// `_replaceParentsIn`).
   final bool? emergencyContact;
 
+  /// Numéros secondaires (R11), E.164, au plus 2. Ne valent que pour une
+  /// fiche réécrite : une fiche rattachée n'est jamais touchée.
+  final List<String> secondaryPhones;
+
+  /// Tuteur principal de l'élève ; tri-état comme [emergencyContact].
+  final bool? primaryGuardian;
+
   const ParentDraft({
     required this.parent,
     required this.relationshipType,
     this.linkedToExisting = false,
     this.emergencyContact,
+    this.secondaryPhones = const [],
+    this.primaryGuardian,
   });
 }
 
@@ -77,8 +86,116 @@ Future<String?> findParentIdByPhone(
       return row['id'] as String;
     }
   }
+
+  // R13 : un numéro SECONDAIRE appartient aussi à son tuteur (v91). Même
+  // doctrine en deux temps : pré-filtre SQL sur la clé, verdict Dart sur la
+  // forme canonique complète (+242 ≠ +243).
+  final secondaryRows = await txn.rawQuery(
+    'SELECT sp.parent_id AS id, sp.e164 AS e164 '
+    '  FROM parent_secondary_phones sp JOIN parents ON parents.id = sp.parent_id '
+    ' WHERE ${whereSuffix == null ? '' : '$whereSuffix AND '}'
+    '${PhoneNumberSql.matchKey('sp.e164')} = ?'
+    '${excludedId == null ? '' : ' AND sp.parent_id != ?'} LIMIT 10',
+    [...suffixArgs, key, ?excludedId],
+  );
+  for (final row in secondaryRows) {
+    if (PhoneNumberFormat.sameNumber(
+      (row['e164'] as String?) ?? '',
+      rawPhone ?? '',
+    )) {
+      return row['id'] as String;
+    }
+  }
   return null;
 }
+
+/// Numéros secondaires de [parentId], dans l'ordre de saisie.
+Future<List<String>> secondaryPhonesOf(
+  DatabaseExecutor txn,
+  String parentId,
+) async => [
+  for (final row in await txn.query(
+    'parent_secondary_phones',
+    columns: const ['e164'],
+    where: 'parent_id = ?',
+    whereArgs: [parentId],
+    orderBy: 'position',
+  ))
+    row['e164'] as String,
+];
+
+/// Remplace les numéros secondaires de [parentId] (au plus 2, R11). Un numéro
+/// égal au principal ou répété n'est écrit qu'une fois, et jamais en double
+/// du principal.
+Future<void> replaceSecondaryPhones(
+  DatabaseExecutor txn,
+  String parentId,
+  List<String> phones, {
+  String? primary,
+}) async {
+  await txn.delete(
+    'parent_secondary_phones',
+    where: 'parent_id = ?',
+    whereArgs: [parentId],
+  );
+  final kept = <String>[];
+  for (final raw in phones) {
+    final value = raw.trim();
+    if (value.isEmpty) continue;
+    if (primary != null && PhoneNumberFormat.sameNumber(value, primary)) {
+      continue;
+    }
+    if (kept.any((k) => PhoneNumberFormat.sameNumber(k, value))) continue;
+    kept.add(value);
+    if (kept.length == maxSecondaryPhones) break;
+  }
+  for (var i = 0; i < kept.length; i++) {
+    await txn.insert('parent_secondary_phones', {
+      'parent_id': parentId,
+      'e164': kept[i],
+      'position': i + 1,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+}
+
+/// Retire [phone] d'un tuteur, principal ou secondaire. Le principal retiré,
+/// le premier secondaire monte (R11) ; sans secondaire, le tuteur n'a plus de
+/// numéro.
+Future<void> removeParentPhone(
+  DatabaseExecutor txn,
+  String parentId,
+  String phone,
+) async {
+  final rows = await txn.query(
+    'parents',
+    columns: const ['phone_number'],
+    where: 'id = ?',
+    whereArgs: [parentId],
+    limit: 1,
+  );
+  if (rows.isEmpty) return;
+  final secondaries = await secondaryPhonesOf(txn, parentId);
+  final primary = rows.first['phone_number'] as String?;
+  final remaining = [
+    for (final s in secondaries)
+      if (!PhoneNumberFormat.sameNumber(s, phone)) s,
+  ];
+  if (primary != null && PhoneNumberFormat.sameNumber(primary, phone)) {
+    final promoted = remaining.isEmpty ? null : remaining.removeAt(0);
+    await txn.update(
+      'parents',
+      {'phone_number': promoted},
+      where: 'id = ?',
+      whereArgs: [parentId],
+    );
+    await replaceSecondaryPhones(txn, parentId, remaining, primary: promoted);
+    return;
+  }
+  await replaceSecondaryPhones(txn, parentId, remaining, primary: primary);
+}
+
+/// R11 : trois numéros par tuteur, dont un principal — donc deux secondaires.
+const int maxSecondaryPhones = 2;
 
 /// Un tuteur déjà rattaché à un élève, photographié **avant** la purge des
 /// liens `student_parent`.
@@ -209,6 +326,23 @@ class ParentPhoneConflictException implements Exception {
   const ParentPhoneConflictException(this.phoneNumber, this.existingParentId);
 }
 
+/// Contradiction interne à une saisie de tuteurs (R13, R14, tuteur principal),
+/// levée AVANT toute écriture — miroir local des 422 du serveur
+/// (`PHONE_SHARED_BETWEEN_GUARDIANS`, `DUPLICATE_GUARDIAN_IN_DOSSIER`,
+/// `MULTIPLE_PRIMARY_GUARDIANS`). Rien à arbitrer : l'écran doit corriger.
+class GuardianInputContradictionException implements Exception {
+  final String code;
+  final String? phone;
+  const GuardianInputContradictionException(this.code, {this.phone});
+
+  static const sharedPhone = 'PHONE_SHARED_BETWEEN_GUARDIANS';
+  static const duplicateGuardian = 'DUPLICATE_GUARDIAN_IN_DOSSIER';
+  static const multiplePrimary = 'MULTIPLE_PRIMARY_GUARDIANS';
+
+  @override
+  String toString() => 'GuardianInputContradictionException($code)';
+}
+
 /// Deux tuteurs désignés contact d'urgence pour le même élève.
 ///
 /// Levée **avant toute écriture**, et non laissée à l'index unique partiel :
@@ -258,6 +392,7 @@ Future<String> upsertDraftGuardianParent(
   ParentLocalModel p, {
   required bool linkedToExisting,
   required bool asDraft,
+  List<String> secondaryPhones = const [],
 }) async {
   if (linkedToExisting) {
     final linkedRow = await txn.query(
@@ -284,13 +419,11 @@ Future<String> upsertDraftGuardianParent(
   // autre tuteur » posé sur deux fiches qui n'ont pas de numéro serait
   // incompréhensible, et l'écran n'aurait rien à corriger. Ce chemin-là upsert
   // PAR ID, fixé par l'UI : son idempotence ne dépend pas du téléphone.
-  final conflictId = await findParentIdByPhone(
-    txn,
-    p.phoneNumber,
-    excludedId: p.id,
-  );
-  if (conflictId != null) {
-    throw ParentPhoneConflictException(p.phoneNumber ?? '', conflictId);
+  for (final phone in [p.phoneNumber, ...secondaryPhones]) {
+    final conflictId = await findParentIdByPhone(txn, phone, excludedId: p.id);
+    if (conflictId != null) {
+      throw ParentPhoneConflictException(phone ?? '', conflictId);
+    }
   }
 
   final existing = await txn.query(
@@ -314,6 +447,12 @@ Future<String> upsertDraftGuardianParent(
       where: 'id = ?',
       whereArgs: [p.id],
     );
+    await replaceSecondaryPhones(
+      txn,
+      p.id,
+      secondaryPhones,
+      primary: p.phoneNumber,
+    );
     return p.id;
   }
   final map = p.toMap();
@@ -322,6 +461,12 @@ Future<String> upsertDraftGuardianParent(
     'parents',
     map,
     conflictAlgorithm: ConflictAlgorithm.replace,
+  );
+  await replaceSecondaryPhones(
+    txn,
+    p.id,
+    secondaryPhones,
+    primary: p.phoneNumber,
   );
   return p.id;
 }

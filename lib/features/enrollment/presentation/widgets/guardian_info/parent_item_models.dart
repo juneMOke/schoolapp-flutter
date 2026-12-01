@@ -15,6 +15,14 @@ class ParentItemValue extends Equatable {
   final String email;
   final RelationshipType relationshipType;
 
+  /// Numéros secondaires (R11, au plus [maxSecondaryPhones]), tels que saisis
+  /// (E.164 ou vide) ; [phoneNumber] est le principal.
+  final List<String> secondaryPhones;
+
+  /// R11 : trois numéros par tuteur, dont un principal.
+  static const int maxPhones = 3;
+  static const int maxSecondaryPhones = maxPhones - 1;
+
   const ParentItemValue({
     required this.firstName,
     required this.lastName,
@@ -22,7 +30,20 @@ class ParentItemValue extends Equatable {
     required this.phoneNumber,
     required this.email,
     required this.relationshipType,
+    this.secondaryPhones = const [],
   });
+
+  /// Les secondaires renseignés, vides écartés.
+  List<String> get filledSecondaryPhones => [
+    for (final phone in secondaryPhones)
+      if (phone.trim().isNotEmpty) phone.trim(),
+  ];
+
+  /// Tous les numéros renseignés, principal en tête.
+  List<String> get allPhones => [
+    if (phoneNumber.trim().isNotEmpty) phoneNumber.trim(),
+    ...filledSecondaryPhones,
+  ];
 
   factory ParentItemValue.fromParent(ParentSummary parent) {
     return ParentItemValue(
@@ -34,6 +55,7 @@ class ParentItemValue extends Equatable {
       phoneNumber: parent.phoneNumber ?? '',
       email: parent.email,
       relationshipType: parent.relationshipType,
+      secondaryPhones: parent.secondaryPhones,
     );
   }
 
@@ -44,6 +66,7 @@ class ParentItemValue extends Equatable {
     String? phoneNumber,
     String? email,
     RelationshipType? relationshipType,
+    List<String>? secondaryPhones,
   }) {
     return ParentItemValue(
       firstName: firstName ?? this.firstName,
@@ -52,6 +75,7 @@ class ParentItemValue extends Equatable {
       phoneNumber: phoneNumber ?? this.phoneNumber,
       email: email ?? this.email,
       relationshipType: relationshipType ?? this.relationshipType,
+      secondaryPhones: secondaryPhones ?? this.secondaryPhones,
     );
   }
 
@@ -69,6 +93,18 @@ class ParentItemValue extends Equatable {
     return firstName.trim().isNotEmpty &&
         lastName.trim().isNotEmpty &&
         isPhoneAcceptable(phoneNumber, initialPhone: initial?.phoneNumber) &&
+        secondaryPhones.length <= maxSecondaryPhones &&
+        secondaryPhones.every(
+          (phone) => isPhoneAcceptable(
+            phone,
+            initialPhone: initial?.secondaryPhones.contains(phone) == true
+                ? phone
+                : null,
+          ),
+        ) &&
+        // Un secondaire sans principal n'existe pas : « Rendre principal »
+        // ou « Retirer » le règle.
+        (phoneNumber.trim().isNotEmpty || filledSecondaryPhones.isEmpty) &&
         isEmailValid(normalizedEmail);
   }
 
@@ -84,7 +120,8 @@ class ParentItemValue extends Equatable {
   static bool isPhoneAcceptable(String rawPhone, {String? initialPhone}) {
     final normalized = rawPhone.trim();
     if (normalized.isEmpty) return true;
-    if (PhoneNumberFormat.isValid(normalized)) return true;
+    // Longueur exacte du pays choisi, ou 8 à 15 chiffres (« Autre pays »).
+    if (PhoneNumberFormat.isCompleteE164(normalized)) return true;
     return initialPhone != null && normalized == initialPhone.trim();
   }
 
@@ -102,7 +139,19 @@ class ParentItemValue extends Equatable {
       'phoneNumber': phoneNumber.trim() != initial.phoneNumber.trim(),
       'email': email.trim() != initial.email.trim(),
       'relationshipType': relationshipType != initial.relationshipType,
+      'secondaryPhones': !_samePhones(
+        filledSecondaryPhones,
+        initial.filledSecondaryPhones,
+      ),
     };
+  }
+
+  static bool _samePhones(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
   }
 
   @override
@@ -113,6 +162,7 @@ class ParentItemValue extends Equatable {
     phoneNumber,
     email,
     relationshipType,
+    secondaryPhones,
   ];
 }
 

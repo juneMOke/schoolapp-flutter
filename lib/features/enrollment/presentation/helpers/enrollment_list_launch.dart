@@ -1,3 +1,4 @@
+import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
 
 /// Filtre à appliquer à l'arrivée sur une liste d'inscription, posé par le
@@ -8,6 +9,13 @@ import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc
 /// porte le filtre jusqu'à la page, qui le consomme une seule fois à son
 /// ouverture (à défaut, elle repart de « Tous »).
 class EnrollmentListLaunch {
+  /// Le relais enregistré, ou `null` (harnais de test qui ne le monte pas) :
+  /// sans relais, la page repart simplement de « Tous ».
+  static EnrollmentListLaunch? get maybe =>
+      GetIt.I.isRegistered<EnrollmentListLaunch>()
+      ? GetIt.I<EnrollmentListLaunch>()
+      : null;
+
   DossierFilter? _dossier;
   ArrearsFilter? _arrears;
 

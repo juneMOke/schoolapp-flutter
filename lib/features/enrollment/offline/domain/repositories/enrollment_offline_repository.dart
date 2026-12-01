@@ -28,6 +28,14 @@ class ConfirmParentDraft {
   /// `false` effacerait une désignation venue d'ailleurs.
   final bool? emergencyContact;
 
+  /// Numéros secondaires (R11, au plus 2), en E.164 ; [phoneNumber] reste le
+  /// principal.
+  final List<String> secondaryPhones;
+
+  /// Tuteur principal de l'élève — au plus un. Tri-état comme
+  /// [emergencyContact] : `null` ne dit rien.
+  final bool? primaryGuardian;
+
   const ConfirmParentDraft({
     this.id,
     this.isLinkedToExisting = false,
@@ -38,6 +46,8 @@ class ConfirmParentDraft {
     this.email,
     this.relationshipType = 'OTHER',
     this.emergencyContact,
+    this.secondaryPhones = const [],
+    this.primaryGuardian,
   });
 }
 

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_review_badge.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/re_registration/reenrollment_badges.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
@@ -333,6 +334,11 @@ class _EnrollmentDataTableState extends State<EnrollmentDataTable> {
               constraints: const BoxConstraints(maxWidth: 170),
               child: ArrearsBadge(info: info),
             ),
+          ],
+          // Q2 : un accusé a refusé un numéro (déjà à un autre parent).
+          if (enrollment.reviewNote.isNotEmpty) ...[
+            const SizedBox(width: AppSpacing.xs),
+            DossierReviewBadge(items: enrollment.reviewNote),
           ],
           // R3 : « À compléter » à côté du statut ; les manques au survol.
           if (enrollment.isIncomplete && !enrollment.isSuspended) ...[

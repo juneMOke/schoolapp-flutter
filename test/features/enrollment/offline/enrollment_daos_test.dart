@@ -1518,8 +1518,8 @@ void main() {
 
         test(
           'conflit INTRA-formulaire : deux tuteurs du MÊME appel partageant le '
-          'même téléphone → le second lève ParentPhoneConflictException '
-          '(lecture des propres écritures de la transaction)',
+          'même téléphone → refusé AVANT écriture (R13 entre deux tuteurs '
+          'de l\'élève, miroir de PHONE_SHARED_BETWEEN_GUARDIANS)',
           () async {
             await draftDao.insertDraftStudent(student(id: 's1'));
 
@@ -1533,7 +1533,7 @@ void main() {
                 nowMs: 200,
                 enforcePhoneUniqueness: true,
               ),
-              throwsA(isA<ParentPhoneConflictException>()),
+              throwsA(isA<GuardianInputContradictionException>()),
             );
 
             // Transaction annulée : aucun des deux tuteurs n'est persisté.

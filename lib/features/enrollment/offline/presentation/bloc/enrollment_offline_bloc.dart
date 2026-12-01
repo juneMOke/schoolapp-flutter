@@ -441,6 +441,16 @@ class EnrollmentOfflineBloc
       '${failure.message} Modifiez ce numéro ou utilisez « Rechercher un '
           'parent » pour lier le tuteur existant.',
     StorageFailure() => 'Erreur d\'accès à la base locale.',
+    // L'écran Tuteurs empêche ces trois cas avant d'enregistrer ; ceci est le
+    // filet du DAO (R13, R14, tuteur principal unique).
+    GuardianInputContradictionFailure(code: final code) => switch (code) {
+      'PHONE_SHARED_BETWEEN_GUARDIANS' =>
+        'Le même numéro est saisi sur deux tuteurs de l\'élève : retirez-le '
+            'de l\'un d\'eux.',
+      'DUPLICATE_GUARDIAN_IN_DOSSIER' =>
+        'Ce tuteur figure deux fois sur le dossier.',
+      _ => 'Un seul tuteur peut être principal.',
+    },
     _ => 'Une erreur est survenue.',
   };
 }

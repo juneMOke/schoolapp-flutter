@@ -152,12 +152,39 @@ const TableSchema studentParentTable = TableSchema(
       parent_id TEXT NOT NULL,
       relationship_type TEXT NOT NULL DEFAULT 'OTHER',
       emergency_contact INTEGER NOT NULL DEFAULT 0,
+      primary_guardian INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (student_id, parent_id)
     )
   ''',
   createIndexSql: [
     'CREATE UNIQUE INDEX ux_emergency_contact_per_student '
         'ON student_parent(student_id) WHERE emergency_contact = 1',
+    // Tuteur principal (v91, Inscriptions v1) : au plus un par élève. Filet,
+    // pas règle — le DAO vérifie AVANT d'écrire, sans quoi `INSERT OR
+    // REPLACE` supprimerait le lien en conflit au lieu de refuser.
+    'CREATE UNIQUE INDEX ux_primary_guardian_per_student '
+        'ON student_parent(student_id) WHERE primary_guardian = 1',
+  ],
+);
+
+/// `parent_secondary_phones` — numéros SECONDAIRES d'un tuteur (v91, R11 :
+/// jusqu'à 3 numéros dont un principal). Le principal reste dans
+/// `parents.phone_number`, lu tel quel par la finance, le portail et la
+/// recherche ; seuls les 1 ou 2 numéros de plus vivent ici, en E.164, dans
+/// l'ordre de saisie ([position] 1 ou 2).
+const TableSchema parentSecondaryPhonesTable = TableSchema(
+  name: 'parent_secondary_phones',
+  createTableSql: '''
+    CREATE TABLE parent_secondary_phones (
+      parent_id TEXT NOT NULL,
+      e164 TEXT NOT NULL,
+      position INTEGER NOT NULL DEFAULT 1,
+      PRIMARY KEY (parent_id, e164)
+    )
+  ''',
+  createIndexSql: [
+    'CREATE INDEX idx_parent_secondary_phones_e164 '
+        'ON parent_secondary_phones(e164)',
   ],
 );
 
@@ -206,6 +233,7 @@ const TableSchema enrollmentsTable = TableSchema(
       transfer_reason TEXT,
       cancellation_reason TEXT,
       emit_document INTEGER NOT NULL DEFAULT 1,
+      review_note TEXT,
       sync_status TEXT NOT NULL DEFAULT 'PENDING_SYNC',
       sync_error TEXT,
       synced_at INTEGER,
@@ -1096,6 +1124,7 @@ const List<TableSchema> enrollmentFinanceOfflineTables = [
   refPreviousYearStudentsTable,
   refPreviousYearStudentBalancesTable,
   refPreviousYearBalanceLinesTable,
+  parentSecondaryPhonesTable,
   refPreEnrollmentsTable,
   // Facturation
   refFeeTariffsTable,

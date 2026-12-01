@@ -1,4 +1,3 @@
-import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,7 +38,7 @@ class _FirstRegistrationSuspensionScopeState
       ..add(const LocalListShowSuspendedChanged(false))
       ..add(
         LocalListDossierFilterChanged(
-          getIt<EnrollmentListLaunch>().takeDossier() ?? DossierFilter.all,
+          EnrollmentListLaunch.maybe?.takeDossier() ?? DossierFilter.all,
         ),
       )
       ..add(const LocalListClassroomFilterChanged(null))

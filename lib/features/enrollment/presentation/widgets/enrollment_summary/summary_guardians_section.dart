@@ -31,8 +31,12 @@ class SummaryGuardiansSection extends StatelessWidget {
           : Column(
               children: List<Widget>.generate(parents.length, (index) {
                 final parent = parents[index];
-                // Convention temporaire: le premier parent reçu est affiché principal.
-                final isPrimary = index == 0;
+                // Tuteur principal STOCKÉ (Inscriptions v1) ; sans désignation,
+                // le premier, comme le serveur.
+                final anyPrimary = parents.any((p) => p.primaryGuardian);
+                final isPrimary = anyPrimary
+                    ? parent.primaryGuardian
+                    : index == 0;
                 return Padding(
                   padding: EdgeInsets.only(
                     bottom: index == parents.length - 1

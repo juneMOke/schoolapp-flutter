@@ -50,7 +50,7 @@ class _ReRegistrationsPageState extends State<ReRegistrationsPage> {
       ..add(const LocalListArrearsFilterChanged(ArrearsFilter.all));
     // Arrivée depuis l'encart « Élèves avec arriérés » (R30) : la liste
     // s'ouvre déjà filtrée, toute la cohorte.
-    final launched = getIt<EnrollmentListLaunch>().takeArrears();
+    final launched = EnrollmentListLaunch.maybe?.takeArrears();
     if (launched != null) {
       context.read<EnrollmentLocalListBloc>()
         ..add(LocalListArrearsFilterChanged(launched))
@@ -64,7 +64,11 @@ class _ReRegistrationsPageState extends State<ReRegistrationsPage> {
           ),
         );
     }
-    _batchChanges = getIt<ReenrollmentBatchRepository>().changes.listen((_) {
+    // Absent d'un harnais de test qui ne monte pas la file : rien à écouter.
+    final batches = getIt.isRegistered<ReenrollmentBatchRepository>()
+        ? getIt<ReenrollmentBatchRepository>()
+        : null;
+    _batchChanges = batches?.changes.listen((_) {
       if (!mounted) return;
       context.read<EnrollmentLocalListBloc>().add(
         const LocalListRefreshRequested(),

@@ -27422,4 +27422,96 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reinscPendingExportTitle => 'Réinscription en attente';
+
+  @override
+  String get guardianPhonesTitle => 'Téléphones';
+
+  @override
+  String guardianPhonesCount(int count) {
+    return '$count sur 3';
+  }
+
+  @override
+  String get guardianPhonePrimaryHint =>
+      'Principal · relances et portail parent';
+
+  @override
+  String get guardianPhonePrimaryBadge => 'Principal';
+
+  @override
+  String get guardianPhoneAdd => 'Ajouter un numéro';
+
+  @override
+  String get guardianPhoneMakePrimary => 'Rendre principal';
+
+  @override
+  String get guardianPhoneRemove => 'Retirer';
+
+  @override
+  String get guardianPhoneOneParentRule =>
+      'Un numéro n\'appartient qu\'à un seul parent : celui d\'un parent existant ne peut pas être ajouté à un autre.';
+
+  @override
+  String guardianPhoneOwnedInline(String parent) {
+    return 'Déjà attribué à $parent : ne peut pas être ajouté ici.';
+  }
+
+  @override
+  String get guardianPhoneOwnedTitle =>
+      'Numéro déjà attribué à un autre parent';
+
+  @override
+  String guardianPhoneOwnedBody(String phone, String parent) {
+    return 'Le numéro $phone appartient déjà à $parent : il ne peut pas être ajouté à ce tuteur. Retirez-le ou saisissez un autre numéro.';
+  }
+
+  @override
+  String get guardianPhoneRemoveThis => 'Retirer ce numéro';
+
+  @override
+  String get guardianLinkSameParent =>
+      'C\'est le même parent : rattacher sa fiche';
+
+  @override
+  String get guardianPhoneSharedInDossier =>
+      'Déjà saisi sur un autre tuteur de cet élève.';
+
+  @override
+  String get guardianHomonymTitle => 'Un parent du même nom existe déjà';
+
+  @override
+  String guardianHomonymBody(String parent, String phones) {
+    return '$parent · $phones. S\'il s\'agit de la même personne, rattachez sa fiche pour éviter un doublon.';
+  }
+
+  @override
+  String get guardianHomonymLink => 'Rattacher sa fiche';
+
+  @override
+  String get guardianHomonymDismiss => 'Ce n\'est pas la même personne';
+
+  @override
+  String get guardianAlreadyInDossier =>
+      'Ce parent est déjà tuteur de cet élève.';
+
+  @override
+  String get guardianFooterLinkExisting => 'Rattacher un parent existant';
+
+  @override
+  String get guardianNewAction => 'Saisir un nouveau tuteur';
+
+  @override
+  String get guardianLinkFooterHint =>
+      'Un parent déjà connu de l\'école se rattache : ses coordonnées restent uniques et partagées entre ses enfants.';
+
+  @override
+  String get dossierReviewBadge => 'À vérifier';
+
+  @override
+  String dossierReviewPhoneOwned(String phone, String parent) {
+    return 'Le numéro $phone n\'a pas été enregistré : il appartient déjà à $parent.';
+  }
+
+  @override
+  String get dossierReviewUnknownOwner => 'un autre parent';
 }

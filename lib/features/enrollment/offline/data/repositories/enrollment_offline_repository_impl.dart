@@ -157,6 +157,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
                 ),
                 relationshipType: p.relationshipType,
                 emergencyContact: p.emergencyContact,
+                primaryGuardian: p.primaryGuardian,
               ),
             )
             .toList(),
@@ -352,6 +353,8 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
         relationshipType: p.relationshipType,
         linkedToExisting: isFallbackId ? false : p.isLinkedToExisting,
         emergencyContact: p.emergencyContact,
+        secondaryPhones: p.secondaryPhones,
+        primaryGuardian: p.primaryGuardian,
       );
     }).toList();
 
@@ -376,6 +379,8 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       // dire QUOI corriger. Une panne de stockage et une saisie contradictoire
       // n'appellent pas la même phrase.
       return const Left(AmbiguousEmergencyContactFailure());
+    } on GuardianInputContradictionException catch (e) {
+      return Left(GuardianInputContradictionFailure(e.code, phone: e.phone));
     } catch (e) {
       return Left(
         StorageFailure('Échec de l\'enregistrement du brouillon : $e'),

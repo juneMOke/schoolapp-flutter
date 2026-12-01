@@ -1,4 +1,8 @@
 import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/guardian_probe_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/repositories/guardian_probe_repository_impl.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/guardian_probe_repository.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/probe_guardian_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/repositories/previous_arrears_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/previous_arrears_repository.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/get_previous_arrears_use_case.dart';
@@ -542,6 +546,12 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
   );
   getIt.registerFactory<GetPreviousArrearsUseCase>(
     () => GetPreviousArrearsUseCase(getIt<PreviousArrearsRepository>()),
+  );
+  getIt.registerLazySingleton<GuardianProbeRepository>(
+    () => GuardianProbeRepositoryImpl(GuardianProbeDao(getIt<Database>())),
+  );
+  getIt.registerFactory<ProbeGuardianUseCase>(
+    () => ProbeGuardianUseCase(getIt<GuardianProbeRepository>()),
   );
   getIt.registerFactory<SearchLocalEnrollmentsUseCase>(
     () => SearchLocalEnrollmentsUseCase(getIt<EnrollmentOfflineRepository>()),
