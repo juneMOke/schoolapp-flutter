@@ -14367,5 +14367,343 @@
   "studentFileAttachmentOpen": "Ouvrir {name}",
   "@studentFileAttachmentOpen": {"placeholders": {"name": {"type": "String"}}},
   "studentFileAttachmentUnavailable": "La pièce n'est pas sur cet appareil ; elle s'ouvrira une fois téléchargée.",
-  "studentFileAttachmentNotViewable": "Ce type de pièce ne peut pas être affiché."
+  "studentFileAttachmentNotViewable": "Ce type de pièce ne peut pas être affiché.",
+  "feesEyebrow": "FINANCES",
+  "feesTitle": "Tableau de bord",
+  "feesSubtitle": "Année scolaire {year} · frais scolaires perçus, en dollars et en francs",
+  "@feesSubtitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "feesSubtitleNoYear": "Frais scolaires perçus, en dollars et en francs",
+  "feesLoading": "Chargement des frais perçus…",
+  "feesCurrencyUsd": "dollars",
+  "feesCurrencyCdf": "francs",
+  "feesPeriodA11y": "Période affichée",
+  "feesPeriodDay": "Aujourd'hui",
+  "feesPeriodWeek": "Cette semaine",
+  "feesPeriodMonth": "Ce mois",
+  "feesPeriodYear": "Année scolaire",
+  "feesPeriodCustom": "Période",
+  "feesPeriodFrom": "Du",
+  "feesPeriodTo": "Au",
+  "feesPeriodRange": "du {from} au {to}",
+  "@feesPeriodRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "feesComparedTo": "comparé à {period}",
+  "@feesComparedTo": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "feesWeekOf": "semaine du {day}",
+  "@feesWeekOf": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "feesKpiBandA11y": "Frais perçus par devise, et reçus émis",
+  "feesKpiCollected": "{currency} · frais perçus",
+  "@feesKpiCollected": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesKpiReceiptCount": "{count, plural, =0{Aucun reçu} one{1 reçu} other{{count} reçus}}",
+  "@feesKpiReceiptCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feesKpiPrevious": "{period} : {amount}",
+  "@feesKpiPrevious": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feesKpiReceipts": "Reçus émis",
+  "feesKpiReceiptsSubline": "toutes devises",
+  "feesKpiReceiptsMixed": "toutes devises · un paiement en $ et en FC compte une fois",
+  "feesTrendNotStarted": "La période n'a pas encore commencé",
+  "feesTrendBeforeSchoolYear": "pas de comparaison avant la rentrée",
+  "feesDailyTitle": "Frais perçus jour par jour · {currency}",
+  "@feesDailyTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesDailyLastSevenDays": "7 derniers jours — aujourd'hui en relief",
+  "feesDailyA11y": "Graphique des frais perçus en {currency}, barre par barre",
+  "@feesDailyA11y": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesDailyEmpty": "Aucun frais perçu en {currency} sur la période",
+  "@feesDailyEmpty": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesDailyEmptyHint": "Élargissez la période pour voir plus loin.",
+  "feesByFeeCodeTitle": "Par rubrique · {currency}",
+  "@feesByFeeCodeTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesByFeeCodeSubtitle": "Ce qui est entré en {currency}, réparti entre les frais réglés",
+  "@feesByFeeCodeSubtitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesByFeeCodeEmpty": "Rien n'est entré en {currency}",
+  "@feesByFeeCodeEmpty": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesByFeeCodeA11y": "Frais perçus en {currency}, par rubrique",
+  "@feesByFeeCodeA11y": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesByFeeCodeRowA11y": "{label} : {amount}, {percent} % du total",
+  "@feesByFeeCodeRowA11y": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "feesShareOfTotal": "{percent} % du total",
+  "@feesShareOfTotal": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "feesUnallocated": "Non ventilé",
+  "feesEmptyTitle": "Aucun frais perçu sur la période",
+  "feesEmptyMessage": "Aucun paiement de frais scolaires n'a été enregistré. Les tuiles restent à zéro pour garder les deux devises en vue.",
+  "feesEmptyWidenWeek": "Voir la semaine",
+  "feesEmptyWidenMonth": "Voir le mois",
+  "feesEmptyWidenYear": "Voir l'année scolaire",
+  "feesInsightBestTitle": "Jour le plus fort",
+  "feesInsightBestLine": "En {currency} : {when}, {amount}, soit {percent} % de ce qui est affiché.",
+  "@feesInsightBestLine": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesInsightTrendTitle": "Tendance",
+  "feesInsightTrendUp": "En {currency} : en hausse de {percent} % par rapport à {period} ({amount}), à nombre de jours égal.",
+  "@feesInsightTrendUp": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feesInsightTrendDown": "En {currency} : en baisse de {percent} % par rapport à {period} ({amount}), à nombre de jours égal.",
+  "@feesInsightTrendDown": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feesInsightTrendFlat": "En {currency} : stable par rapport à {period} ({amount}), à nombre de jours égal.",
+  "@feesInsightTrendFlat": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feesInsightTrendNothingBefore": "En {currency} : rien n'avait été perçu sur la période comparée ({period}).",
+  "@feesInsightTrendNothingBefore": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPaymentsTitle": "Paiements",
+  "feesPaymentsLines": "{count, plural, =0{Aucune ligne} one{1 ligne} other{{count} lignes}}",
+  "@feesPaymentsLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feesPaymentsUnit": "lignes",
+  "feesPaymentsUnsealed": "{count, plural, one{1 sans reçu scellé} other{{count} sans reçu scellé}}",
+  "@feesPaymentsUnsealed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feesPaymentsLoading": "Chargement des paiements…",
+  "feesPaymentsEmpty": "Aucun paiement sur la période",
+  "feesPaymentsEmptyFiltered": "Aucun paiement ne correspond à ces filtres",
+  "feesPaymentsForbiddenTitle": "Liste nominative non autorisée",
+  "feesPaymentsForbidden": "Vous voyez les chiffres, mais pas les noms : la liste des paiements demande un droit de plus. Contactez l'administrateur.",
+  "feesPaymentsMixedNote": "Un paiement réglé en dollars et en francs apparaît sur deux lignes sous le même numéro de reçu : ce n'est pas un doublon.",
+  "feesColumnDate": "Date",
+  "feesColumnReceipt": "Reçu",
+  "feesColumnStudent": "Élève",
+  "feesColumnSettled": "Réglé",
+  "feesColumnAmount": "Perçu",
+  "feesPaymentNoStudent": "Élève inconnu",
+  "feesPaymentNoNumber": "—",
+  "feesPaymentNoClassroom": "Non affecté",
+  "feesPaymentCollectedBy": "encaissé par {name}",
+  "@feesPaymentCollectedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPaymentOpenRecord": "Ouvrir la fiche de facturation",
+  "feesPillPaid": "{label} · soldé",
+  "@feesPillPaid": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPillPartial": "{label} · acompte",
+  "@feesPillPartial": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPillReconstructedHint": "État de la rubrique juste après ce paiement, relu avec l'attendu d'aujourd'hui. Le reçu imprimé garde l'état du jour.",
+  "feesFilterSearch": "Rechercher",
+  "feesFilterSearchHint": "Élève ou n° de reçu",
+  "feesFilterCurrency": "Devise",
+  "feesFilterAllCurrencies": "Toutes",
+  "feesFilterClassroom": "Classe",
+  "feesFilterAllClassrooms": "Toutes",
+  "feesFilterUnassigned": "Non affectés",
+  "feesFilterUnknown": "Classe d'une autre année",
+  "feesFilterFeeCode": "Rubrique",
+  "feesFilterAllFeeCodes": "Toutes",
+  "feesExportTitle": "Frais perçus — liste des paiements",
+  "feesExportReference": "Rapport des frais perçus",
+  "feesExportReferenceNumber": "Rapport des frais perçus n° {number}",
+  "@feesExportReferenceNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "feesExportNothing": "Aucun paiement à exporter",
+  "feesExportFailed": "Export impossible",
+  "feesExportTooLarge": "{lines} lignes : le PDF s'arrête à {cap}. Resserrez la période ou les filtres, ou prenez l'Excel, qui n'a pas de plafond.",
+  "@feesExportTooLarge": {
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "feesExportBusy": "Un rapport est déjà en cours de préparation. Réessayez dans une minute."
 }

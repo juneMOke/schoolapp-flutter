@@ -2066,4 +2066,26 @@ class AppDimensions {
   static const dossierLabelLetterSpacing = 0.8;
   static const dossierTitleLetterSpacing = 1.6;
   static const dossierSchoolingBoxMinHeight = 68.0;
+
+  // ── Frais scolaires ▸ Tableau de bord ──────────────────────────────────────
+
+  /// Plancher d'une barre « par rubrique » : une rubrique à 1 % reste visible.
+  static const feesFeeCodeMinBarFraction = 0.02;
+
+  /// Les pastilles « Rubrique · soldé » d'une ligne de la liste.
+  static const feesStatusPillDot = 6.0;
+  static const feesStatusPillRadius = 999.0;
+  static const feesStatusPillVerticalPadding = 2.0;
+
+  /// Largeur plancher d'une liste de choix des filtres, et de la recherche.
+  static const feesFilterMinWidth = 180.0;
+  static const feesSearchMinWidth = 260.0;
+
+  /// Place d'une barre sous laquelle le graphique jour par jour ne chiffre
+  /// plus que le jour courant, et sous laquelle ses dates se couchent.
+  static const feesChartValueSlotMin = 96.0;
+  static const feesChartAxisSlotMin = 52.0;
+
+  /// Le calendrier devant la légende de la période.
+  static const feesCaptionIcon = 15.0;
 }

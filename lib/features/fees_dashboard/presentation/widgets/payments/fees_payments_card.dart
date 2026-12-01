@@ -1,0 +1,199 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_stats_card.dart';
+import 'package:school_app_flutter/core/components/tables/index.dart';
+import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
+import 'package:school_app_flutter/features/fees_dashboard/domain/entities/fees_payments_page.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/bloc/fees_payments_cubit.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/helpers/fees_labels.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/payments/fees_payment_rows.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/payments/fees_payments_export.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/payments/fees_payments_filters.dart';
+import 'package:school_app_flutter/features/finance/presentation/widgets/states/finance_stats_results_error_state.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/exports/recovery_export_buttons.dart';
+import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// La preuve, en dernier : les lignes d'encaissement de la fenêtre, filtrées,
+/// avec leurs rubriques réglées. Son état est le sien — un 403 (droit
+/// nominatif manquant) ne retire rien de ce qui est au-dessus.
+class FeesPaymentsCard extends StatelessWidget {
+  final List<String> currencies;
+  final List<FeesFilterOption> classrooms;
+  final List<FeesFilterOption> feeCodes;
+
+  /// L'année courante, pour ouvrir la fiche de facturation d'un élève ;
+  /// `null` éteint les yeux.
+  final String? academicYearId;
+
+  final void Function(FeesPayment payment)? onOpenRecord;
+  final DateTime Function() now;
+
+  const FeesPaymentsCard({
+    super.key,
+    required this.currencies,
+    required this.classrooms,
+    required this.feeCodes,
+    this.academicYearId,
+    this.onOpenRecord,
+    this.now = DateTime.now,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return BlocBuilder<FeesPaymentsCubit, FeesPaymentsState>(
+      builder: (context, state) {
+        final cubit = context.read<FeesPaymentsCubit>();
+        final forbidden =
+            state.status == FeesPaymentsStatus.failure &&
+            EteeloErrorType.fromFailure(state.failure!) ==
+                EteeloErrorType.forbidden;
+        final page = state.page;
+        return EteeloStatsCard(
+          title: l10n.feesPaymentsTitle,
+          subtitle: _subtitle(page, l10n),
+          icon: Icons.receipt_long_outlined,
+          actionsBeside: true,
+          actions: [
+            RecoveryFormatButtons(
+              enabled: !forbidden && (page?.totalElements ?? 0) > 0,
+              disabledReason: l10n.feesExportNothing,
+              onSelected: (format) => openFeesPaymentsExport(
+                context,
+                window: state.window,
+                filter: state.filter,
+                format: format == RecoveryExportFormat.pdf
+                    ? CashReportFormat.pdf
+                    : CashReportFormat.xlsx,
+              ),
+            ),
+          ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (!forbidden) ...[
+                FeesPaymentsFilters(
+                  filter: state.filter,
+                  currencies: currencies,
+                  classrooms: classrooms,
+                  feeCodes: feeCodes,
+                  onChanged: cubit.setFilter,
+                ),
+                const SizedBox(height: AppDimensions.spacingM),
+              ],
+              _body(context, l10n, state, forbidden),
+              if (_hasMixed(page)) ...[
+                const SizedBox(height: AppDimensions.spacingM),
+                Text(
+                  l10n.feesPaymentsMixedNote,
+                  style: AppTextStyles.caption.copyWith(
+                    color: AppColors.textMutedAa,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _body(
+    BuildContext context,
+    AppLocalizations l10n,
+    FeesPaymentsState state,
+    bool forbidden,
+  ) {
+    if (forbidden) {
+      return EteeloErrorResult(
+        type: EteeloErrorType.forbidden,
+        title: l10n.feesPaymentsForbiddenTitle,
+        message: l10n.feesPaymentsForbidden,
+      );
+    }
+    if (state.status == FeesPaymentsStatus.failure) {
+      return FinanceStatsResultsErrorState(
+        failure: state.failure!,
+        onRetry: context.read<FeesPaymentsCubit>().retry,
+      );
+    }
+    final page = state.page ?? FeesPaymentsPage.empty;
+    final loading =
+        state.status == FeesPaymentsStatus.loading ||
+        state.status == FeesPaymentsStatus.initial;
+    final cubit = context.read<FeesPaymentsCubit>();
+    return DataTableView(
+      rows: [
+        for (final payment in page.items)
+          feesPaymentRow(
+            payment,
+            l10n,
+            now: now(),
+            canOpen:
+                onOpenRecord != null &&
+                feesRecordIntent(payment, academicYearId) != null,
+            onOpen: () => onOpenRecord?.call(payment),
+          ),
+      ],
+      config: DataTableViewConfig(
+        isLoading: loading,
+        loadingLabel: l10n.feesPaymentsLoading,
+        emptyLabel: state.filter.isEmpty
+            ? l10n.feesPaymentsEmpty
+            : l10n.feesPaymentsEmptyFiltered,
+        semanticsLabel: l10n.feesPaymentsTitle,
+        density: DataTableDensity.compact,
+        phoneLayout: DataTablePhoneLayout.cards,
+        cardTitleColumn: 2,
+        columns: [
+          DataTableColumnDef(label: l10n.feesColumnDate, flex: 9),
+          DataTableColumnDef(label: l10n.feesColumnReceipt, flex: 11),
+          DataTableColumnDef(label: l10n.feesColumnStudent, flex: 20),
+          DataTableColumnDef(label: l10n.feesColumnSettled, flex: 18),
+          DataTableColumnDef(label: l10n.feesColumnAmount, flex: 10),
+        ],
+        footer: DataTableFooterConfig(
+          label: l10n.feesPaymentsLines(page.totalElements),
+          total: page.totalElements,
+          unit: l10n.feesPaymentsUnit,
+          pagination: page.totalPages <= 1
+              ? null
+              : DataTablePaginationConfig(
+                  currentPage: state.pageIndex + 1,
+                  totalPages: page.totalPages,
+                  pageSize: cubit.pageSize,
+                  isLoading: loading,
+                  onPrevious: () => cubit.goToPage(state.pageIndex - 1),
+                  onNext: () => cubit.goToPage(state.pageIndex + 1),
+                ),
+        ),
+      ),
+    );
+  }
+
+  /// « 41 lignes · 4 281 $ · 8 732 500 FC » — les totaux de toute la
+  /// sélection filtrée, une devise après l'autre, jamais additionnées.
+  static String? _subtitle(FeesPaymentsPage? page, AppLocalizations l10n) {
+    if (page == null) return null;
+    final totals = FeesLabels.inCurrencyOrder(page.totals, (t) => t.currency);
+    return [
+      l10n.feesPaymentsLines(page.totalElements),
+      for (final t in totals) FeesLabels.money(t.amount, t.currency),
+      if (page.withoutReceiptNumber > 0)
+        l10n.feesPaymentsUnsealed(page.withoutReceiptNumber),
+    ].join(' · ');
+  }
+
+  static bool _hasMixed(FeesPaymentsPage? page) {
+    final seen = <String>{};
+    for (final p in page?.items ?? const <FeesPayment>[]) {
+      if (!seen.add(p.paymentId)) return true;
+    }
+    return false;
+  }
+}

@@ -28047,4 +28047,377 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get studentFileAttachmentNotViewable =>
       'Ce type de pièce ne peut pas être affiché.';
+
+  @override
+  String get feesEyebrow => 'FINANCES';
+
+  @override
+  String get feesTitle => 'Tableau de bord';
+
+  @override
+  String feesSubtitle(String year) {
+    return 'Année scolaire $year · frais scolaires perçus, en dollars et en francs';
+  }
+
+  @override
+  String get feesSubtitleNoYear =>
+      'Frais scolaires perçus, en dollars et en francs';
+
+  @override
+  String get feesLoading => 'Chargement des frais perçus…';
+
+  @override
+  String get feesCurrencyUsd => 'dollars';
+
+  @override
+  String get feesCurrencyCdf => 'francs';
+
+  @override
+  String get feesPeriodA11y => 'Période affichée';
+
+  @override
+  String get feesPeriodDay => 'Aujourd\'hui';
+
+  @override
+  String get feesPeriodWeek => 'Cette semaine';
+
+  @override
+  String get feesPeriodMonth => 'Ce mois';
+
+  @override
+  String get feesPeriodYear => 'Année scolaire';
+
+  @override
+  String get feesPeriodCustom => 'Période';
+
+  @override
+  String get feesPeriodFrom => 'Du';
+
+  @override
+  String get feesPeriodTo => 'Au';
+
+  @override
+  String feesPeriodRange(String from, String to) {
+    return 'du $from au $to';
+  }
+
+  @override
+  String feesComparedTo(String period) {
+    return 'comparé à $period';
+  }
+
+  @override
+  String feesWeekOf(String day) {
+    return 'semaine du $day';
+  }
+
+  @override
+  String get feesKpiBandA11y => 'Frais perçus par devise, et reçus émis';
+
+  @override
+  String feesKpiCollected(String currency) {
+    return '$currency · frais perçus';
+  }
+
+  @override
+  String feesKpiReceiptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reçus',
+      one: '1 reçu',
+      zero: 'Aucun reçu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feesKpiPrevious(String period, String amount) {
+    return '$period : $amount';
+  }
+
+  @override
+  String get feesKpiReceipts => 'Reçus émis';
+
+  @override
+  String get feesKpiReceiptsSubline => 'toutes devises';
+
+  @override
+  String get feesKpiReceiptsMixed =>
+      'toutes devises · un paiement en \$ et en FC compte une fois';
+
+  @override
+  String get feesTrendNotStarted => 'La période n\'a pas encore commencé';
+
+  @override
+  String get feesTrendBeforeSchoolYear => 'pas de comparaison avant la rentrée';
+
+  @override
+  String feesDailyTitle(String currency) {
+    return 'Frais perçus jour par jour · $currency';
+  }
+
+  @override
+  String get feesDailyLastSevenDays =>
+      '7 derniers jours — aujourd\'hui en relief';
+
+  @override
+  String feesDailyA11y(String currency) {
+    return 'Graphique des frais perçus en $currency, barre par barre';
+  }
+
+  @override
+  String feesDailyEmpty(String currency) {
+    return 'Aucun frais perçu en $currency sur la période';
+  }
+
+  @override
+  String get feesDailyEmptyHint => 'Élargissez la période pour voir plus loin.';
+
+  @override
+  String feesByFeeCodeTitle(String currency) {
+    return 'Par rubrique · $currency';
+  }
+
+  @override
+  String feesByFeeCodeSubtitle(String currency) {
+    return 'Ce qui est entré en $currency, réparti entre les frais réglés';
+  }
+
+  @override
+  String feesByFeeCodeEmpty(String currency) {
+    return 'Rien n\'est entré en $currency';
+  }
+
+  @override
+  String feesByFeeCodeA11y(String currency) {
+    return 'Frais perçus en $currency, par rubrique';
+  }
+
+  @override
+  String feesByFeeCodeRowA11y(String label, String amount, int percent) {
+    return '$label : $amount, $percent % du total';
+  }
+
+  @override
+  String feesShareOfTotal(int percent) {
+    return '$percent % du total';
+  }
+
+  @override
+  String get feesUnallocated => 'Non ventilé';
+
+  @override
+  String get feesEmptyTitle => 'Aucun frais perçu sur la période';
+
+  @override
+  String get feesEmptyMessage =>
+      'Aucun paiement de frais scolaires n\'a été enregistré. Les tuiles restent à zéro pour garder les deux devises en vue.';
+
+  @override
+  String get feesEmptyWidenWeek => 'Voir la semaine';
+
+  @override
+  String get feesEmptyWidenMonth => 'Voir le mois';
+
+  @override
+  String get feesEmptyWidenYear => 'Voir l\'année scolaire';
+
+  @override
+  String get feesInsightBestTitle => 'Jour le plus fort';
+
+  @override
+  String feesInsightBestLine(
+    String when,
+    String amount,
+    int percent,
+    String currency,
+  ) {
+    return 'En $currency : $when, $amount, soit $percent % de ce qui est affiché.';
+  }
+
+  @override
+  String get feesInsightTrendTitle => 'Tendance';
+
+  @override
+  String feesInsightTrendUp(
+    String currency,
+    String percent,
+    String period,
+    String amount,
+  ) {
+    return 'En $currency : en hausse de $percent % par rapport à $period ($amount), à nombre de jours égal.';
+  }
+
+  @override
+  String feesInsightTrendDown(
+    String currency,
+    String percent,
+    String period,
+    String amount,
+  ) {
+    return 'En $currency : en baisse de $percent % par rapport à $period ($amount), à nombre de jours égal.';
+  }
+
+  @override
+  String feesInsightTrendFlat(String currency, String period, String amount) {
+    return 'En $currency : stable par rapport à $period ($amount), à nombre de jours égal.';
+  }
+
+  @override
+  String feesInsightTrendNothingBefore(String currency, String period) {
+    return 'En $currency : rien n\'avait été perçu sur la période comparée ($period).';
+  }
+
+  @override
+  String get feesPaymentsTitle => 'Paiements';
+
+  @override
+  String feesPaymentsLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes',
+      one: '1 ligne',
+      zero: 'Aucune ligne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feesPaymentsUnit => 'lignes';
+
+  @override
+  String feesPaymentsUnsealed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sans reçu scellé',
+      one: '1 sans reçu scellé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feesPaymentsLoading => 'Chargement des paiements…';
+
+  @override
+  String get feesPaymentsEmpty => 'Aucun paiement sur la période';
+
+  @override
+  String get feesPaymentsEmptyFiltered =>
+      'Aucun paiement ne correspond à ces filtres';
+
+  @override
+  String get feesPaymentsForbiddenTitle => 'Liste nominative non autorisée';
+
+  @override
+  String get feesPaymentsForbidden =>
+      'Vous voyez les chiffres, mais pas les noms : la liste des paiements demande un droit de plus. Contactez l\'administrateur.';
+
+  @override
+  String get feesPaymentsMixedNote =>
+      'Un paiement réglé en dollars et en francs apparaît sur deux lignes sous le même numéro de reçu : ce n\'est pas un doublon.';
+
+  @override
+  String get feesColumnDate => 'Date';
+
+  @override
+  String get feesColumnReceipt => 'Reçu';
+
+  @override
+  String get feesColumnStudent => 'Élève';
+
+  @override
+  String get feesColumnSettled => 'Réglé';
+
+  @override
+  String get feesColumnAmount => 'Perçu';
+
+  @override
+  String get feesPaymentNoStudent => 'Élève inconnu';
+
+  @override
+  String get feesPaymentNoNumber => '—';
+
+  @override
+  String get feesPaymentNoClassroom => 'Non affecté';
+
+  @override
+  String feesPaymentCollectedBy(String name) {
+    return 'encaissé par $name';
+  }
+
+  @override
+  String get feesPaymentOpenRecord => 'Ouvrir la fiche de facturation';
+
+  @override
+  String feesPillPaid(String label) {
+    return '$label · soldé';
+  }
+
+  @override
+  String feesPillPartial(String label) {
+    return '$label · acompte';
+  }
+
+  @override
+  String get feesPillReconstructedHint =>
+      'État de la rubrique juste après ce paiement, relu avec l\'attendu d\'aujourd\'hui. Le reçu imprimé garde l\'état du jour.';
+
+  @override
+  String get feesFilterSearch => 'Rechercher';
+
+  @override
+  String get feesFilterSearchHint => 'Élève ou n° de reçu';
+
+  @override
+  String get feesFilterCurrency => 'Devise';
+
+  @override
+  String get feesFilterAllCurrencies => 'Toutes';
+
+  @override
+  String get feesFilterClassroom => 'Classe';
+
+  @override
+  String get feesFilterAllClassrooms => 'Toutes';
+
+  @override
+  String get feesFilterUnassigned => 'Non affectés';
+
+  @override
+  String get feesFilterUnknown => 'Classe d\'une autre année';
+
+  @override
+  String get feesFilterFeeCode => 'Rubrique';
+
+  @override
+  String get feesFilterAllFeeCodes => 'Toutes';
+
+  @override
+  String get feesExportTitle => 'Frais perçus — liste des paiements';
+
+  @override
+  String get feesExportReference => 'Rapport des frais perçus';
+
+  @override
+  String feesExportReferenceNumber(String number) {
+    return 'Rapport des frais perçus n° $number';
+  }
+
+  @override
+  String get feesExportNothing => 'Aucun paiement à exporter';
+
+  @override
+  String get feesExportFailed => 'Export impossible';
+
+  @override
+  String feesExportTooLarge(int lines, int cap) {
+    return '$lines lignes : le PDF s\'arrête à $cap. Resserrez la période ou les filtres, ou prenez l\'Excel, qui n\'a pas de plafond.';
+  }
+
+  @override
+  String get feesExportBusy =>
+      'Un rapport est déjà en cours de préparation. Réessayez dans une minute.';
 }
