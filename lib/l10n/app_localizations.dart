@@ -5936,6 +5936,12 @@ abstract class AppLocalizations {
   /// **'Keep editing'**
   String get wizardExitStayAction;
 
+  /// No description provided for @enrollmentFinalizeConfirmEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Final step'**
+  String get enrollmentFinalizeConfirmEyebrow;
+
   /// No description provided for @enrollmentFinalizeConfirmTitle.
   ///
   /// In en, this message translates to:

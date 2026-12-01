@@ -2749,6 +2749,7 @@
   "wizardExitConfirmMessage": "An enrollment is in progress. Unsaved changes on the current step will be lost; steps already saved remain available as a draft.",
   "wizardExitConfirmAction": "Leave",
   "wizardExitStayAction": "Keep editing",
+  "enrollmentFinalizeConfirmEyebrow": "Final step",
   "enrollmentFinalizeConfirmTitle": "Validate the enrollment?",
   "enrollmentFinalizeConfirmMessage": "This action confirms the file and queues it for synchronization. Review the summary before validating.",
   "enrollmentFinalizeProcessingTitle": "Validating enrollment…",

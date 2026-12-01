@@ -1,7 +1,7 @@
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/enrollment_finalize_confirm_dialog.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_status.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_draft_state.dart';
@@ -102,15 +102,7 @@ class SummaryStepHandler extends BaseEnrollmentStepHandler {
     // Dernière étape : confirmation explicite avant la finalisation (bascule
     // DRAFT → PENDING_SYNC irréversible côté wizard — le brouillon n'est plus
     // ré-ouvrable ensuite). Le dialogue est modal : pas de double dispatch.
-    final confirmed = await showAppConfirmationDialog(
-      context: buildContext,
-      title: context.l10n.enrollmentFinalizeConfirmTitle,
-      message: context.l10n.enrollmentFinalizeConfirmMessage,
-      confirmLabel: context.l10n.validateEnrollment,
-      cancelLabel: context.l10n.cancel,
-      headerIcon: Icons.fact_check_outlined,
-      confirmIcon: Icons.check_rounded,
-    );
+    final confirmed = await EnrollmentFinalizeConfirmDialog.show(buildContext);
     if (!confirmed || !context.context.mounted) {
       return const StepSubmitResult.noop();
     }

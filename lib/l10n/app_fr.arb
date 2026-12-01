@@ -2698,6 +2698,7 @@
   "wizardExitConfirmMessage": "Une inscription est en cours. Les modifications non enregistrées de l'étape actuelle seront perdues ; les étapes déjà enregistrées restent disponibles en brouillon.",
   "wizardExitConfirmAction": "Quitter",
   "wizardExitStayAction": "Continuer la saisie",
+  "enrollmentFinalizeConfirmEyebrow": "Dernière étape",
   "enrollmentFinalizeConfirmTitle": "Valider l'inscription ?",
   "enrollmentFinalizeConfirmMessage": "Cette action confirme le dossier et le place en file de synchronisation. Vérifiez le récapitulatif avant de valider.",
   "enrollmentFinalizeProcessingTitle": "Validation de l'inscription…",

@@ -3703,6 +3703,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardExitStayAction => 'Keep editing';
 
   @override
+  String get enrollmentFinalizeConfirmEyebrow => 'Final step';
+
+  @override
   String get enrollmentFinalizeConfirmTitle => 'Validate the enrollment?';
 
   @override
