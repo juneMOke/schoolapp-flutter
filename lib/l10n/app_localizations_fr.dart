@@ -27574,4 +27574,87 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reinscDeadlineFailed =>
       'La date n\'a pas pu être enregistrée. Vérifiez votre connexion, puis réessayez.';
+
+  @override
+  String get attachmentsStepTitle => 'Pièces';
+
+  @override
+  String get attachmentsStepCardTitle => 'Pièces jointes';
+
+  @override
+  String get attachmentsStepSubtitle =>
+      'Acte de naissance, bulletins et autres pièces du dossier';
+
+  @override
+  String get attachmentsKindBirth => 'Acte de naissance';
+
+  @override
+  String get attachmentsKindReports => 'Bulletins';
+
+  @override
+  String get attachmentsKindOther => 'Autre pièce';
+
+  @override
+  String get attachmentsNoFile => 'Aucun fichier';
+
+  @override
+  String attachmentsFileCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichiers',
+      one: '1 fichier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attachmentsTakePhoto => 'Photographier';
+
+  @override
+  String get attachmentsPickFile => 'Choisir un fichier (PDF ou image)';
+
+  @override
+  String attachmentsAddedOn(String size, String date) {
+    return '$size · ajouté le $date';
+  }
+
+  @override
+  String get attachmentsRemove => 'Retirer';
+
+  @override
+  String get attachmentsPending => 'En attente d\'envoi';
+
+  @override
+  String get attachmentsRefused => 'Refusée';
+
+  @override
+  String get attachmentsRefusedFormat =>
+      'Format refusé : seuls les PDF, JPEG et PNG sont acceptés.';
+
+  @override
+  String get attachmentsRefusedQuota =>
+      'Plafond atteint : 10 Mo de pièces par élève et par année. Retirez une pièce.';
+
+  @override
+  String get attachmentsRefusedOther =>
+      'Le serveur a refusé cette pièce. Retirez-la et ajoutez-la de nouveau.';
+
+  @override
+  String get attachmentsAddFailed => 'Ce fichier n\'a pas pu être ajouté.';
+
+  @override
+  String attachmentsCaptureTitle(String kind) {
+    return '$kind — ajouter une pièce';
+  }
+
+  @override
+  String get attachmentsTabletHint =>
+      'Sur tablette, « Photographier » ouvre l\'appareil photo ; « Choisir un fichier » ouvre les fichiers déjà enregistrés.';
+
+  @override
+  String get attachmentsNotProvided => 'Non fournie';
+
+  @override
+  String get attachmentsPdf => 'PDF';
 }

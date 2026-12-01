@@ -36,19 +36,29 @@ class DocumentCaptureFlow {
 
   /// [policy] : les bornes de la pièce attendue — chaque écran nomme la
   /// sienne.
+  ///
+  /// [directMode] (facultatif, absent par défaut) : saute la feuille au
+  /// premier tour et lance ce mode tout de suite — « Photographier » des
+  /// pièces jointes d'élève. Si l'appareil photo manque, la feuille revient
+  /// comme d'habitude.
   Future<CapturedDocument?> run(
     BuildContext context, {
     required String title,
     required DocumentCapturePolicy policy,
+    DocumentCaptureMode? directMode,
   }) async {
     var cameraUnavailable = false;
+    var direct = directMode;
     while (true) {
-      final mode = await _openSheet(
-        context,
-        title: title,
-        cameraUnavailable: cameraUnavailable,
-        policy: policy,
-      );
+      final mode =
+          direct ??
+          await _openSheet(
+            context,
+            title: title,
+            cameraUnavailable: cameraUnavailable,
+            policy: policy,
+          );
+      direct = null;
       if (mode == null || !context.mounted) return null;
 
       final result = await _service.capture(mode, policy: policy);

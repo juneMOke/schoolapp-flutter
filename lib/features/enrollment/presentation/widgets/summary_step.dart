@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_summary/summary_attachments_section.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
 import 'package:flutter/material.dart';
@@ -146,6 +147,10 @@ class _SummaryStepState extends State<SummaryStep> {
       enrollmentDetail: detail,
       onEditRequested: onEdit,
     );
+    final attachments = SummaryAttachmentsSection(
+      studentId: _studentId,
+      onEditRequested: onEdit,
+    );
     final guardians = SummaryGuardiansSection(
       parents: detail.parentDetails,
       onEditRequested: onEdit,
@@ -156,12 +161,20 @@ class _SummaryStepState extends State<SummaryStep> {
       onRetry: _requestCharges,
     );
     if (!twoColumns) {
-      return _stack([personal, address, previous, target, guardians, charges]);
+      return _stack([
+        personal,
+        address,
+        previous,
+        target,
+        guardians,
+        attachments,
+        charges,
+      ]);
     }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(child: _stack([personal, address, guardians])),
+        Expanded(child: _stack([personal, address, guardians, attachments])),
         const SizedBox(width: AppDimensions.spacingM),
         Expanded(child: _stack([target, previous, charges])),
       ],

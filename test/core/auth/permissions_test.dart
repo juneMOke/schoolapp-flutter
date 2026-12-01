@@ -92,6 +92,8 @@ void main() {
     Perm.studentRead: 'student.read',
     Perm.studentWrite: 'student.write',
     Perm.studentPhotoWrite: 'student.photo.write',
+    Perm.studentDocumentRead: 'student.document.read',
+    Perm.studentDocumentWrite: 'student.document.write',
     Perm.teacherRead: 'teacher.read',
     Perm.teacherWrite: 'teacher.write',
     Perm.scheduleRead: 'schedule.read',
@@ -197,7 +199,10 @@ void main() {
       // 91 → 92 : `expense.declare`, déclarer une dépense déjà payée
       // (ACCOUNTANT, DIRECTOR, SUPER_ADMIN — contrat déclaration et visa).
       // ⚠️ Déclarée avant que le serveur ne la sème (F35).
-      expect(Perm.values, hasLength(92));
+      // 92 → 94 : `student.document.read`, `student.document.write` — les
+      // pièces jointes du dossier de l'élève (refonte Inscriptions v1, R10,
+      // secrétariat et direction).
+      expect(Perm.values, hasLength(94));
     },
   );
 

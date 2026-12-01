@@ -30,6 +30,12 @@ class _Repo implements EnrollmentDirectoryRepository {
   @override
   Future<Either<Failure, CashReportFile>> pendingReenrollmentXlsx() =>
       throw UnimplementedError();
+
+  @override
+  Future<Either<Failure, Unit>> setReenrollmentDeadline(
+    String academicYearId,
+    String? deadline,
+  ) => throw UnimplementedError();
 }
 
 StudentDirectoryPage _page(int n) => StudentDirectoryPage(

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
 import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
@@ -265,7 +266,10 @@ Future<void> migrateTenantDatabase(
     );
     await _forgetCohortMarker(db);
   }
-  // v93 : pièces jointes de l'élève (lot L6, branche sœur).
+  if (upTo(93)) {
+    // Pièces jointes du dossier de l'élève (R10). Création pure.
+    await _createTables(db, studentDocumentTables);
+  }
   if (upTo(94)) {
     // R9 : la source de « Ancien élève » descend avec l'école. Le marqueur du
     // référentiel s'efface pour qu'il se re-tire en entier avec elle.
