@@ -19,6 +19,21 @@ class StudentDirectoryErrorState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // 429 « un rendu PDF à la fois » (verrou du serveur) : rien de cassé,
+    // l'agent réessaie dans un instant.
+    if (failure is TooManyRequestsFailure) {
+      return EteeloErrorResult(
+        type: EteeloErrorType.server,
+        title: l10n.dirErrorBusyTitle,
+        message: l10n.dirErrorBusyMessage,
+        primaryAction: EteeloButton.secondary(
+          label: l10n.dirRetry,
+          icon: Icons.refresh_rounded,
+          fullWidth: false,
+          onPressed: onRetry,
+        ),
+      );
+    }
     final type = EteeloErrorType.fromFailure(failure);
     final forbidden = type == EteeloErrorType.forbidden;
     return EteeloErrorResult(

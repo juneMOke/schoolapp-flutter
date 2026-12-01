@@ -14242,5 +14242,7 @@
   "@attachmentsCaptureTitle": {"placeholders": {"kind": {"type": "String"}}},
   "attachmentsTabletHint": "Sur tablette, « Photographier » ouvre l'appareil photo ; « Choisir un fichier » ouvre les fichiers déjà enregistrés.",
   "attachmentsNotProvided": "Non fournie",
-  "attachmentsPdf": "PDF"
+  "attachmentsPdf": "PDF",
+  "dirErrorBusyTitle": "Un autre document est en cours de rendu",
+  "dirErrorBusyMessage": "Le serveur compose un document à la fois. Réessayez dans un instant."
 }

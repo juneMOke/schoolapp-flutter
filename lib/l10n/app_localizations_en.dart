@@ -27475,4 +27475,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attachmentsPdf => 'PDF';
+
+  @override
+  String get dirErrorBusyTitle => 'Another document is being rendered';
+
+  @override
+  String get dirErrorBusyMessage =>
+      'The server renders one document at a time. Try again in a moment.';
 }

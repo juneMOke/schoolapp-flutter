@@ -27657,4 +27657,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get attachmentsPdf => 'PDF';
+
+  @override
+  String get dirErrorBusyTitle => 'Un autre document est en cours de rendu';
+
+  @override
+  String get dirErrorBusyMessage =>
+      'Le serveur compose un document à la fois. Réessayez dans un instant.';
 }

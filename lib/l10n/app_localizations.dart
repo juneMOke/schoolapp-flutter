@@ -41699,6 +41699,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PDF'**
   String get attachmentsPdf;
+
+  /// No description provided for @dirErrorBusyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Another document is being rendered'**
+  String get dirErrorBusyTitle;
+
+  /// No description provided for @dirErrorBusyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The server renders one document at a time. Try again in a moment.'**
+  String get dirErrorBusyMessage;
 }
 
 class _AppLocalizationsDelegate

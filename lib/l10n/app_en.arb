@@ -14072,5 +14072,7 @@
   "@attachmentsCaptureTitle": {"placeholders": {"kind": {"type": "String"}}},
   "attachmentsTabletHint": "On a tablet, “Take a photo” opens the camera; “Choose a file” opens the files already saved.",
   "attachmentsNotProvided": "Not provided",
-  "attachmentsPdf": "PDF"
+  "attachmentsPdf": "PDF",
+  "dirErrorBusyTitle": "Another document is being rendered",
+  "dirErrorBusyMessage": "The server renders one document at a time. Try again in a moment."
 }
