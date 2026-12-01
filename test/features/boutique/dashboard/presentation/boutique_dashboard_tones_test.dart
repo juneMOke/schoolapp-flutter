@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/features/boutique/presentation/helpers/boutique_sale_time.dart';
 import 'package:school_app_flutter/features/boutique/presentation/helpers/dashboard/boutique_dashboard_tones.dart';
-import 'package:school_app_flutter/features/finance/presentation/helpers/till_currency_order.dart';
+import 'package:school_app_flutter/core/theme/currency_tones.dart';
 
 void main() {
   test('le tableau des ventes porte le ton des reçus de la caisse', () {
@@ -16,7 +16,7 @@ void main() {
     for (final currency in ['USD', 'CDF', 'EUR']) {
       expect(
         BoutiqueDashboardTones.devise(currency),
-        tillCurrencyAccent(currency),
+        CurrencyTones.accent(currency),
         reason: currency,
       );
     }

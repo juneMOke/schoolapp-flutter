@@ -6,7 +6,8 @@ class FeesPaymentsFilter extends Equatable {
   /// Valeur du fil pour « élèves sans affectation active ».
   static const String unassignedClassroom = 'UNASSIGNED';
 
-  /// Nom de l'élève (ordre, accents et casse ignorés) ou numéro de reçu.
+  /// Contenu dans le nom affiché « NOM Post-nom Prénom » (accents et casse
+  /// ignorés, ordre des mots respecté) ou dans le numéro de reçu.
   final String query;
 
   /// `USD` | `CDF` ; `null` = toutes les devises.

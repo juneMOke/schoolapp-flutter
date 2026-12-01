@@ -37,7 +37,7 @@ void main() {
   });
 
   test('une adresse retouchée retombe sur le défaut, sans échouer', () {
-    final address = FeesDashboardAddress.fromParams({
+    final address = FeesDashboardAddress.fromParams(const {
       FeesDashboardAddress.periodParam: 'custom',
       FeesDashboardAddress.fromParam: 'hier',
       FeesDashboardAddress.currencyParam: 'EUR',
@@ -52,7 +52,7 @@ void main() {
   });
 
   test('des bornes inversées sont remises dans l’ordre', () {
-    final address = FeesDashboardAddress.fromParams({
+    final address = FeesDashboardAddress.fromParams(const {
       FeesDashboardAddress.periodParam: 'custom',
       FeesDashboardAddress.fromParam: '2026-09-05',
       FeesDashboardAddress.toParam: '2026-09-01',
