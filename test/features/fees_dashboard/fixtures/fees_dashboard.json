@@ -1,0 +1,184 @@
+{
+  "context": {
+    "schoolYear": "2026-2027",
+    "period": "day",
+    "periodStart": "2026-09-05",
+    "periodEnd": "2026-09-05",
+    "generatedAt": "2026-09-05T14:03:11Z"
+  },
+  "zone": "Africa/Kinshasa",
+  "granularity": "day",
+  "receiptCount": 63,
+  "currencies": [
+    {
+      "currency": "CDF",
+      "total": 873250000,
+      "receiptCount": 29,
+      "averageTicket": 30112069,
+      "trend": {
+        "percent": 117,
+        "unavailableReason": null,
+        "current": {
+          "from": "2026-09-05",
+          "to": "2026-09-05",
+          "total": 873250000
+        },
+        "previous": {
+          "from": "2026-08-29",
+          "to": "2026-08-29",
+          "total": 402850000
+        }
+      },
+      "series": [
+        {
+          "key": "2026-08-30",
+          "total": 0,
+          "current": false
+        },
+        {
+          "key": "2026-08-31",
+          "total": 95000000,
+          "current": false
+        },
+        {
+          "key": "2026-09-01",
+          "total": 210000000,
+          "current": false
+        },
+        {
+          "key": "2026-09-02",
+          "total": 180500000,
+          "current": false
+        },
+        {
+          "key": "2026-09-03",
+          "total": 402850000,
+          "current": false
+        },
+        {
+          "key": "2026-09-04",
+          "total": 350000000,
+          "current": false
+        },
+        {
+          "key": "2026-09-05",
+          "total": 873250000,
+          "current": true
+        }
+      ],
+      "bestBucket": {
+        "key": "2026-09-05",
+        "total": 873250000,
+        "sharePercent": 41
+      },
+      "byFeeCode": [
+        {
+          "code": "TUITION",
+          "label": "Frais de scolarité",
+          "amount": 600000000,
+          "sharePercent": 69
+        },
+        {
+          "code": "SUPPLIES",
+          "label": "Fournitures",
+          "amount": 200000000,
+          "sharePercent": 23
+        },
+        {
+          "code": "REGISTRATION",
+          "label": "Frais d'inscription",
+          "amount": 73250000,
+          "sharePercent": 8
+        }
+      ]
+    },
+    {
+      "currency": "USD",
+      "total": 428100,
+      "receiptCount": 34,
+      "averageTicket": 12591,
+      "trend": {
+        "percent": 34,
+        "unavailableReason": null,
+        "current": {
+          "from": "2026-09-05",
+          "to": "2026-09-05",
+          "total": 428100
+        },
+        "previous": {
+          "from": "2026-08-29",
+          "to": "2026-08-29",
+          "total": 318300
+        }
+      },
+      "series": [
+        {
+          "key": "2026-08-30",
+          "total": 0,
+          "current": false
+        },
+        {
+          "key": "2026-08-31",
+          "total": 61900,
+          "current": false
+        },
+        {
+          "key": "2026-09-01",
+          "total": 131200,
+          "current": false
+        },
+        {
+          "key": "2026-09-02",
+          "total": 96200,
+          "current": false
+        },
+        {
+          "key": "2026-09-03",
+          "total": 339100,
+          "current": false
+        },
+        {
+          "key": "2026-09-04",
+          "total": 216000,
+          "current": false
+        },
+        {
+          "key": "2026-09-05",
+          "total": 428100,
+          "current": true
+        }
+      ],
+      "bestBucket": {
+        "key": "2026-09-05",
+        "total": 428100,
+        "sharePercent": 34
+      },
+      "byFeeCode": [
+        {
+          "code": "TUITION",
+          "label": "Frais de scolarité",
+          "amount": 276000,
+          "sharePercent": 64
+        },
+        {
+          "code": "SUPPLIES",
+          "label": "Fournitures",
+          "amount": 86500,
+          "sharePercent": 20
+        },
+        {
+          "code": "REGISTRATION",
+          "label": "Frais d'inscription",
+          "amount": 58300,
+          "sharePercent": 14
+        },
+        {
+          "code": "ACTIVITIES",
+          "label": "Activités parascolaires",
+          "amount": 7300,
+          "sharePercent": 2
+        }
+      ]
+    }
+  ]
+}

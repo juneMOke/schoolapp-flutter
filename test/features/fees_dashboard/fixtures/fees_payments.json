@@ -1,0 +1,135 @@
+{
+  "content": [
+    {
+      "paymentId": "p1",
+      "tenderId": "t1",
+      "paidAt": "2026-09-05T09:14:02Z",
+      "receiptNumber": "FA-2026-0525",
+      "studentId": "s-p1",
+      "studentName": "KASENDA WEMBO Sarah",
+      "firstName": "Sarah",
+      "lastName": "KASENDA",
+      "surname": "WEMBO",
+      "classroomId": "c-2h",
+      "classroom": "2ème humanités",
+      "collectedBy": "Moke Junior",
+      "amount": 23500,
+      "currency": "USD",
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeCodes": [
+        {
+          "code": "TUITION",
+          "label": "Scolarité",
+          "amount": 18000,
+          "statusAfter": "PARTIAL"
+        },
+        {
+          "code": "SUPPLIES",
+          "label": "Fournitures",
+          "amount": 5500,
+          "statusAfter": "PAID"
+        }
+      ]
+    },
+    {
+      "paymentId": "p2",
+      "tenderId": "t2a",
+      "paidAt": "2026-09-05T08:40:00Z",
+      "receiptNumber": "FA-2026-0412",
+      "studentId": "s-p2",
+      "studentName": "MPUTU WEMBO Ruth",
+      "firstName": "Ruth",
+      "lastName": "MPUTU",
+      "surname": "WEMBO",
+      "classroomId": "c-8",
+      "classroom": "8ème EB",
+      "collectedBy": "Ilunga Céline",
+      "amount": 45500,
+      "currency": "USD",
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeCodes": [
+        {
+          "code": "TUITION",
+          "label": "Scolarité",
+          "amount": 45500,
+          "statusAfter": "PAID"
+        }
+      ]
+    },
+    {
+      "paymentId": "p2",
+      "tenderId": "t2b",
+      "paidAt": "2026-09-05T08:40:00Z",
+      "receiptNumber": "FA-2026-0412",
+      "studentId": "s-p2",
+      "studentName": "MPUTU WEMBO Ruth",
+      "firstName": "Ruth",
+      "lastName": "MPUTU",
+      "surname": "WEMBO",
+      "classroomId": "c-8",
+      "classroom": "8ème EB",
+      "collectedBy": "Ilunga Céline",
+      "amount": 11500000,
+      "currency": "CDF",
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeCodes": [
+        {
+          "code": "SUPPLIES",
+          "label": "Fournitures",
+          "amount": 11500000,
+          "statusAfter": "PAID"
+        }
+      ]
+    },
+    {
+      "paymentId": "p3",
+      "tenderId": "t3",
+      "paidAt": "2026-09-04T15:00:00Z",
+      "receiptNumber": null,
+      "studentId": "s-p3",
+      "studentName": "LUKUSA Divine",
+      "firstName": "Divine",
+      "lastName": "LUKUSA",
+      "surname": null,
+      "classroomId": null,
+      "classroom": null,
+      "collectedBy": null,
+      "amount": 6800,
+      "currency": "USD",
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeCodes": [
+        {
+          "code": null,
+          "label": null,
+          "amount": 6800,
+          "statusAfter": null
+        }
+      ]
+    }
+  ],
+  "page": 0,
+  "size": 8,
+  "totalElements": 4,
+  "totalPages": 1,
+  "withoutReceiptNumber": 1,
+  "totals": [
+    {
+      "currency": "CDF",
+      "amount": 11500000,
+      "lines": 1
+    },
+    {
+      "currency": "USD",
+      "amount": 75800,
+      "lines": 3
+    }
+  ]
+}

@@ -317,6 +317,42 @@ class AppConstants {
   /// de fluidité, ce qui la ferait diverger du serveur en silence.
   static const Duration financeTillReportRetryFallback = Duration(seconds: 60);
 
+  // ── Frais scolaires ▸ Tableau de bord — ce qui a été PERÇU ────────────────
+  //
+  // Frais seuls (jamais la boutique), en devise REÇUE, sans aucune conversion,
+  // paiements non annulés, toutes années scolaires confondues : un arriéré N-1
+  // payé aujourd'hui compte aujourd'hui. `/finance-stats/till` reste la lecture
+  // du tiroir (Trésorerie, résumé quotidien) et peut donc différer d'un jour.
+  // Contrat : `eteelo-backend/FRAIS_SCOLAIRES_TABLEAU_CONTRAT_BACK.md`.
+
+  /// Tuiles, tendance, série et « par rubrique », sous `finance.stats.read`.
+  /// Les filtres de la liste ne s'y appliquent pas.
+  static const String feesDashboardEndpoint =
+      '/api/v1/finance-stats/fees/dashboard';
+
+  /// La liste des lignes d'encaissement, filtrée. ⚠️ **Deux permissions** :
+  /// `finance.stats.read` et `finance.payment.read` — elle porte des noms.
+  static const String feesPaymentsEndpoint =
+      '/api/v1/finance-stats/fees/payments';
+
+  /// Pièce RP numérotée, non archivée, sur les mêmes filtres que la liste ;
+  /// 429 pendant un rendu, 400 `REPORT_LINE_CAP` au-delà de 5 000 lignes.
+  static const String feesPaymentsPdfEndpoint =
+      '/api/v1/finance-stats/fees/payments.pdf';
+
+  /// Classeur, un onglet par devise, sans plafond de lignes.
+  static const String feesPaymentsXlsxEndpoint =
+      '/api/v1/finance-stats/fees/payments.xlsx';
+
+  /// Taille de page de la liste : ce que la maquette pagine (« 1–8 sur 34 »).
+  /// Le serveur borne de 1 à 100 et refuse au-delà, sans écrêter.
+  static const int feesPaymentsPageSize = 8;
+
+  /// Pause après la dernière frappe de la recherche avant de relire la liste.
+  static const Duration feesPaymentsSearchDebounce = Duration(
+    milliseconds: 400,
+  );
+
   // ── Continuité des tickets RC — l'attente du numéro définitif ──────────────
 
   /// Intervalle de relecture du reçu après un encaissement ou une annulation :

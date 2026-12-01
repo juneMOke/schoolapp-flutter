@@ -252,6 +252,7 @@ import 'package:school_app_flutter/features/finance/presentation/bloc/ticket_pri
 import 'package:school_app_flutter/core/device/desktop_platform.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:school_app_flutter/features/desktop_update/desktop_update_di.dart';
+import 'package:school_app_flutter/core/di/fees_dashboard_di.dart';
 import 'package:school_app_flutter/features/desktop_update/domain/entities/app_version.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -1013,6 +1014,9 @@ Future<void> configureDependencies({
       getTillReceiptsUseCase: getIt<GetTillReceiptsUseCase>(),
     ),
   );
+
+  // Frais scolaires ▸ Tableau de bord : ce qui a été PERÇU, en devise reçue.
+  registerFeesDashboard(getIt);
 
   getIt.registerFactory<StudentChargesBloc>(
     () => StudentChargesBloc(
