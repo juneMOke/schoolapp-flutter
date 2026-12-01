@@ -1,3 +1,7 @@
+import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/components/dialogs/eteelo_pickers.dart';
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
@@ -21,10 +25,16 @@ class EnrollmentReenrollmentSection extends StatelessWidget {
   final ReenrollmentProgress progress;
   final VoidCallback? onOpenReenrollment;
 
+  /// Année dont on règle la date (l'année courante), et relecture après.
+  final String? academicYearId;
+  final VoidCallback? onDeadlineChanged;
+
   const EnrollmentReenrollmentSection({
     super.key,
     required this.progress,
     this.onOpenReenrollment,
+    this.academicYearId,
+    this.onDeadlineChanged,
   });
 
   @override
@@ -125,6 +135,19 @@ class EnrollmentReenrollmentSection extends StatelessWidget {
               ),
             ),
           ],
+          if (academicYearId != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: PermissionGate(
+                requires: const [Perm.schoolWrite],
+                child: EteeloButton.ghost(
+                  label: l10n.reinscDeadlineEdit,
+                  icon: Icons.event_rounded,
+                  fullWidth: false,
+                  onPressed: () => _editDeadline(context, l10n, deadline),
+                ),
+              ),
+            ),
           if (p.pending + p.notReenrolled + p.adjourned > 0) ...[
             const SizedBox(height: AppSpacing.md),
             Align(
@@ -139,6 +162,37 @@ class EnrollmentReenrollmentSection extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+
+  /// Q4 : la date se règle ici, là où elle se lit (en ligne, `school.write`).
+  Future<void> _editDeadline(
+    BuildContext context,
+    AppLocalizations l10n,
+    DateTime? current,
+  ) async {
+    final now = DateTime.now();
+    final picked = await showEteeloDatePicker(
+      context: context,
+      initialDate: current ?? now,
+      firstDate: DateTime(now.year - 1),
+      lastDate: DateTime(now.year + 2),
+      helpText: l10n.reinscDeadlineHelp,
+    );
+    if (picked == null || !context.mounted) return;
+    final iso =
+        '${picked.year.toString().padLeft(4, '0')}-'
+        '${picked.month.toString().padLeft(2, '0')}-'
+        '${picked.day.toString().padLeft(2, '0')}';
+    final result = await getIt<EnrollmentDirectoryRepository>()
+        .setReenrollmentDeadline(academicYearId!, iso);
+    if (!context.mounted) return;
+    result.fold(
+      (_) => AppSnackBar.showError(context, l10n.reinscDeadlineFailed),
+      (_) {
+        AppSnackBar.showSuccess(context, l10n.reinscDeadlineSaved);
+        onDeadlineChanged?.call();
+      },
     );
   }
 

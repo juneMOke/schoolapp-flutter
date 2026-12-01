@@ -41543,6 +41543,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The link could not be saved. Try again.'**
   String get remapFailed;
+
+  /// No description provided for @reinscDeadlineEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the date'**
+  String get reinscDeadlineEdit;
+
+  /// No description provided for @reinscDeadlineHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Date students become “Not re-enrolled”'**
+  String get reinscDeadlineHelp;
+
+  /// No description provided for @reinscDeadlineSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Date saved.'**
+  String get reinscDeadlineSaved;
+
+  /// No description provided for @reinscDeadlineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The date could not be saved. Check your connection, then try again.'**
+  String get reinscDeadlineFailed;
 }
 
 class _AppLocalizationsDelegate

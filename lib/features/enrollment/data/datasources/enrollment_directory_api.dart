@@ -100,6 +100,17 @@ class EnrollmentDirectoryApi {
     );
   }
 
+  /// Fixe (ou efface, `null` = rentrée + 14 jours) la date du passage en
+  /// « Non réinscrit » de l'année [academicYearId] (R25, Q4).
+  Future<void> setReenrollmentDeadline(
+    String academicYearId,
+    String? deadline,
+  ) => _dio.put<Object?>(
+    AppConstants.academicYearReenrollmentDeadlineEndpoint(academicYearId),
+    data: {'reenrollmentDeadline': deadline},
+    options: Options(extra: _extras),
+  );
+
   static int _int(Object? v) => (v as num?)?.toInt() ?? 0;
 
   static StudentDirectoryPage pageFromJson(Map<String, dynamic> j) {

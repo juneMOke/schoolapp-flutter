@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
@@ -242,6 +243,15 @@ class _EnrollmentStatsDashboardPageState
           onOpenIncomplete: _openIncomplete,
           onOpenArrears: _openArrears,
           onOpenReenrollment: _openReenrollment,
+          currentAcademicYearId: context
+              .read<AcademicYearContextBloc>()
+              .state
+              .context
+              ?.academicYear
+              .id,
+          onDeadlineChanged: () => context.read<EnrollmentStatsBloc>().add(
+            const EnrollmentStatsRefreshRequested(),
+          ),
         ),
       ),
       EnrollmentStatsStatus.empty => EnrollmentDashboardEmptyState(

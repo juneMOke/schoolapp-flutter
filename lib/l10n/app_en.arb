@@ -14043,5 +14043,9 @@
   "remapAction": "Link to this student",
   "remapDone": "Record linked: it is being sent again.",
   "remapAlreadyEnrolled": "This student already has this year's record on the tablet: open it and reactivate it if deactivated.",
-  "remapFailed": "The link could not be saved. Try again."
+  "remapFailed": "The link could not be saved. Try again.",
+  "reinscDeadlineEdit": "Change the date",
+  "reinscDeadlineHelp": "Date students become “Not re-enrolled”",
+  "reinscDeadlineSaved": "Date saved.",
+  "reinscDeadlineFailed": "The date could not be saved. Check your connection, then try again."
 }

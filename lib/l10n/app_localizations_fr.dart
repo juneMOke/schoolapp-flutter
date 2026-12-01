@@ -27561,4 +27561,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get remapFailed =>
       'Le rattachement n\'a pas pu être enregistré. Réessayez.';
+
+  @override
+  String get reinscDeadlineEdit => 'Modifier la date';
+
+  @override
+  String get reinscDeadlineHelp => 'Date du passage en « Non réinscrit »';
+
+  @override
+  String get reinscDeadlineSaved => 'Date enregistrée.';
+
+  @override
+  String get reinscDeadlineFailed =>
+      'La date n\'a pas pu être enregistrée. Vérifiez votre connexion, puis réessayez.';
 }

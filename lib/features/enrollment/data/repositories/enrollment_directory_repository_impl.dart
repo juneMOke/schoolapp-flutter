@@ -26,4 +26,13 @@ class EnrollmentDirectoryRepositoryImpl
   @override
   Future<Either<Failure, CashReportFile>> pendingReenrollmentXlsx() =>
       guardOnline(_api.pendingReenrollmentXlsx);
+
+  @override
+  Future<Either<Failure, Unit>> setReenrollmentDeadline(
+    String academicYearId,
+    String? deadline,
+  ) => guardOnline(() async {
+    await _api.setReenrollmentDeadline(academicYearId, deadline);
+    return unit;
+  });
 }

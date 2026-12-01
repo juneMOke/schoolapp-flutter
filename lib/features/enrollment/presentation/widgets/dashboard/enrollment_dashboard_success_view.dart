@@ -50,6 +50,10 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
   final VoidCallback? onOpenArrears;
   final VoidCallback? onOpenReenrollment;
 
+  /// Q4 : réglage de la date du passage en « Non réinscrit ».
+  final String? currentAcademicYearId;
+  final VoidCallback? onDeadlineChanged;
+
   const EnrollmentDashboardSuccessView({
     super.key,
     required this.stats,
@@ -63,6 +67,8 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
     this.onOpenIncomplete,
     this.onOpenArrears,
     this.onOpenReenrollment,
+    this.currentAcademicYearId,
+    this.onDeadlineChanged,
   });
 
   @override
@@ -150,6 +156,8 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
             child: EnrollmentReenrollmentSection(
               progress: progress,
               onOpenReenrollment: onOpenReenrollment,
+              academicYearId: currentAcademicYearId,
+              onDeadlineChanged: onDeadlineChanged,
             ),
           ),
           const SizedBox(height: AppDimensions.spacingL),

@@ -66,6 +66,10 @@ class AppConstants {
   static const String enrollmentDirectoryPdfEndpoint =
       '/api/v1/enrollment-stats/students.pdf';
 
+  /// Date du passage en « Non réinscrit » d'une année (R25, Q4).
+  static String academicYearReenrollmentDeadlineEndpoint(String yearId) =>
+      '/api/v1/academic-years/$yearId/reenrollment-deadline';
+
   /// Élèves de l'an dernier en attente de réinscription (R31).
   static const String enrollmentReenrollmentPendingEndpoint =
       '/api/v1/enrollment-stats/reenrollment/pending';

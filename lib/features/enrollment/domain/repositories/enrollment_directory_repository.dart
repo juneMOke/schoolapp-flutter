@@ -15,6 +15,12 @@ abstract class EnrollmentDirectoryRepository {
     CashReportFormat format,
   );
 
+  /// Date du passage en « Non réinscrit » (`yyyy-MM-dd`, ou `null`).
+  Future<Either<Failure, Unit>> setReenrollmentDeadline(
+    String academicYearId,
+    String? deadline,
+  );
+
   /// Classeur des élèves en attente de réinscription (R31).
   Future<Either<Failure, CashReportFile>> pendingReenrollmentXlsx();
 }

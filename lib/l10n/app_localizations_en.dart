@@ -27379,4 +27379,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remapFailed => 'The link could not be saved. Try again.';
+
+  @override
+  String get reinscDeadlineEdit => 'Change the date';
+
+  @override
+  String get reinscDeadlineHelp => 'Date students become “Not re-enrolled”';
+
+  @override
+  String get reinscDeadlineSaved => 'Date saved.';
+
+  @override
+  String get reinscDeadlineFailed =>
+      'The date could not be saved. Check your connection, then try again.';
 }

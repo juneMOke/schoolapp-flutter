@@ -14213,5 +14213,9 @@
   "remapAction": "Rattacher à cet élève",
   "remapDone": "Dossier rattaché : il repart vers le serveur.",
   "remapAlreadyEnrolled": "Cet élève a déjà son dossier de l'année sur la tablette : ouvrez-le et réactivez-le s'il est désactivé.",
-  "remapFailed": "Le rattachement n'a pas pu être enregistré. Réessayez."
+  "remapFailed": "Le rattachement n'a pas pu être enregistré. Réessayez.",
+  "reinscDeadlineEdit": "Modifier la date",
+  "reinscDeadlineHelp": "Date du passage en « Non réinscrit »",
+  "reinscDeadlineSaved": "Date enregistrée.",
+  "reinscDeadlineFailed": "La date n'a pas pu être enregistrée. Vérifiez votre connexion, puis réessayez."
 }
