@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/widgets/phone_country_flag.dart';
 import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -114,12 +115,7 @@ class PhoneDialCodeBox extends StatelessWidget {
                   color: AppColors.textSecondary,
                 )
               else ...[
-                // Le drapeau n'est pas rendu par toutes les plateformes :
-                // le code international reste donc toujours lisible.
-                Text(
-                  country.flagEmoji,
-                  style: AppTypography.bodyMedium.copyWith(height: 1.3),
-                ),
+                PhoneCountryFlag(country: country),
                 const SizedBox(width: AppSpacing.sm),
                 Text(
                   country.dialCode,
@@ -197,7 +193,7 @@ class PhoneCountryPicker extends StatelessWidget {
           PopupMenuItem<_CountryChoice>(
             value: _CountryChoice(country),
             child: _CountryRow(
-              leading: Text(country.flagEmoji),
+              leading: PhoneCountryFlag(country: country),
               name: phoneCountryName(l10n, country.isoCode),
               dialCode: country.dialCode,
               selected: country == current,

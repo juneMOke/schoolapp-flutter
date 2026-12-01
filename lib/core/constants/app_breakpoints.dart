@@ -17,6 +17,10 @@ class AppBreakpoints {
   static const double xlarge = 1920.0;
 
   static const double detailCompactMax = 760.0;
+
+  /// Champ téléphone d'un tuteur : dès cette largeur, la pastille
+  /// « Principal » et les actions se posent à droite du champ (maquette v1).
+  static const double guardianPhoneActionsInlineMin = 520.0;
   static const double navigationCompactMax = 1024.0;
 
   /// Fenêtre sous laquelle le menu de la coquille n'existe qu'en tiroir

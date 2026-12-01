@@ -267,6 +267,7 @@ flutter:
     - assets/branding/profond/
     - assets/branding/splash/
     - assets/patterns/
+    - assets/flags/
 
   fonts:
     - family: Inter

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -99,17 +102,7 @@ class GuardianPhonesField extends StatelessWidget {
         ],
         if (canAdd) ...[
           const SizedBox(height: AppSpacing.sm),
-          OutlinedButton.icon(
-            onPressed: onAdd,
-            icon: const Icon(Icons.add, size: 18),
-            label: Text(l10n.guardianPhoneAdd),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, 48),
-              shape: const RoundedRectangleBorder(
-                borderRadius: AppRadius.brPill,
-              ),
-            ),
-          ),
+          _AddPhoneButton(label: l10n.guardianPhoneAdd, onPressed: onAdd!),
         ],
         const SizedBox(height: AppSpacing.sm),
         Row(
@@ -157,27 +150,45 @@ class _PhoneRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        EteeloPhoneInput(
-          label: label,
-          controller: controller,
-          readOnly: readOnly,
-          errorText: error,
-          selectableCountries: PhoneCountry.selectable,
-          dialCodeSemanticLabel: l10n.phoneNumberCountryCodeLabel,
-        ),
-        if (badge != null || actions.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.xs),
-            child: Wrap(
-              spacing: AppSpacing.sm,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [?badge, ...actions],
+    final input = EteeloPhoneInput(
+      label: label,
+      controller: controller,
+      readOnly: readOnly,
+      errorText: error,
+      selectableCountries: PhoneCountry.selectable,
+      dialCodeSemanticLabel: l10n.phoneNumberCountryCodeLabel,
+    );
+    final trailing = [?badge, ...actions];
+    if (trailing.isEmpty) return input;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Large : à droite du champ (maquette v1) ; étroit : dessous.
+        if (constraints.maxWidth >=
+            AppBreakpoints.guardianPhoneActionsInlineMin) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(child: input),
+              const SizedBox(width: AppSpacing.sm),
+              ...trailing,
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            input,
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.xs),
+              child: Wrap(
+                spacing: AppSpacing.sm,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: trailing,
+              ),
             ),
-          ),
-      ],
+          ],
+        );
+      },
     );
   }
 }
@@ -189,10 +200,9 @@ class _PrimaryBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: AppSpacing.sm,
-      vertical: AppSpacing.xs / 2,
-    ),
+    constraints: const BoxConstraints(minHeight: AppDimensions.minTouchTarget),
+    alignment: Alignment.center,
+    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
     decoration: const BoxDecoration(
       color: AppColors.bleuArdoise,
       borderRadius: AppRadius.brPill,
@@ -200,16 +210,56 @@ class _PrimaryBadge extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.check_rounded, size: 14, color: AppColors.textOnDark),
+        const Icon(Icons.check_rounded, size: 16, color: AppColors.textOnDark),
         const SizedBox(width: AppSpacing.xs),
         Text(
           label,
-          style: AppTypography.labelSmall.copyWith(
+          style: AppTypography.labelMedium.copyWith(
             color: AppColors.textOnDark,
             fontWeight: FontWeight.w600,
           ),
         ),
       ],
+    ),
+  );
+}
+
+/// « Ajouter un numéro » : pastille en pointillés (maquette v1).
+class _AddPhoneButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onPressed;
+
+  const _AddPhoneButton({required this.label, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) => EteeloDashedContainer(
+    backgroundColor: AppColors.surface,
+    borderColor: AppColors.border,
+    borderRadius: AppRadius.brPill,
+    padding: EdgeInsets.zero,
+    child: InkWell(
+      onTap: onPressed,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          minHeight: AppDimensions.minTouchTarget,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.add, size: 16, color: AppColors.bleuArdoise),
+              const SizedBox(width: AppSpacing.xs),
+              Text(
+                label,
+                style: AppTypography.labelMedium.copyWith(
+                  color: AppColors.bleuArdoise,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     ),
   );
 }

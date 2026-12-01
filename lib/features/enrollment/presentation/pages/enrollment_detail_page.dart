@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/enrollment_exit_dialog.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
@@ -743,19 +744,8 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
     }
   }
 
-  Future<bool> _confirmWizardExit() {
-    final l10n = AppLocalizations.of(context)!;
-    return showAppConfirmationDialog(
-      context: context,
-      title: l10n.wizardExitConfirmTitle,
-      message: l10n.wizardExitConfirmMessage,
-      confirmLabel: l10n.wizardExitConfirmAction,
-      cancelLabel: l10n.wizardExitStayAction,
-      isDestructive: true,
-      headerIcon: Icons.logout_rounded,
-      confirmIcon: Icons.logout_rounded,
-    );
-  }
+  /// Modale carte de l'app ; dit où retrouver le dossier (« En cours »).
+  Future<bool> _confirmWizardExit() => EnrollmentExitDialog.show(context);
 
   void _leaveJourney() {
     // Dépile si le wizard a été ouvert par `push` (le listing est dessous),

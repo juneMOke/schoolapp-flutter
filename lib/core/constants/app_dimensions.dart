@@ -600,6 +600,10 @@ class AppDimensions {
 
   /// Lectures & alertes : cartes qui s'enroulent, jamais rendues « pour remplir
   /// la ligne » — chacune a sa condition.
+  /// Drapeau d'un pays du champ téléphone (image, rendu identique partout).
+  static const phoneFlagWidth = 22.0;
+  static const phoneFlagHeight = 15.0;
+
   /// Inscriptions v1 : largeur d'un filtre de la liste nominative et du
   /// filtre « Arriérés » de la Réinscription, chiffre du suivi de
   /// réinscription, épaisseur de sa barre de taux.

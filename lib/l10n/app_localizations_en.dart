@@ -27493,4 +27493,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addressUnknownMasculine => 'Unknown';
+
+  @override
+  String get wizardExitEyebrow => 'Record in progress';
+
+  @override
+  String get wizardExitKeptMessage =>
+      'Steps already saved stay as a draft; only unsaved changes on the current step will be lost.';
+
+  @override
+  String wizardExitFindHint(String status) {
+    return 'To resume this record: Enrolments › First registration, filter on the « $status » status.';
+  }
 }

@@ -14078,5 +14078,9 @@
   "optionalFieldLabel": "{label} (optional)",
   "@optionalFieldLabel": {"placeholders": {"label": {"type": "String"}}},
   "addressUnknownFeminine": "Unknown",
-  "addressUnknownMasculine": "Unknown"
+  "addressUnknownMasculine": "Unknown",
+  "wizardExitEyebrow": "Record in progress",
+  "wizardExitKeptMessage": "Steps already saved stay as a draft; only unsaved changes on the current step will be lost.",
+  "wizardExitFindHint": "To resume this record: Enrolments › First registration, filter on the « {status} » status.",
+  "@wizardExitFindHint": {"placeholders": {"status": {"type": "String"}}}
 }

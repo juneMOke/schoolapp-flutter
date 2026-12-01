@@ -27675,4 +27675,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get addressUnknownMasculine => 'Inconnu';
+
+  @override
+  String get wizardExitEyebrow => 'Dossier en cours';
+
+  @override
+  String get wizardExitKeptMessage =>
+      'Les étapes déjà enregistrées restent en brouillon ; seules les modifications non enregistrées de l\'étape actuelle seront perdues.';
+
+  @override
+  String wizardExitFindHint(String status) {
+    return 'Pour reprendre ce dossier : Inscriptions › Première inscription, filtrez sur le statut « $status ».';
+  }
 }

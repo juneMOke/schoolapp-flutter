@@ -41729,6 +41729,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown'**
   String get addressUnknownMasculine;
+
+  /// No description provided for @wizardExitEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Record in progress'**
+  String get wizardExitEyebrow;
+
+  /// No description provided for @wizardExitKeptMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps already saved stay as a draft; only unsaved changes on the current step will be lost.'**
+  String get wizardExitKeptMessage;
+
+  /// No description provided for @wizardExitFindHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To resume this record: Enrolments › First registration, filter on the « {status} » status.'**
+  String wizardExitFindHint(String status);
 }
 
 class _AppLocalizationsDelegate

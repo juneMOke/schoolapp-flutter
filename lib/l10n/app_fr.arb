@@ -14248,5 +14248,9 @@
   "optionalFieldLabel": "{label} (facultatif)",
   "@optionalFieldLabel": {"placeholders": {"label": {"type": "String"}}},
   "addressUnknownFeminine": "Inconnue",
-  "addressUnknownMasculine": "Inconnu"
+  "addressUnknownMasculine": "Inconnu",
+  "wizardExitEyebrow": "Dossier en cours",
+  "wizardExitKeptMessage": "Les étapes déjà enregistrées restent en brouillon ; seules les modifications non enregistrées de l'étape actuelle seront perdues.",
+  "wizardExitFindHint": "Pour reprendre ce dossier : Inscriptions › Première inscription, filtrez sur le statut « {status} ».",
+  "@wizardExitFindHint": {"placeholders": {"status": {"type": "String"}}}
 }
