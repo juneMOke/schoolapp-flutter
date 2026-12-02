@@ -4526,7 +4526,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get facturationDetailContextErrorMessage =>
-      'Required context for this detail view is missing. Go back to billing list and open the detail again.';
+      'Required context for this detail view is missing. Go back to the student accounts and open the detail again.';
 
   @override
   String get facturationDetailUnknownValue => '-';
@@ -27888,6 +27888,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get facturationDetailExigibleNone => 'Nothing due';
+
+  @override
+  String get facturationDetailExigibleSettledMeanwhile =>
+      'Nothing is due any more: the instalments were settled in the meantime.';
 
   @override
   String get facturationDetailSettleExigibleAction => 'Settle what is due';

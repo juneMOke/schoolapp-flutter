@@ -34,6 +34,10 @@ const _base = TicketLabels(
   thanksNotice: 'Merci.',
   editorNotice: 'Recu edite par ETEELO CONNECT',
   editorSite: 'eteeloconnect.com',
+  originalMention: '*** ORIGINAL ***',
+  duplicateMention: '*** DUPLICATA ***',
+  exigibleLabel: 'Exigible restant',
+  exigibleNoneLabel: 'Échéances à jour',
 );
 
 /// `TicketLabels` est comparé par valeur, et cette comparaison remonte jusqu'au
@@ -162,6 +166,10 @@ TicketLabels _copyWith({
   thanksNotice: thanksNotice ?? _base.thanksNotice,
   editorNotice: editorNotice ?? _base.editorNotice,
   editorSite: editorSite ?? _base.editorSite,
+  originalMention: '*** ORIGINAL ***',
+  duplicateMention: '*** DUPLICATA ***',
+  exigibleLabel: 'Exigible restant',
+  exigibleNoneLabel: 'Échéances à jour',
 );
 
 TicketReceiptModel _model(TicketLabels labels) => TicketReceiptModel(

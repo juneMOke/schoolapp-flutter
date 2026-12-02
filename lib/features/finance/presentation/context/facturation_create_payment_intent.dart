@@ -22,7 +22,7 @@ class FacturationCreatePaymentIntent extends Equatable
   final FacturationPaymentCorrectionContext? correction;
 
   /// « Régler l'exigible » (FAC-02) : le montant à poser d'office sur chaque
-  /// tranche en retard, par id de créance. Vide : rien n'est coché d'avance.
+  /// tranche exigible (échéance passée ou du jour), par id de créance. Vide : rien n'est coché d'avance.
   final Map<String, int> prefillCentsByCharge;
 
   /// Appelé dès que l'encaissement (ou la correction) est écrit, avant que la

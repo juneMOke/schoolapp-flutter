@@ -215,10 +215,10 @@ class TicketLabels extends Equatable {
     required this.thanksNotice,
     required this.editorNotice,
     required this.editorSite,
-    this.originalMention = '',
-    this.duplicateMention = '',
-    this.exigibleLabel = '',
-    this.exigibleNoneLabel = '',
+    required this.originalMention,
+    required this.duplicateMention,
+    required this.exigibleLabel,
+    required this.exigibleNoneLabel,
   });
 
   @override

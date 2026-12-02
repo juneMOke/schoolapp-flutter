@@ -11,10 +11,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// première question du parent au guichet est « combien je dois
 /// aujourd'hui ? », pas « combien je dois en tout ».
 ///
-/// - [late] : l'échéance est passée (ou c'est aujourd'hui) et il reste dû —
-///   c'est **l'exigible** ;
-/// - [upcoming] : il reste dû, mais l'échéance n'est pas encore là (ou la
-///   tranche n'en a pas) ;
+/// - [late] : l'échéance est passée (avant aujourd'hui) et il reste dû ;
+/// - [upcoming] : il reste dû, et l'échéance est aujourd'hui, plus tard, ou
+///   absente — une échéance du jour est **exigible** sans être un retard
+///   (voir [StudentChargeTimelinessX.isExigibleOn]) ;
 /// - [paid] : plus rien à payer.
 enum ChargeTimeliness { late, upcoming, paid }
 
@@ -23,12 +23,8 @@ enum ChargeTimeliness { late, upcoming, paid }
 DateTime timelinessReference(DateTime now) => SchoolTime.today(now);
 
 extension StudentChargeTimelinessX on StudentCharge {
-  /// L'échéance lue (`yyyy-MM-dd`), ou `null` si la tranche n'en a pas.
-  DateTime? get dueDay {
-    final value = dueAt;
-    if (value == null || value.isEmpty) return null;
-    return DateTime.tryParse(value);
-  }
+  /// Le jour de l'échéance (voir [SchoolTime.dueDay]), ou `null`.
+  DateTime? get dueDay => SchoolTime.dueDay(dueAt);
 
   /// Le verdict, sur le reste **composé** (FRONT §5), par la règle unique
   /// convenue avec le serveur (jour de l'école) :

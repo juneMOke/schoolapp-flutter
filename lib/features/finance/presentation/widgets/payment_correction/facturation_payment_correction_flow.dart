@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/features/enrollment_level_correction/presentation/widgets/level_correction_collection_hold.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/payment.dart';
@@ -15,15 +17,36 @@ import 'package:school_app_flutter/router/app_routes_names.dart';
 
 /// Le geste « Annuler », ouvert depuis la fiche. Rend `true` quand
 /// l'annulation a été écrite : la fiche relit alors ses listes.
+///
+/// La sortie de caisse annoncée (audit FAC-05) est ce que le tiroir a
+/// **reçu** — un versement en dollars réglé en francs fait ressortir des
+/// francs, pas des dollars. Sans tenders lisibles (versement ancien), le
+/// montant imputé, alors dans la même devise.
 Future<bool> runFacturationPaymentCancel(
   BuildContext context, {
   required Payment payment,
-}) => showFacturationPaymentCancelDialog(
-  context,
-  paymentId: payment.id,
-  amountLabel: payment.amounts.entries.map(MoneyFormat.format).join(' · '),
-  dateLabel: MaterialLocalizations.of(context).formatShortDate(payment.paidAt),
-);
+}) async {
+  final dateLabel = MaterialLocalizations.of(
+    context,
+  ).formatShortDate(payment.paidAt);
+  final loaded = await getIt<LoadPaymentCorrectionOriginUseCase>()(payment.id);
+  if (!context.mounted) return false;
+  final tendered = loaded.fold(
+    (_) => const <String, int>{},
+    (origin) => origin.tenderedCentsByCurrency,
+  );
+  return showFacturationPaymentCancelDialog(
+    context,
+    paymentId: payment.id,
+    amountLabel: payment.amounts.entries.map(MoneyFormat.format).join(' · '),
+    cashOutLabel: tendered.isEmpty
+        ? null
+        : MoneyBag.of([
+            for (final t in tendered.entries) Money.parse(t.value, t.key),
+          ]).withoutZeros.entries.map(MoneyFormat.format).join(' · '),
+    dateLabel: dateLabel,
+  );
+}
 
 /// Le geste « Corriger » : la page d'encaissement, pré-remplie avec
 /// l'origine et ses tranches rouvertes. Rend `true` quand la correction a été

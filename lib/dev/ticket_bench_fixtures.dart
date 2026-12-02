@@ -50,6 +50,10 @@ abstract final class TicketBenchFixtures {
     thanksNotice: 'Nous vous remercions pour votre confiance.',
     editorNotice: 'Recu edite par ETEELO CONNECT',
     editorSite: 'eteeloconnect.com',
+    originalMention: '*** ORIGINAL ***',
+    duplicateMention: '*** DUPLICATA ***',
+    exigibleLabel: 'Exigible restant',
+    exigibleNoneLabel: 'Échéances à jour',
   );
 
   /// Le cas de torture : tout ce qui peut décaler une colonne.

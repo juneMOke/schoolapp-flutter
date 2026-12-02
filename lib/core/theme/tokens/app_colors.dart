@@ -196,6 +196,10 @@ class AppColors {
   // Soldé = vert-savane · Partiel = #A66A00 · Impayé = #C0392B (= error).
   static const feeStatusPaid = vertSavane;
   static const feeStatusPaidSoft = Color(0xFFEDF5EF);
+
+  /// Vert du « payé » éclairci pour un fond sombre (AppBar des dossiers) :
+  /// ≥ 3:1 sur `bleuProfond`, là où `feeStatusPaid` tombe à ~2,3:1.
+  static const feeStatusPaidOnDark = Color(0xFF8FC79E);
   static const feeStatusPaidBorder = Color(0xFFCFE3D4);
   static const feeStatusPartial = Color(0xFFA66A00);
   static const feeStatusPartialSoft = Color(0xFFFBF1DF);
@@ -208,6 +212,10 @@ class AppColors {
   static const feeStatusPartialInk = Color(0xFF7A5A16);
   static const feeStatusDue = error;
   static const feeStatusDueSoft = Color(0xFFFBEAE7);
+
+  /// Rouge du « dû » éclairci pour un fond sombre : ≥ 3:1 sur `bleuProfond`,
+  /// là où `feeStatusDue` tombe à ~2,6:1.
+  static const feeStatusDueOnDark = Color(0xFFF1948A);
   static const feeStatusDueBorder = Color(0xFFF0CDC7);
 
   // Facturation — bandeau d'aide bi-mode & teintes utilitaires (spec §01).

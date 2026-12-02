@@ -14375,6 +14375,7 @@
   "@chargeDueOn": {"placeholders": {"date": {"type": "String"}}},
   "facturationDetailHeaderKpiExigible": "Exigible aujourd'hui",
   "facturationDetailExigibleNone": "Rien d'exigible",
+  "facturationDetailExigibleSettledMeanwhile": "Plus rien d'exigible : les échéances ont été réglées entre-temps.",
   "facturationDetailSettleExigibleAction": "Régler l'exigible",
   "paymentCorrectionCashEffectCancel": "Sortie de caisse aujourd'hui : {amount}, dans la caisse de chaque devise.",
   "@paymentCorrectionCashEffectCancel": {"placeholders": {"amount": {"type": "String"}}},

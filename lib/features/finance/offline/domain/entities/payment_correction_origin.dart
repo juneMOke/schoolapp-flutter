@@ -45,6 +45,11 @@ class PaymentCorrectionOrigin extends Equatable {
   /// elle en diffère (D7 : le moyen de paiement de l'origine est repris).
   final Map<String, String> tenderCurrencyByChargeCurrency;
 
+  /// Ce que le tiroir a **reçu**, par devise de caisse (`payment_tenders`) —
+  /// et donc ce qu'une annulation « argent rendu » en fait ressortir (audit
+  /// FAC-05). Vide pour un versement antérieur aux tenders.
+  final Map<String, int> tenderedCentsByCurrency;
+
   const PaymentCorrectionOrigin({
     required this.paymentId,
     required this.studentId,
@@ -56,6 +61,7 @@ class PaymentCorrectionOrigin extends Equatable {
     this.payerPhoneNumber,
     this.allocations = const [],
     this.tenderCurrencyByChargeCurrency = const {},
+    this.tenderedCentsByCurrency = const {},
   });
 
   /// Ce que l'origine imputait, par créance — **net** des lignes de transfert
@@ -77,5 +83,6 @@ class PaymentCorrectionOrigin extends Equatable {
     payerPhoneNumber,
     allocations,
     tenderCurrencyByChargeCurrency,
+    tenderedCentsByCurrency,
   ];
 }

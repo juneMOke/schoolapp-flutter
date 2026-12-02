@@ -136,6 +136,18 @@ class FacturationDetailPage extends StatelessWidget {
       return;
     }
 
+    // « Régler l'exigible » sur des créances relues : si un autre poste a tout
+    // réglé entre-temps, le dire plutôt qu'ouvrir un encaissement vide.
+    final prefill = exigibleOnly
+        ? unpaid.exigibleCentsByChargeOn(timelinessReference(DateTime.now()))
+        : const <String, int>{};
+    if (exigibleOnly && prefill.isEmpty) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.facturationDetailExigibleSettledMeanwhile)),
+      );
+      return;
+    }
+
     if (!context.mounted) return;
     // Écran plein empilé sur la fiche (spec MODALE-12 devenue une page) : le
     // contexte d'affichage et les créances RELUES voyagent dans `extra`, l'élève
@@ -154,11 +166,7 @@ class FacturationDetailPage extends StatelessWidget {
         levelName: intent.levelName,
         levelGroupName: intent.levelGroupName,
         studentCharges: charges,
-        prefillCentsByCharge: exigibleOnly
-            ? unpaid.exigibleCentsByChargeOn(
-                timelinessReference(DateTime.now()),
-              )
-            : const {},
+        prefillCentsByCharge: prefill,
         // La page de saisie le rappelle dès l'écriture : la fiche relit ses
         // listes sous l'écran de succès, sans dépendre du résultat de `push`.
         onWritten: _ledgerReloader(context),

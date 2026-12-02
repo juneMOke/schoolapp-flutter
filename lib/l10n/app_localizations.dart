@@ -7308,7 +7308,7 @@ abstract class AppLocalizations {
   /// No description provided for @facturationDetailContextErrorMessage.
   ///
   /// In en, this message translates to:
-  /// **'Required context for this detail view is missing. Go back to billing list and open the detail again.'**
+  /// **'Required context for this detail view is missing. Go back to the student accounts and open the detail again.'**
   String get facturationDetailContextErrorMessage;
 
   /// No description provided for @facturationDetailUnknownValue.
@@ -42327,6 +42327,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing due'**
   String get facturationDetailExigibleNone;
+
+  /// No description provided for @facturationDetailExigibleSettledMeanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due any more: the instalments were settled in the meantime.'**
+  String get facturationDetailExigibleSettledMeanwhile;
 
   /// No description provided for @facturationDetailSettleExigibleAction.
   ///

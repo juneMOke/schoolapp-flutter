@@ -21,6 +21,7 @@ Future<bool> showFacturationPaymentCancelDialog(
   BuildContext context, {
   required String paymentId,
   required String amountLabel,
+  String? cashOutLabel,
   required String dateLabel,
 }) async {
   final done = await showDialog<bool>(
@@ -30,6 +31,7 @@ Future<bool> showFacturationPaymentCancelDialog(
       child: FacturationPaymentCancelDialog(
         paymentId: paymentId,
         amountLabel: amountLabel,
+        cashOutLabel: cashOutLabel,
         dateLabel: dateLabel,
       ),
     ),
@@ -43,12 +45,17 @@ Future<bool> showFacturationPaymentCancelDialog(
 class FacturationPaymentCancelDialog extends StatefulWidget {
   final String paymentId;
   final String amountLabel;
+
+  /// Ce qui ressort du tiroir si l'argent est rendu : le **perçu**, par
+  /// devise de caisse ; à défaut, [amountLabel].
+  final String? cashOutLabel;
   final String dateLabel;
 
   const FacturationPaymentCancelDialog({
     super.key,
     required this.paymentId,
     required this.amountLabel,
+    this.cashOutLabel,
     required this.dateLabel,
   });
 
@@ -176,7 +183,7 @@ class _FacturationPaymentCancelDialogState
             cashMoved: _cashMoved,
             onCashMovedChanged: (v) => setState(() => _cashMoved = v),
             cashEffectLabel: l10n.paymentCorrectionCashEffectCancel(
-              widget.amountLabel,
+              widget.cashOutLabel ?? widget.amountLabel,
             ),
             enabled: !busy,
           ),

@@ -43,6 +43,19 @@ void main() {
       expect(c.exigibleCentsOn(today), 10000);
     });
 
+    test('échéance au format du serveur (fin de journée UTC) : lue au jour '
+        'écrit', () {
+      // `ProvisioningInstant.endOfDayUtc` : 2026-12-02T23:59:59Z. Relue comme
+      // un instant, elle glisserait au lendemain à Kinshasa.
+      final dueToday = _charge(dueAt: '2026-12-02T23:59:59Z');
+      expect(dueToday.timelinessOn(today), ChargeTimeliness.upcoming);
+      expect(dueToday.exigibleCentsOn(today), 10000);
+      final dueYesterday = _charge(dueAt: '2026-12-01T23:59:59Z');
+      expect(dueYesterday.timelinessOn(today), ChargeTimeliness.late);
+      final dueTomorrow = _charge(dueAt: '2026-12-03T00:00:00Z');
+      expect(dueTomorrow.exigibleCentsOn(today), 0);
+    });
+
     test('échéance future ou absente : à venir, rien d\'exigible', () {
       expect(
         _charge(dueAt: '2026-12-03').timelinessOn(today),

@@ -401,6 +401,27 @@ void main() {
       expect(loaded!.centsByCharge, {'c-1': 10000, 'c-2': 5000});
       expect(loaded.allocations.first.studentChargeId, 'c-1');
     });
+
+    test('le perçu, par devise de caisse (FAC-05)', () async {
+      final origin = await collect(15000);
+      await db.insert('payment_tenders', {
+        'id': 'tender-cdf',
+        'client_uuid': 'tender-cdf',
+        'payment_id': origin,
+        'amount_in_cents': 2800000,
+        'currency': 'CDF',
+        'rate_micros': 1000000,
+        'pivot_currency': 'USD',
+      });
+
+      final loaded = await PaymentCorrectionWriteDao(
+        db,
+        FinancePaymentWriteDao(db),
+      ).loadOrigin(origin);
+
+      expect(loaded!.tenderedCentsByCurrency['CDF'], 2800000);
+      expect(loaded.tenderedCentsByCurrency.keys, contains('CDF'));
+    });
   });
 
   group('refus', () {

@@ -164,7 +164,7 @@ class PaymentCorrectionWriteDao {
     );
     final tenders = await _db.query(
       'payment_tenders',
-      columns: const ['currency', 'pivot_currency'],
+      columns: const ['currency', 'pivot_currency', 'amount_in_cents'],
       where: 'payment_id = ?',
       whereArgs: [paymentId],
     );
@@ -183,7 +183,19 @@ class PaymentCorrectionWriteDao {
           if (t['currency'] != t['pivot_currency'])
             t['pivot_currency'] as String: t['currency'] as String,
       },
+      tenderedCentsByCurrency: _sumByCurrency(tenders),
     );
+  }
+
+  /// Le perçu, additionné par devise de caisse — jamais entre devises.
+  static Map<String, int> _sumByCurrency(List<Map<String, Object?>> tenders) {
+    final sums = <String, int>{};
+    for (final t in tenders) {
+      final currency = t['currency'] as String;
+      sums[currency] =
+          (sums[currency] ?? 0) + (t['amount_in_cents'] as num).toInt();
+    }
+    return sums;
   }
 
   /// Additionne les lignes d'une même créance ; une ligne sans créance reste

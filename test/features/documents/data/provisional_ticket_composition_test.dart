@@ -83,6 +83,10 @@ const _labels = TicketLabels(
   thanksNotice: 'Merci.',
   editorNotice: 'Recu edite par ETEELO CONNECT',
   editorSite: 'eteeloconnect.com',
+  originalMention: '*** ORIGINAL ***',
+  duplicateMention: '*** DUPLICATA ***',
+  exigibleLabel: 'Exigible restant',
+  exigibleNoneLabel: 'Échéances à jour',
 );
 
 LocalStudentCharge _charge({
@@ -1788,5 +1792,62 @@ void main() {
       await repository.markTicketPrinted('p-1');
       expect((await build()).printMention, TicketPrintMention.duplicate);
     });
+
+    test('un versement postérieur ANNULÉ ne se retire pas du solde', () async {
+      await otherPayment('p-3', '2026-08-06T10:00:00.000', 30000);
+      await db.update(
+        'payments',
+        {'cancelled_at': '2026-08-06T11:00:00.000'},
+        where: 'id = ?',
+        whereArgs: ['p-3'],
+      );
+      final model = await build();
+      expect(model.remainingByCharge.single.amountInCents, 230000);
+    });
+
+    test(
+      'même instant : l id départage, le plus grand est postérieur',
+      () async {
+        final paidAt = (await db.query(
+          'payments',
+          where: "id = 'p-1'",
+        )).single['paid_at'];
+        await otherPayment('p-0b', paidAt! as String, 10000); // avant p-1
+        await otherPayment('p-1b', paidAt as String, 10000); // après p-1
+        final model = await build();
+        expect(model.paymentHistory, hasLength(2));
+        // p-1b est retiré du payé : 400 000 − (220 000 − 50 000 − 10 000)
+        expect(model.remainingByCharge.single.amountInCents, 240000);
+      },
+    );
+
+    test(
+      'échéance au format serveur (fin de journée UTC) : due ce jour-là',
+      () async {
+        when(() => finance.getCharges('s-1')).thenAnswer(
+          (_) async => Right([
+            _charge(
+              expected: 400000,
+              paid: 220000,
+              dueAt: '2026-08-04T23:59:59Z',
+            ),
+          ]),
+        );
+        final model = await build();
+        expect(model.exigibleAfter, MoneyBag.of(const [Money(230000, 'CDF')]));
+      },
+    );
+
+    test(
+      'aucune créance sur la tablette : ni solde ni « Échéances à jour »',
+      () async {
+        when(
+          () => finance.getCharges('s-1'),
+        ).thenAnswer((_) async => const Right([]));
+        final model = await build();
+        expect(model.remainingByCharge, isEmpty);
+        expect(model.exigibleAfter, isNull);
+      },
+    );
   });
 }

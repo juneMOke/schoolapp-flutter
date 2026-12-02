@@ -43,6 +43,10 @@ const _labels = TicketLabels(
   thanksNotice: 'Nous vous remercions pour votre confiance.',
   editorNotice: 'Recu edite par ETEELO CONNECT',
   editorSite: 'eteeloconnect.com',
+  originalMention: '*** ORIGINAL ***',
+  duplicateMention: '*** DUPLICATA ***',
+  exigibleLabel: 'Exigible restant',
+  exigibleNoneLabel: 'Échéances à jour',
 );
 
 TicketReceiptModel _model({String schoolName = 'Institut Sacré-Cœur'}) =>

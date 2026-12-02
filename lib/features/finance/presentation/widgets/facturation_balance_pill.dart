@@ -34,9 +34,11 @@ class FacturationBalancePill extends StatelessWidget {
                 ? Icons.account_balance_wallet_outlined
                 : Icons.check_circle_outline,
             size: AppDimensions.detailMiniIconSize,
+            // Teintes éclaircies : sur l'AppBar sombre, le rouge et le vert
+            // de la page tomberaient sous 3:1 (WCAG 1.4.11).
             color: hasBalance
-                ? AppColors.feeStatusDue
-                : AppColors.feeStatusPaid,
+                ? AppColors.feeStatusDueOnDark
+                : AppColors.feeStatusPaidOnDark,
           ),
           const SizedBox(width: AppDimensions.spacingXS),
           Flexible(

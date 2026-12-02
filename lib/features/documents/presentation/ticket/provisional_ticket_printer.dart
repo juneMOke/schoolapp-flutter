@@ -157,7 +157,7 @@ Future<bool> printTickets({
 /// ⚠️ Aucune trace d'impression, même ici où le spouleur est la sortie
 /// principale : il rend la main dès qu'il accepte le document, « Enregistrer
 /// en PDF » compris. Le rattrapage du versement reste donc ouvert.
-Future<void> sendTicketToSystemPrinter({
+Future<bool> sendTicketToSystemPrinter({
   required TicketReceiptModel model,
   required String cutNotice,
   required TicketLogoBand? logoBand,
@@ -174,6 +174,7 @@ Future<void> sendTicketToSystemPrinter({
   if (!printed) {
     messenger?.showSnackBar(SnackBar(content: Text(l10n.ticketPrintFailed)));
   }
+  return printed;
 }
 
 /// Proposition initiale de la boîte de dialogue — jamais une contrainte : c'est

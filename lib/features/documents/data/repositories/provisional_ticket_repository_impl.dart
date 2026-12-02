@@ -211,17 +211,20 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
           paymentHistory: _historyEntries(history),
           // Le premier papier de cette tablette, ou un nouveau tirage
           // (audit FAC-14).
-          printMention: await ticketPrintedAt(paymentId) == null
-              ? TicketPrintMention.original
-              : TicketPrintMention.duplicate,
+          printMention: await _printMention(paymentId),
           // Ce qui reste exigible au jour du versement, juste après lui
-          // (audit FAC-15). `null` si les créances sont illisibles.
-          exigibleAfter: yearCharges == null
+          // (audit FAC-15). Rien d'imprimé quand la tablette ne sait pas le
+          // calculer : créances illisibles ou absentes (les frais réglés n'y
+          // sont pas — « Échéances à jour » serait une affirmation gratuite),
+          // ou jour du versement illisible (l'horloge du poste n'est pas
+          // celle du versement).
+          exigibleAfter:
+              yearCharges == null || remaining.isEmpty || cut.instant == null
               ? null
               : _exigibleAfter(
                   yearCharges,
                   paidLater,
-                  SchoolTime.today(cut.instant ?? DateTime.now()),
+                  SchoolTime.today(cut.instant!),
                 ),
           // ⚠️ Le total **dérive des lignes imprimées**, il n'est pas recalculé
           // à côté. Un parent additionne ce qu'il lit : deux chemins de calcul
@@ -238,6 +241,19 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
       );
     } catch (e) {
       return Left(StorageFailure('Ticket illisible en local : $e'));
+    }
+  }
+
+  /// ORIGINAL au premier papier de cette tablette, DUPLICATA ensuite (audit
+  /// FAC-14). Trace illisible : aucune mention — dans le doute, ne jamais
+  /// imprimer un second « original ».
+  Future<TicketPrintMention?> _printMention(String paymentId) async {
+    try {
+      return await _dao.findTicketPrintedAt(paymentId) == null
+          ? TicketPrintMention.original
+          : TicketPrintMention.duplicate;
+    } catch (_) {
+      return null;
     }
   }
 
@@ -385,7 +401,7 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
   ) {
     final due = <Money>[];
     for (final c in charges) {
-      final dueDay = DateTime.tryParse(c.dueAt ?? '');
+      final dueDay = SchoolTime.dueDay(c.dueAt);
       if (dueDay == null || dueDay.isAfter(day)) continue;
       final remaining = _remainingAfter(c, paidLater);
       if (remaining > 0) due.add(Money.parse(remaining, c.currency));

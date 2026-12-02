@@ -62,7 +62,7 @@ void main() {
 
   tearDown(() => getIt.reset());
 
-  Future<void> open(WidgetTester tester) async {
+  Future<void> open(WidgetTester tester, {String? cashOutLabel}) async {
     await tester.binding.setSurfaceSize(const Size(1024, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
@@ -73,9 +73,10 @@ void main() {
         home: Scaffold(
           body: BlocProvider(
             create: (_) => PaymentCorrectionCubit(correct),
-            child: const FacturationPaymentCancelDialog(
+            child: FacturationPaymentCancelDialog(
               paymentId: 'p-1',
               amountLabel: '150,00 \$',
+              cashOutLabel: cashOutLabel,
               dateLabel: '25/09/2026',
             ),
           ),
@@ -254,6 +255,33 @@ void main() {
     expect(
       find.text(
         'Sortie de caisse aujourd\'hui : 150,00 \$, dans la caisse de chaque devise.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('case décochée : la sortie de caisse disparaît', (tester) async {
+    await open(tester);
+    await choose(tester, PaymentCorrectionReason.refunded);
+    final box = find.byKey(const ValueKey('payment-correction-cash-moved'));
+    await tester.ensureVisible(box);
+    await tester.tap(box);
+    await tester.pump();
+    expect(
+      find.byKey(const ValueKey('payment-correction-cash-effect')),
+      findsNothing,
+    );
+  });
+
+  testWidgets('perçu dans une autre devise : c est lui qui ressort', (
+    tester,
+  ) async {
+    // 150 $ imputés, réglés en francs : la caisse CDF rend 420 000 FC.
+    await open(tester, cashOutLabel: '420 000,00 FC');
+    await choose(tester, PaymentCorrectionReason.refunded);
+    expect(
+      find.text(
+        'Sortie de caisse aujourd\'hui : 420 000,00 FC, dans la caisse de chaque devise.',
       ),
       findsOneWidget,
     );

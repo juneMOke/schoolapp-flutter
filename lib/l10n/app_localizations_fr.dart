@@ -28069,6 +28069,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get facturationDetailExigibleNone => 'Rien d\'exigible';
 
   @override
+  String get facturationDetailExigibleSettledMeanwhile =>
+      'Plus rien d\'exigible : les échéances ont été réglées entre-temps.';
+
+  @override
   String get facturationDetailSettleExigibleAction => 'Régler l\'exigible';
 
   @override

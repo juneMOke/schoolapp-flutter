@@ -36,6 +36,21 @@ class SchoolTime {
     return DateTime(wall.year, wall.month, wall.day);
   }
 
+  /// Le **jour** d'une échéance de créance (`due_at`), ramené à minuit.
+  ///
+  /// Le serveur et la configuration écrivent l'échéance en fin de journée UTC
+  /// (`2026-12-02T23:59:59Z`) : relue comme un instant et comparée à minuit
+  /// de l'école, elle glisserait d'un jour. On garde donc les champs de
+  /// calendrier **tels qu'écrits** (UTC pour un instant, tels quels pour
+  /// `yyyy-MM-dd`) — la lecture du portail parent côté serveur. `null` si
+  /// absente ou illisible.
+  static DateTime? dueDay(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    final parsed = DateTime.tryParse(raw);
+    if (parsed == null) return null;
+    return DateTime(parsed.year, parsed.month, parsed.day);
+  }
+
   /// Le même jour de calendrier, un an plus tôt.
   ///
   /// Borne de repli quand l'année académique ne dit pas sa date de rentrée :

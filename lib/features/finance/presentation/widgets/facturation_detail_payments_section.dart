@@ -29,7 +29,8 @@ class FacturationDetailPaymentsSection extends StatelessWidget {
   final VoidCallback onCreatePaymentRequested;
   final ValueChanged<Payment> onViewPaymentRequested;
 
-  /// « Régler l'exigible » (FAC-02) : offert seulement s'il y a du retard.
+  /// « Régler l'exigible » (FAC-02) : offert seulement s'il y a un exigible
+  /// (échéance passée ou du jour) sur des créances fraîchement lues.
   final VoidCallback? onSettleExigibleRequested;
 
   const FacturationDetailPaymentsSection({
@@ -262,13 +263,17 @@ class _SectionHeader extends StatelessWidget {
               runSpacing: AppDimensions.spacingS,
               alignment: WrapAlignment.end,
               children: [
-                // « Régler l'exigible » : seulement s'il y a du retard, lu
-                // sur les créances de la fiche.
+                // « Régler l'exigible » : seulement s'il y a un exigible, lu
+                // sur des créances CHARGÉES (pas en échec ni en relecture).
                 if (settle != null)
                   BlocBuilder<StudentChargesBloc, StudentChargesState>(
                     buildWhen: (prev, curr) =>
+                        prev.status != curr.status ||
                         prev.studentCharges != curr.studentCharges,
                     builder: (context, state) {
+                      if (state.status != StudentChargesStatus.success) {
+                        return const SizedBox.shrink();
+                      }
                       final exigible = state.studentCharges
                           .exigibleBagOn(timelinessReference(DateTime.now()))
                           .withoutZeros;
@@ -350,7 +355,14 @@ class _SectionHeader extends StatelessWidget {
           children: [
             Expanded(child: titleBlock),
             const SizedBox(width: AppDimensions.spacingM),
-            Flexible(child: button),
+            // Pas `Flexible` : à flex égal, il plafonnerait le titre à la
+            // moitié de la ligne. Le bouton prend sa largeur, bornée pour
+            // que les deux actions passent à la ligne plutôt que d'écraser
+            // le titre.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: constraints.maxWidth / 2),
+              child: button,
+            ),
           ],
         );
       },

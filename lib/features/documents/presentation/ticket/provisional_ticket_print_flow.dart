@@ -184,7 +184,8 @@ Future<void> printProvisionalTicketWithFallback(
     // le PDF n'est que le filet (AM-11). Le poste de bureau et le navigateur,
     // sans thermique Bluetooth, n'ont QUE le spouleur.
     onPrint: () => printsTicketsThroughSpooler
-        ? sendTicketToSystemPrinter(
+        ? _sendTicketToSpooler(
+            paymentId: paymentId,
             model: model,
             cutNotice: cutNotice,
             logoBand: logoBand,
@@ -204,6 +205,29 @@ Future<void> printProvisionalTicketWithFallback(
           ),
   );
   copies.dispose();
+}
+
+/// Le poste de bureau et le navigateur : le spouleur EST leur imprimante. Un
+/// travail accepté vaut papier sorti — sans cette trace, chaque réimpression
+/// porterait « ORIGINAL » (audit FAC-14) et le rattrapage ne partirait jamais.
+Future<void> _sendTicketToSpooler({
+  required String paymentId,
+  required TicketReceiptModel model,
+  required String cutNotice,
+  required TicketLogoBand? logoBand,
+  required int copies,
+  required ScaffoldMessengerState? messenger,
+  required AppLocalizations l10n,
+}) async {
+  final printed = await sendTicketToSystemPrinter(
+    model: model,
+    cutNotice: cutNotice,
+    logoBand: logoBand,
+    copies: copies,
+    messenger: messenger,
+    l10n: l10n,
+  );
+  if (printed) await getIt<MarkTicketPrintedUseCase>()(paymentId);
 }
 
 /// Sort le papier : la thermique, puis le filet PDF si elle n'a pas pu.
@@ -228,9 +252,9 @@ Future<void> _sendTicketToPrinter(
   );
 
   switch (outcome) {
-    // Le seul signal qui prouve qu'un papier existe. On le retient ici, et
-    // nulle part ailleurs : c'est lui qui retirera le rattrapage d'impression
-    // du détail de ce versement.
+    // Le seul signal qui prouve qu'un papier existe sur tablette (le spouleur
+    // du poste de bureau a le sien, [_sendTicketToSpooler]) : c'est lui qui
+    // retirera le rattrapage d'impression du détail de ce versement.
     case ThermalTicketPrinted(:final printer):
       if (printer != null) {
         messenger?.showSnackBar(
