@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/grid/eteelo_grid_view.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_pagination_bar.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_page_numbers.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_summary.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/contracts/enrollment_row_selection.dart';
@@ -17,6 +18,10 @@ class EnrollmentResultsGridView extends StatelessWidget {
   final bool isLoading;
   final VoidCallback? onPreviousPage;
   final VoidCallback? onNextPage;
+
+  /// Saut direct à une page (1-based) : la grille montre alors les numéros,
+  /// comme la table.
+  final ValueChanged<int>? onPageSelected;
   final String Function(int current, int total)? pageLabelBuilder;
 
   const EnrollmentResultsGridView({
@@ -29,6 +34,7 @@ class EnrollmentResultsGridView extends StatelessWidget {
     this.isLoading = false,
     this.onPreviousPage,
     this.onNextPage,
+    this.onPageSelected,
     this.pageLabelBuilder,
   });
 
@@ -88,14 +94,21 @@ class EnrollmentResultsGridView extends StatelessWidget {
         grid,
         const SizedBox(height: AppSpacing.sm),
         Center(
-          child: DataTablePaginationBar(
-            currentPage: currentPage,
-            totalPages: totalPages,
-            onPrevious: onPreviousPage!,
-            onNext: onNextPage!,
-            isLoading: isLoading,
-            pageLabel: pageLabelBuilder,
-          ),
+          child: onPageSelected != null
+              ? EteeloPageNumbers(
+                  currentPage: currentPage,
+                  totalPages: totalPages,
+                  onPageSelected: onPageSelected!,
+                  enabled: !isLoading,
+                )
+              : DataTablePaginationBar(
+                  currentPage: currentPage,
+                  totalPages: totalPages,
+                  onPrevious: onPreviousPage!,
+                  onNext: onNextPage!,
+                  isLoading: isLoading,
+                  pageLabel: pageLabelBuilder,
+                ),
         ),
       ],
     );

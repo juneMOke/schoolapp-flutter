@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_page_numbers.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
@@ -288,7 +289,25 @@ void main() {
         ),
       );
 
-      expect(find.text('Page 2 / 3'), findsOneWidget);
+      expect(find.byType(EteeloPageNumbers), findsOneWidget);
+      expect(find.byTooltip('Page 2, page actuelle'), findsOneWidget);
+    });
+
+    testWidgets('un numéro saute directement à sa page', (tester) async {
+      final bloc = await _pump(
+        tester,
+        _loaded(
+          [_entry()],
+          window: const EnrollmentStatsWindow.year(),
+          page: 0,
+          totalPages: 3,
+          totalElements: 20,
+        ),
+      );
+
+      await tester.tap(find.text('3'));
+
+      verify(() => bloc.add(const EnrollmentEntriesPageChanged(2))).called(1);
     });
 
     testWidgets('« suivant » demande la page d\'après', (tester) async {

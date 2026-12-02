@@ -11,8 +11,8 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// À côté de [DataTablePaginationBar] (« Page 1 / 3 »), pour une liste dont on
 /// veut pouvoir sauter à une page précise. Les numéros qui ne tiennent pas
 /// dans la largeur offerte se replient en « … » autour de la première, de la
-/// courante et de la dernière page ; à l'extrême, seule la courante reste
-/// entre les flèches. Chaque case est une cible de 48 dp.
+/// courante et de la dernière page ; quand même « 1 … 5 … 9 » ne tient pas
+/// (téléphone), une fenêtre de pages voisines entoure la courante. Chaque case est une cible de 48 dp.
 class EteeloPageNumbers extends StatelessWidget {
   /// Page courante, à partir de 1.
   final int currentPage;
@@ -21,11 +21,16 @@ class EteeloPageNumbers extends StatelessWidget {
   /// Page demandée, à partir de 1.
   final ValueChanged<int> onPageSelected;
 
+  /// `false` pendant un chargement : les cases restent visibles mais
+  /// n'acceptent plus d'appui, pour ne pas empiler les demandes.
+  final bool enabled;
+
   const EteeloPageNumbers({
     super.key,
     required this.currentPage,
     required this.totalPages,
     required this.onPageSelected,
+    this.enabled = true,
   });
 
   static const double _slot = AppDimensions.minTouchTarget;
@@ -34,7 +39,13 @@ class EteeloPageNumbers extends StatelessWidget {
   /// « … ». Exposé pour être vérifié sans rendu.
   static List<int?> slotsFor(int current, int total, int maxSlots) {
     if (total <= maxSlots) return [for (var p = 1; p <= total; p++) p];
-    if (maxSlots < 5) return [current];
+    if (maxSlots < 5) {
+      // Trop étroit pour les « … » : des pages voisines, la courante au
+      // milieu autant que possible, sans sortir de 1…total.
+      final width = maxSlots < 1 ? 1 : maxSlots;
+      final start = (current - (width - 1) ~/ 2).clamp(1, total - width + 1);
+      return [for (var p = start; p < start + width; p++) p];
+    }
     final head = maxSlots - 2;
     if (current <= head - 1) {
       return [for (var p = 1; p <= head; p++) p, null, total];
@@ -70,7 +81,7 @@ class EteeloPageNumbers extends StatelessWidget {
             children: [
               _PageBox(
                 tooltip: l10n.previousPage,
-                onTap: currentPage > 1
+                onTap: enabled && currentPage > 1
                     ? () => onPageSelected(currentPage - 1)
                     : null,
                 child: const Icon(Icons.arrow_back_rounded, size: 18),
@@ -87,14 +98,14 @@ class EteeloPageNumbers extends StatelessWidget {
                         ? l10n.paginationCurrentPage(page)
                         : l10n.paginationGoToPage(page),
                     selected: page == currentPage,
-                    onTap: page == currentPage
+                    onTap: !enabled || page == currentPage
                         ? null
                         : () => onPageSelected(page),
                     child: Text('$page'),
                   ),
               _PageBox(
                 tooltip: l10n.nextPage,
-                onTap: currentPage < totalPages
+                onTap: enabled && currentPage < totalPages
                     ? () => onPageSelected(currentPage + 1)
                     : null,
                 child: const Icon(Icons.arrow_forward_rounded, size: 18),

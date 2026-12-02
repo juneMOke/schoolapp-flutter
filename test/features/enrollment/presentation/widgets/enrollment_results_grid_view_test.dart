@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/components/grid/eteelo_grid_view.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_pagination_bar.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_page_numbers.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_summary.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
 import 'package:school_app_flutter/features/student/domain/entities/student_summary.dart';
@@ -237,6 +238,34 @@ void main() {
     await tester.pump();
 
     expect(nextTapped, isTrue);
+  });
+
+  testWidgets('avec onPageSelected : les numéros, un appui saute', (
+    tester,
+  ) async {
+    final asked = <int>[];
+    await tester.pumpWidget(
+      buildHarness(
+        SizedBox(
+          width: 500,
+          height: 600,
+          child: EnrollmentResultsGridView(
+            enrollments: [createMockEnrollment(1)],
+            onViewRequested: (_) {},
+            currentPage: 1,
+            totalPages: 3,
+            onPreviousPage: () {},
+            onNextPage: () {},
+            onPageSelected: asked.add,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byType(DataTablePaginationBar), findsNothing);
+    expect(find.byType(EteeloPageNumbers), findsOneWidget);
+    await tester.tap(find.text('3'));
+    expect(asked, [3]);
   });
 
   testWidgets('mode sélection : une case par carte, et la carte coche', (

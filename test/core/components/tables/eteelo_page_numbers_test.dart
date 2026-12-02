@@ -23,6 +23,13 @@ void main() {
       ]);
     });
 
+    test('trop étroit pour « … » : des pages voisines de la courante', () {
+      expect(EteeloPageNumbers.slotsFor(5, 9, 4), [4, 5, 6, 7]);
+      expect(EteeloPageNumbers.slotsFor(1, 9, 3), [1, 2, 3]);
+      expect(EteeloPageNumbers.slotsFor(9, 9, 3), [7, 8, 9]);
+      expect(EteeloPageNumbers.slotsFor(5, 9, 1), [5]);
+    });
+
     test('jamais plus de cases que de places', () {
       for (var slots = 1; slots <= 9; slots++) {
         for (var current = 1; current <= 20; current++) {

@@ -37,6 +37,9 @@ class EnrollmentDataTable extends StatefulWidget {
   final bool showPagination;
   final VoidCallback? onPreviousPage;
   final VoidCallback? onNextPage;
+
+  /// Saut direct à une page (1-based) : le pied montre alors les numéros.
+  final ValueChanged<int>? onPageSelected;
   final String Function(int current, int total)? pageLabelBuilder;
   final int pageSize;
 
@@ -56,6 +59,7 @@ class EnrollmentDataTable extends StatefulWidget {
     this.showPagination = true,
     this.onPreviousPage,
     this.onNextPage,
+    this.onPageSelected,
     this.pageLabelBuilder,
     this.pageSize = AppConstants.enrollmentDefaultPageSize,
   });
@@ -142,6 +146,7 @@ class _EnrollmentDataTableState extends State<EnrollmentDataTable> {
       onNext: widget.onNextPage!,
       isLoading: widget.isLoading,
       pageLabel: widget.pageLabelBuilder,
+      onPageSelected: widget.onPageSelected,
     );
   }
 
