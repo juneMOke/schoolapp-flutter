@@ -1097,7 +1097,7 @@
   "@subMenuFirstRegistration": {
     "description": "First registration sub-menu title"
   },
-  "subMenuBilling": "Billing",
+  "subMenuBilling": "Student accounts",
   "@subMenuBilling": {
     "description": "Billing sub-menu title"
   },
@@ -2994,7 +2994,7 @@
   "@facturationPickStudentTitle": {
     "description": "Volet de droite de la Facturation sur grand écran, tant qu'aucun élève n'est choisi."
   },
-  "facturationPickStudentMessage": "Their billing shows here, next to the list: fees, payments and balance.",
+  "facturationPickStudentMessage": "Their account shows here, next to the list: fees, payments and balance.",
   "@facturationPickStudentMessage": {
     "description": "Sous-titre du volet vide de la Facturation."
   },
@@ -3212,7 +3212,7 @@
   "@pendingSyncBadge": {
     "description": "Badge on an item written on this device and not yet synced to the server (charge, payment, record…)."
   },
-  "facturationFreshnessAt": "Ledger up to date at {time}",
+  "facturationFreshnessAt": "Account up to date at {time}",
   "@facturationFreshnessAt": {
     "description": "Freshness (ADR-002): timestamp of the last ledger refresh.",
     "placeholders": {
@@ -3221,7 +3221,7 @@
       }
     }
   },
-  "facturationFreshnessNever": "Ledger not synced",
+  "facturationFreshnessNever": "Account never synced on this device",
   "@facturationFreshnessNever": {
     "description": "Freshness: no ledger refresh performed (offline)."
   },
@@ -3247,7 +3247,7 @@
   "facturationChargeStatementEmpty": "No payment to export for this fee.",
   "facturationCsvHeaderFee": "Fee",
   "facturationCsvHeaderImputedAmount": "Imputed amount (USD)",
-  "facturationDetailBackLabel": "Back to billing",
+  "facturationDetailBackLabel": "Back to student accounts",
   "facturationDetailContextErrorTitle": "Detail context unavailable",
   "facturationDetailContextErrorMessage": "Required context for this detail view is missing. Go back to billing list and open the detail again.",
   "facturationDetailUnknownValue": "-",
@@ -3258,7 +3258,7 @@
   "facturationDetailStudentLevelGroup": "Level group",
   "facturationDetailStudentLevel": "Level",
   "facturationDetailInfoTitle": "Financial record",
-  "facturationDetailEyebrow": "Billing",
+  "facturationDetailEyebrow": "Student account",
   "facturationDetailInfoSubtitle": "Review recent payments and student charge status for this student.",
   "facturationDetailHeaderKpiTotalDue": "Total due",
   "facturationDetailHeaderKpiAlreadyPaid": "Already paid",
@@ -3379,7 +3379,7 @@
   "facturationPaymentsAuthError": "An authentication error prevents payments from loading.",
   "facturationPaymentsUnknownError": "An unexpected error occurred while loading payments.",
   "facturationCopyStatementLabel": "Copy statement",
-  "facturationChargeDetailBackLabel": "Back to billing detail",
+  "facturationChargeDetailBackLabel": "Back to the student's account",
   "facturationChargeDetailHeroTitle": "Fee details",
   "facturationChargeDetailHeroSubtitle": "Review this charge status and the payments allocated to it.",
   "facturationChargeDetailInfoSectionTitle": "Charge information",
@@ -3405,7 +3405,7 @@
   "facturationChargeDetailAllocationsUnknownError": "An unexpected error occurred while loading allocations.",
   "facturationChargeDetailContextErrorTitle": "Charge detail context unavailable",
   "facturationChargeDetailContextErrorMessage": "Required context for this charge detail view is missing. Go back and open the detail again.",
-  "facturationCreatePaymentBackLabel": "Back to billing detail",
+  "facturationCreatePaymentBackLabel": "Back to the student's account",
   "facturationCreatePaymentHeroTitle": "New payment",
   "facturationCreatePaymentHeroSubtitle": "Fill in the payer information and allocations to record a payment.",
   "facturationCreatePaymentPayerSectionTitle": "Payer information",
@@ -5594,7 +5594,7 @@
   "documentsNatureTimestampedLabel": "Timestamped",
   "documentsHintAttestation": "Archived document: asking again serves exactly the same file, under the same number.",
   "documentsHintNotePerception": "Immutable accounting document, issued once per student and per year.",
-  "documentsHintReceipt": "One receipt per payment. It is issued from Billing, when the cash is taken in.",
+  "documentsHintReceipt": "One receipt per payment. It is issued from Student accounts, when the payment is collected.",
   "documentsHintStatement": "Snapshot of the account at the time of the request: every issue produces a new numbered document.",
   "documentsHintClearance": "Certifies the student is settled as of the request date. Not archived, renumbered on every issue.",
   "documentsActionEmitLabel": "Issue",
@@ -7522,7 +7522,7 @@
     }
   },
   "feeControlEmptyWiden": "See all students",
-  "feeControlEmptyBilling": "Open billing",
+  "feeControlEmptyBilling": "Open student accounts",
   "menuExpenses": "Expenses",
   "subMenuExpenseRegister": "Operating costs",
   "subMenuExpenseQueue": "Approvals",

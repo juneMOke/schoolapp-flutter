@@ -1709,7 +1709,7 @@ abstract class AppLocalizations {
   /// Billing sub-menu title
   ///
   /// In en, this message translates to:
-  /// **'Billing'**
+  /// **'Student accounts'**
   String get subMenuBilling;
 
   /// Collections module menu title (renamed from Fee control, 2026-09-10)
@@ -6779,7 +6779,7 @@ abstract class AppLocalizations {
   /// Sous-titre du volet vide de la Facturation.
   ///
   /// In en, this message translates to:
-  /// **'Their billing shows here, next to the list: fees, payments and balance.'**
+  /// **'Their account shows here, next to the list: fees, payments and balance.'**
   String get facturationPickStudentMessage;
 
   /// No description provided for @facturationViewChargesLabel.
@@ -7248,13 +7248,13 @@ abstract class AppLocalizations {
   /// Freshness (ADR-002): timestamp of the last ledger refresh.
   ///
   /// In en, this message translates to:
-  /// **'Ledger up to date at {time}'**
+  /// **'Account up to date at {time}'**
   String facturationFreshnessAt(String time);
 
   /// Freshness: no ledger refresh performed (offline).
   ///
   /// In en, this message translates to:
-  /// **'Ledger not synced'**
+  /// **'Account never synced on this device'**
   String get facturationFreshnessNever;
 
   /// Fee line footer: amount remaining to pay.
@@ -7296,7 +7296,7 @@ abstract class AppLocalizations {
   /// No description provided for @facturationDetailBackLabel.
   ///
   /// In en, this message translates to:
-  /// **'Back to billing'**
+  /// **'Back to student accounts'**
   String get facturationDetailBackLabel;
 
   /// No description provided for @facturationDetailContextErrorTitle.
@@ -7362,7 +7362,7 @@ abstract class AppLocalizations {
   /// No description provided for @facturationDetailEyebrow.
   ///
   /// In en, this message translates to:
-  /// **'Billing'**
+  /// **'Student account'**
   String get facturationDetailEyebrow;
 
   /// No description provided for @facturationDetailInfoSubtitle.
@@ -7852,7 +7852,7 @@ abstract class AppLocalizations {
   /// No description provided for @facturationChargeDetailBackLabel.
   ///
   /// In en, this message translates to:
-  /// **'Back to billing detail'**
+  /// **'Back to the student\'s account'**
   String get facturationChargeDetailBackLabel;
 
   /// No description provided for @facturationChargeDetailHeroTitle.
@@ -8008,7 +8008,7 @@ abstract class AppLocalizations {
   /// No description provided for @facturationCreatePaymentBackLabel.
   ///
   /// In en, this message translates to:
-  /// **'Back to billing detail'**
+  /// **'Back to the student\'s account'**
   String get facturationCreatePaymentBackLabel;
 
   /// No description provided for @facturationCreatePaymentHeroTitle.
@@ -13458,7 +13458,7 @@ abstract class AppLocalizations {
   /// No description provided for @documentsHintReceipt.
   ///
   /// In en, this message translates to:
-  /// **'One receipt per payment. It is issued from Billing, when the cash is taken in.'**
+  /// **'One receipt per payment. It is issued from Student accounts, when the payment is collected.'**
   String get documentsHintReceipt;
 
   /// No description provided for @documentsHintStatement.
@@ -17675,7 +17675,7 @@ abstract class AppLocalizations {
   /// No description provided for @feeControlEmptyBilling.
   ///
   /// In en, this message translates to:
-  /// **'Open billing'**
+  /// **'Open student accounts'**
   String get feeControlEmptyBilling;
 
   /// No description provided for @menuExpenses.

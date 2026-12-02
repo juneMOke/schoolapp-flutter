@@ -1057,7 +1057,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuFirstRegistration => 'First Registration';
 
   @override
-  String get subMenuBilling => 'Billing';
+  String get subMenuBilling => 'Student accounts';
 
   @override
   String get menuRecouvrement => 'Collections';
@@ -4181,7 +4181,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get facturationPickStudentMessage =>
-      'Their billing shows here, next to the list: fees, payments and balance.';
+      'Their account shows here, next to the list: fees, payments and balance.';
 
   @override
   String get facturationViewChargesLabel => 'View charges';
@@ -4488,11 +4488,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String facturationFreshnessAt(String time) {
-    return 'Ledger up to date at $time';
+    return 'Account up to date at $time';
   }
 
   @override
-  String get facturationFreshnessNever => 'Ledger not synced';
+  String get facturationFreshnessNever => 'Account never synced on this device';
 
   @override
   String facturationChargeLineRemainingSuffix(String amount) {
@@ -4519,7 +4519,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCsvHeaderImputedAmount => 'Imputed amount (USD)';
 
   @override
-  String get facturationDetailBackLabel => 'Back to billing';
+  String get facturationDetailBackLabel => 'Back to student accounts';
 
   @override
   String get facturationDetailContextErrorTitle => 'Detail context unavailable';
@@ -4553,7 +4553,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationDetailInfoTitle => 'Financial record';
 
   @override
-  String get facturationDetailEyebrow => 'Billing';
+  String get facturationDetailEyebrow => 'Student account';
 
   @override
   String get facturationDetailInfoSubtitle =>
@@ -4877,7 +4877,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCopyStatementLabel => 'Copy statement';
 
   @override
-  String get facturationChargeDetailBackLabel => 'Back to billing detail';
+  String get facturationChargeDetailBackLabel =>
+      'Back to the student\'s account';
 
   @override
   String get facturationChargeDetailHeroTitle => 'Fee details';
@@ -4971,7 +4972,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Required context for this charge detail view is missing. Go back and open the detail again.';
 
   @override
-  String get facturationCreatePaymentBackLabel => 'Back to billing detail';
+  String get facturationCreatePaymentBackLabel =>
+      'Back to the student\'s account';
 
   @override
   String get facturationCreatePaymentHeroTitle => 'New payment';
@@ -8404,7 +8406,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentsHintReceipt =>
-      'One receipt per payment. It is issued from Billing, when the cash is taken in.';
+      'One receipt per payment. It is issued from Student accounts, when the payment is collected.';
 
   @override
   String get documentsHintStatement =>
@@ -11192,7 +11194,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlEmptyWiden => 'See all students';
 
   @override
-  String get feeControlEmptyBilling => 'Open billing';
+  String get feeControlEmptyBilling => 'Open student accounts';
 
   @override
   String get menuExpenses => 'Expenses';

@@ -1071,7 +1071,7 @@
   "subMenuPreRegistrations": "Pré-inscriptions",
   "subMenuReRegistrations": "Réinscriptions",
   "subMenuFirstRegistration": "Première inscription",
-  "subMenuBilling": "Facturations",
+  "subMenuBilling": "Comptes élèves",
   "menuRecouvrement": "Recouvrement",
   "subMenuFeeControl": "Contrôle par frais",
   "menuBoutique": "Boutique",
@@ -2943,7 +2943,7 @@
   "@facturationPickStudentTitle": {
     "description": "Volet de droite de la Facturation sur grand écran, tant qu'aucun élève n'est choisi."
   },
-  "facturationPickStudentMessage": "Sa facturation s'affiche ici, à côté de la liste : frais, versements et solde.",
+  "facturationPickStudentMessage": "Son compte s'affiche ici, à côté de la liste : frais, versements et solde.",
   "@facturationPickStudentMessage": {
     "description": "Sous-titre du volet vide de la Facturation."
   },
@@ -3161,7 +3161,7 @@
   "@pendingSyncBadge": {
     "description": "Pastille d'un élément écrit sur ce poste et pas encore remonté au serveur (créance, paiement, fiche…)."
   },
-  "facturationFreshnessAt": "Grand-livre à jour à {time}",
+  "facturationFreshnessAt": "Compte à jour à {time}",
   "@facturationFreshnessAt": {
     "description": "Fraîcheur (ADR-002) : horodatage du dernier rafraîchissement du grand-livre.",
     "placeholders": {
@@ -3170,7 +3170,7 @@
       }
     }
   },
-  "facturationFreshnessNever": "Grand-livre non synchronisé",
+  "facturationFreshnessNever": "Compte jamais synchronisé sur cet appareil",
   "@facturationFreshnessNever": {
     "description": "Fraîcheur : aucun rafraîchissement du grand-livre effectué (hors-ligne)."
   },
@@ -3196,7 +3196,7 @@
   "facturationChargeStatementEmpty": "Aucun paiement à exporter pour ce frais.",
   "facturationCsvHeaderFee": "Frais",
   "facturationCsvHeaderImputedAmount": "Montant imputé (USD)",
-  "facturationDetailBackLabel": "Retour aux facturations",
+  "facturationDetailBackLabel": "Retour aux comptes élèves",
   "facturationDetailContextErrorTitle": "Contexte de détail indisponible",
   "facturationDetailContextErrorMessage": "Les informations nécessaires pour afficher ce détail ne sont pas disponibles. Revenez à la liste puis relancez la consultation.",
   "facturationDetailUnknownValue": "-",
@@ -3207,7 +3207,7 @@
   "facturationDetailStudentLevelGroup": "Cycle",
   "facturationDetailStudentLevel": "Niveau",
   "facturationDetailInfoTitle": "Fiche financière",
-  "facturationDetailEyebrow": "Facturation",
+  "facturationDetailEyebrow": "Compte élève",
   "facturationDetailInfoSubtitle": "Consultez les paiements récents et l'état des charges de l'élève.",
   "facturationDetailHeaderKpiTotalDue": "Total dû",
   "facturationDetailHeaderKpiAlreadyPaid": "Déjà payé",
@@ -3328,7 +3328,7 @@
   "facturationPaymentsAuthError": "Une erreur d'authentification empêche le chargement des paiements.",
   "facturationPaymentsUnknownError": "Une erreur inattendue est survenue lors du chargement des paiements.",
   "facturationCopyStatementLabel": "Copier le relevé",
-  "facturationChargeDetailBackLabel": "Retour au détail de facturation",
+  "facturationChargeDetailBackLabel": "Retour au compte de l'élève",
   "facturationChargeDetailHeroTitle": "Détail du frais",
   "facturationChargeDetailHeroSubtitle": "Consultez l'état de cette charge et les paiements qui y ont été alloués.",
   "facturationChargeDetailInfoSectionTitle": "Informations de la charge",
@@ -3354,7 +3354,7 @@
   "facturationChargeDetailAllocationsUnknownError": "Une erreur inattendue est survenue lors du chargement des allocations.",
   "facturationChargeDetailContextErrorTitle": "Contexte de détail de charge indisponible",
   "facturationChargeDetailContextErrorMessage": "Les informations nécessaires pour afficher cette charge ne sont pas disponibles. Revenez à la liste puis relancez la consultation.",
-  "facturationCreatePaymentBackLabel": "Retour au détail de facturation",
+  "facturationCreatePaymentBackLabel": "Retour au compte de l'élève",
   "facturationCreatePaymentHeroTitle": "Nouveau paiement",
   "facturationCreatePaymentHeroSubtitle": "Renseignez les informations du payeur et les allocations pour enregistrer un paiement.",
   "facturationCreatePaymentPayerSectionTitle": "Informations du payeur",
@@ -5669,7 +5669,7 @@
   "documentsNatureTimestampedLabel": "Horodaté",
   "documentsHintAttestation": "Pièce archivée : la redemander re-sert exactement le même document, sous le même numéro.",
   "documentsHintNotePerception": "Document comptable immuable, émis une seule fois par élève et par année.",
-  "documentsHintReceipt": "Un reçu par versement. Il s'émet depuis la Facturation, au moment de l'encaissement.",
+  "documentsHintReceipt": "Un reçu par versement. Il s'émet depuis Comptes élèves, au moment de l'encaissement.",
   "documentsHintStatement": "Photo du compte à l'instant de la demande : chaque émission produit une nouvelle pièce numérotée.",
   "documentsHintClearance": "Atteste que l'élève est en règle à la date de la demande. Non archivé, renuméroté à chaque émission.",
   "documentsActionEmitLabel": "Émettre",
@@ -7726,7 +7726,7 @@
   "feeControlCallSheetVisaDirection": "Visa de la direction",
   "feeControlCallSheetFailed": "La feuille d'appel n'a pas pu être préparée.",
   "feeControlEmptyWiden": "Voir tous les élèves",
-  "feeControlEmptyBilling": "Ouvrir la facturation",
+  "feeControlEmptyBilling": "Ouvrir les comptes élèves",
   "menuExpenses": "Dépenses",
   "subMenuExpenseRegister": "Frais de fonctionnement",
   "subMenuExpenseQueue": "Validations",
