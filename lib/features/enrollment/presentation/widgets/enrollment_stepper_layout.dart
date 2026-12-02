@@ -84,7 +84,8 @@ class EnrollmentStepperLayout extends StatelessWidget {
               // Carte d'étape large, centrée horizontalement, avec de
               // l'espace tout autour. Défile si son contenu dépasse la
               // hauteur disponible.
-              child: SingleChildScrollView(
+              child: _StepScroll(
+                step: currentStep,
                 padding: EdgeInsets.symmetric(
                   horizontal: AppTheme.defaultPadding,
                   vertical: roomy ? AppTheme.defaultPadding : AppSpacing.sm,
@@ -133,4 +134,47 @@ class EnrollmentStepperLayout extends StatelessWidget {
       },
     );
   }
+}
+
+/// Le défilement de la carte d'étape : chaque changement d'étape repart du
+/// haut (V16, spec Détail de l'élève) — sans quoi l'étape suivante s'ouvrait
+/// à la hauteur où l'on avait laissé la précédente.
+class _StepScroll extends StatefulWidget {
+  final int step;
+  final EdgeInsetsGeometry padding;
+  final Widget child;
+
+  const _StepScroll({
+    required this.step,
+    required this.padding,
+    required this.child,
+  });
+
+  @override
+  State<_StepScroll> createState() => _StepScrollState();
+}
+
+class _StepScrollState extends State<_StepScroll> {
+  final _controller = ScrollController();
+
+  @override
+  void didUpdateWidget(covariant _StepScroll oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.step != widget.step && _controller.hasClients) {
+      _controller.jumpTo(0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    controller: _controller,
+    padding: widget.padding,
+    child: widget.child,
+  );
 }

@@ -41913,6 +41913,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download the Excel file'**
   String get exportOpenExcel;
+
+  /// No description provided for @studentFileEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Student file · {year}'**
+  String studentFileEyebrow(String year);
+
+  /// No description provided for @studentFileCurrentYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Current year'**
+  String get studentFileCurrentYear;
+
+  /// No description provided for @studentFileClassToDefine.
+  ///
+  /// In en, this message translates to:
+  /// **'Class to be set'**
+  String get studentFileClassToDefine;
+
+  /// No description provided for @studentFilePhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ID photo'**
+  String get studentFilePhotoLabel;
+
+  /// No description provided for @studentFilePhotoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get studentFilePhotoAdd;
+
+  /// No description provided for @studentFilePhotoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the photo'**
+  String get studentFilePhotoChange;
+
+  /// No description provided for @studentFileBandStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get studentFileBandStatus;
+
+  /// No description provided for @studentFileStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment confirmed'**
+  String get studentFileStatusConfirmed;
+
+  /// No description provided for @studentFileStatusToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled — to complete'**
+  String get studentFileStatusToComplete;
+
+  /// No description provided for @studentFileStatusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated on {date}'**
+  String studentFileStatusSuspended(DateTime date);
+
+  /// No description provided for @studentFileBandStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get studentFileBandStudent;
+
+  /// No description provided for @studentFileBandAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get studentFileBandAge;
+
+  /// No description provided for @studentFileAgeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String studentFileAgeYears(int count);
+
+  /// No description provided for @studentFileBandGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Main guardian'**
+  String get studentFileBandGuardian;
+
+  /// No description provided for @studentFileBandGuardianNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get studentFileBandGuardianNone;
+
+  /// No description provided for @studentFileBandArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due {year}'**
+  String studentFileBandArrears(String year);
+
+  /// No description provided for @studentFileBandArrearsNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due'**
+  String get studentFileBandArrearsNoYear;
+
+  /// No description provided for @studentFileGapsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'File to complete'**
+  String get studentFileGapsTitle;
+
+  /// No description provided for @studentFileGapsSentence.
+  ///
+  /// In en, this message translates to:
+  /// **' — missing: {gaps}. The student is billed as usual.'**
+  String studentFileGapsSentence(String gaps);
+
+  /// No description provided for @studentFileGapsNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a guardian, no reminders and no parent portal.'**
+  String get studentFileGapsNoGuardian;
+
+  /// No description provided for @studentFileCompleteGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete: {gap}'**
+  String studentFileCompleteGap(String gap);
+
+  /// No description provided for @studentFileToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get studentFileToComplete;
+
+  /// No description provided for @studentFileSectionIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Student identity'**
+  String get studentFileSectionIdentity;
+
+  /// No description provided for @studentFileSectionAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get studentFileSectionAddress;
+
+  /// No description provided for @studentFileSectionSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Schooling'**
+  String get studentFileSectionSchooling;
+
+  /// No description provided for @studentFileSectionGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents / guardians'**
+  String get studentFileSectionGuardians;
+
+  /// No description provided for @studentFileSectionGuardiansCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents / guardians ({count})'**
+  String studentFileSectionGuardiansCount(int count);
+
+  /// No description provided for @studentFileSectionAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get studentFileSectionAttachments;
+
+  /// No description provided for @studentFileSectionFees.
+  ///
+  /// In en, this message translates to:
+  /// **'School fees'**
+  String get studentFileSectionFees;
+
+  /// No description provided for @studentFileSectionHasGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Section to complete'**
+  String get studentFileSectionHasGap;
+
+  /// No description provided for @studentFileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get studentFileEdit;
+
+  /// No description provided for @studentFileEditSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit: {section}'**
+  String studentFileEditSection(String section);
+
+  /// No description provided for @studentFileEditPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the previous year'**
+  String get studentFileEditPreviousYear;
+
+  /// No description provided for @studentFileAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get studentFileAdd;
+
+  /// No description provided for @studentFileEditAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the file'**
+  String get studentFileEditAll;
+
+  /// No description provided for @studentFileClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get studentFileClose;
+
+  /// No description provided for @studentFileBackToFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the file'**
+  String get studentFileBackToFile;
+
+  /// No description provided for @studentFileAddressComplement.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get studentFileAddressComplement;
+
+  /// No description provided for @studentFilePreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year · {year}'**
+  String studentFilePreviousYear(String year);
+
+  /// No description provided for @studentFilePreviousYearNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get studentFilePreviousYearNoYear;
+
+  /// No description provided for @studentFileTargetClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested class · {year}'**
+  String studentFileTargetClass(String year);
+
+  /// No description provided for @studentFileAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average obtained'**
+  String get studentFileAverage;
+
+  /// No description provided for @studentFileRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get studentFileRank;
+
+  /// No description provided for @studentFileNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian on file — no number, so no payment reminders and no parent portal.'**
+  String get studentFileNoGuardian;
+
+  /// No description provided for @studentFileAddGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a guardian'**
+  String get studentFileAddGuardian;
+
+  /// No description provided for @studentFileGuardianPrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get studentFileGuardianPrincipal;
+
+  /// No description provided for @studentFileColRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get studentFileColRelation;
+
+  /// No description provided for @studentFileColName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get studentFileColName;
+
+  /// No description provided for @studentFileColPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get studentFileColPhone;
+
+  /// No description provided for @studentFileColEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get studentFileColEmail;
+
+  /// No description provided for @studentFileCallNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {phone}'**
+  String studentFileCallNumber(String phone);
+
+  /// No description provided for @studentFileNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'not provided'**
+  String get studentFileNotProvided;
+
+  /// No description provided for @studentFileFeesColLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get studentFileFeesColLabel;
+
+  /// No description provided for @studentFileFeesColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get studentFileFeesColAmount;
+
+  /// No description provided for @studentFileFeesTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual total'**
+  String get studentFileFeesTotal;
+
+  /// No description provided for @studentFileFeesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule unavailable'**
+  String get studentFileFeesUnavailable;
+
+  /// No description provided for @studentFileFeesArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due for {year}: {amount} — does not prevent re-enrollment.'**
+  String studentFileFeesArrears(String year, String amount);
+
+  /// No description provided for @studentFileFeesArrearsNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due from last year: {amount} — does not prevent re-enrollment.'**
+  String studentFileFeesArrearsNoYear(String amount);
+
+  /// No description provided for @studentFileFeesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees follow the level\'s schedule; payments and receipts are in the student\'s account.'**
+  String get studentFileFeesNote;
+
+  /// No description provided for @studentFileLongDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String studentFileLongDate(DateTime date);
+
+  /// No description provided for @studentFileAttachmentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String studentFileAttachmentOpen(String name);
+
+  /// No description provided for @studentFileAttachmentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not on this device yet; it will open once downloaded.'**
+  String get studentFileAttachmentUnavailable;
+
+  /// No description provided for @studentFileAttachmentNotViewable.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of file cannot be displayed.'**
+  String get studentFileAttachmentNotViewable;
 }
 
 class _AppLocalizationsDelegate

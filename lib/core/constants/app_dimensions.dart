@@ -2047,4 +2047,23 @@ class AppDimensions {
   static const calendarPeriodTagFont = 9.0;
   static const calendarYearDayRadius = 5.0;
   static const calendarYearDayRadiusCompact = 4.0;
+
+  // Vue dossier d'un élève (spec Détail de l'élève) : la feuille au format
+  // de la Fiche d'inscription.
+  static const dossierSheetMaxWidth = 880.0;
+  static const dossierPhotoWidth = 120.0;
+  static const dossierPhotoHeight = 154.0;
+  static const dossierPhotoCompactWidth = 88.0;
+  static const dossierPhotoCompactHeight = 112.0;
+  static const dossierPhotoRadius = 6.0;
+  static const dossierPhotoBorder = 2.0;
+  static const dossierCameraBadge = 26.0;
+  static const dossierSectionBadge = 20.0;
+  static const dossierEditButtonHeight = 32.0;
+  static const dossierEditIcon = 16.0;
+  static const dossierCameraIcon = 14.0;
+  static const dossierCompactGap = 2.0;
+  static const dossierLabelLetterSpacing = 0.8;
+  static const dossierTitleLetterSpacing = 1.6;
+  static const dossierSchoolingBoxMinHeight = 68.0;
 }

@@ -260,6 +260,15 @@ class AppBreakpoints {
   /// portrait (800) ne loge pas les trois à côté du nom.
   static const double enrollmentJourneyActionLabelsMin = 900.0;
 
+  /// Vue dossier d'un élève (spec Détail de l'élève §4.1) : sous ce seuil de
+  /// fenêtre, la feuille passe en mise en page étroite (champs sur deux
+  /// colonnes, tuteurs en liste, cases de scolarité empilées).
+  static const double enrollmentDossierNarrowMax = 620.0;
+
+  /// Vue dossier : sous ce seuil, le pied ne garde que « Fermer · Modifier »
+  /// et la Fiche passe par l'icône de la barre.
+  static const double enrollmentDossierFooterFullMin = 760.0;
+
   // Tableau de bord des présences (Disciplines) — la paire 1fr/1fr
   // (Jour/Top classes) passe en colonne sous ce seuil.
   static const double attendanceOverviewTwoColMin = 880.0;

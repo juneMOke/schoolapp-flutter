@@ -3,20 +3,17 @@ import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_navigation_helper.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/suspension/suspended_count_builder.dart';
-import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/enrollment_constants.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_stats_bloc.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_intent.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_origin.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_dashboard_empty_state.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_dashboard_error_state.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_dashboard_header.dart';
@@ -85,18 +82,10 @@ class _EnrollmentStatsDashboardPageState
   /// L'origine est celle d'une consultation de dossier serveur — ces lignes
   /// sont des inscriptions terminées, pas des brouillons locaux.
   void _openDossier(DayEnrollmentEntry entry) {
-    final intent = EnrollmentDetailIntent(
-      origin: EnrollmentDetailOrigin.firstRegistration,
+    EnrollmentNavigationHelper.openStudentFile(
+      context,
       enrollmentId: entry.enrollmentId,
       studentId: entry.studentId,
-    );
-    context.push(
-      Uri(
-        path:
-            '${EnrollmentConstants.enrollmentDetailRoute}/${entry.enrollmentId}',
-        queryParameters: intent.toQueryParameters(),
-      ).toString(),
-      extra: intent,
     );
   }
 

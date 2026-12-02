@@ -22,7 +22,11 @@ import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_intent.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_origin.dart';
+import 'package:school_app_flutter/core/components/status/pending_sync_badge.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_detail_page.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/enrollment_journey_app_bar.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/student_file/student_file_parts.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/student_file/student_file_sheet.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
@@ -184,9 +188,19 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
   }
 
-  // Bouton PLEIN du design system, pas un texte posé sur la barre sombre : la
-  // seule porte de sortie de la lecture seule doit se voir comme une action.
-  Finder modifier() => find.widgetWithText(EteeloButton, 'Modifier');
+  // « Modifier le dossier », le bouton PLEIN du pied de la vue dossier : il
+  // ouvre l'assistant à l'étape 1 (V10).
+  Finder modifier() => find.widgetWithText(EteeloButton, 'Modifier le dossier');
+
+  /// Le « Modifier » d'une section, par son nom lu au lecteur d'écran.
+  StudentFileEditButton modifierSection(WidgetTester tester, String section) =>
+      tester.widget<StudentFileEditButton>(
+        find.byWidgetPredicate(
+          (w) =>
+              w is StudentFileEditButton &&
+              w.semanticLabel == 'Modifier : $section',
+        ),
+      );
 
   testWidgets('un dossier complété propose « Modifier »', (tester) async {
     await ouvrir(tester, dossier(syncState: SyncState.synced));
@@ -236,12 +250,77 @@ void main() {
     expect(modifier(), findsNothing);
   });
 
-  testWidgets('quand la correction est proposée, le bandeau ne dit plus '
-      '« non modifiable »', (tester) async {
+  testWidgets('un élève inscrit s\'ouvre en vue dossier, sans étapes (A1)', (
+    tester,
+  ) async {
     await ouvrir(tester, dossier(syncState: SyncState.synced));
 
+    expect(find.byType(StudentFileSheet), findsOneWidget);
+    expect(find.textContaining('Étape'), findsNothing);
     expect(find.textContaining('non modifiable'), findsNothing);
-    expect(find.textContaining('corriger'), findsOneWidget);
+  });
+
+  testWidgets('modification hors ligne en attente : le badge le dit (Q4)', (
+    tester,
+  ) async {
+    await ouvrir(tester, dossier(syncState: SyncState.pendingSync));
+
+    expect(find.byType(PendingSyncBadge), findsOneWidget);
+  });
+
+  testWidgets('sous 620, la barre ne garde que « Consultation » (Q6)', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await ouvrir(tester, dossier(syncState: SyncState.synced));
+
+    final bar = tester.widget<EnrollmentJourneyAppBar>(
+      find.byType(EnrollmentJourneyAppBar),
+    );
+    expect(bar.showStudentName, isFalse);
+    expect(bar.avatar, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('« Modifier » des tuteurs ouvre l\'assistant à l\'étape 5 (A3)', (
+    tester,
+  ) async {
+    await ouvrir(tester, dossier(syncState: SyncState.synced));
+
+    modifierSection(tester, 'Parents / tuteurs').onPressed();
+    await tester.pump();
+
+    verify(
+      () => offlineBloc.add(const ReeditionSessionStarted('e1')),
+    ).called(1);
+    expect(find.byType(StudentFileSheet), findsNothing);
+    expect(find.text('Étape 5 / 8'), findsOneWidget);
+  });
+
+  testWidgets('en modification, la flèche ramène au dossier relu (A6)', (
+    tester,
+  ) async {
+    await ouvrir(tester, dossier(syncState: SyncState.synced));
+    await tester.tap(modifier());
+    await tester.pump();
+    expect(find.text('Étape 1 / 8'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await tester.pump();
+    verify(
+      () => offlineBloc.add(const LoadLocalEnrollmentDetail('e1')),
+    ).called(greaterThanOrEqualTo(1));
+    offlineState = EnrollmentOfflineDetailLoaded(
+      dossier(syncState: SyncState.synced),
+    );
+    offlineStates.add(offlineState);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.byType(StudentFileSheet), findsOneWidget);
+    expect(find.byType(EnrollmentDetailPage), findsOneWidget);
   });
 
   /// Sortie d'une correction **non validée**. Ce test couvre deux choses d'un
@@ -288,6 +367,20 @@ void main() {
 
       expect(find.text('Correction non validée'), findsNothing);
       expect(find.byType(EnrollmentDetailPage), findsOneWidget);
+    });
+
+    testWidgets('la flèche, correction enregistrée : la même question (Q5)', (
+      tester,
+    ) async {
+      await corrigerPuisRecharger(tester);
+
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Correction non validée'), findsOneWidget);
+      await tester.tap(find.text('Retour au dossier').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Correction non validée'), findsNothing);
     });
 
     /// Tant que rien n'est enregistré, le dossier n'est pas déclassé : il n'y a

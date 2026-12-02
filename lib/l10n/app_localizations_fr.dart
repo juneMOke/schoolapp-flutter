@@ -27811,4 +27811,240 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportOpenExcel => 'Télécharger le fichier Excel';
+
+  @override
+  String studentFileEyebrow(String year) {
+    return 'Dossier de l\'élève · $year';
+  }
+
+  @override
+  String get studentFileCurrentYear => 'Année en cours';
+
+  @override
+  String get studentFileClassToDefine => 'Classe à définir';
+
+  @override
+  String get studentFilePhotoLabel => 'Photo d\'identité';
+
+  @override
+  String get studentFilePhotoAdd => 'Ajouter une photo';
+
+  @override
+  String get studentFilePhotoChange => 'Modifier la photo';
+
+  @override
+  String get studentFileBandStatus => 'Statut';
+
+  @override
+  String get studentFileStatusConfirmed => 'Inscription confirmée';
+
+  @override
+  String get studentFileStatusToComplete => 'Inscrit — à compléter';
+
+  @override
+  String studentFileStatusSuspended(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Désactivé le $dateString';
+  }
+
+  @override
+  String get studentFileBandStudent => 'Élève';
+
+  @override
+  String get studentFileBandAge => 'Âge';
+
+  @override
+  String studentFileAgeYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: '1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentFileBandGuardian => 'Tuteur principal';
+
+  @override
+  String get studentFileBandGuardianNone => 'Aucun';
+
+  @override
+  String studentFileBandArrears(String year) {
+    return 'Reste dû $year';
+  }
+
+  @override
+  String get studentFileBandArrearsNoYear => 'Reste dû';
+
+  @override
+  String get studentFileGapsTitle => 'Dossier à compléter';
+
+  @override
+  String studentFileGapsSentence(String gaps) {
+    return ' — il manque : $gaps. L\'élève est facturé normalement.';
+  }
+
+  @override
+  String get studentFileGapsNoGuardian =>
+      'Sans tuteur, ni relance ni portail parent.';
+
+  @override
+  String studentFileCompleteGap(String gap) {
+    return 'Compléter : $gap';
+  }
+
+  @override
+  String get studentFileToComplete => 'À compléter';
+
+  @override
+  String get studentFileSectionIdentity => 'Identité de l\'élève';
+
+  @override
+  String get studentFileSectionAddress => 'Adresse';
+
+  @override
+  String get studentFileSectionSchooling => 'Scolarité';
+
+  @override
+  String get studentFileSectionGuardians => 'Parents / tuteurs';
+
+  @override
+  String studentFileSectionGuardiansCount(int count) {
+    return 'Parents / tuteurs ($count)';
+  }
+
+  @override
+  String get studentFileSectionAttachments => 'Pièces jointes';
+
+  @override
+  String get studentFileSectionFees => 'Frais scolaires';
+
+  @override
+  String get studentFileSectionHasGap => 'Section à compléter';
+
+  @override
+  String get studentFileEdit => 'Modifier';
+
+  @override
+  String studentFileEditSection(String section) {
+    return 'Modifier : $section';
+  }
+
+  @override
+  String get studentFileEditPreviousYear => 'Modifier l\'année précédente';
+
+  @override
+  String get studentFileAdd => 'Ajouter';
+
+  @override
+  String get studentFileEditAll => 'Modifier le dossier';
+
+  @override
+  String get studentFileClose => 'Fermer';
+
+  @override
+  String get studentFileBackToFile => 'Retour au dossier';
+
+  @override
+  String get studentFileAddressComplement => 'Complément';
+
+  @override
+  String studentFilePreviousYear(String year) {
+    return 'Année précédente · $year';
+  }
+
+  @override
+  String get studentFilePreviousYearNoYear => 'Année précédente';
+
+  @override
+  String studentFileTargetClass(String year) {
+    return 'Classe demandée · $year';
+  }
+
+  @override
+  String get studentFileAverage => 'Moyenne obtenue';
+
+  @override
+  String get studentFileRank => 'Classement';
+
+  @override
+  String get studentFileNoGuardian =>
+      'Aucun tuteur renseigné — sans numéro, ni relance des paiements ni portail parent.';
+
+  @override
+  String get studentFileAddGuardian => 'Ajouter un tuteur';
+
+  @override
+  String get studentFileGuardianPrincipal => 'Principal';
+
+  @override
+  String get studentFileColRelation => 'Lien';
+
+  @override
+  String get studentFileColName => 'Nom complet';
+
+  @override
+  String get studentFileColPhone => 'Téléphone';
+
+  @override
+  String get studentFileColEmail => 'E-mail';
+
+  @override
+  String studentFileCallNumber(String phone) {
+    return 'Appeler le $phone';
+  }
+
+  @override
+  String get studentFileNotProvided => 'non fournie';
+
+  @override
+  String get studentFileFeesColLabel => 'Désignation';
+
+  @override
+  String get studentFileFeesColAmount => 'Montant';
+
+  @override
+  String get studentFileFeesTotal => 'Total annuel';
+
+  @override
+  String get studentFileFeesUnavailable => 'Barème non disponible';
+
+  @override
+  String studentFileFeesArrears(String year, String amount) {
+    return 'Reste dû sur l\'année $year : $amount — n\'empêche pas la réinscription.';
+  }
+
+  @override
+  String studentFileFeesArrearsNoYear(String amount) {
+    return 'Reste dû de l\'année précédente : $amount — n\'empêche pas la réinscription.';
+  }
+
+  @override
+  String get studentFileFeesNote =>
+      'Les frais suivent le barème du niveau ; paiements et reçus sont dans le compte de l\'élève.';
+
+  @override
+  String studentFileLongDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String studentFileAttachmentOpen(String name) {
+    return 'Ouvrir $name';
+  }
+
+  @override
+  String get studentFileAttachmentUnavailable =>
+      'La pièce n\'est pas sur cet appareil ; elle s\'ouvrira une fois téléchargée.';
+
+  @override
+  String get studentFileAttachmentNotViewable =>
+      'Ce type de pièce ne peut pas être affiché.';
 }

@@ -15,11 +15,18 @@ class PersonPhotoOr extends StatelessWidget {
   final double size;
   final Widget fallback;
 
+  /// Cadre rectangulaire (photo d'identité) : hauteur et arrondi. `null` —
+  /// le défaut — garde le disque de [size].
+  final double? frameHeight;
+  final BorderRadius? frameRadius;
+
   const PersonPhotoOr({
     super.key,
     required this.personId,
     required this.size,
     required this.fallback,
+    this.frameHeight,
+    this.frameRadius,
   });
 
   @override
@@ -32,6 +39,8 @@ class PersonPhotoOr extends StatelessWidget {
       personId: id,
       size: size,
       fallback: fallback,
+      frameHeight: frameHeight,
+      frameRadius: frameRadius,
     );
   }
 }
@@ -49,13 +58,21 @@ class PersonPhotoAvatar extends StatefulWidget {
   final double size;
   final Widget fallback;
 
+  /// Voir [PersonPhotoOr.frameHeight] : `null`, le disque historique.
+  final double? frameHeight;
+  final BorderRadius? frameRadius;
+
   const PersonPhotoAvatar({
     super.key,
     required this.source,
     required this.personId,
     required this.size,
     required this.fallback,
+    this.frameHeight,
+    this.frameRadius,
   });
+
+  bool get _framed => frameHeight != null;
 
   @override
   State<PersonPhotoAvatar> createState() => _PersonPhotoAvatarState();
@@ -70,7 +87,7 @@ class _PersonPhotoAvatarState extends State<PersonPhotoAvatar> {
       _loadedKey = key;
       _bytes = widget.source.photoBytesOf(
         widget.personId,
-        diameter: widget.size,
+        diameter: widget.frameHeight ?? widget.size,
       );
     }
     return _bytes!;
@@ -95,7 +112,7 @@ class _PersonPhotoAvatarState extends State<PersonPhotoAvatar> {
         if (key == null) return widget.fallback;
         final ready = widget.source.peekPhotoBytes(
           widget.personId,
-          diameter: widget.size,
+          diameter: widget.frameHeight ?? widget.size,
         );
         if (ready != null) return _photo(ready);
         return FutureBuilder<Uint8List?>(
@@ -104,8 +121,8 @@ class _PersonPhotoAvatarState extends State<PersonPhotoAvatar> {
             if (snapshot.connectionState != ConnectionState.done) {
               return EteeloSkeletonBox(
                 width: widget.size,
-                height: widget.size,
-                borderRadius: AppRadius.brPill,
+                height: widget.frameHeight ?? widget.size,
+                borderRadius: widget.frameRadius ?? AppRadius.brPill,
               );
             }
             final bytes = snapshot.data;
@@ -119,6 +136,23 @@ class _PersonPhotoAvatarState extends State<PersonPhotoAvatar> {
   Widget _photo(Uint8List bytes) {
     final pixels = (widget.size * MediaQuery.devicePixelRatioOf(context))
         .ceil();
+    if (widget._framed) {
+      // Une photo carrée couvre un cadre plus haut que large : c'est la
+      // hauteur qui fixe la résolution utile.
+      final framePixels =
+          (widget.frameHeight! * MediaQuery.devicePixelRatioOf(context)).ceil();
+      return ClipRRect(
+        borderRadius: widget.frameRadius ?? BorderRadius.zero,
+        child: Image(
+          image: ResizeImage(MemoryImage(bytes), width: framePixels),
+          width: widget.size,
+          height: widget.frameHeight,
+          fit: BoxFit.cover,
+          gaplessPlayback: true,
+          errorBuilder: (_, _, _) => widget.fallback,
+        ),
+      );
+    }
     return Container(
       width: widget.size,
       height: widget.size,

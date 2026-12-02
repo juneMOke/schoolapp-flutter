@@ -31,6 +31,19 @@ class EnrollmentJourneyAppBar extends StatelessWidget
   /// les droits). Absent : le nom seul.
   final Widget? avatar;
 
+  /// « Étape n sur 8 ». Faux pour la vue dossier, qui n'a pas d'étapes (V1).
+  final bool showStepIndicator;
+
+  /// La flèche seule, quand elle ne quitte pas le parcours : en modification
+  /// ouverte depuis la vue dossier, elle y ramène (V12) ; la croix, elle,
+  /// quitte toujours. `null` : la flèche suit [onExitRequested].
+  final VoidCallback? onBackRequested;
+
+  /// Le nom sous le sur-titre. Faux : le sur-titre seul — la vue dossier
+  /// sur téléphone, où le nom est en grand dans le bandeau juste dessous
+  /// (Q6).
+  final bool showStudentName;
+
   const EnrollmentJourneyAppBar({
     super.key,
     required this.modeLabel,
@@ -40,6 +53,9 @@ class EnrollmentJourneyAppBar extends StatelessWidget
     this.onExitRequested,
     this.action,
     this.avatar,
+    this.showStepIndicator = true,
+    this.onBackRequested,
+    this.showStudentName = true,
   });
 
   @override
@@ -82,9 +98,13 @@ class EnrollmentJourneyAppBar extends StatelessWidget
                       children: [
                         _JourneyIconButton(
                           icon: Icons.arrow_back_rounded,
-                          tooltip: l10n.previous,
+                          tooltip: onBackRequested == null
+                              ? l10n.previous
+                              : l10n.studentFileBackToFile,
                           onPressed:
-                              onExitRequested ?? () => _defaultExit(context),
+                              onBackRequested ??
+                              onExitRequested ??
+                              () => _defaultExit(context),
                         ),
                         const SizedBox(width: AppSpacing.md),
                         if (avatar != null) ...[
@@ -105,24 +125,29 @@ class EnrollmentJourneyAppBar extends StatelessWidget
                                   letterSpacing: 1.2,
                                 ),
                               ),
-                              const SizedBox(height: 2),
-                              Text(
-                                studentDisplayName,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTypography.titleLarge.copyWith(
-                                  color: AppColors.textOnDark,
+                              if (showStudentName) ...[
+                                const SizedBox(height: 2),
+                                Text(
+                                  studentDisplayName,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.titleLarge.copyWith(
+                                    color: AppColors.textOnDark,
+                                  ),
                                 ),
-                              ),
+                              ],
                             ],
                           ),
                         ),
-                        Text(
-                          l10n.stepIndicator(currentStep + 1, totalSteps),
-                          style: AppTypography.labelMedium.copyWith(
-                            color: AppColors.textOnDark.withValues(alpha: 0.78),
+                        if (showStepIndicator)
+                          Text(
+                            l10n.stepIndicator(currentStep + 1, totalSteps),
+                            style: AppTypography.labelMedium.copyWith(
+                              color: AppColors.textOnDark.withValues(
+                                alpha: 0.78,
+                              ),
+                            ),
                           ),
-                        ),
                         if (action != null) ...[
                           const SizedBox(width: AppSpacing.md),
                           action!,

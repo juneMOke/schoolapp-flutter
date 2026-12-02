@@ -33,6 +33,10 @@ class EnrollmentStepperScope extends StatefulWidget {
   /// Relayé au stepper : voir [EnrollmentStepper.statusBanner].
   final Widget? statusBanner;
 
+  /// Étape d'ouverture : celle de la section touchée dans la vue dossier
+  /// (V8). Lue une fois, à la création.
+  final int initialStep;
+
   const EnrollmentStepperScope({
     super.key,
     required this.enrollmentDetail,
@@ -42,6 +46,7 @@ class EnrollmentStepperScope extends StatefulWidget {
     this.onCancelRequested,
     this.correctionOffered = false,
     this.statusBanner,
+    this.initialStep = 0,
   });
 
   @override
@@ -103,6 +108,7 @@ class _EnrollmentStepperScopeState extends State<EnrollmentStepperScope> {
     _flowBloc = EnrollmentStepperFlowBloc(
       totalSteps: flowPlan.totalSteps,
       initialStepStates: flowPlan.initialStepStates,
+      initialStep: widget.initialStep,
     );
   }
 

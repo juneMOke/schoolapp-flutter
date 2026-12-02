@@ -3,6 +3,7 @@ import 'package:school_app_flutter/features/enrollment/presentation/helpers/enro
 import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/directory/student_directory_footer.dart';
 import 'dart:async';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_navigation_helper.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -181,7 +182,14 @@ class _StudentDirectorySectionState extends State<StudentDirectorySection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        StudentDirectoryTable(rows: page.rows),
+        StudentDirectoryTable(
+          rows: page.rows,
+          onOpen: (row) => EnrollmentNavigationHelper.openStudentFile(
+            context,
+            enrollmentId: row.enrollmentId!,
+            studentId: row.studentId,
+          ),
+        ),
         const SizedBox(height: AppSpacing.md),
         StudentDirectoryFooter(
           range: l10n.dirPageRange(from, to, page.totalElements),

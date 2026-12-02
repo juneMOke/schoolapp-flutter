@@ -21,7 +21,11 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class StudentDirectoryTable extends StatelessWidget {
   final List<StudentDirectoryRow> rows;
 
-  const StudentDirectoryTable({super.key, required this.rows});
+  /// Ouvre la vue dossier de l'élève (Q3) ; une ligne sans inscription
+  /// connue ne s'ouvre pas.
+  final ValueChanged<StudentDirectoryRow>? onOpen;
+
+  const StudentDirectoryTable({super.key, required this.rows, this.onOpen});
 
   static const List<double?> _widths = [
     null,
@@ -61,7 +65,10 @@ class StudentDirectoryTable extends StatelessWidget {
       if (row.enrollmentDate case final d?) formatIsoDay(d),
     ].join(' · ');
     final type = row.type;
+    final onOpen = this.onOpen;
+    final openable = onOpen != null && (row.enrollmentId?.isNotEmpty ?? false);
     return EteeloColumnTableRow(
+      onTap: openable ? () => onOpen(row) : null,
       widths: _widths,
       cells: [
         Row(

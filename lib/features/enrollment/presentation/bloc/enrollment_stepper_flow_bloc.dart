@@ -8,10 +8,12 @@ class EnrollmentStepperFlowBloc
   EnrollmentStepperFlowBloc({
     required int totalSteps,
     required Map<int, StepFormState> initialStepStates,
+    int initialStep = 0,
   }) : super(
          EnrollmentStepperFlowState.initial(
            totalSteps: totalSteps,
            initialStepStates: initialStepStates,
+           initialStep: initialStep,
          ),
        ) {
     on<EnrollmentStepperCurrentStepChanged>(_onCurrentStepChanged);

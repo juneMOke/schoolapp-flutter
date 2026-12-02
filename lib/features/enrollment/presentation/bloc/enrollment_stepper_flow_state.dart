@@ -15,9 +15,10 @@ class EnrollmentStepperFlowState extends Equatable {
   factory EnrollmentStepperFlowState.initial({
     required int totalSteps,
     required Map<int, StepFormState> initialStepStates,
+    int initialStep = 0,
   }) {
     return EnrollmentStepperFlowState(
-      currentStep: 0,
+      currentStep: initialStep.clamp(0, totalSteps - 1),
       totalSteps: totalSteps,
       stepStates: Map<int, StepFormState>.from(initialStepStates),
     );
