@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
@@ -6,7 +7,6 @@ import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/error/report_line_cap.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_attendance_report_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -54,17 +54,16 @@ class HrAttendanceReportButton extends StatelessWidget {
           HrAttendanceReportStatus.idle => l10n.hrRosterPdf,
         };
         final download = onDownload;
-        return EteeloButton.secondary(
+        return EteeloExportButton.pdf(
           label: label,
           icon: state.status == HrAttendanceReportStatus.cooldown
               ? Icons.hourglass_top_rounded
-              : Icons.picture_as_pdf_outlined,
+              : null,
           tooltip: state.isBusy ? label : tooltip ?? _tooltip(l10n),
-          isLoading: state.status == HrAttendanceReportStatus.preparing,
+          busy: state.status == HrAttendanceReportStatus.preparing,
           onPressed: state.isBusy || download == null
               ? null
               : () => download(context.read<HrAttendanceReportCubit>()),
-          fullWidth: false,
         );
       },
     );

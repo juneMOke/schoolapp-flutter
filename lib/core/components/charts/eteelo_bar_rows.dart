@@ -96,6 +96,14 @@ class EteeloBarRows extends StatelessWidget {
   /// Zéro reste zéro — le plancher ne s'applique qu'au-dessus.
   final double minimumFraction;
 
+  /// Vrai : la colonne des libellés garde **la même largeur** sur toutes les
+  /// lignes, et les barres partent toutes du même bord. Faux (défaut) : chaque
+  /// libellé prend sa largeur naturelle, comme il l'a toujours fait.
+  final bool alignBars;
+
+  /// Style du libellé ; `null` : le corps de texte habituel.
+  final TextStyle? labelStyle;
+
   const EteeloBarRows({
     super.key,
     required this.rows,
@@ -103,6 +111,8 @@ class EteeloBarRows extends StatelessWidget {
     this.labelWidth = AppDimensions.enrollmentDashboardRowLabelWidth,
     this.scale = EteeloBarRowsScale.byTotal,
     this.minimumFraction = 0,
+    this.alignBars = false,
+    this.labelStyle,
   });
 
   @override
@@ -128,6 +138,8 @@ class EteeloBarRows extends StatelessWidget {
             fraction: _fractionOf(rows[i].value, reference),
             barHeight: barHeight,
             labelWidth: labelWidth,
+            alignBars: alignBars,
+            labelStyle: labelStyle,
           ),
         ],
       ],
@@ -147,12 +159,16 @@ class _Row extends StatelessWidget {
   final double fraction;
   final double barHeight;
   final double labelWidth;
+  final bool alignBars;
+  final TextStyle? labelStyle;
 
   const _Row({
     required this.row,
     required this.fraction,
     required this.barHeight,
     required this.labelWidth,
+    required this.alignBars,
+    required this.labelStyle,
   });
 
   /// Part maximale de la rangée que le libellé peut prendre quand son gabarit
@@ -214,13 +230,19 @@ class _Row extends StatelessWidget {
           ),
           child: Row(
             children: [
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: constraints.maxWidth.isFinite
+              Builder(
+                builder: (context) {
+                  final width = constraints.maxWidth.isFinite
                       ? _labelMax(context, constraints.maxWidth, valueStyle)
-                      : labelWidth,
-                ),
-                child: _Label(row: row),
+                      : labelWidth;
+                  final label = _Label(row: row, style: labelStyle);
+                  return alignBars
+                      ? SizedBox(width: width, child: label)
+                      : ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: width),
+                          child: label,
+                        );
+                },
               ),
               const SizedBox(width: AppDimensions.spacingM),
               Expanded(
@@ -320,8 +342,9 @@ class _Bar extends StatelessWidget {
 /// Le libellé d'une rangée, et sa précision s'il en a une.
 class _Label extends StatelessWidget {
   final EteeloBarRow row;
+  final TextStyle? style;
 
-  const _Label({required this.row});
+  const _Label({required this.row, this.style});
 
   @override
   Widget build(BuildContext context) {
@@ -329,7 +352,7 @@ class _Label extends StatelessWidget {
       row.label,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: AppTextStyles.body.copyWith(color: AppColors.textPrimary),
+      style: style ?? AppTextStyles.body.copyWith(color: AppColors.textPrimary),
     );
     final caption = row.caption;
     if (caption == null) return label;

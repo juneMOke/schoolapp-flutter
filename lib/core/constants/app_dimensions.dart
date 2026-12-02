@@ -203,6 +203,25 @@ class AppDimensions {
   static const paginationTapTarget = 44.0;
   static const paginationIndicatorHPadding = 10.0;
 
+  /// Case d'un numéro de page ([EteeloPageNumbers]) : la partie visible, posée
+  /// au centre d'une cible de [minTouchTarget].
+  static const pageNumberBoxSize = 38.0;
+
+  /// Bouton d'export PDF / Excel (`EteeloExportButton`) : hauteur à l'œil
+  /// (la cible tactile reste de 48) et rayon.
+  static const exportButtonHeight = 36.0;
+  static const exportButtonRadius = 10.0;
+  static const exportButtonSpinnerStroke = 2.0;
+
+  /// Chevron qui plie ou déplie un cycle (tableau de bord des inscriptions).
+  static const enrollmentCycleChevronSize = 20.0;
+
+  /// Filet à la couleur du cycle sous son en-tête.
+  static const enrollmentCycleRuleHeight = 1.5;
+
+  /// Barre d'un niveau dans le bloc « Répartition par cycle et niveau ».
+  static const enrollmentCycleBarHeight = 16.0;
+
   // Page background decorative tokens (halos + filigrane — partagé entre tous les modules)
   static const pageHaloBlueAlign = 0.72; // Alignment.x pour halo bleu
   static const pageHaloBlueAlignY = -1.16; // Alignment.y pour halo bleu
@@ -597,6 +616,14 @@ class AppDimensions {
   /// Avatar d'une ligne de la liste nominative des inscrits.
   static const enrollmentDashboardDayAvatarSize = 30.0;
   static const enrollmentDashboardTypePillIconSize = 13.0;
+
+  /// Liste nominative du tableau de bord des inscriptions : colonnes et
+  /// largeur sous laquelle le tableau défile de côté.
+  static const enrollmentDirColClass = 140.0;
+  static const enrollmentDirColType = 150.0;
+  static const enrollmentDirColGuardian = 190.0;
+  static const enrollmentDirColDossier = 150.0;
+  static const enrollmentDirMinWidth = 860.0;
 
   /// Lectures & alertes : cartes qui s'enroulent, jamais rendues « pour remplir
   /// la ligne » — chacune a sa condition.
@@ -1481,8 +1508,8 @@ class AppDimensions {
   static const treasuryReportStatusWidth = 180.0;
   static const treasuryReportTitleMinWidth = 220.0;
   static const treasuryReportCardsBelow = 760.0;
-  static const treasuryFormatButtonHeight = 36.0;
-  static const treasuryFormatButtonRadius = 10.0;
+  static const treasuryFormatButtonHeight = exportButtonHeight;
+  static const treasuryFormatButtonRadius = exportButtonRadius;
   static const treasuryPaginationWidth = 300.0;
 
   /// « Reste en caisse » (B3) : encadré r14, montant 800 24.

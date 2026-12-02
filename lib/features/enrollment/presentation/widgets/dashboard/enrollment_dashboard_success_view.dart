@@ -114,7 +114,7 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
         // OÙ
         EteeloEntrance(
           index: 3,
-          child: EnrollmentLevelSection(
+          child: EnrollmentDistributionSection(
             distribution: stats.distributionByCycle,
             isSingleDay: isSingleDay,
             onLevelTap: onLevelTap,
@@ -129,7 +129,7 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
               Builder(
                 builder: (context) => EnrollmentExportActions.levelsPdf(
                   context: context,
-                  levels: EnrollmentLevelSection.levelsOf(
+                  levels: EnrollmentDistributionSection.levelsOf(
                     stats.distributionByCycle,
                   ),
                   schoolYear: stats.context.schoolYear,
@@ -137,13 +137,6 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-        ),
-        const SizedBox(height: AppDimensions.spacingL),
-        EteeloEntrance(
-          index: 4,
-          child: EnrollmentCycleSection(
-            distribution: stats.distributionByCycle,
           ),
         ),
         // QUI EXACTEMENT — sur toutes les fenêtres. La carte se retire seule

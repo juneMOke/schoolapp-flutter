@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
@@ -10,7 +11,6 @@ import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_entries_report_cubit.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_export_button.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Télécharger le **registre des inscrits** de la fenêtre affichée.
@@ -71,10 +71,10 @@ class EnrollmentEntriesReportButton extends StatelessWidget {
                   l10n.enrollmentDashboardExportPdf,
               };
 
-              return EnrollmentExportButton(
+              return EteeloExportButton.pdf(
                 icon: state.status == EnrollmentEntriesReportStatus.cooldown
                     ? Icons.hourglass_top_rounded
-                    : Icons.download_outlined,
+                    : null,
                 busy: state.status == EnrollmentEntriesReportStatus.preparing,
                 label: label,
                 tooltip: state.isBusy

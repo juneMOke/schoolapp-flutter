@@ -1,8 +1,6 @@
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_question.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/v2/recovery_dashboard_actions.dart';
@@ -81,22 +79,14 @@ class _RecoveryFormatButtonsState extends State<RecoveryFormatButtons> {
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.sm,
       children: [
-        _ExportButton(
-          label: l10n.treasuryReportPdf,
+        EteeloExportButton.pdf(
           tooltip: reason ?? l10n.treasuryReportOpenPdf,
-          icon: Icons.description_outlined,
-          ink: AppColors.treasuryPdfInk,
-          fill: AppColors.treasuryPdfSoft,
           onPressed: widget.enabled
               ? () => _show(RecoveryExportFormat.pdf)
               : null,
         ),
-        _ExportButton(
-          label: l10n.treasuryReportExcel,
+        EteeloExportButton.excel(
           tooltip: reason ?? l10n.treasuryReportOpenExcel,
-          icon: Icons.grid_on,
-          ink: AppColors.treasuryExcelInk,
-          fill: AppColors.treasuryExcelSoft,
           onPressed: widget.enabled
               ? () => _show(RecoveryExportFormat.xlsx)
               : null,
@@ -104,53 +94,4 @@ class _RecoveryFormatButtonsState extends State<RecoveryFormatButtons> {
       ],
     );
   }
-}
-
-class _ExportButton extends StatelessWidget {
-  final String label;
-  final String tooltip;
-  final IconData icon;
-  final Color ink;
-  final Color fill;
-  final VoidCallback? onPressed;
-
-  const _ExportButton({
-    required this.label,
-    required this.tooltip,
-    required this.icon,
-    required this.ink,
-    required this.fill,
-    this.onPressed,
-  });
-
-  @override
-  Widget build(BuildContext context) => Tooltip(
-    message: tooltip,
-    child: OutlinedButton.icon(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: ink,
-        backgroundColor: fill,
-        disabledForegroundColor: ink.withValues(alpha: 0.45),
-        disabledBackgroundColor: fill.withValues(alpha: 0.6),
-        side: BorderSide(
-          color: ink.withValues(alpha: onPressed == null ? 0.12 : 0.25),
-        ),
-        // 36 à l'œil, 48 au doigt : la zone d'appui reste rembourrée.
-        minimumSize: const Size(0, AppDimensions.treasuryFormatButtonHeight),
-        tapTargetSize: MaterialTapTargetSize.padded,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(
-            AppDimensions.treasuryFormatButtonRadius,
-          ),
-        ),
-        textStyle: AppTypography.labelMedium.copyWith(
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      onPressed: onPressed,
-      icon: Icon(icon, size: AppSpacing.lg),
-      label: Text(label),
-    ),
-  );
 }

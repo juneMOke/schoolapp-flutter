@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
@@ -6,7 +7,6 @@ import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/error/report_line_cap.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/sales_query.dart';
 import 'package:school_app_flutter/features/boutique/presentation/bloc/dashboard/boutique_sales_report_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -34,23 +34,19 @@ class BoutiqueSalesReportButton extends StatelessWidget {
           BoutiqueSalesReportStatus.preparing =>
             l10n.boutiqueSalesReportPreparing,
           BoutiqueSalesReportStatus.cooldown => l10n.boutiqueSalesReportWaiting,
-          BoutiqueSalesReportStatus.idle => l10n.boutiqueSalesReportDownload,
+          BoutiqueSalesReportStatus.idle => null,
         };
-        return Tooltip(
-          message: state.isBusy ? label : l10n.boutiqueSalesReportTooltip,
-          child: EteeloButton.ghost(
-            label: label,
-            icon: state.status == BoutiqueSalesReportStatus.cooldown
-                ? Icons.hourglass_top_rounded
-                : Icons.download_outlined,
-            isLoading: state.status == BoutiqueSalesReportStatus.preparing,
-            // Désarmé pendant le rendu ET pendant l'attente d'un 429.
-            onPressed: state.isBusy
-                ? null
-                : () =>
-                      context.read<BoutiqueSalesReportCubit>().download(query),
-            fullWidth: false,
-          ),
+        return EteeloExportButton.pdf(
+          label: label,
+          icon: state.status == BoutiqueSalesReportStatus.cooldown
+              ? Icons.hourglass_top_rounded
+              : null,
+          busy: state.status == BoutiqueSalesReportStatus.preparing,
+          tooltip: state.isBusy ? label : l10n.boutiqueSalesReportTooltip,
+          // Désarmé pendant le rendu ET pendant l'attente d'un 429.
+          onPressed: state.isBusy
+              ? null
+              : () => context.read<BoutiqueSalesReportCubit>().download(query),
         );
       },
     );

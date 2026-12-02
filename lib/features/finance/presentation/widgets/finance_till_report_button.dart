@@ -1,11 +1,9 @@
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/error/report_line_cap.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
@@ -190,44 +188,22 @@ class _Label extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final busy = state.isBusy;
 
-    final (String label, Widget leading) = switch (state.status) {
-      FinanceTillReportStatus.preparing => (
-        l10n.financeTillReportPreparing,
-        const SizedBox(
-          width: 14,
-          height: 14,
-          child: CircularProgressIndicator(strokeWidth: 2),
-        ),
-      ),
-      FinanceTillReportStatus.cooldown => (
-        l10n.financeTillReportWaiting,
-        const Icon(Icons.hourglass_top_rounded, size: 16),
-      ),
-      FinanceTillReportStatus.idle => (
-        l10n.financeTillReportDownload,
-        const Icon(Icons.download_outlined, size: 16),
-      ),
+    final label = switch (state.status) {
+      FinanceTillReportStatus.preparing => l10n.financeTillReportPreparing,
+      FinanceTillReportStatus.cooldown => l10n.financeTillReportWaiting,
+      FinanceTillReportStatus.idle => null,
     };
 
-    return Tooltip(
-      message: busy ? label : l10n.financeTillReportTooltip,
-      child: TextButton.icon(
-        // Désarmé pendant le rendu ET pendant l'attente d'un 429 : le serveur
-        // ne compose qu'un rapport à la fois.
-        onPressed: busy ? null : onPressed,
-        icon: leading,
-        label: Text(label, style: AppTextStyles.action),
-        style: TextButton.styleFrom(
-          foregroundColor: AppColors.bleuArdoise,
-          // Sans plancher, un bouton inline hérite du thème pleine largeur du
-          // socle et fait déborder la ligne de titre.
-          minimumSize: const Size(0, 36),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppDimensions.spacingS,
-          ),
-          visualDensity: VisualDensity.compact,
-        ),
-      ),
+    // Désarmé pendant le rendu ET pendant l'attente d'un 429 : le serveur
+    // ne compose qu'un rapport à la fois.
+    return EteeloExportButton.pdf(
+      label: label,
+      icon: state.status == FinanceTillReportStatus.cooldown
+          ? Icons.hourglass_top_rounded
+          : null,
+      busy: state.status == FinanceTillReportStatus.preparing,
+      tooltip: busy ? label : l10n.financeTillReportTooltip,
+      onPressed: busy ? null : onPressed,
     );
   }
 }

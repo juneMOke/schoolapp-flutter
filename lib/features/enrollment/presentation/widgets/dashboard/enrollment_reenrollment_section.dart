@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_pickers.dart';
@@ -153,10 +154,8 @@ class EnrollmentReenrollmentSection extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             Align(
               alignment: Alignment.centerLeft,
-              child: EteeloButton.secondary(
+              child: EteeloExportButton.excel(
                 label: l10n.reinscPendingExcel,
-                icon: Icons.table_chart_outlined,
-                fullWidth: false,
                 onPressed: () => _exportPending(context, l10n),
               ),
             ),

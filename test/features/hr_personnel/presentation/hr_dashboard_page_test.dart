@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
 import 'package:school_app_flutter/core/components/status/record_sync_pill.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_stats.dart';
@@ -240,8 +240,8 @@ void main() {
     await tester.pump();
 
     expect(find.text('Aucun agent ne correspond'), findsOneWidget);
-    final pdf = tester.widget<EteeloButton>(
-      find.widgetWithText(EteeloButton, 'PDF'),
+    final pdf = tester.widget<EteeloExportButton>(
+      find.widgetWithText(EteeloExportButton, 'PDF'),
     );
     expect(pdf.onPressed, isNull);
 
@@ -259,7 +259,7 @@ void main() {
     await members(tester).setCategory(HrCategoryKey.teacher);
     await tester.pump();
 
-    await tester.tap(find.widgetWithText(EteeloButton, 'PDF'));
+    await tester.tap(find.widgetWithText(EteeloExportButton, 'PDF'));
     await tester.pump();
 
     expect(server.printed, [
@@ -344,7 +344,9 @@ void main() {
     expect(find.text('Le serveur n\'a pas répondu'), findsOneWidget);
     expect(
       tester
-          .widget<EteeloButton>(find.widgetWithText(EteeloButton, 'PDF'))
+          .widget<EteeloExportButton>(
+            find.widgetWithText(EteeloExportButton, 'PDF'),
+          )
           .onPressed,
       isNull,
     );
@@ -405,13 +407,13 @@ void main() {
       );
     await pumpHrDashboard(tester, server: server);
 
-    await tester.tap(find.widgetWithText(EteeloButton, 'PDF'));
+    await tester.tap(find.widgetWithText(EteeloExportButton, 'PDF'));
     await tester.pump();
     await tester.pump();
 
-    final waiting = find.widgetWithText(EteeloButton, 'Patientez…');
+    final waiting = find.widgetWithText(EteeloExportButton, 'Patientez…');
     expect(waiting, findsOneWidget);
-    expect(tester.widget<EteeloButton>(waiting).onPressed, isNull);
+    expect(tester.widget<EteeloExportButton>(waiting).onPressed, isNull);
     expect(
       find.text('Un document est déjà en préparation. Réessayez dans 30 s.'),
       findsOneWidget,
@@ -429,7 +431,9 @@ void main() {
 
     expect(
       tester
-          .widget<EteeloButton>(find.widgetWithText(EteeloButton, 'PDF'))
+          .widget<EteeloExportButton>(
+            find.widgetWithText(EteeloExportButton, 'PDF'),
+          )
           .onPressed,
       isNull,
     );

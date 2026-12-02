@@ -27730,4 +27730,95 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get attachmentsRefusedLevel =>
       'La classe de ce bulletin n\'est pas reconnue. Retirez-le et ajoutez-le de nouveau.';
+
+  @override
+  String get enrollmentDashboardDistributionTitle =>
+      'Répartition par cycle et niveau';
+
+  @override
+  String enrollmentDashboardDistributionSubtitle(
+    String when,
+    String cycles,
+    String levels,
+  ) {
+    return '$when · $cycles, $levels';
+  }
+
+  @override
+  String enrollmentDashboardDistributionCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cycles',
+      one: '1 cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String enrollmentDashboardDistributionLevels(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count niveaux',
+      one: '1 niveau',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get enrollmentDashboardDistributionToday => 'Inscrits du jour';
+
+  @override
+  String get enrollmentDashboardDistributionPeriod => 'Inscrits sur la période';
+
+  @override
+  String enrollmentDashboardCycleShare(String students, int percent) {
+    return '$students · $percent % du total';
+  }
+
+  @override
+  String enrollmentDashboardLevelShareOfCycle(int percent) {
+    return '$percent % du cycle';
+  }
+
+  @override
+  String enrollmentDashboardCycleCollapse(String cycle) {
+    return 'Replier $cycle';
+  }
+
+  @override
+  String enrollmentDashboardCycleExpand(String cycle) {
+    return 'Déplier $cycle';
+  }
+
+  @override
+  String get dirExportNote =>
+      'L\'export Excel reprend la liste filtrée, colonnes : Nom · Post-nom · Prénom, Classe, Cycle, Sexe, Type, Date d\'inscription, Tuteur, Téléphone principal, Dossier.';
+
+  @override
+  String get dirExportNoteWithArrears =>
+      'L\'export Excel reprend la liste filtrée, colonnes : Nom · Post-nom · Prénom, Classe, Cycle, Sexe, Type, Date d\'inscription, Tuteur, Téléphone principal, Dossier, Arriéré.';
+
+  @override
+  String paginationGoToPage(int page) {
+    return 'Aller à la page $page';
+  }
+
+  @override
+  String paginationCurrentPage(int page) {
+    return 'Page $page, page actuelle';
+  }
+
+  @override
+  String get exportPdf => 'PDF';
+
+  @override
+  String get exportExcel => 'Excel';
+
+  @override
+  String get exportOpenPdf => 'Télécharger le PDF';
+
+  @override
+  String get exportOpenExcel => 'Télécharger le fichier Excel';
 }

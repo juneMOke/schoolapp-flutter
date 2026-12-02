@@ -27548,4 +27548,96 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get attachmentsRefusedLevel =>
       'This report card\'s class is not recognised. Remove it and add it again.';
+
+  @override
+  String get enrollmentDashboardDistributionTitle =>
+      'Breakdown by cycle and level';
+
+  @override
+  String enrollmentDashboardDistributionSubtitle(
+    String when,
+    String cycles,
+    String levels,
+  ) {
+    return '$when · $cycles, $levels';
+  }
+
+  @override
+  String enrollmentDashboardDistributionCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cycles',
+      one: '1 cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String enrollmentDashboardDistributionLevels(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count levels',
+      one: '1 level',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get enrollmentDashboardDistributionToday => 'Enrolled today';
+
+  @override
+  String get enrollmentDashboardDistributionPeriod =>
+      'Enrolled over the period';
+
+  @override
+  String enrollmentDashboardCycleShare(String students, int percent) {
+    return '$students · $percent% of the total';
+  }
+
+  @override
+  String enrollmentDashboardLevelShareOfCycle(int percent) {
+    return '$percent% of the cycle';
+  }
+
+  @override
+  String enrollmentDashboardCycleCollapse(String cycle) {
+    return 'Collapse $cycle';
+  }
+
+  @override
+  String enrollmentDashboardCycleExpand(String cycle) {
+    return 'Expand $cycle';
+  }
+
+  @override
+  String get dirExportNote =>
+      'The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record.';
+
+  @override
+  String get dirExportNoteWithArrears =>
+      'The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record, Arrears.';
+
+  @override
+  String paginationGoToPage(int page) {
+    return 'Go to page $page';
+  }
+
+  @override
+  String paginationCurrentPage(int page) {
+    return 'Page $page, current page';
+  }
+
+  @override
+  String get exportPdf => 'PDF';
+
+  @override
+  String get exportExcel => 'Excel';
+
+  @override
+  String get exportOpenPdf => 'Download the PDF';
+
+  @override
+  String get exportOpenExcel => 'Download the Excel file';
 }

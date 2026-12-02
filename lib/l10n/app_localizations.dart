@@ -41813,6 +41813,118 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This report card\'s class is not recognised. Remove it and add it again.'**
   String get attachmentsRefusedLevel;
+
+  /// No description provided for @enrollmentDashboardDistributionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown by cycle and level'**
+  String get enrollmentDashboardDistributionTitle;
+
+  /// No description provided for @enrollmentDashboardDistributionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {cycles}, {levels}'**
+  String enrollmentDashboardDistributionSubtitle(
+    String when,
+    String cycles,
+    String levels,
+  );
+
+  /// No description provided for @enrollmentDashboardDistributionCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 cycle} other{{count} cycles}}'**
+  String enrollmentDashboardDistributionCycles(int count);
+
+  /// No description provided for @enrollmentDashboardDistributionLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 level} other{{count} levels}}'**
+  String enrollmentDashboardDistributionLevels(int count);
+
+  /// No description provided for @enrollmentDashboardDistributionToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled today'**
+  String get enrollmentDashboardDistributionToday;
+
+  /// No description provided for @enrollmentDashboardDistributionPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled over the period'**
+  String get enrollmentDashboardDistributionPeriod;
+
+  /// No description provided for @enrollmentDashboardCycleShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{students} · {percent}% of the total'**
+  String enrollmentDashboardCycleShare(String students, int percent);
+
+  /// No description provided for @enrollmentDashboardLevelShareOfCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the cycle'**
+  String enrollmentDashboardLevelShareOfCycle(int percent);
+
+  /// No description provided for @enrollmentDashboardCycleCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse {cycle}'**
+  String enrollmentDashboardCycleCollapse(String cycle);
+
+  /// No description provided for @enrollmentDashboardCycleExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand {cycle}'**
+  String enrollmentDashboardCycleExpand(String cycle);
+
+  /// No description provided for @dirExportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record.'**
+  String get dirExportNote;
+
+  /// No description provided for @dirExportNoteWithArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record, Arrears.'**
+  String get dirExportNoteWithArrears;
+
+  /// No description provided for @paginationGoToPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to page {page}'**
+  String paginationGoToPage(int page);
+
+  /// No description provided for @paginationCurrentPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}, current page'**
+  String paginationCurrentPage(int page);
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get exportPdf;
+
+  /// No description provided for @exportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get exportExcel;
+
+  /// No description provided for @exportOpenPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the PDF'**
+  String get exportOpenPdf;
+
+  /// No description provided for @exportOpenExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the Excel file'**
+  String get exportOpenExcel;
 }
 
 class _AppLocalizationsDelegate

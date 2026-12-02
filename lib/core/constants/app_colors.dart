@@ -328,6 +328,10 @@ class AppColors {
   static const treasuryNoteBorder = tokens.AppColors.treasuryNoteBorder;
   static const treasuryNoteText = tokens.AppColors.treasuryNoteText;
   static const treasuryNoteStrong = tokens.AppColors.treasuryNoteStrong;
+  static const exportPdfInk = tokens.AppColors.exportPdfInk;
+  static const exportPdfSoft = tokens.AppColors.exportPdfSoft;
+  static const exportExcelInk = tokens.AppColors.exportExcelInk;
+  static const exportExcelSoft = tokens.AppColors.exportExcelSoft;
   static const treasuryPdfInk = tokens.AppColors.treasuryPdfInk;
   static const treasuryPdfSoft = tokens.AppColors.treasuryPdfSoft;
   static const treasuryExcelInk = tokens.AppColors.treasuryExcelInk;

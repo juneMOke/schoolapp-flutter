@@ -1,16 +1,16 @@
+import 'package:school_app_flutter/core/components/cards/eteelo_stats_card.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_dashboard_tones.dart';
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/directory/student_directory_footer.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
@@ -106,63 +106,27 @@ class _StudentDirectorySectionState extends State<StudentDirectorySection> {
       return const SizedBox.shrink();
     }
     final page = state.page;
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceRaised,
-        borderRadius: AppRadius.brMd,
-        border: Border.all(color: AppColors.border),
-      ),
+    final exportable = (page?.totalElements ?? 0) > 0;
+    return EteeloStatsCard(
+      title: l10n.dirTitle,
+      subtitle: page == null
+          ? null
+          : l10n.dirSubtitle(page.counts.total, page.academicYearName ?? ''),
+      icon: Icons.format_list_bulleted_rounded,
+      tone: EnrollmentDashboardTones.sectionTint('jour'),
+      toneStrength: EnrollmentDashboardTones.sectionStrength('jour'),
+      actionsBeside: true,
+      actions: [
+        EteeloExportButton.pdf(
+          onPressed: exportable ? () => _export(CashReportFormat.pdf) : null,
+        ),
+        EteeloExportButton.excel(
+          onPressed: exportable ? () => _export(CashReportFormat.xlsx) : null,
+        ),
+      ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacing.md,
-            runSpacing: AppSpacing.sm,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(l10n.dirTitle, style: AppTypography.titleSmall),
-                  if (page != null)
-                    Text(
-                      l10n.dirSubtitle(
-                        page.counts.total,
-                        page.academicYearName ?? '',
-                      ),
-                      style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                ],
-              ),
-              Wrap(
-                spacing: AppSpacing.sm,
-                children: [
-                  EteeloButton.secondary(
-                    label: l10n.dirExportPdf,
-                    icon: Icons.picture_as_pdf_outlined,
-                    fullWidth: false,
-                    onPressed: (page?.totalElements ?? 0) == 0
-                        ? null
-                        : () => _export(CashReportFormat.pdf),
-                  ),
-                  EteeloButton.secondary(
-                    label: l10n.dirExportExcel,
-                    icon: Icons.table_chart_outlined,
-                    fullWidth: false,
-                    onPressed: (page?.totalElements ?? 0) == 0
-                        ? null
-                        : () => _export(CashReportFormat.xlsx),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
           EteeloTextInput(
             controller: _search,
             label: l10n.dirSearchLabel,
@@ -214,44 +178,21 @@ class _StudentDirectorySectionState extends State<StudentDirectorySection> {
     }
     final from = page.page * state.query.size + 1;
     final to = from + page.rows.length - 1;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final compact = constraints.maxWidth < AppBreakpoints.dataTableCardsMax;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final row in page.rows)
-              StudentDirectoryRowTile(row: row, compact: compact),
-            const SizedBox(height: AppSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.dirPageRange(from, to, page.totalElements),
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.dirPrevious,
-                  icon: const Icon(Icons.chevron_left_rounded),
-                  onPressed: page.page > 0
-                      ? () => cubit.goToPage(page.page - 1)
-                      : null,
-                ),
-                IconButton(
-                  tooltip: l10n.dirNext,
-                  icon: const Icon(Icons.chevron_right_rounded),
-                  onPressed: page.page + 1 < page.totalPages
-                      ? () => cubit.goToPage(page.page + 1)
-                      : null,
-                ),
-              ],
-            ),
-          ],
-        );
-      },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        StudentDirectoryTable(rows: page.rows),
+        const SizedBox(height: AppSpacing.md),
+        StudentDirectoryFooter(
+          range: l10n.dirPageRange(from, to, page.totalElements),
+          currentPage: page.page + 1,
+          totalPages: page.totalPages,
+          onPageSelected: (p) => cubit.goToPage(p - 1),
+          exportNote: page.arrearsServed
+              ? l10n.dirExportNoteWithArrears
+              : l10n.dirExportNote,
+        ),
+      ],
     );
   }
 }

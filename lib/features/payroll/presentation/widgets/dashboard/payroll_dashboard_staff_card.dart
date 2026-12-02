@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -106,17 +107,15 @@ class _StaffCardState extends State<PayrollDashboardStaffCard> {
       // Le PDF au bord droit, comme les liens des cartes voisines.
       actionsBeside: true,
       actions: [
-        EteeloButton.secondary(
+        EteeloExportButton.pdf(
           label: l10n.payrollDashPdf,
-          icon: Icons.picture_as_pdf_outlined,
-          isLoading: _printing,
+          busy: _printing,
           // Le PDF couvre toutes les devises : il s'ouvre dès qu'une a des
           // lignes, même si l'onglet affiché n'en a pas.
           onPressed:
               (state.dashboard?.currencies.every((c) => c.rows.isEmpty) ?? true)
               ? null
               : () => unawaited(_pdf()),
-          fullWidth: false,
         ),
       ],
       child: Column(
