@@ -5,14 +5,13 @@ import 'package:school_app_flutter/core/components/tables/index.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
 import 'package:school_app_flutter/features/fees_dashboard/domain/entities/fees_payments_page.dart';
 import 'package:school_app_flutter/features/fees_dashboard/presentation/bloc/fees_payments_cubit.dart';
 import 'package:school_app_flutter/features/fees_dashboard/presentation/helpers/fees_labels.dart';
 import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/payments/fees_payment_rows.dart';
 import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/payments/fees_payments_export.dart';
 import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/payments/fees_payments_filters.dart';
-import 'package:school_app_flutter/features/finance/presentation/widgets/states/finance_stats_results_error_state.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/states/fees_payments_error_state.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/exports/recovery_export_buttons.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
@@ -47,13 +46,22 @@ class FeesPaymentsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<FeesPaymentsCubit, FeesPaymentsState>(
+      buildWhen: (prev, curr) =>
+          prev.status != curr.status ||
+          prev.page != curr.page ||
+          prev.filter != curr.filter ||
+          prev.pageIndex != curr.pageIndex ||
+          prev.failure != curr.failure,
       builder: (context, state) {
         final cubit = context.read<FeesPaymentsCubit>();
         final forbidden =
             state.status == FeesPaymentsStatus.failure &&
-            EteeloErrorType.fromFailure(state.failure!) ==
-                EteeloErrorType.forbidden;
-        final page = state.page;
+            FeesPaymentsErrorState.isForbidden(state.failure);
+        // Pendant un chargement, la page affichée répond encore à l'ANCIENNE
+        // question : ni ses totaux ni l'export ne doivent la présenter comme
+        // celle des filtres visibles.
+        final fresh = state.status == FeesPaymentsStatus.success;
+        final page = fresh ? state.page : null;
         return EteeloStatsCard(
           title: l10n.feesPaymentsTitle,
           subtitle: _subtitle(page, l10n),
@@ -61,7 +69,7 @@ class FeesPaymentsCard extends StatelessWidget {
           actionsBeside: true,
           actions: [
             RecoveryFormatButtons(
-              enabled: !forbidden && (page?.totalElements ?? 0) > 0,
+              enabled: fresh && (page?.totalElements ?? 0) > 0,
               disabledReason: l10n.feesExportNothing,
               onSelected: (format) => openFeesPaymentsExport(
                 context,
@@ -86,8 +94,8 @@ class FeesPaymentsCard extends StatelessWidget {
                 ),
                 const SizedBox(height: AppDimensions.spacingM),
               ],
-              _body(context, l10n, state, forbidden),
-              if (_hasMixed(page)) ...[
+              _body(context, l10n, state),
+              if (_hasMixed(state.page)) ...[
                 const SizedBox(height: AppDimensions.spacingM),
                 Text(
                   l10n.feesPaymentsMixedNote,
@@ -107,17 +115,9 @@ class FeesPaymentsCard extends StatelessWidget {
     BuildContext context,
     AppLocalizations l10n,
     FeesPaymentsState state,
-    bool forbidden,
   ) {
-    if (forbidden) {
-      return EteeloErrorResult(
-        type: EteeloErrorType.forbidden,
-        title: l10n.feesPaymentsForbiddenTitle,
-        message: l10n.feesPaymentsForbidden,
-      );
-    }
     if (state.status == FeesPaymentsStatus.failure) {
-      return FinanceStatsResultsErrorState(
+      return FeesPaymentsErrorState(
         failure: state.failure!,
         onRetry: context.read<FeesPaymentsCubit>().retry,
       );

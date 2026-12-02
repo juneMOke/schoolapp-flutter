@@ -64,12 +64,17 @@ abstract final class FeesLabels {
     return null;
   }
 
-  /// « +34 % », « −12 % », « 0 % » : le signe moins typographique.
-  static String percent(int value) => value > 0
-      ? '+$value %'
-      : value < 0
-      ? '−${value.abs()} %'
-      : '0 %';
+  /// « +34 % », « −12 % », « 0 % » (« +34% » en anglais) : le signe moins
+  /// typographique, l'espace selon la langue.
+  static String percent(int value, AppLocalizations l10n) =>
+      l10n.feesPercentSigned(
+        value > 0
+            ? '+'
+            : value < 0
+            ? '−'
+            : '',
+        '${value.abs()}',
+      );
 
   /// L'étiquette courte d'une barre, selon le grain annoncé par le serveur.
   static String bucketLabel(String key, String granularity) {

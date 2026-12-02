@@ -24,14 +24,23 @@ class FeesDashboardLocation extends StatelessWidget {
     });
   }
 
-  /// Pose toute la question : chiffres et liste sur la même fenêtre.
-  static void ask(BuildContext context, FeesDashboardAddress address) {
-    context.read<FeesDashboardCubit>().load(address.window);
-    context.read<FeesPaymentsCubit>().apply(
-      window: address.window,
-      filter: address.filter,
-      pageIndex: address.pageIndex,
-    );
+  /// Pose toute la question : chiffres et liste sur la même fenêtre. Ce qui
+  /// est déjà chargé n'est pas redemandé, sauf [force] (actualiser).
+  static Future<void> ask(
+    BuildContext context,
+    FeesDashboardAddress address, {
+    bool force = false,
+  }) {
+    final dashboard = context.read<FeesDashboardCubit>();
+    return Future.wait([
+      force ? dashboard.load(address.window) : dashboard.ensure(address.window),
+      context.read<FeesPaymentsCubit>().apply(
+        window: address.window,
+        filter: address.filter,
+        pageIndex: address.pageIndex,
+        force: force,
+      ),
+    ]);
   }
 
   @override
@@ -49,6 +58,13 @@ class FeesDashboardLocation extends StatelessWidget {
                   filter: payments.filter,
                   pageIndex: payments.pageIndex,
                 ).toParams(),
+                // La page et la recherche s'écrivent sans entrée d'historique :
+                // une page corrigée ou une pause de frappe ne doivent pas faire
+                // tourner Précédent en boucle.
+                quietKeys: const {
+                  FeesDashboardAddress.pageParam,
+                  FeesDashboardAddress.queryParam,
+                },
                 onLocation: (values) =>
                     ask(context, FeesDashboardAddress.fromParams(values)),
                 child: child,

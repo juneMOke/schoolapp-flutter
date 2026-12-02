@@ -61,4 +61,21 @@ void main() {
     expect(address.window.from, DateTime(2026, 9, 1));
     expect(address.window.to, DateTime(2026, 9, 5));
   });
+
+  test('une classe ou une rubrique illisible est ignorée, pas envoyée', () {
+    final address = FeesDashboardAddress.fromParams(const {
+      FeesDashboardAddress.classroomParam: 'xyz',
+      FeesDashboardAddress.feeCodesParam: 'TUITION,frais d’examen',
+    });
+    expect(address.filter.classroomId, isNull);
+    expect(address.filter.feeCodes, ['TUITION']);
+
+    const uuid = '0b6c2f0e-3d1a-4b5c-9e7f-1a2b3c4d5e6f';
+    expect(
+      FeesDashboardAddress.fromParams(const {
+        FeesDashboardAddress.classroomParam: uuid,
+      }).filter.classroomId,
+      uuid,
+    );
+  });
 }

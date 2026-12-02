@@ -79,11 +79,13 @@ class FeesKpiBand extends StatelessWidget {
       filledBackground: CurrencyTones.pave(block.currency),
       filledSecondaryInk: DashboardTones.encreSecondeValeur(accent),
       subline: subline,
-      trend: percent == null
+      // Une tendance nulle n'a pas de flèche : ni hausse ni baisse. L'encart
+      // « Tendance » la dit stable.
+      trend: percent == null || percent == 0
           ? null
           : EteeloKpiTrend(
-              rising: percent >= 0,
-              label: FeesLabels.percent(percent),
+              rising: percent > 0,
+              label: FeesLabels.percent(percent, l10n),
             ),
     );
   }

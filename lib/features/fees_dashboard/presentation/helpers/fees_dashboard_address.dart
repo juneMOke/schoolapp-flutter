@@ -31,6 +31,11 @@ class FeesDashboardAddress extends Equatable {
     pageParam,
   ];
 
+  static final _uuid = RegExp(
+    r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+  );
+  static final _feeCode = RegExp(r'^[A-Z0-9_]+$');
+
   final TillWindow window;
   final FeesPaymentsFilter filter;
   final int pageIndex;
@@ -72,14 +77,17 @@ class FeesDashboardAddress extends Equatable {
       filter: FeesPaymentsFilter(
         query: values[queryParam]?.trim() ?? '',
         currency: currency == 'USD' || currency == 'CDF' ? currency : null,
-        classroomId: classroom == null || classroom.isEmpty
-            ? null
-            : classroom == unassignedValue
+        // Une classe illisible serait refusée en 400 par le serveur, sans
+        // issue : elle est ignorée comme toute valeur retouchée à la main.
+        classroomId: classroom == unassignedValue
             ? FeesPaymentsFilter.unassignedClassroom
-            : classroom,
+            : classroom != null && _uuid.hasMatch(classroom)
+            ? classroom
+            : null,
         feeCodes: [
           for (final code in (values[feeCodesParam] ?? '').split(','))
-            if (code.trim().isNotEmpty) code.trim().toUpperCase(),
+            if (_feeCode.hasMatch(code.trim().toUpperCase()))
+              code.trim().toUpperCase(),
         ],
       ),
       pageIndex: page == null || page < 1 ? 0 : page - 1,

@@ -61,7 +61,11 @@ class FeesPaymentsFilters extends StatelessWidget {
           value: filter.currency ?? _all,
           items: [
             EteeloSelectItem(value: _all, label: l10n.feesFilterAllCurrencies),
-            for (final c in FeesLabels.currencyOrder.where(currencies.contains))
+            // La devise retenue reste choisissable même absente des blocs (une
+            // adresse partagée) : sinon le filtre serait actif sans se voir.
+            for (final c in FeesLabels.currencyOrder.where(
+              (c) => currencies.contains(c) || c == filter.currency,
+            ))
               EteeloSelectItem(
                 value: c,
                 label: FeesLabels.currencyName(c, l10n),

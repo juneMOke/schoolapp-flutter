@@ -10837,12 +10837,6 @@ abstract class AppLocalizations {
   /// **'What went into the drawer'**
   String get financeDashboardTabTillDescription;
 
-  /// No description provided for @financeTillReportBusy.
-  ///
-  /// In en, this message translates to:
-  /// **'{seconds, plural, one{A report is already being prepared. Try again in 1 second.} other{A report is already being prepared. Try again in {seconds} seconds.}}'**
-  String financeTillReportBusy(int seconds);
-
   /// No description provided for @financeTillRateValue.
   ///
   /// In en, this message translates to:
@@ -41770,7 +41764,7 @@ abstract class AppLocalizations {
   /// No description provided for @feesPaymentsUnsealed.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 without a sealed receipt} other{{count} without a sealed receipt}}'**
+  /// **'{count, plural, one{{count} without a sealed receipt} other{{count} without a sealed receipt}}'**
   String feesPaymentsUnsealed(int count);
 
   /// No description provided for @feesPaymentsLoading.
@@ -41986,8 +41980,14 @@ abstract class AppLocalizations {
   /// No description provided for @feesExportBusy.
   ///
   /// In en, this message translates to:
-  /// **'A report is already being prepared. Try again in a minute.'**
-  String get feesExportBusy;
+  /// **'{seconds, plural, =0{A report is already being prepared. Try again in a moment.} one{A report is already being prepared. Try again in {seconds} second.} other{A report is already being prepared. Try again in {seconds} seconds.}}'**
+  String feesExportBusy(int seconds);
+
+  /// No description provided for @feesPercentSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{sign}{value}%'**
+  String feesPercentSigned(String sign, String value);
 }
 
 class _AppLocalizationsDelegate

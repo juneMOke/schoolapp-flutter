@@ -72,13 +72,14 @@ class FeesDashboardViewState extends State<FeesDashboardView> {
   Future<void> _refresh() async {
     final window = context.read<FeesDashboardCubit>().state.window;
     final payments = context.read<FeesPaymentsCubit>().state;
-    FeesDashboardLocation.ask(
+    await FeesDashboardLocation.ask(
       context,
       FeesDashboardAddress(
         window: window,
         filter: payments.filter,
         pageIndex: payments.pageIndex,
       ),
+      force: true,
     );
   }
 

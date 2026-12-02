@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
+import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/error/report_line_cap.dart';
@@ -8,7 +9,7 @@ import 'package:school_app_flutter/features/documents/data/utils/content_disposi
 import 'package:school_app_flutter/features/fees_dashboard/domain/entities/fees_payments_filter.dart';
 import 'package:school_app_flutter/features/fees_dashboard/domain/repositories/fees_dashboard_repository.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/finance_till/till_window.dart';
-import 'package:school_app_flutter/features/finance/presentation/widgets/states/finance_stats_results_error_state.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/states/fees_payments_error_state.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/cash_report_viewer.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -74,20 +75,17 @@ class FeesExportErrorState extends StatelessWidget {
         message: l10n.feesExportTooLarge(cap.lines, cap.cap),
       );
     }
-    if (failure is TooManyRequestsFailure) {
+    if (failure case TooManyRequestsFailure(:final retryAfter)) {
+      // L'attente annoncée par le serveur (`Retry-After`) ; un rendu en cours
+      // s'attend, il ne se rejoue pas tout de suite.
       return EteeloErrorResult(
         type: EteeloErrorType.unknown,
         title: l10n.feesExportFailed,
-        message: l10n.feesExportBusy,
+        message: l10n.feesExportBusy(
+          (retryAfter ?? AppConstants.feesExportRetryFallback).inSeconds,
+        ),
       );
     }
-    if (EteeloErrorType.fromFailure(failure) == EteeloErrorType.forbidden) {
-      return EteeloErrorResult(
-        type: EteeloErrorType.forbidden,
-        title: l10n.feesPaymentsForbiddenTitle,
-        message: l10n.feesPaymentsForbidden,
-      );
-    }
-    return FinanceStatsResultsErrorState(failure: failure, onRetry: onRetry);
+    return FeesPaymentsErrorState(failure: failure, onRetry: onRetry);
   }
 }

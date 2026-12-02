@@ -161,5 +161,47 @@ void main() {
       ).called(1);
       await cubit.close();
     });
+
+    test(
+      'la même question déjà chargée n’est pas reposée, sauf forcée',
+      () async {
+        when(
+          () => repo.payments(
+            any(),
+            any(),
+            page: any(named: 'page'),
+            size: any(named: 'size'),
+          ),
+        ).thenAnswer((_) async => Right(pageOf(3)));
+        final cubit = FeesPaymentsCubit(repo, pageSize: 8);
+
+        await cubit.apply(window: const TillWindow.day(), pageIndex: 1);
+        await cubit.apply(window: const TillWindow.day(), pageIndex: 1);
+        verify(() => repo.payments(any(), any(), page: 1, size: 8)).called(1);
+
+        await cubit.apply(
+          window: const TillWindow.day(),
+          pageIndex: 1,
+          force: true,
+        );
+        verify(() => repo.payments(any(), any(), page: 1, size: 8)).called(1);
+        await cubit.close();
+      },
+    );
+  });
+
+  test('ensure ne recharge pas une fenêtre déjà affichée', () async {
+    when(
+      () => repo.dashboard(any()),
+    ).thenAnswer((_) async => Right(feesDashboardFixture()));
+    final cubit = FeesDashboardCubit(repo);
+
+    await cubit.load(const TillWindow.week());
+    await cubit.ensure(const TillWindow.week());
+    await cubit.ensure(const TillWindow.month());
+
+    verify(() => repo.dashboard(const TillWindow.week())).called(1);
+    verify(() => repo.dashboard(const TillWindow.month())).called(1);
+    await cubit.close();
   });
 }

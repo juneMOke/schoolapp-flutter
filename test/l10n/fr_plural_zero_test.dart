@@ -26,7 +26,8 @@ void main() {
     final l10n = AppLocalizationsFr();
     expect(l10n.boutiqueArticleCount(0), '0 article');
     expect(l10n.boutiqueOpenCartWithCount(0), 'Voir le panier, 0 article');
-    expect(l10n.financeTillReportBusy(0), contains('dans 0 seconde.'));
+    expect(l10n.feesExportBusy(0), contains('dans un instant.'));
+    expect(l10n.feesPaymentsUnsealed(0), '0 sans reçu scellé');
     expect(l10n.boutiqueArticleCount(1), '1 article');
     expect(l10n.boutiqueArticleCount(2), '2 articles');
   });

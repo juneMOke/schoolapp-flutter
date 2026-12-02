@@ -641,8 +641,6 @@ class AppDimensions {
 
   static const enrollmentDashboardInsightMinWidth = 250.0;
 
-  /// Carte « ce que les chiffres veulent dire » de la caisse (`flex 1 1 260`).
-  static const financeTillInsightMinWidth = 260.0;
   static const enrollmentDashboardInsightBadgeSize = 28.0;
 
   // ── Dépenses (spec « Dépenses ▸ Frais de fonctionnement ») ────────────────

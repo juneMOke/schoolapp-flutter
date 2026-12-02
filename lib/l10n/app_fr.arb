@@ -4301,15 +4301,6 @@
   "financeDashboardTabRecoveryDescription": "Ce qu'il reste à encaisser cette année",
   "financeDashboardTabTillLabel": "Caisse",
   "financeDashboardTabTillDescription": "Ce qui est entré dans le tiroir",
-  "financeTillReportBusy": "{seconds, plural, one{Un rapport est déjà en préparation. Réessayez dans {seconds} seconde.} other{Un rapport est déjà en préparation. Réessayez dans {seconds} secondes.}}",
-  "@financeTillReportBusy": {
-    "description": "429 : ce n'est ni une panne ni un refus, c'est un tour de file. Le bouton reste désarmé le temps annoncé plutôt que d'inviter à reproduire ce que le serveur vient de refuser.",
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "financeTillRateValue": "1 {base} = {value} {quote}",
   "@financeTillRateValue": {
     "description": "Le taux du jour, tel que l'école l'a saisi. CONTEXTE et non base de calcul : les montants croisés de l'écran sont convertis au taux DU REÇU, jamais à celui-ci.",
@@ -13890,7 +13881,7 @@
     }
   },
   "feesPaymentsUnit": "lignes",
-  "feesPaymentsUnsealed": "{count, plural, one{1 sans reçu scellé} other{{count} sans reçu scellé}}",
+  "feesPaymentsUnsealed": "{count, plural, one{{count} sans reçu scellé} other{{count} sans reçu scellé}}",
   "@feesPaymentsUnsealed": {
     "placeholders": {
       "count": {
@@ -13971,5 +13962,23 @@
       }
     }
   },
-  "feesExportBusy": "Un rapport est déjà en cours de préparation. Réessayez dans une minute."
+  "feesExportBusy": "{seconds, plural, =0{Un rapport est déjà en préparation. Réessayez dans un instant.} one{Un rapport est déjà en préparation. Réessayez dans {seconds} seconde.} other{Un rapport est déjà en préparation. Réessayez dans {seconds} secondes.}}",
+  "@feesExportBusy": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "feesPercentSigned": "{sign}{value} %",
+  "@feesPercentSigned": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

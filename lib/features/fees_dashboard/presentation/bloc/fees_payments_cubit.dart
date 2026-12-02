@@ -62,15 +62,29 @@ class FeesPaymentsCubit extends Cubit<FeesPaymentsState> {
   }) : super(const FeesPaymentsState());
 
   /// Pose toute la question d'un coup (ouverture, adresse, nouvelle fenêtre).
+  ///
+  /// La même question déjà chargée (ou en cours) n'est pas reposée, sauf
+  /// [force] : une adresse relue après coup ne recharge pas la liste.
   Future<void> apply({
     required TillWindow window,
     FeesPaymentsFilter? filter,
     int pageIndex = 0,
-  }) => _load(
-    window: window,
-    filter: filter ?? state.filter,
-    pageIndex: pageIndex < 0 ? 0 : pageIndex,
-  );
+    bool force = false,
+  }) {
+    final wanted = filter ?? state.filter;
+    final page = pageIndex < 0 ? 0 : pageIndex;
+    final settled =
+        state.status == FeesPaymentsStatus.loading ||
+        state.status == FeesPaymentsStatus.success;
+    if (!force &&
+        settled &&
+        window == state.window &&
+        wanted == state.filter &&
+        page == state.pageIndex) {
+      return Future.value();
+    }
+    return _load(window: window, filter: wanted, pageIndex: page);
+  }
 
   Future<void> setWindow(TillWindow window) {
     if (window == state.window && state.status != FeesPaymentsStatus.initial) {

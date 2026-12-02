@@ -69,4 +69,14 @@ class FeesDashboardCubit extends Cubit<FeesDashboardState> {
   }
 
   Future<void> retry() => load(state.window);
+
+  /// [load], sauf si cette fenêtre est déjà chargée ou en cours : un retour
+  /// arrière qui ne change que la liste ne recharge pas les chiffres.
+  Future<void> ensure(TillWindow window) {
+    final settled =
+        state.status == FeesDashboardStatus.loading ||
+        state.status == FeesDashboardStatus.success;
+    if (window == state.window && settled) return Future.value();
+    return load(window);
+  }
 }

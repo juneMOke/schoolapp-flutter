@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/components/dialogs/eteelo_pickers.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/entities/dashboard_window.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/finance_till/till_period.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/finance_till/till_window.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -103,12 +104,15 @@ class FeesPeriodFilter extends StatelessWidget {
     );
   }
 
-  /// Des bornes inversées sont remises dans l'ordre plutôt que refusées.
-  void _range(DateTime a, DateTime b) => onChanged(
-    a.isAfter(b)
-        ? TillWindow.custom(from: b, to: a)
-        : TillWindow.custom(from: a, to: b),
-  );
+  /// Des bornes inversées sont remises dans l'ordre plutôt que refusées ; une
+  /// plage plus longue que ce que le serveur accepte est raccourcie par le
+  /// début, au lieu de partir en 400 sans issue.
+  void _range(DateTime a, DateTime b) {
+    var (from, to) = a.isAfter(b) ? (b, a) : (a, b);
+    final earliest = DashboardWindow.earliestFrom(to);
+    if (from.isBefore(earliest)) from = earliest;
+    onChanged(TillWindow.custom(from: from, to: to));
+  }
 
   static String _labelOf(TillPeriod period, AppLocalizations l10n) =>
       switch (period) {
@@ -137,10 +141,18 @@ class _DateButton extends StatelessWidget {
     return OutlinedButton.icon(
       onPressed: () async {
         final now = DateTime.now();
+        final first = DateTime(now.year - 5);
+        // Une adresse peut porter une date hors des bornes du calendrier :
+        // elle est ramenée dedans plutôt que de faire échouer le sélecteur.
+        final initial = value.isBefore(first)
+            ? first
+            : value.isAfter(now)
+            ? now
+            : value;
         final picked = await showEteeloDatePicker(
           context: context,
-          initialDate: value,
-          firstDate: DateTime(now.year - 5),
+          initialDate: initial,
+          firstDate: first,
           lastDate: now,
         );
         if (picked != null) onPicked(picked);

@@ -21,7 +21,7 @@ import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 /// ## Pourquoi ce fichier vit dans `core`
 ///
 /// Les mêmes cinq surfaces se composaient déjà **deux fois**, à l'identique au
-/// ton près : dans `EnrollmentListingTones` et dans `FinanceTillTones`. Un
+/// ton près : dans `EnrollmentListingTones` et l’ancien `FinanceTillTones`. Un
 /// composant partagé — `BiModeSearchForm`, qui coiffe quatre écrans — ne peut
 /// en outre importer aucune des deux, puisqu'un fichier de `core` ne descend
 /// jamais dans `features`. Les écrire une fois ici est ce qui empêche qu'un

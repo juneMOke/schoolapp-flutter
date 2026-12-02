@@ -285,6 +285,11 @@ class AppConstants {
   /// Le serveur borne de 1 à 100 et refuse au-delà, sans écrêter.
   static const int feesPaymentsPageSize = 8;
 
+  /// L'attente annoncée quand un 429 de l'export n'a pas de `Retry-After` :
+  /// celle que le serveur pose lui-même. Dictée par le protocole, pas par la
+  /// motion — d'où sa place ici, hors des jetons d'animation.
+  static const Duration feesExportRetryFallback = Duration(seconds: 60);
+
   /// Pause après la dernière frappe de la recherche avant de relire la liste.
   static const Duration feesPaymentsSearchDebounce = Duration(
     milliseconds: 400,

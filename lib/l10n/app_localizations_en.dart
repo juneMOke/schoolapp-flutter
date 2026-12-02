@@ -6701,18 +6701,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financeDashboardTabTillDescription => 'What went into the drawer';
 
   @override
-  String financeTillReportBusy(int seconds) {
-    String _temp0 = intl.Intl.pluralLogic(
-      seconds,
-      locale: localeName,
-      other:
-          'A report is already being prepared. Try again in $seconds seconds.',
-      one: 'A report is already being prepared. Try again in 1 second.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String financeTillRateValue(String base, String value, String quote) {
     return '1 $base = $value $quote';
   }
@@ -27500,7 +27488,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count without a sealed receipt',
-      one: '1 without a sealed receipt',
+      one: '$count without a sealed receipt',
     );
     return '$_temp0';
   }
@@ -27624,6 +27612,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get feesExportBusy =>
-      'A report is already being prepared. Try again in a minute.';
+  String feesExportBusy(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other:
+          'A report is already being prepared. Try again in $seconds seconds.',
+      one: 'A report is already being prepared. Try again in $seconds second.',
+      zero: 'A report is already being prepared. Try again in a moment.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feesPercentSigned(String sign, String value) {
+    return '$sign$value%';
+  }
 }

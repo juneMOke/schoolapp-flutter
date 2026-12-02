@@ -4333,14 +4333,6 @@
   "financeDashboardTabRecoveryDescription": "What is still to be collected this year",
   "financeDashboardTabTillLabel": "Till",
   "financeDashboardTabTillDescription": "What went into the drawer",
-  "financeTillReportBusy": "{seconds, plural, one{A report is already being prepared. Try again in 1 second.} other{A report is already being prepared. Try again in {seconds} seconds.}}",
-  "@financeTillReportBusy": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "financeTillRateValue": "1 {base} = {value} {quote}",
   "@financeTillRateValue": {
     "placeholders": {
@@ -13818,7 +13810,7 @@
     }
   },
   "feesPaymentsUnit": "lines",
-  "feesPaymentsUnsealed": "{count, plural, one{1 without a sealed receipt} other{{count} without a sealed receipt}}",
+  "feesPaymentsUnsealed": "{count, plural, one{{count} without a sealed receipt} other{{count} without a sealed receipt}}",
   "@feesPaymentsUnsealed": {
     "placeholders": {
       "count": {
@@ -13899,5 +13891,23 @@
       }
     }
   },
-  "feesExportBusy": "A report is already being prepared. Try again in a minute."
+  "feesExportBusy": "{seconds, plural, =0{A report is already being prepared. Try again in a moment.} one{A report is already being prepared. Try again in {seconds} second.} other{A report is already being prepared. Try again in {seconds} seconds.}}",
+  "@feesExportBusy": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "feesPercentSigned": "{sign}{value}%",
+  "@feesPercentSigned": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }
