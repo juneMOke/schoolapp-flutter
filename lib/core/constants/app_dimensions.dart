@@ -1510,7 +1510,6 @@ class AppDimensions {
   static const treasuryReportCardsBelow = 760.0;
   static const treasuryFormatButtonHeight = exportButtonHeight;
   static const treasuryFormatButtonRadius = exportButtonRadius;
-  static const treasuryPaginationWidth = 300.0;
 
   /// « Reste en caisse » (B3) : encadré r14, montant 800 24.
   static const treasuryRemainingRadius = 14.0;

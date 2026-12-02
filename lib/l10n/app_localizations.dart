@@ -36234,12 +36234,6 @@ abstract class AppLocalizations {
   /// **'Next page'**
   String get treasuryPageNext;
 
-  /// No description provided for @treasuryPageOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Page {page} of {total}'**
-  String treasuryPageOf(int page, int total);
-
   /// No description provided for @subMenuTreasuryDashboard.
   ///
   /// In en, this message translates to:
@@ -39374,12 +39368,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{from}–{to} of {total} students'**
   String recoveryStudentsRange(int from, int to, int total);
-
-  /// No description provided for @recoveryStudentsPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Page {page} / {total}'**
-  String recoveryStudentsPage(int page, int total);
 
   /// No description provided for @recoveryStudentsEmptyToChase.
   ///

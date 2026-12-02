@@ -23689,11 +23689,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get treasuryPageNext => 'Page suivante';
 
   @override
-  String treasuryPageOf(int page, int total) {
-    return 'Page $page sur $total';
-  }
-
-  @override
   String get subMenuTreasuryDashboard => 'Tableau de bord';
 
   @override
@@ -26057,11 +26052,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String recoveryStudentsRange(int from, int to, int total) {
     return '$from–$to sur $total élèves';
-  }
-
-  @override
-  String recoveryStudentsPage(int page, int total) {
-    return 'Page $page / $total';
   }
 
   @override
