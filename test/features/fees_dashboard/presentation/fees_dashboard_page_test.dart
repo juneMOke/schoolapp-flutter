@@ -72,6 +72,38 @@ void main() {
     expect(h.address.containsKey('page'), isFalse);
   });
 
+  testWidgets('les numéros de page mènent à la page choisie', (tester) async {
+    when(
+      () => h.repository.payments(
+        any(),
+        any(),
+        page: any(named: 'page'),
+        size: any(named: 'size'),
+      ),
+    ).thenAnswer((call) async {
+      final json = feesPaymentsJson()
+        ..['page'] = call.namedArguments[#page]
+        ..['totalElements'] = 20
+        ..['totalPages'] = 3;
+      return Right(FeesDashboardWire.paymentsPage(json));
+    });
+
+    await h.pump(tester);
+    await tester.ensureVisible(find.text('3'));
+    await tester.tap(find.text('3'));
+    await tester.pumpAndSettle();
+
+    expect(h.address['page'], '3');
+    verify(
+      () => h.repository.payments(
+        any(),
+        any(),
+        page: 2,
+        size: any(named: 'size'),
+      ),
+    ).called(1);
+  });
+
   testWidgets('un 403 sur la liste laisse les chiffres à l’écran', (
     tester,
   ) async {

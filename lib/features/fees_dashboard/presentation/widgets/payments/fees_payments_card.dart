@@ -127,7 +127,7 @@ class FeesPaymentsCard extends StatelessWidget {
         state.status == FeesPaymentsStatus.loading ||
         state.status == FeesPaymentsStatus.initial;
     final cubit = context.read<FeesPaymentsCubit>();
-    return DataTableView(
+    final table = DataTableView(
       rows: [
         for (final payment in page.items)
           feesPaymentRow(
@@ -161,18 +161,25 @@ class FeesPaymentsCard extends StatelessWidget {
           label: l10n.feesPaymentsLines(page.totalElements),
           total: page.totalElements,
           unit: l10n.feesPaymentsUnit,
-          pagination: page.totalPages <= 1
-              ? null
-              : DataTablePaginationConfig(
-                  currentPage: state.pageIndex + 1,
-                  totalPages: page.totalPages,
-                  pageSize: cubit.pageSize,
-                  isLoading: loading,
-                  onPrevious: () => cubit.goToPage(state.pageIndex - 1),
-                  onNext: () => cubit.goToPage(state.pageIndex + 1),
-                ),
         ),
       ),
+    );
+    if (page.totalPages <= 1) return table;
+    // Les numéros de page, comme les listes d'inscription et le Recouvrement.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        table,
+        const SizedBox(height: AppDimensions.spacingS),
+        Center(
+          child: EteeloPageNumbers(
+            currentPage: state.pageIndex + 1,
+            totalPages: page.totalPages,
+            enabled: !loading,
+            onPageSelected: (p) => cubit.goToPage(p - 1),
+          ),
+        ),
+      ],
     );
   }
 
