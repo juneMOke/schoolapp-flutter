@@ -95,6 +95,7 @@ LocalStudentCharge _charge({
   // Nullable : `academic_year_id` l'est en base par construction, et c'est
   // précisément le cas que le solde imprimé oubliait.
   String? academicYearId = 'y-1',
+  String? dueAt,
 }) => LocalStudentCharge(
   id: id,
   studentId: 's-1',
@@ -106,6 +107,7 @@ LocalStudentCharge _charge({
   amountPaidPendingInCents: 0,
   currency: currency,
   status: StudentChargeStatus.due,
+  dueAt: dueAt,
 );
 
 void main() {
@@ -1700,6 +1702,91 @@ void main() {
       expect(classique, isNonNegative);
       expect(annuel, classique + 1);
       expect(lines[annuel], contains('CF-P4-000018'));
+    });
+  });
+
+  /// Audit FAC-16 / FAC-15 / FAC-14 : le papier s'arrête à SON versement.
+  group('arrêté à ce versement', () {
+    Future<void> otherPayment(String id, String paidAt, int amount) async {
+      await db.insert('payments', {
+        'id': id,
+        'client_uuid': id,
+        'student_id': 's-1',
+        'academic_year_id': 'y-1',
+        'method': 'CASH',
+        'paid_at': paidAt,
+        'sync_status': 'SYNCED',
+        'updated_at': 0,
+      });
+      await db.insert('payment_allocations', {
+        'id': 'a-$id',
+        'client_uuid': 'a-$id',
+        'payment_id': id,
+        'student_charge_id': 'c-1',
+        'fee_code': 'TUITION',
+        'student_charge_label': 'Frais scolaires',
+        'amount_in_cents': amount,
+        'currency': 'CDF',
+      });
+      await db.insert('payment_tenders', {
+        'id': 't-$id',
+        'client_uuid': 't-$id',
+        'payment_id': id,
+        'amount_in_cents': amount,
+        'currency': 'CDF',
+        'rate_micros': 1000000,
+        'pivot_currency': 'CDF',
+      });
+    }
+
+    setUp(() async {
+      await seedPayment(); // p-1, le 4 août à 14 h 07, 1 500 FC sur TUITION
+      await otherPayment('p-0', '2026-08-01T09:00:00.000', 20000);
+      // Payé APRÈS le ticket : ni dans l'historique, ni dans le solde.
+      await otherPayment('p-2', '2026-08-05T10:00:00.000', 50000);
+      when(() => finance.getCharges('s-1')).thenAnswer(
+        (_) async => Right([
+          // 20 000 + 150 000 + 50 000 payés aujourd'hui.
+          _charge(expected: 400000, paid: 220000, dueAt: '2026-08-01'),
+          // Échéance après le jour du versement : pas exigible ce jour-là.
+          _charge(
+            id: 'c-9',
+            feeCode: 'OM',
+            label: 'Organisation',
+            expected: 60000,
+            paid: 0,
+            dueAt: '2026-09-01',
+          ),
+        ]),
+      );
+    });
+
+    Future<TicketReceiptModel> build() async =>
+        (await repository.buildForPayment(
+          paymentId: 'p-1',
+          labels: _labels,
+        )).getOrElse(() => throw StateError('échec'));
+
+    test('le solde est celui juste après ce versement', () async {
+      final model = await build();
+      // 400 000 − (220 000 − 50 000 payés plus tard)
+      expect(model.remainingByCharge.single.amountInCents, 230000);
+    });
+
+    test('l historique ne montre pas les versements postérieurs', () async {
+      final model = await build();
+      expect(model.paymentHistory, hasLength(1));
+    });
+
+    test('l exigible restant est compté au jour du versement', () async {
+      final model = await build();
+      expect(model.exigibleAfter, MoneyBag.of(const [Money(230000, 'CDF')]));
+    });
+
+    test('premier papier : ORIGINAL ; ensuite : DUPLICATA', () async {
+      expect((await build()).printMention, TicketPrintMention.original);
+      await repository.markTicketPrinted('p-1');
+      expect((await build()).printMention, TicketPrintMention.duplicate);
     });
   });
 }

@@ -5773,7 +5773,7 @@
   "ticketRateLabel": "Taux",
   "ticketDerivedAmountPrefix": "soit",
   "ticketAdvanceLabel": "Avance (non imputée)",
-  "ticketBalanceLabel": "Solde restant à payer pour ce(s) frais",
+  "ticketBalanceLabel": "Solde de ces frais après ce versement",
   "ticketBalanceTotalLabel": "Total",
   "ticketHistoryLabel": "Historique des paiements",
   "ticketHistoryTotalLabel": "Total versé",
@@ -14378,5 +14378,9 @@
   "facturationDetailSettleExigibleAction": "Régler l'exigible",
   "paymentCorrectionCashEffectCancel": "Sortie de caisse aujourd'hui : {amount}, dans la caisse de chaque devise.",
   "@paymentCorrectionCashEffectCancel": {"placeholders": {"amount": {"type": "String"}}},
-  "paymentCorrectionCashEffectReplace": "La caisse d'aujourd'hui enregistre la sortie de l'ancien versement et l'entrée du nouveau."
+  "paymentCorrectionCashEffectReplace": "La caisse d'aujourd'hui enregistre la sortie de l'ancien versement et l'entrée du nouveau.",
+  "ticketOriginalMention": "Original",
+  "ticketDuplicateMention": "Duplicata",
+  "ticketExigibleLabel": "Exigible restant",
+  "ticketExigibleNoneLabel": "Échéances à jour"
 }

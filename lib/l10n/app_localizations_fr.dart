@@ -8636,7 +8636,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ticketAdvanceLabel => 'Avance (non imputée)';
 
   @override
-  String get ticketBalanceLabel => 'Solde restant à payer pour ce(s) frais';
+  String get ticketBalanceLabel => 'Solde de ces frais après ce versement';
 
   @override
   String get ticketBalanceTotalLabel => 'Total';
@@ -28079,4 +28079,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get paymentCorrectionCashEffectReplace =>
       'La caisse d\'aujourd\'hui enregistre la sortie de l\'ancien versement et l\'entrée du nouveau.';
+
+  @override
+  String get ticketOriginalMention => 'Original';
+
+  @override
+  String get ticketDuplicateMention => 'Duplicata';
+
+  @override
+  String get ticketExigibleLabel => 'Exigible restant';
+
+  @override
+  String get ticketExigibleNoneLabel => 'Échéances à jour';
 }

@@ -5689,7 +5689,7 @@
   "ticketRateLabel": "Rate",
   "ticketDerivedAmountPrefix": "i.e.",
   "ticketAdvanceLabel": "Advance (unallocated)",
-  "ticketBalanceLabel": "Remaining balance on these fees",
+  "ticketBalanceLabel": "Balance of these fees after this payment",
   "ticketBalanceTotalLabel": "Total",
   "ticketHistoryLabel": "Payment history",
   "ticketHistoryTotalLabel": "Total paid",
@@ -14208,5 +14208,9 @@
   "facturationDetailSettleExigibleAction": "Settle what is due",
   "paymentCorrectionCashEffectCancel": "Cash out today: {amount}, from the till of each currency.",
   "@paymentCorrectionCashEffectCancel": {"placeholders": {"amount": {"type": "String"}}},
-  "paymentCorrectionCashEffectReplace": "Today's till records the old payment going out and the new one coming in."
+  "paymentCorrectionCashEffectReplace": "Today's till records the old payment going out and the new one coming in.",
+  "ticketOriginalMention": "Original",
+  "ticketDuplicateMention": "Duplicate",
+  "ticketExigibleLabel": "Still due",
+  "ticketExigibleNoneLabel": "Instalments up to date"
 }

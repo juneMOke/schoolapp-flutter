@@ -280,6 +280,47 @@ class ProvisionalTicketDao {
     ];
   }
 
+  /// Les imputations des **autres** versements en vigueur de l'élève, avec
+  /// leur instant (audit FAC-16).
+  ///
+  /// Le ticket s'arrête à son versement : ce qui a été payé APRÈS lui ne doit
+  /// ni réduire le solde qu'il imprime, ni grossir son historique. La coupure
+  /// se fait en Dart, sur des instants lus — pas en SQL sur des chaînes, dont
+  /// l'ordre ne suit pas l'ordre du temps dès qu'une fraction de seconde est
+  /// présente d'un côté et pas de l'autre.
+  ///
+  /// Les lignes de transfert (correction de niveau) sont comprises : elles
+  /// comptent dans le payé d'une créance.
+  Future<List<TicketOtherAllocationRow>> findOtherAllocations({
+    required String studentId,
+    required String excludePaymentId,
+  }) async {
+    final rows = await _db.rawQuery(
+      '''
+      SELECT p.id AS payment_id,
+             p.paid_at AS paid_at,
+             a.student_charge_id AS charge_id,
+             a.amount_in_cents AS amount
+      FROM payments p
+      JOIN payment_allocations a ON a.payment_id = p.id
+      WHERE p.student_id = ?
+        AND p.id <> ?
+        AND a.student_charge_id IS NOT NULL
+        AND ${PaymentInForceSql.inForce('p')}
+      ''',
+      [studentId, excludePaymentId],
+    );
+    return [
+      for (final r in rows)
+        TicketOtherAllocationRow(
+          paymentId: (r['payment_id'] as String?) ?? '',
+          paidAt: (r['paid_at'] as String?) ?? '',
+          chargeId: (r['charge_id'] as String?) ?? '',
+          amountInCents: (r['amount'] as int?) ?? 0,
+        ),
+    ];
+  }
+
   /// Retient qu'un papier est SORTI pour ce versement.
   ///
   /// Écrit **uniquement** après une impression thermique réussie : c'est le seul
@@ -732,4 +773,20 @@ class TicketSchoolRow {
     phone: phone,
     tillPhone: tillPhone,
   );
+}
+
+/// Une imputation d'un autre versement de l'élève (voir
+/// [ProvisionalTicketDao.findOtherAllocations]).
+class TicketOtherAllocationRow {
+  final String paymentId;
+  final String paidAt;
+  final String chargeId;
+  final int amountInCents;
+
+  const TicketOtherAllocationRow({
+    required this.paymentId,
+    required this.paidAt,
+    required this.chargeId,
+    required this.amountInCents,
+  });
 }

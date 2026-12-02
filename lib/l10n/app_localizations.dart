@@ -13725,7 +13725,7 @@ abstract class AppLocalizations {
   /// No description provided for @ticketBalanceLabel.
   ///
   /// In en, this message translates to:
-  /// **'Remaining balance on these fees'**
+  /// **'Balance of these fees after this payment'**
   String get ticketBalanceLabel;
 
   /// No description provided for @ticketBalanceTotalLabel.
@@ -42345,6 +42345,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today\'s till records the old payment going out and the new one coming in.'**
   String get paymentCorrectionCashEffectReplace;
+
+  /// No description provided for @ticketOriginalMention.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get ticketOriginalMention;
+
+  /// No description provided for @ticketDuplicateMention.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get ticketDuplicateMention;
+
+  /// No description provided for @ticketExigibleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Still due'**
+  String get ticketExigibleLabel;
+
+  /// No description provided for @ticketExigibleNoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalments up to date'**
+  String get ticketExigibleNoneLabel;
 }
 
 class _AppLocalizationsDelegate

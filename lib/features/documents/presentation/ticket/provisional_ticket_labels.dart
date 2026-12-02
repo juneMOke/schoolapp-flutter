@@ -38,4 +38,8 @@ TicketLabels provisionalTicketLabels(AppLocalizations l10n) => TicketLabels(
   thanksNotice: l10n.ticketThanksNotice,
   editorNotice: l10n.ticketEditorNotice,
   editorSite: l10n.ticketEditorSite,
+  originalMention: l10n.ticketOriginalMention,
+  duplicateMention: l10n.ticketDuplicateMention,
+  exigibleLabel: l10n.ticketExigibleLabel,
+  exigibleNoneLabel: l10n.ticketExigibleNoneLabel,
 );

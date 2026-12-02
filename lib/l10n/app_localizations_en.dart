@@ -8562,7 +8562,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketAdvanceLabel => 'Advance (unallocated)';
 
   @override
-  String get ticketBalanceLabel => 'Remaining balance on these fees';
+  String get ticketBalanceLabel => 'Balance of these fees after this payment';
 
   @override
   String get ticketBalanceTotalLabel => 'Total';
@@ -27900,4 +27900,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paymentCorrectionCashEffectReplace =>
       'Today\'s till records the old payment going out and the new one coming in.';
+
+  @override
+  String get ticketOriginalMention => 'Original';
+
+  @override
+  String get ticketDuplicateMention => 'Duplicate';
+
+  @override
+  String get ticketExigibleLabel => 'Still due';
+
+  @override
+  String get ticketExigibleNoneLabel => 'Instalments up to date';
 }

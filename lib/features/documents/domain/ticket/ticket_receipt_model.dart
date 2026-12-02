@@ -221,6 +221,14 @@ class TicketReceiptModel extends Equatable {
   ///   N donnerait un cumul que plus aucun écran ne confirme.
   final List<TicketHistoryEntry> paymentHistory;
 
+  /// Premier papier ou réimpression (audit FAC-14) ; `null` : rien n'est dit.
+  final TicketPrintMention? printMention;
+
+  /// L'exigible restant **juste après ce versement**, au jour du versement,
+  /// par devise (audit FAC-15). `null` : non calculable, la ligne est omise ;
+  /// vide : « Échéances à jour ».
+  final MoneyBag? exigibleAfter;
+
   final TicketLabels labels;
 
   const TicketReceiptModel({
@@ -248,6 +256,8 @@ class TicketReceiptModel extends Equatable {
     this.remainingBalance,
     this.remainingByCharge = const <TicketAllocationLine>[],
     this.paymentHistory = const <TicketHistoryEntry>[],
+    this.printMention,
+    this.exigibleAfter,
     required this.labels,
   });
 
@@ -437,6 +447,12 @@ class TicketReceiptModel extends Equatable {
     remainingBalance,
     remainingByCharge,
     paymentHistory,
+    printMention,
+    exigibleAfter,
     labels,
   ];
 }
+
+/// Ce que dit le haut du papier : le premier tirage, ou un nouveau tirage
+/// d'un versement déjà imprimé sur cette tablette.
+enum TicketPrintMention { original, duplicate }
