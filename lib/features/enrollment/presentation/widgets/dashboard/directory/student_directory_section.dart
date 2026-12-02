@@ -1,7 +1,7 @@
 import 'package:school_app_flutter/core/components/cards/eteelo_stats_card.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_dashboard_tones.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/directory/student_directory_footer.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_table_footer.dart';
 import 'dart:async';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_navigation_helper.dart';
 
@@ -191,12 +191,12 @@ class _StudentDirectorySectionState extends State<StudentDirectorySection> {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        StudentDirectoryFooter(
+        EteeloTableFooter(
           range: l10n.dirPageRange(from, to, page.totalElements),
           currentPage: page.page + 1,
           totalPages: page.totalPages,
           onPageSelected: (p) => cubit.goToPage(p - 1),
-          exportNote: page.arrearsServed
+          note: page.arrearsServed
               ? l10n.dirExportNoteWithArrears
               : l10n.dirExportNote,
         ),

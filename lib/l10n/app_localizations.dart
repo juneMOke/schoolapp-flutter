@@ -41755,23 +41755,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No line} one{1 line} other{{count} lines}}'**
   String feesPaymentsLines(int count);
 
-  /// No description provided for @feesPaymentsUnit.
-  ///
-  /// In en, this message translates to:
-  /// **'lines'**
-  String get feesPaymentsUnit;
-
   /// No description provided for @feesPaymentsUnsealed.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} without a sealed receipt} other{{count} without a sealed receipt}}'**
   String feesPaymentsUnsealed(int count);
-
-  /// No description provided for @feesPaymentsLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading payments…'**
-  String get feesPaymentsLoading;
 
   /// No description provided for @feesPaymentsEmpty.
   ///
@@ -41856,12 +41844,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'collected by {name}'**
   String feesPaymentCollectedBy(String name);
-
-  /// No description provided for @feesPaymentOpenRecord.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the billing record'**
-  String get feesPaymentOpenRecord;
 
   /// No description provided for @feesPillPaid.
   ///
@@ -41988,6 +41970,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{sign}{value}%'**
   String feesPercentSigned(String sign, String value);
+
+  /// No description provided for @feesPaymentsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} lines'**
+  String feesPaymentsRange(int from, int to, int total);
+
+  /// No description provided for @feesFiltersReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get feesFiltersReset;
 }
 
 class _AppLocalizationsDelegate

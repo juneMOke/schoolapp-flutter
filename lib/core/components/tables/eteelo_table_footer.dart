@@ -5,22 +5,27 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
-/// Pied de la liste : la plage affichée et les pages numérotées côte à côte
-/// (empilées à l'étroit), puis ce que reprend l'export Excel.
-class StudentDirectoryFooter extends StatelessWidget {
+/// Pied d'une liste paginée : la plage affichée et les pages numérotées côte
+/// à côte (empilées à l'étroit), puis, s'il y en a une, une note (ce que
+/// reprend l'export…).
+class EteeloTableFooter extends StatelessWidget {
   final String range;
   final int currentPage;
   final int totalPages;
   final ValueChanged<int> onPageSelected;
-  final String exportNote;
+  final String? note;
 
-  const StudentDirectoryFooter({
+  /// `false` pendant un chargement : les numéros restent visibles, désarmés.
+  final bool enabled;
+
+  const EteeloTableFooter({
     super.key,
     required this.range,
     required this.currentPage,
     required this.totalPages,
     required this.onPageSelected,
-    required this.exportNote,
+    this.note,
+    this.enabled = true,
   });
 
   @override
@@ -34,6 +39,7 @@ class StudentDirectoryFooter extends StatelessWidget {
             currentPage: currentPage,
             totalPages: totalPages,
             onPageSelected: onPageSelected,
+            enabled: enabled,
           )
         : null;
     return Column(
@@ -64,11 +70,13 @@ class StudentDirectoryFooter extends StatelessWidget {
             );
           },
         ),
-        const SizedBox(height: AppSpacing.sm),
-        Text(
-          exportNote,
-          style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
-        ),
+        if (note case final note?) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            note,
+            style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
+          ),
+        ],
       ],
     );
   }

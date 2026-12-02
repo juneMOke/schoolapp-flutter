@@ -13880,7 +13880,6 @@
       }
     }
   },
-  "feesPaymentsUnit": "lignes",
   "feesPaymentsUnsealed": "{count, plural, one{{count} sans reçu scellé} other{{count} sans reçu scellé}}",
   "@feesPaymentsUnsealed": {
     "placeholders": {
@@ -13889,7 +13888,6 @@
       }
     }
   },
-  "feesPaymentsLoading": "Chargement des paiements…",
   "feesPaymentsEmpty": "Aucun paiement sur la période",
   "feesPaymentsEmptyFiltered": "Aucun paiement ne correspond à ces filtres",
   "feesPaymentsForbiddenTitle": "Liste nominative non autorisée",
@@ -13911,7 +13909,6 @@
       }
     }
   },
-  "feesPaymentOpenRecord": "Ouvrir la fiche de facturation",
   "feesPillPaid": "{label} · soldé",
   "@feesPillPaid": {
     "placeholders": {
@@ -13980,5 +13977,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "feesPaymentsRange": "{from}–{to} sur {total} lignes",
+  "@feesPaymentsRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "total": {"type": "int"}}},
+  "feesFiltersReset": "Effacer les filtres"
 }

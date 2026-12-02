@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_page_numbers.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/directory/student_directory_footer.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_table_footer.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 void main() {
@@ -14,12 +14,12 @@ void main() {
           home: Scaffold(
             body: SizedBox(
               width: width,
-              child: StudentDirectoryFooter(
+              child: EteeloTableFooter(
                 range: '1–8 sur 17 élèves',
                 currentPage: 1,
                 totalPages: pages,
                 onPageSelected: (_) {},
-                exportNote: 'Note export',
+                note: 'Note export',
               ),
             ),
           ),

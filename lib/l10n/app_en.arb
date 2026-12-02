@@ -13809,7 +13809,6 @@
       }
     }
   },
-  "feesPaymentsUnit": "lines",
   "feesPaymentsUnsealed": "{count, plural, one{{count} without a sealed receipt} other{{count} without a sealed receipt}}",
   "@feesPaymentsUnsealed": {
     "placeholders": {
@@ -13818,7 +13817,6 @@
       }
     }
   },
-  "feesPaymentsLoading": "Loading payments…",
   "feesPaymentsEmpty": "No payment over the period",
   "feesPaymentsEmptyFiltered": "No payment matches these filters",
   "feesPaymentsForbiddenTitle": "Named list not allowed",
@@ -13840,7 +13838,6 @@
       }
     }
   },
-  "feesPaymentOpenRecord": "Open the billing record",
   "feesPillPaid": "{label} · settled",
   "@feesPillPaid": {
     "placeholders": {
@@ -13909,5 +13906,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "feesPaymentsRange": "{from}–{to} of {total} lines",
+  "@feesPaymentsRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "total": {"type": "int"}}},
+  "feesFiltersReset": "Clear filters"
 }

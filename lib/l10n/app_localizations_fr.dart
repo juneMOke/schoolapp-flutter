@@ -27655,9 +27655,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get feesPaymentsUnit => 'lignes';
-
-  @override
   String feesPaymentsUnsealed(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -27667,9 +27664,6 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get feesPaymentsLoading => 'Chargement des paiements…';
 
   @override
   String get feesPaymentsEmpty => 'Aucun paiement sur la période';
@@ -27717,9 +27711,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String feesPaymentCollectedBy(String name) {
     return 'encaissé par $name';
   }
-
-  @override
-  String get feesPaymentOpenRecord => 'Ouvrir la fiche de facturation';
 
   @override
   String feesPillPaid(String label) {
@@ -27805,4 +27796,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String feesPercentSigned(String sign, String value) {
     return '$sign$value %';
   }
+
+  @override
+  String feesPaymentsRange(int from, int to, int total) {
+    return '$from–$to sur $total lignes';
+  }
+
+  @override
+  String get feesFiltersReset => 'Effacer les filtres';
 }

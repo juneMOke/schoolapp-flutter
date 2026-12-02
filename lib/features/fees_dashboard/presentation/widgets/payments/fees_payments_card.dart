@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_stats_card.dart';
-import 'package:school_app_flutter/core/components/tables/index.dart';
+import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_table_footer.dart';
+import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
+import 'package:school_app_flutter/features/fees_dashboard/domain/entities/fees_payments_filter.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/payments/fees_payments_table.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -116,68 +123,65 @@ class FeesPaymentsCard extends StatelessWidget {
     AppLocalizations l10n,
     FeesPaymentsState state,
   ) {
+    final cubit = context.read<FeesPaymentsCubit>();
     if (state.status == FeesPaymentsStatus.failure) {
       return FeesPaymentsErrorState(
         failure: state.failure!,
-        onRetry: context.read<FeesPaymentsCubit>().retry,
+        onRetry: cubit.retry,
       );
     }
-    final page = state.page ?? FeesPaymentsPage.empty;
+    final page = state.page;
     final loading =
         state.status == FeesPaymentsStatus.loading ||
         state.status == FeesPaymentsStatus.initial;
-    final cubit = context.read<FeesPaymentsCubit>();
-    final table = DataTableView(
-      rows: [
-        for (final payment in page.items)
-          feesPaymentRow(
-            payment,
-            l10n,
-            now: now(),
-            canOpen:
-                onOpenRecord != null &&
-                feesRecordIntent(payment, academicYearId) != null,
-            onOpen: () => onOpenRecord?.call(payment),
-          ),
-      ],
-      config: DataTableViewConfig(
-        isLoading: loading,
-        loadingLabel: l10n.feesPaymentsLoading,
-        emptyLabel: state.filter.isEmpty
-            ? l10n.feesPaymentsEmpty
-            : l10n.feesPaymentsEmptyFiltered,
-        semanticsLabel: l10n.feesPaymentsTitle,
-        density: DataTableDensity.compact,
-        phoneLayout: DataTablePhoneLayout.cards,
-        cardTitleColumn: 2,
-        columns: [
-          DataTableColumnDef(label: l10n.feesColumnDate, flex: 9),
-          DataTableColumnDef(label: l10n.feesColumnReceipt, flex: 11),
-          DataTableColumnDef(label: l10n.feesColumnStudent, flex: 20),
-          DataTableColumnDef(label: l10n.feesColumnSettled, flex: 18),
-          DataTableColumnDef(label: l10n.feesColumnAmount, flex: 10),
-        ],
-        footer: DataTableFooterConfig(
-          label: l10n.feesPaymentsLines(page.totalElements),
-          total: page.totalElements,
-          unit: l10n.feesPaymentsUnit,
-        ),
-      ),
-    );
-    if (page.totalPages <= 1) return table;
-    // Les numéros de page, comme les listes d'inscription et le Recouvrement.
+    // Pendant un chargement, la page précédente reste à l'écran (les numéros
+    // sont désarmés) ; seul le tout premier montre le squelette.
+    if (page == null) {
+      return const EteeloListSkeleton(
+        rowCount: AppConstants.feesPaymentsPageSize,
+      );
+    }
+    if (page.items.isEmpty) {
+      if (loading) {
+        return const EteeloListSkeleton(
+          rowCount: AppConstants.feesPaymentsPageSize,
+        );
+      }
+      final filtered = !state.filter.isEmpty;
+      return EteeloEmptyResult(
+        label: filtered
+            ? l10n.feesPaymentsEmptyFiltered
+            : l10n.feesPaymentsEmpty,
+        primaryAction: filtered
+            ? EteeloButton.secondary(
+                label: l10n.feesFiltersReset,
+                fullWidth: false,
+                onPressed: () => cubit.setFilter(FeesPaymentsFilter.none),
+              )
+            : null,
+      );
+    }
+    final from = state.pageIndex * cubit.pageSize + 1;
+    final to = from + page.items.length - 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        table,
-        const SizedBox(height: AppDimensions.spacingS),
-        Center(
-          child: EteeloPageNumbers(
-            currentPage: state.pageIndex + 1,
-            totalPages: page.totalPages,
-            enabled: !loading,
-            onPageSelected: (p) => cubit.goToPage(p - 1),
-          ),
+        FeesPaymentsTable(
+          payments: page.items,
+          now: now(),
+          onOpen: (payment) =>
+              onOpenRecord != null &&
+                  feesRecordIntent(payment, academicYearId) != null
+              ? () => onOpenRecord!(payment)
+              : null,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        EteeloTableFooter(
+          range: l10n.feesPaymentsRange(from, to, page.totalElements),
+          currentPage: state.pageIndex + 1,
+          totalPages: page.totalPages,
+          enabled: !loading,
+          onPageSelected: (p) => cubit.goToPage(p - 1),
         ),
       ],
     );

@@ -104,6 +104,37 @@ void main() {
     ).called(1);
   });
 
+  testWidgets('une liste filtrée vide propose d’effacer les filtres', (
+    tester,
+  ) async {
+    when(
+      () => h.repository.payments(
+        any(),
+        any(),
+        page: any(named: 'page'),
+        size: any(named: 'size'),
+      ),
+    ).thenAnswer((_) async {
+      final json = feesPaymentsJson()
+        ..['content'] = <Object>[]
+        ..['totalElements'] = 0
+        ..['totalPages'] = 0;
+      return Right(FeesDashboardWire.paymentsPage(json));
+    });
+
+    await h.pump(tester, query: 'devise=CDF');
+    expect(
+      find.text('Aucun paiement ne correspond à ces filtres'),
+      findsOneWidget,
+    );
+
+    await tester.ensureVisible(find.text('Effacer les filtres'));
+    await tester.tap(find.text('Effacer les filtres'));
+    await tester.pumpAndSettle();
+
+    expect(h.address.containsKey('devise'), isFalse);
+  });
+
   testWidgets('un 403 sur la liste laisse les chiffres à l’écran', (
     tester,
   ) async {

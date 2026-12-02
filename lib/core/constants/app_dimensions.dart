@@ -600,6 +600,11 @@ class AppDimensions {
   static const enrollmentDashboardSplitBarHeight = 16.0;
   static const enrollmentDashboardRowBarHeight = 9.0;
   static const enrollmentDashboardRowLabelWidth = 132.0;
+
+  /// Pastille d'une liste (`EteeloTonePill`) : arrondi plein, icône.
+  static const tonePillRadius = 999.0;
+  static const tonePillIconSize = 13.0;
+
   static const enrollmentDashboardPillRadius = 999.0;
 
   /// Rythme : barres à coins doux.
@@ -2086,4 +2091,13 @@ class AppDimensions {
 
   /// Le calendrier devant la légende de la période.
   static const feesCaptionIcon = 15.0;
+
+  /// Les colonnes de la liste des paiements, au modèle de la liste nominative
+  /// des inscriptions ; l'élève prend le reste, et la ligne défile de côté
+  /// sous la largeur plancher.
+  static const feesColDate = 112.0;
+  static const feesColReceipt = 124.0;
+  static const feesColSettled = 230.0;
+  static const feesColAmount = 128.0;
+  static const feesTableMinWidth = 860.0;
 }
