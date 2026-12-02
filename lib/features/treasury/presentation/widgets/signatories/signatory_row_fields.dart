@@ -130,7 +130,7 @@ class SignatoryRowFields extends StatelessWidget {
             label: l10n.treasurySignatoryName,
             placeholder: l10n.treasurySignatoryNameHint,
             enabled: enabled,
-            capitalization: EteeloTextCapitalization.words,
+            capitalization: EteeloTextCapitalization.upper,
             errorText: nameBad ? l10n.treasurySignatoryNameTooLong : null,
             onChanged: (_) => onChanged(),
           ),

@@ -49,7 +49,8 @@ class ValidatedYearSelector extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           FormFieldLabel(
-            label: l10n.yearValidated,
+            matchesInputLabel: true,
+            label: l10n.optionalFieldLabel(l10n.yearValidated),
             // Oui/Non = teinte neutre unique (bleu ardoise), pas de connotation.
             labelColor: isChanged ? AppColors.bleuArdoise : null,
             helpMessage: helpMessage,

@@ -1,3 +1,8 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_review_badge.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/re_registration/reenrollment_badges.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_chip.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_result_card.dart';
@@ -38,8 +43,17 @@ class EnrollmentResultCard extends StatelessWidget {
     // Candidat du vivier N-1 pas encore réinscrit → « À réinscrire » plutôt que
     // le statut brut PENDING (« En attente »), scopé à la page Réinscriptions.
     final isReCandidate = enrollment.isReenrollmentCandidate;
-    final fullName =
-        '${enrollment.student.lastName} ${enrollment.student.firstName}';
+    // R33 : Nom · Post-nom · Prénom, comme le tableau (la carte omettait le
+    // post-nom).
+    final fullName = PersonNameFormat.full(
+      lastName: enrollment.student.lastName,
+      surname: enrollment.student.surname,
+      firstName: enrollment.student.firstName,
+    );
+    final familyName = PersonNameFormat.full(
+      lastName: enrollment.student.lastName,
+      surname: enrollment.student.surname,
+    );
     // Pastille : un dossier RE distingue « En cours » (brouillon local pas
     // encore finalisé) de « Réinscrit » (finalisé/synchronisé) — axe
     // syncState, indépendant du statut métier ; PRE lit directement le statut
@@ -72,7 +86,7 @@ class EnrollmentResultCard extends StatelessWidget {
         variant: _avatarVariantForStatus(status),
       ),
       title: Text(
-        enrollment.student.lastName,
+        familyName,
         style: AppTypography.titleSmall.copyWith(
           color: AppColors.textPrimary,
           fontWeight: FontWeight.w600,
@@ -138,6 +152,31 @@ class EnrollmentResultCard extends StatelessWidget {
               label: l10n.enrollmentDraftBadge,
               size: StatusBadgeSize.small,
             ),
+          ),
+        if (enrollment.reenrollment case final info?) ...[
+          if (info.batchStatus != null && enrollment.enrollmentId.isEmpty)
+            ReenrollmentBatchBadge(info: info),
+          if (info.adjourned && enrollment.enrollmentId.isEmpty)
+            const AdjournedBadge(),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 180),
+            child: ArrearsBadge(info: info),
+          ),
+        ],
+        if (enrollment.reviewNote.isNotEmpty)
+          DossierReviewBadge(items: enrollment.reviewNote),
+        // R3 : « À compléter », les manques au survol.
+        if (enrollment.isIncomplete && !enrollment.isSuspended)
+          Tooltip(
+            message: l10n.dossierMissingList(
+              DossierGapLabels.join(l10n, enrollment.dossierGaps),
+            ),
+            child: const DossierIncompletePill(compact: true),
+          ),
+        if (enrollment.classroomName != null)
+          EteeloChip(
+            icon: Icons.meeting_room_outlined,
+            label: enrollment.classroomName!,
           ),
         EteeloChip(
           icon: Icons.cake_outlined,

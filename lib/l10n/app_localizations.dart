@@ -5936,6 +5936,12 @@ abstract class AppLocalizations {
   /// **'Keep editing'**
   String get wizardExitStayAction;
 
+  /// No description provided for @enrollmentFinalizeConfirmEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Final step'**
+  String get enrollmentFinalizeConfirmEyebrow;
+
   /// No description provided for @enrollmentFinalizeConfirmTitle.
   ///
   /// In en, this message translates to:
@@ -36228,12 +36234,6 @@ abstract class AppLocalizations {
   /// **'Next page'**
   String get treasuryPageNext;
 
-  /// No description provided for @treasuryPageOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Page {page} of {total}'**
-  String treasuryPageOf(int page, int total);
-
   /// No description provided for @subMenuTreasuryDashboard.
   ///
   /// In en, this message translates to:
@@ -39369,12 +39369,6 @@ abstract class AppLocalizations {
   /// **'{from}–{to} of {total} students'**
   String recoveryStudentsRange(int from, int to, int total);
 
-  /// No description provided for @recoveryStudentsPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Page {page} / {total}'**
-  String recoveryStudentsPage(int page, int total);
-
   /// No description provided for @recoveryStudentsEmptyToChase.
   ///
   /// In en, this message translates to:
@@ -40361,6 +40355,1942 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The installer is running. It will close the app and restart it; Windows may first ask for an administrator\'s approval.'**
   String get desktopUpdateWaitingInstaller;
+
+  /// No description provided for @phoneCountryCD.
+  ///
+  /// In en, this message translates to:
+  /// **'DR Congo'**
+  String get phoneCountryCD;
+
+  /// No description provided for @phoneCountryCG.
+  ///
+  /// In en, this message translates to:
+  /// **'Congo-Brazzaville'**
+  String get phoneCountryCG;
+
+  /// No description provided for @phoneCountryAO.
+  ///
+  /// In en, this message translates to:
+  /// **'Angola'**
+  String get phoneCountryAO;
+
+  /// No description provided for @phoneCountryRW.
+  ///
+  /// In en, this message translates to:
+  /// **'Rwanda'**
+  String get phoneCountryRW;
+
+  /// No description provided for @phoneCountryUG.
+  ///
+  /// In en, this message translates to:
+  /// **'Uganda'**
+  String get phoneCountryUG;
+
+  /// No description provided for @phoneCountryZM.
+  ///
+  /// In en, this message translates to:
+  /// **'Zambia'**
+  String get phoneCountryZM;
+
+  /// No description provided for @phoneCountryBE.
+  ///
+  /// In en, this message translates to:
+  /// **'Belgium'**
+  String get phoneCountryBE;
+
+  /// No description provided for @phoneCountryFR.
+  ///
+  /// In en, this message translates to:
+  /// **'France'**
+  String get phoneCountryFR;
+
+  /// No description provided for @phoneCountryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other country'**
+  String get phoneCountryOther;
+
+  /// No description provided for @phoneCountryPickerTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the country'**
+  String get phoneCountryPickerTooltip;
+
+  /// No description provided for @phoneNumberIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete number: {count} digits expected'**
+  String phoneNumberIncomplete(int count);
+
+  /// No description provided for @phoneNumberForeignInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete number: 8 to 15 digits, country code included'**
+  String get phoneNumberForeignInvalid;
+
+  /// No description provided for @longDateMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'January'**
+  String get longDateMonth1;
+
+  /// No description provided for @longDateMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'February'**
+  String get longDateMonth2;
+
+  /// No description provided for @longDateMonth3.
+  ///
+  /// In en, this message translates to:
+  /// **'March'**
+  String get longDateMonth3;
+
+  /// No description provided for @longDateMonth4.
+  ///
+  /// In en, this message translates to:
+  /// **'April'**
+  String get longDateMonth4;
+
+  /// No description provided for @longDateMonth5.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get longDateMonth5;
+
+  /// No description provided for @longDateMonth6.
+  ///
+  /// In en, this message translates to:
+  /// **'June'**
+  String get longDateMonth6;
+
+  /// No description provided for @longDateMonth7.
+  ///
+  /// In en, this message translates to:
+  /// **'July'**
+  String get longDateMonth7;
+
+  /// No description provided for @longDateMonth8.
+  ///
+  /// In en, this message translates to:
+  /// **'August'**
+  String get longDateMonth8;
+
+  /// No description provided for @longDateMonth9.
+  ///
+  /// In en, this message translates to:
+  /// **'September'**
+  String get longDateMonth9;
+
+  /// No description provided for @longDateMonth10.
+  ///
+  /// In en, this message translates to:
+  /// **'October'**
+  String get longDateMonth10;
+
+  /// No description provided for @longDateMonth11.
+  ///
+  /// In en, this message translates to:
+  /// **'November'**
+  String get longDateMonth11;
+
+  /// No description provided for @longDateMonth12.
+  ///
+  /// In en, this message translates to:
+  /// **'December'**
+  String get longDateMonth12;
+
+  /// No description provided for @longDatePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} {day}, {year}'**
+  String longDatePattern(String day, String month, String year);
+
+  /// No description provided for @longDateFirstDay.
+  ///
+  /// In en, this message translates to:
+  /// **'1'**
+  String get longDateFirstDay;
+
+  /// No description provided for @studentFirstNameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'First name (optional)'**
+  String get studentFirstNameOptional;
+
+  /// No description provided for @optionalStepLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional step.'**
+  String get optionalStepLead;
+
+  /// No description provided for @optionalStepTail.
+  ///
+  /// In en, this message translates to:
+  /// **'You can continue without filling it in: the record will be saved as “Enrolled — to complete” and the student billed as usual.'**
+  String get optionalStepTail;
+
+  /// No description provided for @optionalStepAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'The address can be completed later.'**
+  String get optionalStepAddress;
+
+  /// No description provided for @optionalStepPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'The previous year\'s information can be completed later.'**
+  String get optionalStepPreviousYear;
+
+  /// No description provided for @optionalStepGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a guardian, no number is recorded: no reminders and no parent portal access until the record is completed.'**
+  String get optionalStepGuardians;
+
+  /// No description provided for @optionalStepAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the birth certificate and report cards if the family brought them.'**
+  String get optionalStepAttachments;
+
+  /// No description provided for @enrollmentFinalConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm enrollment'**
+  String get enrollmentFinalConfirm;
+
+  /// No description provided for @enrollmentFinalSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get enrollmentFinalSaveChanges;
+
+  /// No description provided for @enrollmentFinalConfirmReenrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm re-enrollment'**
+  String get enrollmentFinalConfirmReenrollment;
+
+  /// No description provided for @dossierIncompleteStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled — to complete'**
+  String get dossierIncompleteStatus;
+
+  /// No description provided for @dossierIncompleteShort.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get dossierIncompleteShort;
+
+  /// No description provided for @dossierMissingSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {gaps}. The student is billed as usual.'**
+  String dossierMissingSentence(String gaps);
+
+  /// No description provided for @dossierMissingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {gaps}'**
+  String dossierMissingList(String gaps);
+
+  /// No description provided for @dossierNoGuardianWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a guardian, no number: no payment reminders and no parent portal.'**
+  String get dossierNoGuardianWarning;
+
+  /// No description provided for @dossierPrintedSheetInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'The printed sheet will invite the parent to complete the record.'**
+  String get dossierPrintedSheetInvites;
+
+  /// No description provided for @dossierGapFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'Student\'s first name'**
+  String get dossierGapFirstName;
+
+  /// No description provided for @dossierGapAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get dossierGapAddress;
+
+  /// No description provided for @dossierGapPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get dossierGapPreviousYear;
+
+  /// No description provided for @dossierGapGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get dossierGapGuardian;
+
+  /// No description provided for @summaryToCompleteNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete — not provided'**
+  String get summaryToCompleteNotProvided;
+
+  /// No description provided for @summaryToCompleteNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete — no guardian provided'**
+  String get summaryToCompleteNoGuardian;
+
+  /// No description provided for @listIncompleteShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete records'**
+  String get listIncompleteShortcut;
+
+  /// No description provided for @listDeactivatedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated only'**
+  String get listDeactivatedOnly;
+
+  /// No description provided for @listByClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get listByClassroom;
+
+  /// No description provided for @listAllClassrooms.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get listAllClassrooms;
+
+  /// No description provided for @listUnassignedClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get listUnassignedClassroom;
+
+  /// No description provided for @listIncompleteBilledNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These students are enrolled and billed as usual.'**
+  String get listIncompleteBilledNote;
+
+  /// No description provided for @listColumnClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get listColumnClassroom;
+
+  /// No description provided for @listColumnEnrolledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled on'**
+  String get listColumnEnrolledOn;
+
+  /// No description provided for @listStatusEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get listStatusEnrolled;
+
+  /// No description provided for @arrearsUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get arrearsUpToDate;
+
+  /// No description provided for @arrearsAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears {amount}'**
+  String arrearsAmount(String amount);
+
+  /// No description provided for @arrearsFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears {year}'**
+  String arrearsFilterLabel(String year);
+
+  /// No description provided for @arrearsFilterLabelNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year\'s arrears'**
+  String get arrearsFilterLabelNoYear;
+
+  /// No description provided for @arrearsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get arrearsFilterAll;
+
+  /// No description provided for @arrearsFilterWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With arrears'**
+  String get arrearsFilterWith;
+
+  /// No description provided for @arrearsFilterUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get arrearsFilterUpToDate;
+
+  /// No description provided for @arrearsFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'“With arrears” alone shows every student to remind.'**
+  String get arrearsFilterHint;
+
+  /// No description provided for @adjournedPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjourned · pending'**
+  String get adjournedPending;
+
+  /// No description provided for @previousArrearsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding — previous year'**
+  String get previousArrearsTitle;
+
+  /// No description provided for @previousArrearsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total arrears'**
+  String get previousArrearsTotal;
+
+  /// No description provided for @previousArrearsGrandTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total due (arrears + new year)'**
+  String get previousArrearsGrandTotal;
+
+  /// No description provided for @previousArrearsNotBlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears do not block re-enrollment: they remain due and appear in reminders.'**
+  String get previousArrearsNotBlocking;
+
+  /// No description provided for @classReenrollAdmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'{level}: {count, plural, =1{1 admitted to re-enroll} other{{count} admitted to re-enroll}} in {target}'**
+  String classReenrollAdmitted(String level, int count, String target);
+
+  /// No description provided for @classReenrollAdmittedNoLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student admitted to re-enroll} other{{count} students admitted to re-enroll}}'**
+  String classReenrollAdmittedNoLevel(int count);
+
+  /// No description provided for @classReenrollAdjournedExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 adjourned student excluded (second session)} other{{count} adjourned students excluded (second session)}}'**
+  String classReenrollAdjournedExcluded(int count);
+
+  /// No description provided for @classReenrollAlreadyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 already re-enrolled} other{{count} already re-enrolled}}'**
+  String classReenrollAlreadyDone(int count);
+
+  /// No description provided for @classReenrollAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enroll the class ({count})'**
+  String classReenrollAction(int count);
+
+  /// No description provided for @classReenrollDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Class re-enrolled'**
+  String get classReenrollDone;
+
+  /// No description provided for @classReenrollDialogEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrollment by class'**
+  String get classReenrollDialogEyebrow;
+
+  /// No description provided for @classReenrollDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Re-enroll 1 student} other{Re-enroll {count} students}}{target}'**
+  String classReenrollDialogTitle(int count, String target);
+
+  /// No description provided for @classReenrollDialogTargetSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **' in {target}'**
+  String classReenrollDialogTargetSuffix(String target);
+
+  /// No description provided for @classReenrollDialogExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Excluded: {names} — adjourned, to re-enroll one by one after the second session.'**
+  String classReenrollDialogExcluded(String names);
+
+  /// No description provided for @classReenrollDialogRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Records carried over as is (identity, address, guardians, registration number). Fees billed from the target level\'s scale; reductions to select again. Arrears remain due, without blocking.'**
+  String get classReenrollDialogRules;
+
+  /// No description provided for @classReenrollConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Re-enroll 1 student} other{Re-enroll {count} students}}'**
+  String classReenrollConfirm(int count);
+
+  /// No description provided for @classReenrollQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student re-enrolled} other{{count} students re-enrolled}}'**
+  String classReenrollQueued(int count);
+
+  /// No description provided for @classReenrollFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The class re-enrollment could not be saved. Try again.'**
+  String get classReenrollFailed;
+
+  /// No description provided for @cancel_reenroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel_reenroll;
+
+  /// No description provided for @reenrollBatchPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrollment waiting to be sent'**
+  String get reenrollBatchPending;
+
+  /// No description provided for @reenrollBatchDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolled {year}'**
+  String reenrollBatchDone(String year);
+
+  /// No description provided for @reenrollBatchRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrollment refused'**
+  String get reenrollBatchRejected;
+
+  /// No description provided for @adjournedManageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage adjourned students'**
+  String get adjournedManageAction;
+
+  /// No description provided for @adjournedManageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjourned students'**
+  String get adjournedManageTitle;
+
+  /// No description provided for @adjournedManageMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'An adjourned student is waiting for the second session: they are left out of the class re-enrollment and re-enroll alone, after the result.'**
+  String get adjournedManageMessage;
+
+  /// No description provided for @adjournedManageSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get adjournedManageSave;
+
+  /// No description provided for @adjournedManageNoLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to last year\'s enrollment unavailable: sync the device.'**
+  String get adjournedManageNoLink;
+
+  /// No description provided for @adjournedManageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjourned students saved.'**
+  String get adjournedManageSaved;
+
+  /// No description provided for @tdbIncompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Records to complete'**
+  String get tdbIncompleteTitle;
+
+  /// No description provided for @tdbIncompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student is enrolled with a record “to complete”} other{{count} students are enrolled with a record “to complete”}} (first name, address, previous year or guardian missing). They are billed as usual; without a guardian, no reminders and no parent portal.'**
+  String tdbIncompleteBody(int count);
+
+  /// No description provided for @tdbIncompleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'See records to complete'**
+  String get tdbIncompleteAction;
+
+  /// No description provided for @tdbArrearsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students with arrears'**
+  String get tdbArrearsTitle;
+
+  /// No description provided for @tdbArrearsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student from {year} still owes {amount} in total.} other{{count} students from {year} still owe {amount} in total.}} Arrears do not block re-enrollment: they are the basis of start-of-year reminders.'**
+  String tdbArrearsBody(int count, String year, String amount);
+
+  /// No description provided for @tdbArrearsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'See students with arrears'**
+  String get tdbArrearsAction;
+
+  /// No description provided for @tdbHeadcountDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{including 1 temporarily deactivated} other{including {count} temporarily deactivated}}'**
+  String tdbHeadcountDeactivated(int count);
+
+  /// No description provided for @tdbKpiNewStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'New students'**
+  String get tdbKpiNewStudents;
+
+  /// No description provided for @tdbKpiFormerStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Former students'**
+  String get tdbKpiFormerStudents;
+
+  /// No description provided for @tdbSourceModule.
+  ///
+  /// In en, this message translates to:
+  /// **'according to the Re-enrollment module'**
+  String get tdbSourceModule;
+
+  /// No description provided for @tdbSourceCheckbox.
+  ///
+  /// In en, this message translates to:
+  /// **'according to the “Former student” box ticked at first enrollment'**
+  String get tdbSourceCheckbox;
+
+  /// No description provided for @dirTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student list'**
+  String get dirTitle;
+
+  /// No description provided for @dirSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}} · year {year}'**
+  String dirSubtitle(int count, String year);
+
+  /// No description provided for @dirSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a student'**
+  String get dirSearchLabel;
+
+  /// No description provided for @dirSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name, post-name or first name'**
+  String get dirSearchHint;
+
+  /// No description provided for @dirFilterClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get dirFilterClass;
+
+  /// No description provided for @dirFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get dirFilterType;
+
+  /// No description provided for @dirFilterGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex'**
+  String get dirFilterGender;
+
+  /// No description provided for @dirFilterDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get dirFilterDossier;
+
+  /// No description provided for @dirFilterArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears'**
+  String get dirFilterArrears;
+
+  /// No description provided for @dirAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get dirAll;
+
+  /// No description provided for @dirAllFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get dirAllFeminine;
+
+  /// No description provided for @dirTypeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New student'**
+  String get dirTypeNew;
+
+  /// No description provided for @dirTypeFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Former student'**
+  String get dirTypeFormer;
+
+  /// No description provided for @dirGenderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get dirGenderFemale;
+
+  /// No description provided for @dirGenderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get dirGenderMale;
+
+  /// No description provided for @dirDossierComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get dirDossierComplete;
+
+  /// No description provided for @dirDossierIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get dirDossierIncomplete;
+
+  /// No description provided for @dirDossierDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get dirDossierDeactivated;
+
+  /// No description provided for @dirDossierNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian'**
+  String get dirDossierNoGuardian;
+
+  /// No description provided for @dirNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian'**
+  String get dirNoGuardian;
+
+  /// No description provided for @dirUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get dirUnassigned;
+
+  /// No description provided for @dirColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get dirColStudent;
+
+  /// No description provided for @dirColClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get dirColClass;
+
+  /// No description provided for @dirColType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get dirColType;
+
+  /// No description provided for @dirColGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get dirColGuardian;
+
+  /// No description provided for @dirColDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get dirColDossier;
+
+  /// No description provided for @dirEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches these criteria. Remove a filter or widen the time window.'**
+  String get dirEmpty;
+
+  /// No description provided for @dirReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get dirReset;
+
+  /// No description provided for @dirPageRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} students'**
+  String dirPageRange(int from, int to, int total);
+
+  /// No description provided for @dirPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get dirPrevious;
+
+  /// No description provided for @dirNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get dirNext;
+
+  /// No description provided for @dirExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get dirExportPdf;
+
+  /// No description provided for @dirExportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get dirExportExcel;
+
+  /// No description provided for @dirExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student list'**
+  String get dirExportTitle;
+
+  /// No description provided for @dirErrorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List unavailable offline'**
+  String get dirErrorNetworkTitle;
+
+  /// No description provided for @dirErrorNetworkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The student list is computed by the server. Check your connection, then try again.'**
+  String get dirErrorNetworkMessage;
+
+  /// No description provided for @dirErrorForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied'**
+  String get dirErrorForbiddenTitle;
+
+  /// No description provided for @dirErrorForbiddenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile cannot view this list. Contact the administrator.'**
+  String get dirErrorForbiddenMessage;
+
+  /// No description provided for @dirErrorServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be loaded'**
+  String get dirErrorServerTitle;
+
+  /// No description provided for @dirErrorServerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A server error occurred. Try again in a moment.'**
+  String get dirErrorServerMessage;
+
+  /// No description provided for @dirRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get dirRetry;
+
+  /// No description provided for @reinscTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrollment of former students'**
+  String get reinscTitle;
+
+  /// No description provided for @reinscSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students from {previous} expected · excluding the school\'s last class'**
+  String reinscSubtitle(String previous);
+
+  /// No description provided for @reinscRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate}% · re-enrollment rate'**
+  String reinscRate(int rate);
+
+  /// No description provided for @reinscReenrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolled'**
+  String get reinscReenrolled;
+
+  /// No description provided for @reinscReenrolledOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {expected} expected students'**
+  String reinscReenrolledOf(int expected);
+
+  /// No description provided for @reinscPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet re-enrolled'**
+  String get reinscPending;
+
+  /// No description provided for @reinscNotReenrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not re-enrolled'**
+  String get reinscNotReenrolled;
+
+  /// No description provided for @reinscAdjourned.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjourned'**
+  String get reinscAdjourned;
+
+  /// No description provided for @reinscAdjournedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'second session pending · counted apart'**
+  String get reinscAdjournedHint;
+
+  /// No description provided for @reinscDeadlineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}, students still pending will automatically become “Not re-enrolled” (distinct from “Deactivated”). Adjourned students are not, until the second session is decided.'**
+  String reinscDeadlineNote(String date);
+
+  /// No description provided for @reinscDeadlinePassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}, students who did not return are “Not re-enrolled” (distinct from “Deactivated”).'**
+  String reinscDeadlinePassed(String date);
+
+  /// No description provided for @reinscOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Re-enrollment'**
+  String get reinscOpen;
+
+  /// No description provided for @reinscPendingExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending students · Excel'**
+  String get reinscPendingExcel;
+
+  /// No description provided for @reinscPendingExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending re-enrollment'**
+  String get reinscPendingExportTitle;
+
+  /// No description provided for @guardianPhonesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers'**
+  String get guardianPhonesTitle;
+
+  /// No description provided for @guardianPhonesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 3'**
+  String guardianPhonesCount(int count);
+
+  /// No description provided for @guardianPhonePrimaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Main · reminders and parent portal'**
+  String get guardianPhonePrimaryHint;
+
+  /// No description provided for @guardianPhonePrimaryBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get guardianPhonePrimaryBadge;
+
+  /// No description provided for @guardianPhoneAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a number'**
+  String get guardianPhoneAdd;
+
+  /// No description provided for @guardianPhoneMakePrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Make main'**
+  String get guardianPhoneMakePrimary;
+
+  /// No description provided for @guardianPhoneRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get guardianPhoneRemove;
+
+  /// No description provided for @guardianPhoneOneParentRule.
+  ///
+  /// In en, this message translates to:
+  /// **'A number belongs to one parent only: an existing parent\'s number cannot be added to another.'**
+  String get guardianPhoneOneParentRule;
+
+  /// No description provided for @guardianPhoneOwnedInline.
+  ///
+  /// In en, this message translates to:
+  /// **'Already assigned to {parent}: cannot be added here.'**
+  String guardianPhoneOwnedInline(String parent);
+
+  /// No description provided for @guardianPhoneOwnedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number already assigned to another parent'**
+  String get guardianPhoneOwnedTitle;
+
+  /// No description provided for @guardianPhoneOwnedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Number {phone} already belongs to {parent}: it cannot be added to this guardian. Remove it or enter another number.'**
+  String guardianPhoneOwnedBody(String phone, String parent);
+
+  /// No description provided for @guardianPhoneRemoveThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this number'**
+  String get guardianPhoneRemoveThis;
+
+  /// No description provided for @guardianLinkSameParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Same parent: link their record'**
+  String get guardianLinkSameParent;
+
+  /// No description provided for @guardianPhoneSharedInDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'Already entered for another guardian of this student.'**
+  String get guardianPhoneSharedInDossier;
+
+  /// No description provided for @guardianHomonymTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A parent with the same name already exists'**
+  String get guardianHomonymTitle;
+
+  /// No description provided for @guardianHomonymBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{parent} · {phones}. If this is the same person, link their record to avoid a duplicate.'**
+  String guardianHomonymBody(String parent, String phones);
+
+  /// No description provided for @guardianHomonymLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link their record'**
+  String get guardianHomonymLink;
+
+  /// No description provided for @guardianHomonymDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the same person'**
+  String get guardianHomonymDismiss;
+
+  /// No description provided for @guardianAlreadyInDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'This parent is already a guardian of this student.'**
+  String get guardianAlreadyInDossier;
+
+  /// No description provided for @guardianFooterLinkExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an existing parent'**
+  String get guardianFooterLinkExisting;
+
+  /// No description provided for @guardianNewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a new guardian'**
+  String get guardianNewAction;
+
+  /// No description provided for @guardianLinkFooterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A parent already known to the school is linked: their details stay unique and shared between their children.'**
+  String get guardianLinkFooterHint;
+
+  /// No description provided for @dossierReviewBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'To check'**
+  String get dossierReviewBadge;
+
+  /// No description provided for @dossierReviewPhoneOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Number {phone} was not saved: it already belongs to {parent}.'**
+  String dossierReviewPhoneOwned(String phone, String parent);
+
+  /// No description provided for @dossierReviewUnknownOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'another parent'**
+  String get dossierReviewUnknownOwner;
+
+  /// No description provided for @returnDeactivatedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Already a student of the school, deactivated on {date}{classroom}. To avoid creating a second student, open their record and reactivate them: registration number, history, grades and payments are kept.'**
+  String returnDeactivatedLine(String date, String classroom);
+
+  /// No description provided for @returnDeactivatedClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **' · {classroom}'**
+  String returnDeactivatedClassroom(String classroom);
+
+  /// No description provided for @returnOpenRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Open their record'**
+  String get returnOpenRecord;
+
+  /// No description provided for @returnFormerStudentLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year\'s student, not yet re-enrolled: they come back through re-enrollment, which keeps their registration number and history.'**
+  String get returnFormerStudentLine;
+
+  /// No description provided for @returnOpenReenrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enroll them'**
+  String get returnOpenReenrollment;
+
+  /// No description provided for @remapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This student already exists on the server'**
+  String get remapTitle;
+
+  /// No description provided for @remapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The record was refused: the server recognises an existing student{matricule}. Link this record to that student: fees and payments recorded on the tablet follow, then the record is sent again.'**
+  String remapBody(String matricule);
+
+  /// No description provided for @remapMatricule.
+  ///
+  /// In en, this message translates to:
+  /// **' (registration number {number})'**
+  String remapMatricule(String number);
+
+  /// No description provided for @remapAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to this student'**
+  String get remapAction;
+
+  /// No description provided for @remapDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Record linked: it is being sent again.'**
+  String get remapDone;
+
+  /// No description provided for @remapAlreadyEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'This student already has this year\'s record on the tablet: open it and reactivate it if deactivated.'**
+  String get remapAlreadyEnrolled;
+
+  /// No description provided for @remapFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be saved. Try again.'**
+  String get remapFailed;
+
+  /// No description provided for @reinscDeadlineEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the date'**
+  String get reinscDeadlineEdit;
+
+  /// No description provided for @reinscDeadlineHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Date students become “Not re-enrolled”'**
+  String get reinscDeadlineHelp;
+
+  /// No description provided for @reinscDeadlineSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Date saved.'**
+  String get reinscDeadlineSaved;
+
+  /// No description provided for @reinscDeadlineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The date could not be saved. Check your connection, then try again.'**
+  String get reinscDeadlineFailed;
+
+  /// No description provided for @attachmentsStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachmentsStepTitle;
+
+  /// No description provided for @attachmentsStepCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachmentsStepCardTitle;
+
+  /// No description provided for @attachmentsStepSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth certificate, report cards and other record documents'**
+  String get attachmentsStepSubtitle;
+
+  /// No description provided for @attachmentsKindBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth certificate'**
+  String get attachmentsKindBirth;
+
+  /// No description provided for @attachmentsKindReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards'**
+  String get attachmentsKindReports;
+
+  /// No description provided for @attachmentsKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other document'**
+  String get attachmentsKindOther;
+
+  /// No description provided for @attachmentsNoFile.
+  ///
+  /// In en, this message translates to:
+  /// **'No file'**
+  String get attachmentsNoFile;
+
+  /// No description provided for @attachmentsFileCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file} other{{count} files}}'**
+  String attachmentsFileCount(int count);
+
+  /// No description provided for @attachmentsTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get attachmentsTakePhoto;
+
+  /// No description provided for @attachmentsPickFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file (PDF or image)'**
+  String get attachmentsPickFile;
+
+  /// No description provided for @attachmentsAddedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · added on {date}'**
+  String attachmentsAddedOn(String size, String date);
+
+  /// No description provided for @attachmentsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get attachmentsRemove;
+
+  /// No description provided for @attachmentsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be sent'**
+  String get attachmentsPending;
+
+  /// No description provided for @attachmentsRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get attachmentsRefused;
+
+  /// No description provided for @attachmentsRefusedFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format refused: only PDF, JPEG and PNG are accepted.'**
+  String get attachmentsRefusedFormat;
+
+  /// No description provided for @attachmentsRefusedQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit reached: 10 MB of documents per student and per year. Remove a document.'**
+  String get attachmentsRefusedQuota;
+
+  /// No description provided for @attachmentsRefusedOther.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused this document. Remove it and add it again.'**
+  String get attachmentsRefusedOther;
+
+  /// No description provided for @attachmentsAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be added.'**
+  String get attachmentsAddFailed;
+
+  /// No description provided for @attachmentsCaptureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} — add a document'**
+  String attachmentsCaptureTitle(String kind);
+
+  /// No description provided for @attachmentsTabletHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On a tablet, “Take a photo” opens the camera; “Choose a file” opens the files already saved.'**
+  String get attachmentsTabletHint;
+
+  /// No description provided for @attachmentsNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not provided'**
+  String get attachmentsNotProvided;
+
+  /// No description provided for @attachmentsPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get attachmentsPdf;
+
+  /// No description provided for @dirErrorBusyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Another document is being rendered'**
+  String get dirErrorBusyTitle;
+
+  /// No description provided for @dirErrorBusyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The server renders one document at a time. Try again in a moment.'**
+  String get dirErrorBusyMessage;
+
+  /// No description provided for @optionalFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} (optional)'**
+  String optionalFieldLabel(String label);
+
+  /// No description provided for @addressUnknownFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get addressUnknownFeminine;
+
+  /// No description provided for @addressUnknownMasculine.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get addressUnknownMasculine;
+
+  /// No description provided for @wizardExitEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Record in progress'**
+  String get wizardExitEyebrow;
+
+  /// No description provided for @wizardExitKeptMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps already saved stay as a draft; only unsaved changes on the current step will be lost.'**
+  String get wizardExitKeptMessage;
+
+  /// No description provided for @wizardExitFindHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To resume this record: Enrolments › First registration, filter on the « {status} » status.'**
+  String wizardExitFindHint(String status);
+
+  /// No description provided for @attachmentsReportCardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards for previous classes'**
+  String get attachmentsReportCardsTitle;
+
+  /// No description provided for @attachmentsReportCardsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {max} files per class.'**
+  String attachmentsReportCardsHint(int max);
+
+  /// No description provided for @attachmentsReportCardOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Report card · {level}'**
+  String attachmentsReportCardOf(String level);
+
+  /// No description provided for @attachmentsReportCardsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No previous class in this cycle: no report card to ask for.'**
+  String get attachmentsReportCardsNone;
+
+  /// No description provided for @attachmentsReportCardsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other report cards'**
+  String get attachmentsReportCardsOther;
+
+  /// No description provided for @attachmentsAlreadyOnFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Already on file'**
+  String get attachmentsAlreadyOnFile;
+
+  /// No description provided for @attachmentsFileCountOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max}'**
+  String attachmentsFileCountOf(int count, int max);
+
+  /// No description provided for @attachmentsRefusedLevelQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit reached: 10 MB of report cards for this class. Remove one.'**
+  String get attachmentsRefusedLevelQuota;
+
+  /// No description provided for @attachmentsRefusedPerLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'This class already has 5 report cards. Remove one.'**
+  String get attachmentsRefusedPerLevel;
+
+  /// No description provided for @attachmentsRefusedLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'This report card\'s class is not recognised. Remove it and add it again.'**
+  String get attachmentsRefusedLevel;
+
+  /// No description provided for @enrollmentDashboardDistributionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown by cycle and level'**
+  String get enrollmentDashboardDistributionTitle;
+
+  /// No description provided for @enrollmentDashboardDistributionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {cycles}, {levels}'**
+  String enrollmentDashboardDistributionSubtitle(
+    String when,
+    String cycles,
+    String levels,
+  );
+
+  /// No description provided for @enrollmentDashboardDistributionCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 cycle} other{{count} cycles}}'**
+  String enrollmentDashboardDistributionCycles(int count);
+
+  /// No description provided for @enrollmentDashboardDistributionLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 level} other{{count} levels}}'**
+  String enrollmentDashboardDistributionLevels(int count);
+
+  /// No description provided for @enrollmentDashboardDistributionToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled today'**
+  String get enrollmentDashboardDistributionToday;
+
+  /// No description provided for @enrollmentDashboardDistributionPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled over the period'**
+  String get enrollmentDashboardDistributionPeriod;
+
+  /// No description provided for @enrollmentDashboardCycleShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{students} · {percent}% of the total'**
+  String enrollmentDashboardCycleShare(String students, int percent);
+
+  /// No description provided for @enrollmentDashboardLevelShareOfCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the cycle'**
+  String enrollmentDashboardLevelShareOfCycle(int percent);
+
+  /// No description provided for @enrollmentDashboardCycleCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse {cycle}'**
+  String enrollmentDashboardCycleCollapse(String cycle);
+
+  /// No description provided for @enrollmentDashboardCycleExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand {cycle}'**
+  String enrollmentDashboardCycleExpand(String cycle);
+
+  /// No description provided for @dirExportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record.'**
+  String get dirExportNote;
+
+  /// No description provided for @dirExportNoteWithArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record, Arrears.'**
+  String get dirExportNoteWithArrears;
+
+  /// No description provided for @paginationGoToPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to page {page}'**
+  String paginationGoToPage(int page);
+
+  /// No description provided for @paginationCurrentPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}, current page'**
+  String paginationCurrentPage(int page);
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get exportPdf;
+
+  /// No description provided for @exportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get exportExcel;
+
+  /// No description provided for @exportOpenPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the PDF'**
+  String get exportOpenPdf;
+
+  /// No description provided for @exportOpenExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the Excel file'**
+  String get exportOpenExcel;
+
+  /// No description provided for @studentFileEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Student file · {year}'**
+  String studentFileEyebrow(String year);
+
+  /// No description provided for @studentFileCurrentYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Current year'**
+  String get studentFileCurrentYear;
+
+  /// No description provided for @studentFileClassToDefine.
+  ///
+  /// In en, this message translates to:
+  /// **'Class to be set'**
+  String get studentFileClassToDefine;
+
+  /// No description provided for @studentFilePhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ID photo'**
+  String get studentFilePhotoLabel;
+
+  /// No description provided for @studentFilePhotoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get studentFilePhotoAdd;
+
+  /// No description provided for @studentFilePhotoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the photo'**
+  String get studentFilePhotoChange;
+
+  /// No description provided for @studentFileBandStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get studentFileBandStatus;
+
+  /// No description provided for @studentFileStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment confirmed'**
+  String get studentFileStatusConfirmed;
+
+  /// No description provided for @studentFileStatusToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled — to complete'**
+  String get studentFileStatusToComplete;
+
+  /// No description provided for @studentFileStatusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated on {date}'**
+  String studentFileStatusSuspended(DateTime date);
+
+  /// No description provided for @studentFileBandStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get studentFileBandStudent;
+
+  /// No description provided for @studentFileBandAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get studentFileBandAge;
+
+  /// No description provided for @studentFileAgeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String studentFileAgeYears(int count);
+
+  /// No description provided for @studentFileBandGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Main guardian'**
+  String get studentFileBandGuardian;
+
+  /// No description provided for @studentFileBandGuardianNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get studentFileBandGuardianNone;
+
+  /// No description provided for @studentFileBandArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due {year}'**
+  String studentFileBandArrears(String year);
+
+  /// No description provided for @studentFileBandArrearsNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due'**
+  String get studentFileBandArrearsNoYear;
+
+  /// No description provided for @studentFileGapsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'File to complete'**
+  String get studentFileGapsTitle;
+
+  /// No description provided for @studentFileGapsSentence.
+  ///
+  /// In en, this message translates to:
+  /// **' — missing: {gaps}. The student is billed as usual.'**
+  String studentFileGapsSentence(String gaps);
+
+  /// No description provided for @studentFileGapsNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a guardian, no reminders and no parent portal.'**
+  String get studentFileGapsNoGuardian;
+
+  /// No description provided for @studentFileCompleteGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete: {gap}'**
+  String studentFileCompleteGap(String gap);
+
+  /// No description provided for @studentFileToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get studentFileToComplete;
+
+  /// No description provided for @studentFileSectionIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Student identity'**
+  String get studentFileSectionIdentity;
+
+  /// No description provided for @studentFileSectionAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get studentFileSectionAddress;
+
+  /// No description provided for @studentFileSectionSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Schooling'**
+  String get studentFileSectionSchooling;
+
+  /// No description provided for @studentFileSectionGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents / guardians'**
+  String get studentFileSectionGuardians;
+
+  /// No description provided for @studentFileSectionGuardiansCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents / guardians ({count})'**
+  String studentFileSectionGuardiansCount(int count);
+
+  /// No description provided for @studentFileSectionAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get studentFileSectionAttachments;
+
+  /// No description provided for @studentFileSectionFees.
+  ///
+  /// In en, this message translates to:
+  /// **'School fees'**
+  String get studentFileSectionFees;
+
+  /// No description provided for @studentFileSectionHasGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Section to complete'**
+  String get studentFileSectionHasGap;
+
+  /// No description provided for @studentFileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get studentFileEdit;
+
+  /// No description provided for @studentFileEditSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit: {section}'**
+  String studentFileEditSection(String section);
+
+  /// No description provided for @studentFileEditPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the previous year'**
+  String get studentFileEditPreviousYear;
+
+  /// No description provided for @studentFileAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get studentFileAdd;
+
+  /// No description provided for @studentFileEditAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the file'**
+  String get studentFileEditAll;
+
+  /// No description provided for @studentFileClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get studentFileClose;
+
+  /// No description provided for @studentFileBackToFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the file'**
+  String get studentFileBackToFile;
+
+  /// No description provided for @studentFileAddressComplement.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get studentFileAddressComplement;
+
+  /// No description provided for @studentFilePreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year · {year}'**
+  String studentFilePreviousYear(String year);
+
+  /// No description provided for @studentFilePreviousYearNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get studentFilePreviousYearNoYear;
+
+  /// No description provided for @studentFileTargetClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested class · {year}'**
+  String studentFileTargetClass(String year);
+
+  /// No description provided for @studentFileAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average obtained'**
+  String get studentFileAverage;
+
+  /// No description provided for @studentFileRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get studentFileRank;
+
+  /// No description provided for @studentFileNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian on file — no number, so no payment reminders and no parent portal.'**
+  String get studentFileNoGuardian;
+
+  /// No description provided for @studentFileAddGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a guardian'**
+  String get studentFileAddGuardian;
+
+  /// No description provided for @studentFileGuardianPrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get studentFileGuardianPrincipal;
+
+  /// No description provided for @studentFileColRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get studentFileColRelation;
+
+  /// No description provided for @studentFileColName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get studentFileColName;
+
+  /// No description provided for @studentFileColPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get studentFileColPhone;
+
+  /// No description provided for @studentFileColEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get studentFileColEmail;
+
+  /// No description provided for @studentFileCallNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {phone}'**
+  String studentFileCallNumber(String phone);
+
+  /// No description provided for @studentFileNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'not provided'**
+  String get studentFileNotProvided;
+
+  /// No description provided for @studentFileFeesColLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get studentFileFeesColLabel;
+
+  /// No description provided for @studentFileFeesColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get studentFileFeesColAmount;
+
+  /// No description provided for @studentFileFeesTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual total'**
+  String get studentFileFeesTotal;
+
+  /// No description provided for @studentFileFeesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule unavailable'**
+  String get studentFileFeesUnavailable;
+
+  /// No description provided for @studentFileFeesArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due for {year}: {amount} — does not prevent re-enrollment.'**
+  String studentFileFeesArrears(String year, String amount);
+
+  /// No description provided for @studentFileFeesArrearsNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due from last year: {amount} — does not prevent re-enrollment.'**
+  String studentFileFeesArrearsNoYear(String amount);
+
+  /// No description provided for @studentFileFeesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees follow the level\'s schedule; payments and receipts are in the student\'s account.'**
+  String get studentFileFeesNote;
+
+  /// No description provided for @studentFileLongDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String studentFileLongDate(DateTime date);
+
+  /// No description provided for @studentFileAttachmentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String studentFileAttachmentOpen(String name);
+
+  /// No description provided for @studentFileAttachmentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not on this device yet; it will open once downloaded.'**
+  String get studentFileAttachmentUnavailable;
+
+  /// No description provided for @studentFileAttachmentNotViewable.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of file cannot be displayed.'**
+  String get studentFileAttachmentNotViewable;
 }
 
 class _AppLocalizationsDelegate

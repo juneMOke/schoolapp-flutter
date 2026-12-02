@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -11,12 +12,18 @@ class FormFieldLabel extends StatefulWidget {
   final String helpMessage;
   final Color? labelColor;
 
+  /// Libellé au style d'`EteeloTextInput` (taille, couleur principale) :
+  /// pour un contrôle posé au milieu de champs de saisie. Désactivé par
+  /// défaut — le style historique reste celui des autres écrans.
+  final bool matchesInputLabel;
+
   const FormFieldLabel({
     super.key,
     required this.label,
     this.requiredField = false,
     this.helpMessage = '',
     this.labelColor,
+    this.matchesInputLabel = false,
   });
 
   @override
@@ -32,10 +39,15 @@ class _FormFieldLabelState extends State<FormFieldLabel> {
           child: RichText(
             text: TextSpan(
               text: widget.label,
-              style: AppTypography.labelFormMedium.copyWith(
-                fontWeight: FontWeight.w700,
-                color: widget.labelColor ?? AppColors.textSecondary,
-              ),
+              style: widget.matchesInputLabel
+                  ? FormFieldTypography.label(context).copyWith(
+                      color: widget.labelColor ?? AppColors.textPrimary,
+                      height: 1.3,
+                    )
+                  : AppTypography.labelFormMedium.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: widget.labelColor ?? AppColors.textSecondary,
+                    ),
               children: [
                 if (widget.requiredField)
                   const TextSpan(

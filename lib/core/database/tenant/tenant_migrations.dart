@@ -1,7 +1,10 @@
+import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
+import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/database/app_database.dart';
 import 'package:school_app_flutter/core/database/offline_schema.dart';
+import 'package:school_app_flutter/core/database/schema/enrollment_finance_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/academics_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/attendance_justification_schema.dart';
 import 'package:school_app_flutter/core/database/schema/evaluation_depot_schema.dart';
@@ -244,6 +247,114 @@ Future<void> migrateTenantDatabase(
   }
   if (upTo(89)) {
     await _expenseDeclaration(db);
+  }
+  if (upTo(90)) {
+    await _reenrollmentCohortV1(db);
+  }
+  if (upTo(91)) {
+    await _guardianPhonesV1(db);
+  }
+  if (upTo(92)) {
+    // Réinscription par classe (R23) : les lignes d'un lot, en attente puis
+    // tranchées ; l'issue N-1 posée à la main (R24). La cohorte porte le lien
+    // vers l'inscription N-1 : son marqueur s'efface pour la re-tirer.
+    await _createTables(db, reenrollmentBatchTables);
+    await _addColumnIfTable(
+      db,
+      'ref_previous_year_students',
+      'previous_enrollment_id',
+    );
+    await _forgetCohortMarker(db);
+  }
+  if (upTo(93)) {
+    // Pièces jointes du dossier de l'élève (R10). Création pure.
+    await _createTables(db, studentDocumentTables);
+  }
+  if (upTo(94)) {
+    // R9 : la source de « Ancien élève » descend avec l'école. Le marqueur du
+    // référentiel s'efface pour qu'il se re-tire en entier avec elle.
+    await _addColumnIfTable(db, 'ref_school', 'former_student_source');
+    final hasSyncMeta = (await db.rawQuery(
+      'PRAGMA table_info(sync_meta)',
+    )).isNotEmpty;
+    if (hasSyncMeta) {
+      await db.execute(
+        'DELETE FROM sync_meta '
+        "WHERE resource LIKE 'enrollment_referential%'",
+      );
+    }
+  }
+  if (upTo(95)) {
+    // Pièces jointes v2 : la classe d'un bulletin. Le flux
+    // `student.documents` descend désormais : rien à oublier, il part de zéro.
+    for (final column in ['school_level_id', 'level_key', 'level_name']) {
+      await _addColumnIfTable(db, 'student_documents', column);
+    }
+  }
+}
+
+/// v91 — tuteurs, refonte Inscriptions v1 (R11-R13) : numéros secondaires,
+/// tuteur principal stocké par élève, et la note « à vérifier » qu'un accusé
+/// pose sur un dossier dont un numéro appartenait déjà à un autre parent.
+///
+/// Aucun tuteur principal n'est déduit pour l'existant : l'écran retombe sur
+/// le premier tuteur tant qu'aucun n'est désigné, comme le serveur.
+Future<void> _guardianPhonesV1(DatabaseExecutor db) async {
+  await _createTables(db, [parentSecondaryPhonesTable]);
+  await _addColumnIfTable(
+    db,
+    'student_parent',
+    'primary_guardian',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final hasLinks = (await db.rawQuery(
+    'PRAGMA table_info(student_parent)',
+  )).isNotEmpty;
+  if (hasLinks) {
+    await db.execute(
+      'CREATE UNIQUE INDEX IF NOT EXISTS ux_primary_guardian_per_student '
+      'ON student_parent(student_id) WHERE primary_guardian = 1',
+    );
+  }
+  await _addColumnIfTable(db, 'enrollments', 'review_note');
+}
+
+/// v90 — réinscription, refonte Inscriptions v1 : la cohorte N-1 porte sa
+/// classe, l'issue N-1 (ajourné), « dernière classe », l'inscription de
+/// l'année cible, et le reste dû ligne par frais. Le marqueur de la cohorte
+/// est effacé pour qu'elle se re-tire avec ces champs.
+Future<void> _reenrollmentCohortV1(DatabaseExecutor db) async {
+  const table = 'ref_previous_year_students';
+  await _addColumnIfTable(db, table, 'previous_classroom_name');
+  await _addColumnIfTable(db, table, 'outcome');
+  await _addColumnIfTable(
+    db,
+    table,
+    'adjourned',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(
+    db,
+    table,
+    'last_level',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(db, table, 'reenrolled_enrollment_id');
+  await _createTables(db, [refPreviousYearBalanceLinesTable]);
+  await _forgetCohortMarker(db);
+}
+
+/// Efface le marqueur « cohorte complète » : la cohorte se re-tire en entier
+/// au prochain cycle, avec les champs qu'un palier vient d'ajouter.
+Future<void> _forgetCohortMarker(DatabaseExecutor db) async {
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      'DELETE FROM sync_meta '
+      "WHERE resource LIKE 'enrollment_reenrollment_cohort%'",
+    );
   }
 }
 

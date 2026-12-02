@@ -24,12 +24,14 @@ void main() {
       },
     );
 
-    test('isPersonalInfoValid retourne false quand firstName est vide', () {
+    // Prénom facultatif (R2, spec Inscriptions v1) : le dossier sera « à
+    // compléter », l'étape n'est pas bloquée.
+    test('isPersonalInfoValid : un prénom vide ne ferme pas l\'étape', () {
       final student = _buildStudentDetail(firstName: '   ');
 
       final result = EnrollmentStepperStateHelper.isPersonalInfoValid(student);
 
-      expect(result, isFalse);
+      expect(result, isTrue);
     });
 
     /// L'adresse complémentaire est facultative dans le formulaire ; le champ
@@ -46,12 +48,14 @@ void main() {
 
     /// Ce qui reste obligatoire : le quartier. Sans lui, ce test signerait
     /// l'abandon de toute validation d'adresse plutôt que celui d'un champ.
-    test('isAddressValid retourne false quand le quartier manque', () {
+    // Étape Adresse facultative (R2) : le quartier manquant rend le dossier
+    // « à compléter » (manque ADDRESS), il ne bloque plus.
+    test('isAddressValid : une adresse vide ne ferme pas l\'étape', () {
       final student = _buildStudentDetail(neighborhood: '', address: '');
 
       final result = EnrollmentStepperStateHelper.isAddressValid(student);
 
-      expect(result, isFalse);
+      expect(result, isTrue);
     });
 
     /// Dossier écrit avant la scission des deux champs : le quartier n'est

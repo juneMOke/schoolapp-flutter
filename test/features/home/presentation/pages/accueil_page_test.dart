@@ -133,12 +133,12 @@ void main() {
     // Résultats, Configuration et Agenda & Horaires (l'emploi du temps seul,
     // sans `calendar.read`) : page unique, au singulier.
     expect(find.text('1 page'), findsNWidgets(3));
-    // Inscriptions (Réinscription et Pré-inscription masquées par
-    // `kHiddenSubMenus`), Finances (tableau de bord + Facturations) et Contrôle
-    // des frais (tableau de bord + contrôle par frais) en ont deux.
-    expect(find.text('2 pages'), findsNWidgets(3));
-    // Classes et Disciplines en ont trois.
-    expect(find.text('3 pages'), findsNWidgets(2));
+    // Finances (tableau de bord + Facturations) et Contrôle des frais (tableau
+    // de bord + contrôle par frais) en ont deux.
+    expect(find.text('2 pages'), findsNWidgets(2));
+    // Inscriptions (Réinscription rétablie le 2026-11-30, Pré-inscription
+    // toujours masquée), Classes et Disciplines en ont trois.
+    expect(find.text('3 pages'), findsNWidgets(3));
     // Cours (emploi du temps, programme, journal, évaluations) en a quatre.
     expect(find.text('4 pages'), findsOneWidget);
   });
@@ -202,10 +202,10 @@ void main() {
     // 2 + 2 + 2 + 3 + 3 + 1 + 4 + 1 sous-modules (spec §03 ; Cours en a quatre
     // depuis le programme de cours et le journal de classe ; Finances redescendue
     // à 2, le Recouvrement ayant emporté sa page dans son propre module,
-    // où il en a depuis deux ; plus le pavé Configuration). Inscriptions est
-    // descendue de 4 à 2 : Réinscription et Pré-inscription sont masquées par
-    // décision produit (`kHiddenSubMenus`).
-    expect(find.byType(AccueilSubModulePill), findsNWidgets(19));
+    // où il en a depuis deux ; plus le pavé Configuration). Inscriptions en a
+    // trois : Réinscription rétablie le 2026-11-30, Pré-inscription masquée
+    // (`kHiddenSubMenus`).
+    expect(find.byType(AccueilSubModulePill), findsNWidgets(20));
   });
 
   /// L'accueil est le **seul** chemin vers `/dev/components` et

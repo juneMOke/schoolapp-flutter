@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/domain/entities/reenrollment_info.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_summary.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
@@ -45,6 +46,10 @@ EnrollmentSummary localItemToEnrollmentSummary(LocalEnrollmentListItem item) =>
       academicYearId: item.academicYearId,
       suspendedAt: item.suspendedAt,
       suspensionReason: item.suspensionReason,
+      dossierGaps: item.dossierGaps,
+      classroomId: item.classroomId,
+      classroomName: item.classroomName,
+      reviewNote: item.reviewNote,
       student: StudentSummary(
         id: item.studentId,
         firstName: item.firstName,
@@ -68,6 +73,7 @@ EnrollmentSummary reenrollmentCandidateToEnrollmentSummary(
   enrollmentId: '',
   enrollmentCode: c.matriculationNumber,
   status: 'PENDING',
+  reenrollment: reenrollmentInfoOf(c),
   student: StudentSummary(
     id: c.studentId,
     firstName: c.firstName,
@@ -102,3 +108,13 @@ EnrollmentSummary preEnrollmentCandidateToEnrollmentSummary(
     gender: c.gender?.toUpperCase() == 'FEMALE' ? Gender.female : Gender.male,
   ),
 );
+
+/// Ce que la cohorte N-1 dit de [c] pour la liste Réinscriptions.
+ReenrollmentInfo reenrollmentInfoOf(ReenrollmentCandidate c) =>
+    ReenrollmentInfo(
+      previousBalances: c.previousBalances,
+      adjourned: c.adjourned,
+      previousLevelName: c.previousSchoolLevelName,
+      previousClassroomName: c.previousClassroomName,
+      lastLevel: c.lastLevel,
+    );

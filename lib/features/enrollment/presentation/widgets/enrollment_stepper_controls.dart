@@ -8,11 +8,13 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_stepper_nav_button.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/session_write_gate.dart';
 
-/// Pied fixe du stepper d'inscription (PARCOURS 21) : fine bande sur une seule
-/// ligne — navigation à gauche, indicateur d'état au centre, actions à droite.
+/// Pied fixe du stepper d'inscription (PARCOURS 21, maquette v1) : une seule
+/// ligne — « Annuler » (1re étape) ou « Précédent » puis l'indicateur d'état à
+/// gauche, « Enregistrer » ✓ et « Continuer › » à droite, en taille normale.
 /// L'indicateur est masqué pour le résumé et pour l'étape Frais (lecture seule).
 class EnrollmentStepperControls extends StatelessWidget {
   final int currentStep;
@@ -26,6 +28,10 @@ class EnrollmentStepperControls extends StatelessWidget {
   final bool savingNow;
   final String saveLabel;
   final VoidCallback onPrevious;
+
+  /// Sortie du parcours, offerte à la première étape (même geste que la
+  /// croix de l'en-tête). `null` : pas d'« Annuler ».
+  final VoidCallback? onCancel;
   final VoidCallback onSave;
   final VoidCallback onContinue;
 
@@ -42,6 +48,7 @@ class EnrollmentStepperControls extends StatelessWidget {
     required this.savingNow,
     required this.saveLabel,
     required this.onPrevious,
+    this.onCancel,
     required this.onSave,
     required this.onContinue,
   });
@@ -53,7 +60,7 @@ class EnrollmentStepperControls extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
-        vertical: AppSpacing.xs,
+        vertical: AppSpacing.md,
       ),
       decoration: const BoxDecoration(
         color: AppColors.surfaceRaised,
@@ -91,10 +98,17 @@ class EnrollmentStepperControls extends StatelessWidget {
               label: l10n.previous,
               icon: Icons.arrow_back_rounded,
               onPressed: onPrevious,
-              size: EteeloButtonSize.compact,
+              size: EteeloButtonSize.regular,
               fullWidth: false,
             )
-          : null,
+          : onCancel == null
+          ? null
+          : (_) => EteeloButton.ghost(
+              label: l10n.cancel,
+              onPressed: onCancel,
+              size: EteeloButtonSize.regular,
+              fullWidth: false,
+            ),
       centerBuilder: showIndicator
           ? (_) => _SaveStatusIndicator(status: _status)
           : null,
@@ -102,7 +116,7 @@ class EnrollmentStepperControls extends StatelessWidget {
         if (showSaveAction)
           // Au dernier step, « Enregistrer » porte l'action Valider l'inscription :
           // bouton PRIMAIRE + icône check (proéminent). Sur les étapes
-          // intermédiaires, save reste secondaire (disquette).
+          // intermédiaires, save reste secondaire (coche, maquette v1).
           // Gel READ_ONLY (ADR-010) : seul Save/Valider écrit — la navigation
           // entre étapes reste libre (consultation du brouillon).
           (_) => PermissionGate.access(
@@ -114,15 +128,15 @@ class EnrollmentStepperControls extends StatelessWidget {
                       icon: Icons.check_circle_outline,
                       onPressed: canSave ? onSave : null,
                       isLoading: savingNow,
-                      size: EteeloButtonSize.compact,
+                      size: EteeloButtonSize.regular,
                       fullWidth: false,
                     )
                   : EteeloButton.secondary(
                       label: saveLabel,
-                      icon: Icons.save_outlined,
+                      icon: Icons.check_rounded,
                       onPressed: canSave ? onSave : null,
                       isLoading: savingNow,
-                      size: EteeloButtonSize.compact,
+                      size: EteeloButtonSize.regular,
                       fullWidth: false,
                     ),
             ),
@@ -134,9 +148,9 @@ class EnrollmentStepperControls extends StatelessWidget {
             label: isLast ? l10n.finish : l10n.next,
             icon: isLast
                 ? Icons.check_circle_outline
-                : Icons.arrow_forward_rounded,
+                : Icons.chevron_right_rounded,
             onPressed: canContinue ? onContinue : null,
-            size: EteeloButtonSize.compact,
+            size: EteeloButtonSize.regular,
             fullWidth: false,
           ),
       ],
@@ -148,7 +162,7 @@ class EnrollmentStepperControls extends StatelessWidget {
   Widget _buildCompactBar(AppLocalizations l10n) {
     final buttons = <Widget>[
       if (currentStep > 0)
-        _StepperNavButton(
+        EnrollmentStepperNavButton(
           icon: Icons.arrow_back_rounded,
           tooltip: l10n.previous,
           onPressed: onPrevious,
@@ -158,11 +172,11 @@ class EnrollmentStepperControls extends StatelessWidget {
         PermissionGate.access(
           kEnrollmentSubmitAccess,
           child: SessionWriteGate(
-            child: _StepperNavButton(
+            child: EnrollmentStepperNavButton(
               // Au dernier step, « Enregistrer » porte l'action Valider l'inscription :
               // icône check PRIMAIRE (terre cuite plein) pour la rendre proéminente.
-              // Sur les étapes intermédiaires, save reste secondaire (disquette).
-              icon: isLast ? Icons.check_circle_outline : Icons.save_outlined,
+              // Sur les étapes intermédiaires, save reste secondaire (coche, maquette v1).
+              icon: isLast ? Icons.check_circle_outline : Icons.check_rounded,
               tooltip: saveLabel,
               onPressed: canSave ? onSave : null,
               isLoading: savingNow,
@@ -171,7 +185,7 @@ class EnrollmentStepperControls extends StatelessWidget {
           ),
         ),
       if (!(isLast && showSaveAction))
-        _StepperNavButton(
+        EnrollmentStepperNavButton(
           icon: isLast
               ? Icons.check_circle_outline
               : Icons.arrow_forward_rounded,
@@ -252,82 +266,6 @@ class _SaveStatusIndicator extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Bouton-icône compact du pied mobile (icône seule + tooltip). `primary` =
-/// plein terre cuite (action suivante), sinon bordé bleu ardoise (Précédent /
-/// Enregistrer). Gère états désactivé et chargement.
-class _StepperNavButton extends StatelessWidget {
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback? onPressed;
-  final bool primary;
-  final bool isLoading;
-
-  const _StepperNavButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
-    this.primary = false,
-    this.isLoading = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final enabled = onPressed != null && !isLoading;
-
-    final Color background;
-    final Color foreground;
-    final ShapeBorder shape;
-    if (primary) {
-      background = enabled ? AppColors.terreCuite : AppColors.stateDisabled;
-      foreground = enabled ? AppColors.blancCasse : AppColors.textMuted;
-      shape = const CircleBorder();
-    } else {
-      background = AppColors.surface;
-      foreground = enabled ? AppColors.bleuArdoise : AppColors.textMuted;
-      shape = CircleBorder(
-        side: BorderSide(
-          color: enabled ? AppColors.bleuArdoise : AppColors.stateDisabled,
-          width: 1.5,
-        ),
-      );
-    }
-
-    final content = isLoading
-        ? SizedBox(
-            width: 18,
-            height: 18,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              valueColor: AlwaysStoppedAnimation<Color>(foreground),
-            ),
-          )
-        : Icon(icon, size: 20, color: foreground);
-
-    return Tooltip(
-      message: tooltip,
-      child: Semantics(
-        button: true,
-        enabled: enabled,
-        label: tooltip,
-        child: Material(
-          color: background,
-          shape: shape,
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: enabled ? onPressed : null,
-            customBorder: const CircleBorder(),
-            child: SizedBox(
-              width: AppDimensions.minTouchTarget,
-              height: AppDimensions.minTouchTarget,
-              child: Center(child: content),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

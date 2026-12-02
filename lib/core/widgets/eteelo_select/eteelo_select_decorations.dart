@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -26,10 +27,9 @@ class EteeloSelectLabel extends StatelessWidget {
             ),
         ],
       ),
-      style: AppTypography.labelFormLarge.copyWith(
-        color: AppColors.textPrimary,
-        height: 1.3,
-      ),
+      style: FormFieldTypography.label(
+        context,
+      ).copyWith(color: AppColors.textPrimary, height: 1.3),
     );
   }
 }

@@ -181,6 +181,23 @@ void main() {
       expect(enrollment['sourceRef'], isNull);
     });
 
+    // R2 : prénom facultatif. Le serveur le contraint « NULL ou non vide » :
+    // un prénom vide part en `null`, jamais en `''`.
+    test('un prénom vide part en null, sur l\'élève et l\'inscription', () {
+      final raw = tCommand.toJson();
+      final command = EnrollmentCommand.fromJson({
+        ...raw,
+        'student': {
+          ...(raw['student'] as Map<String, dynamic>),
+          'firstName': '  ',
+        },
+      });
+      final json = EnrollmentAggregateRequest(command).toJson();
+      expect((json['enrollment'] as Map)['firstName'], isNull);
+      expect((json['student'] as Map)['firstName'], isNull);
+      expect((json['student'] as Map).containsKey('firstName'), isTrue);
+    });
+
     test('sourceRef du payload transporté sur le contrat (RE = matricule)', () {
       const reCommand = EnrollmentCommand(
         enrollment: EnrollmentPayload(
@@ -356,6 +373,9 @@ void main() {
           'lastName',
           'surname',
           'phoneNumber',
+          // R11 (contrat v2) : la liste complète des numéros, principal en
+          // tête, dès qu'il y a un principal.
+          'phones',
           'relationshipType',
           'email',
         ]),

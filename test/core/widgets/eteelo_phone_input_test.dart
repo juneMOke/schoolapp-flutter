@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/widgets/phone_country_flag.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_phone_input.dart';
 
@@ -47,7 +48,13 @@ void main() {
       await pumpInput(tester);
 
       expect(find.text('+243'), findsOneWidget);
-      expect(find.text(PhoneCountry.congoDrc.flagEmoji), findsOneWidget);
+      // Drapeau en image : l'emoji sortait en lettres sur le bureau Linux.
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is PhoneCountryFlag && w.country == PhoneCountry.congoDrc,
+        ),
+        findsOneWidget,
+      );
       expect(
         find.text(PhoneCountry.congoDrc.exampleNationalNumber),
         findsOneWidget,

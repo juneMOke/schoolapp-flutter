@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -26,6 +27,9 @@ enum EteeloTextCapitalization {
 
   /// Première lettre du champ : « Absence non justifiée ».
   sentence,
+
+  /// Tout en majuscules : les noms de personne (« BANZA NGOY SAMUEL »).
+  upper,
 
   /// Aucune — la saisie part telle quelle.
   none,
@@ -237,6 +241,7 @@ class _EteeloTextInputState extends State<EteeloTextInput> {
         const WordCapitalizationInputFormatter(),
       EteeloTextCapitalization.sentence =>
         const SentenceCapitalizationInputFormatter(),
+      EteeloTextCapitalization.upper => const UpperCaseInputFormatter(),
       EteeloTextCapitalization.none || EteeloTextCapitalization.auto => null,
     };
     if (capitalizer == null) {
@@ -251,6 +256,7 @@ class _EteeloTextInputState extends State<EteeloTextInput> {
       switch (_resolvedCapitalization) {
         EteeloTextCapitalization.words => TextCapitalization.words,
         EteeloTextCapitalization.sentence => TextCapitalization.sentences,
+        EteeloTextCapitalization.upper => TextCapitalization.characters,
         EteeloTextCapitalization.none ||
         EteeloTextCapitalization.auto => TextCapitalization.none,
       };
@@ -352,10 +358,9 @@ class _EteeloTextInputState extends State<EteeloTextInput> {
             ),
         ],
       ),
-      style: AppTypography.labelFormLarge.copyWith(
-        color: AppColors.textPrimary,
-        height: 1.3,
-      ),
+      style: FormFieldTypography.label(
+        context,
+      ).copyWith(color: AppColors.textPrimary, height: 1.3),
     );
   }
 
@@ -381,10 +386,9 @@ class _EteeloTextInputState extends State<EteeloTextInput> {
       maxLines: widget.maxLines,
       textAlignVertical: TextAlignVertical.center,
       cursorColor: AppColors.bleuArdoise,
-      style: AppTypography.bodyMedium.copyWith(
-        color: AppColors.textPrimary,
-        height: 1.3,
-      ),
+      style: FormFieldTypography.value(
+        context,
+      ).copyWith(color: AppColors.textPrimary, height: 1.3),
       decoration: InputDecoration(
         isCollapsed: true,
         border: InputBorder.none,
@@ -394,10 +398,9 @@ class _EteeloTextInputState extends State<EteeloTextInput> {
         errorBorder: InputBorder.none,
         focusedErrorBorder: InputBorder.none,
         hintText: widget.placeholder,
-        hintStyle: AppTypography.bodyMedium.copyWith(
-          color: AppColors.textMuted,
-          height: 1.3,
-        ),
+        hintStyle: FormFieldTypography.value(
+          context,
+        ).copyWith(color: AppColors.textMuted, height: 1.3),
       ),
     );
 

@@ -3703,6 +3703,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardExitStayAction => 'Keep editing';
 
   @override
+  String get enrollmentFinalizeConfirmEyebrow => 'Final step';
+
+  @override
   String get enrollmentFinalizeConfirmTitle => 'Validate the enrollment?';
 
   @override
@@ -23525,11 +23528,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryPageNext => 'Next page';
 
   @override
-  String treasuryPageOf(int page, int total) {
-    return 'Page $page of $total';
-  }
-
-  @override
   String get subMenuTreasuryDashboard => 'Dashboard';
 
   @override
@@ -25877,11 +25875,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String recoveryStudentsPage(int page, int total) {
-    return 'Page $page / $total';
-  }
-
-  @override
   String get recoveryStudentsEmptyToChase =>
       'Every student is in good standing under this rule.';
 
@@ -26622,4 +26615,1255 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get desktopUpdateWaitingInstaller =>
       'The installer is running. It will close the app and restart it; Windows may first ask for an administrator\'s approval.';
+
+  @override
+  String get phoneCountryCD => 'DR Congo';
+
+  @override
+  String get phoneCountryCG => 'Congo-Brazzaville';
+
+  @override
+  String get phoneCountryAO => 'Angola';
+
+  @override
+  String get phoneCountryRW => 'Rwanda';
+
+  @override
+  String get phoneCountryUG => 'Uganda';
+
+  @override
+  String get phoneCountryZM => 'Zambia';
+
+  @override
+  String get phoneCountryBE => 'Belgium';
+
+  @override
+  String get phoneCountryFR => 'France';
+
+  @override
+  String get phoneCountryOther => 'Other country';
+
+  @override
+  String get phoneCountryPickerTooltip => 'Choose the country';
+
+  @override
+  String phoneNumberIncomplete(int count) {
+    return 'Incomplete number: $count digits expected';
+  }
+
+  @override
+  String get phoneNumberForeignInvalid =>
+      'Incomplete number: 8 to 15 digits, country code included';
+
+  @override
+  String get longDateMonth1 => 'January';
+
+  @override
+  String get longDateMonth2 => 'February';
+
+  @override
+  String get longDateMonth3 => 'March';
+
+  @override
+  String get longDateMonth4 => 'April';
+
+  @override
+  String get longDateMonth5 => 'May';
+
+  @override
+  String get longDateMonth6 => 'June';
+
+  @override
+  String get longDateMonth7 => 'July';
+
+  @override
+  String get longDateMonth8 => 'August';
+
+  @override
+  String get longDateMonth9 => 'September';
+
+  @override
+  String get longDateMonth10 => 'October';
+
+  @override
+  String get longDateMonth11 => 'November';
+
+  @override
+  String get longDateMonth12 => 'December';
+
+  @override
+  String longDatePattern(String day, String month, String year) {
+    return '$month $day, $year';
+  }
+
+  @override
+  String get longDateFirstDay => '1';
+
+  @override
+  String get studentFirstNameOptional => 'First name (optional)';
+
+  @override
+  String get optionalStepLead => 'Optional step.';
+
+  @override
+  String get optionalStepTail =>
+      'You can continue without filling it in: the record will be saved as “Enrolled — to complete” and the student billed as usual.';
+
+  @override
+  String get optionalStepAddress => 'The address can be completed later.';
+
+  @override
+  String get optionalStepPreviousYear =>
+      'The previous year\'s information can be completed later.';
+
+  @override
+  String get optionalStepGuardians =>
+      'Without a guardian, no number is recorded: no reminders and no parent portal access until the record is completed.';
+
+  @override
+  String get optionalStepAttachments =>
+      'Add the birth certificate and report cards if the family brought them.';
+
+  @override
+  String get enrollmentFinalConfirm => 'Confirm enrollment';
+
+  @override
+  String get enrollmentFinalSaveChanges => 'Save changes';
+
+  @override
+  String get enrollmentFinalConfirmReenrollment => 'Confirm re-enrollment';
+
+  @override
+  String get dossierIncompleteStatus => 'Enrolled — to complete';
+
+  @override
+  String get dossierIncompleteShort => 'To complete';
+
+  @override
+  String dossierMissingSentence(String gaps) {
+    return 'Missing: $gaps. The student is billed as usual.';
+  }
+
+  @override
+  String dossierMissingList(String gaps) {
+    return 'Missing: $gaps';
+  }
+
+  @override
+  String get dossierNoGuardianWarning =>
+      'Without a guardian, no number: no payment reminders and no parent portal.';
+
+  @override
+  String get dossierPrintedSheetInvites =>
+      'The printed sheet will invite the parent to complete the record.';
+
+  @override
+  String get dossierGapFirstName => 'Student\'s first name';
+
+  @override
+  String get dossierGapAddress => 'Address';
+
+  @override
+  String get dossierGapPreviousYear => 'Previous year';
+
+  @override
+  String get dossierGapGuardian => 'Guardian';
+
+  @override
+  String get summaryToCompleteNotProvided => 'To complete — not provided';
+
+  @override
+  String get summaryToCompleteNoGuardian =>
+      'To complete — no guardian provided';
+
+  @override
+  String get listIncompleteShortcut => 'Incomplete records';
+
+  @override
+  String get listDeactivatedOnly => 'Deactivated only';
+
+  @override
+  String get listByClassroom => 'By class';
+
+  @override
+  String get listAllClassrooms => 'All';
+
+  @override
+  String get listUnassignedClassroom => 'Not assigned';
+
+  @override
+  String get listIncompleteBilledNote =>
+      'These students are enrolled and billed as usual.';
+
+  @override
+  String get listColumnClassroom => 'Class';
+
+  @override
+  String get listColumnEnrolledOn => 'Enrolled on';
+
+  @override
+  String get listStatusEnrolled => 'Enrolled';
+
+  @override
+  String get arrearsUpToDate => 'Up to date';
+
+  @override
+  String arrearsAmount(String amount) {
+    return 'Arrears $amount';
+  }
+
+  @override
+  String arrearsFilterLabel(String year) {
+    return 'Arrears $year';
+  }
+
+  @override
+  String get arrearsFilterLabelNoYear => 'Previous year\'s arrears';
+
+  @override
+  String get arrearsFilterAll => 'All';
+
+  @override
+  String get arrearsFilterWith => 'With arrears';
+
+  @override
+  String get arrearsFilterUpToDate => 'Up to date';
+
+  @override
+  String get arrearsFilterHint =>
+      '“With arrears” alone shows every student to remind.';
+
+  @override
+  String get adjournedPending => 'Adjourned · pending';
+
+  @override
+  String get previousArrearsTitle => 'Outstanding — previous year';
+
+  @override
+  String get previousArrearsTotal => 'Total arrears';
+
+  @override
+  String get previousArrearsGrandTotal => 'Total due (arrears + new year)';
+
+  @override
+  String get previousArrearsNotBlocking =>
+      'Arrears do not block re-enrollment: they remain due and appear in reminders.';
+
+  @override
+  String classReenrollAdmitted(String level, int count, String target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count admitted to re-enroll',
+      one: '1 admitted to re-enroll',
+    );
+    return '$level: $_temp0 in $target';
+  }
+
+  @override
+  String classReenrollAdmittedNoLevel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students admitted to re-enroll',
+      one: '1 student admitted to re-enroll',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classReenrollAdjournedExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adjourned students excluded (second session)',
+      one: '1 adjourned student excluded (second session)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classReenrollAlreadyDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count already re-enrolled',
+      one: '1 already re-enrolled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classReenrollAction(int count) {
+    return 'Re-enroll the class ($count)';
+  }
+
+  @override
+  String get classReenrollDone => 'Class re-enrolled';
+
+  @override
+  String get classReenrollDialogEyebrow => 'Re-enrollment by class';
+
+  @override
+  String classReenrollDialogTitle(int count, String target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Re-enroll $count students',
+      one: 'Re-enroll 1 student',
+    );
+    return '$_temp0$target';
+  }
+
+  @override
+  String classReenrollDialogTargetSuffix(String target) {
+    return ' in $target';
+  }
+
+  @override
+  String classReenrollDialogExcluded(String names) {
+    return 'Excluded: $names — adjourned, to re-enroll one by one after the second session.';
+  }
+
+  @override
+  String get classReenrollDialogRules =>
+      'Records carried over as is (identity, address, guardians, registration number). Fees billed from the target level\'s scale; reductions to select again. Arrears remain due, without blocking.';
+
+  @override
+  String classReenrollConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Re-enroll $count students',
+      one: 'Re-enroll 1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classReenrollQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students re-enrolled',
+      one: '1 student re-enrolled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classReenrollFailed =>
+      'The class re-enrollment could not be saved. Try again.';
+
+  @override
+  String get cancel_reenroll => 'Cancel';
+
+  @override
+  String get reenrollBatchPending => 'Re-enrollment waiting to be sent';
+
+  @override
+  String reenrollBatchDone(String year) {
+    return 'Re-enrolled $year';
+  }
+
+  @override
+  String get reenrollBatchRejected => 'Re-enrollment refused';
+
+  @override
+  String get adjournedManageAction => 'Manage adjourned students';
+
+  @override
+  String get adjournedManageTitle => 'Adjourned students';
+
+  @override
+  String get adjournedManageMessage =>
+      'An adjourned student is waiting for the second session: they are left out of the class re-enrollment and re-enroll alone, after the result.';
+
+  @override
+  String get adjournedManageSave => 'Save';
+
+  @override
+  String get adjournedManageNoLink =>
+      'Link to last year\'s enrollment unavailable: sync the device.';
+
+  @override
+  String get adjournedManageSaved => 'Adjourned students saved.';
+
+  @override
+  String get tdbIncompleteTitle => 'Records to complete';
+
+  @override
+  String tdbIncompleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students are enrolled with a record “to complete”',
+      one: '1 student is enrolled with a record “to complete”',
+    );
+    return '$_temp0 (first name, address, previous year or guardian missing). They are billed as usual; without a guardian, no reminders and no parent portal.';
+  }
+
+  @override
+  String get tdbIncompleteAction => 'See records to complete';
+
+  @override
+  String get tdbArrearsTitle => 'Students with arrears';
+
+  @override
+  String tdbArrearsBody(int count, String year, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students from $year still owe $amount in total.',
+      one: '1 student from $year still owes $amount in total.',
+    );
+    return '$_temp0 Arrears do not block re-enrollment: they are the basis of start-of-year reminders.';
+  }
+
+  @override
+  String get tdbArrearsAction => 'See students with arrears';
+
+  @override
+  String tdbHeadcountDeactivated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'including $count temporarily deactivated',
+      one: 'including 1 temporarily deactivated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tdbKpiNewStudents => 'New students';
+
+  @override
+  String get tdbKpiFormerStudents => 'Former students';
+
+  @override
+  String get tdbSourceModule => 'according to the Re-enrollment module';
+
+  @override
+  String get tdbSourceCheckbox =>
+      'according to the “Former student” box ticked at first enrollment';
+
+  @override
+  String get dirTitle => 'Student list';
+
+  @override
+  String dirSubtitle(int count, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0 · year $year';
+  }
+
+  @override
+  String get dirSearchLabel => 'Search a student';
+
+  @override
+  String get dirSearchHint => 'Last name, post-name or first name';
+
+  @override
+  String get dirFilterClass => 'Class';
+
+  @override
+  String get dirFilterType => 'Type';
+
+  @override
+  String get dirFilterGender => 'Sex';
+
+  @override
+  String get dirFilterDossier => 'Record';
+
+  @override
+  String get dirFilterArrears => 'Arrears';
+
+  @override
+  String get dirAll => 'All';
+
+  @override
+  String get dirAllFeminine => 'All';
+
+  @override
+  String get dirTypeNew => 'New student';
+
+  @override
+  String get dirTypeFormer => 'Former student';
+
+  @override
+  String get dirGenderFemale => 'Girl';
+
+  @override
+  String get dirGenderMale => 'Boy';
+
+  @override
+  String get dirDossierComplete => 'Complete';
+
+  @override
+  String get dirDossierIncomplete => 'To complete';
+
+  @override
+  String get dirDossierDeactivated => 'Deactivated';
+
+  @override
+  String get dirDossierNoGuardian => 'No guardian';
+
+  @override
+  String get dirNoGuardian => 'No guardian';
+
+  @override
+  String get dirUnassigned => 'Not assigned';
+
+  @override
+  String get dirColStudent => 'Student';
+
+  @override
+  String get dirColClass => 'Class';
+
+  @override
+  String get dirColType => 'Type';
+
+  @override
+  String get dirColGuardian => 'Guardian';
+
+  @override
+  String get dirColDossier => 'Record';
+
+  @override
+  String get dirEmpty =>
+      'No student matches these criteria. Remove a filter or widen the time window.';
+
+  @override
+  String get dirReset => 'Reset';
+
+  @override
+  String dirPageRange(int from, int to, int total) {
+    return '$from–$to of $total students';
+  }
+
+  @override
+  String get dirPrevious => 'Previous page';
+
+  @override
+  String get dirNext => 'Next page';
+
+  @override
+  String get dirExportPdf => 'PDF';
+
+  @override
+  String get dirExportExcel => 'Excel';
+
+  @override
+  String get dirExportTitle => 'Student list';
+
+  @override
+  String get dirErrorNetworkTitle => 'List unavailable offline';
+
+  @override
+  String get dirErrorNetworkMessage =>
+      'The student list is computed by the server. Check your connection, then try again.';
+
+  @override
+  String get dirErrorForbiddenTitle => 'Access denied';
+
+  @override
+  String get dirErrorForbiddenMessage =>
+      'Your profile cannot view this list. Contact the administrator.';
+
+  @override
+  String get dirErrorServerTitle => 'The list could not be loaded';
+
+  @override
+  String get dirErrorServerMessage =>
+      'A server error occurred. Try again in a moment.';
+
+  @override
+  String get dirRetry => 'Try again';
+
+  @override
+  String get reinscTitle => 'Re-enrollment of former students';
+
+  @override
+  String reinscSubtitle(String previous) {
+    return 'Students from $previous expected · excluding the school\'s last class';
+  }
+
+  @override
+  String reinscRate(int rate) {
+    return '$rate% · re-enrollment rate';
+  }
+
+  @override
+  String get reinscReenrolled => 'Re-enrolled';
+
+  @override
+  String reinscReenrolledOf(int expected) {
+    return 'of $expected expected students';
+  }
+
+  @override
+  String get reinscPending => 'Not yet re-enrolled';
+
+  @override
+  String get reinscNotReenrolled => 'Not re-enrolled';
+
+  @override
+  String get reinscAdjourned => 'Adjourned';
+
+  @override
+  String get reinscAdjournedHint => 'second session pending · counted apart';
+
+  @override
+  String reinscDeadlineNote(String date) {
+    return 'On $date, students still pending will automatically become “Not re-enrolled” (distinct from “Deactivated”). Adjourned students are not, until the second session is decided.';
+  }
+
+  @override
+  String reinscDeadlinePassed(String date) {
+    return 'Since $date, students who did not return are “Not re-enrolled” (distinct from “Deactivated”).';
+  }
+
+  @override
+  String get reinscOpen => 'Open Re-enrollment';
+
+  @override
+  String get reinscPendingExcel => 'Pending students · Excel';
+
+  @override
+  String get reinscPendingExportTitle => 'Pending re-enrollment';
+
+  @override
+  String get guardianPhonesTitle => 'Phone numbers';
+
+  @override
+  String guardianPhonesCount(int count) {
+    return '$count of 3';
+  }
+
+  @override
+  String get guardianPhonePrimaryHint => 'Main · reminders and parent portal';
+
+  @override
+  String get guardianPhonePrimaryBadge => 'Main';
+
+  @override
+  String get guardianPhoneAdd => 'Add a number';
+
+  @override
+  String get guardianPhoneMakePrimary => 'Make main';
+
+  @override
+  String get guardianPhoneRemove => 'Remove';
+
+  @override
+  String get guardianPhoneOneParentRule =>
+      'A number belongs to one parent only: an existing parent\'s number cannot be added to another.';
+
+  @override
+  String guardianPhoneOwnedInline(String parent) {
+    return 'Already assigned to $parent: cannot be added here.';
+  }
+
+  @override
+  String get guardianPhoneOwnedTitle =>
+      'Number already assigned to another parent';
+
+  @override
+  String guardianPhoneOwnedBody(String phone, String parent) {
+    return 'Number $phone already belongs to $parent: it cannot be added to this guardian. Remove it or enter another number.';
+  }
+
+  @override
+  String get guardianPhoneRemoveThis => 'Remove this number';
+
+  @override
+  String get guardianLinkSameParent => 'Same parent: link their record';
+
+  @override
+  String get guardianPhoneSharedInDossier =>
+      'Already entered for another guardian of this student.';
+
+  @override
+  String get guardianHomonymTitle =>
+      'A parent with the same name already exists';
+
+  @override
+  String guardianHomonymBody(String parent, String phones) {
+    return '$parent · $phones. If this is the same person, link their record to avoid a duplicate.';
+  }
+
+  @override
+  String get guardianHomonymLink => 'Link their record';
+
+  @override
+  String get guardianHomonymDismiss => 'Not the same person';
+
+  @override
+  String get guardianAlreadyInDossier =>
+      'This parent is already a guardian of this student.';
+
+  @override
+  String get guardianFooterLinkExisting => 'Link an existing parent';
+
+  @override
+  String get guardianNewAction => 'Enter a new guardian';
+
+  @override
+  String get guardianLinkFooterHint =>
+      'A parent already known to the school is linked: their details stay unique and shared between their children.';
+
+  @override
+  String get dossierReviewBadge => 'To check';
+
+  @override
+  String dossierReviewPhoneOwned(String phone, String parent) {
+    return 'Number $phone was not saved: it already belongs to $parent.';
+  }
+
+  @override
+  String get dossierReviewUnknownOwner => 'another parent';
+
+  @override
+  String returnDeactivatedLine(String date, String classroom) {
+    return 'Already a student of the school, deactivated on $date$classroom. To avoid creating a second student, open their record and reactivate them: registration number, history, grades and payments are kept.';
+  }
+
+  @override
+  String returnDeactivatedClassroom(String classroom) {
+    return ' · $classroom';
+  }
+
+  @override
+  String get returnOpenRecord => 'Open their record';
+
+  @override
+  String get returnFormerStudentLine =>
+      'Last year\'s student, not yet re-enrolled: they come back through re-enrollment, which keeps their registration number and history.';
+
+  @override
+  String get returnOpenReenrollment => 'Re-enroll them';
+
+  @override
+  String get remapTitle => 'This student already exists on the server';
+
+  @override
+  String remapBody(String matricule) {
+    return 'The record was refused: the server recognises an existing student$matricule. Link this record to that student: fees and payments recorded on the tablet follow, then the record is sent again.';
+  }
+
+  @override
+  String remapMatricule(String number) {
+    return ' (registration number $number)';
+  }
+
+  @override
+  String get remapAction => 'Link to this student';
+
+  @override
+  String get remapDone => 'Record linked: it is being sent again.';
+
+  @override
+  String get remapAlreadyEnrolled =>
+      'This student already has this year\'s record on the tablet: open it and reactivate it if deactivated.';
+
+  @override
+  String get remapFailed => 'The link could not be saved. Try again.';
+
+  @override
+  String get reinscDeadlineEdit => 'Change the date';
+
+  @override
+  String get reinscDeadlineHelp => 'Date students become “Not re-enrolled”';
+
+  @override
+  String get reinscDeadlineSaved => 'Date saved.';
+
+  @override
+  String get reinscDeadlineFailed =>
+      'The date could not be saved. Check your connection, then try again.';
+
+  @override
+  String get attachmentsStepTitle => 'Attachments';
+
+  @override
+  String get attachmentsStepCardTitle => 'Attachments';
+
+  @override
+  String get attachmentsStepSubtitle =>
+      'Birth certificate, report cards and other record documents';
+
+  @override
+  String get attachmentsKindBirth => 'Birth certificate';
+
+  @override
+  String get attachmentsKindReports => 'Report cards';
+
+  @override
+  String get attachmentsKindOther => 'Other document';
+
+  @override
+  String get attachmentsNoFile => 'No file';
+
+  @override
+  String attachmentsFileCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attachmentsTakePhoto => 'Take a photo';
+
+  @override
+  String get attachmentsPickFile => 'Choose a file (PDF or image)';
+
+  @override
+  String attachmentsAddedOn(String size, String date) {
+    return '$size · added on $date';
+  }
+
+  @override
+  String get attachmentsRemove => 'Remove';
+
+  @override
+  String get attachmentsPending => 'Waiting to be sent';
+
+  @override
+  String get attachmentsRefused => 'Refused';
+
+  @override
+  String get attachmentsRefusedFormat =>
+      'Format refused: only PDF, JPEG and PNG are accepted.';
+
+  @override
+  String get attachmentsRefusedQuota =>
+      'Limit reached: 10 MB of documents per student and per year. Remove a document.';
+
+  @override
+  String get attachmentsRefusedOther =>
+      'The server refused this document. Remove it and add it again.';
+
+  @override
+  String get attachmentsAddFailed => 'This file could not be added.';
+
+  @override
+  String attachmentsCaptureTitle(String kind) {
+    return '$kind — add a document';
+  }
+
+  @override
+  String get attachmentsTabletHint =>
+      'On a tablet, “Take a photo” opens the camera; “Choose a file” opens the files already saved.';
+
+  @override
+  String get attachmentsNotProvided => 'Not provided';
+
+  @override
+  String get attachmentsPdf => 'PDF';
+
+  @override
+  String get dirErrorBusyTitle => 'Another document is being rendered';
+
+  @override
+  String get dirErrorBusyMessage =>
+      'The server renders one document at a time. Try again in a moment.';
+
+  @override
+  String optionalFieldLabel(String label) {
+    return '$label (optional)';
+  }
+
+  @override
+  String get addressUnknownFeminine => 'Unknown';
+
+  @override
+  String get addressUnknownMasculine => 'Unknown';
+
+  @override
+  String get wizardExitEyebrow => 'Record in progress';
+
+  @override
+  String get wizardExitKeptMessage =>
+      'Steps already saved stay as a draft; only unsaved changes on the current step will be lost.';
+
+  @override
+  String wizardExitFindHint(String status) {
+    return 'To resume this record: Enrolments › First registration, filter on the « $status » status.';
+  }
+
+  @override
+  String get attachmentsReportCardsTitle => 'Report cards for previous classes';
+
+  @override
+  String attachmentsReportCardsHint(int max) {
+    return 'Up to $max files per class.';
+  }
+
+  @override
+  String attachmentsReportCardOf(String level) {
+    return 'Report card · $level';
+  }
+
+  @override
+  String get attachmentsReportCardsNone =>
+      'No previous class in this cycle: no report card to ask for.';
+
+  @override
+  String get attachmentsReportCardsOther => 'Other report cards';
+
+  @override
+  String get attachmentsAlreadyOnFile => 'Already on file';
+
+  @override
+  String attachmentsFileCountOf(int count, int max) {
+    return '$count of $max';
+  }
+
+  @override
+  String get attachmentsRefusedLevelQuota =>
+      'Limit reached: 10 MB of report cards for this class. Remove one.';
+
+  @override
+  String get attachmentsRefusedPerLevel =>
+      'This class already has 5 report cards. Remove one.';
+
+  @override
+  String get attachmentsRefusedLevel =>
+      'This report card\'s class is not recognised. Remove it and add it again.';
+
+  @override
+  String get enrollmentDashboardDistributionTitle =>
+      'Breakdown by cycle and level';
+
+  @override
+  String enrollmentDashboardDistributionSubtitle(
+    String when,
+    String cycles,
+    String levels,
+  ) {
+    return '$when · $cycles, $levels';
+  }
+
+  @override
+  String enrollmentDashboardDistributionCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cycles',
+      one: '1 cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String enrollmentDashboardDistributionLevels(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count levels',
+      one: '1 level',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get enrollmentDashboardDistributionToday => 'Enrolled today';
+
+  @override
+  String get enrollmentDashboardDistributionPeriod =>
+      'Enrolled over the period';
+
+  @override
+  String enrollmentDashboardCycleShare(String students, int percent) {
+    return '$students · $percent% of the total';
+  }
+
+  @override
+  String enrollmentDashboardLevelShareOfCycle(int percent) {
+    return '$percent% of the cycle';
+  }
+
+  @override
+  String enrollmentDashboardCycleCollapse(String cycle) {
+    return 'Collapse $cycle';
+  }
+
+  @override
+  String enrollmentDashboardCycleExpand(String cycle) {
+    return 'Expand $cycle';
+  }
+
+  @override
+  String get dirExportNote =>
+      'The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record.';
+
+  @override
+  String get dirExportNoteWithArrears =>
+      'The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record, Arrears.';
+
+  @override
+  String paginationGoToPage(int page) {
+    return 'Go to page $page';
+  }
+
+  @override
+  String paginationCurrentPage(int page) {
+    return 'Page $page, current page';
+  }
+
+  @override
+  String get exportPdf => 'PDF';
+
+  @override
+  String get exportExcel => 'Excel';
+
+  @override
+  String get exportOpenPdf => 'Download the PDF';
+
+  @override
+  String get exportOpenExcel => 'Download the Excel file';
+
+  @override
+  String studentFileEyebrow(String year) {
+    return 'Student file · $year';
+  }
+
+  @override
+  String get studentFileCurrentYear => 'Current year';
+
+  @override
+  String get studentFileClassToDefine => 'Class to be set';
+
+  @override
+  String get studentFilePhotoLabel => 'ID photo';
+
+  @override
+  String get studentFilePhotoAdd => 'Add a photo';
+
+  @override
+  String get studentFilePhotoChange => 'Change the photo';
+
+  @override
+  String get studentFileBandStatus => 'Status';
+
+  @override
+  String get studentFileStatusConfirmed => 'Enrollment confirmed';
+
+  @override
+  String get studentFileStatusToComplete => 'Enrolled — to complete';
+
+  @override
+  String studentFileStatusSuspended(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Deactivated on $dateString';
+  }
+
+  @override
+  String get studentFileBandStudent => 'Student';
+
+  @override
+  String get studentFileBandAge => 'Age';
+
+  @override
+  String studentFileAgeYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentFileBandGuardian => 'Main guardian';
+
+  @override
+  String get studentFileBandGuardianNone => 'None';
+
+  @override
+  String studentFileBandArrears(String year) {
+    return 'Balance due $year';
+  }
+
+  @override
+  String get studentFileBandArrearsNoYear => 'Balance due';
+
+  @override
+  String get studentFileGapsTitle => 'File to complete';
+
+  @override
+  String studentFileGapsSentence(String gaps) {
+    return ' — missing: $gaps. The student is billed as usual.';
+  }
+
+  @override
+  String get studentFileGapsNoGuardian =>
+      'Without a guardian, no reminders and no parent portal.';
+
+  @override
+  String studentFileCompleteGap(String gap) {
+    return 'Complete: $gap';
+  }
+
+  @override
+  String get studentFileToComplete => 'To complete';
+
+  @override
+  String get studentFileSectionIdentity => 'Student identity';
+
+  @override
+  String get studentFileSectionAddress => 'Address';
+
+  @override
+  String get studentFileSectionSchooling => 'Schooling';
+
+  @override
+  String get studentFileSectionGuardians => 'Parents / guardians';
+
+  @override
+  String studentFileSectionGuardiansCount(int count) {
+    return 'Parents / guardians ($count)';
+  }
+
+  @override
+  String get studentFileSectionAttachments => 'Attachments';
+
+  @override
+  String get studentFileSectionFees => 'School fees';
+
+  @override
+  String get studentFileSectionHasGap => 'Section to complete';
+
+  @override
+  String get studentFileEdit => 'Edit';
+
+  @override
+  String studentFileEditSection(String section) {
+    return 'Edit: $section';
+  }
+
+  @override
+  String get studentFileEditPreviousYear => 'Edit the previous year';
+
+  @override
+  String get studentFileAdd => 'Add';
+
+  @override
+  String get studentFileEditAll => 'Edit the file';
+
+  @override
+  String get studentFileClose => 'Close';
+
+  @override
+  String get studentFileBackToFile => 'Back to the file';
+
+  @override
+  String get studentFileAddressComplement => 'Details';
+
+  @override
+  String studentFilePreviousYear(String year) {
+    return 'Previous year · $year';
+  }
+
+  @override
+  String get studentFilePreviousYearNoYear => 'Previous year';
+
+  @override
+  String studentFileTargetClass(String year) {
+    return 'Requested class · $year';
+  }
+
+  @override
+  String get studentFileAverage => 'Average obtained';
+
+  @override
+  String get studentFileRank => 'Rank';
+
+  @override
+  String get studentFileNoGuardian =>
+      'No guardian on file — no number, so no payment reminders and no parent portal.';
+
+  @override
+  String get studentFileAddGuardian => 'Add a guardian';
+
+  @override
+  String get studentFileGuardianPrincipal => 'Main';
+
+  @override
+  String get studentFileColRelation => 'Relationship';
+
+  @override
+  String get studentFileColName => 'Full name';
+
+  @override
+  String get studentFileColPhone => 'Phone';
+
+  @override
+  String get studentFileColEmail => 'Email';
+
+  @override
+  String studentFileCallNumber(String phone) {
+    return 'Call $phone';
+  }
+
+  @override
+  String get studentFileNotProvided => 'not provided';
+
+  @override
+  String get studentFileFeesColLabel => 'Item';
+
+  @override
+  String get studentFileFeesColAmount => 'Amount';
+
+  @override
+  String get studentFileFeesTotal => 'Annual total';
+
+  @override
+  String get studentFileFeesUnavailable => 'Fee schedule unavailable';
+
+  @override
+  String studentFileFeesArrears(String year, String amount) {
+    return 'Balance due for $year: $amount — does not prevent re-enrollment.';
+  }
+
+  @override
+  String studentFileFeesArrearsNoYear(String amount) {
+    return 'Balance due from last year: $amount — does not prevent re-enrollment.';
+  }
+
+  @override
+  String get studentFileFeesNote =>
+      'Fees follow the level\'s schedule; payments and receipts are in the student\'s account.';
+
+  @override
+  String studentFileLongDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String studentFileAttachmentOpen(String name) {
+    return 'Open $name';
+  }
+
+  @override
+  String get studentFileAttachmentUnavailable =>
+      'This file is not on this device yet; it will open once downloaded.';
+
+  @override
+  String get studentFileAttachmentNotViewable =>
+      'This kind of file cannot be displayed.';
 }

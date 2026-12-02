@@ -10,6 +10,8 @@ class ClassroomMemberModel extends Equatable {
   final String studentId;
   final String classroomId;
   final String academicYearId;
+  // Prénom de l'élève facultatif (Inscriptions v1, R2) : absent = vide.
+  @JsonKey(defaultValue: '')
   final String studentFirstName;
   final String studentLastName;
   final String? studentMiddleName;

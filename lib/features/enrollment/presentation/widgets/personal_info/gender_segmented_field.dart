@@ -40,6 +40,7 @@ class GenderSegmentedField extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           FormFieldLabel(
+            matchesInputLabel: true,
             label: label,
             requiredField: requiredField,
             helpMessage: helpMessage,

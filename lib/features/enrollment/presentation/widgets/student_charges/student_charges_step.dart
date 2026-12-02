@@ -43,6 +43,9 @@ class StudentChargesStep extends StatefulWidget {
   /// wizard alors que la saisie y est ouverte.
   final bool reductionsEditable;
 
+  /// Réinscription : montre le reste dû N-1 de l'élève sous les frais (R21).
+  final bool showPreviousArrears;
+
   const StudentChargesStep({
     super.key,
     required this.studentId,
@@ -57,6 +60,7 @@ class StudentChargesStep extends StatefulWidget {
     this.schoolLevelGroupId,
     this.enrollmentId = '',
     this.reductionsEditable = false,
+    this.showPreviousArrears = false,
   });
 
   @override
@@ -446,6 +450,9 @@ class StudentChargesStepState extends State<StudentChargesStep> {
             feeGridUnavailable: state.feeGridUnavailable,
             enrollmentId: widget.enrollmentId,
             reductionsEditable: widget.reductionsEditable,
+            previousArrearsStudentId: widget.showPreviousArrears
+                ? widget.studentId
+                : '',
           );
         },
       ),

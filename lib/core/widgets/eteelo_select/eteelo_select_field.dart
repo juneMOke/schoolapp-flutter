@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -131,7 +132,7 @@ class EteeloSelectField extends StatelessWidget {
                       style:
                           (_isCompact
                                   ? AppTypography.formValueSmall
-                                  : AppTypography.bodyMedium)
+                                  : FormFieldTypography.value(context))
                               .copyWith(
                                 color: valueColor,
                                 fontWeight: isAlerting ? FontWeight.w600 : null,

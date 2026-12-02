@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/formatters/text_capitalization_formatters.dart';
 import 'package:flutter/widgets.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_payer_identity.dart';
@@ -147,6 +148,11 @@ class FacturationPayerFormController extends ChangeNotifier {
     final trimmed = field.text.trim();
     return trimmed.isEmpty ? null : trimmed;
   }
+
+  /// Un nom du payeur tel qu'il part au serveur : en majuscules, ou `null` si
+  /// le champ est vide.
+  String? nameOf(TextEditingController field) =>
+      toPersonNameCase(valueOf(field));
 
   @override
   void dispose() {

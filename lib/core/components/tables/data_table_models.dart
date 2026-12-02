@@ -150,6 +150,11 @@ class DataTablePaginationConfig {
   final bool isLoading;
   final String Function(int current, int total)? pageLabel;
 
+  /// Saut direct à une page (**1-based**). Fourni, le pied montre les
+  /// numéros de page (`EteeloPageNumbers`) au lieu de « Page 1 / 3 » ;
+  /// `null` — le défaut — garde la barre historique.
+  final ValueChanged<int>? onPageSelected;
+
   const DataTablePaginationConfig({
     required this.currentPage,
     required this.totalPages,
@@ -158,6 +163,7 @@ class DataTablePaginationConfig {
     required this.onNext,
     this.isLoading = false,
     this.pageLabel,
+    this.onPageSelected,
   });
 }
 

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -31,10 +32,17 @@ class _FirstRegistrationSuspensionScopeState
   @override
   void initState() {
     super.initState();
-    // Bascule « Afficher les désactivés » : éteinte à chaque visite.
-    context.read<EnrollmentLocalListBloc>().add(
-      const LocalListShowSuspendedChanged(false),
-    );
+    // Bascule « Afficher les désactivés » : éteinte à chaque visite ; les
+    // filtres Dossier, Classe et Arriérés repartent aussi de zéro.
+    context.read<EnrollmentLocalListBloc>()
+      ..add(const LocalListShowSuspendedChanged(false))
+      ..add(
+        LocalListDossierFilterChanged(
+          EnrollmentListLaunch.maybe?.takeDossier() ?? DossierFilter.all,
+        ),
+      )
+      ..add(const LocalListClassroomFilterChanged(null))
+      ..add(const LocalListArrearsFilterChanged(ArrearsFilter.all));
   }
 
   @override

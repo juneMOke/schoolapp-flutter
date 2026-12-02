@@ -34,7 +34,7 @@ class EnrollmentJourneyPillButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final compact =
         MediaQuery.sizeOf(context).width <
-        AppBreakpoints.enrollmentJourneyActionLabelsMin;
+        EnrollmentJourneyActionLabels.minOf(context);
     final style = OutlinedButton.styleFrom(
       foregroundColor: AppColors.textOnDark,
       backgroundColor: positive
@@ -71,4 +71,28 @@ class EnrollmentJourneyPillButton extends StatelessWidget {
       style: style,
     );
   }
+}
+
+/// Seuil sous lequel les actions de la barre sombre passent en icône seule.
+/// Par défaut [AppBreakpoints.enrollmentJourneyActionLabelsMin] ; la vue
+/// dossier, qui en porte moins (pas de « Modifier » en haut), le baisse au
+/// seuil de sa spec.
+class EnrollmentJourneyActionLabels extends InheritedWidget {
+  final double minWidth;
+
+  const EnrollmentJourneyActionLabels({
+    super.key,
+    required this.minWidth,
+    required super.child,
+  });
+
+  static double minOf(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<EnrollmentJourneyActionLabels>()
+          ?.minWidth ??
+      AppBreakpoints.enrollmentJourneyActionLabelsMin;
+
+  @override
+  bool updateShouldNotify(EnrollmentJourneyActionLabels oldWidget) =>
+      oldWidget.minWidth != minWidth;
 }

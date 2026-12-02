@@ -521,7 +521,9 @@ void main() {
           ),
         ).captured;
         final seedArg = captured[0] as ConfirmEnrollmentDraft;
-        expect(captured[1], isNull); // RE : nouveau dossier N → uuid client
+        // RE : nouveau dossier N → uuid client (un uuid5 de lot annulé ne
+        // peut pas resservir, contrat Inscriptions v1).
+        expect(captured[1], isNull);
         expect(seedArg.enrollmentType, 'RE_ENROLLMENT');
         expect(seedArg.status, 'IN_PROGRESS');
         expect(seedArg.matriculationNumber, 'KIN-2025-0001');

@@ -9,6 +9,8 @@ import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollm
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_stepper_flow_event.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_step_controller.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/address/address_form_content.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/address/address_unknown_cascade.dart';
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/core/geo/address_geo_catalog.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/address/student_address_parts.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_stepper_state_helper.dart';
@@ -218,6 +220,16 @@ class AddressStepState extends State<AddressStep> {
   }
 
   void _syncSelectionWithCatalog(AddressGeoCatalog catalog) {
+    // Un niveau « Inconnu(e) » : la saisie est gardée telle quelle.
+    if (AddressUnknownCascade.anyUnknown([
+      _selectedCity,
+      _selectedDistrict,
+      _selectedMunicipality,
+      _selectedNeighborhood,
+    ])) {
+      _recomputeFormState();
+      return;
+    }
     final city =
         catalog.resolveCity(_selectedCity) ??
         catalog.resolveCity(AddressGeoCatalog.defaultCity) ??
@@ -225,40 +237,23 @@ class AddressStepState extends State<AddressStep> {
 
     final district = city == null
         ? null
-        : catalog.resolveDistrict(city, _selectedDistrict) ??
-              catalog.firstDistrictForCity(city);
+        // Étape facultative (R2) : seule la ville a un défaut ; le reste
+        // n'est jamais choisi à la place de l'agent.
+        : catalog.resolveDistrict(city, _selectedDistrict);
 
     final municipality = city == null || district == null
         ? null
-        : catalog.resolveMunicipality(city, district, _selectedMunicipality) ??
-              catalog.firstMunicipalityForDistrict(city, district);
+        : catalog.resolveMunicipality(city, district, _selectedMunicipality);
 
     final neighborhood =
         city == null || district == null || municipality == null
         ? null
         : catalog.resolveNeighborhoodName(
-                city,
-                district,
-                municipality,
-                _selectedNeighborhood,
-              ) ??
-              (() {
-                final firstDisplay = catalog
-                    .firstNeighborhoodDisplayForMunicipality(
-                      city,
-                      district,
-                      municipality,
-                    );
-                if (firstDisplay == null) {
-                  return null;
-                }
-                return catalog.neighborhoodNameFromDisplay(
-                  city,
-                  district,
-                  municipality,
-                  firstDisplay,
-                );
-              })();
+            city,
+            district,
+            municipality,
+            _selectedNeighborhood,
+          );
 
     _setAddressFields(
       city: city,
@@ -373,7 +368,23 @@ class AddressStepState extends State<AddressStep> {
     setState(() {});
   }
 
+  /// « Inconnu(e) » choisi à un niveau : lui et ceux du dessous le sont.
+  bool _setUnknownFrom(String? value, int level) {
+    if (!AddressUnknown.matches(value)) return false;
+    const u = AddressUnknown.value;
+    _setAddressFields(
+      city: level <= 0 ? u : null,
+      district: level <= 1 ? u : null,
+      municipality: level <= 2 ? u : null,
+      neighborhood: u,
+    );
+    _refreshDependentDropdowns();
+    _recomputeFormState();
+    return true;
+  }
+
   void _onCityChanged(String? city) {
+    if (_setUnknownFrom(city, 0)) return;
     final value = city?.trim() ?? '';
     _setAddressFields(
       city: value,
@@ -386,6 +397,7 @@ class AddressStepState extends State<AddressStep> {
   }
 
   void _onDistrictChanged(String? district) {
+    if (_setUnknownFrom(district, 1)) return;
     final value = district?.trim() ?? '';
     _setAddressFields(district: value, municipality: '', neighborhood: '');
     _refreshDependentDropdowns();
@@ -393,6 +405,7 @@ class AddressStepState extends State<AddressStep> {
   }
 
   void _onMunicipalityChanged(String? municipality) {
+    if (_setUnknownFrom(municipality, 2)) return;
     final value = municipality?.trim() ?? '';
     _setAddressFields(municipality: value, neighborhood: '');
     _refreshDependentDropdowns();
@@ -400,6 +413,7 @@ class AddressStepState extends State<AddressStep> {
   }
 
   void _onNeighborhoodChanged(String? neighborhood) {
+    if (_setUnknownFrom(neighborhood, 3)) return;
     final selectedDisplay = neighborhood?.trim() ?? '';
     final catalog = _geoCatalog;
     final city = _resolvedCityKey;
@@ -485,11 +499,10 @@ class AddressStepState extends State<AddressStep> {
     // quartiers où rien n'est numéroté, l'exiger revenait à faire inventer une
     // ligne pour franchir l'étape. Elle compte toujours dans `dirtyNow` — la
     // saisir reste une modification à enregistrer.
-    final validNow =
-        city.isNotEmpty &&
-        district.isNotEmpty &&
-        municipality.isNotEmpty &&
-        address.isNotEmpty;
+    // Toute l'étape est facultative (R2, spec Inscriptions v1) : une adresse
+    // absente ou partielle rend le dossier « à compléter » (R3), elle ne
+    // bloque plus « Enregistrer » ni « Continuer ».
+    const validNow = true;
 
     final dirtyNow =
         city != _initialCity ||
@@ -546,8 +559,8 @@ class AddressStepState extends State<AddressStep> {
     AppLocalizations l10n,
     bool showValidation,
   ) {
-    if (!showValidation || value.trim().isNotEmpty) return null;
-    return l10n.requiredFieldError(fieldLabel);
+    // Étape facultative (R2) : aucun champ n'est réclamé.
+    return null;
   }
 
   void _onSave() {
@@ -622,10 +635,19 @@ class AddressStepState extends State<AddressStep> {
           districtValue: _selectedDistrict,
           municipalityValue: _selectedMunicipality,
           neighborhoodValue: _selectedNeighborhoodDisplay,
-          cityOptions: _cityOptions,
-          districtOptions: _districtOptions,
-          municipalityOptions: _municipalityOptions,
-          neighborhoodOptions: _neighborhoodOptions,
+          cityOptions: AddressUnknownCascade.options(_cityOptions),
+          districtOptions: AddressUnknownCascade.options(
+            _districtOptions,
+            parent: _selectedCity,
+          ),
+          municipalityOptions: AddressUnknownCascade.options(
+            _municipalityOptions,
+            parent: _selectedDistrict,
+          ),
+          neighborhoodOptions: AddressUnknownCascade.options(
+            _neighborhoodOptions,
+            parent: _selectedMunicipality,
+          ),
           onCityChanged: _onCityChanged,
           onDistrictChanged: _onDistrictChanged,
           onMunicipalityChanged: _onMunicipalityChanged,

@@ -195,6 +195,11 @@ class EnrollmentOfflineBloc
         candidate: c,
         academicYearId: event.academicYearId,
       );
+      // Id client aléatoire, PAS l'uuid5 du lot de classe : une
+      // réinscription de lot annulée au serveur (ENROLLMENT_CANCELLED) brûle
+      // son uuid5, et l'élève doit revenir par l'assistant sous un id neuf.
+      // Un élève réinscrit seul puis compris dans un lot converge quand
+      // même : le serveur répond ALREADY_ENROLLED par (élève, année).
       await _seedAndEmit(seed, enrollmentId: null, emit: emit);
     });
   }
@@ -436,6 +441,16 @@ class EnrollmentOfflineBloc
       '${failure.message} Modifiez ce numéro ou utilisez « Rechercher un '
           'parent » pour lier le tuteur existant.',
     StorageFailure() => 'Erreur d\'accès à la base locale.',
+    // L'écran Tuteurs empêche ces trois cas avant d'enregistrer ; ceci est le
+    // filet du DAO (R13, R14, tuteur principal unique).
+    GuardianInputContradictionFailure(code: final code) => switch (code) {
+      'PHONE_SHARED_BETWEEN_GUARDIANS' =>
+        'Le même numéro est saisi sur deux tuteurs de l\'élève : retirez-le '
+            'de l\'un d\'eux.',
+      'DUPLICATE_GUARDIAN_IN_DOSSIER' =>
+        'Ce tuteur figure deux fois sur le dossier.',
+      _ => 'Un seul tuteur peut être principal.',
+    },
     _ => 'Une erreur est survenue.',
   };
 }

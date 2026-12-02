@@ -123,7 +123,7 @@ void main() {
       'enregistrable', (tester) async {
     await ouvrir(tester, student(address: '10, Avenue La source'));
 
-    await tester.enterText(champ('Adresse complémentaire'), '');
+    await tester.enterText(champ('Adresse complémentaire (facultatif)'), '');
     await tester.pump();
 
     expect(
@@ -140,7 +140,7 @@ void main() {
       find.byWidgetPredicate(
         (widget) =>
             widget is EteeloTextInput &&
-            widget.label == 'Adresse complémentaire',
+            widget.label == 'Adresse complémentaire (facultatif)',
       ),
     );
 
@@ -152,7 +152,7 @@ void main() {
   ) async {
     await ouvrir(tester, student(address: '10, Avenue La source'));
 
-    await tester.enterText(champ('Adresse complémentaire'), '');
+    await tester.enterText(champ('Adresse complémentaire (facultatif)'), '');
     await tester.pump();
 
     // L'écran affiche ses reproches dès qu'il est modifié et invalide : ici il
@@ -212,7 +212,9 @@ void main() {
 
     /// Le quartier, lui, reste exigé : c'est ce qui distingue « un champ
     /// devenu facultatif » de « l'étape ne valide plus rien ».
-    test('« Continuer » reste fermé sans quartier', () {
+    // Étape facultative (R2) : sans quartier, le dossier sera « à compléter »
+    // (manque ADDRESS), mais « Continuer » reste ouvert.
+    test('« Continuer » reste ouvert sans quartier', () {
       final sansQuartier =
           AddressStepHandler(
             controller: EnrollmentStepSubmitController(),
@@ -231,7 +233,7 @@ void main() {
           currentStep: 1,
           stepStates: <int, StepFormState>{1: sansQuartier},
         ),
-        isFalse,
+        isTrue,
       );
     });
   });

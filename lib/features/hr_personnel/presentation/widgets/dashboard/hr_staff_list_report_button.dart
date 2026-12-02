@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
@@ -6,7 +7,6 @@ import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/error/report_line_cap.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/dashboard/hr_staff_list_report_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -36,18 +36,17 @@ class HrStaffListReportButton extends StatelessWidget {
           HrStaffListReportStatus.idle => l10n.hrRosterPdf,
         };
         final asked = query;
-        return EteeloButton.secondary(
+        return EteeloExportButton.pdf(
           label: label,
           icon: state.status == HrStaffListReportStatus.cooldown
               ? Icons.hourglass_top_rounded
-              : Icons.picture_as_pdf_outlined,
+              : null,
           tooltip: state.isBusy ? label : l10n.hrRosterPdfTooltip,
-          isLoading: state.status == HrStaffListReportStatus.preparing,
+          busy: state.status == HrStaffListReportStatus.preparing,
           // Désarmé pendant le rendu ET pendant l'attente d'un 429.
           onPressed: state.isBusy || asked == null
               ? null
               : () => context.read<HrStaffListReportCubit>().download(asked),
-          fullWidth: false,
         );
       },
     );

@@ -1,3 +1,8 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_review_badge.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/re_registration/reenrollment_badges.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
@@ -32,6 +37,9 @@ class EnrollmentDataTable extends StatefulWidget {
   final bool showPagination;
   final VoidCallback? onPreviousPage;
   final VoidCallback? onNextPage;
+
+  /// Saut direct à une page (1-based) : le pied montre alors les numéros.
+  final ValueChanged<int>? onPageSelected;
   final String Function(int current, int total)? pageLabelBuilder;
   final int pageSize;
 
@@ -51,6 +59,7 @@ class EnrollmentDataTable extends StatefulWidget {
     this.showPagination = true,
     this.onPreviousPage,
     this.onNextPage,
+    this.onPageSelected,
     this.pageLabelBuilder,
     this.pageSize = AppConstants.enrollmentDefaultPageSize,
   });
@@ -137,6 +146,7 @@ class _EnrollmentDataTableState extends State<EnrollmentDataTable> {
       onNext: widget.onNextPage!,
       isLoading: widget.isLoading,
       pageLabel: widget.pageLabelBuilder,
+      onPageSelected: widget.onPageSelected,
     );
   }
 
@@ -253,6 +263,12 @@ class _EnrollmentDataTableState extends State<EnrollmentDataTable> {
         text: _studentFullName(enrollment),
         variant: DataTableCellTextVariant.strong,
         color: _identityColor(enrollment),
+        // Classe de l'année sous l'identité, quand l'élève est affecté ;
+        // en réinscription, la classe (ou le niveau) de l'année précédente.
+        secondaryText:
+            enrollment.classroomName ??
+            enrollment.reenrollment?.previousClassroomName ??
+            enrollment.reenrollment?.previousLevelName,
       ),
       DataTableCellSpec(
         text: formattedDate,
@@ -306,6 +322,39 @@ class _EnrollmentDataTableState extends State<EnrollmentDataTable> {
                   )
                 : EnrollmentStatusBadge(status: status),
           ),
+          // Réinscription : l'ajourné est signalé (R24), les arriérés N-1
+          // toujours visibles (R20).
+          if (enrollment.reenrollment case final info?) ...[
+            if (info.batchStatus != null &&
+                enrollment.enrollmentId.isEmpty) ...[
+              const SizedBox(width: AppSpacing.xs),
+              ReenrollmentBatchBadge(info: info),
+            ],
+            if (info.adjourned && enrollment.enrollmentId.isEmpty) ...[
+              const SizedBox(width: AppSpacing.xs),
+              const AdjournedBadge(),
+            ],
+            const SizedBox(width: AppSpacing.xs),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 170),
+              child: ArrearsBadge(info: info),
+            ),
+          ],
+          // Q2 : un accusé a refusé un numéro (déjà à un autre parent).
+          if (enrollment.reviewNote.isNotEmpty) ...[
+            const SizedBox(width: AppSpacing.xs),
+            DossierReviewBadge(items: enrollment.reviewNote),
+          ],
+          // R3 : « À compléter » à côté du statut ; les manques au survol.
+          if (enrollment.isIncomplete && !enrollment.isSuspended) ...[
+            const SizedBox(width: AppSpacing.xs),
+            Tooltip(
+              message: l10n.dossierMissingList(
+                DossierGapLabels.join(l10n, enrollment.dossierGaps),
+              ),
+              child: const DossierIncompletePill(compact: true),
+            ),
+          ],
           if (enrollment.isLocalDraft) ...[
             const SizedBox(width: AppSpacing.xs),
             ConstrainedBox(
@@ -344,15 +393,12 @@ class _EnrollmentDataTableState extends State<EnrollmentDataTable> {
         )
       : null;
 
-  String _studentFullName(EnrollmentSummary enrollment) {
-    final parts = <String>[
-      enrollment.student.lastName,
-      enrollment.student.surname,
-      enrollment.student.firstName,
-    ].where((value) => value.trim().isNotEmpty);
-
-    return parts.join(' ');
-  }
+  String _studentFullName(EnrollmentSummary enrollment) =>
+      PersonNameFormat.full(
+        lastName: enrollment.student.lastName,
+        surname: enrollment.student.surname,
+        firstName: enrollment.student.firstName,
+      );
 
   core_avatar.AvatarVariant _avatarVariantForStatus(EnrollmentStatus status) {
     return switch (status) {

@@ -53,7 +53,7 @@ void main() {
     );
   });
 
-  test('la liste exportée contient exactement 25 tables', () {
+  test('la liste exportée contient exactement 27 tables', () {
     // +1 en v33 : `ref_previous_year_student_balances`, les arriérés N-1 sortis
     // de la ligne de l'élève pour porter une entrée PAR DEVISE.
     // +3 en v36 : le catalogue des réductions (`ref_reduction_types`,
@@ -70,7 +70,11 @@ void main() {
     // pull, celle-ci non — sans quoi chaque cycle retélécharge le logo.
     // +1 en v54 : `payment_corrections`, le geste Annuler / Corriger sur un
     // versement. L'annulation locale y vit, jamais dans `payments.cancelled_at`.
-    expect(enrollmentFinanceOfflineTables, hasLength(25));
+    // +1 en v90 : `ref_previous_year_balance_lines`, le reste dû N-1 ligne par
+    // frais (refonte Inscriptions v1, R21).
+    // +1 en v91 : `parent_secondary_phones`, les numéros secondaires d'un
+    // tuteur (R11).
+    expect(enrollmentFinanceOfflineTables, hasLength(27));
   });
 
   test(

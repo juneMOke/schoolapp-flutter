@@ -28,6 +28,26 @@ class EnrollmentLocalListState extends Equatable {
   /// Élèves désactivés dans le résultat de la requête, montrés ou non.
   final int suspendedCount;
 
+  /// Filtre « Dossier » et classe retenus (R17), appliqués sans relire.
+  final DossierFilter dossierFilter;
+  final String? classroomFilter;
+
+  /// Filtre « Arriérés » (Réinscriptions, R22).
+  final ArrearsFilter arrearsFilter;
+
+  /// Dossiers incomplets du résultat (bascule des désactivés respectée).
+  final int incompleteCount;
+
+  /// Barre « Par classe » du filtre Dossier courant.
+  final List<ClassroomCount> classroomCounts;
+
+  EnrollmentListFilters get filters => EnrollmentListFilters(
+    showSuspended: showSuspended,
+    dossier: dossierFilter,
+    classroomId: classroomFilter,
+    arrears: arrearsFilter,
+  );
+
   const EnrollmentLocalListState({
     required this.summariesStatus,
     required this.summaries,
@@ -41,6 +61,11 @@ class EnrollmentLocalListState extends Equatable {
     required this.errorMessage,
     this.showSuspended = true,
     this.suspendedCount = 0,
+    this.dossierFilter = DossierFilter.all,
+    this.classroomFilter,
+    this.arrearsFilter = ArrearsFilter.all,
+    this.incompleteCount = 0,
+    this.classroomCounts = const <ClassroomCount>[],
   });
 
   const EnrollmentLocalListState.initial()
@@ -55,7 +80,12 @@ class EnrollmentLocalListState extends Equatable {
       summariesErrorType = null,
       errorMessage = null,
       showSuspended = true,
-      suspendedCount = 0;
+      suspendedCount = 0,
+      dossierFilter = DossierFilter.all,
+      classroomFilter = null,
+      arrearsFilter = ArrearsFilter.all,
+      incompleteCount = 0,
+      classroomCounts = const <ClassroomCount>[];
 
   EnrollmentLocalListState copyWith({
     EnrollmentLoadStatus? summariesStatus,
@@ -70,6 +100,11 @@ class EnrollmentLocalListState extends Equatable {
     Object? errorMessage = _undefined,
     bool? showSuspended,
     int? suspendedCount,
+    DossierFilter? dossierFilter,
+    Object? classroomFilter = _undefined,
+    ArrearsFilter? arrearsFilter,
+    int? incompleteCount,
+    List<ClassroomCount>? classroomCounts,
   }) {
     return EnrollmentLocalListState(
       summariesStatus: summariesStatus ?? this.summariesStatus,
@@ -93,6 +128,13 @@ class EnrollmentLocalListState extends Equatable {
           : errorMessage as String?,
       showSuspended: showSuspended ?? this.showSuspended,
       suspendedCount: suspendedCount ?? this.suspendedCount,
+      dossierFilter: dossierFilter ?? this.dossierFilter,
+      classroomFilter: identical(classroomFilter, _undefined)
+          ? this.classroomFilter
+          : classroomFilter as String?,
+      arrearsFilter: arrearsFilter ?? this.arrearsFilter,
+      incompleteCount: incompleteCount ?? this.incompleteCount,
+      classroomCounts: classroomCounts ?? this.classroomCounts,
     );
   }
 
@@ -110,5 +152,10 @@ class EnrollmentLocalListState extends Equatable {
     errorMessage,
     showSuspended,
     suspendedCount,
+    dossierFilter,
+    classroomFilter,
+    arrearsFilter,
+    incompleteCount,
+    classroomCounts,
   ];
 }

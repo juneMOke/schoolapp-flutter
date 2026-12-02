@@ -14,9 +14,10 @@ library;
 
 /// Un indicatif pays proposé par le sélecteur.
 ///
-/// V1 : un seul pays ([congoDrc]), non modifiable dans l'UI. La liste
-/// [supported] existe pour que l'ouverture à d'autres pays ne touche pas au
-/// composant de saisie.
+/// [congoDrc] reste le pays par défaut de tous les champs. La liste
+/// [selectable] n'est proposée que par les champs qui l'activent
+/// (`EteeloPhoneInput.selectableCountries`), aujourd'hui les tuteurs de
+/// l'inscription (spec Inscriptions v1, R12).
 class PhoneCountry {
   /// Code ISO 3166-1 alpha-2 (`CD`), utilisé comme identité stable.
   final String isoCode;
@@ -34,12 +35,20 @@ class PhoneCountry {
   /// Exemple affiché en placeholder du champ (`816939060`).
   final String exampleNationalNumber;
 
+  /// Préfixe du plan national, retiré à la saisie (`0` : `0816…` → `816…`).
+  ///
+  /// `null` quand le `0` de tête FAIT PARTIE du numéro : au Congo-Brazzaville,
+  /// `+242 06 612 3456` s'écrit `06…` des deux côtés de l'indicatif. Retirer
+  /// ce `0` y amputerait chaque numéro d'un chiffre.
+  final String? trunkPrefix;
+
   const PhoneCountry({
     required this.isoCode,
     required this.dialCode,
     required this.flagEmoji,
     required this.nationalLength,
     required this.exampleNationalNumber,
+    this.trunkPrefix = '0',
   });
 
   /// République démocratique du Congo — pays par défaut de l'application.
@@ -51,8 +60,102 @@ class PhoneCountry {
     exampleNationalNumber: '816939060',
   );
 
-  /// Indicatifs sélectionnables. V1 : un seul.
+  static const congoBrazzaville = PhoneCountry(
+    isoCode: 'CG',
+    dialCode: '+242',
+    flagEmoji: '🇨🇬',
+    nationalLength: 9,
+    exampleNationalNumber: '061234567',
+    trunkPrefix: null,
+  );
+
+  static const angola = PhoneCountry(
+    isoCode: 'AO',
+    dialCode: '+244',
+    flagEmoji: '🇦🇴',
+    nationalLength: 9,
+    exampleNationalNumber: '923123456',
+    trunkPrefix: null,
+  );
+
+  static const rwanda = PhoneCountry(
+    isoCode: 'RW',
+    dialCode: '+250',
+    flagEmoji: '🇷🇼',
+    nationalLength: 9,
+    exampleNationalNumber: '781234567',
+  );
+
+  static const uganda = PhoneCountry(
+    isoCode: 'UG',
+    dialCode: '+256',
+    flagEmoji: '🇺🇬',
+    nationalLength: 9,
+    exampleNationalNumber: '712345678',
+  );
+
+  static const zambia = PhoneCountry(
+    isoCode: 'ZM',
+    dialCode: '+260',
+    flagEmoji: '🇿🇲',
+    nationalLength: 9,
+    exampleNationalNumber: '955123456',
+  );
+
+  static const belgium = PhoneCountry(
+    isoCode: 'BE',
+    dialCode: '+32',
+    flagEmoji: '🇧🇪',
+    nationalLength: 9,
+    exampleNationalNumber: '470123456',
+  );
+
+  static const france = PhoneCountry(
+    isoCode: 'FR',
+    dialCode: '+33',
+    flagEmoji: '🇫🇷',
+    nationalLength: 9,
+    exampleNationalNumber: '612345678',
+  );
+
+  /// Indicatif des champs qui ne proposent pas de choix.
   static const supported = <PhoneCountry>[congoDrc];
+
+  /// Pays proposés par le sélecteur (R12), dans l'ordre d'affichage.
+  /// « Autre pays » n'en fait pas partie : c'est la saisie libre.
+  static const selectable = <PhoneCountry>[
+    congoDrc,
+    congoBrazzaville,
+    angola,
+    rwanda,
+    uganda,
+    zambia,
+    belgium,
+    france,
+  ];
+
+  /// Pays de [selectable] dont l'indicatif ouvre la valeur E.164 [raw], ou
+  /// `null` (valeur vide, nationale ou d'un pays non proposé).
+  static PhoneCountry? ofE164(String raw) {
+    final trimmed = raw.trim();
+    if (!trimmed.startsWith('+')) return null;
+    final digits = '+${PhoneNumberFormat.digitsOnly(trimmed)}';
+    PhoneCountry? best;
+    for (final country in selectable) {
+      if (digits.startsWith(country.dialCode) &&
+          (best == null || country.dialCode.length > best.dialCode.length)) {
+        best = country;
+      }
+    }
+    return best;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is PhoneCountry && other.isoCode == isoCode;
+
+  @override
+  int get hashCode => isoCode.hashCode;
 }
 
 /// Conversions entre la saisie utilisateur et le format E.164.
@@ -88,8 +191,9 @@ abstract final class PhoneNumberFormat {
       digits = digits.substring(dial.length);
     }
 
-    if (digits.startsWith('0')) {
-      digits = digits.substring(1);
+    final trunk = country.trunkPrefix;
+    if (trunk != null && digits.startsWith(trunk)) {
+      digits = digits.substring(trunk.length);
     }
     return digits;
   }
@@ -129,8 +233,9 @@ abstract final class PhoneNumberFormat {
 
     if (hasExplicitPlus) return '+$digits';
     if (digits.startsWith('00')) return '+${digits.substring(2)}';
-    if (digits.startsWith('0')) {
-      return '${country.dialCode}${digits.substring(1)}';
+    final trunk = country.trunkPrefix;
+    if (trunk != null && digits.startsWith(trunk)) {
+      return '${country.dialCode}${digits.substring(trunk.length)}';
     }
     if (digits.length <= country.nationalLength) {
       return '${country.dialCode}$digits';
@@ -179,4 +284,31 @@ abstract final class PhoneNumberFormat {
     nationalPartOf(raw, country: country),
     country: country,
   );
+
+  /// Bornes d'un numéro d'un pays non proposé (« Autre pays », R12) :
+  /// chiffres après l'indicatif compris, hors `+`.
+  static const int foreignMinDigits = 8;
+  static const int foreignMaxDigits = 15;
+
+  /// true si une valeur E.164 libre (« Autre pays ») porte un nombre de
+  /// chiffres plausible.
+  static bool isValidForeign(String raw) {
+    final digits = digitsOnly(raw);
+    return digits.length >= foreignMinDigits &&
+        digits.length <= foreignMaxDigits;
+  }
+
+  /// true si [raw] est un numéro complet : longueur exacte du pays proposé
+  /// dont il porte l'indicatif, sinon bornes d'« Autre pays ». Un numéro
+  /// sans `+` est lu dans le plan de [fallback].
+  static bool isCompleteE164(
+    String raw, {
+    PhoneCountry fallback = PhoneCountry.congoDrc,
+  }) {
+    if (digitsOnly(raw).isEmpty) return false;
+    final canonical = canonicalE164(raw, country: fallback);
+    final country = PhoneCountry.ofE164(canonical);
+    if (country == null) return isValidForeign(canonical);
+    return isValid(canonical, country: country);
+  }
 }

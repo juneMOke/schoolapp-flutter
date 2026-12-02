@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/student_file/enrollment_student_file_view.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/enrollment_exit_dialog.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
@@ -361,9 +363,12 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
   /// la ré-ouverture du dossier en brouillon n'a lieu qu'à la première
   /// sauvegarde d'étape, dans sa transaction. Ouvrir un dossier pour le
   /// corriger sans rien y changer ne doit pas le sortir de la facturation.
-  void _enterReedition() {
+  void _enterReedition([
+    EnrollmentWizardStep step = EnrollmentWizardStep.personalInfo,
+  ]) {
     final local = _localReadOnly;
     if (local == null) return;
+    _reeditFromFile = true;
     context.read<EnrollmentOfflineBloc>().add(
       ReeditionSessionStarted(local.enrollment.id),
     );
@@ -374,8 +379,44 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
         enrollmentType: local.enrollment.enrollmentType.apiValue,
       );
       _policy = EnrollmentDetailPolicyResolver.fromIntent(_effectiveIntent);
+      _currentStep = step.index;
+    });
+  }
+
+  /// La modification a été ouverte depuis la vue dossier : la flèche y
+  /// ramène (V12) au lieu de quitter.
+  bool _reeditFromFile = false;
+
+  /// Retour au dossier, données à jour (V12). Une correction déjà
+  /// enregistrée mais pas validée pose la même question que la sortie
+  /// (Q5) : le dossier resterait en brouillon, hors des inscrits.
+  Future<void> _returnToFile() async {
+    final local = _localReadOnly;
+    if (local == null) return;
+    if (local.enrollment.syncState == SyncState.draft) {
+      final l10n = AppLocalizations.of(context)!;
+      final leave = await showAppConfirmationDialog(
+        context: context,
+        title: l10n.enrollmentReeditExitTitle,
+        message: l10n.enrollmentReeditExitMessage,
+        confirmLabel: l10n.studentFileBackToFile,
+        cancelLabel: l10n.enrollmentReeditExitResume,
+        isDestructive: true,
+        headerIcon: Icons.logout_rounded,
+        confirmIcon: Icons.arrow_back_rounded,
+      );
+      if (!leave || !mounted) return;
+    }
+    setState(() {
+      _reeditFromFile = false;
+      _effectiveIntent = widget.intent;
+      _policy = EnrollmentDetailPolicyResolver.fromIntent(_effectiveIntent);
       _currentStep = 0;
     });
+    _forceLocalReadOnly = true;
+    context.read<EnrollmentOfflineBloc>().add(
+      LoadLocalEnrollmentDetail(local.enrollment.id),
+    );
   }
 
   /// Sortie d'une correction **non validée** : le dossier est resté en
@@ -412,12 +453,26 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
   // ou CORRECTION d'un dossier complété (cf. EnrollmentLocalConsultationView).
   Widget _buildLocalReadOnly(BuildContext context, AppLocalizations l10n) {
     final local = _localReadOnly!;
+    // Un élève inscrit se lit sur une page (V1) ; l'assistant ne sert plus
+    // qu'à modifier.
+    if (!_isCompletedReedition) {
+      return EnrollmentStudentFileView(
+        local: local,
+        modeLabel: _buildJourneyModeLabel(l10n),
+        onClose: _leaveJourney,
+        onEdit: _canReedit ? _enterReedition : null,
+        offersSuspension: _offersSuspension,
+        offersSheet: _offersSheet,
+        offersLevelCorrection: _offersLevelCorrection,
+        onLevelCorrectionSettled: _reloadAfterLevelCorrection,
+      );
+    }
     // La correction n'a rien enregistré tant que le dossier n'est pas passé
     // en brouillon : c'est l'état de la base qui le dit, pas une intention
     // mémorisée à l'écran.
     final hasUnvalidatedCorrection =
         _isCompletedReedition && local.enrollment.syncState == SyncState.draft;
-    return EnrollmentLocalConsultationView(
+    final view = EnrollmentLocalConsultationView(
       local: local,
       intent: _effectiveIntent,
       detailPolicy: _isCompletedReedition
@@ -428,11 +483,22 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
       currentStep: _currentStep,
       onStepChanged: _onStepChanged,
       onExitRequested: hasUnvalidatedCorrection ? _confirmReeditionExit : null,
+      onBackRequested: _reeditFromFile ? _returnToFile : null,
       onReedit: _canReedit ? _enterReedition : null,
       offersSuspension: _offersSuspension,
       offersSheet: _offersSheet,
       offersLevelCorrection: _offersLevelCorrection,
       onLevelCorrectionSettled: _reloadAfterLevelCorrection,
+    );
+    if (!_reeditFromFile) return view;
+    // Le retour SYSTÈME (geste, bouton Android) fait comme la flèche : il
+    // ramène au dossier au lieu de quitter (V12).
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _returnToFile();
+      },
+      child: view,
     );
   }
 
@@ -557,6 +623,7 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
                           detailIntent: _effectiveIntent,
                           detailPolicy: _policy,
                           onStepChanged: _onStepChanged,
+                          onCancelRequested: _onExitRequested,
                         ),
                       ),
               ),
@@ -742,19 +809,8 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
     }
   }
 
-  Future<bool> _confirmWizardExit() {
-    final l10n = AppLocalizations.of(context)!;
-    return showAppConfirmationDialog(
-      context: context,
-      title: l10n.wizardExitConfirmTitle,
-      message: l10n.wizardExitConfirmMessage,
-      confirmLabel: l10n.wizardExitConfirmAction,
-      cancelLabel: l10n.wizardExitStayAction,
-      isDestructive: true,
-      headerIcon: Icons.logout_rounded,
-      confirmIcon: Icons.logout_rounded,
-    );
-  }
+  /// Modale carte de l'app ; dit où retrouver le dossier (« En cours »).
+  Future<bool> _confirmWizardExit() => EnrollmentExitDialog.show(context);
 
   void _leaveJourney() {
     // Dépile si le wizard a été ouvert par `push` (le listing est dessous),

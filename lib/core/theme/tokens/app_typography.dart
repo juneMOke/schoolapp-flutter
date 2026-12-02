@@ -139,10 +139,29 @@ class AppTypography {
   );
 
   // Formulaires — Lora pour chaleur éditoriale
+  //
+  // Le libellé d'un champ est en vrai gras (Lora Bold) : il se distingue de
+  // la valeur saisie (Inter normal) au premier coup d'œil.
   static const labelFormLarge = TextStyle(
     fontFamily: 'Lora',
     fontSize: 13,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
+  );
+
+  /// Libellé d'un champ sur poste (`AppBreakpoints.expanded` et plus) : un cran
+  /// au-dessus, la distance de lecture d'un écran de bureau étant plus grande.
+  static const labelFormDesktop = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+  );
+
+  /// Valeur saisie dans un champ sur poste (téléphone et tablette :
+  /// [bodyMedium]).
+  static const formValueDesktop = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 15,
+    fontWeight: FontWeight.w400,
   );
 
   static const labelFormMedium = TextStyle(

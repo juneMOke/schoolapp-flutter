@@ -52,7 +52,7 @@ class StudentPayload {
 
   factory StudentPayload.fromJson(Map<String, dynamic> j) => StudentPayload(
     id: j['id'] as String,
-    firstName: j['firstName'] as String,
+    firstName: j['firstName'] as String? ?? '',
     lastName: j['lastName'] as String,
     surname: (j['surname'] as String?) ?? '',
     gender: j['gender'] as String,
@@ -87,6 +87,13 @@ class ParentPayload {
   /// faite ailleurs — d'où le type nullable, conservé jusqu'au fil.
   final bool? emergencyContact;
 
+  /// Numéros secondaires (R11), E.164 ; [phoneNumber] reste le principal.
+  final List<String> secondaryPhones;
+
+  /// Tuteur principal de l'élève. `null` sur un payload d'avant le champ : il
+  /// ne désignait personne, le serveur prend alors le premier poussé.
+  final bool? primaryGuardian;
+
   const ParentPayload({
     required this.clientId,
     required this.firstName,
@@ -96,6 +103,8 @@ class ParentPayload {
     this.email,
     required this.relationshipType,
     this.emergencyContact,
+    this.secondaryPhones = const [],
+    this.primaryGuardian,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -107,11 +116,13 @@ class ParentPayload {
     'email': email,
     'relationshipType': relationshipType,
     'emergencyContact': emergencyContact,
+    'secondaryPhones': secondaryPhones,
+    'primaryGuardian': primaryGuardian,
   };
 
   factory ParentPayload.fromJson(Map<String, dynamic> j) => ParentPayload(
     clientId: j['clientId'] as String,
-    firstName: j['firstName'] as String,
+    firstName: j['firstName'] as String? ?? '',
     lastName: j['lastName'] as String,
     surname: j['surname'] as String?,
     // `as String?` : un payload figé en file par une version ANTÉRIEURE en
@@ -125,6 +136,13 @@ class ParentPayload {
     // bonne lecture — ces agrégats-là ne désignaient personne, et ne doivent
     // rien démoter au push.
     emergencyContact: j['emergencyContact'] as bool?,
+    // Absents des payloads figés avant la v1 : aucun secondaire, et personne
+    // de désigné.
+    secondaryPhones: [
+      for (final phone in (j['secondaryPhones'] as List<dynamic>? ?? const []))
+        if (phone is String && phone.trim().isNotEmpty) phone,
+    ],
+    primaryGuardian: j['primaryGuardian'] as bool?,
   );
 }
 

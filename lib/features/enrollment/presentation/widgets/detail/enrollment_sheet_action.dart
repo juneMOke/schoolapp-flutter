@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
@@ -19,11 +20,16 @@ class EnrollmentSheetAction extends StatefulWidget {
   final String studentId;
   final String academicYearId;
 
+  /// Sur fond clair (pied de la vue dossier) : bouton contour du socle au
+  /// lieu de la pilule de la barre sombre.
+  final bool onLightSurface;
+
   const EnrollmentSheetAction({
     super.key,
     required this.enrollmentId,
     required this.studentId,
     required this.academicYearId,
+    this.onLightSurface = false,
   });
 
   @override
@@ -122,11 +128,18 @@ class _EnrollmentSheetActionState extends State<EnrollmentSheetAction> {
     return PermissionGate(
       requires: const [Perm.editiqueWrite, Perm.enrollmentRead],
       requiresAll: true,
-      child: EnrollmentJourneyPillButton(
-        label: l10n.enrollmentSheetAction,
-        icon: Icons.print_outlined,
-        onPressed: _busy ? null : _onPressed,
-      ),
+      child: widget.onLightSurface
+          ? EteeloButton.secondary(
+              label: l10n.enrollmentSheetAction,
+              icon: Icons.print_outlined,
+              fullWidth: false,
+              onPressed: _busy ? null : _onPressed,
+            )
+          : EnrollmentJourneyPillButton(
+              label: l10n.enrollmentSheetAction,
+              icon: Icons.print_outlined,
+              onPressed: _busy ? null : _onPressed,
+            ),
     );
   }
 }

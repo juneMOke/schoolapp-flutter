@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/entities/stats_context.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/cycle_distribution.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/enrollment_dashboard_v1.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/enrollment_evolution.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/enrollment_kpis.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/gender_distribution.dart';
@@ -27,6 +28,14 @@ class EnrollmentStats extends Equatable {
   final CycleDistribution distributionByCycle;
   final GenderDistribution distributionByGender;
 
+  /// Blocs de la refonte Inscriptions v1 (B4) ; `null` = serveur d'avant.
+  final HeadcountSummary? headcountSummary;
+  final NewVsFormer? newVsFormer;
+  final EnrollmentAlerts? alerts;
+
+  /// Suivi de la réinscription, seulement avec le module Réinscription.
+  final ReenrollmentProgress? reenrollment;
+
   const EnrollmentStats({
     required this.context,
     required this.headcount,
@@ -34,6 +43,10 @@ class EnrollmentStats extends Equatable {
     required this.evolution,
     required this.distributionByCycle,
     required this.distributionByGender,
+    this.headcountSummary,
+    this.newVsFormer,
+    this.alerts,
+    this.reenrollment,
   });
 
   @override
@@ -44,5 +57,9 @@ class EnrollmentStats extends Equatable {
     evolution,
     distributionByCycle,
     distributionByGender,
+    headcountSummary,
+    newVsFormer,
+    alerts,
+    reenrollment,
   ];
 }

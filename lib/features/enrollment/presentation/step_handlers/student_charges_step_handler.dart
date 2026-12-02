@@ -94,6 +94,9 @@ class StudentChargesStepHandler extends BaseEnrollmentStepHandler {
       // ci-dessus ne concerne QUE les montants des créances.
       enrollmentId: context.detail.enrollmentDetail.id,
       reductionsEditable: !context.detailPolicy.isReadOnlyConsultation,
+      // R21 : une réinscription montre le reste dû de l'année précédente.
+      showPreviousArrears:
+          context.detailPolicy.draftEnrollmentType == 'RE_ENROLLMENT',
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/session_write_gate.dart';
 
@@ -90,7 +91,8 @@ class AddressFormContent extends StatelessWidget {
           fields: [
             WizardGridField(
               _AddressSelectField(
-                label: l10n.city,
+                label: l10n.optionalFieldLabel(l10n.city),
+                unknownLabel: l10n.addressUnknownFeminine,
                 options: cityOptions,
                 value: cityValue,
                 errorText: cityErrorText,
@@ -102,11 +104,16 @@ class AddressFormContent extends StatelessWidget {
             ),
             WizardGridField(
               _AddressSelectField(
-                label: l10n.district,
+                label: l10n.optionalFieldLabel(l10n.district),
+                unknownLabel: l10n.addressUnknownMasculine,
                 options: districtOptions,
                 value: districtValue,
                 errorText: districtErrorText,
-                enabled: isEditable && !isCatalogLoading && cityValue != null,
+                enabled:
+                    isEditable &&
+                    !isCatalogLoading &&
+                    cityValue != null &&
+                    !AddressUnknown.matches(cityValue),
                 readOnly: !isEditable,
                 emptyOptionsHint: districtHint,
                 onChanged: onDistrictChanged,
@@ -114,12 +121,16 @@ class AddressFormContent extends StatelessWidget {
             ),
             WizardGridField(
               _AddressSelectField(
-                label: l10n.municipality,
+                label: l10n.optionalFieldLabel(l10n.municipality),
+                unknownLabel: l10n.addressUnknownFeminine,
                 options: municipalityOptions,
                 value: municipalityValue,
                 errorText: municipalityErrorText,
                 enabled:
-                    isEditable && !isCatalogLoading && districtValue != null,
+                    isEditable &&
+                    !isCatalogLoading &&
+                    districtValue != null &&
+                    !AddressUnknown.matches(districtValue),
                 readOnly: !isEditable,
                 emptyOptionsHint: municipalityHint,
                 onChanged: onMunicipalityChanged,
@@ -127,14 +138,16 @@ class AddressFormContent extends StatelessWidget {
             ),
             WizardGridField(
               _AddressSelectField(
-                label: l10n.neighborhood,
+                label: l10n.optionalFieldLabel(l10n.neighborhood),
+                unknownLabel: l10n.addressUnknownMasculine,
                 options: neighborhoodOptions,
                 value: neighborhoodValue,
                 errorText: addressErrorText,
                 enabled:
                     isEditable &&
                     !isCatalogLoading &&
-                    municipalityValue != null,
+                    municipalityValue != null &&
+                    !AddressUnknown.matches(municipalityValue),
                 readOnly: !isEditable,
                 emptyOptionsHint: neighborhoodHint,
                 onChanged: onNeighborhoodChanged,
@@ -144,7 +157,7 @@ class AddressFormContent extends StatelessWidget {
               // Champ FACULTATIF : ni étoile, ni erreur possible — rien à
               // signaler sur une ligne qu'on peut légitimement laisser vide.
               EteeloTextInput(
-                label: l10n.addressComplementary,
+                label: l10n.optionalFieldLabel(l10n.addressComplementary),
                 controller: additionalAddressController,
                 placeholder: l10n.addressComplementaryPlaceholder,
                 readOnly: !isEditable,
@@ -208,6 +221,9 @@ class AddressFormContent extends StatelessWidget {
 /// la largeur est gérée par [WizardFieldsGrid].
 class _AddressSelectField extends StatelessWidget {
   final String label;
+
+  /// Libellé de l'option « Inconnu(e) » ([AddressUnknown.value]).
+  final String unknownLabel;
   final List<String> options;
   final String? value;
   final String? errorText;
@@ -218,6 +234,7 @@ class _AddressSelectField extends StatelessWidget {
 
   const _AddressSelectField({
     required this.label,
+    required this.unknownLabel,
     required this.options,
     required this.value,
     required this.errorText,
@@ -240,7 +257,8 @@ class _AddressSelectField extends StatelessWidget {
         EteeloSelectInput<String>(
           value: selectedValue,
           label: label,
-          required: true,
+          // Étape facultative (R2) : aucun astérisque.
+          required: false,
           errorText: errorText,
           enabled: enabled && options.isNotEmpty,
           readOnly: readOnly,
@@ -248,8 +266,10 @@ class _AddressSelectField extends StatelessWidget {
           menuMaxHeight: 320,
           items: options
               .map(
-                (option) =>
-                    EteeloSelectItem<String>(value: option, label: option),
+                (option) => EteeloSelectItem<String>(
+                  value: option,
+                  label: AddressUnknown.matches(option) ? unknownLabel : option,
+                ),
               )
               .toList(growable: false),
           onChanged: onChanged,

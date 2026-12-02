@@ -21,6 +21,7 @@ void main() {
     VoidCallback? onPrevious,
     VoidCallback? onSave,
     VoidCallback? onContinue,
+    VoidCallback? onCancel,
   }) {
     return MaterialApp(
       locale: const Locale('fr'),
@@ -42,6 +43,7 @@ void main() {
             onPrevious: onPrevious ?? () {},
             onSave: onSave ?? () {},
             onContinue: onContinue ?? () {},
+            onCancel: onCancel,
           ),
         ),
       ),
@@ -349,4 +351,29 @@ void main() {
       // This is implementation detail tracked by SecondaryButton's isLoading prop
     },
   );
+
+  testWidgets('1re étape : « Annuler » à gauche, « Précédent » ensuite', (
+    tester,
+  ) async {
+    setTestWindow(tester, kDefaultTestWindow);
+    var cancelled = 0;
+    await tester.pumpWidget(
+      buildHarness(showSaveAction: true, onCancel: () => cancelled++),
+    );
+    expect(find.text('Annuler'), findsOneWidget);
+    expect(find.text('Précédent'), findsNothing);
+    expect(find.byIcon(Icons.chevron_right_rounded), findsOneWidget);
+    await tester.tap(find.text('Annuler'));
+    expect(cancelled, 1);
+
+    await tester.pumpWidget(
+      buildHarness(
+        currentStep: 1,
+        showSaveAction: true,
+        onCancel: () => cancelled++,
+      ),
+    );
+    expect(find.text('Annuler'), findsNothing);
+    expect(find.text('Précédent'), findsOneWidget);
+  });
 }

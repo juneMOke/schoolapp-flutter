@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_pickers.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
@@ -216,10 +217,9 @@ class _EteeloDateInputState extends State<EteeloDateInput> {
             ),
         ],
       ),
-      style: AppTypography.labelFormLarge.copyWith(
-        color: AppColors.textPrimary,
-        height: 1.3,
-      ),
+      style: FormFieldTypography.label(
+        context,
+      ).copyWith(color: AppColors.textPrimary, height: 1.3),
     );
   }
 
@@ -260,7 +260,7 @@ class _EteeloDateInputState extends State<EteeloDateInput> {
                 Expanded(
                   child: Text(
                     displayText ?? (widget.placeholder ?? ''),
-                    style: AppTypography.bodyMedium.copyWith(
+                    style: FormFieldTypography.value(context).copyWith(
                       color: displayText != null
                           ? (_dimmed
                                 ? AppColors.textMuted

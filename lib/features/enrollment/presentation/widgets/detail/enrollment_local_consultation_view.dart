@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/duplicate_student_remap_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
@@ -34,6 +35,9 @@ class EnrollmentLocalConsultationView extends StatelessWidget {
 
   /// Sortie confirmée, quand une correction n'a encore rien enregistré.
   final VoidCallback? onExitRequested;
+
+  /// La flèche ramène à la vue dossier (V12) ; `null` : elle sort.
+  final VoidCallback? onBackRequested;
   final VoidCallback? onReedit;
   final bool offersSuspension;
   final bool offersSheet;
@@ -53,6 +57,7 @@ class EnrollmentLocalConsultationView extends StatelessWidget {
     required this.onStepChanged,
     required this.onLevelCorrectionSettled,
     this.onExitRequested,
+    this.onBackRequested,
     this.onReedit,
     this.offersSuspension = false,
     this.offersSheet = false,
@@ -86,6 +91,7 @@ class EnrollmentLocalConsultationView extends StatelessWidget {
           currentStep: currentStep,
           avatar: enrollmentPhotoAvatar(detail),
           onExitRequested: onExitRequested,
+          onBackRequested: onBackRequested,
           // Bouton PLEIN (terre cuite) et non un texte sur la barre sombre :
           // c'est la seule porte de sortie de la lecture seule, et un libellé
           // posé sur un dégradé bleu se lit comme un titre, pas comme une
@@ -107,10 +113,16 @@ class EnrollmentLocalConsultationView extends StatelessWidget {
               detailPolicy: detailPolicy,
               onStepChanged: onStepChanged,
               correctionOffered: onReedit != null,
+              initialStep: currentStep,
               statusBanner: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // Refus DUPLICATE_STUDENT : rattacher à l'élève reconnu.
+                  DuplicateStudentRemapBanner(
+                    enrollmentId: enrollmentId,
+                    onRemapped: onLevelCorrectionSettled,
+                  ),
                   ConsultationSuspendedBanner(candidate: candidate),
                   LevelCorrectionBanner(
                     levelName: levelNameResolver(levelOptions),

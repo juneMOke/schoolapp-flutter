@@ -1,4 +1,6 @@
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/review_note.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_dao_support.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/sync/enrollment_sync_models.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/dao/provisional_charge_dissolver.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -38,7 +40,49 @@ class EnrollmentAckDao {
 
       // Créances autoritaires : elles remplacent les provisoires du semis.
       await _chargesAck(txn, response, nowMs);
+
+      // R13 : numéros refusés car déjà à un autre parent.
+      await _parentConflictsAck(txn, response, enrollmentId);
     });
+  }
+
+  /// Le serveur a accepté le dossier sans poser un numéro qui appartient
+  /// déjà à un autre parent (contrat v2, défaut de Q2). Le poste fait de même
+  /// en local — sinon le numéro resterait affiché sur le mauvais tuteur — et
+  /// pose sur le dossier une note « à vérifier », lisible par l'écran
+  /// ([ReviewNote]). Retirer le principal fait monter le premier secondaire.
+  Future<void> _parentConflictsAck(
+    Transaction txn,
+    EnrollmentAggregateResponse response,
+    String enrollmentId,
+  ) async {
+    if (response.parentConflicts.isEmpty) {
+      // Un accusé sans conflit lève la note d'un envoi précédent : le dossier
+      // a été corrigé et repoussé.
+      await txn.update(
+        'enrollments',
+        {'review_note': null},
+        where: 'id = ? AND review_note IS NOT NULL',
+        whereArgs: [enrollmentId],
+      );
+      return;
+    }
+    for (final conflict in response.parentConflicts) {
+      final parentId = conflict.canonicalParentId ?? conflict.parentClientId;
+      if (parentId == null || conflict.phone.isEmpty) continue;
+      await removeParentPhone(txn, parentId, conflict.phone);
+    }
+    await txn.update(
+      'enrollments',
+      {
+        'review_note': ReviewNote.encode([
+          for (final c in response.parentConflicts)
+            ReviewNoteItem(c.code, phone: c.phone, ownerName: c.ownerName),
+        ]),
+      },
+      where: 'id = ?',
+      whereArgs: [enrollmentId],
+    );
   }
 
   /// Le grand-livre local prend l'autorité du serveur, dans la transaction même
@@ -203,6 +247,20 @@ class EnrollmentAckDao {
           [p.canonicalId, p.providedId],
         );
       }
+      // Les numéros secondaires suivent le tuteur (v91) : sans cela, ils
+      // resteraient sous l'id provisoire et le prochain push n'enverrait plus
+      // que le principal. Un numéro déjà connu du canonique est gardé une
+      // fois.
+      await txn.rawUpdate(
+        'UPDATE OR IGNORE parent_secondary_phones SET parent_id = ? '
+        'WHERE parent_id = ?',
+        [p.canonicalId, p.providedId],
+      );
+      await txn.delete(
+        'parent_secondary_phones',
+        where: 'parent_id = ?',
+        whereArgs: [p.providedId],
+      );
     }
   }
 
@@ -236,6 +294,25 @@ class EnrollmentAckDao {
       },
       where: 'id = ?',
       whereArgs: [studentId],
+    );
+  }
+
+  /// Refus `DUPLICATE_STUDENT` d'un dossier saisi hors ligne : le serveur a
+  /// reconnu un élève existant. Le dossier passe en erreur et garde, dans sa
+  /// note, les élèves reconnus — l'écran propose de le rattacher à l'un
+  /// d'eux (rien n'existe au serveur de l'élève refusé).
+  Future<void> markDuplicateStudent(
+    String enrollmentId,
+    String message,
+    List<ReviewNoteItem> matches, {
+    required int nowMs,
+  }) async {
+    await markEnrollmentSyncError(enrollmentId, message, nowMs: nowMs);
+    await _db.update(
+      'enrollments',
+      {'review_note': ReviewNote.encode(matches)},
+      where: 'id = ?',
+      whereArgs: [enrollmentId],
     );
   }
 

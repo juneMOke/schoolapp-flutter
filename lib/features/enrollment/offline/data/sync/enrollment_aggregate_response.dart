@@ -64,6 +64,36 @@ class ParentRemap {
   );
 }
 
+/// Numéro refusé à un tuteur parce qu'il appartient déjà à un AUTRE parent
+/// (R13, contrat v2 : le dossier est accepté, le numéro n'est pas posé).
+class ParentConflictDto {
+  final String? parentClientId;
+  final String? canonicalParentId;
+  final String phone;
+  final String? ownerParentId;
+  final String? ownerName;
+  final String code;
+
+  const ParentConflictDto({
+    this.parentClientId,
+    this.canonicalParentId,
+    required this.phone,
+    this.ownerParentId,
+    this.ownerName,
+    this.code = 'PHONE_OWNED_BY_OTHER_PARENT',
+  });
+
+  factory ParentConflictDto.fromJson(Map<String, dynamic> j) =>
+      ParentConflictDto(
+        parentClientId: j['parentClientId'] as String?,
+        canonicalParentId: j['canonicalParentId'] as String?,
+        phone: (j['phone'] as String?) ?? '',
+        ownerParentId: j['ownerParentId'] as String?,
+        ownerName: j['ownerName'] as String?,
+        code: (j['code'] as String?) ?? 'PHONE_OWNED_BY_OTHER_PARENT',
+      );
+}
+
 /// Document scellé (attestation d'inscription — AI).
 class GeneratedDocumentDto {
   final String type; // ENROLLMENT_CERTIFICATE
@@ -144,6 +174,9 @@ class EnrollmentAggregateResponse {
   final List<StudentChargeDto> charges;
   final DeduplicationSignal? deduplication;
 
+  /// Numéros non posés (R13) ; vide le plus souvent, absent avant la v1.
+  final List<ParentConflictDto> parentConflicts;
+
   const EnrollmentAggregateResponse({
     required this.enrollment,
     required this.student,
@@ -152,38 +185,42 @@ class EnrollmentAggregateResponse {
     this.documents = const [],
     this.charges = const [],
     this.deduplication,
+    this.parentConflicts = const [],
   });
 
-  factory EnrollmentAggregateResponse.fromJson(Map<String, dynamic> j) =>
-      EnrollmentAggregateResponse(
-        enrollment: ResponseEnrollment.fromJson(
-          j['enrollment'] as Map<String, dynamic>,
-        ),
-        reductionCodes: j['reductionCodes'] == null
-            ? null
-            : [
-                for (final code in (j['reductionCodes'] as List<dynamic>))
-                  if (code is String) code,
-              ],
-        student: ResponseStudent.fromJson(j['student'] as Map<String, dynamic>),
-        parents: (j['parents'] as List<dynamic>? ?? const [])
-            .map((e) => ParentRemap.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        documents: (j['documents'] as List<dynamic>? ?? const [])
-            .map(
-              (e) => GeneratedDocumentDto.fromJson(e as Map<String, dynamic>),
-            )
-            .toList(),
-        // Même forme JSON que le delta du pull, donc même lecture : la
-        // normalisation (UNPAID → DUE, soldes autoritaires) ne doit pas exister
-        // en deux exemplaires.
-        charges: (j['charges'] as List<dynamic>? ?? const [])
-            .map((e) => StudentChargeDto.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        deduplication: j['deduplication'] == null
-            ? null
-            : DeduplicationSignal.fromJson(
-                j['deduplication'] as Map<String, dynamic>,
-              ),
-      );
+  factory EnrollmentAggregateResponse.fromJson(
+    Map<String, dynamic> j,
+  ) => EnrollmentAggregateResponse(
+    enrollment: ResponseEnrollment.fromJson(
+      j['enrollment'] as Map<String, dynamic>,
+    ),
+    reductionCodes: j['reductionCodes'] == null
+        ? null
+        : [
+            for (final code in (j['reductionCodes'] as List<dynamic>))
+              if (code is String) code,
+          ],
+    student: ResponseStudent.fromJson(j['student'] as Map<String, dynamic>),
+    parents: (j['parents'] as List<dynamic>? ?? const [])
+        .map((e) => ParentRemap.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    documents: (j['documents'] as List<dynamic>? ?? const [])
+        .map((e) => GeneratedDocumentDto.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    // Même forme JSON que le delta du pull, donc même lecture : la
+    // normalisation (UNPAID → DUE, soldes autoritaires) ne doit pas exister
+    // en deux exemplaires.
+    charges: (j['charges'] as List<dynamic>? ?? const [])
+        .map((e) => StudentChargeDto.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    parentConflicts: [
+      for (final raw in (j['parentConflicts'] as List<dynamic>? ?? const []))
+        if (raw is Map<String, dynamic>) ParentConflictDto.fromJson(raw),
+    ],
+    deduplication: j['deduplication'] == null
+        ? null
+        : DeduplicationSignal.fromJson(
+            j['deduplication'] as Map<String, dynamic>,
+          ),
+  );
 }

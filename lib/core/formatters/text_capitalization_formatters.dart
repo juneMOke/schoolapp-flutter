@@ -112,3 +112,20 @@ class SentenceCapitalizationInputFormatter
 bool _isAlphabetic(String character) {
   return character.toLowerCase() != character.toUpperCase();
 }
+
+/// Tout en **majuscules** — la règle des noms de personne (nom, post-nom,
+/// prénom) : « BANZA NGOY SAMUEL ». Un seul format en base, quelle que soit
+/// la façon dont la saisie a été tapée ou collée.
+///
+/// Les accents suivent (« é » → « É ») ; l'enregistrement repasse par
+/// [toPersonNameCase], pour une valeur posée sans passer par la frappe.
+class UpperCaseInputFormatter extends _CapitalizationInputFormatter {
+  const UpperCaseInputFormatter();
+
+  @override
+  String transform(String value) => value.toUpperCase();
+}
+
+/// Forme enregistrée d'un nom de personne : sans blancs aux bords, en
+/// majuscules. `null` reste `null`.
+String? toPersonNameCase(String? value) => value?.trim().toUpperCase();

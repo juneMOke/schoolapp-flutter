@@ -557,9 +557,9 @@ class _FacturationCreatePaymentViewState
       // « Pas de payeur » est un fait, pas un nom de longueur zéro : c'est la
       // distinction que le serveur s'est donnée en V114, et une chaîne vide la
       // ferait disparaître dès la première écriture.
-      payerFirstName: _payer.valueOf(_payer.firstName),
-      payerLastName: _payer.valueOf(_payer.lastName),
-      payerMiddleName: _payer.valueOf(_payer.middleName),
+      payerFirstName: _payer.nameOf(_payer.firstName),
+      payerLastName: _payer.nameOf(_payer.lastName),
+      payerMiddleName: _payer.nameOf(_payer.middleName),
       payerPhoneNumber: _payer.valueOf(_payer.phone),
       allocations: draft.allocations,
     );
@@ -647,9 +647,9 @@ class _FacturationCreatePaymentViewState
       paidAt: draft.paidAt,
       amounts: draft.amounts,
       tenders: draft.tenders,
-      payerFirstName: _payer.valueOf(_payer.firstName),
-      payerLastName: _payer.valueOf(_payer.lastName),
-      payerMiddleName: _payer.valueOf(_payer.middleName),
+      payerFirstName: _payer.nameOf(_payer.firstName),
+      payerLastName: _payer.nameOf(_payer.lastName),
+      payerMiddleName: _payer.nameOf(_payer.middleName),
       payerPhoneNumber: _payer.valueOf(_payer.phone),
       allocations: draft.allocations,
     );

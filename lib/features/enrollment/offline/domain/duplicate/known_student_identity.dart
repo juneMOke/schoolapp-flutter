@@ -19,13 +19,26 @@ class KnownStudentIdentity extends Equatable {
   final EnrollmentIdentity identity;
   final EnrollmentDuplicateSource source;
 
+  /// Désactivation ouverte du dossier de l'année (R19), sinon `null`.
+  final DateTime? suspendedAt;
+  final String? classroomName;
+
   const KnownStudentIdentity({
     required this.studentId,
     required this.identity,
     required this.source,
     this.enrollmentId,
+    this.suspendedAt,
+    this.classroomName,
   });
 
   @override
-  List<Object?> get props => [studentId, enrollmentId, identity, source];
+  List<Object?> get props => [
+    studentId,
+    enrollmentId,
+    identity,
+    source,
+    suspendedAt,
+    classroomName,
+  ];
 }

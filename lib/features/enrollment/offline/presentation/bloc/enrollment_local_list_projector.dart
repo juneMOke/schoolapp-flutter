@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_line.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/reenrollment_info.dart';
 import 'package:school_app_flutter/core/helpers/client_side_paginator.dart';
 import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/core/helpers/person_name_comparator.dart';
@@ -88,15 +90,24 @@ class EnrollmentLocalListProjector {
   static List<EnrollmentSummary> projectReenrollment({
     required List<ReenrollmentCandidate> candidates,
     required List<LocalEnrollmentListItem> localDossiers,
+    Map<String, ReenrollmentBatchLine> batchLines = const {},
     String? firstName,
     String? lastName,
     String? surname,
     String? dateOfBirth,
   }) {
     final byStudent = <String, EnrollmentSummary>{};
+    final infoOf = <String, ReenrollmentInfo>{};
     final order = <String>[];
     for (final c in candidates) {
-      byStudent[c.studentId] = reenrollmentCandidateToEnrollmentSummary(c);
+      final line = batchLines[c.studentId];
+      final info = reenrollmentInfoOf(
+        c,
+      ).withBatch(line?.status.wire, line?.code);
+      byStudent[c.studentId] = reenrollmentCandidateToEnrollmentSummary(
+        c,
+      ).withReenrollment(info);
+      infoOf[c.studentId] = info;
       order.add(c.studentId);
     }
     // `localDossiers` est trié par `updated_at` DESC (getEnrollments) : on ne
@@ -106,7 +117,12 @@ class EnrollmentLocalListProjector {
     for (final d in localDossiers) {
       final current = byStudent[d.studentId];
       if (current != null && current.enrollmentId.isEmpty) {
-        byStudent[d.studentId] = localItemToEnrollmentSummary(d);
+        // Le dossier local garde ce que la cohorte dit de l'élève : ses
+        // arriérés N-1 restent visibles une fois la réinscription commencée
+        // (R20).
+        byStudent[d.studentId] = localItemToEnrollmentSummary(
+          d,
+        ).withReenrollment(infoOf[d.studentId]);
       }
     }
     final dob = dateOfBirth?.trim() ?? '';

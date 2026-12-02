@@ -1,6 +1,6 @@
+import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_policy.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_school_detail.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/address/student_address_parts.dart';
 import 'package:school_app_flutter/features/student/domain/entities/parent_summary.dart';
 import 'package:school_app_flutter/features/student/domain/entities/student_detail.dart';
 
@@ -34,32 +34,21 @@ class StepFormState extends Equatable {
 class EnrollmentStepperStateHelper {
   const EnrollmentStepperStateHelper._();
 
+  /// Le prénom de l'élève est **facultatif** (R2, spec Inscriptions v1) : son
+  /// absence rend le dossier « Inscrit — à compléter » (R3), sans le bloquer.
   static bool isPersonalInfoValid(StudentDetail student) {
-    return student.firstName.trim().isNotEmpty &&
-        student.lastName.trim().isNotEmpty &&
+    return student.lastName.trim().isNotEmpty &&
         student.surname.trim().isNotEmpty &&
         student.birthPlace.trim().isNotEmpty &&
         student.nationality.trim().isNotEmpty &&
         student.dateOfBirth.trim().isNotEmpty;
   }
 
-  /// L'adresse complémentaire (rue, avenue, numéro) est **facultative**, et le
-  /// champ `address` du dossier ne porte plus qu'elle. L'exiger ici revenait à
-  /// ré-imposer une étape plus haut ce que le formulaire venait d'abandonner :
-  /// l'état semé au dossier repasse par ici à chaque rechargement — il y en a
-  /// un après chaque enregistrement — et refermait l'étape derrière l'usager,
-  /// « Continuer » éteint et « Enregistrer » avec lui puisque plus rien
-  /// n'était modifié. Aucune issue, sauf inventer une ligne d'adresse.
-  ///
-  /// Ce qui reste exigé, c'est le QUARTIER : porté par `neighborhood` depuis
-  /// la scission des deux champs, et par le préfixe d'`address` pour les
-  /// dossiers écrits avant elle — d'où la lecture partagée avec le formulaire.
-  static bool isAddressValid(StudentDetail student) {
-    return student.city.trim().isNotEmpty &&
-        student.district.trim().isNotEmpty &&
-        student.municipality.trim().isNotEmpty &&
-        StudentAddressParts.of(student).neighborhood.isNotEmpty;
-  }
+  /// Toute l'étape Adresse est **facultative** (R2, spec Inscriptions v1) :
+  /// une adresse absente ou partielle rend le dossier « Inscrit — à
+  /// compléter » (manque ADDRESS = commune ou quartier, R3), sans bloquer
+  /// l'inscription. Gardée pour nommer l'étape dans le registre des handlers.
+  static bool isAddressValid(StudentDetail student) => true;
 
   static bool isAcademicInfoValid(EnrollmentSchoolDetail enrollment) {
     return isAcademicPreviousInfoValid(enrollment) &&
@@ -88,27 +77,30 @@ class EnrollmentStepperStateHelper {
         enrollment.schoolLevelId.trim().isNotEmpty;
   }
 
+  /// Aucun tuteur n'est exigé (R2) : sans tuteur joignable, le dossier est
+  /// « à compléter » (R3). Un tuteur SAISI doit en revanche porter un nom.
   static bool isGuardianInfoValid(List<ParentSummary> parents) {
-    return parents.isNotEmpty &&
-        parents.every(
-          (parent) =>
-              parent.firstName.trim().isNotEmpty &&
-              parent.lastName.trim().isNotEmpty &&
-              // Le téléphone ne conditionne PLUS l'étape (V117) : un tuteur sans
-              // numéro existe, et la seule issue que la contrainte laissait à
-              // l'opérateur était d'en inventer un.
-              (parent.email.trim().isEmpty ||
-                  RegExp(
-                    r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$',
-                  ).hasMatch(parent.email.trim())),
-        );
+    return parents.every(
+      (parent) =>
+          // Prénom facultatif : seul le nom nomme le tuteur.
+          parent.lastName.trim().isNotEmpty &&
+          // Le téléphone ne conditionne PLUS l'étape (V117) : un tuteur sans
+          // numéro existe, et la seule issue que la contrainte laissait à
+          // l'opérateur était d'en inventer un.
+          (parent.email.trim().isEmpty ||
+              RegExp(
+                r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$',
+              ).hasMatch(parent.email.trim())),
+    );
   }
 
-  static bool isSaveEnabledStep(int step) => step >= 0 && step <= 6;
+  static bool isSaveEnabledStep(int step) =>
+      step >= 0 && step <= EnrollmentWizardStep.summary.index;
 
-  // Le step 6 (récapitulatif) n'a pas d'état de formulaire local —
+  // Le récapitulatif (dernier pas) n'a pas d'état de formulaire local —
   // il est toujours "prêt à valider".
-  static bool _isSummaryStep(int step) => step == 6;
+  static bool _isSummaryStep(int step) =>
+      step == EnrollmentWizardStep.summary.index;
 
   static StepFormState stateForStep(
     Map<int, StepFormState> stepStates,

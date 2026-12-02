@@ -9,7 +9,7 @@ part of 'note_eleve_model.dart';
 NoteEleveModel _$NoteEleveModelFromJson(Map<String, dynamic> json) =>
     NoteEleveModel(
       studentId: json['studentId'] as String,
-      firstName: json['firstName'] as String,
+      firstName: json['firstName'] as String? ?? '',
       lastName: json['lastName'] as String,
       middleName: json['middleName'] as String?,
       pointsObtenus: (json['pointsObtenus'] as num?)?.toDouble(),

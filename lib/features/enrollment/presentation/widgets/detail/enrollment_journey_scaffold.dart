@@ -26,6 +26,9 @@ class EnrollmentJourneyScaffold extends StatelessWidget {
   /// [EnrollmentJourneyAppBar.avatar]).
   final Widget? avatar;
 
+  /// Voir [EnrollmentJourneyAppBar.onBackRequested].
+  final VoidCallback? onBackRequested;
+
   const EnrollmentJourneyScaffold({
     super.key,
     required this.modeLabel,
@@ -35,6 +38,7 @@ class EnrollmentJourneyScaffold extends StatelessWidget {
     this.onExitRequested,
     this.action,
     this.avatar,
+    this.onBackRequested,
   });
 
   @override
@@ -49,6 +53,7 @@ class EnrollmentJourneyScaffold extends StatelessWidget {
         onExitRequested: onExitRequested,
         action: action,
         avatar: avatar,
+        onBackRequested: onBackRequested,
       ),
       body: body,
     );

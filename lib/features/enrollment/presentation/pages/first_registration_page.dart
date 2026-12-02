@@ -1,13 +1,14 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/results/first_registration_dossier_filters.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
-import 'package:school_app_flutter/core/components/buttons/primary_action_placement.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_fab.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_fab_location.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
@@ -48,27 +49,28 @@ class _FirstRegistrationPageState extends State<FirstRegistrationPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    // Grand écran : le bouton inline rendu sous le tableau remplace le FAB.
-    final useInlineCreate = primaryActionInPage(context);
-
     // Ctrl+N : un nouveau dossier, sauf session gelée (comme le bouton).
     return PageActionShortcut(
       action: PageAction.create,
       onInvoke: () => _openNewEnrollment(context),
-      isAllowed: () => !SessionWriteGate.blocksWritesOf(context),
+      isAllowed: () =>
+          PermissionGate.allowsAccess(context, kEnrollmentSubmitAccess) &&
+          !SessionWriteGate.blocksWritesOf(context),
       child: AppPageBackground(
         width: PageContentWidth.wide,
         scrollable: true,
         // Gel READ_ONLY (ADR-010) : ouvrir un nouveau dossier est une écriture.
-        floatingActionButton: useInlineCreate
-            ? null
-            : SessionWriteGate(
-                child: EteeloFab(
-                  label: l10n.firstRegistrationNewEnrollmentAction,
-                  icon: Icons.add,
-                  onPressed: () => _openNewEnrollment(context),
-                ),
-              ),
+        // Flottant sur TOUS les formats : en bas de page, au-delà d'un long
+        // tableau, il fallait défiler jusqu'au bout pour créer un dossier.
+        // La page réserve sa place sous le contenu (`fabScrollClearance`) :
+        // la pagination du bas n'est jamais masquée.
+        floatingActionButton: _CreateGate(
+          child: EteeloFab(
+            label: l10n.firstRegistrationNewEnrollmentAction,
+            icon: Icons.add,
+            onPressed: () => _openNewEnrollment(context),
+          ),
+        ),
         floatingActionButtonLocation: const EndFloatEdgeOffsetFabLocation(),
         child: FirstRegistrationSuspensionScope(
           child: EnrollmentListingPageScaffold(
@@ -140,10 +142,12 @@ class _FirstRegistrationPageState extends State<FirstRegistrationPage> {
                   onViewModeChanged: _onViewModeChanged,
                   currentViewMode: _preferredViewMode,
                   extraActions: const [
+                    FirstRegistrationDossierShortcuts(),
                     PhotoSessionButton(),
                     FirstRegistrationSuspensionActions(),
                   ],
                 ),
+                const FirstRegistrationClassroomBar(),
                 const FirstRegistrationSelectionBar(),
               ],
             ),
@@ -152,25 +156,7 @@ class _FirstRegistrationPageState extends State<FirstRegistrationPage> {
               enrollmentId: summary.enrollmentId,
               status: summary.status,
             ),
-            resultsFooterBuilder: useInlineCreate
-                ? (context, _) => _buildInlineCreateAction(context, l10n)
-                : null,
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildInlineCreateAction(BuildContext context, AppLocalizations l10n) {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: SessionWriteGate(
-        child: EteeloButton.primary(
-          label: l10n.firstRegistrationNewEnrollmentAction,
-          icon: Icons.add,
-          size: EteeloButtonSize.regular,
-          fullWidth: false,
-          onPressed: () => _openNewEnrollment(context),
         ),
       ),
     );
@@ -204,4 +190,18 @@ class _FirstRegistrationPageState extends State<FirstRegistrationPage> {
     final uri = Uri(scheme: 'mailto', path: _adminEmail);
     await launchUrl(uri);
   }
+}
+
+/// « Nouvelle inscription » : la liste s'ouvre en lecture (`enrollment.read`),
+/// créer exige le droit de pousser un dossier, hors session gelée.
+class _CreateGate extends StatelessWidget {
+  final Widget child;
+
+  const _CreateGate({required this.child});
+
+  @override
+  Widget build(BuildContext context) => PermissionGate.access(
+    kEnrollmentSubmitAccess,
+    child: SessionWriteGate(child: child),
+  );
 }

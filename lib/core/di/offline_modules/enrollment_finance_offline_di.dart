@@ -1,3 +1,15 @@
+import 'package:school_app_flutter/features/student_photo/data/local/student_photo_blobs.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/repositories/student_remap_repository_impl.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/student_remap_repository.dart';
+import 'package:school_app_flutter/features/enrollment/domain/repositories/former_student_source_reader.dart';
+import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/guardian_probe_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/repositories/guardian_probe_repository_impl.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/guardian_probe_repository.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/probe_guardian_use_case.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/repositories/previous_arrears_repository_impl.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/previous_arrears_repository.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/get_previous_arrears_use_case.dart';
 import 'package:school_app_flutter/core/money/cash_register_lock.dart';
 import 'package:school_app_flutter/features/payroll/data/local/payroll_deduction_type_dao.dart';
 import 'package:school_app_flutter/features/payroll/data/local/payroll_settings_dao.dart';
@@ -203,6 +215,18 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
     () => SchoolLogoBandLoader(getIt<SchoolLogoCacheDao>()),
   );
 
+  getIt.registerLazySingleton<StudentRemapRepository>(
+    () => StudentRemapRepositoryImpl(
+      getIt<Database>(),
+      syncEngine: getIt<SyncEngine>(),
+      photoBlobs: getIt.isRegistered<StudentPhotoBlobs>()
+          ? getIt<StudentPhotoBlobs>()
+          : null,
+    ),
+  );
+  getIt.registerLazySingleton<FormerStudentSourceReader>(
+    () => getIt<EnrollmentReferentialDao>(),
+  );
   getIt.registerLazySingleton<EnrollmentReferentialDao>(
     () => EnrollmentReferentialDao(getIt<Database>()),
   );
@@ -300,6 +324,7 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
       idGenerator: getIt<IdGenerator>(),
       syncEngine: getIt<SyncEngine>(),
       currentUser: getIt<CurrentUserContext>(),
+      batchDao: ReenrollmentBatchDao(getIt<Database>()),
     ),
   );
   getIt.registerLazySingleton<FinanceOfflineRepository>(
@@ -531,6 +556,18 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
   );
   getIt.registerFactory<GetLocalEnrollmentDetailUseCase>(
     () => GetLocalEnrollmentDetailUseCase(getIt<EnrollmentOfflineRepository>()),
+  );
+  getIt.registerLazySingleton<PreviousArrearsRepository>(
+    () => PreviousArrearsRepositoryImpl(getIt<EnrollmentSeedDao>()),
+  );
+  getIt.registerFactory<GetPreviousArrearsUseCase>(
+    () => GetPreviousArrearsUseCase(getIt<PreviousArrearsRepository>()),
+  );
+  getIt.registerLazySingleton<GuardianProbeRepository>(
+    () => GuardianProbeRepositoryImpl(GuardianProbeDao(getIt<Database>())),
+  );
+  getIt.registerFactory<ProbeGuardianUseCase>(
+    () => ProbeGuardianUseCase(getIt<GuardianProbeRepository>()),
   );
   getIt.registerFactory<SearchLocalEnrollmentsUseCase>(
     () => SearchLocalEnrollmentsUseCase(getIt<EnrollmentOfflineRepository>()),

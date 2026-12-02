@@ -11,7 +11,7 @@ DisciplinaryCaseDetailModel _$DisciplinaryCaseDetailModelFromJson(
 ) => DisciplinaryCaseDetailModel(
   id: json['id'] as String,
   studentId: json['studentId'] as String,
-  studentFirstName: json['studentFirstName'] as String,
+  studentFirstName: json['studentFirstName'] as String? ?? '',
   studentLastName: json['studentLastName'] as String,
   studentMiddleName: json['studentMiddleName'] as String?,
   studentGender: json['studentGender'] as String,

@@ -162,9 +162,11 @@ void main() {
     expect(find.text('Aucune information de tuteur disponible'), findsNothing);
   });
 
-  testWidgets('un seul tuteur : la corbeille est masquée', (tester) async {
+  // Un dossier sans tuteur est permis (R2) : le dernier tuteur se retire
+  // aussi, le dossier sera « à compléter ».
+  testWidgets('un seul tuteur : la corbeille est offerte', (tester) async {
     await pumpGuardianStep(tester, parents: const [testParent]);
 
-    expect(find.byIcon(Icons.delete_outline_rounded), findsNothing);
+    expect(find.byIcon(Icons.delete_outline_rounded), findsOneWidget);
   });
 }

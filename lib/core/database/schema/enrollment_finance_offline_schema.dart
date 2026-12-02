@@ -152,12 +152,39 @@ const TableSchema studentParentTable = TableSchema(
       parent_id TEXT NOT NULL,
       relationship_type TEXT NOT NULL DEFAULT 'OTHER',
       emergency_contact INTEGER NOT NULL DEFAULT 0,
+      primary_guardian INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY (student_id, parent_id)
     )
   ''',
   createIndexSql: [
     'CREATE UNIQUE INDEX ux_emergency_contact_per_student '
         'ON student_parent(student_id) WHERE emergency_contact = 1',
+    // Tuteur principal (v91, Inscriptions v1) : au plus un par élève. Filet,
+    // pas règle — le DAO vérifie AVANT d'écrire, sans quoi `INSERT OR
+    // REPLACE` supprimerait le lien en conflit au lieu de refuser.
+    'CREATE UNIQUE INDEX ux_primary_guardian_per_student '
+        'ON student_parent(student_id) WHERE primary_guardian = 1',
+  ],
+);
+
+/// `parent_secondary_phones` — numéros SECONDAIRES d'un tuteur (v91, R11 :
+/// jusqu'à 3 numéros dont un principal). Le principal reste dans
+/// `parents.phone_number`, lu tel quel par la finance, le portail et la
+/// recherche ; seuls les 1 ou 2 numéros de plus vivent ici, en E.164, dans
+/// l'ordre de saisie ([position] 1 ou 2).
+const TableSchema parentSecondaryPhonesTable = TableSchema(
+  name: 'parent_secondary_phones',
+  createTableSql: '''
+    CREATE TABLE parent_secondary_phones (
+      parent_id TEXT NOT NULL,
+      e164 TEXT NOT NULL,
+      position INTEGER NOT NULL DEFAULT 1,
+      PRIMARY KEY (parent_id, e164)
+    )
+  ''',
+  createIndexSql: [
+    'CREATE INDEX idx_parent_secondary_phones_e164 '
+        'ON parent_secondary_phones(e164)',
   ],
 );
 
@@ -206,6 +233,7 @@ const TableSchema enrollmentsTable = TableSchema(
       transfer_reason TEXT,
       cancellation_reason TEXT,
       emit_document INTEGER NOT NULL DEFAULT 1,
+      review_note TEXT,
       sync_status TEXT NOT NULL DEFAULT 'PENDING_SYNC',
       sync_error TEXT,
       synced_at INTEGER,
@@ -282,7 +310,8 @@ const TableSchema refSchoolTable = TableSchema(
       email TEXT,
       logo_thermal_sha256 TEXT,
       logo_display_sha256 TEXT,
-      synced_at INTEGER NOT NULL DEFAULT 0
+      synced_at INTEGER NOT NULL DEFAULT 0,
+      former_student_source TEXT
     )
   ''',
 );
@@ -422,7 +451,13 @@ const TableSchema refPreviousYearStudentsTable = TableSchema(
       guardian_name TEXT,
       guardian_phone TEXT,
       medical_notes TEXT,
-      synced_at INTEGER NOT NULL DEFAULT 0
+      synced_at INTEGER NOT NULL DEFAULT 0,
+      previous_classroom_name TEXT,
+      outcome TEXT,
+      adjourned INTEGER NOT NULL DEFAULT 0,
+      last_level INTEGER NOT NULL DEFAULT 0,
+      reenrolled_enrollment_id TEXT,
+      previous_enrollment_id TEXT
     )
   ''',
   createIndexSql: [
@@ -442,6 +477,32 @@ const TableSchema refPreviousYearStudentsTable = TableSchema(
 ///
 /// **Aucune ligne = ne doit rien**, et jamais un zéro dans une unité que
 /// personne n'a choisie. C'est la même règle que la liste vide du contrat.
+/// `ref_previous_year_balance_lines` — reste dû N-1 **ligne par frais**
+/// (palier v90, contrat Inscriptions v1 : `previousBalanceLines`). Montants
+/// en centimes dans la devise de la créance, jamais convertis ; le total par
+/// devise reste dans `ref_previous_year_student_balances`.
+const TableSchema refPreviousYearBalanceLinesTable = TableSchema(
+  name: 'ref_previous_year_balance_lines',
+  createTableSql: '''
+    CREATE TABLE ref_previous_year_balance_lines (
+      student_id TEXT NOT NULL,
+      charge_id TEXT NOT NULL,
+      fee_code TEXT,
+      label TEXT,
+      currency TEXT NOT NULL,
+      due_cents INTEGER NOT NULL DEFAULT 0,
+      paid_cents INTEGER NOT NULL DEFAULT 0,
+      remaining_cents INTEGER NOT NULL DEFAULT 0,
+      due_at TEXT,
+      PRIMARY KEY (student_id, charge_id)
+    )
+  ''',
+  createIndexSql: [
+    'CREATE INDEX idx_ref_prev_balance_lines_student '
+        'ON ref_previous_year_balance_lines(student_id)',
+  ],
+);
+
 const TableSchema refPreviousYearStudentBalancesTable = TableSchema(
   name: 'ref_previous_year_student_balances',
   createTableSql: '''
@@ -1063,6 +1124,8 @@ const List<TableSchema> enrollmentFinanceOfflineTables = [
   refSchoolLevelsTable,
   refPreviousYearStudentsTable,
   refPreviousYearStudentBalancesTable,
+  refPreviousYearBalanceLinesTable,
+  parentSecondaryPhonesTable,
   refPreEnrollmentsTable,
   // Facturation
   refFeeTariffsTable,

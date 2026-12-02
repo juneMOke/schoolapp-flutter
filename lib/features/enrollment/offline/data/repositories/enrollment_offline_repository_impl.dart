@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/core/formatters/text_capitalization_formatters.dart';
+import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_line.dart';
 import 'dart:async';
 
 import 'package:dartz/dartz.dart';
@@ -30,6 +33,9 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
   final CurrentUserContext? _currentUser;
   final int Function() _now;
 
+  /// Lignes de réinscription par classe (R23), superposées à la cohorte.
+  final ReenrollmentBatchDao? _batchDao;
+
   EnrollmentOfflineRepositoryImpl({
     required EnrollmentReadDao readDao,
     required EnrollmentDraftDao draftDao,
@@ -40,7 +46,9 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     required SyncEngine syncEngine,
     CurrentUserContext? currentUser,
     int Function()? now,
-  }) : _readDao = readDao,
+    ReenrollmentBatchDao? batchDao,
+  }) : _batchDao = batchDao,
+       _readDao = readDao,
        _draftDao = draftDao,
        _seedDao = seedDao,
        _parentSearchDao = parentSearchDao,
@@ -150,6 +158,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
                 ),
                 relationshipType: p.relationshipType,
                 emergencyContact: p.emergencyContact,
+                primaryGuardian: p.primaryGuardian,
               ),
             )
             .toList(),
@@ -191,9 +200,11 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     await _draftDao.insertDraftStudent(
       StudentLocalModel(
         id: studentId,
-        firstName: firstName,
-        lastName: lastName,
-        surname: surname,
+        // Noms de personne enregistrés en majuscules, quelle que soit la
+        // saisie (collée, préremplie, brouillon antérieur à la règle).
+        firstName: toPersonNameCase(firstName)!,
+        lastName: toPersonNameCase(lastName)!,
+        surname: toPersonNameCase(surname),
         gender: gender,
         dateOfBirth: dateOfBirth,
         birthPlace: birthPlace,
@@ -335,9 +346,9 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       return ParentDraft(
         parent: ParentLocalModel(
           id: resolvedId ?? _idGenerator.newId(),
-          firstName: p.firstName,
-          lastName: p.lastName,
-          surname: p.surname,
+          firstName: toPersonNameCase(p.firstName)!,
+          lastName: toPersonNameCase(p.lastName)!,
+          surname: toPersonNameCase(p.surname),
           phoneNumber: p.phoneNumber,
           email: p.email,
           updatedAt: now,
@@ -345,6 +356,8 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
         relationshipType: p.relationshipType,
         linkedToExisting: isFallbackId ? false : p.isLinkedToExisting,
         emergencyContact: p.emergencyContact,
+        secondaryPhones: p.secondaryPhones,
+        primaryGuardian: p.primaryGuardian,
       );
     }).toList();
 
@@ -369,6 +382,8 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       // dire QUOI corriger. Une panne de stockage et une saisie contradictoire
       // n'appellent pas la même phrase.
       return const Left(AmbiguousEmergencyContactFailure());
+    } on GuardianInputContradictionException catch (e) {
+      return Left(GuardianInputContradictionFailure(e.code, phone: e.phone));
     } catch (e) {
       return Left(
         StorageFailure('Échec de l\'enregistrement du brouillon : $e'),
@@ -566,9 +581,18 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     final localDossiers = currentYearId == null
         ? const <LocalEnrollmentListItem>[]
         : await _readDao.getEnrollments(academicYearId: currentYearId);
+    final batchDao = _batchDao;
+    final batchLines = currentYearId == null || batchDao == null
+        ? const <String, ReenrollmentBatchLine>{}
+        : await batchDao.linesOfStudents(
+            candidates.map((c) => c.studentId),
+            academicYearId: currentYearId,
+          );
     return ReenrollmentSearchResult(
       candidates: candidates,
       localDossiers: localDossiers,
+      batchLines: batchLines,
+      targetAcademicYearId: currentYearId,
     );
   });
 

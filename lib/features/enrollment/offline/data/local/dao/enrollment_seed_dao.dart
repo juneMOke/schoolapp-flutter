@@ -33,6 +33,7 @@ class EnrollmentSeedDao {
       // La fille se vide avec la mère : une ligne d'arriéré orpheline
       // ressortirait sur un élève que la cohorte ne porte plus.
       await txn.delete('ref_previous_year_student_balances');
+      await txn.delete('ref_previous_year_balance_lines');
       if (items.isEmpty) affected = removed;
       final batch = txn.batch();
       for (final c in items) {
@@ -54,12 +55,35 @@ class EnrollmentSeedDao {
             'guardian_phone': c.guardianPhone,
             'medical_notes': c.medicalNotes,
             'synced_at': syncedAt,
+            'previous_classroom_name': c.previousClassroomName,
+            'outcome': c.outcome,
+            'adjourned': c.adjourned ? 1 : 0,
+            'last_level': c.lastLevel ? 1 : 0,
+            'reenrolled_enrollment_id': c.reenrolledEnrollmentId,
+            'previous_enrollment_id': c.previousEnrollmentId,
           },
           conflictAlgorithm: ConflictAlgorithm.replace,
         );
         // Les arriérés vivent dans la table fille, une ligne par devise. Aucune
         // ligne = ne doit rien : on n'écrit pas un zéro dans une unité que
         // personne n'a choisie.
+        for (final line in c.previousBalanceLines) {
+          batch.insert(
+            'ref_previous_year_balance_lines',
+            {
+              'student_id': c.studentId,
+              'charge_id': line.chargeId,
+              'fee_code': line.feeCode,
+              'label': line.label,
+              'currency': line.currency,
+              'due_cents': line.dueCents,
+              'paid_cents': line.paidCents,
+              'remaining_cents': line.remainingCents,
+              'due_at': line.dueAt,
+            },
+            conflictAlgorithm: ConflictAlgorithm.replace,
+          );
+        }
         for (final balance in c.previousBalances) {
           batch.insert(
             'ref_previous_year_student_balances',
@@ -157,7 +181,10 @@ class EnrollmentSeedDao {
       rpys.*,
       rsl.name AS previous_level_name,
       rslg.name AS previous_level_group_name,
-      (SELECT name FROM ref_school LIMIT 1) AS current_school_name
+      (SELECT name FROM ref_school LIMIT 1) AS current_school_name,
+      (SELECT g.outcome FROM enrollment_outcome_gestures g
+        WHERE g.student_id = rpys.student_id
+        ORDER BY g.recorded_at DESC LIMIT 1) AS pending_outcome
     FROM ref_previous_year_students rpys
     LEFT JOIN ref_school_levels rsl ON rsl.id = rpys.previous_school_level_id
     LEFT JOIN ref_school_level_groups rslg ON rslg.id = rsl.level_group_id
@@ -264,7 +291,50 @@ class EnrollmentSeedDao {
     previousSchoolLevelName: r['previous_level_name'] as String?,
     previousSchoolLevelGroupName: r['previous_level_group_name'] as String?,
     previousSchoolName: r['current_school_name'] as String?,
+    previousClassroomName: r['previous_classroom_name'] as String?,
+    // Un geste d'issue en attente d'envoi l'emporte sur la cohorte tirée
+    // (R24) ; `NONE` (« Lever ») efface l'issue.
+    outcome: _effectiveOutcome(r),
+    adjourned: _effectiveOutcome(r) == 'ADJOURNED',
+    previousEnrollmentId: r['previous_enrollment_id'] as String?,
+    lastLevel: (r['last_level'] as int? ?? 0) == 1,
+    reenrolledEnrollmentId: r['reenrolled_enrollment_id'] as String?,
   );
+
+  static String? _effectiveOutcome(Map<String, Object?> r) {
+    final pending = r['pending_outcome'] as String?;
+    if (pending == null) {
+      final pulled = r['outcome'] as String?;
+      if (pulled != null) return pulled;
+      return (r['adjourned'] as int? ?? 0) == 1 ? 'ADJOURNED' : null;
+    }
+    return pending == 'NONE' ? null : pending;
+  }
+
+  /// Reste dû N-1 de [studentId], ligne par frais (R21), ordonné par
+  /// échéance. Vide si le serveur n'a pas encore servi les lignes : l'écran
+  /// retombe alors sur les totaux par devise.
+  Future<List<PreviousBalanceLine>> previousBalanceLinesOf(
+    String studentId,
+  ) async {
+    final rows = await _db.query(
+      'ref_previous_year_balance_lines',
+      where: 'student_id = ? AND remaining_cents > 0',
+      whereArgs: [studentId],
+      orderBy: 'due_at, label',
+    );
+    return [
+      for (final r in rows)
+        PreviousBalanceLine(
+          chargeId: r['charge_id'] as String,
+          label: r['label'] as String? ?? r['fee_code'] as String? ?? '',
+          remaining: Money.parse(
+            r['remaining_cents'] as int? ?? 0,
+            r['currency'] as String? ?? '',
+          ),
+        ),
+    ];
+  }
 
   /// Préinscription par `id` (photo de départ du brouillon PRE). `null` =
   /// snapshot non peuplé (pull dormant) ou préinscription absente.

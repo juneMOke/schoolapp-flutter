@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/enrollment_duplicate_lines.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/enrollment_return_hints.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Cet élève existe peut-être déjà. »
@@ -182,6 +183,7 @@ class _CandidateLine extends StatelessWidget {
                     color: AppColors.textMuted,
                   ),
                 ),
+                ...EnrollmentReturnHints.of(context, candidate),
               ],
             ),
           ),

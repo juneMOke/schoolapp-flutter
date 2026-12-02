@@ -16,6 +16,13 @@ class ParentSummary {
   /// son frère.
   final bool emergencyContact;
 
+  /// Numéros secondaires (R11, au plus 2) ; [phoneNumber] est le principal.
+  final List<String> secondaryPhones;
+
+  /// Tuteur principal de l'élève de ce dossier. Aucun désigné : l'écran
+  /// retombe sur le premier tuteur, comme le serveur.
+  final bool primaryGuardian;
+
   const ParentSummary({
     required this.id,
     required this.firstName,
@@ -26,5 +33,13 @@ class ParentSummary {
     required this.email,
     required this.relationshipType,
     this.emergencyContact = false,
+    this.secondaryPhones = const [],
+    this.primaryGuardian = false,
   });
+
+  /// Tous les numéros, principal en tête.
+  List<String> get allPhones => [
+    if ((phoneNumber ?? '').trim().isNotEmpty) phoneNumber!.trim(),
+    ...secondaryPhones,
+  ];
 }

@@ -428,84 +428,166 @@ void main() {
     });
   });
 
-  group('où', () {
-    CycleDistribution distribution({required List<int> values}) =>
-        CycleDistribution(
-          cycles: [
-            CycleStat(
-              code: 'PRIMARY',
-              label: 'Primaire',
-              total: values.fold(0, (a, b) => a + b),
-              levels: [
-                for (var i = 0; i < values.length; i++)
-                  LevelStat(
-                    id: 'lvl-$i',
-                    code: 'P${i + 1}',
-                    label: '${i + 1}re année',
-                    cycle: 'PRIMARY',
-                    value: values[i],
-                  ),
-              ],
-            ),
+  group('où — répartition par cycle et niveau', () {
+    LevelStat level(String id, String label, String cycle, int value) =>
+        LevelStat(id: id, code: id, label: label, cycle: cycle, value: value);
+
+    CycleDistribution distribution({
+      List<int> primary = const [3, 0, 1],
+      List<int> secondary = const [1, 6],
+    }) => CycleDistribution(
+      cycles: [
+        CycleStat(
+          code: 'MAT',
+          label: 'Maternelle',
+          total: 0,
+          levels: [level('m1', '1ère maternelle', 'Maternelle', 0)],
+        ),
+        CycleStat(
+          code: 'PRIM',
+          label: 'Primaire',
+          total: primary.fold(0, (a, b) => a + b),
+          levels: [
+            for (var i = 0; i < primary.length; i++)
+              level('p$i', '${i + 1}ème primaire', 'Primaire', primary[i]),
           ],
-        );
+        ),
+        CycleStat(
+          code: 'SEC',
+          label: 'Secondaire',
+          total: secondary.fold(0, (a, b) => a + b),
+          levels: [
+            for (var i = 0; i < secondary.length; i++)
+              level(
+                's$i',
+                '${i + 1}ère secondaire',
+                'Secondaire',
+                secondary[i],
+              ),
+          ],
+        ),
+      ],
+    );
 
-    testWidgets('les niveaux à zéro sont masqués et le compte l\'annonce', (
-      tester,
-    ) async {
+    Future<void> pump(
+      WidgetTester tester,
+      CycleDistribution d, {
+      bool singleDay = false,
+      void Function(LevelStat)? onLevelTap,
+      List<Widget> exportActions = const [],
+      bool expandAll = true,
+    }) async {
       await tester.pumpWidget(
         _host(
-          EnrollmentLevelSection(
-            distribution: distribution(values: [30, 0, 12]),
-            isSingleDay: false,
+          EnrollmentDistributionSection(
+            distribution: d,
+            isSingleDay: singleDay,
+            onLevelTap: onLevelTap,
+            exportActions: exportActions,
           ),
         ),
       );
       await tester.pumpAndSettle();
+      if (!expandAll) return;
+      // Les cycles arrivent pliés : on déplie ceux qui ont des niveaux.
+      for (final cycle in ['Primaire', 'Secondaire']) {
+        final header = find.textContaining(cycle);
+        if (header.evaluate().isEmpty) continue;
+        await tester.tap(header.first);
+        await tester.pumpAndSettle();
+      }
+    }
 
-      expect(find.text('1re année'), findsOneWidget);
-      expect(find.text('3re année'), findsOneWidget);
-      expect(find.text('2re année'), findsNothing);
-      expect(find.text('2 niveaux concernés'), findsOneWidget);
-    });
+    testWidgets('un seul bloc : cycles et niveaux à zéro masqués, compte '
+        'annoncé', (tester) async {
+      await pump(tester, distribution());
 
-    testWidgets('trié du plus gros au plus petit', (tester) async {
-      await tester.pumpWidget(
-        _host(
-          EnrollmentLevelSection(
-            distribution: distribution(values: [5, 40]),
-            isSingleDay: false,
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      final labels = tester
-          .widgetList<Text>(find.byType(Text))
-          .map((t) => t.data)
-          .whereType<String>()
-          .toList();
+      expect(find.text('Répartition par cycle et niveau'), findsOneWidget);
       expect(
-        labels.indexOf('2re année'),
-        lessThan(labels.indexOf('1re année')),
+        find.text('Inscrits sur la période · 2 cycles, 4 niveaux'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Maternelle'), findsNothing);
+      expect(find.text('2ème primaire'), findsNothing);
+      expect(find.text('1ème primaire'), findsOneWidget);
+    });
+
+    testWidgets('le sous-titre suit la fenêtre du jour', (tester) async {
+      await pump(tester, distribution(), singleDay: true);
+      expect(
+        find.text('Inscrits du jour · 2 cycles, 4 niveaux'),
+        findsOneWidget,
       );
     });
 
-    testWidgets('aucun niveau : une note, et AUCUN bouton d\'export', (
+    testWidgets('niveaux dans l\'ordre scolaire, pas par effectif', (
       tester,
     ) async {
-      // Un bouton PDF au-dessus d'une carte vide produirait une page blanche.
-      await tester.pumpWidget(
-        _host(
-          EnrollmentLevelSection(
-            distribution: distribution(values: [0, 0]),
-            isSingleDay: false,
-            exportActions: const [Text('PDF')],
-          ),
-        ),
+      await pump(tester, distribution());
+      final top = tester.getTopLeft(find.text('1ère secondaire')).dy;
+      // 2ème secondaire (6 élèves) reste APRÈS 1ère secondaire (1 élève).
+      expect(
+        tester.getTopLeft(find.text('2ère secondaire')).dy,
+        greaterThan(top),
       );
-      await tester.pumpAndSettle();
+    });
 
+    testWidgets('chaque cycle dit son effectif et sa part du total ; chaque '
+        'niveau sa part du cycle', (tester) async {
+      await pump(tester, distribution());
+      // 4 + 7 = 11 inscrits : Primaire 36 %, Secondaire 64 %.
+      expect(find.textContaining('4 élèves · 36 % du total'), findsOneWidget);
+      expect(find.textContaining('7 élèves · 64 % du total'), findsOneWidget);
+      expect(find.text('75 % du cycle'), findsOneWidget); // 3 sur 4
+      expect(find.text('86 % du cycle'), findsOneWidget); // 6 sur 7
+    });
+
+    testWidgets('les cycles arrivent pliés ; un appui déplie, un second '
+        'replie', (tester) async {
+      await pump(tester, distribution(), expandAll: false);
+      expect(find.textContaining('Primaire'), findsOneWidget);
+      expect(find.text('1ème primaire'), findsNothing);
+      expect(find.text('1ère secondaire'), findsNothing);
+
+      await tester.tap(find.textContaining('Primaire'));
+      await tester.pumpAndSettle();
+      expect(find.text('1ème primaire'), findsOneWidget);
+      expect(find.text('1ère secondaire'), findsNothing);
+
+      await tester.tap(find.textContaining('Primaire'));
+      await tester.pumpAndSettle();
+      expect(find.text('1ème primaire'), findsNothing);
+    });
+
+    testWidgets('un cycle garde sa teinte sur ses niveaux, distincte des '
+        'autres cycles', (tester) async {
+      await pump(tester, distribution());
+      final rows = [
+        for (final bars in tester.widgetList<EteeloBarRows>(
+          find.byType(EteeloBarRows),
+        ))
+          ...bars.rows,
+      ];
+      final byLabel = {for (final r in rows) r.label: r.color};
+      expect(byLabel['1ème primaire'], byLabel['3ème primaire']);
+      expect(byLabel['1ème primaire'], isNot(byLabel['1ère secondaire']));
+    });
+
+    testWidgets('un clic sur un niveau remonte le niveau', (tester) async {
+      LevelStat? tapped;
+      await pump(tester, distribution(), onLevelTap: (l) => tapped = l);
+      await tester.tap(find.text('3ème primaire'));
+      expect(tapped?.id, 'p2');
+    });
+
+    testWidgets('aucune inscription : une note, et AUCUN bouton d\'export', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        distribution(primary: const [0], secondary: const [0]),
+        exportActions: const [Text('PDF')],
+      );
       expect(find.text('PDF'), findsNothing);
       expect(
         find.textContaining('Aucun niveau n\'a reçu d\'inscription'),
@@ -513,92 +595,16 @@ void main() {
       );
     });
 
-    testWidgets('un clic sur une ligne remonte le niveau', (tester) async {
-      LevelStat? tapped;
-      await tester.pumpWidget(
-        _host(
-          EnrollmentLevelSection(
-            distribution: distribution(values: [30]),
-            isSingleDay: false,
-            onLevelTap: (level) => tapped = level,
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('1re année'));
-      expect(tapped?.id, 'lvl-0');
-    });
-
-    testWidgets('un cycle garde la MÊME teinte sur les deux cartes', (
-      tester,
-    ) async {
-      // ⚠️ Le contrat ne met pas la même chose dans les deux champs : un
-      // niveau porte le NOM de son cycle (`LevelStatDto` ← `group.name()`),
-      // la carte « Par cycle » porte son CODE (`group.code()`). Colorer les
-      // deux cartes sur ces deux chaînes donnait au même cycle deux teintes
-      // différentes dès que code ≠ nom — c'est-à-dire le cas normal.
-      //
-      // La fixture le reproduit exprès : code « PRIM » (qui ne matche aucun
-      // alias et part au repli), nom « Primaire » (qui matche).
-      const distribution = CycleDistribution(
-        cycles: [
-          CycleStat(
-            code: 'PRIM',
-            label: 'Primaire',
-            total: 30,
-            levels: [
-              LevelStat(
-                id: 'p1',
-                code: 'P1',
-                label: '1re année',
-                cycle: 'Primaire',
-                value: 30,
-              ),
-            ],
-          ),
-          CycleStat(
-            code: 'SEC',
-            label: 'Secondaire',
-            total: 12,
-            levels: [
-              LevelStat(
-                id: 's1',
-                code: 'S1',
-                label: '1re secondaire',
-                cycle: 'Secondaire',
-                value: 12,
-              ),
-            ],
-          ),
+    test('l\'export PDF reçoit les niveaux de l\'écran, dans son ordre', () {
+      expect(
+        [
+          for (final l in EnrollmentDistributionSection.levelsOf(
+            distribution(),
+          ))
+            l.id,
         ],
+        ['p0', 'p2', 's0', 's1'],
       );
-
-      Map<String, Color> colorsOf(WidgetTester tester) => {
-        for (final row
-            in tester.widget<EteeloBarRows>(find.byType(EteeloBarRows)).rows)
-          row.label: row.color,
-      };
-
-      await tester.pumpWidget(
-        _host(
-          const EnrollmentLevelSection(
-            distribution: distribution,
-            isSingleDay: false,
-          ),
-        ),
-      );
-      final byLevel = colorsOf(tester);
-
-      await tester.pumpWidget(
-        _host(const EnrollmentCycleSection(distribution: distribution)),
-      );
-      final byCycle = colorsOf(tester);
-
-      expect(byLevel['1re année'], byCycle['Primaire']);
-      expect(byLevel['1re secondaire'], byCycle['Secondaire']);
-      // Et deux cycles distincts ne se confondent pas pour autant.
-      expect(byCycle['Primaire'], isNot(byCycle['Secondaire']));
     });
   });
 

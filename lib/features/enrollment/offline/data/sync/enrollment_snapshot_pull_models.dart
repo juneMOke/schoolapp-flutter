@@ -164,7 +164,7 @@ class EnrollmentSnapshotDto {
         enrollmentCode: j['enrollmentCode'] as String,
         annualMatriculationNumber: j['annualMatriculationNumber'] as String?,
         enrollmentDate: j['enrollmentDate'] as String,
-        firstName: j['firstName'] as String,
+        firstName: j['firstName'] as String? ?? '',
         lastName: j['lastName'] as String,
         surname: (j['surname'] as String?) ?? '',
         dateOfBirth: j['dateOfBirth'] as String,
@@ -244,7 +244,7 @@ class StudentSnapshotDto {
       StudentSnapshotDto(
         id: j['id'] as String,
         matriculationNumber: j['matriculationNumber'] as String?,
-        firstName: j['firstName'] as String,
+        firstName: j['firstName'] as String? ?? '',
         lastName: j['lastName'] as String,
         surname: (j['surname'] as String?) ?? '',
         gender: j['gender'] as String,
@@ -289,6 +289,15 @@ class ParentSnapshotDto {
   /// le serveur le rend nul dans les vues sans élève de référence.
   final bool? emergencyContact;
 
+  /// Tous les numéros du tuteur, principal en tête (contrat v2, R11). `null`
+  /// sur un serveur d'avant la v1 : on ne touche alors pas aux secondaires
+  /// locaux, plutôt que de les effacer sur un silence.
+  final List<String>? phones;
+
+  /// Tuteur principal de l'élève de cet agrégat ; `null` = le serveur n'en
+  /// dit rien.
+  final bool? primaryGuardian;
+
   const ParentSnapshotDto({
     required this.id,
     this.firstName,
@@ -299,7 +308,35 @@ class ParentSnapshotDto {
     this.email,
     required this.relationshipType,
     this.emergencyContact,
+    this.phones,
+    this.primaryGuardian,
   });
+
+  /// Les numéros secondaires de [phones] : tout sauf le principal.
+  List<String>? get secondaryPhones => phones == null
+      ? null
+      : [
+          for (final phone in phones!)
+            if (phone != phoneNumber) phone,
+        ];
+
+  /// `phones` accepte les deux formes : `["+243…"]` ou
+  /// `[{"number": "+243…", "primary": true}]` — principal en tête.
+  static List<String>? _phonesOf(Object? raw) {
+    if (raw is! List) return null;
+    final primary = <String>[];
+    final others = <String>[];
+    for (final item in raw) {
+      if (item is String && item.trim().isNotEmpty) {
+        others.add(item.trim());
+      } else if (item is Map) {
+        final number = (item['number'] as String?)?.trim() ?? '';
+        if (number.isEmpty) continue;
+        (item['primary'] == true ? primary : others).add(number);
+      }
+    }
+    return [...primary, ...others];
+  }
 
   factory ParentSnapshotDto.fromJson(Map<String, dynamic> j) =>
       ParentSnapshotDto(
@@ -312,5 +349,7 @@ class ParentSnapshotDto {
         email: j['email'] as String?,
         relationshipType: j['relationshipType'] as String,
         emergencyContact: j['emergencyContact'] as bool?,
+        phones: _phonesOf(j['phones']),
+        primaryGuardian: j['primaryGuardian'] as bool?,
       );
 }

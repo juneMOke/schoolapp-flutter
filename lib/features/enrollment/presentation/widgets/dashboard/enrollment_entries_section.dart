@@ -203,6 +203,9 @@ class EnrollmentEntriesSection extends StatelessWidget {
                   onNext: () => context.read<EnrollmentEntriesBloc>().add(
                     EnrollmentEntriesPageChanged(state.page + 1),
                   ),
+                  onPageSelected: (page) => context
+                      .read<EnrollmentEntriesBloc>()
+                      .add(EnrollmentEntriesPageChanged(page - 1)),
                 ),
         ),
       ),

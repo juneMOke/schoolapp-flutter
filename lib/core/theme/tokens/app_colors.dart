@@ -935,13 +935,21 @@ class AppColors {
   static const treasuryNoteText = Color(0xFF6B5836);
   static const treasuryNoteStrong = Color(0xFF8A4A1F);
 
-  /// Bouton de format PDF.
-  static const treasuryPdfInk = Color(0xFFB03A2E);
-  static const treasuryPdfSoft = Color(0xFFFBEDEB);
+  /// Bouton d'export PDF de toute l'app (`EteeloExportButton.pdf`).
+  static const exportPdfInk = Color(0xFFB03A2E);
+  static const exportPdfSoft = Color(0xFFFBEDEB);
 
-  /// Bouton de format Excel.
-  static const treasuryExcelInk = Color(0xFF2F6B43);
-  static const treasuryExcelSoft = Color(0xFFEDF5EF);
+  /// Bouton d'export Excel de toute l'app (`EteeloExportButton.excel`).
+  static const exportExcelInk = Color(0xFF2F6B43);
+  static const exportExcelSoft = Color(0xFFEDF5EF);
+
+  /// Bouton de format PDF (alias historique de [exportPdfInk]).
+  static const treasuryPdfInk = exportPdfInk;
+  static const treasuryPdfSoft = exportPdfSoft;
+
+  /// Bouton de format Excel (alias historique de [exportExcelInk]).
+  static const treasuryExcelInk = exportExcelInk;
+  static const treasuryExcelSoft = exportExcelSoft;
 
   /// Pastille « À clôturer » sur carte de caisse (or 22 %).
   static const treasuryRunningPill = Color(0x38D9A24E);

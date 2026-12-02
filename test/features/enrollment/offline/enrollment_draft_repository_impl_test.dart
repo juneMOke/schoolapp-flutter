@@ -353,7 +353,7 @@ void main() {
               ).captured.single
               as StudentLocalModel;
       expect(s.id, 's1');
-      expect(s.firstName, 'Amina');
+      expect(s.firstName, 'AMINA');
       expect(s.matriculationNumber, 'MAT-9');
       expect(s.updatedAt, clock);
       final e =
@@ -626,7 +626,7 @@ void main() {
               as List<ParentDraft>;
       expect(drafts, hasLength(1));
       expect(drafts.first.parent.id, 'p-uuid');
-      expect(drafts.first.parent.firstName, 'Sarah');
+      expect(drafts.first.parent.firstName, 'SARAH');
       expect(drafts.first.relationshipType, 'MOTHER');
       expect(drafts.first.linkedToExisting, isFalse);
     });

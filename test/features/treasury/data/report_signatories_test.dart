@@ -77,7 +77,7 @@ void main() {
             {
               'rank': 1,
               'caption': 'ÉTABLI PAR',
-              'name': 'KABONGO Marie',
+              'name': 'KABONGO MARIE',
               'function': 'Caissière',
               'filledByCloser': true,
             },

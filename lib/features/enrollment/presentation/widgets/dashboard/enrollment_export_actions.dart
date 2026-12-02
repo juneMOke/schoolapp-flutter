@@ -1,10 +1,10 @@
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/export/enrollment_levels_pdf.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_export_button.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La sortie **composée sur l'appareil** — le classement par niveau — et ce
@@ -31,12 +31,7 @@ abstract final class EnrollmentExportActions {
     required DateTime generatedAt,
   }) {
     final l10n = AppLocalizations.of(context)!;
-    return EnrollmentExportButton(
-      // ⚠️ Écart assumé à la spec d'origine, demandé par le porteur produit :
-      // elle mettait `file-text` sur le PDF. Le glyphe de téléchargement le
-      // remplace, et le bouton écrit son nom.
-      icon: Icons.download_outlined,
-      label: l10n.enrollmentDashboardExportPdf,
+    return EteeloExportButton.pdf(
       tooltip: l10n.enrollmentDashboardExportPdfTooltip,
       onPressed: () => _printLevels(
         context,

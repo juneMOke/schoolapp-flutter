@@ -58,6 +58,24 @@ class AppConstants {
 
   static const String enrollmentStatsEndpoint = '/api/v1/enrollment-stats';
 
+  /// Liste nominative du tableau de bord et ses exports (Inscriptions v1).
+  static const String enrollmentDirectoryEndpoint =
+      '/api/v1/enrollment-stats/students';
+  static const String enrollmentDirectoryXlsxEndpoint =
+      '/api/v1/enrollment-stats/students.xlsx';
+  static const String enrollmentDirectoryPdfEndpoint =
+      '/api/v1/enrollment-stats/students.pdf';
+
+  /// Date du passage en « Non réinscrit » d'une année (R25, Q4).
+  static String academicYearReenrollmentDeadlineEndpoint(String yearId) =>
+      '/api/v1/academic-years/$yearId/reenrollment-deadline';
+
+  /// Élèves de l'an dernier en attente de réinscription (R31).
+  static const String enrollmentReenrollmentPendingEndpoint =
+      '/api/v1/enrollment-stats/reenrollment/pending';
+  static const String enrollmentReenrollmentPendingXlsxEndpoint =
+      '/api/v1/enrollment-stats/reenrollment/pending.xlsx';
+
   /// La liste nominative de la fenêtre, paginée — mêmes paramètres de fenêtre
   /// que l'agrégat, dont elle ne peut donc pas diverger.
   ///
@@ -226,6 +244,11 @@ class AppConstants {
   /// relire le tableau de bord (I8 : le compteur suit sans un calcul serveur
   /// par chiffre).
   static const Duration recoveryAmountDebounce = Duration(milliseconds: 400);
+
+  /// Recherche de la liste nominative du tableau de bord des inscriptions.
+  static const Duration enrollmentDirectorySearchDebounce = Duration(
+    milliseconds: 400,
+  );
 
   /// Taille d'une page de la liste nominative (R9).
   static const int recoveryStudentsPageSize = 10;
@@ -968,7 +991,12 @@ class AppConstants {
   // v89 (2026-11-25) : la dépense déclarée et son visa — treize colonnes en
   // fin de `expenses` (mode, visa, journée de caisse, fiche de la photo du
   // bon). Ajout pur, sans reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 89;
+  // v90-v92 (2026-12-01) : refonte Inscriptions v1 — cohorte N-1 enrichie
+  // (v90), tuteurs à trois numéros et tuteur principal (v91), réinscription
+  // par classe et issue N-1 (v92). Paliers d'école.
+  // v93 (2026-12-01) : pièces jointes du dossier de l'élève (R10) ; v94 :
+  // source de « Ancien élève » sur l'école (R9).
+  static const int offlineDbSchemaVersion = 95;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1016,6 +1044,24 @@ class AppConstants {
   /// Clé du magasin des pièces du personnel (RH), distincte de celle de
   /// l'éditique : effacer l'une ne rend pas l'autre illisible.
   static const String staffDocumentsKeyStorageKey = 'staff_documents_key';
+
+  /// Clé du secure storage qui scelle les pièces jointes des élèves (R10).
+  static const String studentDocumentsKeyStorageKey = 'student_documents_key';
+
+  /// Sous-répertoire où les pièces jointes des élèves sont scellées.
+  static const String studentDocumentsDirectoryName = 'student_documents';
+
+  /// Pièces jointes du dossier d'un élève (Inscriptions v1, R10).
+  /// Flux des pièces jointes de l'école, toutes années (pièces jointes v2,
+  /// stream `student.documents`, sous `student.document.read`).
+  static const String syncStudentDocumentsFeedEndpoint =
+      '/api/v1/sync/student-documents';
+  static const String syncStudentDocumentsEndpoint =
+      '/api/v1/sync/students/{studentId}/documents';
+  static const String syncStudentDocumentEndpoint =
+      '/api/v1/sync/students/{studentId}/documents/{documentId}';
+  static const String studentDocumentContentEndpoint =
+      '/api/v1/students/{studentId}/documents/{documentId}/content';
 
   /// Sous-répertoire où les pièces du personnel sont scellées. **Ne se
   /// renomme pas** : un autre nom rendrait orphelines les pièces en attente
@@ -1603,6 +1649,13 @@ class AppConstants {
   ///    422 = refus terminal ;
   ///  - **GET** = pull KEYSET des périodes de l'année, ouvertes et fermées
   ///    (`enrollment.read`).
+  /// Réinscription d'une classe en lot (refonte Inscriptions v1, R23).
+  static const String syncReenrollmentsEndpoint = '/api/v1/sync/reenrollments';
+
+  /// Issue N-1 posée à la main (ajourné…), refonte Inscriptions v1, R24.
+  static const String syncEnrollmentOutcomesEndpoint =
+      '/api/v1/sync/enrollment-outcomes';
+
   static const String syncEnrollmentSuspensionsEndpoint =
       '/api/v1/sync/enrollment-suspensions';
 

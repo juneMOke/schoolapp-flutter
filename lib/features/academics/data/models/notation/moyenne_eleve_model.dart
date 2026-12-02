@@ -7,6 +7,8 @@ part 'moyenne_eleve_model.g.dart';
 @JsonSerializable()
 class MoyenneEleveModel extends Equatable {
   final String studentId;
+  // Prénom de l'élève facultatif (Inscriptions v1, R2) : absent = vide.
+  @JsonKey(defaultValue: '')
   final String firstName;
   final String lastName;
   final String? middleName;

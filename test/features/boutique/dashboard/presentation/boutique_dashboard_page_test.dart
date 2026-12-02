@@ -486,7 +486,7 @@ void main() {
     expect(find.text('KABONGO Daniel, KABONGO Ruth'), findsOneWidget);
     expect(find.text('Payeur : MBUYI Grâce'), findsOneWidget);
     expect(find.text('Vente anonyme'), findsOneWidget);
-    expect(find.text('Télécharger le PDF'), findsOneWidget);
+    expect(find.text('PDF'), findsOneWidget);
     expect(find.text('DERNIER ACHAT'), findsOneWidget);
     expect(find.textContaining('du 19/10/2026 au 21/10/2026'), findsOneWidget);
     // Le delta : 61 ventes contre 55.

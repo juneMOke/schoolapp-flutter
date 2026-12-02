@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/review_note.dart';
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
 
 /// Projection de liste (jointure élève + inscription) servie hors-ligne.
@@ -36,6 +38,18 @@ class LocalEnrollmentListItem extends Equatable {
   final DateTime? suspendedAt;
   final String? suspensionReason;
 
+  /// Manques du dossier (R3), calculés à la lecture ; vide = complet. N'a de
+  /// sens que pour un dossier confirmé : un brouillon reste « En cours ».
+  final List<DossierGap> dossierGaps;
+
+  /// Classe de l'année (affectation ACTIVE du rôle tiré par le module
+  /// Classes) ; `null` si l'élève n'est pas encore affecté.
+  final String? classroomId;
+  final String? classroomName;
+
+  /// Raisons « à vérifier » posées par un accusé (numéro refusé, Q2).
+  final List<ReviewNoteItem> reviewNote;
+
   const LocalEnrollmentListItem({
     required this.enrollmentId,
     required this.studentId,
@@ -56,6 +70,10 @@ class LocalEnrollmentListItem extends Equatable {
     this.academicYearId,
     this.suspendedAt,
     this.suspensionReason,
+    this.dossierGaps = const [],
+    this.classroomId,
+    this.classroomName,
+    this.reviewNote = const [],
   });
 
   String get fullName => '$firstName $lastName';
@@ -81,5 +99,9 @@ class LocalEnrollmentListItem extends Equatable {
     academicYearId,
     suspendedAt,
     suspensionReason,
+    dossierGaps,
+    classroomId,
+    classroomName,
+    reviewNote,
   ];
 }

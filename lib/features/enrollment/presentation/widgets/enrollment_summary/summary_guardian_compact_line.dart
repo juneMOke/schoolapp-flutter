@@ -84,9 +84,10 @@ class SummaryGuardianCompactLine extends StatelessWidget {
                 ),
                 const SizedBox(height: AppDimensions.spacingXS),
                 Text(
+                  // R11 : tous les numéros, principal en tête.
                   [
                     relationshipLabel,
-                    parent.phoneNumber ?? '',
+                    ...parent.allPhones,
                   ].where((part) => part.trim().isNotEmpty).join(' • '),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.textSecondary,

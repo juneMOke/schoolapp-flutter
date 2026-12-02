@@ -12,9 +12,13 @@ class SaveLabelContext {
   final bool savingNow;
   final bool isEnrollmentAlreadyCompleted;
 
+  /// Geste du bouton final (R8).
+  final EnrollmentFinalAction finalAction;
+
   const SaveLabelContext({
     required this.savingNow,
     required this.isEnrollmentAlreadyCompleted,
+    this.finalAction = EnrollmentFinalAction.confirmEnrollment,
   });
 }
 

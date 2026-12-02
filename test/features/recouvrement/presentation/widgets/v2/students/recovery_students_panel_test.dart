@@ -168,7 +168,7 @@ void main() {
       expect(find.text('À relancer'), findsNWidgets(1 + 10));
       expect(find.text('Rien payé'), findsNWidgets(10));
       expect(find.text('1–10 sur 315 élèves'), findsOneWidget);
-      expect(find.text('Page 1 / 32'), findsOneWidget);
+      expect(find.byTooltip('Page 1, page actuelle'), findsOneWidget);
       expect(
         find.textContaining('Exporter ces 315 élèves', findRichText: true),
         findsOneWidget,

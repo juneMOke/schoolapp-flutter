@@ -1,10 +1,11 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_reenrollment_section.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/directory/student_directory_section.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_dashboard_kpi_band.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_entries_section.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_export_actions.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_insights_section.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard/enrollment_pace_section.dart';
@@ -44,6 +45,15 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
   final int suspendedCount;
   final VoidCallback? onOpenSuspended;
 
+  /// Encarts v1 (R30) : listes déjà filtrées.
+  final VoidCallback? onOpenIncomplete;
+  final VoidCallback? onOpenArrears;
+  final VoidCallback? onOpenReenrollment;
+
+  /// Q4 : réglage de la date du passage en « Non réinscrit ».
+  final String? currentAcademicYearId;
+  final VoidCallback? onDeadlineChanged;
+
   const EnrollmentDashboardSuccessView({
     super.key,
     required this.stats,
@@ -54,6 +64,11 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
     this.onEntryTap,
     this.suspendedCount = 0,
     this.onOpenSuspended,
+    this.onOpenIncomplete,
+    this.onOpenArrears,
+    this.onOpenReenrollment,
+    this.currentAcademicYearId,
+    this.onDeadlineChanged,
   });
 
   @override
@@ -67,6 +82,7 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
           child: EnrollmentDashboardKpiBand(
             kpis: stats.kpis,
             windowLabel: windowLabel,
+            newVsFormer: stats.newVsFormer,
           ),
         ),
         const SizedBox(height: AppDimensions.spacingL),
@@ -98,7 +114,7 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
         // OÙ
         EteeloEntrance(
           index: 3,
-          child: EnrollmentLevelSection(
+          child: EnrollmentDistributionSection(
             distribution: stats.distributionByCycle,
             isSingleDay: isSingleDay,
             onLevelTap: onLevelTap,
@@ -113,7 +129,7 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
               Builder(
                 builder: (context) => EnrollmentExportActions.levelsPdf(
                   context: context,
-                  levels: EnrollmentLevelSection.levelsOf(
+                  levels: EnrollmentDistributionSection.levelsOf(
                     stats.distributionByCycle,
                   ),
                   schoolYear: stats.context.schoolYear,
@@ -123,23 +139,24 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: AppDimensions.spacingL),
-        EteeloEntrance(
-          index: 4,
-          child: EnrollmentCycleSection(
-            distribution: stats.distributionByCycle,
-          ),
-        ),
         // QUI EXACTEMENT — sur toutes les fenêtres. La carte se retire seule
         // quand la fenêtre n'a aucune inscription terminée à nommer.
         const SizedBox(height: AppDimensions.spacingL),
-        EteeloEntrance(
-          index: 5,
-          child: EnrollmentEntriesSection(
-            onEntryTap: onEntryTap,
-            schoolYear: stats.context.schoolYear,
+        // Suivi de la réinscription (R31), avec le module Réinscription.
+        if (stats.reenrollment case final progress?) ...[
+          EteeloEntrance(
+            index: 5,
+            child: EnrollmentReenrollmentSection(
+              progress: progress,
+              onOpenReenrollment: onOpenReenrollment,
+              academicYearId: currentAcademicYearId,
+              onDeadlineChanged: onDeadlineChanged,
+            ),
           ),
-        ),
+          const SizedBox(height: AppDimensions.spacingL),
+        ],
+        // Liste nominative v1 (R29) : recherche, filtres, exports serveur.
+        const EteeloEntrance(index: 5, child: StudentDirectorySection()),
         const SizedBox(height: AppDimensions.spacingL),
         // QUOI EN FAIRE
         EteeloEntrance(
@@ -149,6 +166,8 @@ class EnrollmentDashboardSuccessView extends StatelessWidget {
             onOpenPreRegistrations: onOpenPreRegistrations,
             suspendedCount: suspendedCount,
             onOpenSuspended: onOpenSuspended,
+            onOpenIncomplete: onOpenIncomplete,
+            onOpenArrears: onOpenArrears,
           ),
         ),
       ],

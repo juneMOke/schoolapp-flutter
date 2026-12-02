@@ -20,6 +20,7 @@ class EnrollmentResultsTableView extends StatelessWidget {
   final int pageSize;
   final VoidCallback? onPreviousPage;
   final VoidCallback? onNextPage;
+  final ValueChanged<int>? onPageSelected;
   final String Function(int current, int total)? pageLabelBuilder;
 
   const EnrollmentResultsTableView({
@@ -39,6 +40,7 @@ class EnrollmentResultsTableView extends StatelessWidget {
     this.pageSize = AppConstants.enrollmentDefaultPageSize,
     this.onPreviousPage,
     this.onNextPage,
+    this.onPageSelected,
     this.pageLabelBuilder,
   });
 
@@ -60,6 +62,7 @@ class EnrollmentResultsTableView extends StatelessWidget {
       pageSize: pageSize,
       onPreviousPage: onPreviousPage,
       onNextPage: onNextPage,
+      onPageSelected: onPageSelected,
       pageLabelBuilder: pageLabelBuilder,
     );
   }

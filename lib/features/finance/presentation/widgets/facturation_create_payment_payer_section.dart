@@ -85,6 +85,7 @@ class FacturationCreatePaymentPayerSection extends StatelessWidget {
     final lastName = EteeloTextInput(
       controller: lastNameController,
       label: l10n.facturationCreatePaymentPayerLastNameLabel,
+      capitalization: EteeloTextCapitalization.upper,
       placeholder: l10n.facturationCreatePaymentPayerLastNameHint,
       readOnly: readOnly,
       textInputAction: TextInputAction.next,
@@ -92,6 +93,7 @@ class FacturationCreatePaymentPayerSection extends StatelessWidget {
     final middleName = EteeloTextInput(
       controller: middleNameController,
       label: l10n.facturationCreatePaymentPayerMiddleNameLabel,
+      capitalization: EteeloTextCapitalization.upper,
       placeholder: l10n.facturationCreatePaymentPayerMiddleNameHint,
       readOnly: readOnly,
       textInputAction: TextInputAction.next,
@@ -99,6 +101,7 @@ class FacturationCreatePaymentPayerSection extends StatelessWidget {
     final firstName = EteeloTextInput(
       controller: firstNameController,
       label: l10n.facturationCreatePaymentPayerFirstNameLabel,
+      capitalization: EteeloTextCapitalization.upper,
       placeholder: l10n.facturationCreatePaymentPayerFirstNameHint,
       readOnly: readOnly,
       textInputAction: TextInputAction.next,

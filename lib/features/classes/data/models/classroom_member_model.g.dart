@@ -13,7 +13,7 @@ ClassroomMemberModel _$ClassroomMemberModelFromJson(
   studentId: json['studentId'] as String,
   classroomId: json['classroomId'] as String,
   academicYearId: json['academicYearId'] as String,
-  studentFirstName: json['studentFirstName'] as String,
+  studentFirstName: json['studentFirstName'] as String? ?? '',
   studentLastName: json['studentLastName'] as String,
   studentMiddleName: json['studentMiddleName'] as String?,
   studentGender: json['studentGender'] as String,

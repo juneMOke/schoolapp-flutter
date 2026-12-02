@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_summary/summary_attachments_section.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dossier_completeness_view.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dossier_incomplete_note.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -101,6 +104,13 @@ class _SummaryStepState extends State<SummaryStep> {
           ],
           SummaryCompactHeader(enrollmentDetail: widget.enrollmentDetail),
           const SizedBox(height: AppDimensions.spacingM),
+          // R3 : la note « Inscrit — à compléter » dit ce qui manque avant
+          // la confirmation (et, sans tuteur, ce que cela coûte, R5).
+          if (widget.enrollmentDetail.dossierGaps case final gaps
+              when gaps.isNotEmpty) ...[
+            DossierIncompleteNote(gaps: gaps, mentionPrintedSheet: true),
+            const SizedBox(height: AppDimensions.spacingM),
+          ],
           LayoutBuilder(
             builder: (context, constraints) => _sections(
               twoColumns:
@@ -137,6 +147,10 @@ class _SummaryStepState extends State<SummaryStep> {
       enrollmentDetail: detail,
       onEditRequested: onEdit,
     );
+    final attachments = SummaryAttachmentsSection(
+      studentId: _studentId,
+      onEditRequested: onEdit,
+    );
     final guardians = SummaryGuardiansSection(
       parents: detail.parentDetails,
       onEditRequested: onEdit,
@@ -147,12 +161,20 @@ class _SummaryStepState extends State<SummaryStep> {
       onRetry: _requestCharges,
     );
     if (!twoColumns) {
-      return _stack([personal, address, previous, target, guardians, charges]);
+      return _stack([
+        personal,
+        address,
+        previous,
+        target,
+        guardians,
+        attachments,
+        charges,
+      ]);
     }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(child: _stack([personal, address, guardians])),
+        Expanded(child: _stack([personal, address, guardians, attachments])),
         const SizedBox(width: AppDimensions.spacingM),
         Expanded(child: _stack([target, previous, charges])),
       ],

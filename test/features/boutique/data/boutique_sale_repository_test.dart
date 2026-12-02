@@ -138,9 +138,9 @@ void main() {
     final sale = payload['sale'] as Map<String, dynamic>;
 
     expect(sale.containsKey('payerName'), isFalse);
-    expect(sale['payerLastName'], 'Ndombo');
-    expect(sale['payerMiddleName'], 'Lelo');
-    expect(sale['payerFirstName'], 'Willy');
+    expect(sale['payerLastName'], 'NDOMBO');
+    expect(sale['payerMiddleName'], 'LELO');
+    expect(sale['payerFirstName'], 'WILLY');
   });
 
   test('le nom composé local suit l\'ordre du serveur', () async {
@@ -148,7 +148,7 @@ void main() {
     await repoWith().recordSale(cart: _readyCart(), academicYearId: 'ay-1');
 
     final sale = (await db.query('boutique_sales')).single;
-    expect(sale['payer_name'], 'NDOMBO Lelo Willy');
+    expect(sale['payer_name'], 'NDOMBO LELO WILLY');
   });
 
   test('le téléphone est normalisé en E.164', () async {

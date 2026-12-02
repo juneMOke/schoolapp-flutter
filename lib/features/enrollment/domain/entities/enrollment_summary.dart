@@ -1,5 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/reenrollment_info.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/review_note.dart';
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/student/domain/entities/student_summary.dart';
 
 class EnrollmentSummary extends Equatable {
@@ -47,6 +50,20 @@ class EnrollmentSummary extends Equatable {
   final DateTime? suspendedAt;
   final String? suspensionReason;
 
+  /// Manques du dossier (R3, lecture LOCALE) ; vide = complet.
+  final List<DossierGap> dossierGaps;
+
+  /// Classe de l'année (lecture LOCALE), `null` si non affecté.
+  final String? classroomId;
+  final String? classroomName;
+
+  /// Ce que la cohorte N-1 dit de l'élève (liste Réinscriptions), sinon
+  /// `null`.
+  final ReenrollmentInfo? reenrollment;
+
+  /// Raisons « à vérifier » posées par un accusé (lecture LOCALE).
+  final List<ReviewNoteItem> reviewNote;
+
   const EnrollmentSummary({
     required this.enrollmentId,
     required this.enrollmentCode,
@@ -60,7 +77,39 @@ class EnrollmentSummary extends Equatable {
     this.academicYearId,
     this.suspendedAt,
     this.suspensionReason,
+    this.dossierGaps = const [],
+    this.classroomId,
+    this.classroomName,
+    this.reenrollment,
+    this.reviewNote = const [],
   });
+
+  /// La même ligne, avec ce que la cohorte N-1 dit de l'élève.
+  EnrollmentSummary withReenrollment(ReenrollmentInfo? info) =>
+      EnrollmentSummary(
+        enrollmentId: enrollmentId,
+        enrollmentCode: enrollmentCode,
+        status: status,
+        student: student,
+        enrollmentType: enrollmentType,
+        syncState: syncState,
+        schoolLevelId: schoolLevelId,
+        schoolLevelName: schoolLevelName,
+        schoolLevelGroupName: schoolLevelGroupName,
+        academicYearId: academicYearId,
+        suspendedAt: suspendedAt,
+        suspensionReason: suspensionReason,
+        dossierGaps: dossierGaps,
+        classroomId: classroomId,
+        classroomName: classroomName,
+        reenrollment: info,
+        reviewNote: reviewNote,
+      );
+
+  /// « Inscrit — à compléter » : dossier confirmé (pas un brouillon, pas un
+  /// candidat) avec au moins un manque (R3).
+  bool get isIncomplete =>
+      dossierGaps.isNotEmpty && enrollmentId.isNotEmpty && !isLocalDraft;
 
   /// L'élève est désactivé : toujours inscrit, mis de côté.
   bool get isSuspended => suspendedAt != null;
@@ -112,5 +161,10 @@ class EnrollmentSummary extends Equatable {
     academicYearId,
     suspendedAt,
     suspensionReason,
+    dossierGaps,
+    classroomId,
+    classroomName,
+    reenrollment,
+    reviewNote,
   ];
 }

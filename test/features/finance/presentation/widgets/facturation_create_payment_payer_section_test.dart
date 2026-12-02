@@ -83,9 +83,9 @@ void main() {
     await tester.enterText(fieldByController(middleNameController), 'm\'bayo');
     await tester.pump();
 
-    expect(lastNameController.text, 'D\'Angelo-Kabeya');
-    expect(firstNameController.text, 'Jean Paul');
-    expect(middleNameController.text, 'M\'Bayo');
+    expect(lastNameController.text, 'D\'ANGELO-KABEYA');
+    expect(firstNameController.text, 'JEAN PAUL');
+    expect(middleNameController.text, 'M\'BAYO');
   });
 
   /// L'étoile est un WIDGET, pas un `*` concaténé au libellé : on la cherche

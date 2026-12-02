@@ -110,16 +110,8 @@ class PersonalInfoStepBody extends StatelessWidget {
               fields: [
                 WizardGridField(
                   EteeloTextInput(
-                    label: l10n.firstName,
-                    controller: firstNameController,
-                    required: true,
-                    errorText: firstNameError,
-                    readOnly: !isEditable,
-                  ),
-                ),
-                WizardGridField(
-                  EteeloTextInput(
                     label: l10n.lastName,
+                    capitalization: EteeloTextCapitalization.upper,
                     controller: lastNameController,
                     required: true,
                     errorText: lastNameError,
@@ -129,9 +121,21 @@ class PersonalInfoStepBody extends StatelessWidget {
                 WizardGridField(
                   EteeloTextInput(
                     label: l10n.surname,
+                    capitalization: EteeloTextCapitalization.upper,
                     controller: surnameController,
                     required: true,
                     errorText: surnameError,
+                    readOnly: !isEditable,
+                  ),
+                ),
+                // R33 : Nom · Post-nom · Prénom, y compris à la saisie. Le
+                // prénom est facultatif (R2).
+                WizardGridField(
+                  EteeloTextInput(
+                    label: l10n.studentFirstNameOptional,
+                    capitalization: EteeloTextCapitalization.upper,
+                    controller: firstNameController,
+                    errorText: firstNameError,
                     readOnly: !isEditable,
                   ),
                 ),

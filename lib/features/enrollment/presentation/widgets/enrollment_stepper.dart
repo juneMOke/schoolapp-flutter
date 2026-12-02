@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/optional_step_notice.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/keyboard/eteelo_submit_shortcut.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_offline_event.dart';
@@ -28,6 +29,7 @@ class EnrollmentStepper extends StatefulWidget {
   final EnrollmentDetailPolicy detailPolicy;
   final List<EnrollmentStepHandler> stepHandlers;
   final ValueChanged<int>? onStepChanged;
+  final VoidCallback? onCancelRequested;
 
   /// L'en-tête propose une correction : le bandeau de consultation doit le dire
   /// plutôt qu'annoncer un dossier « non modifiable ».
@@ -44,6 +46,7 @@ class EnrollmentStepper extends StatefulWidget {
     required this.detailPolicy,
     required this.stepHandlers,
     this.onStepChanged,
+    this.onCancelRequested,
     this.correctionOffered = false,
     this.statusBanner,
   });
@@ -73,15 +76,23 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
     final stepTitles = _stepHandlers
         .map((handler) => handler.title(l10n))
         .toList(growable: false);
-    final breadcrumbTitles = <String>[
-      l10n.wizardStepShortPersonal,
-      l10n.wizardStepShortAddress,
-      l10n.wizardStepShortPrevious,
-      l10n.wizardStepShortTarget,
-      l10n.wizardStepShortGuardian,
-      l10n.wizardStepShortCharges,
-      l10n.wizardStepShortSummary,
-    ];
+    // Dérivés des étapes elles-mêmes : une liste à part avait oublié
+    // « Pièces » (8 étapes, 7 titres — décalage puis lecture hors liste).
+    final breadcrumbTitles = _stepHandlers
+        .map(
+          (handler) => switch (handler.step) {
+            EnrollmentWizardStep.personalInfo => l10n.wizardStepShortPersonal,
+            EnrollmentWizardStep.address => l10n.wizardStepShortAddress,
+            EnrollmentWizardStep.previousAcademic =>
+              l10n.wizardStepShortPrevious,
+            EnrollmentWizardStep.targetAcademic => l10n.wizardStepShortTarget,
+            EnrollmentWizardStep.guardian => l10n.wizardStepShortGuardian,
+            EnrollmentWizardStep.attachments => l10n.attachmentsStepTitle,
+            EnrollmentWizardStep.studentCharges => l10n.wizardStepShortCharges,
+            EnrollmentWizardStep.summary => l10n.wizardStepShortSummary,
+          },
+        )
+        .toList(growable: false);
     final stepCardSubtitles = _stepHandlers
         .map((handler) => handler.subtitle(l10n))
         .toList(growable: false);
@@ -159,8 +170,10 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
                 SaveLabelContext(
                   savingNow: effectiveSavingNow,
                   isEnrollmentAlreadyCompleted: _isEnrollmentAlreadyCompleted,
+                  finalAction: widget.detailPolicy.finalAction,
                 ),
               ),
+              onCancel: widget.onCancelRequested,
               onPrevious: () {
                 flowBloc.add(
                   EnrollmentStepperCurrentStepChanged(currentStep - 1),
@@ -213,6 +226,10 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
                           ),
                         ],
                       )
+                    : stepIsEditable
+                    // Étape facultative en saisie : l'encadré dit ce que
+                    // l'absence coûte (R2, R3).
+                    ? OptionalStepNotice.forStep(currentWizardStep, l10n)
                     : null,
                 controls: controls,
               ),
@@ -382,6 +399,7 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
       EnrollmentWizardStep.targetAcademic => AppColors.terreCuite,
       EnrollmentWizardStep.studentCharges => AppColors.vertSavane,
       EnrollmentWizardStep.guardian => AppColors.warning,
+      EnrollmentWizardStep.attachments => AppColors.textSecondary,
       EnrollmentWizardStep.summary => AppColors.bleuProfond,
     };
   }
@@ -394,6 +412,7 @@ class _EnrollmentStepperState extends State<EnrollmentStepper> {
       EnrollmentWizardStep.targetAcademic => Icons.trending_up_rounded,
       EnrollmentWizardStep.studentCharges => Icons.payments_outlined,
       EnrollmentWizardStep.guardian => Icons.family_restroom_outlined,
+      EnrollmentWizardStep.attachments => Icons.attach_file_rounded,
       EnrollmentWizardStep.summary => Icons.fact_check_outlined,
     };
   }

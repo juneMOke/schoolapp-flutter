@@ -152,7 +152,7 @@ void main() {
               ),
             ).captured.single
             as List<ReportSignatory>;
-    expect(sent.single.name, 'KASONGO Rosalie');
+    expect(sent.single.name, 'KASONGO ROSALIE');
     expect(find.text('Signataires enregistrés.'), findsOneWidget);
   });
 

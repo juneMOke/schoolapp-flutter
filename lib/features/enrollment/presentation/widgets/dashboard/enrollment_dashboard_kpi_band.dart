@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/enrollment_dashboard_v1.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_dashboard_tones.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -27,6 +28,11 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class EnrollmentDashboardKpiBand extends StatelessWidget {
   final EnrollmentKpis kpis;
 
+  /// Nouveaux / anciens élèves et leur source (TDB-01) ; `null` = serveur
+  /// d'avant la v1, les cartes gardent « Premières inscriptions » et
+  /// « Réinscriptions ».
+  final NewVsFormer? newVsFormer;
+
   /// Le libellé de la fenêtre, en minuscules, pour titrer la première carte.
   final String windowLabel;
 
@@ -34,6 +40,7 @@ class EnrollmentDashboardKpiBand extends StatelessWidget {
     super.key,
     required this.kpis,
     required this.windowLabel,
+    this.newVsFormer,
   });
 
   @override
@@ -56,32 +63,55 @@ class EnrollmentDashboardKpiBand extends StatelessWidget {
               icon: Icons.how_to_reg_rounded,
               filledBackground: EnrollmentDashboardTones.kpiFill('total'),
             ),
-            EteeloKpiCardData(
-              label: l10n.enrollmentDashboardKpiFirst,
-              value: kpis.firstEnrollments.value,
-              subline: _shareSubline(
-                l10n,
-                kpis.firstEnrollments,
-                (percent) => l10n.enrollmentDashboardKpiFirstSubline(percent),
+            if (newVsFormer case final split?) ...[
+              // TDB-01 : « Nouveaux / Anciens élèves », et d'où vient
+              // « ancien » — la case cochée ou le module Réinscription.
+              EteeloKpiCardData(
+                label: l10n.tdbKpiNewStudents,
+                value: split.newStudents,
+                subline: _sourceLine(l10n, split.source),
+                accent: AppColors.enrollmentStatsFirst,
+                accentSoft: AppColors.enrollmentStatsFirstSoft,
+                icon: Icons.person_add_rounded,
+                filledBackground: EnrollmentDashboardTones.kpiFill('first'),
               ),
-              accent: AppColors.enrollmentStatsFirst,
-              accentSoft: AppColors.enrollmentStatsFirstSoft,
-              icon: Icons.person_add_rounded,
-              filledBackground: EnrollmentDashboardTones.kpiFill('first'),
-            ),
-            EteeloKpiCardData(
-              label: l10n.enrollmentDashboardKpiRe,
-              value: kpis.reEnrollments.value,
-              subline: _shareSubline(
-                l10n,
-                kpis.reEnrollments,
-                (percent) => l10n.enrollmentDashboardKpiReSubline(percent),
+              EteeloKpiCardData(
+                label: l10n.tdbKpiFormerStudents,
+                value: split.formerStudents,
+                subline: _sourceLine(l10n, split.source),
+                accent: AppColors.enrollmentStatsRe,
+                accentSoft: AppColors.enrollmentStatsReSoft,
+                icon: Icons.refresh_rounded,
+                filledBackground: EnrollmentDashboardTones.kpiFill('re'),
               ),
-              accent: AppColors.enrollmentStatsRe,
-              accentSoft: AppColors.enrollmentStatsReSoft,
-              icon: Icons.refresh_rounded,
-              filledBackground: EnrollmentDashboardTones.kpiFill('re'),
-            ),
+            ] else ...[
+              EteeloKpiCardData(
+                label: l10n.enrollmentDashboardKpiFirst,
+                value: kpis.firstEnrollments.value,
+                subline: _shareSubline(
+                  l10n,
+                  kpis.firstEnrollments,
+                  (percent) => l10n.enrollmentDashboardKpiFirstSubline(percent),
+                ),
+                accent: AppColors.enrollmentStatsFirst,
+                accentSoft: AppColors.enrollmentStatsFirstSoft,
+                icon: Icons.person_add_rounded,
+                filledBackground: EnrollmentDashboardTones.kpiFill('first'),
+              ),
+              EteeloKpiCardData(
+                label: l10n.enrollmentDashboardKpiRe,
+                value: kpis.reEnrollments.value,
+                subline: _shareSubline(
+                  l10n,
+                  kpis.reEnrollments,
+                  (percent) => l10n.enrollmentDashboardKpiReSubline(percent),
+                ),
+                accent: AppColors.enrollmentStatsRe,
+                accentSoft: AppColors.enrollmentStatsReSoft,
+                icon: Icons.refresh_rounded,
+                filledBackground: EnrollmentDashboardTones.kpiFill('re'),
+              ),
+            ],
             EteeloKpiCardData(
               label: l10n.enrollmentDashboardKpiPre,
               value: kpis.preEnrollments.value,
@@ -102,6 +132,14 @@ class EnrollmentDashboardKpiBand extends StatelessWidget {
       ],
     );
   }
+
+  static String _sourceLine(
+    AppLocalizations l10n,
+    FormerStudentSource? source,
+  ) => switch (source) {
+    FormerStudentSource.reenrollmentModule => l10n.tdbSourceModule,
+    _ => l10n.tdbSourceCheckbox,
+  };
 
   /// « X % des inscriptions de la période · … », ou l'absence dite en toutes
   /// lettres.

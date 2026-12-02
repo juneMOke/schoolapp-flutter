@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -14,7 +13,7 @@ import 'package:school_app_flutter/features/treasury/domain/entities/cash_report
 import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_reports_cubit.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_date_picker.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_failure_text.dart';
-import 'package:school_app_flutter/core/components/tables/data_table_pagination_bar.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_page_numbers.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_panel.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/reports_table.dart';
@@ -117,17 +116,10 @@ class ReportsPanel extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppDimensions.treasuryPaginationWidth,
-                ),
-                child: DataTablePaginationBar(
-                  currentPage: page.number + 1,
-                  totalPages: page.totalPages,
-                  onPrevious: () => cubit.load(page.number - 1),
-                  onNext: () => cubit.load(page.number + 1),
-                  pageLabel: l10n.treasuryPageOf,
-                ),
+              child: EteeloPageNumbers(
+                currentPage: page.number + 1,
+                totalPages: page.totalPages,
+                onPageSelected: (p) => cubit.load(p - 1),
               ),
             ),
           ],

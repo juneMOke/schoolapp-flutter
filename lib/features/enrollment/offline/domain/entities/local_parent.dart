@@ -18,6 +18,12 @@ class LocalParent extends Equatable {
   /// lien `student_parent`, pas sur la fiche du tuteur — un même adulte peut
   /// être le contact d'urgence d'un enfant et pas de son frère.
   final bool emergencyContact;
+
+  /// Numéros secondaires (R11) ; [phoneNumber] est le principal.
+  final List<String> secondaryPhones;
+
+  /// Tuteur principal de l'élève de ce dossier (lien `student_parent`).
+  final bool primaryGuardian;
   final SyncState syncState;
 
   const LocalParent({
@@ -30,6 +36,8 @@ class LocalParent extends Equatable {
     this.identificationNumber,
     this.relationshipType = OfflineRelationshipType.other,
     this.emergencyContact = false,
+    this.secondaryPhones = const [],
+    this.primaryGuardian = false,
     this.syncState = SyncState.pendingSync,
   });
 
@@ -44,6 +52,8 @@ class LocalParent extends Equatable {
     identificationNumber,
     relationshipType,
     emergencyContact,
+    secondaryPhones,
+    primaryGuardian,
     syncState,
   ];
 }

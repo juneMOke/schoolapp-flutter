@@ -2,6 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
@@ -1654,9 +1655,9 @@ void main() {
     ) async {
       await pump(tester, _till([_block('USD')]));
 
-      expect(find.text('Télécharger'), findsOneWidget);
+      expect(find.text('PDF'), findsOneWidget);
       final card = find.ancestor(
-        of: find.text('Télécharger'),
+        of: find.text('PDF'),
         matching: find.byType(FinanceStatsChartCard),
       );
       expect(
@@ -1671,7 +1672,7 @@ void main() {
     ) async {
       await pump(tester, _till([_block('USD')]));
 
-      await tester.tap(find.text('Télécharger'));
+      await tester.tap(find.text('PDF'));
       await tester.pumpAndSettle();
 
       verify(
@@ -1684,7 +1685,7 @@ void main() {
       (tester) async {
         await pump(tester, _till([_block('USD'), _block('CDF')]));
 
-        await tester.tap(find.text('Télécharger'));
+        await tester.tap(find.text('PDF'));
         await tester.pumpAndSettle();
 
         // ⚠️ Le serveur exigeait une devise ; le bouton ouvrait alors un menu,
@@ -1714,7 +1715,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.text('Télécharger'));
+      await tester.tap(find.text('PDF'));
       await tester.pumpAndSettle();
 
       // Lue sur l'état des reçus et non sur le sélecteur : pendant un
@@ -1738,7 +1739,9 @@ void main() {
       );
 
       expect(find.text('Préparation…'), findsOneWidget);
-      final button = tester.widget<TextButton>(find.byType(TextButton));
+      final button = tester.widget<EteeloExportButton>(
+        find.byType(EteeloExportButton),
+      );
       expect(
         button.onPressed,
         isNull,
@@ -1764,7 +1767,9 @@ void main() {
       // serveur vient de refuser.
       expect(find.text('Patientez…'), findsOneWidget);
       expect(
-        tester.widget<TextButton>(find.byType(TextButton)).onPressed,
+        tester
+            .widget<EteeloExportButton>(find.byType(EteeloExportButton))
+            .onPressed,
         isNull,
       );
     });
@@ -1842,7 +1847,7 @@ void main() {
 
       // Le porteur du seul pilotage voit les cartes et reçoit 403 sur le
       // rapport : lui offrir le bouton promettrait un geste qui échoue.
-      expect(find.text('Télécharger'), findsNothing);
+      expect(find.text('PDF'), findsNothing);
     });
 
     testWidgets('avec les deux droits, il l’est', (tester) async {
@@ -1852,7 +1857,7 @@ void main() {
         permissions: const ['finance.stats.read', 'finance.payment.read'],
       );
 
-      expect(find.text('Télécharger'), findsOneWidget);
+      expect(find.text('PDF'), findsOneWidget);
     });
   });
 

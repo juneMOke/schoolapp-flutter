@@ -134,4 +134,17 @@ void main() {
     expect(fields[0].textCapitalization, TextCapitalization.words);
     expect(fields[1].textCapitalization, TextCapitalization.none);
   });
+
+  testWidgets('upper : un nom de personne passe en majuscules à la frappe', (
+    tester,
+  ) async {
+    final controller = await _pumpAndType(
+      tester,
+      'banza ngoy',
+      capitalization: EteeloTextCapitalization.upper,
+    );
+    expect(controller.text, 'BANZA NGOY');
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.textCapitalization, TextCapitalization.characters);
+  });
 }

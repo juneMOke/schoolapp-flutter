@@ -147,6 +147,9 @@ class _EnrollmentDataTableContainerState
       onNextPage: () => context.read<EnrollmentLocalListBloc>().add(
         LocalListPageRequested(page: state.summariesPage + 1),
       ),
+      onPageSelected: (page) => context.read<EnrollmentLocalListBloc>().add(
+        LocalListPageRequested(page: page - 1),
+      ),
       pageLabelBuilder: (current, total) =>
           l10n.paginationPageIndicator(current, total),
       onViewRequested: widget.onViewRequested,
@@ -166,6 +169,9 @@ class _EnrollmentDataTableContainerState
       ),
       onNextPage: () => context.read<EnrollmentLocalListBloc>().add(
         LocalListPageRequested(page: state.summariesPage + 1),
+      ),
+      onPageSelected: (page) => context.read<EnrollmentLocalListBloc>().add(
+        LocalListPageRequested(page: page - 1),
       ),
       pageLabelBuilder: (current, total) =>
           l10n.paginationPageIndicator(current, total),

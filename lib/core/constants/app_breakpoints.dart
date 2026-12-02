@@ -17,6 +17,10 @@ class AppBreakpoints {
   static const double xlarge = 1920.0;
 
   static const double detailCompactMax = 760.0;
+
+  /// Champ téléphone d'un tuteur : dès cette largeur, la pastille
+  /// « Principal » et les actions se posent à droite du champ (maquette v1).
+  static const double guardianPhoneActionsInlineMin = 520.0;
   static const double navigationCompactMax = 1024.0;
 
   /// Fenêtre sous laquelle le menu de la coquille n'existe qu'en tiroir
@@ -255,6 +259,15 @@ class AppBreakpoints {
   /// Une 7" en paysage (960, rail compris) garde les libellés ; une 10" en
   /// portrait (800) ne loge pas les trois à côté du nom.
   static const double enrollmentJourneyActionLabelsMin = 900.0;
+
+  /// Vue dossier d'un élève (spec Détail de l'élève §4.1) : sous ce seuil de
+  /// fenêtre, la feuille passe en mise en page étroite (champs sur deux
+  /// colonnes, tuteurs en liste, cases de scolarité empilées).
+  static const double enrollmentDossierNarrowMax = 620.0;
+
+  /// Vue dossier : sous ce seuil, le pied ne garde que « Fermer · Modifier »
+  /// et la Fiche passe par l'icône de la barre.
+  static const double enrollmentDossierFooterFullMin = 760.0;
 
   // Tableau de bord des présences (Disciplines) — la paire 1fr/1fr
   // (Jour/Top classes) passe en colonne sous ce seuil.

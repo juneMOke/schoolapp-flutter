@@ -74,6 +74,20 @@ class DocumentCapturePolicy {
     imageJpegQuality: 80,
   );
 
+  /// Pièces jointes du dossier d'un élève (R10, Q3) : ~300 Ko par page
+  /// d'image (1600 px, JPEG 80), 10 Mo au plus par fichier comme le serveur.
+  static const DocumentCapturePolicy studentDocument = DocumentCapturePolicy(
+    maxMegabytes: 10,
+    acceptedTypes: {
+      DocumentMimeType.jpeg,
+      DocumentMimeType.png,
+      DocumentMimeType.pdf,
+    },
+    fileExtensions: ['pdf'],
+    imageMaxDimension: 1600,
+    imageJpegQuality: 80,
+  );
+
   int get maxBytes => maxMegabytes * 1024 * 1024;
 
   /// Le sélecteur de fichiers propose aussi des documents Word.

@@ -170,7 +170,10 @@ void main() {
     final carte = find.byKey(
       ValueKey<String>('parent-item-${_editedParent.id}'),
     );
-    await tester.enterText(textFieldLabeled(carte, 'Prénom'), 'Jean-Pierre');
+    await tester.enterText(
+      textFieldLabeled(carte, 'Prénom (facultatif)'),
+      'Jean-Pierre',
+    );
     await tester.pumpAndSettle();
 
     final enregistrer = find.text('Enregistrer');
@@ -273,19 +276,21 @@ void main() {
   );
 
   testWidgets(
-    'doublon INTERNE au dossier (deux cartes, même numéro) : message local, '
-    'aucune popin — aucune fiche existante n\'est en cause',
+    'doublon INTERNE au dossier (deux cartes, même numéro) : signalé sous le '
+    'champ dès la saisie (R13), l\'étape ne s\'enregistre pas, aucune popin',
     (tester) async {
       await pumpStep(tester, parents: const [_editedParent, _secondParent]);
-      await enregistrerPuisRefuser(tester);
+      await tester.pumpAndSettle();
 
-      expect(find.text('Ce numéro est déjà utilisé'), findsNothing);
+      // La carte ouverte porte l'erreur ; aucune fiche existante n'est en
+      // cause, donc pas de popin de rattachement.
       expect(
-        find.text(
-          'Ce numéro est déjà saisi pour un autre tuteur de ce '
-          'dossier.',
-        ),
-        findsOneWidget,
+        find.text('Déjà saisi sur un autre tuteur de cet élève.'),
+        findsWidgets,
+      );
+      expect(find.text('Ce numéro est déjà utilisé'), findsNothing);
+      verifyNever(
+        () => offlineBloc.add(any(that: isA<SaveDraftGuardiansRequested>())),
       );
     },
   );

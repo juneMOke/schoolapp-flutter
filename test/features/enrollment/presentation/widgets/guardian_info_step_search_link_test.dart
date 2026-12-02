@@ -237,7 +237,7 @@ void main() {
       // Champs identité verrouillés (readOnly) — le lien de parenté reste
       // piloté par isEditable uniquement (non vérifié ici, testé ailleurs).
       final firstNameField = tester.widget<EteeloTextInput>(
-        eteeloInputLabeled(find.byKey(newItemKey), 'Prénom'),
+        eteeloInputLabeled(find.byKey(newItemKey), 'Prénom (facultatif)'),
       );
       expect(firstNameField.readOnly, isTrue);
 
@@ -322,8 +322,8 @@ void main() {
   );
 
   testWidgets(
-    'tuteur vide auto-créé (aucun tuteur au départ) : la fiche choisie prend '
-    'sa place, et rien de vide ne part dans `parents`',
+    'aucun tuteur au départ : la carte ajoutée puis rattachée envoie la fiche '
+    'choisie seule, rien de vide ne part dans `parents`',
     (tester) async {
       when(
         () => searchUseCase(
@@ -334,10 +334,11 @@ void main() {
         ),
       ).thenAnswer((_) async => const Right([_foundParent]));
 
-      // Liste initiale VIDE : GuardianInfoStepState auto-crée une ligne
-      // blanche (phoneNumber: '') pour l'édition — comportement existant,
-      // reproduit ici sans y toucher.
+      // Liste initiale VIDE : l'étape s'ouvre sur l'état vide (zéro tuteur
+      // permis, R2) ; « Ajouter » crée la carte blanche qu'on rattache.
       await pumpGuardianStep(tester, parents: const []);
+      await tester.tap(find.text('Saisir un nouveau tuteur'));
+      await tester.pumpAndSettle();
 
       await ouvrirRechercheDepuisLaCarte(tester);
 

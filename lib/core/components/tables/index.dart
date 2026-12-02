@@ -14,5 +14,6 @@ export 'data_table_empty_state.dart';
 export 'data_table_error_state.dart';
 export 'data_table_view.dart';
 export 'data_table_pagination_bar.dart';
+export 'eteelo_page_numbers.dart';
 export 'data_table_trailing_registry.dart';
 export 'data_table_trailing_widget.dart';

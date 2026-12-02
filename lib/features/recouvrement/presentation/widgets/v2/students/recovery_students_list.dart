@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
-import 'package:school_app_flutter/core/components/tables/data_table_pagination_bar.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_page_numbers.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -170,18 +170,12 @@ class _Pager extends StatelessWidget {
               color: AppColors.textMuted,
             ),
           ),
-          // Sans largeur intrinsèque, l'indicateur s'étire sur toute la
-          // rangée : la pagination garde sa taille.
-          IntrinsicWidth(
-            child: DataTablePaginationBar(
-              currentPage: page.page + 1,
-              totalPages: page.totalPages,
-              isLoading: loading,
-              pageLabel: (current, total) =>
-                  l10n.recoveryStudentsPage(current, total),
-              onPrevious: () => onPageChanged(page.page - 1),
-              onNext: () => onPageChanged(page.page + 1),
-            ),
+          // Les numéros de page, comme les listes d'inscription.
+          EteeloPageNumbers(
+            currentPage: page.page + 1,
+            totalPages: page.totalPages,
+            enabled: !loading,
+            onPageSelected: (p) => onPageChanged(p - 1),
           ),
         ],
       ),

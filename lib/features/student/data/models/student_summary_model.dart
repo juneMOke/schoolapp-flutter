@@ -21,7 +21,7 @@ class StudentSummaryModel {
   factory StudentSummaryModel.fromJson(Map<String, dynamic> json) =>
       StudentSummaryModel(
         id: json['id'] as String,
-        firstName: json['firstName'] as String,
+        firstName: json['firstName'] as String? ?? '',
         lastName: json['lastName'] as String,
         surname: json['surname'] as String,
         dateOfBirth: json['dateOfBirth'] as String,

@@ -24,8 +24,10 @@ class EnrollmentAggregateRequest {
         'enrollmentType': e.enrollmentType,
         'status': e.status,
         'enrollmentDate': e.enrollmentDate,
-        // identité snapshottée (exigée sur l'enrollment par le contrat)
-        'firstName': s.firstName,
+        // identité snapshottée (exigée sur l'enrollment par le contrat). Le
+        // prénom est facultatif (R2) : `null` quand vide, jamais `''` — le
+        // serveur le contraint « NULL ou non vide ».
+        'firstName': _nullIfBlank(s.firstName),
         'lastName': s.lastName,
         'surname': s.surname,
         'dateOfBirth': s.dateOfBirth,
@@ -50,7 +52,7 @@ class EnrollmentAggregateRequest {
       },
       'student': <String, dynamic>{
         'id': s.id,
-        'firstName': s.firstName,
+        'firstName': _nullIfBlank(s.firstName),
         'lastName': s.lastName,
         'surname': s.surname,
         'gender': s.gender,
@@ -69,7 +71,7 @@ class EnrollmentAggregateRequest {
           .map(
             (p) => <String, dynamic>{
               'id': p.clientId,
-              'firstName': p.firstName,
+              'firstName': _nullIfBlank(p.firstName),
               'lastName': p.lastName,
               'surname': p.surname ?? p.lastName,
               // **Omis quand nul, jamais aplati en `''`.** Le serveur accepte
@@ -79,6 +81,16 @@ class EnrollmentAggregateRequest {
               // partageraient.
               if ((p.phoneNumber ?? '').trim().isNotEmpty)
                 'phoneNumber': p.phoneNumber!.trim(),
+              // R11 (contrat v2) : la liste complète, principal en tête, un seul
+              // `primary`. `phoneNumber` reste le principal pour les serveurs
+              // d'avant la v1. Omise sans numéro principal : un secondaire seul
+              // n'existe pas.
+              if ((p.phoneNumber ?? '').trim().isNotEmpty)
+                'phones': [
+                  {'number': p.phoneNumber!.trim(), 'primary': true},
+                  for (final phone in p.secondaryPhones)
+                    {'number': phone.trim(), 'primary': false},
+                ],
               'relationshipType': p.relationshipType,
               'email': p.email,
               // **Omis quand nul, jamais aplati en `false`.** Le serveur lit
@@ -87,9 +99,16 @@ class EnrollmentAggregateRequest {
               // désigné depuis un autre poste, sans que personne l'ait demandé.
               if (p.emergencyContact != null)
                 'emergencyContact': p.emergencyContact,
+              if (p.primaryGuardian != null)
+                'primaryGuardian': p.primaryGuardian,
             },
           )
           .toList(),
     };
   }
+}
+
+String? _nullIfBlank(String value) {
+  final trimmed = value.trim();
+  return trimmed.isEmpty ? null : trimmed;
 }

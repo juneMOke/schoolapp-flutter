@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_models.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_pagination_bar.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_data_table_theme.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_page_numbers.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -20,8 +21,16 @@ class DataTableFooterBar extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final summaryWidget = _buildSummaryWidget(l10n);
 
+    final numbered = config.pagination?.onPageSelected != null;
     final pagination = config.pagination == null
         ? null
+        : numbered
+        ? EteeloPageNumbers(
+            currentPage: config.pagination!.currentPage,
+            totalPages: config.pagination!.totalPages,
+            onPageSelected: config.pagination!.onPageSelected!,
+            enabled: !config.pagination!.isLoading,
+          )
         : DataTablePaginationBar(
             currentPage: config.pagination!.currentPage,
             totalPages: config.pagination!.totalPages,
@@ -60,7 +69,17 @@ class DataTableFooterBar extends StatelessWidget {
                     Expanded(child: summaryWidget),
                     if (pagination != null) ...[
                       const SizedBox(width: AppDimensions.spacingM),
-                      pagination,
+                      // Les numéros mesurent la place offerte pour se
+                      // replier en « … » : il leur faut une largeur bornée.
+                      if (numbered)
+                        Flexible(
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: pagination,
+                          ),
+                        )
+                      else
+                        pagination,
                     ],
                   ],
                 ),

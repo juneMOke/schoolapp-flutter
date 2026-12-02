@@ -13,6 +13,8 @@ enum EnrollmentWizardStep {
   previousAcademic,
   targetAcademic,
   guardian,
+  // Pièces jointes (R10, refonte Inscriptions v1) : entre Tuteurs et Frais.
+  attachments,
   studentCharges,
   summary,
 }
@@ -24,8 +26,9 @@ extension EnrollmentWizardStepX on EnrollmentWizardStep {
     EnrollmentWizardStep.previousAcademic => 2,
     EnrollmentWizardStep.targetAcademic => 3,
     EnrollmentWizardStep.guardian => 4,
-    EnrollmentWizardStep.studentCharges => 5,
-    EnrollmentWizardStep.summary => 6,
+    EnrollmentWizardStep.attachments => 5,
+    EnrollmentWizardStep.studentCharges => 6,
+    EnrollmentWizardStep.summary => 7,
   };
 
   static EnrollmentWizardStep fromIndex(int index) {
@@ -35,14 +38,31 @@ extension EnrollmentWizardStepX on EnrollmentWizardStep {
       2 => EnrollmentWizardStep.previousAcademic,
       3 => EnrollmentWizardStep.targetAcademic,
       4 => EnrollmentWizardStep.guardian,
-      5 => EnrollmentWizardStep.studentCharges,
+      5 => EnrollmentWizardStep.attachments,
+      6 => EnrollmentWizardStep.studentCharges,
       _ => EnrollmentWizardStep.summary,
     };
   }
 }
 
+/// Ce que fait le bouton final du parcours (R8, spec Inscriptions v1) : il
+/// dit son geste.
+enum EnrollmentFinalAction {
+  confirmEnrollment,
+  saveChanges,
+  confirmReenrollment,
+}
+
 abstract class EnrollmentDetailPolicy {
   const EnrollmentDetailPolicy();
+
+  /// Geste du bouton final : « Confirmer la réinscription » pour un dossier
+  /// RE, « Confirmer l'inscription » sinon. La correction d'un dossier déjà
+  /// confirmé le remplace par « Enregistrer les modifications ».
+  EnrollmentFinalAction get finalAction =>
+      draftEnrollmentType == 'RE_ENROLLMENT'
+      ? EnrollmentFinalAction.confirmReenrollment
+      : EnrollmentFinalAction.confirmEnrollment;
 
   void requestLoad(
     EnrollmentBloc bloc,
@@ -273,6 +293,9 @@ class CompletedReeditionDetailPolicy extends EnrollmentDetailPolicy {
   final String? enrollmentType;
 
   const CompletedReeditionDetailPolicy({this.enrollmentType});
+
+  @override
+  EnrollmentFinalAction get finalAction => EnrollmentFinalAction.saveChanges;
 
   @override
   String get draftEnrollmentType => enrollmentType ?? super.draftEnrollmentType;

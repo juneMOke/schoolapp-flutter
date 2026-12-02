@@ -203,6 +203,25 @@ class AppDimensions {
   static const paginationTapTarget = 44.0;
   static const paginationIndicatorHPadding = 10.0;
 
+  /// Case d'un numéro de page ([EteeloPageNumbers]) : la partie visible, posée
+  /// au centre d'une cible de [minTouchTarget].
+  static const pageNumberBoxSize = 38.0;
+
+  /// Bouton d'export PDF / Excel (`EteeloExportButton`) : hauteur à l'œil
+  /// (la cible tactile reste de 48) et rayon.
+  static const exportButtonHeight = 36.0;
+  static const exportButtonRadius = 10.0;
+  static const exportButtonSpinnerStroke = 2.0;
+
+  /// Chevron qui plie ou déplie un cycle (tableau de bord des inscriptions).
+  static const enrollmentCycleChevronSize = 20.0;
+
+  /// Filet à la couleur du cycle sous son en-tête.
+  static const enrollmentCycleRuleHeight = 1.5;
+
+  /// Barre d'un niveau dans le bloc « Répartition par cycle et niveau ».
+  static const enrollmentCycleBarHeight = 16.0;
+
   // Page background decorative tokens (halos + filigrane — partagé entre tous les modules)
   static const pageHaloBlueAlign = 0.72; // Alignment.x pour halo bleu
   static const pageHaloBlueAlignY = -1.16; // Alignment.y pour halo bleu
@@ -598,8 +617,28 @@ class AppDimensions {
   static const enrollmentDashboardDayAvatarSize = 30.0;
   static const enrollmentDashboardTypePillIconSize = 13.0;
 
+  /// Liste nominative du tableau de bord des inscriptions : colonnes et
+  /// largeur sous laquelle le tableau défile de côté.
+  static const enrollmentDirColClass = 140.0;
+  static const enrollmentDirColType = 150.0;
+  static const enrollmentDirColGuardian = 190.0;
+  static const enrollmentDirColDossier = 150.0;
+  static const enrollmentDirMinWidth = 860.0;
+
   /// Lectures & alertes : cartes qui s'enroulent, jamais rendues « pour remplir
   /// la ligne » — chacune a sa condition.
+  /// Drapeau d'un pays du champ téléphone (image, rendu identique partout).
+  static const phoneFlagWidth = 22.0;
+  static const phoneFlagHeight = 15.0;
+
+  /// Inscriptions v1 : largeur d'un filtre de la liste nominative et du
+  /// filtre « Arriérés » de la Réinscription, chiffre du suivi de
+  /// réinscription, épaisseur de sa barre de taux.
+  static const enrollmentDirectoryFilterWidth = 200.0;
+  static const enrollmentArrearsFilterWidth = 260.0;
+  static const enrollmentReenrollmentFigureMinWidth = 180.0;
+  static const enrollmentReenrollmentRateBarHeight = 8.0;
+
   static const enrollmentDashboardInsightMinWidth = 250.0;
 
   /// Carte « ce que les chiffres veulent dire » de la caisse (`flex 1 1 260`).
@@ -1469,9 +1508,8 @@ class AppDimensions {
   static const treasuryReportStatusWidth = 180.0;
   static const treasuryReportTitleMinWidth = 220.0;
   static const treasuryReportCardsBelow = 760.0;
-  static const treasuryFormatButtonHeight = 36.0;
-  static const treasuryFormatButtonRadius = 10.0;
-  static const treasuryPaginationWidth = 300.0;
+  static const treasuryFormatButtonHeight = exportButtonHeight;
+  static const treasuryFormatButtonRadius = exportButtonRadius;
 
   /// « Reste en caisse » (B3) : encadré r14, montant 800 24.
   static const treasuryRemainingRadius = 14.0;
@@ -2009,4 +2047,23 @@ class AppDimensions {
   static const calendarPeriodTagFont = 9.0;
   static const calendarYearDayRadius = 5.0;
   static const calendarYearDayRadiusCompact = 4.0;
+
+  // Vue dossier d'un élève (spec Détail de l'élève) : la feuille au format
+  // de la Fiche d'inscription.
+  static const dossierSheetMaxWidth = 880.0;
+  static const dossierPhotoWidth = 120.0;
+  static const dossierPhotoHeight = 154.0;
+  static const dossierPhotoCompactWidth = 88.0;
+  static const dossierPhotoCompactHeight = 112.0;
+  static const dossierPhotoRadius = 6.0;
+  static const dossierPhotoBorder = 2.0;
+  static const dossierCameraBadge = 26.0;
+  static const dossierSectionBadge = 20.0;
+  static const dossierEditButtonHeight = 32.0;
+  static const dossierEditIcon = 16.0;
+  static const dossierCameraIcon = 14.0;
+  static const dossierCompactGap = 2.0;
+  static const dossierLabelLetterSpacing = 0.8;
+  static const dossierTitleLetterSpacing = 1.6;
+  static const dossierSchoolingBoxMinHeight = 68.0;
 }

@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
+import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
 import 'package:school_app_flutter/core/database/schema/academics_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/attendance_justification_schema.dart';
 import 'package:school_app_flutter/core/database/schema/evaluation_depot_schema.dart';
@@ -144,4 +146,6 @@ List<TableSchema> buildOfflineSchema() => [
   ...treasuryTables, // Trésorerie — clôtures de caisse (verrou des encaissements)
   ...schoolCalendarTables, // Calendrier scolaire — cadres, calendriers, événements
   ...classTimetableTables, // Emploi du temps par classe — programme, en-têtes, cases
+  ...reenrollmentBatchTables, // Inscriptions — réinscription par classe (lot)
+  ...studentDocumentTables, // Inscriptions — pièces jointes du dossier
 ];
