@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
@@ -35,6 +37,45 @@ abstract final class FeesLabels {
 
   static String money(int cents, String currency) =>
       MoneyFormat.format(Money.parse(cents, currency));
+
+  /// Le haut de l'axe d'une courbe en centimes : trois graduations rondes
+  /// (1, 2, 2,5 ou 5 × 10ⁿ) qui couvrent le plus haut point. Sans cela, le
+  /// haut du cadre tombe entre deux graduations et son libellé chevauche le
+  /// précédent.
+  static double axisMax(int maxCents) {
+    final rough = (maxCents <= 0 ? 100 : maxCents) / 3;
+    final magnitude = math.pow(10, (math.log(rough) / math.ln10).floor());
+    final step = [
+      1,
+      2,
+      2.5,
+      5,
+      10,
+    ].map((m) => m * magnitude).firstWhere((s) => s >= rough);
+    return step * 3;
+  }
+
+  /// Un libellé d'axe, court : « 4 000 $ », « 750 k FC », « 7,5 M FC ».
+  static String axisMoney(double cents, String currency) {
+    final units = cents / 100;
+    final symbol = MoneyFormat.symbolOf(currency);
+    final (value, suffix) = units >= 1e6
+        ? (units / 1e6, ' M')
+        : units >= 1e4
+        ? (units / 1e3, ' k')
+        : (units, '');
+    return '${_axisNumber(value)}$suffix\u00a0$symbol';
+  }
+
+  /// « 4 000 », « 7,5 » : une décimale au plus, virgule et espace français.
+  static String _axisNumber(double value) {
+    final tenths = (value * 10).round();
+    final whole = (tenths ~/ 10).toString().replaceAllMapped(
+      RegExp(r'\B(?=(\d{3})+$)'),
+      (_) => '\u00a0',
+    );
+    return tenths % 10 == 0 ? whole : '$whole,${tenths % 10}';
+  }
 
   /// « samedi 29 août 2026 » pour un jour, « 1 oct. – 22 oct. 2026 » sinon.
   static String span(FeesTrendSpan span, BuildContext context) {

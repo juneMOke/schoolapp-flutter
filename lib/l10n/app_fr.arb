@@ -13716,7 +13716,7 @@
     }
   },
   "feesDailyLastSevenDays": "7 derniers jours — aujourd'hui en relief",
-  "feesDailyA11y": "Graphique des frais perçus en {currency}, barre par barre",
+  "feesDailyA11y": "Courbe des frais perçus en {currency}, jour par jour",
   "@feesDailyA11y": {
     "placeholders": {
       "currency": {
@@ -13980,5 +13980,6 @@
   },
   "feesPaymentsRange": "{from}–{to} sur {total} lignes",
   "@feesPaymentsRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "total": {"type": "int"}}},
-  "feesFiltersReset": "Effacer les filtres"
+  "feesFiltersReset": "Effacer les filtres",
+  "feesDailyBandCaption": "au total sur la courbe"
 }

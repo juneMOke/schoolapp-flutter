@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/fees_currency_pair.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_dashboard_skeletons.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -69,14 +70,17 @@ class _Figures extends StatelessWidget {
             primaryAction: _widen(context, l10n),
           )
         else ...[
-          for (final block in blocks) ...[
-            FeesDailyChart(
-              block: block,
-              granularity: dashboard.granularity,
-              dayWindow: dashboard.context.period == 'day',
-            ),
-            const SizedBox(height: AppDimensions.spacingL),
-          ],
+          FeesCurrencyPair(
+            children: [
+              for (final block in blocks)
+                FeesDailyChart(
+                  block: block,
+                  granularity: dashboard.granularity,
+                  dayWindow: dashboard.context.period == 'day',
+                ),
+            ],
+          ),
+          const SizedBox(height: AppDimensions.spacingL),
           FeesFeeCodeCards(blocks: blocks),
         ],
       ],

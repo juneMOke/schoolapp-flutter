@@ -13645,7 +13645,7 @@
     }
   },
   "feesDailyLastSevenDays": "Last 7 days — today highlighted",
-  "feesDailyA11y": "Chart of fees collected in {currency}, bar by bar",
+  "feesDailyA11y": "Fees collected in {currency}, day by day",
   "@feesDailyA11y": {
     "placeholders": {
       "currency": {
@@ -13909,5 +13909,6 @@
   },
   "feesPaymentsRange": "{from}–{to} of {total} lines",
   "@feesPaymentsRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "total": {"type": "int"}}},
-  "feesFiltersReset": "Clear filters"
+  "feesFiltersReset": "Clear filters",
+  "feesDailyBandCaption": "in total on the curve"
 }

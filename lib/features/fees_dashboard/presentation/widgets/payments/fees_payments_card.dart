@@ -73,6 +73,10 @@ class FeesPaymentsCard extends StatelessWidget {
           title: l10n.feesPaymentsTitle,
           subtitle: _subtitle(page, l10n),
           icon: Icons.receipt_long_outlined,
+          // Carte blanche, seul le médaillon teinté : le filet sépare l'en-tête
+          // de la liste, comme sur chaque section de l'écran.
+          tone: AppColors.bleuArdoise,
+          toneSurface: false,
           actionsBeside: true,
           actions: [
             RecoveryFormatButtons(

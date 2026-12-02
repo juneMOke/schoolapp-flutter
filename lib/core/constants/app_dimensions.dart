@@ -2084,10 +2084,8 @@ class AppDimensions {
   static const feesFilterMinWidth = 180.0;
   static const feesSearchMinWidth = 260.0;
 
-  /// Place d'une barre sous laquelle le graphique jour par jour ne chiffre
-  /// plus que le jour courant, et sous laquelle ses dates se couchent.
-  static const feesChartValueSlotMin = 96.0;
-  static const feesChartAxisSlotMin = 52.0;
+  /// Marge de l'axe des montants de la courbe jour par jour (« 8,7 M FC »).
+  static const feesChartLeftAxis = 64.0;
 
   /// Le calendrier devant la légende de la période.
   static const feesCaptionIcon = 15.0;

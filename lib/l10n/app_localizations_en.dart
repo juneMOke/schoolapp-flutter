@@ -27358,7 +27358,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String feesDailyA11y(String currency) {
-    return 'Chart of fees collected in $currency, bar by bar';
+    return 'Fees collected in $currency, day by day';
   }
 
   @override
@@ -27627,4 +27627,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feesFiltersReset => 'Clear filters';
+
+  @override
+  String get feesDailyBandCaption => 'in total on the curve';
 }

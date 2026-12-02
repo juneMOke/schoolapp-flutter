@@ -27533,7 +27533,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String feesDailyA11y(String currency) {
-    return 'Graphique des frais perçus en $currency, barre par barre';
+    return 'Courbe des frais perçus en $currency, jour par jour';
   }
 
   @override
@@ -27804,4 +27804,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get feesFiltersReset => 'Effacer les filtres';
+
+  @override
+  String get feesDailyBandCaption => 'au total sur la courbe';
 }

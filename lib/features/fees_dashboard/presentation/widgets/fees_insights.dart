@@ -145,6 +145,8 @@ class _Insight extends StatelessWidget {
   Widget build(BuildContext context) => EteeloStatsCard(
     title: title,
     icon: icon,
+    tone: AppColors.bleuArdoise,
+    toneSurface: false,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

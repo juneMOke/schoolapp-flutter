@@ -20,4 +20,21 @@ void main() {
       'EUR',
     ]);
   });
+
+  group('axe de la courbe', () {
+    test('trois graduations rondes au-dessus du plus haut point', () {
+      // 4 281 $ → pas de 2 000 $ → 6 000 $.
+      expect(FeesLabels.axisMax(428100), 600000);
+      // 8 732 500 FC → pas de 5 M → 15 M.
+      expect(FeesLabels.axisMax(873250000), 1500000000);
+      expect(FeesLabels.axisMax(0), greaterThan(0));
+    });
+
+    test('libellés courts, en k et en M', () {
+      expect(FeesLabels.axisMoney(400000, 'USD'), '4\u00a0000\u00a0\$');
+      expect(FeesLabels.axisMoney(75000000, 'CDF'), '750 k\u00a0FC');
+      expect(FeesLabels.axisMoney(750000000, 'CDF'), '7,5 M\u00a0FC');
+      expect(FeesLabels.axisMoney(0, 'CDF'), '0\u00a0FC');
+    });
+  });
 }

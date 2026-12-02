@@ -41599,7 +41599,7 @@ abstract class AppLocalizations {
   /// No description provided for @feesDailyA11y.
   ///
   /// In en, this message translates to:
-  /// **'Chart of fees collected in {currency}, bar by bar'**
+  /// **'Fees collected in {currency}, day by day'**
   String feesDailyA11y(String currency);
 
   /// No description provided for @feesDailyEmpty.
@@ -41982,6 +41982,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear filters'**
   String get feesFiltersReset;
+
+  /// No description provided for @feesDailyBandCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'in total on the curve'**
+  String get feesDailyBandCaption;
 }
 
 class _AppLocalizationsDelegate

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/widgets/fees_currency_pair.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_stats_card.dart';
 import 'package:school_app_flutter/core/components/charts/eteelo_bar_rows.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/currency_tones.dart';
@@ -23,28 +23,8 @@ class FeesFeeCodeCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ordered = FeesLabels.inCurrencyOrder(blocks, (b) => b.currency);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const gutter = AppDimensions.spacingL;
-        final sideBySide =
-            ordered.length > 1 &&
-            constraints.maxWidth >= AppBreakpoints.sideBySideMin;
-        final width = sideBySide
-            ? (constraints.maxWidth - gutter * (ordered.length - 1)) /
-                  ordered.length
-            : constraints.maxWidth;
-        return Wrap(
-          spacing: gutter,
-          runSpacing: gutter,
-          children: [
-            for (final block in ordered)
-              SizedBox(
-                width: width,
-                child: _FeeCodeCard(block: block),
-              ),
-          ],
-        );
-      },
+    return FeesCurrencyPair(
+      children: [for (final block in ordered) _FeeCodeCard(block: block)],
     );
   }
 }
@@ -66,6 +46,7 @@ class _FeeCodeCard extends StatelessWidget {
       subtitle: l10n.feesByFeeCodeSubtitle(name),
       icon: Icons.layers_outlined,
       tone: CurrencyTones.accent(currency),
+      toneSurface: false,
       child: lines.isEmpty
           ? FinanceStatsEmptyState(
               message: l10n.feesByFeeCodeEmpty(name),
