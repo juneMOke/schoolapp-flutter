@@ -27866,4 +27866,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get studentFileAttachmentNotViewable =>
       'This kind of file cannot be displayed.';
+
+  @override
+  String get chargeTimelinessLate => 'Overdue';
+
+  @override
+  String get chargeTimelinessUpcoming => 'Upcoming';
+
+  @override
+  String get chargeTimelinessPaid => 'Paid';
+
+  @override
+  String chargeDueOn(String date) {
+    return 'Due: $date';
+  }
+
+  @override
+  String get facturationDetailHeaderKpiExigible => 'Due today';
+
+  @override
+  String get facturationDetailExigibleNone => 'Nothing due';
+
+  @override
+  String get facturationDetailSettleExigibleAction => 'Settle what is due';
 }

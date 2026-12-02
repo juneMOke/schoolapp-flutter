@@ -28,12 +28,17 @@ class FinanceDetailKpiBand extends StatelessWidget {
   final MoneyBag alreadyPaid;
   final MoneyBag remaining;
 
+  /// Ce qui est dû **aujourd'hui** — les tranches dont l'échéance est passée
+  /// (FAC-02). `null` : la tuile n'est pas montrée.
+  final MoneyBag? exigible;
+
   const FinanceDetailKpiBand({
     super.key,
     required this.hasCharges,
     required this.totalDue,
     required this.alreadyPaid,
     required this.remaining,
+    this.exigible,
   });
 
   @override
@@ -69,7 +74,26 @@ class FinanceDetailKpiBand extends StatelessWidget {
               ? Icons.pending_actions_rounded
               : Icons.check_circle_rounded,
         ),
+        if (exigible case final exigible? when hasCharges)
+          _exigibleCard(l10n, exigible.withoutZeros),
       ],
+    );
+  }
+
+  /// « Exigible aujourd'hui » : rouge s'il y a du retard, vert « Rien
+  /// d'exigible » sinon — la première question du parent au guichet.
+  EteeloKpiCardData _exigibleCard(AppLocalizations l10n, MoneyBag exigible) {
+    final late = exigible.isNotEmpty;
+    return EteeloKpiCardData(
+      label: l10n.facturationDetailHeaderKpiExigible,
+      valueLines: late
+          ? [for (final amount in exigible.entries) MoneyFormat.format(amount)]
+          : [l10n.facturationDetailExigibleNone],
+      accent: late ? AppColors.feeStatusDue : AppColors.feeStatusPaid,
+      accentSoft: late
+          ? AppColors.feeStatusDueSoft
+          : AppColors.feeStatusPaidSoft,
+      icon: late ? Icons.event_busy_rounded : Icons.event_available_rounded,
     );
   }
 

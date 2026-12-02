@@ -28047,4 +28047,27 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get studentFileAttachmentNotViewable =>
       'Ce type de pièce ne peut pas être affiché.';
+
+  @override
+  String get chargeTimelinessLate => 'En retard';
+
+  @override
+  String get chargeTimelinessUpcoming => 'À venir';
+
+  @override
+  String get chargeTimelinessPaid => 'Payé';
+
+  @override
+  String chargeDueOn(String date) {
+    return 'Échéance : $date';
+  }
+
+  @override
+  String get facturationDetailHeaderKpiExigible => 'Exigible aujourd\'hui';
+
+  @override
+  String get facturationDetailExigibleNone => 'Rien d\'exigible';
+
+  @override
+  String get facturationDetailSettleExigibleAction => 'Régler l\'exigible';
 }

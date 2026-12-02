@@ -12,6 +12,7 @@ StudentCharge _charge({
   String label = 'Frais de scolarité',
   String feeCode = 'TUITION',
   String? feeTariffCode,
+  String? dueAt,
 }) {
   return StudentCharge(
     id: 'c1',
@@ -27,6 +28,7 @@ StudentCharge _charge({
     amountPaidInCents: paid,
     currency: 'USD',
     status: status,
+    dueAt: dueAt,
   );
 }
 
@@ -138,5 +140,45 @@ void main() {
 
       expect(find.text('Frais de scolarité'), findsOneWidget);
     });
+  });
+
+  testWidgets(
+    'FAC-02 : échéance passée et reste dû — « En retard » et la date',
+    (tester) async {
+      await _pumpInPageBackground(
+        tester,
+        Column(
+          children: [
+            FacturationChargeLine(
+              charge: _charge(dueAt: '2026-11-15'),
+              onViewRequested: () {},
+              today: DateTime(2026, 12, 2),
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('En retard'), findsOneWidget);
+      expect(find.textContaining('Échéance'), findsOneWidget);
+    },
+  );
+
+  testWidgets('FAC-02 : échéance à venir — « À venir »', (tester) async {
+    await _pumpInPageBackground(
+      tester,
+      Column(
+        children: [
+          FacturationChargeLine(
+            charge: _charge(dueAt: '2027-01-15'),
+            onViewRequested: () {},
+            today: DateTime(2026, 12, 2),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('À venir'), findsOneWidget);
   });
 }

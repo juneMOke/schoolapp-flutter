@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/finance/presentation/helpers/charge_timeliness.dart';
 import 'package:school_app_flutter/core/widgets/content_max_width.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -72,7 +73,12 @@ class FacturationDetailPage extends StatelessWidget {
     return value.isEmpty ? l10n.facturationDetailUnknownValue : value;
   }
 
-  Future<void> _openCreatePayment(BuildContext context) async {
+  /// [exigibleOnly] : « Régler l'exigible » (FAC-02) — la page s'ouvre avec
+  /// les tranches en retard déjà cochées pour leur reste.
+  Future<void> _openCreatePayment(
+    BuildContext context, {
+    bool exigibleOnly = false,
+  }) async {
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
     final chargesBloc = context.read<StudentChargesBloc>();
@@ -148,6 +154,11 @@ class FacturationDetailPage extends StatelessWidget {
         levelName: intent.levelName,
         levelGroupName: intent.levelGroupName,
         studentCharges: charges,
+        prefillCentsByCharge: exigibleOnly
+            ? unpaid.exigibleCentsByChargeOn(
+                timelinessReference(DateTime.now()),
+              )
+            : const {},
         // La page de saisie le rappelle dès l'écriture : la fiche relit ses
         // listes sous l'écran de succès, sans dépendre du résultat de `push`.
         onWritten: _ledgerReloader(context),
@@ -318,6 +329,9 @@ class FacturationDetailPage extends StatelessWidget {
                         totalDue: totalDue,
                         alreadyPaid: alreadyPaid,
                         remaining: remaining,
+                        exigible: charges.exigibleBagOn(
+                          timelinessReference(DateTime.now()),
+                        ),
                       );
                     },
                   ),
@@ -350,6 +364,10 @@ class FacturationDetailPage extends StatelessWidget {
                             academicYearId: intent.academicYearId,
                             onCreatePaymentRequested: () =>
                                 _openCreatePayment(blocContext),
+                            onSettleExigibleRequested: () => _openCreatePayment(
+                              blocContext,
+                              exigibleOnly: true,
+                            ),
                             onViewPaymentRequested: (payment) =>
                                 _openPaymentDetail(blocContext, payment),
                           );

@@ -21,6 +21,10 @@ class FacturationCreatePaymentIntent extends Equatable
   /// l'origine et encaisse son remplaçant en un seul geste.
   final FacturationPaymentCorrectionContext? correction;
 
+  /// « Régler l'exigible » (FAC-02) : le montant à poser d'office sur chaque
+  /// tranche en retard, par id de créance. Vide : rien n'est coché d'avance.
+  final Map<String, int> prefillCentsByCharge;
+
   /// Appelé dès que l'encaissement (ou la correction) est écrit, avant que la
   /// page ne se referme : la fiche relit ses listes.
   ///
@@ -43,6 +47,7 @@ class FacturationCreatePaymentIntent extends Equatable
     required this.levelGroupName,
     required this.studentCharges,
     this.correction,
+    this.prefillCentsByCharge = const {},
     this.onWritten,
   });
 
@@ -113,5 +118,6 @@ class FacturationCreatePaymentIntent extends Equatable
     levelGroupName,
     studentCharges,
     correction,
+    prefillCentsByCharge,
   ];
 }

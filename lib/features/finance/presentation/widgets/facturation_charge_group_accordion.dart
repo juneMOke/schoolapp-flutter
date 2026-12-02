@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/finance/presentation/helpers/charge_timeliness.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -117,6 +118,9 @@ class _GroupHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final visuals = status.visuals;
+    final timeliness = group.charges.timelinessOn(
+      timelinessReference(DateTime.now()),
+    );
     final remainingByCurrency = {
       for (final entry in group.remaining.entries) entry.currency: entry,
     };
@@ -152,9 +156,11 @@ class _GroupHeader extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: AppDimensions.spacingS),
+                  // L'échéance du groupe (FAC-02) : en retard dès qu'une
+                  // tranche l'est.
                   FeeStatusBadge(
-                    label: status.localizedLabel(l10n),
-                    visuals: visuals,
+                    label: timeliness.label(l10n),
+                    visuals: timeliness.visuals,
                   ),
                   const SizedBox(width: AppDimensions.spacingXS),
                   _Chevron(expanded: expanded),

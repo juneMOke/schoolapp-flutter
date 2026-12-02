@@ -42291,6 +42291,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This kind of file cannot be displayed.'**
   String get studentFileAttachmentNotViewable;
+
+  /// No description provided for @chargeTimelinessLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get chargeTimelinessLate;
+
+  /// No description provided for @chargeTimelinessUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get chargeTimelinessUpcoming;
+
+  /// No description provided for @chargeTimelinessPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get chargeTimelinessPaid;
+
+  /// No description provided for @chargeDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due: {date}'**
+  String chargeDueOn(String date);
+
+  /// No description provided for @facturationDetailHeaderKpiExigible.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get facturationDetailHeaderKpiExigible;
+
+  /// No description provided for @facturationDetailExigibleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due'**
+  String get facturationDetailExigibleNone;
+
+  /// No description provided for @facturationDetailSettleExigibleAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle what is due'**
+  String get facturationDetailSettleExigibleAction;
 }
 
 class _AppLocalizationsDelegate

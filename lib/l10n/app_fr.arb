@@ -14367,5 +14367,13 @@
   "studentFileAttachmentOpen": "Ouvrir {name}",
   "@studentFileAttachmentOpen": {"placeholders": {"name": {"type": "String"}}},
   "studentFileAttachmentUnavailable": "La pièce n'est pas sur cet appareil ; elle s'ouvrira une fois téléchargée.",
-  "studentFileAttachmentNotViewable": "Ce type de pièce ne peut pas être affiché."
+  "studentFileAttachmentNotViewable": "Ce type de pièce ne peut pas être affiché.",
+  "chargeTimelinessLate": "En retard",
+  "chargeTimelinessUpcoming": "À venir",
+  "chargeTimelinessPaid": "Payé",
+  "chargeDueOn": "Échéance : {date}",
+  "@chargeDueOn": {"placeholders": {"date": {"type": "String"}}},
+  "facturationDetailHeaderKpiExigible": "Exigible aujourd'hui",
+  "facturationDetailExigibleNone": "Rien d'exigible",
+  "facturationDetailSettleExigibleAction": "Régler l'exigible"
 }
