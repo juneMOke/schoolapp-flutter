@@ -175,6 +175,9 @@ class _FacturationPaymentCancelDialogState
             detailController: _detail,
             cashMoved: _cashMoved,
             onCashMovedChanged: (v) => setState(() => _cashMoved = v),
+            cashEffectLabel: l10n.paymentCorrectionCashEffectCancel(
+              widget.amountLabel,
+            ),
             enabled: !busy,
           ),
           if (state.failure case final failure?)

@@ -14205,5 +14205,8 @@
   "@chargeDueOn": {"placeholders": {"date": {"type": "String"}}},
   "facturationDetailHeaderKpiExigible": "Due today",
   "facturationDetailExigibleNone": "Nothing due",
-  "facturationDetailSettleExigibleAction": "Settle what is due"
+  "facturationDetailSettleExigibleAction": "Settle what is due",
+  "paymentCorrectionCashEffectCancel": "Cash out today: {amount}, from the till of each currency.",
+  "@paymentCorrectionCashEffectCancel": {"placeholders": {"amount": {"type": "String"}}},
+  "paymentCorrectionCashEffectReplace": "Today's till records the old payment going out and the new one coming in."
 }

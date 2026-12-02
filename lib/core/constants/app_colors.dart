@@ -197,6 +197,7 @@ class AppColors {
 
   static const success = tokens.AppColors.success;
   static const warning = tokens.AppColors.warning;
+  static const warningInk = tokens.AppColors.warningInk;
   static const muted = tokens.AppColors.textMuted;
   static const danger = tokens.AppColors.error;
 

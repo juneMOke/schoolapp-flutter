@@ -42333,6 +42333,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settle what is due'**
   String get facturationDetailSettleExigibleAction;
+
+  /// No description provided for @paymentCorrectionCashEffectCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash out today: {amount}, from the till of each currency.'**
+  String paymentCorrectionCashEffectCancel(String amount);
+
+  /// No description provided for @paymentCorrectionCashEffectReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s till records the old payment going out and the new one coming in.'**
+  String get paymentCorrectionCashEffectReplace;
 }
 
 class _AppLocalizationsDelegate

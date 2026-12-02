@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
 import 'package:school_app_flutter/features/finance/presentation/helpers/payment_correction_labels.dart';
@@ -23,6 +24,11 @@ class PaymentCorrectionReasonSection extends StatelessWidget {
   final TextEditingController detailController;
   final bool cashMoved;
   final ValueChanged<bool> onCashMovedChanged;
+
+  /// Ce que la case fait à la caisse, dit sous elle quand elle est cochée
+  /// (audit FAC-05) : la case seule était mal comprise et faussait la
+  /// Trésorerie. `null` : rien n'est dit.
+  final String? cashEffectLabel;
   final bool enabled;
 
   /// Motifs retirés de la liste du geste — un motif que l'écran ne sait pas
@@ -37,6 +43,7 @@ class PaymentCorrectionReasonSection extends StatelessWidget {
     required this.detailController,
     required this.cashMoved,
     required this.onCashMovedChanged,
+    this.cashEffectLabel,
     this.enabled = true,
     this.excluded = const {},
   });
@@ -117,6 +124,39 @@ class PaymentCorrectionReasonSection extends StatelessWidget {
             style: AppTextStyles.caption.copyWith(color: AppColors.textMuted),
           ),
         ),
+        // Seul l'argent rendu a un effet certain, connu de la tablette : une
+        // sortie de la caisse **d'aujourd'hui**. Sans lui, l'effet dépend
+        // d'une clôture que la tablette ne voit pas encore.
+        if (cashMoved && cashEffectLabel != null)
+          Container(
+            key: const ValueKey('payment-correction-cash-effect'),
+            width: double.infinity,
+            padding: const EdgeInsets.all(AppDimensions.spacingS),
+            decoration: const BoxDecoration(
+              color: AppColors.feeStatusPartialSoft,
+              borderRadius: AppRadius.brSm,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.point_of_sale_rounded,
+                  size: AppDimensions.detailMiniIconSize,
+                  color: AppColors.warningInk,
+                ),
+                const SizedBox(width: AppDimensions.spacingS),
+                Expanded(
+                  child: Text(
+                    cashEffectLabel!,
+                    style: AppTextStyles.caption.copyWith(
+                      color: AppColors.warningInk,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }

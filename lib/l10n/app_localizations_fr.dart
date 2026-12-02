@@ -28070,4 +28070,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get facturationDetailSettleExigibleAction => 'Régler l\'exigible';
+
+  @override
+  String paymentCorrectionCashEffectCancel(String amount) {
+    return 'Sortie de caisse aujourd\'hui : $amount, dans la caisse de chaque devise.';
+  }
+
+  @override
+  String get paymentCorrectionCashEffectReplace =>
+      'La caisse d\'aujourd\'hui enregistre la sortie de l\'ancien versement et l\'entrée du nouveau.';
 }

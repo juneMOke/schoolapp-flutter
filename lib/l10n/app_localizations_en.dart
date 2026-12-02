@@ -27891,4 +27891,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get facturationDetailSettleExigibleAction => 'Settle what is due';
+
+  @override
+  String paymentCorrectionCashEffectCancel(String amount) {
+    return 'Cash out today: $amount, from the till of each currency.';
+  }
+
+  @override
+  String get paymentCorrectionCashEffectReplace =>
+      'Today\'s till records the old payment going out and the new one coming in.';
 }

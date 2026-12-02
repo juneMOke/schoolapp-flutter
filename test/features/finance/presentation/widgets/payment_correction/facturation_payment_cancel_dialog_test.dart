@@ -238,4 +238,24 @@ void main() {
             as PaymentCorrectionDraft;
     expect(draft.cashMoved, isTrue);
   });
+
+  // FAC-05 : la case dit ce qu'elle fait à la caisse.
+  testWidgets('argent rendu : la sortie de caisse d aujourd hui est dite', (
+    tester,
+  ) async {
+    await open(tester);
+    expect(
+      find.byKey(const ValueKey('payment-correction-cash-effect')),
+      findsNothing,
+    );
+
+    await choose(tester, PaymentCorrectionReason.refunded);
+
+    expect(
+      find.text(
+        'Sortie de caisse aujourd\'hui : 150,00 \$, dans la caisse de chaque devise.',
+      ),
+      findsOneWidget,
+    );
+  });
 }
