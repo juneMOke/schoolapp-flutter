@@ -996,7 +996,10 @@ class AppConstants {
   // par classe et issue N-1 (v92). Paliers d'école.
   // v93 (2026-12-01) : pièces jointes du dossier de l'élève (R10) ; v94 :
   // source de « Ancien élève » sur l'école (R9).
-  static const int offlineDbSchemaVersion = 95;
+  // v96 (2026-12-04) : journée de caisse des lignes d'encaissement (audit
+  // FAC-05) — trois colonnes en fin de `payment_tenders`, curseur des
+  // versements effacé pour les redescendre. Palier d'école.
+  static const int offlineDbSchemaVersion = 96;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

@@ -23,6 +23,27 @@ class PaymentCorrectionOriginAllocation extends Equatable {
   ];
 }
 
+/// Une ligne d'encaissement de l'origine : ce que le tiroir a reçu, et la
+/// journée de caisse où ça compte (audit FAC-05).
+class PaymentCorrectionOriginTender extends Equatable {
+  final int amountInCents;
+  final String currency;
+
+  /// `yyyy-MM-dd`, `null` hors caisse ; n'a de sens que si [cashDayKnown].
+  final String? cashDay;
+  final bool cashDayKnown;
+
+  const PaymentCorrectionOriginTender({
+    required this.amountInCents,
+    required this.currency,
+    this.cashDay,
+    this.cashDayKnown = false,
+  });
+
+  @override
+  List<Object?> get props => [amountInCents, currency, cashDay, cashDayKnown];
+}
+
 /// Le versement à corriger, tel qu'il faut le remettre sous les yeux du
 /// caissier : ce qu'il imputait, dans quelle devise le tiroir l'a reçu, et
 /// qui l'a payé. De quoi pré-remplir le formulaire du remplaçant.
@@ -45,10 +66,21 @@ class PaymentCorrectionOrigin extends Equatable {
   /// elle en diffère (D7 : le moyen de paiement de l'origine est repris).
   final Map<String, String> tenderCurrencyByChargeCurrency;
 
-  /// Ce que le tiroir a **reçu**, par devise de caisse (`payment_tenders`) —
-  /// et donc ce qu'une annulation « argent rendu » en fait ressortir (audit
-  /// FAC-05). Vide pour un versement antérieur aux tenders.
-  final Map<String, int> tenderedCentsByCurrency;
+  /// Ce que le tiroir a **reçu**, ligne par ligne (`payment_tenders`). Vide
+  /// pour un versement antérieur aux tenders.
+  final List<PaymentCorrectionOriginTender> tenders;
+
+  /// Versé en espèces : seul un versement en espèces touche la caisse.
+  final bool isCash;
+
+  /// Le perçu, additionné par devise de caisse — jamais entre devises.
+  Map<String, int> get tenderedCentsByCurrency {
+    final sums = <String, int>{};
+    for (final t in tenders) {
+      sums[t.currency] = (sums[t.currency] ?? 0) + t.amountInCents;
+    }
+    return sums;
+  }
 
   const PaymentCorrectionOrigin({
     required this.paymentId,
@@ -61,7 +93,8 @@ class PaymentCorrectionOrigin extends Equatable {
     this.payerPhoneNumber,
     this.allocations = const [],
     this.tenderCurrencyByChargeCurrency = const {},
-    this.tenderedCentsByCurrency = const {},
+    this.tenders = const [],
+    this.isCash = true,
   });
 
   /// Ce que l'origine imputait, par créance — **net** des lignes de transfert
@@ -83,6 +116,7 @@ class PaymentCorrectionOrigin extends Equatable {
     payerPhoneNumber,
     allocations,
     tenderCurrencyByChargeCurrency,
-    tenderedCentsByCurrency,
+    tenders,
+    isCash,
   ];
 }

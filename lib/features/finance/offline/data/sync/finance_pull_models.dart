@@ -384,12 +384,21 @@ class PaymentPullTenderDto {
   /// La devise de la **créance** réglée. `null` vaut [currency].
   final String? pivotCurrency;
 
+  /// La journée de caisse de la ligne (`yyyy-MM-dd`), `null` hors caisse —
+  /// et [cashDayKnown] dit si le serveur l'a écrite du tout (audit FAC-05).
+  final String? cashDay;
+  final bool? afterClosure;
+  final bool cashDayKnown;
+
   const PaymentPullTenderDto({
     required this.id,
     required this.amountInCents,
     required this.currency,
     this.rate,
     this.pivotCurrency,
+    this.cashDay,
+    this.afterClosure,
+    this.cashDayKnown = false,
   });
 
   /// Lecture **tolérante** : refuser une ligne mal formée ferait perdre le
@@ -401,6 +410,11 @@ class PaymentPullTenderDto {
         currency: (j['currency'] as String?) ?? '',
         rate: (j['rate'] as num?)?.toDouble(),
         pivotCurrency: j['pivotCurrency'] as String?,
+        // Le serveur écrit la clé même nulle (ligne hors caisse) : sa
+        // présence seule dit que la journée est connue.
+        cashDay: j['cashDay'] as String?,
+        afterClosure: j['afterClosure'] as bool?,
+        cashDayKnown: j.containsKey('cashDay'),
       );
 
   PaymentTenderLocalModel toLocalModel({required String paymentId}) {
@@ -419,6 +433,9 @@ class PaymentPullTenderDto {
           ? ExchangeRate.scale
           : (value * ExchangeRate.scale).round(),
       pivotCurrency: pivotCurrency ?? currency,
+      cashDay: cashDay,
+      afterClosure: afterClosure,
+      cashDayKnown: cashDayKnown,
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
@@ -164,7 +165,13 @@ class PaymentCorrectionWriteDao {
     );
     final tenders = await _db.query(
       'payment_tenders',
-      columns: const ['currency', 'pivot_currency', 'amount_in_cents'],
+      columns: const [
+        'currency',
+        'pivot_currency',
+        'amount_in_cents',
+        'cash_day',
+        'cash_day_known',
+      ],
       where: 'payment_id = ?',
       whereArgs: [paymentId],
     );
@@ -183,19 +190,19 @@ class PaymentCorrectionWriteDao {
           if (t['currency'] != t['pivot_currency'])
             t['pivot_currency'] as String: t['currency'] as String,
       },
-      tenderedCentsByCurrency: _sumByCurrency(tenders),
+      tenders: [
+        for (final t in tenders)
+          PaymentCorrectionOriginTender(
+            amountInCents: (t['amount_in_cents'] as num).toInt(),
+            currency: CurrencyCode.normalize(t['currency'] as String),
+            cashDay: t['cash_day'] as String?,
+            cashDayKnown: (t['cash_day_known'] as num?) == 1,
+          ),
+      ],
+      // Colonne absente ou vide : l'historique d'avant les moyens de
+      // paiement était tout en espèces.
+      isCash: ((p['method'] as String?) ?? 'CASH').toUpperCase() == 'CASH',
     );
-  }
-
-  /// Le perçu, additionné par devise de caisse — jamais entre devises.
-  static Map<String, int> _sumByCurrency(List<Map<String, Object?>> tenders) {
-    final sums = <String, int>{};
-    for (final t in tenders) {
-      final currency = t['currency'] as String;
-      sums[currency] =
-          (sums[currency] ?? 0) + (t['amount_in_cents'] as num).toInt();
-    }
-    return sums;
   }
 
   /// Additionne les lignes d'une même créance ; une ligne sans créance reste

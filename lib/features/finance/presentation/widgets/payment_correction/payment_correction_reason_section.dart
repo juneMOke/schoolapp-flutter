@@ -29,6 +29,10 @@ class PaymentCorrectionReasonSection extends StatelessWidget {
   /// (audit FAC-05) : la case seule était mal comprise et faussait la
   /// Trésorerie. `null` : rien n'est dit.
   final String? cashEffectLabel;
+
+  /// Ce que l'annulation fait à la caisse quand la case reste **décochée**,
+  /// si la tablette le sait (journée de caisse et clôtures connues).
+  final String? keptCashEffectLabel;
   final bool enabled;
 
   /// Motifs retirés de la liste du geste — un motif que l'écran ne sait pas
@@ -44,6 +48,7 @@ class PaymentCorrectionReasonSection extends StatelessWidget {
     required this.cashMoved,
     required this.onCashMovedChanged,
     this.cashEffectLabel,
+    this.keptCashEffectLabel,
     this.enabled = true,
     this.excluded = const {},
   });
@@ -124,10 +129,10 @@ class PaymentCorrectionReasonSection extends StatelessWidget {
             style: AppTextStyles.caption.copyWith(color: AppColors.textMuted),
           ),
         ),
-        // Seul l'argent rendu a un effet certain, connu de la tablette : une
-        // sortie de la caisse **d'aujourd'hui**. Sans lui, l'effet dépend
-        // d'une clôture que la tablette ne voit pas encore.
-        if (cashMoved && cashEffectLabel != null)
+        // L'effet de l'état de la case : l'argent rendu sort aujourd'hui ;
+        // sans lui, l'effet dépend de la journée d'origine et de sa clôture,
+        // dit seulement quand la tablette les connaît.
+        if ((cashMoved ? cashEffectLabel : keptCashEffectLabel) != null)
           Container(
             key: const ValueKey('payment-correction-cash-effect'),
             width: double.infinity,
@@ -147,7 +152,7 @@ class PaymentCorrectionReasonSection extends StatelessWidget {
                 const SizedBox(width: AppDimensions.spacingS),
                 Expanded(
                   child: Text(
-                    cashEffectLabel!,
+                    (cashMoved ? cashEffectLabel : keptCashEffectLabel)!,
                     style: AppTextStyles.caption.copyWith(
                       color: AppColors.warningInk,
                       fontWeight: FontWeight.w600,

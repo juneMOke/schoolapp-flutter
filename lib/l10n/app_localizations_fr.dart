@@ -28081,6 +28081,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get paymentCorrectionCashEffectNotCash =>
+      'Versement hors espèces : rien ne bouge dans la caisse.';
+
+  @override
+  String paymentCorrectionCashEffectEntryUndone(String amount, String day) {
+    return 'L\'entrée de $amount du $day est retirée de la caisse aujourd\'hui.';
+  }
+
+  @override
+  String paymentCorrectionCashEffectDayClosed(String amount, String day) {
+    return 'Rien ne bouge pour $amount : la journée du $day est déjà close.';
+  }
+
+  @override
+  String paymentCorrectionCashEffectNoCashDay(String amount) {
+    return 'Rien ne bouge pour $amount : il n\'est entré dans aucune journée de caisse.';
+  }
+
+  @override
   String get paymentCorrectionCashEffectReplace =>
       'La caisse d\'aujourd\'hui enregistre la sortie de l\'ancien versement et l\'entrée du nouveau.';
 

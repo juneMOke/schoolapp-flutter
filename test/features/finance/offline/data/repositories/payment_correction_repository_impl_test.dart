@@ -412,6 +412,8 @@ void main() {
         'currency': 'CDF',
         'rate_micros': 1000000,
         'pivot_currency': 'USD',
+        'cash_day': '2026-11-28',
+        'cash_day_known': 1,
       });
 
       final loaded = await PaymentCorrectionWriteDao(
@@ -421,6 +423,10 @@ void main() {
 
       expect(loaded!.tenderedCentsByCurrency['CDF'], 2800000);
       expect(loaded.tenderedCentsByCurrency.keys, contains('CDF'));
+      final cdf = loaded.tenders.singleWhere((t) => t.currency == 'CDF');
+      expect(cdf.cashDay, '2026-11-28');
+      expect(cdf.cashDayKnown, isTrue);
+      expect(loaded.isCash, isTrue);
     });
   });
 

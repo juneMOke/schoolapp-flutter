@@ -146,4 +146,24 @@ class TreasuryClosureDao implements CashRegisterLock, CashClosureReader {
     );
     return rows.isNotEmpty;
   }
+
+  @override
+  Future<bool> hasLiveClosureOn(DateTime day, String currency) async {
+    final schoolId = _currentUser.schoolId;
+    if (schoolId == null || schoolId.isEmpty) return false;
+    final rows = await _db.query(
+      table,
+      columns: ['id'],
+      where:
+          'school_id = ? AND UPPER(currency) = ? AND cash_day = ? '
+          'AND reopened_at IS NULL',
+      whereArgs: [
+        schoolId,
+        CurrencyCode.normalize(currency),
+        TreasuryWire.dayParam(day),
+      ],
+      limit: 1,
+    );
+    return rows.isNotEmpty;
+  }
 }

@@ -13,6 +13,8 @@ import 'package:school_app_flutter/features/finance/presentation/bloc/finance/pa
 import 'package:school_app_flutter/features/finance/presentation/widgets/common/finance_modal_parts.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/payment_correction/payment_cancel_done_view.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/payment_correction/payment_correction_reason_section.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/payment_cancel_cash_effect.dart';
+import 'package:school_app_flutter/features/finance/presentation/widgets/payment_correction/payment_cancel_cash_labels.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ouvre le geste « Annuler » sur un versement. Rend `true` quand
@@ -21,7 +23,7 @@ Future<bool> showFacturationPaymentCancelDialog(
   BuildContext context, {
   required String paymentId,
   required String amountLabel,
-  String? cashOutLabel,
+  PaymentCancelCashPreview? cashPreview,
   required String dateLabel,
 }) async {
   final done = await showDialog<bool>(
@@ -31,7 +33,7 @@ Future<bool> showFacturationPaymentCancelDialog(
       child: FacturationPaymentCancelDialog(
         paymentId: paymentId,
         amountLabel: amountLabel,
-        cashOutLabel: cashOutLabel,
+        cashPreview: cashPreview,
         dateLabel: dateLabel,
       ),
     ),
@@ -46,16 +48,17 @@ class FacturationPaymentCancelDialog extends StatefulWidget {
   final String paymentId;
   final String amountLabel;
 
-  /// Ce qui ressort du tiroir si l'argent est rendu : le **perçu**, par
-  /// devise de caisse ; à défaut, [amountLabel].
-  final String? cashOutLabel;
+  /// Ce que l'annulation fera à la caisse, case cochée ou non (audit
+  /// FAC-05) ; `null` : la sortie du jour sur [amountLabel], case cochée
+  /// seulement.
+  final PaymentCancelCashPreview? cashPreview;
   final String dateLabel;
 
   const FacturationPaymentCancelDialog({
     super.key,
     required this.paymentId,
     required this.amountLabel,
-    this.cashOutLabel,
+    this.cashPreview,
     required this.dateLabel,
   });
 
@@ -151,6 +154,11 @@ class _FacturationPaymentCancelDialogState
     PaymentCorrectionState state,
   ) {
     final busy = state.isSubmitting;
+    final cash = paymentCancelCashLabels(
+      context,
+      preview: widget.cashPreview,
+      fallbackAmountLabel: widget.amountLabel,
+    );
     return EteeloDialogBody(
       minPinnedHeight: 300,
       header: EteeloDialogDarkHeader(
@@ -182,9 +190,8 @@ class _FacturationPaymentCancelDialogState
             detailController: _detail,
             cashMoved: _cashMoved,
             onCashMovedChanged: (v) => setState(() => _cashMoved = v),
-            cashEffectLabel: l10n.paymentCorrectionCashEffectCancel(
-              widget.cashOutLabel ?? widget.amountLabel,
-            ),
+            cashEffectLabel: cash.refunded,
+            keptCashEffectLabel: cash.kept,
             enabled: !busy,
           ),
           if (state.failure case final failure?)

@@ -27902,6 +27902,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get paymentCorrectionCashEffectNotCash =>
+      'Not a cash payment: nothing moves in the till.';
+
+  @override
+  String paymentCorrectionCashEffectEntryUndone(String amount, String day) {
+    return 'The $amount that came in on $day is taken out of the till today.';
+  }
+
+  @override
+  String paymentCorrectionCashEffectDayClosed(String amount, String day) {
+    return 'Nothing moves for $amount: the $day till is already closed.';
+  }
+
+  @override
+  String paymentCorrectionCashEffectNoCashDay(String amount) {
+    return 'Nothing moves for $amount: it never came into a till day.';
+  }
+
+  @override
   String get paymentCorrectionCashEffectReplace =>
       'Today\'s till records the old payment going out and the new one coming in.';
 

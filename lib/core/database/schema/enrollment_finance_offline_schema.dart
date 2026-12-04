@@ -1018,7 +1018,10 @@ const TableSchema paymentTendersTable = TableSchema(
       amount_in_cents INTEGER NOT NULL,
       currency TEXT NOT NULL,
       rate_micros INTEGER NOT NULL DEFAULT 1000000,
-      pivot_currency TEXT NOT NULL
+      pivot_currency TEXT NOT NULL,
+      cash_day TEXT,
+      after_closure INTEGER,
+      cash_day_known INTEGER NOT NULL DEFAULT 0
     )
   ''',
   createIndexSql: [

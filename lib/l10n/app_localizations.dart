@@ -42346,6 +42346,30 @@ abstract class AppLocalizations {
   /// **'Cash out today: {amount}, from the till of each currency.'**
   String paymentCorrectionCashEffectCancel(String amount);
 
+  /// No description provided for @paymentCorrectionCashEffectNotCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a cash payment: nothing moves in the till.'**
+  String get paymentCorrectionCashEffectNotCash;
+
+  /// No description provided for @paymentCorrectionCashEffectEntryUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'The {amount} that came in on {day} is taken out of the till today.'**
+  String paymentCorrectionCashEffectEntryUndone(String amount, String day);
+
+  /// No description provided for @paymentCorrectionCashEffectDayClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing moves for {amount}: the {day} till is already closed.'**
+  String paymentCorrectionCashEffectDayClosed(String amount, String day);
+
+  /// No description provided for @paymentCorrectionCashEffectNoCashDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing moves for {amount}: it never came into a till day.'**
+  String paymentCorrectionCashEffectNoCashDay(String amount);
+
   /// No description provided for @paymentCorrectionCashEffectReplace.
   ///
   /// In en, this message translates to:

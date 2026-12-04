@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
-import 'package:school_app_flutter/core/money/money.dart';
-import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/features/enrollment_level_correction/presentation/widgets/level_correction_collection_hold.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/payment.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/load_payment_correction_origin_use_case.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/preview_payment_cancel_cash_use_case.dart';
 import 'package:school_app_flutter/features/finance/presentation/context/facturation_create_payment_intent.dart';
 import 'package:school_app_flutter/features/finance/presentation/context/facturation_detail_intent.dart';
 import 'package:school_app_flutter/features/finance/presentation/context/facturation_payment_correction_context.dart';
@@ -18,10 +17,10 @@ import 'package:school_app_flutter/router/app_routes_names.dart';
 /// Le geste « Annuler », ouvert depuis la fiche. Rend `true` quand
 /// l'annulation a été écrite : la fiche relit alors ses listes.
 ///
-/// La sortie de caisse annoncée (audit FAC-05) est ce que le tiroir a
+/// L'effet sur la caisse (audit FAC-05) se lit sur ce que le tiroir a
 /// **reçu** — un versement en dollars réglé en francs fait ressortir des
-/// francs, pas des dollars. Sans tenders lisibles (versement ancien), le
-/// montant imputé, alors dans la même devise.
+/// francs — et sur la journée de caisse de chaque ligne. Illisible : la
+/// sortie du jour sur le montant imputé, comme avant.
 Future<bool> runFacturationPaymentCancel(
   BuildContext context, {
   required Payment payment,
@@ -29,21 +28,15 @@ Future<bool> runFacturationPaymentCancel(
   final dateLabel = MaterialLocalizations.of(
     context,
   ).formatShortDate(payment.paidAt);
-  final loaded = await getIt<LoadPaymentCorrectionOriginUseCase>()(payment.id);
-  if (!context.mounted) return false;
-  final tendered = loaded.fold(
-    (_) => const <String, int>{},
-    (origin) => origin.tenderedCentsByCurrency,
+  final cashPreview = await getIt<PreviewPaymentCancelCashUseCase>()(
+    payment.id,
   );
+  if (!context.mounted) return false;
   return showFacturationPaymentCancelDialog(
     context,
     paymentId: payment.id,
     amountLabel: payment.amounts.entries.map(MoneyFormat.format).join(' · '),
-    cashOutLabel: tendered.isEmpty
-        ? null
-        : MoneyBag.of([
-            for (final t in tendered.entries) Money.parse(t.value, t.key),
-          ]).withoutZeros.entries.map(MoneyFormat.format).join(' · '),
+    cashPreview: cashPreview,
     dateLabel: dateLabel,
   );
 }

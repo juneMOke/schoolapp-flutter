@@ -291,6 +291,39 @@ Future<void> migrateTenantDatabase(
       await _addColumnIfTable(db, 'student_documents', column);
     }
   }
+  if (upTo(96)) {
+    await _tenderCashDayV1(db);
+  }
+}
+
+/// v96 — la journée de caisse de chaque ligne d'encaissement (audit FAC-05) :
+/// `cash_day` (`yyyy-MM-dd`, nulle hors caisse), `after_closure`, et
+/// `cash_day_known` — vrai seulement quand le serveur l'a dite. Une ligne
+/// encore locale, ou descendue avant ce palier, n'en sait rien : la tablette
+/// retombe alors sur l'ancien affichage. Le curseur des versements s'efface
+/// pour que l'historique redescende avec ses journées.
+Future<void> _tenderCashDayV1(DatabaseExecutor db) async {
+  await _addColumnIfTable(db, 'payment_tenders', 'cash_day');
+  await _addColumnIfTable(
+    db,
+    'payment_tenders',
+    'after_closure',
+    type: 'INTEGER',
+  );
+  await _addColumnIfTable(
+    db,
+    'payment_tenders',
+    'cash_day_known',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      "DELETE FROM sync_meta WHERE resource LIKE 'finance_payments%'",
+    );
+  }
 }
 
 /// v91 — tuteurs, refonte Inscriptions v1 (R11-R13) : numéros secondaires,
