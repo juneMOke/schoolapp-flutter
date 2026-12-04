@@ -27980,4 +27980,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tabletEnrollmentFailed =>
       'Registration failed for now. Try again.';
+
+  @override
+  String get paymentAnomalyBookNumberTitle => 'Receipt book number refused';
+
+  @override
+  String paymentAnomalyBookNumberDetail(String sent, String sealed) {
+    return 'The ticket shows $sent, the receipt is sealed as $sealed';
+  }
+
+  @override
+  String paymentAnomalyBookNumberPending(String sent) {
+    return 'The ticket shows $sent, the receipt will take a server number';
+  }
+
+  @override
+  String get paymentAnomalyBookReasonOutOfRange =>
+      'number outside the tablet\'s ranges';
+
+  @override
+  String get paymentAnomalyBookReasonAlreadyUsed => 'number already used';
+
+  @override
+  String get paymentAnomalyBookReasonVoided =>
+      'number declared unused (tablet revoked?)';
+
+  @override
+  String get paymentAnomalyBookReasonOtherDevice => 'another tablet\'s number';
+
+  @override
+  String get paymentAnomalyBookReasonOther => 'number refused';
 }

@@ -52,6 +52,7 @@ class FinancePaymentAckDao {
       await _sealDocuments(txn, ack);
       await _captureReceiptId(txn, ack, nowMs);
       await _recordOverpaymentAnomaly(txn, ack, nowMs);
+      await _recordReceiptNumberConflict(txn, ack, nowMs);
 
       // SYNCED **seulement si** le miroir autoritaire a été intégré. C'est le
       // sens exact du drapeau : `paid_pending` (FRONT §5) déduit les allocations
@@ -263,6 +264,50 @@ class FinancePaymentAckDao {
         currency: signal.currency,
         feeCode: signal.feeCode,
         reason: signal.reason,
+        cashierFirstName: source['cashier_first_name'] as String?,
+        cashierLastName: source['cashier_last_name'] as String?,
+        deviceId: source['device_id'] as String?,
+        detectedAt: nowMs,
+      ),
+    );
+  }
+
+  /// Le numéro du carnet refusé (audit FAC-01) : une alerte, jamais un refus.
+  /// Le papier du parent porte le numéro envoyé, le reçu scellé un autre — la
+  /// direction rapproche les deux. Même clé déterministe que le trop-perçu :
+  /// un rejeu de l'accusé (qui rend le même signal) ne double rien.
+  Future<void> _recordReceiptNumberConflict(
+    DatabaseExecutor txn,
+    PaymentAggregateResponse ack,
+    int nowMs,
+  ) async {
+    final signal = ack.receiptNumberConflict;
+    if (signal == null) return;
+    final sealed = ack.documents
+        .where((d) => d.localDocType == 'RC')
+        .map((d) => d.documentNumber)
+        .firstOrNull;
+    final rows = await txn.query(
+      'payments',
+      columns: const [
+        'student_id',
+        'cashier_first_name',
+        'cashier_last_name',
+        'device_id',
+      ],
+      where: 'id = ?',
+      whereArgs: [ack.paymentId],
+      limit: 1,
+    );
+    final source = rows.isEmpty ? const <String, Object?>{} : rows.first;
+    const kind = PaymentAnomalyKind.receiptNumberConflict;
+    await PaymentAnomalyDao(txn).record(
+      PaymentAnomaly(
+        id: 'anomaly-${ack.paymentId}-${kind.dbValue}',
+        paymentId: ack.paymentId,
+        studentId: source['student_id'] as String?,
+        kind: kind,
+        reason: '${signal.reason}|${signal.sent}|${sealed ?? ''}',
         cashierFirstName: source['cashier_first_name'] as String?,
         cashierLastName: source['cashier_last_name'] as String?,
         deviceId: source['device_id'] as String?,

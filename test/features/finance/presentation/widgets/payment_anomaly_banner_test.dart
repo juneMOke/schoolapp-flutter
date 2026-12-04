@@ -94,6 +94,25 @@ void main() {
     expect(find.text('contenu'), findsOneWidget);
   });
 
+  // FAC-01 : le numéro du carnet refusé se dit avec les deux numéros.
+  testWidgets('numéro du carnet refusé : les deux numéros et la raison', (
+    tester,
+  ) async {
+    await _pump(tester, [
+      const PaymentAnomaly(
+        id: 'a-book',
+        paymentId: 'p-1',
+        kind: PaymentAnomalyKind.receiptNumberConflict,
+        reason: 'ALREADY_USED|CF-RC-2627-C2-000437|CF-RC-2627-000901',
+        detectedAt: 10,
+      ),
+    ]);
+    expect(find.text('Numéro du carnet refusé'), findsOneWidget);
+    expect(find.textContaining('CF-RC-2627-C2-000437'), findsOneWidget);
+    expect(find.textContaining('CF-RC-2627-000901'), findsOneWidget);
+    expect(find.textContaining('déjà servi'), findsOneWidget);
+  });
+
   testWidgets('annonce le trop-perçu et nomme le caissier', (tester) async {
     await _pump(tester, [_anomaly()]);
 

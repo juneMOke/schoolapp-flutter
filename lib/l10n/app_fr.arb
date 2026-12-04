@@ -14399,5 +14399,13 @@
   "tabletEnrollmentRefusedKeyTaken": "Cette clé appartient déjà à une autre tablette.",
   "tabletEnrollmentRefusedInvalidKey": "Le serveur a refusé la clé de la tablette.",
   "tabletEnrollmentOffline": "Connexion requise pour enregistrer la tablette.",
-  "tabletEnrollmentFailed": "Enregistrement impossible pour le moment. Réessayez."
+  "tabletEnrollmentFailed": "Enregistrement impossible pour le moment. Réessayez.",
+  "paymentAnomalyBookNumberTitle": "Numéro du carnet refusé",
+  "paymentAnomalyBookNumberDetail": "Le ticket porte {sent}, le reçu est scellé sous {sealed}",
+  "paymentAnomalyBookNumberPending": "Le ticket porte {sent}, le reçu prendra un numéro du serveur",
+  "paymentAnomalyBookReasonOutOfRange": "numéro hors des plages de la tablette",
+  "paymentAnomalyBookReasonAlreadyUsed": "numéro déjà servi",
+  "paymentAnomalyBookReasonVoided": "numéro déclaré non utilisé (tablette révoquée ?)",
+  "paymentAnomalyBookReasonOtherDevice": "numéro d'une autre tablette",
+  "paymentAnomalyBookReasonOther": "numéro refusé"
 }

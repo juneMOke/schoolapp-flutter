@@ -151,6 +151,26 @@ class OverpaymentSignal {
       );
 }
 
+/// Le numéro du carnet envoyé a été refusé (contrat S1 §2) : le versement est
+/// encaissé quand même, le reçu scellé sous un numéro serveur. `reason` :
+/// `OUT_OF_RANGE`, `ALREADY_USED`, `VOIDED`, `OTHER_DEVICE`.
+class ReceiptNumberConflictSignal {
+  final String sent;
+  final String reason;
+
+  const ReceiptNumberConflictSignal({required this.sent, required this.reason});
+
+  static ReceiptNumberConflictSignal? tryFromJson(Object? raw) {
+    if (raw is! Map) return null;
+    final sent = raw['sent'];
+    if (sent is! String || sent.isEmpty) return null;
+    return ReceiptNumberConflictSignal(
+      sent: sent,
+      reason: (raw['reason'] as String?) ?? 'OTHER',
+    );
+  }
+}
+
 /// ACK de l'agrégat paiement (spec `PaymentAggregateResponse`).
 class PaymentAggregateResponse {
   final AckPaymentRef payment;
@@ -170,12 +190,16 @@ class PaymentAggregateResponse {
 
   final OverpaymentSignal? overpayment;
 
+  /// Le numéro du carnet refusé, `null` s'il a été accepté ou pas envoyé.
+  final ReceiptNumberConflictSignal? receiptNumberConflict;
+
   const PaymentAggregateResponse({
     required this.payment,
     this.allocations = const [],
     this.charges = const [],
     this.documents = const [],
     this.overpayment,
+    this.receiptNumberConflict,
   });
 
   /// Id du paiement acquitté (= uuid client honoré).
@@ -202,5 +226,8 @@ class PaymentAggregateResponse {
     overpayment: j['overpayment'] == null
         ? null
         : OverpaymentSignal.fromJson(j['overpayment'] as Map<String, dynamic>),
+    receiptNumberConflict: ReceiptNumberConflictSignal.tryFromJson(
+      j['receiptNumberConflict'],
+    ),
   );
 }

@@ -14233,5 +14233,15 @@
   "tabletEnrollmentRefusedKeyTaken": "This key already belongs to another tablet.",
   "tabletEnrollmentRefusedInvalidKey": "The server refused the tablet's key.",
   "tabletEnrollmentOffline": "A connection is needed to register the tablet.",
-  "tabletEnrollmentFailed": "Registration failed for now. Try again."
+  "tabletEnrollmentFailed": "Registration failed for now. Try again.",
+  "paymentAnomalyBookNumberTitle": "Receipt book number refused",
+  "paymentAnomalyBookNumberDetail": "The ticket shows {sent}, the receipt is sealed as {sealed}",
+  "@paymentAnomalyBookNumberDetail": {"placeholders": {"sent": {"type": "String"}, "sealed": {"type": "String"}}},
+  "paymentAnomalyBookNumberPending": "The ticket shows {sent}, the receipt will take a server number",
+  "@paymentAnomalyBookNumberPending": {"placeholders": {"sent": {"type": "String"}}},
+  "paymentAnomalyBookReasonOutOfRange": "number outside the tablet's ranges",
+  "paymentAnomalyBookReasonAlreadyUsed": "number already used",
+  "paymentAnomalyBookReasonVoided": "number declared unused (tablet revoked?)",
+  "paymentAnomalyBookReasonOtherDevice": "another tablet's number",
+  "paymentAnomalyBookReasonOther": "number refused"
 }

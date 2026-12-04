@@ -96,7 +96,9 @@ class _Bar extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    l10n.paymentAnomalyBannerTitle,
+                    anomaly.bookConflict != null
+                        ? l10n.paymentAnomalyBookNumberTitle
+                        : l10n.paymentAnomalyBannerTitle,
                     style: AppTypography.labelMedium.copyWith(
                       color: AppColors.textOnDark,
                       fontWeight: FontWeight.w700,
@@ -130,6 +132,17 @@ class _Bar extends StatelessWidget {
   /// Chaque élément est omis s'il est inconnu — un libellé vide serait pire que
   /// son absence.
   String _detail(AppLocalizations l10n) {
+    final book = anomaly.bookConflict;
+    if (book != null) {
+      final sealed = book.sealed;
+      return [
+        sealed == null
+            ? l10n.paymentAnomalyBookNumberPending(book.sent)
+            : l10n.paymentAnomalyBookNumberDetail(book.sent, sealed),
+        _bookReason(l10n, book.reason),
+        if (remaining > 0) l10n.paymentAnomalyOthersPending(remaining),
+      ].join(' · ');
+    }
     // Le motif n'est retenu que s'il porte quelque chose : `?anomaly.reason`
     // laisserait passer une chaîne blanche, et le séparateur l'annoncerait.
     final reason = anomaly.reason;
@@ -143,3 +156,12 @@ class _Bar extends StatelessWidget {
         : parts.join(' · ');
   }
 }
+
+/// La raison du refus d'un numéro du carnet, dans la langue de l'écran.
+String _bookReason(AppLocalizations l10n, String reason) => switch (reason) {
+  'OUT_OF_RANGE' => l10n.paymentAnomalyBookReasonOutOfRange,
+  'ALREADY_USED' => l10n.paymentAnomalyBookReasonAlreadyUsed,
+  'VOIDED' => l10n.paymentAnomalyBookReasonVoided,
+  'OTHER_DEVICE' => l10n.paymentAnomalyBookReasonOtherDevice,
+  _ => l10n.paymentAnomalyBookReasonOther,
+};

@@ -12,6 +12,12 @@ enum PaymentAnomalyKind {
   /// la différence de fond avec le `REJETÉ` que l'ADR envisageait.
   overpayment('OVERPAYMENT'),
 
+  /// Le numéro du carnet de la tablette a été refusé (audit FAC-01) : le
+  /// versement est encaissé, mais le reçu est scellé sous un numéro serveur —
+  /// le papier remis au parent porte un numéro que la direction doit
+  /// rapprocher. [PaymentAnomaly.reason] porte `RAISON|envoyé|scellé`.
+  receiptNumberConflict('RECEIPT_NUMBER_CONFLICT'),
+
   /// Motif renvoyé par un serveur plus récent que cette version du client. On
   /// affiche l'anomalie plutôt que de la taire : mieux vaut une alerte au
   /// libellé générique qu'une anomalie invisible.
@@ -24,6 +30,7 @@ enum PaymentAnomalyKind {
   static PaymentAnomalyKind fromDbValue(String? value) =>
       switch (value?.toUpperCase()) {
         'OVERPAYMENT' => PaymentAnomalyKind.overpayment,
+        'RECEIPT_NUMBER_CONFLICT' => PaymentAnomalyKind.receiptNumberConflict,
         _ => PaymentAnomalyKind.unknown,
       };
 }
@@ -70,6 +77,18 @@ class PaymentAnomaly extends Equatable {
   });
 
   bool get isOpen => acknowledgedAt == null;
+
+  /// Le détail d'un numéro du carnet refusé : (raison, envoyé, scellé).
+  ({String reason, String sent, String? sealed})? get bookConflict {
+    if (kind != PaymentAnomalyKind.receiptNumberConflict) return null;
+    final parts = (reason ?? '').split('|');
+    if (parts.length < 2) return null;
+    return (
+      reason: parts[0],
+      sent: parts[1],
+      sealed: parts.length > 2 && parts[2].isNotEmpty ? parts[2] : null,
+    );
+  }
 
   String? get cashierFullName {
     final parts = [

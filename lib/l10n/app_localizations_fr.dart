@@ -28159,4 +28159,35 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tabletEnrollmentFailed =>
       'Enregistrement impossible pour le moment. Réessayez.';
+
+  @override
+  String get paymentAnomalyBookNumberTitle => 'Numéro du carnet refusé';
+
+  @override
+  String paymentAnomalyBookNumberDetail(String sent, String sealed) {
+    return 'Le ticket porte $sent, le reçu est scellé sous $sealed';
+  }
+
+  @override
+  String paymentAnomalyBookNumberPending(String sent) {
+    return 'Le ticket porte $sent, le reçu prendra un numéro du serveur';
+  }
+
+  @override
+  String get paymentAnomalyBookReasonOutOfRange =>
+      'numéro hors des plages de la tablette';
+
+  @override
+  String get paymentAnomalyBookReasonAlreadyUsed => 'numéro déjà servi';
+
+  @override
+  String get paymentAnomalyBookReasonVoided =>
+      'numéro déclaré non utilisé (tablette révoquée ?)';
+
+  @override
+  String get paymentAnomalyBookReasonOtherDevice =>
+      'numéro d\'une autre tablette';
+
+  @override
+  String get paymentAnomalyBookReasonOther => 'numéro refusé';
 }

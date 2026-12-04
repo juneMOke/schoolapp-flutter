@@ -42471,6 +42471,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Registration failed for now. Try again.'**
   String get tabletEnrollmentFailed;
+
+  /// No description provided for @paymentAnomalyBookNumberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt book number refused'**
+  String get paymentAnomalyBookNumberTitle;
+
+  /// No description provided for @paymentAnomalyBookNumberDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticket shows {sent}, the receipt is sealed as {sealed}'**
+  String paymentAnomalyBookNumberDetail(String sent, String sealed);
+
+  /// No description provided for @paymentAnomalyBookNumberPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticket shows {sent}, the receipt will take a server number'**
+  String paymentAnomalyBookNumberPending(String sent);
+
+  /// No description provided for @paymentAnomalyBookReasonOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'number outside the tablet\'s ranges'**
+  String get paymentAnomalyBookReasonOutOfRange;
+
+  /// No description provided for @paymentAnomalyBookReasonAlreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'number already used'**
+  String get paymentAnomalyBookReasonAlreadyUsed;
+
+  /// No description provided for @paymentAnomalyBookReasonVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'number declared unused (tablet revoked?)'**
+  String get paymentAnomalyBookReasonVoided;
+
+  /// No description provided for @paymentAnomalyBookReasonOtherDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'another tablet\'s number'**
+  String get paymentAnomalyBookReasonOtherDevice;
+
+  /// No description provided for @paymentAnomalyBookReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'number refused'**
+  String get paymentAnomalyBookReasonOther;
 }
 
 class _AppLocalizationsDelegate
