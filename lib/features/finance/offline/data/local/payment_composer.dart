@@ -139,7 +139,9 @@ class PaymentComposer {
       cashierUid: cashierUid,
       cashierFirstName: cashier?.firstName,
       cashierLastName: cashier?.lastName,
-      deviceId: deviceId,
+      // L'id de la tablette POUR CETTE ÉCOLE, celui que compare le serveur
+      // (FAC-11) ; le numéro provisoire garde l'id d'installation.
+      deviceId: _schoolDeviceId(deviceId),
       replacesPaymentId: replacesPaymentId,
       updatedAt: nowMs,
     );
@@ -212,6 +214,23 @@ class PaymentComposer {
       return await _deviceIdentity?.getOrCreateDeviceId();
     } catch (_) {
       return null;
+    }
+  }
+
+  /// L'id d'installation décliné pour l'école courante ; l'id brut si
+  /// l'école est inconnue, `null` s'il n'y a pas d'id du tout.
+  ///
+  /// ⚠️ Génération 0 tant que l'enrôlement (S1) n'est pas branché : il
+  /// apportera la génération courante de cette école.
+  String? _schoolDeviceId(String? installId) {
+    if (installId == null || installId.isEmpty) return installId;
+    final schoolId = _currentUser?.schoolId;
+    if (schoolId == null || schoolId.isEmpty) return installId;
+    try {
+      return DeviceIdentityService.schoolDeviceId(installId, schoolId);
+    } catch (_) {
+      // Un id d'installation qui ne serait pas un uuid : l'encaissement prime.
+      return installId;
     }
   }
 

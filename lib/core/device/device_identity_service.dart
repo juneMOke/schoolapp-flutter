@@ -39,6 +39,21 @@ class DeviceIdentityService {
     return id;
   }
 
+  /// L'identifiant de la tablette **pour une école** — celui que voit le
+  /// serveur (doublons FAC-11, enrôlement S1) :
+  /// `uuid5(installation, "<école>:<génération>")`.
+  ///
+  /// Le serveur tient l'id de tablette pour une clé GLOBALE et ne réutilise
+  /// jamais un id révoqué : une installation qui sert deux écoles présente
+  /// donc deux ids, et un réenrôlement après perte de clé passe à la
+  /// génération suivante. Stable avant comme après l'enrôlement : la
+  /// comparaison des doublons ne change pas de valeur.
+  static String schoolDeviceId(
+    String installId,
+    String schoolId, {
+    int generation = 0,
+  }) => const Uuid().v5(installId, '$schoolId:$generation');
+
   /// Forme courte imprimée sur le ticket : 6 caractères hexadécimaux en
   /// majuscules, tirets retirés.
   static String shorten(String deviceId) {
