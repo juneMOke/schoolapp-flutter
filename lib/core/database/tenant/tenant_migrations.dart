@@ -323,6 +323,8 @@ Future<void> _tenderCashDayV1(DatabaseExecutor db) async {
   await _createTables(db, receiptBookTables);
   // Doublon possible entre tablettes (audit FAC-11), posé par le serveur.
   await _addColumnIfTable(db, 'payments', 'possible_duplicate_of');
+  // Le numéro du carnet pris par ce versement (FAC-01), envoyé au serveur.
+  await _addColumnIfTable(db, 'payments', 'receipt_number_sent');
   // Carnet de reçus (audit FAC-01) : le drapeau de l'école, re-tiré avec le
   // référentiel (son marqueur s'efface plus bas).
   await _addColumnIfTable(

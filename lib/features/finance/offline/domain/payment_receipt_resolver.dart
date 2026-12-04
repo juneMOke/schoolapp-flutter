@@ -6,6 +6,11 @@ enum PaymentReceiptStatus {
   /// Scellé par le serveur : il fait foi.
   definitive,
 
+  /// Numéro du **carnet** de cette tablette (FAC-01) : imprimable tout de
+  /// suite, mais pas encore scellé — le serveur peut le refuser et sceller
+  /// sous un autre numéro (`receiptNumberConflict`).
+  book,
+
   /// `PROV-…` de ce poste : l'encaissement n'est pas encore acquitté.
   provisional,
 
@@ -60,6 +65,11 @@ class PaymentReceiptReference extends Equatable {
   });
 
   bool get isDefinitive => status == PaymentReceiptStatus.definitive;
+
+  /// Un ticket peut sortir : numéro scellé, ou numéro du carnet (FAC-01).
+  bool get isPrintable =>
+      (isDefinitive || status == PaymentReceiptStatus.book) &&
+      (number?.trim().isNotEmpty ?? false);
 
   bool get isReceiptCancelled => cacheEntry?.isCancelled ?? false;
 

@@ -216,6 +216,9 @@ class PaymentInput {
   /// FAC-11). Facultatif — un serveur plus ancien l'ignore.
   final String? deviceId;
 
+  /// Le numéro du carnet imprimé sur le ticket, en entier (FAC-01).
+  final String? receiptNumber;
+
   const PaymentInput({
     required this.id,
     required this.studentId,
@@ -232,6 +235,7 @@ class PaymentInput {
     this.externalReference,
     required this.paidAt,
     this.deviceId,
+    this.receiptNumber,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -258,6 +262,8 @@ class PaymentInput {
     'externalReference': externalReference,
     'paidAt': paidAt,
     if (deviceId != null && deviceId!.isNotEmpty) 'deviceId': deviceId,
+    if (receiptNumber != null && receiptNumber!.isNotEmpty)
+      'receiptNumber': receiptNumber,
   };
 
   factory PaymentInput.fromJson(Map<String, dynamic> j) => PaymentInput(
@@ -276,6 +282,7 @@ class PaymentInput {
     externalReference: j['externalReference'] as String?,
     paidAt: j['paidAt'] as String,
     deviceId: j['deviceId'] as String?,
+    receiptNumber: j['receiptNumber'] as String?,
   );
 
   List<PaymentTenderInput> get _declarableTenders =>

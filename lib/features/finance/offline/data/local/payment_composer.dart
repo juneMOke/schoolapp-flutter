@@ -40,15 +40,22 @@ class PaymentComposer {
   final OutboxAuthorDirectory? _authorDirectory;
   final DeviceIdentityService? _deviceIdentity;
 
+  /// L'id de la tablette ENREGISTRÉE pour l'école (carnet, FAC-01), `null`
+  /// sans enregistrement : c'est lui qui porte les plages du carnet, et sa
+  /// génération peut dépasser 0 après un réenregistrement.
+  final Future<String?> Function()? _enrolledDeviceId;
+
   const PaymentComposer({
     required IdGenerator idGenerator,
     CurrentUserContext? currentUser,
     OutboxAuthorDirectory? authorDirectory,
     DeviceIdentityService? deviceIdentity,
+    Future<String?> Function()? enrolledDeviceId,
   }) : _idGenerator = idGenerator,
        _currentUser = currentUser,
        _authorDirectory = authorDirectory,
-       _deviceIdentity = deviceIdentity;
+       _deviceIdentity = deviceIdentity,
+       _enrolledDeviceId = enrolledDeviceId;
 
   /// [replacesPaymentId] : le versement que celui-ci remplace, pour un
   /// remplaçant de correction.
@@ -141,7 +148,7 @@ class PaymentComposer {
       cashierLastName: cashier?.lastName,
       // L'id de la tablette POUR CETTE ÉCOLE, celui que compare le serveur
       // (FAC-11) ; le numéro provisoire garde l'id d'installation.
-      deviceId: _schoolDeviceId(deviceId),
+      deviceId: await _enrolled() ?? _schoolDeviceId(deviceId),
       replacesPaymentId: replacesPaymentId,
       updatedAt: nowMs,
     );
@@ -212,6 +219,15 @@ class PaymentComposer {
   Future<String?> _resolveDeviceId() async {
     try {
       return await _deviceIdentity?.getOrCreateDeviceId();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<String?> _enrolled() async {
+    try {
+      final id = await _enrolledDeviceId?.call();
+      return id == null || id.isEmpty ? null : id;
     } catch (_) {
       return null;
     }

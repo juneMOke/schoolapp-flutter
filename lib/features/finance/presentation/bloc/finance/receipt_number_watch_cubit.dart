@@ -66,7 +66,7 @@ class ReceiptNumberWatchCubit extends Cubit<ReceiptNumberWatchState> {
     final receipt = await _resolver.resolve(paymentId);
     final number = receipt.number?.trim();
     if (isClosed ||
-        !receipt.isDefinitive ||
+        !(cancellation ? receipt.isDefinitive : receipt.isPrintable) ||
         number == null ||
         number.isEmpty ||
         (cancellation && !receipt.isPaymentCancelled)) {

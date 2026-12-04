@@ -32,6 +32,9 @@ class PaymentReceiptLocalRow {
   /// Édition de la ligne scellée (v73) ; `null` vaut première édition.
   final int? edition;
 
+  /// Le numéro du carnet pris à l'encaissement (FAC-01), `null` sans carnet.
+  final String? bookNumber;
+
   const PaymentReceiptLocalRow({
     this.paymentFound = false,
     this.receiptId,
@@ -42,6 +45,7 @@ class PaymentReceiptLocalRow {
     this.emittedOn,
     this.verificationUrl,
     this.edition,
+    this.bookNumber,
   });
 }
 
@@ -59,7 +63,7 @@ class PaymentReceiptLookupDao {
   Future<PaymentReceiptLocalRow> find(String paymentId) async {
     final payments = await _db.query(
       'payments',
-      columns: const ['receipt_id', 'cancelled_at'],
+      columns: const ['receipt_id', 'cancelled_at', 'receipt_number_sent'],
       where: 'id = ?',
       whereArgs: [paymentId],
       limit: 1,
@@ -93,6 +97,7 @@ class PaymentReceiptLookupDao {
       emittedOn: _text(document?['emitted_on']),
       verificationUrl: _text(document?['verification_url']),
       edition: document?['edition'] as int?,
+      bookNumber: _text(payment?['receipt_number_sent']),
     );
   }
 

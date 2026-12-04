@@ -55,6 +55,7 @@ class FinanceOfflineRepositoryImpl implements FinanceOfflineRepository {
     CurrentUserContext? currentUser,
     OutboxAuthorDirectory? authorDirectory,
     DeviceIdentityService? deviceIdentity,
+    Future<String?> Function()? enrolledDeviceId,
     int Function()? now,
     ExchangeRateRemoteDataSource? rates,
     Map<String, dynamic>? requiredAuth,
@@ -70,6 +71,7 @@ class FinanceOfflineRepositoryImpl implements FinanceOfflineRepository {
          currentUser: currentUser,
          authorDirectory: authorDirectory,
          deviceIdentity: deviceIdentity,
+         enrolledDeviceId: enrolledDeviceId,
        );
 
   @override

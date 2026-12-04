@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/di/offline_modules/receipt_book_di.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment_repository.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_pull_handler.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_replenisher.dart';
 import 'package:school_app_flutter/features/student_photo/data/local/student_photo_blobs.dart';
@@ -346,6 +347,9 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
       // provisoire est une projection de `payments` (ADR-012 D-3/RG-012-11).
       authorDirectory: getIt<AuthSessionManager>(),
       deviceIdentity: getIt<DeviceIdentityService>(),
+      // La tablette enregistrée pour le carnet (FAC-01) : ses plages
+      // portent son id.
+      enrolledDeviceId: _enrolledDeviceId,
       // Poser un taux passe par le SERVEUR : le pull remplace la table en bloc,
       // et un taux resté local disparaîtrait au premier cycle.
       rates: getIt<ExchangeRateRemoteDataSource>(),
@@ -1065,6 +1069,14 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
             : null,
       ),
     );
+}
+
+/// L'id de la tablette enregistrée et non révoquée, résolu à l'appel.
+Future<String?> _enrolledDeviceId() async {
+  final getIt = GetIt.instance;
+  if (!getIt.isRegistered<TabletEnrollmentRepository>()) return null;
+  final enrolled = await getIt<TabletEnrollmentRepository>().current();
+  return enrolled == null || enrolled.isRevoked ? null : enrolled.deviceId;
 }
 
 /// Le verrou des caisses closes, tenu par la Trésorerie (R11). Résolu à la

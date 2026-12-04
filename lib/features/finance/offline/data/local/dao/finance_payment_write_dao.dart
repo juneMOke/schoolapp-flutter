@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/database/projections/enrollment_level_co
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_range_dao.dart';
 import 'package:school_app_flutter/features/documents/data/local/ticket_print_job_writer.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/models/enrollment_local_models.dart'
     show GeneratedDocumentLocalModel;
@@ -42,6 +43,7 @@ class FinancePaymentWriteDao {
         tenders: tenders,
         receipt: receipt,
         authorId: authorId,
+        takeBookNumber: true,
       );
       final entry = OutboxEntry(
         id: outboxEntryId,
@@ -70,6 +72,7 @@ class FinancePaymentWriteDao {
     List<PaymentTenderLocalModel> tenders = const [],
     GeneratedDocumentLocalModel? receipt,
     String? authorId,
+    bool takeBookNumber = false,
   }) async {
     // D7 : une correction de niveau en cours retient la caisse de l'élève. La
     // fiche refuse déjà d'ouvrir l'encaissement ; ce rempart couvre la page
@@ -83,11 +86,18 @@ class FinancePaymentWriteDao {
     )) {
       throw const LevelCorrectionHoldException();
     }
-    await txn.insert(
-      'payments',
-      payment.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    // Le numéro du carnet (FAC-01), pris DANS cette transaction : servi une
+    // seule fois, et jamais perdu par une écriture qui échoue. Seul un
+    // encaissement en prend un — le remplaçant d'une correction garde le
+    // numéro serveur (édition V200, ou ancien format), ce que le serveur fait
+    // de toute façon.
+    final bookNumber = takeBookNumber
+        ? await _takeBookNumber(txn, payment)
+        : null;
+    await txn.insert('payments', {
+      ...payment.toMap(),
+      'receipt_number_sent': ?bookNumber,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
 
     // Re-résolues AVANT tout écrit : le local ET le payload d'outbox doivent
     // porter le même lien — pousser un uuid de créance mort ferait diverger
@@ -141,7 +151,37 @@ class FinancePaymentWriteDao {
       nowMs: payment.updatedAt,
     );
 
-    return _paymentRequest(payment, linked, tenders, authorId);
+    return _paymentRequest(
+      payment,
+      linked,
+      tenders,
+      authorId,
+      receiptNumber: bookNumber,
+    );
+  }
+
+  /// Le prochain numéro du carnet, si l'école l'a activé et que la tablette a
+  /// une plage de l'année du versement ; `null` sinon (ticket provisoire).
+  static Future<String?> _takeBookNumber(
+    DatabaseExecutor txn,
+    PaymentLocalModel payment,
+  ) async {
+    final deviceId = payment.deviceId;
+    final yearId = payment.academicYearId;
+    if (deviceId == null || yearId == null || yearId.isEmpty) return null;
+    final flag = await txn.query(
+      'ref_school',
+      columns: ['receipt_book_numbering'],
+      limit: 1,
+    );
+    if (flag.isEmpty || (flag.first['receipt_book_numbering'] as num?) != 1) {
+      return null;
+    }
+    return ReceiptRangeDao.takeNext(
+      txn,
+      deviceId: deviceId,
+      academicYearId: yearId,
+    );
   }
 
   /// Rattache l'imputation à une créance qui EXISTE encore, au moment de
@@ -241,8 +281,9 @@ class FinancePaymentWriteDao {
     PaymentLocalModel payment,
     List<PaymentAllocationLocalModel> allocations,
     List<PaymentTenderLocalModel> tenders,
-    String? authorId,
-  ) => PaymentAggregateRequest(
+    String? authorId, {
+    String? receiptNumber,
+  }) => PaymentAggregateRequest(
     authorId: authorId,
     payment: PaymentInput(
       id: payment.id,
@@ -275,6 +316,7 @@ class FinancePaymentWriteDao {
       method: payment.method,
       paidAt: payment.paidAt,
       deviceId: payment.deviceId,
+      receiptNumber: receiptNumber ?? payment.receiptNumberSent,
       payerFirstName: payment.payerFirstName,
       payerLastName: payment.payerLastName,
       payerMiddleName: payment.payerMiddleName,

@@ -58,6 +58,11 @@ class PaymentReceiptResolverImpl implements PaymentReceiptResolver {
     final (number, status) = switch ((localDefinitive, cachedNumber)) {
       (final String n, _) => (n, PaymentReceiptStatus.definitive),
       (null, final String n) => (n, PaymentReceiptStatus.definitive),
+      // Pas encore scellé : le numéro du carnet, imprimable tout de suite.
+      _ when row.bookNumber != null => (
+        row.bookNumber,
+        PaymentReceiptStatus.book,
+      ),
       _ => _provisional(row),
     };
 

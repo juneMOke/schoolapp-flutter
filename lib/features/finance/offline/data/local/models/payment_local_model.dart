@@ -78,6 +78,12 @@ class PaymentLocalModel {
   /// écrit la colonne — un serveur plus ancien ne doit pas l'effacer.
   final bool duplicateSignalKnown;
 
+  /// Le numéro du carnet de cette tablette pris à l'encaissement (audit
+  /// FAC-01), `null` sans carnet. Imprimé sur le ticket et envoyé au serveur,
+  /// qui scelle le reçu sous ce numéro s'il l'accepte. Fait du poste : le
+  /// pull ne l'écrit jamais.
+  final String? receiptNumberSent;
+
   const PaymentLocalModel({
     required this.id,
     required this.clientUuid,
@@ -109,6 +115,7 @@ class PaymentLocalModel {
     this.cancellationCashMoved,
     this.possibleDuplicateOf,
     this.duplicateSignalKnown = false,
+    this.receiptNumberSent,
   });
 
   Map<String, Object?> toMap() => {
@@ -145,6 +152,7 @@ class PaymentLocalModel {
       false => 0,
     },
     'possible_duplicate_of': possibleDuplicateOf,
+    'receipt_number_sent': receiptNumberSent,
   };
 
   /// Colonnes dont le PULL est autoritaire (`openapi_billing_sync`
@@ -250,6 +258,7 @@ class PaymentLocalModel {
           _ => null,
         },
         possibleDuplicateOf: m['possible_duplicate_of'] as String?,
+        receiptNumberSent: m['receipt_number_sent'] as String?,
       );
 
   /// [amounts] est **dérivé des imputations**, pas relu d'une colonne : le

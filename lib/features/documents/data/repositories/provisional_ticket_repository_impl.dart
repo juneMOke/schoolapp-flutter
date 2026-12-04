@@ -101,7 +101,9 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
       // Un ticket ne sort qu'avec le numéro DÉFINITIF de son reçu
       // (continuité des tickets RC, lot D) : un `PROV-…` imprimé laissait dans
       // la pile du promoteur un papier sans numéro de la série.
-      if (!receipt.isDefinitive || (receipt.number?.trim().isEmpty ?? true)) {
+      // Le numéro du carnet (FAC-01) vaut numéro de la série : il est
+      // réservé à cette tablette et ne resservira jamais.
+      if (!receipt.isPrintable) {
         return const Left(ReceiptAwaitingNumberFailure());
       }
       // Ce que l'élève a déjà versé cette année, AVANT ce ticket. Le bloc se
