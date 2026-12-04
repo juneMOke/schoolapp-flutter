@@ -110,6 +110,15 @@ class ReceiptRangeDao {
     whereArgs: [rangeId],
   );
 
+  /// Close toutes les plages encore ouvertes de [deviceId] : la tablette est
+  /// révoquée ou change d'id, aucun de ces numéros ne doit plus sortir.
+  Future<void> closeAllOpen(String deviceId, DateTime at) => _db.update(
+    'receipt_ranges',
+    {'closed_at': at.toUtc().toIso8601String()},
+    where: 'device_id = ? AND closed_at IS NULL',
+    whereArgs: [deviceId],
+  );
+
   /// Prend le prochain numéro, **dans la transaction de l'appelant** — celle
   /// qui écrit le versement. `null` sans plage utilisable : le ticket garde
   /// alors son numéro provisoire.

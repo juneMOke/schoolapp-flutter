@@ -233,11 +233,9 @@ class PaymentComposer {
     }
   }
 
-  /// L'id d'installation décliné pour l'école courante ; l'id brut si
-  /// l'école est inconnue, `null` s'il n'y a pas d'id du tout.
-  ///
-  /// ⚠️ Génération 0 tant que l'enrôlement (S1) n'est pas branché : il
-  /// apportera la génération courante de cette école.
+  /// L'id d'installation décliné pour l'école courante, en génération 0 —
+  /// celle d'une tablette jamais réenregistrée (au-delà, [_enrolled] le
+  /// donne) ; l'id brut si l'école est inconnue, `null` sans id du tout.
   String? _schoolDeviceId(String? installId) {
     if (installId == null || installId.isEmpty) return installId;
     final schoolId = _currentUser?.schoolId;

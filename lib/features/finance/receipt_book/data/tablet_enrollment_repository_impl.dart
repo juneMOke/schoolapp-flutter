@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_guard.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_range_dao.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_enrollment_api.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_key_store.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment.dart';
@@ -14,15 +15,22 @@ class TabletEnrollmentRepositoryImpl implements TabletEnrollmentRepository {
   final DeviceIdentityService _identity;
   final CurrentUserContext _currentUser;
 
+  /// Le carnet local : une tablette révoquée, ou qui change d'id, ferme ses
+  /// plages ici même — sinon un encaissement en tirerait encore un numéro
+  /// que le serveur a déclaré non utilisé.
+  final ReceiptRangeDao? _ranges;
+
   const TabletEnrollmentRepositoryImpl({
     required TabletKeyStore keys,
     required TabletEnrollmentApi api,
     required DeviceIdentityService identity,
     required CurrentUserContext currentUser,
+    ReceiptRangeDao? ranges,
   }) : _keys = keys,
        _api = api,
        _identity = identity,
-       _currentUser = currentUser;
+       _currentUser = currentUser,
+       _ranges = ranges;
 
   String? get _school {
     final id = _currentUser.schoolId;
@@ -82,6 +90,10 @@ class TabletEnrollmentRepositoryImpl implements TabletEnrollmentRepository {
       return const Left(StorageFailure('École courante inconnue'));
     }
     try {
+      final previous = await _keys.enrollment(school);
+      if (previous != null) {
+        await _ranges?.closeAllOpen(previous.deviceId, DateTime.now().toUtc());
+      }
       // L'ancien id n'est jamais repris : la génération avance AVANT l'appel.
       // Un échec réseau laisse la tablette non enregistrée, et le simple
       // « Enregistrer » repart sous cette nouvelle génération.
@@ -98,7 +110,10 @@ class TabletEnrollmentRepositoryImpl implements TabletEnrollmentRepository {
     if (school == null) return;
     try {
       final enrolled = await _keys.enrollment(school);
-      if (enrolled == null || enrolled.isRevoked) return;
+      if (enrolled == null) return;
+      // Même déjà marquée : des plages ont pu rester ouvertes.
+      await _ranges?.closeAllOpen(enrolled.deviceId, at.toUtc());
+      if (enrolled.isRevoked) return;
       await _keys.saveEnrollment(school, enrolled.revoked(at.toUtc()));
     } catch (_) {
       // Stockage illisible : la passe suivante du carnet y reviendra.

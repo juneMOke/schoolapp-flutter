@@ -32,6 +32,7 @@ void registerReceiptBook(GetIt getIt) {
         api: TabletEnrollmentApi(getIt<Dio>()),
         identity: getIt<DeviceIdentityService>(),
         currentUser: getIt<CurrentUserContext>(),
+        ranges: ReceiptRangeDao(getIt<Database>()),
       ),
     )
     ..registerLazySingleton<ReceiptRangeDao>(

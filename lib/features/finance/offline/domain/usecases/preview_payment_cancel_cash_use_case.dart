@@ -12,8 +12,13 @@ import 'package:school_app_flutter/features/finance/offline/domain/repositories/
 /// espèces :
 /// - argent rendu : une sortie aujourd'hui ;
 /// - argent pas rendu : rien si la ligne n'est entrée dans aucune journée,
-///   rien si sa journée est close (clôture vivante de **cette** journée dans
-///   cette devise), sinon l'entrée est défaite.
+///   rien si une clôture vivante de cette devise couvre sa journée **ou une
+///   journée suivante** (`noLongerCounts` du serveur), sinon l'entrée est
+///   défaite.
+///
+/// Ce que la tablette ne peut pas savoir, elle ne l'affirme pas (`kept`
+/// nul) : une ligne entrée après clôture (sa réponse de caisse peut être en
+/// attente), ou des clôtures qu'elle ne reçoit pas.
 ///
 /// Un versement qui n'est pas en espèces ne touche jamais la caisse.
 class PreviewPaymentCancelCashUseCase {
@@ -55,7 +60,7 @@ class PreviewPaymentCancelCashUseCase {
   ) async {
     final closures = _closures;
     if (closures == null) return null;
-    if (tenders.any((t) => !t.cashDayKnown)) return null;
+    if (tenders.any((t) => !t.cashDayKnown || t.afterClosure)) return null;
     final lines = <CashEffectLine>[];
     for (final t in tenders) {
       if (t.amountInCents <= 0) continue;
@@ -67,7 +72,7 @@ class PreviewPaymentCancelCashUseCase {
       }
       final bool closed;
       try {
-        closed = await closures.hasLiveClosureOn(day, t.currency);
+        closed = await closures.hasLiveClosureFrom(day, t.currency);
       } catch (_) {
         // Clôtures illisibles : ne rien affirmer plutôt qu'un effet faux.
         return null;

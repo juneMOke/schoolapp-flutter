@@ -30,9 +30,6 @@ class _Closures implements CashClosureReader {
     askedCurrency = currency;
     return closed;
   }
-
-  @override
-  Future<bool> hasLiveClosureOn(DateTime day, String currency) async => closed;
 }
 
 /// DEP-19 — viser, signaler, annuler une déclaration.

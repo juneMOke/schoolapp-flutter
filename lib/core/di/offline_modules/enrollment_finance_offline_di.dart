@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/auth/current_permissions.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/di/offline_modules/receipt_book_di.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_qr_signer.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment_repository.dart';
@@ -26,6 +28,7 @@ import 'package:get_it/get_it.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_catalog_dao.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_key_store.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/fees/local/fee_code_section_dao.dart';
 import 'package:school_app_flutter/features/expense/data/local/expense_type_dao.dart';
@@ -781,7 +784,9 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
   getIt.registerFactory<PreviewPaymentCancelCashUseCase>(
     () => PreviewPaymentCancelCashUseCase(
       getIt<PaymentCorrectionRepository>(),
-      getIt.isRegistered<CashClosureReader>()
+      // Sans `treasury.read`, le flux des clôtures ne descend pas : une
+      // table vide dirait « rien n'est clos » à tort.
+      getIt.isRegistered<CashClosureReader>() && _seesCashClosures()
           ? getIt<CashClosureReader>()
           : null,
     ),
@@ -1081,11 +1086,27 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
 }
 
 /// L'id de la tablette enregistrée et non révoquée, résolu à l'appel.
+/// L'id de CETTE tablette pour l'école courante, à la génération courante :
+/// celui de son enregistrement — révoqué compris, c'est toujours elle
+/// (doublons FAC-11), et ses plages sont closes —, sinon l'id que portera
+/// son prochain enregistrement. `null` : le composeur retombe sur la
+/// génération 0.
 Future<String?> _enrolledDeviceId() async {
   final getIt = GetIt.instance;
   if (!getIt.isRegistered<TabletEnrollmentRepository>()) return null;
   final enrolled = await getIt<TabletEnrollmentRepository>().current();
-  return enrolled == null || enrolled.isRevoked ? null : enrolled.deviceId;
+  if (enrolled != null) return enrolled.deviceId;
+  if (!getIt.isRegistered<TabletKeyStore>()) return null;
+  final school = getIt<CurrentUserContext>().schoolId;
+  if (school == null || school.isEmpty) return null;
+  final generation = await getIt<TabletKeyStore>().generation(school);
+  if (generation == 0) return null;
+  final install = await getIt<DeviceIdentityService>().getOrCreateDeviceId();
+  return DeviceIdentityService.schoolDeviceId(
+    install,
+    school,
+    generation: generation,
+  );
 }
 
 /// Le verrou des caisses closes, tenu par la Trésorerie (R11). Résolu à la
@@ -1094,3 +1115,12 @@ CashRegisterLock? _cashRegisterLock() =>
     GetIt.instance.isRegistered<CashRegisterLock>()
     ? GetIt.instance<CashRegisterLock>()
     : null;
+
+/// Les clôtures de caisse descendent sous `treasury.read` ; droits inconnus :
+/// on ne filtre pas (ADR-014).
+bool _seesCashClosures() {
+  final getIt = GetIt.instance;
+  if (!getIt.isRegistered<CurrentPermissions>()) return true;
+  final perms = getIt<CurrentPermissions>().permissions;
+  return perms == null || perms.contains(Perm.treasuryRead.wire);
+}

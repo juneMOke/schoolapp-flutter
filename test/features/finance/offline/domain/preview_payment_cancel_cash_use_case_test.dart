@@ -13,16 +13,17 @@ class _Closures implements CashClosureReader {
   final Set<String> closed; // 'yyyy-MM-dd|DEVISE'
   _Closures(this.closed);
 
+  /// Une clôture vivante de [currency] à [day] ou après.
   @override
-  Future<bool> hasLiveClosureFrom(DateTime day, String currency) async =>
-      throw UnimplementedError();
-
-  @override
-  Future<bool> hasLiveClosureOn(DateTime day, String currency) async =>
-      closed.contains(
+  Future<bool> hasLiveClosureFrom(DateTime day, String currency) async {
+    final from =
         '${day.year}-${day.month.toString().padLeft(2, '0')}-'
-        '${day.day.toString().padLeft(2, '0')}|$currency',
-      );
+        '${day.day.toString().padLeft(2, '0')}';
+    return closed.any((key) {
+      final [d, c] = key.split('|');
+      return c == currency && d.compareTo(from) >= 0;
+    });
+  }
 }
 
 PaymentCorrectionOrigin _origin(
@@ -113,6 +114,32 @@ void main() {
       _Repo(),
       null,
     ).preview(_origin([usd]));
+    expect(preview.kept, isNull);
+  });
+
+  test(
+    'une journée SUIVANTE close : rien ne bouge (règle du serveur)',
+    () async {
+      final preview = await useCase({'2026-11-29|USD'}).preview(_origin([usd]));
+      expect(preview.kept!.single.kind, CashEffectKind.dayClosed);
+    },
+  );
+
+  test('clôture d une journée ANTÉRIEURE : l entrée est défaite', () async {
+    final preview = await useCase({'2026-11-27|USD'}).preview(_origin([usd]));
+    expect(preview.kept!.single.kind, CashEffectKind.entryUndone);
+  });
+
+  test('entrée après clôture : sa réponse peut être en attente, rien n est '
+      'affirmé', () async {
+    const late = PaymentCorrectionOriginTender(
+      amountInCents: 5000,
+      currency: 'USD',
+      cashDay: '2026-11-28',
+      cashDayKnown: true,
+      afterClosure: true,
+    );
+    final preview = await useCase().preview(_origin([late]));
     expect(preview.kept, isNull);
   });
 }

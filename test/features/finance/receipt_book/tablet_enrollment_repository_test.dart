@@ -10,7 +10,12 @@ import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_enr
 import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_enrollment_repository_impl.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_key_store.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_range_dao.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/domain/receipt_range.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:uuid/uuid.dart';
+
+import '../../offline_full_db.dart';
 
 class _Api extends Mock implements TabletEnrollmentApi {}
 
@@ -173,5 +178,84 @@ void main() {
     ).captured;
     expect(keysSent.toSet(), hasLength(2));
     expect(await repository.sign([1, 2, 3]), hasLength(64));
+  });
+
+  group('plages locales (revue : un numéro déclaré non utilisé ne sort '
+      'jamais)', () {
+    late Database db;
+    late ReceiptRangeDao ranges;
+    late TabletEnrollmentRepositoryImpl withRanges;
+
+    setUp(() async {
+      db = await openFullOfflineDb();
+      ranges = ReceiptRangeDao(db);
+      withRanges = TabletEnrollmentRepositoryImpl(
+        keys: keys,
+        api: api,
+        identity: const DeviceIdentityService(FlutterSecureStorage(), Uuid()),
+        currentUser: CurrentUserContext()..set('u-1', schoolId: 'school-a'),
+        ranges: ranges,
+      );
+      answer();
+    });
+
+    tearDown(() => db.close());
+
+    Future<String> stocked() async {
+      await withRanges.enroll('Caisse');
+      final id = (await withRanges.current())!.deviceId;
+      await ranges.saveRange(
+        ReceiptRange(
+          requestId: 'r1',
+          rangeId: 'range-1',
+          deviceId: id,
+          prefix: 'CF-RC-2627-C2-',
+          first: 1,
+          last: 200,
+        ),
+        'y-1',
+      );
+      return id;
+    }
+
+    test(
+      'révoquée (par la direction ou constatée) : plus aucun numéro',
+      () async {
+        final id = await stocked();
+        await withRanges.markRevoked(DateTime.utc(2026, 12, 4, 9));
+        expect(
+          await ReceiptRangeDao.takeNext(
+            db,
+            deviceId: id,
+            academicYearId: 'y-1',
+          ),
+          isNull,
+        );
+      },
+    );
+
+    test(
+      'réenregistrer, même sans réseau : l ancien id ne sert plus',
+      () async {
+        final id = await stocked();
+        when(
+          () => api.enroll(
+            deviceId: any(named: 'deviceId'),
+            label: any(named: 'label'),
+            publicKey: any(named: 'publicKey'),
+            generation: any(named: 'generation'),
+          ),
+        ).thenThrow(Exception('hors ligne'));
+        await withRanges.reenroll('Caisse');
+        expect(
+          await ReceiptRangeDao.takeNext(
+            db,
+            deviceId: id,
+            academicYearId: 'y-1',
+          ),
+          isNull,
+        );
+      },
+    );
   });
 }

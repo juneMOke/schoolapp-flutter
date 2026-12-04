@@ -171,6 +171,7 @@ class PaymentCorrectionWriteDao {
         'amount_in_cents',
         'cash_day',
         'cash_day_known',
+        'after_closure',
       ],
       where: 'payment_id = ?',
       whereArgs: [paymentId],
@@ -197,6 +198,7 @@ class PaymentCorrectionWriteDao {
             currency: CurrencyCode.normalize(t['currency'] as String),
             cashDay: t['cash_day'] as String?,
             cashDayKnown: (t['cash_day_known'] as num?) == 1,
+            afterClosure: (t['after_closure'] as num?) == 1,
           ),
       ],
       // Colonne absente ou vide : l'historique d'avant les moyens de

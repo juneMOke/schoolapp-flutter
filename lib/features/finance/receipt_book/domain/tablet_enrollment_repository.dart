@@ -18,9 +18,10 @@ abstract class TabletEnrollmentRepository {
   /// nouvel id, et un nouveau code de caisse rendu par le serveur.
   Future<Either<Failure, TabletEnrollment>> reenroll(String label);
 
-  /// Le serveur ne reconnaît plus la tablette (`DEVICE_NOT_ENROLLED`) : elle
-  /// se tient pour révoquée depuis [at] et ne signe plus. Sans effet si elle
-  /// n'est pas enregistrée ou l'est déjà.
+  /// Le serveur ne reconnaît plus la tablette (`DEVICE_NOT_ENROLLED`), ou la
+  /// direction vient de la révoquer : elle se tient pour révoquée depuis
+  /// [at], ne signe plus, et ses plages locales sont closes. Sans effet si
+  /// elle n'est pas enregistrée.
   Future<void> markRevoked(DateTime at);
 
   /// Signe [message] (octets UTF-8) avec la clé privée de la génération

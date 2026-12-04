@@ -33,15 +33,26 @@ class PaymentCorrectionOriginTender extends Equatable {
   final String? cashDay;
   final bool cashDayKnown;
 
+  /// Entrée après la clôture de sa journée : elle attend peut-être encore la
+  /// réponse de la caisse, et la tablette ne sait pas laquelle.
+  final bool afterClosure;
+
   const PaymentCorrectionOriginTender({
     required this.amountInCents,
     required this.currency,
     this.cashDay,
     this.cashDayKnown = false,
+    this.afterClosure = false,
   });
 
   @override
-  List<Object?> get props => [amountInCents, currency, cashDay, cashDayKnown];
+  List<Object?> get props => [
+    amountInCents,
+    currency,
+    cashDay,
+    cashDayKnown,
+    afterClosure,
+  ];
 }
 
 /// Le versement à corriger, tel qu'il faut le remettre sous les yeux du

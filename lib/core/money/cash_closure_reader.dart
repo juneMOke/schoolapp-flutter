@@ -10,9 +10,4 @@ abstract class CashClosureReader {
   /// [day] **ou après** ? Une sortie de [day] ne se défait alors plus sans
   /// ajustement de caisse.
   Future<bool> hasLiveClosureFrom(DateTime day, String currency);
-
-  /// Une clôture non rouverte de la caisse de [currency] existe-t-elle pour
-  /// la journée [day] **elle-même** ? C'est la question du serveur quand une
-  /// annulation sans argent rendu défait une entrée de [day] (audit FAC-05).
-  Future<bool> hasLiveClosureOn(DateTime day, String currency);
 }
