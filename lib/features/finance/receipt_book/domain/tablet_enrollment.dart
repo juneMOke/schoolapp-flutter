@@ -26,6 +26,15 @@ class TabletEnrollment extends Equatable {
 
   bool get isRevoked => revokedAt != null;
 
+  TabletEnrollment revoked(DateTime at) => TabletEnrollment(
+    deviceId: deviceId,
+    code: code,
+    label: label,
+    generation: generation,
+    enrolledAt: enrolledAt,
+    revokedAt: at,
+  );
+
   Map<String, Object?> toJson() => {
     'deviceId': deviceId,
     'code': code,

@@ -13,6 +13,16 @@ abstract class TabletEnrollmentRepository {
   /// de caisse rendu. Rejouable : même id, même clé ⇒ même réponse.
   Future<Either<Failure, TabletEnrollment>> enroll(String label);
 
+  /// Réenregistre la tablette (en ligne, direction) après une révocation ou
+  /// un identifiant déjà pris : génération suivante, donc nouvelle clé,
+  /// nouvel id, et un nouveau code de caisse rendu par le serveur.
+  Future<Either<Failure, TabletEnrollment>> reenroll(String label);
+
+  /// Le serveur ne reconnaît plus la tablette (`DEVICE_NOT_ENROLLED`) : elle
+  /// se tient pour révoquée depuis [at] et ne signe plus. Sans effet si elle
+  /// n'est pas enregistrée ou l'est déjà.
+  Future<void> markRevoked(DateTime at);
+
   /// Signe [message] (octets UTF-8) avec la clé privée de la génération
   /// courante — pour le QR signé (S1-3). `null` sans clé.
   Future<List<int>?> sign(List<int> message);

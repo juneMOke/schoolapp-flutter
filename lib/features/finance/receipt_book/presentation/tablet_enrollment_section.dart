@@ -15,6 +15,8 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Carnet de reçus » sur la page de l'imprimante de tickets : la tablette
 /// dit si elle est enregistrée, et la direction l'enregistre (audit FAC-01).
+/// Révoquée (ou son id déjà pris), la direction la réenregistre : nouvelle
+/// clé, nouveau code de caisse.
 class TabletEnrollmentSection extends StatefulWidget {
   const TabletEnrollmentSection({super.key});
 
@@ -41,7 +43,7 @@ class _TabletEnrollmentSectionState extends State<TabletEnrollmentSection> {
         builder: (context, state) {
           if (state.loading) return const SizedBox.shrink();
           final enrolled = state.enrollment;
-          if (enrolled != null) {
+          if (enrolled != null && !enrolled.isRevoked) {
             return Text(
               key: const ValueKey('tablet-enrolled'),
               l10n.tabletEnrollmentDone(enrolled.code, enrolled.label),
@@ -50,18 +52,34 @@ class _TabletEnrollmentSectionState extends State<TabletEnrollmentSection> {
               ),
             );
           }
+          final revokedAt = enrolled?.revokedAt;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                l10n.tabletEnrollmentNotYet,
+                key: revokedAt == null
+                    ? null
+                    : const ValueKey('tablet-revoked'),
+                revokedAt == null
+                    ? l10n.tabletEnrollmentNotYet
+                    : l10n.tabletEnrollmentRevoked(
+                        enrolled!.code,
+                        revokedAt.toLocal(),
+                      ),
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: revokedAt == null
+                      ? AppColors.textSecondary
+                      : AppColors.error,
                 ),
               ),
               PermissionGate.access(
                 kDeviceEnrollAccess,
-                child: _form(context, l10n, state),
+                child: _form(
+                  context,
+                  l10n,
+                  state,
+                  fresh: revokedAt != null || _idTaken(state.failure),
+                ),
               ),
             ],
           );
@@ -70,11 +88,18 @@ class _TabletEnrollmentSectionState extends State<TabletEnrollmentSection> {
     );
   }
 
+  /// L'id de cette génération est déjà pris : seule une génération neuve
+  /// peut s'enregistrer.
+  static bool _idTaken(Failure? failure) =>
+      failure is ReceiptBookRefusalFailure &&
+      failure.refusal == ReceiptBookRefusal.deviceIdConflict;
+
   Widget _form(
     BuildContext context,
     AppLocalizations l10n,
-    TabletEnrollmentState state,
-  ) => Column(
+    TabletEnrollmentState state, {
+    required bool fresh,
+  }) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       const SizedBox(height: AppSpacing.md),
@@ -96,11 +121,18 @@ class _TabletEnrollmentSectionState extends State<TabletEnrollmentSection> {
       Align(
         alignment: AlignmentDirectional.centerStart,
         child: EteeloButton.primary(
-          label: l10n.tabletEnrollmentAction,
+          label: fresh
+              ? l10n.tabletEnrollmentReenrollAction
+              : l10n.tabletEnrollmentAction,
           icon: Icons.verified_user_outlined,
           onPressed: state.submitting
               ? null
-              : () => context.read<TabletEnrollmentCubit>().enroll(_label.text),
+              : () {
+                  final cubit = context.read<TabletEnrollmentCubit>();
+                  fresh
+                      ? cubit.reenroll(_label.text)
+                      : cubit.enroll(_label.text);
+                },
           fullWidth: false,
         ),
       ),

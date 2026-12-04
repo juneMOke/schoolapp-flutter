@@ -22,6 +22,18 @@ class _Repo implements TabletEnrollmentRepository {
   @override
   Future<Either<Failure, TabletEnrollment>> enroll(String label) async => next;
 
+  int reenrolled = 0;
+
+  @override
+  Future<Either<Failure, TabletEnrollment>> reenroll(String label) async {
+    reenrolled++;
+    stored = null;
+    return next;
+  }
+
+  @override
+  Future<void> markRevoked(DateTime at) async {}
+
   @override
   Future<List<int>?> sign(List<int> message) async => null;
 }
@@ -69,7 +81,7 @@ void main() {
       find.byKey(const ValueKey('tablet-enrollment-failure')),
       findsOneWidget,
     );
-    expect(find.textContaining('révoquer'), findsOneWidget);
+    expect(find.textContaining('nouveau code de caisse'), findsOneWidget);
   });
 
   testWidgets('succès : la tablette passe enregistrée', (tester) async {
@@ -87,5 +99,45 @@ void main() {
     await tester.tap(find.text('Enregistrer cette tablette'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('tablet-enrolled')), findsOneWidget);
+  });
+
+  testWidgets('révoquée : dit-le, et la direction la réenregistre', (
+    tester,
+  ) async {
+    final repo = _Repo()
+      ..stored = TabletEnrollment(
+        deviceId: 'd',
+        code: 'C2',
+        label: 'Caisse du hall',
+        generation: 0,
+        revokedAt: DateTime.utc(2026, 12, 4, 9),
+      )
+      ..next = const Right(
+        TabletEnrollment(
+          deviceId: 'd2',
+          code: 'C5',
+          label: 'Caisse du hall',
+          generation: 1,
+        ),
+      );
+    await pump(tester, repo);
+    expect(find.byKey(const ValueKey('tablet-revoked')), findsOneWidget);
+    expect(find.byKey(const ValueKey('tablet-enrolled')), findsNothing);
+    await tester.enterText(find.byType(TextField), 'Caisse du hall');
+    await tester.tap(find.text('Réenregistrer cette tablette'));
+    await tester.pumpAndSettle();
+    expect(repo.reenrolled, 1);
+    expect(find.textContaining('C5'), findsOneWidget);
+  });
+
+  testWidgets('id déjà pris : le geste devient « Réenregistrer »', (
+    tester,
+  ) async {
+    final repo = _Repo();
+    await pump(tester, repo);
+    await tester.enterText(find.byType(TextField), 'Caisse du hall');
+    await tester.tap(find.text('Enregistrer cette tablette'));
+    await tester.pumpAndSettle();
+    expect(find.text('Réenregistrer cette tablette'), findsOneWidget);
   });
 }

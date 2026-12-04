@@ -1,3 +1,4 @@
+import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -38,15 +39,39 @@ class TabletEnrollmentCubit extends Cubit<TabletEnrollmentState> {
     emit(TabletEnrollmentState(loading: false, enrollment: enrollment));
   }
 
-  Future<void> enroll(String label) async {
+  Future<void> enroll(String label) => _submit(label, _repository.enroll);
+
+  /// Après une révocation, ou un id déjà pris : nouvelle clé, nouveau code.
+  Future<void> reenroll(String label) => _submit(label, _repository.reenroll);
+
+  Future<void> _submit(
+    String label,
+    Future<Either<Failure, TabletEnrollment>> Function(String) call,
+  ) async {
     if (state.submitting || label.trim().isEmpty) return;
-    emit(const TabletEnrollmentState(loading: false, submitting: true));
-    final result = await _repository.enroll(label);
+    emit(
+      TabletEnrollmentState(
+        loading: false,
+        submitting: true,
+        enrollment: state.enrollment,
+      ),
+    );
+    final result = await call(label);
     if (isClosed) return;
-    result.fold(
-      (failure) =>
-          emit(TabletEnrollmentState(loading: false, failure: failure)),
-      (enrollment) {
+    await result.fold(
+      (failure) async {
+        // Un réenregistrement raté a déjà oublié l'ancien : relire l'état.
+        final current = await _repository.current();
+        if (isClosed) return;
+        emit(
+          TabletEnrollmentState(
+            loading: false,
+            enrollment: current,
+            failure: failure,
+          ),
+        );
+      },
+      (enrollment) async {
         emit(TabletEnrollmentState(loading: false, enrollment: enrollment));
         // Sans attendre : la page n'a pas à patienter derrière le réseau.
         _onEnrolled?.call();

@@ -39,6 +39,15 @@ class _Enrollment implements TabletEnrollmentRepository {
   Future<Either<Failure, TabletEnrollment>> enroll(String label) =>
       throw UnimplementedError();
   @override
+  Future<Either<Failure, TabletEnrollment>> reenroll(String label) =>
+      throw UnimplementedError();
+  @override
+  Future<void> markRevoked(DateTime at) async {
+    final v = value;
+    if (v != null && !v.isRevoked) value = v.revoked(at);
+  }
+
+  @override
   Future<List<int>?> sign(List<int> message) async => null;
 }
 
@@ -57,6 +66,18 @@ ReceiptRange _range(String requestId, {int first = 1, int last = 200}) =>
       first: first,
       last: last,
     );
+
+DioException _refused(String code) {
+  final options = RequestOptions(path: '/sync/receipt-ranges');
+  return DioException(
+    requestOptions: options,
+    response: Response(
+      requestOptions: options,
+      statusCode: code == 'DEVICE_NOT_ENROLLED' ? 403 : 409,
+      data: {'detailCode': code},
+    ),
+  );
+}
 
 /// FAC-01 / S1 §2 — approvisionner le carnet sans jamais reprendre un
 /// numéro.
@@ -237,6 +258,46 @@ void main() {
       );
     },
   );
+
+  test('tablette révoquée : elle se tient pour révoquée, ses plages ne '
+      'servent plus, plus aucune demande', () async {
+    await replenisher.replenish();
+    expect(await dao.available('dev-1', 'y-1'), 200);
+    // La direction révoque : le serveur a clos les plages, refuse d'en servir.
+    serverOpen = [];
+    when(
+      () => api.reserve(
+        requestId: any(named: 'requestId'),
+        deviceId: any(named: 'deviceId'),
+        academicYearId: any(named: 'academicYearId'),
+      ),
+    ).thenThrow(_refused('DEVICE_NOT_ENROLLED'));
+    await replenisher.replenish();
+    expect(enrollment.value!.isRevoked, isTrue);
+    expect(
+      await ReceiptRangeDao.takeNext(
+        db,
+        deviceId: 'dev-1',
+        academicYearId: 'y-1',
+      ),
+      isNull,
+    );
+    clearInteractions(api);
+    await replenisher.replenish();
+    verifyNever(() => api.openRanges(any()));
+  });
+
+  test('refus d un autre ordre : la tablette reste enregistrée', () async {
+    when(
+      () => api.reserve(
+        requestId: any(named: 'requestId'),
+        deviceId: any(named: 'deviceId'),
+        academicYearId: any(named: 'academicYearId'),
+      ),
+    ).thenThrow(_refused('RECEIPT_BOOK_DISABLED'));
+    await replenisher.replenish();
+    expect(enrollment.value!.isRevoked, isFalse);
+  });
 
   test('déclarer un numéro gâché : le statut du serveur est rendu', () async {
     when(

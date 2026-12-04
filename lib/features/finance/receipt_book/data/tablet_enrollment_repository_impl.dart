@@ -76,6 +76,36 @@ class TabletEnrollmentRepositoryImpl implements TabletEnrollmentRepository {
   }
 
   @override
+  Future<Either<Failure, TabletEnrollment>> reenroll(String label) async {
+    final school = _school;
+    if (school == null) {
+      return const Left(StorageFailure('École courante inconnue'));
+    }
+    try {
+      // L'ancien id n'est jamais repris : la génération avance AVANT l'appel.
+      // Un échec réseau laisse la tablette non enregistrée, et le simple
+      // « Enregistrer » repart sous cette nouvelle génération.
+      await _keys.nextGeneration(school);
+    } catch (e) {
+      return Left(StorageFailure('Clé de la tablette illisible : $e'));
+    }
+    return enroll(label);
+  }
+
+  @override
+  Future<void> markRevoked(DateTime at) async {
+    final school = _school;
+    if (school == null) return;
+    try {
+      final enrolled = await _keys.enrollment(school);
+      if (enrolled == null || enrolled.isRevoked) return;
+      await _keys.saveEnrollment(school, enrolled.revoked(at.toUtc()));
+    } catch (_) {
+      // Stockage illisible : la passe suivante du carnet y reviendra.
+    }
+  }
+
+  @override
   Future<List<int>?> sign(List<int> message) async {
     final school = _school;
     if (school == null) return null;

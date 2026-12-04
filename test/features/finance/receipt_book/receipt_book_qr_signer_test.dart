@@ -34,6 +34,11 @@ class _Enrollment implements TabletEnrollmentRepository {
   Future<Either<Failure, TabletEnrollment>> enroll(String label) =>
       throw UnimplementedError();
   @override
+  Future<Either<Failure, TabletEnrollment>> reenroll(String label) =>
+      throw UnimplementedError();
+  @override
+  Future<void> markRevoked(DateTime at) async {}
+  @override
   Future<List<int>?> sign(List<int> message) async =>
       (await Ed25519().sign(message, keyPair: pair)).bytes;
 }

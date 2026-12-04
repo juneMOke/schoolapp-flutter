@@ -42418,6 +42418,12 @@ abstract class AppLocalizations {
   /// **'This tablet is not registered for the receipt book yet: its tickets keep a provisional number.'**
   String get tabletEnrollmentNotYet;
 
+  /// No description provided for @tabletEnrollmentRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'The server no longer recognises this tablet (till {code}, noticed on {date}): its tickets no longer carry a receipt book number or a signed QR code. The management can register it again; it will get a new till code.'**
+  String tabletEnrollmentRevoked(String code, DateTime date);
+
   /// No description provided for @tabletEnrollmentDone.
   ///
   /// In en, this message translates to:
@@ -42442,10 +42448,16 @@ abstract class AppLocalizations {
   /// **'Register this tablet'**
   String get tabletEnrollmentAction;
 
+  /// No description provided for @tabletEnrollmentReenrollAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Register this tablet again'**
+  String get tabletEnrollmentReenrollAction;
+
   /// No description provided for @tabletEnrollmentRefusedIdConflict.
   ///
   /// In en, this message translates to:
-  /// **'This tablet is already registered with another key. Have it revoked, then register it again.'**
+  /// **'This tablet is already registered with another key. Register it again: it will get a new till code.'**
   String get tabletEnrollmentRefusedIdConflict;
 
   /// No description provided for @tabletEnrollmentRefusedKeyTaken.

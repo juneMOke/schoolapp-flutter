@@ -140,4 +140,38 @@ void main() {
       );
     },
   );
+
+  test('révoquée : plus de signature, l enregistrement est gardé', () async {
+    answer();
+    await repository.enroll('Caisse');
+    await repository.markRevoked(DateTime.utc(2026, 12, 4, 9));
+    final enrolled = await repository.current();
+    expect(enrolled!.isRevoked, isTrue);
+    expect(enrolled.code, 'C2');
+    expect(await repository.sign([1, 2, 3]), isNull);
+  });
+
+  test('réenregistrer : génération suivante, nouvelle clé, signe de '
+      'nouveau', () async {
+    answer();
+    await repository.enroll('Caisse');
+    final first = await repository.current();
+    await repository.markRevoked(DateTime.utc(2026, 12, 4, 9));
+    final result = await repository.reenroll('Caisse');
+    expect(result.isRight(), isTrue);
+    final again = await repository.current();
+    expect(again!.generation, 1);
+    expect(again.isRevoked, isFalse);
+    expect(again.deviceId, isNot(first!.deviceId));
+    final keysSent = verify(
+      () => api.enroll(
+        deviceId: any(named: 'deviceId'),
+        label: any(named: 'label'),
+        publicKey: captureAny(named: 'publicKey'),
+        generation: any(named: 'generation'),
+      ),
+    ).captured;
+    expect(keysSent.toSet(), hasLength(2));
+    expect(await repository.sign([1, 2, 3]), hasLength(64));
+  });
 }

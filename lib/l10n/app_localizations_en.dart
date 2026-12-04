@@ -27948,6 +27948,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This tablet is not registered for the receipt book yet: its tickets keep a provisional number.';
 
   @override
+  String tabletEnrollmentRevoked(String code, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'The server no longer recognises this tablet (till $code, noticed on $dateString): its tickets no longer carry a receipt book number or a signed QR code. The management can register it again; it will get a new till code.';
+  }
+
+  @override
   String tabletEnrollmentDone(String code, String label) {
     return 'Tablet registered: till $code “$label”.';
   }
@@ -27962,8 +27970,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabletEnrollmentAction => 'Register this tablet';
 
   @override
+  String get tabletEnrollmentReenrollAction => 'Register this tablet again';
+
+  @override
   String get tabletEnrollmentRefusedIdConflict =>
-      'This tablet is already registered with another key. Have it revoked, then register it again.';
+      'This tablet is already registered with another key. Register it again: it will get a new till code.';
 
   @override
   String get tabletEnrollmentRefusedKeyTaken =>

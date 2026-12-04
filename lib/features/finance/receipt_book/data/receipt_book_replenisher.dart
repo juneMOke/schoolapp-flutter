@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/receipt_book/receipt_book_flag_reader.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_api.dart';
@@ -92,6 +93,7 @@ class ReceiptBookReplenisher {
       ),
     );
     await result.fold((failure) async {
+      if (await _revokedIfRefused(failure, deviceId)) return;
       // Une demande que le serveur ne rendra jamais : l'oublier, la suivante
       // partira sous un autre id. Tout le reste (réseau, carnet désactivé,
       // épuisé) se rejoue tel quel.
@@ -110,13 +112,32 @@ class ReceiptBookReplenisher {
     final local = await _dao.openRangeIds(deviceId);
     if (local.isEmpty) return;
     final open = await guardReceiptBook(() => _api.openRanges(deviceId));
-    await open.fold((_) async {}, (ranges) async {
+    await open.fold((failure) => _revokedIfRefused(failure, deviceId), (
+      ranges,
+    ) async {
       final stillOpen = {for (final r in ranges) r.rangeId};
       final now = DateTime.fromMillisecondsSinceEpoch(_nowMs(), isUtc: true);
       for (final rangeId in local) {
         if (!stillOpen.contains(rangeId)) await _dao.markClosed(rangeId, now);
       }
     });
+  }
+
+  /// `DEVICE_NOT_ENROLLED` : le serveur ne reconnaît plus cette tablette
+  /// (révoquée par la direction, ou inconnue). Elle se tient pour révoquée —
+  /// plus de signature — et ferme ses plages locales : le serveur les a
+  /// closes, un numéro pris dedans serait refusé (`VOIDED`).
+  Future<bool> _revokedIfRefused(Failure failure, String deviceId) async {
+    if (failure is! ReceiptBookRefusalFailure ||
+        failure.refusal != ReceiptBookRefusal.deviceNotEnrolled) {
+      return false;
+    }
+    final now = DateTime.fromMillisecondsSinceEpoch(_nowMs(), isUtc: true);
+    for (final rangeId in await _dao.openRangeIds(deviceId)) {
+      await _dao.markClosed(rangeId, now);
+    }
+    await _enrollment.markRevoked(now);
+    return true;
   }
 
   /// Déclare au serveur des numéros que la tablette n'utilisera pas
@@ -142,12 +163,20 @@ class ReceiptBookReplenisher {
   /// l'une n'a pas pu l'être : on ne réserve rien tant que ce n'est pas fait.
   Future<bool> _returnServerRanges(String deviceId) async {
     final open = await guardReceiptBook(() => _api.openRanges(deviceId));
-    return open.fold((_) async => false, (ranges) async {
-      for (final range in ranges) {
-        final closed = await guardReceiptBook(() => _api.close(range.rangeId));
-        if (closed.isLeft()) return false;
-      }
-      return true;
-    });
+    return open.fold(
+      (failure) async {
+        await _revokedIfRefused(failure, deviceId);
+        return false;
+      },
+      (ranges) async {
+        for (final range in ranges) {
+          final closed = await guardReceiptBook(
+            () => _api.close(range.rangeId),
+          );
+          if (closed.isLeft()) return false;
+        }
+        return true;
+      },
+    );
   }
 }

@@ -28127,6 +28127,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette tablette n\'est pas encore enregistrée pour le carnet de reçus : ses tickets gardent un numéro provisoire.';
 
   @override
+  String tabletEnrollmentRevoked(String code, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Le serveur ne reconnaît plus cette tablette (caisse $code, constaté le $dateString) : ses tickets n\'ont plus de numéro du carnet ni de QR signé. La direction peut la réenregistrer ; elle recevra un nouveau code de caisse.';
+  }
+
+  @override
   String tabletEnrollmentDone(String code, String label) {
     return 'Tablette enregistrée : caisse $code « $label ».';
   }
@@ -28141,8 +28149,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tabletEnrollmentAction => 'Enregistrer cette tablette';
 
   @override
+  String get tabletEnrollmentReenrollAction => 'Réenregistrer cette tablette';
+
+  @override
   String get tabletEnrollmentRefusedIdConflict =>
-      'Cette tablette est déjà enregistrée avec une autre clé. Faites-la révoquer, puis enregistrez-la de nouveau.';
+      'Cette tablette est déjà enregistrée avec une autre clé. Réenregistrez-la : elle recevra un nouveau code de caisse.';
 
   @override
   String get tabletEnrollmentRefusedKeyTaken =>
