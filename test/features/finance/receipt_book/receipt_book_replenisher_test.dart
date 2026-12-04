@@ -21,6 +21,9 @@ class _Flag implements ReceiptBookFlagReader {
   bool on = true;
   @override
   Future<bool> receiptBookNumbering() async => on;
+
+  @override
+  Future<String?> receiptVerifyBaseUrl() async => null;
 }
 
 class _Enrollment implements TabletEnrollmentRepository {

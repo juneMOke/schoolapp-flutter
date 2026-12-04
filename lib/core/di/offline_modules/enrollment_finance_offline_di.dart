@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/di/offline_modules/receipt_book_di.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_qr_signer.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment_repository.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_pull_handler.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_replenisher.dart';
@@ -642,6 +643,14 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
       // money-grade du reste à payer — jamais recomposé ici.
       finance: getIt<FinanceOfflineRepository>(),
       receipts: getIt<PaymentReceiptResolver>(),
+      // Résolu à la construction (lazy) : le carnet s'enregistre dans ce
+      // module ; sans lui, le ticket sort sans QR signé.
+      signedQr: getIt.isRegistered<TabletEnrollmentRepository>()
+          ? ReceiptBookQrSigner(
+              getIt<ReceiptBookFlagReader>(),
+              getIt<TabletEnrollmentRepository>(),
+            )
+          : null,
     ),
   );
   getIt.registerFactory<TicketPrintedAtUseCase>(

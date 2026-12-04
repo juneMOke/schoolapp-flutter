@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/documents/domain/signed_qr/signed_receipt_qr_source.dart';
 import 'package:school_app_flutter/features/documents/domain/receipt_emission_day.dart';
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -23,6 +24,10 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
   final FinanceOfflineRepository _finance;
   final PaymentReceiptResolver _receipts;
 
+  /// Le QR signé d'un reçu de carnet (audit FAC-13) ; absent, le ticket sort
+  /// sans lui.
+  final SignedReceiptQrSource? _signedQr;
+
   // ⚠️ Plus de `DeviceIdentityService` ici. Il ne servait qu'à refuser le
   // rattrapage hors du poste d'encaissement ; la réimpression étant libre et la
   // pièce se composant entière depuis un versement descendu par pull, la
@@ -32,9 +37,11 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
     required ProvisionalTicketDao dao,
     required FinanceOfflineRepository finance,
     required PaymentReceiptResolver receipts,
+    SignedReceiptQrSource? signedQr,
   }) : _dao = dao,
        _finance = finance,
-       _receipts = receipts;
+       _receipts = receipts,
+       _signedQr = signedQr;
 
   @override
   Future<void> markTicketPrinted(String paymentId) async {
@@ -176,7 +183,13 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
           isProvisional: false,
           paidAt: _parsePaidAt(payment.paidAt),
           receiptIssuedOn: ReceiptEmissionDay.toDate(receipt.emittedOn),
-          verificationUrl: receipt.verificationUrl,
+          // Le QR du reçu scellé (`/d/`) dès qu'il existe ; avant, celui d'un
+          // numéro de carnet, signé par la tablette (FAC-13).
+          verificationUrl:
+              receipt.verificationUrl ??
+              (receipt.status == PaymentReceiptStatus.book
+                  ? await _signedUrl(payment, receipt.number!, tenders)
+                  : null),
           edition: receipt.edition,
           // Les `cashier_*` de ce poste, puis l'attribution serveur : le patch
           // de pull ne réécrit jamais les premiers, donc un versement encaissé
@@ -244,6 +257,30 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
     } catch (e) {
       return Left(StorageFailure('Ticket illisible en local : $e'));
     }
+  }
+
+  /// Le QR signé d'un versement de ce carnet, `null` si la tablette ne peut
+  /// pas le signer (voir [SignedReceiptQrSource]).
+  Future<String?> _signedUrl(
+    TicketPaymentRow payment,
+    String receiptNumber,
+    List<TicketTenderRow> tenders,
+  ) async {
+    final source = _signedQr;
+    final deviceId = payment.deviceId;
+    final paidAt = DateTime.tryParse(payment.paidAt);
+    if (source == null || deviceId == null || paidAt == null) return null;
+    return source.urlFor(
+      deviceId: deviceId,
+      receiptNumber: receiptNumber,
+      paymentId: payment.id,
+      paidAt: paidAt,
+      tendered: [
+        for (final t in tenders)
+          if (t.amountInCents > 0) Money(t.amountInCents, t.currency),
+      ],
+      studentId: payment.studentId,
+    );
   }
 
   /// ORIGINAL au premier papier de cette tablette, DUPLICATA ensuite (audit

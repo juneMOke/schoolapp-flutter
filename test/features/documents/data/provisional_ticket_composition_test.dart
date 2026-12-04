@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/features/documents/domain/signed_qr/signed_receipt_qr_source.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/features/documents/data/local/editique_cache_dao.dart';
@@ -1850,4 +1851,55 @@ void main() {
       },
     );
   });
+
+  // FAC-13 : un reçu de carnet pas encore scellé porte le QR signé.
+  group('QR signé du carnet', () {
+    test('numéro de carnet : le QR vient de la tablette', () async {
+      await seedPayment(sealed: false);
+      await db.update('payments', {
+        'receipt_number_sent': 'CF-RC-2627-C2-000437',
+      }, where: "id = 'p-1'");
+      final signed = _SignedQr('https://verify.example/v/abc.def');
+      final withQr = ProvisionalTicketRepositoryImpl(
+        dao: dao,
+        finance: finance,
+        receipts: PaymentReceiptResolverImpl(
+          local: PaymentReceiptLookupDao(db),
+          cache: cache,
+          access: const _EntitledAccess(),
+          currentUser: CurrentUserContext()..set('u-1', schoolId: 'school-1'),
+        ),
+        signedQr: signed,
+      );
+      final model = (await withQr.buildForPayment(
+        paymentId: 'p-1',
+        labels: _labels,
+      )).getOrElse(() => throw StateError('échec'));
+      expect(model.reference, 'CF-RC-2627-C2-000437');
+      expect(model.verificationUrl, 'https://verify.example/v/abc.def');
+      expect(signed.askedNumber, 'CF-RC-2627-C2-000437');
+      expect(signed.askedDevice, 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee');
+    });
+  });
+}
+
+class _SignedQr implements SignedReceiptQrSource {
+  final String? url;
+  String? askedNumber;
+  String? askedDevice;
+  _SignedQr(this.url);
+
+  @override
+  Future<String?> urlFor({
+    required String deviceId,
+    required String receiptNumber,
+    required String paymentId,
+    required DateTime paidAt,
+    required List<Money> tendered,
+    required String studentId,
+  }) async {
+    askedNumber = receiptNumber;
+    askedDevice = deviceId;
+    return url;
+  }
 }

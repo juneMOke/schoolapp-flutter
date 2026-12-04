@@ -6,4 +6,8 @@
 /// garde alors le numéro provisoire `PROV-` et le numéro serveur.
 abstract class ReceiptBookFlagReader {
   Future<bool> receiptBookNumbering();
+
+  /// La base de la page `/v/` des QR signés (audit FAC-13), propre à
+  /// l'environnement, `null` tant que le serveur ne l'a pas dite.
+  Future<String?> receiptVerifyBaseUrl();
 }

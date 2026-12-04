@@ -66,6 +66,14 @@ abstract final class SignedReceiptQr {
     return '$baseUrl/v/${_b64(bytes)}.${_b64(signature.bytes)}';
   }
 
+  /// L'URL, d'une signature faite ailleurs (la clé ne quitte pas son
+  /// coffre).
+  static String urlFromSignature({
+    required String baseUrl,
+    required String payload,
+    required List<int> signature,
+  }) => '$baseUrl/v/${_b64(utf8.encode(payload))}.${_b64(signature)}';
+
   static String _b64(List<int> bytes) =>
       base64Url.encode(bytes).replaceAll('=', '');
 }

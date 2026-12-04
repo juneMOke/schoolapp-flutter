@@ -92,6 +92,7 @@ class EnrollmentReferentialDao
         'email': bundle.school.email,
         'former_student_source': bundle.school.formerStudentSource,
         'receipt_book_numbering': bundle.school.receiptBookNumbering ? 1 : 0,
+        'receipt_verify_base_url': bundle.school.receiptVerifyBaseUrl,
         // Les empreintes seules — les octets vivent dans `school_logo_cache`,
         // que cette purge ne touche pas. C'est ce qui évite de retélécharger le
         // logo à chaque cycle de pull.
@@ -225,6 +226,20 @@ class EnrollmentReferentialDao
       limit: 1,
     );
     return rows.isEmpty ? null : rows.first['former_student_source'] as String?;
+  }
+
+  @override
+  Future<String?> receiptVerifyBaseUrl() async {
+    final rows = await _db.query(
+      'ref_school',
+      columns: ['receipt_verify_base_url'],
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    final value = (rows.first['receipt_verify_base_url'] as String?)?.trim();
+    if (value == null || value.isEmpty) return null;
+    // Sans `/` final, quoi qu'envoie le serveur : `//v/` casserait l'URL.
+    return value.endsWith('/') ? value.substring(0, value.length - 1) : value;
   }
 
   @override

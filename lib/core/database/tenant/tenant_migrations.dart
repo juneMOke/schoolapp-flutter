@@ -333,6 +333,9 @@ Future<void> _tenderCashDayV1(DatabaseExecutor db) async {
     'receipt_book_numbering',
     type: 'INTEGER NOT NULL DEFAULT 0',
   );
+  // QR signé (audit FAC-13) : la base de la page de vérification, propre à
+  // chaque environnement — jamais devinée par la tablette.
+  await _addColumnIfTable(db, 'ref_school', 'receipt_verify_base_url');
   final hasSyncMeta = (await db.rawQuery(
     'PRAGMA table_info(sync_meta)',
   )).isNotEmpty;
