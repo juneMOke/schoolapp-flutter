@@ -42484,6 +42484,138 @@ abstract class AppLocalizations {
   /// **'Registration failed for now. Try again.'**
   String get tabletEnrollmentFailed;
 
+  /// No description provided for @schoolTabletsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School tablets'**
+  String get schoolTabletsTitle;
+
+  /// No description provided for @schoolTabletsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each tablet has its till code, printed in its receipt numbers. Revoke a lost, stolen or replaced tablet: it gets no more numbers, and the QR codes it signs afterwards are no longer recognised.'**
+  String get schoolTabletsHint;
+
+  /// No description provided for @schoolTabletsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the school\'s tablets'**
+  String get schoolTabletsLoading;
+
+  /// No description provided for @schoolTabletsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tablet registered'**
+  String get schoolTabletsEmpty;
+
+  /// No description provided for @schoolTabletsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Register this tablet above: it will show here with its till code.'**
+  String get schoolTabletsEmptyHint;
+
+  /// No description provided for @schoolTabletsErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'The tablet list is read online. Check the connection, then try again.'**
+  String get schoolTabletsErrorNetwork;
+
+  /// No description provided for @schoolTabletsErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the management manages the school\'s tablets. If this is a mistake, contact the administrator.'**
+  String get schoolTabletsErrorForbidden;
+
+  /// No description provided for @schoolTabletName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} · {label}'**
+  String schoolTabletName(String code, String label);
+
+  /// No description provided for @schoolTabletThisOne.
+  ///
+  /// In en, this message translates to:
+  /// **'This tablet'**
+  String get schoolTabletThisOne;
+
+  /// No description provided for @schoolTabletActive.
+  ///
+  /// In en, this message translates to:
+  /// **'In service'**
+  String get schoolTabletActive;
+
+  /// No description provided for @schoolTabletRevokedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get schoolTabletRevokedBadge;
+
+  /// No description provided for @schoolTabletEnrolledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered on {date}'**
+  String schoolTabletEnrolledOn(DateTime date);
+
+  /// No description provided for @schoolTabletRevokedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked on {date}'**
+  String schoolTabletRevokedOn(DateTime date);
+
+  /// No description provided for @schoolTabletRevokeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get schoolTabletRevokeAction;
+
+  /// No description provided for @schoolTabletRevokeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke till {code} “{label}”?'**
+  String schoolTabletRevokeTitle(String code, String label);
+
+  /// No description provided for @schoolTabletRevokeEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'The tablet will get no more receipt book numbers; its remaining numbers are declared unused. A QR code it signs after the revocation will be judged not authentic. Its till code is never reassigned. This is final: to put it back in service, it must be registered again, under a new code.'**
+  String get schoolTabletRevokeEffect;
+
+  /// No description provided for @schoolTabletRevokeOwnWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the tablet you are holding: its next tickets will carry neither a receipt book number nor a signed QR code.'**
+  String get schoolTabletRevokeOwnWarning;
+
+  /// No description provided for @schoolTabletRevokeReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get schoolTabletRevokeReason;
+
+  /// No description provided for @schoolTabletRevokeReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablet lost'**
+  String get schoolTabletRevokeReasonHint;
+
+  /// No description provided for @schoolTabletRevokeCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get schoolTabletRevokeCancel;
+
+  /// No description provided for @schoolTabletRevokeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Revocation not possible right now. Check the connection, then try again.'**
+  String get schoolTabletRevokeFailed;
+
+  /// No description provided for @schoolTabletRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Till {code} “{label}” revoked.'**
+  String schoolTabletRevoked(String code, String label);
+
   /// No description provided for @paymentAnomalyBookNumberTitle.
   ///
   /// In en, this message translates to:

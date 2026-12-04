@@ -10,7 +10,11 @@ import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_bo
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_range_dao.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/school_tablets_api.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/school_tablets_repository_impl.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_enrollment_api.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/domain/school_tablets_repository.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/presentation/school_tablets_cubit.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_enrollment_repository_impl.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_key_store.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment_repository.dart';
@@ -47,6 +51,15 @@ void registerReceiptBook(GetIt getIt) {
             school,
           );
         },
+      ),
+    )
+    ..registerLazySingleton<SchoolTabletsRepository>(
+      () => SchoolTabletsRepositoryImpl(SchoolTabletsApi(getIt<Dio>())),
+    )
+    ..registerFactory<SchoolTabletsCubit>(
+      () => SchoolTabletsCubit(
+        getIt<SchoolTabletsRepository>(),
+        getIt<TabletEnrollmentRepository>(),
       ),
     )
     ..registerFactory<TabletEnrollmentCubit>(

@@ -28172,6 +28172,95 @@ class AppLocalizationsFr extends AppLocalizations {
       'Enregistrement impossible pour le moment. Réessayez.';
 
   @override
+  String get schoolTabletsTitle => 'Tablettes de l\'école';
+
+  @override
+  String get schoolTabletsHint =>
+      'Chaque tablette a son code de caisse, imprimé dans les numéros de ses reçus. Révoquez une tablette perdue, volée ou remplacée : elle ne reçoit plus de numéros, et ses QR signés ensuite ne sont plus reconnus.';
+
+  @override
+  String get schoolTabletsLoading => 'Chargement des tablettes de l\'école';
+
+  @override
+  String get schoolTabletsEmpty => 'Aucune tablette enregistrée';
+
+  @override
+  String get schoolTabletsEmptyHint =>
+      'Enregistrez cette tablette ci-dessus : elle apparaîtra ici avec son code de caisse.';
+
+  @override
+  String get schoolTabletsErrorNetwork =>
+      'La liste des tablettes se lit en ligne. Vérifiez la connexion, puis réessayez.';
+
+  @override
+  String get schoolTabletsErrorForbidden =>
+      'Seule la direction gère les tablettes de l\'école. Si c\'est une erreur, contactez l\'administrateur.';
+
+  @override
+  String schoolTabletName(String code, String label) {
+    return '$code · $label';
+  }
+
+  @override
+  String get schoolTabletThisOne => 'Cette tablette';
+
+  @override
+  String get schoolTabletActive => 'En service';
+
+  @override
+  String get schoolTabletRevokedBadge => 'Révoquée';
+
+  @override
+  String schoolTabletEnrolledOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Enregistrée le $dateString';
+  }
+
+  @override
+  String schoolTabletRevokedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Révoquée le $dateString';
+  }
+
+  @override
+  String get schoolTabletRevokeAction => 'Révoquer';
+
+  @override
+  String schoolTabletRevokeTitle(String code, String label) {
+    return 'Révoquer la caisse $code « $label » ?';
+  }
+
+  @override
+  String get schoolTabletRevokeEffect =>
+      'La tablette ne recevra plus de numéros du carnet ; ses numéros restants sont déclarés non utilisés. Un QR qu\'elle signerait après la révocation sera jugé non authentique. Son code de caisse n\'est jamais réattribué. C\'est définitif : pour la remettre en service, il faudra la réenregistrer, sous un nouveau code.';
+
+  @override
+  String get schoolTabletRevokeOwnWarning =>
+      'C\'est la tablette que vous tenez : ses prochains tickets n\'auront plus de numéro du carnet ni de QR signé.';
+
+  @override
+  String get schoolTabletRevokeReason => 'Motif';
+
+  @override
+  String get schoolTabletRevokeReasonHint => 'Tablette perdue';
+
+  @override
+  String get schoolTabletRevokeCancel => 'Annuler';
+
+  @override
+  String get schoolTabletRevokeFailed =>
+      'Révocation impossible pour le moment. Vérifiez la connexion, puis réessayez.';
+
+  @override
+  String schoolTabletRevoked(String code, String label) {
+    return 'Caisse $code « $label » révoquée.';
+  }
+
+  @override
   String get paymentAnomalyBookNumberTitle => 'Numéro du carnet refusé';
 
   @override

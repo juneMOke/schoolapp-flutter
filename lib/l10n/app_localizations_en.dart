@@ -27993,6 +27993,95 @@ class AppLocalizationsEn extends AppLocalizations {
       'Registration failed for now. Try again.';
 
   @override
+  String get schoolTabletsTitle => 'School tablets';
+
+  @override
+  String get schoolTabletsHint =>
+      'Each tablet has its till code, printed in its receipt numbers. Revoke a lost, stolen or replaced tablet: it gets no more numbers, and the QR codes it signs afterwards are no longer recognised.';
+
+  @override
+  String get schoolTabletsLoading => 'Loading the school\'s tablets';
+
+  @override
+  String get schoolTabletsEmpty => 'No tablet registered';
+
+  @override
+  String get schoolTabletsEmptyHint =>
+      'Register this tablet above: it will show here with its till code.';
+
+  @override
+  String get schoolTabletsErrorNetwork =>
+      'The tablet list is read online. Check the connection, then try again.';
+
+  @override
+  String get schoolTabletsErrorForbidden =>
+      'Only the management manages the school\'s tablets. If this is a mistake, contact the administrator.';
+
+  @override
+  String schoolTabletName(String code, String label) {
+    return '$code · $label';
+  }
+
+  @override
+  String get schoolTabletThisOne => 'This tablet';
+
+  @override
+  String get schoolTabletActive => 'In service';
+
+  @override
+  String get schoolTabletRevokedBadge => 'Revoked';
+
+  @override
+  String schoolTabletEnrolledOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Registered on $dateString';
+  }
+
+  @override
+  String schoolTabletRevokedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Revoked on $dateString';
+  }
+
+  @override
+  String get schoolTabletRevokeAction => 'Revoke';
+
+  @override
+  String schoolTabletRevokeTitle(String code, String label) {
+    return 'Revoke till $code “$label”?';
+  }
+
+  @override
+  String get schoolTabletRevokeEffect =>
+      'The tablet will get no more receipt book numbers; its remaining numbers are declared unused. A QR code it signs after the revocation will be judged not authentic. Its till code is never reassigned. This is final: to put it back in service, it must be registered again, under a new code.';
+
+  @override
+  String get schoolTabletRevokeOwnWarning =>
+      'This is the tablet you are holding: its next tickets will carry neither a receipt book number nor a signed QR code.';
+
+  @override
+  String get schoolTabletRevokeReason => 'Reason';
+
+  @override
+  String get schoolTabletRevokeReasonHint => 'Tablet lost';
+
+  @override
+  String get schoolTabletRevokeCancel => 'Cancel';
+
+  @override
+  String get schoolTabletRevokeFailed =>
+      'Revocation not possible right now. Check the connection, then try again.';
+
+  @override
+  String schoolTabletRevoked(String code, String label) {
+    return 'Till $code “$label” revoked.';
+  }
+
+  @override
   String get paymentAnomalyBookNumberTitle => 'Receipt book number refused';
 
   @override

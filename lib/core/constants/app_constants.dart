@@ -1880,6 +1880,10 @@ class AppConstants {
   /// Enregistrer une tablette (direction, `finance.device.enroll`).
   static const String financeDevicesEndpoint = '/api/v1/finance/devices';
 
+  /// Révoquer une tablette de l'école (POST, direction) : `{reason}`.
+  static String financeDeviceRevocationEndpoint(String deviceId) =>
+      '$financeDevicesEndpoint/$deviceId/revocation';
+
   /// Réserver une plage (POST) ; les plages ouvertes d'une tablette (GET).
   static const String receiptRangesEndpoint = '/api/v1/sync/receipt-ranges';
 

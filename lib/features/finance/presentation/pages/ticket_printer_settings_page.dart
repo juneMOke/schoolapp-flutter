@@ -15,6 +15,10 @@ import 'package:school_app_flutter/features/documents/presentation/ticket/ticket
 import 'package:school_app_flutter/features/finance/presentation/bloc/ticket_printer/ticket_printer_settings_cubit.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/ticket_printer/ticket_printer_choice_section.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/ticket_printer/ticket_printer_permission_section.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/presentation/school_tablets_cubit.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/presentation/school_tablets_section.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/presentation/tablet_enrollment_cubit.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/presentation/tablet_enrollment_section.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -32,6 +36,10 @@ class TicketPrinterSettingsPage extends StatelessWidget {
       // l'imprimante.
       if (getIt.isRegistered<TabletEnrollmentCubit>())
         BlocProvider(create: (_) => getIt<TabletEnrollmentCubit>()..load()),
+      // Le registre de l'école : paresseux, il n'est lu (en ligne) que si la
+      // direction voit la section.
+      if (getIt.isRegistered<SchoolTabletsCubit>())
+        BlocProvider(create: (_) => getIt<SchoolTabletsCubit>()..load()),
     ],
     child: const TicketPrinterSettingsView(),
   );
@@ -140,6 +148,14 @@ class _TicketPrinterSettingsViewState extends State<TicketPrinterSettingsView> {
         const TabletEnrollmentSection(),
         const SizedBox(height: AppSpacing.lg),
       ],
+      if (getIt.isRegistered<SchoolTabletsCubit>())
+        PermissionGate.access(
+          kDeviceEnrollAccess,
+          child: const Padding(
+            padding: EdgeInsets.only(bottom: AppSpacing.lg),
+            child: SchoolTabletsSection(),
+          ),
+        ),
       EteeloPanelCard(
         title: l10n.ticketCopiesDefaultTitle,
         child: Column(
