@@ -26,9 +26,11 @@ class TabletEnrollmentState extends Equatable {
 /// L'enregistrement de cette tablette pour le carnet de reçus (audit FAC-01).
 class TabletEnrollmentCubit extends Cubit<TabletEnrollmentState> {
   final TabletEnrollmentRepository _repository;
+  final Future<void> Function()? _onEnrolled;
 
-  TabletEnrollmentCubit(this._repository)
-    : super(const TabletEnrollmentState());
+  TabletEnrollmentCubit(this._repository, {Future<void> Function()? onEnrolled})
+    : _onEnrolled = onEnrolled,
+      super(const TabletEnrollmentState());
 
   Future<void> load() async {
     final enrollment = await _repository.current();
@@ -44,8 +46,11 @@ class TabletEnrollmentCubit extends Cubit<TabletEnrollmentState> {
     result.fold(
       (failure) =>
           emit(TabletEnrollmentState(loading: false, failure: failure)),
-      (enrollment) =>
-          emit(TabletEnrollmentState(loading: false, enrollment: enrollment)),
+      (enrollment) {
+        emit(TabletEnrollmentState(loading: false, enrollment: enrollment));
+        // Sans attendre : la page n'a pas à patienter derrière le réseau.
+        _onEnrolled?.call();
+      },
     );
   }
 }

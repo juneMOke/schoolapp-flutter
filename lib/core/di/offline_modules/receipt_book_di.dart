@@ -1,6 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
+import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_referential_dao.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/receipt_book/receipt_book_flag_reader.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_api.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_replenisher.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_range_dao.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_enrollment_api.dart';
@@ -23,7 +30,31 @@ void registerReceiptBook(GetIt getIt) {
         currentUser: getIt<CurrentUserContext>(),
       ),
     )
+    ..registerLazySingleton<ReceiptRangeDao>(
+      () => ReceiptRangeDao(getIt<Database>()),
+    )
+    ..registerLazySingleton<ReceiptBookReplenisher>(
+      () => ReceiptBookReplenisher(
+        flag: getIt<ReceiptBookFlagReader>(),
+        enrollment: getIt<TabletEnrollmentRepository>(),
+        dao: getIt<ReceiptRangeDao>(),
+        api: ReceiptBookApi(getIt<Dio>()),
+        ids: getIt<IdGenerator>(),
+        currentYearId: () async {
+          final school = getIt<CurrentUserContext>().schoolId;
+          if (school == null || school.isEmpty) return null;
+          return getIt<EnrollmentReferentialDao>().findCurrentAcademicYearId(
+            school,
+          );
+        },
+      ),
+    )
     ..registerFactory<TabletEnrollmentCubit>(
-      () => TabletEnrollmentCubit(getIt<TabletEnrollmentRepository>()),
+      () => TabletEnrollmentCubit(
+        getIt<TabletEnrollmentRepository>(),
+        // Une tablette tout juste enregistrée réserve sa première plage sans
+        // attendre le cycle suivant.
+        onEnrolled: () => getIt<ReceiptBookReplenisher>().replenish(),
+      ),
     );
 }

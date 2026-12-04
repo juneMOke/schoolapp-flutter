@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
 import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
 import 'package:school_app_flutter/core/database/schema/academics_offline_schema.dart';
@@ -148,4 +149,5 @@ List<TableSchema> buildOfflineSchema() => [
   ...classTimetableTables, // Emploi du temps par classe — programme, en-têtes, cases
   ...reenrollmentBatchTables, // Inscriptions — réinscription par classe (lot)
   ...studentDocumentTables, // Inscriptions — pièces jointes du dossier
+  ...receiptBookTables, // Finances — carnet de reçus (FAC-01, v96)
 ];

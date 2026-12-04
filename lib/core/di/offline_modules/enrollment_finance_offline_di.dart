@@ -1,4 +1,6 @@
 import 'package:school_app_flutter/core/di/offline_modules/receipt_book_di.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_pull_handler.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_replenisher.dart';
 import 'package:school_app_flutter/features/student_photo/data/local/student_photo_blobs.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/repositories/student_remap_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/student_remap_repository.dart';
@@ -1053,7 +1055,16 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
     // et le guichet en a besoin dès qu'un écran d'encaissement s'ouvre.
     ..registerHandler(FinancePullHandler.exchangeRates(financePullRepository))
     ..registerHandler(FinancePullHandler.studentCharges(financePullRepository))
-    ..registerHandler(FinancePullHandler.payments(financePullRepository));
+    // Le carnet de reçus (FAC-01) s'approvisionne après chaque tirage des
+    // versements : le plan de synchronisation ne connaît pas de flux à lui.
+    ..registerHandler(
+      ReplenishAfterPull(
+        FinancePullHandler.payments(financePullRepository),
+        () => getIt.isRegistered<ReceiptBookReplenisher>()
+            ? getIt<ReceiptBookReplenisher>()
+            : null,
+      ),
+    );
 }
 
 /// Le verrou des caisses closes, tenu par la Trésorerie (R11). Résolu à la

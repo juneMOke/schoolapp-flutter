@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
 import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -318,6 +319,8 @@ Future<void> _tenderCashDayV1(DatabaseExecutor db) async {
     'cash_day_known',
     type: 'INTEGER NOT NULL DEFAULT 0',
   );
+  // Carnet de reçus (audit FAC-01) : les plages de cette tablette.
+  await _createTables(db, receiptBookTables);
   // Doublon possible entre tablettes (audit FAC-11), posé par le serveur.
   await _addColumnIfTable(db, 'payments', 'possible_duplicate_of');
   // Carnet de reçus (audit FAC-01) : le drapeau de l'école, re-tiré avec le
