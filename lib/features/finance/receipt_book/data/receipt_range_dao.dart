@@ -90,6 +90,26 @@ class ReceiptRangeDao {
         );
       });
 
+  /// Les plages que cette tablette croit encore ouvertes.
+  Future<List<String>> openRangeIds(String deviceId) async => [
+    for (final row in await _db.query(
+      'receipt_ranges',
+      columns: ['range_id'],
+      where: 'device_id = ? AND closed_at IS NULL',
+      whereArgs: [deviceId],
+    ))
+      row['range_id'] as String,
+  ];
+
+  /// Close une plage : plus aucun numéro n'en sort. Ses numéros jamais servis
+  /// sont inscrits non utilisés par le serveur, à la clôture.
+  Future<void> markClosed(String rangeId, DateTime at) => _db.update(
+    'receipt_ranges',
+    {'closed_at': at.toUtc().toIso8601String()},
+    where: 'range_id = ? AND closed_at IS NULL',
+    whereArgs: [rangeId],
+  );
+
   /// Prend le prochain numéro, **dans la transaction de l'appelant** — celle
   /// qui écrit le versement. `null` sans plage utilisable : le ticket garde
   /// alors son numéro provisoire.

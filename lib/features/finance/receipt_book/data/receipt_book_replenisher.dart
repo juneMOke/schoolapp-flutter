@@ -68,6 +68,8 @@ class ReceiptBookReplenisher {
 
     if (!await _dao.hasLocalState(deviceId)) {
       if (!await _returnServerRanges(deviceId)) return;
+    } else {
+      await _closeWhatTheServerClosed(deviceId);
     }
     if (await _dao.available(deviceId, yearId) >= threshold) return;
 
@@ -99,6 +101,41 @@ class ReceiptBookReplenisher {
         await _dao.dropRequest(id);
       }
     }, (range) => _dao.saveRange(range, yearId));
+  }
+
+  /// Une plage close côté serveur (fin d'année, révocation, rendue) ne sert
+  /// plus ici : un numéro pris dedans serait refusé (`VOIDED`). Réseau
+  /// indisponible : rien ne change, la passe suivante y reviendra.
+  Future<void> _closeWhatTheServerClosed(String deviceId) async {
+    final local = await _dao.openRangeIds(deviceId);
+    if (local.isEmpty) return;
+    final open = await guardReceiptBook(() => _api.openRanges(deviceId));
+    await open.fold((_) async {}, (ranges) async {
+      final stillOpen = {for (final r in ranges) r.rangeId};
+      final now = DateTime.fromMillisecondsSinceEpoch(_nowMs(), isUtc: true);
+      for (final rangeId in local) {
+        if (!stillOpen.contains(rangeId)) await _dao.markClosed(rangeId, now);
+      }
+    });
+  }
+
+  /// Déclare au serveur des numéros que la tablette n'utilisera pas
+  /// (`SPOILED` ticket gâché, `SKIPPED` numéro sauté, `OTHER`), en ligne.
+  /// Rend le statut de chaque numéro (`VOIDED`, `ALREADY_VOID`, `REJECTED`),
+  /// ou `null` si l'appel n'a pas abouti — à rejouer sous le même [requestId].
+  Future<Map<String, String>?> declareUnused({
+    required String requestId,
+    required String deviceId,
+    required Map<String, String> reasonByNumber,
+  }) async {
+    final result = await guardReceiptBook(
+      () => _api.declareVoids(
+        requestId: requestId,
+        deviceId: deviceId,
+        reasonByNumber: reasonByNumber,
+      ),
+    );
+    return result.fold((_) => null, (statuses) => statuses);
   }
 
   /// Clôt (`RETURNED`) chaque plage que le serveur croit ouverte. `false` si

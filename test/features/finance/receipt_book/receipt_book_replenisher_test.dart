@@ -64,6 +64,7 @@ void main() {
   late _Enrollment enrollment;
   late ReceiptRangeDao dao;
   late ReceiptBookReplenisher replenisher;
+  late List<ReceiptRange> serverOpen;
 
   setUp(() async {
     db = await openFullOfflineDb();
@@ -80,14 +81,20 @@ void main() {
       currentYearId: () async => 'y-1',
       nowMs: () => 1,
     );
-    when(() => api.openRanges(any())).thenAnswer((_) async => []);
+    // Le serveur connaît les plages qu'il a réservées.
+    serverOpen = [];
+    when(() => api.openRanges(any())).thenAnswer((_) async => serverOpen);
     when(
       () => api.reserve(
         requestId: any(named: 'requestId'),
         deviceId: any(named: 'deviceId'),
         academicYearId: any(named: 'academicYearId'),
       ),
-    ).thenAnswer((i) async => _range(i.namedArguments[#requestId] as String));
+    ).thenAnswer((i) async {
+      final range = _range(i.namedArguments[#requestId] as String);
+      serverOpen = [...serverOpen, range];
+      return range;
+    });
   });
 
   tearDown(() => db.close());
@@ -197,5 +204,50 @@ void main() {
     expect(await dao.available('dev-1', 'y-1'), 19);
     await replenisher.replenish();
     expect(await dao.available('dev-1', 'y-1'), 219);
+  });
+
+  test(
+    'plage close par le serveur (révocation, fin d année) : plus servie',
+    () async {
+      await replenisher.replenish();
+      serverOpen = []; // le serveur l'a close
+      await replenisher
+          .replenish(); // la referme ici, puis en réserve une neuve
+      final ids = (await db.query(
+        'receipt_ranges',
+        where: 'closed_at IS NOT NULL',
+      )).map((r) => r['range_id']);
+      expect(ids, ['range-req-1']);
+      final next = await ReceiptRangeDao.takeNext(
+        db,
+        deviceId: 'dev-1',
+        academicYearId: 'y-1',
+      );
+      expect(next, isNotNull);
+      expect(
+        (await db.query(
+          'receipt_ranges',
+          where: 'range_id = ?',
+          whereArgs: ['range-req-2'],
+        )).single['next_number'],
+        2,
+      );
+    },
+  );
+
+  test('déclarer un numéro gâché : le statut du serveur est rendu', () async {
+    when(
+      () => api.declareVoids(
+        requestId: any(named: 'requestId'),
+        deviceId: any(named: 'deviceId'),
+        reasonByNumber: any(named: 'reasonByNumber'),
+      ),
+    ).thenAnswer((_) async => {'CF-RC-2627-C2-000438': 'VOIDED'});
+    final statuses = await replenisher.declareUnused(
+      requestId: 'void-1',
+      deviceId: 'dev-1',
+      reasonByNumber: {'CF-RC-2627-C2-000438': 'SPOILED'},
+    );
+    expect(statuses, {'CF-RC-2627-C2-000438': 'VOIDED'});
   });
 }
