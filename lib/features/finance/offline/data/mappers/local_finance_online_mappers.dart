@@ -54,6 +54,8 @@ extension LocalPaymentToOnline on LocalPayment {
     // corriger — un versement qu'on ne peut plus expliquer à la famille.
     isCancelled: cancelledAt != null,
     replacesPaymentId: replacesPaymentId,
+    // Un versement annulé n'est plus un doublon à trancher.
+    possibleDuplicateOf: cancelledAt == null ? possibleDuplicateOf : null,
     cancelledAt: switch (cancelledAt) {
       final int ms => DateTime.fromMillisecondsSinceEpoch(ms),
       null => null,

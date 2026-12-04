@@ -7,8 +7,14 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 
-Payment _payment({String? receiptNumber}) => Payment(
+Payment _payment({
+  String? receiptNumber,
+  String? possibleDuplicateOf,
+  bool isCancelled = false,
+}) => Payment(
   id: 'pay-1',
+  possibleDuplicateOf: possibleDuplicateOf,
+  isCancelled: isCancelled,
   receiptNumber: receiptNumber,
   studentId: 'stu-1',
   academicYearId: 'ay-1',
@@ -24,6 +30,8 @@ Future<void> _pump(
   WidgetTester tester, {
   required VoidCallback onTap,
   String? receiptNumber = 'CF-RC-2627-000802',
+  String? possibleDuplicateOf,
+  bool isCancelled = false,
 }) {
   return tester.pumpWidget(
     MaterialApp(
@@ -32,7 +40,11 @@ Future<void> _pump(
       supportedLocales: AppLocalizations.supportedLocales,
       home: AppPageBackground(
         child: FacturationPaymentLine(
-          payment: _payment(receiptNumber: receiptNumber),
+          payment: _payment(
+            receiptNumber: receiptNumber,
+            possibleDuplicateOf: possibleDuplicateOf,
+            isCancelled: isCancelled,
+          ),
           onTap: onTap,
         ),
       ),
@@ -95,5 +107,32 @@ void main() {
 
     expect(find.text('+243816939060'), findsNothing);
     expect(find.byIcon(Icons.phone_outlined), findsNothing);
+  });
+
+  // FAC-11 : le serveur soupçonne un doublon entre tablettes.
+  testWidgets('doublon possible : la ligne le dit et dit quoi faire', (
+    tester,
+  ) async {
+    await _pump(tester, onTap: () {}, possibleDuplicateOf: 'pay-2');
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('payment-possible-duplicate')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Double saisie'), findsOneWidget);
+  });
+
+  testWidgets('versement annulé : plus de doublon à trancher', (tester) async {
+    await _pump(
+      tester,
+      onTap: () {},
+      possibleDuplicateOf: 'pay-2',
+      isCancelled: true,
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('payment-possible-duplicate')),
+      findsNothing,
+    );
   });
 }

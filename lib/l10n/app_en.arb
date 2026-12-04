@@ -14216,6 +14216,7 @@
   "@paymentCorrectionCashEffectDayClosed": {"placeholders": {"amount": {"type": "String"}, "day": {"type": "String"}}},
   "paymentCorrectionCashEffectNoCashDay": "Nothing moves for {amount}: it never came into a till day.",
   "@paymentCorrectionCashEffectNoCashDay": {"placeholders": {"amount": {"type": "String"}}},
+  "facturationPaymentPossibleDuplicate": "Possible duplicate: the same amount was collected less than 30 min apart on another tablet. Cancel one of the two with the reason “Entered twice”.",
   "paymentCorrectionCashEffectReplace": "Today's till records the old payment going out and the new one coming in.",
   "ticketOriginalMention": "Original",
   "ticketDuplicateMention": "Duplicate",

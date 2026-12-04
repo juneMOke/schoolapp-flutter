@@ -69,6 +69,15 @@ class PaymentLocalModel {
   final String? cancellationReasonCode;
   final bool? cancellationCashMoved;
 
+  /// L'autre versement que le serveur soupçonne d'être le même (audit
+  /// FAC-11) : même élève, même perçu, une rubrique commune, à moins de
+  /// 30 min, sur une autre tablette. `null` quand rien n'est soupçonné.
+  final String? possibleDuplicateOf;
+
+  /// Le delta a parlé du doublon (clé présente, même nulle) : seul ce cas
+  /// écrit la colonne — un serveur plus ancien ne doit pas l'effacer.
+  final bool duplicateSignalKnown;
+
   const PaymentLocalModel({
     required this.id,
     required this.clientUuid,
@@ -98,6 +107,8 @@ class PaymentLocalModel {
     this.cancellationReason,
     this.cancellationReasonCode,
     this.cancellationCashMoved,
+    this.possibleDuplicateOf,
+    this.duplicateSignalKnown = false,
   });
 
   Map<String, Object?> toMap() => {
@@ -133,6 +144,7 @@ class PaymentLocalModel {
       true => 1,
       false => 0,
     },
+    'possible_duplicate_of': possibleDuplicateOf,
   };
 
   /// Colonnes dont le PULL est autoritaire (`openapi_billing_sync`
@@ -194,6 +206,9 @@ class PaymentLocalModel {
       'cancellation_reason_code': cancellationReasonCode,
     if (cancellationCashMoved != null)
       'cancellation_cash_moved': cancellationCashMoved! ? 1 : 0,
+    // Le SEUL champ que le pull peut effacer : un doublon résolu (l'un des
+    // deux annulé) redescend à `null` sur l'autre.
+    if (duplicateSignalKnown) 'possible_duplicate_of': possibleDuplicateOf,
     'updated_at': updatedAt,
   };
 
@@ -234,6 +249,7 @@ class PaymentLocalModel {
           final int v => v != 0,
           _ => null,
         },
+        possibleDuplicateOf: m['possible_duplicate_of'] as String?,
       );
 
   /// [amounts] est **dérivé des imputations**, pas relu d'une colonne : le
@@ -242,6 +258,7 @@ class PaymentLocalModel {
   LocalPayment toEntity({MoneyBag amounts = MoneyBag.empty}) => LocalPayment(
     cancelledAt: cancelledAt,
     replacesPaymentId: replacesPaymentId,
+    possibleDuplicateOf: possibleDuplicateOf,
     cancelledByName: cancelledByName,
     cancellationReason: cancellationReason,
     cancellationReasonCode: cancellationReasonCode,

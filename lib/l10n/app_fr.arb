@@ -14383,6 +14383,7 @@
   "paymentCorrectionCashEffectEntryUndone": "L'entrée de {amount} du {day} est retirée de la caisse aujourd'hui.",
   "paymentCorrectionCashEffectDayClosed": "Rien ne bouge pour {amount} : la journée du {day} est déjà close.",
   "paymentCorrectionCashEffectNoCashDay": "Rien ne bouge pour {amount} : il n'est entré dans aucune journée de caisse.",
+  "facturationPaymentPossibleDuplicate": "Doublon possible : même montant encaissé à moins de 30 min sur une autre tablette. Annulez l'un des deux avec le motif « Double saisie ».",
   "paymentCorrectionCashEffectReplace": "La caisse d'aujourd'hui enregistre la sortie de l'ancien versement et l'entrée du nouveau.",
   "ticketOriginalMention": "Original",
   "ticketDuplicateMention": "Duplicata",

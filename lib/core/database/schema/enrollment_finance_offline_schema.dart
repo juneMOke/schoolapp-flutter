@@ -915,7 +915,8 @@ const TableSchema paymentsTable = TableSchema(
       cancelled_by_name TEXT,
       cancellation_reason TEXT,
       cancellation_reason_code TEXT,
-      cancellation_cash_moved INTEGER
+      cancellation_cash_moved INTEGER,
+      possible_duplicate_of TEXT
     )
   ''',
   createIndexSql: [

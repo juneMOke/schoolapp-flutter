@@ -997,7 +997,8 @@ class AppConstants {
   // v93 (2026-12-01) : pièces jointes du dossier de l'élève (R10) ; v94 :
   // source de « Ancien élève » sur l'école (R9).
   // v96 (2026-12-04) : journée de caisse des lignes d'encaissement (audit
-  // FAC-05) — trois colonnes en fin de `payment_tenders`, curseur des
+  // FAC-05) — trois colonnes en fin de `payment_tenders` — et le doublon
+  // possible d'un versement (FAC-11, `payments`), curseur des
   // versements effacé pour les redescendre. Palier d'école.
   static const int offlineDbSchemaVersion = 96;
 

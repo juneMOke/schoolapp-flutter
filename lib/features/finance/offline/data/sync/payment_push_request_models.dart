@@ -211,6 +211,11 @@ class PaymentInput {
   /// push (ADR-008).
   final String paidAt;
 
+  /// L'identifiant d'installation de la tablette qui a encaissé : le serveur
+  /// s'en sert pour reconnaître un doublon entre deux tablettes (audit
+  /// FAC-11). Facultatif — un serveur plus ancien l'ignore.
+  final String? deviceId;
+
   const PaymentInput({
     required this.id,
     required this.studentId,
@@ -226,6 +231,7 @@ class PaymentInput {
     this.payerPhoneNumber,
     this.externalReference,
     required this.paidAt,
+    this.deviceId,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -251,6 +257,7 @@ class PaymentInput {
     'payerPhoneNumber': payerPhoneNumber,
     'externalReference': externalReference,
     'paidAt': paidAt,
+    if (deviceId != null && deviceId!.isNotEmpty) 'deviceId': deviceId,
   };
 
   factory PaymentInput.fromJson(Map<String, dynamic> j) => PaymentInput(
@@ -268,6 +275,7 @@ class PaymentInput {
     payerPhoneNumber: j['payerPhoneNumber'] as String?,
     externalReference: j['externalReference'] as String?,
     paidAt: j['paidAt'] as String,
+    deviceId: j['deviceId'] as String?,
   );
 
   List<PaymentTenderInput> get _declarableTenders =>

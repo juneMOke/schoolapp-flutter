@@ -158,6 +158,11 @@ class PaymentDto {
   final String? cancellationReasonCode;
   final bool? cancellationCashMoved;
 
+  /// Doublon possible (audit FAC-11) ; [duplicateSignalKnown] dit si le
+  /// serveur a écrit la clé, même nulle.
+  final String? possibleDuplicateOf;
+  final bool duplicateSignalKnown;
+
   const PaymentDto({
     required this.id,
     required this.studentId,
@@ -178,6 +183,8 @@ class PaymentDto {
     this.cancellationReason,
     this.cancellationReasonCode,
     this.cancellationCashMoved,
+    this.possibleDuplicateOf,
+    this.duplicateSignalKnown = false,
   });
 
   factory PaymentDto.fromJson(Map<String, dynamic> j) => PaymentDto(
@@ -206,6 +213,8 @@ class PaymentDto {
     cancellationReason: j['cancellationReason'] as String?,
     cancellationReasonCode: j['cancellationReasonCode'] as String?,
     cancellationCashMoved: j['cancellationCashMoved'] as bool?,
+    possibleDuplicateOf: j['possibleDuplicateOf'] as String?,
+    duplicateSignalKnown: j.containsKey('possibleDuplicateOf'),
   );
 
   PaymentLocalModel toLocalModel(int now) => PaymentLocalModel(
@@ -232,6 +241,8 @@ class PaymentDto {
     cancellationReason: cancellationReason,
     cancellationReasonCode: cancellationReasonCode,
     cancellationCashMoved: cancellationCashMoved,
+    possibleDuplicateOf: possibleDuplicateOf,
+    duplicateSignalKnown: duplicateSignalKnown,
   );
 }
 

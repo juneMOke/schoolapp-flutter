@@ -274,6 +274,7 @@ class FinancePaymentWriteDao {
       ],
       method: payment.method,
       paidAt: payment.paidAt,
+      deviceId: payment.deviceId,
       payerFirstName: payment.payerFirstName,
       payerLastName: payment.payerLastName,
       payerMiddleName: payment.payerMiddleName,

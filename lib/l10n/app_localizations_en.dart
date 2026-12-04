@@ -27921,6 +27921,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get facturationPaymentPossibleDuplicate =>
+      'Possible duplicate: the same amount was collected less than 30 min apart on another tablet. Cancel one of the two with the reason “Entered twice”.';
+
+  @override
   String get paymentCorrectionCashEffectReplace =>
       'Today\'s till records the old payment going out and the new one coming in.';
 

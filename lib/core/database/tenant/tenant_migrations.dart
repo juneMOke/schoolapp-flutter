@@ -296,7 +296,9 @@ Future<void> migrateTenantDatabase(
   }
 }
 
-/// v96 — la journée de caisse de chaque ligne d'encaissement (audit FAC-05) :
+/// v96 — le doublon possible d'un versement (audit FAC-11,
+/// `payments.possible_duplicate_of`) et la journée de caisse de chaque ligne
+/// d'encaissement (audit FAC-05) :
 /// `cash_day` (`yyyy-MM-dd`, nulle hors caisse), `after_closure`, et
 /// `cash_day_known` — vrai seulement quand le serveur l'a dite. Une ligne
 /// encore locale, ou descendue avant ce palier, n'en sait rien : la tablette
@@ -316,6 +318,8 @@ Future<void> _tenderCashDayV1(DatabaseExecutor db) async {
     'cash_day_known',
     type: 'INTEGER NOT NULL DEFAULT 0',
   );
+  // Doublon possible entre tablettes (audit FAC-11), posé par le serveur.
+  await _addColumnIfTable(db, 'payments', 'possible_duplicate_of');
   final hasSyncMeta = (await db.rawQuery(
     'PRAGMA table_info(sync_meta)',
   )).isNotEmpty;

@@ -28100,6 +28100,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get facturationPaymentPossibleDuplicate =>
+      'Doublon possible : même montant encaissé à moins de 30 min sur une autre tablette. Annulez l\'un des deux avec le motif « Double saisie ».';
+
+  @override
   String get paymentCorrectionCashEffectReplace =>
       'La caisse d\'aujourd\'hui enregistre la sortie de l\'ancien versement et l\'entrée du nouveau.';
 

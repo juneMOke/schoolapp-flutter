@@ -42370,6 +42370,12 @@ abstract class AppLocalizations {
   /// **'Nothing moves for {amount}: it never came into a till day.'**
   String paymentCorrectionCashEffectNoCashDay(String amount);
 
+  /// No description provided for @facturationPaymentPossibleDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicate: the same amount was collected less than 30 min apart on another tablet. Cancel one of the two with the reason “Entered twice”.'**
+  String get facturationPaymentPossibleDuplicate;
+
   /// No description provided for @paymentCorrectionCashEffectReplace.
   ///
   /// In en, this message translates to:
