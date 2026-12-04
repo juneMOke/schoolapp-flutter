@@ -311,7 +311,8 @@ const TableSchema refSchoolTable = TableSchema(
       logo_thermal_sha256 TEXT,
       logo_display_sha256 TEXT,
       synced_at INTEGER NOT NULL DEFAULT 0,
-      former_student_source TEXT
+      former_student_source TEXT,
+      receipt_book_numbering INTEGER NOT NULL DEFAULT 0
     )
   ''',
 );

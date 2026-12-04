@@ -150,6 +150,7 @@ import 'package:school_app_flutter/features/finance/offline/data/repositories/pa
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/payment_correction_repository.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/correct_payment_use_case.dart';
 import 'package:school_app_flutter/core/money/cash_closure_reader.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/receipt_book/receipt_book_flag_reader.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/load_payment_correction_origin_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/preview_payment_cancel_cash_use_case.dart';
 import 'package:school_app_flutter/features/finance/domain/usecases/get_student_charges_usecase.dart';
@@ -227,6 +228,9 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
     ),
   );
   getIt.registerLazySingleton<FormerStudentSourceReader>(
+    () => getIt<EnrollmentReferentialDao>(),
+  );
+  getIt.registerLazySingleton<ReceiptBookFlagReader>(
     () => getIt<EnrollmentReferentialDao>(),
   );
   getIt.registerLazySingleton<EnrollmentReferentialDao>(

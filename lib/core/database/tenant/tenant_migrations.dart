@@ -320,12 +320,21 @@ Future<void> _tenderCashDayV1(DatabaseExecutor db) async {
   );
   // Doublon possible entre tablettes (audit FAC-11), posé par le serveur.
   await _addColumnIfTable(db, 'payments', 'possible_duplicate_of');
+  // Carnet de reçus (audit FAC-01) : le drapeau de l'école, re-tiré avec le
+  // référentiel (son marqueur s'efface plus bas).
+  await _addColumnIfTable(
+    db,
+    'ref_school',
+    'receipt_book_numbering',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
   final hasSyncMeta = (await db.rawQuery(
     'PRAGMA table_info(sync_meta)',
   )).isNotEmpty;
   if (hasSyncMeta) {
     await db.execute(
-      "DELETE FROM sync_meta WHERE resource LIKE 'finance_payments%'",
+      "DELETE FROM sync_meta WHERE resource LIKE 'finance_payments%' "
+      "OR resource LIKE 'enrollment_referential%'",
     );
   }
 }
