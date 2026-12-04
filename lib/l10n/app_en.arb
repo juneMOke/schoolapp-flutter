@@ -14221,5 +14221,17 @@
   "ticketOriginalMention": "Original",
   "ticketDuplicateMention": "Duplicate",
   "ticketExigibleLabel": "Still due",
-  "ticketExigibleNoneLabel": "Instalments up to date"
+  "ticketExigibleNoneLabel": "Instalments up to date",
+  "tabletEnrollmentTitle": "Receipt book",
+  "tabletEnrollmentNotYet": "This tablet is not registered for the receipt book yet: its tickets keep a provisional number.",
+  "tabletEnrollmentDone": "Tablet registered: till {code} “{label}”.",
+  "@tabletEnrollmentDone": {"placeholders": {"code": {"type": "String"}, "label": {"type": "String"}}},
+  "tabletEnrollmentLabel": "Till name",
+  "tabletEnrollmentLabelHint": "Front desk till",
+  "tabletEnrollmentAction": "Register this tablet",
+  "tabletEnrollmentRefusedIdConflict": "This tablet is already registered with another key. Have it revoked, then register it again.",
+  "tabletEnrollmentRefusedKeyTaken": "This key already belongs to another tablet.",
+  "tabletEnrollmentRefusedInvalidKey": "The server refused the tablet's key.",
+  "tabletEnrollmentOffline": "A connection is needed to register the tablet.",
+  "tabletEnrollmentFailed": "Registration failed for now. Try again."
 }

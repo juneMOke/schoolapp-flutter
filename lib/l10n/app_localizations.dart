@@ -42405,6 +42405,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Instalments up to date'**
   String get ticketExigibleNoneLabel;
+
+  /// No description provided for @tabletEnrollmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt book'**
+  String get tabletEnrollmentTitle;
+
+  /// No description provided for @tabletEnrollmentNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'This tablet is not registered for the receipt book yet: its tickets keep a provisional number.'**
+  String get tabletEnrollmentNotYet;
+
+  /// No description provided for @tabletEnrollmentDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablet registered: till {code} “{label}”.'**
+  String tabletEnrollmentDone(String code, String label);
+
+  /// No description provided for @tabletEnrollmentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Till name'**
+  String get tabletEnrollmentLabel;
+
+  /// No description provided for @tabletEnrollmentLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Front desk till'**
+  String get tabletEnrollmentLabelHint;
+
+  /// No description provided for @tabletEnrollmentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Register this tablet'**
+  String get tabletEnrollmentAction;
+
+  /// No description provided for @tabletEnrollmentRefusedIdConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This tablet is already registered with another key. Have it revoked, then register it again.'**
+  String get tabletEnrollmentRefusedIdConflict;
+
+  /// No description provided for @tabletEnrollmentRefusedKeyTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This key already belongs to another tablet.'**
+  String get tabletEnrollmentRefusedKeyTaken;
+
+  /// No description provided for @tabletEnrollmentRefusedInvalidKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused the tablet\'s key.'**
+  String get tabletEnrollmentRefusedInvalidKey;
+
+  /// No description provided for @tabletEnrollmentOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'A connection is needed to register the tablet.'**
+  String get tabletEnrollmentOffline;
+
+  /// No description provided for @tabletEnrollmentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration failed for now. Try again.'**
+  String get tabletEnrollmentFailed;
 }
 
 class _AppLocalizationsDelegate

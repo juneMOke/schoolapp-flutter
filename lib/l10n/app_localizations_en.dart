@@ -27939,4 +27939,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ticketExigibleNoneLabel => 'Instalments up to date';
+
+  @override
+  String get tabletEnrollmentTitle => 'Receipt book';
+
+  @override
+  String get tabletEnrollmentNotYet =>
+      'This tablet is not registered for the receipt book yet: its tickets keep a provisional number.';
+
+  @override
+  String tabletEnrollmentDone(String code, String label) {
+    return 'Tablet registered: till $code “$label”.';
+  }
+
+  @override
+  String get tabletEnrollmentLabel => 'Till name';
+
+  @override
+  String get tabletEnrollmentLabelHint => 'Front desk till';
+
+  @override
+  String get tabletEnrollmentAction => 'Register this tablet';
+
+  @override
+  String get tabletEnrollmentRefusedIdConflict =>
+      'This tablet is already registered with another key. Have it revoked, then register it again.';
+
+  @override
+  String get tabletEnrollmentRefusedKeyTaken =>
+      'This key already belongs to another tablet.';
+
+  @override
+  String get tabletEnrollmentRefusedInvalidKey =>
+      'The server refused the tablet\'s key.';
+
+  @override
+  String get tabletEnrollmentOffline =>
+      'A connection is needed to register the tablet.';
+
+  @override
+  String get tabletEnrollmentFailed =>
+      'Registration failed for now. Try again.';
 }

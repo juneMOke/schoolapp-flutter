@@ -60,6 +60,10 @@ enum Perm {
   /// exige en plus `editique.cancel`, puisque le reçu est annulé avec le
   /// versement.
   financePaymentCancel('finance.payment.cancel'),
+
+  /// Enregistrer ou révoquer une tablette de caisse (carnet de reçus, audit
+  /// FAC-01) — la direction seule (DIRECTOR, SUPER_ADMIN, contrat S1).
+  financeDeviceEnroll('finance.device.enroll'),
   financeGridRead('finance.grid.read'),
   financeGridWrite('finance.grid.write'),
   financeStatsRead('finance.stats.read'),

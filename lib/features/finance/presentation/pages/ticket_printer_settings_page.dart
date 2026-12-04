@@ -15,6 +15,8 @@ import 'package:school_app_flutter/features/documents/presentation/ticket/ticket
 import 'package:school_app_flutter/features/finance/presentation/bloc/ticket_printer/ticket_printer_settings_cubit.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/ticket_printer/ticket_printer_choice_section.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/ticket_printer/ticket_printer_permission_section.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/presentation/tablet_enrollment_cubit.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/presentation/tablet_enrollment_section.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Finances ▸ Imprimante de tickets : réglée une fois par tablette,
@@ -23,8 +25,14 @@ class TicketPrinterSettingsPage extends StatelessWidget {
   const TicketPrinterSettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<TicketPrinterSettingsCubit>()..load(),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => getIt<TicketPrinterSettingsCubit>()..load()),
+      // Le carnet de reçus (FAC-01) : réglé une fois par tablette, comme
+      // l'imprimante.
+      if (getIt.isRegistered<TabletEnrollmentCubit>())
+        BlocProvider(create: (_) => getIt<TabletEnrollmentCubit>()..load()),
+    ],
     child: const TicketPrinterSettingsView(),
   );
 }
@@ -126,6 +134,10 @@ class _TicketPrinterSettingsViewState extends State<TicketPrinterSettingsView> {
             color: AppColors.textSecondary,
           ),
         ),
+        const SizedBox(height: AppSpacing.lg),
+      ],
+      if (getIt.isRegistered<TabletEnrollmentCubit>()) ...[
+        const TabletEnrollmentSection(),
         const SizedBox(height: AppSpacing.lg),
       ],
       EteeloPanelCard(

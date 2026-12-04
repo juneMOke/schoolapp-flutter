@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/di/offline_modules/receipt_book_di.dart';
 import 'package:school_app_flutter/features/student_photo/data/local/student_photo_blobs.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/repositories/student_remap_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/student_remap_repository.dart';
@@ -1045,6 +1046,7 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
   // Le contrat n'expose aucun `serverSeenAt` sur le paiement : sans ce signal on
   // ne peut pas rendre la lecture exacte pendant la fenêtre — on choisit donc le
   // sens de panne conservateur.
+  registerReceiptBook(getIt);
   final financePullRepository = getIt<FinancePullRepository>();
   getIt<PullCoordinator>()
     // Le taux AVANT les créances : c'est un référentiel, il ne dépend de rien,

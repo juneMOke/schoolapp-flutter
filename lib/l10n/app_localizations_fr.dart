@@ -28118,4 +28118,45 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ticketExigibleNoneLabel => 'Échéances à jour';
+
+  @override
+  String get tabletEnrollmentTitle => 'Carnet de reçus';
+
+  @override
+  String get tabletEnrollmentNotYet =>
+      'Cette tablette n\'est pas encore enregistrée pour le carnet de reçus : ses tickets gardent un numéro provisoire.';
+
+  @override
+  String tabletEnrollmentDone(String code, String label) {
+    return 'Tablette enregistrée : caisse $code « $label ».';
+  }
+
+  @override
+  String get tabletEnrollmentLabel => 'Nom de la caisse';
+
+  @override
+  String get tabletEnrollmentLabelHint => 'Caisse du hall';
+
+  @override
+  String get tabletEnrollmentAction => 'Enregistrer cette tablette';
+
+  @override
+  String get tabletEnrollmentRefusedIdConflict =>
+      'Cette tablette est déjà enregistrée avec une autre clé. Faites-la révoquer, puis enregistrez-la de nouveau.';
+
+  @override
+  String get tabletEnrollmentRefusedKeyTaken =>
+      'Cette clé appartient déjà à une autre tablette.';
+
+  @override
+  String get tabletEnrollmentRefusedInvalidKey =>
+      'Le serveur a refusé la clé de la tablette.';
+
+  @override
+  String get tabletEnrollmentOffline =>
+      'Connexion requise pour enregistrer la tablette.';
+
+  @override
+  String get tabletEnrollmentFailed =>
+      'Enregistrement impossible pour le moment. Réessayez.';
 }

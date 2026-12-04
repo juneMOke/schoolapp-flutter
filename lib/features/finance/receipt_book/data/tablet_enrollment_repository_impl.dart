@@ -1,0 +1,92 @@
+import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/core/device/device_identity_service.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/offline/current_user_context.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_guard.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_enrollment_api.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_key_store.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment_repository.dart';
+
+class TabletEnrollmentRepositoryImpl implements TabletEnrollmentRepository {
+  final TabletKeyStore _keys;
+  final TabletEnrollmentApi _api;
+  final DeviceIdentityService _identity;
+  final CurrentUserContext _currentUser;
+
+  const TabletEnrollmentRepositoryImpl({
+    required TabletKeyStore keys,
+    required TabletEnrollmentApi api,
+    required DeviceIdentityService identity,
+    required CurrentUserContext currentUser,
+  }) : _keys = keys,
+       _api = api,
+       _identity = identity,
+       _currentUser = currentUser;
+
+  String? get _school {
+    final id = _currentUser.schoolId;
+    return id == null || id.isEmpty ? null : id;
+  }
+
+  @override
+  Future<TabletEnrollment?> current() async {
+    final school = _school;
+    if (school == null) return null;
+    try {
+      return await _keys.enrollment(school);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Future<Either<Failure, TabletEnrollment>> enroll(String label) async {
+    final school = _school;
+    if (school == null) {
+      return const Left(StorageFailure('École courante inconnue'));
+    }
+    try {
+      final gen = await _keys.generation(school);
+      final install = await _identity.getOrCreateDeviceId();
+      final deviceId = DeviceIdentityService.schoolDeviceId(
+        install,
+        school,
+        generation: gen,
+      );
+      final pair = await _keys.keyPair(school, gen);
+      final publicKey = await TabletKeyStore.publicKeyWire(pair);
+      final result = await guardReceiptBook(
+        () => _api.enroll(
+          deviceId: deviceId,
+          label: label.trim(),
+          publicKey: publicKey,
+          generation: gen,
+        ),
+      );
+      return await result.fold((failure) async => Left(failure), (
+        enrollment,
+      ) async {
+        await _keys.saveEnrollment(school, enrollment);
+        return Right(enrollment);
+      });
+    } catch (e) {
+      return Left(StorageFailure('Clé de la tablette illisible : $e'));
+    }
+  }
+
+  @override
+  Future<List<int>?> sign(List<int> message) async {
+    final school = _school;
+    if (school == null) return null;
+    try {
+      final enrolled = await _keys.enrollment(school);
+      if (enrolled == null || enrolled.isRevoked) return null;
+      final pair = await _keys.existingKeyPair(school, enrolled.generation);
+      if (pair == null) return null;
+      return await _keys.sign(pair, message);
+    } catch (_) {
+      return null;
+    }
+  }
+}

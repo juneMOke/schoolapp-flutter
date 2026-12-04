@@ -1876,6 +1876,20 @@ class AppConstants {
   /// **GET** = une journée de caisse, caisse par caisse.
   static const String treasuryDayEndpoint = '/api/v1/treasury/days/{date}';
 
+  // ── Carnet de reçus et tablettes (audit FAC-01, contrat S1) ──────────────
+  /// Enregistrer une tablette (direction, `finance.device.enroll`).
+  static const String financeDevicesEndpoint = '/api/v1/finance/devices';
+
+  /// Réserver une plage (POST) ; les plages ouvertes d'une tablette (GET).
+  static const String receiptRangesEndpoint = '/api/v1/sync/receipt-ranges';
+
+  /// Clore une plage (`RETURNED`), idempotent.
+  static const String receiptRangeClosureEndpoint =
+      '/api/v1/sync/receipt-ranges/{rangeId}/closure';
+
+  /// Déclarer des numéros non utilisés.
+  static const String receiptVoidsEndpoint = '/api/v1/sync/receipt-voids';
+
   /// **GET** = les mouvements d'une caisse sur une journée (`registerId`,
   /// `direction` facultatif).
   static const String treasuryDayMovementsEndpoint =
