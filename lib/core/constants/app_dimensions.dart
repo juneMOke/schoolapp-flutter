@@ -2098,4 +2098,21 @@ class AppDimensions {
   static const feesColSettled = 230.0;
   static const feesColAmount = 128.0;
   static const feesTableMinWidth = 860.0;
+
+  /// Le palmarès : l'élève figé à gauche, une colonne par branche, puis le
+  /// total, le pourcentage et la place.
+  static const palmaresColStudent = 220.0;
+  static const palmaresColSex = 56.0;
+
+  /// Le serveur n'a pas d'abréviation : l'en-tête porte le nom de la branche
+  /// (coupé, avec son info-bulle).
+  static const palmaresColBranch = 96.0;
+  static const palmaresColTotal = 88.0;
+  static const palmaresColPercent = 84.0;
+  static const palmaresColPlace = 96.0;
+  static const palmaresSkeletonRows = 8;
+
+  /// La fenêtre des fiches centralisatrices.
+  static const coteFicheDialogPinnedMin = 220.0;
+  static const coteFicheBusyIndicator = 20.0;
 }

@@ -55,7 +55,7 @@ CoteCell _cell(
     studentId: student,
     coursId: cours,
     colonneId: col,
-    examen: col == 'S1',
+    nature: col == 'S1' ? CoteNature.examen : CoteNature.sousPeriode,
   ),
   serverCote: cote,
   calculee: calculee,

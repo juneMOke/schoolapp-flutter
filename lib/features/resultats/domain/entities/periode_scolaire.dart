@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_periode.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 
@@ -20,6 +21,10 @@ class PeriodeScolaire extends Equatable {
   final DateTime? endDate;
   final bool courant;
 
+  /// Ses étapes, pour choisir une portée plus fine (palmarès) ; vide d'un
+  /// serveur plus ancien.
+  final List<SousPeriodeResume> sousPeriodes;
+
   const PeriodeScolaire({
     required this.id,
     required this.ordre,
@@ -29,6 +34,7 @@ class PeriodeScolaire extends Equatable {
     this.startDate,
     this.endDate,
     this.courant = false,
+    this.sousPeriodes = const [],
   });
 
   @override
@@ -41,5 +47,24 @@ class PeriodeScolaire extends Equatable {
     startDate,
     endDate,
     courant,
+    sousPeriodes,
   ];
+}
+
+/// Une étape d'une période, nommée par la grille de la classe.
+class SousPeriodeResume extends Equatable {
+  final String id;
+  final int ordre;
+  final IntituleColonne? intitule;
+  final StatutPeriode statut;
+
+  const SousPeriodeResume({
+    required this.id,
+    required this.ordre,
+    required this.statut,
+    this.intitule,
+  });
+
+  @override
+  List<Object?> get props => [id, ordre, intitule, statut];
 }

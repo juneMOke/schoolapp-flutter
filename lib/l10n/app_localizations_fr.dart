@@ -21151,6 +21151,202 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String coteColumnEtape(String name) {
+    return '$name :2';
+  }
+
+  @override
+  String coteColumnEtapeLong(String name) {
+    return '$name : moyenne des deux notes';
+  }
+
+  @override
+  String coteColumnStepShort(int numero) {
+    return 'É$numero';
+  }
+
+  @override
+  String coteColumnTe(int numero) {
+    return 'TE$numero';
+  }
+
+  @override
+  String coteColumnTeLong(String name) {
+    return 'Total épreuves · $name';
+  }
+
+  @override
+  String coteColumnEvalEtape(int numero) {
+    return 'EÉ$numero';
+  }
+
+  @override
+  String coteColumnEvalEtapeLong(int numero) {
+    return 'Éval. étape $numero';
+  }
+
+  @override
+  String get coteCellEtapePartielle =>
+      'Étape partielle : la note manquante compte 0';
+
+  @override
+  String get coteLegendEtape => 'Moyenne d\'étape (:2)';
+
+  @override
+  String get coteLegendPartielle => 'Étape partielle';
+
+  @override
+  String get palmaresEyebrow => 'Résultats';
+
+  @override
+  String get palmaresTitle => 'Palmarès';
+
+  @override
+  String get palmaresOpen => 'Voir le palmarès';
+
+  @override
+  String get palmaresMenu => 'Palmarès';
+
+  @override
+  String get palmaresScopeYear => 'Année';
+
+  @override
+  String get palmaresScopeLabel => 'Portée du palmarès';
+
+  @override
+  String get palmaresColStudent => 'Élève';
+
+  @override
+  String get palmaresColSex => 'Sexe';
+
+  @override
+  String get palmaresColTotal => 'Total';
+
+  @override
+  String get palmaresColPercent => '%';
+
+  @override
+  String get palmaresColPlace => 'Place';
+
+  @override
+  String get palmaresSexMale => 'M';
+
+  @override
+  String get palmaresSexFemale => 'F';
+
+  @override
+  String palmaresPlaceTied(int place) {
+    return '$place ex æquo';
+  }
+
+  @override
+  String get palmaresNotRanked => 'Non classé';
+
+  @override
+  String palmaresPercentValue(String value) {
+    return '$value %';
+  }
+
+  @override
+  String palmaresMaxTotal(String max) {
+    return 'Max $max';
+  }
+
+  @override
+  String palmaresSummary(int effectif, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      effectif,
+      locale: localeName,
+      other: '$effectif élèves',
+      one: '1 élève',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classés',
+      one: '1 classé',
+      zero: 'aucun classé',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String palmaresPartLine(String partie, String branches) {
+    return '$partie : $branches';
+  }
+
+  @override
+  String get palmaresPrint => 'Imprimer le palmarès';
+
+  @override
+  String get palmaresPrintFailed =>
+      'Le PDF du palmarès n\'a pas pu être obtenu. Réessayez.';
+
+  @override
+  String get palmaresIdleTitle => 'Choisissez une classe';
+
+  @override
+  String get palmaresIdleDescription =>
+      'Le palmarès classe les élèves sur l\'année, une période ou une étape, branche par branche.';
+
+  @override
+  String get palmaresEmptyTitle => 'Aucun élève actif';
+
+  @override
+  String get palmaresEmptyDescription =>
+      'Cette classe n\'a aucun élève actif à classer.';
+
+  @override
+  String get palmaresNoGridTitle => 'Aucune grille de cotation';
+
+  @override
+  String get palmaresNoGridDescription =>
+      'Cette classe n\'a pas encore de grille : aucun palmarès ne peut être calculé.';
+
+  @override
+  String get palmaresChangeClass => 'Changer de classe';
+
+  @override
+  String palmaresSelectionSummary(String classe, String portee) {
+    return '$classe · $portee';
+  }
+
+  @override
+  String get coteFicheAction => 'Fiche centralisatrice';
+
+  @override
+  String get coteFicheBlankShort => 'Vierge';
+
+  @override
+  String get coteFicheFilledShort => 'Remplie';
+
+  @override
+  String get coteFichesClassBlank => 'Toutes les fiches vierges de la classe';
+
+  @override
+  String get coteFichesClassFilled => 'Toutes les fiches remplies de la classe';
+
+  @override
+  String get resultatsDocumentBusy =>
+      'Une autre impression est en cours sur le serveur. Réessayez dans un instant.';
+
+  @override
+  String get resultatsDocumentForbidden =>
+      'Votre compte n\'a pas le droit d\'obtenir ce document.';
+
+  @override
+  String get coteFichesUnsent =>
+      'Des notes ne sont pas encore envoyées : une fiche remplie ne les contiendra pas.';
+
+  @override
+  String get coteFicheNoCourse =>
+      'Aucune fiche à imprimer : aucun cours n\'est noté sur cette grille.';
+
+  @override
+  String get coteFicheFailed =>
+      'La fiche centralisatrice n\'a pas pu être obtenue. Réessayez.';
+
+  @override
   String get coteColumnExam => 'Exam.';
 
   @override

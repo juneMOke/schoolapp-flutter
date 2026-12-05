@@ -10,6 +10,7 @@ import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_etape_cell.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_row_frame.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_zone_rows.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_note_cell.dart';
@@ -97,6 +98,9 @@ class _Cell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final height = grid.heights.cell;
+    if (column.kind == CoteColumnKind.etape) {
+      return CoteEtapeCell(cours: cours, column: column, grid: grid);
+    }
     if (!column.isInput) {
       return CoteStudentBuilder(
         studentId: grid.studentId,

@@ -40,8 +40,18 @@ abstract final class CoteLabels {
     Decoupage decoupage,
     CoteColumn column,
   ) => switch (column.kind) {
+    // L'intitulé d'une sous-période nomme l'étape : sa colonne TE a son
+    // propre titre, fixe.
+    CoteColumnKind.periode when column.evalId != null => l10n.coteColumnTe(
+      column.numero,
+    ),
     CoteColumnKind.periode =>
       column.intitule?.libelleCourt ?? l10n.coteColumnPeriod(column.numero),
+    CoteColumnKind.evalEtape =>
+      column.intitule?.libelleCourt ?? l10n.coteColumnEvalEtape(column.numero),
+    CoteColumnKind.etape => l10n.coteColumnEtape(
+      column.intitule?.libelleCourt ?? l10n.coteColumnStepShort(column.numero),
+    ),
     CoteColumnKind.examen =>
       column.intitule?.libelleCourt ?? l10n.coteColumnExam,
     CoteColumnKind.totalGroupe => l10n.coteColumnTotalOf(
@@ -55,7 +65,9 @@ abstract final class CoteLabels {
     Decoupage decoupage,
     CoteColumn column,
   ) => switch (column.kind) {
-    CoteColumnKind.periode => l10n.coteColumnMaxPeriod,
+    CoteColumnKind.periode ||
+    CoteColumnKind.evalEtape ||
+    CoteColumnKind.etape => l10n.coteColumnMaxPeriod,
     CoteColumnKind.examen => switch (column.intitule) {
       final intitule? => l10n.coteColumnMaxOf(intitule.libelleCourt),
       null => l10n.coteColumnMaxExam,
@@ -71,7 +83,9 @@ abstract final class CoteLabels {
     CoteClasse classe,
     CoteColumn column,
   ) => switch (column.kind) {
-    CoteColumnKind.periode => l10n.coteColumnMaxPeriodLong,
+    CoteColumnKind.periode ||
+    CoteColumnKind.evalEtape ||
+    CoteColumnKind.etape => l10n.coteColumnMaxPeriodLong,
     CoteColumnKind.examen => switch (column.intitule) {
       final intitule? => l10n.coteColumnMaxGroupLong(intitule.libelle),
       null => l10n.coteColumnMaxExamLong,
@@ -101,8 +115,16 @@ abstract final class CoteLabels {
     CoteClasse classe,
     CoteColumn column,
   ) => switch (column.kind) {
+    CoteColumnKind.periode when column.evalId != null => l10n.coteColumnTeLong(
+      column.intitule?.libelle ?? l10n.coteColumnPeriodLong(column.numero),
+    ),
     CoteColumnKind.periode =>
       column.intitule?.libelle ?? l10n.coteColumnPeriodLong(column.numero),
+    CoteColumnKind.evalEtape =>
+      column.intitule?.libelle ?? l10n.coteColumnEvalEtapeLong(column.numero),
+    CoteColumnKind.etape => l10n.coteColumnEtapeLong(
+      column.intitule?.libelle ?? l10n.coteColumnPeriodLong(column.numero),
+    ),
     CoteColumnKind.examen => switch (column.intitule) {
       final intitule? => l10n.coteColumnNamedLong(
         intitule.libelle,

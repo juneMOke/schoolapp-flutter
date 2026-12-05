@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_fiche_dialog.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -38,13 +42,54 @@ class CoteClassBar extends StatelessWidget {
             return _progress(l10n, state);
           },
         ),
-        BlocBuilder<CoteSaveCubit, CoteSaveStatus>(
-          builder: (context, status) => CoteSaveStatusIndicator(
-            status: status,
-            onRetry: context.read<CoteSaveCubit>().retry,
-          ),
+        Wrap(
+          spacing: AppSpacing.sm,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            BlocBuilder<CoteSaveCubit, CoteSaveStatus>(
+              builder: (context, status) => CoteSaveStatusIndicator(
+                status: status,
+                onRetry: context.read<CoteSaveCubit>().retry,
+              ),
+            ),
+            // Les fiches lisent les résultats : `academics.result.read`.
+            if (PermissionGate.allows(context, const [
+              Perm.academicsResultRead,
+            ]))
+              EteeloButton.secondary(
+                label: l10n.coteFicheAction,
+                icon: Icons.print_outlined,
+                fullWidth: false,
+                onPressed: () => _openFiches(context),
+              ),
+          ],
         ),
       ],
+    );
+  }
+
+  /// La case en cours s'écrit, la file part, puis la fenêtre s'ouvre : une
+  /// fiche remplie doit porter les dernières notes. Ce qui n'a pas pu partir
+  /// (hors ligne, refus) est signalé dans la fenêtre.
+  Future<void> _openFiches(BuildContext context) async {
+    final bloc = context.read<CoteSaisieBloc>();
+    final save = context.read<CoteSaveCubit>();
+    FocusManager.instance.primaryFocus?.unfocus();
+    await Future<void>.microtask(() {});
+    await bloc.settled();
+    if (!save.isClosed) await save.flushNow();
+    if (!context.mounted) return;
+    final state = bloc.state;
+    final classroomId = bloc.classroomId;
+    if (state is! CoteSaisieReady || classroomId == null) return;
+    await showCoteFicheDialog(
+      context,
+      classroomId: classroomId,
+      classe: state.classe,
+      unsent: switch (save.state) {
+        CoteSaveOffline() || CoteSaveFailed() || CoteSaving() => true,
+        _ => false,
+      },
     );
   }
 

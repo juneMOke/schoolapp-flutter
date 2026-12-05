@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/academics/data/models/notation/intitule_colonne_json.dart';
 import 'package:school_app_flutter/core/helpers/date_only_json_helper.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_periode.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
@@ -18,6 +19,7 @@ class PeriodeScolaireModel extends Equatable {
   final DateTime? startDate;
   final DateTime? endDate;
   final bool courant;
+  final List<SousPeriodeResume> sousPeriodes;
 
   const PeriodeScolaireModel({
     required this.id,
@@ -28,6 +30,7 @@ class PeriodeScolaireModel extends Equatable {
     this.startDate,
     this.endDate,
     this.courant = false,
+    this.sousPeriodes = const [],
   });
 
   factory PeriodeScolaireModel.fromJson(Map<String, dynamic> json) {
@@ -61,6 +64,20 @@ class PeriodeScolaireModel extends Equatable {
       startDate: _parseDate(json['startDate']),
       endDate: _parseDate(json['endDate']),
       courant: json['courant'] == true,
+      sousPeriodes: [
+        for (final raw in (json['sousPeriodes'] as List<dynamic>?) ?? const [])
+          if (raw is Map<String, dynamic>)
+            // Le serveur nomme l'id `sousPeriodeId` (`SousPeriodeResumeDto`).
+            if (_firstString(raw, const ['sousPeriodeId', 'id']) case final id?)
+              SousPeriodeResume(
+                id: id.trim(),
+                ordre: _firstInt(raw, const ['ordre']) ?? 0,
+                statut: StatutPeriodeX.fromApiValue(
+                  _firstString(raw, const ['statut']),
+                ),
+                intitule: intituleColonneFromJson(raw),
+              ),
+      ],
     );
   }
 
@@ -73,6 +90,7 @@ class PeriodeScolaireModel extends Equatable {
     startDate: startDate,
     endDate: endDate,
     courant: courant,
+    sousPeriodes: sousPeriodes,
   );
 
   /// Date pure (`"2025-09-01"`) sous garde null : le helper attend un `String`.
@@ -120,5 +138,6 @@ class PeriodeScolaireModel extends Equatable {
     startDate,
     endDate,
     courant,
+    sousPeriodes,
   ];
 }

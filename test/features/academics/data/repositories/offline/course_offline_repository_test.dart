@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -507,7 +508,7 @@ void main() {
             studentId: 's1',
             coursId: 'co1',
             colonneId: 'sp1',
-            examen: false,
+            nature: CoteNature.sousPeriode,
             valeur: 1,
           ),
         ]);
@@ -533,7 +534,7 @@ void main() {
           studentId: 's1',
           coursId: 'co1',
           colonneId: 'sp1',
-          examen: false,
+          nature: CoteNature.sousPeriode,
         ),
       ]);
 

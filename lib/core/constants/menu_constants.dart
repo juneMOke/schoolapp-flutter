@@ -235,6 +235,7 @@ class MenuConstants {
 
   static const String resultatsClasseId = 'resultats-classe';
   static const String resultatsSaisieId = 'resultats-saisie';
+  static const String resultatsPalmaresId = 'resultats-palmares';
 
   static const String documentsStudentId = 'documents-eleve';
 

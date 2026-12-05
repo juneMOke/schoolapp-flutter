@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/data/datasources/ref_cote_cours_local_data_source.dart';
 import 'package:school_app_flutter/features/cotes/data/models/cote_delta_dto.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -20,7 +21,7 @@ void main() {
         studentId: 'e1',
         coursId: cours,
         colonneId: col,
-        examen: false,
+        nature: CoteNature.sousPeriode,
         valeur: valeur,
       );
 

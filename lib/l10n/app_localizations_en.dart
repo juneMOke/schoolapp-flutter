@@ -21010,6 +21010,202 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String coteColumnEtape(String name) {
+    return '$name :2';
+  }
+
+  @override
+  String coteColumnEtapeLong(String name) {
+    return '$name: average of both marks';
+  }
+
+  @override
+  String coteColumnStepShort(int numero) {
+    return 'S$numero';
+  }
+
+  @override
+  String coteColumnTe(int numero) {
+    return 'TT$numero';
+  }
+
+  @override
+  String coteColumnTeLong(String name) {
+    return 'Tests total · $name';
+  }
+
+  @override
+  String coteColumnEvalEtape(int numero) {
+    return 'SA$numero';
+  }
+
+  @override
+  String coteColumnEvalEtapeLong(int numero) {
+    return 'Step assessment $numero';
+  }
+
+  @override
+  String get coteCellEtapePartielle =>
+      'Partial step: the missing mark counts as 0';
+
+  @override
+  String get coteLegendEtape => 'Step average (:2)';
+
+  @override
+  String get coteLegendPartielle => 'Partial step';
+
+  @override
+  String get palmaresEyebrow => 'Results';
+
+  @override
+  String get palmaresTitle => 'Ranking';
+
+  @override
+  String get palmaresOpen => 'Show the ranking';
+
+  @override
+  String get palmaresMenu => 'Ranking';
+
+  @override
+  String get palmaresScopeYear => 'Year';
+
+  @override
+  String get palmaresScopeLabel => 'Ranking scope';
+
+  @override
+  String get palmaresColStudent => 'Student';
+
+  @override
+  String get palmaresColSex => 'Sex';
+
+  @override
+  String get palmaresColTotal => 'Total';
+
+  @override
+  String get palmaresColPercent => '%';
+
+  @override
+  String get palmaresColPlace => 'Place';
+
+  @override
+  String get palmaresSexMale => 'M';
+
+  @override
+  String get palmaresSexFemale => 'F';
+
+  @override
+  String palmaresPlaceTied(int place) {
+    return '$place tied';
+  }
+
+  @override
+  String get palmaresNotRanked => 'Not ranked';
+
+  @override
+  String palmaresPercentValue(String value) {
+    return '$value %';
+  }
+
+  @override
+  String palmaresMaxTotal(String max) {
+    return 'Max $max';
+  }
+
+  @override
+  String palmaresSummary(int effectif, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      effectif,
+      locale: localeName,
+      other: '$effectif students',
+      one: '1 student',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes ranked',
+      one: '1 ranked',
+      zero: 'none ranked',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String palmaresPartLine(String partie, String branches) {
+    return '$partie: $branches';
+  }
+
+  @override
+  String get palmaresPrint => 'Print the ranking';
+
+  @override
+  String get palmaresPrintFailed =>
+      'The ranking PDF could not be retrieved. Try again.';
+
+  @override
+  String get palmaresIdleTitle => 'Choose a class';
+
+  @override
+  String get palmaresIdleDescription =>
+      'The ranking orders students over the year, a period or a step, subject by subject.';
+
+  @override
+  String get palmaresEmptyTitle => 'No active student';
+
+  @override
+  String get palmaresEmptyDescription =>
+      'This class has no active student to rank.';
+
+  @override
+  String get palmaresNoGridTitle => 'No grading grid';
+
+  @override
+  String get palmaresNoGridDescription =>
+      'This class has no grid yet: no ranking can be computed.';
+
+  @override
+  String get palmaresChangeClass => 'Change class';
+
+  @override
+  String palmaresSelectionSummary(String classe, String portee) {
+    return '$classe · $portee';
+  }
+
+  @override
+  String get coteFicheAction => 'Summary sheet';
+
+  @override
+  String get coteFicheBlankShort => 'Blank';
+
+  @override
+  String get coteFicheFilledShort => 'Filled';
+
+  @override
+  String get coteFichesClassBlank => 'All blank sheets of the class';
+
+  @override
+  String get coteFichesClassFilled => 'All filled sheets of the class';
+
+  @override
+  String get resultatsDocumentBusy =>
+      'Another print is being prepared on the server. Try again in a moment.';
+
+  @override
+  String get resultatsDocumentForbidden =>
+      'Your account is not allowed to get this document.';
+
+  @override
+  String get coteFichesUnsent =>
+      'Some marks are not sent yet: a filled sheet will not include them.';
+
+  @override
+  String get coteFicheNoCourse =>
+      'No sheet to print: no course is graded on this grid.';
+
+  @override
+  String get coteFicheFailed =>
+      'The summary sheet could not be retrieved. Try again.';
+
+  @override
   String get coteColumnExam => 'Exam';
 
   @override

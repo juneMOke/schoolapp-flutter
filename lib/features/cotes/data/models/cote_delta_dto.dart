@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
+import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 
 /// Une cote du flux de la tablette. `valeur` nulle : la cote a été vidée.
 class CoteDeltaDto {
@@ -8,7 +9,9 @@ class CoteDeltaDto {
   final String studentId;
   final String coursId;
   final String colonneId;
-  final bool examen;
+  final CoteNature nature;
+
+  bool get examen => nature == CoteNature.examen;
   final double? valeur;
   final int? updatedAtMs;
 
@@ -17,7 +20,7 @@ class CoteDeltaDto {
     required this.studentId,
     required this.coursId,
     required this.colonneId,
-    required this.examen,
+    required this.nature,
     this.valeur,
     this.updatedAtMs,
   });
@@ -27,9 +30,8 @@ class CoteDeltaDto {
     if (raw is! Map<String, dynamic>) return null;
     final studentId = raw['studentId'];
     final coursId = raw['coursId'];
-    final sousPeriodeId = raw['sousPeriodeId'];
-    final colonneId = sousPeriodeId ?? raw['periodeScolaireId'];
-    if (studentId is! String || coursId is! String || colonneId is! String) {
+    final colonne = CoteNature.fromWire(raw);
+    if (studentId is! String || coursId is! String || colonne == null) {
       return null;
     }
     final valeur = raw['valeur'];
@@ -37,8 +39,8 @@ class CoteDeltaDto {
       id: raw['id'] as String?,
       studentId: studentId,
       coursId: coursId,
-      colonneId: colonneId,
-      examen: sousPeriodeId == null,
+      colonneId: colonne.colonneId,
+      nature: colonne.nature,
       valeur: valeur is num ? valeur.toDouble() : null,
       updatedAtMs: EpochIsoHelper.tryToEpochMs(raw['updatedAt']),
     );

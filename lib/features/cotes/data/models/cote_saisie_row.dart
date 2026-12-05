@@ -19,5 +19,5 @@ CoteCellKey coteKeyFromRow(Map<String, Object?> row) => CoteCellKey(
   studentId: row['student_id'] as String,
   coursId: row['cours_id'] as String,
   colonneId: row['colonne_id'] as String,
-  examen: row['examen'] == 1,
+  nature: CoteNature.fromCode(row['examen']),
 );

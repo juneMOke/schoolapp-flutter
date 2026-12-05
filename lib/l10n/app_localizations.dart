@@ -32455,6 +32455,300 @@ abstract class AppLocalizations {
   /// **'Period {numero}'**
   String coteColumnPeriodLong(int numero);
 
+  /// No description provided for @coteColumnEtape.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} :2'**
+  String coteColumnEtape(String name);
+
+  /// No description provided for @coteColumnEtapeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: average of both marks'**
+  String coteColumnEtapeLong(String name);
+
+  /// No description provided for @coteColumnStepShort.
+  ///
+  /// In en, this message translates to:
+  /// **'S{numero}'**
+  String coteColumnStepShort(int numero);
+
+  /// No description provided for @coteColumnTe.
+  ///
+  /// In en, this message translates to:
+  /// **'TT{numero}'**
+  String coteColumnTe(int numero);
+
+  /// No description provided for @coteColumnTeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests total · {name}'**
+  String coteColumnTeLong(String name);
+
+  /// No description provided for @coteColumnEvalEtape.
+  ///
+  /// In en, this message translates to:
+  /// **'SA{numero}'**
+  String coteColumnEvalEtape(int numero);
+
+  /// No description provided for @coteColumnEvalEtapeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Step assessment {numero}'**
+  String coteColumnEvalEtapeLong(int numero);
+
+  /// No description provided for @coteCellEtapePartielle.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial step: the missing mark counts as 0'**
+  String get coteCellEtapePartielle;
+
+  /// No description provided for @coteLegendEtape.
+  ///
+  /// In en, this message translates to:
+  /// **'Step average (:2)'**
+  String get coteLegendEtape;
+
+  /// No description provided for @coteLegendPartielle.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial step'**
+  String get coteLegendPartielle;
+
+  /// No description provided for @palmaresEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get palmaresEyebrow;
+
+  /// No description provided for @palmaresTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get palmaresTitle;
+
+  /// No description provided for @palmaresOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the ranking'**
+  String get palmaresOpen;
+
+  /// No description provided for @palmaresMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get palmaresMenu;
+
+  /// No description provided for @palmaresScopeYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get palmaresScopeYear;
+
+  /// No description provided for @palmaresScopeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking scope'**
+  String get palmaresScopeLabel;
+
+  /// No description provided for @palmaresColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get palmaresColStudent;
+
+  /// No description provided for @palmaresColSex.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex'**
+  String get palmaresColSex;
+
+  /// No description provided for @palmaresColTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get palmaresColTotal;
+
+  /// No description provided for @palmaresColPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'%'**
+  String get palmaresColPercent;
+
+  /// No description provided for @palmaresColPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get palmaresColPlace;
+
+  /// No description provided for @palmaresSexMale.
+  ///
+  /// In en, this message translates to:
+  /// **'M'**
+  String get palmaresSexMale;
+
+  /// No description provided for @palmaresSexFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'F'**
+  String get palmaresSexFemale;
+
+  /// No description provided for @palmaresPlaceTied.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} tied'**
+  String palmaresPlaceTied(int place);
+
+  /// No description provided for @palmaresNotRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ranked'**
+  String get palmaresNotRanked;
+
+  /// No description provided for @palmaresPercentValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} %'**
+  String palmaresPercentValue(String value);
+
+  /// No description provided for @palmaresMaxTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Max {max}'**
+  String palmaresMaxTotal(String max);
+
+  /// No description provided for @palmaresSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{effectif, plural, =1{1 student} other{{effectif} students}} · {classes, plural, =0{none ranked} =1{1 ranked} other{{classes} ranked}}'**
+  String palmaresSummary(int effectif, int classes);
+
+  /// No description provided for @palmaresPartLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{partie}: {branches}'**
+  String palmaresPartLine(String partie, String branches);
+
+  /// No description provided for @palmaresPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the ranking'**
+  String get palmaresPrint;
+
+  /// No description provided for @palmaresPrintFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The ranking PDF could not be retrieved. Try again.'**
+  String get palmaresPrintFailed;
+
+  /// No description provided for @palmaresIdleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class'**
+  String get palmaresIdleTitle;
+
+  /// No description provided for @palmaresIdleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The ranking orders students over the year, a period or a step, subject by subject.'**
+  String get palmaresIdleDescription;
+
+  /// No description provided for @palmaresEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No active student'**
+  String get palmaresEmptyTitle;
+
+  /// No description provided for @palmaresEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This class has no active student to rank.'**
+  String get palmaresEmptyDescription;
+
+  /// No description provided for @palmaresNoGridTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No grading grid'**
+  String get palmaresNoGridTitle;
+
+  /// No description provided for @palmaresNoGridDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This class has no grid yet: no ranking can be computed.'**
+  String get palmaresNoGridDescription;
+
+  /// No description provided for @palmaresChangeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Change class'**
+  String get palmaresChangeClass;
+
+  /// No description provided for @palmaresSelectionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{classe} · {portee}'**
+  String palmaresSelectionSummary(String classe, String portee);
+
+  /// No description provided for @coteFicheAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary sheet'**
+  String get coteFicheAction;
+
+  /// No description provided for @coteFicheBlankShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank'**
+  String get coteFicheBlankShort;
+
+  /// No description provided for @coteFicheFilledShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled'**
+  String get coteFicheFilledShort;
+
+  /// No description provided for @coteFichesClassBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'All blank sheets of the class'**
+  String get coteFichesClassBlank;
+
+  /// No description provided for @coteFichesClassFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'All filled sheets of the class'**
+  String get coteFichesClassFilled;
+
+  /// No description provided for @resultatsDocumentBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another print is being prepared on the server. Try again in a moment.'**
+  String get resultatsDocumentBusy;
+
+  /// No description provided for @resultatsDocumentForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not allowed to get this document.'**
+  String get resultatsDocumentForbidden;
+
+  /// No description provided for @coteFichesUnsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Some marks are not sent yet: a filled sheet will not include them.'**
+  String get coteFichesUnsent;
+
+  /// No description provided for @coteFicheNoCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'No sheet to print: no course is graded on this grid.'**
+  String get coteFicheNoCourse;
+
+  /// No description provided for @coteFicheFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The summary sheet could not be retrieved. Try again.'**
+  String get coteFicheFailed;
+
   /// No description provided for @coteColumnExam.
   ///
   /// In en, this message translates to:

@@ -1,0 +1,324 @@
+{
+  "description": "Implémentation de référence de l'étape à deux notes (TE + EE) / 2 ; écrit etape-vectors.json.\n\nTE depuis des évaluations = règle journalière du bulletin : une seule note NOTEE déjà sur le barème\nvaut ses points ; sinon ratio = Σ poids·round6(points/max) / Σ poids (round6), ABSENT_NON_JUSTIFIE au\ndénominateur seulement, ABSENT_JUSTIFIE et EN_ATTENTE exclus, Σ poids = 0 ⇒ non noté ; TE = ratio × max.\nUne cote TE prime sur les évaluations. TE s'arrondit à 2 décimales (HALF_UP) avant l'étape.\nÉtape = (TE + EE) / 2 HALF_UP 2 ; note absente = 0 et PARTIELLE ; aucune ⇒ null, NON_NOTEE.",
+  "cases": [
+    {
+      "name": "aucune note : étape non notée",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": null,
+        "evaluations": [],
+        "evalEtape": null
+      },
+      "expected": {
+        "totalEpreuves": null,
+        "etape": null,
+        "statut": "NON_NOTEE"
+      }
+    },
+    {
+      "name": "deux cotes",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": "80",
+        "evaluations": [],
+        "evalEtape": "70"
+      },
+      "expected": {
+        "totalEpreuves": "80.00",
+        "etape": "75.00",
+        "statut": "COMPLETE"
+      }
+    },
+    {
+      "name": "TE seule : EE compte 0, partielle",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": "80",
+        "evaluations": [],
+        "evalEtape": null
+      },
+      "expected": {
+        "totalEpreuves": "80.00",
+        "etape": "40.00",
+        "statut": "PARTIELLE"
+      }
+    },
+    {
+      "name": "EE seule : TE compte 0, partielle",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": null,
+        "evaluations": [],
+        "evalEtape": "63"
+      },
+      "expected": {
+        "totalEpreuves": null,
+        "etape": "31.50",
+        "statut": "PARTIELLE"
+      }
+    },
+    {
+      "name": "demi-centime : 66,875 → 66,88",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": "72.5",
+        "evaluations": [],
+        "evalEtape": "61.25"
+      },
+      "expected": {
+        "totalEpreuves": "72.50",
+        "etape": "66.88",
+        "statut": "COMPLETE"
+      }
+    },
+    {
+      "name": "zéro aux deux : notée, complète",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": "0",
+        "evaluations": [],
+        "evalEtape": "0"
+      },
+      "expected": {
+        "totalEpreuves": "0.00",
+        "etape": "0.00",
+        "statut": "COMPLETE"
+      }
+    },
+    {
+      "name": "maximum aux deux",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": "100",
+        "evaluations": [],
+        "evalEtape": "100"
+      },
+      "expected": {
+        "totalEpreuves": "100.00",
+        "etape": "100.00",
+        "statut": "COMPLETE"
+      }
+    },
+    {
+      "name": "TE de deux évaluations de barèmes différents",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": null,
+        "evaluations": [
+          {
+            "poids": 1,
+            "maxPoints": "20",
+            "pointsObtenus": "15",
+            "statut": "NOTEE"
+          },
+          {
+            "poids": 1,
+            "maxPoints": "10",
+            "pointsObtenus": "7",
+            "statut": "NOTEE"
+          }
+        ],
+        "evalEtape": "60"
+      },
+      "expected": {
+        "totalEpreuves": "72.50",
+        "etape": "66.25",
+        "statut": "COMPLETE"
+      }
+    },
+    {
+      "name": "absence non justifiée comptée 0 au TE",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": null,
+        "evaluations": [
+          {
+            "poids": 1,
+            "maxPoints": "20",
+            "pointsObtenus": "18",
+            "statut": "NOTEE"
+          },
+          {
+            "poids": 1,
+            "maxPoints": "20",
+            "pointsObtenus": null,
+            "statut": "ABSENT_NON_JUSTIFIE"
+          }
+        ],
+        "evalEtape": null
+      },
+      "expected": {
+        "totalEpreuves": "45.00",
+        "etape": "22.50",
+        "statut": "PARTIELLE"
+      }
+    },
+    {
+      "name": "absence justifiée seule : TE non noté",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": null,
+        "evaluations": [
+          {
+            "poids": 1,
+            "maxPoints": "20",
+            "pointsObtenus": null,
+            "statut": "ABSENT_JUSTIFIE"
+          }
+        ],
+        "evalEtape": "50"
+      },
+      "expected": {
+        "totalEpreuves": null,
+        "etape": "25.00",
+        "statut": "PARTIELLE"
+      }
+    },
+    {
+      "name": "TE 2/3 arrondi à 66,67 avant l'étape",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": null,
+        "evaluations": [
+          {
+            "poids": 1,
+            "maxPoints": "3",
+            "pointsObtenus": "2",
+            "statut": "NOTEE"
+          }
+        ],
+        "evalEtape": "50"
+      },
+      "expected": {
+        "totalEpreuves": "66.67",
+        "etape": "58.34",
+        "statut": "COMPLETE"
+      }
+    },
+    {
+      "name": "une évaluation sur le barème : ses points",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": null,
+        "evaluations": [
+          {
+            "poids": 1,
+            "maxPoints": "100",
+            "pointsObtenus": "87.5",
+            "statut": "NOTEE"
+          }
+        ],
+        "evalEtape": "12.25"
+      },
+      "expected": {
+        "totalEpreuves": "87.50",
+        "etape": "49.88",
+        "statut": "COMPLETE"
+      }
+    },
+    {
+      "name": "la cote TE prime sur les évaluations",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": "40",
+        "evaluations": [
+          {
+            "poids": 1,
+            "maxPoints": "100",
+            "pointsObtenus": "90",
+            "statut": "NOTEE"
+          }
+        ],
+        "evalEtape": "40"
+      },
+      "expected": {
+        "totalEpreuves": "40.00",
+        "etape": "40.00",
+        "statut": "COMPLETE"
+      }
+    },
+    {
+      "name": "pondération 2:1",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": null,
+        "evaluations": [
+          {
+            "poids": 2,
+            "maxPoints": "20",
+            "pointsObtenus": "10",
+            "statut": "NOTEE"
+          },
+          {
+            "poids": 1,
+            "maxPoints": "20",
+            "pointsObtenus": "20",
+            "statut": "NOTEE"
+          }
+        ],
+        "evalEtape": "80"
+      },
+      "expected": {
+        "totalEpreuves": "66.67",
+        "etape": "73.34",
+        "statut": "COMPLETE"
+      }
+    },
+    {
+      "name": "absence non justifiée seule : TE vaut 0",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": null,
+        "evaluations": [
+          {
+            "poids": 1,
+            "maxPoints": "20",
+            "pointsObtenus": null,
+            "statut": "ABSENT_NON_JUSTIFIE"
+          }
+        ],
+        "evalEtape": null
+      },
+      "expected": {
+        "totalEpreuves": "0.00",
+        "etape": "0.00",
+        "statut": "PARTIELLE"
+      }
+    },
+    {
+      "name": "en attente seule : TE non noté",
+      "input": {
+        "maxJournalier": 100,
+        "coteEpreuves": null,
+        "evaluations": [
+          {
+            "poids": 1,
+            "maxPoints": "20",
+            "pointsObtenus": null,
+            "statut": "EN_ATTENTE"
+          }
+        ],
+        "evalEtape": "90"
+      },
+      "expected": {
+        "totalEpreuves": null,
+        "etape": "45.00",
+        "statut": "PARTIELLE"
+      }
+    },
+    {
+      "name": "maximum journalier 50",
+      "input": {
+        "maxJournalier": 50,
+        "coteEpreuves": "33.5",
+        "evaluations": [],
+        "evalEtape": "41"
+      },
+      "expected": {
+        "totalEpreuves": "33.50",
+        "etape": "37.25",
+        "statut": "COMPLETE"
+      }
+    }
+  ]
+}

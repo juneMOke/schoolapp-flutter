@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
+import 'package:school_app_flutter/features/cotes/domain/services/cote_etape.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_input.dart';
 
 /// Les totaux d'un cours pour un élève, en centièmes.
@@ -102,7 +103,9 @@ int? roundedPercent(int total, int max) =>
 class CoteCalculator {
   const CoteCalculator();
 
-  /// [columns] : les colonnes de la portée, totaux de groupe ignorés.
+  /// [columns] : les colonnes de la portée, colonnes calculées ignorées. Une
+  /// étape dont la portée montre les deux notes compte pour leur moyenne, sur
+  /// son seul maximum ; une note seule (téléphone) compte pour elle-même.
   CoteEleveCalc calcEleve({
     required String studentId,
     required List<CoteCours> cours,
@@ -113,19 +116,33 @@ class CoteCalculator {
     var filled = 0, expected = 0, invalid = 0;
     final parCours = <String, CoteCoursCalc>{};
     final inputs = columns.where((c) => c.isInput).toList(growable: false);
+    final inScope = {for (final c in inputs) c.id};
     for (final course in cours) {
       var courseTotal = 0, courseFilled = 0, courseScope = 0;
       for (final column in inputs) {
         if (!column.appliesTo(course)) continue;
         expected++;
-        final max = column.maxFor(course) * 100;
-        courseScope += max;
         final cell = cells.cell(studentId, course.coursId, column.id);
         if (cell != null && cell.isInvalid) invalid++;
         final value = cell?.countedValue;
-        if (value == null) continue;
-        filled++;
-        courseTotal += toCentis(value);
+        if (value != null) filled++;
+        // L'éval d'une étape montrée en entier compte avec son total épreuves.
+        if (column.isEvalEtape && inScope.contains(column.sousPeriodeId)) {
+          continue;
+        }
+        final max = column.maxFor(course) * 100;
+        courseScope += max;
+        final int? score;
+        if (_pairsWithEval(column, course) && inScope.contains(column.evalId)) {
+          score = etapeOf(
+            value == null ? null : toCentis(value),
+            _centis(cells, studentId, course.coursId, column.evalId!),
+          )?.centis;
+        } else {
+          score = value == null ? null : toCentis(value);
+        }
+        if (score == null) continue;
+        courseTotal += score;
         courseFilled += max;
       }
       total += courseTotal;
@@ -148,8 +165,44 @@ class CoteCalculator {
     );
   }
 
+  /// L'étape d'un cours pour un élève : la moyenne des deux notes si le cours
+  /// a une éval d'étape, sinon son total épreuves seul. [column] : la colonne
+  /// de l'étape, saisie ou calculée.
+  CoteEtape? etape({
+    required String studentId,
+    required CoteCours course,
+    required CoteColumn column,
+    required CoteCellTable cells,
+  }) {
+    final sousPeriodeId = column.kind == CoteColumnKind.periode
+        ? column.id
+        : column.sousPeriodeId;
+    if (sousPeriodeId == null) return null;
+    final te = _centis(cells, studentId, course.coursId, sousPeriodeId);
+    final evalId = column.evalId;
+    if (evalId == null || !course.hasEvalEtape) {
+      return te == null ? null : CoteEtape(te);
+    }
+    return etapeOf(te, _centis(cells, studentId, course.coursId, evalId));
+  }
+
+  static bool _pairsWithEval(CoteColumn column, CoteCours course) =>
+      column.kind == CoteColumnKind.periode &&
+      column.evalId != null &&
+      course.hasEvalEtape;
+
+  static int? _centis(
+    CoteCellTable cells,
+    String studentId,
+    String coursId,
+    String colonneId,
+  ) {
+    final value = cells.cell(studentId, coursId, colonneId)?.countedValue;
+    return value == null ? null : toCentis(value);
+  }
+
   /// La somme d'une colonne sur des cours, en centièmes. Un total de groupe
-  /// additionne les colonnes saisies de son groupe.
+  /// additionne les étapes et l'examen de son groupe.
   int columnSum({
     required String studentId,
     required Iterable<CoteCours> cours,
@@ -166,6 +219,8 @@ class CoteCalculator {
 
   /// Cette somme et le maximum des seules cases remplies, en centièmes : une
   /// colonne à moitié saisie se juge sur ce qui est saisi, comme le pourcentage.
+  /// Une note saisie compte seule ; une colonne d'étape compte la moyenne des
+  /// deux notes ; un total, les étapes et l'examen de son groupe.
   ({int total, int maxFilled}) columnScore({
     required String studentId,
     required Iterable<CoteCours> cours,
@@ -173,18 +228,36 @@ class CoteCalculator {
     required List<CoteColumn> year,
     required CoteCellTable cells,
   }) {
-    final sources = column.isInput
-        ? [column]
-        : year.where((c) => c.isInput && c.periodeId == column.periodeId);
+    final List<CoteColumn> sources = switch (column.kind) {
+      CoteColumnKind.totalGroupe =>
+        year
+            .where(
+              (c) =>
+                  c.periodeId == column.periodeId &&
+                  (c.kind == CoteColumnKind.periode || c.isExamen),
+            )
+            .toList(growable: false),
+      _ => [column],
+    };
     var total = 0, maxFilled = 0;
     for (final course in cours) {
       for (final source in sources) {
         if (!source.appliesTo(course)) continue;
-        final value = cells
-            .cell(studentId, course.coursId, source.id)
-            ?.countedValue;
-        if (value == null) continue;
-        total += toCentis(value);
+        final int? score;
+        if (source.kind == CoteColumnKind.etape ||
+            (column.kind == CoteColumnKind.totalGroupe &&
+                source.kind == CoteColumnKind.periode)) {
+          score = etape(
+            studentId: studentId,
+            course: course,
+            column: source,
+            cells: cells,
+          )?.centis;
+        } else {
+          score = _centis(cells, studentId, course.coursId, source.id);
+        }
+        if (score == null) continue;
+        total += score;
         maxFilled += source.maxFor(course) * 100;
       }
     }

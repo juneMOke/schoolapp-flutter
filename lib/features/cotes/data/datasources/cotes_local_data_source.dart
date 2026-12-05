@@ -91,7 +91,7 @@ class CotesLocalDataSource {
             cell.coursId,
             cell.colonneId,
             classroomId,
-            if (cell.examen) 1 else 0,
+            cell.nature.code,
             cell.cote,
             cell.calculee,
             cell.updatedAtMs,
