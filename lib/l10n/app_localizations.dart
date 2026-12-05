@@ -32455,6 +32455,36 @@ abstract class AppLocalizations {
   /// **'Period {numero}'**
   String coteColumnPeriodLong(int numero);
 
+  /// No description provided for @coteColumnEtape.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} :2'**
+  String coteColumnEtape(String name);
+
+  /// No description provided for @coteColumnEtapeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: average of both marks'**
+  String coteColumnEtapeLong(String name);
+
+  /// No description provided for @coteColumnStepShort.
+  ///
+  /// In en, this message translates to:
+  /// **'S{numero}'**
+  String coteColumnStepShort(int numero);
+
+  /// No description provided for @coteColumnTe.
+  ///
+  /// In en, this message translates to:
+  /// **'TT{numero}'**
+  String coteColumnTe(int numero);
+
+  /// No description provided for @coteColumnTeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests total · {name}'**
+  String coteColumnTeLong(String name);
+
   /// No description provided for @coteColumnEvalEtape.
   ///
   /// In en, this message translates to:
@@ -32466,18 +32496,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Step assessment {numero}'**
   String coteColumnEvalEtapeLong(int numero);
-
-  /// No description provided for @coteColumnEtape.
-  ///
-  /// In en, this message translates to:
-  /// **'S{numero} :2'**
-  String coteColumnEtape(int numero);
-
-  /// No description provided for @coteColumnEtapeLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Step {numero}: average of both marks'**
-  String coteColumnEtapeLong(int numero);
 
   /// No description provided for @coteCellEtapePartielle.
   ///

@@ -55,6 +55,8 @@ List<CoteColumn> yearColumns(CoteClasse classe) {
             groupHasExamen: hasExamen,
             sousPeriodeId: sousPeriode.id,
             evalId: evaluation.id,
+            // Le nom de l'étape : « É1 » devient « É1 :2 ».
+            intitule: sousPeriode.intitule,
           ),
         );
     }

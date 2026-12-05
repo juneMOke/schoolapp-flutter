@@ -21151,6 +21151,31 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String coteColumnEtape(String name) {
+    return '$name :2';
+  }
+
+  @override
+  String coteColumnEtapeLong(String name) {
+    return '$name : moyenne des deux notes';
+  }
+
+  @override
+  String coteColumnStepShort(int numero) {
+    return 'É$numero';
+  }
+
+  @override
+  String coteColumnTe(int numero) {
+    return 'TE$numero';
+  }
+
+  @override
+  String coteColumnTeLong(String name) {
+    return 'Total épreuves · $name';
+  }
+
+  @override
   String coteColumnEvalEtape(int numero) {
     return 'EÉ$numero';
   }
@@ -21158,16 +21183,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String coteColumnEvalEtapeLong(int numero) {
     return 'Éval. étape $numero';
-  }
-
-  @override
-  String coteColumnEtape(int numero) {
-    return 'É$numero :2';
-  }
-
-  @override
-  String coteColumnEtapeLong(int numero) {
-    return 'Étape $numero : moyenne des deux notes';
   }
 
   @override
