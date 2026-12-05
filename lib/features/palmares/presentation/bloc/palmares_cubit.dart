@@ -92,6 +92,7 @@ ResultatsErrorType palmaresErrorType(Failure failure) => switch (failure) {
   ValidationFailure() => ResultatsErrorType.validation,
   UnauthorizedFailure() => ResultatsErrorType.forbidden,
   InvalidCredentialsFailure() => ResultatsErrorType.invalidCredentials,
+  TooManyRequestsFailure() => ResultatsErrorType.busy,
   ServerFailure() => ResultatsErrorType.server,
   StorageFailure() => ResultatsErrorType.storage,
   AuthFailure() => ResultatsErrorType.auth,

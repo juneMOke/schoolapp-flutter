@@ -2103,7 +2103,10 @@ class AppDimensions {
   /// total, le pourcentage et la place.
   static const palmaresColStudent = 220.0;
   static const palmaresColSex = 56.0;
-  static const palmaresColBranch = 72.0;
+
+  /// Le serveur n'a pas d'abréviation : l'en-tête porte le nom de la branche
+  /// (coupé, avec son info-bulle).
+  static const palmaresColBranch = 96.0;
   static const palmaresColTotal = 88.0;
   static const palmaresColPercent = 84.0;
   static const palmaresColPlace = 96.0;

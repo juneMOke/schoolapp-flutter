@@ -235,4 +235,11 @@ void main() {
       },
     );
   });
+
+  test('un 429 se dit « impression en cours », pas une panne', () {
+    expect(
+      palmaresErrorType(const TooManyRequestsFailure()),
+      ResultatsErrorType.busy,
+    );
+  });
 }

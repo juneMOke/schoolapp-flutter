@@ -21171,6 +21171,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coteFichesClassFilled => 'All filled sheets of the class';
 
   @override
+  String get resultatsDocumentBusy =>
+      'Another print is being prepared on the server. Try again in a moment.';
+
+  @override
   String get resultatsDocumentForbidden =>
       'Your account is not allowed to get this document.';
 

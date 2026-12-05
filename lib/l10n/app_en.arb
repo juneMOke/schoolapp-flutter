@@ -11708,6 +11708,7 @@
   "coteFicheFilledShort": "Filled",
   "coteFichesClassBlank": "All blank sheets of the class",
   "coteFichesClassFilled": "All filled sheets of the class",
+  "resultatsDocumentBusy": "Another print is being prepared on the server. Try again in a moment.",
   "resultatsDocumentForbidden": "Your account is not allowed to get this document.",
   "coteFichesUnsent": "Some marks are not sent yet: a filled sheet will not include them.",
   "coteFicheFailed": "The summary sheet could not be retrieved. Try again.",

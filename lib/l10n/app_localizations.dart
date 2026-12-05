@@ -32701,6 +32701,12 @@ abstract class AppLocalizations {
   /// **'All filled sheets of the class'**
   String get coteFichesClassFilled;
 
+  /// No description provided for @resultatsDocumentBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another print is being prepared on the server. Try again in a moment.'**
+  String get resultatsDocumentBusy;
+
   /// No description provided for @resultatsDocumentForbidden.
   ///
   /// In en, this message translates to:

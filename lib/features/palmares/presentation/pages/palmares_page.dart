@@ -111,12 +111,11 @@ class _PalmaresPageState extends State<PalmaresPage> {
   void _onDocumentChanged(BuildContext context, PalmaresState state) {
     if (state.documentError != null) {
       final l10n = AppLocalizations.of(context)!;
-      AppSnackBar.showError(
-        context,
-        state.documentError == ResultatsErrorType.forbidden
-            ? l10n.resultatsDocumentForbidden
-            : l10n.palmaresPrintFailed,
-      );
+      AppSnackBar.showError(context, switch (state.documentError) {
+        ResultatsErrorType.forbidden => l10n.resultatsDocumentForbidden,
+        ResultatsErrorType.busy => l10n.resultatsDocumentBusy,
+        _ => l10n.palmaresPrintFailed,
+      });
       return;
     }
     unawaited(_showDocument(context, state));

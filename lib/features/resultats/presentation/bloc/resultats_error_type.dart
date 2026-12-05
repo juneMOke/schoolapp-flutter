@@ -18,6 +18,10 @@ enum ResultatsErrorType {
   forbidden,
   invalidCredentials,
   server,
+
+  /// 429 : le serveur compose déjà un long PDF (un seul à la fois). Plus tard,
+  /// d'un geste de l'utilisateur, jamais en boucle.
+  busy,
   storage,
   auth,
   unknown,

@@ -21312,6 +21312,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteFichesClassFilled => 'Toutes les fiches remplies de la classe';
 
   @override
+  String get resultatsDocumentBusy =>
+      'Une autre impression est en cours sur le serveur. Réessayez dans un instant.';
+
+  @override
   String get resultatsDocumentForbidden =>
       'Votre compte n\'a pas le droit d\'obtenir ce document.';
 
