@@ -806,3 +806,88 @@ suivent les patrons du module) :
   change ; une photo de bon reste. À trancher en revue (DEP-22) : une photo
   de bon n'est pas une donnée personnelle, mais un bon abandonné laisse un
   fichier derrière lui.
+
+---
+
+# Partie IV — v4 : le tableau de bord calculé par le serveur
+
+> Rédigé le 2026-12-05 sur `feat/expense-dashboard-server` (base `origin/main`
+> 5fe6f947). Contrat : `eteelo-backend/DEPENSES_TABLEAU_CONTRAT_BACK.md`,
+> PR back **#257** (`feat/expense-dashboard`), `openApi.yaml` (tag Expenses,
+> `ExpenseDashboardResponse`). Audit DEP-01 (P0), DEP-06, DEP-07, DEP-08.
+> Décision du user (2026-12-05) : le serveur calcule, la tablette affiche —
+> comme Frais, Recouvrement, Trésorerie et Paie.
+
+## 23. Ce qui change
+
+| Avant (V1 → v3) | Après (v4) |
+|---|---|
+| Agrégats calculés sur la table locale (`ExpenseDashboardView`) | `GET /api/v1/expense-stats/dashboard`, en ligne, rien en cache |
+| « Total dépensé » = `APPROVED` + `PAID` sur `expenseDate` (DEP-01 : 264,50 $ « dépensés » sans rien de payé) | **Décaissé** (`PAID`, sur `paidOn`), **Engagé** (`APPROVED`, sur `expenseDate`), **Total** (les deux), **En attente** à part (DEP-06) |
+| Lecture en dollars au taux du jour, tri « par nombre » sans taux | **Aucune conversion** : une ligne par devise, CDF puis USD (puis une autre devise rencontrée), jamais additionnées |
+| « Restant à payer » = approuvées **de la période** | **Reste à payer** = stock de toutes les `APPROVED`, à l'instant (`backlog`) |
+| Dépôts en banque comptés comme dépenses | `BANK_DEPOSIT` hors de tout total, montré à part (`transfers`, DEP-07) |
+| — | Part de « Divers » (`miscShare`), alerte à **15 %** côté tablette (DEP-08) |
+| Pas d'heure | « Situation à {heure} » (`context.generatedAt`) |
+
+Le **registre** et la **file** ne changent pas : toujours 100 % locaux.
+
+## 24. Décisions front v4 (F49 → F59)
+
+- **F49 — Source.** `ExpenseDashboardApi` en Dio direct (patron de
+  `FeesDashboardApi`), dépôt `guardOnline`, décodage strict (un champ
+  obligatoire absent ⇒ échec, jamais un tableau à zéro). **Chiffres serveur
+  seuls** : rien de local superposé, pas de cache (hors ligne ⇒ état d'erreur
+  réseau avec « Réessayer »).
+- **F50 — Période.** On garde `ExpensePeriod` et `ExpensePeriodMemory` (la
+  période reste partagée avec le registre). Traduction : `day` → `date`,
+  `week` → `week` ISO `AAAA-Www`, `month` → `month`, `schoolYear` → `year` +
+  `academicYearId`. L'année en cours part sans id (le serveur prend la
+  courante) ; l'année précédente part avec l'id de
+  `AcademicYearContextRepository.loadPreviousContext()` ; au-delà, la flèche
+  « ‹ » est **désactivée** sur le tableau de bord (option `canGoBack` de
+  `ExpensePeriodBar`, vraie par défaut : le registre ne change pas).
+- **F51 — Fenêtre affichée.** Une fois les chiffres reçus, la barre de période
+  affiche les bornes **du serveur** (`context.periodStart/periodEnd`) : l'année
+  du serveur commence au 1er du mois de rentrée, pas au jour exact de la
+  rentrée locale.
+- **F52 — Bandeau.** Quatre cartes, une **ligne par devise** :
+  Décaissé · Engagé · Total (sous-ligne : tendance par devise, à durée égale,
+  règles de `/fees`) · Reste à payer (stock ; sous-ligne : la plus ancienne).
+- **F53 — Évolution.** Un graphique **par devise** (côte à côte dès
+  `AppBreakpoints.sideBySideMin`), barres **empilées** décaissé (terre cuite)
+  + engagé (ocre), clé du jour mise en avant, clés > `today` à zéro.
+  Libellés tirés des clés du serveur (`AAAA-MM-JJ` ou `AAAA-MM`).
+- **F54 — Répartition.** Par devise : anneau + légende (6 postes, toucher un
+  poste ouvre le registre filtré sur ce type). La carte « 5 postes les plus
+  coûteux » fusionne dans la légende (même classement, désormais par devise).
+  Libellé : celui du référentiel local (`ref_expense_types`) s'il existe, sinon
+  celui du serveur.
+- **F55 — Encarts.** « Où part l'argent » (3 premiers postes par devise +
+  alerte Divers ≥ 15 %) · « Ce qui reste à régler » (stock + plus ancienne :
+  numéro, date, montant) · « À côté du total » (en attente de décision,
+  dépôts en banque, dont avances au personnel, déclarations à viser /
+  signalées).
+- **F56 — Heure et date de paiement.** Sous la barre : « Situation à
+  {heure} » et une note : le décaissé est compté au **jour civil** du paiement,
+  pas à la journée de caisse (un paiement du dimanche ou après clôture peut
+  différer d'un jour des rapports RJ/RH).
+- **F57 — Vide.** Rien dans aucune devise (total, en attente, dépôts) ⇒ le
+  bandeau reste (le reste à payer est un stock) et `EteeloEmptyResult`
+  remplace graphiques et répartition, avec les mêmes issues qu'avant.
+- **F58 — Ce qui disparaît.** `ExpenseDashboardView` (projection),
+  `ExpenseSeriesBuilder`, `comparisonOf`, `expenseVariationPercent`, la note de
+  taux et l'encart « Lecture bi-devise » du tableau de bord ; leurs tests.
+- **F59 — Lot annexe.** Composant partagé `DashboardSituationNote` (« Situation
+  à {heure} ») ; `situationAt` lu et affiché sur Boutique, Personnel, Présences
+  du personnel et Trésorerie (vue d'ensemble).
+
+## 25. Lots v4
+
+| Lot | Contenu | État |
+|---|---|---|
+| DEP-23 | Données : entités, lecture du fil, API, dépôt, DI, endpoint ; tests du fil | à faire |
+| DEP-24 | Cubit : période → requête, ancre d'année, un seul appel en vol ; tests | à faire |
+| DEP-25 | Écran : bandeau, évolution, répartition, encarts, états, l10n ; suppression du calcul local ; tests | à faire |
+| DEP-26 | Lot annexe « Situation à » (F59) | à faire |
+| DEP-27 | Revue adversariale et corrections | à faire |

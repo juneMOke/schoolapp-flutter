@@ -19,6 +19,8 @@ import 'package:school_app_flutter/features/expense/data/local/expense_type_dao.
 import 'package:school_app_flutter/features/expense/data/local/expense_write_dao.dart';
 import 'package:school_app_flutter/features/expense/data/repositories/expense_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/expense/data/repositories/expense_repository_impl.dart';
+import 'package:school_app_flutter/features/expense/data/stats/expense_stats_api.dart';
+import 'package:school_app_flutter/features/expense/data/stats/expense_stats_repository_impl.dart';
 import 'package:school_app_flutter/features/expense/data/sync/expense_gesture_outbox_handler.dart';
 import 'package:school_app_flutter/features/expense/data/sync/expense_outbox_handler.dart';
 import 'package:school_app_flutter/features/expense/data/sync/expense_pull_handler.dart';
@@ -27,6 +29,7 @@ import 'package:school_app_flutter/features/expense/data/sync/expense_withdrawal
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_pull_repository.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_advance_guard.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_repository.dart';
+import 'package:school_app_flutter/features/expense/domain/repositories/expense_stats_repository.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/declare_expense_use_case.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/expense_write_use_cases.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/find_expense_use_case.dart';
@@ -147,6 +150,16 @@ void registerExpenseOffline(GetIt getIt) {
       source: getIt<ExpenseSnapshotSource>(),
       gesture: getIt<ApplyExpenseGestureUseCase>(),
       thread: getIt<LoadExpenseThreadUseCase>(),
+    ),
+  );
+  // ── Tableau de bord, calculé par le serveur (v4) ────────────────────────
+  getIt.registerLazySingleton<ExpenseStatsApi>(
+    () => ExpenseStatsApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+  );
+  getIt.registerLazySingleton<ExpenseStatsRepository>(
+    () => ExpenseStatsRepositoryImpl(
+      getIt<ExpenseStatsApi>(),
+      getIt<AcademicYearContextRepository>(),
     ),
   );
   getIt.registerFactory<ExpenseDashboardCubit>(
