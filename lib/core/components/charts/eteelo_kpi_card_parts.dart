@@ -222,7 +222,7 @@ class EteeloKpiCardFilledContent extends StatelessWidget {
                 // en fournit une, et l'encre pleine sinon : le défaut reste
                 // identique à l'octet pour les cartes qui n'en déclarent pas.
                 //
-                // **Le chiffre des caisses Finances** (`FinanceTillCashBoxes`) :
+                // **Le chiffre des pavés Finances** (tuiles du tableau de bord) :
                 // Lora 34, interligne 1,05. Tous les pavés du produit écrivent
                 // ainsi leur chiffre de la même main, caisse comprise.
                 style: AppTextStyles.totalAmountLora.copyWith(

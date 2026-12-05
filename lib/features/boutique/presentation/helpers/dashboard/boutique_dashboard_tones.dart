@@ -6,7 +6,7 @@ import 'package:school_app_flutter/core/theme/color_mix.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 
 /// Les teintes des tableaux du tableau de bord Boutique — **la recette du
-/// tableau des reçus de la caisse Finances** (`FinanceTillTones.tableDesRecus`)
+/// tableau des reçus de la caisse Finances** (ancien `FinanceTillTones.tableDesRecus`, retiré)
 /// : bandeau d'en-tête assombri vers le bleu profond, zébrure, cadre teinté, et
 /// la carte de section du même ton.
 ///

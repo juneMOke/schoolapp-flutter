@@ -6689,133 +6689,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une erreur inattendue est survenue lors du chargement des statistiques.';
 
   @override
-  String get financeStatsDashboardTitle => 'Vue d\'ensemble — Année scolaire';
-
-  @override
-  String get financeStatsSchoolYearUnavailable => 'Année scolaire indisponible';
-
-  @override
-  String financeStatsContextSchoolYear(String schoolYear) {
-    return 'Vue d\'ensemble — Année scolaire $schoolYear';
-  }
-
-  @override
-  String get financeStatsPeriodWeekCurrent => 'Cette semaine';
-
-  @override
-  String get financeStatsPeriodMonthCurrent => 'Ce mois';
-
-  @override
-  String get financeStatsPeriodYearCurrent => 'Cette année';
-
-  @override
-  String financeStatsCurrencyHeading(String currency) {
-    return 'En $currency';
-  }
-
-  @override
-  String get financeStatsNoMovementLabel => 'Aucun mouvement sur la période';
-
-  @override
-  String get financeStatsNoMovementDescription =>
-      'Ni encaissement ni facturation sur cette fenêtre. Élargissez la période pour voir plus loin.';
-
-  @override
-  String get financeStatsKpiCollected => 'Total encaissé';
-
-  @override
-  String get financeStatsKpiExpected => 'Total attendu';
-
-  @override
-  String get financeStatsKpiOutstanding => 'Reste à recouvrer';
-
-  @override
-  String get financeStatsKpiCollectionRate => 'Taux de recouvrement';
-
-  @override
-  String financeStatsKpiRateForCurrency(int rate, String currency) {
-    return '$rate % · $currency';
-  }
-
-  @override
-  String get financeStatsSectionEvolution => 'Évolution des encaissements';
-
-  @override
-  String get financeStatsLegendCurrentPeriod => 'Période en cours';
-
-  @override
-  String get financeStatsLegendOtherPeriods => 'Autres périodes';
-
-  @override
-  String get financeStatsSectionFeeTypeDistribution =>
-      'Répartition par type de frais';
-
-  @override
-  String financeStatsFeeTypeCollected(String amount) {
-    return 'Encaissé : $amount';
-  }
-
-  @override
-  String financeStatsFeeTypeExpected(String amount) {
-    return 'Attendu : $amount';
-  }
-
-  @override
-  String financeStatsFeeTypeRate(int rate) {
-    return 'Taux : $rate%';
-  }
-
-  @override
-  String get financeStatsNoData =>
-      'Aucune donnée disponible pour cette période';
-
-  @override
-  String get financeStatsNoDataHint =>
-      'Essayez une autre période pour afficher davantage d\'informations.';
-
-  @override
   String get financeStatsRetry => 'Réessayer';
-
-  @override
-  String get financeStatsLoadingA11yLabel =>
-      'Chargement des statistiques financières en cours';
-
-  @override
-  String financeStatsHeaderA11yLabel(String schoolYear) {
-    return 'Tableau de bord finance, année scolaire $schoolYear';
-  }
-
-  @override
-  String financeStatsPeriodFilterA11yLabel(String selectedPeriod) {
-    return 'Filtre temporel des statistiques financières, période active : $selectedPeriod';
-  }
-
-  @override
-  String get financeStatsKpiBandA11yLabel =>
-      'Bandeau des indicateurs clés financiers';
-
-  @override
-  String get financeStatsEvolutionChartA11yLabel =>
-      'Graphique d\'évolution des montants encaissés';
-
-  @override
-  String get financeStatsFeeTypeSectionA11yLabel =>
-      'Répartition des montants par type de frais';
-
-  @override
-  String financeStatsFeeTypeItemA11yLabel(
-    String code,
-    String collected,
-    String expected,
-    String outstanding,
-    int rate,
-  ) {
-    return 'Type $code, encaissé $collected, attendu $expected, reste dû $outstanding, taux $rate%';
-  }
-
-  @override
-  String get financeStatsEmptyA11yLabel =>
-      'Aucune donnée financière disponible pour cette période';
 
   @override
   String get financeStatsNetworkError =>
@@ -6892,205 +6766,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce qui est entré dans le tiroir';
 
   @override
-  String financeTillRangeCaptionCustom(String from, String to) {
-    return 'Du $from au $to';
-  }
-
-  @override
-  String financeTillRangeCaptionWindow(String today) {
-    return 'Au $today';
-  }
-
-  @override
-  String get financeTillPeriodCustom => 'Période';
-
-  @override
-  String get financeTillPeriodFrom => 'Du';
-
-  @override
-  String get financeTillPeriodTo => 'Au';
-
-  @override
-  String get financeTillReceiptsHeading => 'Paiements';
-
-  @override
-  String financeTillReceiptsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count paiements',
-      one: '1 paiement',
-      zero: 'Aucun paiement',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get financeTillReceiptsUnit => 'paiement';
-
-  @override
-  String financeTillReceiptsUnsealed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count sans pièce scellée (saisies de rattrapage)',
-      one: '$count sans pièce scellée (saisie de rattrapage)',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get financeTillReceiptsOpenRecord => 'Ouvrir la fiche financière';
-
-  @override
-  String get financeTillReceiptsColumnDate => 'Date';
-
-  @override
-  String get financeTillReceiptsColumnReceipt => 'Reçu';
-
-  @override
-  String get financeTillReceiptsColumnStudent => 'Élève';
-
-  @override
-  String get financeTillReceiptsColumnSource => 'Source';
-
-  @override
-  String get financeTillReceiptsColumnAmount => 'Encaissé';
-
-  @override
-  String get financeTillReceiptsNoNumber => '—';
-
-  @override
-  String get financeTillReceiptsNoStudent => '—';
-
-  @override
-  String financeTillReceiptsCollectedBy(String agent) {
-    return 'encaissé par $agent';
-  }
-
-  @override
-  String financeTillReceiptsCrossed(String amount, String rate) {
-    return 'solde $amount · taux $rate';
-  }
-
-  @override
-  String get financeTillReceiptsLoading => 'Chargement des paiements…';
-
-  @override
-  String get financeTillReceiptsEmpty => 'Aucun paiement sur la période';
-
-  @override
-  String get financeTillReceiptsForbidden =>
-      'Le détail nominatif des paiements demande le droit de lecture des paiements. Les totaux ci-dessus restent lisibles sans lui.';
-
-  @override
-  String get financeTillReceiptsError =>
-      'Les paiements n\'ont pas pu être chargés. Les totaux ci-dessus, eux, sont à jour.';
-
-  @override
-  String get financeTillReceiptsSplitTenderNote =>
-      'Un versement réglé dans les deux devises occupe deux lignes, sous le même numéro de pièce : ce n\'est pas un doublon, c\'est ce que le tiroir contient.';
-
-  @override
-  String get financeTillReportDownload => 'Télécharger';
-
-  @override
-  String get financeTillReportTooltip =>
-      'Télécharger le rapport des paiements de la période';
-
-  @override
-  String get financeTillReportPreparing => 'Préparation…';
-
-  @override
-  String get financeTillReportWaiting => 'Patientez…';
-
-  @override
-  String financeTillReportBusy(int seconds) {
-    String _temp0 = intl.Intl.pluralLogic(
-      seconds,
-      locale: localeName,
-      other:
-          'Un rapport est déjà en préparation. Réessayez dans $seconds secondes.',
-      one:
-          'Un rapport est déjà en préparation. Réessayez dans $seconds seconde.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get financeTillReportForbidden =>
-      'Le rapport des paiements demande le droit de lecture des paiements.';
-
-  @override
-  String get financeTillReportFailed => 'Le rapport n\'a pas pu être produit.';
-
-  @override
-  String financeTillReportTooLarge(int lines, int cap) {
-    final intl.NumberFormat linesNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String linesString = linesNumberFormat.format(lines);
-    final intl.NumberFormat capNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String capString = capNumberFormat.format(cap);
-
-    return 'Cette fenêtre contient $linesString lignes ; le rapport est plafonné à $capString. Resserrez la période.';
-  }
-
-  @override
-  String financeTillEmptyGlobalTitle(String window) {
-    return 'Aucun encaissement · $window';
-  }
-
-  @override
-  String financeTillEmptyGlobalMessage(String window) {
-    return 'Aucun reçu n\'a été émis $window, dans aucune caisse. Élargissez la fenêtre, ou ouvrez la facturation pour enregistrer un paiement.';
-  }
-
-  @override
-  String get financeTillEmptySeeMonth => 'Voir ce mois';
-
-  @override
-  String get financeTillEmptySeeYear => 'Voir cette année';
-
-  @override
-  String get financeTillEmptyOpenBilling => 'Ouvrir la facturation';
-
-  @override
-  String financeTillEmptyCurrencyTitle(String currency) {
-    return 'Caisse $currency vide sur cette période';
-  }
-
-  @override
-  String financeTillEmptyCurrencyMessage(
-    String currency,
-    String window,
-    String others,
-  ) {
-    return 'Aucun paiement n\'a été tendu en $currency $window. $others';
-  }
-
-  @override
-  String financeTillEmptyOtherTill(String amount) {
-    return 'L\'autre caisse a enregistré $amount.';
-  }
-
-  @override
-  String financeTillEmptyOtherTills(String amounts) {
-    return 'Les autres caisses ont enregistré $amounts.';
-  }
-
-  @override
-  String financeTillEmptySeeTill(String currency) {
-    return 'Voir la caisse $currency';
-  }
-
-  @override
-  String financeTillReceiptsCrossedTooltip(String fee, String tendered) {
-    return 'Frais fixé en $fee, réglé en $tendered';
-  }
-
-  @override
   String financeTillRateValue(String base, String value, String quote) {
     return '1 $base = $value $quote';
   }
@@ -7106,308 +6781,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get financeTillRateNoneA11yLabel =>
       'Taux du jour : aucun taux paramétré';
-
-  @override
-  String get financeTillInsightsHeading => 'Lectures & alertes';
-
-  @override
-  String get financeTillInsightAmountSeparator => ' et ';
-
-  @override
-  String get financeTillInsightCrossedTitle => 'Paiements croisés';
-
-  @override
-  String get financeTillInsightCrossedEmpty =>
-      'Aucun paiement croisé : tous les frais ont été réglés dans leur devise d\'origine.';
-
-  @override
-  String financeTillInsightCrossedBody(
-    int count,
-    String amounts,
-    String rateClause,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count versements règlent',
-      one: '$count versement règle',
-    );
-    return '$_temp0 un frais fixé dans l\'autre devise, pour $amounts$rateClause. Un écart de taux au moment du contrôle de caisse vient de là.';
-  }
-
-  @override
-  String financeTillInsightCrossedSingleRate(String rate) {
-    return ', convertis au taux de $rate';
-  }
-
-  @override
-  String financeTillInsightCrossedRateRange(String from, String to) {
-    return ', convertis à des taux de $from à $to';
-  }
-
-  @override
-  String get financeTillInsightBestDayTitle => 'Jour le plus fort';
-
-  @override
-  String financeTillInsightBestDayBody(String day, String amount, int share) {
-    return 'Le $day a rapporté $amount, soit $share % de ce que le graphique dessine — utile pour caler les permanences.';
-  }
-
-  @override
-  String get financeTillInsightBoutiqueTitle => 'Ce que la boutique change';
-
-  @override
-  String financeTillInsightBoutiqueBody(String amount) {
-    return '$amount viennent de la boutique — des achats facultatifs, non facturés : c\'est de la trésorerie, pas le règlement d\'un frais.';
-  }
-
-  @override
-  String get financeTillInsightBoutiqueEmpty =>
-      'Aucune vente boutique sur cette fenêtre : tout ce qui est entré règle un frais facturé.';
-
-  @override
-  String get financeTillInsightTrendTitle => 'Tendance';
-
-  @override
-  String financeTillInsightTrendUp(String currency, int percent) {
-    return 'Caisse $currency en hausse de $percent % par rapport à la période précédente. Le rythme se maintient.';
-  }
-
-  @override
-  String financeTillInsightTrendDown(String currency, int percent) {
-    return 'Caisse $currency en baisse de $percent % par rapport à la période précédente. Vérifiez si une relance est nécessaire.';
-  }
-
-  @override
-  String get financeTillSourceHeading => 'Par source';
-
-  @override
-  String get financeTillSourceHint => 'Frais facturés contre ventes boutique';
-
-  @override
-  String get financeTillSourceFees => 'Frais scolaires';
-
-  @override
-  String get financeTillSourceBoutique => 'Ventes boutique';
-
-  @override
-  String financeTillSourceA11yLabel(String fees, String boutique) {
-    return 'Répartition par source : $fees de frais facturés, $boutique de ventes boutique';
-  }
-
-  @override
-  String get financeTillSourceBoutiqueNote =>
-      'Des achats facultatifs, non facturés : cette part entre en caisse sans solder aucun frais.';
-
-  @override
-  String get financeTillClassroomHeading => 'Par classe';
-
-  @override
-  String financeTillClassroomHint(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Les $count classes les plus contributrices à cette caisse',
-      one: 'La classe la plus contributrice à cette caisse',
-      zero: 'Aucune classe n\'a alimenté cette caisse',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String financeTillClassroomRowA11yLabel(String classroom, String amount) {
-    return '$classroom : $amount';
-  }
-
-  @override
-  String financeTillClassroomUnassigned(String amount) {
-    return '$amount sont entrés sans désigner de classe — une vente boutique n\'a ni élève ni classe. La somme des lignes ci-dessus ne fait donc pas le total de la caisse.';
-  }
-
-  @override
-  String get financeTillClassroomEmpty => 'Aucune classe à classer';
-
-  @override
-  String get financeTillClassroomEmptyHint =>
-      'Rien de ce qui est entré dans cette caisse ne désigne un élève.';
-
-  @override
-  String get financeTillCashBoxesA11yLabel =>
-      'Les caisses de la fenêtre, une par devise, et le nombre de reçus émis';
-
-  @override
-  String financeTillCashBoxLabel(String currency, String window) {
-    return 'Caisse $currency · $window';
-  }
-
-  @override
-  String get financeTillCurrencyNameUsd => 'dollars';
-
-  @override
-  String get financeTillCurrencyNameCdf => 'francs';
-
-  @override
-  String financeTillReceiptCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'reçus',
-      one: 'reçu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String financeTillCashBoxSubline(int count, String unit, String ticket) {
-    return '$count $unit · ticket moyen $ticket';
-  }
-
-  @override
-  String financeTillCashBoxTrend(int percent) {
-    return '$percent % vs période précédente';
-  }
-
-  @override
-  String get financeTillCashBoxNoComparablePeriod =>
-      'Pas de période comparable avant la rentrée';
-
-  @override
-  String get financeTillReceiptsIssuedLabel => 'Reçus émis';
-
-  @override
-  String get financeTillReceiptsIssuedSubline => 'toutes caisses confondues';
-
-  @override
-  String get financeTillDetailHeading => 'Détail de la caisse';
-
-  @override
-  String financeTillCurrencySegment(String symbol, String currency, int count) {
-    return '$symbol $currency ($count)';
-  }
-
-  @override
-  String financeTillCurrencySegmentA11yLabel(
-    String currency,
-    int count,
-    String unit,
-  ) {
-    return 'Caisse $currency, $count $unit';
-  }
-
-  @override
-  String financeTillCurrencySelectorA11yLabel(String currency) {
-    return 'Caisse détaillée : $currency';
-  }
-
-  @override
-  String financeTillBucketsHeading(String currency) {
-    return 'Progression des encaissements · caisse $currency';
-  }
-
-  @override
-  String get financeTillBucketsWindowNote =>
-      'Les tuiles comptent la fenêtre demandée ; la série dessine les sept jours autour, pour qu\'un chiffre du jour se lise contre les précédents.';
-
-  @override
-  String get financeTillReceiptsIssuedMixedNote =>
-      'Un reçu réglé dans les deux devises compte dans chaque caisse, mais n\'est émis qu\'une fois.';
-
-  @override
-  String financeStatsFeeTypeOutstanding(String amount) {
-    return 'Reste dû : $amount';
-  }
-
-  @override
-  String get financeStatsRateNotApplicable => 'Sans objet';
-
-  @override
-  String financeStatsRateNotApplicableForCurrency(String currency) {
-    return 'Sans objet · $currency';
-  }
-
-  @override
-  String get financeStatsFeeTypeRateNotApplicable => 'Taux : sans objet';
-
-  @override
-  String get financeStatsCurrencyNoMovement =>
-      'Aucun mouvement dans cette devise';
-
-  @override
-  String get financeStatsCurrencyNoMovementRecovery =>
-      'Rien n\'a été facturé ni encaissé sur l\'année scolaire.';
-
-  @override
-  String get financeTillPeriodDayCurrent => 'Aujourd\'hui';
-
-  @override
-  String financeTillWindow(String start, String end) {
-    return 'Du $start au $end';
-  }
-
-  @override
-  String financeTillWindowDay(String date) {
-    return 'Journée du $date';
-  }
-
-  @override
-  String financeTillTimeZoneHint(String zone) {
-    return 'Journée à l\'heure de l\'école · $zone';
-  }
-
-  @override
-  String get financeTillSectionBuckets => 'Entrées de caisse';
-
-  @override
-  String get financeTillBucketsChartA11yLabel =>
-      'Graphique des entrées de caisse par intervalle';
-
-  @override
-  String get financeTillImputationHeading => 'Ce que ces versements ont éteint';
-
-  @override
-  String get financeTillImputationHint =>
-      'En devise de créance : ces montants ne s\'additionnent pas à ceux du tiroir.';
-
-  @override
-  String financeTillImputationShare(String label, int share) {
-    return '$label · $share % du total';
-  }
-
-  @override
-  String get financeTillImputationCardHint =>
-      'En devise de créance, jamais converti — ces montants ne s\'additionnent pas à ceux du tiroir.';
-
-  @override
-  String financeTillImputationCardTitle(String currency) {
-    return 'Créances réglées en $currency';
-  }
-
-  @override
-  String financeTillImputationTotal(String amount) {
-    return 'Total imputé · $amount';
-  }
-
-  @override
-  String financeTillImputationSectionA11yLabel(String currency) {
-    return 'Imputation par poste de frais, en $currency';
-  }
-
-  @override
-  String financeTillFeeCodeAmountA11yLabel(String label, String amount) {
-    return '$label : $amount';
-  }
-
-  @override
-  String financeTillFreshnessNotice(String relative) {
-    return 'Arrêté à la dernière synchro · $relative';
-  }
-
-  @override
-  String get financeTillFreshnessNever => 'Jamais synchronisé';
-
-  @override
-  String get financeStatsCurrencyNoMovementTill =>
-      'Rien n\'est entré dans le tiroir sur cette période.';
 
   @override
   String get enrollmentResults => 'Résultats';
@@ -8278,9 +7651,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get enrollmentDashboardEntriesReportTitle => 'Registre des inscrits';
-
-  @override
-  String get financeTillReportTitle => 'Rapport des paiements';
 
   @override
   String get recouvrementRelanceListTitle => 'Liste de relance';
@@ -28290,4 +27660,394 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paymentAnomalyBookReasonOther => 'numéro refusé';
+
+  @override
+  String get feesEyebrow => 'FINANCES';
+
+  @override
+  String get feesTitle => 'Tableau de bord';
+
+  @override
+  String feesSubtitle(String year) {
+    return 'Année scolaire $year · frais scolaires perçus, en dollars et en francs';
+  }
+
+  @override
+  String get feesSubtitleNoYear =>
+      'Frais scolaires perçus, en dollars et en francs';
+
+  @override
+  String get feesLoading => 'Chargement des frais perçus…';
+
+  @override
+  String get feesCurrencyUsd => 'dollars';
+
+  @override
+  String get feesCurrencyCdf => 'francs';
+
+  @override
+  String get feesPeriodA11y => 'Période affichée';
+
+  @override
+  String get feesPeriodDay => 'Aujourd\'hui';
+
+  @override
+  String get feesPeriodWeek => 'Cette semaine';
+
+  @override
+  String get feesPeriodMonth => 'Ce mois';
+
+  @override
+  String get feesPeriodYear => 'Année scolaire';
+
+  @override
+  String get feesPeriodCustom => 'Période';
+
+  @override
+  String get feesPeriodFrom => 'Du';
+
+  @override
+  String get feesPeriodTo => 'Au';
+
+  @override
+  String feesPeriodRange(String from, String to) {
+    return 'du $from au $to';
+  }
+
+  @override
+  String feesComparedTo(String period) {
+    return 'comparé à $period';
+  }
+
+  @override
+  String feesWeekOf(String day) {
+    return 'semaine du $day';
+  }
+
+  @override
+  String get feesKpiBandA11y => 'Frais perçus par devise, et reçus émis';
+
+  @override
+  String feesKpiCollected(String currency) {
+    return '$currency · frais perçus';
+  }
+
+  @override
+  String feesKpiReceiptCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reçus',
+      one: '1 reçu',
+      zero: 'Aucun reçu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feesKpiPrevious(String period, String amount) {
+    return '$period : $amount';
+  }
+
+  @override
+  String get feesKpiReceipts => 'Reçus émis';
+
+  @override
+  String get feesKpiReceiptsSubline => 'toutes devises';
+
+  @override
+  String get feesKpiReceiptsMixed =>
+      'toutes devises · un paiement en \$ et en FC compte une fois';
+
+  @override
+  String get feesTrendNotStarted => 'La période n\'a pas encore commencé';
+
+  @override
+  String get feesTrendBeforeSchoolYear => 'pas de comparaison avant la rentrée';
+
+  @override
+  String feesDailyTitle(String currency) {
+    return 'Frais perçus jour par jour · $currency';
+  }
+
+  @override
+  String get feesDailyLastSevenDays =>
+      '7 derniers jours — aujourd\'hui en relief';
+
+  @override
+  String feesDailyA11y(String currency) {
+    return 'Courbe des frais perçus en $currency, jour par jour';
+  }
+
+  @override
+  String feesDailyEmpty(String currency) {
+    return 'Aucun frais perçu en $currency sur la période';
+  }
+
+  @override
+  String get feesDailyEmptyHint => 'Élargissez la période pour voir plus loin.';
+
+  @override
+  String feesByFeeCodeTitle(String currency) {
+    return 'Par rubrique · $currency';
+  }
+
+  @override
+  String feesByFeeCodeSubtitle(String currency) {
+    return 'Ce qui est entré en $currency, réparti entre les frais réglés';
+  }
+
+  @override
+  String feesByFeeCodeEmpty(String currency) {
+    return 'Rien n\'est entré en $currency';
+  }
+
+  @override
+  String feesByFeeCodeA11y(String currency) {
+    return 'Frais perçus en $currency, par rubrique';
+  }
+
+  @override
+  String feesByFeeCodeRowA11y(String label, String amount, int percent) {
+    return '$label : $amount, $percent % du total';
+  }
+
+  @override
+  String feesShareOfTotal(int percent) {
+    return '$percent % du total';
+  }
+
+  @override
+  String get feesUnallocated => 'Non ventilé';
+
+  @override
+  String get feesEmptyTitle => 'Aucun frais perçu sur la période';
+
+  @override
+  String get feesEmptyMessage =>
+      'Aucun paiement de frais scolaires n\'a été enregistré. Les tuiles restent à zéro pour garder les deux devises en vue.';
+
+  @override
+  String get feesEmptyWidenWeek => 'Voir la semaine';
+
+  @override
+  String get feesEmptyWidenMonth => 'Voir le mois';
+
+  @override
+  String get feesEmptyWidenYear => 'Voir l\'année scolaire';
+
+  @override
+  String get feesInsightBestTitle => 'Jour le plus fort';
+
+  @override
+  String feesInsightBestLine(
+    String when,
+    String amount,
+    int percent,
+    String currency,
+  ) {
+    return 'En $currency : $when, $amount, soit $percent % de ce qui est affiché.';
+  }
+
+  @override
+  String get feesInsightTrendTitle => 'Tendance';
+
+  @override
+  String feesInsightTrendUp(
+    String currency,
+    String percent,
+    String period,
+    String amount,
+  ) {
+    return 'En $currency : en hausse de $percent % par rapport à $period ($amount), à nombre de jours égal.';
+  }
+
+  @override
+  String feesInsightTrendDown(
+    String currency,
+    String percent,
+    String period,
+    String amount,
+  ) {
+    return 'En $currency : en baisse de $percent % par rapport à $period ($amount), à nombre de jours égal.';
+  }
+
+  @override
+  String feesInsightTrendFlat(String currency, String period, String amount) {
+    return 'En $currency : stable par rapport à $period ($amount), à nombre de jours égal.';
+  }
+
+  @override
+  String feesInsightTrendNothingBefore(String currency, String period) {
+    return 'En $currency : rien n\'avait été perçu sur la période comparée ($period).';
+  }
+
+  @override
+  String get feesPaymentsTitle => 'Paiements';
+
+  @override
+  String feesPaymentsLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes',
+      one: '1 ligne',
+      zero: 'Aucune ligne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feesPaymentsUnsealed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sans reçu scellé',
+      one: '$count sans reçu scellé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feesPaymentsEmpty => 'Aucun paiement sur la période';
+
+  @override
+  String get feesPaymentsEmptyFiltered =>
+      'Aucun paiement ne correspond à ces filtres';
+
+  @override
+  String get feesPaymentsForbiddenTitle => 'Liste nominative non autorisée';
+
+  @override
+  String get feesPaymentsForbidden =>
+      'Vous voyez les chiffres, mais pas les noms : la liste des paiements demande un droit de plus. Contactez l\'administrateur.';
+
+  @override
+  String get feesPaymentsMixedNote =>
+      'Un paiement réglé en dollars et en francs apparaît sur deux lignes sous le même numéro de reçu : ce n\'est pas un doublon.';
+
+  @override
+  String get feesColumnDate => 'Date';
+
+  @override
+  String get feesColumnReceipt => 'Reçu';
+
+  @override
+  String get feesColumnStudent => 'Élève';
+
+  @override
+  String get feesColumnSettled => 'Réglé';
+
+  @override
+  String get feesColumnAmount => 'Perçu';
+
+  @override
+  String get feesPaymentNoStudent => 'Élève inconnu';
+
+  @override
+  String get feesPaymentNoNumber => '—';
+
+  @override
+  String get feesPaymentNoClassroom => 'Non affecté';
+
+  @override
+  String feesPaymentCollectedBy(String name) {
+    return 'encaissé par $name';
+  }
+
+  @override
+  String feesPillPaid(String label) {
+    return '$label · soldé';
+  }
+
+  @override
+  String feesPillPartial(String label) {
+    return '$label · acompte';
+  }
+
+  @override
+  String get feesPillReconstructedHint =>
+      'État de la rubrique juste après ce paiement, relu avec l\'attendu d\'aujourd\'hui. Le reçu imprimé garde l\'état du jour.';
+
+  @override
+  String get feesFilterSearch => 'Rechercher';
+
+  @override
+  String get feesFilterSearchHint => 'Élève ou n° de reçu';
+
+  @override
+  String get feesFilterCurrency => 'Devise';
+
+  @override
+  String get feesFilterAllCurrencies => 'Toutes';
+
+  @override
+  String get feesFilterClassroom => 'Classe';
+
+  @override
+  String get feesFilterAllClassrooms => 'Toutes';
+
+  @override
+  String get feesFilterUnassigned => 'Non affectés';
+
+  @override
+  String get feesFilterUnknown => 'Classe d\'une autre année';
+
+  @override
+  String get feesFilterFeeCode => 'Rubrique';
+
+  @override
+  String get feesFilterAllFeeCodes => 'Toutes';
+
+  @override
+  String get feesExportTitle => 'Frais perçus — liste des paiements';
+
+  @override
+  String get feesExportReference => 'Rapport des frais perçus';
+
+  @override
+  String feesExportReferenceNumber(String number) {
+    return 'Rapport des frais perçus n° $number';
+  }
+
+  @override
+  String get feesExportNothing => 'Aucun paiement à exporter';
+
+  @override
+  String get feesExportFailed => 'Export impossible';
+
+  @override
+  String feesExportTooLarge(int lines, int cap) {
+    return '$lines lignes : le PDF s\'arrête à $cap. Resserrez la période ou les filtres, ou prenez l\'Excel, qui n\'a pas de plafond.';
+  }
+
+  @override
+  String feesExportBusy(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other:
+          'Un rapport est déjà en préparation. Réessayez dans $seconds secondes.',
+      one:
+          'Un rapport est déjà en préparation. Réessayez dans $seconds seconde.',
+      zero: 'Un rapport est déjà en préparation. Réessayez dans un instant.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feesPercentSigned(String sign, String value) {
+    return '$sign$value %';
+  }
+
+  @override
+  String feesPaymentsRange(int from, int to, int total) {
+    return '$from–$to sur $total lignes';
+  }
+
+  @override
+  String get feesFiltersReset => 'Effacer les filtres';
+
+  @override
+  String get feesDailyBandCaption => 'au total sur la courbe';
 }

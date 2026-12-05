@@ -110,8 +110,9 @@ class AppConstants {
   /// celle que le serveur pose en `Retry-After`.
   ///
   /// Dictée par le protocole, pas par la motion : c'est pourquoi elle vit ici
-  /// et non avec les jetons d'animation (cf.
-  /// [financeTillReportRetryFallback]).
+  /// et non avec les jetons d'animation (le contrôle `check_motion_tokens.sh`
+  /// interdit les `Duration()` sous `features/*/presentation`), qui
+  /// l'exposeraient à être réglée pour la fluidité et à diverger du serveur.
   static const Duration enrollmentEntriesReportRetryFallback = Duration(
     seconds: 60,
   );
@@ -253,69 +254,46 @@ class AppConstants {
   /// Taille d'une page de la liste nominative (R9).
   static const int recoveryStudentsPageSize = 10;
 
-  /// Le flux : ce qui est entré en caisse sur la fenêtre — frais scolaires
-  /// **et ventes boutique**. `period` (`day` par défaut) `day|week|month|year`,
-  /// et une ancre facultative (`date`, `month`, `week`) que le serveur REFUSE
-  /// en 400 si elle ne correspond pas à la période demandée.
-  static const String financeTillStatsEndpoint = '/api/v1/finance-stats/till';
+  // ── Frais scolaires ▸ Tableau de bord — ce qui a été PERÇU ────────────────
+  //
+  // Frais seuls (jamais la boutique), en devise REÇUE, sans aucune conversion,
+  // paiements non annulés, toutes années scolaires confondues : un arriéré N-1
+  // payé aujourd'hui compte aujourd'hui. `/finance-stats/till` reste la lecture
+  // du tiroir (Trésorerie, résumé quotidien) et peut donc différer d'un jour.
+  // Contrat : `eteelo-backend/FRAIS_SCOLAIRES_TABLEAU_CONTRAT_BACK.md`.
 
-  /// La table **nominative** des reçus d'une caisse.
-  ///
-  /// ⚠️ **Deux permissions**, pas une : `finance.stats.read` **et**
-  /// `finance.payment.read`. Ces lignes portent des noms d'élèves et de
-  /// caissiers ; les servir sous le seul droit de pilotage donnerait le
-  /// nominatif à qui ne détient que les agrégats. Un porteur du pilotage seul
-  /// reçoit donc 200 sur `/till` et **403 ici** — c'est voulu, et c'est
-  /// pourquoi cet appel vit dans son propre BLoC : les cartes restent à
-  /// l'écran, seule la table dit ce qui lui manque.
-  ///
-  /// `currency` est **obligatoire** : la table décrit une caisse. Sans elle le
-  /// serveur répond 400, plutôt qu'une page vraisemblable scopée sur rien dont
-  /// le `totalElements` compterait à travers les caisses.
-  ///
-  /// La taille de page est bornée à 100, et un dépassement part en **400** —
-  /// pas en écrêtage silencieux, qui ferait conclure d'une réponse courte que
-  /// la fenêtre est creuse.
-  static const String financeTillReceiptsEndpoint =
-      '/api/v1/finance-stats/till/receipts';
+  /// Tuiles, tendance, série et « par rubrique », sous `finance.stats.read`.
+  /// Les filtres de la liste ne s'y appliquent pas.
+  static const String feesDashboardEndpoint =
+      '/api/v1/finance-stats/fees/dashboard';
 
-  /// Le **rapport d'encaissements** de la fenêtre, en PDF paginé et scellé.
-  ///
-  /// Même fenêtre et mêmes paramètres de période que la table, à une exception
-  /// près qui gouverne toute l'interface : ⚠️ **`currency` y est OBLIGATOIRE**,
-  /// là où la table l'a rendue facultative. Le document se nomme d'après une
-  /// caisse et son total de pied ne vaut que sur une seule unité — on ne
-  /// totalise pas des dollars avec des francs. Un écran qui montre « toutes les
-  /// caisses » doit donc **désigner une caisse** au moment de télécharger.
-  ///
-  /// ⚠️ **Pièce numérotée mais NON archivée** : le serveur n'en garde pas les
-  /// octets, et redemander le même rapport en produit un nouveau, sous un
-  /// nouveau numéro. Il n'y a donc rien à mettre en cache, et pas de
-  /// « re-téléchargement » à offrir.
-  ///
-  /// ⚠️ **Plafonné à 5 000 lignes**, refusé en 400 au-delà plutôt que tronqué —
-  /// le refus porte le compte réel. La sortie de secours est l'export CSV
-  /// voisin, sans plafond.
-  ///
-  /// ⚠️ **Un rendu à la fois côté serveur** : un second appel concurrent part
-  /// en 429 avec `Retry-After`. Le bouton se désarme pendant la préparation.
-  static const String financeTillReceiptsReportEndpoint =
-      '/api/v1/finance-stats/till/receipts.pdf';
+  /// La liste des lignes d'encaissement, filtrée. ⚠️ **Deux permissions** :
+  /// `finance.stats.read` et `finance.payment.read` — elle porte des noms.
+  static const String feesPaymentsEndpoint =
+      '/api/v1/finance-stats/fees/payments';
 
-  /// L'attente retenue quand un 429 du rapport n'annonce pas la sienne.
-  ///
-  /// C'est la valeur que le serveur pose lui-même en `Retry-After` ; elle n'est
-  /// reprise ici que pour le cas où l'en-tête manque, où l'écran doit bien
-  /// choisir quelque chose.
-  ///
-  /// ⚠️ **Ce n'est pas un jeton de motion, et elle vit ici pour ça.** Le
-  /// contrôle `check_motion_tokens.sh` interdit les `Duration()` sous
-  /// `features/*/presentation`, à juste titre : une durée d'interface doit
-  /// pouvoir se retoucher d'un seul endroit. Celle-ci n'en est pas une — elle
-  /// est dictée par le protocole, et la ranger avec les animations
-  /// (`actionCooldown` vaut 600 ms) l'exposerait à être réglée pour des raisons
-  /// de fluidité, ce qui la ferait diverger du serveur en silence.
-  static const Duration financeTillReportRetryFallback = Duration(seconds: 60);
+  /// Pièce RP numérotée, non archivée, sur les mêmes filtres que la liste ;
+  /// 429 pendant un rendu, 400 `REPORT_LINE_CAP` au-delà de 5 000 lignes.
+  static const String feesPaymentsPdfEndpoint =
+      '/api/v1/finance-stats/fees/payments.pdf';
+
+  /// Classeur, un onglet par devise, sans plafond de lignes.
+  static const String feesPaymentsXlsxEndpoint =
+      '/api/v1/finance-stats/fees/payments.xlsx';
+
+  /// Taille de page de la liste : ce que la maquette pagine (« 1–8 sur 34 »).
+  /// Le serveur borne de 1 à 100 et refuse au-delà, sans écrêter.
+  static const int feesPaymentsPageSize = 8;
+
+  /// L'attente annoncée quand un 429 de l'export n'a pas de `Retry-After` :
+  /// celle que le serveur pose lui-même. Dictée par le protocole, pas par la
+  /// motion — d'où sa place ici, hors des jetons d'animation.
+  static const Duration feesExportRetryFallback = Duration(seconds: 60);
+
+  /// Pause après la dernière frappe de la recherche avant de relire la liste.
+  static const Duration feesPaymentsSearchDebounce = Duration(
+    milliseconds: 400,
+  );
 
   // ── Continuité des tickets RC — l'attente du numéro définitif ──────────────
 
@@ -1261,7 +1239,7 @@ class AppConstants {
   static const Duration boutiqueSalesReportTimeout = Duration(seconds: 60);
 
   /// L'attente retenue quand un 429 du rapport n'annonce pas la sienne (cf.
-  /// [financeTillReportRetryFallback]).
+  /// [enrollmentEntriesReportRetryFallback]).
   static const Duration boutiqueSalesReportRetryFallback = Duration(
     seconds: 60,
   );

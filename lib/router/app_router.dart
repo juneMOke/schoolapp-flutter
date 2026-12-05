@@ -42,8 +42,7 @@ import 'package:school_app_flutter/features/finance/presentation/pages/facturati
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/recouvrement_dashboard_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/finance_feature_scope.dart';
-import 'package:school_app_flutter/features/finance/presentation/pages/finance_stats_dashboard_page.dart';
-import 'package:school_app_flutter/features/finance/presentation/pages/finance_stats_dashboard_scope.dart';
+import 'package:school_app_flutter/features/fees_dashboard/presentation/pages/fees_dashboard_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/tickets_to_print_page.dart';
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_page.dart';
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_settings_page.dart';
@@ -441,9 +440,7 @@ class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutesNames.financesDashboard,
-          builder: (context, state) => const FinanceStatsDashboardScope(
-            child: FinanceStatsDashboardPage(),
-          ),
+          builder: (context, state) => const FeesDashboardPage(),
         ),
         GoRoute(
           path: AppRoutesNames.facturations,

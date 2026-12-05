@@ -5,7 +5,7 @@ import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/s
 /// serveur.
 ///
 /// - **Seuls les seaux où l'on a vendu se dessinent** — heure, jour ou mois.
-///   C'est la règle de la caisse Finances (`FinanceTillBucketsSection`),
+///   C’était la règle de l’ancienne caisse Finances (retirée),
 ///   tranchée par le porteur : un axe de trente jours dont vingt à zéro
 ///   noierait les jours de vente. Prix connu : l'axe n'est plus régulier dans
 ///   le temps, deux barres voisines peuvent être séparées d'un jour ou de six.

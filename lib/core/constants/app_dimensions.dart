@@ -600,6 +600,11 @@ class AppDimensions {
   static const enrollmentDashboardSplitBarHeight = 16.0;
   static const enrollmentDashboardRowBarHeight = 9.0;
   static const enrollmentDashboardRowLabelWidth = 132.0;
+
+  /// Pastille d'une liste (`EteeloTonePill`) : arrondi plein, icône.
+  static const tonePillRadius = 999.0;
+  static const tonePillIconSize = 13.0;
+
   static const enrollmentDashboardPillRadius = 999.0;
 
   /// Rythme : barres à coins doux.
@@ -641,8 +646,6 @@ class AppDimensions {
 
   static const enrollmentDashboardInsightMinWidth = 250.0;
 
-  /// Carte « ce que les chiffres veulent dire » de la caisse (`flex 1 1 260`).
-  static const financeTillInsightMinWidth = 260.0;
   static const enrollmentDashboardInsightBadgeSize = 28.0;
 
   // ── Dépenses (spec « Dépenses ▸ Frais de fonctionnement ») ────────────────
@@ -2066,4 +2069,33 @@ class AppDimensions {
   static const dossierLabelLetterSpacing = 0.8;
   static const dossierTitleLetterSpacing = 1.6;
   static const dossierSchoolingBoxMinHeight = 68.0;
+
+  // ── Frais scolaires ▸ Tableau de bord ──────────────────────────────────────
+
+  /// Plancher d'une barre « par rubrique » : une rubrique à 1 % reste visible.
+  static const feesFeeCodeMinBarFraction = 0.02;
+
+  /// Les pastilles « Rubrique · soldé » d'une ligne de la liste.
+  static const feesStatusPillDot = 6.0;
+  static const feesStatusPillRadius = 999.0;
+  static const feesStatusPillVerticalPadding = 2.0;
+
+  /// Largeur plancher d'une liste de choix des filtres, et de la recherche.
+  static const feesFilterMinWidth = 180.0;
+  static const feesSearchMinWidth = 260.0;
+
+  /// Marge de l'axe des montants de la courbe jour par jour (« 8,7 M FC »).
+  static const feesChartLeftAxis = 64.0;
+
+  /// Le calendrier devant la légende de la période.
+  static const feesCaptionIcon = 15.0;
+
+  /// Les colonnes de la liste des paiements, au modèle de la liste nominative
+  /// des inscriptions ; l'élève prend le reste, et la ligne défile de côté
+  /// sous la largeur plancher.
+  static const feesColDate = 112.0;
+  static const feesColReceipt = 124.0;
+  static const feesColSettled = 230.0;
+  static const feesColAmount = 128.0;
+  static const feesTableMinWidth = 860.0;
 }
