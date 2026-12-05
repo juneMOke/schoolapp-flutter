@@ -21162,7 +21162,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String coteColumnEtape(int numero) {
-    return 'Ét. $numero';
+    return 'É$numero :2';
   }
 
   @override
@@ -21239,7 +21239,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String palmaresSummary(int effectif, int classes) {
-    return '$effectif élèves · $classes classés';
+    String _temp0 = intl.Intl.pluralLogic(
+      effectif,
+      locale: localeName,
+      other: '$effectif élèves',
+      one: '1 élève',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classés',
+      one: '1 classé',
+      zero: 'aucun classé',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -21297,6 +21310,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteFichesClassFilled => 'Toutes les fiches remplies de la classe';
+
+  @override
+  String get resultatsDocumentForbidden =>
+      'Votre compte n\'a pas le droit d\'obtenir ce document.';
+
+  @override
+  String get coteFichesUnsent =>
+      'Des notes ne sont pas encore envoyées : une fiche remplie ne les contiendra pas.';
 
   @override
   String get coteFicheFailed =>

@@ -32470,7 +32470,7 @@ abstract class AppLocalizations {
   /// No description provided for @coteColumnEtape.
   ///
   /// In en, this message translates to:
-  /// **'St. {numero}'**
+  /// **'S{numero} :2'**
   String coteColumnEtape(int numero);
 
   /// No description provided for @coteColumnEtapeLong.
@@ -32602,7 +32602,7 @@ abstract class AppLocalizations {
   /// No description provided for @palmaresSummary.
   ///
   /// In en, this message translates to:
-  /// **'{effectif} students · {classes} ranked'**
+  /// **'{effectif, plural, =1{1 student} other{{effectif} students}} · {classes, plural, =0{none ranked} =1{1 ranked} other{{classes} ranked}}'**
   String palmaresSummary(int effectif, int classes);
 
   /// No description provided for @palmaresPartLine.
@@ -32700,6 +32700,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All filled sheets of the class'**
   String get coteFichesClassFilled;
+
+  /// No description provided for @resultatsDocumentForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not allowed to get this document.'**
+  String get resultatsDocumentForbidden;
+
+  /// No description provided for @coteFichesUnsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Some marks are not sent yet: a filled sheet will not include them.'**
+  String get coteFichesUnsent;
 
   /// No description provided for @coteFicheFailed.
   ///

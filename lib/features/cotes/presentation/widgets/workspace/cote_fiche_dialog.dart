@@ -13,6 +13,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/fiche_centralisatrice_cubit.dart';
+import 'package:school_app_flutter/features/resultats/presentation/bloc/resultats_error_type.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Choisit une fiche centralisatrice (vierge ou remplie, un cours ou toute la
@@ -21,6 +22,7 @@ Future<void> showCoteFicheDialog(
   BuildContext context, {
   required String classroomId,
   required CoteClasse classe,
+  bool unsent = false,
 }) async {
   final size = MediaQuery.sizeOf(context);
   final document = await showEteeloAdaptiveDialog<PrintableDocument>(
@@ -32,7 +34,11 @@ Future<void> showCoteFicheDialog(
         clipBehavior: Clip.antiAlias,
         maxWidth: AppDimensions.coursReleveModalMaxWidth,
         maxHeight: size.height * AppDimensions.dialogMaxHeightRatio,
-        child: _FicheContent(classroomId: classroomId, classe: classe),
+        child: _FicheContent(
+          classroomId: classroomId,
+          classe: classe,
+          unsent: unsent,
+        ),
       ),
     ),
   );
@@ -48,7 +54,15 @@ class _FicheContent extends StatefulWidget {
   final String classroomId;
   final CoteClasse classe;
 
-  const _FicheContent({required this.classroomId, required this.classe});
+  /// Des notes attendent encore d'être envoyées : la fiche remplie ne les
+  /// contiendra pas.
+  final bool unsent;
+
+  const _FicheContent({
+    required this.classroomId,
+    required this.classe,
+    required this.unsent,
+  });
 
   @override
   State<_FicheContent> createState() => _FicheContentState();
@@ -96,10 +110,22 @@ class _FicheContentState extends State<_FicheContent> {
                 ),
               ],
             ),
+            if (widget.unsent && !_vierge) ...[
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                l10n.coteFichesUnsent,
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ],
             if (state.error != null) ...[
               const SizedBox(height: AppSpacing.md),
               Text(
-                l10n.coteFicheFailed,
+                // Un refus de droit ne s'arrange pas en réessayant.
+                state.error == ResultatsErrorType.forbidden
+                    ? l10n.resultatsDocumentForbidden
+                    : l10n.coteFicheFailed,
                 style: AppTypography.bodySmall.copyWith(color: AppColors.error),
               ),
             ],

@@ -66,15 +66,17 @@ class PeriodeScolaireModel extends Equatable {
       courant: json['courant'] == true,
       sousPeriodes: [
         for (final raw in (json['sousPeriodes'] as List<dynamic>?) ?? const [])
-          if (raw is Map<String, dynamic> &&
-              raw['id'] is String &&
-              (raw['id'] as String).isNotEmpty)
-            SousPeriodeResume(
-              id: raw['id'] as String,
-              ordre: _firstInt(raw, const ['ordre']) ?? 0,
-              statut: StatutPeriodeX.fromApiValue(raw['statut'] as String?),
-              intitule: intituleColonneFromJson(raw),
-            ),
+          if (raw is Map<String, dynamic>)
+            // Le serveur nomme l'id `sousPeriodeId` (`SousPeriodeResumeDto`).
+            if (_firstString(raw, const ['sousPeriodeId', 'id']) case final id?)
+              SousPeriodeResume(
+                id: id.trim(),
+                ordre: _firstInt(raw, const ['ordre']) ?? 0,
+                statut: StatutPeriodeX.fromApiValue(
+                  _firstString(raw, const ['statut']),
+                ),
+                intitule: intituleColonneFromJson(raw),
+              ),
       ],
     );
   }

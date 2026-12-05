@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/network/api_error_parser.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/palmares/data/palmares_wire.dart';
 import 'package:school_app_flutter/features/palmares/data/resultats_editions_api.dart';
@@ -46,9 +47,9 @@ class ResultatsEditionsRepositoryImpl implements ResultatsEditionsRepository {
     try {
       return Right(await call());
     } on DioException catch (e) {
-      final error = e.error;
-      if (error is Failure) return Left(error);
-      return const Left(NetworkFailure('Network error occurred'));
+      // Un statut que l'intercepteur ne traduit pas (406, 415…) reste une
+      // réponse du serveur, pas une panne de réseau.
+      return Left(ApiErrorParser.failureOf(e));
     } on FormatException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (_) {

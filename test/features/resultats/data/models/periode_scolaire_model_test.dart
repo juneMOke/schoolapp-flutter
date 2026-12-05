@@ -100,7 +100,7 @@ void main() {
       'ordre': 1,
       'sousPeriodes': [
         {
-          'id': 'P1',
+          'sousPeriodeId': 'P1',
           'ordre': 1,
           'libelle': 'Étape 1',
           'libelleCourt': 'É1',

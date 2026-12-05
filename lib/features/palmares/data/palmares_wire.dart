@@ -53,7 +53,7 @@ abstract final class PalmaresWire {
       nom: _string(json['nom']),
       postnom: _nullableString(json['postnom']),
       prenom: _string(json['prenom']),
-      genre: genre is String ? ClassroomMemberGender.fromApiValue(genre) : null,
+      genre: _genre(genre),
       totaux: {
         for (final raw in _list(json['totaux']))
           if (raw is Map<String, dynamic> && raw['ligneId'] is String)
@@ -66,6 +66,16 @@ abstract final class PalmaresWire {
       exAequo: !nonClasse && json['exAequo'] == true,
       nonClasse: nonClasse,
     );
+  }
+
+  /// Une valeur inconnue ne fait pas tomber la classe entière : sexe inconnu.
+  static ClassroomMemberGender? _genre(Object? raw) {
+    if (raw is! String) return null;
+    try {
+      return ClassroomMemberGender.fromApiValue(raw);
+    } on FormatException {
+      return null;
+    }
   }
 
   static Map<String, dynamic> _map(Object? raw) {

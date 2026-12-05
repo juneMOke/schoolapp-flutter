@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
@@ -78,6 +81,7 @@ Map<String, dynamic> _json() => {
 class _Repo implements ResultatsEditionsRepository {
   Either<Failure, Palmares> next = Right(PalmaresWire.parse(_json()));
   int pdfCalls = 0;
+  Completer<Either<Failure, PrintableDocument>>? pdf;
 
   @override
   Future<Either<Failure, Palmares>> palmares(PalmaresQuery query) async => next;
@@ -87,6 +91,8 @@ class _Repo implements ResultatsEditionsRepository {
     PalmaresQuery query,
   ) async {
     pdfCalls++;
+    final pending = pdf;
+    if (pending != null) return pending.future;
     return const Left(ServerFailure('boom'));
   }
 
@@ -184,5 +190,49 @@ void main() {
       expect(repo.pdfCalls, 1);
       await cubit.close();
     });
+  });
+
+  group('revue', () {
+    test('un genre inconnu ne fait pas tomber la classe', () {
+      final json = _json();
+      (json['eleves'] as List).first['genre'] = 'UNSPECIFIED';
+      expect(PalmaresWire.parse(json).eleves.first.genre, isNull);
+    });
+
+    test('Ctrl+P avant le tableau ne demande rien', () async {
+      final repo = _Repo()..next = const Left(NetworkFailure());
+      final cubit = PalmaresCubit(repo);
+      await cubit.requestPdf();
+      await cubit.load(const PalmaresQuery(classroomId: 'c'));
+      await cubit.requestPdf();
+      expect(repo.pdfCalls, 0);
+      await cubit.close();
+    });
+
+    test(
+      'un PDF arrivé après un changement de portée ne s\'ouvre pas',
+      () async {
+        final repo = _Repo()..pdf = Completer();
+        final cubit = PalmaresCubit(repo);
+        await cubit.load(const PalmaresQuery(classroomId: 'c'));
+        final pending = cubit.requestPdf();
+        await cubit.load(
+          const PalmaresQuery(
+            classroomId: 'c',
+            portee: PalmaresPortee.periode,
+            id: 'S1',
+          ),
+        );
+        repo.pdf!.complete(
+          Right(
+            PrintableDocument(bytes: Uint8List(1), fileName: 'palmares.pdf'),
+          ),
+        );
+        await pending;
+        expect(cubit.state.documentSerial, 0);
+        expect(cubit.state.documentBusy, isFalse);
+        await cubit.close();
+      },
+    );
   });
 }

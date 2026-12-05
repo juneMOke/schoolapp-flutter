@@ -68,15 +68,28 @@ class CoteClassBar extends StatelessWidget {
     );
   }
 
-  void _openFiches(BuildContext context) {
+  /// La case en cours s'écrit, la file part, puis la fenêtre s'ouvre : une
+  /// fiche remplie doit porter les dernières notes. Ce qui n'a pas pu partir
+  /// (hors ligne, refus) est signalé dans la fenêtre.
+  Future<void> _openFiches(BuildContext context) async {
     final bloc = context.read<CoteSaisieBloc>();
+    final save = context.read<CoteSaveCubit>();
+    FocusManager.instance.primaryFocus?.unfocus();
+    await Future<void>.microtask(() {});
+    await bloc.settled();
+    if (!save.isClosed) await save.flushNow();
+    if (!context.mounted) return;
     final state = bloc.state;
     final classroomId = bloc.classroomId;
     if (state is! CoteSaisieReady || classroomId == null) return;
-    showCoteFicheDialog(
+    await showCoteFicheDialog(
       context,
       classroomId: classroomId,
       classe: state.classe,
+      unsent: switch (save.state) {
+        CoteSaveOffline() || CoteSaveFailed() || CoteSaving() => true,
+        _ => false,
+      },
     );
   }
 

@@ -18,6 +18,7 @@ class PalmaresCubit extends Cubit<PalmaresState> {
         query: query,
         clearPalmares: true,
         clearDocumentError: true,
+        documentBusy: false,
       ),
     );
     final result = await _repository.palmares(query);
@@ -39,13 +40,22 @@ class PalmaresCubit extends Cubit<PalmaresState> {
   void reset() => emit(const PalmaresState());
 
   /// Le PDF de la question affichée. Chaque appel consomme un numéro de pièce :
-  /// un second clic pendant l'attente est ignoré.
+  /// un second clic pendant l'attente est ignoré, et rien ne part tant que le
+  /// tableau n'est pas sous les yeux (Ctrl+P pendant un chargement, un vide).
   Future<void> requestPdf() async {
     final query = state.query;
-    if (query == null || state.documentBusy) return;
+    final shown =
+        state.status == PalmaresStatus.ready &&
+        (state.palmares?.eleves.isNotEmpty ?? false);
+    if (query == null || !shown || state.documentBusy) return;
     emit(state.copyWith(documentBusy: true, clearDocumentError: true));
     final result = await _repository.palmaresPdf(query);
     if (isClosed) return;
+    // Une autre question, ou plus de classe : ce PDF ne répond plus à rien.
+    if (state.query != query || state.status != PalmaresStatus.ready) {
+      emit(state.copyWith(documentBusy: false));
+      return;
+    }
     result.fold(
       (failure) => emit(
         state.copyWith(

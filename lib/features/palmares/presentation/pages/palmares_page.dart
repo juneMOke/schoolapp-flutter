@@ -27,6 +27,7 @@ import 'package:school_app_flutter/features/palmares/presentation/widgets/palmar
 import 'package:school_app_flutter/features/resultats/presentation/bloc/periodes_scolaires_bloc.dart';
 import 'package:school_app_flutter/features/resultats/presentation/bloc/periodes_scolaires_event.dart';
 import 'package:school_app_flutter/features/resultats/presentation/bloc/periodes_scolaires_state.dart';
+import 'package:school_app_flutter/features/resultats/presentation/bloc/resultats_error_type.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Résultats ▸ Palmarès : une classe, une portée (année, période, étape), le
@@ -109,9 +110,12 @@ class _PalmaresPageState extends State<PalmaresPage> {
   /// Un PDF reçu s'ouvre une fois ; un refus se dit sans quitter le tableau.
   void _onDocumentChanged(BuildContext context, PalmaresState state) {
     if (state.documentError != null) {
+      final l10n = AppLocalizations.of(context)!;
       AppSnackBar.showError(
         context,
-        AppLocalizations.of(context)!.palmaresPrintFailed,
+        state.documentError == ResultatsErrorType.forbidden
+            ? l10n.resultatsDocumentForbidden
+            : l10n.palmaresPrintFailed,
       );
       return;
     }
@@ -188,14 +192,18 @@ class _PalmaresPageState extends State<PalmaresPage> {
     return BlocBuilder<PeriodesScolairesBloc, PeriodesScolairesState>(
       builder: (context, periodes) {
         final opened = query != null && state.status != PalmaresStatus.idle;
+        // Les périodes absentes (en route, en échec) : le nom que le serveur
+        // donne à la portée, plutôt qu'« Année » par défaut.
         final scope = query == null
             ? ''
             : PalmaresScopeBar.label(
-                l10n,
-                periodes.periodes,
-                query.portee,
-                query.id,
-              );
+                    l10n,
+                    periodes.periodes,
+                    query.portee,
+                    query.id,
+                  ) ??
+                  state.palmares?.entete.porteeLibelle ??
+                  '';
         final name =
             classrooms.classrooms
                 .where((c) => c.id == query?.classroomId)
