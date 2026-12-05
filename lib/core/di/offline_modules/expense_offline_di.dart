@@ -160,11 +160,13 @@ void registerExpenseOffline(GetIt getIt) {
     () => ExpenseStatsRepositoryImpl(
       getIt<ExpenseStatsApi>(),
       getIt<AcademicYearContextRepository>(),
+      getIt<ExpenseTypeDao>(),
+      getIt<CurrentUserContext>(),
     ),
   );
   getIt.registerFactory<ExpenseDashboardCubit>(
     () => ExpenseDashboardCubit(
-      source: getIt<ExpenseSnapshotSource>(),
+      repository: getIt<ExpenseStatsRepository>(),
       memory: getIt<ExpensePeriodMemory>(),
     ),
   );

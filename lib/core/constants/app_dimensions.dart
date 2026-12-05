@@ -669,6 +669,9 @@ class AppDimensions {
   static const expenseNotePaddingV = 10.0;
 
   /// Pastille de légende de la répartition.
+  /// Largeur minimale d'un libellé de barre de l'évolution des dépenses :
+  /// en deçà, un libellé sur deux (ou plus) est tu.
+  static const expenseChartLabelMinWidth = 22.0;
   static const expenseLegendDotSize = 10.0;
   static const expenseLegendDotRadius = 3.0;
 

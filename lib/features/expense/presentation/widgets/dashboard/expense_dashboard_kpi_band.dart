@@ -2,135 +2,148 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/charts/eteelo_kpi_band.dart';
 import 'package:school_app_flutter/core/components/charts/eteelo_kpi_card_data.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_stats_dashboard.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_dashboard_tones.dart';
-import 'package:school_app_flutter/features/expense/presentation/helpers/expense_kpi_cards.dart';
-import 'package:school_app_flutter/features/expense/presentation/helpers/expense_money_text.dart';
-import 'package:school_app_flutter/features/expense/presentation/helpers/expense_type_visuals.dart';
-import 'package:school_app_flutter/features/expense/presentation/projections/expense_dashboard_view.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/common/expense_type_tag.dart';
+import 'package:school_app_flutter/features/expense/presentation/helpers/expense_stats_text.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Les quatre chiffres clés du tableau de bord : total dépensé (et sa
-/// variation), restant à payer, nombre et moyenne, poste principal.
+/// Les quatre chiffres clés (DEP-06), **une ligne par devise**, jamais
+/// additionnées : décaissé, engagé non payé, leur total (avec sa tendance),
+/// et le reste à payer — un stock, toutes dates confondues.
 class ExpenseDashboardKpiBand extends StatelessWidget {
-  final ExpenseDashboardView view;
+  final ExpenseStatsDashboard dashboard;
 
-  /// « mois précédent » — la référence de la variation, accordée.
-  final String previousLabel;
-
-  const ExpenseDashboardKpiBand({
-    super.key,
-    required this.view,
-    required this.previousLabel,
-  });
+  const ExpenseDashboardKpiBand({super.key, required this.dashboard});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final blocks = dashboard.currencies;
+    final backlog = [
+      for (final line in dashboard.backlog)
+        (currency: line.currency, amount: line.tally.amount),
+    ];
+    final oldest = dashboard.oldestApproved;
+    final backlogCount = dashboard.backlog.fold<int>(
+      0,
+      (sum, line) => sum + line.tally.count,
+    );
+
     return EteeloKpiBand(
       cards: [
-        _total(l10n),
-        expenseMoneyKpi(
-          l10n: l10n,
-          label: l10n.expenseKpiRemaining,
-          totals: view.approvedToPay,
+        _card(
+          label: l10n.expenseKpiDisbursed,
+          amounts: ExpenseStatsText.of(blocks, (b) => b.disbursed),
+          accent: AppColors.terreCuite,
+          accentSoft: AppColors.terreCuiteSoft,
+          icon: Icons.payments_outlined,
+          background: ExpenseDashboardTones.paveTotal,
+          subline: l10n.expenseDayCount(_count(blocks, (b) => b.disbursed)),
+        ),
+        _card(
+          label: l10n.expenseKpiCommitted,
+          amounts: ExpenseStatsText.of(blocks, (b) => b.committed),
           accent: AppColors.feeStatusPartial,
           accentSoft: AppColors.feeStatusPartialSoft,
           icon: Icons.verified_outlined,
-          filledBackground: ExpenseDashboardTones.paveRestant,
-          subline: l10n.expenseKpiApprovedCount(view.approvedToPay.count),
+          background: ExpenseDashboardTones.paveRestant,
+          subline: l10n.expenseKpiApprovedCount(
+            _count(blocks, (b) => b.committed),
+          ),
         ),
-        EteeloKpiCardData(
-          label: l10n.expenseKpiRecorded,
-          value: view.total.count,
+        _card(
+          label: l10n.expenseKpiTotal,
+          amounts: ExpenseStatsText.of(blocks, (b) => b.total),
           accent: AppColors.bleuArdoise,
           accentSoft: AppColors.bleuArdoiseSoft,
-          icon: Icons.receipt_long_outlined,
-          filledBackground: ExpenseDashboardTones.paveEnregistrees,
-          subline: view.total.averageUsdCents == null
-              ? null
-              : l10n.expenseKpiAverage(
-                  ExpenseMoneyText.usd(view.total.averageUsdCents!),
+          icon: Icons.account_balance_wallet_outlined,
+          background: ExpenseDashboardTones.paveEnregistrees,
+          subline: _trend(context, l10n, blocks),
+        ),
+        _card(
+          label: l10n.expenseKpiBacklog,
+          amounts: backlog,
+          accent: DashboardSense.manquant,
+          accentSoft: AppColors.feeStatusDueSoft,
+          icon: Icons.schedule,
+          background: ExpenseDashboardTones.paveReste,
+          subline: backlogCount == 0 || oldest == null
+              ? l10n.expenseKpiBacklogNone
+              : l10n.expenseKpiBacklogOldest(
+                  MaterialLocalizations.of(
+                    context,
+                  ).formatMediumDate(oldest.expenseDate),
                 ),
         ),
-        _mainType(l10n),
       ],
     );
   }
 
-  EteeloKpiCardData _total(AppLocalizations l10n) {
-    final variation = view.variationPercent;
-    final card = expenseMoneyKpi(
-      l10n: l10n,
-      label: l10n.expenseKpiTotalSpent,
-      totals: view.total,
-      accent: AppColors.terreCuite,
-      accentSoft: AppColors.terreCuiteSoft,
-      icon: Icons.account_balance_wallet_outlined,
-      filledBackground: ExpenseDashboardTones.paveTotal,
-    );
-    if (variation == null) return card;
-    // Hausse en rouge, baisse en vert : l'axe du bien est inversé par rapport
-    // aux recettes — la couleur est portée par le mot, jamais seule.
-    final trend = view.variationElapsedOnly
-        ? l10n.expenseVariationElapsed(_signed(variation), previousLabel)
-        : l10n.expenseVariation(_signed(variation), previousLabel);
-    return EteeloKpiCardData(
-      label: card.label,
-      valueText: card.valueText,
-      valueLines: card.valueLines,
-      accent: card.accent,
-      accentSoft: card.accentSoft,
-      icon: card.icon,
-      filledBackground: card.filledBackground,
-      subline: card.subline == null
-          ? trend
-          : l10n.expenseJoin(card.subline!, trend),
-    );
-  }
+  static EteeloKpiCardData _card({
+    required String label,
+    required List<ExpenseStatsAmount> amounts,
+    required Color accent,
+    required Color accentSoft,
+    required IconData icon,
+    required Color background,
+    required String? subline,
+  }) => EteeloKpiCardData(
+    label: label,
+    valueLines: ExpenseStatsText.lines(amounts),
+    accent: accent,
+    accentSoft: accentSoft,
+    icon: icon,
+    filledBackground: background,
+    filledSecondaryInk: DashboardTones.encreSecondeValeur(accent),
+    subline: subline,
+  );
 
-  EteeloKpiCardData _mainType(AppLocalizations l10n) {
-    if (view.shares.isEmpty) {
-      return EteeloKpiCardData(
-        label: l10n.expenseKpiMainType,
-        valueText: l10n.expenseNoValue,
-        accent: AppColors.textMuted,
-        accentSoft: AppColors.surfaceAlt,
-        icon: Icons.layers_outlined,
-        // Le gris muet est l'un des quatre substituts de la table : son pavé
-        // passe par `textMutedAa`, sans quoi la sous-ligne y tomberait à 4,07.
-        filledBackground: ExpenseDashboardTones.pavePostePrincipal(
-          AppColors.textMuted,
-        ),
-        subline: l10n.expenseKpiMainTypeNone,
+  static int _count(
+    List<ExpenseStatsCurrencyBlock> blocks,
+    ExpenseStatsTally Function(ExpenseStatsCurrencyBlock) pick,
+  ) => blocks.fold(0, (sum, b) => sum + pick(b).count);
+
+  /// « USD −12 % · CDF +3 % vs 1 nov. – 22 nov. » : la tendance de chaque
+  /// devise qui en a une, contre la plage que le serveur a comparée. Sans
+  /// aucun pourcentage, la raison du serveur ; sinon rien.
+  static String? _trend(
+    BuildContext context,
+    AppLocalizations l10n,
+    List<ExpenseStatsCurrencyBlock> blocks,
+  ) {
+    final withPercent = [
+      for (final b in blocks)
+        if (b.trend.percent != null) b,
+    ];
+    final previous = withPercent.isEmpty
+        ? null
+        : withPercent.first.trend.previous;
+    if (withPercent.isNotEmpty && previous != null) {
+      final trends = withPercent
+          .map(
+            (b) => l10n.expenseTrendCurrency(
+              b.currency,
+              ExpenseStatsText.signed(b.trend.percent!),
+            ),
+          )
+          .join(' · ');
+      return l10n.expenseTrendVersus(
+        trends,
+        ExpenseStatsText.shortDay(context, previous.from),
+        ExpenseStatsText.shortDay(context, previous.to),
       );
     }
-    final top = view.shares.first;
-    final colors = ExpenseTypeColors.of(top.type);
-    final usd = top.totals.usdCents;
-    final total = view.total.usdCents;
-    return EteeloKpiCardData(
-      label: l10n.expenseKpiMainType,
-      valueText: top.type?.shortLabel ?? l10n.expenseTypeUnknown,
-      accent: colors.color,
-      accentSoft: colors.soft,
-      // ⚠️ **Le seul fond du produit dont la teinte vienne du serveur.**
-      // `colors.color` est lu dans `ref_expense_types.color` : ni la palette
-      // maison ni aucune table ne peut l'avoir prévu si une école l'a
-      // configuré. Le garde-fou assombrit jusqu'à ce que l'encre crème s'y
-      // lise — c'est l'écart E1, et c'est ici qu'il se referme.
-      filledBackground: ExpenseDashboardTones.pavePostePrincipal(colors.color),
-      icon: top.type == null
-          ? ExpenseTypeVisuals.fallbackIcon
-          : ExpenseTypeVisuals.icon(top.type!.icon),
-      subline: usd != null && total != null && total > 0
-          ? l10n.expenseKpiMainTypeShare(
-              ExpenseMoneyText.usd(usd),
-              (usd * 100 / total).round(),
-            )
-          : l10n.expenseDayCount(top.totals.count),
-    );
+    final gap = blocks
+        .map((b) => b.trend.gap)
+        .firstWhere((g) => g != null, orElse: () => null);
+    return switch (gap) {
+      ExpenseStatsTrendGap.notStarted => l10n.expenseTrendNotStarted,
+      ExpenseStatsTrendGap.beforeSchoolYear =>
+        l10n.expenseTrendBeforeSchoolYear,
+      ExpenseStatsTrendGap.previousPeriodEmpty =>
+        l10n.expenseTrendPreviousEmpty,
+      null => null,
+    };
   }
-
-  static String _signed(int value) => value > 0 ? '+$value' : '$value';
 }

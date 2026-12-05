@@ -99,22 +99,3 @@ class ExpenseTotals extends Equatable {
   @override
   List<Object?> get props => [bag, count, usdCents];
 }
-
-/// Variation en pourcents d'une période sur sa référence (§11, règle 7).
-///
-/// `null` quand la référence est nulle — une hausse « infinie » n'informe pas
-/// — ou quand les deux totaux ne se comparent pas : sans lecture en dollars,
-/// seule une paire mono-devise **identique** des deux côtés se compare.
-int? expenseVariationPercent(ExpenseTotals current, ExpenseTotals reference) {
-  int? now = current.usdCents;
-  int? before = reference.usdCents;
-  if (now == null || before == null) {
-    final a = current.bag.soleEntry;
-    final b = reference.bag.soleEntry;
-    if (a == null || b == null || a.currency != b.currency) return null;
-    now = a.amountInCents;
-    before = b.amountInCents;
-  }
-  if (before <= 0) return null;
-  return ((now - before) * 100 / before).round();
-}

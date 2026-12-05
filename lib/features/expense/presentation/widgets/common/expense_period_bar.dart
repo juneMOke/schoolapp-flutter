@@ -18,6 +18,10 @@ class ExpensePeriodBar extends StatelessWidget {
   final VoidCallback onNext;
   final VoidCallback onCurrent;
 
+  /// « ‹ » permis ? Vrai par défaut ; le tableau de bord le coupe là où le
+  /// serveur ne sait plus nommer l'année (F50).
+  final bool canGoBack;
+
   const ExpensePeriodBar({
     super.key,
     required this.period,
@@ -26,6 +30,7 @@ class ExpensePeriodBar extends StatelessWidget {
     required this.onPrevious,
     required this.onNext,
     required this.onCurrent,
+    this.canGoBack = true,
   });
 
   @override
@@ -55,7 +60,7 @@ class ExpensePeriodBar extends StatelessWidget {
             _Arrow(
               icon: Icons.arrow_back,
               tooltip: l10n.expensePeriodPrevious,
-              onPressed: onPrevious,
+              onPressed: canGoBack ? onPrevious : null,
             ),
             SizedBox(
               width: AppDimensions.expensePeriodLabelWidth,

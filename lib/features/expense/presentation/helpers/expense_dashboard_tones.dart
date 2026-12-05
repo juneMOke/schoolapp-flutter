@@ -22,6 +22,12 @@ class ExpenseDashboardTones {
   /// Dépenses enregistrées — un compteur neutre.
   static Color get paveEnregistrees => _pave(AppColors.bleuArdoise);
 
+  /// Reste à payer (v4) — un **stock**, toutes dates : le sens « ce qui
+  /// reste » des autres tableaux de bord ([DashboardSense.manquant]). L'ocre
+  /// est déjà pris par l'engagé de la période, son voisin : deux pavés de
+  /// même teinte côte à côte se confondraient.
+  static Color get paveReste => _pave(DashboardSense.manquant);
+
   /// Poste principal — **la seule teinte du produit qui vienne du serveur**.
   ///
   /// Passer par [DashboardTones.paveAccentSur] n'est pas ici une précaution de
