@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/widgets/currency_field.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
+import 'package:school_app_flutter/features/finance/presentation/helpers/charge_timeliness.dart';
 import 'package:school_app_flutter/features/finance/presentation/helpers/student_charge_designation.dart';
 import 'package:school_app_flutter/features/finance/presentation/extensions/student_charge_status_ui_extension.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/common/fee_progress_parts.dart';
@@ -29,11 +30,15 @@ class FacturationChargeLine extends StatelessWidget {
   /// lisent comme une erreur de rendu.
   final bool dense;
 
+  /// Le jour de référence de l'échéance (tests) ; aujourd'hui par défaut.
+  final DateTime? today;
+
   const FacturationChargeLine({
     super.key,
     required this.charge,
     required this.onViewRequested,
     this.dense = false,
+    this.today,
   });
 
   String _formatAmount(double cents) => formatMonetaryAmountWithCurrency(
@@ -62,6 +67,12 @@ class FacturationChargeLine extends StatelessWidget {
     // juste au-dessus affichait 100 %.
     final status = charge.composedStatus;
     final visuals = status.visuals;
+    // Le badge dit l'échéance (FAC-02) : en retard, à venir, payé. La jauge,
+    // elle, garde la couleur de ce qui est payé.
+    final timeliness = charge.timelinessOn(
+      today ?? timelinessReference(DateTime.now()),
+    );
+    final due = charge.dueDay;
     // Reste COMPOSÉ (FRONT §5) : déjà borné à 0 par l'entité.
     final remaining = charge.remainingInCents;
     final isSettled = remaining <= 0;
@@ -89,8 +100,8 @@ class FacturationChargeLine extends StatelessWidget {
                 // sept tranches, la nature seule rendait sept lignes
                 // identiques que rien ne permettait de départager.
                 label: chargeDesignation(charge, l10n),
-                statusLabel: status.localizedLabel(l10n),
-                visuals: visuals,
+                statusLabel: timeliness.label(l10n),
+                visuals: timeliness.visuals,
               ),
               const SizedBox(height: AppDimensions.spacingM),
               FeeProgressBar(progress: _progress, fill: visuals.color),
@@ -106,6 +117,19 @@ class FacturationChargeLine extends StatelessWidget {
                         _formatAmount(remaining),
                       ),
               ),
+              if (due != null) ...[
+                const SizedBox(height: AppDimensions.spacingXS),
+                Text(
+                  l10n.chargeDueOn(
+                    MaterialLocalizations.of(context).formatMediumDate(due),
+                  ),
+                  style: AppTextStyles.caption.copyWith(
+                    color: timeliness == ChargeTimeliness.late
+                        ? AppColors.feeStatusDue
+                        : AppColors.textSecondary,
+                  ),
+                ),
+              ],
               // Encaissement de ce poste non encore remonté (FRONT §5).
               if (charge.amountPaidPendingInCents > 0) ...[
                 const SizedBox(height: AppDimensions.spacingS),

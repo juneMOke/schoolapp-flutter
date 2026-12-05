@@ -53,7 +53,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(MenuItemButton), findsWidgets);
 
-    expect(find.widgetWithText(MenuItemButton, 'Facturations'), findsOneWidget);
+    expect(
+      find.widgetWithText(MenuItemButton, 'Comptes élèves'),
+      findsOneWidget,
+    );
     // La barre est restée repliée.
     expect(find.byTooltip('Étendre le menu'), findsOneWidget);
   });
@@ -184,7 +187,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.widgetWithText(MenuItemButton, 'Facturations'),
+        find.widgetWithText(MenuItemButton, 'Comptes élèves'),
         findsOneWidget,
       );
     });

@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/payment.dart';
 import 'package:school_app_flutter/core/components/status/pending_sync_badge.dart';
 import 'package:school_app_flutter/features/finance/presentation/helpers/payment_correction_labels.dart';
+import 'package:school_app_flutter/features/finance/presentation/widgets/facturation_payment_duplicate_badge.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ligne d'un versement (spec §09).
@@ -130,6 +131,12 @@ class _FacturationPaymentLineState extends State<FacturationPaymentLine> {
                             ? Icons.error_outline_rounded
                             : Icons.block_outlined,
                       ),
+                    ],
+                    // Doublon possible entre tablettes (FAC-11) : à trancher.
+                    if (!cancelled &&
+                        widget.payment.possibleDuplicateOf != null) ...[
+                      const SizedBox(height: AppDimensions.spacingXS),
+                      const FacturationPaymentDuplicateBadge(),
                     ],
                     // Le remplaçant d'une correction : il dit d'où il vient.
                     if (widget.payment.replacesPaymentId != null) ...[

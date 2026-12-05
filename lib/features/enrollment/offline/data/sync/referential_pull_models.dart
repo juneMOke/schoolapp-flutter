@@ -386,6 +386,13 @@ class RefSchoolDto {
   /// `REENROLLMENT_MODULE`. `null` = serveur d'avant la v1 (case).
   final String? formerStudentSource;
 
+  /// Carnet de reçus activé par la plateforme (audit FAC-01). Absent = faux.
+  final bool receiptBookNumbering;
+
+  /// La base de la page de vérification des QR signés (audit FAC-13), sans
+  /// `/` final, propre à l'environnement. Absente : pas de QR signé.
+  final String? receiptVerifyBaseUrl;
+
   final String? email;
 
   const RefSchoolDto({
@@ -401,6 +408,8 @@ class RefSchoolDto {
     this.ticketCopies,
     this.email,
     this.formerStudentSource,
+    this.receiptBookNumbering = false,
+    this.receiptVerifyBaseUrl,
   });
 
   factory RefSchoolDto.fromJson(Map<String, dynamic> j) => RefSchoolDto(
@@ -416,6 +425,8 @@ class RefSchoolDto {
     ticketCopies: (j['ticketCopies'] as num?)?.toInt(),
     email: j['email'] as String?,
     formerStudentSource: j['formerStudentSource'] as String?,
+    receiptBookNumbering: j['receiptBookNumbering'] == true,
+    receiptVerifyBaseUrl: j['receiptVerifyBaseUrl'] as String?,
   );
 }
 

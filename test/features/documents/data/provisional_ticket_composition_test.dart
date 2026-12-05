@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/features/documents/domain/signed_qr/signed_receipt_qr_source.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/features/documents/data/local/editique_cache_dao.dart';
@@ -83,6 +84,10 @@ const _labels = TicketLabels(
   thanksNotice: 'Merci.',
   editorNotice: 'Recu edite par ETEELO CONNECT',
   editorSite: 'eteeloconnect.com',
+  originalMention: '*** ORIGINAL ***',
+  duplicateMention: '*** DUPLICATA ***',
+  exigibleLabel: 'Exigible restant',
+  exigibleNoneLabel: 'Échéances à jour',
 );
 
 LocalStudentCharge _charge({
@@ -95,6 +100,7 @@ LocalStudentCharge _charge({
   // Nullable : `academic_year_id` l'est en base par construction, et c'est
   // précisément le cas que le solde imprimé oubliait.
   String? academicYearId = 'y-1',
+  String? dueAt,
 }) => LocalStudentCharge(
   id: id,
   studentId: 's-1',
@@ -106,6 +112,7 @@ LocalStudentCharge _charge({
   amountPaidPendingInCents: 0,
   currency: currency,
   status: StudentChargeStatus.due,
+  dueAt: dueAt,
 );
 
 void main() {
@@ -1702,4 +1709,197 @@ void main() {
       expect(lines[annuel], contains('CF-P4-000018'));
     });
   });
+
+  /// Audit FAC-16 / FAC-15 / FAC-14 : le papier s'arrête à SON versement.
+  group('arrêté à ce versement', () {
+    Future<void> otherPayment(String id, String paidAt, int amount) async {
+      await db.insert('payments', {
+        'id': id,
+        'client_uuid': id,
+        'student_id': 's-1',
+        'academic_year_id': 'y-1',
+        'method': 'CASH',
+        'paid_at': paidAt,
+        'sync_status': 'SYNCED',
+        'updated_at': 0,
+      });
+      await db.insert('payment_allocations', {
+        'id': 'a-$id',
+        'client_uuid': 'a-$id',
+        'payment_id': id,
+        'student_charge_id': 'c-1',
+        'fee_code': 'TUITION',
+        'student_charge_label': 'Frais scolaires',
+        'amount_in_cents': amount,
+        'currency': 'CDF',
+      });
+      await db.insert('payment_tenders', {
+        'id': 't-$id',
+        'client_uuid': 't-$id',
+        'payment_id': id,
+        'amount_in_cents': amount,
+        'currency': 'CDF',
+        'rate_micros': 1000000,
+        'pivot_currency': 'CDF',
+      });
+    }
+
+    setUp(() async {
+      await seedPayment(); // p-1, le 4 août à 14 h 07, 1 500 FC sur TUITION
+      await otherPayment('p-0', '2026-08-01T09:00:00.000', 20000);
+      // Payé APRÈS le ticket : ni dans l'historique, ni dans le solde.
+      await otherPayment('p-2', '2026-08-05T10:00:00.000', 50000);
+      when(() => finance.getCharges('s-1')).thenAnswer(
+        (_) async => Right([
+          // 20 000 + 150 000 + 50 000 payés aujourd'hui.
+          _charge(expected: 400000, paid: 220000, dueAt: '2026-08-01'),
+          // Échéance après le jour du versement : pas exigible ce jour-là.
+          _charge(
+            id: 'c-9',
+            feeCode: 'OM',
+            label: 'Organisation',
+            expected: 60000,
+            paid: 0,
+            dueAt: '2026-09-01',
+          ),
+        ]),
+      );
+    });
+
+    Future<TicketReceiptModel> build() async =>
+        (await repository.buildForPayment(
+          paymentId: 'p-1',
+          labels: _labels,
+        )).getOrElse(() => throw StateError('échec'));
+
+    test('le solde est celui juste après ce versement', () async {
+      final model = await build();
+      // 400 000 − (220 000 − 50 000 payés plus tard)
+      expect(model.remainingByCharge.single.amountInCents, 230000);
+    });
+
+    test('l historique ne montre pas les versements postérieurs', () async {
+      final model = await build();
+      expect(model.paymentHistory, hasLength(1));
+    });
+
+    test('l exigible restant est compté au jour du versement', () async {
+      final model = await build();
+      expect(model.exigibleAfter, MoneyBag.of(const [Money(230000, 'CDF')]));
+    });
+
+    test('premier papier : ORIGINAL ; ensuite : DUPLICATA', () async {
+      expect((await build()).printMention, TicketPrintMention.original);
+      await repository.markTicketPrinted('p-1');
+      expect((await build()).printMention, TicketPrintMention.duplicate);
+    });
+
+    test('un versement postérieur ANNULÉ ne se retire pas du solde', () async {
+      await otherPayment('p-3', '2026-08-06T10:00:00.000', 30000);
+      await db.update(
+        'payments',
+        {'cancelled_at': '2026-08-06T11:00:00.000'},
+        where: 'id = ?',
+        whereArgs: ['p-3'],
+      );
+      final model = await build();
+      expect(model.remainingByCharge.single.amountInCents, 230000);
+    });
+
+    test(
+      'même instant : l id départage, le plus grand est postérieur',
+      () async {
+        final paidAt = (await db.query(
+          'payments',
+          where: "id = 'p-1'",
+        )).single['paid_at'];
+        await otherPayment('p-0b', paidAt! as String, 10000); // avant p-1
+        await otherPayment('p-1b', paidAt as String, 10000); // après p-1
+        final model = await build();
+        expect(model.paymentHistory, hasLength(2));
+        // p-1b est retiré du payé : 400 000 − (220 000 − 50 000 − 10 000)
+        expect(model.remainingByCharge.single.amountInCents, 240000);
+      },
+    );
+
+    test(
+      'échéance au format serveur (fin de journée UTC) : due ce jour-là',
+      () async {
+        when(() => finance.getCharges('s-1')).thenAnswer(
+          (_) async => Right([
+            _charge(
+              expected: 400000,
+              paid: 220000,
+              dueAt: '2026-08-04T23:59:59Z',
+            ),
+          ]),
+        );
+        final model = await build();
+        expect(model.exigibleAfter, MoneyBag.of(const [Money(230000, 'CDF')]));
+      },
+    );
+
+    test(
+      'aucune créance sur la tablette : ni solde ni « Échéances à jour »',
+      () async {
+        when(
+          () => finance.getCharges('s-1'),
+        ).thenAnswer((_) async => const Right([]));
+        final model = await build();
+        expect(model.remainingByCharge, isEmpty);
+        expect(model.exigibleAfter, isNull);
+      },
+    );
+  });
+
+  // FAC-13 : un reçu de carnet pas encore scellé porte le QR signé.
+  group('QR signé du carnet', () {
+    test('numéro de carnet : le QR vient de la tablette', () async {
+      await seedPayment(sealed: false);
+      await db.update('payments', {
+        'receipt_number_sent': 'CF-RC-2627-C2-000437',
+      }, where: "id = 'p-1'");
+      final signed = _SignedQr('https://verify.example/v/abc.def');
+      final withQr = ProvisionalTicketRepositoryImpl(
+        dao: dao,
+        finance: finance,
+        receipts: PaymentReceiptResolverImpl(
+          local: PaymentReceiptLookupDao(db),
+          cache: cache,
+          access: const _EntitledAccess(),
+          currentUser: CurrentUserContext()..set('u-1', schoolId: 'school-1'),
+        ),
+        signedQr: signed,
+      );
+      final model = (await withQr.buildForPayment(
+        paymentId: 'p-1',
+        labels: _labels,
+      )).getOrElse(() => throw StateError('échec'));
+      expect(model.reference, 'CF-RC-2627-C2-000437');
+      expect(model.verificationUrl, 'https://verify.example/v/abc.def');
+      expect(signed.askedNumber, 'CF-RC-2627-C2-000437');
+      expect(signed.askedDevice, 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee');
+    });
+  });
+}
+
+class _SignedQr implements SignedReceiptQrSource {
+  final String? url;
+  String? askedNumber;
+  String? askedDevice;
+  _SignedQr(this.url);
+
+  @override
+  Future<String?> urlFor({
+    required String deviceId,
+    required String receiptNumber,
+    required String paymentId,
+    required DateTime paidAt,
+    required List<Money> tendered,
+    required String studentId,
+  }) async {
+    askedNumber = receiptNumber;
+    askedDevice = deviceId;
+    return url;
+  }
 }

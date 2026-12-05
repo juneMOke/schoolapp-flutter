@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/documents/domain/signed_qr/signed_receipt_qr_source.dart';
 import 'package:school_app_flutter/features/documents/domain/receipt_emission_day.dart';
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -9,6 +10,8 @@ import 'package:school_app_flutter/features/finance/offline/domain/repositories/
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/local_finance_entities.dart';
 
 /// Assemble le ticket depuis les lignes locales.
 ///
@@ -21,6 +24,10 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
   final FinanceOfflineRepository _finance;
   final PaymentReceiptResolver _receipts;
 
+  /// Le QR signé d'un reçu de carnet (audit FAC-13) ; absent, le ticket sort
+  /// sans lui.
+  final SignedReceiptQrSource? _signedQr;
+
   // ⚠️ Plus de `DeviceIdentityService` ici. Il ne servait qu'à refuser le
   // rattrapage hors du poste d'encaissement ; la réimpression étant libre et la
   // pièce se composant entière depuis un versement descendu par pull, la
@@ -30,9 +37,11 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
     required ProvisionalTicketDao dao,
     required FinanceOfflineRepository finance,
     required PaymentReceiptResolver receipts,
+    SignedReceiptQrSource? signedQr,
   }) : _dao = dao,
        _finance = finance,
-       _receipts = receipts;
+       _receipts = receipts,
+       _signedQr = signedQr;
 
   @override
   Future<void> markTicketPrinted(String paymentId) async {
@@ -99,16 +108,40 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
       // Un ticket ne sort qu'avec le numéro DÉFINITIF de son reçu
       // (continuité des tickets RC, lot D) : un `PROV-…` imprimé laissait dans
       // la pile du promoteur un papier sans numéro de la série.
-      if (!receipt.isDefinitive || (receipt.number?.trim().isEmpty ?? true)) {
+      // Le numéro du carnet (FAC-01) vaut numéro de la série : il est
+      // réservé à cette tablette et ne resservira jamais.
+      if (!receipt.isPrintable) {
         return const Left(ReceiptAwaitingNumberFailure());
       }
       // Ce que l'élève a déjà versé cette année, AVANT ce ticket. Le bloc se
       // lit sous le solde : ce que je viens de payer, ce qu'il me reste, ce que
       // j'avais déjà versé.
-      final history = await _dao.findPaymentHistory(
+      //
+      // Arrêté à CE versement (audit FAC-16) : un ticket réimprimé ne montre
+      // ni les versements postérieurs, ni le solde qu'ils ont fait baisser.
+      // L'ordre est celui de la caisse : l'instant du versement, puis l'id à
+      // instant égal ; les versements annulés n'y sont pas.
+      final cut = _CashOrderCut(paymentId, payment.paidAt);
+      final history = [
+        for (final row in await _dao.findPaymentHistory(
+          studentId: payment.studentId,
+          academicYearId: payment.academicYearId,
+          excludePaymentId: paymentId,
+        ))
+          if (!cut.isLater(row.paymentId, row.paidAt)) row,
+      ];
+      final paidLater = <String, int>{};
+      for (final row in await _dao.findOtherAllocations(
+        studentId: payment.studentId,
+        excludePaymentId: paymentId,
+      )) {
+        if (!cut.isLater(row.paymentId, row.paidAt)) continue;
+        paidLater[row.chargeId] =
+            (paidLater[row.chargeId] ?? 0) + row.amountInCents;
+      }
+      final yearCharges = await _yearCharges(
         studentId: payment.studentId,
         academicYearId: payment.academicYearId,
-        excludePaymentId: paymentId,
       );
 
       // Le solde des SEULS frais que ce versement a réglés, une ligne par
@@ -121,8 +154,8 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
       // La devise est celle des CRÉANCES touchées, pas des billets posés : un
       // solde se dit dans la devise où la dette existe.
       final remaining = await _remainingByCharge(
-        studentId: payment.studentId,
-        academicYearId: payment.academicYearId,
+        charges: yearCharges,
+        paidLater: paidLater,
         paidFees: {
           for (final allocation in allocations)
             _feeKey(allocation.feeCode, allocation.currency),
@@ -150,7 +183,13 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
           isProvisional: false,
           paidAt: _parsePaidAt(payment.paidAt),
           receiptIssuedOn: ReceiptEmissionDay.toDate(receipt.emittedOn),
-          verificationUrl: receipt.verificationUrl,
+          // Le QR du reçu scellé (`/d/`) dès qu'il existe ; avant, celui d'un
+          // numéro de carnet, signé par la tablette (FAC-13).
+          verificationUrl:
+              receipt.verificationUrl ??
+              (receipt.status == PaymentReceiptStatus.book
+                  ? await _signedUrl(payment, receipt.number!, tenders)
+                  : null),
           edition: receipt.edition,
           // Les `cashier_*` de ce poste, puis l'attribution serveur : le patch
           // de pull ne réécrit jamais les premiers, donc un versement encaissé
@@ -185,6 +224,23 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
               .toList(growable: false),
           remainingByCharge: remaining,
           paymentHistory: _historyEntries(history),
+          // Le premier papier de cette tablette, ou un nouveau tirage
+          // (audit FAC-14).
+          printMention: await _printMention(paymentId),
+          // Ce qui reste exigible au jour du versement, juste après lui
+          // (audit FAC-15). Rien d'imprimé quand la tablette ne sait pas le
+          // calculer : créances illisibles ou absentes (les frais réglés n'y
+          // sont pas — « Échéances à jour » serait une affirmation gratuite),
+          // ou jour du versement illisible (l'horloge du poste n'est pas
+          // celle du versement).
+          exigibleAfter:
+              yearCharges == null || remaining.isEmpty || cut.instant == null
+              ? null
+              : _exigibleAfter(
+                  yearCharges,
+                  paidLater,
+                  SchoolTime.today(cut.instant!),
+                ),
           // ⚠️ Le total **dérive des lignes imprimées**, il n'est pas recalculé
           // à côté. Un parent additionne ce qu'il lit : deux chemins de calcul
           // finiraient par diverger, et l'écart apparaîtrait sur le papier —
@@ -200,6 +256,43 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
       );
     } catch (e) {
       return Left(StorageFailure('Ticket illisible en local : $e'));
+    }
+  }
+
+  /// Le QR signé d'un versement de ce carnet, `null` si la tablette ne peut
+  /// pas le signer (voir [SignedReceiptQrSource]).
+  Future<String?> _signedUrl(
+    TicketPaymentRow payment,
+    String receiptNumber,
+    List<TicketTenderRow> tenders,
+  ) async {
+    final source = _signedQr;
+    final deviceId = payment.deviceId;
+    final paidAt = DateTime.tryParse(payment.paidAt);
+    if (source == null || deviceId == null || paidAt == null) return null;
+    return source.urlFor(
+      deviceId: deviceId,
+      receiptNumber: receiptNumber,
+      paymentId: payment.id,
+      paidAt: paidAt,
+      tendered: [
+        for (final t in tenders)
+          if (t.amountInCents > 0) Money(t.amountInCents, t.currency),
+      ],
+      studentId: payment.studentId,
+    );
+  }
+
+  /// ORIGINAL au premier papier de cette tablette, DUPLICATA ensuite (audit
+  /// FAC-14). Trace illisible : aucune mention — dans le doute, ne jamais
+  /// imprimer un second « original ».
+  Future<TicketPrintMention?> _printMention(String paymentId) async {
+    try {
+      return await _dao.findTicketPrintedAt(paymentId) == null
+          ? TicketPrintMention.original
+          : TicketPrintMention.duplicate;
+    } catch (_) {
+      return null;
     }
   }
 
@@ -279,24 +372,18 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
   /// qu'aucune créance ne correspond : le ticket omet alors le bloc, ce qu'il
   /// sait faire.
   Future<List<TicketAllocationLine>> _remainingByCharge({
-    required String studentId,
-    required String? academicYearId,
+    required List<LocalStudentCharge>? charges,
+    required Map<String, int> paidLater,
     required Set<String> paidFees,
   }) async {
     const empty = <TicketAllocationLine>[];
-    if (academicYearId == null || academicYearId.isEmpty) return empty;
-    if (paidFees.isEmpty) return empty;
+    if (charges == null || paidFees.isEmpty) return empty;
 
-    final charges = await _finance.getCharges(studentId);
     final titles = await _dao.feeSectionTitles();
-
-    return charges.fold<List<TicketAllocationLine>>((_) => empty, (list) {
+    {
+      final list = charges;
       final grouped = <String, TicketAllocationLine>{};
       for (final c in list) {
-        // `belongsToYear` et pas une égalité stricte : une créance sans année
-        // compte dans TOUTES les années (cf. sa note). L'égalité stricte qui
-        // vivait ici imprimait une dette plus petite que celle de l'écran.
-        if (!c.belongsToYear(academicYearId)) continue;
         final key = _feeKey(c.feeCode, c.currency);
         if (!paidFees.contains(key)) continue;
         final existing = grouped[key];
@@ -307,12 +394,58 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
               existing?.label ??
               (titles[c.feeCode.trim().toUpperCase()] ?? c.label),
           amountInCents:
-              (existing?.amountInCents ?? 0) + c.optimisticRemainingInCents,
+              (existing?.amountInCents ?? 0) + _remainingAfter(c, paidLater),
           currency: c.currency,
         );
       }
       return grouped.values.toList(growable: false);
-    });
+    }
+  }
+
+  /// Les créances de l'année du versement, ou `null` quand elles sont
+  /// illisibles ou l'année inconnue — le ticket omet alors ses blocs.
+  ///
+  /// `belongsToYear` et pas une égalité stricte : une créance sans année
+  /// compte dans TOUTES les années (cf. sa note).
+  Future<List<LocalStudentCharge>?> _yearCharges({
+    required String studentId,
+    required String? academicYearId,
+  }) async {
+    if (academicYearId == null || academicYearId.isEmpty) return null;
+    final charges = await _finance.getCharges(studentId);
+    return charges.fold(
+      (_) => null,
+      (list) => [
+        for (final c in list)
+          if (c.belongsToYear(academicYearId)) c,
+      ],
+    );
+  }
+
+  /// Le reste d'une créance **juste après** ce versement : le payé d'aujourd'hui,
+  /// moins ce qui a été payé dessus plus tard.
+  static int _remainingAfter(LocalStudentCharge c, Map<String, int> paidLater) {
+    final paid = c.optimisticPaidInCents - (paidLater[c.id] ?? 0);
+    final remaining = c.expectedAmountInCents - paid;
+    return remaining < 0 ? 0 : remaining;
+  }
+
+  /// L'exigible juste après ce versement, au jour du versement : le reste des
+  /// créances dont l'échéance est passée ou tombe ce jour-là, par devise —
+  /// la règle d'exigible convenue avec le serveur.
+  static MoneyBag _exigibleAfter(
+    List<LocalStudentCharge> charges,
+    Map<String, int> paidLater,
+    DateTime day,
+  ) {
+    final due = <Money>[];
+    for (final c in charges) {
+      final dueDay = SchoolTime.dueDay(c.dueAt);
+      if (dueDay == null || dueDay.isAfter(day)) continue;
+      final remaining = _remainingAfter(c, paidLater);
+      if (remaining > 0) due.add(Money.parse(remaining, c.currency));
+    }
+    return MoneyBag.of(due);
   }
 
   /// La clé d'un frais sur le ticket : sa nature et sa devise, normalisées.
@@ -332,4 +465,23 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
   /// l'instant courant, seconde meilleure approximation du geste de caisse.
   static DateTime _parsePaidAt(String raw) =>
       (DateTime.tryParse(raw) ?? DateTime.now()).toLocal();
+}
+
+/// L'ordre de la caisse autour d'un versement : un autre versement est
+/// « postérieur » s'il a été pris plus tard, ou au même instant avec un id
+/// plus grand. Un instant illisible ne coupe rien.
+class _CashOrderCut {
+  final String paymentId;
+  final DateTime? instant;
+
+  _CashOrderCut(this.paymentId, String paidAt)
+    : instant = DateTime.tryParse(paidAt);
+
+  bool isLater(String otherId, String otherPaidAt) {
+    final mine = instant;
+    final theirs = DateTime.tryParse(otherPaidAt);
+    if (mine == null || theirs == null) return false;
+    if (theirs.isAfter(mine)) return true;
+    return theirs.isAtSameMomentAs(mine) && otherId.compareTo(paymentId) > 0;
+  }
 }

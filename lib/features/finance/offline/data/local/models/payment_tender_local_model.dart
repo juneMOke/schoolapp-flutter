@@ -28,6 +28,19 @@ class PaymentTenderLocalModel {
   /// La devise de la **créance** contre laquelle ce taux s'applique.
   final String pivotCurrency;
 
+  /// La journée de caisse où la ligne compte (`yyyy-MM-dd`), dite par le
+  /// serveur ; `null` hors caisse ou avant la mise en service de la caisse.
+  /// N'a de sens que si [cashDayKnown].
+  final String? cashDay;
+
+  /// Arrivée après la clôture de sa journée : [cashDay] est alors la journée
+  /// ouverte suivante.
+  final bool? afterClosure;
+
+  /// Vrai quand le serveur a dit la journée — une ligne encore locale, ou
+  /// descendue d'un serveur plus ancien, n'en sait rien (audit FAC-05).
+  final bool cashDayKnown;
+
   const PaymentTenderLocalModel({
     required this.id,
     required this.clientUuid,
@@ -36,6 +49,9 @@ class PaymentTenderLocalModel {
     required this.currency,
     this.rateMicros = ExchangeRate.scale,
     required this.pivotCurrency,
+    this.cashDay,
+    this.afterClosure,
+    this.cashDayKnown = false,
   });
 
   /// La ligne d'identité : perçu = imputé, taux 1.
@@ -85,6 +101,9 @@ class PaymentTenderLocalModel {
     'currency': currency,
     'rate_micros': rateMicros,
     'pivot_currency': pivotCurrency,
+    'cash_day': cashDay,
+    'after_closure': afterClosure == null ? null : (afterClosure! ? 1 : 0),
+    'cash_day_known': cashDayKnown ? 1 : 0,
   };
 
   /// Colonnes dont le PULL est autoritaire.
@@ -98,6 +117,9 @@ class PaymentTenderLocalModel {
     'currency': currency,
     'rate_micros': rateMicros,
     'pivot_currency': pivotCurrency,
+    'cash_day': cashDay,
+    'after_closure': afterClosure == null ? null : (afterClosure! ? 1 : 0),
+    'cash_day_known': cashDayKnown ? 1 : 0,
   };
 
   /// Relit une ligne, y compris écrite par une version antérieure.
@@ -120,6 +142,13 @@ class PaymentTenderLocalModel {
       currency: currency,
       rateMicros: micros <= 0 ? ExchangeRate.scale : micros,
       pivotCurrency: pivot.isEmpty ? currency : pivot,
+      cashDay: m['cash_day'] as String?,
+      afterClosure: switch (m['after_closure']) {
+        null => null,
+        final num v => v != 0,
+        _ => null,
+      },
+      cashDayKnown: (m['cash_day_known'] as num?) == 1,
     );
   }
 }

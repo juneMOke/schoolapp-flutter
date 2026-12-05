@@ -1057,7 +1057,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuFirstRegistration => 'First Registration';
 
   @override
-  String get subMenuBilling => 'Billing';
+  String get subMenuBilling => 'Student accounts';
 
   @override
   String get menuRecouvrement => 'Collections';
@@ -4181,7 +4181,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get facturationPickStudentMessage =>
-      'Their billing shows here, next to the list: fees, payments and balance.';
+      'Their account shows here, next to the list: fees, payments and balance.';
 
   @override
   String get facturationViewChargesLabel => 'View charges';
@@ -4488,11 +4488,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String facturationFreshnessAt(String time) {
-    return 'Ledger up to date at $time';
+    return 'Account up to date at $time';
   }
 
   @override
-  String get facturationFreshnessNever => 'Ledger not synced';
+  String get facturationFreshnessNever => 'Account never synced on this device';
 
   @override
   String facturationChargeLineRemainingSuffix(String amount) {
@@ -4519,14 +4519,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCsvHeaderImputedAmount => 'Imputed amount (USD)';
 
   @override
-  String get facturationDetailBackLabel => 'Back to billing';
+  String get facturationDetailBackLabel => 'Back to student accounts';
 
   @override
   String get facturationDetailContextErrorTitle => 'Detail context unavailable';
 
   @override
   String get facturationDetailContextErrorMessage =>
-      'Required context for this detail view is missing. Go back to billing list and open the detail again.';
+      'Required context for this detail view is missing. Go back to the student accounts and open the detail again.';
 
   @override
   String get facturationDetailUnknownValue => '-';
@@ -4553,7 +4553,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationDetailInfoTitle => 'Financial record';
 
   @override
-  String get facturationDetailEyebrow => 'Billing';
+  String get facturationDetailEyebrow => 'Student account';
 
   @override
   String get facturationDetailInfoSubtitle =>
@@ -4877,7 +4877,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCopyStatementLabel => 'Copy statement';
 
   @override
-  String get facturationChargeDetailBackLabel => 'Back to billing detail';
+  String get facturationChargeDetailBackLabel =>
+      'Back to the student\'s account';
 
   @override
   String get facturationChargeDetailHeroTitle => 'Fee details';
@@ -4971,7 +4972,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Required context for this charge detail view is missing. Go back and open the detail again.';
 
   @override
-  String get facturationCreatePaymentBackLabel => 'Back to billing detail';
+  String get facturationCreatePaymentBackLabel =>
+      'Back to the student\'s account';
 
   @override
   String get facturationCreatePaymentHeroTitle => 'New payment';
@@ -7779,7 +7781,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentsHintReceipt =>
-      'One receipt per payment. It is issued from Billing, when the cash is taken in.';
+      'One receipt per payment. It is issued from Student accounts, when the payment is collected.';
 
   @override
   String get documentsHintStatement =>
@@ -7935,7 +7937,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketAdvanceLabel => 'Advance (unallocated)';
 
   @override
-  String get ticketBalanceLabel => 'Remaining balance on these fees';
+  String get ticketBalanceLabel => 'Balance of these fees after this payment';
 
   @override
   String get ticketBalanceTotalLabel => 'Total';
@@ -10567,7 +10569,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlEmptyWiden => 'See all students';
 
   @override
-  String get feeControlEmptyBilling => 'Open billing';
+  String get feeControlEmptyBilling => 'Open student accounts';
 
   @override
   String get menuExpenses => 'Expenses';
@@ -27241,6 +27243,248 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get studentFileAttachmentNotViewable =>
       'This kind of file cannot be displayed.';
+
+  @override
+  String get chargeTimelinessLate => 'Overdue';
+
+  @override
+  String get chargeTimelinessUpcoming => 'Upcoming';
+
+  @override
+  String get chargeTimelinessPaid => 'Paid';
+
+  @override
+  String chargeDueOn(String date) {
+    return 'Due: $date';
+  }
+
+  @override
+  String get facturationDetailHeaderKpiExigible => 'Due today';
+
+  @override
+  String get facturationDetailExigibleNone => 'Nothing due';
+
+  @override
+  String get facturationDetailExigibleSettledMeanwhile =>
+      'Nothing is due any more: the instalments were settled in the meantime.';
+
+  @override
+  String get facturationDetailSettleExigibleAction => 'Settle what is due';
+
+  @override
+  String paymentCorrectionCashEffectCancel(String amount) {
+    return 'Cash out today: $amount, from the till of each currency.';
+  }
+
+  @override
+  String get paymentCorrectionCashEffectNotCash =>
+      'Not a cash payment: nothing moves in the till.';
+
+  @override
+  String paymentCorrectionCashEffectEntryUndone(String amount, String day) {
+    return 'The $amount that came in on $day is taken out of the till today.';
+  }
+
+  @override
+  String paymentCorrectionCashEffectDayClosed(String amount, String day) {
+    return 'Nothing moves for $amount: the $day till is already closed.';
+  }
+
+  @override
+  String paymentCorrectionCashEffectNoCashDay(String amount) {
+    return 'Nothing moves for $amount: it never came into a till day.';
+  }
+
+  @override
+  String get facturationPaymentPossibleDuplicate =>
+      'Possible duplicate: the same amount was collected less than 30 min apart on another tablet. Cancel one of the two with the reason “Entered twice”.';
+
+  @override
+  String get paymentCorrectionCashEffectReplace =>
+      'Today\'s till records the old payment going out and the new one coming in.';
+
+  @override
+  String get ticketOriginalMention => 'Original';
+
+  @override
+  String get ticketDuplicateMention => 'Duplicate';
+
+  @override
+  String get ticketExigibleLabel => 'Still due';
+
+  @override
+  String get ticketExigibleNoneLabel => 'Instalments up to date';
+
+  @override
+  String get tabletEnrollmentTitle => 'Receipt book';
+
+  @override
+  String get tabletEnrollmentNotYet =>
+      'This tablet is not registered for the receipt book yet: its tickets keep a provisional number.';
+
+  @override
+  String tabletEnrollmentRevoked(String code, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'The server no longer recognises this tablet (till $code, noticed on $dateString): its tickets no longer carry a receipt book number or a signed QR code. The management can register it again; it will get a new till code.';
+  }
+
+  @override
+  String tabletEnrollmentDone(String code, String label) {
+    return 'Tablet registered: till $code “$label”.';
+  }
+
+  @override
+  String get tabletEnrollmentLabel => 'Till name';
+
+  @override
+  String get tabletEnrollmentLabelHint => 'Front desk till';
+
+  @override
+  String get tabletEnrollmentAction => 'Register this tablet';
+
+  @override
+  String get tabletEnrollmentReenrollAction => 'Register this tablet again';
+
+  @override
+  String get tabletEnrollmentRefusedIdConflict =>
+      'This tablet is already registered with another key. Register it again: it will get a new till code.';
+
+  @override
+  String get tabletEnrollmentRefusedKeyTaken =>
+      'This key already belongs to another tablet.';
+
+  @override
+  String get tabletEnrollmentRefusedInvalidKey =>
+      'The server refused the tablet\'s key.';
+
+  @override
+  String get tabletEnrollmentOffline =>
+      'A connection is needed to register the tablet.';
+
+  @override
+  String get tabletEnrollmentFailed =>
+      'Registration failed for now. Try again.';
+
+  @override
+  String get schoolTabletsTitle => 'School tablets';
+
+  @override
+  String get schoolTabletsHint =>
+      'Each tablet has its till code, printed in its receipt numbers. Revoke a lost, stolen or replaced tablet: it gets no more numbers, and the QR codes it signs afterwards are no longer recognised.';
+
+  @override
+  String get schoolTabletsLoading => 'Loading the school\'s tablets';
+
+  @override
+  String get schoolTabletsEmpty => 'No tablet registered';
+
+  @override
+  String get schoolTabletsEmptyHint =>
+      'Register this tablet above: it will show here with its till code.';
+
+  @override
+  String get schoolTabletsErrorNetwork =>
+      'The tablet list is read online. Check the connection, then try again.';
+
+  @override
+  String get schoolTabletsErrorForbidden =>
+      'Only the management manages the school\'s tablets. If this is a mistake, contact the administrator.';
+
+  @override
+  String schoolTabletName(String code, String label) {
+    return '$code · $label';
+  }
+
+  @override
+  String get schoolTabletThisOne => 'This tablet';
+
+  @override
+  String get schoolTabletActive => 'In service';
+
+  @override
+  String get schoolTabletRevokedBadge => 'Revoked';
+
+  @override
+  String schoolTabletEnrolledOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Registered on $dateString';
+  }
+
+  @override
+  String schoolTabletRevokedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Revoked on $dateString';
+  }
+
+  @override
+  String get schoolTabletRevokeAction => 'Revoke';
+
+  @override
+  String schoolTabletRevokeTitle(String code, String label) {
+    return 'Revoke till $code “$label”?';
+  }
+
+  @override
+  String get schoolTabletRevokeEffect =>
+      'The tablet will get no more receipt book numbers; its remaining numbers are declared unused. A QR code it signs after the revocation will be judged not authentic. Its till code is never reassigned. This is final: to put it back in service, it must be registered again, under a new code.';
+
+  @override
+  String get schoolTabletRevokeOwnWarning =>
+      'This is the tablet you are holding: its next tickets will carry neither a receipt book number nor a signed QR code.';
+
+  @override
+  String get schoolTabletRevokeReason => 'Reason';
+
+  @override
+  String get schoolTabletRevokeReasonHint => 'Tablet lost';
+
+  @override
+  String get schoolTabletRevokeCancel => 'Cancel';
+
+  @override
+  String get schoolTabletRevokeFailed =>
+      'Revocation not possible right now. Check the connection, then try again.';
+
+  @override
+  String schoolTabletRevoked(String code, String label) {
+    return 'Till $code “$label” revoked.';
+  }
+
+  @override
+  String get paymentAnomalyBookNumberTitle => 'Receipt book number refused';
+
+  @override
+  String paymentAnomalyBookNumberDetail(String sent, String sealed) {
+    return 'The ticket shows $sent, the receipt is sealed as $sealed';
+  }
+
+  @override
+  String paymentAnomalyBookNumberPending(String sent) {
+    return 'The ticket shows $sent, the receipt will take a server number';
+  }
+
+  @override
+  String get paymentAnomalyBookReasonOutOfRange =>
+      'number outside the tablet\'s ranges';
+
+  @override
+  String get paymentAnomalyBookReasonAlreadyUsed => 'number already used';
+
+  @override
+  String get paymentAnomalyBookReasonVoided =>
+      'number declared unused (tablet revoked?)';
+
+  @override
+  String get paymentAnomalyBookReasonOtherDevice => 'another tablet\'s number';
+
+  @override
+  String get paymentAnomalyBookReasonOther => 'number refused';
 
   @override
   String get feesEyebrow => 'FINANCE';

@@ -40,15 +40,22 @@ class PaymentComposer {
   final OutboxAuthorDirectory? _authorDirectory;
   final DeviceIdentityService? _deviceIdentity;
 
+  /// L'id de la tablette ENREGISTRÉE pour l'école (carnet, FAC-01), `null`
+  /// sans enregistrement : c'est lui qui porte les plages du carnet, et sa
+  /// génération peut dépasser 0 après un réenregistrement.
+  final Future<String?> Function()? _enrolledDeviceId;
+
   const PaymentComposer({
     required IdGenerator idGenerator,
     CurrentUserContext? currentUser,
     OutboxAuthorDirectory? authorDirectory,
     DeviceIdentityService? deviceIdentity,
+    Future<String?> Function()? enrolledDeviceId,
   }) : _idGenerator = idGenerator,
        _currentUser = currentUser,
        _authorDirectory = authorDirectory,
-       _deviceIdentity = deviceIdentity;
+       _deviceIdentity = deviceIdentity,
+       _enrolledDeviceId = enrolledDeviceId;
 
   /// [replacesPaymentId] : le versement que celui-ci remplace, pour un
   /// remplaçant de correction.
@@ -139,7 +146,9 @@ class PaymentComposer {
       cashierUid: cashierUid,
       cashierFirstName: cashier?.firstName,
       cashierLastName: cashier?.lastName,
-      deviceId: deviceId,
+      // L'id de la tablette POUR CETTE ÉCOLE, celui que compare le serveur
+      // (FAC-11) ; le numéro provisoire garde l'id d'installation.
+      deviceId: await _enrolled() ?? _schoolDeviceId(deviceId),
       replacesPaymentId: replacesPaymentId,
       updatedAt: nowMs,
     );
@@ -212,6 +221,30 @@ class PaymentComposer {
       return await _deviceIdentity?.getOrCreateDeviceId();
     } catch (_) {
       return null;
+    }
+  }
+
+  Future<String?> _enrolled() async {
+    try {
+      final id = await _enrolledDeviceId?.call();
+      return id == null || id.isEmpty ? null : id;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// L'id d'installation décliné pour l'école courante, en génération 0 —
+  /// celle d'une tablette jamais réenregistrée (au-delà, [_enrolled] le
+  /// donne) ; l'id brut si l'école est inconnue, `null` sans id du tout.
+  String? _schoolDeviceId(String? installId) {
+    if (installId == null || installId.isEmpty) return installId;
+    final schoolId = _currentUser?.schoolId;
+    if (schoolId == null || schoolId.isEmpty) return installId;
+    try {
+      return DeviceIdentityService.schoolDeviceId(installId, schoolId);
+    } catch (_) {
+      // Un id d'installation qui ne serait pas un uuid : l'encaissement prime.
+      return installId;
     }
   }
 

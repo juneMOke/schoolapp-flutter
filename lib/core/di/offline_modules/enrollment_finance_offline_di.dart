@@ -1,3 +1,10 @@
+import 'package:school_app_flutter/core/auth/current_permissions.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/di/offline_modules/receipt_book_di.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_qr_signer.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment_repository.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_pull_handler.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_replenisher.dart';
 import 'package:school_app_flutter/features/student_photo/data/local/student_photo_blobs.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/repositories/student_remap_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/student_remap_repository.dart';
@@ -21,6 +28,7 @@ import 'package:get_it/get_it.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_catalog_dao.dart';
+import 'package:school_app_flutter/features/finance/receipt_book/data/tablet_key_store.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/fees/local/fee_code_section_dao.dart';
 import 'package:school_app_flutter/features/expense/data/local/expense_type_dao.dart';
@@ -149,7 +157,10 @@ import 'package:school_app_flutter/features/finance/offline/data/local/payment_c
 import 'package:school_app_flutter/features/finance/offline/data/repositories/payment_correction_repository_impl.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/payment_correction_repository.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/correct_payment_use_case.dart';
+import 'package:school_app_flutter/core/money/cash_closure_reader.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/receipt_book/receipt_book_flag_reader.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/load_payment_correction_origin_use_case.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/preview_payment_cancel_cash_use_case.dart';
 import 'package:school_app_flutter/features/finance/domain/usecases/get_student_charges_usecase.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/search_payment_correction_targets_use_case.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/payment_correction_target_cubit.dart';
@@ -225,6 +236,9 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
     ),
   );
   getIt.registerLazySingleton<FormerStudentSourceReader>(
+    () => getIt<EnrollmentReferentialDao>(),
+  );
+  getIt.registerLazySingleton<ReceiptBookFlagReader>(
     () => getIt<EnrollmentReferentialDao>(),
   );
   getIt.registerLazySingleton<EnrollmentReferentialDao>(
@@ -337,6 +351,9 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
       // provisoire est une projection de `payments` (ADR-012 D-3/RG-012-11).
       authorDirectory: getIt<AuthSessionManager>(),
       deviceIdentity: getIt<DeviceIdentityService>(),
+      // La tablette enregistrée pour le carnet (FAC-01) : ses plages
+      // portent son id.
+      enrolledDeviceId: _enrolledDeviceId,
       // Poser un taux passe par le SERVEUR : le pull remplace la table en bloc,
       // et un taux resté local disparaîtrait au premier cycle.
       rates: getIt<ExchangeRateRemoteDataSource>(),
@@ -629,6 +646,14 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
       // money-grade du reste à payer — jamais recomposé ici.
       finance: getIt<FinanceOfflineRepository>(),
       receipts: getIt<PaymentReceiptResolver>(),
+      // Résolu à la construction (lazy) : le carnet s'enregistre dans ce
+      // module ; sans lui, le ticket sort sans QR signé.
+      signedQr: getIt.isRegistered<TabletEnrollmentRepository>()
+          ? ReceiptBookQrSigner(
+              getIt<ReceiptBookFlagReader>(),
+              getIt<TabletEnrollmentRepository>(),
+            )
+          : null,
     ),
   );
   getIt.registerFactory<TicketPrintedAtUseCase>(
@@ -752,6 +777,18 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
   getIt.registerFactory<LoadPaymentCorrectionOriginUseCase>(
     () => LoadPaymentCorrectionOriginUseCase(
       getIt<PaymentCorrectionRepository>(),
+    ),
+  );
+  // Résolu à l'appel : la Trésorerie, qui tient les clôtures, s'enregistre
+  // après ce module (comme pour les dépenses déclarées).
+  getIt.registerFactory<PreviewPaymentCancelCashUseCase>(
+    () => PreviewPaymentCancelCashUseCase(
+      getIt<PaymentCorrectionRepository>(),
+      // Sans `treasury.read`, le flux des clôtures ne descend pas : une
+      // table vide dirait « rien n'est clos » à tort.
+      getIt.isRegistered<CashClosureReader>() && _seesCashClosures()
+          ? getIt<CashClosureReader>()
+          : null,
     ),
   );
   getIt.registerFactory<SearchPaymentCorrectionTargetsUseCase>(
@@ -1029,13 +1066,47 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
   // Le contrat n'expose aucun `serverSeenAt` sur le paiement : sans ce signal on
   // ne peut pas rendre la lecture exacte pendant la fenêtre — on choisit donc le
   // sens de panne conservateur.
+  registerReceiptBook(getIt);
   final financePullRepository = getIt<FinancePullRepository>();
   getIt<PullCoordinator>()
     // Le taux AVANT les créances : c'est un référentiel, il ne dépend de rien,
     // et le guichet en a besoin dès qu'un écran d'encaissement s'ouvre.
     ..registerHandler(FinancePullHandler.exchangeRates(financePullRepository))
     ..registerHandler(FinancePullHandler.studentCharges(financePullRepository))
-    ..registerHandler(FinancePullHandler.payments(financePullRepository));
+    // Le carnet de reçus (FAC-01) s'approvisionne après chaque tirage des
+    // versements : le plan de synchronisation ne connaît pas de flux à lui.
+    ..registerHandler(
+      ReplenishAfterPull(
+        FinancePullHandler.payments(financePullRepository),
+        () => getIt.isRegistered<ReceiptBookReplenisher>()
+            ? getIt<ReceiptBookReplenisher>()
+            : null,
+      ),
+    );
+}
+
+/// L'id de la tablette enregistrée et non révoquée, résolu à l'appel.
+/// L'id de CETTE tablette pour l'école courante, à la génération courante :
+/// celui de son enregistrement — révoqué compris, c'est toujours elle
+/// (doublons FAC-11), et ses plages sont closes —, sinon l'id que portera
+/// son prochain enregistrement. `null` : le composeur retombe sur la
+/// génération 0.
+Future<String?> _enrolledDeviceId() async {
+  final getIt = GetIt.instance;
+  if (!getIt.isRegistered<TabletEnrollmentRepository>()) return null;
+  final enrolled = await getIt<TabletEnrollmentRepository>().current();
+  if (enrolled != null) return enrolled.deviceId;
+  if (!getIt.isRegistered<TabletKeyStore>()) return null;
+  final school = getIt<CurrentUserContext>().schoolId;
+  if (school == null || school.isEmpty) return null;
+  final generation = await getIt<TabletKeyStore>().generation(school);
+  if (generation == 0) return null;
+  final install = await getIt<DeviceIdentityService>().getOrCreateDeviceId();
+  return DeviceIdentityService.schoolDeviceId(
+    install,
+    school,
+    generation: generation,
+  );
 }
 
 /// Le verrou des caisses closes, tenu par la Trésorerie (R11). Résolu à la
@@ -1044,3 +1115,12 @@ CashRegisterLock? _cashRegisterLock() =>
     GetIt.instance.isRegistered<CashRegisterLock>()
     ? GetIt.instance<CashRegisterLock>()
     : null;
+
+/// Les clôtures de caisse descendent sous `treasury.read` ; droits inconnus :
+/// on ne filtre pas (ADR-014).
+bool _seesCashClosures() {
+  final getIt = GetIt.instance;
+  if (!getIt.isRegistered<CurrentPermissions>()) return true;
+  final perms = getIt<CurrentPermissions>().permissions;
+  return perms == null || perms.contains(Perm.treasuryRead.wire);
+}

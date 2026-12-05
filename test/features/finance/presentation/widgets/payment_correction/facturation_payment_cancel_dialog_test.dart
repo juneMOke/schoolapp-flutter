@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/payment_cancel_cash_effect.dart';
+import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/payment_receipt_resolver.dart';
@@ -62,7 +64,10 @@ void main() {
 
   tearDown(() => getIt.reset());
 
-  Future<void> open(WidgetTester tester) async {
+  Future<void> open(
+    WidgetTester tester, {
+    PaymentCancelCashPreview? cashPreview,
+  }) async {
     await tester.binding.setSurfaceSize(const Size(1024, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
@@ -73,9 +78,10 @@ void main() {
         home: Scaffold(
           body: BlocProvider(
             create: (_) => PaymentCorrectionCubit(correct),
-            child: const FacturationPaymentCancelDialog(
+            child: FacturationPaymentCancelDialog(
               paymentId: 'p-1',
               amountLabel: '150,00 \$',
+              cashPreview: cashPreview,
               dateLabel: '25/09/2026',
             ),
           ),
@@ -237,5 +243,97 @@ void main() {
         verify(() => correct(captureAny())).captured.single
             as PaymentCorrectionDraft;
     expect(draft.cashMoved, isTrue);
+  });
+
+  // FAC-05 : la case dit ce qu'elle fait à la caisse.
+  testWidgets('argent rendu : la sortie de caisse d aujourd hui est dite', (
+    tester,
+  ) async {
+    await open(tester);
+    expect(
+      find.byKey(const ValueKey('payment-correction-cash-effect')),
+      findsNothing,
+    );
+
+    await choose(tester, PaymentCorrectionReason.refunded);
+
+    expect(
+      find.text(
+        'Sortie de caisse aujourd\'hui : 150,00 \$, dans la caisse de chaque devise.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('case décochée : la sortie de caisse disparaît', (tester) async {
+    await open(tester);
+    await choose(tester, PaymentCorrectionReason.refunded);
+    final box = find.byKey(const ValueKey('payment-correction-cash-moved'));
+    await tester.ensureVisible(box);
+    await tester.tap(box);
+    await tester.pump();
+    expect(
+      find.byKey(const ValueKey('payment-correction-cash-effect')),
+      findsNothing,
+    );
+  });
+
+  testWidgets('perçu dans une autre devise : c est lui qui ressort', (
+    tester,
+  ) async {
+    // 150 $ imputés, réglés en francs : la caisse CDF rend 420 000 FC.
+    await open(
+      tester,
+      cashPreview: const PaymentCancelCashPreview(
+        refunded: [
+          CashEffectLine(CashEffectKind.outToday, Money(42000000, 'CDF')),
+        ],
+      ),
+    );
+    await choose(tester, PaymentCorrectionReason.refunded);
+    expect(
+      find.textContaining('Sortie de caisse aujourd\'hui'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('420'), findsWidgets);
+    expect(
+      find.textContaining('Sortie de caisse aujourd\'hui : 150'),
+      findsNothing,
+    );
+  });
+
+  testWidgets('argent pas rendu : l entrée défaite ou la journée close', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      cashPreview: PaymentCancelCashPreview(
+        refunded: const [
+          CashEffectLine(CashEffectKind.outToday, Money(15000, 'USD')),
+        ],
+        kept: [
+          CashEffectLine(
+            CashEffectKind.dayClosed,
+            const Money(15000, 'USD'),
+            day: DateTime(2026, 11, 28),
+          ),
+        ],
+      ),
+    );
+    // Case décochée d'office : l'issue « pas rendu » est dite.
+    expect(find.textContaining('est déjà close'), findsOneWidget);
+    expect(find.textContaining('Sortie de caisse'), findsNothing);
+  });
+
+  testWidgets('versement hors espèces : rien ne bouge, case cochée ou non', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      cashPreview: const PaymentCancelCashPreview(notCash: true),
+    );
+    expect(find.textContaining('hors espèces'), findsOneWidget);
+    await choose(tester, PaymentCorrectionReason.refunded);
+    expect(find.textContaining('hors espèces'), findsOneWidget);
   });
 }

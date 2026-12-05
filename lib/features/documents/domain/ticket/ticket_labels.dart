@@ -173,6 +173,17 @@ class TicketLabels extends Equatable {
   /// des familles gardent.
   final String editorSite;
 
+  /// « ORIGINAL » / « DUPLICATA » (audit FAC-14) : une réimpression ne doit
+  /// pas ressembler au premier papier. Vide ⇒ la ligne disparaît.
+  final String originalMention;
+  final String duplicateMention;
+
+  /// « Exigible restant » (audit FAC-15) et « Échéances à jour » : ce que le
+  /// parent doit encore **à ce jour**, après ce versement. Vide ⇒ la ligne
+  /// disparaît.
+  final String exigibleLabel;
+  final String exigibleNoneLabel;
+
   const TicketLabels({
     required this.documentTitle,
     required this.provisionalMention,
@@ -204,6 +215,10 @@ class TicketLabels extends Equatable {
     required this.thanksNotice,
     required this.editorNotice,
     required this.editorSite,
+    required this.originalMention,
+    required this.duplicateMention,
+    required this.exigibleLabel,
+    required this.exigibleNoneLabel,
   });
 
   @override
@@ -238,5 +253,9 @@ class TicketLabels extends Equatable {
     thanksNotice,
     editorNotice,
     editorSite,
+    originalMention,
+    duplicateMention,
+    exigibleLabel,
+    exigibleNoneLabel,
   ];
 }

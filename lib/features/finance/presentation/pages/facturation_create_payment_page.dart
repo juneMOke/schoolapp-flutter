@@ -220,6 +220,10 @@ class _FacturationCreatePaymentViewState
         ),
       );
       _applyOriginTenderCurrencies();
+    } else if (widget.intent.prefillCentsByCharge.isNotEmpty) {
+      // « Régler l'exigible » : les tranches en retard, cochées pour leur
+      // reste ; le caissier peut encore tout changer.
+      _model.prefill(centsByCharge: widget.intent.prefillCentsByCharge);
     }
   }
 

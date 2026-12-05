@@ -305,7 +305,9 @@ void main() {
 
   /// Le poste de bureau n'a pas de thermique Bluetooth (le paquet n'y parle
   /// que BLE) : « Imprimer » y va droit au spouleur, sans sélecteur
-  /// d'imprimante ni permission — et sans trace, comme tout passage par lui.
+  /// d'imprimante ni permission. Le spouleur y EST l'imprimante : un travail
+  /// accepté laisse la trace du papier, sans quoi chaque réimpression
+  /// porterait « ORIGINAL » (audit FAC-14).
   group('poste de bureau', () {
     const desktop = TargetPlatformVariant({
       TargetPlatform.windows,
@@ -320,7 +322,7 @@ void main() {
         expect(printing.laidOut, hasLength(1));
         expect(port.sentTo, isEmpty);
         expect(find.byType(SnackBar), findsNothing);
-        expect(repository.marked, isZero);
+        expect(repository.marked, 1);
       },
       variant: desktop,
     );
@@ -337,6 +339,8 @@ void main() {
         ),
         findsOneWidget,
       );
+      // Aucun papier : aucune trace, le prochain tirage reste l'original.
+      expect(repository.marked, isZero);
     }, variant: desktop);
   });
 

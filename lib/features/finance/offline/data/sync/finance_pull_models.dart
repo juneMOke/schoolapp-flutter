@@ -158,6 +158,11 @@ class PaymentDto {
   final String? cancellationReasonCode;
   final bool? cancellationCashMoved;
 
+  /// Doublon possible (audit FAC-11) ; [duplicateSignalKnown] dit si le
+  /// serveur a écrit la clé, même nulle.
+  final String? possibleDuplicateOf;
+  final bool duplicateSignalKnown;
+
   const PaymentDto({
     required this.id,
     required this.studentId,
@@ -178,6 +183,8 @@ class PaymentDto {
     this.cancellationReason,
     this.cancellationReasonCode,
     this.cancellationCashMoved,
+    this.possibleDuplicateOf,
+    this.duplicateSignalKnown = false,
   });
 
   factory PaymentDto.fromJson(Map<String, dynamic> j) => PaymentDto(
@@ -206,6 +213,8 @@ class PaymentDto {
     cancellationReason: j['cancellationReason'] as String?,
     cancellationReasonCode: j['cancellationReasonCode'] as String?,
     cancellationCashMoved: j['cancellationCashMoved'] as bool?,
+    possibleDuplicateOf: j['possibleDuplicateOf'] as String?,
+    duplicateSignalKnown: j.containsKey('possibleDuplicateOf'),
   );
 
   PaymentLocalModel toLocalModel(int now) => PaymentLocalModel(
@@ -232,6 +241,8 @@ class PaymentDto {
     cancellationReason: cancellationReason,
     cancellationReasonCode: cancellationReasonCode,
     cancellationCashMoved: cancellationCashMoved,
+    possibleDuplicateOf: possibleDuplicateOf,
+    duplicateSignalKnown: duplicateSignalKnown,
   );
 }
 
@@ -384,12 +395,21 @@ class PaymentPullTenderDto {
   /// La devise de la **créance** réglée. `null` vaut [currency].
   final String? pivotCurrency;
 
+  /// La journée de caisse de la ligne (`yyyy-MM-dd`), `null` hors caisse —
+  /// et [cashDayKnown] dit si le serveur l'a écrite du tout (audit FAC-05).
+  final String? cashDay;
+  final bool? afterClosure;
+  final bool cashDayKnown;
+
   const PaymentPullTenderDto({
     required this.id,
     required this.amountInCents,
     required this.currency,
     this.rate,
     this.pivotCurrency,
+    this.cashDay,
+    this.afterClosure,
+    this.cashDayKnown = false,
   });
 
   /// Lecture **tolérante** : refuser une ligne mal formée ferait perdre le
@@ -401,6 +421,11 @@ class PaymentPullTenderDto {
         currency: (j['currency'] as String?) ?? '',
         rate: (j['rate'] as num?)?.toDouble(),
         pivotCurrency: j['pivotCurrency'] as String?,
+        // Le serveur écrit la clé même nulle (ligne hors caisse) : sa
+        // présence seule dit que la journée est connue.
+        cashDay: j['cashDay'] as String?,
+        afterClosure: j['afterClosure'] as bool?,
+        cashDayKnown: j.containsKey('cashDay'),
       );
 
   PaymentTenderLocalModel toLocalModel({required String paymentId}) {
@@ -419,6 +444,9 @@ class PaymentPullTenderDto {
           ? ExchangeRate.scale
           : (value * ExchangeRate.scale).round(),
       pivotCurrency: pivotCurrency ?? currency,
+      cashDay: cashDay,
+      afterClosure: afterClosure,
+      cashDayKnown: cashDayKnown,
     );
   }
 }

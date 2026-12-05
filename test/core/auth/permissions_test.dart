@@ -26,6 +26,7 @@ void main() {
     Perm.financePaymentRead: 'finance.payment.read',
     Perm.financePaymentWrite: 'finance.payment.write',
     Perm.financePaymentCancel: 'finance.payment.cancel',
+    Perm.financeDeviceEnroll: 'finance.device.enroll',
     Perm.financeGridRead: 'finance.grid.read',
     Perm.financeGridWrite: 'finance.grid.write',
     Perm.financeStatsRead: 'finance.stats.read',
@@ -202,7 +203,9 @@ void main() {
       // 92 → 94 : `student.document.read`, `student.document.write` — les
       // pièces jointes du dossier de l'élève (refonte Inscriptions v1, R10,
       // secrétariat et direction).
-      expect(Perm.values, hasLength(94));
+      // 94 → 95 : `finance.device.enroll`, enregistrer une tablette de
+      // caisse (carnet de reçus, direction — contrat S1, back V242).
+      expect(Perm.values, hasLength(95));
     },
   );
 

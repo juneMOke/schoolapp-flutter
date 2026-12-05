@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
 import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -290,6 +291,59 @@ Future<void> migrateTenantDatabase(
     for (final column in ['school_level_id', 'level_key', 'level_name']) {
       await _addColumnIfTable(db, 'student_documents', column);
     }
+  }
+  if (upTo(96)) {
+    await _tenderCashDayV1(db);
+  }
+}
+
+/// v96 — le doublon possible d'un versement (audit FAC-11,
+/// `payments.possible_duplicate_of`) et la journée de caisse de chaque ligne
+/// d'encaissement (audit FAC-05) :
+/// `cash_day` (`yyyy-MM-dd`, nulle hors caisse), `after_closure`, et
+/// `cash_day_known` — vrai seulement quand le serveur l'a dite. Une ligne
+/// encore locale, ou descendue avant ce palier, n'en sait rien : la tablette
+/// retombe alors sur l'ancien affichage. Le curseur des versements s'efface
+/// pour que l'historique redescende avec ses journées.
+Future<void> _tenderCashDayV1(DatabaseExecutor db) async {
+  await _addColumnIfTable(db, 'payment_tenders', 'cash_day');
+  await _addColumnIfTable(
+    db,
+    'payment_tenders',
+    'after_closure',
+    type: 'INTEGER',
+  );
+  await _addColumnIfTable(
+    db,
+    'payment_tenders',
+    'cash_day_known',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  // Carnet de reçus (audit FAC-01) : les plages de cette tablette.
+  await _createTables(db, receiptBookTables);
+  // Doublon possible entre tablettes (audit FAC-11), posé par le serveur.
+  await _addColumnIfTable(db, 'payments', 'possible_duplicate_of');
+  // Le numéro du carnet pris par ce versement (FAC-01), envoyé au serveur.
+  await _addColumnIfTable(db, 'payments', 'receipt_number_sent');
+  // Carnet de reçus (audit FAC-01) : le drapeau de l'école, re-tiré avec le
+  // référentiel (son marqueur s'efface plus bas).
+  await _addColumnIfTable(
+    db,
+    'ref_school',
+    'receipt_book_numbering',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  // QR signé (audit FAC-13) : la base de la page de vérification, propre à
+  // chaque environnement — jamais devinée par la tablette.
+  await _addColumnIfTable(db, 'ref_school', 'receipt_verify_base_url');
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      "DELETE FROM sync_meta WHERE resource LIKE 'finance_payments%' "
+      "OR resource LIKE 'enrollment_referential%'",
+    );
   }
 }
 

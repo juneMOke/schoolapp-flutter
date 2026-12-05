@@ -1709,7 +1709,7 @@ abstract class AppLocalizations {
   /// Billing sub-menu title
   ///
   /// In en, this message translates to:
-  /// **'Billing'**
+  /// **'Student accounts'**
   String get subMenuBilling;
 
   /// Collections module menu title (renamed from Fee control, 2026-09-10)
@@ -6779,7 +6779,7 @@ abstract class AppLocalizations {
   /// Sous-titre du volet vide de la Facturation.
   ///
   /// In en, this message translates to:
-  /// **'Their billing shows here, next to the list: fees, payments and balance.'**
+  /// **'Their account shows here, next to the list: fees, payments and balance.'**
   String get facturationPickStudentMessage;
 
   /// No description provided for @facturationViewChargesLabel.
@@ -7248,13 +7248,13 @@ abstract class AppLocalizations {
   /// Freshness (ADR-002): timestamp of the last ledger refresh.
   ///
   /// In en, this message translates to:
-  /// **'Ledger up to date at {time}'**
+  /// **'Account up to date at {time}'**
   String facturationFreshnessAt(String time);
 
   /// Freshness: no ledger refresh performed (offline).
   ///
   /// In en, this message translates to:
-  /// **'Ledger not synced'**
+  /// **'Account never synced on this device'**
   String get facturationFreshnessNever;
 
   /// Fee line footer: amount remaining to pay.
@@ -7296,7 +7296,7 @@ abstract class AppLocalizations {
   /// No description provided for @facturationDetailBackLabel.
   ///
   /// In en, this message translates to:
-  /// **'Back to billing'**
+  /// **'Back to student accounts'**
   String get facturationDetailBackLabel;
 
   /// No description provided for @facturationDetailContextErrorTitle.
@@ -7308,7 +7308,7 @@ abstract class AppLocalizations {
   /// No description provided for @facturationDetailContextErrorMessage.
   ///
   /// In en, this message translates to:
-  /// **'Required context for this detail view is missing. Go back to billing list and open the detail again.'**
+  /// **'Required context for this detail view is missing. Go back to the student accounts and open the detail again.'**
   String get facturationDetailContextErrorMessage;
 
   /// No description provided for @facturationDetailUnknownValue.
@@ -7362,7 +7362,7 @@ abstract class AppLocalizations {
   /// No description provided for @facturationDetailEyebrow.
   ///
   /// In en, this message translates to:
-  /// **'Billing'**
+  /// **'Student account'**
   String get facturationDetailEyebrow;
 
   /// No description provided for @facturationDetailInfoSubtitle.
@@ -7852,7 +7852,7 @@ abstract class AppLocalizations {
   /// No description provided for @facturationChargeDetailBackLabel.
   ///
   /// In en, this message translates to:
-  /// **'Back to billing detail'**
+  /// **'Back to the student\'s account'**
   String get facturationChargeDetailBackLabel;
 
   /// No description provided for @facturationChargeDetailHeroTitle.
@@ -8008,7 +8008,7 @@ abstract class AppLocalizations {
   /// No description provided for @facturationCreatePaymentBackLabel.
   ///
   /// In en, this message translates to:
-  /// **'Back to billing detail'**
+  /// **'Back to the student\'s account'**
   String get facturationCreatePaymentBackLabel;
 
   /// No description provided for @facturationCreatePaymentHeroTitle.
@@ -12588,7 +12588,7 @@ abstract class AppLocalizations {
   /// No description provided for @documentsHintReceipt.
   ///
   /// In en, this message translates to:
-  /// **'One receipt per payment. It is issued from Billing, when the cash is taken in.'**
+  /// **'One receipt per payment. It is issued from Student accounts, when the payment is collected.'**
   String get documentsHintReceipt;
 
   /// No description provided for @documentsHintStatement.
@@ -12855,7 +12855,7 @@ abstract class AppLocalizations {
   /// No description provided for @ticketBalanceLabel.
   ///
   /// In en, this message translates to:
-  /// **'Remaining balance on these fees'**
+  /// **'Balance of these fees after this payment'**
   String get ticketBalanceLabel;
 
   /// No description provided for @ticketBalanceTotalLabel.
@@ -16805,7 +16805,7 @@ abstract class AppLocalizations {
   /// No description provided for @feeControlEmptyBilling.
   ///
   /// In en, this message translates to:
-  /// **'Open billing'**
+  /// **'Open student accounts'**
   String get feeControlEmptyBilling;
 
   /// No description provided for @menuExpenses.
@@ -41421,6 +41421,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This kind of file cannot be displayed.'**
   String get studentFileAttachmentNotViewable;
+
+  /// No description provided for @chargeTimelinessLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get chargeTimelinessLate;
+
+  /// No description provided for @chargeTimelinessUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get chargeTimelinessUpcoming;
+
+  /// No description provided for @chargeTimelinessPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get chargeTimelinessPaid;
+
+  /// No description provided for @chargeDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due: {date}'**
+  String chargeDueOn(String date);
+
+  /// No description provided for @facturationDetailHeaderKpiExigible.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get facturationDetailHeaderKpiExigible;
+
+  /// No description provided for @facturationDetailExigibleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due'**
+  String get facturationDetailExigibleNone;
+
+  /// No description provided for @facturationDetailExigibleSettledMeanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due any more: the instalments were settled in the meantime.'**
+  String get facturationDetailExigibleSettledMeanwhile;
+
+  /// No description provided for @facturationDetailSettleExigibleAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle what is due'**
+  String get facturationDetailSettleExigibleAction;
+
+  /// No description provided for @paymentCorrectionCashEffectCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash out today: {amount}, from the till of each currency.'**
+  String paymentCorrectionCashEffectCancel(String amount);
+
+  /// No description provided for @paymentCorrectionCashEffectNotCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a cash payment: nothing moves in the till.'**
+  String get paymentCorrectionCashEffectNotCash;
+
+  /// No description provided for @paymentCorrectionCashEffectEntryUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'The {amount} that came in on {day} is taken out of the till today.'**
+  String paymentCorrectionCashEffectEntryUndone(String amount, String day);
+
+  /// No description provided for @paymentCorrectionCashEffectDayClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing moves for {amount}: the {day} till is already closed.'**
+  String paymentCorrectionCashEffectDayClosed(String amount, String day);
+
+  /// No description provided for @paymentCorrectionCashEffectNoCashDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing moves for {amount}: it never came into a till day.'**
+  String paymentCorrectionCashEffectNoCashDay(String amount);
+
+  /// No description provided for @facturationPaymentPossibleDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicate: the same amount was collected less than 30 min apart on another tablet. Cancel one of the two with the reason “Entered twice”.'**
+  String get facturationPaymentPossibleDuplicate;
+
+  /// No description provided for @paymentCorrectionCashEffectReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s till records the old payment going out and the new one coming in.'**
+  String get paymentCorrectionCashEffectReplace;
+
+  /// No description provided for @ticketOriginalMention.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get ticketOriginalMention;
+
+  /// No description provided for @ticketDuplicateMention.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get ticketDuplicateMention;
+
+  /// No description provided for @ticketExigibleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Still due'**
+  String get ticketExigibleLabel;
+
+  /// No description provided for @ticketExigibleNoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalments up to date'**
+  String get ticketExigibleNoneLabel;
+
+  /// No description provided for @tabletEnrollmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt book'**
+  String get tabletEnrollmentTitle;
+
+  /// No description provided for @tabletEnrollmentNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'This tablet is not registered for the receipt book yet: its tickets keep a provisional number.'**
+  String get tabletEnrollmentNotYet;
+
+  /// No description provided for @tabletEnrollmentRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'The server no longer recognises this tablet (till {code}, noticed on {date}): its tickets no longer carry a receipt book number or a signed QR code. The management can register it again; it will get a new till code.'**
+  String tabletEnrollmentRevoked(String code, DateTime date);
+
+  /// No description provided for @tabletEnrollmentDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablet registered: till {code} “{label}”.'**
+  String tabletEnrollmentDone(String code, String label);
+
+  /// No description provided for @tabletEnrollmentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Till name'**
+  String get tabletEnrollmentLabel;
+
+  /// No description provided for @tabletEnrollmentLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Front desk till'**
+  String get tabletEnrollmentLabelHint;
+
+  /// No description provided for @tabletEnrollmentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Register this tablet'**
+  String get tabletEnrollmentAction;
+
+  /// No description provided for @tabletEnrollmentReenrollAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Register this tablet again'**
+  String get tabletEnrollmentReenrollAction;
+
+  /// No description provided for @tabletEnrollmentRefusedIdConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This tablet is already registered with another key. Register it again: it will get a new till code.'**
+  String get tabletEnrollmentRefusedIdConflict;
+
+  /// No description provided for @tabletEnrollmentRefusedKeyTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This key already belongs to another tablet.'**
+  String get tabletEnrollmentRefusedKeyTaken;
+
+  /// No description provided for @tabletEnrollmentRefusedInvalidKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused the tablet\'s key.'**
+  String get tabletEnrollmentRefusedInvalidKey;
+
+  /// No description provided for @tabletEnrollmentOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'A connection is needed to register the tablet.'**
+  String get tabletEnrollmentOffline;
+
+  /// No description provided for @tabletEnrollmentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration failed for now. Try again.'**
+  String get tabletEnrollmentFailed;
+
+  /// No description provided for @schoolTabletsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School tablets'**
+  String get schoolTabletsTitle;
+
+  /// No description provided for @schoolTabletsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each tablet has its till code, printed in its receipt numbers. Revoke a lost, stolen or replaced tablet: it gets no more numbers, and the QR codes it signs afterwards are no longer recognised.'**
+  String get schoolTabletsHint;
+
+  /// No description provided for @schoolTabletsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the school\'s tablets'**
+  String get schoolTabletsLoading;
+
+  /// No description provided for @schoolTabletsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tablet registered'**
+  String get schoolTabletsEmpty;
+
+  /// No description provided for @schoolTabletsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Register this tablet above: it will show here with its till code.'**
+  String get schoolTabletsEmptyHint;
+
+  /// No description provided for @schoolTabletsErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'The tablet list is read online. Check the connection, then try again.'**
+  String get schoolTabletsErrorNetwork;
+
+  /// No description provided for @schoolTabletsErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the management manages the school\'s tablets. If this is a mistake, contact the administrator.'**
+  String get schoolTabletsErrorForbidden;
+
+  /// No description provided for @schoolTabletName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} · {label}'**
+  String schoolTabletName(String code, String label);
+
+  /// No description provided for @schoolTabletThisOne.
+  ///
+  /// In en, this message translates to:
+  /// **'This tablet'**
+  String get schoolTabletThisOne;
+
+  /// No description provided for @schoolTabletActive.
+  ///
+  /// In en, this message translates to:
+  /// **'In service'**
+  String get schoolTabletActive;
+
+  /// No description provided for @schoolTabletRevokedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get schoolTabletRevokedBadge;
+
+  /// No description provided for @schoolTabletEnrolledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered on {date}'**
+  String schoolTabletEnrolledOn(DateTime date);
+
+  /// No description provided for @schoolTabletRevokedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked on {date}'**
+  String schoolTabletRevokedOn(DateTime date);
+
+  /// No description provided for @schoolTabletRevokeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get schoolTabletRevokeAction;
+
+  /// No description provided for @schoolTabletRevokeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke till {code} “{label}”?'**
+  String schoolTabletRevokeTitle(String code, String label);
+
+  /// No description provided for @schoolTabletRevokeEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'The tablet will get no more receipt book numbers; its remaining numbers are declared unused. A QR code it signs after the revocation will be judged not authentic. Its till code is never reassigned. This is final: to put it back in service, it must be registered again, under a new code.'**
+  String get schoolTabletRevokeEffect;
+
+  /// No description provided for @schoolTabletRevokeOwnWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the tablet you are holding: its next tickets will carry neither a receipt book number nor a signed QR code.'**
+  String get schoolTabletRevokeOwnWarning;
+
+  /// No description provided for @schoolTabletRevokeReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get schoolTabletRevokeReason;
+
+  /// No description provided for @schoolTabletRevokeReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablet lost'**
+  String get schoolTabletRevokeReasonHint;
+
+  /// No description provided for @schoolTabletRevokeCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get schoolTabletRevokeCancel;
+
+  /// No description provided for @schoolTabletRevokeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Revocation not possible right now. Check the connection, then try again.'**
+  String get schoolTabletRevokeFailed;
+
+  /// No description provided for @schoolTabletRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Till {code} “{label}” revoked.'**
+  String schoolTabletRevoked(String code, String label);
+
+  /// No description provided for @paymentAnomalyBookNumberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt book number refused'**
+  String get paymentAnomalyBookNumberTitle;
+
+  /// No description provided for @paymentAnomalyBookNumberDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticket shows {sent}, the receipt is sealed as {sealed}'**
+  String paymentAnomalyBookNumberDetail(String sent, String sealed);
+
+  /// No description provided for @paymentAnomalyBookNumberPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticket shows {sent}, the receipt will take a server number'**
+  String paymentAnomalyBookNumberPending(String sent);
+
+  /// No description provided for @paymentAnomalyBookReasonOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'number outside the tablet\'s ranges'**
+  String get paymentAnomalyBookReasonOutOfRange;
+
+  /// No description provided for @paymentAnomalyBookReasonAlreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'number already used'**
+  String get paymentAnomalyBookReasonAlreadyUsed;
+
+  /// No description provided for @paymentAnomalyBookReasonVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'number declared unused (tablet revoked?)'**
+  String get paymentAnomalyBookReasonVoided;
+
+  /// No description provided for @paymentAnomalyBookReasonOtherDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'another tablet\'s number'**
+  String get paymentAnomalyBookReasonOtherDevice;
+
+  /// No description provided for @paymentAnomalyBookReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'number refused'**
+  String get paymentAnomalyBookReasonOther;
 
   /// No description provided for @feesEyebrow.
   ///

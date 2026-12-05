@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/finance/presentation/bloc/finance/student_charges_bloc.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
@@ -19,6 +20,7 @@ import 'package:school_app_flutter/features/finance/presentation/widgets/common/
 import 'package:school_app_flutter/features/finance/presentation/widgets/common/finance_section_card.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/facturation_payment_line.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/finance/presentation/helpers/charge_timeliness.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/session_write_gate.dart';
 
 class FacturationDetailPaymentsSection extends StatelessWidget {
@@ -27,12 +29,17 @@ class FacturationDetailPaymentsSection extends StatelessWidget {
   final VoidCallback onCreatePaymentRequested;
   final ValueChanged<Payment> onViewPaymentRequested;
 
+  /// « Régler l'exigible » (FAC-02) : offert seulement s'il y a un exigible
+  /// (échéance passée ou du jour) sur des créances fraîchement lues.
+  final VoidCallback? onSettleExigibleRequested;
+
   const FacturationDetailPaymentsSection({
     super.key,
     required this.studentId,
     required this.academicYearId,
     required this.onCreatePaymentRequested,
     required this.onViewPaymentRequested,
+    this.onSettleExigibleRequested,
   });
 
   void _retry(BuildContext context) {
@@ -131,6 +138,7 @@ class FacturationDetailPaymentsSection extends StatelessWidget {
                           actionLabel:
                               l10n.facturationDetailCollectPaymentAction,
                           onActionPressed: onCreatePaymentRequested,
+                          onSettleExigible: onSettleExigibleRequested,
                         ),
                         const SizedBox(height: AppDimensions.spacingM),
                         const Divider(height: 1, color: AppColors.border),
@@ -221,12 +229,14 @@ class _SectionHeader extends StatelessWidget {
   final String subtitle;
   final String actionLabel;
   final VoidCallback onActionPressed;
+  final VoidCallback? onSettleExigible;
 
   const _SectionHeader({
     required this.title,
     required this.subtitle,
     required this.actionLabel,
     required this.onActionPressed,
+    this.onSettleExigible,
   });
 
   @override
@@ -244,14 +254,47 @@ class _SectionHeader extends StatelessWidget {
         // le reçu en encaissant. Offrir le bouton sans ce droit produirait une
         // écriture d'outbox rejetée en 403 TERMINAL — l'argent saisi serait
         // perdu, pas rejoué.
+        final settle = onSettleExigible;
         final button = PermissionGate.access(
           kPaymentCollectAccess,
           child: SessionWriteGate(
-            child: EteeloButton.primary(
-              label: actionLabel,
-              icon: Icons.add,
-              onPressed: onActionPressed,
-              fullWidth: false,
+            child: Wrap(
+              spacing: AppDimensions.spacingS,
+              runSpacing: AppDimensions.spacingS,
+              alignment: WrapAlignment.end,
+              children: [
+                // « Régler l'exigible » : seulement s'il y a un exigible, lu
+                // sur des créances CHARGÉES (pas en échec ni en relecture).
+                if (settle != null)
+                  BlocBuilder<StudentChargesBloc, StudentChargesState>(
+                    buildWhen: (prev, curr) =>
+                        prev.status != curr.status ||
+                        prev.studentCharges != curr.studentCharges,
+                    builder: (context, state) {
+                      if (state.status != StudentChargesStatus.success) {
+                        return const SizedBox.shrink();
+                      }
+                      final exigible = state.studentCharges
+                          .exigibleBagOn(timelinessReference(DateTime.now()))
+                          .withoutZeros;
+                      if (exigible.isEmpty) return const SizedBox.shrink();
+                      return EteeloButton.secondary(
+                        label: AppLocalizations.of(
+                          context,
+                        )!.facturationDetailSettleExigibleAction,
+                        icon: Icons.event_busy_rounded,
+                        onPressed: settle,
+                        fullWidth: false,
+                      );
+                    },
+                  ),
+                EteeloButton.primary(
+                  label: actionLabel,
+                  icon: Icons.add,
+                  onPressed: onActionPressed,
+                  fullWidth: false,
+                ),
+              ],
             ),
           ),
         );
@@ -312,7 +355,14 @@ class _SectionHeader extends StatelessWidget {
           children: [
             Expanded(child: titleBlock),
             const SizedBox(width: AppDimensions.spacingM),
-            button,
+            // Pas `Flexible` : à flex égal, il plafonnerait le titre à la
+            // moitié de la ligne. Le bouton prend sa largeur, bornée pour
+            // que les deux actions passent à la ligne plutôt que d'écraser
+            // le titre.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: constraints.maxWidth / 2),
+              child: button,
+            ),
           ],
         );
       },

@@ -821,7 +821,7 @@ void main() {
           const FeeControlSituationRequested(FeeControlPaymentFilter.all),
         ),
       ).called(1);
-      expect(find.text('Ouvrir la facturation'), findsOneWidget);
+      expect(find.text('Ouvrir les comptes élèves'), findsOneWidget);
     });
 
     testWidgets('déjà sur « Tous », le bouton d\'élargissement disparaît', (

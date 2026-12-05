@@ -63,6 +63,10 @@ class Payment extends Equatable {
   /// La dernière correction qui vise ce versement, `null` s'il n'en a pas.
   final PaymentCorrectionSummary? correction;
 
+  /// Le versement que le serveur soupçonne d'être le même, encaissé sur une
+  /// autre tablette (audit FAC-11) : à trancher en annulant l'un des deux.
+  final String? possibleDuplicateOf;
+
   /// Quand le serveur l'a annulé, qui, et pourquoi (B5) — `null` tant que le
   /// serveur ne l'a pas dit.
   final DateTime? cancelledAt;
@@ -87,6 +91,7 @@ class Payment extends Equatable {
     this.isPendingSync = false,
     this.isCancelled = false,
     this.replacesPaymentId,
+    this.possibleDuplicateOf,
     this.correction,
     this.cancelledAt,
     this.cancelledByName,
@@ -156,6 +161,7 @@ class Payment extends Equatable {
     cashierLastName,
     isCancelled,
     replacesPaymentId,
+    possibleDuplicateOf,
     correction,
     cancelledAt,
     cancelledByName,

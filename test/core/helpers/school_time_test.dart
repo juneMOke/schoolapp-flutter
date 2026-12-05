@@ -102,4 +102,18 @@ void main() {
       },
     );
   });
+
+  group('dueDay', () {
+    test('garde le jour écrit, sans le convertir en heure locale', () {
+      expect(SchoolTime.dueDay('2026-12-02T23:59:59Z'), DateTime(2026, 12, 2));
+      expect(SchoolTime.dueDay('2026-12-02T00:00:00Z'), DateTime(2026, 12, 2));
+      expect(SchoolTime.dueDay('2026-12-02'), DateTime(2026, 12, 2));
+    });
+
+    test('absente ou illisible : null', () {
+      expect(SchoolTime.dueDay(null), isNull);
+      expect(SchoolTime.dueDay(''), isNull);
+      expect(SchoolTime.dueDay('bientôt'), isNull);
+    });
+  });
 }

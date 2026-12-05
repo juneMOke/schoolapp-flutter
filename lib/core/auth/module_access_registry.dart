@@ -78,6 +78,11 @@ const ModuleAccess kPaymentCollectAccess = ModuleAccess([
   Perm.editiqueWrite,
 ], requiresAll: true);
 
+/// Enregistrer cette tablette pour le carnet de reçus (direction).
+const ModuleAccess kDeviceEnrollAccess = ModuleAccess([
+  Perm.financeDeviceEnroll,
+]);
+
 /// Imposer un taux de change autre que celui de l'école, sur le versement en
 /// cours (guichet d'encaissement, bloc « Taux du jour »).
 ///

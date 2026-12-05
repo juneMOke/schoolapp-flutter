@@ -107,24 +107,24 @@ void main() {
   testWidgets('Ctrl+clic ouvre l\'écran dans un nouvel onglet, sans quitter '
       'celui-ci', (tester) async {
     await openFinances(tester);
-    final before = find.text('Facturations').evaluate().length;
+    final before = find.text('Comptes élèves').evaluate().length;
 
     await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.tap(find.text('Facturations').first);
+    await tester.tap(find.text('Comptes élèves').first);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
     await tester.pumpAndSettle();
 
     expect(opened.single.path, '/home/facturations');
     // L'écran courant n'a pas changé : la facturation n'apparaît pas en
     // plus dans le fil d'Ariane.
-    expect(find.text('Facturations').evaluate().length, before);
+    expect(find.text('Comptes élèves').evaluate().length, before);
   });
 
   testWidgets('le clic molette ouvre aussi un nouvel onglet', (tester) async {
     await openFinances(tester);
 
     final gesture = await tester.startGesture(
-      tester.getCenter(find.text('Facturations').first),
+      tester.getCenter(find.text('Comptes élèves').first),
       kind: PointerDeviceKind.mouse,
       buttons: kMiddleMouseButton,
     );

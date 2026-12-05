@@ -71,16 +71,20 @@ void main() {
     await device.close();
   });
 
-  Future<void> seedPayment({String? receiptId, int? cancelledAt}) =>
-      school.insert('payments', {
-        'id': 'p-1',
-        'client_uuid': 'p-1',
-        'student_id': 's-1',
-        'paid_at': '2026-09-25T13:11:41Z',
-        'receipt_id': receiptId,
-        'cancelled_at': cancelledAt,
-        'sync_status': 'SYNCED',
-      });
+  Future<void> seedPayment({
+    String? receiptId,
+    int? cancelledAt,
+    String? bookNumber,
+  }) => school.insert('payments', {
+    'receipt_number_sent': bookNumber,
+    'id': 'p-1',
+    'client_uuid': 'p-1',
+    'student_id': 's-1',
+    'paid_at': '2026-09-25T13:11:41Z',
+    'receipt_id': receiptId,
+    'cancelled_at': cancelledAt,
+    'sync_status': 'SYNCED',
+  });
 
   Future<void> seedLocalDocument({
     required String number,
@@ -179,6 +183,36 @@ void main() {
 
       expect(receipt.cacheEntry?.documentId, 'doc-1');
       expect(receipt.isReceiptCancelled, isTrue);
+    });
+  });
+
+  // FAC-01 : le numéro du carnet s'imprime tout de suite, et cède la place
+  // au numéro scellé dès que le serveur en rend un.
+  group('carnet de reçus', () {
+    test('pas encore scellé : le numéro du carnet, imprimable', () async {
+      await seedPayment(bookNumber: 'CF-RC-2627-C2-000437');
+      await seedLocalDocument(
+        number: 'PROV-0CB02AF9',
+        status: 'PROVISIONAL',
+        provisionalNumber: 'PROV-0CB02AF9',
+      );
+      final receipt = await resolver.resolve('p-1');
+      expect(receipt.number, 'CF-RC-2627-C2-000437');
+      expect(receipt.status, PaymentReceiptStatus.book);
+      expect(receipt.isPrintable, isTrue);
+      expect(receipt.isDefinitive, isFalse);
+    });
+
+    test('scellé sous un autre numéro (refusé) : le scellé gagne', () async {
+      await seedPayment(receiptId: 'doc-1', bookNumber: 'CF-RC-2627-C2-000437');
+      await seedLocalDocument(
+        number: 'CF-RC-2627-000901',
+        status: 'DEFINITIVE',
+        provisionalNumber: 'PROV-0CB02AF9',
+      );
+      final receipt = await resolver.resolve('p-1');
+      expect(receipt.number, 'CF-RC-2627-000901');
+      expect(receipt.isDefinitive, isTrue);
     });
   });
 

@@ -38,6 +38,10 @@ const _labels = TicketLabels(
   thanksNotice: 'Nous vous remercions pour votre confiance.',
   editorNotice: 'Recu edite par ETEELO CONNECT',
   editorSite: 'eteeloconnect.com',
+  originalMention: '*** ORIGINAL ***',
+  duplicateMention: '*** DUPLICATA ***',
+  exigibleLabel: 'Exigible restant',
+  exigibleNoneLabel: 'Échéances à jour',
 );
 
 /// Les mêmes libellés, le TITRE du bloc solde en moins.
@@ -75,6 +79,10 @@ final TicketLabels _labelsWithoutBalanceTitle = TicketLabels(
   thanksNotice: _labels.thanksNotice,
   editorNotice: _labels.editorNotice,
   editorSite: _labels.editorSite,
+  originalMention: '*** ORIGINAL ***',
+  duplicateMention: '*** DUPLICATA ***',
+  exigibleLabel: 'Exigible restant',
+  exigibleNoneLabel: 'Échéances à jour',
 );
 
 TicketReceiptModel _model({
@@ -1095,6 +1103,10 @@ void main() {
         thanksNotice: _labels.thanksNotice,
         editorNotice: _labels.editorNotice,
         editorSite: _labels.editorSite,
+        originalMention: '*** ORIGINAL ***',
+        duplicateMention: '*** DUPLICATA ***',
+        exigibleLabel: 'Exigible restant',
+        exigibleNoneLabel: 'Échéances à jour',
       );
 
       final lines = TicketTextLayout.render(
@@ -1152,6 +1164,10 @@ void main() {
       thanksNotice: _labels.thanksNotice,
       editorNotice: _labels.editorNotice,
       editorSite: _labels.editorSite,
+      originalMention: '*** ORIGINAL ***',
+      duplicateMention: '*** DUPLICATA ***',
+      exigibleLabel: 'Exigible restant',
+      exigibleNoneLabel: 'Échéances à jour',
     );
 
     test('libellé, deux blancs, puis le trait à signer', () {

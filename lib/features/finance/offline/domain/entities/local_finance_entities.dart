@@ -267,6 +267,9 @@ class LocalPayment extends Equatable {
   /// La dernière correction qui VISE ce versement, `null` s'il n'en a pas.
   final LocalPaymentCorrection? correction;
 
+  /// Le versement que le serveur soupçonne d'être le même (audit FAC-11).
+  final String? possibleDuplicateOf;
+
   /// Ce que le serveur dit de son annulation (B5).
   final String? cancelledByName;
   final String? cancellationReason;
@@ -292,6 +295,7 @@ class LocalPayment extends Equatable {
   const LocalPayment({
     this.cancelledAt,
     this.replacesPaymentId,
+    this.possibleDuplicateOf,
     this.correction,
     this.cancelledByName,
     this.cancellationReason,
@@ -342,6 +346,7 @@ class LocalPayment extends Equatable {
     syncState,
     cancelledAt,
     replacesPaymentId,
+    possibleDuplicateOf,
     correction,
     cancelledByName,
     cancellationReason,
@@ -352,6 +357,7 @@ class LocalPayment extends Equatable {
       LocalPayment(
         cancelledAt: cancelledAt,
         replacesPaymentId: replacesPaymentId,
+        possibleDuplicateOf: possibleDuplicateOf,
         correction: correction,
         cancelledByName: cancelledByName,
         cancellationReason: cancellationReason,

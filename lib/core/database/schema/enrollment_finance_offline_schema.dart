@@ -311,7 +311,9 @@ const TableSchema refSchoolTable = TableSchema(
       logo_thermal_sha256 TEXT,
       logo_display_sha256 TEXT,
       synced_at INTEGER NOT NULL DEFAULT 0,
-      former_student_source TEXT
+      former_student_source TEXT,
+      receipt_book_numbering INTEGER NOT NULL DEFAULT 0,
+      receipt_verify_base_url TEXT
     )
   ''',
 );
@@ -915,7 +917,9 @@ const TableSchema paymentsTable = TableSchema(
       cancelled_by_name TEXT,
       cancellation_reason TEXT,
       cancellation_reason_code TEXT,
-      cancellation_cash_moved INTEGER
+      cancellation_cash_moved INTEGER,
+      possible_duplicate_of TEXT,
+      receipt_number_sent TEXT
     )
   ''',
   createIndexSql: [
@@ -1018,7 +1022,10 @@ const TableSchema paymentTendersTable = TableSchema(
       amount_in_cents INTEGER NOT NULL,
       currency TEXT NOT NULL,
       rate_micros INTEGER NOT NULL DEFAULT 1000000,
-      pivot_currency TEXT NOT NULL
+      pivot_currency TEXT NOT NULL,
+      cash_day TEXT,
+      after_closure INTEGER,
+      cash_day_known INTEGER NOT NULL DEFAULT 0
     )
   ''',
   createIndexSql: [

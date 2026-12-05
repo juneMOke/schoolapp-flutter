@@ -72,6 +72,20 @@ abstract final class TicketTextLayout {
     // glisse naturellement en voulant faire « plus officiel ».
     lines.addAll(_centered(model.labels.documentTitle.toUpperCase(), width));
 
+    // ORIGINAL / DUPLICATA, sous le titre (audit FAC-14) : une réimpression
+    // ne doit pas pouvoir passer pour le premier papier.
+    final mention = switch (model.printMention) {
+      TicketPrintMention.original => model.labels.originalMention,
+      TicketPrintMention.duplicate => model.labels.duplicateMention,
+      null => '',
+    };
+    if (mention.trim().isNotEmpty) {
+      emphasised(
+        () =>
+            lines.addAll(_centered('*** ${mention.toUpperCase()} ***', width)),
+      );
+    }
+
     // Le filet reste, lui : sans lui le titre coulerait directement dans le nom
     // de l'élève, et la coupure entre « ce qu'est ce document » et « de qui il
     // parle » disparaîtrait. Il ne se récupère pas avec le bandeau.
@@ -282,6 +296,22 @@ abstract final class TicketTextLayout {
         emphasised(
           () =>
               _addTotal(lines, model.labels.balanceTotalLabel, balance, width),
+        );
+      }
+    }
+
+    // L'exigible restant, au jour du versement (audit FAC-15) : le parent ne
+    // repart pas sans savoir qu'il est en retard sur une échéance.
+    final exigible = model.exigibleAfter;
+    if (exigible != null && model.labels.exigibleLabel.trim().isNotEmpty) {
+      final due = exigible.withoutZeros;
+      if (due.isEmpty) {
+        if (model.labels.exigibleNoneLabel.trim().isNotEmpty) {
+          lines.addAll(_wrapped(model.labels.exigibleNoneLabel, width));
+        }
+      } else {
+        emphasised(
+          () => _addTotal(lines, model.labels.exigibleLabel, due, width),
         );
       }
     }

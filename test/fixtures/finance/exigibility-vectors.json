@@ -1,0 +1,125 @@
+{
+  "description": "Vecteurs de reference de l'exigible (finance). Meme fichier cote tablette. Montants en centimes, jamais convertis. today = jour de l'ecole (Kinshasa) ; dueDate = date civile de l'echeance (relue en UTC), null = sans echeance. Par creance : remaining = max(0, expected - paid). state : PAID si remaining = 0 ; sinon OVERDUE si dueDate < today ; sinon UPCOMING (echeance aujourd'hui, plus tard ou absente). exigible = remaining si dueDate <= today, sinon 0 (sans echeance : 0). Par devise : remaining = somme des remaining, exigible = somme des exigible, overdue = somme des remaining des creances OVERDUE. Ordre des tranches : dueDate croissante (null en dernier), puis id compare en chaine. settleDue (Regler l'exigible) : par devise, chaque creance d'exigible > 0 recoit son exigible, dans l'ordre des tranches.",
+  "cases": [
+    {
+      "name": "echeance hier, rien paye : en retard et exigible",
+      "today": "2026-12-02",
+      "charges": [
+        {"id": "a", "currency": "USD", "dueDate": "2026-12-01", "expectedInCents": 5000, "paidInCents": 0}
+      ],
+      "states": {"a": "OVERDUE"},
+      "exigible": {"a": 5000},
+      "totals": {"USD": {"remaining": 5000, "exigible": 5000, "overdue": 5000}},
+      "settleDue": {"USD": [{"id": "a", "amountInCents": 5000}]}
+    },
+    {
+      "name": "echeance aujourd'hui : exigible sans etre en retard",
+      "today": "2026-12-02",
+      "charges": [
+        {"id": "a", "currency": "USD", "dueDate": "2026-12-02", "expectedInCents": 5000, "paidInCents": 1000}
+      ],
+      "states": {"a": "UPCOMING"},
+      "exigible": {"a": 4000},
+      "totals": {"USD": {"remaining": 4000, "exigible": 4000, "overdue": 0}},
+      "settleDue": {"USD": [{"id": "a", "amountInCents": 4000}]}
+    },
+    {
+      "name": "echeance demain : a venir, rien d'exigible",
+      "today": "2026-12-02",
+      "charges": [
+        {"id": "a", "currency": "USD", "dueDate": "2026-12-03", "expectedInCents": 5000, "paidInCents": 0}
+      ],
+      "states": {"a": "UPCOMING"},
+      "exigible": {"a": 0},
+      "totals": {"USD": {"remaining": 5000, "exigible": 0, "overdue": 0}},
+      "settleDue": {"USD": []}
+    },
+    {
+      "name": "sans echeance : a venir, jamais exigible",
+      "today": "2026-12-02",
+      "charges": [
+        {"id": "a", "currency": "CDF", "dueDate": null, "expectedInCents": 2300000, "paidInCents": 0}
+      ],
+      "states": {"a": "UPCOMING"},
+      "exigible": {"a": 0},
+      "totals": {"CDF": {"remaining": 2300000, "exigible": 0, "overdue": 0}},
+      "settleDue": {"CDF": []}
+    },
+    {
+      "name": "echue et soldee : payee, rien d'exigible",
+      "today": "2026-12-02",
+      "charges": [
+        {"id": "a", "currency": "USD", "dueDate": "2026-10-01", "expectedInCents": 5000, "paidInCents": 5000}
+      ],
+      "states": {"a": "PAID"},
+      "exigible": {"a": 0},
+      "totals": {"USD": {"remaining": 0, "exigible": 0, "overdue": 0}},
+      "settleDue": {"USD": []}
+    },
+    {
+      "name": "trop-percu : le reste s'arrete a zero",
+      "today": "2026-12-02",
+      "charges": [
+        {"id": "a", "currency": "USD", "dueDate": "2026-10-01", "expectedInCents": 5000, "paidInCents": 7000}
+      ],
+      "states": {"a": "PAID"},
+      "exigible": {"a": 0},
+      "totals": {"USD": {"remaining": 0, "exigible": 0, "overdue": 0}},
+      "settleDue": {"USD": []}
+    },
+    {
+      "name": "du nul : payee d'office",
+      "today": "2026-12-02",
+      "charges": [
+        {"id": "a", "currency": "USD", "dueDate": "2026-10-01", "expectedInCents": 0, "paidInCents": 0}
+      ],
+      "states": {"a": "PAID"},
+      "exigible": {"a": 0},
+      "totals": {"USD": {"remaining": 0, "exigible": 0, "overdue": 0}},
+      "settleDue": {"USD": []}
+    },
+    {
+      "name": "sept tranches : les echues dans l'ordre, la tranche du jour comprise",
+      "today": "2026-12-02",
+      "charges": [
+        {"id": "t4", "currency": "USD", "dueDate": "2026-12-15", "expectedInCents": 4000, "paidInCents": 0},
+        {"id": "t2", "currency": "USD", "dueDate": "2026-11-01", "expectedInCents": 4000, "paidInCents": 1500},
+        {"id": "t1", "currency": "USD", "dueDate": "2026-10-01", "expectedInCents": 4000, "paidInCents": 4000},
+        {"id": "t3", "currency": "USD", "dueDate": "2026-12-02", "expectedInCents": 4000, "paidInCents": 0},
+        {"id": "t7", "currency": "USD", "dueDate": null, "expectedInCents": 4000, "paidInCents": 0},
+        {"id": "t5", "currency": "USD", "dueDate": "2027-01-15", "expectedInCents": 4000, "paidInCents": 0},
+        {"id": "t6", "currency": "USD", "dueDate": "2027-02-15", "expectedInCents": 4000, "paidInCents": 0}
+      ],
+      "states": {"t1": "PAID", "t2": "OVERDUE", "t3": "UPCOMING", "t4": "UPCOMING", "t5": "UPCOMING", "t6": "UPCOMING", "t7": "UPCOMING"},
+      "exigible": {"t1": 0, "t2": 2500, "t3": 4000, "t4": 0, "t5": 0, "t6": 0, "t7": 0},
+      "order": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"],
+      "totals": {"USD": {"remaining": 22500, "exigible": 6500, "overdue": 2500}},
+      "settleDue": {"USD": [{"id": "t2", "amountInCents": 2500}, {"id": "t3", "amountInCents": 4000}]}
+    },
+    {
+      "name": "meme echeance : l'identifiant en chaine departage",
+      "today": "2026-12-02",
+      "charges": [
+        {"id": "b", "currency": "USD", "dueDate": "2026-11-01", "expectedInCents": 1000, "paidInCents": 0},
+        {"id": "a", "currency": "USD", "dueDate": "2026-11-01", "expectedInCents": 2000, "paidInCents": 0}
+      ],
+      "states": {"a": "OVERDUE", "b": "OVERDUE"},
+      "exigible": {"a": 2000, "b": 1000},
+      "order": ["a", "b"],
+      "totals": {"USD": {"remaining": 3000, "exigible": 3000, "overdue": 3000}},
+      "settleDue": {"USD": [{"id": "a", "amountInCents": 2000}, {"id": "b", "amountInCents": 1000}]}
+    },
+    {
+      "name": "deux devises : jamais additionnees",
+      "today": "2026-12-02",
+      "charges": [
+        {"id": "u", "currency": "USD", "dueDate": "2026-11-01", "expectedInCents": 5000, "paidInCents": 0},
+        {"id": "c", "currency": "CDF", "dueDate": "2026-11-15", "expectedInCents": 3000000, "paidInCents": 1000000}
+      ],
+      "states": {"u": "OVERDUE", "c": "OVERDUE"},
+      "exigible": {"u": 5000, "c": 2000000},
+      "totals": {"USD": {"remaining": 5000, "exigible": 5000, "overdue": 5000}, "CDF": {"remaining": 2000000, "exigible": 2000000, "overdue": 2000000}},
+      "settleDue": {"USD": [{"id": "u", "amountInCents": 5000}], "CDF": [{"id": "c", "amountInCents": 2000000}]}
+    }
+  ]
+}

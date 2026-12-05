@@ -1065,7 +1065,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subMenuFirstRegistration => 'Première inscription';
 
   @override
-  String get subMenuBilling => 'Facturations';
+  String get subMenuBilling => 'Comptes élèves';
 
   @override
   String get menuRecouvrement => 'Recouvrement';
@@ -4206,7 +4206,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get facturationPickStudentMessage =>
-      'Sa facturation s\'affiche ici, à côté de la liste : frais, versements et solde.';
+      'Son compte s\'affiche ici, à côté de la liste : frais, versements et solde.';
 
   @override
   String get facturationViewChargesLabel => 'Voir les charges';
@@ -4513,11 +4513,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String facturationFreshnessAt(String time) {
-    return 'Grand-livre à jour à $time';
+    return 'Compte à jour à $time';
   }
 
   @override
-  String get facturationFreshnessNever => 'Grand-livre non synchronisé';
+  String get facturationFreshnessNever =>
+      'Compte jamais synchronisé sur cet appareil';
 
   @override
   String facturationChargeLineRemainingSuffix(String amount) {
@@ -4544,7 +4545,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get facturationCsvHeaderImputedAmount => 'Montant imputé (USD)';
 
   @override
-  String get facturationDetailBackLabel => 'Retour aux facturations';
+  String get facturationDetailBackLabel => 'Retour aux comptes élèves';
 
   @override
   String get facturationDetailContextErrorTitle =>
@@ -4579,7 +4580,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get facturationDetailInfoTitle => 'Fiche financière';
 
   @override
-  String get facturationDetailEyebrow => 'Facturation';
+  String get facturationDetailEyebrow => 'Compte élève';
 
   @override
   String get facturationDetailInfoSubtitle =>
@@ -4904,8 +4905,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get facturationCopyStatementLabel => 'Copier le relevé';
 
   @override
-  String get facturationChargeDetailBackLabel =>
-      'Retour au détail de facturation';
+  String get facturationChargeDetailBackLabel => 'Retour au compte de l\'élève';
 
   @override
   String get facturationChargeDetailHeroTitle => 'Détail du frais';
@@ -5001,7 +5001,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get facturationCreatePaymentBackLabel =>
-      'Retour au détail de facturation';
+      'Retour au compte de l\'élève';
 
   @override
   String get facturationCreatePaymentHeroTitle => 'Nouveau paiement';
@@ -7850,7 +7850,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get documentsHintReceipt =>
-      'Un reçu par versement. Il s\'émet depuis la Facturation, au moment de l\'encaissement.';
+      'Un reçu par versement. Il s\'émet depuis Comptes élèves, au moment de l\'encaissement.';
 
   @override
   String get documentsHintStatement =>
@@ -8006,7 +8006,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ticketAdvanceLabel => 'Avance (non imputée)';
 
   @override
-  String get ticketBalanceLabel => 'Solde restant à payer pour ce(s) frais';
+  String get ticketBalanceLabel => 'Solde de ces frais après ce versement';
 
   @override
   String get ticketBalanceTotalLabel => 'Total';
@@ -10660,7 +10660,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feeControlEmptyWiden => 'Voir tous les élèves';
 
   @override
-  String get feeControlEmptyBilling => 'Ouvrir la facturation';
+  String get feeControlEmptyBilling => 'Ouvrir les comptes élèves';
 
   @override
   String get menuExpenses => 'Dépenses';
@@ -27417,6 +27417,249 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get studentFileAttachmentNotViewable =>
       'Ce type de pièce ne peut pas être affiché.';
+
+  @override
+  String get chargeTimelinessLate => 'En retard';
+
+  @override
+  String get chargeTimelinessUpcoming => 'À venir';
+
+  @override
+  String get chargeTimelinessPaid => 'Payé';
+
+  @override
+  String chargeDueOn(String date) {
+    return 'Échéance : $date';
+  }
+
+  @override
+  String get facturationDetailHeaderKpiExigible => 'Exigible aujourd\'hui';
+
+  @override
+  String get facturationDetailExigibleNone => 'Rien d\'exigible';
+
+  @override
+  String get facturationDetailExigibleSettledMeanwhile =>
+      'Plus rien d\'exigible : les échéances ont été réglées entre-temps.';
+
+  @override
+  String get facturationDetailSettleExigibleAction => 'Régler l\'exigible';
+
+  @override
+  String paymentCorrectionCashEffectCancel(String amount) {
+    return 'Sortie de caisse aujourd\'hui : $amount, dans la caisse de chaque devise.';
+  }
+
+  @override
+  String get paymentCorrectionCashEffectNotCash =>
+      'Versement hors espèces : rien ne bouge dans la caisse.';
+
+  @override
+  String paymentCorrectionCashEffectEntryUndone(String amount, String day) {
+    return 'L\'entrée de $amount du $day est retirée de la caisse aujourd\'hui.';
+  }
+
+  @override
+  String paymentCorrectionCashEffectDayClosed(String amount, String day) {
+    return 'Rien ne bouge pour $amount : la journée du $day est déjà close.';
+  }
+
+  @override
+  String paymentCorrectionCashEffectNoCashDay(String amount) {
+    return 'Rien ne bouge pour $amount : il n\'est entré dans aucune journée de caisse.';
+  }
+
+  @override
+  String get facturationPaymentPossibleDuplicate =>
+      'Doublon possible : même montant encaissé à moins de 30 min sur une autre tablette. Annulez l\'un des deux avec le motif « Double saisie ».';
+
+  @override
+  String get paymentCorrectionCashEffectReplace =>
+      'La caisse d\'aujourd\'hui enregistre la sortie de l\'ancien versement et l\'entrée du nouveau.';
+
+  @override
+  String get ticketOriginalMention => 'Original';
+
+  @override
+  String get ticketDuplicateMention => 'Duplicata';
+
+  @override
+  String get ticketExigibleLabel => 'Exigible restant';
+
+  @override
+  String get ticketExigibleNoneLabel => 'Échéances à jour';
+
+  @override
+  String get tabletEnrollmentTitle => 'Carnet de reçus';
+
+  @override
+  String get tabletEnrollmentNotYet =>
+      'Cette tablette n\'est pas encore enregistrée pour le carnet de reçus : ses tickets gardent un numéro provisoire.';
+
+  @override
+  String tabletEnrollmentRevoked(String code, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Le serveur ne reconnaît plus cette tablette (caisse $code, constaté le $dateString) : ses tickets n\'ont plus de numéro du carnet ni de QR signé. La direction peut la réenregistrer ; elle recevra un nouveau code de caisse.';
+  }
+
+  @override
+  String tabletEnrollmentDone(String code, String label) {
+    return 'Tablette enregistrée : caisse $code « $label ».';
+  }
+
+  @override
+  String get tabletEnrollmentLabel => 'Nom de la caisse';
+
+  @override
+  String get tabletEnrollmentLabelHint => 'Caisse du hall';
+
+  @override
+  String get tabletEnrollmentAction => 'Enregistrer cette tablette';
+
+  @override
+  String get tabletEnrollmentReenrollAction => 'Réenregistrer cette tablette';
+
+  @override
+  String get tabletEnrollmentRefusedIdConflict =>
+      'Cette tablette est déjà enregistrée avec une autre clé. Réenregistrez-la : elle recevra un nouveau code de caisse.';
+
+  @override
+  String get tabletEnrollmentRefusedKeyTaken =>
+      'Cette clé appartient déjà à une autre tablette.';
+
+  @override
+  String get tabletEnrollmentRefusedInvalidKey =>
+      'Le serveur a refusé la clé de la tablette.';
+
+  @override
+  String get tabletEnrollmentOffline =>
+      'Connexion requise pour enregistrer la tablette.';
+
+  @override
+  String get tabletEnrollmentFailed =>
+      'Enregistrement impossible pour le moment. Réessayez.';
+
+  @override
+  String get schoolTabletsTitle => 'Tablettes de l\'école';
+
+  @override
+  String get schoolTabletsHint =>
+      'Chaque tablette a son code de caisse, imprimé dans les numéros de ses reçus. Révoquez une tablette perdue, volée ou remplacée : elle ne reçoit plus de numéros, et ses QR signés ensuite ne sont plus reconnus.';
+
+  @override
+  String get schoolTabletsLoading => 'Chargement des tablettes de l\'école';
+
+  @override
+  String get schoolTabletsEmpty => 'Aucune tablette enregistrée';
+
+  @override
+  String get schoolTabletsEmptyHint =>
+      'Enregistrez cette tablette ci-dessus : elle apparaîtra ici avec son code de caisse.';
+
+  @override
+  String get schoolTabletsErrorNetwork =>
+      'La liste des tablettes se lit en ligne. Vérifiez la connexion, puis réessayez.';
+
+  @override
+  String get schoolTabletsErrorForbidden =>
+      'Seule la direction gère les tablettes de l\'école. Si c\'est une erreur, contactez l\'administrateur.';
+
+  @override
+  String schoolTabletName(String code, String label) {
+    return '$code · $label';
+  }
+
+  @override
+  String get schoolTabletThisOne => 'Cette tablette';
+
+  @override
+  String get schoolTabletActive => 'En service';
+
+  @override
+  String get schoolTabletRevokedBadge => 'Révoquée';
+
+  @override
+  String schoolTabletEnrolledOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Enregistrée le $dateString';
+  }
+
+  @override
+  String schoolTabletRevokedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Révoquée le $dateString';
+  }
+
+  @override
+  String get schoolTabletRevokeAction => 'Révoquer';
+
+  @override
+  String schoolTabletRevokeTitle(String code, String label) {
+    return 'Révoquer la caisse $code « $label » ?';
+  }
+
+  @override
+  String get schoolTabletRevokeEffect =>
+      'La tablette ne recevra plus de numéros du carnet ; ses numéros restants sont déclarés non utilisés. Un QR qu\'elle signerait après la révocation sera jugé non authentique. Son code de caisse n\'est jamais réattribué. C\'est définitif : pour la remettre en service, il faudra la réenregistrer, sous un nouveau code.';
+
+  @override
+  String get schoolTabletRevokeOwnWarning =>
+      'C\'est la tablette que vous tenez : ses prochains tickets n\'auront plus de numéro du carnet ni de QR signé.';
+
+  @override
+  String get schoolTabletRevokeReason => 'Motif';
+
+  @override
+  String get schoolTabletRevokeReasonHint => 'Tablette perdue';
+
+  @override
+  String get schoolTabletRevokeCancel => 'Annuler';
+
+  @override
+  String get schoolTabletRevokeFailed =>
+      'Révocation impossible pour le moment. Vérifiez la connexion, puis réessayez.';
+
+  @override
+  String schoolTabletRevoked(String code, String label) {
+    return 'Caisse $code « $label » révoquée.';
+  }
+
+  @override
+  String get paymentAnomalyBookNumberTitle => 'Numéro du carnet refusé';
+
+  @override
+  String paymentAnomalyBookNumberDetail(String sent, String sealed) {
+    return 'Le ticket porte $sent, le reçu est scellé sous $sealed';
+  }
+
+  @override
+  String paymentAnomalyBookNumberPending(String sent) {
+    return 'Le ticket porte $sent, le reçu prendra un numéro du serveur';
+  }
+
+  @override
+  String get paymentAnomalyBookReasonOutOfRange =>
+      'numéro hors des plages de la tablette';
+
+  @override
+  String get paymentAnomalyBookReasonAlreadyUsed => 'numéro déjà servi';
+
+  @override
+  String get paymentAnomalyBookReasonVoided =>
+      'numéro déclaré non utilisé (tablette révoquée ?)';
+
+  @override
+  String get paymentAnomalyBookReasonOtherDevice =>
+      'numéro d\'une autre tablette';
+
+  @override
+  String get paymentAnomalyBookReasonOther => 'numéro refusé';
 
   @override
   String get feesEyebrow => 'FINANCES';

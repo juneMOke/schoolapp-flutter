@@ -77,9 +77,7 @@ class TicketPrintQueueRepositoryImpl implements TicketPrintQueueRepository {
     // Retiré par un autre poste : aucun papier ne doit plus l'attester.
     if (!cancellation && receipt.isCancelled) return null;
 
-    final numbered =
-        receipt.status == PaymentReceiptStatus.definitive &&
-        (receipt.number?.trim().isNotEmpty ?? false);
+    final numbered = receipt.isPrintable;
     // L'annulation doit être CONFIRMÉE PAR LE SERVEUR : le ticket dit qu'elle
     // a eu lieu. Lue sur `payments.cancelled_at`, que seul le serveur écrit
     // (accusé ou pull), et non sur le statut de la correction : un accusé

@@ -180,6 +180,44 @@ void main() {
     });
 
     test(
+      'carnet de reçus (FAC-01) : le drapeau de l école est gardé',
+      () async {
+        expect(await referentialDao.receiptBookNumbering(), isFalse);
+        await referentialDao.upsertReferential(
+          bundle(
+            school: const RefSchoolDto(
+              id: 'sch-1',
+              name: 'Ecole Etoile',
+              receiptBookNumbering: true,
+            ),
+          ),
+          syncedAt: 500,
+          schoolId: 'school-1',
+        );
+        expect(await referentialDao.receiptBookNumbering(), isTrue);
+      },
+    );
+
+    test('QR signé (FAC-13) : la base de vérification, sans / final', () async {
+      expect(await referentialDao.receiptVerifyBaseUrl(), isNull);
+      await referentialDao.upsertReferential(
+        bundle(
+          school: const RefSchoolDto(
+            id: 'sch-1',
+            name: 'Ecole Etoile',
+            receiptVerifyBaseUrl: 'https://verify.staging.example/',
+          ),
+        ),
+        syncedAt: 500,
+        schoolId: 'school-1',
+      );
+      expect(
+        await referentialDao.receiptVerifyBaseUrl(),
+        'https://verify.staging.example',
+      );
+    });
+
+    test(
       'ref_school : cache mono-ligne, remplacée en entier au pull suivant (id différent)',
       () async {
         await referentialDao.upsertReferential(

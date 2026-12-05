@@ -137,6 +137,7 @@ class AppColors {
   // Statut de frais — spec Facturation §20
   static const feeStatusPaid = tokens.AppColors.feeStatusPaid;
   static const feeStatusPaidSoft = tokens.AppColors.feeStatusPaidSoft;
+  static const feeStatusPaidOnDark = tokens.AppColors.feeStatusPaidOnDark;
   static const feeStatusPaidBorder = tokens.AppColors.feeStatusPaidBorder;
   static const feeStatusPartial = tokens.AppColors.feeStatusPartial;
   static const feeStatusPartialSoft = tokens.AppColors.feeStatusPartialSoft;
@@ -144,6 +145,7 @@ class AppColors {
   static const feeStatusPartialInk = tokens.AppColors.feeStatusPartialInk;
   static const feeStatusDue = tokens.AppColors.feeStatusDue;
   static const feeStatusDueSoft = tokens.AppColors.feeStatusDueSoft;
+  static const feeStatusDueOnDark = tokens.AppColors.feeStatusDueOnDark;
   static const feeStatusDueBorder = tokens.AppColors.feeStatusDueBorder;
   static const billingHelpSurface = tokens.AppColors.billingHelpSurface;
   static const billingHelpBorder = tokens.AppColors.billingHelpBorder;

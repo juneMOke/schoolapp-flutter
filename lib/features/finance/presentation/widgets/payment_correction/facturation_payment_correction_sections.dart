@@ -123,6 +123,7 @@ class FacturationPaymentCorrectionReasonCard extends StatelessWidget {
             detailController: detailController,
             cashMoved: cashMoved,
             onCashMovedChanged: onCashMovedChanged,
+            cashEffectLabel: l10n.paymentCorrectionCashEffectReplace,
             enabled: enabled,
           ),
           if (unchanged)

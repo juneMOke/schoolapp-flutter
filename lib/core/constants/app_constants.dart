@@ -974,7 +974,11 @@ class AppConstants {
   // par classe et issue N-1 (v92). Paliers d'école.
   // v93 (2026-12-01) : pièces jointes du dossier de l'élève (R10) ; v94 :
   // source de « Ancien élève » sur l'école (R9).
-  static const int offlineDbSchemaVersion = 95;
+  // v96 (2026-12-04) : journée de caisse des lignes d'encaissement (audit
+  // FAC-05) — trois colonnes en fin de `payment_tenders` — et le doublon
+  // possible d'un versement (FAC-11, `payments`), curseur des
+  // versements effacé pour les redescendre. Palier d'école.
+  static const int offlineDbSchemaVersion = 96;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1849,6 +1853,24 @@ class AppConstants {
 
   /// **GET** = une journée de caisse, caisse par caisse.
   static const String treasuryDayEndpoint = '/api/v1/treasury/days/{date}';
+
+  // ── Carnet de reçus et tablettes (audit FAC-01, contrat S1) ──────────────
+  /// Enregistrer une tablette (direction, `finance.device.enroll`).
+  static const String financeDevicesEndpoint = '/api/v1/finance/devices';
+
+  /// Révoquer une tablette de l'école (POST, direction) : `{reason}`.
+  static String financeDeviceRevocationEndpoint(String deviceId) =>
+      '$financeDevicesEndpoint/$deviceId/revocation';
+
+  /// Réserver une plage (POST) ; les plages ouvertes d'une tablette (GET).
+  static const String receiptRangesEndpoint = '/api/v1/sync/receipt-ranges';
+
+  /// Clore une plage (`RETURNED`), idempotent.
+  static const String receiptRangeClosureEndpoint =
+      '/api/v1/sync/receipt-ranges/{rangeId}/closure';
+
+  /// Déclarer des numéros non utilisés.
+  static const String receiptVoidsEndpoint = '/api/v1/sync/receipt-voids';
 
   /// **GET** = les mouvements d'une caisse sur une journée (`registerId`,
   /// `direction` facultatif).

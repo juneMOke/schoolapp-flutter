@@ -43,6 +43,10 @@ const _labels = TicketLabels(
   thanksNotice: 'Merci.',
   editorNotice: 'Recu edite par ETEELO CONNECT',
   editorSite: 'eteeloconnect.com',
+  originalMention: '*** ORIGINAL ***',
+  duplicateMention: '*** DUPLICATA ***',
+  exigibleLabel: 'Exigible restant',
+  exigibleNoneLabel: 'Échéances à jour',
 );
 
 TicketReceiptModel _model({int allocationCount = 2}) => TicketReceiptModel(
