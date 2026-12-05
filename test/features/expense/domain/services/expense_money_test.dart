@@ -92,27 +92,4 @@ void main() {
       expect(totals.averageUsdCents, isNull);
     });
   });
-
-  group('expenseVariationPercent', () {
-    ExpenseTotals usd(int cents) => ExpenseTotals.of([
-      _expense(cents, 'USD'),
-    ], ExpenseUsdReader.withoutRate);
-
-    test('hausse et baisse en pourcents arrondis', () {
-      expect(expenseVariationPercent(usd(15000), usd(10000)), 50);
-      expect(expenseVariationPercent(usd(7000), usd(10000)), -30);
-    });
-
-    test('référence nulle : une hausse « infinie » n’informe pas', () {
-      expect(expenseVariationPercent(usd(15000), ExpenseTotals.zero), isNull);
-    });
-
-    test('sans lecture, seule une même devise unique se compare', () {
-      ExpenseTotals cdf(int cents) => ExpenseTotals.of([
-        _expense(cents, 'CDF'),
-      ], ExpenseUsdReader.withoutRate);
-      expect(expenseVariationPercent(cdf(200), cdf(100)), 100);
-      expect(expenseVariationPercent(cdf(200), usd(100)), isNull);
-    });
-  });
 }

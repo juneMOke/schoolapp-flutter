@@ -7,18 +7,10 @@ import 'package:school_app_flutter/features/expense/domain/entities/expense_peri
 import 'package:school_app_flutter/features/expense/domain/entities/expense_register_snapshot.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_register_query.dart';
-import 'package:school_app_flutter/features/expense/presentation/projections/expense_dashboard_view.dart';
 import 'package:school_app_flutter/features/expense/presentation/projections/expense_register_view.dart';
 
 // Samedi 12 septembre 2026.
 final _today = DateTime(2026, 9, 12, 16);
-
-final _rate = ExchangeRate(
-  base: 'USD',
-  quote: 'CDF',
-  rateMicros: 2800 * ExchangeRate.scale,
-  effectiveFrom: DateTime.utc(2026, 9, 1),
-);
 
 ExpenseType _type(String id, int rank) => ExpenseType(
   id: id,
@@ -146,130 +138,5 @@ void main() {
       expect(day.count, 4);
       expect(day.usdCents, 4 * 1000);
     });
-  });
-
-  group('ExpenseDashboardView', () {
-    test('mois en cours : variation à durée écoulée égale (A6)', () {
-      final view = ExpenseDashboardView.compute(
-        snapshot: _snapshot([
-          _expense('sept', day: '2026-09-05', cents: 3000),
-          _expense('aout-tot', day: '2026-08-05', cents: 2000),
-          // Au-delà du 12 août : hors de la référence écoulée.
-          _expense('aout-tard', day: '2026-08-25', cents: 9000),
-        ]),
-        period: ExpensePeriod.initial,
-        today: _today,
-      );
-      expect(view.variationElapsedOnly, isTrue);
-      expect(view.variationPercent, 50);
-    });
-
-    test('avec taux : postes classés par lecture en dollars', () {
-      final view = ExpenseDashboardView.compute(
-        snapshot: _snapshot([
-          _expense(
-            'a',
-            day: '2026-09-02',
-            typeId: 'elec',
-            cents: 38500000,
-            currency: 'CDF',
-          ),
-          _expense('b', day: '2026-09-03', typeId: 'four', cents: 20000),
-          _expense('c', day: '2026-09-04', typeId: 'four', cents: 100),
-        ], rate: _rate),
-        period: ExpensePeriod.initial,
-        today: _today,
-      );
-      expect(view.sharesRankedByCount, isFalse);
-      // 385 000 FC = 137,50 $ < 201,00 $ de fournitures.
-      expect(view.shares.map((s) => s.typeId), ['four', 'elec']);
-      expect(view.total.usdCents, 20100 + 13750);
-    });
-
-    test(
-      'sans taux et deux devises : classement par nombre, jamais par montant',
-      () {
-        final view = ExpenseDashboardView.compute(
-          snapshot: _snapshot([
-            _expense(
-              'a',
-              day: '2026-09-02',
-              typeId: 'elec',
-              cents: 38500000,
-              currency: 'CDF',
-            ),
-            _expense('b', day: '2026-09-03', typeId: 'four', cents: 20000),
-            _expense(
-              'c',
-              day: '2026-09-04',
-              typeId: 'elec',
-              cents: 100000,
-              currency: 'CDF',
-            ),
-          ]),
-          period: ExpensePeriod.initial,
-          today: _today,
-        );
-        expect(view.total.usdCents, isNull);
-        expect(view.sharesRankedByCount, isTrue);
-        expect(view.shares.first.typeId, 'elec');
-      },
-    );
-
-    test('la plus ancienne demande accordée non réglée, et le vide', () {
-      final view = ExpenseDashboardView.compute(
-        snapshot: _snapshot([
-          _expense(
-            'recente',
-            day: '2026-09-10',
-            status: ExpenseStatus.approved,
-          ),
-          _expense(
-            'ancienne',
-            day: '2026-09-02',
-            status: ExpenseStatus.approved,
-          ),
-          _expense('payee', day: '2026-09-01'),
-          // En attente : ni engagée, ni à payer — elle ne compte nulle part.
-          _expense(
-            'demandee',
-            day: '2026-09-04',
-            status: ExpenseStatus.pending,
-          ),
-        ]),
-        period: ExpensePeriod.initial,
-        today: _today,
-      );
-      expect(view.oldestApproved?.id, 'ancienne');
-      expect(view.approvedToPay.count, 2);
-      expect(view.total.count, 3, reason: 'approuvées + payée, pas l’attente');
-
-      final empty = ExpenseDashboardView.compute(
-        snapshot: _snapshot(const []),
-        period: ExpensePeriod.initial,
-        today: _today,
-      );
-      expect(empty.isEmpty, isTrue);
-      expect(empty.variationPercent, isNull);
-    });
-
-    test(
-      'jour : la série couvre les 7 jours, au-delà de la journée consultée',
-      () {
-        final view = ExpenseDashboardView.compute(
-          snapshot: _snapshot([
-            _expense('j-6', day: '2026-09-06', cents: 500),
-            _expense('j0', day: '2026-09-12', cents: 700),
-          ]),
-          period: const ExpensePeriod(granularity: ExpenseGranularity.day),
-          today: _today,
-        );
-        expect(view.series, hasLength(7));
-        expect(view.series.first.totals.usdCents, 500);
-        expect(view.series.last.totals.usdCents, 700);
-        // Les chiffres clés, eux, ne comptent que la journée.
-        expect(view.total.count, 1);
-      },
-    );
   });
 }

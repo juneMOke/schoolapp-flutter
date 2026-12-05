@@ -1256,6 +1256,12 @@ class AppConstants {
   /// [syncReferentialEndpoint] (`expenseTypes`), servis à tout compte.
   static const String syncExpensesEndpoint = '/api/v1/sync/expenses';
 
+  /// Dépenses ▸ Tableau de bord, **calculé par le serveur** (v4) : décaissé,
+  /// engagé, reste à payer, par devise, jamais converti. En ligne, sous
+  /// `expense.read`. Contrat : `eteelo-backend/DEPENSES_TABLEAU_CONTRAT_BACK.md`.
+  static const String expenseDashboardEndpoint =
+      '/api/v1/expense-stats/dashboard';
+
   /// Déclarer une dépense, photo du bon comprise (multipart `declaration` +
   /// `voucher`, v3).
   static const String syncExpenseDeclarationsEndpoint =

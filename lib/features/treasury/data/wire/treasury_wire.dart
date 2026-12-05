@@ -283,6 +283,7 @@ abstract final class TreasuryWire {
                 : closureFromJson(entry['todayClosure']),
           ),
       ],
+      situationAt: DateTime.tryParse(json['situationAt'] as String? ?? ''),
     );
   }
 

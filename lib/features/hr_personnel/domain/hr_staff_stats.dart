@@ -92,6 +92,10 @@ class HrStaffStats extends Equatable {
   /// appui.
   final List<HrCategoryCount> categories;
 
+  /// L'instant où le serveur a calculé ces chiffres (`situationAt`) ; `null`
+  /// d'un serveur qui ne l'envoie pas encore.
+  final DateTime? situationAt;
+
   const HrStaffStats({
     required this.asOf,
     required this.headcount,
@@ -100,6 +104,7 @@ class HrStaffStats extends Equatable {
     required this.seniorityBase,
     required this.dean,
     required this.categories,
+    this.situationAt,
   });
 
   int get teachers => countOf(HrCategoryKey.teacher);
@@ -121,5 +126,6 @@ class HrStaffStats extends Equatable {
     seniorityBase,
     dean,
     categories,
+    situationAt,
   ];
 }

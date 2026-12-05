@@ -121,6 +121,22 @@ void main() {
       expect(stats.teachers, 29);
     });
 
+    test('l\'heure du calcul se lit ; absente, elle reste nulle', () async {
+      when(() => api.getStats(any())).thenAnswer(
+        (_) async => {..._stats(), 'situationAt': '2026-10-24T13:05:00Z'},
+      );
+      final stats = (await repo.stats()).getOrElse(
+        () => throw StateError('échec'),
+      );
+      expect(stats.situationAt, DateTime.utc(2026, 10, 24, 13, 5));
+
+      when(() => api.getStats(any())).thenAnswer((_) async => _stats());
+      final older = (await repo.stats()).getOrElse(
+        () => throw StateError('échec'),
+      );
+      expect(older.situationAt, isNull);
+    });
+
     test('une école sans agent : zéros, ni moyenne ni doyen', () async {
       when(() => api.getStats(any())).thenAnswer(
         (_) async => {

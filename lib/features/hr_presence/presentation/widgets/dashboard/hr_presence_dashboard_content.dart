@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/widgets/dashboard_situation_note.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_presence_dashboard_cubit.dart';
 import 'package:school_app_flutter/core/entities/dashboard_window.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -37,6 +38,11 @@ class HrPresenceDashboardContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (dashboard.situationAt != null)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: DashboardSituationNote(at: dashboard.situationAt!),
+          ),
         HrPresenceKpis(kpis: dashboard.kpis),
         if (unscored > 0) ...[
           const SizedBox(height: AppSpacing.lg),

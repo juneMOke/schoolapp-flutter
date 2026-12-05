@@ -84,42 +84,6 @@ void main() {
     });
   });
 
-  group('comparisonOf (A6)', () {
-    test('mois en cours : à durée écoulée égale', () {
-      final windows = resolver.comparisonOf(ExpensePeriod.initial);
-      expect(windows.elapsedOnly, isTrue);
-      expect(windows.current.fromKey, '2026-09-01');
-      expect(windows.current.toKey, '2026-09-12');
-      expect(windows.reference.fromKey, '2026-08-01');
-      expect(windows.reference.toKey, '2026-08-12');
-    });
-
-    test('mois passé : entier contre entier', () {
-      final windows = resolver.comparisonOf(
-        const ExpensePeriod(granularity: ExpenseGranularity.month, offset: -1),
-      );
-      expect(windows.elapsedOnly, isFalse);
-      expect(windows.current.toKey, '2026-08-31');
-      expect(windows.reference.fromKey, '2026-07-01');
-      expect(windows.reference.toKey, '2026-07-31');
-    });
-
-    test('la référence tronquée ne déborde jamais de son mois', () {
-      final march31 = ExpensePeriodResolver(today: DateTime(2027, 3, 31));
-      final windows = march31.comparisonOf(ExpensePeriod.initial);
-      expect(windows.reference.fromKey, '2027-02-01');
-      expect(windows.reference.toKey, '2027-02-28');
-    });
-
-    test('jour : aujourd’hui contre hier, entier', () {
-      final windows = resolver.comparisonOf(
-        const ExpensePeriod(granularity: ExpenseGranularity.day),
-      );
-      expect(windows.elapsedOnly, isFalse);
-      expect(windows.reference.fromKey, '2026-09-11');
-    });
-  });
-
   group('ExpensePeriod', () {
     test('changer de maille remet le pas à zéro', () {
       const period = ExpensePeriod(offset: -3);

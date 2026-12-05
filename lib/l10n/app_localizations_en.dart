@@ -27874,4 +27874,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feesDailyBandCaption => 'in total on the curve';
+
+  @override
+  String dashboardSituationAt(String time) {
+    return 'As of $time';
+  }
+
+  @override
+  String dashboardSituationAtDate(String date, String time) {
+    return 'As of $date at $time';
+  }
+
+  @override
+  String get dashboardRefresh => 'Refresh';
+
+  @override
+  String get expenseKpiDisbursed => 'Disbursed';
+
+  @override
+  String get expenseKpiCommitted => 'Committed, unpaid';
+
+  @override
+  String get expenseKpiTotal => 'Total';
+
+  @override
+  String get expenseKpiBacklog => 'Left to pay';
+
+  @override
+  String expenseKpiBacklogOldest(String date) {
+    return 'all dates · oldest from $date';
+  }
+
+  @override
+  String get expenseKpiBacklogNone => 'no approved expense waiting';
+
+  @override
+  String expenseTrendCurrency(String currency, String variation) {
+    return '$currency $variation%';
+  }
+
+  @override
+  String expenseTrendVersus(String trends, String from, String to) {
+    return '$trends vs $from – $to';
+  }
+
+  @override
+  String get expenseTrendNotStarted => 'period not started yet';
+
+  @override
+  String get expenseTrendBeforeSchoolYear =>
+      'nothing to compare before the school year';
+
+  @override
+  String get expenseTrendPreviousEmpty => 'nothing in the previous period';
+
+  @override
+  String get expensePaidOnNote =>
+      'Disbursements count on the payment day, not the cash day: a payment made on a Sunday or after closing may differ by one day from the cash reports.';
+
+  @override
+  String get expenseCurrencyUsd => 'In dollars';
+
+  @override
+  String get expenseCurrencyCdf => 'In francs';
+
+  @override
+  String expenseCurrencyOther(String currency) {
+    return 'In $currency';
+  }
+
+  @override
+  String get expenseLegendDisbursed => 'Disbursed';
+
+  @override
+  String get expenseLegendCommitted => 'Committed';
+
+  @override
+  String get expenseBreakdownTotalSubtitle =>
+      'Share of each item in the total, disbursed and committed. Tap an item to open it in the register.';
+
+  @override
+  String get expenseBreakdownEmpty =>
+      'No expense in this currency over the period.';
+
+  @override
+  String expenseMiscAlert(int percent) {
+    return '“Miscellaneous” weighs $percent% of the total: move these expenses to a specific item.';
+  }
+
+  @override
+  String expenseInsightWhereCurrency(
+    String currency,
+    String types,
+    int percent,
+  ) {
+    return '$currency: $types weigh $percent% of the total.';
+  }
+
+  @override
+  String expenseInsightBacklogBody(
+    int count,
+    String amounts,
+    String number,
+    String date,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count approved expenses are waiting for payment',
+      one: '1 approved expense is waiting for payment',
+    );
+    return '$_temp0, all dates, for $amounts. The oldest dates from $date: $number.';
+  }
+
+  @override
+  String get expenseInsightBacklogNone =>
+      'No approved expense is waiting for payment. No supplier arrears.';
+
+  @override
+  String get expenseInsightAsideTitle => 'Beside the total';
+
+  @override
+  String expenseAsidePending(String amounts) {
+    return 'Awaiting decision, not in total: $amounts';
+  }
+
+  @override
+  String expenseAsideTransfers(String amounts) {
+    return 'Bank deposits, not in total: $amounts';
+  }
+
+  @override
+  String expenseAsideAdvances(String amounts) {
+    return 'Of which staff advances, included: $amounts';
+  }
+
+  @override
+  String expenseAsideVisa(int toVisa, int flagged) {
+    return 'Declarations: $toVisa to endorse, $flagged flagged';
+  }
+
+  @override
+  String get expenseAsideNothing =>
+      'No pending request, no bank deposit, no staff advance.';
+
+  @override
+  String expenseEvolutionCurrencyA11y(String currency, String detail) {
+    return 'Expense trend $currency, $detail';
+  }
+
+  @override
+  String expenseInsightWhereAll(String currency, String types) {
+    return '$currency: the whole total goes to $types.';
+  }
+
+  @override
+  String expenseBreakdownMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other items',
+      one: '1 other item',
+    );
+    return '+ $_temp0 in the ring';
+  }
+
+  @override
+  String expenseTrendCurrencyGap(String currency, String reason) {
+    return '$currency: $reason';
+  }
 }

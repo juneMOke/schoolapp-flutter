@@ -92,6 +92,20 @@ void main() {
       );
     });
 
+    test('l\'heure du calcul se lit, survit au cache ; absente = nulle', () {
+      final model = BoutiqueStatsModel.fromJson({
+        ..._statsJson(),
+        'situationAt': '2026-11-20T09:30:00Z',
+      });
+      expect(model.toEntity().situationAt, DateTime.utc(2026, 11, 20, 9, 30));
+      final cached = BoutiqueStatsModel.fromJson(model.toJson());
+      expect(cached.toEntity().situationAt, DateTime.utc(2026, 11, 20, 9, 30));
+      expect(
+        BoutiqueStatsModel.fromJson(_statsJson()).toEntity().situationAt,
+        isNull,
+      );
+    });
+
     test('une famille inconnue reste comptée, sans famille', () {
       final usd = BoutiqueStatsModel.fromJson(
         _statsJson(),
