@@ -10711,203 +10711,11 @@ abstract class AppLocalizations {
   /// **'An unexpected error occurred while loading statistics.'**
   String get classesStatsUnknownError;
 
-  /// No description provided for @financeStatsDashboardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Overview - School year'**
-  String get financeStatsDashboardTitle;
-
-  /// No description provided for @financeStatsSchoolYearUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'School year unavailable'**
-  String get financeStatsSchoolYearUnavailable;
-
-  /// No description provided for @financeStatsContextSchoolYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Overview - School year {schoolYear}'**
-  String financeStatsContextSchoolYear(String schoolYear);
-
-  /// No description provided for @financeStatsPeriodWeekCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'This week'**
-  String get financeStatsPeriodWeekCurrent;
-
-  /// No description provided for @financeStatsPeriodMonthCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'This month'**
-  String get financeStatsPeriodMonthCurrent;
-
-  /// No description provided for @financeStatsPeriodYearCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'This year'**
-  String get financeStatsPeriodYearCurrent;
-
-  /// Sub-heading naming the currency of the KPI block that follows. Only shown from two currencies on: on a single-currency school it would repeat what every amount already carries.
-  ///
-  /// In en, this message translates to:
-  /// **'In {currency}'**
-  String financeStatsCurrencyHeading(String currency);
-
-  /// Empty state of the Finance dashboard when no money circulated in the window. An empty state, never an error — and certainly not a zero in a currency nobody chose.
-  ///
-  /// In en, this message translates to:
-  /// **'No movement in this period'**
-  String get financeStatsNoMovementLabel;
-
-  /// Subtitle of the Finance dashboard empty state.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing collected and nothing billed in this window. Widen the period to look further back.'**
-  String get financeStatsNoMovementDescription;
-
-  /// No description provided for @financeStatsKpiCollected.
-  ///
-  /// In en, this message translates to:
-  /// **'Total collected'**
-  String get financeStatsKpiCollected;
-
-  /// No description provided for @financeStatsKpiExpected.
-  ///
-  /// In en, this message translates to:
-  /// **'Total expected'**
-  String get financeStatsKpiExpected;
-
-  /// No description provided for @financeStatsKpiOutstanding.
-  ///
-  /// In en, this message translates to:
-  /// **'Outstanding'**
-  String get financeStatsKpiOutstanding;
-
-  /// No description provided for @financeStatsKpiCollectionRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Collection rate'**
-  String get financeStatsKpiCollectionRate;
-
-  /// Collection rate of one currency, when the dashboard carries several.
-  ///
-  /// In en, this message translates to:
-  /// **'{rate}% · {currency}'**
-  String financeStatsKpiRateForCurrency(int rate, String currency);
-
-  /// No description provided for @financeStatsSectionEvolution.
-  ///
-  /// In en, this message translates to:
-  /// **'Collection evolution'**
-  String get financeStatsSectionEvolution;
-
-  /// No description provided for @financeStatsLegendCurrentPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Current period'**
-  String get financeStatsLegendCurrentPeriod;
-
-  /// No description provided for @financeStatsLegendOtherPeriods.
-  ///
-  /// In en, this message translates to:
-  /// **'Other periods'**
-  String get financeStatsLegendOtherPeriods;
-
-  /// No description provided for @financeStatsSectionFeeTypeDistribution.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribution by fee type'**
-  String get financeStatsSectionFeeTypeDistribution;
-
-  /// No description provided for @financeStatsFeeTypeCollected.
-  ///
-  /// In en, this message translates to:
-  /// **'Collected: {amount}'**
-  String financeStatsFeeTypeCollected(String amount);
-
-  /// No description provided for @financeStatsFeeTypeExpected.
-  ///
-  /// In en, this message translates to:
-  /// **'Expected: {amount}'**
-  String financeStatsFeeTypeExpected(String amount);
-
-  /// No description provided for @financeStatsFeeTypeRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate: {rate}%'**
-  String financeStatsFeeTypeRate(int rate);
-
-  /// No description provided for @financeStatsNoData.
-  ///
-  /// In en, this message translates to:
-  /// **'No data available for this period'**
-  String get financeStatsNoData;
-
-  /// No description provided for @financeStatsNoDataHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Try another period to display more insights.'**
-  String get financeStatsNoDataHint;
-
   /// No description provided for @financeStatsRetry.
   ///
   /// In en, this message translates to:
   /// **'Retry'**
   String get financeStatsRetry;
-
-  /// No description provided for @financeStatsLoadingA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Finance statistics are loading'**
-  String get financeStatsLoadingA11yLabel;
-
-  /// No description provided for @financeStatsHeaderA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Finance dashboard, school year {schoolYear}'**
-  String financeStatsHeaderA11yLabel(String schoolYear);
-
-  /// No description provided for @financeStatsPeriodFilterA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Finance statistics time filter, active period: {selectedPeriod}'**
-  String financeStatsPeriodFilterA11yLabel(String selectedPeriod);
-
-  /// No description provided for @financeStatsKpiBandA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Financial key performance indicators band'**
-  String get financeStatsKpiBandA11yLabel;
-
-  /// No description provided for @financeStatsEvolutionChartA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Collection amount evolution chart'**
-  String get financeStatsEvolutionChartA11yLabel;
-
-  /// No description provided for @financeStatsFeeTypeSectionA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribution of amounts by fee type'**
-  String get financeStatsFeeTypeSectionA11yLabel;
-
-  /// No description provided for @financeStatsFeeTypeItemA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Type {code}, collected {collected}, expected {expected}, outstanding {outstanding}, rate {rate}%'**
-  String financeStatsFeeTypeItemA11yLabel(
-    String code,
-    String collected,
-    String expected,
-    String outstanding,
-    int rate,
-  );
-
-  /// No description provided for @financeStatsEmptyA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'No finance data available for this period'**
-  String get financeStatsEmptyA11yLabel;
 
   /// No description provided for @financeStatsNetworkError.
   ///
@@ -11029,268 +10837,6 @@ abstract class AppLocalizations {
   /// **'What went into the drawer'**
   String get financeDashboardTabTillDescription;
 
-  /// No description provided for @financeTillRangeCaptionCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'From {from} to {to}'**
-  String financeTillRangeCaptionCustom(String from, String to);
-
-  /// No description provided for @financeTillRangeCaptionWindow.
-  ///
-  /// In en, this message translates to:
-  /// **'As at {today}'**
-  String financeTillRangeCaptionWindow(String today);
-
-  /// No description provided for @financeTillPeriodCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Range'**
-  String get financeTillPeriodCustom;
-
-  /// No description provided for @financeTillPeriodFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'From'**
-  String get financeTillPeriodFrom;
-
-  /// No description provided for @financeTillPeriodTo.
-  ///
-  /// In en, this message translates to:
-  /// **'To'**
-  String get financeTillPeriodTo;
-
-  /// No description provided for @financeTillReceiptsHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Payments'**
-  String get financeTillReceiptsHeading;
-
-  /// No description provided for @financeTillReceiptsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No payments} one{1 payment} other{{count} payments}}'**
-  String financeTillReceiptsCount(int count);
-
-  /// No description provided for @financeTillReceiptsUnit.
-  ///
-  /// In en, this message translates to:
-  /// **'payment'**
-  String get financeTillReceiptsUnit;
-
-  /// No description provided for @financeTillReceiptsUnsealed.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 without a sealed receipt (back-entry)} other{{count} without a sealed receipt (back-entries)}}'**
-  String financeTillReceiptsUnsealed(int count);
-
-  /// No description provided for @financeTillReceiptsOpenRecord.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the financial record'**
-  String get financeTillReceiptsOpenRecord;
-
-  /// No description provided for @financeTillReceiptsColumnDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Date'**
-  String get financeTillReceiptsColumnDate;
-
-  /// No description provided for @financeTillReceiptsColumnReceipt.
-  ///
-  /// In en, this message translates to:
-  /// **'Receipt'**
-  String get financeTillReceiptsColumnReceipt;
-
-  /// No description provided for @financeTillReceiptsColumnStudent.
-  ///
-  /// In en, this message translates to:
-  /// **'Student'**
-  String get financeTillReceiptsColumnStudent;
-
-  /// No description provided for @financeTillReceiptsColumnSource.
-  ///
-  /// In en, this message translates to:
-  /// **'Source'**
-  String get financeTillReceiptsColumnSource;
-
-  /// No description provided for @financeTillReceiptsColumnAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Collected'**
-  String get financeTillReceiptsColumnAmount;
-
-  /// No description provided for @financeTillReceiptsNoNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'—'**
-  String get financeTillReceiptsNoNumber;
-
-  /// No description provided for @financeTillReceiptsNoStudent.
-  ///
-  /// In en, this message translates to:
-  /// **'—'**
-  String get financeTillReceiptsNoStudent;
-
-  /// No description provided for @financeTillReceiptsCollectedBy.
-  ///
-  /// In en, this message translates to:
-  /// **'collected by {agent}'**
-  String financeTillReceiptsCollectedBy(String agent);
-
-  /// No description provided for @financeTillReceiptsCrossed.
-  ///
-  /// In en, this message translates to:
-  /// **'settles {amount} · rate {rate}'**
-  String financeTillReceiptsCrossed(String amount, String rate);
-
-  /// No description provided for @financeTillReceiptsLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading payments…'**
-  String get financeTillReceiptsLoading;
-
-  /// No description provided for @financeTillReceiptsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No payments in this period'**
-  String get financeTillReceiptsEmpty;
-
-  /// No description provided for @financeTillReceiptsForbidden.
-  ///
-  /// In en, this message translates to:
-  /// **'The itemised list of payments requires the payment-read permission. The totals above remain readable without it.'**
-  String get financeTillReceiptsForbidden;
-
-  /// No description provided for @financeTillReceiptsError.
-  ///
-  /// In en, this message translates to:
-  /// **'Payments could not be loaded. The totals above are up to date.'**
-  String get financeTillReceiptsError;
-
-  /// No description provided for @financeTillReceiptsSplitTenderNote.
-  ///
-  /// In en, this message translates to:
-  /// **'A payment settled in both currencies takes two rows, under the same receipt number: that is not a duplicate, it is what the till holds.'**
-  String get financeTillReceiptsSplitTenderNote;
-
-  /// No description provided for @financeTillReportDownload.
-  ///
-  /// In en, this message translates to:
-  /// **'Download'**
-  String get financeTillReportDownload;
-
-  /// No description provided for @financeTillReportTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Download the period\'s payments report'**
-  String get financeTillReportTooltip;
-
-  /// No description provided for @financeTillReportPreparing.
-  ///
-  /// In en, this message translates to:
-  /// **'Preparing…'**
-  String get financeTillReportPreparing;
-
-  /// No description provided for @financeTillReportWaiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Please wait…'**
-  String get financeTillReportWaiting;
-
-  /// No description provided for @financeTillReportBusy.
-  ///
-  /// In en, this message translates to:
-  /// **'{seconds, plural, one{A report is already being prepared. Try again in 1 second.} other{A report is already being prepared. Try again in {seconds} seconds.}}'**
-  String financeTillReportBusy(int seconds);
-
-  /// No description provided for @financeTillReportForbidden.
-  ///
-  /// In en, this message translates to:
-  /// **'The payments report requires the payment-read permission.'**
-  String get financeTillReportForbidden;
-
-  /// No description provided for @financeTillReportFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The report could not be produced.'**
-  String get financeTillReportFailed;
-
-  /// No description provided for @financeTillReportTooLarge.
-  ///
-  /// In en, this message translates to:
-  /// **'This window holds {lines} lines; the report is capped at {cap}. Narrow the period.'**
-  String financeTillReportTooLarge(int lines, int cap);
-
-  /// No description provided for @financeTillEmptyGlobalTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No collections · {window}'**
-  String financeTillEmptyGlobalTitle(String window);
-
-  /// No description provided for @financeTillEmptyGlobalMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No receipt was issued {window}, in any till. Widen the window, or open billing to record a payment.'**
-  String financeTillEmptyGlobalMessage(String window);
-
-  /// No description provided for @financeTillEmptySeeMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'See this month'**
-  String get financeTillEmptySeeMonth;
-
-  /// No description provided for @financeTillEmptySeeYear.
-  ///
-  /// In en, this message translates to:
-  /// **'See this year'**
-  String get financeTillEmptySeeYear;
-
-  /// No description provided for @financeTillEmptyOpenBilling.
-  ///
-  /// In en, this message translates to:
-  /// **'Open billing'**
-  String get financeTillEmptyOpenBilling;
-
-  /// No description provided for @financeTillEmptyCurrencyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{currency} till empty over this period'**
-  String financeTillEmptyCurrencyTitle(String currency);
-
-  /// No description provided for @financeTillEmptyCurrencyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No payment was tendered in {currency} {window}. {others}'**
-  String financeTillEmptyCurrencyMessage(
-    String currency,
-    String window,
-    String others,
-  );
-
-  /// No description provided for @financeTillEmptyOtherTill.
-  ///
-  /// In en, this message translates to:
-  /// **'The other till recorded {amount}.'**
-  String financeTillEmptyOtherTill(String amount);
-
-  /// No description provided for @financeTillEmptyOtherTills.
-  ///
-  /// In en, this message translates to:
-  /// **'The other tills recorded {amounts}.'**
-  String financeTillEmptyOtherTills(String amounts);
-
-  /// No description provided for @financeTillEmptySeeTill.
-  ///
-  /// In en, this message translates to:
-  /// **'See the {currency} till'**
-  String financeTillEmptySeeTill(String currency);
-
-  /// No description provided for @financeTillReceiptsCrossedTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Fee set in {fee}, settled in {tendered}'**
-  String financeTillReceiptsCrossedTooltip(String fee, String tendered);
-
   /// No description provided for @financeTillRateValue.
   ///
   /// In en, this message translates to:
@@ -11314,416 +10860,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today\'s rate: no rate configured'**
   String get financeTillRateNoneA11yLabel;
-
-  /// No description provided for @financeTillInsightsHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Readings & alerts'**
-  String get financeTillInsightsHeading;
-
-  /// No description provided for @financeTillInsightAmountSeparator.
-  ///
-  /// In en, this message translates to:
-  /// **' and '**
-  String get financeTillInsightAmountSeparator;
-
-  /// No description provided for @financeTillInsightCrossedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cross-currency payments'**
-  String get financeTillInsightCrossedTitle;
-
-  /// No description provided for @financeTillInsightCrossedEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No cross-currency payment: every fee was settled in its own currency.'**
-  String get financeTillInsightCrossedEmpty;
-
-  /// No description provided for @financeTillInsightCrossedBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 payment settles} other{{count} payments settle}} a fee set in the other currency, for {amounts}{rateClause}. A rate discrepancy at till-count time comes from this.'**
-  String financeTillInsightCrossedBody(
-    int count,
-    String amounts,
-    String rateClause,
-  );
-
-  /// No description provided for @financeTillInsightCrossedSingleRate.
-  ///
-  /// In en, this message translates to:
-  /// **', converted at a rate of {rate}'**
-  String financeTillInsightCrossedSingleRate(String rate);
-
-  /// No description provided for @financeTillInsightCrossedRateRange.
-  ///
-  /// In en, this message translates to:
-  /// **', converted at rates from {from} to {to}'**
-  String financeTillInsightCrossedRateRange(String from, String to);
-
-  /// No description provided for @financeTillInsightBestDayTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Strongest day'**
-  String get financeTillInsightBestDayTitle;
-
-  /// No description provided for @financeTillInsightBestDayBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{day} brought in {amount}, or {share}% of what the chart draws — useful for planning cover.'**
-  String financeTillInsightBestDayBody(String day, String amount, int share);
-
-  /// No description provided for @financeTillInsightBoutiqueTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What the boutique changes'**
-  String get financeTillInsightBoutiqueTitle;
-
-  /// No description provided for @financeTillInsightBoutiqueBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} came from the boutique — optional, unbilled purchases: cash in, not a fee settled.'**
-  String financeTillInsightBoutiqueBody(String amount);
-
-  /// No description provided for @financeTillInsightBoutiqueEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No boutique sale in this window: everything that came in settles a billed fee.'**
-  String get financeTillInsightBoutiqueEmpty;
-
-  /// No description provided for @financeTillInsightTrendTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Trend'**
-  String get financeTillInsightTrendTitle;
-
-  /// No description provided for @financeTillInsightTrendUp.
-  ///
-  /// In en, this message translates to:
-  /// **'{currency} till up {percent}% on the previous period. The pace is holding.'**
-  String financeTillInsightTrendUp(String currency, int percent);
-
-  /// No description provided for @financeTillInsightTrendDown.
-  ///
-  /// In en, this message translates to:
-  /// **'{currency} till down {percent}% on the previous period. Check whether a follow-up is needed.'**
-  String financeTillInsightTrendDown(String currency, int percent);
-
-  /// No description provided for @financeTillSourceHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'By source'**
-  String get financeTillSourceHeading;
-
-  /// No description provided for @financeTillSourceHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Billed fees versus boutique sales'**
-  String get financeTillSourceHint;
-
-  /// No description provided for @financeTillSourceFees.
-  ///
-  /// In en, this message translates to:
-  /// **'School fees'**
-  String get financeTillSourceFees;
-
-  /// No description provided for @financeTillSourceBoutique.
-  ///
-  /// In en, this message translates to:
-  /// **'Boutique sales'**
-  String get financeTillSourceBoutique;
-
-  /// No description provided for @financeTillSourceA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Split by source: {fees} in billed fees, {boutique} in boutique sales'**
-  String financeTillSourceA11yLabel(String fees, String boutique);
-
-  /// No description provided for @financeTillSourceBoutiqueNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional, unbilled purchases: this share enters the till without settling any fee.'**
-  String get financeTillSourceBoutiqueNote;
-
-  /// No description provided for @financeTillClassroomHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'By classroom'**
-  String get financeTillClassroomHeading;
-
-  /// No description provided for @financeTillClassroomHint.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No classroom fed this till} one{The top contributing classroom for this till} other{The {count} top contributing classrooms for this till}}'**
-  String financeTillClassroomHint(int count);
-
-  /// No description provided for @financeTillClassroomRowA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{classroom}: {amount}'**
-  String financeTillClassroomRowA11yLabel(String classroom, String amount);
-
-  /// No description provided for @financeTillClassroomUnassigned.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} came in without naming a classroom — a boutique sale has neither student nor classroom. The rows above therefore do not add up to the till total.'**
-  String financeTillClassroomUnassigned(String amount);
-
-  /// No description provided for @financeTillClassroomEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No classroom to rank'**
-  String get financeTillClassroomEmpty;
-
-  /// No description provided for @financeTillClassroomEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing that entered this till names a student.'**
-  String get financeTillClassroomEmptyHint;
-
-  /// No description provided for @financeTillCashBoxesA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'The window\'s tills, one per currency, and the number of receipts issued'**
-  String get financeTillCashBoxesA11yLabel;
-
-  /// No description provided for @financeTillCashBoxLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{currency} till · {window}'**
-  String financeTillCashBoxLabel(String currency, String window);
-
-  /// No description provided for @financeTillCurrencyNameUsd.
-  ///
-  /// In en, this message translates to:
-  /// **'dollar'**
-  String get financeTillCurrencyNameUsd;
-
-  /// No description provided for @financeTillCurrencyNameCdf.
-  ///
-  /// In en, this message translates to:
-  /// **'franc'**
-  String get financeTillCurrencyNameCdf;
-
-  /// No description provided for @financeTillReceiptCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{receipt} other{receipts}}'**
-  String financeTillReceiptCount(int count);
-
-  /// No description provided for @financeTillCashBoxSubline.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} {unit} · average ticket {ticket}'**
-  String financeTillCashBoxSubline(int count, String unit, String ticket);
-
-  /// No description provided for @financeTillCashBoxTrend.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}% vs previous period'**
-  String financeTillCashBoxTrend(int percent);
-
-  /// No description provided for @financeTillCashBoxNoComparablePeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'No comparable period before the school year began'**
-  String get financeTillCashBoxNoComparablePeriod;
-
-  /// No description provided for @financeTillReceiptsIssuedLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Receipts issued'**
-  String get financeTillReceiptsIssuedLabel;
-
-  /// No description provided for @financeTillReceiptsIssuedSubline.
-  ///
-  /// In en, this message translates to:
-  /// **'across all tills'**
-  String get financeTillReceiptsIssuedSubline;
-
-  /// No description provided for @financeTillDetailHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Till detail'**
-  String get financeTillDetailHeading;
-
-  /// No description provided for @financeTillCurrencySegment.
-  ///
-  /// In en, this message translates to:
-  /// **'{symbol} {currency} ({count})'**
-  String financeTillCurrencySegment(String symbol, String currency, int count);
-
-  /// No description provided for @financeTillCurrencySegmentA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{currency} till, {count} {unit}'**
-  String financeTillCurrencySegmentA11yLabel(
-    String currency,
-    int count,
-    String unit,
-  );
-
-  /// No description provided for @financeTillCurrencySelectorA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Till shown: {currency}'**
-  String financeTillCurrencySelectorA11yLabel(String currency);
-
-  /// No description provided for @financeTillBucketsHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Collections trend · {currency} till'**
-  String financeTillBucketsHeading(String currency);
-
-  /// No description provided for @financeTillBucketsWindowNote.
-  ///
-  /// In en, this message translates to:
-  /// **'The tiles count the requested window; the series draws the seven surrounding days, so a day\'s figure reads against the ones before it.'**
-  String get financeTillBucketsWindowNote;
-
-  /// No description provided for @financeTillReceiptsIssuedMixedNote.
-  ///
-  /// In en, this message translates to:
-  /// **'A receipt settled in both currencies counts in each till, but is issued only once.'**
-  String get financeTillReceiptsIssuedMixedNote;
-
-  /// Outstanding amount for a fee code.
-  ///
-  /// In en, this message translates to:
-  /// **'Outstanding: {amount}'**
-  String financeStatsFeeTypeOutstanding(String amount);
-
-  /// Collection rate when nothing was expected.
-  ///
-  /// In en, this message translates to:
-  /// **'Not applicable'**
-  String get financeStatsRateNotApplicable;
-
-  /// Same, on a multi-currency dashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Not applicable · {currency}'**
-  String financeStatsRateNotApplicableForCurrency(String currency);
-
-  /// Rate of a fee code with nothing expected.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate: not applicable'**
-  String get financeStatsFeeTypeRateNotApplicable;
-
-  /// Block of a currency the school bills in, with nothing circulating.
-  ///
-  /// In en, this message translates to:
-  /// **'No movement in this currency'**
-  String get financeStatsCurrencyNoMovement;
-
-  /// No description provided for @financeStatsCurrencyNoMovementRecovery.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was billed or collected this school year.'**
-  String get financeStatsCurrencyNoMovementRecovery;
-
-  /// No description provided for @financeTillPeriodDayCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get financeTillPeriodDayCurrent;
-
-  /// Till window bounds, as returned by the server.
-  ///
-  /// In en, this message translates to:
-  /// **'From {start} to {end}'**
-  String financeTillWindow(String start, String end);
-
-  /// No description provided for @financeTillWindowDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Day of {date}'**
-  String financeTillWindowDay(String date);
-
-  /// The time zone comes from the response.
-  ///
-  /// In en, this message translates to:
-  /// **'Day in the school\'s time zone · {zone}'**
-  String financeTillTimeZoneHint(String zone);
-
-  /// No description provided for @financeTillSectionBuckets.
-  ///
-  /// In en, this message translates to:
-  /// **'Cash-in over time'**
-  String get financeTillSectionBuckets;
-
-  /// No description provided for @financeTillBucketsChartA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cash-in chart, by interval'**
-  String get financeTillBucketsChartA11yLabel;
-
-  /// Second half of the till screen, counted in charge currency.
-  ///
-  /// In en, this message translates to:
-  /// **'What these payments settled'**
-  String get financeTillImputationHeading;
-
-  /// No description provided for @financeTillImputationHint.
-  ///
-  /// In en, this message translates to:
-  /// **'In charge currency: these amounts do not add up with the drawer\'s.'**
-  String get financeTillImputationHint;
-
-  /// No description provided for @financeTillImputationShare.
-  ///
-  /// In en, this message translates to:
-  /// **'{label} · {share}% of the total'**
-  String financeTillImputationShare(String label, int share);
-
-  /// No description provided for @financeTillImputationCardHint.
-  ///
-  /// In en, this message translates to:
-  /// **'In the claim currency, never converted — these amounts do not add up with the till\'s.'**
-  String get financeTillImputationCardHint;
-
-  /// No description provided for @financeTillImputationCardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Charges settled in {currency}'**
-  String financeTillImputationCardTitle(String currency);
-
-  /// No description provided for @financeTillImputationTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Settled total · {amount}'**
-  String financeTillImputationTotal(String amount);
-
-  /// No description provided for @financeTillImputationSectionA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement by fee type, in {currency}'**
-  String financeTillImputationSectionA11yLabel(String currency);
-
-  /// No description provided for @financeTillFeeCodeAmountA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{label}: {amount}'**
-  String financeTillFeeCodeAmountA11yLabel(String label, String amount);
-
-  /// The server only totals what reached it.
-  ///
-  /// In en, this message translates to:
-  /// **'As of the last sync · {relative}'**
-  String financeTillFreshnessNotice(String relative);
-
-  /// No description provided for @financeTillFreshnessNever.
-  ///
-  /// In en, this message translates to:
-  /// **'Never synced'**
-  String get financeTillFreshnessNever;
-
-  /// No description provided for @financeStatsCurrencyNoMovementTill.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing went into the drawer over this window.'**
-  String get financeStatsCurrencyNoMovementTill;
 
   /// No description provided for @enrollmentResults.
   ///
@@ -13106,12 +12242,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enrolment register'**
   String get enrollmentDashboardEntriesReportTitle;
-
-  /// No description provided for @financeTillReportTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Payments report'**
-  String get financeTillReportTitle;
 
   /// No description provided for @recouvrementRelanceListTitle.
   ///
@@ -42291,6 +41421,573 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This kind of file cannot be displayed.'**
   String get studentFileAttachmentNotViewable;
+
+  /// No description provided for @feesEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'FINANCE'**
+  String get feesEyebrow;
+
+  /// No description provided for @feesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get feesTitle;
+
+  /// No description provided for @feesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School year {year} · school fees collected, in dollars and in francs'**
+  String feesSubtitle(String year);
+
+  /// No description provided for @feesSubtitleNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'School fees collected, in dollars and in francs'**
+  String get feesSubtitleNoYear;
+
+  /// No description provided for @feesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading collected fees…'**
+  String get feesLoading;
+
+  /// No description provided for @feesCurrencyUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'dollars'**
+  String get feesCurrencyUsd;
+
+  /// No description provided for @feesCurrencyCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'francs'**
+  String get feesCurrencyCdf;
+
+  /// No description provided for @feesPeriodA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Period shown'**
+  String get feesPeriodA11y;
+
+  /// No description provided for @feesPeriodDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get feesPeriodDay;
+
+  /// No description provided for @feesPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get feesPeriodWeek;
+
+  /// No description provided for @feesPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get feesPeriodMonth;
+
+  /// No description provided for @feesPeriodYear.
+  ///
+  /// In en, this message translates to:
+  /// **'School year'**
+  String get feesPeriodYear;
+
+  /// No description provided for @feesPeriodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get feesPeriodCustom;
+
+  /// No description provided for @feesPeriodFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get feesPeriodFrom;
+
+  /// No description provided for @feesPeriodTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get feesPeriodTo;
+
+  /// No description provided for @feesPeriodRange.
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {to}'**
+  String feesPeriodRange(String from, String to);
+
+  /// No description provided for @feesComparedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'compared with {period}'**
+  String feesComparedTo(String period);
+
+  /// No description provided for @feesWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'week of {day}'**
+  String feesWeekOf(String day);
+
+  /// No description provided for @feesKpiBandA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees collected by currency, and receipts issued'**
+  String get feesKpiBandA11y;
+
+  /// No description provided for @feesKpiCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency} · fees collected'**
+  String feesKpiCollected(String currency);
+
+  /// No description provided for @feesKpiReceiptCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No receipt} one{1 receipt} other{{count} receipts}}'**
+  String feesKpiReceiptCount(int count);
+
+  /// No description provided for @feesKpiPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'{period}: {amount}'**
+  String feesKpiPrevious(String period, String amount);
+
+  /// No description provided for @feesKpiReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts issued'**
+  String get feesKpiReceipts;
+
+  /// No description provided for @feesKpiReceiptsSubline.
+  ///
+  /// In en, this message translates to:
+  /// **'all currencies'**
+  String get feesKpiReceiptsSubline;
+
+  /// No description provided for @feesKpiReceiptsMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'all currencies · a payment in \$ and FC counts once'**
+  String get feesKpiReceiptsMixed;
+
+  /// No description provided for @feesTrendNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'The period has not started yet'**
+  String get feesTrendNotStarted;
+
+  /// No description provided for @feesTrendBeforeSchoolYear.
+  ///
+  /// In en, this message translates to:
+  /// **'no comparison before the school year started'**
+  String get feesTrendBeforeSchoolYear;
+
+  /// No description provided for @feesDailyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees collected day by day · {currency}'**
+  String feesDailyTitle(String currency);
+
+  /// No description provided for @feesDailyLastSevenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days — today highlighted'**
+  String get feesDailyLastSevenDays;
+
+  /// No description provided for @feesDailyA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees collected in {currency}, day by day'**
+  String feesDailyA11y(String currency);
+
+  /// No description provided for @feesDailyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No fees collected in {currency} over the period'**
+  String feesDailyEmpty(String currency);
+
+  /// No description provided for @feesDailyEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Widen the period to look further back.'**
+  String get feesDailyEmptyHint;
+
+  /// No description provided for @feesByFeeCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By fee · {currency}'**
+  String feesByFeeCodeTitle(String currency);
+
+  /// No description provided for @feesByFeeCodeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What came in in {currency}, split across the fees paid'**
+  String feesByFeeCodeSubtitle(String currency);
+
+  /// No description provided for @feesByFeeCodeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing came in in {currency}'**
+  String feesByFeeCodeEmpty(String currency);
+
+  /// No description provided for @feesByFeeCodeA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees collected in {currency}, by fee'**
+  String feesByFeeCodeA11y(String currency);
+
+  /// No description provided for @feesByFeeCodeRowA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {amount}, {percent}% of the total'**
+  String feesByFeeCodeRowA11y(String label, String amount, int percent);
+
+  /// No description provided for @feesShareOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the total'**
+  String feesShareOfTotal(int percent);
+
+  /// No description provided for @feesUnallocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allocated'**
+  String get feesUnallocated;
+
+  /// No description provided for @feesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No fees collected over the period'**
+  String get feesEmptyTitle;
+
+  /// No description provided for @feesEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No school fee payment was recorded. The tiles stay at zero so both currencies remain in view.'**
+  String get feesEmptyMessage;
+
+  /// No description provided for @feesEmptyWidenWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the week'**
+  String get feesEmptyWidenWeek;
+
+  /// No description provided for @feesEmptyWidenMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the month'**
+  String get feesEmptyWidenMonth;
+
+  /// No description provided for @feesEmptyWidenYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the school year'**
+  String get feesEmptyWidenYear;
+
+  /// No description provided for @feesInsightBestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongest day'**
+  String get feesInsightBestTitle;
+
+  /// No description provided for @feesInsightBestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'In {currency}: {when}, {amount}, i.e. {percent}% of what is shown.'**
+  String feesInsightBestLine(
+    String when,
+    String amount,
+    int percent,
+    String currency,
+  );
+
+  /// No description provided for @feesInsightTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trend'**
+  String get feesInsightTrendTitle;
+
+  /// No description provided for @feesInsightTrendUp.
+  ///
+  /// In en, this message translates to:
+  /// **'In {currency}: up {percent}% compared with {period} ({amount}), over the same number of days.'**
+  String feesInsightTrendUp(
+    String currency,
+    String percent,
+    String period,
+    String amount,
+  );
+
+  /// No description provided for @feesInsightTrendDown.
+  ///
+  /// In en, this message translates to:
+  /// **'In {currency}: down {percent}% compared with {period} ({amount}), over the same number of days.'**
+  String feesInsightTrendDown(
+    String currency,
+    String percent,
+    String period,
+    String amount,
+  );
+
+  /// No description provided for @feesInsightTrendFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'In {currency}: flat compared with {period} ({amount}), over the same number of days.'**
+  String feesInsightTrendFlat(String currency, String period, String amount);
+
+  /// No description provided for @feesInsightTrendNothingBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'In {currency}: nothing had been collected over the compared period ({period}).'**
+  String feesInsightTrendNothingBefore(String currency, String period);
+
+  /// No description provided for @feesPaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get feesPaymentsTitle;
+
+  /// No description provided for @feesPaymentsLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No line} one{1 line} other{{count} lines}}'**
+  String feesPaymentsLines(int count);
+
+  /// No description provided for @feesPaymentsUnsealed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} without a sealed receipt} other{{count} without a sealed receipt}}'**
+  String feesPaymentsUnsealed(int count);
+
+  /// No description provided for @feesPaymentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment over the period'**
+  String get feesPaymentsEmpty;
+
+  /// No description provided for @feesPaymentsEmptyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment matches these filters'**
+  String get feesPaymentsEmptyFiltered;
+
+  /// No description provided for @feesPaymentsForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Named list not allowed'**
+  String get feesPaymentsForbiddenTitle;
+
+  /// No description provided for @feesPaymentsForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You can see the figures but not the names: the payment list requires an extra permission. Contact the administrator.'**
+  String get feesPaymentsForbidden;
+
+  /// No description provided for @feesPaymentsMixedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment made in dollars and in francs appears on two lines under the same receipt number: it is not a duplicate.'**
+  String get feesPaymentsMixedNote;
+
+  /// No description provided for @feesColumnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get feesColumnDate;
+
+  /// No description provided for @feesColumnReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get feesColumnReceipt;
+
+  /// No description provided for @feesColumnStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get feesColumnStudent;
+
+  /// No description provided for @feesColumnSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for'**
+  String get feesColumnSettled;
+
+  /// No description provided for @feesColumnAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get feesColumnAmount;
+
+  /// No description provided for @feesPaymentNoStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown student'**
+  String get feesPaymentNoStudent;
+
+  /// No description provided for @feesPaymentNoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get feesPaymentNoNumber;
+
+  /// No description provided for @feesPaymentNoClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get feesPaymentNoClassroom;
+
+  /// No description provided for @feesPaymentCollectedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'collected by {name}'**
+  String feesPaymentCollectedBy(String name);
+
+  /// No description provided for @feesPillPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · settled'**
+  String feesPillPaid(String label);
+
+  /// No description provided for @feesPillPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · part payment'**
+  String feesPillPartial(String label);
+
+  /// No description provided for @feesPillReconstructedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'State of the fee right after this payment, read against today\'s expected amount. The printed receipt keeps the state of that day.'**
+  String get feesPillReconstructedHint;
+
+  /// No description provided for @feesFilterSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get feesFilterSearch;
+
+  /// No description provided for @feesFilterSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Student or receipt no.'**
+  String get feesFilterSearchHint;
+
+  /// No description provided for @feesFilterCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get feesFilterCurrency;
+
+  /// No description provided for @feesFilterAllCurrencies.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get feesFilterAllCurrencies;
+
+  /// No description provided for @feesFilterClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get feesFilterClassroom;
+
+  /// No description provided for @feesFilterAllClassrooms.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get feesFilterAllClassrooms;
+
+  /// No description provided for @feesFilterUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get feesFilterUnassigned;
+
+  /// No description provided for @feesFilterUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Class from another year'**
+  String get feesFilterUnknown;
+
+  /// No description provided for @feesFilterFeeCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get feesFilterFeeCode;
+
+  /// No description provided for @feesFilterAllFeeCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get feesFilterAllFeeCodes;
+
+  /// No description provided for @feesExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees collected — payment list'**
+  String get feesExportTitle;
+
+  /// No description provided for @feesExportReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees collected report'**
+  String get feesExportReference;
+
+  /// No description provided for @feesExportReferenceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees collected report no. {number}'**
+  String feesExportReferenceNumber(String number);
+
+  /// No description provided for @feesExportNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment to export'**
+  String get feesExportNothing;
+
+  /// No description provided for @feesExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed'**
+  String get feesExportFailed;
+
+  /// No description provided for @feesExportTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'{lines} lines: the PDF stops at {cap}. Narrow the period or the filters, or take the Excel file, which has no cap.'**
+  String feesExportTooLarge(int lines, int cap);
+
+  /// No description provided for @feesExportBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds, plural, =0{A report is already being prepared. Try again in a moment.} one{A report is already being prepared. Try again in {seconds} second.} other{A report is already being prepared. Try again in {seconds} seconds.}}'**
+  String feesExportBusy(int seconds);
+
+  /// No description provided for @feesPercentSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{sign}{value}%'**
+  String feesPercentSigned(String sign, String value);
+
+  /// No description provided for @feesPaymentsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} lines'**
+  String feesPaymentsRange(int from, int to, int total);
+
+  /// No description provided for @feesFiltersReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get feesFiltersReset;
+
+  /// No description provided for @feesDailyBandCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'in total on the curve'**
+  String get feesDailyBandCaption;
 }
 
 class _AppLocalizationsDelegate

@@ -37,6 +37,20 @@ class EvolutionLineChart extends StatelessWidget {
   /// Formateur des libellés de l'axe Y (défaut : entier via NumberFormatter).
   final String Function(double value)? leftLabelFormatter;
 
+  /// L'infobulle d'un point, écrite par l'appelant (un montant avec sa
+  /// devise, sa date). `null` — le défaut — : l'infobulle d'origine de
+  /// fl_chart, la valeur brute.
+  final String Function(int index)? tooltipLabel;
+
+  /// Largeur réservée aux libellés de l'axe Y : 36 par défaut, davantage pour
+  /// un montant (« 8,7 M FC »).
+  final double leftAxisWidth;
+
+  /// La courbe lissée ne descend pas sous un point bas pour en rejoindre un
+  /// haut (un montant n'est jamais négatif). Faux — le défaut — : le lissage
+  /// d'origine.
+  final bool preventCurveOvershoot;
+
   const EvolutionLineChart({
     super.key,
     required this.points,
@@ -48,6 +62,9 @@ class EvolutionLineChart extends StatelessWidget {
     this.targetLineColor,
     this.targetLineLabel,
     this.leftLabelFormatter,
+    this.tooltipLabel,
+    this.leftAxisWidth = _defaultLeftAxisWidth,
+    this.preventCurveOvershoot = false,
   });
 
   /// Points visibles à la progression [progress] : la courbe se trace de
@@ -104,7 +121,7 @@ class EvolutionLineChart extends StatelessWidget {
           targetColor: targetColor,
           labelStep: chartLabelStep(
             count: points.length,
-            width: constraints.maxWidth - _leftAxisWidth,
+            width: constraints.maxWidth - leftAxisWidth,
             minSpacing: AppDimensions.chartAxisLabelMinSpacing,
           ),
         ),
@@ -112,7 +129,7 @@ class EvolutionLineChart extends StatelessWidget {
     );
   }
 
-  static const double _leftAxisWidth = 36;
+  static const double _defaultLeftAxisWidth = 36;
 
   /// Une étiquette sur [step] ; le point mis en avant garde toujours la
   /// sienne, et ses voisins trop proches s'effacent devant lui.
@@ -122,6 +139,29 @@ class EvolutionLineChart extends StatelessWidget {
       if (points[i].isHighlighted && (i - index).abs() < step) return false;
     }
     return index % step == 0;
+  }
+
+  /// L'infobulle : celle de l'appelant s'il en écrit une, sinon celle d'origine.
+  LineTouchData _touch() {
+    final label = tooltipLabel;
+    if (label == null) return const LineTouchData();
+    return LineTouchData(
+      touchTooltipData: LineTouchTooltipData(
+        getTooltipColor: (_) => AppColors.textPrimary,
+        fitInsideHorizontally: true,
+        fitInsideVertically: true,
+        getTooltipItems: (spots) => [
+          for (final spot in spots)
+            LineTooltipItem(
+              label(spot.x.round()),
+              AppTextStyles.caption.copyWith(
+                color: AppColors.surfaceRaised,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+        ],
+      ),
+    );
   }
 
   Widget _chart({
@@ -171,6 +211,7 @@ class EvolutionLineChart extends StatelessWidget {
                     ),
                   ],
                 ),
+          lineTouchData: _touch(),
           borderData: FlBorderData(show: false),
           titlesData: FlTitlesData(
             topTitles: const AxisTitles(
@@ -182,7 +223,7 @@ class EvolutionLineChart extends StatelessWidget {
             leftTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
-                reservedSize: _leftAxisWidth,
+                reservedSize: leftAxisWidth,
                 interval: hasFixedDomain ? gridInterval : null,
                 getTitlesWidget: (value, meta) => Text(
                   (leftLabelFormatter ??
@@ -229,6 +270,7 @@ class EvolutionLineChart extends StatelessWidget {
             LineChartBarData(
               spots: _sweptSpots(motion.progress),
               isCurved: true,
+              preventCurveOverShooting: preventCurveOvershoot,
               color: lineColor,
               barWidth: 2.5,
               isStrokeCapRound: true,

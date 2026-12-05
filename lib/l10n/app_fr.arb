@@ -4272,124 +4272,7 @@
   "classesStatsStorageError": "Une erreur locale empêche l'affichage des statistiques.",
   "classesStatsAuthError": "Une erreur d'authentification empêche le chargement des statistiques.",
   "classesStatsUnknownError": "Une erreur inattendue est survenue lors du chargement des statistiques.",
-  "financeStatsDashboardTitle": "Vue d'ensemble — Année scolaire",
-  "financeStatsSchoolYearUnavailable": "Année scolaire indisponible",
-  "financeStatsContextSchoolYear": "Vue d'ensemble — Année scolaire {schoolYear}",
-  "@financeStatsContextSchoolYear": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "financeStatsPeriodWeekCurrent": "Cette semaine",
-  "financeStatsPeriodMonthCurrent": "Ce mois",
-  "financeStatsPeriodYearCurrent": "Cette année",
-  "financeStatsCurrencyHeading": "En {currency}",
-  "@financeStatsCurrencyHeading": {
-    "description": "Intertitre nommant la devise du bloc d'indicateurs qui suit. N'apparaît qu'à partir de deux devises : sur une école mono-devise il répéterait ce que chaque montant porte déjà.",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "financeStatsNoMovementLabel": "Aucun mouvement sur la période",
-  "@financeStatsNoMovementLabel": {
-    "description": "État vide du tableau de bord Finances quand aucun argent n'a circulé sur la fenêtre. Un état vide, jamais une erreur — et surtout pas un zéro dans une devise que personne n'a choisie."
-  },
-  "financeStatsNoMovementDescription": "Ni encaissement ni facturation sur cette fenêtre. Élargissez la période pour voir plus loin.",
-  "@financeStatsNoMovementDescription": {
-    "description": "Sous-titre de l'état vide du tableau de bord Finances."
-  },
-  "financeStatsKpiCollected": "Total encaissé",
-  "financeStatsKpiExpected": "Total attendu",
-  "financeStatsKpiOutstanding": "Reste à recouvrer",
-  "financeStatsKpiCollectionRate": "Taux de recouvrement",
-  "financeStatsKpiRateForCurrency": "{rate} % · {currency}",
-  "@financeStatsKpiRateForCurrency": {
-    "description": "Taux de recouvrement d'une devise, quand le tableau de bord en porte plusieurs.",
-    "placeholders": {
-      "rate": {
-        "type": "int"
-      },
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "financeStatsSectionEvolution": "Évolution des encaissements",
-  "financeStatsLegendCurrentPeriod": "Période en cours",
-  "financeStatsLegendOtherPeriods": "Autres périodes",
-  "financeStatsSectionFeeTypeDistribution": "Répartition par type de frais",
-  "financeStatsFeeTypeCollected": "Encaissé : {amount}",
-  "@financeStatsFeeTypeCollected": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "financeStatsFeeTypeExpected": "Attendu : {amount}",
-  "@financeStatsFeeTypeExpected": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "financeStatsFeeTypeRate": "Taux : {rate}%",
-  "@financeStatsFeeTypeRate": {
-    "placeholders": {
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
-  "financeStatsNoData": "Aucune donnée disponible pour cette période",
-  "financeStatsNoDataHint": "Essayez une autre période pour afficher davantage d'informations.",
   "financeStatsRetry": "Réessayer",
-  "financeStatsLoadingA11yLabel": "Chargement des statistiques financières en cours",
-  "financeStatsHeaderA11yLabel": "Tableau de bord finance, année scolaire {schoolYear}",
-  "@financeStatsHeaderA11yLabel": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "financeStatsPeriodFilterA11yLabel": "Filtre temporel des statistiques financières, période active : {selectedPeriod}",
-  "@financeStatsPeriodFilterA11yLabel": {
-    "placeholders": {
-      "selectedPeriod": {
-        "type": "String"
-      }
-    }
-  },
-  "financeStatsKpiBandA11yLabel": "Bandeau des indicateurs clés financiers",
-  "financeStatsEvolutionChartA11yLabel": "Graphique d'évolution des montants encaissés",
-  "financeStatsFeeTypeSectionA11yLabel": "Répartition des montants par type de frais",
-  "financeStatsFeeTypeItemA11yLabel": "Type {code}, encaissé {collected}, attendu {expected}, reste dû {outstanding}, taux {rate}%",
-  "@financeStatsFeeTypeItemA11yLabel": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      },
-      "collected": {
-        "type": "String"
-      },
-      "expected": {
-        "type": "String"
-      },
-      "outstanding": {
-        "type": "String"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
-  "financeStatsEmptyA11yLabel": "Aucune donnée financière disponible pour cette période",
   "financeStatsNetworkError": "Impossible de charger les statistiques finance. Vérifiez votre connexion internet.",
   "financeStatsNotFoundError": "Aucune statistique finance disponible.",
   "financeStatsValidationError": "Les paramètres demandés sont invalides.",
@@ -4418,226 +4301,6 @@
   "financeDashboardTabRecoveryDescription": "Ce qu'il reste à encaisser cette année",
   "financeDashboardTabTillLabel": "Caisse",
   "financeDashboardTabTillDescription": "Ce qui est entré dans le tiroir",
-  "financeTillRangeCaptionCustom": "Du {from} au {to}",
-  "@financeTillRangeCaptionCustom": {
-    "description": "Les bornes DEMANDÉES. Celles que le serveur a retenues sont portées par le contenu, une fois la réponse arrivée.",
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillRangeCaptionWindow": "Au {today}",
-  "@financeTillRangeCaptionWindow": {
-    "description": "Sur un grain déductible, l'écran ne connaît pas les bornes avant la réponse : il date donc la lecture plutôt que d'annoncer un intervalle qu'il aurait recalculé.",
-    "placeholders": {
-      "today": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillPeriodCustom": "Période",
-  "@financeTillPeriodCustom": {
-    "description": "La fenêtre libre. Le serveur la borne à 366 jours et refuse en 400 au-delà : ce refus remonte plutôt que d'être devancé par une borne dupliquée côté client."
-  },
-  "financeTillPeriodFrom": "Du",
-  "financeTillPeriodTo": "Au",
-  "financeTillReceiptsHeading": "Paiements",
-  "@financeTillReceiptsHeading": {
-    "description": "TOUTES les caisses, contrairement aux cartes qui l'entourent : la fenêtre seule borne cette table. Plus de devise dans le titre — il n'y en a plus une seule à nommer."
-  },
-  "financeTillReceiptsCount": "{count, plural, =0{Aucun paiement} one{1 paiement} other{{count} paiements}}",
-  "@financeTillReceiptsCount": {
-    "description": "Compte des LIGNES d'encaissement de la fenêtre, pas des reçus : un versement réglé dans deux devises en fait deux.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillReceiptsUnit": "paiement",
-  "financeTillReceiptsUnsealed": "{count, plural, one{{count} sans pièce scellée (saisie de rattrapage)} other{{count} sans pièce scellée (saisies de rattrapage)}}",
-  "@financeTillReceiptsUnsealed": {
-    "description": "Compte de FENÊTRE, servi par le serveur. Nécessaire et non cosmétique : sur une fenêtre de reprise de cahier la colonne est vide presque partout, et sans ce compte elle se lit comme une table cassée.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillReceiptsOpenRecord": "Ouvrir la fiche financière",
-  "financeTillReceiptsColumnDate": "Date",
-  "financeTillReceiptsColumnReceipt": "Reçu",
-  "financeTillReceiptsColumnStudent": "Élève",
-  "financeTillReceiptsColumnSource": "Source",
-  "financeTillReceiptsColumnAmount": "Encaissé",
-  "financeTillReceiptsNoNumber": "—",
-  "@financeTillReceiptsNoNumber": {
-    "description": "Un versement antérieur à l'imprimerie n'a pas de numéro scellé. On n'affiche JAMAIS l'identifiant technique à sa place."
-  },
-  "financeTillReceiptsNoStudent": "—",
-  "@financeTillReceiptsNoStudent": {
-    "description": "Une vente boutique ne désigne ni élève ni classe."
-  },
-  "financeTillReceiptsCollectedBy": "encaissé par {agent}",
-  "@financeTillReceiptsCollectedBy": {
-    "placeholders": {
-      "agent": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillReceiptsCrossed": "solde {amount} · taux {rate}",
-  "@financeTillReceiptsCrossed": {
-    "description": "Le montant soldé est LU sur les imputations, jamais dérivé du taux. Rendue en TEXTE et pas seulement en teinte ambre : une conversion ne se signale jamais par la seule couleur.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillReceiptsLoading": "Chargement des paiements…",
-  "financeTillReceiptsEmpty": "Aucun paiement sur la période",
-  "financeTillReceiptsForbidden": "Le détail nominatif des paiements demande le droit de lecture des paiements. Les totaux ci-dessus restent lisibles sans lui.",
-  "@financeTillReceiptsForbidden": {
-    "description": "403 sur la table alors que les agrégats ont répondu : droit manquant, pas panne. La phrase dit ce qui manque ET ce qui reste."
-  },
-  "financeTillReceiptsError": "Les paiements n'ont pas pu être chargés. Les totaux ci-dessus, eux, sont à jour.",
-  "financeTillReceiptsSplitTenderNote": "Un versement réglé dans les deux devises occupe deux lignes, sous le même numéro de pièce : ce n'est pas un doublon, c'est ce que le tiroir contient.",
-  "financeTillReportDownload": "Télécharger",
-  "@financeTillReportDownload": {
-    "description": "Le rapport PDF des paiements de la fenêtre affichée, TOUTES caisses : la sortie exacte de la table. Le pied du document rend un total par devise, jamais leur somme."
-  },
-  "financeTillReportTooltip": "Télécharger le rapport des paiements de la période",
-  "financeTillReportPreparing": "Préparation…",
-  "@financeTillReportPreparing": {
-    "description": "Un rendu prend plusieurs secondes sur une grosse fenêtre, et le serveur n'en compose qu'un à la fois : le bouton se désarme et le dit."
-  },
-  "financeTillReportWaiting": "Patientez…",
-  "financeTillReportBusy": "{seconds, plural, one{Un rapport est déjà en préparation. Réessayez dans {seconds} seconde.} other{Un rapport est déjà en préparation. Réessayez dans {seconds} secondes.}}",
-  "@financeTillReportBusy": {
-    "description": "429 : ce n'est ni une panne ni un refus, c'est un tour de file. Le bouton reste désarmé le temps annoncé plutôt que d'inviter à reproduire ce que le serveur vient de refuser.",
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillReportForbidden": "Le rapport des paiements demande le droit de lecture des paiements.",
-  "financeTillReportFailed": "Le rapport n'a pas pu être produit.",
-  "financeTillReportTooLarge": "Cette fenêtre contient {lines} lignes ; le rapport est plafonné à {cap}. Resserrez la période.",
-  "@financeTillReportTooLarge": {
-    "description": "Le refus de plafond, écrit AVEC NOS MOTS et SES CHIFFRES : reconnu au `detailCode` REPORT_LINE_CAP, les deux nombres lus dans `details`. Les extraire de la phrase du serveur casserait à sa première reformulation — et sa phrase, elle, n'est pas traduite en anglais.",
-    "placeholders": {
-      "lines": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
-      "cap": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "@financeTillReportFailed": {
-    "description": "Repli SEULEMENT : le message du serveur prime quand il en porte un — c'est lui qui dit le nombre de lignes sur le refus de plafond, et « resserrez la période » sans ce chiffre ne guide rien."
-  },
-  "@financeTillReceiptsSplitTenderNote": {
-    "description": "Rendue SEULEMENT quand la page en porte une. Scopée sur une caisse, la table ne montrait qu'une des deux moitiés ; toutes caisses, elles sont voisines et se lisent comme un doublon."
-  },
-  "financeTillEmptyGlobalTitle": "Aucun encaissement · {window}",
-  "@financeTillEmptyGlobalTitle": {
-    "description": "La fenêtre en minuscules, comme la maquette. Les tuiles de caisse restent visibles à 0 au-dessus : le repère de lecture ne disparaît pas.",
-    "placeholders": {
-      "window": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillEmptyGlobalMessage": "Aucun reçu n'a été émis {window}, dans aucune caisse. Élargissez la fenêtre, ou ouvrez la facturation pour enregistrer un paiement.",
-  "@financeTillEmptyGlobalMessage": {
-    "description": "« dans aucune caisse » et non « ni en dollars ni en francs » : la maquette suppose exactement deux devises, le modèle en admet davantage.",
-    "placeholders": {
-      "window": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillEmptySeeMonth": "Voir ce mois",
-  "financeTillEmptySeeYear": "Voir cette année",
-  "@financeTillEmptySeeYear": {
-    "description": "Élargissement depuis le mois. La maquette ne connaît que « Voir ce mois » ; l'année est le segment ajouté par le porteur."
-  },
-  "financeTillEmptyOpenBilling": "Ouvrir la facturation",
-  "@financeTillEmptyOpenBilling": {
-    "description": "Masqué sans finance.charge.read ni finance.payment.read : une porte fermée ne s'annonce pas."
-  },
-  "financeTillEmptyCurrencyTitle": "Caisse {currency} vide sur cette période",
-  "@financeTillEmptyCurrencyTitle": {
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillEmptyCurrencyMessage": "Aucun paiement n'a été tendu en {currency} {window}. {others}",
-  "@financeTillEmptyCurrencyMessage": {
-    "description": "La phrase CHIFFRE l'autre caisse : sans ce montant, l'état vide se lirait comme un écran cassé plutôt que comme une caisse qui n'a pas travaillé.",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      },
-      "window": {
-        "type": "String"
-      },
-      "others": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillEmptyOtherTill": "L'autre caisse a enregistré {amount}.",
-  "@financeTillEmptyOtherTill": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillEmptyOtherTills": "Les autres caisses ont enregistré {amounts}.",
-  "@financeTillEmptyOtherTills": {
-    "description": "Jamais une somme : les montants sont juxtaposés, comme partout ailleurs sur cet écran.",
-    "placeholders": {
-      "amounts": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillEmptySeeTill": "Voir la caisse {currency}",
-  "@financeTillEmptySeeTill": {
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillReceiptsCrossedTooltip": "Frais fixé en {fee}, réglé en {tendered}",
-  "@financeTillReceiptsCrossedTooltip": {
-    "description": "La mention du croisement est du TEXTE, jamais une simple teinte ambre. Cette explication la complète, et elle est LUE par le lecteur d'écran — une mention qui ne s'obtient qu'à la souris n'existe pas sur une tablette.",
-    "placeholders": {
-      "fee": {
-        "type": "String"
-      },
-      "tendered": {
-        "type": "String"
-      }
-    }
-  },
   "financeTillRateValue": "1 {base} = {value} {quote}",
   "@financeTillRateValue": {
     "description": "Le taux du jour, tel que l'école l'a saisi. CONTEXTE et non base de calcul : les montants croisés de l'écran sont convertis au taux DU REÇU, jamais à celui-ci.",
@@ -4667,411 +4330,6 @@
     }
   },
   "financeTillRateNoneA11yLabel": "Taux du jour : aucun taux paramétré",
-  "financeTillInsightsHeading": "Lectures & alertes",
-  "@financeTillInsightsHeading": {
-    "description": "Ces cartes EXPLIQUENT ; elles n'exposent aucun bouton — la décision se prend en Facturation."
-  },
-  "financeTillInsightAmountSeparator": " et ",
-  "@financeTillInsightAmountSeparator": {
-    "description": "Sépare deux montants de devises différentes. Jamais un « + » : les deux caisses ne s'additionnent pas."
-  },
-  "financeTillInsightCrossedTitle": "Paiements croisés",
-  "financeTillInsightCrossedEmpty": "Aucun paiement croisé : tous les frais ont été réglés dans leur devise d'origine.",
-  "@financeTillInsightCrossedEmpty": {
-    "description": "La carte reste rendue même à zéro — une carte absente laisse croire qu'on a oublié de regarder."
-  },
-  "financeTillInsightCrossedBody": "{count, plural, one{{count} versement règle} other{{count} versements règlent}} un frais fixé dans l'autre devise, pour {amounts}{rateClause}. Un écart de taux au moment du contrôle de caisse vient de là.",
-  "@financeTillInsightCrossedBody": {
-    "description": "Portée ÉCRAN : le compte et les montants couvrent toutes les caisses, comme le serveur les construit.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "amounts": {
-        "type": "String"
-      },
-      "rateClause": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillInsightCrossedSingleRate": ", convertis au taux de {rate}",
-  "@financeTillInsightCrossedSingleRate": {
-    "description": "Le taux s'écrit NU, sans unité : c'est la convention de la spec partout où un taux apparaît. La doctrine « tout montant porte son symbole » vise les montants ; un taux n'en est pas un.",
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillInsightCrossedRateRange": ", convertis à des taux de {from} à {to}",
-  "@financeTillInsightCrossedRateRange": {
-    "description": "La fourchette MONTRE l'écart, qui est justement ce qui explique la différence de caisse — et sa longueur ne dépend pas du nombre de taux. Citer un seul taux en tairait d'autres.",
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillInsightBestDayTitle": "Jour le plus fort",
-  "financeTillInsightBestDayBody": "Le {day} a rapporté {amount}, soit {share} % de ce que le graphique dessine — utile pour caler les permanences.",
-  "@financeTillInsightBestDayBody": {
-    "description": "La part est LUE du serveur, rapportée à ce qui est DESSINÉ et non à la fenêtre comptée : sur la journée, la rapporter au jour donnerait 100 % à chaque fois.",
-    "placeholders": {
-      "day": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      },
-      "share": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillInsightBoutiqueTitle": "Ce que la boutique change",
-  "financeTillInsightBoutiqueBody": "{amount} viennent de la boutique — des achats facultatifs, non facturés : c'est de la trésorerie, pas le règlement d'un frais.",
-  "@financeTillInsightBoutiqueBody": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillInsightBoutiqueEmpty": "Aucune vente boutique sur cette fenêtre : tout ce qui est entré règle un frais facturé.",
-  "financeTillInsightTrendTitle": "Tendance",
-  "financeTillInsightTrendUp": "Caisse {currency} en hausse de {percent} % par rapport à la période précédente. Le rythme se maintient.",
-  "@financeTillInsightTrendUp": {
-    "description": "Plus courte que la maquette : elle veut la DURÉE de la période précédente et son TOTAL, que le contrat n'expose pas. La phrase s'arrête à ce qui est su.",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillInsightTrendDown": "Caisse {currency} en baisse de {percent} % par rapport à la période précédente. Vérifiez si une relance est nécessaire.",
-  "@financeTillInsightTrendDown": {
-    "description": "La seule des quatre cartes à porter une phrase d'action — et elle renvoie ailleurs, cet écran étant en lecture seule.",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillSourceHeading": "Par source",
-  "@financeTillSourceHeading": {
-    "description": "D'où vient l'argent de la caisse détaillée — la moitié de l'ancienne bande KPI, remise à sa vraie place."
-  },
-  "financeTillSourceHint": "Frais facturés contre ventes boutique",
-  "financeTillSourceFees": "Frais scolaires",
-  "financeTillSourceBoutique": "Ventes boutique",
-  "financeTillSourceA11yLabel": "Répartition par source : {fees} de frais facturés, {boutique} de ventes boutique",
-  "@financeTillSourceA11yLabel": {
-    "description": "La barre n'est jamais lue par sa seule couleur : ce libellé porte les deux montants.",
-    "placeholders": {
-      "fees": {
-        "type": "String"
-      },
-      "boutique": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillSourceBoutiqueNote": "Des achats facultatifs, non facturés : cette part entre en caisse sans solder aucun frais.",
-  "@financeTillSourceBoutiqueNote": {
-    "description": "Rendue seulement si la boutique a vendu. Sans elle, une vente comptant se lit comme un règlement de frais."
-  },
-  "financeTillClassroomHeading": "Par classe",
-  "financeTillClassroomHint": "{count, plural, =0{Aucune classe n'a alimenté cette caisse} one{La classe la plus contributrice à cette caisse} other{Les {count} classes les plus contributrices à cette caisse}}",
-  "@financeTillClassroomHint": {
-    "description": "Annonce le nombre RÉELLEMENT affiché : le serveur coupe à huit, mais une école de cinq classes en montre cinq.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillClassroomRowA11yLabel": "{classroom} : {amount}",
-  "@financeTillClassroomRowA11yLabel": {
-    "placeholders": {
-      "classroom": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillClassroomUnassigned": "{amount} sont entrés sans désigner de classe — une vente boutique n'a ni élève ni classe. La somme des lignes ci-dessus ne fait donc pas le total de la caisse.",
-  "@financeTillClassroomUnassigned": {
-    "description": "Sans cette mention, le classement passe pour un bug : le lecteur cherche une erreur qui n'existe pas.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillClassroomEmpty": "Aucune classe à classer",
-  "financeTillClassroomEmptyHint": "Rien de ce qui est entré dans cette caisse ne désigne un élève.",
-  "financeTillCashBoxesA11yLabel": "Les caisses de la fenêtre, une par devise, et le nombre de reçus émis",
-  "@financeTillCashBoxesA11yLabel": {
-    "description": "Les deux caisses ne s'additionnent pas : le libellé annonce des montants séparés, jamais un total."
-  },
-  "financeTillCashBoxLabel": "Caisse {currency} · {window}",
-  "@financeTillCashBoxLabel": {
-    "description": "Titre d'une tuile de caisse. La fenêtre y est répétée parce qu'un montant de caisse sans sa fenêtre est illisible.",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      },
-      "window": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillCurrencyNameUsd": "dollars",
-  "financeTillCurrencyNameCdf": "francs",
-  "financeTillReceiptCount": "{count, plural, one{reçu} other{reçus}}",
-  "@financeTillReceiptCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillCashBoxSubline": "{count} {unit} · ticket moyen {ticket}",
-  "@financeTillCashBoxSubline": {
-    "description": "Jamais rendue quand la caisse n'a aucun reçu : le ticket moyen vaudrait 0, ce qui se lirait comme une mesure.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "unit": {
-        "type": "String"
-      },
-      "ticket": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillCashBoxTrend": "{percent} % vs période précédente",
-  "@financeTillCashBoxTrend": {
-    "description": "Le signe est porté par l'icône et la couleur ; le nombre est donné en valeur absolue. Rendue seulement si le serveur a mesuré l'écart — une période précédente vide ou hors année scolaire fait disparaître la ligne.",
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillCashBoxNoComparablePeriod": "Pas de période comparable avant la rentrée",
-  "@financeTillCashBoxNoComparablePeriod": {
-    "description": "Rendue quand `trendUnavailableReason` vaut BEFORE_SCHOOL_YEAR — la comparaison est impossible, pas seulement vide. Sans elle, la tuile perd son delta tous les jours de septembre sans raison visible."
-  },
-  "financeTillReceiptsIssuedLabel": "Reçus émis",
-  "financeTillReceiptsIssuedSubline": "toutes caisses confondues",
-  "@financeTillReceiptsIssuedSubline": {
-    "description": "Un compteur, pas un montant — le seul agrégat inter-devises légitime de l'écran."
-  },
-  "financeTillDetailHeading": "Détail de la caisse",
-  "@financeTillDetailHeading": {
-    "description": "Titre de section : tout ce qui suit décrit UNE seule caisse. Le sélecteur agit comme un titre, pas comme un filtre discret."
-  },
-  "financeTillCurrencySegment": "{symbol} {currency} ({count})",
-  "@financeTillCurrencySegment": {
-    "description": "Le compteur est dans le segment pour qu'on voie AVANT de cliquer si l'autre caisse a travaillé, plutôt que de basculer sur un écran vide et revenir.",
-    "placeholders": {
-      "symbol": {
-        "type": "String"
-      },
-      "currency": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillCurrencySegmentA11yLabel": "Caisse {currency}, {count} {unit}",
-  "@financeTillCurrencySegmentA11yLabel": {
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillCurrencySelectorA11yLabel": "Caisse détaillée : {currency}",
-  "@financeTillCurrencySelectorA11yLabel": {
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillBucketsHeading": "Progression des encaissements · caisse {currency}",
-  "@financeTillBucketsHeading": {
-    "description": "La série est mono-devise et jamais convertie : le titre nomme la caisse qu'elle dessine.",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillBucketsWindowNote": "Les tuiles comptent la fenêtre demandée ; la série dessine les sept jours autour, pour qu'un chiffre du jour se lise contre les précédents.",
-  "@financeTillBucketsWindowNote": {
-    "description": "Rendue sur la fenêtre `jour` seulement, où la série déborde. C'est une PROPRIÉTÉ de l'écran, pas une excuse : le total d'une caisse n'égale pas la somme de ses barres, et l'écart est la lecture."
-  },
-  "financeTillReceiptsIssuedMixedNote": "Un reçu réglé dans les deux devises compte dans chaque caisse, mais n'est émis qu'une fois.",
-  "@financeTillReceiptsIssuedMixedNote": {
-    "description": "Rendue seulement quand la somme des compteurs de caisse dépasse ce total. Sans elle, « 5 » et « 3 » au-dessus de « 7 » passent pour une erreur d'addition."
-  },
-  "financeStatsFeeTypeOutstanding": "Reste dû : {amount}",
-  "@financeStatsFeeTypeOutstanding": {
-    "description": "Reste dû d'un poste de frais. Sans lui, la carte affiche un encaissé supérieur à l'attendu à côté d'une barre incomplète, et rien n'explique l'écart.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "financeStatsRateNotApplicable": "Sans objet",
-  "@financeStatsRateNotApplicable": {
-    "description": "Taux de recouvrement quand rien n'était attendu. Le serveur renvoie alors 100, qui se lit « rien ne manque » et non « tout a été recouvré »."
-  },
-  "financeStatsRateNotApplicableForCurrency": "Sans objet · {currency}",
-  "@financeStatsRateNotApplicableForCurrency": {
-    "description": "Idem, quand le tableau de bord porte plusieurs devises.",
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "financeStatsFeeTypeRateNotApplicable": "Taux : sans objet",
-  "@financeStatsFeeTypeRateNotApplicable": {
-    "description": "Taux d'un poste de frais sur lequel rien n'était attendu."
-  },
-  "financeStatsCurrencyNoMovement": "Aucun mouvement dans cette devise",
-  "@financeStatsCurrencyNoMovement": {
-    "description": "Bloc d'une devise que l'école facture mais où rien n'a circulé. Le serveur la renvoie à zéro plutôt que de l'omettre : son absence se lirait comme une école qui aurait cessé de facturer dedans."
-  },
-  "financeStatsCurrencyNoMovementRecovery": "Rien n'a été facturé ni encaissé sur l'année scolaire.",
-  "financeTillPeriodDayCurrent": "Aujourd'hui",
-  "financeTillWindow": "Du {start} au {end}",
-  "@financeTillWindow": {
-    "description": "Bornes de la fenêtre de caisse, telles que le serveur les renvoie. Jamais recalculées côté tablette : la journée commence et finit dans le fuseau de l'école.",
-    "placeholders": {
-      "start": {
-        "type": "String"
-      },
-      "end": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillWindowDay": "Journée du {date}",
-  "@financeTillWindowDay": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillTimeZoneHint": "Journée à l'heure de l'école · {zone}",
-  "@financeTillTimeZoneHint": {
-    "description": "Le fuseau vient de la réponse. Un encaissement sonné à 00 h 20 au guichet porte un instant serveur de 23 h 20 Z la veille.",
-    "placeholders": {
-      "zone": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillSectionBuckets": "Entrées de caisse",
-  "financeTillBucketsChartA11yLabel": "Graphique des entrées de caisse par intervalle",
-  "financeTillImputationHeading": "Ce que ces versements ont éteint",
-  "@financeTillImputationHeading": {
-    "description": "Titre de la seconde moitié de l'écran caisse. Elle compte dans la devise de la CRÉANCE, quand tout ce qui précède compte en devise reçue."
-  },
-  "financeTillImputationHint": "En devise de créance : ces montants ne s'additionnent pas à ceux du tiroir.",
-  "@financeTillImputationHint": {
-    "description": "Un versement de 115 000 FC qui solde 50 USD pèse en haut dans le bloc CDF et ici dans le bloc USD. Sans cette phrase, les deux moitiés se lisent comme un seul total, qui n'existe pas."
-  },
-  "financeTillImputationShare": "{label} · {share} % du total",
-  "@financeTillImputationShare": {
-    "description": "Part dans CETTE caisse, pas dans l'encaissement global. Les parts peuvent faire 99 ou 101 — arrondis entiers ; ne jamais dériver un montant d'un pourcentage affiché.",
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "share": {
-        "type": "int"
-      }
-    }
-  },
-  "financeTillImputationCardHint": "En devise de créance, jamais converti — ces montants ne s'additionnent pas à ceux du tiroir.",
-  "@financeTillImputationCardHint": {
-    "description": "La carte voisine « Par source », qui compte en devise REÇUE. Sans cette ligne, l'adjacence invite à lire un total commun qui n'existe pas."
-  },
-  "financeTillImputationCardTitle": "Créances réglées en {currency}",
-  "@financeTillImputationCardTitle": {
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillImputationTotal": "Total imputé · {amount}",
-  "@financeTillImputationTotal": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillImputationSectionA11yLabel": "Imputation par poste de frais, en {currency}",
-  "@financeTillImputationSectionA11yLabel": {
-    "placeholders": {
-      "currency": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillFeeCodeAmountA11yLabel": "{label} : {amount}",
-  "@financeTillFeeCodeAmountA11yLabel": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillFreshnessNotice": "Arrêté à la dernière synchro · {relative}",
-  "@financeTillFreshnessNotice": {
-    "description": "Le serveur ne totalise que ce qui lui est parvenu : encaissements et ventes boutique passent par la file d'écritures. Hors ligne ou file non vidée, le total sous-compte, et cette ligne dit de quand il date.",
-    "placeholders": {
-      "relative": {
-        "type": "String"
-      }
-    }
-  },
-  "financeTillFreshnessNever": "Jamais synchronisé",
-  "financeStatsCurrencyNoMovementTill": "Rien n'est entré dans le tiroir sur cette période.",
   "enrollmentResults": "Résultats",
   "sort": "Trier",
   "switchToTableView": "Passer à la vue tableau",
@@ -5597,7 +4855,6 @@
   "documentViewerRenderFailedTitle": "Aperçu indisponible",
   "documentViewerRenderFailedMessage": "Le document est bien là, mais cet appareil n'a pas pu en afficher les pages. Vous pouvez tout de même l'imprimer ou le partager.",
   "enrollmentDashboardEntriesReportTitle": "Registre des inscrits",
-  "financeTillReportTitle": "Rapport des paiements",
   "recouvrementRelanceListTitle": "Liste de relance",
   "editiqueViewerReceiptTitle": "Reçu de paiement",
   "editiqueViewerLoadingTitle": "Préparation du document…",
@@ -14367,5 +13624,362 @@
   "studentFileAttachmentOpen": "Ouvrir {name}",
   "@studentFileAttachmentOpen": {"placeholders": {"name": {"type": "String"}}},
   "studentFileAttachmentUnavailable": "La pièce n'est pas sur cet appareil ; elle s'ouvrira une fois téléchargée.",
-  "studentFileAttachmentNotViewable": "Ce type de pièce ne peut pas être affiché."
+  "studentFileAttachmentNotViewable": "Ce type de pièce ne peut pas être affiché.",
+  "feesEyebrow": "FINANCES",
+  "feesTitle": "Tableau de bord",
+  "feesSubtitle": "Année scolaire {year} · frais scolaires perçus, en dollars et en francs",
+  "@feesSubtitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "feesSubtitleNoYear": "Frais scolaires perçus, en dollars et en francs",
+  "feesLoading": "Chargement des frais perçus…",
+  "feesCurrencyUsd": "dollars",
+  "feesCurrencyCdf": "francs",
+  "feesPeriodA11y": "Période affichée",
+  "feesPeriodDay": "Aujourd'hui",
+  "feesPeriodWeek": "Cette semaine",
+  "feesPeriodMonth": "Ce mois",
+  "feesPeriodYear": "Année scolaire",
+  "feesPeriodCustom": "Période",
+  "feesPeriodFrom": "Du",
+  "feesPeriodTo": "Au",
+  "feesPeriodRange": "du {from} au {to}",
+  "@feesPeriodRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "feesComparedTo": "comparé à {period}",
+  "@feesComparedTo": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "feesWeekOf": "semaine du {day}",
+  "@feesWeekOf": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "feesKpiBandA11y": "Frais perçus par devise, et reçus émis",
+  "feesKpiCollected": "{currency} · frais perçus",
+  "@feesKpiCollected": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesKpiReceiptCount": "{count, plural, =0{Aucun reçu} one{1 reçu} other{{count} reçus}}",
+  "@feesKpiReceiptCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feesKpiPrevious": "{period} : {amount}",
+  "@feesKpiPrevious": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feesKpiReceipts": "Reçus émis",
+  "feesKpiReceiptsSubline": "toutes devises",
+  "feesKpiReceiptsMixed": "toutes devises · un paiement en $ et en FC compte une fois",
+  "feesTrendNotStarted": "La période n'a pas encore commencé",
+  "feesTrendBeforeSchoolYear": "pas de comparaison avant la rentrée",
+  "feesDailyTitle": "Frais perçus jour par jour · {currency}",
+  "@feesDailyTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesDailyLastSevenDays": "7 derniers jours — aujourd'hui en relief",
+  "feesDailyA11y": "Courbe des frais perçus en {currency}, jour par jour",
+  "@feesDailyA11y": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesDailyEmpty": "Aucun frais perçu en {currency} sur la période",
+  "@feesDailyEmpty": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesDailyEmptyHint": "Élargissez la période pour voir plus loin.",
+  "feesByFeeCodeTitle": "Par rubrique · {currency}",
+  "@feesByFeeCodeTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesByFeeCodeSubtitle": "Ce qui est entré en {currency}, réparti entre les frais réglés",
+  "@feesByFeeCodeSubtitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesByFeeCodeEmpty": "Rien n'est entré en {currency}",
+  "@feesByFeeCodeEmpty": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesByFeeCodeA11y": "Frais perçus en {currency}, par rubrique",
+  "@feesByFeeCodeA11y": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesByFeeCodeRowA11y": "{label} : {amount}, {percent} % du total",
+  "@feesByFeeCodeRowA11y": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "feesShareOfTotal": "{percent} % du total",
+  "@feesShareOfTotal": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "feesUnallocated": "Non ventilé",
+  "feesEmptyTitle": "Aucun frais perçu sur la période",
+  "feesEmptyMessage": "Aucun paiement de frais scolaires n'a été enregistré. Les tuiles restent à zéro pour garder les deux devises en vue.",
+  "feesEmptyWidenWeek": "Voir la semaine",
+  "feesEmptyWidenMonth": "Voir le mois",
+  "feesEmptyWidenYear": "Voir l'année scolaire",
+  "feesInsightBestTitle": "Jour le plus fort",
+  "feesInsightBestLine": "En {currency} : {when}, {amount}, soit {percent} % de ce qui est affiché.",
+  "@feesInsightBestLine": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "feesInsightTrendTitle": "Tendance",
+  "feesInsightTrendUp": "En {currency} : en hausse de {percent} % par rapport à {period} ({amount}), à nombre de jours égal.",
+  "@feesInsightTrendUp": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feesInsightTrendDown": "En {currency} : en baisse de {percent} % par rapport à {period} ({amount}), à nombre de jours égal.",
+  "@feesInsightTrendDown": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feesInsightTrendFlat": "En {currency} : stable par rapport à {period} ({amount}), à nombre de jours égal.",
+  "@feesInsightTrendFlat": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "feesInsightTrendNothingBefore": "En {currency} : rien n'avait été perçu sur la période comparée ({period}).",
+  "@feesInsightTrendNothingBefore": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPaymentsTitle": "Paiements",
+  "feesPaymentsLines": "{count, plural, =0{Aucune ligne} one{1 ligne} other{{count} lignes}}",
+  "@feesPaymentsLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feesPaymentsUnsealed": "{count, plural, one{{count} sans reçu scellé} other{{count} sans reçu scellé}}",
+  "@feesPaymentsUnsealed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feesPaymentsEmpty": "Aucun paiement sur la période",
+  "feesPaymentsEmptyFiltered": "Aucun paiement ne correspond à ces filtres",
+  "feesPaymentsForbiddenTitle": "Liste nominative non autorisée",
+  "feesPaymentsForbidden": "Vous voyez les chiffres, mais pas les noms : la liste des paiements demande un droit de plus. Contactez l'administrateur.",
+  "feesPaymentsMixedNote": "Un paiement réglé en dollars et en francs apparaît sur deux lignes sous le même numéro de reçu : ce n'est pas un doublon.",
+  "feesColumnDate": "Date",
+  "feesColumnReceipt": "Reçu",
+  "feesColumnStudent": "Élève",
+  "feesColumnSettled": "Réglé",
+  "feesColumnAmount": "Perçu",
+  "feesPaymentNoStudent": "Élève inconnu",
+  "feesPaymentNoNumber": "—",
+  "feesPaymentNoClassroom": "Non affecté",
+  "feesPaymentCollectedBy": "encaissé par {name}",
+  "@feesPaymentCollectedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPillPaid": "{label} · soldé",
+  "@feesPillPaid": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPillPartial": "{label} · acompte",
+  "@feesPillPartial": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPillReconstructedHint": "État de la rubrique juste après ce paiement, relu avec l'attendu d'aujourd'hui. Le reçu imprimé garde l'état du jour.",
+  "feesFilterSearch": "Rechercher",
+  "feesFilterSearchHint": "Élève ou n° de reçu",
+  "feesFilterCurrency": "Devise",
+  "feesFilterAllCurrencies": "Toutes",
+  "feesFilterClassroom": "Classe",
+  "feesFilterAllClassrooms": "Toutes",
+  "feesFilterUnassigned": "Non affectés",
+  "feesFilterUnknown": "Classe d'une autre année",
+  "feesFilterFeeCode": "Rubrique",
+  "feesFilterAllFeeCodes": "Toutes",
+  "feesExportTitle": "Frais perçus — liste des paiements",
+  "feesExportReference": "Rapport des frais perçus",
+  "feesExportReferenceNumber": "Rapport des frais perçus n° {number}",
+  "@feesExportReferenceNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "feesExportNothing": "Aucun paiement à exporter",
+  "feesExportFailed": "Export impossible",
+  "feesExportTooLarge": "{lines} lignes : le PDF s'arrête à {cap}. Resserrez la période ou les filtres, ou prenez l'Excel, qui n'a pas de plafond.",
+  "@feesExportTooLarge": {
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "feesExportBusy": "{seconds, plural, =0{Un rapport est déjà en préparation. Réessayez dans un instant.} one{Un rapport est déjà en préparation. Réessayez dans {seconds} seconde.} other{Un rapport est déjà en préparation. Réessayez dans {seconds} secondes.}}",
+  "@feesExportBusy": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "feesPercentSigned": "{sign}{value} %",
+  "@feesPercentSigned": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "feesPaymentsRange": "{from}–{to} sur {total} lignes",
+  "@feesPaymentsRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "total": {"type": "int"}}},
+  "feesFiltersReset": "Effacer les filtres",
+  "feesDailyBandCaption": "au total sur la courbe"
 }
