@@ -21151,6 +21151,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String coteColumnEvalEtape(int numero) {
+    return 'EÉ$numero';
+  }
+
+  @override
+  String coteColumnEvalEtapeLong(int numero) {
+    return 'Éval. étape $numero';
+  }
+
+  @override
+  String coteColumnEtape(int numero) {
+    return 'Ét. $numero';
+  }
+
+  @override
+  String coteColumnEtapeLong(int numero) {
+    return 'Étape $numero : moyenne des deux notes';
+  }
+
+  @override
+  String get coteCellEtapePartielle =>
+      'Étape partielle : la note manquante compte 0';
+
+  @override
+  String get coteLegendEtape => 'Moyenne d\'étape (:2)';
+
+  @override
+  String get coteLegendPartielle => 'Étape partielle';
+
+  @override
   String get coteColumnExam => 'Exam.';
 
   @override

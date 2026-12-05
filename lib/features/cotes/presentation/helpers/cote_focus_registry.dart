@@ -33,7 +33,7 @@ class CoteFocusRegistry {
     studentId: studentId,
     coursId: cours.coursId,
     colonneId: column.id,
-    examen: column.isExamen,
+    nature: column.nature,
   );
 
   FocusNode nodeFor(CoteCours cours, CoteColumn column) => _nodes.putIfAbsent(

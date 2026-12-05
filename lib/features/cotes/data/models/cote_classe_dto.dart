@@ -1,15 +1,19 @@
 import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
 import 'package:school_app_flutter/features/academics/data/models/notation/intitule_colonne_json.dart';
+import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 
-/// Une cellule rendue par le chargement. [colonneId] est sa sous-période, ou la
-/// période si c'est un examen : jamais les deux au fil.
+/// Une cellule rendue par le chargement. [colonneId] est l'id que le fil porte
+/// dans le seul champ de sa [nature] : sous-période, période de l'examen, ou
+/// éval d'étape.
 class CoteCelluleDto {
   final String studentId;
   final String coursId;
   final String colonneId;
-  final bool examen;
+  final CoteNature nature;
+
+  bool get examen => nature == CoteNature.examen;
   final double? cote;
   final double? calculee;
   final int? updatedAtMs;
@@ -18,7 +22,7 @@ class CoteCelluleDto {
     required this.studentId,
     required this.coursId,
     required this.colonneId,
-    required this.examen,
+    required this.nature,
     this.cote,
     this.calculee,
     this.updatedAtMs,
@@ -30,10 +34,8 @@ class CoteCelluleDto {
     if (raw is! Map<String, dynamic>) return null;
     final studentId = raw['studentId'];
     final coursId = raw['coursId'];
-    final sousPeriodeId = raw['sousPeriodeId'];
-    final periodeId = raw['periodeScolaireId'];
-    final colonneId = sousPeriodeId ?? periodeId;
-    if (studentId is! String || coursId is! String || colonneId is! String) {
+    final colonne = CoteNature.fromWire(raw);
+    if (studentId is! String || coursId is! String || colonne == null) {
       return null;
     }
     final cote = raw['cote'];
@@ -41,8 +43,8 @@ class CoteCelluleDto {
     return CoteCelluleDto(
       studentId: studentId,
       coursId: coursId,
-      colonneId: colonneId,
-      examen: sousPeriodeId == null,
+      colonneId: colonne.colonneId,
+      nature: colonne.nature,
       cote: cote is num ? cote.toDouble() : null,
       calculee: calculee is num ? calculee.toDouble() : null,
       updatedAtMs: EpochIsoHelper.tryToEpochMs(raw['updatedAt']),
@@ -117,6 +119,14 @@ CoteSousPeriode _sousPeriode(Map<String, dynamic> json) => CoteSousPeriode(
   ordre: _int(json['ordre']),
   locked: json['locked'] == true,
   intitule: intituleColonneFromJson(json),
+  evaluation: switch (json['evaluation']) {
+    final Map<String, dynamic> eval => CoteEvalEtape(
+      id: _id(eval, 'id'),
+      locked: eval['locked'] == true,
+      intitule: intituleColonneFromJson(eval),
+    ),
+    _ => null,
+  },
 );
 
 CoteRubrique _rubrique(Map<String, dynamic> json) => CoteRubrique(
@@ -132,6 +142,7 @@ CoteCours _cours(Map<String, dynamic> json) => CoteCours(
   branche: json['branche'] as String? ?? '',
   maxJournalier: _int(json['maxJournalier']),
   maxExamen: _int(json['maxExamen']),
+  maxEvalSousPeriode: _int(json['maxEvalSousPeriode']),
 );
 
 CoteEleve _eleve(Map<String, dynamic> json) => CoteEleve(

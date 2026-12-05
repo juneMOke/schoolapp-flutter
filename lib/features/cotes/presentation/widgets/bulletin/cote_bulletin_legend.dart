@@ -72,7 +72,23 @@ class CoteBulletinLegend extends StatelessWidget {
             ),
             label: l10n.coteLegendCalculated,
           ),
-          if (columns.any((c) => !c.isInput))
+          if (columns.any((c) => c.kind == CoteColumnKind.etape)) ...[
+            _Item(
+              swatch: const _Swatch(
+                surface: AppColors.bleuArdoiseSoft,
+                border: AppColors.bleuArdoiseSoft,
+              ),
+              label: l10n.coteLegendEtape,
+            ),
+            _Item(
+              swatch: const _DashedSwatch(
+                surface: AppColors.bleuArdoiseSoft,
+                border: AppColors.bleuArdoise,
+              ),
+              label: l10n.coteLegendPartielle,
+            ),
+          ],
+          if (columns.any((c) => c.isGroupTotal))
             _Item(
               swatch: const _Swatch(
                 surface: AppColors.bleuArdoiseSoft,

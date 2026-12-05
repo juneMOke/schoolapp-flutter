@@ -23,7 +23,7 @@ CoteCellKey _key(String col, {String student = 'e1', bool examen = false}) =>
       studentId: student,
       coursId: 'fr',
       colonneId: col,
-      examen: examen,
+      nature: examen ? CoteNature.examen : CoteNature.sousPeriode,
     );
 
 /// Le serveur : applique par défaut, ou rend ce qu'on lui dicte par colonne.

@@ -20,7 +20,7 @@ class RefCoteCoursLocalDataSource {
           'student_id': item.studentId,
           'cours_id': item.coursId,
           'colonne_id': item.colonneId,
-          'examen': item.examen ? 1 : 0,
+          'examen': item.nature.code,
           'valeur': item.valeur,
           'updated_at': item.updatedAtMs,
         }, conflictAlgorithm: ConflictAlgorithm.replace);

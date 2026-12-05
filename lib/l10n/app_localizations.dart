@@ -32455,6 +32455,48 @@ abstract class AppLocalizations {
   /// **'Period {numero}'**
   String coteColumnPeriodLong(int numero);
 
+  /// No description provided for @coteColumnEvalEtape.
+  ///
+  /// In en, this message translates to:
+  /// **'SA{numero}'**
+  String coteColumnEvalEtape(int numero);
+
+  /// No description provided for @coteColumnEvalEtapeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Step assessment {numero}'**
+  String coteColumnEvalEtapeLong(int numero);
+
+  /// No description provided for @coteColumnEtape.
+  ///
+  /// In en, this message translates to:
+  /// **'St. {numero}'**
+  String coteColumnEtape(int numero);
+
+  /// No description provided for @coteColumnEtapeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {numero}: average of both marks'**
+  String coteColumnEtapeLong(int numero);
+
+  /// No description provided for @coteCellEtapePartielle.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial step: the missing mark counts as 0'**
+  String get coteCellEtapePartielle;
+
+  /// No description provided for @coteLegendEtape.
+  ///
+  /// In en, this message translates to:
+  /// **'Step average (:2)'**
+  String get coteLegendEtape;
+
+  /// No description provided for @coteLegendPartielle.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial step'**
+  String get coteLegendPartielle;
+
   /// No description provided for @coteColumnExam.
   ///
   /// In en, this message translates to:

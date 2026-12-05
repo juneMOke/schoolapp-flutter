@@ -21010,6 +21010,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String coteColumnEvalEtape(int numero) {
+    return 'SA$numero';
+  }
+
+  @override
+  String coteColumnEvalEtapeLong(int numero) {
+    return 'Step assessment $numero';
+  }
+
+  @override
+  String coteColumnEtape(int numero) {
+    return 'St. $numero';
+  }
+
+  @override
+  String coteColumnEtapeLong(int numero) {
+    return 'Step $numero: average of both marks';
+  }
+
+  @override
+  String get coteCellEtapePartielle =>
+      'Partial step: the missing mark counts as 0';
+
+  @override
+  String get coteLegendEtape => 'Step average (:2)';
+
+  @override
+  String get coteLegendPartielle => 'Partial step';
+
+  @override
   String get coteColumnExam => 'Exam';
 
   @override

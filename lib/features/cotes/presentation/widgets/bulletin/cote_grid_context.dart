@@ -77,7 +77,7 @@ class CoteGridContext {
 
   /// Une colonne de total de groupe ? Alors une ligne « Pourcentage » par
   /// groupe, et un bandeau de groupes au-dessus de l'en-tête.
-  bool get hasGroupTotals => columns.any((c) => !c.isInput);
+  bool get hasGroupTotals => columns.any((c) => c.isGroupTotal);
 
   double get rowsTop => (hasGroupTotals ? heights.group : 0) + heights.header;
 }

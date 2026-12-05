@@ -23,7 +23,7 @@ import 'package:school_app_flutter/features/cotes/domain/repositories/cotes_repo
 /// d'avant n'a ni noms ni avis sur l'examen, et un `304` la ferait durer. Le
 /// nouveau préfixe n'envoie aucun ETag au premier chargement, la classe est
 /// relue en entier une fois ; l'ancien curseur reste orphelin, sans effet.
-const String kCotesClasseResourcePrefix = 'cotes_classe_v2';
+const String kCotesClasseResourcePrefix = 'cotes_classe_v3';
 
 class CotesRepositoryImpl implements CotesRepository {
   final CotesApi _api;
