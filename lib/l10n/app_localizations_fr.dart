@@ -8979,7 +8979,7 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '1 ticket provisoire en attente de synchronisation',
       zero: 'Aucun ticket provisoire',
     );
-    return '$_temp0 — encaissés sur ce poste pour $amounts. Ils sont comptés ici ; le reçu scellé sera émis au retour du réseau.';
+    return '$_temp0 — encaissés sur ce poste pour $amounts. Ils ne sont pas encore comptés ici : ils le seront une fois reçus par le serveur, avec leur reçu scellé.';
   }
 
   @override

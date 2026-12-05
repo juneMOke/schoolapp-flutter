@@ -8906,7 +8906,7 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 provisional ticket awaiting sync',
       zero: 'No provisional ticket',
     );
-    return '$_temp0 — collected on this device for $amounts. They are counted here; the sealed receipt will be issued when the network is back.';
+    return '$_temp0 — collected on this device for $amounts. They are not counted here yet: they will be once the server receives them, with their sealed receipt.';
   }
 
   @override

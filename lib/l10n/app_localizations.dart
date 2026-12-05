@@ -14367,7 +14367,7 @@ abstract class AppLocalizations {
   /// No description provided for @boutiqueDashboardProvisionalNotice.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No provisional ticket} one{1 provisional ticket awaiting sync} other{{count} provisional tickets awaiting sync}} — collected on this device for {amounts}. They are counted here; the sealed receipt will be issued when the network is back.'**
+  /// **'{count, plural, =0{No provisional ticket} one{1 provisional ticket awaiting sync} other{{count} provisional tickets awaiting sync}} — collected on this device for {amounts}. They are not counted here yet: they will be once the server receives them, with their sealed receipt.'**
   String boutiqueDashboardProvisionalNotice(int count, String amounts);
 
   /// No description provided for @boutiqueDashboardTopRank.

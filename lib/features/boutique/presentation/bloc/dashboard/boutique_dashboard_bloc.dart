@@ -2,7 +2,6 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
-import 'package:school_app_flutter/features/boutique/domain/dashboard/provisional_stats_merger.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/boutique_currency_stats.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/boutique_stats.dart';
 import 'package:school_app_flutter/core/entities/dashboard_period.dart';
@@ -219,8 +218,9 @@ class BoutiqueDashboardBloc
     if (ticket != _ticket) return;
 
     final snapshot = statsResult.fold((_) => null, (value) => value);
-    // Les provisoires de LA fenêtre comptée : une photo de cache d'hier ne
-    // doit pas absorber les tickets d'aujourd'hui, ni l'inverse.
+    // Les provisoires de LA fenêtre de la photo, pour le seul bandeau : les
+    // chiffres sont ceux du serveur, tels quels — rien n'y est ajouté
+    // (décision du 2026-12-06, « chiffres serveur seuls »).
     final provisionalResult = await _getProvisional(
       academicYearId: yearId,
       window: snapshot?.stats.window ?? window,
@@ -242,7 +242,7 @@ class BoutiqueDashboardBloc
         ),
       ),
       (snapshot) {
-        final stats = ProvisionalStatsMerger.merge(snapshot.stats, provisional);
+        final stats = snapshot.stats;
         emit(
           state.copyWith(
             status: BoutiqueDashboardStatus.ready,
