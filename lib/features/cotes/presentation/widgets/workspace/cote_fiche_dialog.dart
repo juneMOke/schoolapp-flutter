@@ -123,12 +123,14 @@ class _FicheContentState extends State<_FicheContent> {
               const SizedBox(height: AppSpacing.md),
               Text(
                 // Un refus de droit ne s'arrange pas en réessayant.
-                switch (state.error) {
-                  ResultatsErrorType.forbidden =>
-                    l10n.resultatsDocumentForbidden,
-                  ResultatsErrorType.busy => l10n.resultatsDocumentBusy,
-                  _ => l10n.coteFicheFailed,
-                },
+                state.noCourse
+                    ? l10n.coteFicheNoCourse
+                    : switch (state.error) {
+                        ResultatsErrorType.forbidden =>
+                          l10n.resultatsDocumentForbidden,
+                        ResultatsErrorType.busy => l10n.resultatsDocumentBusy,
+                        _ => l10n.coteFicheFailed,
+                      },
                 style: AppTypography.bodySmall.copyWith(color: AppColors.error),
               ),
             ],

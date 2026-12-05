@@ -21198,6 +21198,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Some marks are not sent yet: a filled sheet will not include them.';
 
   @override
+  String get coteFicheNoCourse =>
+      'No sheet to print: no course is graded on this grid.';
+
+  @override
   String get coteFicheFailed =>
       'The summary sheet could not be retrieved. Try again.';
 

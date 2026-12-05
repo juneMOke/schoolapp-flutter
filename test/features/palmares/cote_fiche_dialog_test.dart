@@ -22,7 +22,12 @@ class _Repo implements ResultatsEditionsRepository {
     required bool vierge,
   }) async {
     calls.add('cours $coursId vierge=$vierge');
-    return const Left(ServerFailure('x'));
+    return const Left(
+      ApiValidationFailure(
+        code: ApiErrorCode.unprocessable,
+        detailCode: 'NO_COURSE',
+      ),
+    );
   }
 
   @override
@@ -116,5 +121,11 @@ void main() {
     await tester.tap(find.text('Mathématiques'));
     await tester.pumpAndSettle();
     expect(repo.calls.last, 'cours math vierge=false');
+    expect(
+      find.text(
+        "Aucune fiche à imprimer : aucun cours n'est noté sur cette grille.",
+      ),
+      findsOneWidget,
+    );
   });
 }

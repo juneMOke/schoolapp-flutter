@@ -11717,6 +11717,7 @@
   "resultatsDocumentBusy": "Another print is being prepared on the server. Try again in a moment.",
   "resultatsDocumentForbidden": "Your account is not allowed to get this document.",
   "coteFichesUnsent": "Some marks are not sent yet: a filled sheet will not include them.",
+  "coteFicheNoCourse": "No sheet to print: no course is graded on this grid.",
   "coteFicheFailed": "The summary sheet could not be retrieved. Try again.",
   "coteColumnExam": "Exam",
   "coteColumnExamOf": "Exam {group}",

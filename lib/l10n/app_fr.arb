@@ -11807,6 +11807,7 @@
   "resultatsDocumentBusy": "Une autre impression est en cours sur le serveur. Réessayez dans un instant.",
   "resultatsDocumentForbidden": "Votre compte n'a pas le droit d'obtenir ce document.",
   "coteFichesUnsent": "Des notes ne sont pas encore envoyées : une fiche remplie ne les contiendra pas.",
+  "coteFicheNoCourse": "Aucune fiche à imprimer : aucun cours n'est noté sur cette grille.",
   "coteFicheFailed": "La fiche centralisatrice n'a pas pu être obtenue. Réessayez.",
   "coteColumnExam": "Exam.",
   "coteColumnExamOf": "Examen {group}",

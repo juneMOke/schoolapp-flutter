@@ -32737,6 +32737,12 @@ abstract class AppLocalizations {
   /// **'Some marks are not sent yet: a filled sheet will not include them.'**
   String get coteFichesUnsent;
 
+  /// No description provided for @coteFicheNoCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'No sheet to print: no course is graded on this grid.'**
+  String get coteFicheNoCourse;
+
   /// No description provided for @coteFicheFailed.
   ///
   /// In en, this message translates to:

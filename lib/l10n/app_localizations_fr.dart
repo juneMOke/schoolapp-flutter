@@ -21339,6 +21339,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des notes ne sont pas encore envoyées : une fiche remplie ne les contiendra pas.';
 
   @override
+  String get coteFicheNoCourse =>
+      'Aucune fiche à imprimer : aucun cours n\'est noté sur cette grille.';
+
+  @override
   String get coteFicheFailed =>
       'La fiche centralisatrice n\'a pas pu être obtenue. Réessayez.';
 
