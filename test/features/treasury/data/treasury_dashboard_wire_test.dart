@@ -43,6 +43,21 @@ void main() {
     expect(usd.todayClosure, isNull);
   });
 
+  test('la vue d ensemble porte l heure du calcul', () {
+    final overview = TreasuryWire.overviewFromJson({
+      'businessDate': '2026-10-22',
+      'academicYear': {
+        'id': 'ay-1',
+        'name': '2026-2027',
+        'startDate': '2026-09-01',
+        'endDate': '2027-07-02',
+      },
+      'registers': const [],
+      'situationAt': '2026-10-22T16:45:00Z',
+    });
+    expect(overview.situationAt, DateTime.utc(2026, 10, 22, 16, 45));
+  });
+
   test('l évolution : granularité du serveur, tranche à venir sans solde', () {
     final evolution = TreasuryWire.evolutionFromJson({
       'period': 'MONTH',

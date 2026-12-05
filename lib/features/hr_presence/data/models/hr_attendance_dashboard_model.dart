@@ -32,5 +32,6 @@ abstract final class HrAttendanceDashboardModel {
               kpis: HrAttendanceJson.kpis(row),
             ),
         ],
+        situationAt: DateTime.tryParse(json['situationAt'] as String? ?? ''),
       );
 }
