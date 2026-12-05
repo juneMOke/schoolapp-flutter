@@ -14,10 +14,14 @@ class CoteSelectionSummary extends StatelessWidget {
   final String summary;
   final VoidCallback onChange;
 
+  /// Le surtitre ; celui de la saisie par défaut.
+  final String? eyebrow;
+
   const CoteSelectionSummary({
     super.key,
     required this.summary,
     required this.onChange,
+    this.eyebrow,
   });
 
   @override
@@ -28,7 +32,7 @@ class CoteSelectionSummary extends StatelessWidget {
       leading: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Eyebrow(l10n.coteSaisieEyebrow),
+          _Eyebrow(eyebrow ?? l10n.coteSaisieEyebrow),
           const SizedBox(height: 2),
           EteeloOverflowText(
             summary,
@@ -54,7 +58,16 @@ class CoteSelectionSummary extends StatelessWidget {
 class CoteSelectionHeading extends StatelessWidget {
   final VoidCallback? onCollapse;
 
-  const CoteSelectionHeading({super.key, this.onCollapse});
+  /// Le surtitre et le titre ; ceux de la saisie par défaut.
+  final String? eyebrow;
+  final String? title;
+
+  const CoteSelectionHeading({
+    super.key,
+    this.onCollapse,
+    this.eyebrow,
+    this.title,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -65,10 +78,10 @@ class CoteSelectionHeading extends StatelessWidget {
       leading: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Eyebrow(l10n.coteSaisieEyebrow),
+          _Eyebrow(eyebrow ?? l10n.coteSaisieEyebrow),
           const SizedBox(height: 2),
           Text(
-            l10n.coteSaisieTitle,
+            title ?? l10n.coteSaisieTitle,
             style: AppTypography.titleMedium.copyWith(
               color: AppColors.bleuProfond,
             ),

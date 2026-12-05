@@ -130,12 +130,13 @@ void main() {
   testWidgets('annonce le nombre de pages de chaque module', (tester) async {
     await pumpAccueil(tester);
 
-    // Résultats, Configuration et Agenda & Horaires (l'emploi du temps seul,
-    // sans `calendar.read`) : page unique, au singulier.
-    expect(find.text('1 page'), findsNWidgets(3));
-    // Finances (tableau de bord + Facturations) et Contrôle des frais (tableau
-    // de bord + contrôle par frais) en ont deux.
-    expect(find.text('2 pages'), findsNWidgets(2));
+    // Configuration et Agenda & Horaires (l'emploi du temps seul, sans
+    // `calendar.read`) : page unique, au singulier.
+    expect(find.text('1 page'), findsNWidgets(2));
+    // Finances (tableau de bord + Facturations), Contrôle des frais (tableau
+    // de bord + contrôle par frais) et Résultats (résultats par classe +
+    // palmarès, sans la saisie) en ont deux.
+    expect(find.text('2 pages'), findsNWidgets(3));
     // Inscriptions (Réinscription rétablie le 2026-11-30, Pré-inscription
     // toujours masquée), Classes et Disciplines en ont trois.
     expect(find.text('3 pages'), findsNWidgets(3));
@@ -205,7 +206,8 @@ void main() {
     // où il en a depuis deux ; plus le pavé Configuration). Inscriptions en a
     // trois : Réinscription rétablie le 2026-11-30, Pré-inscription masquée
     // (`kHiddenSubMenus`).
-    expect(find.byType(AccueilSubModulePill), findsNWidgets(20));
+    // Résultats gagne le palmarès le 2026-12-05.
+    expect(find.byType(AccueilSubModulePill), findsNWidgets(21));
   });
 
   /// L'accueil est le **seul** chemin vers `/dev/components` et

@@ -33,6 +33,13 @@ class CoteSelectionCard extends StatefulWidget {
   /// Change à chaque classe ouverte : la carte se replie de nouveau.
   final int openCount;
 
+  /// Les textes et l'icône de la carte : ceux de la saisie par défaut. Le
+  /// palmarès emprunte la même cascade sous son propre nom.
+  final String? eyebrow;
+  final String? title;
+  final String? openLabel;
+  final IconData openIcon;
+
   const CoteSelectionCard({
     super.key,
     required this.cycleOptions,
@@ -42,6 +49,10 @@ class CoteSelectionCard extends StatefulWidget {
     this.scopeBar,
     this.summary,
     this.openCount = 0,
+    this.eyebrow,
+    this.title,
+    this.openLabel,
+    this.openIcon = Icons.edit_outlined,
   });
 
   @override
@@ -124,6 +135,7 @@ class _CoteSelectionCardState extends State<CoteSelectionCard> {
     if (summary != null && !_expanded) {
       return ResultatsCard(
         child: CoteSelectionSummary(
+          eyebrow: widget.eyebrow,
           summary: summary,
           onChange: () => setState(() => _expanded = true),
         ),
@@ -138,6 +150,8 @@ class _CoteSelectionCardState extends State<CoteSelectionCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           CoteSelectionHeading(
+            eyebrow: widget.eyebrow,
+            title: widget.title,
             onCollapse: summary == null
                 ? null
                 : () => setState(() => _expanded = false),
@@ -152,8 +166,8 @@ class _CoteSelectionCardState extends State<CoteSelectionCard> {
           LayoutBuilder(
             builder: (context, constraints) {
               final open = EteeloButton.primary(
-                label: l10n.coteSaisieOpen,
-                icon: Icons.edit_outlined,
+                label: widget.openLabel ?? l10n.coteSaisieOpen,
+                icon: widget.openIcon,
                 fullWidth: false,
                 isLoading: widget.isOpening,
                 onPressed: classroom == null

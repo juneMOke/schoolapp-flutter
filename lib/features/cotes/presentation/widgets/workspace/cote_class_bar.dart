@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_fiche_dialog.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -38,13 +42,41 @@ class CoteClassBar extends StatelessWidget {
             return _progress(l10n, state);
           },
         ),
-        BlocBuilder<CoteSaveCubit, CoteSaveStatus>(
-          builder: (context, status) => CoteSaveStatusIndicator(
-            status: status,
-            onRetry: context.read<CoteSaveCubit>().retry,
-          ),
+        Wrap(
+          spacing: AppSpacing.sm,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            BlocBuilder<CoteSaveCubit, CoteSaveStatus>(
+              builder: (context, status) => CoteSaveStatusIndicator(
+                status: status,
+                onRetry: context.read<CoteSaveCubit>().retry,
+              ),
+            ),
+            // Les fiches lisent les résultats : `academics.result.read`.
+            if (PermissionGate.allows(context, const [
+              Perm.academicsResultRead,
+            ]))
+              EteeloButton.secondary(
+                label: l10n.coteFicheAction,
+                icon: Icons.print_outlined,
+                fullWidth: false,
+                onPressed: () => _openFiches(context),
+              ),
+          ],
         ),
       ],
+    );
+  }
+
+  void _openFiches(BuildContext context) {
+    final bloc = context.read<CoteSaisieBloc>();
+    final state = bloc.state;
+    final classroomId = bloc.classroomId;
+    if (state is! CoteSaisieReady || classroomId == null) return;
+    showCoteFicheDialog(
+      context,
+      classroomId: classroomId,
+      classe: state.classe,
     );
   }
 

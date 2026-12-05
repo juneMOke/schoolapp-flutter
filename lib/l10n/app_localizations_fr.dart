@@ -21181,6 +21181,128 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteLegendPartielle => 'Étape partielle';
 
   @override
+  String get palmaresEyebrow => 'Résultats';
+
+  @override
+  String get palmaresTitle => 'Palmarès';
+
+  @override
+  String get palmaresOpen => 'Voir le palmarès';
+
+  @override
+  String get palmaresMenu => 'Palmarès';
+
+  @override
+  String get palmaresScopeYear => 'Année';
+
+  @override
+  String get palmaresScopeLabel => 'Portée du palmarès';
+
+  @override
+  String get palmaresColStudent => 'Élève';
+
+  @override
+  String get palmaresColSex => 'Sexe';
+
+  @override
+  String get palmaresColTotal => 'Total';
+
+  @override
+  String get palmaresColPercent => '%';
+
+  @override
+  String get palmaresColPlace => 'Place';
+
+  @override
+  String get palmaresSexMale => 'M';
+
+  @override
+  String get palmaresSexFemale => 'F';
+
+  @override
+  String palmaresPlaceTied(int place) {
+    return '$place ex æquo';
+  }
+
+  @override
+  String get palmaresNotRanked => 'Non classé';
+
+  @override
+  String palmaresPercentValue(String value) {
+    return '$value %';
+  }
+
+  @override
+  String palmaresMaxTotal(String max) {
+    return 'Max $max';
+  }
+
+  @override
+  String palmaresSummary(int effectif, int classes) {
+    return '$effectif élèves · $classes classés';
+  }
+
+  @override
+  String palmaresPartLine(String partie, String branches) {
+    return '$partie : $branches';
+  }
+
+  @override
+  String get palmaresPrint => 'Imprimer le palmarès';
+
+  @override
+  String get palmaresPrintFailed =>
+      'Le PDF du palmarès n\'a pas pu être obtenu. Réessayez.';
+
+  @override
+  String get palmaresIdleTitle => 'Choisissez une classe';
+
+  @override
+  String get palmaresIdleDescription =>
+      'Le palmarès classe les élèves sur l\'année, une période ou une étape, branche par branche.';
+
+  @override
+  String get palmaresEmptyTitle => 'Aucun élève actif';
+
+  @override
+  String get palmaresEmptyDescription =>
+      'Cette classe n\'a aucun élève actif à classer.';
+
+  @override
+  String get palmaresNoGridTitle => 'Aucune grille de cotation';
+
+  @override
+  String get palmaresNoGridDescription =>
+      'Cette classe n\'a pas encore de grille : aucun palmarès ne peut être calculé.';
+
+  @override
+  String get palmaresChangeClass => 'Changer de classe';
+
+  @override
+  String palmaresSelectionSummary(String classe, String portee) {
+    return '$classe · $portee';
+  }
+
+  @override
+  String get coteFicheAction => 'Fiche centralisatrice';
+
+  @override
+  String get coteFicheBlankShort => 'Vierge';
+
+  @override
+  String get coteFicheFilledShort => 'Remplie';
+
+  @override
+  String get coteFichesClassBlank => 'Toutes les fiches vierges de la classe';
+
+  @override
+  String get coteFichesClassFilled => 'Toutes les fiches remplies de la classe';
+
+  @override
+  String get coteFicheFailed =>
+      'La fiche centralisatrice n\'a pas pu être obtenue. Réessayez.';
+
+  @override
   String get coteColumnExam => 'Exam.';
 
   @override

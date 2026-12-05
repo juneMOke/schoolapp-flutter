@@ -93,4 +93,31 @@ void main() {
       expect(entity.libelle, isNull);
     });
   });
+
+  test('les étapes d\'une période, nommées par la grille', () {
+    final periode = PeriodeScolaireModel.fromJson(const {
+      'id': 'S1',
+      'ordre': 1,
+      'sousPeriodes': [
+        {
+          'id': 'P1',
+          'ordre': 1,
+          'libelle': 'Étape 1',
+          'libelleCourt': 'É1',
+          'statut': 'CLOTUREE',
+        },
+        {'ordre': 2},
+      ],
+    }).toEntity();
+    expect(periode.sousPeriodes, hasLength(1));
+    expect(periode.sousPeriodes.single.intitule?.libelleCourt, 'É1');
+    expect(periode.sousPeriodes.single.statut, StatutPeriode.cloturee);
+  });
+
+  test('un serveur ancien : aucune étape', () {
+    expect(
+      PeriodeScolaireModel.fromJson(const {'id': 'S1'}).toEntity().sousPeriodes,
+      isEmpty,
+    );
+  });
 }
