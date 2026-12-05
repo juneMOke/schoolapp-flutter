@@ -121,7 +121,7 @@ class ExpenseInsightsRow extends StatelessWidget {
         amounts,
         oldest.expenseNumber == null
             ? oldestAmount
-            : '${oldest.expenseNumber} · $oldestAmount',
+            : l10n.expenseJoin(oldest.expenseNumber!, oldestAmount),
         MaterialLocalizations.of(context).formatMediumDate(oldest.expenseDate),
       ),
     );

@@ -105,14 +105,18 @@ class ExpenseDashboardCubit extends Cubit<ExpenseDashboardState> {
 
   Future<void> _fetch(ExpensePeriod wanted) async {
     final ticket = ++_ticket;
-    if (!_localResolved) {
+    // Relu tant qu'il manque : un référentiel pas encore descendu au premier
+    // affichage ne doit pas bloquer « ‹ » pour toute la vie de l'écran.
+    if (!_localResolved || _previousYearId == null || _types.isEmpty) {
       _previousYearId = await _repository.previousAcademicYearId();
       _types = await _repository.localTypes();
       _localResolved = true;
       if (isClosed || ticket != _ticket) return;
     }
     final period = _reachable(wanted);
-    _memory.period = period;
+    // Une période ramenée (année que le serveur ne sait pas nommer) n'est pas
+    // réécrite dans la mémoire partagée : le registre garde la sienne (F50).
+    if (period == wanted) _memory.period = period;
     final range = _resolve(period, _now());
     emit(
       ExpenseDashboardState(

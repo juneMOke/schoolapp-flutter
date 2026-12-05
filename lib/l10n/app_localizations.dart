@@ -42573,6 +42573,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{currency}: the whole total goes to {types}.'**
   String expenseInsightWhereAll(String currency, String types);
+
+  /// No description provided for @expenseBreakdownMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {count, plural, =1{1 other item} other{{count} other items}} in the ring'**
+  String expenseBreakdownMore(int count);
+
+  /// No description provided for @expenseTrendCurrencyGap.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency}: {reason}'**
+  String expenseTrendCurrencyGap(String currency, String reason);
 }
 
 class _AppLocalizationsDelegate

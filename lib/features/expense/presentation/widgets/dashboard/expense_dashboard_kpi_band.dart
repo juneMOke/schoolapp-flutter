@@ -104,46 +104,52 @@ class ExpenseDashboardKpiBand extends StatelessWidget {
     ExpenseStatsTally Function(ExpenseStatsCurrencyBlock) pick,
   ) => blocks.fold(0, (sum, b) => sum + pick(b).count);
 
-  /// « USD −12 % · CDF +3 % vs 1 nov. – 22 nov. » : la tendance de chaque
-  /// devise qui en a une, contre la plage que le serveur a comparée. Sans
-  /// aucun pourcentage, la raison du serveur ; sinon rien.
+  /// « USD −12 % · CDF : rien sur la période précédente vs 1 nov. – 22 nov. »
+  /// : chaque devise dit sa tendance **ou** la raison de son absence — une
+  /// devise muette se lirait « rien n'a bougé ». Sans aucun pourcentage, la
+  /// raison seule ; sans rien, rien.
   static String? _trend(
     BuildContext context,
     AppLocalizations l10n,
     List<ExpenseStatsCurrencyBlock> blocks,
   ) {
-    final withPercent = [
-      for (final b in blocks)
-        if (b.trend.percent != null) b,
-    ];
-    final previous = withPercent.isEmpty
-        ? null
-        : withPercent.first.trend.previous;
-    if (withPercent.isNotEmpty && previous != null) {
-      final trends = withPercent
-          .map(
-            (b) => l10n.expenseTrendCurrency(
-              b.currency,
-              ExpenseStatsText.signed(b.trend.percent!),
-            ),
-          )
-          .join(' · ');
-      return l10n.expenseTrendVersus(
-        trends,
-        ExpenseStatsText.shortDay(context, previous.from),
-        ExpenseStatsText.shortDay(context, previous.to),
-      );
+    final parts = <String>[];
+    ExpenseStatsSpan? previous;
+    for (final b in blocks) {
+      final percent = b.trend.percent;
+      if (percent != null) {
+        previous ??= b.trend.previous;
+        parts.add(
+          l10n.expenseTrendCurrency(
+            b.currency,
+            ExpenseStatsText.signed(percent),
+          ),
+        );
+        continue;
+      }
+      final reason = _gap(l10n, b.trend.gap);
+      if (reason != null) {
+        parts.add(l10n.expenseTrendCurrencyGap(b.currency, reason));
+      }
     }
-    final gap = blocks
-        .map((b) => b.trend.gap)
-        .firstWhere((g) => g != null, orElse: () => null);
-    return switch (gap) {
-      ExpenseStatsTrendGap.notStarted => l10n.expenseTrendNotStarted,
-      ExpenseStatsTrendGap.beforeSchoolYear =>
-        l10n.expenseTrendBeforeSchoolYear,
-      ExpenseStatsTrendGap.previousPeriodEmpty =>
-        l10n.expenseTrendPreviousEmpty,
-      null => null,
-    };
+    if (previous == null) {
+      final gaps = {for (final b in blocks) ?_gap(l10n, b.trend.gap)};
+      return gaps.isEmpty ? null : gaps.join(' · ');
+    }
+    return l10n.expenseTrendVersus(
+      parts.join(' · '),
+      ExpenseStatsText.shortDay(context, previous.from),
+      ExpenseStatsText.shortDay(context, previous.to),
+    );
   }
+
+  static String? _gap(
+    AppLocalizations l10n,
+    ExpenseStatsTrendGap? gap,
+  ) => switch (gap) {
+    ExpenseStatsTrendGap.notStarted => l10n.expenseTrendNotStarted,
+    ExpenseStatsTrendGap.beforeSchoolYear => l10n.expenseTrendBeforeSchoolYear,
+    ExpenseStatsTrendGap.previousPeriodEmpty => l10n.expenseTrendPreviousEmpty,
+    null => null,
+  };
 }

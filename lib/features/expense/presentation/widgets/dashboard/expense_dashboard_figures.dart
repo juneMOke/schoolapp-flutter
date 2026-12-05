@@ -40,14 +40,10 @@ class ExpenseDashboardFigures extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    // Une devise sans aucun mouvement n'a ni courbe ni anneau à montrer :
-    // elle reste dans le bandeau, à zéro.
-    final moving = [
-      for (final block in dashboard.currencies)
-        if (!block.isQuiet) block,
-    ];
+    // Une devise sans dépense (au plus une demande en attente ou un dépôt en
+    // banque) n'a ni courbe ni anneau à montrer : elle reste dans le bandeau.
     final withTotal = [
-      for (final block in moving)
+      for (final block in dashboard.currencies)
         if (!block.total.isZero) block,
     ];
     return Column(
@@ -59,10 +55,10 @@ class ExpenseDashboardFigures extends StatelessWidget {
         if (dashboard.isEmpty)
           empty
         else ...[
-          if (moving.isNotEmpty)
+          if (withTotal.isNotEmpty)
             _CurrencyPair(
               children: [
-                for (final block in moving)
+                for (final block in withTotal)
                   ExpenseEvolutionCard(
                     block: block,
                     granularity: dashboard.granularity,

@@ -52,7 +52,7 @@ class ExpenseEvolutionCard extends StatelessWidget {
             accent: ExpenseDashboardTones.accentMarque,
             accentSoft: ExpenseDashboardTones.accentSoftMarque,
             icon: Icons.trending_up,
-            title: '${l10n.expenseEvolutionTitle} · $currencyName',
+            title: l10n.expenseJoin(l10n.expenseEvolutionTitle, currencyName),
             subtitle: switch (period) {
               ExpenseGranularity.schoolYear => l10n.expenseEvolutionByMonth(
                 periodDetail,
@@ -93,9 +93,7 @@ class ExpenseEvolutionCard extends StatelessWidget {
                             BarChartSegment(
                               label: l10n.expenseLegendDisbursed,
                               value: point.disbursed / 100,
-                              color: point.current
-                                  ? AppColors.terreCuite
-                                  : AppColors.terreCuiteMuted,
+                              color: AppColors.terreCuite,
                             ),
                             BarChartSegment(
                               label: l10n.expenseLegendCommitted,

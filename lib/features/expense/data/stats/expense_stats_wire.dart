@@ -13,18 +13,18 @@ abstract final class ExpenseStatsWire {
   static ExpenseStatsDashboard dashboard(Object? raw) {
     final json = _map(raw);
     final backlog = _map(json['backlog']);
-    final visa = json['visa'] == null
-        ? const <String, dynamic>{}
-        : _map(json['visa']);
+    final visa = _map(json['visa']);
     final oldest = backlog['oldest'];
     return ExpenseStatsDashboard(
       context: StatsContextModel.fromJson(_map(json['context'])).toEntity(),
       academicYearId: _text(json['academicYearId']),
       today: _day(json['today']),
       granularity: _text(json['granularity'])?.toLowerCase() ?? '',
-      currencies: [for (final item in _list(json['currencies'])) _block(item)],
+      currencies: [
+        for (final item in _requiredList(json['currencies'])) _block(item),
+      ],
       backlog: [
-        for (final item in _list(backlog['currencies']))
+        for (final item in _requiredList(backlog['currencies']))
           ExpenseStatsBacklogLine(
             currency: _currency(_map(item)['currency']),
             tally: _tallyOf(_map(item)),
@@ -38,23 +38,19 @@ abstract final class ExpenseStatsWire {
 
   static ExpenseStatsCurrencyBlock _block(Object? raw) {
     final json = _map(raw);
-    final misc = json['miscShare'] == null
-        ? const <String, dynamic>{}
-        : _map(json['miscShare']);
+    final misc = _map(json['miscShare']);
     return ExpenseStatsCurrencyBlock(
       currency: _currency(json['currency']),
       disbursed: _tally(json['disbursed']),
       committed: _tally(json['committed']),
       total: _tally(json['total']),
-      pending: _optionalTally(json['pending']),
-      staffAdvances: _optionalTally(json['ofWhichStaffAdvances']),
-      transfers: _optionalTally(json['transfers']),
+      pending: _tally(json['pending']),
+      staffAdvances: _tally(json['ofWhichStaffAdvances']),
+      transfers: _tally(json['transfers']),
       averageAmount: _intOr(json['averageAmount'], 0),
-      trend: json['trend'] == null
-          ? ExpenseStatsTrend.none
-          : _trend(json['trend']),
+      trend: _trend(json['trend']),
       series: [
-        for (final item in _list(json['series']))
+        for (final item in _requiredList(json['series']))
           ExpenseStatsBucket(
             key: _text(_map(item)['key']) ?? '',
             disbursed: _intOr(_map(item)['disbursed'], 0),
@@ -63,7 +59,7 @@ abstract final class ExpenseStatsWire {
           ),
       ],
       byType: [
-        for (final item in _list(json['byType']))
+        for (final item in _requiredList(json['byType']))
           ExpenseStatsTypeShare(
             typeId: _text(_map(item)['typeId']) ?? '',
             code: _text(_map(item)['code']),
@@ -120,9 +116,6 @@ abstract final class ExpenseStatsWire {
     count: _intOr(json['count'], 0),
   );
 
-  static ExpenseStatsTally _optionalTally(Object? raw) =>
-      raw == null ? ExpenseStatsTally.zero : _tally(raw);
-
   static _Json _map(Object? raw) {
     if (raw is Map<String, dynamic>) return raw;
     if (raw is Map) return raw.cast<String, dynamic>();
@@ -131,8 +124,14 @@ abstract final class ExpenseStatsWire {
     );
   }
 
-  static List<Object?> _list(Object? raw) =>
-      raw is List ? raw.cast<Object?>() : const [];
+  /// Une liste obligatoire : absente, elle lève — jamais une liste vide qui
+  /// ferait dire « aucune dépense ».
+  static List<Object?> _requiredList(Object? raw) {
+    if (raw is List) return raw.cast<Object?>();
+    throw const FormatException(
+      'Tableau de bord des dépenses : liste attendue.',
+    );
+  }
 
   static int _int(Object? raw) {
     if (raw is num) return raw.toInt();

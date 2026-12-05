@@ -102,7 +102,8 @@ void main() {
     final c = cubit();
     await c.load();
     expect(c.state.period.offset, 0);
-    expect(memory.period.offset, 0);
+    // Ramenée ici, la période du registre n'est pas réécrite.
+    expect(memory.period.offset, -3);
     expect(lastWindow().toQueryParameters(), {'period': 'year'});
     expect(c.state.canGoBack, isFalse);
     await c.close();

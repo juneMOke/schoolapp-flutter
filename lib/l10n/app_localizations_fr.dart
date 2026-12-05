@@ -28202,4 +28202,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String expenseInsightWhereAll(String currency, String types) {
     return '$currency : tout le total va à $types.';
   }
+
+  @override
+  String expenseBreakdownMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count autres postes',
+      one: '1 autre poste',
+    );
+    return '+ $_temp0 dans l\'anneau';
+  }
+
+  @override
+  String expenseTrendCurrencyGap(String currency, String reason) {
+    return '$currency : $reason';
+  }
 }

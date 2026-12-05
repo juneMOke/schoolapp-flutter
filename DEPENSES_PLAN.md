@@ -886,8 +886,8 @@ Le **registre** et la **file** ne changent pas : toujours 100 % locaux.
 
 | Lot | Contenu | État |
 |---|---|---|
-| DEP-23 | Données : entités, lecture du fil, API, dépôt, DI, endpoint ; tests du fil | à faire |
-| DEP-24 | Cubit : période → requête, ancre d'année, un seul appel en vol ; tests | à faire |
-| DEP-25 | Écran : bandeau, évolution, répartition, encarts, états, l10n ; suppression du calcul local ; tests | à faire |
-| DEP-26 | Lot annexe « Situation à » (F59) | à faire |
-| DEP-27 | Revue adversariale et corrections | à faire |
+| DEP-23 | Données : entités, lecture du fil, API, dépôt, DI, endpoint ; tests du fil | fait |
+| DEP-24 | Cubit : période → requête, ancre d'année, un seul appel en vol ; tests | fait |
+| DEP-25 | Écran : bandeau, évolution, répartition, encarts, états, l10n ; suppression du calcul local ; tests | fait |
+| DEP-26 | Lot annexe « Situation à » (F59) | fait |
+| DEP-27 | Revue adversariale et corrections | fait |

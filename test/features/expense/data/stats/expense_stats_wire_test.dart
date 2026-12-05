@@ -132,6 +132,19 @@ void main() {
       );
     });
 
+    test('une liste de devises absente lève, jamais « aucune dépense »', () {
+      final json = expenseStatsJson()..remove('currencies');
+      expect(
+        () => ExpenseStatsWire.dashboard(json),
+        throwsA(isA<FormatException>()),
+      );
+      final noBacklog = expenseStatsJson()..['backlog'] = <String, dynamic>{};
+      expect(
+        () => ExpenseStatsWire.dashboard(noBacklog),
+        throwsA(isA<FormatException>()),
+      );
+    });
+
     test('un today absent lève', () {
       final json = expenseStatsJson()..remove('today');
       expect(

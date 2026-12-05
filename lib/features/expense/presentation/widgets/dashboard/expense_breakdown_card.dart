@@ -50,7 +50,7 @@ class ExpenseBreakdownCard extends StatelessWidget {
             accent: ExpenseDashboardTones.accentMarque,
             accentSoft: ExpenseDashboardTones.accentSoftMarque,
             icon: Icons.donut_large_outlined,
-            title: '${l10n.expenseBreakdownTitle} · $currencyName',
+            title: l10n.expenseJoin(l10n.expenseBreakdownTitle, currencyName),
             subtitle: l10n.expenseBreakdownTotalSubtitle,
           ),
           if (shares.isEmpty)
@@ -83,7 +83,7 @@ class ExpenseBreakdownCard extends StatelessWidget {
                 ),
                 ConstrainedBox(
                   constraints: const BoxConstraints(
-                    maxWidth: AppDimensions.expenseDetailDialogMaxWidth / 2,
+                    maxWidth: AppDimensions.expenseBreakdownLegendMaxWidth,
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -100,6 +100,18 @@ class ExpenseBreakdownCard extends StatelessWidget {
                           ),
                           percent: share.sharePercent,
                           onTap: () => onOpenType(share.typeId),
+                        ),
+                      if (shares.length > _legendRows)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            l10n.expenseBreakdownMore(
+                              shares.length - _legendRows,
+                            ),
+                            style: AppTextStyles.caption.copyWith(
+                              color: AppColors.textMutedAa,
+                            ),
+                          ),
                         ),
                     ],
                   ),

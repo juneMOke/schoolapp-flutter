@@ -14035,5 +14035,9 @@
   "expenseEvolutionCurrencyA11y": "Expense trend {currency}, {detail}",
   "@expenseEvolutionCurrencyA11y": {"placeholders": {"currency": {"type": "String"}, "detail": {"type": "String"}}},
   "expenseInsightWhereAll": "{currency}: the whole total goes to {types}.",
-  "@expenseInsightWhereAll": {"placeholders": {"currency": {"type": "String"}, "types": {"type": "String"}}}
+  "@expenseInsightWhereAll": {"placeholders": {"currency": {"type": "String"}, "types": {"type": "String"}}},
+  "expenseBreakdownMore": "+ {count, plural, =1{1 other item} other{{count} other items}} in the ring",
+  "@expenseBreakdownMore": {"placeholders": {"count": {"type": "int"}}},
+  "expenseTrendCurrencyGap": "{currency}: {reason}",
+  "@expenseTrendCurrencyGap": {"placeholders": {"currency": {"type": "String"}, "reason": {"type": "String"}}}
 }
