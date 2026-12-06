@@ -61,14 +61,24 @@ class TreasuryOverview extends Equatable {
   final TreasuryAcademicYear academicYear;
   final List<RegisterOverview> registers;
 
+  /// L'instant où le serveur a calculé ces chiffres (`situationAt`) ; `null`
+  /// d'un serveur qui ne l'envoie pas encore.
+  final DateTime? situationAt;
+
   const TreasuryOverview({
     required this.businessDate,
     required this.academicYear,
     required this.registers,
+    this.situationAt,
   });
 
   @override
-  List<Object?> get props => [businessDate, academicYear, registers];
+  List<Object?> get props => [
+    businessDate,
+    academicYear,
+    registers,
+    situationAt,
+  ];
 }
 
 /// La période d'évolution demandée (A3) ; le mois par défaut.

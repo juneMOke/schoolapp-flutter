@@ -668,6 +668,13 @@ class AppDimensions {
   /// Respiration verticale d'une note et d'une ligne de référence de la fiche.
   static const expenseNotePaddingV = 10.0;
 
+  /// Largeur minimale d'un libellé de barre de l'évolution des dépenses :
+  /// en deçà, un libellé sur deux (ou plus) est tu.
+  static const expenseChartLabelMinWidth = 22.0;
+
+  /// Largeur maximale de la légende de l'anneau de répartition.
+  static const expenseBreakdownLegendMaxWidth = 280.0;
+
   /// Pastille de légende de la répartition.
   static const expenseLegendDotSize = 10.0;
   static const expenseLegendDotRadius = 3.0;

@@ -85,6 +85,17 @@ void main() {
       expect(dashboard.staff.last.kpis.presenceRatePct, isNull);
     });
 
+    test('l\'heure du calcul se lit ; absente, elle reste nulle', () async {
+      expect(_right(await repo.dashboard(october)).situationAt, isNull);
+      when(() => api.getDashboard(any(), any(), any())).thenAnswer(
+        (_) async => {...fx.dashboard(), 'situationAt': '2026-10-23T08:00:00Z'},
+      );
+      expect(
+        _right(await repo.dashboard(october)).situationAt,
+        DateTime.utc(2026, 10, 23, 8),
+      );
+    });
+
     test('un compteur manquant fait échouer la lecture, pas un zéro', () async {
       when(
         () => api.getDashboard(any(), any(), any()),

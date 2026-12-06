@@ -31,6 +31,10 @@ class BoutiqueStats extends Equatable {
   /// Cinq au plus, toutes devises.
   final List<BoutiqueTopArticle> topArticles;
 
+  /// L'instant où le serveur a calculé ces chiffres (`situationAt`) ; `null`
+  /// d'un serveur qui ne l'envoie pas encore.
+  final DateTime? situationAt;
+
   const BoutiqueStats({
     required this.window,
     required this.granularity,
@@ -40,6 +44,7 @@ class BoutiqueStats extends Equatable {
     required this.previousArticleCount,
     this.byCurrency = const [],
     this.topArticles = const [],
+    this.situationAt,
   });
 
   bool get hasSales => saleCount > 0;
@@ -65,6 +70,7 @@ class BoutiqueStats extends Equatable {
     previousArticleCount: previousArticleCount,
     byCurrency: byCurrency ?? this.byCurrency,
     topArticles: topArticles,
+    situationAt: situationAt,
   );
 
   @override
@@ -77,5 +83,6 @@ class BoutiqueStats extends Equatable {
     previousArticleCount,
     byCurrency,
     topArticles,
+    situationAt,
   ];
 }

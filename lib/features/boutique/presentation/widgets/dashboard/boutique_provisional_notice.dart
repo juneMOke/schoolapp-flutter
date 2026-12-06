@@ -9,7 +9,8 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// **seulement** s'il y en a sur la fenêtre.
 ///
 /// Ambre, sans action : ce n'est pas une erreur. L'argent est encaissé, et il
-/// est déjà compté dans les chiffres en dessous.
+/// n'est **pas encore** dans les chiffres en dessous, qui sont ceux du
+/// serveur.
 class BoutiqueProvisionalNotice extends StatelessWidget {
   final ProvisionalSales provisional;
 

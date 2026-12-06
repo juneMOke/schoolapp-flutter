@@ -179,6 +179,47 @@ void main() {
   );
 
   blocTest<BoutiqueDashboardBloc, BoutiqueDashboardState>(
+    'les chiffres sont ceux du serveur, tels quels : un provisoire n\'y est '
+    'pas ajouté, il ne nourrit que le bandeau',
+    build: build,
+    setUp: () {
+      final stats = statsOf(saleCount: 61);
+      when(
+        () => getStats(
+          academicYearId: any(named: 'academicYearId'),
+          window: any(named: 'window'),
+        ),
+      ).thenAnswer(
+        (_) async => Right(BoutiqueStatsSnapshot(stats: stats, cachedAt: null)),
+      );
+      when(
+        () => getProvisional(
+          academicYearId: any(named: 'academicYearId'),
+          window: any(named: 'window'),
+        ),
+      ).thenAnswer(
+        (_) async => Right(
+          ProvisionalSales([
+            ProvisionalSaleLine(
+              saleId: 'p-1',
+              soldAt: dashboardNow,
+              currency: 'USD',
+              lineTotal: 4700,
+              quantity: 1,
+            ),
+          ]),
+        ),
+      );
+    },
+    act: (bloc) => bloc.add(started),
+    verify: (bloc) {
+      expect(bloc.state.status, BoutiqueDashboardStatus.ready);
+      expect(bloc.state.stats, statsOf(saleCount: 61));
+      expect(bloc.state.provisional.saleCount, 1);
+    },
+  );
+
+  blocTest<BoutiqueDashboardBloc, BoutiqueDashboardState>(
     'les provisoires se lisent sur la fenêtre de la PHOTO, pas sur la demandée',
     build: build,
     setUp: () =>

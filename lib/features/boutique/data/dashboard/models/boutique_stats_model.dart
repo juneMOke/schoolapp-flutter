@@ -17,6 +17,9 @@ class BoutiqueStatsModel {
   final List<BoutiqueCurrencyStatsModel> byCurrency;
   final List<BoutiqueTopArticleModel> topArticles;
 
+  /// Instant ISO 8601 du calcul serveur ; absent d'un serveur antérieur.
+  final String? situationAt;
+
   const BoutiqueStatsModel({
     required this.from,
     required this.to,
@@ -27,6 +30,7 @@ class BoutiqueStatsModel {
     required this.previousArticleCount,
     this.byCurrency = const [],
     this.topArticles = const [],
+    this.situationAt,
   });
 
   /// La fenêtre et les compteurs sont **exigés** : sans eux la réponse ne dit
@@ -58,6 +62,7 @@ class BoutiqueStatsModel {
           if (raw is Map<String, dynamic> && raw['articleId'] is String)
             BoutiqueTopArticleModel.fromJson(raw),
       ],
+      situationAt: json['situationAt'] as String?,
     );
   }
 
@@ -71,6 +76,7 @@ class BoutiqueStatsModel {
     'previousArticleCount': previousArticleCount,
     'byCurrency': [for (final block in byCurrency) block.toJson()],
     'topArticles': [for (final article in topArticles) article.toJson()],
+    'situationAt': ?situationAt,
   };
 
   BoutiqueStats toEntity() => BoutiqueStats(
@@ -82,5 +88,6 @@ class BoutiqueStatsModel {
     previousArticleCount: previousArticleCount,
     byCurrency: [for (final block in byCurrency) block.toEntity()],
     topArticles: [for (final article in topArticles) article.toEntity()],
+    situationAt: situationAt == null ? null : DateTime.tryParse(situationAt!),
   );
 }

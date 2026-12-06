@@ -80,6 +80,10 @@ class HrAttendanceDashboard extends Equatable {
   final List<HrAttendanceBar> series;
   final List<HrAttendanceStaffRow> staff;
 
+  /// L'instant où le serveur a calculé ces chiffres (`situationAt`) ; `null`
+  /// d'un serveur qui ne l'envoie pas encore.
+  final DateTime? situationAt;
+
   const HrAttendanceDashboard({
     required this.from,
     required this.to,
@@ -89,6 +93,7 @@ class HrAttendanceDashboard extends Equatable {
     required this.kpis,
     required this.series,
     required this.staff,
+    this.situationAt,
   });
 
   @override
@@ -101,5 +106,6 @@ class HrAttendanceDashboard extends Equatable {
     kpis,
     series,
     staff,
+    situationAt,
   ];
 }

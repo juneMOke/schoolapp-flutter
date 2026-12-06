@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/widgets/dashboard_situation_note.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -61,6 +62,11 @@ class BoutiqueDashboardContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (stats.situationAt != null)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: DashboardSituationNote(at: stats.situationAt!),
+          ),
         BoutiqueDashboardKpis(
           stats: stats,
           deltaComparable: state.isDeltaComparable,

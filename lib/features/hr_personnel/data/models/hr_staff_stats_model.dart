@@ -34,6 +34,7 @@ abstract final class HrStaffStatsModel {
             split: _split(raw),
           ),
       ],
+      situationAt: DateTime.tryParse(json['situationAt'] as String? ?? ''),
     );
   }
 

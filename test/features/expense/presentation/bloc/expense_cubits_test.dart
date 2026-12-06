@@ -9,7 +9,6 @@ import 'package:school_app_flutter/features/expense/domain/entities/expense_peri
 import 'package:school_app_flutter/features/expense/domain/entities/expense_register_snapshot.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/expense_write_use_cases.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/load_expense_thread_use_case.dart';
-import 'package:school_app_flutter/features/expense/presentation/bloc/expense_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_period_memory.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_cubit.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_state.dart';
@@ -169,58 +168,6 @@ void main() {
       expect(reads, 2);
       await cubit.close();
     });
-  });
-
-  group('ExpenseDashboardCubit', () {
-    test('partage la période du registre et ne remonte jamais une relecture '
-        'ratée', () async {
-      memory.period = const ExpensePeriod(offset: -1);
-      when(() => source.read()).thenAnswer(
-        (_) async => Right(_snapshot([_expense('a', day: '2026-08-10')])),
-      );
-      final cubit = ExpenseDashboardCubit(
-        source: source,
-        memory: memory,
-        now: () => _today,
-      );
-      await cubit.load();
-      expect(cubit.state.period.offset, -1);
-      expect(cubit.state.view.total.count, 1);
-
-      when(
-        () => source.read(),
-      ).thenAnswer((_) async => const Left(StorageFailure('x')));
-      changed();
-      await pumpEventQueue();
-      expect(cubit.state.status, ExpenseLoadStatus.ready);
-
-      // « Voir le mois entier » depuis une semaine d'août ouvre AOÛT, pas le
-      // mois en cours.
-      cubit.setPeriod(
-        const ExpensePeriod(granularity: ExpenseGranularity.week, offset: -2),
-      );
-      cubit.showWholeMonth();
-      expect(memory.period, const ExpensePeriod(offset: -1));
-      await cubit.close();
-    });
-
-    test(
-      'fermé pendant la lecture : aucun abonnement laissé derrière',
-      () async {
-        when(
-          () => source.read(),
-        ).thenAnswer((_) async => Right(_snapshot(const [])));
-        final cubit = ExpenseDashboardCubit(
-          source: source,
-          memory: memory,
-          now: () => _today,
-        );
-        final loading = cubit.load();
-        await cubit.close();
-        await loading;
-        verifyNever(() => source.watch(any()));
-      },
-    );
   });
 
   group('ExpensePeriodMemory', () {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/core/widgets/dashboard_situation_note.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -48,6 +49,11 @@ class HrDashboardContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (stats.situationAt != null)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: DashboardSituationNote(at: stats.situationAt!),
+          ),
         HrDashboardKpis(stats: stats),
         if (pending > 0) ...[
           const SizedBox(height: AppSpacing.lg),

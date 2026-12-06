@@ -4,138 +4,189 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_period.dart';
-import 'package:school_app_flutter/features/expense/domain/entities/expense_register_snapshot.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_stats_dashboard.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_stats_window.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
+import 'package:school_app_flutter/features/expense/domain/repositories/expense_stats_repository.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_period_resolver.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_period_memory.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_state.dart';
-import 'package:school_app_flutter/features/expense/presentation/bloc/expense_snapshot_source.dart';
-import 'package:school_app_flutter/features/expense/presentation/projections/expense_dashboard_view.dart';
 
 class ExpenseDashboardState extends Equatable {
   final ExpenseLoadStatus status;
-  final ExpenseRegisterSnapshot snapshot;
   final ExpensePeriod period;
-  final DateTime today;
+
+  /// Les bornes de la période **demandée**, résolues sur la tablette. Elles
+  /// ne servent qu'à ancrer la requête et à étiqueter la barre en attendant
+  /// la réponse : ce que les chiffres décrivent se lit sur [dashboard].
+  final ExpenseDateRange requestedRange;
+
+  final ExpenseStatsDashboard? dashboard;
   final Failure? failure;
-  final ExpenseDashboardView view;
 
-  const ExpenseDashboardState._({
+  /// « ‹ » est-il permis ? Sur l'année scolaire, le serveur ne sait remonter
+  /// qu'à l'année que le référentiel local nomme : la précédente.
+  final bool canGoBack;
+
+  /// Le référentiel local des types (couleur, icône, libellé court).
+  final Map<String, ExpenseType> types;
+
+  const ExpenseDashboardState({
     required this.status,
-    required this.snapshot,
     required this.period,
-    required this.today,
-    required this.failure,
-    required this.view,
+    required this.requestedRange,
+    this.dashboard,
+    this.failure,
+    this.canGoBack = true,
+    this.types = const {},
   });
-
-  factory ExpenseDashboardState.compute({
-    required ExpenseLoadStatus status,
-    required ExpenseRegisterSnapshot snapshot,
-    required ExpensePeriod period,
-    required DateTime today,
-    Failure? failure,
-  }) => ExpenseDashboardState._(
-    status: status,
-    snapshot: snapshot,
-    period: period,
-    today: today,
-    failure: failure,
-    view: ExpenseDashboardView.compute(
-      snapshot: snapshot,
-      period: period,
-      today: today,
-    ),
-  );
-
-  ExpenseDashboardState copyWith({
-    ExpenseLoadStatus? status,
-    ExpenseRegisterSnapshot? snapshot,
-    ExpensePeriod? period,
-    DateTime? today,
-    Failure? failure,
-    bool clearFailure = false,
-  }) => ExpenseDashboardState.compute(
-    status: status ?? this.status,
-    snapshot: snapshot ?? this.snapshot,
-    period: period ?? this.period,
-    today: today ?? this.today,
-    failure: clearFailure ? null : (failure ?? this.failure),
-  );
 
   bool get isLoading =>
       status == ExpenseLoadStatus.initial ||
       status == ExpenseLoadStatus.loading;
 
+  /// La fenêtre affichée : celle que le serveur a bornée dès qu'il a répondu
+  /// (son année commence au 1er du mois de rentrée), la demandée avant.
+  ExpenseDateRange get shownRange {
+    final context = dashboard?.context;
+    if (status != ExpenseLoadStatus.ready || context == null) {
+      return requestedRange;
+    }
+    return ExpenseDateRange(from: context.periodStart, to: context.periodEnd);
+  }
+
   @override
-  List<Object?> get props => [status, snapshot, period, today, failure];
+  List<Object?> get props => [
+    status,
+    period,
+    requestedRange,
+    dashboard,
+    failure,
+    canGoBack,
+    types,
+  ];
 }
 
-/// Le tableau de bord : les mêmes dépenses que le registre, agrégées sur la
-/// même période. Lecture seule — c'est dans le registre, et nulle part
-/// ailleurs, qu'une dépense s'écrit.
+/// Le tableau de bord : les chiffres **du serveur** sur la période partagée
+/// avec le registre. Rien de local n'y est ajouté (F49). Un seul appel en vol
+/// compte : une réponse arrivée après un changement de période est jetée.
 class ExpenseDashboardCubit extends Cubit<ExpenseDashboardState> {
-  final ExpenseSnapshotSource _source;
+  final ExpenseStatsRepository _repository;
   final ExpensePeriodMemory _memory;
   final DateTime Function() _now;
-  void Function()? _unwatch;
+  int _ticket = 0;
+
+  /// L'année scolaire précédente, lue une fois dans le référentiel local.
+  String? _previousYearId;
+  Map<String, ExpenseType> _types = const {};
+  bool _localResolved = false;
 
   ExpenseDashboardCubit({
-    required ExpenseSnapshotSource source,
+    required ExpenseStatsRepository repository,
     required ExpensePeriodMemory memory,
     DateTime Function() now = DateTime.now,
-  }) : _source = source,
+  }) : _repository = repository,
        _memory = memory,
        _now = now,
        super(
-         ExpenseDashboardState.compute(
+         ExpenseDashboardState(
            status: ExpenseLoadStatus.initial,
-           snapshot: ExpenseRegisterSnapshot.empty,
            period: memory.period,
-           today: now(),
+           requestedRange: _resolve(memory.period, now()),
          ),
        );
 
-  Future<void> load() async {
-    emit(state.copyWith(status: ExpenseLoadStatus.loading, clearFailure: true));
-    await _read(silent: false);
-    // Fermé pendant la lecture : s'abonner maintenant laisserait un écouteur
-    // que plus aucun `close` ne retirera.
-    if (isClosed) return;
-    _unwatch ??= _source.watch(() => unawaited(_read(silent: true)));
-  }
+  static ExpenseDateRange _resolve(ExpensePeriod period, DateTime today) =>
+      ExpensePeriodResolver(today: today).rangeOf(period);
 
-  Future<void> _read({required bool silent}) async {
-    if (isClosed) return;
-    final result = await _source.read();
-    if (isClosed) return;
+  Future<void> load() => _fetch(_memory.period);
+
+  Future<void> retry() => _fetch(state.period);
+
+  Future<void> _fetch(ExpensePeriod wanted) async {
+    final ticket = ++_ticket;
+    // Relu tant qu'il manque : un référentiel pas encore descendu au premier
+    // affichage ne doit pas bloquer « ‹ » pour toute la vie de l'écran.
+    if (!_localResolved || _previousYearId == null || _types.isEmpty) {
+      _previousYearId = await _repository.previousAcademicYearId();
+      _types = await _repository.localTypes();
+      _localResolved = true;
+      if (isClosed || ticket != _ticket) return;
+    }
+    final period = _reachable(wanted);
+    // Une période ramenée (année que le serveur ne sait pas nommer) n'est pas
+    // réécrite dans la mémoire partagée : le registre garde la sienne (F50).
+    if (period == wanted) _memory.period = period;
+    final range = _resolve(period, _now());
+    emit(
+      ExpenseDashboardState(
+        status: ExpenseLoadStatus.loading,
+        period: period,
+        requestedRange: range,
+        canGoBack: _canGoBack(period),
+        types: _types,
+      ),
+    );
+    final window = ExpenseStatsWindow.of(
+      period,
+      range,
+      academicYearId:
+          period.granularity == ExpenseGranularity.schoolYear &&
+              period.offset < 0
+          ? _previousYearId
+          : null,
+    );
+    final result = await _repository.dashboard(window);
+    if (isClosed || ticket != _ticket) return;
     result.fold(
-      (failure) {
-        // Une relecture de confort ne remonte jamais d'erreur par-dessus des
-        // chiffres déjà affichés.
-        if (silent) return;
-        emit(
-          state.copyWith(status: ExpenseLoadStatus.failure, failure: failure),
-        );
-      },
-      (snapshot) => emit(
-        state.copyWith(
+      (failure) => emit(
+        ExpenseDashboardState(
+          status: ExpenseLoadStatus.failure,
+          period: period,
+          requestedRange: range,
+          failure: failure,
+          canGoBack: _canGoBack(period),
+          types: _types,
+        ),
+      ),
+      (dashboard) => emit(
+        ExpenseDashboardState(
           status: ExpenseLoadStatus.ready,
-          snapshot: snapshot,
-          today: _now(),
-          clearFailure: true,
+          period: period,
+          requestedRange: range,
+          dashboard: dashboard,
+          canGoBack: _canGoBack(period),
+          types: _types,
         ),
       ),
     );
   }
 
-  void setPeriod(ExpensePeriod period) {
-    _memory.period = period;
-    emit(state.copyWith(period: period, today: _now()));
+  /// Le registre peut remonter librement les années ; le serveur, lui, ne
+  /// connaît une année que par son id. Une année que le référentiel ne nomme
+  /// pas est ramenée à la plus ancienne qu'il nomme — jamais demandée sans
+  /// id, ce qui rendrait l'année **courante** sous l'étiquette d'une autre.
+  ExpensePeriod _reachable(ExpensePeriod period) {
+    if (period.granularity != ExpenseGranularity.schoolYear) return period;
+    final oldest = _previousYearId == null ? 0 : -1;
+    return period.offset >= oldest
+        ? period
+        : ExpensePeriod(granularity: period.granularity, offset: oldest);
   }
+
+  bool _canGoBack(ExpensePeriod period) =>
+      period.granularity != ExpenseGranularity.schoolYear ||
+      (period.offset == 0 && _previousYearId != null);
+
+  void setPeriod(ExpensePeriod period) => unawaited(_fetch(period));
 
   void setGranularity(ExpenseGranularity value) =>
       setPeriod(state.period.withGranularity(value));
 
-  void previousPeriod() => setPeriod(state.period.previous());
+  void previousPeriod() {
+    if (!state.canGoBack) return;
+    setPeriod(state.period.previous());
+  }
 
   void nextPeriod() => setPeriod(state.period.next());
 
@@ -143,15 +194,10 @@ class ExpenseDashboardCubit extends Cubit<ExpenseDashboardState> {
 
   /// « Voir le mois entier » — l'issue du vide : le mois de la journée ou de
   /// la semaine consultée.
-  void showWholeMonth() =>
-      setPeriod(ExpensePeriod.monthOf(state.view.range.from, today: _now()));
+  void showWholeMonth() => setPeriod(
+    ExpensePeriod.monthOf(state.requestedRange.from, today: _now()),
+  );
 
   /// Ouvre le registre filtré sur ce poste, au prochain affichage.
   void requestRegisterType(String typeId) => _memory.requestTypeFilter(typeId);
-
-  @override
-  Future<void> close() {
-    _unwatch?.call();
-    return super.close();
-  }
 }

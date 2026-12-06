@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/widgets/dashboard_situation_note.dart';
 import 'package:school_app_flutter/features/treasury/domain/repositories/treasury_dashboard_repository.dart';
 import 'package:school_app_flutter/features/treasury/domain/repositories/treasury_reports_repository.dart';
 import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_reports_cubit.dart';
@@ -77,6 +78,11 @@ class _TreasuryDashboardScreenState extends State<TreasuryDashboardScreen> {
                   ? null
                   : l10n.treasuryDashboardSubtitle(overview.businessDate),
             ),
+            if (overview?.situationAt != null)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: DashboardSituationNote(at: overview!.situationAt!),
+              ),
             const SizedBox(height: AppSpacing.xl),
             switch (state.status) {
               TreasuryOverviewStatus.loading => EteeloListSkeleton(

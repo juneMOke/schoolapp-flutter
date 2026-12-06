@@ -1,30 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/money/currency_code.dart';
-import 'package:school_app_flutter/core/money/exchange_rate.dart';
-import 'package:school_app_flutter/core/money/money.dart';
-import 'package:school_app_flutter/core/money/money_format.dart';
-import 'package:school_app_flutter/features/expense/presentation/helpers/expense_money_text.dart';
-import 'package:school_app_flutter/features/expense/presentation/projections/expense_dashboard_view.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_stats_dashboard.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
+import 'package:school_app_flutter/features/expense/presentation/helpers/expense_stats_text.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/dashboard/expense_insight_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Les trois encarts de lecture : où part l'argent, ce qui reste à régler,
-/// et ce que vaut le total affiché (une lecture, pas une conversion).
+/// Les trois encarts de lecture (F55) : où part l'argent, ce qui reste à
+/// régler (le stock, toutes dates), et ce qui se tient **à côté** du total —
+/// demandes en attente, dépôts en banque, avances, déclarations à viser.
 class ExpenseInsightsRow extends StatelessWidget {
-  final ExpenseDashboardView view;
+  final ExpenseStatsDashboard dashboard;
+  final Map<String, ExpenseType> types;
 
   /// « ce mois-ci » — la granularité, accordée.
   final String demonstrative;
-  final ExchangeRate? rate;
   final VoidCallback onOpenRegister;
 
   const ExpenseInsightsRow({
     super.key,
-    required this.view,
+    required this.dashboard,
+    required this.types,
     required this.demonstrative,
-    required this.rate,
     required this.onOpenRegister,
   });
 
@@ -34,7 +32,7 @@ class ExpenseInsightsRow extends StatelessWidget {
     final cards = [
       _whereMoneyGoes(l10n),
       _remaining(context, l10n),
-      _biCurrency(l10n),
+      _aside(l10n),
     ];
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -57,85 +55,100 @@ class ExpenseInsightsRow extends StatelessWidget {
   }
 
   Widget _whereMoneyGoes(AppLocalizations l10n) {
-    final top = view.shares.take(3).toList(growable: false);
-    final labels = top
-        .map((s) => s.type?.shortLabel ?? l10n.expenseTypeUnknown)
-        .join(', ');
-    final topUsd = top.fold<int?>(
-      0,
-      (sum, s) => sum == null || s.totals.usdCents == null
-          ? null
-          : sum + s.totals.usdCents!,
-    );
-    final total = view.total.usdCents;
-    final String body;
-    if (top.isEmpty) {
-      body = l10n.expenseInsightWhereNone(demonstrative);
-    } else if (topUsd != null && total != null && total > 0) {
-      body = l10n.expenseInsightWhereBody(
-        labels,
-        (topUsd * 100 / total).round(),
+    final lines = <String>[];
+    for (final block in dashboard.currencies) {
+      final top = block.byType.take(3).toList(growable: false);
+      if (top.isEmpty) continue;
+      final currency = ExpenseStatsText.currencyName(l10n, block.currency);
+      final labels = top
+          .map((s) => ExpenseStatsText.typeLabel(l10n, s, types))
+          .join(', ');
+      // Trois postes ou moins : ils font tout le total, un pourcentage
+      // n'apprendrait rien.
+      if (top.length == block.byType.length) {
+        lines.add(l10n.expenseInsightWhereAll(currency, labels));
+        continue;
+      }
+      final percent = top.fold<int>(0, (sum, s) => sum + s.sharePercent);
+      lines.add(
+        l10n.expenseInsightWhereCurrency(
+          currency,
+          labels,
+          percent > 100 ? 100 : percent,
+        ),
       );
-    } else {
-      body = l10n.expenseInsightWhereByCount(labels);
     }
     return ExpenseInsightCard(
       icon: Icons.account_balance_wallet_outlined,
       accent: AppColors.terreCuite,
       accentSoft: AppColors.terreCuiteSoft,
       title: l10n.expenseInsightWhereTitle,
-      body: body,
+      body: lines.isEmpty
+          ? l10n.expenseInsightWhereNone(demonstrative)
+          : lines.join('\n'),
       actionLabel: l10n.expenseOpenRegister,
       onAction: onOpenRegister,
     );
   }
 
   Widget _remaining(BuildContext context, AppLocalizations l10n) {
-    final unpaid = view.approvedToPay;
-    final oldest = view.oldestApproved;
-    if (unpaid.isEmpty || oldest == null) {
+    final oldest = dashboard.oldestApproved;
+    if (!dashboard.hasBacklog || oldest == null) {
       return ExpenseInsightCard(
         icon: Icons.check_circle_outline,
         accent: AppColors.feeStatusPaid,
         accentSoft: AppColors.feeStatusPaidSoft,
         title: l10n.expenseInsightRemainingTitle,
-        body: l10n.expenseInsightAllPaid(demonstrative),
+        body: l10n.expenseInsightBacklogNone,
       );
     }
-    final reading = ExpenseMoneyText.reading(unpaid);
-    final amount = reading.pair == null
-        ? reading.primary
-        : l10n.expenseReadingWithPair(reading.primary, reading.pair!);
+    final count = dashboard.backlog.fold<int>(
+      0,
+      (sum, line) => sum + line.tally.count,
+    );
+    final amounts = ExpenseStatsText.inline([
+      for (final line in dashboard.backlog)
+        (currency: line.currency, amount: line.tally.amount),
+    ]);
+    final oldestAmount = ExpenseStatsText.money(oldest.amount, oldest.currency);
     return ExpenseInsightCard(
       icon: Icons.schedule,
       accent: AppColors.feeStatusPartial,
       accentSoft: AppColors.feeStatusPartialSoft,
       title: l10n.expenseInsightRemainingTitle,
-      body: l10n.expenseInsightUnpaidBody(
-        unpaid.count,
-        amount,
+      body: l10n.expenseInsightBacklogBody(
+        count,
+        amounts,
+        oldest.expenseNumber == null
+            ? oldestAmount
+            : l10n.expenseJoin(oldest.expenseNumber!, oldestAmount),
         MaterialLocalizations.of(context).formatMediumDate(oldest.expenseDate),
       ),
     );
   }
 
-  Widget _biCurrency(AppLocalizations l10n) {
-    final rate = this.rate;
-    final bag = view.total.bag;
-    String part(String currency) =>
-        MoneyFormat.format(bag.amountIn(currency) ?? Money(0, currency));
+  Widget _aside(AppLocalizations l10n) {
+    final blocks = dashboard.currencies;
+    final pending = ExpenseStatsText.of(blocks, (b) => b.pending);
+    final transfers = ExpenseStatsText.of(blocks, (b) => b.transfers);
+    final advances = ExpenseStatsText.of(blocks, (b) => b.staffAdvances);
+    bool any(List<ExpenseStatsAmount> list) => list.any((a) => a.amount != 0);
+    final lines = [
+      if (any(pending))
+        l10n.expenseAsidePending(ExpenseStatsText.inline(pending)),
+      if (any(transfers))
+        l10n.expenseAsideTransfers(ExpenseStatsText.inline(transfers)),
+      if (any(advances))
+        l10n.expenseAsideAdvances(ExpenseStatsText.inline(advances)),
+      if (dashboard.toVisa > 0 || dashboard.flagged > 0)
+        l10n.expenseAsideVisa(dashboard.toVisa, dashboard.flagged),
+    ];
     return ExpenseInsightCard(
-      icon: Icons.currency_exchange,
+      icon: Icons.more_horiz,
       accent: AppColors.bleuArdoise,
       accentSoft: AppColors.bleuArdoiseSoft,
-      title: l10n.expenseInsightCurrencyTitle,
-      body: rate == null
-          ? l10n.expenseInsightNoRateBody
-          : l10n.expenseInsightCurrencyBody(
-              part(CurrencyCode.cdf),
-              part(CurrencyCode.usd),
-              ExpenseMoneyText.rate(rate),
-            ),
+      title: l10n.expenseInsightAsideTitle,
+      body: lines.isEmpty ? l10n.expenseAsideNothing : lines.join('\n'),
     );
   }
 }
