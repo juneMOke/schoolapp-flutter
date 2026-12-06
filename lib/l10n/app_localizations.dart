@@ -32773,6 +32773,12 @@ abstract class AppLocalizations {
   /// **'Step to enter'**
   String get coteCourseUnitsLabel;
 
+  /// No description provided for @coteCourseUnitsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress counts the marks entered in every subject.'**
+  String get coteCourseUnitsSubtitle;
+
   /// No description provided for @coteCourseUnitProgress.
   ///
   /// In en, this message translates to:
@@ -32788,20 +32794,38 @@ abstract class AppLocalizations {
   /// No description provided for @coteCourseSheetTitle.
   ///
   /// In en, this message translates to:
-  /// **'{branche} · {unit}'**
-  String coteCourseSheetTitle(String branche, String unit);
-
-  /// No description provided for @coteCourseSheetMax.
-  ///
-  /// In en, this message translates to:
-  /// **'Out of {max} each'**
-  String coteCourseSheetMax(int max);
+  /// **'{branche} (/{max}) · {unit}'**
+  String coteCourseSheetTitle(String branche, int max, String unit);
 
   /// No description provided for @coteCourseColStudent.
   ///
   /// In en, this message translates to:
   /// **'Student'**
   String get coteCourseColStudent;
+
+  /// No description provided for @coteCourseColTe.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests total'**
+  String get coteCourseColTe;
+
+  /// No description provided for @coteCourseColEval.
+  ///
+  /// In en, this message translates to:
+  /// **'Step evaluation'**
+  String get coteCourseColEval;
+
+  /// No description provided for @coteCourseColResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Step average'**
+  String get coteCourseColResult;
+
+  /// No description provided for @coteCourseColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get coteCourseColStatus;
 
   /// No description provided for @coteCourseResultHint.
   ///
@@ -32971,6 +32995,70 @@ abstract class AppLocalizations {
   /// **'Best percentage'**
   String get palmaresKpiBest;
 
+  /// No description provided for @palmaresKpiAverageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{of the ranked student} other{of the {count} ranked students}}'**
+  String palmaresKpiAverageOf(int count);
+
+  /// No description provided for @palmaresKpiAverageSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread: {low} – {high} %'**
+  String palmaresKpiAverageSpread(String low, String high);
+
+  /// No description provided for @palmaresKpiPassedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None pass} =1{1 student passes} other{{count} students pass}}'**
+  String palmaresKpiPassedIn(int count);
+
+  /// No description provided for @palmaresKpiGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No girls} =1{1 girl} other{{count} girls}}'**
+  String palmaresKpiGirls(int count);
+
+  /// No description provided for @palmaresKpiBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No boys} =1{1 boy} other{{count} boys}}'**
+  String palmaresKpiBoys(int count);
+
+  /// No description provided for @palmaresKpiRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None ranked} =1{1 ranked} other{{count} ranked}}'**
+  String palmaresKpiRanked(int count);
+
+  /// No description provided for @palmaresKpiNotRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{All ranked} =1{1 not ranked} other{{count} not ranked}}'**
+  String palmaresKpiNotRanked(int count);
+
+  /// No description provided for @palmaresBranchesBestLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Best mark'**
+  String get palmaresBranchesBestLegend;
+
+  /// No description provided for @palmaresBranchesHalfLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'50 %'**
+  String get palmaresBranchesHalfLegend;
+
+  /// No description provided for @palmaresBranchesBarSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{branche}: average {average} %, best mark {best} %'**
+  String palmaresBranchesBarSemantics(
+    String branche,
+    String average,
+    String best,
+  );
+
   /// No description provided for @palmaresBranchesTitle.
   ///
   /// In en, this message translates to:
@@ -33006,12 +33094,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Class average'**
   String get palmaresBranchesAverage;
-
-  /// No description provided for @palmaresBranchesBelowLegend.
-  ///
-  /// In en, this message translates to:
-  /// **'Below 50 %'**
-  String get palmaresBranchesBelowLegend;
 
   /// No description provided for @palmaresDistributionTitle.
   ///

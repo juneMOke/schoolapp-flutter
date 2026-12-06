@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_stats_card.dart';
-import 'package:school_app_flutter/core/components/charts/bar_chart_item.dart';
-import 'package:school_app_flutter/core/components/charts/bar_chart_segment.dart';
-import 'package:school_app_flutter/core/components/charts/chart_legend.dart';
-import 'package:school_app_flutter/core/components/charts/cycle_bar_chart.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -11,6 +8,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_format.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_stats.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/stats/palmares_branch_chart.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les couleurs d'une note : sous la moitié des points, la terre cuite.
@@ -40,16 +38,20 @@ class PalmaresBranchesCard extends StatelessWidget {
     required this.onSort,
   });
 
-  /// L'axe monte au moins à 100 % : une classe faible ne remplit pas le cadre.
-  static const _axisTop = 100.0;
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final branches = stats.branches;
     final strength = stats.byStrength;
-    final sorted = branches.indexWhere(
-      (b) => b.branche.ligneId == sortedLigneId,
+    final legendStyle = AppTypography.bodySmall.copyWith(
+      color: AppColors.textSecondary,
+    );
+    Widget legend(Widget mark, String text) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        mark,
+        const SizedBox(width: AppSpacing.tight),
+        Flexible(child: Text(text, style: legendStyle)),
+      ],
     );
     return EteeloStatsCard(
       title: l10n.palmaresBranchesTitle,
@@ -61,39 +63,33 @@ class PalmaresBranchesCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          CycleBarChart(
-            items: [
-              for (final b in branches)
-                BarChartItem(
-                  label: codes[b.branche.ligneId] ?? b.branche.libelleCourt,
-                  value: b.averagePercent ?? 0,
-                  color: PalmaresTones.isBelow(b.averagePercent)
-                      ? PalmaresTones.below
-                      : PalmaresTones.pass,
+          Wrap(
+            spacing: AppSpacing.lg,
+            runSpacing: AppSpacing.xs,
+            children: [
+              legend(
+                Container(
+                  width: AppDimensions.palmaresLegendSwatch,
+                  height: AppDimensions.palmaresLegendSwatch,
+                  color: PalmaresTones.pass,
                 ),
+                l10n.palmaresBranchesAverage,
+              ),
+              legend(const PalmaresBestDot(), l10n.palmaresBranchesBestLegend),
+              legend(
+                const PalmaresHalfLine(
+                  width: AppDimensions.palmaresLegendSwatch + AppSpacing.xs,
+                ),
+                l10n.palmaresBranchesHalfLegend,
+              ),
             ],
-            highlightedIndexes: {if (sorted >= 0) sorted},
-            highlightBorderColor: AppColors.bleuProfond,
-            showValueLabels: true,
-            showLeftAxis: false,
-            minTop: _axisTop,
-            valueLabelFormatter: (value) => value.round().toString(),
-            onBarTap: (index) => onSort(branches[index].branche.ligneId),
           ),
-          const SizedBox(height: AppSpacing.sm),
-          ChartLegend(
-            entries: [
-              BarChartSegment(
-                label: l10n.palmaresBranchesAverage,
-                value: 0,
-                color: PalmaresTones.pass,
-              ),
-              BarChartSegment(
-                label: l10n.palmaresBranchesBelowLegend,
-                value: 0,
-                color: PalmaresTones.below,
-              ),
-            ],
+          const SizedBox(height: AppSpacing.md),
+          PalmaresBranchChart(
+            branches: stats.branches,
+            codes: codes,
+            sortedLigneId: sortedLigneId,
+            onSort: onSort,
           ),
           if (strength.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
@@ -126,43 +122,6 @@ class PalmaresBranchesCard extends StatelessWidget {
             ),
           ],
         ],
-      ),
-    );
-  }
-}
-
-/// La répartition des élèves classés par tranche de 20 %.
-class PalmaresDistributionCard extends StatelessWidget {
-  final PalmaresStats stats;
-
-  const PalmaresDistributionCard({super.key, required this.stats});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    const width = PalmaresStats.binWidth;
-    return EteeloStatsCard(
-      title: l10n.palmaresDistributionTitle,
-      subtitle: l10n.palmaresDistributionSubtitle,
-      icon: Icons.stacked_bar_chart_rounded,
-      tone: DashboardSense.marque,
-      toneStrength: DashboardTones.forceDe(DashboardSense.marque),
-      toneSurface: false,
-      child: CycleBarChart(
-        items: [
-          for (final (i, count) in stats.bins.indexed)
-            BarChartItem(
-              label: l10n.palmaresDistributionBin(i * width, (i + 1) * width),
-              value: count.toDouble(),
-              color: (i + 1) * width <= PalmaresStats.passPercent
-                  ? PalmaresTones.below
-                  : PalmaresTones.pass,
-            ),
-        ],
-        showValueLabels: true,
-        showLeftAxis: false,
-        minTop: 1,
-        valueLabelFormatter: (value) => value.round().toString(),
       ),
     );
   }

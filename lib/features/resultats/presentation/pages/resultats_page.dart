@@ -183,12 +183,18 @@ class _ResultatsPageState extends State<ResultatsPage> {
       return const ResultatsIdleState();
     }
     final classroom = _currentClassroom;
-    final byStep = context.select<PeriodesScolairesBloc, bool>(
-      (bloc) => bloc.state.periodes.any((p) => p.unite.parEtape),
+    // Appelée depuis le constructeur d'un BlocBuilder : le contexte de la
+    // page n'est pas en train de construire, la sélection se lit donc sous
+    // un BlocSelector.
+    return BlocSelector<PeriodesScolairesBloc, PeriodesScolairesState, bool>(
+      selector: (periodes) => periodes.periodes.any((p) => p.unite.parEtape),
+      builder: (context, byStep) => byStep && classroom != null
+          ? ResultatsByStepState(classroomId: classroom.id)
+          : _classeStatus(l10n, state),
     );
-    if (byStep && classroom != null) {
-      return ResultatsByStepState(classroomId: classroom.id);
-    }
+  }
+
+  Widget _classeStatus(AppLocalizations l10n, ResultatsClasseState state) {
     switch (state.status) {
       case ResultatsClasseStatus.initial:
         return const ResultatsIdleState();

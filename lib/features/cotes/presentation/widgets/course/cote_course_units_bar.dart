@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_stats_card.dart';
+import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -25,23 +27,27 @@ class CoteUnitsBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.sm,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text(
-          l10n.coteCourseUnitsLabel,
-          style: AppTypography.labelCaps.copyWith(
-            color: AppColors.textSecondary,
-          ),
-        ),
-        for (final unit in units) _pill(l10n, unit),
-      ],
+    final width =
+        AppDimensions.coteCourseUnitWidth *
+        MediaQuery.textScalerOf(context).scale(1);
+    // Une carte, comme les branches et les chiffres : le choix de l'étape
+    // commande toute la fiche, il ne reste pas à plat sur la page.
+    return EteeloStatsCard(
+      title: l10n.coteCourseUnitsLabel,
+      subtitle: l10n.coteCourseUnitsSubtitle,
+      icon: Icons.flag_outlined,
+      tone: DashboardSense.marque,
+      toneStrength: DashboardTones.forceDe(DashboardSense.marque),
+      toneSurface: false,
+      child: Wrap(
+        spacing: AppSpacing.sm,
+        runSpacing: AppSpacing.sm,
+        children: [for (final unit in units) _pill(l10n, unit, width)],
+      ),
     );
   }
 
-  Widget _pill(AppLocalizations l10n, CoteUnitChoice unit) {
+  Widget _pill(AppLocalizations l10n, CoteUnitChoice unit, double width) {
     final selected = unit.id == selectedId;
     final percent = (unit.progress * 100).round();
     return Semantics(
@@ -55,11 +61,12 @@ class CoteUnitsBar extends StatelessWidget {
         child: InkWell(
           borderRadius: AppRadius.brMd,
           onTap: () => onSelected(unit.id),
+          // Une largeur fixe : la barre de progression s'étirerait sinon sur
+          // toute la ligne.
           child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minWidth: AppDimensions.coteCourseUnitMinWidth,
-              minHeight: AppDimensions.minTouchTarget,
-            ),
+            constraints: BoxConstraints.tightFor(
+              width: width,
+            ).copyWith(minHeight: AppDimensions.minTouchTarget),
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.md,
@@ -71,6 +78,8 @@ class CoteUnitsBar extends StatelessWidget {
                 children: [
                   Text(
                     l10n.coteCourseUnitProgress(unit.label, percent),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelLarge.copyWith(
                       color: selected
                           ? AppColors.blancCasse

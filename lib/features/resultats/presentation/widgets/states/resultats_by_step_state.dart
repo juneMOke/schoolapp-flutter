@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
@@ -28,7 +29,10 @@ class ResultatsByStepState extends StatelessWidget {
         fullWidth: false,
         onPressed: () => context.go(
           LocationQuery.withValues(
-            Uri.parse(AppRoutesNames.resultatsPalmares),
+            // L'écran vit sous l'accueil, comme tout sous-menu.
+            Uri.parse(
+              AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsPalmaresId),
+            ),
             {PalmaresAddress.classe: classroomId},
           ).toString(),
         ),

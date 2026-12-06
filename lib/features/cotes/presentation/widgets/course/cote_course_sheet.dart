@@ -51,7 +51,7 @@ class CoteCourseSheet extends StatelessWidget {
           },
         )
         .firstOrNull;
-    final unitName = CoteLabels.unitShort(l10n, state.classe, unit.head);
+    final unitName = CoteLabels.unitLong(l10n, state.classe, unit.head);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.surfaceRaised,
@@ -71,24 +71,15 @@ class CoteCourseSheet extends StatelessWidget {
                 spacing: AppSpacing.md,
                 runSpacing: AppSpacing.sm,
                 children: [
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.coteCourseSheetMax(unit.head.maxFor(cours)),
-                        style: AppTypography.labelCaps.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        l10n.coteCourseSheetTitle(cours.branche, unitName),
-                        style: AppTypography.titleMedium.copyWith(
-                          color: AppColors.bleuProfond,
-                        ),
-                      ),
-                    ],
+                  Text(
+                    l10n.coteCourseSheetTitle(
+                      cours.branche,
+                      unit.head.maxFor(cours),
+                      unitName,
+                    ),
+                    style: AppTypography.titleMedium.copyWith(
+                      color: AppColors.bleuProfond,
+                    ),
                   ),
                   EteeloButton.secondary(
                     label: firstEmpty == null

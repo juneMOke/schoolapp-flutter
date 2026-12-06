@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_panel_card.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -123,21 +124,30 @@ class _CoteWorkspaceState extends State<CoteWorkspace> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // La classe, ses fiches et le mode de saisie : un bloc qui se
+                // détache du fond, comme le choix de l'étape en dessous.
                 EteeloEntrance(
                   index: 0,
-                  child: CoteClassBar(classroomName: widget.classroomName),
-                ),
-                if (state.fromCache) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    l10n.coteFromCacheBanner,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.warningInk,
+                  child: EteeloPanelCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        CoteClassBar(classroomName: widget.classroomName),
+                        if (state.fromCache) ...[
+                          const SizedBox(height: AppSpacing.sm),
+                          Text(
+                            l10n.coteFromCacheBanner,
+                            style: AppTypography.bodySmall.copyWith(
+                              color: AppColors.warningInk,
+                            ),
+                          ),
+                        ],
+                        const Divider(height: AppSpacing.xl),
+                        CoteViewSwitch(selection: _selection),
+                      ],
                     ),
                   ),
-                ],
-                const SizedBox(height: AppSpacing.md),
-                CoteViewSwitch(selection: _selection),
+                ),
                 const SizedBox(height: AppSpacing.md),
                 if (_shownView == CoteSaisieView.cours)
                   EteeloEntrance(

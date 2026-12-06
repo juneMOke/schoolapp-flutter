@@ -67,11 +67,13 @@ class CoteCourseHeaderRow extends StatelessWidget {
       fontWeight: FontWeight.w700,
     );
     final result = unit.result;
+    // Mêmes marges et mêmes largeurs que les lignes : chaque titre tombe
+    // au-dessus de sa colonne.
     return Container(
       color: tone.header,
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+        vertical: AppSpacing.sm,
       ),
       child: Row(
         children: [
@@ -80,29 +82,53 @@ class CoteCourseHeaderRow extends StatelessWidget {
             child: Text(l10n.coteCourseColStudent, style: style),
           ),
           for (final column in unit.inputs)
-            SizedBox(
-              width: widths.input,
-              child: Tooltip(
-                message: CoteLabels.columnLong(l10n, state.classe, column),
-                child: Text(
-                  CoteLabels.columnShort(l10n, state.classe.decoupage, column),
-                  textAlign: TextAlign.end,
-                  style: style,
+            Padding(
+              padding: const EdgeInsets.only(left: AppSpacing.sm),
+              child: SizedBox(
+                width: widths.input - AppSpacing.sm,
+                child: Tooltip(
+                  message: CoteLabels.columnLong(l10n, state.classe, column),
+                  child: Text(
+                    CoteLabels.courseColumn(l10n, state.classe, column),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: style,
+                  ),
                 ),
               ),
             ),
           const SizedBox(width: AppSpacing.lg),
           Expanded(
             flex: _barFlex,
+            child: result == null
+                ? const SizedBox.shrink()
+                : Text.rich(
+                    TextSpan(
+                      text: l10n.coteCourseColResult,
+                      children: [
+                        TextSpan(
+                          text: ' · ${l10n.coteCourseResultHint}',
+                          style: style.copyWith(
+                            color: tone.headerInkSorted,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ],
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: style,
+                  ),
+          ),
+          SizedBox(
+            width: widths.status,
             child: Text(
-              result == null
-                  ? ''
-                  : '${CoteLabels.columnShort(l10n, state.classe.decoupage, result)}'
-                        ' · ${l10n.coteCourseResultHint}',
-              style: style.copyWith(color: tone.headerInkSorted),
+              l10n.coteCourseColStatus,
+              textAlign: TextAlign.end,
+              style: style,
             ),
           ),
-          SizedBox(width: widths.status),
         ],
       ),
     );
@@ -193,7 +219,6 @@ class CoteCourseRowView extends StatelessWidget {
                   width: widths.result,
                   child: Text(
                     centis == null ? '—' : formatCentis(centis),
-                    textAlign: TextAlign.end,
                     style: AppTypography.labelLarge.copyWith(
                       color: ink,
                       fontWeight: FontWeight.w700,

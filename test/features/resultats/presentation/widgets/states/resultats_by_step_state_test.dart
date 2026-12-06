@@ -22,7 +22,8 @@ void main() {
           ),
         ),
         GoRoute(
-          path: AppRoutesNames.resultatsPalmares,
+          // Le motif du vrai routeur : un sous-menu vit sous l'accueil.
+          path: AppRoutesNames.homeSubMenuRoute,
           builder: (_, _) => const Scaffold(body: Text('palmarès')),
         ),
       ],
@@ -49,7 +50,7 @@ void main() {
     expect(find.text('palmarès'), findsOneWidget);
     expect(
       router.routerDelegate.currentConfiguration.uri.toString(),
-      '${AppRoutesNames.resultatsPalmares}?classe=c1',
+      '/home/resultats-palmares?classe=c1',
     );
   });
 }

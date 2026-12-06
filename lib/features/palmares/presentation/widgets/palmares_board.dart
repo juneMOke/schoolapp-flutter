@@ -10,8 +10,8 @@ import 'package:school_app_flutter/features/palmares/presentation/widgets/palmar
 import 'package:school_app_flutter/features/palmares/presentation/widgets/palmares_kpis.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/palmares_leaders_card.dart';
 
-/// Le palmarès en tableau de bord : les chiffres, les branches, la tête de
-/// classe, la répartition, puis la grille. Tout vient de la même réponse que
+/// Le palmarès en tableau de bord : les chiffres (dont la répartition), les
+/// branches et la tête de classe, puis la grille. Tout vient de la même réponse que
 /// le PDF ; seuls la branche de tri et le contenu des cases sont d'ici.
 class PalmaresBoard extends StatefulWidget {
   final Palmares palmares;
@@ -66,7 +66,6 @@ class _PalmaresBoardState extends State<PalmaresBoard> {
       ranked: _stats.ranked,
       scope: palmares.entete.porteeLibelle,
     );
-    final distribution = PalmaresDistributionCard(stats: _stats);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -81,8 +80,6 @@ class _PalmaresBoardState extends State<PalmaresBoard> {
                   branches,
                   const SizedBox(height: AppSpacing.sectionGap),
                   leaders,
-                  const SizedBox(height: AppSpacing.sectionGap),
-                  distribution,
                 ],
               );
             }
@@ -91,16 +88,7 @@ class _PalmaresBoardState extends State<PalmaresBoard> {
               children: [
                 Expanded(flex: 2, child: branches),
                 const SizedBox(width: AppSpacing.sectionGap),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      leaders,
-                      const SizedBox(height: AppSpacing.sectionGap),
-                      distribution,
-                    ],
-                  ),
-                ),
+                Expanded(child: leaders),
               ],
             );
           },

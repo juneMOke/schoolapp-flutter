@@ -1310,14 +1310,17 @@ class AppDimensions {
   // ── Saisie des notes — par cours ─────────────────────────────────────────
   static const coteCourseRail = 260.0;
   static const coteCourseStats = 300.0;
-  static const coteCourseInput = 104.0;
+  static const coteCourseInput = 120.0;
   static const coteCourseResult = 72.0;
   static const coteCourseStatus = 96.0;
   static const coteCourseRow = 64.0;
   static const coteCourseBar = 8.0;
   static const coteCourseProgress = 4.0;
-  static const coteCourseUnitMinWidth = 96.0;
-  static const coteCourseSheetMinWidth = 640.0;
+
+  /// Une étape de la barre « Étape à saisir » : toutes de la même largeur,
+  /// côte à côte.
+  static const coteCourseUnitWidth = 168.0;
+  static const coteCourseSheetMinWidth = 680.0;
 
   // ── Saisie des notes — grille bulletin ─────────────────────────────────────
   // Les lignes sont des hauteurs de base : la grille les multiplie par
@@ -2125,6 +2128,25 @@ class AppDimensions {
   static const palmaresGridRule = 1.0;
   static const palmaresGridBadgeWidth = 44.0;
   static const palmaresGridBadgeHeight = 26.0;
+
+  /// Les chiffres du palmarès : anneaux (moyenne, réussite), barres de
+  /// l'effectif, petit histogramme de la répartition.
+  static const palmaresRing = 96.0;
+  static const palmaresRingStroke = 11.0;
+  static const palmaresKpiMinWidth = 240.0;
+  static const palmaresKpiBar = 12.0;
+  static const palmaresMiniChart = 74.0;
+  static const palmaresMiniBarFloor = 3.0;
+
+  /// Les branches de la classe : barres sur 0-100 %, trait des 50 %, point
+  /// de la meilleure note.
+  static const palmaresBranchChart = 190.0;
+  static const palmaresBranchBarMax = 34.0;
+  static const palmaresBranchMinWidth = 32.0;
+  static const palmaresBestDot = 10.0;
+  static const palmaresHalfLine = 2.0;
+  static const palmaresHalfDash = 6.0;
+  static const palmaresLegendSwatch = 12.0;
 
   /// La tête de classe : les cinq premiers.
   static const palmaresLeaders = 5;

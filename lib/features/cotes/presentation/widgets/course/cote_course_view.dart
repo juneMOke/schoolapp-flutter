@@ -172,7 +172,7 @@ class _CoteCourseViewState extends State<CoteCourseView> {
             for (final u in units)
               (
                 id: u.id,
-                label: CoteLabels.unitShort(l10n, state.classe, u.head),
+                label: CoteLabels.unitLong(l10n, state.classe, u.head),
                 progress: progress[u.id]!,
               ),
           ],

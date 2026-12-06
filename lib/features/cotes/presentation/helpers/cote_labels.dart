@@ -112,6 +112,30 @@ abstract final class CoteLabels {
     _ => columnShort(l10n, classe.decoupage, head),
   };
 
+  /// Une étape ou un examen en toutes lettres : « Étape 1 », « Exam. S1 ».
+  static String unitLong(
+    AppLocalizations l10n,
+    CoteClasse classe,
+    CoteColumn head,
+  ) => switch (head.kind) {
+    CoteColumnKind.periode when head.evalId != null =>
+      head.intitule?.libelle ?? l10n.coteEtapeLong(head.numero),
+    _ => unitShort(l10n, classe, head),
+  };
+
+  /// L'en-tête d'une note dans la fiche d'un cours : l'étape est déjà dans le
+  /// titre, la colonne dit seulement ce qu'elle porte.
+  static String courseColumn(
+    AppLocalizations l10n,
+    CoteClasse classe,
+    CoteColumn column,
+  ) => switch (column.kind) {
+    CoteColumnKind.periode when column.evalId != null => l10n.coteCourseColTe,
+    CoteColumnKind.evalEtape => l10n.coteCourseColEval,
+    _ =>
+      column.intitule?.libelle ?? columnShort(l10n, classe.decoupage, column),
+  };
+
   /// L'en-tête d'une colonne de maxima : « Max pér. », « Max ex. », « Max T1 ».
   static String maxShort(
     AppLocalizations l10n,

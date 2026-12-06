@@ -21220,6 +21220,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coteCourseUnitsLabel => 'Step to enter';
 
   @override
+  String get coteCourseUnitsSubtitle =>
+      'Progress counts the marks entered in every subject.';
+
+  @override
   String coteCourseUnitProgress(String unit, int percent) {
     return '$unit · $percent %';
   }
@@ -21230,17 +21234,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String coteCourseSheetTitle(String branche, String unit) {
-    return '$branche · $unit';
-  }
-
-  @override
-  String coteCourseSheetMax(int max) {
-    return 'Out of $max each';
+  String coteCourseSheetTitle(String branche, int max, String unit) {
+    return '$branche (/$max) · $unit';
   }
 
   @override
   String get coteCourseColStudent => 'Student';
+
+  @override
+  String get coteCourseColTe => 'Tests total';
+
+  @override
+  String get coteCourseColEval => 'Step evaluation';
+
+  @override
+  String get coteCourseColResult => 'Step average';
+
+  @override
+  String get coteCourseColStatus => 'Status';
 
   @override
   String get coteCourseResultHint => 'computed';
@@ -21371,6 +21382,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String get palmaresKpiBest => 'Best percentage';
 
   @override
+  String palmaresKpiAverageOf(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'of the $count ranked students',
+      one: 'of the ranked student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmaresKpiAverageSpread(String low, String high) {
+    return 'Spread: $low – $high %';
+  }
+
+  @override
+  String palmaresKpiPassedIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students pass',
+      one: '1 student passes',
+      zero: 'None pass',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmaresKpiGirls(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count girls',
+      one: '1 girl',
+      zero: 'No girls',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmaresKpiBoys(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count boys',
+      one: '1 boy',
+      zero: 'No boys',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmaresKpiRanked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ranked',
+      one: '1 ranked',
+      zero: 'None ranked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmaresKpiNotRanked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count not ranked',
+      one: '1 not ranked',
+      zero: 'All ranked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmaresBranchesBestLegend => 'Best mark';
+
+  @override
+  String get palmaresBranchesHalfLegend => '50 %';
+
+  @override
+  String palmaresBranchesBarSemantics(
+    String branche,
+    String average,
+    String best,
+  ) {
+    return '$branche: average $average %, best mark $best %';
+  }
+
+  @override
   String get palmaresBranchesTitle => 'Subjects of the class';
 
   @override
@@ -21401,9 +21503,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get palmaresBranchesAverage => 'Class average';
-
-  @override
-  String get palmaresBranchesBelowLegend => 'Below 50 %';
 
   @override
   String get palmaresDistributionTitle => 'Spread of percentages';

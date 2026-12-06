@@ -278,6 +278,6 @@ void main() {
     await tester.pump();
 
     expect(selection.coursId, 'fr');
-    expect(find.textContaining('Français · É1'), findsOneWidget);
+    expect(find.textContaining('Français (/100) · Étape 1'), findsOneWidget);
   });
 }
