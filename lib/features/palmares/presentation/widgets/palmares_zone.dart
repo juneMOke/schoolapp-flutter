@@ -14,13 +14,13 @@ import 'package:school_app_flutter/features/palmares/domain/entities/palmares.da
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_state.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_format.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/palmares_table.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/palmares_board.dart';
 import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_error_state.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La zone de résultats du palmarès : invite, squelette, vide, erreur, ou le
-/// tableau sous son bandeau (effectif, maximum, parties, impression).
+/// tableau de bord sous son bandeau (classe, portée, impression).
 class PalmaresZone extends StatelessWidget {
   final VoidCallback onChangeClass;
 
@@ -109,8 +109,8 @@ class PalmaresZone extends StatelessWidget {
             onPressed: context.read<PalmaresCubit>().requestPdf,
           ),
         ),
-        const SizedBox(height: AppSpacing.md),
-        PalmaresTable(palmares: palmares),
+        const SizedBox(height: AppSpacing.sectionGap),
+        PalmaresBoard(palmares: palmares),
       ],
     );
   }
@@ -147,17 +147,6 @@ class _Heading extends StatelessWidget {
           '${l10n.palmaresMaxTotal(PalmaresFormat.score(palmares.maxTotal))}',
           style: muted,
         ),
-        // Les parties nomment leurs branches : l'en-tête du tableau n'en porte
-        // que l'abrégé.
-        for (final partie in palmares.parties)
-          if (partie.libelle.isNotEmpty && partie.branches.isNotEmpty)
-            Text(
-              l10n.palmaresPartLine(
-                partie.libelle,
-                partie.branches.map((b) => b.libelleCourt).join(', '),
-              ),
-              style: muted,
-            ),
       ],
     );
   }

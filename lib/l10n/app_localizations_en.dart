@@ -21171,6 +21171,175 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get palmaresKpiAverage => 'Class average';
+
+  @override
+  String palmaresKpiAverageRange(String low, String high) {
+    return 'From $low to $high %';
+  }
+
+  @override
+  String get palmaresKpiPassed => 'Pass (50 % and above)';
+
+  @override
+  String palmaresKpiPassedValue(int passed, int ranked) {
+    return '$passed / $ranked';
+  }
+
+  @override
+  String palmaresKpiPassedFailed(int failed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed students below 50 %',
+      one: '1 student below 50 %',
+      zero: 'None below 50 %',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmaresKpiEffectif => 'Class size';
+
+  @override
+  String palmaresKpiEffectifSub(int girls, int boys, int notRanked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      girls,
+      locale: localeName,
+      other: '$girls girls',
+      one: '1 girl',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      boys,
+      locale: localeName,
+      other: '$boys boys',
+      one: '1 boy',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      notRanked,
+      locale: localeName,
+      other: '$notRanked not ranked',
+      one: '1 not ranked',
+      zero: 'all ranked',
+    );
+    return '$_temp0 · $_temp1 · $_temp2';
+  }
+
+  @override
+  String get palmaresKpiBest => 'Best percentage';
+
+  @override
+  String get palmaresBranchesTitle => 'Subjects of the class';
+
+  @override
+  String get palmaresBranchesSubtitle =>
+      'Class average per subject, as a % of the points. Tap a bar to rank by that subject.';
+
+  @override
+  String palmaresBranchesStrong(String branche, String value) {
+    return 'Strongest: $branche · $value %';
+  }
+
+  @override
+  String palmaresBranchesWeak(String branche, String value) {
+    return 'Weakest: $branche · $value %';
+  }
+
+  @override
+  String palmaresBranchesBelow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subjects average below 50 %',
+      one: '1 subject averages below 50 %',
+      zero: 'No subject averages below 50 %',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmaresBranchesAverage => 'Class average';
+
+  @override
+  String get palmaresBranchesBelowLegend => 'Below 50 %';
+
+  @override
+  String get palmaresDistributionTitle => 'Spread of percentages';
+
+  @override
+  String get palmaresDistributionSubtitle => 'Ranked students, in 20 % bands';
+
+  @override
+  String palmaresDistributionBin(int low, int high) {
+    return '$low–$high';
+  }
+
+  @override
+  String get palmaresLeadersTitle => 'Top of the class';
+
+  @override
+  String palmaresOrdinal(int place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      place,
+      locale: localeName,
+      other: 'No. $place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmaresGridTitle => 'Marks per subject';
+
+  @override
+  String get palmaresGridModeLabel => 'Show in the cells';
+
+  @override
+  String get palmaresGridModeNotes => 'Marks';
+
+  @override
+  String get palmaresGridModePercents => 'Percentages';
+
+  @override
+  String get palmaresGridModeBoth => 'Both';
+
+  @override
+  String get palmaresGridSortHint => 'Tap a subject to rank by that subject.';
+
+  @override
+  String palmaresGridSortedBy(String branche) {
+    return 'Ranked by $branche. Tap it again to go back to the ranking.';
+  }
+
+  @override
+  String palmaresGridSortAction(String branche) {
+    return 'Rank by $branche';
+  }
+
+  @override
+  String get palmaresGridLow => 'Below 50 %';
+
+  @override
+  String get palmaresGridPlace => 'Rank';
+
+  @override
+  String palmaresGridMax(String max) {
+    return '/$max';
+  }
+
+  @override
+  String get palmaresGridNotRankedShort => 'NR';
+
+  @override
+  String palmaresGridTiedShort(int place) {
+    return '$place tie';
+  }
+
+  @override
+  String palmaresGridCode(String code, String branche) {
+    return '$code: $branche';
+  }
+
+  @override
   String get coteFicheAction => 'Summary sheet';
 
   @override

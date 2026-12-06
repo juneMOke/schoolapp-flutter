@@ -32689,6 +32689,210 @@ abstract class AppLocalizations {
   /// **'{classe} · {portee}'**
   String palmaresSelectionSummary(String classe, String portee);
 
+  /// No description provided for @palmaresKpiAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average'**
+  String get palmaresKpiAverage;
+
+  /// No description provided for @palmaresKpiAverageRange.
+  ///
+  /// In en, this message translates to:
+  /// **'From {low} to {high} %'**
+  String palmaresKpiAverageRange(String low, String high);
+
+  /// No description provided for @palmaresKpiPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass (50 % and above)'**
+  String get palmaresKpiPassed;
+
+  /// No description provided for @palmaresKpiPassedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{passed} / {ranked}'**
+  String palmaresKpiPassedValue(int passed, int ranked);
+
+  /// No description provided for @palmaresKpiPassedFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{failed, plural, =0{None below 50 %} =1{1 student below 50 %} other{{failed} students below 50 %}}'**
+  String palmaresKpiPassedFailed(int failed);
+
+  /// No description provided for @palmaresKpiEffectif.
+  ///
+  /// In en, this message translates to:
+  /// **'Class size'**
+  String get palmaresKpiEffectif;
+
+  /// No description provided for @palmaresKpiEffectifSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{girls, plural, =1{1 girl} other{{girls} girls}} · {boys, plural, =1{1 boy} other{{boys} boys}} · {notRanked, plural, =0{all ranked} =1{1 not ranked} other{{notRanked} not ranked}}'**
+  String palmaresKpiEffectifSub(int girls, int boys, int notRanked);
+
+  /// No description provided for @palmaresKpiBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best percentage'**
+  String get palmaresKpiBest;
+
+  /// No description provided for @palmaresBranchesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects of the class'**
+  String get palmaresBranchesTitle;
+
+  /// No description provided for @palmaresBranchesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average per subject, as a % of the points. Tap a bar to rank by that subject.'**
+  String get palmaresBranchesSubtitle;
+
+  /// No description provided for @palmaresBranchesStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongest: {branche} · {value} %'**
+  String palmaresBranchesStrong(String branche, String value);
+
+  /// No description provided for @palmaresBranchesWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weakest: {branche} · {value} %'**
+  String palmaresBranchesWeak(String branche, String value);
+
+  /// No description provided for @palmaresBranchesBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No subject averages below 50 %} =1{1 subject averages below 50 %} other{{count} subjects average below 50 %}}'**
+  String palmaresBranchesBelow(int count);
+
+  /// No description provided for @palmaresBranchesAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average'**
+  String get palmaresBranchesAverage;
+
+  /// No description provided for @palmaresBranchesBelowLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Below 50 %'**
+  String get palmaresBranchesBelowLegend;
+
+  /// No description provided for @palmaresDistributionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread of percentages'**
+  String get palmaresDistributionTitle;
+
+  /// No description provided for @palmaresDistributionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked students, in 20 % bands'**
+  String get palmaresDistributionSubtitle;
+
+  /// No description provided for @palmaresDistributionBin.
+  ///
+  /// In en, this message translates to:
+  /// **'{low}–{high}'**
+  String palmaresDistributionBin(int low, int high);
+
+  /// No description provided for @palmaresLeadersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top of the class'**
+  String get palmaresLeadersTitle;
+
+  /// No description provided for @palmaresOrdinal.
+  ///
+  /// In en, this message translates to:
+  /// **'{place, plural, other{No. {place}}}'**
+  String palmaresOrdinal(int place);
+
+  /// No description provided for @palmaresGridTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks per subject'**
+  String get palmaresGridTitle;
+
+  /// No description provided for @palmaresGridModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in the cells'**
+  String get palmaresGridModeLabel;
+
+  /// No description provided for @palmaresGridModeNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks'**
+  String get palmaresGridModeNotes;
+
+  /// No description provided for @palmaresGridModePercents.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentages'**
+  String get palmaresGridModePercents;
+
+  /// No description provided for @palmaresGridModeBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get palmaresGridModeBoth;
+
+  /// No description provided for @palmaresGridSortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a subject to rank by that subject.'**
+  String get palmaresGridSortHint;
+
+  /// No description provided for @palmaresGridSortedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked by {branche}. Tap it again to go back to the ranking.'**
+  String palmaresGridSortedBy(String branche);
+
+  /// No description provided for @palmaresGridSortAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank by {branche}'**
+  String palmaresGridSortAction(String branche);
+
+  /// No description provided for @palmaresGridLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Below 50 %'**
+  String get palmaresGridLow;
+
+  /// No description provided for @palmaresGridPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get palmaresGridPlace;
+
+  /// No description provided for @palmaresGridMax.
+  ///
+  /// In en, this message translates to:
+  /// **'/{max}'**
+  String palmaresGridMax(String max);
+
+  /// No description provided for @palmaresGridNotRankedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'NR'**
+  String get palmaresGridNotRankedShort;
+
+  /// No description provided for @palmaresGridTiedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} tie'**
+  String palmaresGridTiedShort(int place);
+
+  /// No description provided for @palmaresGridCode.
+  ///
+  /// In en, this message translates to:
+  /// **'{code}: {branche}'**
+  String palmaresGridCode(String code, String branche);
+
   /// No description provided for @coteFicheAction.
   ///
   /// In en, this message translates to:

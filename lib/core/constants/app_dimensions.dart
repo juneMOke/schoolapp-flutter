@@ -2099,17 +2099,24 @@ class AppDimensions {
   static const feesColAmount = 128.0;
   static const feesTableMinWidth = 860.0;
 
-  /// Le palmarès : l'élève figé à gauche, une colonne par branche, puis le
-  /// total, le pourcentage et la place.
-  static const palmaresColStudent = 220.0;
-  static const palmaresColSex = 56.0;
+  /// La grille du palmarès : la place et l'élève figés à gauche, une colonne
+  /// par branche (son abrégé), puis le total et le pourcentage. Les hauteurs
+  /// sont communes aux deux côtés : rien à synchroniser au défilement.
+  static const palmaresGridPlace = 64.0;
+  static const palmaresGridStudent = 220.0;
+  static const palmaresGridStudentPhone = 150.0;
+  static const palmaresGridBranch = 64.0;
+  static const palmaresGridTotal = 92.0;
+  static const palmaresGridPercent = 84.0;
+  static const palmaresGridHeader = 56.0;
+  static const palmaresGridRow = 52.0;
+  static const palmaresGridRule = 1.0;
+  static const palmaresGridBadgeWidth = 44.0;
+  static const palmaresGridBadgeHeight = 26.0;
 
-  /// Le serveur n'a pas d'abréviation : l'en-tête porte le nom de la branche
-  /// (coupé, avec son info-bulle).
-  static const palmaresColBranch = 96.0;
-  static const palmaresColTotal = 88.0;
-  static const palmaresColPercent = 84.0;
-  static const palmaresColPlace = 96.0;
+  /// La tête de classe : les cinq premiers.
+  static const palmaresLeaders = 5;
+  static const palmaresLeaderBadge = 52.0;
   static const palmaresSkeletonRows = 8;
 
   /// La fenêtre des fiches centralisatrices.
