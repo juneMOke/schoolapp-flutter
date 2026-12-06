@@ -59,6 +59,21 @@ abstract final class CoteLabels {
     ),
   };
 
+  /// Une étape ou un examen dans la saisie par cours : « É1 », « Exam. S1 ».
+  static String unitShort(
+    AppLocalizations l10n,
+    CoteClasse classe,
+    CoteColumn head,
+  ) => switch (head.kind) {
+    CoteColumnKind.periode when head.evalId != null =>
+      head.intitule?.libelleCourt ?? l10n.coteColumnStepShort(head.numero),
+    CoteColumnKind.examen => l10n.coteCourseUnitExam(
+      columnShort(l10n, classe.decoupage, head),
+      groupShort(l10n, classe.decoupage, head.numero),
+    ),
+    _ => columnShort(l10n, classe.decoupage, head),
+  };
+
   /// L'en-tête d'une colonne de maxima : « Max pér. », « Max ex. », « Max T1 ».
   static String maxShort(
     AppLocalizations l10n,

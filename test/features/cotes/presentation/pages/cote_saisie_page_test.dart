@@ -24,6 +24,7 @@ import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_save_cubit.dart';
 import 'package:school_app_flutter/features/cotes/presentation/pages/cote_saisie_page.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_note_cell.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_view.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_panel.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_query.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_workspace.dart';
@@ -184,6 +185,7 @@ void main() {
   });
 
   group('la liste des élèves dans l\'adresse', () {
+    // La liste n'existe que dans la vue par élève.
     Finder search() => find.descendant(
       of: find.byType(CoteStudentPanel),
       matching: find.byType(TextField),
@@ -192,7 +194,7 @@ void main() {
     testWidgets('un F5 retrouve la recherche et le filtre', (tester) async {
       await pumpRouted(
         tester,
-        location: '/saisie?classe=c1&recherche=mba&filtre=todo',
+        location: '/saisie?classe=c1&vue=eleve&recherche=mba&filtre=todo',
       );
 
       expect(tester.widget<TextField>(search()).controller!.text, 'mba');
@@ -206,7 +208,7 @@ void main() {
     testWidgets('la recherche tapée s\'écrit dans l\'adresse, « tous » non', (
       tester,
     ) async {
-      await pumpRouted(tester, location: '/saisie?classe=c1');
+      await pumpRouted(tester, location: '/saisie?classe=c1&vue=eleve');
 
       await tester.enterText(search(), 'tsh');
       await tester.pump();
@@ -216,7 +218,7 @@ void main() {
     });
 
     testWidgets('Ctrl+F va à la recherche des élèves', (tester) async {
-      await pumpRouted(tester, location: '/saisie?classe=c1');
+      await pumpRouted(tester, location: '/saisie?classe=c1&vue=eleve');
       expect(
         FocusManager.instance.primaryFocus?.context?.widget,
         isNot(isA<EditableText>()),
@@ -231,6 +233,27 @@ void main() {
         find.descendant(of: search(), matching: find.byType(EditableText)),
       );
       expect(editable.focusNode.hasFocus, isTrue);
+    });
+  });
+
+  group('la vue dans l\'adresse', () {
+    testWidgets('par défaut, la fiche d\'un cours, sans rien écrire', (
+      tester,
+    ) async {
+      await pumpRouted(tester, location: '/saisie?classe=c1');
+
+      expect(find.byType(CoteCourseView), findsOneWidget);
+      expect(address(), isNot(contains('vue=')));
+    });
+
+    testWidgets('la bascule s\'écrit, et un F5 la retrouve', (tester) async {
+      await pumpRouted(tester, location: '/saisie?classe=c1');
+
+      await tester.tap(find.text('Par élève (bulletin)'));
+      await tester.pump();
+
+      expect(address(), contains('vue=eleve'));
+      expect(find.byType(CoteStudentPanel), findsOneWidget);
     });
   });
 

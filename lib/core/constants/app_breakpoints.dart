@@ -279,6 +279,13 @@ class AppBreakpoints {
 
   /// En deçà, un téléphone : une colonne à la fois, le total sans jauge, et
   /// plus d'aide clavier.
+  /// Saisie par cours : la liste des branches, la fiche et ses chiffres côte
+  /// à côte au-delà ; en deçà, les chiffres passent sous la fiche.
+  static const double coteCourseThreeColMin = 1080.0;
+
+  /// En deçà, la liste des branches devient un sélecteur au-dessus de la fiche.
+  static const double coteCourseRailMin = 760.0;
+
   static const double coteGridPhoneMax = dataTableCardsMax;
 
   /// Saisie de notes, mode Focus, en paysage : le pavé passe à côté de la

@@ -7,7 +7,10 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_selection.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_view.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_view_switch.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_bulletin_card.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_panel.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_picker.dart';
@@ -26,11 +29,16 @@ class CoteWorkspace extends StatefulWidget {
   /// tient les siens — toujours au-dessus de la liste, qui va et vient.
   final CoteStudentQuery? studentQuery;
 
+  /// La vue (par cours ou par élève), le cours et l'étape ; sans eux,
+  /// l'espace de travail tient les siens.
+  final CoteCourseSelection? selection;
+
   const CoteWorkspace({
     super.key,
     required this.classroomName,
     this.onStudentChanged,
     this.studentQuery,
+    this.selection,
   });
 
   @override
@@ -45,11 +53,41 @@ class _CoteWorkspaceState extends State<CoteWorkspace> {
   final _bulletinKey = GlobalKey();
 
   final _ownQuery = CoteStudentQuery();
+  final _ownSelection = CoteCourseSelection();
+
+  CoteCourseSelection get _selection => widget.selection ?? _ownSelection;
+
+  @override
+  void initState() {
+    super.initState();
+    _selection.addListener(_onSelection);
+  }
+
+  @override
+  void didUpdateWidget(covariant CoteWorkspace oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final old = oldWidget.selection ?? _ownSelection;
+    if (old == _selection) return;
+    old.removeListener(_onSelection);
+    _selection.addListener(_onSelection);
+  }
 
   @override
   void dispose() {
+    _selection.removeListener(_onSelection);
     _ownQuery.dispose();
+    _ownSelection.dispose();
     super.dispose();
+  }
+
+  /// Seul le changement de vue reconstruit l'espace ; le cours et l'étape
+  /// regardent la vue par cours.
+  CoteSaisieView? _shownView;
+
+  void _onSelection() {
+    if (!mounted || _selection.view == _shownView) return;
+    widget.onStudentChanged?.call();
+    setState(() {});
   }
 
   @override
@@ -65,6 +103,7 @@ class _CoteWorkspaceState extends State<CoteWorkspace> {
                   previous.fromCache != current.fromCache),
           builder: (context, state) {
             if (state is! CoteSaisieReady) return const SizedBox.shrink();
+            _shownView = _selection.view;
             _listVisible = coteListVisible(
               width: constraints.maxWidth,
               columns: state.columns,
@@ -98,7 +137,17 @@ class _CoteWorkspaceState extends State<CoteWorkspace> {
                   ),
                 ],
                 const SizedBox(height: AppSpacing.md),
-                if (_listVisible)
+                CoteViewSwitch(selection: _selection),
+                const SizedBox(height: AppSpacing.md),
+                if (_shownView == CoteSaisieView.cours)
+                  EteeloEntrance(
+                    index: 1,
+                    child: CoteCourseView(
+                      selection: _selection,
+                      onPlaceChanged: widget.onStudentChanged,
+                    ),
+                  )
+                else if (_listVisible)
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

@@ -7,9 +7,17 @@ import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dar
 /// suivante (ou la précédente).
 enum CoteMove { down, up, right, left }
 
+/// Ce qu'une case de saisie demande à sa grille : sa clé, son nœud de focus,
+/// et la case voisine où aller.
+abstract interface class CoteCellRegistry {
+  CoteCellKey keyOf(CoteCours cours, CoteColumn column);
+  FocusNode nodeFor(CoteCours cours, CoteColumn column);
+  void move(CoteCellKey from, CoteMove direction);
+}
+
 /// Les cellules modifiables de la grille de l'élève courant et leurs nœuds de
 /// focus. Détenu par l'état de la grille, libéré avec elle.
-class CoteFocusRegistry {
+class CoteFocusRegistry implements CoteCellRegistry {
   final String studentId;
 
   /// Les cours visibles, dans l'ordre de l'écran : une rubrique repliée n'a plus
@@ -29,6 +37,7 @@ class CoteFocusRegistry {
 
   static String _slot(String coursId, String columnId) => '$coursId|$columnId';
 
+  @override
   CoteCellKey keyOf(CoteCours cours, CoteColumn column) => CoteCellKey(
     studentId: studentId,
     coursId: cours.coursId,
@@ -36,12 +45,14 @@ class CoteFocusRegistry {
     nature: column.nature,
   );
 
+  @override
   FocusNode nodeFor(CoteCours cours, CoteColumn column) => _nodes.putIfAbsent(
     _slot(cours.coursId, column.id),
     () => FocusNode(debugLabel: 'cote ${cours.branche} ${column.id}'),
   );
 
   /// Va à la cellule voisine ; reste sur place en bout de grille.
+  @override
   void move(CoteCellKey from, CoteMove direction) {
     final row = cours.indexWhere((c) => c.coursId == from.coursId);
     final col = columns.indexWhere((c) => c.id == from.colonneId);

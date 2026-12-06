@@ -1307,6 +1307,18 @@ class AppDimensions {
   /// sur tout un poste — l'action se range à sa droite.
   static const hrPresenceInsightTextMaxWidth = 560.0;
 
+  // ── Saisie des notes — par cours ─────────────────────────────────────────
+  static const coteCourseRail = 260.0;
+  static const coteCourseStats = 300.0;
+  static const coteCourseInput = 104.0;
+  static const coteCourseResult = 72.0;
+  static const coteCourseStatus = 96.0;
+  static const coteCourseRow = 64.0;
+  static const coteCourseBar = 8.0;
+  static const coteCourseProgress = 4.0;
+  static const coteCourseUnitMinWidth = 96.0;
+  static const coteCourseSheetMinWidth = 640.0;
+
   // ── Saisie des notes — grille bulletin ─────────────────────────────────────
   // Les lignes sont des hauteurs de base : la grille les multiplie par
   // l'échelle du texte, ses trois zones restent ainsi alignées à ×1,3.

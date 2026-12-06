@@ -21171,6 +21171,124 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get coteViewLabel => 'Entry mode';
+
+  @override
+  String get coteViewCourse => 'By subject';
+
+  @override
+  String get coteViewStudent => 'By student (report)';
+
+  @override
+  String get coteCourseBranches => 'Subjects';
+
+  @override
+  String coteCourseBranchesDone(int done, int total) {
+    return '$done / $total complete';
+  }
+
+  @override
+  String coteCourseCount(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String get coteCourseUnitsLabel => 'Step to enter';
+
+  @override
+  String coteCourseUnitProgress(String unit, int percent) {
+    return '$unit · $percent %';
+  }
+
+  @override
+  String coteCourseUnitSemantics(String unit, int percent) {
+    return '$unit, $percent % of the marks entered';
+  }
+
+  @override
+  String coteCourseSheetTitle(String branche, String unit) {
+    return '$branche · $unit';
+  }
+
+  @override
+  String coteCourseSheetMax(int max) {
+    return 'Out of $max each';
+  }
+
+  @override
+  String get coteCourseColStudent => 'Student';
+
+  @override
+  String get coteCourseResultHint => 'computed';
+
+  @override
+  String coteCourseNextEmpty(String name) {
+    return 'Go to the empty cell · $name';
+  }
+
+  @override
+  String get coteCourseNextBranch => 'Subject complete · next subject';
+
+  @override
+  String get coteCourseKeys =>
+      'Enter goes down to the next student · Tab moves to the next mark · Esc cancels the typing';
+
+  @override
+  String get coteCourseHalfMark => 'The line marks half of the points.';
+
+  @override
+  String get coteRowComplete => 'Complete';
+
+  @override
+  String get coteRowPartial => 'Partial';
+
+  @override
+  String get coteRowEmpty => 'To enter';
+
+  @override
+  String get coteRowInvalid => 'To fix';
+
+  @override
+  String get coteCourseKpiComplete => 'Complete entries';
+
+  @override
+  String get coteCourseKpiAverage => 'Average';
+
+  @override
+  String get coteCourseKpiBest => 'Highest';
+
+  @override
+  String get coteCourseKpiBelow => 'Below half';
+
+  @override
+  String get coteCourseDistribution => 'Spread of marks';
+
+  @override
+  String get coteCourseDistributionSubtitle =>
+      'Students with a mark, as a % of the points';
+
+  @override
+  String get coteCoursePartialNote =>
+      'Partial: one of the two marks is missing and counts as 0. The average stays visible, the row remains to be finished.';
+
+  @override
+  String get coteCourseNotApplicable =>
+      'This subject has no such mark: nothing to enter here.';
+
+  @override
+  String get coteCourseNoUnit => 'No step to enter in this grid.';
+
+  @override
+  String coteCourseUnitExam(String exam, String group) {
+    return '$exam $group';
+  }
+
+  @override
+  String coteCourseBin(int low, int high) {
+    return '$low–$high';
+  }
+
+  @override
   String get palmaresKpiAverage => 'Class average';
 
   @override

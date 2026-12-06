@@ -32689,6 +32689,198 @@ abstract class AppLocalizations {
   /// **'{classe} · {portee}'**
   String palmaresSelectionSummary(String classe, String portee);
 
+  /// No description provided for @coteViewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry mode'**
+  String get coteViewLabel;
+
+  /// No description provided for @coteViewCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'By subject'**
+  String get coteViewCourse;
+
+  /// No description provided for @coteViewStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'By student (report)'**
+  String get coteViewStudent;
+
+  /// No description provided for @coteCourseBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects'**
+  String get coteCourseBranches;
+
+  /// No description provided for @coteCourseBranchesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} complete'**
+  String coteCourseBranchesDone(int done, int total);
+
+  /// No description provided for @coteCourseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total}'**
+  String coteCourseCount(int done, int total);
+
+  /// No description provided for @coteCourseUnitsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step to enter'**
+  String get coteCourseUnitsLabel;
+
+  /// No description provided for @coteCourseUnitProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} · {percent} %'**
+  String coteCourseUnitProgress(String unit, int percent);
+
+  /// No description provided for @coteCourseUnitSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit}, {percent} % of the marks entered'**
+  String coteCourseUnitSemantics(String unit, int percent);
+
+  /// No description provided for @coteCourseSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{branche} · {unit}'**
+  String coteCourseSheetTitle(String branche, String unit);
+
+  /// No description provided for @coteCourseSheetMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of {max} each'**
+  String coteCourseSheetMax(int max);
+
+  /// No description provided for @coteCourseColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get coteCourseColStudent;
+
+  /// No description provided for @coteCourseResultHint.
+  ///
+  /// In en, this message translates to:
+  /// **'computed'**
+  String get coteCourseResultHint;
+
+  /// No description provided for @coteCourseNextEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the empty cell · {name}'**
+  String coteCourseNextEmpty(String name);
+
+  /// No description provided for @coteCourseNextBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject complete · next subject'**
+  String get coteCourseNextBranch;
+
+  /// No description provided for @coteCourseKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter goes down to the next student · Tab moves to the next mark · Esc cancels the typing'**
+  String get coteCourseKeys;
+
+  /// No description provided for @coteCourseHalfMark.
+  ///
+  /// In en, this message translates to:
+  /// **'The line marks half of the points.'**
+  String get coteCourseHalfMark;
+
+  /// No description provided for @coteRowComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get coteRowComplete;
+
+  /// No description provided for @coteRowPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get coteRowPartial;
+
+  /// No description provided for @coteRowEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'To enter'**
+  String get coteRowEmpty;
+
+  /// No description provided for @coteRowInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'To fix'**
+  String get coteRowInvalid;
+
+  /// No description provided for @coteCourseKpiComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete entries'**
+  String get coteCourseKpiComplete;
+
+  /// No description provided for @coteCourseKpiAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get coteCourseKpiAverage;
+
+  /// No description provided for @coteCourseKpiBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest'**
+  String get coteCourseKpiBest;
+
+  /// No description provided for @coteCourseKpiBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Below half'**
+  String get coteCourseKpiBelow;
+
+  /// No description provided for @coteCourseDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread of marks'**
+  String get coteCourseDistribution;
+
+  /// No description provided for @coteCourseDistributionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students with a mark, as a % of the points'**
+  String get coteCourseDistributionSubtitle;
+
+  /// No description provided for @coteCoursePartialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial: one of the two marks is missing and counts as 0. The average stays visible, the row remains to be finished.'**
+  String get coteCoursePartialNote;
+
+  /// No description provided for @coteCourseNotApplicable.
+  ///
+  /// In en, this message translates to:
+  /// **'This subject has no such mark: nothing to enter here.'**
+  String get coteCourseNotApplicable;
+
+  /// No description provided for @coteCourseNoUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'No step to enter in this grid.'**
+  String get coteCourseNoUnit;
+
+  /// No description provided for @coteCourseUnitExam.
+  ///
+  /// In en, this message translates to:
+  /// **'{exam} {group}'**
+  String coteCourseUnitExam(String exam, String group);
+
+  /// No description provided for @coteCourseBin.
+  ///
+  /// In en, this message translates to:
+  /// **'{low}–{high}'**
+  String coteCourseBin(int low, int high);
+
   /// No description provided for @palmaresKpiAverage.
   ///
   /// In en, this message translates to:

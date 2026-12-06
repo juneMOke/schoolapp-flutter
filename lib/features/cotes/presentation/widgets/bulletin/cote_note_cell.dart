@@ -27,7 +27,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class CoteNoteCell extends StatefulWidget {
   final CoteCours cours;
   final CoteColumn column;
-  final CoteFocusRegistry registry;
+  final CoteCellRegistry registry;
   final double height;
   final String columnLabel;
 
