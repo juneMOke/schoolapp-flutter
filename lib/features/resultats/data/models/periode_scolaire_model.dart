@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/academics/data/models/notation/intitule_colonne_json.dart';
 import 'package:school_app_flutter/core/helpers/date_only_json_helper.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_periode.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/periode_scolaire.dart';
 
@@ -19,6 +20,7 @@ class PeriodeScolaireModel extends Equatable {
   final DateTime? startDate;
   final DateTime? endDate;
   final bool courant;
+  final UniteBulletin unite;
   final List<SousPeriodeResume> sousPeriodes;
 
   const PeriodeScolaireModel({
@@ -30,6 +32,7 @@ class PeriodeScolaireModel extends Equatable {
     this.startDate,
     this.endDate,
     this.courant = false,
+    this.unite = UniteBulletin.periode,
     this.sousPeriodes = const [],
   });
 
@@ -64,6 +67,7 @@ class PeriodeScolaireModel extends Equatable {
       startDate: _parseDate(json['startDate']),
       endDate: _parseDate(json['endDate']),
       courant: json['courant'] == true,
+      unite: UniteBulletin.fromApi(json['uniteBulletin']),
       sousPeriodes: [
         for (final raw in (json['sousPeriodes'] as List<dynamic>?) ?? const [])
           if (raw is Map<String, dynamic>)
@@ -90,6 +94,7 @@ class PeriodeScolaireModel extends Equatable {
     startDate: startDate,
     endDate: endDate,
     courant: courant,
+    unite: unite,
     sousPeriodes: sousPeriodes,
   );
 
@@ -138,6 +143,7 @@ class PeriodeScolaireModel extends Equatable {
     startDate,
     endDate,
     courant,
+    unite,
     sousPeriodes,
   ];
 }

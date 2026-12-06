@@ -37,7 +37,10 @@ class CoteGroupBand extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  periode.libelle,
+                  CoteLabels.groupLibelle(
+                    AppLocalizations.of(context)!,
+                    periode,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelMedium.copyWith(

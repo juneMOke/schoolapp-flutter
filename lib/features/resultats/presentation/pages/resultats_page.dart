@@ -35,6 +35,7 @@ import 'package:school_app_flutter/features/resultats/presentation/widgets/class
 import 'package:school_app_flutter/features/resultats/presentation/widgets/classe/resultats_table.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/resultats_periode_bar.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/resultats_search_card.dart';
+import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_by_step_state.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_idle_state.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_empty_state.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_error_state.dart';
@@ -180,6 +181,13 @@ class _ResultatsPageState extends State<ResultatsPage> {
     // après un changement de cycle ou de mode (revue §bug).
     if (_submitted?.mode != ResultatsSearchMode.classe) {
       return const ResultatsIdleState();
+    }
+    final classroom = _currentClassroom;
+    final byStep = context.select<PeriodesScolairesBloc, bool>(
+      (bloc) => bloc.state.periodes.any((p) => p.unite.parEtape),
+    );
+    if (byStep && classroom != null) {
+      return ResultatsByStepState(classroomId: classroom.id);
     }
     switch (state.status) {
       case ResultatsClasseStatus.initial:

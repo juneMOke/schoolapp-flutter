@@ -40,7 +40,10 @@ class PalmaresScopeBar extends StatelessWidget {
       for (final etape in periode.sousPeriodes) {
         numero++;
         if (portee == PalmaresPortee.sousPeriode && etape.id == id) {
-          return etape.intitule?.libelle ?? l10n.coteColumnPeriodLong(numero);
+          return etape.intitule?.libelle ??
+              (periode.unite.parEtape
+                  ? l10n.coteEtapeLong(numero)
+                  : l10n.coteColumnPeriodLong(numero));
         }
       }
     }
@@ -64,13 +67,15 @@ class PalmaresScopeBar extends StatelessWidget {
         () => onChanged(PalmaresPortee.annee, null),
       ),
       for (final periode in periodes) ...[
-        _chip(
-          _periodeName(l10n, periode),
-          portee == PalmaresPortee.periode && cibleId == periode.id,
-          () => onChanged(PalmaresPortee.periode, periode.id),
-        ),
+        // Par étape, la période n'est qu'un rangement : pas de palmarès à elle.
+        if (!periode.unite.parEtape)
+          _chip(
+            _periodeName(l10n, periode),
+            portee == PalmaresPortee.periode && cibleId == periode.id,
+            () => onChanged(PalmaresPortee.periode, periode.id),
+          ),
         for (final etape in periode.sousPeriodes)
-          _etapeChip(l10n, etape, ++numero),
+          _etapeChip(l10n, periode, etape, ++numero),
       ],
     ];
     return Semantics(
@@ -84,12 +89,19 @@ class PalmaresScopeBar extends StatelessWidget {
     );
   }
 
-  Widget _etapeChip(AppLocalizations l10n, SousPeriodeResume etape, int n) =>
-      _chip(
-        etape.intitule?.libelleCourt ?? l10n.coteColumnPeriod(n),
-        portee == PalmaresPortee.sousPeriode && cibleId == etape.id,
-        () => onChanged(PalmaresPortee.sousPeriode, etape.id),
-      );
+  Widget _etapeChip(
+    AppLocalizations l10n,
+    PeriodeScolaire periode,
+    SousPeriodeResume etape,
+    int n,
+  ) => _chip(
+    etape.intitule?.libelleCourt ??
+        (periode.unite.parEtape
+            ? l10n.coteEtapeLong(n)
+            : l10n.coteColumnPeriod(n)),
+    portee == PalmaresPortee.sousPeriode && cibleId == etape.id,
+    () => onChanged(PalmaresPortee.sousPeriode, etape.id),
+  );
 
   Widget _chip(String label, bool selected, VoidCallback onTap) =>
       EteeloFilterChip(

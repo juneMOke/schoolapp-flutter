@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_periode.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
@@ -21,6 +22,10 @@ class PeriodeScolaire extends Equatable {
   final DateTime? endDate;
   final bool courant;
 
+  /// Par étape (CPL) : pas de bulletin ni de palmarès de période ; ses
+  /// étapes se montrent à plat.
+  final UniteBulletin unite;
+
   /// Ses étapes, pour choisir une portée plus fine (palmarès) ; vide d'un
   /// serveur plus ancien.
   final List<SousPeriodeResume> sousPeriodes;
@@ -34,6 +39,7 @@ class PeriodeScolaire extends Equatable {
     this.startDate,
     this.endDate,
     this.courant = false,
+    this.unite = UniteBulletin.periode,
     this.sousPeriodes = const [],
   });
 
@@ -47,6 +53,7 @@ class PeriodeScolaire extends Equatable {
     startDate,
     endDate,
     courant,
+    unite,
     sousPeriodes,
   ];
 }

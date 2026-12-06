@@ -32419,6 +32419,30 @@ abstract class AppLocalizations {
   /// **'One term'**
   String get cotePorteeUnTrimestre;
 
+  /// No description provided for @coteDecoupageEtapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get coteDecoupageEtapes;
+
+  /// No description provided for @cotePorteeUneEtape.
+  ///
+  /// In en, this message translates to:
+  /// **'One step'**
+  String get cotePorteeUneEtape;
+
+  /// No description provided for @cotePorteeLesEtapes.
+  ///
+  /// In en, this message translates to:
+  /// **'All steps'**
+  String get cotePorteeLesEtapes;
+
+  /// No description provided for @coteEtapeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {numero}'**
+  String coteEtapeLong(int numero);
+
   /// No description provided for @cotePorteeLesSemestres.
   ///
   /// In en, this message translates to:
@@ -32520,6 +32544,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Results'**
   String get palmaresEyebrow;
+
+  /// No description provided for @resultatsByStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A class with a report per step'**
+  String get resultatsByStepTitle;
+
+  /// No description provided for @resultatsByStepMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Its results are not read by period: the Ranking gives them step by step, and for the year.'**
+  String get resultatsByStepMessage;
+
+  /// No description provided for @resultatsByStepOpenPalmares.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Ranking'**
+  String get resultatsByStepOpenPalmares;
 
   /// No description provided for @palmaresTitle.
   ///

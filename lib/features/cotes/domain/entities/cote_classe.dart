@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 
@@ -9,6 +10,10 @@ import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.
 class CoteClasse extends Equatable {
   final String classroomId;
   final Decoupage decoupage;
+
+  /// Par étape : chaque étape est un groupe à elle seule ([periodes]), sans
+  /// semestre ni total de groupe.
+  final UniteBulletin unite;
   final List<CotePeriode> periodes;
   final List<CoteRubrique> rubriques;
   final List<CoteEleve> eleves;
@@ -16,6 +21,7 @@ class CoteClasse extends Equatable {
   const CoteClasse({
     required this.classroomId,
     required this.decoupage,
+    this.unite = UniteBulletin.periode,
     required this.periodes,
     required this.rubriques,
     required this.eleves,
@@ -30,6 +36,7 @@ class CoteClasse extends Equatable {
   List<Object?> get props => [
     classroomId,
     decoupage,
+    unite,
     periodes,
     rubriques,
     eleves,

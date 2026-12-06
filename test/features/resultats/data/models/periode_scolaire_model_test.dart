@@ -1,10 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
+import 'package:school_app_flutter/features/resultats/domain/entities/periode_scolaire.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_periode.dart';
 import 'package:school_app_flutter/features/resultats/data/models/periode_scolaire_model.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 
 void main() {
   group('PeriodeScolaireModel (parseur tolérant)', () {
+    test('uniteBulletin : ETAPE se lit, absent vaut par période', () {
+      PeriodeScolaire parse(Map<String, dynamic> json) =>
+          PeriodeScolaireModel.fromJson({'id': 'p', ...json}).toEntity();
+
+      expect(parse({'uniteBulletin': 'ETAPE'}).unite, UniteBulletin.etape);
+      expect(parse({'uniteBulletin': 'PERIODE'}).unite, UniteBulletin.periode);
+      expect(parse({}).unite, UniteBulletin.periode);
+    });
+
     test('contrat réel PeriodeScolaireResumeDto → entité complète', () {
       final entity = PeriodeScolaireModel.fromJson(const {
         'periodeScolaireId': 'ps-2',

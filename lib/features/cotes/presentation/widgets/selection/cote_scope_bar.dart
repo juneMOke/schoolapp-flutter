@@ -8,7 +8,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
-import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La portée de la saisie et sa cible. Le découpage ne se choisit pas : il vient
@@ -27,8 +26,6 @@ class CoteScopeBar extends StatelessWidget {
     required this.onChanged,
   });
 
-  bool get _trimestres => classe.decoupage == Decoupage.trimestre;
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -42,9 +39,7 @@ class CoteScopeBar extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              _trimestres
-                  ? l10n.coteDecoupageTrimestres
-                  : l10n.coteDecoupageSemestres,
+              CoteLabels.decoupage(l10n, classe),
               style: AppTypography.labelMedium.copyWith(
                 color: AppColors.textSecondary,
               ),
@@ -60,15 +55,11 @@ class CoteScopeBar extends StatelessWidget {
                   value: CotePortee.colonne,
                 ),
                 SegmentedTabOption(
-                  label: _trimestres
-                      ? l10n.cotePorteeUnTrimestre
-                      : l10n.cotePorteeUnSemestre,
+                  label: CoteLabels.oneGroup(l10n, classe),
                   value: CotePortee.groupe,
                 ),
                 SegmentedTabOption(
-                  label: _trimestres
-                      ? l10n.cotePorteeLesTrimestres
-                      : l10n.cotePorteeLesSemestres,
+                  label: CoteLabels.allGroups(l10n, classe),
                   value: CotePortee.annee,
                 ),
               ],
@@ -125,7 +116,7 @@ class CoteScopeBar extends StatelessWidget {
     for (final periode in classe.periodes)
       _Chip(
         label:
-            '${periode.libelle} · ${inputs.where((c) => c.periodeId == periode.id).map((c) => CoteLabels.columnShort(l10n, classe.decoupage, c)).join(' + ')}',
+            '${CoteLabels.groupLibelle(l10n, periode)} · ${inputs.where((c) => c.periodeId == periode.id).map((c) => CoteLabels.columnShort(l10n, classe.decoupage, c)).join(' + ')}',
         selected: scope.cibleId == periode.id,
         onTap: () => onChanged(
           CoteScope(portee: CotePortee.groupe, cibleId: periode.id),

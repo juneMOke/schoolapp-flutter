@@ -20988,6 +20988,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cotePorteeUnTrimestre => 'One term';
 
   @override
+  String get coteDecoupageEtapes => 'Steps';
+
+  @override
+  String get cotePorteeUneEtape => 'One step';
+
+  @override
+  String get cotePorteeLesEtapes => 'All steps';
+
+  @override
+  String coteEtapeLong(int numero) {
+    return 'Step $numero';
+  }
+
+  @override
   String get cotePorteeLesSemestres => 'All semesters';
 
   @override
@@ -21056,6 +21070,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get palmaresEyebrow => 'Results';
+
+  @override
+  String get resultatsByStepTitle => 'A class with a report per step';
+
+  @override
+  String get resultatsByStepMessage =>
+      'Its results are not read by period: the Ranking gives them step by step, and for the year.';
+
+  @override
+  String get resultatsByStepOpenPalmares => 'Open the Ranking';
 
   @override
   String get palmaresTitle => 'Ranking';

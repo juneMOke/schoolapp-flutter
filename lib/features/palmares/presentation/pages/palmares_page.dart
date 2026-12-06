@@ -84,6 +84,18 @@ class _PalmaresPageState extends State<PalmaresPage> {
     );
   }
 
+  /// Une classe par étape n'a pas de palmarès de période (le serveur le
+  /// refuse) : une adresse qui en demande un retombe sur l'année.
+  void _leavePeriodeIfByStep(
+    BuildContext context,
+    PeriodesScolairesState periodes,
+  ) {
+    final query = context.read<PalmaresCubit>().state.query;
+    if (query?.portee != PalmaresPortee.periode) return;
+    if (!periodes.periodes.any((p) => p.unite.parEtape)) return;
+    _changeScope(PalmaresPortee.annee, null);
+  }
+
   void _close() {
     context.read<PalmaresCubit>().reset();
     _write(PalmaresAddress.of(null));
@@ -138,7 +150,12 @@ class _PalmaresPageState extends State<PalmaresPage> {
             (current.documentError != null &&
                 previous.documentError != current.documentError),
         listener: _onDocumentChanged,
-        child: Builder(builder: _content),
+        child: BlocListener<PeriodesScolairesBloc, PeriodesScolairesState>(
+          listenWhen: (previous, current) =>
+              previous.periodes != current.periodes,
+          listener: _leavePeriodeIfByStep,
+          child: Builder(builder: _content),
+        ),
       ),
     );
   }

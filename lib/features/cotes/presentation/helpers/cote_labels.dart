@@ -28,10 +28,48 @@ abstract final class CoteLabels {
     return group == null ? '' : groupShort(l10n, classe.decoupage, group.ordre);
   }
 
-  static String _periodeLibelle(CoteClasse classe, String periodeId) => classe
-      .periodes
-      .firstWhere((p) => p.id == periodeId, orElse: () => classe.periodes.first)
-      .libelle;
+  static String _periodeLibelle(
+    AppLocalizations l10n,
+    CoteClasse classe,
+    String periodeId,
+  ) => groupLibelle(
+    l10n,
+    classe.periodes.firstWhere(
+      (p) => p.id == periodeId,
+      orElse: () => classe.periodes.first,
+    ),
+  );
+
+  /// Le nom d'un groupe : « Semestre 1 », ou l'étape d'une classe par étape,
+  /// que le serveur ne nomme pas toujours (« Étape 2 »).
+  static String groupLibelle(AppLocalizations l10n, CotePeriode periode) =>
+      periode.libelle.isNotEmpty
+      ? periode.libelle
+      : l10n.coteEtapeLong(periode.ordre);
+
+  /// « Semestres », « Trimestres » ou « Étapes ».
+  static String decoupage(AppLocalizations l10n, CoteClasse classe) =>
+      classe.unite.parEtape
+      ? l10n.coteDecoupageEtapes
+      : classe.decoupage == Decoupage.trimestre
+      ? l10n.coteDecoupageTrimestres
+      : l10n.coteDecoupageSemestres;
+
+  /// La portée d'un groupe : « Un semestre », « Une étape »…
+  static String oneGroup(AppLocalizations l10n, CoteClasse classe) =>
+      classe.unite.parEtape
+      ? l10n.cotePorteeUneEtape
+      : classe.decoupage == Decoupage.trimestre
+      ? l10n.cotePorteeUnTrimestre
+      : l10n.cotePorteeUnSemestre;
+
+  /// Toute l'année : « Les semestres », « Toutes les étapes »…
+  static String allGroups(AppLocalizations l10n, CoteClasse classe) =>
+      classe.unite.parEtape
+      ? l10n.cotePorteeLesEtapes
+      : classe.decoupage == Decoupage.trimestre
+      ? l10n.cotePorteeLesTrimestres
+      : l10n.cotePorteeLesSemestres;
 
   /// L'en-tête de colonne : « P3 », « Exam. », « Tot. S1 ». Une colonne que la
   /// grille nomme prend son nom court (« É3 »).
@@ -106,7 +144,7 @@ abstract final class CoteLabels {
       null => l10n.coteColumnMaxExamLong,
     },
     CoteColumnKind.totalGroupe => l10n.coteColumnMaxGroupLong(
-      _periodeLibelle(classe, column.periodeId),
+      _periodeLibelle(l10n, classe, column.periodeId),
     ),
   };
 
@@ -143,14 +181,14 @@ abstract final class CoteLabels {
     CoteColumnKind.examen => switch (column.intitule) {
       final intitule? => l10n.coteColumnNamedLong(
         intitule.libelle,
-        _periodeLibelle(classe, column.periodeId),
+        _periodeLibelle(l10n, classe, column.periodeId),
       ),
       null => l10n.coteColumnExamLong(
-        _periodeLibelle(classe, column.periodeId),
+        _periodeLibelle(l10n, classe, column.periodeId),
       ),
     },
     CoteColumnKind.totalGroupe => l10n.coteColumnTotalLong(
-      _periodeLibelle(classe, column.periodeId),
+      _periodeLibelle(l10n, classe, column.periodeId),
     ),
   };
 
@@ -161,11 +199,8 @@ abstract final class CoteLabels {
     CoteScope scope,
     List<CoteColumn> columns,
   ) => switch (scope.portee) {
-    CotePortee.annee =>
-      classe.decoupage == Decoupage.trimestre
-          ? l10n.cotePorteeLesTrimestres
-          : l10n.cotePorteeLesSemestres,
-    CotePortee.groupe => _periodeLibelle(classe, scope.cibleId ?? ''),
+    CotePortee.annee => allGroups(l10n, classe),
+    CotePortee.groupe => _periodeLibelle(l10n, classe, scope.cibleId ?? ''),
     CotePortee.colonne =>
       columns.isEmpty ? '' : columnLong(l10n, classe, columns.first),
   };

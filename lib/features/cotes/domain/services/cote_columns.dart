@@ -73,6 +73,8 @@ List<CoteColumn> yearColumns(CoteClasse classe) {
         ),
       );
     }
+    // Une étape n'a pas de total à elle : sa moyenne « :2 » le dit déjà.
+    if (classe.unite.parEtape) continue;
     columns.add(
       CoteColumn(
         id: 'TOT:${periode.id}',

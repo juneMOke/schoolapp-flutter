@@ -21123,6 +21123,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cotePorteeUnTrimestre => 'Un trimestre';
 
   @override
+  String get coteDecoupageEtapes => 'Étapes';
+
+  @override
+  String get cotePorteeUneEtape => 'Une étape';
+
+  @override
+  String get cotePorteeLesEtapes => 'Toutes les étapes';
+
+  @override
+  String coteEtapeLong(int numero) {
+    return 'Étape $numero';
+  }
+
+  @override
   String get cotePorteeLesSemestres => 'Les semestres';
 
   @override
@@ -21197,6 +21211,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get palmaresEyebrow => 'Résultats';
+
+  @override
+  String get resultatsByStepTitle => 'Une classe au bulletin par étape';
+
+  @override
+  String get resultatsByStepMessage =>
+      'Ses résultats ne se lisent pas par période : le Palmarès les donne étape par étape, et sur l\'année.';
+
+  @override
+  String get resultatsByStepOpenPalmares => 'Ouvrir le Palmarès';
 
   @override
   String get palmaresTitle => 'Palmarès';
