@@ -562,6 +562,24 @@ class AppConstants {
   static const String resultatsPeriodesEndpoint =
       '/api/v1/academics/resultats/periodes';
 
+  /// Le palmarès d'une classe (`classroomId`, `portee` ANNEE | PERIODE |
+  /// SOUS_PERIODE, `id` hors année), calculé par le serveur, en ligne
+  /// seulement. `academics.result.read`.
+  static const String palmaresEndpoint = '/api/v1/academics/palmares';
+
+  /// Son PDF (pièce `PA`, numérotée à CHAQUE appel, non archivée), sur les
+  /// mêmes paramètres que l'écran.
+  static const String palmaresPdfEndpoint = '/api/v1/academics/palmares.pdf';
+
+  /// La fiche centralisatrice d'un cours (pièce `FC`) ; `vierge=true` : les
+  /// noms seuls, à remettre à l'enseignant, horodatée sans numéro.
+  static const String ficheCentralisatriceCoursEndpoint =
+      '/api/v1/academics/cours/{coursId}/fiche-centralisatrice.pdf';
+
+  /// Le recueil des fiches de tous les cours d'une classe, une page par cours.
+  static const String fichesCentralisatricesClasseEndpoint =
+      '/api/v1/academics/classes/{classroomId}/fiches-centralisatrices.pdf';
+
   // ─── Schedule (emploi du temps) ────────────────────────────────────────────
   /// Emploi du temps de l'enseignant connecté (résolu via le JWT).
   static const String myTimetableEndpoint = '/api/v1/schedule/my-timetable';

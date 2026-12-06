@@ -71,6 +71,11 @@ import 'package:school_app_flutter/features/academics/presentation/bloc/course_b
 import 'package:school_app_flutter/features/academics/presentation/bloc/create_evaluation_bloc.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/evaluation_notes_bloc.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/saisie_notes_bloc.dart';
+import 'package:school_app_flutter/features/palmares/data/resultats_editions_api.dart';
+import 'package:school_app_flutter/features/palmares/data/resultats_editions_repository_impl.dart';
+import 'package:school_app_flutter/features/palmares/domain/repositories/resultats_editions_repository.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/fiche_centralisatrice_cubit.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_cubit.dart';
 import 'package:school_app_flutter/features/resultats/data/datasources/resultats_remote_data_source.dart';
 import 'package:school_app_flutter/features/resultats/data/repositories/resultats_repository_impl.dart';
 import 'package:school_app_flutter/features/resultats/domain/repositories/resultats_repository.dart';
@@ -1454,6 +1459,23 @@ Future<void> configureDependencies({
     () => PeriodesScolairesBloc(
       getPeriodesScolaires: getIt<GetPeriodesScolairesUseCase>(),
     ),
+  );
+
+  // ── Palmarès et fiches centralisatrices (en ligne, composés par le serveur)
+  getIt.registerLazySingleton<ResultatsEditionsApi>(
+    () => ResultatsEditionsApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+  );
+  getIt.registerLazySingleton<ResultatsEditionsRepository>(
+    () => ResultatsEditionsRepositoryImpl(
+      api: getIt<ResultatsEditionsApi>(),
+      connectivity: getIt<ConnectivityService>(),
+    ),
+  );
+  getIt.registerFactory<PalmaresCubit>(
+    () => PalmaresCubit(getIt<ResultatsEditionsRepository>()),
+  );
+  getIt.registerFactory<FicheCentralisatriceCubit>(
+    () => FicheCentralisatriceCubit(getIt<ResultatsEditionsRepository>()),
   );
 
   // ── Modules offline (branches A/B) ──────────────────────────────────────────

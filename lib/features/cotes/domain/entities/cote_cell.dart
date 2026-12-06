@@ -1,23 +1,76 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 
-/// Une cellule : (élève, cours, colonne). [colonneId] est une sous-période, ou
-/// la période de l'examen quand [examen] est vrai.
+/// Ce qu'une colonne saisissable désigne au fil : le champ qui porte son id.
+/// La valeur stockée (`examen` en base, 0/1/2) est son [code].
+enum CoteNature {
+  /// `sousPeriodeId` : une étape, ou son « total épreuves » quand la grille a
+  /// une éval d'étape.
+  sousPeriode(0),
+
+  /// `periodeScolaireId` : l'examen d'une période.
+  examen(1),
+
+  /// `evalSousPeriodeId` : l'éval d'une étape, colonne d'id dérivé.
+  evalEtape(2);
+
+  final int code;
+
+  const CoteNature(this.code);
+
+  /// Un code inconnu (base plus récente) se lit comme une sous-période.
+  static CoteNature fromCode(Object? code) => switch (code) {
+    1 => CoteNature.examen,
+    2 => CoteNature.evalEtape,
+    _ => CoteNature.sousPeriode,
+  };
+
+  /// La nature d'une ligne du fil, d'après le seul champ d'id rempli ; `null`
+  /// si aucun ne l'est, ou si plusieurs le sont.
+  static ({CoteNature nature, String colonneId})? fromWire(
+    Map<String, dynamic> raw,
+  ) {
+    final candidates = [
+      for (final nature in CoteNature.values)
+        if (raw[nature.wireField] case final String id when id.isNotEmpty)
+          (nature: nature, colonneId: id),
+    ];
+    return candidates.length == 1 ? candidates.single : null;
+  }
+
+  String get wireField => switch (this) {
+    CoteNature.sousPeriode => 'sousPeriodeId',
+    CoteNature.examen => 'periodeScolaireId',
+    CoteNature.evalEtape => 'evalSousPeriodeId',
+  };
+}
+
+/// Une cellule : (élève, cours, colonne). [colonneId] est l'id que le fil
+/// porte dans le champ de sa [nature].
 class CoteCellKey extends Equatable {
   final String studentId;
   final String coursId;
   final String colonneId;
-  final bool examen;
+  final CoteNature nature;
 
   const CoteCellKey({
     required this.studentId,
     required this.coursId,
     required this.colonneId,
-    required this.examen,
+    this.nature = CoteNature.sousPeriode,
   });
 
+  bool get examen => nature == CoteNature.examen;
+
+  /// Les trois champs d'id du fil : celui de la nature porte [colonneId], les
+  /// autres sont nuls.
+  Map<String, String?> get wireIds => {
+    for (final n in CoteNature.values)
+      n.wireField: n == nature ? colonneId : null,
+  };
+
   @override
-  List<Object?> get props => [studentId, coursId, colonneId, examen];
+  List<Object?> get props => [studentId, coursId, colonneId, nature];
 }
 
 /// L'état d'une cellule. Trois sources s'y superposent :

@@ -507,7 +507,8 @@ class MenuFactory {
     );
   }
 
-  /// Menu Résultats : la saisie des notes, puis les résultats par classe.
+  /// Menu Résultats : la saisie des notes, les résultats par classe, puis le
+  /// palmarès.
   static MenuItem _createResultatsMenu(AppLocalizations l10n) {
     return MenuItem(
       id: MenuConstants.resultatsMenuId,
@@ -523,6 +524,11 @@ class MenuFactory {
           id: MenuConstants.resultatsClasseId,
           title: l10n.subMenuResultatsClasse,
           route: AppRoutesNames.resultatsClasse,
+        ),
+        SubMenuItem(
+          id: MenuConstants.resultatsPalmaresId,
+          title: l10n.palmaresMenu,
+          route: AppRoutesNames.resultatsPalmares,
         ),
       ],
     );

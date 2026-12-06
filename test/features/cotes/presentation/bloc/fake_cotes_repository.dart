@@ -178,5 +178,5 @@ CoteCellKey demoKey(String col, {String student = 'e1', String cours = 'fr'}) =>
       studentId: student,
       coursId: cours,
       colonneId: col,
-      examen: col.startsWith('S'),
+      nature: col.startsWith('S') ? CoteNature.examen : CoteNature.sousPeriode,
     );

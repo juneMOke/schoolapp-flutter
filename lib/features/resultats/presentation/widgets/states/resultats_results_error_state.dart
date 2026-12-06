@@ -64,6 +64,7 @@ class ResultatsResultsErrorState extends StatelessWidget {
     ResultatsErrorType.auth => EteeloErrorType.unauthorized,
     ResultatsErrorType.forbidden => EteeloErrorType.forbidden,
     ResultatsErrorType.server ||
+    ResultatsErrorType.busy ||
     ResultatsErrorType.storage => EteeloErrorType.server,
     ResultatsErrorType.none ||
     ResultatsErrorType.notFound ||

@@ -96,7 +96,7 @@ class CoteGridCenter extends StatelessWidget {
     CoteSaisieReady state,
     CoteColumn column,
   ) {
-    if (column.isInput) return '';
+    if (!column.isGroupTotal) return '';
     final sources = grid.year.where(
       (c) => c.isInput && c.periodeId == column.periodeId,
     );

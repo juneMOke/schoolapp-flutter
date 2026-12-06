@@ -35,6 +35,7 @@ import 'package:school_app_flutter/features/resultats/presentation/widgets/class
 import 'package:school_app_flutter/features/resultats/presentation/widgets/classe/resultats_table.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/resultats_periode_bar.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/resultats_search_card.dart';
+import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_by_step_state.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_idle_state.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_empty_state.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_error_state.dart';
@@ -181,6 +182,19 @@ class _ResultatsPageState extends State<ResultatsPage> {
     if (_submitted?.mode != ResultatsSearchMode.classe) {
       return const ResultatsIdleState();
     }
+    final classroom = _currentClassroom;
+    // Appelée depuis le constructeur d'un BlocBuilder : le contexte de la
+    // page n'est pas en train de construire, la sélection se lit donc sous
+    // un BlocSelector.
+    return BlocSelector<PeriodesScolairesBloc, PeriodesScolairesState, bool>(
+      selector: (periodes) => periodes.periodes.any((p) => p.unite.parEtape),
+      builder: (context, byStep) => byStep && classroom != null
+          ? ResultatsByStepState(classroomId: classroom.id)
+          : _classeStatus(l10n, state),
+    );
+  }
+
+  Widget _classeStatus(AppLocalizations l10n, ResultatsClasseState state) {
     switch (state.status) {
       case ResultatsClasseStatus.initial:
         return const ResultatsIdleState();

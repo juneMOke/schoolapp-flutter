@@ -37,7 +37,7 @@ class CotesWriteLocalDataSource {
     'cours_id': key.coursId,
     'colonne_id': key.colonneId,
     'classroom_id': classroomId,
-    'examen': key.examen ? 1 : 0,
+    'examen': key.nature.code,
   }, conflictAlgorithm: ConflictAlgorithm.ignore);
 
   /// Pose le brouillon et enfile son envoi. L'horloge est **monotone** : une

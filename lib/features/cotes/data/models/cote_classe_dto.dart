@@ -1,15 +1,21 @@
 import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
 import 'package:school_app_flutter/features/academics/data/models/notation/intitule_colonne_json.dart';
+import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 
-/// Une cellule rendue par le chargement. [colonneId] est sa sous-période, ou la
-/// période si c'est un examen : jamais les deux au fil.
+/// Une cellule rendue par le chargement. [colonneId] est l'id que le fil porte
+/// dans le seul champ de sa [nature] : sous-période, période de l'examen, ou
+/// éval d'étape.
 class CoteCelluleDto {
   final String studentId;
   final String coursId;
   final String colonneId;
-  final bool examen;
+  final CoteNature nature;
+
+  bool get examen => nature == CoteNature.examen;
   final double? cote;
   final double? calculee;
   final int? updatedAtMs;
@@ -18,7 +24,7 @@ class CoteCelluleDto {
     required this.studentId,
     required this.coursId,
     required this.colonneId,
-    required this.examen,
+    required this.nature,
     this.cote,
     this.calculee,
     this.updatedAtMs,
@@ -30,10 +36,8 @@ class CoteCelluleDto {
     if (raw is! Map<String, dynamic>) return null;
     final studentId = raw['studentId'];
     final coursId = raw['coursId'];
-    final sousPeriodeId = raw['sousPeriodeId'];
-    final periodeId = raw['periodeScolaireId'];
-    final colonneId = sousPeriodeId ?? periodeId;
-    if (studentId is! String || coursId is! String || colonneId is! String) {
+    final colonne = CoteNature.fromWire(raw);
+    if (studentId is! String || coursId is! String || colonne == null) {
       return null;
     }
     final cote = raw['cote'];
@@ -41,8 +45,8 @@ class CoteCelluleDto {
     return CoteCelluleDto(
       studentId: studentId,
       coursId: coursId,
-      colonneId: colonneId,
-      examen: sousPeriodeId == null,
+      colonneId: colonne.colonneId,
+      nature: colonne.nature,
       cote: cote is num ? cote.toDouble() : null,
       calculee: calculee is num ? calculee.toDouble() : null,
       updatedAtMs: EpochIsoHelper.tryToEpochMs(raw['updatedAt']),
@@ -77,14 +81,49 @@ class CoteClasseDto {
 
 /// La structure d'une classe, du fil ou du cache.
 CoteClasse coteClasseFromStructure(Map<String, dynamic> json) {
+  final unite = UniteBulletin.fromApi(json['uniteBulletin']);
+  final periodes = _list(json['periodes'], _periode);
   return CoteClasse(
     // L'écran se fie à la classe qu'il a demandée, pas à cet écho.
     classroomId: json['classroomId'] as String? ?? '',
     decoupage: DecoupageX.fromApiValue(json['periodType'] as String?),
-    periodes: _list(json['periodes'], _periode),
+    unite: unite,
+    periodes: unite.parEtape ? etapesAPlat(periodes) : periodes,
     rubriques: _list(json['rubriques'], _rubrique),
     eleves: _list(json['eleves'], _eleve),
   );
+}
+
+/// Une classe par étape : le serveur range ses étapes dans des semestres, que
+/// l'écran ne montre pas. Chaque étape devient son propre groupe, sous l'id de
+/// sa sous-période : la portée « une étape » et ses colonnes en découlent.
+/// Les cellules ne connaissent que les sous-périodes et les évals : rien ne
+/// se perd. Le groupe en cours est sa première étape ouverte.
+List<CotePeriode> etapesAPlat(List<CotePeriode> periodes) {
+  final etapes = <CotePeriode>[];
+  var ordre = 0;
+  for (final periode in periodes) {
+    final ouverte = periode.sousPeriodes.where((sp) => !sp.locked).firstOrNull;
+    for (final sousPeriode in periode.sousPeriodes) {
+      ordre++;
+      etapes.add(
+        CotePeriode(
+          id: sousPeriode.id,
+          ordre: ordre,
+          // Vide : l'écran nomme l'étape (« Étape 2 ») à défaut d'intitulé.
+          libelle: sousPeriode.intitule?.libelle ?? '',
+          courant:
+              periode.courant &&
+              sousPeriode == (ouverte ?? periode.sousPeriodes.first),
+          locked:
+              sousPeriode.locked && (sousPeriode.evaluation?.locked ?? true),
+          sousPeriodes: [sousPeriode],
+          examen: const ColonneExamen.absente(),
+        ),
+      );
+    }
+  }
+  return etapes;
 }
 
 List<T> _list<T>(Object? raw, T Function(Map<String, dynamic>) parse) => [
@@ -117,6 +156,14 @@ CoteSousPeriode _sousPeriode(Map<String, dynamic> json) => CoteSousPeriode(
   ordre: _int(json['ordre']),
   locked: json['locked'] == true,
   intitule: intituleColonneFromJson(json),
+  evaluation: switch (json['evaluation']) {
+    final Map<String, dynamic> eval => CoteEvalEtape(
+      id: _id(eval, 'id'),
+      locked: eval['locked'] == true,
+      intitule: intituleColonneFromJson(eval),
+    ),
+    _ => null,
+  },
 );
 
 CoteRubrique _rubrique(Map<String, dynamic> json) => CoteRubrique(
@@ -132,6 +179,7 @@ CoteCours _cours(Map<String, dynamic> json) => CoteCours(
   branche: json['branche'] as String? ?? '',
   maxJournalier: _int(json['maxJournalier']),
   maxExamen: _int(json['maxExamen']),
+  maxEvalSousPeriode: _int(json['maxEvalSousPeriode']),
 );
 
 CoteEleve _eleve(Map<String, dynamic> json) => CoteEleve(

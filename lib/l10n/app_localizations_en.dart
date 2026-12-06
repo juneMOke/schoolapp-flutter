@@ -20988,6 +20988,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cotePorteeUnTrimestre => 'One term';
 
   @override
+  String get coteDecoupageEtapes => 'Steps';
+
+  @override
+  String get cotePorteeUneEtape => 'One step';
+
+  @override
+  String get cotePorteeLesEtapes => 'All steps';
+
+  @override
+  String coteEtapeLong(int numero) {
+    return 'Step $numero';
+  }
+
+  @override
   String get cotePorteeLesSemestres => 'All semesters';
 
   @override
@@ -21008,6 +21022,598 @@ class AppLocalizationsEn extends AppLocalizations {
   String coteColumnPeriodLong(int numero) {
     return 'Period $numero';
   }
+
+  @override
+  String coteColumnEtape(String name) {
+    return '$name :2';
+  }
+
+  @override
+  String coteColumnEtapeLong(String name) {
+    return '$name: average of both marks';
+  }
+
+  @override
+  String coteColumnStepShort(int numero) {
+    return 'S$numero';
+  }
+
+  @override
+  String coteColumnTe(int numero) {
+    return 'TT$numero';
+  }
+
+  @override
+  String coteColumnTeLong(String name) {
+    return 'Tests total · $name';
+  }
+
+  @override
+  String coteColumnEvalEtape(int numero) {
+    return 'SA$numero';
+  }
+
+  @override
+  String coteColumnEvalEtapeLong(int numero) {
+    return 'Step assessment $numero';
+  }
+
+  @override
+  String get coteCellEtapePartielle =>
+      'Partial step: the missing mark counts as 0';
+
+  @override
+  String get coteLegendEtape => 'Step average (:2)';
+
+  @override
+  String get coteLegendPartielle => 'Partial step';
+
+  @override
+  String get palmaresEyebrow => 'Results';
+
+  @override
+  String get resultatsByStepTitle => 'A class with a report per step';
+
+  @override
+  String get resultatsByStepMessage =>
+      'Its results are not read by period: the Ranking gives them step by step, and for the year.';
+
+  @override
+  String get resultatsByStepOpenPalmares => 'Open the Ranking';
+
+  @override
+  String get palmaresTitle => 'Ranking';
+
+  @override
+  String get palmaresOpen => 'Show the ranking';
+
+  @override
+  String get palmaresMenu => 'Ranking';
+
+  @override
+  String get palmaresScopeYear => 'Year';
+
+  @override
+  String get palmaresScopeLabel => 'Ranking scope';
+
+  @override
+  String get palmaresColStudent => 'Student';
+
+  @override
+  String get palmaresColSex => 'Sex';
+
+  @override
+  String get palmaresColTotal => 'Total';
+
+  @override
+  String get palmaresColPercent => '%';
+
+  @override
+  String get palmaresColPlace => 'Place';
+
+  @override
+  String get palmaresSexMale => 'M';
+
+  @override
+  String get palmaresSexFemale => 'F';
+
+  @override
+  String palmaresPlaceTied(int place) {
+    return '$place tied';
+  }
+
+  @override
+  String get palmaresNotRanked => 'Not ranked';
+
+  @override
+  String palmaresPercentValue(String value) {
+    return '$value %';
+  }
+
+  @override
+  String palmaresMaxTotal(String max) {
+    return 'Max $max';
+  }
+
+  @override
+  String palmaresSummary(int effectif, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      effectif,
+      locale: localeName,
+      other: '$effectif students',
+      one: '1 student',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes ranked',
+      one: '1 ranked',
+      zero: 'none ranked',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String palmaresPartLine(String partie, String branches) {
+    return '$partie: $branches';
+  }
+
+  @override
+  String get palmaresPrint => 'Print the ranking';
+
+  @override
+  String get palmaresPrintFailed =>
+      'The ranking PDF could not be retrieved. Try again.';
+
+  @override
+  String get palmaresIdleTitle => 'Choose a class';
+
+  @override
+  String get palmaresIdleDescription =>
+      'The ranking orders students over the year, a period or a step, subject by subject.';
+
+  @override
+  String get palmaresEmptyTitle => 'No active student';
+
+  @override
+  String get palmaresEmptyDescription =>
+      'This class has no active student to rank.';
+
+  @override
+  String get palmaresNoGridTitle => 'No grading grid';
+
+  @override
+  String get palmaresNoGridDescription =>
+      'This class has no grid yet: no ranking can be computed.';
+
+  @override
+  String get palmaresChangeClass => 'Change class';
+
+  @override
+  String palmaresSelectionSummary(String classe, String portee) {
+    return '$classe · $portee';
+  }
+
+  @override
+  String get coteViewLabel => 'Entry mode';
+
+  @override
+  String get coteViewCourse => 'By subject';
+
+  @override
+  String get coteViewStudent => 'By student (report)';
+
+  @override
+  String get coteCourseBranches => 'Subjects';
+
+  @override
+  String coteCourseBranchesDone(int done, int total) {
+    return '$done / $total complete';
+  }
+
+  @override
+  String coteCourseCount(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String get coteCourseUnitsLabel => 'Step to enter';
+
+  @override
+  String get coteCourseUnitsSubtitle =>
+      'Progress counts the marks entered in every subject.';
+
+  @override
+  String coteCourseUnitProgress(String unit, int percent) {
+    return '$unit · $percent %';
+  }
+
+  @override
+  String coteCourseUnitSemantics(String unit, int percent) {
+    return '$unit, $percent % of the marks entered';
+  }
+
+  @override
+  String coteCourseSheetTitle(String branche, int max, String unit) {
+    return '$branche (/$max) · $unit';
+  }
+
+  @override
+  String get coteCourseColStudent => 'Student';
+
+  @override
+  String get coteCourseColTe => 'Tests total';
+
+  @override
+  String get coteCourseColEval => 'Step evaluation';
+
+  @override
+  String get coteCourseColResult => 'Step average';
+
+  @override
+  String get coteCourseColStatus => 'Status';
+
+  @override
+  String get coteCourseResultHint => 'computed';
+
+  @override
+  String coteCourseNextEmpty(String name) {
+    return 'Go to the empty cell · $name';
+  }
+
+  @override
+  String get coteCourseNextBranch => 'Subject complete · next subject';
+
+  @override
+  String get coteCourseKeys =>
+      'Enter goes down to the next student · Tab moves to the next mark · Esc cancels the typing';
+
+  @override
+  String get coteCourseHalfMark => 'The line marks half of the points.';
+
+  @override
+  String get coteRowComplete => 'Complete';
+
+  @override
+  String get coteRowPartial => 'Partial';
+
+  @override
+  String get coteRowEmpty => 'To enter';
+
+  @override
+  String get coteRowInvalid => 'To fix';
+
+  @override
+  String get coteCourseKpiComplete => 'Complete entries';
+
+  @override
+  String get coteCourseKpiAverage => 'Average';
+
+  @override
+  String get coteCourseKpiBest => 'Highest';
+
+  @override
+  String get coteCourseKpiBelow => 'Below half';
+
+  @override
+  String get coteCourseDistribution => 'Spread of marks';
+
+  @override
+  String get coteCourseDistributionSubtitle =>
+      'Students with a mark, as a % of the points';
+
+  @override
+  String get coteCoursePartialNote =>
+      'Partial: one of the two marks is missing and counts as 0. The average stays visible, the row remains to be finished.';
+
+  @override
+  String get coteCourseNotApplicable =>
+      'This subject has no such mark: nothing to enter here.';
+
+  @override
+  String get coteCourseNoUnit => 'No step to enter in this grid.';
+
+  @override
+  String coteCourseUnitExam(String exam, String group) {
+    return '$exam $group';
+  }
+
+  @override
+  String coteCourseBin(int low, int high) {
+    return '$low–$high';
+  }
+
+  @override
+  String get palmaresKpiAverage => 'Class average';
+
+  @override
+  String palmaresKpiAverageRange(String low, String high) {
+    return 'From $low to $high %';
+  }
+
+  @override
+  String get palmaresKpiPassed => 'Pass (50 % and above)';
+
+  @override
+  String palmaresKpiPassedValue(int passed, int ranked) {
+    return '$passed / $ranked';
+  }
+
+  @override
+  String palmaresKpiPassedFailed(int failed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed students below 50 %',
+      one: '1 student below 50 %',
+      zero: 'None below 50 %',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmaresKpiEffectif => 'Class size';
+
+  @override
+  String palmaresKpiEffectifSub(int girls, int boys, int notRanked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      girls,
+      locale: localeName,
+      other: '$girls girls',
+      one: '1 girl',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      boys,
+      locale: localeName,
+      other: '$boys boys',
+      one: '1 boy',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      notRanked,
+      locale: localeName,
+      other: '$notRanked not ranked',
+      one: '1 not ranked',
+      zero: 'all ranked',
+    );
+    return '$_temp0 · $_temp1 · $_temp2';
+  }
+
+  @override
+  String get palmaresKpiBest => 'Best percentage';
+
+  @override
+  String palmaresKpiAverageOf(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'of the $count ranked students',
+      one: 'of the ranked student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmaresKpiAverageSpread(String low, String high) {
+    return 'Spread: $low – $high %';
+  }
+
+  @override
+  String palmaresKpiPassedIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students pass',
+      one: '1 student passes',
+      zero: 'None pass',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmaresKpiGirls(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count girls',
+      one: '1 girl',
+      zero: 'No girls',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmaresKpiBoys(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count boys',
+      one: '1 boy',
+      zero: 'No boys',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmaresKpiRanked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ranked',
+      one: '1 ranked',
+      zero: 'None ranked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String palmaresKpiNotRanked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count not ranked',
+      one: '1 not ranked',
+      zero: 'All ranked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmaresBranchesBestLegend => 'Best mark';
+
+  @override
+  String get palmaresBranchesHalfLegend => '50 %';
+
+  @override
+  String palmaresBranchesBarSemantics(
+    String branche,
+    String average,
+    String best,
+  ) {
+    return '$branche: average $average %, best mark $best %';
+  }
+
+  @override
+  String get palmaresBranchesTitle => 'Subjects of the class';
+
+  @override
+  String get palmaresBranchesSubtitle =>
+      'Class average per subject, as a % of the points. Tap a bar to rank by that subject.';
+
+  @override
+  String palmaresBranchesStrong(String branche, String value) {
+    return 'Strongest: $branche · $value %';
+  }
+
+  @override
+  String palmaresBranchesWeak(String branche, String value) {
+    return 'Weakest: $branche · $value %';
+  }
+
+  @override
+  String palmaresBranchesBelow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subjects average below 50 %',
+      one: '1 subject averages below 50 %',
+      zero: 'No subject averages below 50 %',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmaresBranchesAverage => 'Class average';
+
+  @override
+  String get palmaresDistributionTitle => 'Spread of percentages';
+
+  @override
+  String get palmaresDistributionSubtitle => 'Ranked students, in 20 % bands';
+
+  @override
+  String palmaresDistributionBin(int low, int high) {
+    return '$low–$high';
+  }
+
+  @override
+  String get palmaresLeadersTitle => 'Top of the class';
+
+  @override
+  String palmaresOrdinal(int place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      place,
+      locale: localeName,
+      other: 'No. $place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get palmaresGridTitle => 'Marks per subject';
+
+  @override
+  String get palmaresGridModeLabel => 'Show in the cells';
+
+  @override
+  String get palmaresGridModeNotes => 'Marks';
+
+  @override
+  String get palmaresGridModePercents => 'Percentages';
+
+  @override
+  String get palmaresGridModeBoth => 'Both';
+
+  @override
+  String get palmaresGridSortHint => 'Tap a subject to rank by that subject.';
+
+  @override
+  String palmaresGridSortedBy(String branche) {
+    return 'Ranked by $branche. Tap it again to go back to the ranking.';
+  }
+
+  @override
+  String palmaresGridSortAction(String branche) {
+    return 'Rank by $branche';
+  }
+
+  @override
+  String get palmaresGridLow => 'Below 50 %';
+
+  @override
+  String get palmaresGridPlace => 'Rank';
+
+  @override
+  String palmaresGridMax(String max) {
+    return '/$max';
+  }
+
+  @override
+  String get palmaresGridNotRankedShort => 'NR';
+
+  @override
+  String palmaresGridTiedShort(int place) {
+    return '$place tie';
+  }
+
+  @override
+  String palmaresGridCode(String code, String branche) {
+    return '$code: $branche';
+  }
+
+  @override
+  String get coteFicheAction => 'Summary sheet';
+
+  @override
+  String get coteFicheBlankShort => 'Blank';
+
+  @override
+  String get coteFicheFilledShort => 'Filled';
+
+  @override
+  String get coteFichesClassBlank => 'All blank sheets of the class';
+
+  @override
+  String get coteFichesClassFilled => 'All filled sheets of the class';
+
+  @override
+  String get resultatsDocumentBusy =>
+      'Another print is being prepared on the server. Try again in a moment.';
+
+  @override
+  String get resultatsDocumentForbidden =>
+      'Your account is not allowed to get this document.';
+
+  @override
+  String get coteFichesUnsent =>
+      'Some marks are not sent yet: a filled sheet will not include them.';
+
+  @override
+  String get coteFicheNoCourse =>
+      'No sheet to print: no course is graded on this grid.';
+
+  @override
+  String get coteFicheFailed =>
+      'The summary sheet could not be retrieved. Try again.';
 
   @override
   String get coteColumnExam => 'Exam';

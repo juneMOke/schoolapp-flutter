@@ -17,8 +17,7 @@ class CoteLineDto {
   Map<String, dynamic> toJson() => <String, dynamic>{
     'studentId': key.studentId,
     'coursId': key.coursId,
-    'sousPeriodeId': key.examen ? null : key.colonneId,
-    'periodeScolaireId': key.examen ? key.colonneId : null,
+    ...key.wireIds,
     'valeur': valeur,
     'updatedAt': EpochIsoHelper.toIso(updatedAtMs),
   };
@@ -76,7 +75,7 @@ class CoteResultDto {
     if (raw is! Map<String, dynamic>) return null;
     final studentId = raw['studentId'];
     final coursId = raw['coursId'];
-    final colonneId = raw['sousPeriodeId'] ?? raw['periodeScolaireId'];
+    final colonneId = CoteNature.fromWire(raw)?.colonneId;
     final outcome = CoteOutcome.tryParse(raw['outcome']);
     if (studentId is! String ||
         coursId is! String ||

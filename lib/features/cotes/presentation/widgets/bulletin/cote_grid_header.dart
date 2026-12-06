@@ -37,7 +37,10 @@ class CoteGroupBand extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  periode.libelle,
+                  CoteLabels.groupLibelle(
+                    AppLocalizations.of(context)!,
+                    periode,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelMedium.copyWith(
@@ -105,12 +108,13 @@ class _HeaderChip extends StatelessWidget {
     final source = column.source;
     final (Color? background, Color ink) = switch (source.kind) {
       _ when column.isMax => (AppColors.coteMaxSurface, AppColors.bleuArdoise),
-      CoteColumnKind.periode => (null, AppColors.textOnDark),
+      CoteColumnKind.periode ||
+      CoteColumnKind.evalEtape => (null, AppColors.textOnDark),
       CoteColumnKind.examen => (
         AppColors.coteExamSurface,
         AppColors.coteExamInk,
       ),
-      CoteColumnKind.totalGroupe => (
+      CoteColumnKind.etape || CoteColumnKind.totalGroupe => (
         AppColors.bleuArdoiseSoft,
         AppColors.bleuProfond,
       ),

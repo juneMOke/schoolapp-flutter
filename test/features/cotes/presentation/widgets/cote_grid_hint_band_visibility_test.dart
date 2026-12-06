@@ -34,7 +34,7 @@ void main() {
                   studentId: 'e1',
                   coursId: 'c${index ~/ 3}',
                   colonneId: 'P1',
-                  examen: false,
+                  nature: CoteNature.sousPeriode,
                 ),
                 calculee: 12.5,
               ),

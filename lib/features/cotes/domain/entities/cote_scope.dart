@@ -1,12 +1,16 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
+import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 
 /// Ce que l'écran montre : une colonne, un groupe (semestre ou trimestre), ou
 /// toute l'année. Un filtre local : aucun rechargement.
 enum CotePortee { colonne, groupe, annee }
 
-enum CoteColumnKind { periode, examen, totalGroupe }
+/// [periode] : une étape saisie (son « total épreuves » si la grille a une
+/// éval d'étape) ; [evalEtape] : l'éval de l'étape ; [etape] : la moyenne des
+/// deux, calculée ; [examen] ; [totalGroupe] : le total d'une période.
+enum CoteColumnKind { periode, evalEtape, etape, examen, totalGroupe }
 
 /// La portée et sa cible : l'id de la colonne, celui de la période, ou rien
 /// pour l'année.
@@ -40,6 +44,13 @@ class CoteColumn extends Equatable {
 
   final IntituleColonne? intitule;
 
+  /// Pour [CoteColumnKind.evalEtape] et [CoteColumnKind.etape] : l'id de la
+  /// colonne « total épreuves » de la même étape.
+  final String? sousPeriodeId;
+
+  /// Pour une étape : l'id de son éval, quand la grille en a une.
+  final String? evalId;
+
   const CoteColumn({
     required this.id,
     required this.kind,
@@ -49,17 +60,37 @@ class CoteColumn extends Equatable {
     required this.sousPeriodeCount,
     this.groupHasExamen = true,
     this.intitule,
+    this.sousPeriodeId,
+    this.evalId,
   });
 
-  bool get isInput => kind != CoteColumnKind.totalGroupe;
+  bool get isInput =>
+      kind != CoteColumnKind.totalGroupe && kind != CoteColumnKind.etape;
   bool get isExamen => kind == CoteColumnKind.examen;
+  bool get isEvalEtape => kind == CoteColumnKind.evalEtape;
+  bool get isGroupTotal => kind == CoteColumnKind.totalGroupe;
 
-  /// Faux pour l'examen d'un cours qui n'en a pas : pas de cellule, et rien
-  /// dans les notes attendues ni dans les maxima.
-  bool appliesTo(CoteCours cours) => !isExamen || cours.hasExamen;
+  /// Une colonne calculée, en lecture seule.
+  bool get isComputed => !isInput;
+
+  /// La nature au fil d'une colonne saisissable.
+  CoteNature get nature => switch (kind) {
+    CoteColumnKind.examen => CoteNature.examen,
+    CoteColumnKind.evalEtape => CoteNature.evalEtape,
+    _ => CoteNature.sousPeriode,
+  };
+
+  /// Faux pour l'examen ou l'éval d'étape d'un cours qui n'en a pas : pas de
+  /// cellule, et rien dans les notes attendues ni dans les maxima.
+  bool appliesTo(CoteCours cours) => switch (kind) {
+    CoteColumnKind.examen => cours.hasExamen,
+    CoteColumnKind.evalEtape => cours.hasEvalEtape,
+    _ => true,
+  };
 
   int maxFor(CoteCours cours) => switch (kind) {
-    CoteColumnKind.periode => cours.maxJournalier,
+    CoteColumnKind.periode || CoteColumnKind.etape => cours.maxJournalier,
+    CoteColumnKind.evalEtape => cours.maxEvalSousPeriode,
     CoteColumnKind.examen => cours.maxExamen,
     CoteColumnKind.totalGroupe =>
       sousPeriodeCount * cours.maxJournalier +
@@ -76,5 +107,7 @@ class CoteColumn extends Equatable {
     sousPeriodeCount,
     groupHasExamen,
     intitule,
+    sousPeriodeId,
+    evalId,
   ];
 }

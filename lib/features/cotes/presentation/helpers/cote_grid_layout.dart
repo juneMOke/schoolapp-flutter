@@ -75,7 +75,7 @@ class CoteGridMetrics {
             : AppDimensions.coteTotalColumn);
     final centerWidth = coteGridColumns(columns).fold<double>(0, (sum, column) {
       if (column.isMax) return sum + maxWidth;
-      return sum + (column.source.isInput ? noteWidth : groupWidth);
+      return sum + (column.source.isGroupTotal ? groupWidth : noteWidth);
     });
     final room = width - centerWidth - totalWidth;
     return CoteGridMetrics._(
@@ -96,7 +96,7 @@ class CoteGridMetrics {
 
   double widthOf(CoteGridColumn column) {
     if (column.isMax) return maxWidth;
-    return column.source.isInput ? noteWidth : groupWidth;
+    return column.source.isGroupTotal ? groupWidth : noteWidth;
   }
 
   /// Sous cette largeur, la zone des notes défile de côté.

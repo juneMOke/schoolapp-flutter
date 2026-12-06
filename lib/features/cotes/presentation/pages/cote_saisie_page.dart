@@ -26,6 +26,7 @@ import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_save_cubit.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_selection.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_saisie_address.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_query.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/selection/cote_scope_bar.dart';
@@ -68,6 +69,9 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
   /// vient avec la largeur, et dans l'adresse.
   late CoteStudentQuery _studentQuery;
 
+  /// La vue, le cours et l'étape de la saisie par cours, dans l'adresse.
+  late CoteCourseSelection _selection;
+
   @override
   void initState() {
     super.initState();
@@ -83,6 +87,8 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
     final router = _router;
     _studentQuery = CoteSaisieAddress.queryOf(router)
       ..addListener(() => _write(CoteSaisieAddress.ofQuery(_studentQuery)));
+    _selection = CoteSaisieAddress.selectionOf(router)
+      ..addListener(() => _write(CoteSaisieAddress.ofSelection(_selection)));
     final classroomId = router == null
         ? null
         : LocationQuery.read(router, CoteSaisieAddress.classe);
@@ -115,6 +121,7 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _studentQuery.dispose();
+    _selection.dispose();
     super.dispose();
   }
 
@@ -158,6 +165,7 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
     _flush();
     // Une autre classe, une autre liste : la recherche repart de zéro.
     _studentQuery.reset();
+    _selection.resetPlace();
     _write({
       ...CoteSaisieAddress.cleared,
       CoteSaisieAddress.classe: classroom.id,
@@ -406,6 +414,7 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
         classroomName: _nameOf(classrooms, bloc.classroomId),
         onStudentChanged: _flush,
         studentQuery: _studentQuery,
+        selection: _selection,
       ),
     };
   }

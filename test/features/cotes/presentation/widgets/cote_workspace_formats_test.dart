@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_save_cubit.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_selection.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_note_cell.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_panel.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_picker.dart';
@@ -27,6 +28,8 @@ Future<(CoteSaisieBloc, CoteSaveCubit)> _pump(
   CoteScope? scope,
   List<CoteCell> cells = const [],
 }) async {
+  final selection = CoteCourseSelection(view: CoteSaisieView.eleve);
+  addTearDown(selection.dispose);
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -76,7 +79,9 @@ Future<(CoteSaisieBloc, CoteSaveCubit)> _pump(
                       );
                     },
                   ),
-                  const CoteWorkspace(classroomName: '7e A'),
+                  // La vue par cours a sa propre suite
+                  // (cote_course_view_test) : ici, le bulletin.
+                  CoteWorkspace(classroomName: '7e A', selection: selection),
                 ],
               ),
             ),
