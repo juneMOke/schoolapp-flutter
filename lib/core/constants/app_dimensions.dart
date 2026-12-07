@@ -2163,4 +2163,18 @@ class AppDimensions {
   /// La fenêtre des fiches centralisatrices.
   static const coteFicheDialogPinnedMin = 220.0;
   static const coteFicheBusyIndicator = 20.0;
+
+  /// Résultats ▸ Bulletins : les cartes d'étape, puis le tableau des
+  /// bulletins scellés (en cartes sous `AppBreakpoints.dataTableCardsMax`).
+  static const bulletinsStepCardMinWidth = 220.0;
+  static const bulletinsSkeletonRows = 6;
+  static const bulletinsTableMinWidth = 760.0;
+  static const bulletinsColPlace = 96.0;
+  static const bulletinsColPercent = 110.0;
+  static const bulletinsColNumber = 200.0;
+  static const bulletinsColSealedOn = 130.0;
+  static const bulletinsColAction = 120.0;
+  static const bulletinsRankBadgeMinWidth = 40.0;
+  static const bulletinsRankBadgeHeight = 26.0;
+  static const bulletinsSelectedBorder = 2.0;
 }

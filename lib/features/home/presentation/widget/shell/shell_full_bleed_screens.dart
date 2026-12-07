@@ -41,6 +41,7 @@ const Set<String> shellFullBleedSubMenuIds = {
   MenuConstants.resultatsClasseId,
   MenuConstants.resultatsSaisieId,
   MenuConstants.resultatsPalmaresId,
+  MenuConstants.resultatsBulletinsId,
   MenuConstants.documentsStudentId,
   MenuConstants.configurationSchoolId,
   MenuConstants.hrPayrollDashboardId,

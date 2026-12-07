@@ -126,6 +126,7 @@ const Map<String, String> _constants = {
   'resultatsClasseId': 'resultats-classe',
   'resultatsSaisieId': 'resultats-saisie',
   'resultatsPalmaresId': 'resultats-palmares',
+  'resultatsBulletinsId': 'resultats-bulletins',
   'documentsStudentId': 'documents-eleve',
   'configurationSchoolId': 'settings',
 };

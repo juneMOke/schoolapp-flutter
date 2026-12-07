@@ -1016,4 +1016,23 @@ class AppColors {
 
   /// Ombre des cartes et panneaux (texte 5 %).
   static const treasuryCardShadow = Color(0x0D2C2A26);
+
+  // ── Résultats ▸ Bulletins ─────────────────────────────────────────────────
+  /// « Scellée » : le vert savane, son voile et son encre sombre.
+  static const bulletinSealedSoft = Color(0xFFE8F0EA);
+  static const bulletinSealedInk = Color(0xFF2F5439);
+
+  /// « À clôturer », « Incomplète » et le bandeau de clôture : la terre cuite.
+  static const bulletinNextSoft = terreCuiteSoft;
+  static const bulletinNextInk = terreCuiteDark;
+
+  /// « Pas encore ».
+  static const bulletinLaterSoft = papier;
+  static const bulletinLaterInk = textSecondary;
+
+  /// Les trois premières places en plein, les autres en voile, les non
+  /// classés en gris.
+  static const bulletinPodium = bleuProfond;
+  static const bulletinRankSoft = bleuArdoiseSoft;
+  static const bulletinUnrankedSoft = border;
 }

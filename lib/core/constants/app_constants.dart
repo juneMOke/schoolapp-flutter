@@ -580,6 +580,29 @@ class AppConstants {
   static const String fichesCentralisatricesClasseEndpoint =
       '/api/v1/academics/classes/{classroomId}/fiches-centralisatrices.pdf';
 
+  /// Les bulletins d'une classe (`classroomId`, puis `sousPeriodeId` ou
+  /// `periodeScolaireId`) : un par élève, scellé si `editiqueDocumentId` est
+  /// posé. `academics.result.read`.
+  static const String bulletinsEndpoint = '/api/v1/academics/bulletins';
+
+  /// Clôture d'une étape ou d'une période (sans corps) : un bulletin scellé
+  /// et numéroté par élève actif. `academics.grade.seal` + `editique.write`.
+  static const String bulletinsClotureEndpoint =
+      '/api/v1/academics/bulletins/cloturer';
+
+  /// La pièce scellée d'un bulletin, octet pour octet.
+  static const String bulletinPdfEndpoint =
+      '/api/v1/academics/bulletins/{id}/pdf';
+
+  /// Toutes les pièces d'une étape ou d'une période, assemblées (pas de
+  /// nouveau numéro).
+  static const String bulletinsClassePdfEndpoint =
+      '/api/v1/academics/bulletins/classe.pdf';
+
+  /// La clôture est synchrone : un PDF scellé par élève (~1 s chacun). Le
+  /// proxy peut couper avant ; l'écran relit alors l'état.
+  static const Duration bulletinsClotureTimeout = Duration(seconds: 180);
+
   // ─── Schedule (emploi du temps) ────────────────────────────────────────────
   /// Emploi du temps de l'enseignant connecté (résolu via le JWT).
   static const String myTimetableEndpoint = '/api/v1/schedule/my-timetable';

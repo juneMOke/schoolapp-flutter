@@ -28649,4 +28649,340 @@ class AppLocalizationsEn extends AppLocalizations {
   String expenseTrendCurrencyGap(String currency, String reason) {
     return '$currency: $reason';
   }
+
+  @override
+  String get bulletinsMenu => 'Report cards';
+
+  @override
+  String get bulletinsEyebrow => 'Results';
+
+  @override
+  String get bulletinsTitle => 'Report cards';
+
+  @override
+  String get bulletinsOpen => 'View report cards';
+
+  @override
+  String bulletinsSelectionSummary(String classe, String detail) {
+    return '$classe · $detail';
+  }
+
+  @override
+  String get bulletinsUnitByStage => 'report card per stage';
+
+  @override
+  String get bulletinsUnitByPeriod => 'report card per term';
+
+  @override
+  String get bulletinsIdleTitle => 'Choose a class';
+
+  @override
+  String get bulletinsIdleDescription =>
+      'Close a stage to seal one report card per student, then open or print the sealed report cards.';
+
+  @override
+  String get bulletinsStepsTitleStages => 'The class\'s stages';
+
+  @override
+  String get bulletinsStepsTitlePeriods => 'The class\'s terms';
+
+  @override
+  String get bulletinsStepsRuleStages =>
+      'Stages are closed in order. Closing seals one report card per student and freezes the marks up to that stage.';
+
+  @override
+  String get bulletinsStepsRulePeriods =>
+      'Closing a term seals one report card per student and freezes its marks.';
+
+  @override
+  String bulletinsStageLabel(int n) {
+    return 'Stage $n';
+  }
+
+  @override
+  String bulletinsPeriodLabel(int n) {
+    return 'Term $n';
+  }
+
+  @override
+  String get bulletinsBadgeSealed => 'Sealed';
+
+  @override
+  String get bulletinsBadgePartial => 'Incomplete';
+
+  @override
+  String get bulletinsBadgeNext => 'To close';
+
+  @override
+  String get bulletinsBadgeLater => 'Not yet';
+
+  @override
+  String bulletinsDetailSealed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sealed report cards',
+      one: '1 sealed report card',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsDetailPartial(int sealed, int total) {
+    return '$sealed / $total students sealed';
+  }
+
+  @override
+  String get bulletinsDetailNext => 'Marks open · next to close';
+
+  @override
+  String get bulletinsDetailOpen => 'Marks open';
+
+  @override
+  String bulletinsDetailLater(int n) {
+    return 'After stage $n';
+  }
+
+  @override
+  String bulletinsNextLine(String label) {
+    return 'Next stage to close: $label. The following stages wait until it is sealed.';
+  }
+
+  @override
+  String bulletinsPeriodLine(String label) {
+    return '$label has no sealed report cards yet.';
+  }
+
+  @override
+  String bulletinsResumeLine(String label, int sealed, int total) {
+    return '$label is incomplete: $sealed of $total students have their report card. Resuming seals the missing ones.';
+  }
+
+  @override
+  String bulletinsCloseStage(int n) {
+    return 'Close stage $n';
+  }
+
+  @override
+  String bulletinsClosePeriod(String label) {
+    return 'Close: $label';
+  }
+
+  @override
+  String get bulletinsResumeAction => 'Resume closing';
+
+  @override
+  String get bulletinsClerkNote =>
+      'Closing is reserved for management and academic administration. You can open and print the sealed report cards.';
+
+  @override
+  String bulletinsDone(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count report cards issued',
+      one: '1 report card issued',
+      zero: 'no new report card',
+    );
+    return '$label sealed: $_temp0.';
+  }
+
+  @override
+  String bulletinsDoneRange(String first, String last) {
+    return 'No. $first to $last.';
+  }
+
+  @override
+  String bulletinsDoneSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students already had a report card.',
+      one: '1 student already had a report card.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsRunning =>
+      'Closing in progress: a report card is sealed for each student. Do not close the screen.';
+
+  @override
+  String get bulletinsClosePreviousOpen =>
+      'The previous stage is not sealed yet: close it first.';
+
+  @override
+  String get bulletinsCloseInProgress =>
+      'A closing of this class is already in progress. The status has been reloaded.';
+
+  @override
+  String get bulletinsCloseUncertain =>
+      'The server\'s answer did not arrive. The status has been reloaded: if the stage is incomplete, resume closing.';
+
+  @override
+  String get bulletinsCloseForbidden => 'Your account is not allowed to close.';
+
+  @override
+  String get bulletinsCloseRefused => 'The closing was refused.';
+
+  @override
+  String bulletinsDialogTitleStage(int n, String classe) {
+    return 'Close stage $n of $classe?';
+  }
+
+  @override
+  String bulletinsDialogTitlePeriod(String label, String classe) {
+    return 'Close “$label” of $classe?';
+  }
+
+  @override
+  String bulletinsDialogTitleResume(String label, String classe) {
+    return 'Resume closing “$label” of $classe?';
+  }
+
+  @override
+  String bulletinsDialogEmit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'each of the $count students',
+      one: 'the student',
+    );
+    return 'A numbered, sealed report card is issued for $_temp0, unranked ones included.';
+  }
+
+  @override
+  String get bulletinsDialogEmitAll =>
+      'A numbered, sealed report card is issued for each student, unranked ones included.';
+
+  @override
+  String get bulletinsDialogEmitResume =>
+      'A report card is sealed for each student who has none yet; report cards already sealed do not change.';
+
+  @override
+  String bulletinsDialogFreezeStages(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The marks of stages 1 to $n are frozen.',
+      one: 'The marks of stage 1 are frozen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsDialogFreezePeriod(String label) {
+    return 'The marks of “$label” are frozen.';
+  }
+
+  @override
+  String get bulletinsDialogIrreversible =>
+      'This cannot be undone. A forgotten mark can no longer be entered.';
+
+  @override
+  String get bulletinsDialogWait =>
+      'Allow about one second per student; do not close the screen.';
+
+  @override
+  String bulletinsListTitle(String label) {
+    return 'Report cards · $label';
+  }
+
+  @override
+  String bulletinsListSummary(int classes, int unranked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes ranked',
+      one: '1 ranked',
+      zero: 'none ranked',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      unranked,
+      locale: localeName,
+      other: '$unranked unranked',
+      one: '1 unranked',
+      zero: 'no unranked',
+    );
+    return '$_temp0 · $_temp1 · in ranking order';
+  }
+
+  @override
+  String get bulletinsPrintClass => 'Print the whole class';
+
+  @override
+  String get bulletinsOpenBulletin => 'Open';
+
+  @override
+  String bulletinsOpenA11y(String name) {
+    return 'Open $name\'s report card';
+  }
+
+  @override
+  String get bulletinsColPlace => 'Rank';
+
+  @override
+  String get bulletinsColStudent => 'Student';
+
+  @override
+  String get bulletinsColPercent => '%';
+
+  @override
+  String get bulletinsColNumber => 'Report card no.';
+
+  @override
+  String get bulletinsColSealedOn => 'Sealed on';
+
+  @override
+  String get bulletinsNotRanked => 'Unranked';
+
+  @override
+  String get bulletinsNotRankedShort => 'UR';
+
+  @override
+  String bulletinsRank(int rank) {
+    return '#$rank';
+  }
+
+  @override
+  String bulletinsPercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String bulletinsEmptyTitle(String label) {
+    return 'No sealed report card: $label';
+  }
+
+  @override
+  String get bulletinsEmptyCanClose =>
+      'Close it to seal one report card per student.';
+
+  @override
+  String get bulletinsEmptyClerk =>
+      'Management closes it to seal the report cards.';
+
+  @override
+  String get bulletinsEmptyWaitPrevious =>
+      'The previous stage must be sealed first.';
+
+  @override
+  String get bulletinsNoUnitsTitle => 'No stage or term';
+
+  @override
+  String get bulletinsNoUnitsDescription =>
+      'This class has no breakdown of the year yet: no report card can be sealed.';
+
+  @override
+  String get bulletinsChangeClass => 'Change class';
+
+  @override
+  String get bulletinsPrintFailed =>
+      'The PDF could not be obtained. Try again.';
+
+  @override
+  String get bulletinsNothingSealed => 'No sealed report card to print.';
+
+  @override
+  String get bulletinsViewerTitle => 'Report card';
 }

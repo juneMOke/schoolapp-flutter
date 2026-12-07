@@ -255,4 +255,18 @@ class AppTypography {
     fontWeight: FontWeight.w700,
     fontFeatures: [FontFeature.tabularFigures()],
   );
+
+  /// Résultats ▸ Bulletins : les titres de section, en Lora comme la
+  /// maquette (« Les étapes de la classe », « Bulletins · Étape n »).
+  static const bulletinsSectionTitle = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+  );
+
+  static const bulletinsListTitle = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 20,
+    fontWeight: FontWeight.w700,
+  );
 }

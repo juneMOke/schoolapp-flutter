@@ -28826,4 +28826,347 @@ class AppLocalizationsFr extends AppLocalizations {
   String expenseTrendCurrencyGap(String currency, String reason) {
     return '$currency : $reason';
   }
+
+  @override
+  String get bulletinsMenu => 'Bulletins';
+
+  @override
+  String get bulletinsEyebrow => 'Résultats';
+
+  @override
+  String get bulletinsTitle => 'Bulletins';
+
+  @override
+  String get bulletinsOpen => 'Voir les bulletins';
+
+  @override
+  String bulletinsSelectionSummary(String classe, String detail) {
+    return '$classe · $detail';
+  }
+
+  @override
+  String get bulletinsUnitByStage => 'bulletin par étape';
+
+  @override
+  String get bulletinsUnitByPeriod => 'bulletin par période';
+
+  @override
+  String get bulletinsIdleTitle => 'Choisissez une classe';
+
+  @override
+  String get bulletinsIdleDescription =>
+      'Clôturez une étape pour sceller un bulletin par élève, puis ouvrez ou imprimez les bulletins scellés.';
+
+  @override
+  String get bulletinsStepsTitleStages => 'Les étapes de la classe';
+
+  @override
+  String get bulletinsStepsTitlePeriods => 'Les périodes de la classe';
+
+  @override
+  String get bulletinsStepsRuleStages =>
+      'Une étape se clôture dans l\'ordre. La clôture scelle un bulletin par élève et fige les notes jusqu\'à cette étape.';
+
+  @override
+  String get bulletinsStepsRulePeriods =>
+      'La clôture d\'une période scelle un bulletin par élève et fige ses notes.';
+
+  @override
+  String bulletinsStageLabel(int n) {
+    return 'Étape $n';
+  }
+
+  @override
+  String bulletinsPeriodLabel(int n) {
+    return 'Période $n';
+  }
+
+  @override
+  String get bulletinsBadgeSealed => 'Scellée';
+
+  @override
+  String get bulletinsBadgePartial => 'Incomplète';
+
+  @override
+  String get bulletinsBadgeNext => 'À clôturer';
+
+  @override
+  String get bulletinsBadgeLater => 'Pas encore';
+
+  @override
+  String bulletinsDetailSealed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bulletins scellés',
+      one: '1 bulletin scellé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsDetailPartial(int sealed, int total) {
+    return '$sealed / $total élèves scellés';
+  }
+
+  @override
+  String get bulletinsDetailNext => 'Notes ouvertes · prochaine à clôturer';
+
+  @override
+  String get bulletinsDetailOpen => 'Notes ouvertes';
+
+  @override
+  String bulletinsDetailLater(int n) {
+    return 'Après l\'étape $n';
+  }
+
+  @override
+  String bulletinsNextLine(String label) {
+    return 'Prochaine étape à clôturer : $label. Les étapes suivantes attendent son scellement.';
+  }
+
+  @override
+  String bulletinsPeriodLine(String label) {
+    return '$label n\'a pas encore de bulletins scellés.';
+  }
+
+  @override
+  String bulletinsResumeLine(String label, int sealed, int total) {
+    return '$label est incomplète : $sealed élèves sur $total ont leur bulletin. La reprise scelle ceux qui manquent.';
+  }
+
+  @override
+  String bulletinsCloseStage(int n) {
+    return 'Clôturer l\'étape $n';
+  }
+
+  @override
+  String bulletinsClosePeriod(String label) {
+    return 'Clôturer : $label';
+  }
+
+  @override
+  String get bulletinsResumeAction => 'Reprendre la clôture';
+
+  @override
+  String get bulletinsClerkNote =>
+      'La clôture est réservée à la direction et à l\'administration académique. Vous pouvez ouvrir et imprimer les bulletins scellés.';
+
+  @override
+  String bulletinsDone(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bulletins émis',
+      one: '1 bulletin émis',
+      zero: 'aucun nouveau bulletin',
+    );
+    return '$label scellée : $_temp0.';
+  }
+
+  @override
+  String bulletinsDoneRange(String first, String last) {
+    return 'N° $first à $last.';
+  }
+
+  @override
+  String bulletinsDoneSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves avaient déjà leur bulletin.',
+      one: '1 élève avait déjà son bulletin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsRunning =>
+      'Clôture en cours : un bulletin est scellé pour chaque élève. Ne fermez pas l\'écran.';
+
+  @override
+  String get bulletinsClosePreviousOpen =>
+      'L\'étape précédente n\'est pas encore scellée : clôturez-la d\'abord.';
+
+  @override
+  String get bulletinsCloseInProgress =>
+      'Une clôture de cette classe est déjà en cours. L\'état vient d\'être relu.';
+
+  @override
+  String get bulletinsCloseUncertain =>
+      'La réponse du serveur n\'est pas arrivée. L\'état vient d\'être relu : si l\'étape est incomplète, reprenez la clôture.';
+
+  @override
+  String get bulletinsCloseForbidden =>
+      'Votre compte n\'a pas le droit de clôturer.';
+
+  @override
+  String get bulletinsCloseRefused => 'La clôture a été refusée.';
+
+  @override
+  String bulletinsDialogTitleStage(int n, String classe) {
+    return 'Clôturer l\'étape $n de $classe ?';
+  }
+
+  @override
+  String bulletinsDialogTitlePeriod(String label, String classe) {
+    return 'Clôturer « $label » de $classe ?';
+  }
+
+  @override
+  String bulletinsDialogTitleResume(String label, String classe) {
+    return 'Reprendre la clôture « $label » de $classe ?';
+  }
+
+  @override
+  String bulletinsDialogEmit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'chacun des $count élèves',
+      one: 'l\'élève',
+    );
+    return 'Un bulletin numéroté et scellé est émis pour $_temp0, non classés compris.';
+  }
+
+  @override
+  String get bulletinsDialogEmitAll =>
+      'Un bulletin numéroté et scellé est émis pour chaque élève, non classés compris.';
+
+  @override
+  String get bulletinsDialogEmitResume =>
+      'Un bulletin est scellé pour chaque élève qui n\'en a pas encore ; les bulletins déjà scellés ne changent pas.';
+
+  @override
+  String bulletinsDialogFreezeStages(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Les notes des étapes 1 à $n sont figées.',
+      one: 'Les notes de l\'étape 1 sont figées.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsDialogFreezePeriod(String label) {
+    return 'Les notes de « $label » sont figées.';
+  }
+
+  @override
+  String get bulletinsDialogIrreversible =>
+      'Ce geste ne s\'annule pas. Une note oubliée ne pourra plus être saisie.';
+
+  @override
+  String get bulletinsDialogWait =>
+      'Comptez environ une seconde par élève ; ne fermez pas l\'écran.';
+
+  @override
+  String bulletinsListTitle(String label) {
+    return 'Bulletins · $label';
+  }
+
+  @override
+  String bulletinsListSummary(int classes, int unranked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classés',
+      one: '1 classé',
+      zero: 'aucun classé',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      unranked,
+      locale: localeName,
+      other: '$unranked non classés',
+      one: '1 non classé',
+      zero: 'aucun non classé',
+    );
+    return '$_temp0 · $_temp1 · dans l\'ordre du palmarès';
+  }
+
+  @override
+  String get bulletinsPrintClass => 'Imprimer toute la classe';
+
+  @override
+  String get bulletinsOpenBulletin => 'Ouvrir';
+
+  @override
+  String bulletinsOpenA11y(String name) {
+    return 'Ouvrir le bulletin de $name';
+  }
+
+  @override
+  String get bulletinsColPlace => 'Place';
+
+  @override
+  String get bulletinsColStudent => 'Élève';
+
+  @override
+  String get bulletinsColPercent => '%';
+
+  @override
+  String get bulletinsColNumber => 'N° de bulletin';
+
+  @override
+  String get bulletinsColSealedOn => 'Scellé le';
+
+  @override
+  String get bulletinsNotRanked => 'Non classé';
+
+  @override
+  String get bulletinsNotRankedShort => 'NC';
+
+  @override
+  String bulletinsRank(int rank) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rank,
+      locale: localeName,
+      other: '${rank}e',
+      one: '1er',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsPercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String bulletinsEmptyTitle(String label) {
+    return 'Aucun bulletin scellé : $label';
+  }
+
+  @override
+  String get bulletinsEmptyCanClose =>
+      'Clôturez-la pour sceller un bulletin par élève.';
+
+  @override
+  String get bulletinsEmptyClerk =>
+      'La direction la clôture pour sceller les bulletins.';
+
+  @override
+  String get bulletinsEmptyWaitPrevious =>
+      'L\'étape précédente doit d\'abord être scellée.';
+
+  @override
+  String get bulletinsNoUnitsTitle => 'Aucune étape ni période';
+
+  @override
+  String get bulletinsNoUnitsDescription =>
+      'Cette classe n\'a pas encore de découpage de l\'année : aucun bulletin ne peut être scellé.';
+
+  @override
+  String get bulletinsChangeClass => 'Changer de classe';
+
+  @override
+  String get bulletinsPrintFailed =>
+      'Le PDF n\'a pas pu être obtenu. Réessayez.';
+
+  @override
+  String get bulletinsNothingSealed => 'Aucun bulletin scellé à imprimer.';
+
+  @override
+  String get bulletinsViewerTitle => 'Bulletin';
 }

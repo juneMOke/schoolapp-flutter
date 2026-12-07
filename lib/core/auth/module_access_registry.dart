@@ -287,6 +287,13 @@ const ModuleAccess kTreasuryRegisterWriteAccess = ModuleAccess([
 /// caissière ou le promoteur (`POST /treasury/days/{date}/closures…`).
 const ModuleAccess kTreasuryCloseAccess = ModuleAccess([Perm.treasuryClose]);
 
+/// Clôturer une étape ou une période : sceller un bulletin numéroté par élève.
+/// Les deux droits, comme le serveur (direction, administration académique).
+const ModuleAccess kBulletinsClotureAccess = ModuleAccess([
+  Perm.academicsGradeSeal,
+  Perm.editiqueWrite,
+], requiresAll: true);
+
 /// Toutes les actions d'écriture gardées, avec le libellé qui sert aux
 /// messages d'échec. Énumérées pour qu'un test puisse vérifier qu'aucune n'est
 /// hors de portée de tous les rôles.
@@ -295,6 +302,7 @@ const Map<String, ModuleAccess> kGuardedWriteActions = {
   'encaisser un paiement': kPaymentCollectAccess,
   'encaisser une vente boutique': kBoutiqueCollectAccess,
   'émettre une pièce': ModuleAccess([Perm.editiqueWrite]),
+  'clôturer une étape (bulletins)': kBulletinsClotureAccess,
   'enregistrer un appel': kAttendanceRecordAccess,
   'corriger un appel d\'un jour révolu': kAttendanceAmendAccess,
   'instruire un cas disciplinaire': kDisciplineInstructAccess,
@@ -470,6 +478,9 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     MenuConstants.resultatsClasseId: ModuleAccess([Perm.academicsResultRead]),
     MenuConstants.resultatsSaisieId: ModuleAccess([Perm.academicsGradeEnter]),
     MenuConstants.resultatsPalmaresId: ModuleAccess([Perm.academicsResultRead]),
+    MenuConstants.resultatsBulletinsId: ModuleAccess([
+      Perm.academicsResultRead,
+    ]),
   },
   MenuConstants.documentsMenuId: {
     MenuConstants.documentsStudentId: ModuleAccess([Perm.editiqueRead]),

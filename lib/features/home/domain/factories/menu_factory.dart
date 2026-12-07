@@ -507,8 +507,8 @@ class MenuFactory {
     );
   }
 
-  /// Menu Résultats : la saisie des notes, les résultats par classe, puis le
-  /// palmarès.
+  /// Menu Résultats : la saisie des notes, les résultats par classe, le
+  /// palmarès, puis les bulletins scellés.
   static MenuItem _createResultatsMenu(AppLocalizations l10n) {
     return MenuItem(
       id: MenuConstants.resultatsMenuId,
@@ -529,6 +529,11 @@ class MenuFactory {
           id: MenuConstants.resultatsPalmaresId,
           title: l10n.palmaresMenu,
           route: AppRoutesNames.resultatsPalmares,
+        ),
+        SubMenuItem(
+          id: MenuConstants.resultatsBulletinsId,
+          title: l10n.bulletinsMenu,
+          route: AppRoutesNames.resultatsBulletins,
         ),
       ],
     );
