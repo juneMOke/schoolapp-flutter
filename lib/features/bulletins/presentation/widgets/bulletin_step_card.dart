@@ -19,7 +19,8 @@ class BulletinStepCard extends StatelessWidget {
   final bool next;
 
   /// Le numéro de l'étape d'avant, pour « Après l'étape n ».
-  final int? previousNumero;
+  /// La case d'avant, pour dire ce qu'une case « Pas encore » attend.
+  final BulletinUnite? previous;
 
   /// L'effectif de la classe, pour « n / effectif » d'une étape partielle.
   final int effectif;
@@ -32,7 +33,7 @@ class BulletinStepCard extends StatelessWidget {
     required this.next,
     required this.effectif,
     required this.onTap,
-    this.previousNumero,
+    this.previous,
   });
 
   @override
@@ -109,7 +110,7 @@ class BulletinStepCard extends StatelessWidget {
           AppColors.bulletinNextSoft,
           AppColors.bulletinNextInk,
         ),
-        Scellement.aucun when next || !unite.etape => (
+        Scellement.aucun when next => (
           l10n.bulletinsBadgeNext,
           AppColors.bulletinNextSoft,
           AppColors.bulletinNextInk,
@@ -128,8 +129,11 @@ class BulletinStepCard extends StatelessWidget {
       effectif,
     ),
     Scellement.aucun when next => l10n.bulletinsDetailNext,
-    Scellement.aucun => switch (previousNumero) {
-      final n? when unite.etape => l10n.bulletinsDetailLater(n),
+    Scellement.aucun => switch (previous) {
+      final p? when p.etape => l10n.bulletinsDetailLater(p.numero),
+      final p? => l10n.bulletinsDetailLaterPeriod(
+        BulletinsFormat.unite(l10n, p),
+      ),
       _ => l10n.bulletinsDetailOpen,
     },
   };

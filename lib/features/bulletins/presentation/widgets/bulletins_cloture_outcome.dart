@@ -67,7 +67,9 @@ class BulletinsClotureOutcome extends StatelessWidget {
   }
 
   String _failure(AppLocalizations l10n) => switch (state.failure) {
-    ClotureFailure.previousOpen => l10n.bulletinsClosePreviousOpen,
+    ClotureFailure.previousOpen => l10n.bulletinsClosePreviousOpen(
+      unites.parEtape ? 'stage' : 'period',
+    ),
     ClotureFailure.inProgress => l10n.bulletinsCloseInProgress,
     ClotureFailure.uncertain => l10n.bulletinsCloseUncertain,
     ClotureFailure.forbidden => l10n.bulletinsCloseForbidden,

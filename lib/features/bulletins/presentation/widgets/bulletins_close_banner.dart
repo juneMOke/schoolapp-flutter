@@ -81,7 +81,7 @@ class BulletinsCloseBanner extends StatelessWidget {
         ? l10n.bulletinsResumeLine(label, target.bulletinsScelles, effectif)
         : target.etape
         ? l10n.bulletinsNextLine(label)
-        : l10n.bulletinsPeriodLine(label);
+        : l10n.bulletinsPeriodNextLine(label);
     final action = resume
         ? l10n.bulletinsResumeAction
         : target.etape

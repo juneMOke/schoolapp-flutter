@@ -32,7 +32,7 @@ class BulletinsStepsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final byStage = unites.parEtape;
-    final next = unites.prochaineEtape;
+    final next = unites.prochaine;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.surfaceRaised,
@@ -90,7 +90,7 @@ class BulletinsStepsSection extends StatelessWidget {
                           unite: unite,
                           selected: unite.id == selectedId,
                           next: unite.id == next?.id,
-                          previousNumero: i == 0 ? null : unites[i - 1].numero,
+                          previous: i == 0 ? null : unites[i - 1],
                           effectif: effectif,
                           onTap: () => onSelect(unite.id),
                         ),

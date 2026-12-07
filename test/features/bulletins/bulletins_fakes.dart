@@ -66,17 +66,17 @@ List<PeriodeScolaire> cplPeriodes({
 ];
 
 /// Une classe par semestre : S1 scellé, S2 sans pièce.
-List<PeriodeScolaire> semestres() => const [
+List<PeriodeScolaire> semestres({Scellement s1 = Scellement.complet}) => [
   PeriodeScolaire(
     id: 's1',
     ordre: 1,
     decoupage: Decoupage.semestre,
     statut: StatutPeriode.ouverte,
     libelle: 'Semestre 1',
-    scellement: Scellement.complet,
-    bulletinsScelles: 30,
+    scellement: s1,
+    bulletinsScelles: s1.scelle ? 30 : 0,
   ),
-  PeriodeScolaire(
+  const PeriodeScolaire(
     id: 's2',
     ordre: 2,
     decoupage: Decoupage.semestre,

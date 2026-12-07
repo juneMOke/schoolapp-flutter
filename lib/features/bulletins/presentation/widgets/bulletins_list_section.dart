@@ -179,15 +179,17 @@ class BulletinsListSection extends StatelessWidget {
     BulletinsState state,
     BulletinUnite unite,
   ) {
-    final next = state.unites.prochaineEtape;
-    if (unite.etape && next != null && unite.numero > next.numero) {
-      return l10n.bulletinsEmptyWaitPrevious;
+    final next = state.unites.prochaine;
+    if (next != null && unite.numero > next.numero) {
+      return l10n.bulletinsEmptyWaitPrevious(_kind(unite.etape));
     }
     return PermissionGate.allowsAccess(context, kBulletinsClotureAccess)
         ? l10n.bulletinsEmptyCanClose
         : l10n.bulletinsEmptyClerk;
   }
 }
+
+String _kind(bool etape) => etape ? 'stage' : 'period';
 
 /// « Imprimer toute la classe » (bouton et Ctrl+P) : rien ne part tant que
 /// la liste scellée n'est pas sous les yeux.

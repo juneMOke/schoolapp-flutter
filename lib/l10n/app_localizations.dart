@@ -43475,7 +43475,7 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsStepsRulePeriods.
   ///
   /// In en, this message translates to:
-  /// **'Closing a term seals one report card per student and freezes its marks.'**
+  /// **'Terms are closed in order. Closing a term seals one report card per student and freezes its marks.'**
   String get bulletinsStepsRulePeriods;
 
   /// No description provided for @bulletinsStageLabel.
@@ -43550,11 +43550,17 @@ abstract class AppLocalizations {
   /// **'Next stage to close: {label}. The following stages wait until it is sealed.'**
   String bulletinsNextLine(String label);
 
-  /// No description provided for @bulletinsPeriodLine.
+  /// No description provided for @bulletinsPeriodNextLine.
   ///
   /// In en, this message translates to:
-  /// **'{label} has no sealed report cards yet.'**
-  String bulletinsPeriodLine(String label);
+  /// **'Next term to close: {label}. The following terms wait until it is sealed.'**
+  String bulletinsPeriodNextLine(String label);
+
+  /// No description provided for @bulletinsDetailLaterPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'After {label}'**
+  String bulletinsDetailLaterPeriod(String label);
 
   /// No description provided for @bulletinsResumeLine.
   ///
@@ -43613,8 +43619,8 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsClosePreviousOpen.
   ///
   /// In en, this message translates to:
-  /// **'The previous stage is not sealed yet: close it first.'**
-  String get bulletinsClosePreviousOpen;
+  /// **'{kind, select, period{The previous term} other{The previous stage}} is not sealed yet: close it first.'**
+  String bulletinsClosePreviousOpen(String kind);
 
   /// No description provided for @bulletinsCloseInProgress.
   ///
@@ -43625,7 +43631,7 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsCloseUncertain.
   ///
   /// In en, this message translates to:
-  /// **'The server\'s answer did not arrive. The status has been reloaded: if the stage is incomplete, resume closing.'**
+  /// **'The server\'s answer did not arrive. The status has been reloaded: if the closing is incomplete, resume it.'**
   String get bulletinsCloseUncertain;
 
   /// No description provided for @bulletinsCloseForbidden.
@@ -43805,8 +43811,8 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsEmptyWaitPrevious.
   ///
   /// In en, this message translates to:
-  /// **'The previous stage must be sealed first.'**
-  String get bulletinsEmptyWaitPrevious;
+  /// **'{kind, select, period{The previous term} other{The previous stage}} must be sealed first.'**
+  String bulletinsEmptyWaitPrevious(String kind);
 
   /// No description provided for @bulletinsNoUnitsTitle.
   ///

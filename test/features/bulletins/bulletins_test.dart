@@ -129,7 +129,7 @@ void main() {
 
     test('une étape partielle compte pour l\'ordre ; elle se reprend', () {
       final unites = BulletinUnite.of(cplPeriodes());
-      expect(unites.prochaineEtape?.id, 'e3');
+      expect(unites.prochaine?.id, 'e3');
       // Choisie, la partielle propose la reprise ; ailleurs, la prochaine.
       expect(unites.aCloturer('e2')?.id, 'e2');
       expect(unites.aCloturer('e1')?.id, 'e3');
@@ -153,17 +153,25 @@ void main() {
                     : u,
               )
               .toList();
-      expect(unites.prochaineEtape, isNull);
+      expect(unites.prochaine, isNull);
       expect(unites.aCloturer('e4'), isNull);
     });
 
-    test('par période : la période choisie si elle n\'a aucune pièce', () {
+    test('par période : dans l\'ordre aussi, la prochaine seulement', () {
       final unites = BulletinUnite.of(semestres());
       expect(unites.parEtape, isFalse);
       expect(unites.map((u) => u.libelle), ['Semestre 1', 'Semestre 2']);
+      expect(unites.prochaine?.id, 's2');
+      // S2 choisie ou non, c'est elle qui se clôture : S1 est déjà scellée.
       expect(unites.aCloturer('s2')?.id, 's2');
-      expect(unites.aCloturer('s1'), isNull);
+      expect(unites.aCloturer('s1')?.id, 's2');
       expect(unites.parDefaut?.id, 's1');
+    });
+
+    test('par période : S2 attend S1 tant que S1 n\'a aucune pièce', () {
+      final unites = BulletinUnite.of(semestres(s1: Scellement.aucun));
+      expect(unites.prochaine?.id, 's1');
+      expect(unites.aCloturer('s2')?.id, 's1');
     });
   });
 

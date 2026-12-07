@@ -28869,7 +28869,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulletinsStepsRulePeriods =>
-      'La clôture d\'une période scelle un bulletin par élève et fige ses notes.';
+      'Une période se clôture dans l\'ordre. La clôture scelle un bulletin par élève et fige ses notes.';
 
   @override
   String bulletinsStageLabel(int n) {
@@ -28926,8 +28926,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String bulletinsPeriodLine(String label) {
-    return '$label n\'a pas encore de bulletins scellés.';
+  String bulletinsPeriodNextLine(String label) {
+    return 'Prochaine période à clôturer : $label. Les périodes suivantes attendent son scellement.';
+  }
+
+  @override
+  String bulletinsDetailLaterPeriod(String label) {
+    return 'Après $label';
   }
 
   @override
@@ -28985,8 +28990,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Clôture en cours : un bulletin est scellé pour chaque élève. Ne fermez pas l\'écran.';
 
   @override
-  String get bulletinsClosePreviousOpen =>
-      'L\'étape précédente n\'est pas encore scellée : clôturez-la d\'abord.';
+  String bulletinsClosePreviousOpen(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'period': 'La période précédente',
+      'other': 'L\'étape précédente',
+    });
+    return '$_temp0 n\'est pas encore scellée : clôturez-la d\'abord.';
+  }
 
   @override
   String get bulletinsCloseInProgress =>
@@ -28994,7 +29004,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulletinsCloseUncertain =>
-      'La réponse du serveur n\'est pas arrivée. L\'état vient d\'être relu : si l\'étape est incomplète, reprenez la clôture.';
+      'La réponse du serveur n\'est pas arrivée. L\'état vient d\'être relu : si la clôture est incomplète, reprenez-la.';
 
   @override
   String get bulletinsCloseForbidden =>
@@ -29147,8 +29157,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'La direction la clôture pour sceller les bulletins.';
 
   @override
-  String get bulletinsEmptyWaitPrevious =>
-      'L\'étape précédente doit d\'abord être scellée.';
+  String bulletinsEmptyWaitPrevious(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'period': 'La période précédente',
+      'other': 'L\'étape précédente',
+    });
+    return '$_temp0 doit d\'abord être scellée.';
+  }
 
   @override
   String get bulletinsNoUnitsTitle => 'Aucune étape ni période';

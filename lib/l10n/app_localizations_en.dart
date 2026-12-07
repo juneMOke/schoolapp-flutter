@@ -28692,7 +28692,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bulletinsStepsRulePeriods =>
-      'Closing a term seals one report card per student and freezes its marks.';
+      'Terms are closed in order. Closing a term seals one report card per student and freezes its marks.';
 
   @override
   String bulletinsStageLabel(int n) {
@@ -28749,8 +28749,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String bulletinsPeriodLine(String label) {
-    return '$label has no sealed report cards yet.';
+  String bulletinsPeriodNextLine(String label) {
+    return 'Next term to close: $label. The following terms wait until it is sealed.';
+  }
+
+  @override
+  String bulletinsDetailLaterPeriod(String label) {
+    return 'After $label';
   }
 
   @override
@@ -28808,8 +28813,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Closing in progress: a report card is sealed for each student. Do not close the screen.';
 
   @override
-  String get bulletinsClosePreviousOpen =>
-      'The previous stage is not sealed yet: close it first.';
+  String bulletinsClosePreviousOpen(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'period': 'The previous term',
+      'other': 'The previous stage',
+    });
+    return '$_temp0 is not sealed yet: close it first.';
+  }
 
   @override
   String get bulletinsCloseInProgress =>
@@ -28817,7 +28827,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bulletinsCloseUncertain =>
-      'The server\'s answer did not arrive. The status has been reloaded: if the stage is incomplete, resume closing.';
+      'The server\'s answer did not arrive. The status has been reloaded: if the closing is incomplete, resume it.';
 
   @override
   String get bulletinsCloseForbidden => 'Your account is not allowed to close.';
@@ -28963,8 +28973,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Management closes it to seal the report cards.';
 
   @override
-  String get bulletinsEmptyWaitPrevious =>
-      'The previous stage must be sealed first.';
+  String bulletinsEmptyWaitPrevious(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'period': 'The previous term',
+      'other': 'The previous stage',
+    });
+    return '$_temp0 must be sealed first.';
+  }
 
   @override
   String get bulletinsNoUnitsTitle => 'No stage or term';

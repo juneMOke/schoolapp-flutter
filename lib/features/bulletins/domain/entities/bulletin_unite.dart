@@ -76,21 +76,18 @@ class BulletinUnite extends Equatable {
 extension BulletinUnitesX on List<BulletinUnite> {
   bool get parEtape => isNotEmpty && first.etape;
 
-  /// La prochaine étape à clôturer : la première sans pièce. Les étapes se
-  /// clôturent dans l'ordre (422 `STAGE_PREVIOUS_OPEN` sinon) ; une étape
-  /// partielle compte comme scellée pour l'ordre.
-  BulletinUnite? get prochaineEtape =>
-      parEtape ? where((u) => !u.scellement.scelle).firstOrNull : null;
+  /// La prochaine case à clôturer : la première sans pièce. Étapes comme
+  /// périodes se clôturent dans l'ordre (422 `STAGE_PREVIOUS_OPEN` sinon) ;
+  /// une case partielle compte comme scellée pour l'ordre.
+  BulletinUnite? get prochaine =>
+      where((u) => !u.scellement.scelle).firstOrNull;
 
-  /// La case que le bandeau de clôture propose, pour la case choisie :
-  /// - une case partielle se reprend ;
-  /// - par étape, la prochaine seulement ;
-  /// - par période, toute période sans pièce (aucun ordre imposé en V1).
+  /// La case que le bandeau de clôture propose, pour la case choisie : une
+  /// case partielle se reprend, sinon la prochaine seulement.
   BulletinUnite? aCloturer(String? selectedId) {
     final selected = where((u) => u.id == selectedId).firstOrNull;
     if (selected?.scellement == Scellement.partiel) return selected;
-    if (parEtape) return prochaineEtape;
-    return selected?.scellement == Scellement.aucun ? selected : null;
+    return prochaine;
   }
 
   /// À l'ouverture : la dernière case scellée (les bulletins à imprimer),
