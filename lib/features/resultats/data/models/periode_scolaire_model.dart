@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/academics/data/models/notation/intitule_colonne_json.dart';
 import 'package:school_app_flutter/core/helpers/date_only_json_helper.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/scellement.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_periode.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
@@ -22,6 +23,8 @@ class PeriodeScolaireModel extends Equatable {
   final bool courant;
   final UniteBulletin unite;
   final List<SousPeriodeResume> sousPeriodes;
+  final Scellement scellement;
+  final int bulletinsScelles;
 
   const PeriodeScolaireModel({
     required this.id,
@@ -34,6 +37,8 @@ class PeriodeScolaireModel extends Equatable {
     this.courant = false,
     this.unite = UniteBulletin.periode,
     this.sousPeriodes = const [],
+    this.scellement = Scellement.aucun,
+    this.bulletinsScelles = 0,
   });
 
   factory PeriodeScolaireModel.fromJson(Map<String, dynamic> json) {
@@ -80,8 +85,13 @@ class PeriodeScolaireModel extends Equatable {
                   _firstString(raw, const ['statut']),
                 ),
                 intitule: intituleColonneFromJson(raw),
+                scellement: Scellement.fromApi(raw['scellement']),
+                bulletinsScelles:
+                    _firstInt(raw, const ['bulletinsScelles']) ?? 0,
               ),
       ],
+      scellement: Scellement.fromApi(json['scellement']),
+      bulletinsScelles: _firstInt(json, const ['bulletinsScelles']) ?? 0,
     );
   }
 
@@ -96,6 +106,8 @@ class PeriodeScolaireModel extends Equatable {
     courant: courant,
     unite: unite,
     sousPeriodes: sousPeriodes,
+    scellement: scellement,
+    bulletinsScelles: bulletinsScelles,
   );
 
   /// Date pure (`"2025-09-01"`) sous garde null : le helper attend un `String`.
@@ -145,5 +157,7 @@ class PeriodeScolaireModel extends Equatable {
     courant,
     unite,
     sousPeriodes,
+    scellement,
+    bulletinsScelles,
   ];
 }

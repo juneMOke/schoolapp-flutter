@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/scellement.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_periode.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 
@@ -30,6 +31,12 @@ class PeriodeScolaire extends Equatable {
   /// serveur plus ancien.
   final List<SousPeriodeResume> sousPeriodes;
 
+  /// Ses bulletins de période (jamais d'une classe par étape).
+  final Scellement scellement;
+
+  /// Le nombre de bulletins de période en vigueur.
+  final int bulletinsScelles;
+
   const PeriodeScolaire({
     required this.id,
     required this.ordre,
@@ -41,6 +48,8 @@ class PeriodeScolaire extends Equatable {
     this.courant = false,
     this.unite = UniteBulletin.periode,
     this.sousPeriodes = const [],
+    this.scellement = Scellement.aucun,
+    this.bulletinsScelles = 0,
   });
 
   @override
@@ -55,6 +64,8 @@ class PeriodeScolaire extends Equatable {
     courant,
     unite,
     sousPeriodes,
+    scellement,
+    bulletinsScelles,
   ];
 }
 
@@ -65,13 +76,26 @@ class SousPeriodeResume extends Equatable {
   final IntituleColonne? intitule;
   final StatutPeriode statut;
 
+  /// Ses bulletins d'étape (classe par étape seulement).
+  final Scellement scellement;
+  final int bulletinsScelles;
+
   const SousPeriodeResume({
     required this.id,
     required this.ordre,
     required this.statut,
     this.intitule,
+    this.scellement = Scellement.aucun,
+    this.bulletinsScelles = 0,
   });
 
   @override
-  List<Object?> get props => [id, ordre, intitule, statut];
+  List<Object?> get props => [
+    id,
+    ordre,
+    intitule,
+    statut,
+    scellement,
+    bulletinsScelles,
+  ];
 }
