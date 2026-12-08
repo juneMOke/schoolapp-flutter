@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/network/api_error_parser.dart';
 import 'package:school_app_flutter/features/bulletins/data/bulletins_wire.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_unite.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
 import 'package:school_app_flutter/features/resultats/data/models/periode_scolaire_model.dart';
 
@@ -83,5 +84,25 @@ void main() {
     expect(failure, isA<ApiValidationFailure>());
     expect(failure.detailCode, 'STAGE_PREVIOUS_OPEN');
     expect(failure.serverMessage, contains('étape précédente'));
+  });
+
+  test('classe par période : P1, P2, Semestre 1… ; P1 à clôturer', () {
+    final periodes = (_fixture('periodes_par_periode.json')! as List)
+        .map((p) => PeriodeScolaireModel.fromJson(p as Map<String, dynamic>))
+        .map((m) => m.toEntity())
+        .toList();
+    final unites = BulletinUnite.of(periodes);
+    expect(unites.map((u) => u.libelle), [
+      'Période 1',
+      'Période 2',
+      'Semestre 1',
+      'Période 3',
+      'Période 4',
+      'Semestre 2',
+    ]);
+    expect(unites[2].kind, BulletinUniteKind.semestre);
+    expect(unites[2].bulletinsScelles, 18);
+    expect(unites.prochaine?.libelle, 'Période 1');
+    expect(unites.first.cibleDe('c').toQuery().keys, contains('sousPeriodeId'));
   });
 }
