@@ -28695,6 +28695,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Terms are closed in order. Closing a term seals one report card per student and freezes its marks.';
 
   @override
+  String get bulletinsStepsRuleMixed =>
+      'Periods close in order, then their semester (or term) with the exam. Each closing seals one report card per student and freezes its marks.';
+
+  @override
   String bulletinsStageLabel(int n) {
     return 'Stage $n';
   }

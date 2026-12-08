@@ -28872,6 +28872,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une période se clôture dans l\'ordre. La clôture scelle un bulletin par élève et fige ses notes.';
 
   @override
+  String get bulletinsStepsRuleMixed =>
+      'Les périodes se clôturent dans l\'ordre, puis leur semestre (ou trimestre) avec l\'examen. Chaque clôture scelle un bulletin par élève et fige ses notes.';
+
+  @override
   String bulletinsStageLabel(int n) {
     return 'Étape $n';
   }

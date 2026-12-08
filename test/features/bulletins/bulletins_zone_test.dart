@@ -16,6 +16,7 @@ import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/widgets/bulletins_zone.dart';
+import 'package:school_app_flutter/features/resultats/domain/entities/periode_scolaire.dart';
 import 'package:school_app_flutter/features/resultats/domain/usecases/get_periodes_scolaires_usecase.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -33,6 +34,11 @@ const directorPerms = [
 const clerkPerms = ['academics.result.read', 'academics.grade.enter'];
 
 class Harness {
+  final List<PeriodeScolaire> periodes;
+
+  Harness({List<PeriodeScolaire>? periodes})
+    : periodes = periodes ?? cplPeriodes();
+
   final FakeBulletinsRepository repo = FakeBulletinsRepository(
     list: Right([
       for (var i = 1; i <= 6; i++)
@@ -50,7 +56,7 @@ class Harness {
     ),
   );
   late final BulletinsCubit bulletins = BulletinsCubit(
-    GetPeriodesScolairesUseCase(FakeResultatsRepository(Right(cplPeriodes()))),
+    GetPeriodesScolairesUseCase(FakeResultatsRepository(Right(periodes))),
     repo,
   );
   late final ClotureCubit cloture = ClotureCubit(repo);
@@ -158,6 +164,41 @@ void main() {
     });
     expect(h.cloture.state.status, ClotureStatus.done);
     expect(find.textContaining('8 bulletins émis'), findsOneWidget);
+    await tester.runAsync(h.close);
+  });
+
+  testWidgets('par période : P1 se clôture avant son semestre déjà scellé', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1440, 1400));
+    final h = Harness(periodes: periodesEtSemestres());
+    await tester.runAsync(() => h.bulletins.open('c'));
+    await tester.pumpWidget(h.app(directorPerms));
+    await tester.pump();
+
+    for (final label in ['Période 1', 'Période 4', 'Semestre 2']) {
+      expect(find.text(label), findsWidgets);
+    }
+    expect(find.textContaining('puis leur semestre'), findsOneWidget);
+    expect(
+      find.textContaining('Prochaine période à clôturer : Période 1'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Clôturer : Période 1'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Clôturer « Période 1 » de Grade 10 Science ?'),
+      findsOneWidget,
+    );
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Clôturer : Période 1').last);
+      await Future<void>.delayed(Duration.zero);
+    });
+    await tester.pump();
+    expect(h.repo.closed.single.toQuery(), {
+      'classroomId': 'c',
+      'sousPeriodeId': 'p1',
+    });
     await tester.runAsync(h.close);
   });
 

@@ -3,11 +3,24 @@ import 'package:school_app_flutter/features/academics/domain/entities/notation/s
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/periode_scolaire.dart';
 
-/// Une case de l'écran : une étape (classe au bulletin par étape) ou une
-/// période. [numero] compte de 1 dans l'ordre de l'année, à plat.
+/// Ce que scelle une case.
+enum BulletinUniteKind {
+  /// Une étape d'une classe au bulletin par étape (CPL) : « Étape n ».
+  etape,
+
+  /// Une période d'un semestre ou d'un trimestre (P1, P2…), dans une classe
+  /// au bulletin par période : classée sur la période seule.
+  periode,
+
+  /// Le semestre ou le trimestre lui-même, après ses périodes.
+  semestre,
+}
+
+/// Une case de l'écran : une étape, une période ou un semestre (trimestre).
+/// [numero] compte de 1 dans l'ordre de l'année, à plat.
 class BulletinUnite extends Equatable {
   final String id;
-  final bool etape;
+  final BulletinUniteKind kind;
   final int numero;
 
   /// Le nom donné par le serveur (grille ou période), s'il y en a un.
@@ -20,7 +33,7 @@ class BulletinUnite extends Equatable {
 
   const BulletinUnite({
     required this.id,
-    required this.etape,
+    required this.kind,
     required this.numero,
     this.libelle,
     this.scellement = Scellement.aucun,
@@ -28,49 +41,60 @@ class BulletinUnite extends Equatable {
     this.clotureEnCours,
   });
 
-  BulletinCible cibleDe(String classroomId) =>
-      BulletinCible(classroomId: classroomId, id: id, etape: etape);
+  /// Une étape du CPL : ses phrases parlent d'« étape n ».
+  bool get etape => kind == BulletinUniteKind.etape;
 
-  /// Les cases d'une classe : ses étapes à plat si elle a le bulletin par
-  /// étape, sinon ses périodes.
+  /// Étape ou période : la cible est une sous-période (`sousPeriodeId`).
+  bool get sousPeriode => kind != BulletinUniteKind.semestre;
+
+  BulletinCible cibleDe(String classroomId) =>
+      BulletinCible(classroomId: classroomId, id: id, etape: sousPeriode);
+
+  /// Les cases d'une classe, dans l'ordre où elles se clôturent : ses
+  /// étapes à plat si elle a le bulletin par étape ; sinon, pour chaque
+  /// semestre (trimestre), ses périodes puis lui-même (P1, P2, S1, P3…).
   static List<BulletinUnite> of(List<PeriodeScolaire> periodes) {
     final sorted = [...periodes]..sort((a, b) => a.ordre.compareTo(b.ordre));
-    if (!sorted.any((p) => p.unite.parEtape)) {
-      return [
-        for (final (i, p) in sorted.indexed)
+    final parEtape = sorted.any((p) => p.unite.parEtape);
+    final cases = <BulletinUnite>[];
+    for (final p in sorted) {
+      final sous = [...p.sousPeriodes]
+        ..sort((a, b) => a.ordre.compareTo(b.ordre));
+      for (final s in sous) {
+        cases.add(
           BulletinUnite(
-            id: p.id,
-            etape: false,
-            numero: i + 1,
-            libelle: p.libelle,
-            scellement: p.scellement,
-            bulletinsScelles: p.bulletinsScelles,
-            clotureEnCours: p.clotureEnCours,
+            id: s.id,
+            kind: parEtape
+                ? BulletinUniteKind.etape
+                : BulletinUniteKind.periode,
+            numero: cases.length + 1,
+            libelle: s.intitule?.libelle,
+            scellement: s.scellement,
+            bulletinsScelles: s.bulletinsScelles,
+            clotureEnCours: s.clotureEnCours,
           ),
-      ];
-    }
-    final etapes = [
-      for (final p in sorted)
-        ...([...p.sousPeriodes]..sort((a, b) => a.ordre.compareTo(b.ordre))),
-    ];
-    return [
-      for (final (i, s) in etapes.indexed)
+        );
+      }
+      if (parEtape) continue;
+      cases.add(
         BulletinUnite(
-          id: s.id,
-          etape: true,
-          numero: i + 1,
-          libelle: s.intitule?.libelle,
-          scellement: s.scellement,
-          bulletinsScelles: s.bulletinsScelles,
-          clotureEnCours: s.clotureEnCours,
+          id: p.id,
+          kind: BulletinUniteKind.semestre,
+          numero: cases.length + 1,
+          libelle: p.libelle,
+          scellement: p.scellement,
+          bulletinsScelles: p.bulletinsScelles,
+          clotureEnCours: p.clotureEnCours,
         ),
-    ];
+      );
+    }
+    return cases;
   }
 
   @override
   List<Object?> get props => [
     id,
-    etape,
+    kind,
     numero,
     libelle,
     scellement,

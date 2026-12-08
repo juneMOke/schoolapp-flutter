@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/scellement.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_periode.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
@@ -84,6 +85,33 @@ List<PeriodeScolaire> semestres({Scellement s1 = Scellement.complet}) => [
     statut: StatutPeriode.ouverte,
     libelle: 'Semestre 2',
   ),
+];
+
+/// Une classe par période (La Fontaine) : deux semestres de deux périodes,
+/// S1 déjà scellé alors que ses périodes n'ont aucune pièce.
+List<PeriodeScolaire> periodesEtSemestres() => [
+  for (final (i, s) in ['s1', 's2'].indexed)
+    PeriodeScolaire(
+      id: s,
+      ordre: i + 1,
+      decoupage: Decoupage.semestre,
+      statut: StatutPeriode.ouverte,
+      libelle: 'Semestre ${i + 1}',
+      scellement: i == 0 ? Scellement.complet : Scellement.aucun,
+      bulletinsScelles: i == 0 ? 18 : 0,
+      sousPeriodes: [
+        for (final o in [2, 1])
+          SousPeriodeResume(
+            id: 'p${i * 2 + o}',
+            ordre: o,
+            statut: StatutPeriode.ouverte,
+            intitule: IntituleColonne.of(
+              'Période ${i * 2 + o}',
+              'P${i * 2 + o}',
+            ),
+          ),
+      ],
+    ),
 ];
 
 BulletinScelle bulletin(

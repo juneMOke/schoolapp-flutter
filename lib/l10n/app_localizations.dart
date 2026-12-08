@@ -43478,6 +43478,12 @@ abstract class AppLocalizations {
   /// **'Terms are closed in order. Closing a term seals one report card per student and freezes its marks.'**
   String get bulletinsStepsRulePeriods;
 
+  /// No description provided for @bulletinsStepsRuleMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods close in order, then their semester (or term) with the exam. Each closing seals one report card per student and freezes its marks.'**
+  String get bulletinsStepsRuleMixed;
+
   /// No description provided for @bulletinsStageLabel.
   ///
   /// In en, this message translates to:

@@ -74,6 +74,8 @@ class BulletinsStepsSection extends StatelessWidget {
                 Text(
                   byStage
                       ? l10n.bulletinsStepsRuleStages
+                      : unites.any((u) => u.kind == BulletinUniteKind.periode)
+                      ? l10n.bulletinsStepsRuleMixed
                       : l10n.bulletinsStepsRulePeriods,
                   style: AppTypography.bodySmall.copyWith(
                     color: AppColors.textSecondary,

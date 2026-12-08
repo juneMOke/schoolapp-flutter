@@ -188,7 +188,7 @@ void main() {
                 (u) => u.id == 'e4'
                     ? const BulletinUnite(
                         id: 'e4',
-                        etape: true,
+                        kind: BulletinUniteKind.etape,
                         numero: 4,
                         scellement: Scellement.complet,
                       )
@@ -207,6 +207,37 @@ void main() {
       // S2 choisie ou non, c'est elle qui se clôture : S1 est déjà scellée.
       expect(unites.aCloturer('s2')?.id, 's2');
       expect(unites.aCloturer('s1')?.id, 's2');
+      expect(unites.parDefaut?.id, 's1');
+    });
+
+    test('périodes et semestres : P1, P2, S1, P3, P4, S2', () {
+      final unites = BulletinUnite.of(periodesEtSemestres());
+      expect(unites.map((u) => u.id), ['p1', 'p2', 's1', 'p3', 'p4', 's2']);
+      expect(unites.map((u) => u.numero), [1, 2, 3, 4, 5, 6]);
+      expect(unites.map((u) => u.kind).toSet(), {
+        BulletinUniteKind.periode,
+        BulletinUniteKind.semestre,
+      });
+      expect(unites.parEtape, isFalse);
+      expect(unites.map((u) => u.libelle).take(3), [
+        'Période 1',
+        'Période 2',
+        'Semestre 1',
+      ]);
+      // Une période vise sa sous-période, le semestre sa période.
+      expect(unites.first.cibleDe('c').toQuery(), {
+        'classroomId': 'c',
+        'sousPeriodeId': 'p1',
+      });
+      expect(unites[2].cibleDe('c').toQuery(), {
+        'classroomId': 'c',
+        'periodeScolaireId': 's1',
+      });
+    });
+
+    test('semestre scellé avant ses périodes : P1 reste à clôturer', () {
+      final unites = BulletinUnite.of(periodesEtSemestres());
+      expect(unites.prochaine?.id, 'p1');
       expect(unites.parDefaut?.id, 's1');
     });
 

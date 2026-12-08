@@ -14233,6 +14233,7 @@
   "bulletinsStepsTitlePeriods": "The class's terms",
   "bulletinsStepsRuleStages": "Stages are closed in order. Closing seals one report card per student and freezes the marks up to that stage.",
   "bulletinsStepsRulePeriods": "Terms are closed in order. Closing a term seals one report card per student and freezes its marks.",
+  "bulletinsStepsRuleMixed": "Periods close in order, then their semester (or term) with the exam. Each closing seals one report card per student and freezes its marks.",
   "bulletinsStageLabel": "Stage {n}",
   "@bulletinsStageLabel": {"placeholders": {"n": {"type": "int"}}},
   "bulletinsPeriodLabel": "Term {n}",

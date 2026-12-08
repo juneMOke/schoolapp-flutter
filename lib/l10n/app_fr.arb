@@ -14292,6 +14292,7 @@
   "bulletinsStepsTitlePeriods": "Les périodes de la classe",
   "bulletinsStepsRuleStages": "Une étape se clôture dans l'ordre. La clôture scelle un bulletin par élève et fige les notes jusqu'à cette étape.",
   "bulletinsStepsRulePeriods": "Une période se clôture dans l'ordre. La clôture scelle un bulletin par élève et fige ses notes.",
+  "bulletinsStepsRuleMixed": "Les périodes se clôturent dans l'ordre, puis leur semestre (ou trimestre) avec l'examen. Chaque clôture scelle un bulletin par élève et fige ses notes.",
   "bulletinsStageLabel": "Étape {n}",
   "@bulletinsStageLabel": {"placeholders": {"n": {"type": "int"}}},
   "bulletinsPeriodLabel": "Période {n}",
