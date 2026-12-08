@@ -12,6 +12,7 @@ import 'package:school_app_flutter/core/database/schema/evaluation_depot_schema.
 import 'package:school_app_flutter/core/database/schema/boutique_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/results_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_journal_schema.dart';
 import 'package:school_app_flutter/core/database/schema/cote_saisie_schema.dart';
 import 'package:school_app_flutter/core/database/schema/course_programme_schema.dart';
@@ -300,6 +301,11 @@ Future<void> migrateTenantDatabase(
     // Résultats ▸ Bulletins : les listes et les PDF déjà ouverts, gardés.
     // Deux tables neuves, vides : rien à redescendre.
     await _createTables(db, bulletinsCacheTables);
+  }
+  if (upTo(98)) {
+    // Résultats ▸ Tableau de bord : la dernière réponse par question, gardée
+    // pour la lecture hors ligne. Table neuve, vide : rien à redescendre.
+    await _createTables(db, resultsDashboardCacheTables);
   }
 }
 

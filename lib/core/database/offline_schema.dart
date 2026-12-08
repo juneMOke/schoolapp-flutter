@@ -8,6 +8,7 @@ import 'package:school_app_flutter/core/database/schema/auth_offline_schema.dart
 import 'package:school_app_flutter/core/database/schema/boutique_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/results_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/configuration_offline_schema.dart';
@@ -152,4 +153,5 @@ List<TableSchema> buildOfflineSchema() => [
   ...studentDocumentTables, // Inscriptions — pièces jointes du dossier
   ...receiptBookTables, // Finances — carnet de reçus (FAC-01, v96)
   ...bulletinsCacheTables, // Résultats — bulletins scellés gardés (v97)
+  ...resultsDashboardCacheTables, // Résultats — tableau de bord gardé (v98)
 ];

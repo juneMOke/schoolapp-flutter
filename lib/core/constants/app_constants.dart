@@ -609,6 +609,45 @@ class AppConstants {
   static const Duration bulletinsCloturePoll = Duration(seconds: 2);
   static const Duration bulletinsCloturePollMax = Duration(seconds: 30);
 
+  // ─── Résultats ▸ Tableau de bord (contrat RESULTATS_TABLEAU, 2026-12-08) ───
+  /// La page entière, calculée par le serveur : `academicYearId`, `cibleKey`
+  /// (clé opaque, jamais décodée), `scope`, `scopeId`. ETag/304.
+  static const String resultsDashboardEndpoint =
+      '/api/v1/academics/tableau-de-bord';
+
+  /// Les listes des modales (`filtre` TRANCHE:…, SOUS_SEUIL, EN_BAISSE,
+  /// NON_CLASSES), paginées.
+  static const String resultsDashboardStudentsEndpoint =
+      '/api/v1/academics/tableau-de-bord/eleves';
+
+  /// La préparation de la clôture, toujours pour toute l'école.
+  static const String resultsDashboardClosureEndpoint =
+      '/api/v1/academics/tableau-de-bord/cloture';
+
+  /// Lance la clôture d'école d'une cible : 202 et la tâche.
+  static const String resultsDashboardCloseEndpoint =
+      '/api/v1/academics/tableau-de-bord/cloturer';
+
+  /// Le suivi de la tâche d'école.
+  static const String resultsDashboardTaskEndpoint =
+      '/api/v1/academics/tableau-de-bord/clotures/{id}';
+
+  /// Rouvre la dernière cible close d'un rythme, avec un motif.
+  static const String resultsDashboardReopenEndpoint =
+      '/api/v1/academics/tableau-de-bord/rouvrir';
+
+  /// Les meilleurs élèves de l'école sur une cible close, et leur PDF (PE).
+  static const String resultsDashboardLeadersEndpoint =
+      '/api/v1/academics/tableau-de-bord/meilleurs-eleves';
+  static const String resultsDashboardLeadersPdfEndpoint =
+      '/api/v1/academics/tableau-de-bord/meilleurs-eleves.pdf';
+
+  /// La taille d'une page de liste d'élèves (≤ 200 côté serveur).
+  static const int resultsDashboardStudentsPageSize = 50;
+
+  /// Le motif d'une réouverture : 5 caractères au moins après trim.
+  static const int resultsDashboardReopenMotifMin = 5;
+
   // ─── Schedule (emploi du temps) ────────────────────────────────────────────
   /// Emploi du temps de l'enseignant connecté (résolu via le JWT).
   static const String myTimetableEndpoint = '/api/v1/schedule/my-timetable';
@@ -1028,7 +1067,9 @@ class AppConstants {
   // v97 : Résultats ▸ Bulletins — `bulletins_list_cache` et
   // `bulletins_pdf_cache`, les listes et les PDF déjà ouverts, gardés.
   // Deux tables neuves. Palier d'école.
-  static const int offlineDbSchemaVersion = 97;
+  // v98 (2026-12-08) : Résultats ▸ Tableau de bord — `results_dashboard_cache`,
+  // la dernière réponse du serveur et son ETag. Table neuve, palier d'école.
+  static const int offlineDbSchemaVersion = 98;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
