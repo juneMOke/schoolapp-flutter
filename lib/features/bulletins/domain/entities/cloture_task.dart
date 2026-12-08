@@ -27,6 +27,13 @@ class ClotureTask extends Equatable {
   /// tâche : rien n'est perdu, la direction relance.
   static const String interruptedCode = 'CLOTURE_INTERRUPTED';
 
+  /// Rien de scellé depuis 15 minutes : le lancement suivant la remplace.
+  static const String stalledCode = 'CLOTURE_STALLED';
+
+  /// Le serveur génère déjà trop de clôtures : la tâche naît `ECHOUEE`, sans
+  /// suivi possible.
+  static const String rejectedCode = 'CLOTURE_REJECTED';
+
   final String id;
   final ClotureTaskStatut statut;
   final int total;

@@ -29018,6 +29018,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Generation was interrupted by a server restart. Report cards already sealed are kept: resume the closing for the missing students.';
 
   @override
+  String get bulletinsCloseStalled =>
+      'Generation stopped making progress. Report cards already sealed are kept: launch the closing again for the missing students.';
+
+  @override
+  String get bulletinsCloseBusy =>
+      'The server is already generating many report cards. Nothing has started: try again in a few minutes.';
+
+  @override
   String get bulletinsDownloadClass => 'Download the class';
 
   @override

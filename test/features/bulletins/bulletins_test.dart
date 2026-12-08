@@ -404,6 +404,63 @@ void main() {
       await cubit.close();
     });
 
+    testWidgets('serveur plein : refusée au lancement, jamais suivie', (
+      tester,
+    ) async {
+      final repo = FakeBulletinsRepository(
+        launch: Right(
+          task(
+            statut: ClotureTaskStatut.echouee,
+            erreurCode: ClotureTask.rejectedCode,
+          ),
+        ),
+      );
+      final cubit = ClotureCubit(repo);
+      await cubit.cloturer(cible);
+      expect(cubit.state.failure, ClotureFailure.busy);
+      await tester.pump(const Duration(seconds: 10));
+      expect(repo.polled, isEmpty);
+      await cubit.close();
+    });
+
+    testWidgets('suivi : tâche bloquée ⇒ relance proposée', (tester) async {
+      final repo = FakeBulletinsRepository(
+        polls: [
+          Right(
+            task(
+              statut: ClotureTaskStatut.echouee,
+              erreurCode: ClotureTask.stalledCode,
+            ),
+          ),
+        ],
+      );
+      final cubit = ClotureCubit(repo);
+      unawaited(cubit.cloturer(cible));
+      await tester.pump(const Duration(seconds: 2));
+      expect(cubit.state.failure, ClotureFailure.stalled);
+      await cubit.close();
+    });
+
+    testWidgets('suivi : code métier ⇒ la phrase du serveur', (tester) async {
+      final repo = FakeBulletinsRepository(
+        polls: [
+          Right(
+            task(
+              statut: ClotureTaskStatut.echouee,
+              erreurCode: 'GRID_NOT_ASSIGNED',
+              erreurMessage: 'Grille absente',
+            ),
+          ),
+        ],
+      );
+      final cubit = ClotureCubit(repo);
+      unawaited(cubit.cloturer(cible));
+      await tester.pump(const Duration(seconds: 2));
+      expect(cubit.state.failure, ClotureFailure.refused);
+      expect(cubit.state.serverMessage, 'Grille absente');
+      await cubit.close();
+    });
+
     testWidgets('suivi sans réseau : la progression reste, l\'attente double', (
       tester,
     ) async {

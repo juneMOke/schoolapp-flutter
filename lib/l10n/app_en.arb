@@ -14329,6 +14329,8 @@
   "@bulletinsRunningLine": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "bulletinsRunningLost": "Tracking lost the network; generation continues on the server. Retrying.",
   "bulletinsCloseInterrupted": "Generation was interrupted by a server restart. Report cards already sealed are kept: resume the closing for the missing students.",
+  "bulletinsCloseStalled": "Generation stopped making progress. Report cards already sealed are kept: launch the closing again for the missing students.",
+  "bulletinsCloseBusy": "The server is already generating many report cards. Nothing has started: try again in a few minutes.",
   "bulletinsDownloadClass": "Download the class",
   "bulletinsHeldSummary": "{held} / {total} report cards on this tablet",
   "@bulletinsHeldSummary": {"placeholders": {"held": {"type": "int"}, "total": {"type": "int"}}},

@@ -71,6 +71,8 @@ class BulletinsClotureOutcome extends StatelessWidget {
       unites.parEtape ? 'stage' : 'period',
     ),
     ClotureFailure.interrupted => l10n.bulletinsCloseInterrupted,
+    ClotureFailure.stalled => l10n.bulletinsCloseStalled,
+    ClotureFailure.busy => l10n.bulletinsCloseBusy,
     ClotureFailure.uncertain => l10n.bulletinsCloseUncertain,
     ClotureFailure.forbidden => l10n.bulletinsCloseForbidden,
     _ => state.serverMessage ?? l10n.bulletinsCloseRefused,

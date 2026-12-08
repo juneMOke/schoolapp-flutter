@@ -43874,6 +43874,18 @@ abstract class AppLocalizations {
   /// **'Generation was interrupted by a server restart. Report cards already sealed are kept: resume the closing for the missing students.'**
   String get bulletinsCloseInterrupted;
 
+  /// No description provided for @bulletinsCloseStalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation stopped making progress. Report cards already sealed are kept: launch the closing again for the missing students.'**
+  String get bulletinsCloseStalled;
+
+  /// No description provided for @bulletinsCloseBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is already generating many report cards. Nothing has started: try again in a few minutes.'**
+  String get bulletinsCloseBusy;
+
   /// No description provided for @bulletinsDownloadClass.
   ///
   /// In en, this message translates to:

@@ -14388,6 +14388,8 @@
   "@bulletinsRunningLine": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "bulletinsRunningLost": "Le suivi n'a plus de réseau ; la génération continue sur le serveur. Nouvel essai en cours.",
   "bulletinsCloseInterrupted": "La génération a été interrompue par un redémarrage du serveur. Les bulletins déjà scellés sont gardés : reprenez la clôture pour les élèves qui manquent.",
+  "bulletinsCloseStalled": "La génération s'est arrêtée sans avancer. Les bulletins déjà scellés sont gardés : relancez la clôture pour les élèves qui manquent.",
+  "bulletinsCloseBusy": "Le serveur génère déjà beaucoup de bulletins. Rien n'a commencé : réessayez dans quelques minutes.",
   "bulletinsDownloadClass": "Télécharger la classe",
   "bulletinsHeldSummary": "{held} / {total} bulletins sur la tablette",
   "@bulletinsHeldSummary": {"placeholders": {"held": {"type": "int"}, "total": {"type": "int"}}},

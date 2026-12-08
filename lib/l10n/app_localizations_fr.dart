@@ -29202,6 +29202,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'La génération a été interrompue par un redémarrage du serveur. Les bulletins déjà scellés sont gardés : reprenez la clôture pour les élèves qui manquent.';
 
   @override
+  String get bulletinsCloseStalled =>
+      'La génération s\'est arrêtée sans avancer. Les bulletins déjà scellés sont gardés : relancez la clôture pour les élèves qui manquent.';
+
+  @override
+  String get bulletinsCloseBusy =>
+      'Le serveur génère déjà beaucoup de bulletins. Rien n\'a commencé : réessayez dans quelques minutes.';
+
+  @override
   String get bulletinsDownloadClass => 'Télécharger la classe';
 
   @override

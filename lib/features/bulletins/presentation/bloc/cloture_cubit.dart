@@ -31,6 +31,14 @@ enum ClotureFailure {
   /// bulletins scellés sont acquis, la reprise scelle les manquants.
   interrupted,
 
+  /// La tâche n'avançait plus (`CLOTURE_STALLED`) : relancer la remplace et
+  /// reprend les élèves manquants.
+  stalled,
+
+  /// Le serveur génère déjà trop de clôtures (`CLOTURE_REJECTED`) : rien n'a
+  /// commencé, réessayer dans quelques minutes.
+  busy,
+
   /// Le lancement n'a pas eu de réponse (coupure, 5xx) : la tâche a pu
   /// démarrer. L'écran relit l'état et s'y rattache si elle tourne.
   uncertain,
@@ -158,9 +166,7 @@ class ClotureCubit extends Cubit<ClotureState> {
             status: ClotureStatus.failure,
             cible: cible,
             task: task,
-            failure: task.erreurCode == ClotureTask.interruptedCode
-                ? ClotureFailure.interrupted
-                : ClotureFailure.refused,
+            failure: _taskFailure(task.erreurCode),
             serverMessage: task.erreurMessage,
           ),
         );
@@ -232,6 +238,15 @@ class ClotureCubit extends Cubit<ClotureState> {
     _stop();
     return super.close();
   }
+
+  /// `CLOTURE_FAILED` ou un code métier (la classe a changé depuis le
+  /// lancement) : la phrase du serveur s'affiche telle quelle.
+  static ClotureFailure _taskFailure(String? code) => switch (code) {
+    ClotureTask.interruptedCode => ClotureFailure.interrupted,
+    ClotureTask.stalledCode => ClotureFailure.stalled,
+    ClotureTask.rejectedCode => ClotureFailure.busy,
+    _ => ClotureFailure.refused,
+  };
 
   static ClotureFailure _kind(Failure failure) => switch (failure) {
     ApiValidationFailure(detailCode: 'STAGE_PREVIOUS_OPEN') =>
