@@ -599,9 +599,15 @@ class AppConstants {
   static const String bulletinsClassePdfEndpoint =
       '/api/v1/academics/bulletins/classe.pdf';
 
-  /// La clôture est synchrone : un PDF scellé par élève (~1 s chacun). Le
-  /// proxy peut couper avant ; l'écran relit alors l'état.
-  static const Duration bulletinsClotureTimeout = Duration(seconds: 180);
+  /// Une clôture lancée (`POST …/cloturer` rend 202 et l'id de la tâche) :
+  /// l'écran suit sa progression ici.
+  static const String bulletinsClotureTaskEndpoint =
+      '/api/v1/academics/bulletins/clotures/{id}';
+
+  /// L'intervalle de suivi d'une clôture quand le serveur n'envoie pas de
+  /// `Retry-After`, et le plafond quand le réseau manque.
+  static const Duration bulletinsCloturePoll = Duration(seconds: 2);
+  static const Duration bulletinsCloturePollMax = Duration(seconds: 30);
 
   // ─── Schedule (emploi du temps) ────────────────────────────────────────────
   /// Emploi du temps de l'enseignant connecté (résolu via le JWT).
@@ -1019,7 +1025,10 @@ class AppConstants {
   // FAC-05) — trois colonnes en fin de `payment_tenders` — et le doublon
   // possible d'un versement (FAC-11, `payments`), curseur des
   // versements effacé pour les redescendre. Palier d'école.
-  static const int offlineDbSchemaVersion = 96;
+  // v97 : Résultats ▸ Bulletins — `bulletins_list_cache` et
+  // `bulletins_pdf_cache`, les listes et les PDF déjà ouverts, gardés.
+  // Deux tables neuves. Palier d'école.
+  static const int offlineDbSchemaVersion = 97;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1090,6 +1099,12 @@ class AppConstants {
   /// renomme pas** : un autre nom rendrait orphelines les pièces en attente
   /// d'envoi.
   static const String staffDocumentsDirectoryName = 'staff_documents';
+
+  /// Les PDF des bulletins gardés sur la tablette : leur magasin chiffré, sa
+  /// clé, et ce qu'il peut peser avant d'évincer les plus anciens.
+  static const String bulletinsCacheDirectoryName = 'bulletins';
+  static const String bulletinsCacheKeyStorageKey = 'bulletins_cache_key';
+  static const int bulletinsCacheBudgetBytes = 200 * 1024 * 1024;
 
   /// Clé du secure storage qui scelle les photos des bons de dépense.
   static const String expenseVouchersKeyStorageKey = 'expense_vouchers_key';

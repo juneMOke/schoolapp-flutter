@@ -25,6 +25,7 @@ class PeriodeScolaireModel extends Equatable {
   final List<SousPeriodeResume> sousPeriodes;
   final Scellement scellement;
   final int bulletinsScelles;
+  final ClotureEnCours? clotureEnCours;
 
   const PeriodeScolaireModel({
     required this.id,
@@ -39,6 +40,7 @@ class PeriodeScolaireModel extends Equatable {
     this.sousPeriodes = const [],
     this.scellement = Scellement.aucun,
     this.bulletinsScelles = 0,
+    this.clotureEnCours,
   });
 
   factory PeriodeScolaireModel.fromJson(Map<String, dynamic> json) {
@@ -88,10 +90,12 @@ class PeriodeScolaireModel extends Equatable {
                 scellement: Scellement.fromApi(raw['scellement']),
                 bulletinsScelles:
                     _firstInt(raw, const ['bulletinsScelles']) ?? 0,
+                clotureEnCours: ClotureEnCours.fromApi(raw['clotureEnCours']),
               ),
       ],
       scellement: Scellement.fromApi(json['scellement']),
       bulletinsScelles: _firstInt(json, const ['bulletinsScelles']) ?? 0,
+      clotureEnCours: ClotureEnCours.fromApi(json['clotureEnCours']),
     );
   }
 
@@ -108,6 +112,7 @@ class PeriodeScolaireModel extends Equatable {
     sousPeriodes: sousPeriodes,
     scellement: scellement,
     bulletinsScelles: bulletinsScelles,
+    clotureEnCours: clotureEnCours,
   );
 
   /// Date pure (`"2025-09-01"`) sous garde null : le helper attend un `String`.
@@ -159,5 +164,6 @@ class PeriodeScolaireModel extends Equatable {
     sousPeriodes,
     scellement,
     bulletinsScelles,
+    clotureEnCours,
   ];
 }

@@ -54,7 +54,7 @@ class BulletinsClotureOutcome extends StatelessWidget {
   }
 
   String _done(AppLocalizations l10n) {
-    final result = state.result!;
+    final result = state.task!;
     final unite = unites.where((u) => u.id == state.cible?.id).firstOrNull;
     final label = unite == null ? '' : BulletinsFormat.unite(l10n, unite);
     final numeros = result.numeros;
@@ -70,7 +70,7 @@ class BulletinsClotureOutcome extends StatelessWidget {
     ClotureFailure.previousOpen => l10n.bulletinsClosePreviousOpen(
       unites.parEtape ? 'stage' : 'period',
     ),
-    ClotureFailure.inProgress => l10n.bulletinsCloseInProgress,
+    ClotureFailure.interrupted => l10n.bulletinsCloseInterrupted,
     ClotureFailure.uncertain => l10n.bulletinsCloseUncertain,
     ClotureFailure.forbidden => l10n.bulletinsCloseForbidden,
     _ => state.serverMessage ?? l10n.bulletinsCloseRefused,

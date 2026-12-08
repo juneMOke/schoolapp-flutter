@@ -37,6 +37,9 @@ class PeriodeScolaire extends Equatable {
   /// Le nombre de bulletins de période en vigueur.
   final int bulletinsScelles;
 
+  /// La clôture de ses bulletins qui tourne sur le serveur, s'il y en a une.
+  final ClotureEnCours? clotureEnCours;
+
   const PeriodeScolaire({
     required this.id,
     required this.ordre,
@@ -50,6 +53,7 @@ class PeriodeScolaire extends Equatable {
     this.sousPeriodes = const [],
     this.scellement = Scellement.aucun,
     this.bulletinsScelles = 0,
+    this.clotureEnCours,
   });
 
   @override
@@ -66,6 +70,7 @@ class PeriodeScolaire extends Equatable {
     sousPeriodes,
     scellement,
     bulletinsScelles,
+    clotureEnCours,
   ];
 }
 
@@ -79,6 +84,7 @@ class SousPeriodeResume extends Equatable {
   /// Ses bulletins d'étape (classe par étape seulement).
   final Scellement scellement;
   final int bulletinsScelles;
+  final ClotureEnCours? clotureEnCours;
 
   const SousPeriodeResume({
     required this.id,
@@ -87,6 +93,7 @@ class SousPeriodeResume extends Equatable {
     this.intitule,
     this.scellement = Scellement.aucun,
     this.bulletinsScelles = 0,
+    this.clotureEnCours,
   });
 
   @override
@@ -97,5 +104,6 @@ class SousPeriodeResume extends Equatable {
     statut,
     scellement,
     bulletinsScelles,
+    clotureEnCours,
   ];
 }

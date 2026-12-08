@@ -8,7 +8,10 @@ import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
-import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_result.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/scellement.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_download_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_print_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
@@ -37,12 +40,12 @@ class Harness {
       bulletin('7'),
       bulletin('8', nom: 'SUMBU'),
     ]),
-    cloture: const Right(
-      ClotureResult(
-        terminal: false,
+    // Terminée dès le lancement : aucun suivi ne reste en attente.
+    launch: Right(
+      task(
+        statut: ClotureTaskStatut.terminee,
         emis: 8,
-        ignores: 0,
-        numeros: ['CPL-BU-2627-000017', 'CPL-BU-2627-000024'],
+        numeros: const ['CPL-BU-2627-000017', 'CPL-BU-2627-000024'],
       ),
     ),
   );
@@ -52,11 +55,13 @@ class Harness {
   );
   late final ClotureCubit cloture = ClotureCubit(repo);
   late final BulletinPrintCubit print = BulletinPrintCubit(repo);
+  late final BulletinsDownloadCubit download = BulletinsDownloadCubit(repo);
 
   Future<void> close() async {
     await bulletins.close();
     await cloture.close();
     await print.close();
+    await download.close();
   }
 
   Widget app(List<String> permissions) {
@@ -73,6 +78,7 @@ class Harness {
         BlocProvider.value(value: bulletins),
         BlocProvider.value(value: cloture),
         BlocProvider.value(value: print),
+        BlocProvider.value(value: download),
       ],
       child: MaterialApp(
         localizationsDelegates: const [
@@ -177,4 +183,48 @@ void main() {
       await tester.runAsync(h.close);
     },
   );
+
+  testWidgets(
+    'une génération en cours : progression sur la carte et le bandeau',
+    (tester) async {
+      setTestWindow(tester, const Size(1440, 1400));
+      final h = Harness();
+      await tester.runAsync(() => h.bulletins.open('c'));
+      h.cloture.suivre(
+        const BulletinCible(classroomId: 'c', id: 'e3', etape: true),
+        const ClotureEnCours(clotureId: 't1', total: 8, emis: 3),
+      );
+      await tester.pumpWidget(h.app(directorPerms));
+      await tester.pump();
+      expect(find.text('En cours'), findsOneWidget);
+      expect(find.text('3 / 8 bulletins générés'), findsOneWidget);
+      expect(
+        find.textContaining('Génération en cours : 3 / 8'),
+        findsOneWidget,
+      );
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      // Pas de second bouton de clôture pendant la génération.
+      expect(find.textContaining("Clôturer l'étape"), findsNothing);
+      await tester.runAsync(h.close);
+    },
+  );
+
+  testWidgets('hors ligne : la liste gardée et sa date ; bulletins gardés', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1440, 1400));
+    final h = Harness();
+    h.repo.horsLigne = true;
+    h.repo.held.addAll(['1', '2']);
+    await tester.runAsync(() => h.bulletins.open('c'));
+    await tester.runAsync(
+      () => h.download.inspect(h.bulletins.state.bulletins),
+    );
+    await tester.pumpWidget(h.app(clerkPerms));
+    await tester.pump();
+    expect(find.textContaining('Hors ligne : liste du'), findsOneWidget);
+    expect(find.text('2 / 8 bulletins sur la tablette'), findsOneWidget);
+    expect(find.text('Télécharger la classe'), findsOneWidget);
+    await tester.runAsync(h.close);
+  });
 }

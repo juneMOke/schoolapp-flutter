@@ -15,11 +15,13 @@ import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_format.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/widgets/bulletins_cloture_outcome.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/widgets/bulletins_cloture_progress.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/widgets/cloture_confirm_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Sous les cartes : ce qui peut se clôturer, avec le bouton (direction), ou
-/// la note du compte de saisie ; puis l'issue de la dernière clôture.
+/// Sous les cartes : la génération en cours, ou ce qui peut se clôturer avec
+/// le bouton (direction), ou la note du compte de saisie ; puis l'issue de la
+/// dernière clôture.
 class BulletinsCloseBanner extends StatelessWidget {
   final List<BulletinUnite> unites;
   final String? selectedId;
@@ -43,15 +45,19 @@ class BulletinsCloseBanner extends StatelessWidget {
     final target = unites.aCloturer(selectedId);
     return BlocBuilder<ClotureCubit, ClotureState>(
       builder: (context, cloture) {
-        final running = cloture.status == ClotureStatus.running;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (target != null && canClose) ...[
+            if (cloture.busy) ...[
               const SizedBox(height: AppSpacing.md),
-              _banner(context, target, running),
+              BulletinsClotureProgress(state: cloture),
+            ] else if (target != null && canClose) ...[
+              const SizedBox(height: AppSpacing.md),
+              _banner(context, target),
             ],
-            if (!canClose && unites.any((u) => !u.scellement.scelle)) ...[
+            if (!canClose &&
+                !cloture.busy &&
+                unites.any((u) => !u.scellement.scelle)) ...[
               const SizedBox(height: AppSpacing.md),
               Text(
                 AppLocalizations.of(context)!.bulletinsClerkNote,
@@ -71,13 +77,11 @@ class BulletinsCloseBanner extends StatelessWidget {
     );
   }
 
-  Widget _banner(BuildContext context, BulletinUnite target, bool running) {
+  Widget _banner(BuildContext context, BulletinUnite target) {
     final l10n = AppLocalizations.of(context)!;
     final label = BulletinsFormat.unite(l10n, target);
     final resume = target.scellement == Scellement.partiel;
-    final line = running
-        ? l10n.bulletinsRunning
-        : resume
+    final line = resume
         ? l10n.bulletinsResumeLine(label, target.bulletinsScelles, effectif)
         : target.etape
         ? l10n.bulletinsNextLine(label)
@@ -110,10 +114,7 @@ class BulletinsCloseBanner extends StatelessWidget {
               label: action,
               icon: Icons.lock_outline,
               fullWidth: full,
-              isLoading: running,
-              onPressed: running
-                  ? null
-                  : () => _confirm(context, target, resume),
+              onPressed: () => _confirm(context, target, resume),
             );
             // Sur téléphone, le bouton passe sous la phrase, de toute la
             // largeur : à côté, son libellé s'abrégeait.

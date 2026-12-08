@@ -1,5 +1,6 @@
+import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
-import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_result.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
 
 /// La lecture des réponses des bulletins, tolérante : un champ absent ou d'un
 /// type inattendu se lit vide ; seul un bulletin sans `id` est écarté.
@@ -31,24 +32,45 @@ abstract final class BulletinsWire {
       numero: _string(json['numeroBulletin']),
       editiqueDocumentId: _string(json['editiqueDocumentId']),
       scelleLe: DateTime.tryParse(_string(json['scelleLe']) ?? '')?.toLocal(),
+      empreinte: _string(json['empreinte'])?.toLowerCase(),
     );
   }
 
-  static ClotureResult cloture(Object? data) {
+  /// Une tâche de clôture (202 du lancement, ou son suivi). [relance] vient
+  /// du `Retry-After` de la réponse.
+  static ClotureTask cloture(Object? data, {Duration? relance}) {
     if (data is! Map) {
       throw const FormatException('Réponse de clôture illisible.');
     }
     final json = data.cast<String, dynamic>();
+    final id = _string(json['clotureId']) ?? _string(json['id']);
+    if (id == null) {
+      throw const FormatException('Clôture sans identifiant.');
+    }
     final numeros = [
       for (final n in (json['numeros'] as List<dynamic>?) ?? const [])
         ?_string(n),
     ];
-    return ClotureResult(
-      terminal: json['terminal'] == true,
+    final erreur = json['erreur'];
+    final details = erreur is Map ? erreur.cast<String, dynamic>() : const {};
+    return ClotureTask(
+      id: id,
+      statut: ClotureTaskStatut.fromApi(json['statut']),
+      total: _count(json['total']),
       emis: _count(json['emis']),
       ignores: _count(json['ignores']),
       numeros: numeros,
+      erreurCode: _string(details['code']),
+      erreurMessage: _string(details['message']),
+      relance: relance ?? AppConstants.bulletinsCloturePoll,
     );
+  }
+
+  /// `Retry-After` en secondes ; absent ou illisible : `null`.
+  static Duration? retryAfter(String? header) {
+    final seconds = int.tryParse(header?.trim() ?? '');
+    if (seconds == null || seconds < 0) return null;
+    return Duration(seconds: seconds);
   }
 
   /// Un nombre, ou la liste de ce qu'il compte.

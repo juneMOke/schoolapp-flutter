@@ -28809,10 +28809,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsRunning =>
-      'Closing in progress: a report card is sealed for each student. Do not close the screen.';
-
-  @override
   String bulletinsClosePreviousOpen(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'period': 'The previous term',
@@ -28822,12 +28818,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsCloseInProgress =>
-      'A closing of this class is already in progress. The status has been reloaded.';
-
-  @override
   String get bulletinsCloseUncertain =>
-      'The server\'s answer did not arrive. The status has been reloaded: if the closing is incomplete, resume it.';
+      'The server\'s answer did not arrive. The status has been reloaded: a started generation shows up; if the step is incomplete, resume it.';
 
   @override
   String get bulletinsCloseForbidden => 'Your account is not allowed to close.';
@@ -28891,7 +28883,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bulletinsDialogWait =>
-      'Allow about one second per student; do not close the screen.';
+      'Generation runs on the server, about one second per student. You can leave the screen: it continues.';
 
   @override
   String bulletinsListTitle(String label) {
@@ -29000,4 +28992,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bulletinsViewerTitle => 'Report card';
+
+  @override
+  String get bulletinsBadgeRunning => 'In progress';
+
+  @override
+  String bulletinsDetailRunning(int done, int total) {
+    return '$done / $total report cards generated';
+  }
+
+  @override
+  String get bulletinsRunningStarting => 'Starting the closing…';
+
+  @override
+  String bulletinsRunningLine(int done, int total) {
+    return 'Generating: $done / $total. It continues on the server, even if you leave the screen.';
+  }
+
+  @override
+  String get bulletinsRunningLost =>
+      'Tracking lost the network; generation continues on the server. Retrying.';
+
+  @override
+  String get bulletinsCloseInterrupted =>
+      'Generation was interrupted by a server restart. Report cards already sealed are kept: resume the closing for the missing students.';
+
+  @override
+  String get bulletinsDownloadClass => 'Download the class';
+
+  @override
+  String bulletinsHeldSummary(int held, int total) {
+    return '$held / $total report cards on this tablet';
+  }
+
+  @override
+  String get bulletinsHeldAll =>
+      'All report cards are on this tablet, available offline';
+
+  @override
+  String bulletinsDownloadOffline(int held, int total) {
+    return 'No network: $held of $total report cards are on this tablet.';
+  }
+
+  @override
+  String get bulletinsDownloadFailed =>
+      'A report card could not be downloaded. Try again.';
+
+  @override
+  String bulletinsOfflineCopy(String date) {
+    return 'Offline: list from $date. Report cards already downloaded open without network.';
+  }
 }

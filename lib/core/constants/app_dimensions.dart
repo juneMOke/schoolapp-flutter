@@ -2177,4 +2177,5 @@ class AppDimensions {
   static const bulletinsRankBadgeMinWidth = 40.0;
   static const bulletinsRankBadgeHeight = 26.0;
   static const bulletinsSelectedBorder = 2.0;
+  static const bulletinsProgressBar = 8.0;
 }

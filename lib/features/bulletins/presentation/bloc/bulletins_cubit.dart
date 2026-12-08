@@ -9,8 +9,8 @@ import 'package:school_app_flutter/features/resultats/domain/usecases/get_period
 import 'package:school_app_flutter/features/resultats/presentation/bloc/resultats_error_type.dart';
 
 /// Les étapes (ou périodes) d'une classe et leur état de scellement, puis les
-/// bulletins scellés de la case choisie. Tout est relu du serveur : après une
-/// clôture, [reload] suffit.
+/// bulletins scellés de la case choisie. Les cases sont relues du serveur ; la
+/// liste aussi, ou, hors ligne, sa copie gardée sur la tablette (datée).
 class BulletinsCubit extends Cubit<BulletinsState> {
   final GetPeriodesScolairesUseCase _periodes;
   final BulletinsRepository _repository;
@@ -98,15 +98,17 @@ class BulletinsCubit extends Cubit<BulletinsState> {
           bulletins: const [],
         ),
       ),
-      (bulletins) {
+      (liste) {
         // Le serveur liste aussi les brouillons : seuls les scellés comptent.
-        final scelles = bulletins.where((b) => b.scelle).toList()
+        final scelles = liste.bulletins.where((b) => b.scelle).toList()
           ..sort(_byPlace);
         emit(
           state.copyWith(
             listStatus: BulletinsStatus.ready,
             listErrorType: ResultatsErrorType.none,
             bulletins: scelles,
+            horsLigne: liste.horsLigne,
+            recueLe: liste.recueLe,
           ),
         );
       },

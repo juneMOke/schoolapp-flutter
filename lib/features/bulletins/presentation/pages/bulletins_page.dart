@@ -12,7 +12,9 @@ import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_print_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_unite.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_download_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_state.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_address.dart';
@@ -27,8 +29,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Résultats ▸ Bulletins : une classe, ses étapes (ou périodes) et leur
 /// scellement ; la clôture de la prochaine (direction) ; les bulletins
-/// scellés d'une étape, à ouvrir ou imprimer. En ligne seulement. La classe
-/// et l'étape vivent dans l'adresse ([BulletinsAddress]).
+/// scellés d'une étape, à ouvrir ou imprimer — gardés sur la tablette une fois
+/// ouverts. La clôture tourne sur le serveur ; l'écran suit sa progression.
+/// La classe et l'étape vivent dans l'adresse ([BulletinsAddress]).
 class BulletinsPage extends StatefulWidget {
   const BulletinsPage({super.key});
 
@@ -78,6 +81,26 @@ class _BulletinsPageState extends State<BulletinsPage> {
     final router = _router;
     if (router == null) return;
     Router.neglect(context, () => LocationQuery.write(router, values));
+  }
+
+  void _attach(BuildContext context, BulletinsState state) {
+    final classroomId = state.classroomId;
+    final unite = state.unites.enCours;
+    final enCours = unite?.clotureEnCours;
+    if (classroomId == null || unite == null || enCours == null) return;
+    context.read<ClotureCubit>().suivre(unite.cibleDe(classroomId), enCours);
+  }
+
+  void _onDownloadIssue(BuildContext context, BulletinsDownloadState state) {
+    final l10n = AppLocalizations.of(context)!;
+    AppSnackBar.showError(context, switch (state.issue) {
+      BulletinsDownloadIssue.offline => l10n.bulletinsDownloadOffline(
+        state.held,
+        state.total,
+      ),
+      BulletinsDownloadIssue.busy => l10n.resultatsDocumentBusy,
+      _ => l10n.bulletinsDownloadFailed,
+    });
   }
 
   void _onPrint(BuildContext context, BulletinPrintState state) {
@@ -130,13 +153,33 @@ class _BulletinsPageState extends State<BulletinsPage> {
             BulletinsAddress.values(state.classroomId, state.selectedId),
           ),
         ),
-        // Quelle que soit l'issue d'une clôture, l'état se relit : une
-        // clôture coupée a pu sceller une partie de la classe.
-        BlocListener<ClotureCubit, ClotureState>(
+        // Une clôture que le serveur dit en cours (lancée avant, ou d'un
+        // autre poste) : l'écran s'y rattache.
+        BlocListener<BulletinsCubit, BulletinsState>(
+          listenWhen: (previous, current) => previous.unites != current.unites,
+          listener: _attach,
+        ),
+        // La liste affichée change : recompter ce qui est sur la tablette.
+        BlocListener<BulletinsCubit, BulletinsState>(
           listenWhen: (previous, current) =>
-              previous.status == ClotureStatus.running &&
-              current.status != ClotureStatus.running,
-          listener: (context, state) => context.read<BulletinsCubit>().reload(),
+              previous.bulletins != current.bulletins,
+          listener: (context, state) =>
+              context.read<BulletinsDownloadCubit>().inspect(state.bulletins),
+        ),
+        // Quelle que soit l'issue d'une clôture, l'état se relit : une
+        // clôture coupée a pu sceller une partie de la classe, un lancement
+        // sans réponse a pu démarrer une tâche.
+        BlocListener<ClotureCubit, ClotureState>(
+          listenWhen: (previous, current) => previous.busy && !current.busy,
+          listener: (context, state) {
+            if (state.status == ClotureStatus.idle) return;
+            context.read<BulletinsCubit>().reload();
+          },
+        ),
+        BlocListener<BulletinsDownloadCubit, BulletinsDownloadState>(
+          listenWhen: (previous, current) =>
+              current.issue != null && previous.issue != current.issue,
+          listener: _onDownloadIssue,
         ),
         BlocListener<BulletinPrintCubit, BulletinPrintState>(
           listenWhen: (previous, current) =>
@@ -150,8 +193,10 @@ class _BulletinsPageState extends State<BulletinsPage> {
   }
 
   Widget _content(BuildContext context) {
-    final running = context.select<ClotureCubit, bool>(
-      (cubit) => cubit.state.status == ClotureStatus.running,
+    // Seul le lancement bloque l'écran : la génération, elle, tourne sur le
+    // serveur et l'écran reste utilisable.
+    final starting = context.select<ClotureCubit, bool>(
+      (cubit) => cubit.state.status == ClotureStatus.starting,
     );
     return AppPageBackground(
       width: PageContentWidth.wide,
@@ -162,10 +207,8 @@ class _BulletinsPageState extends State<BulletinsPage> {
         child: PageActionShortcut(
           action: PageAction.print,
           onInvoke: () => printWholeClass(context),
-          // Pendant une clôture, l'écran ne répond plus : un second geste
-          // n'aurait pas de sens avant l'issue.
           child: AbsorbPointer(
-            absorbing: running,
+            absorbing: starting,
             child: BulletinsSelection(
               initialClassroomId: _addressClassroomId,
               openCount: _openCount,

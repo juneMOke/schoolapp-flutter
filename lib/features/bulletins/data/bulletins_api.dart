@@ -3,51 +3,73 @@ import 'package:school_app_flutter/core/constants/app_constants.dart';
 
 /// Les routes des bulletins, sur Dio. Les PDF reviennent en octets bruts : le
 /// dépôt les vérifie (`PdfResponseReader`).
+///
+/// La liste et les PDF acceptent un `ETag` (`If-None-Match`) : un `304` est
+/// rendu comme une réponse, jamais levé — la copie locale fait foi.
 class BulletinsApi {
   final Dio _dio;
   final Map<String, dynamic> _extras;
 
   const BulletinsApi(this._dio, this._extras);
 
-  Future<Object?> cloturer(Map<String, dynamic> query) async {
-    final response = await _dio.post<Object?>(
-      AppConstants.bulletinsClotureEndpoint,
-      queryParameters: query,
-      options: Options(
-        extra: _extras,
-        receiveTimeout: AppConstants.bulletinsClotureTimeout,
-      ),
-    );
-    return response.data;
-  }
+  /// Lance la clôture : 202 et la tâche, jamais l'attente des PDF.
+  Future<Response<Object?>> cloturer(Map<String, dynamic> query) =>
+      _dio.post<Object?>(
+        AppConstants.bulletinsClotureEndpoint,
+        queryParameters: query,
+        options: Options(extra: _extras),
+      );
 
-  Future<Object?> bulletins(Map<String, dynamic> query) async {
-    final response = await _dio.get<Object?>(
-      AppConstants.bulletinsEndpoint,
-      queryParameters: query,
-      options: Options(extra: _extras),
-    );
-    return response.data;
-  }
-
-  Future<Response<List<int>>> bulletinPdf(String bulletinId) => _pdf(
-    AppConstants.bulletinPdfEndpoint.replaceFirst('{id}', bulletinId),
-    const {},
+  Future<Response<Object?>> cloture(String clotureId) => _dio.get<Object?>(
+    AppConstants.bulletinsClotureTaskEndpoint.replaceFirst('{id}', clotureId),
+    options: Options(extra: _extras),
   );
 
-  Future<Response<List<int>>> classePdf(Map<String, dynamic> query) =>
-      _pdf(AppConstants.bulletinsClassePdfEndpoint, query);
+  Future<Response<Object?>> bulletins(
+    Map<String, dynamic> query, {
+    String? etag,
+  }) => _dio.get<Object?>(
+    AppConstants.bulletinsEndpoint,
+    queryParameters: query,
+    options: Options(
+      extra: _extras,
+      headers: _ifNoneMatch(etag),
+      validateStatus: _okOrNotModified,
+    ),
+  );
 
-  Future<Response<List<int>>> _pdf(String path, Map<String, dynamic> query) =>
-      _dio.get<List<int>>(
-        path,
-        queryParameters: query,
-        options: Options(
-          extra: _extras,
-          responseType: ResponseType.bytes,
-          headers: {'Accept': AppConstants.pdfAcceptHeader},
-          // L'assemblage d'une classe se compose en mémoire.
-          receiveTimeout: AppConstants.recouvrementRelanceListTimeout,
-        ),
+  Future<Response<List<int>>> bulletinPdf(String bulletinId, {String? etag}) =>
+      _pdf(
+        AppConstants.bulletinPdfEndpoint.replaceFirst('{id}', bulletinId),
+        const {},
+        etag,
       );
+
+  Future<Response<List<int>>> classePdf(
+    Map<String, dynamic> query, {
+    String? etag,
+  }) => _pdf(AppConstants.bulletinsClassePdfEndpoint, query, etag);
+
+  Future<Response<List<int>>> _pdf(
+    String path,
+    Map<String, dynamic> query,
+    String? etag,
+  ) => _dio.get<List<int>>(
+    path,
+    queryParameters: query,
+    options: Options(
+      extra: _extras,
+      responseType: ResponseType.bytes,
+      headers: {'Accept': AppConstants.pdfAcceptHeader, ..._ifNoneMatch(etag)},
+      validateStatus: _okOrNotModified,
+      // L'assemblage d'une classe se compose en mémoire.
+      receiveTimeout: AppConstants.recouvrementRelanceListTimeout,
+    ),
+  );
+
+  static Map<String, String> _ifNoneMatch(String? etag) =>
+      etag == null || etag.isEmpty ? const {} : {'If-None-Match': etag};
+
+  static bool _okOrNotModified(int? status) =>
+      status != null && ((status >= 200 && status < 300) || status == 304);
 }

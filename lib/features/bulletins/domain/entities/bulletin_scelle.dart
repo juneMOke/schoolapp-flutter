@@ -17,6 +17,10 @@ class BulletinScelle extends Equatable {
   final String? editiqueDocumentId;
   final DateTime? scelleLe;
 
+  /// SHA-256 (hex minuscule) des octets du PDF scellé : la copie gardée sur
+  /// la tablette n'est servie que si elle a cette empreinte.
+  final String? empreinte;
+
   const BulletinScelle({
     required this.id,
     required this.nom,
@@ -27,6 +31,7 @@ class BulletinScelle extends Equatable {
     this.numero,
     this.editiqueDocumentId,
     this.scelleLe,
+    this.empreinte,
   });
 
   bool get scelle => editiqueDocumentId != null;
@@ -43,5 +48,6 @@ class BulletinScelle extends Equatable {
     numero,
     editiqueDocumentId,
     scelleLe,
+    empreinte,
   ];
 }

@@ -43610,28 +43610,16 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 student already had a report card.} other{{count} students already had a report card.}}'**
   String bulletinsDoneSkipped(int count);
 
-  /// No description provided for @bulletinsRunning.
-  ///
-  /// In en, this message translates to:
-  /// **'Closing in progress: a report card is sealed for each student. Do not close the screen.'**
-  String get bulletinsRunning;
-
   /// No description provided for @bulletinsClosePreviousOpen.
   ///
   /// In en, this message translates to:
   /// **'{kind, select, period{The previous term} other{The previous stage}} is not sealed yet: close it first.'**
   String bulletinsClosePreviousOpen(String kind);
 
-  /// No description provided for @bulletinsCloseInProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'A closing of this class is already in progress. The status has been reloaded.'**
-  String get bulletinsCloseInProgress;
-
   /// No description provided for @bulletinsCloseUncertain.
   ///
   /// In en, this message translates to:
-  /// **'The server\'s answer did not arrive. The status has been reloaded: if the closing is incomplete, resume it.'**
+  /// **'The server\'s answer did not arrive. The status has been reloaded: a started generation shows up; if the step is incomplete, resume it.'**
   String get bulletinsCloseUncertain;
 
   /// No description provided for @bulletinsCloseForbidden.
@@ -43703,7 +43691,7 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsDialogWait.
   ///
   /// In en, this message translates to:
-  /// **'Allow about one second per student; do not close the screen.'**
+  /// **'Generation runs on the server, about one second per student. You can leave the screen: it continues.'**
   String get bulletinsDialogWait;
 
   /// No description provided for @bulletinsListTitle.
@@ -43849,6 +43837,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report card'**
   String get bulletinsViewerTitle;
+
+  /// No description provided for @bulletinsBadgeRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get bulletinsBadgeRunning;
+
+  /// No description provided for @bulletinsDetailRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} report cards generated'**
+  String bulletinsDetailRunning(int done, int total);
+
+  /// No description provided for @bulletinsRunningStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the closing…'**
+  String get bulletinsRunningStarting;
+
+  /// No description provided for @bulletinsRunningLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating: {done} / {total}. It continues on the server, even if you leave the screen.'**
+  String bulletinsRunningLine(int done, int total);
+
+  /// No description provided for @bulletinsRunningLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking lost the network; generation continues on the server. Retrying.'**
+  String get bulletinsRunningLost;
+
+  /// No description provided for @bulletinsCloseInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation was interrupted by a server restart. Report cards already sealed are kept: resume the closing for the missing students.'**
+  String get bulletinsCloseInterrupted;
+
+  /// No description provided for @bulletinsDownloadClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the class'**
+  String get bulletinsDownloadClass;
+
+  /// No description provided for @bulletinsHeldSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{held} / {total} report cards on this tablet'**
+  String bulletinsHeldSummary(int held, int total);
+
+  /// No description provided for @bulletinsHeldAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All report cards are on this tablet, available offline'**
+  String get bulletinsHeldAll;
+
+  /// No description provided for @bulletinsDownloadOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No network: {held} of {total} report cards are on this tablet.'**
+  String bulletinsDownloadOffline(int held, int total);
+
+  /// No description provided for @bulletinsDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'A report card could not be downloaded. Try again.'**
+  String get bulletinsDownloadFailed;
+
+  /// No description provided for @bulletinsOfflineCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: list from {date}. Report cards already downloaded open without network.'**
+  String bulletinsOfflineCopy(String date);
 }
 
 class _AppLocalizationsDelegate

@@ -8,7 +8,8 @@ import 'package:school_app_flutter/features/academics/domain/entities/notation/s
 import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
-import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_result.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_liste.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
 import 'package:school_app_flutter/features/bulletins/domain/repositories/bulletins_repository.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/periode_scolaire.dart';
@@ -101,6 +102,28 @@ BulletinScelle bulletin(
   numero: 'CPL-BU-2627-00000$id',
   editiqueDocumentId: scelle ? 'doc-$id' : null,
   scelleLe: DateTime(2026, 12, 6),
+  empreinte: scelle ? 'sha-$id' : null,
+);
+
+/// Une tâche de clôture : en cours par défaut.
+ClotureTask task({
+  String id = 't1',
+  ClotureTaskStatut statut = ClotureTaskStatut.enCours,
+  int total = 8,
+  int emis = 0,
+  int ignores = 0,
+  List<String> numeros = const [],
+  String? erreurCode,
+  String? erreurMessage,
+}) => ClotureTask(
+  id: id,
+  statut: statut,
+  total: total,
+  emis: emis,
+  ignores: ignores,
+  numeros: numeros,
+  erreurCode: erreurCode,
+  erreurMessage: erreurMessage,
 );
 
 final pdf = PrintableDocument(
@@ -128,37 +151,65 @@ class FakeResultatsRepository implements ResultatsRepository {
 
 class FakeBulletinsRepository implements BulletinsRepository {
   Either<Failure, List<BulletinScelle>> list;
-  Either<Failure, ClotureResult> cloture;
+  bool horsLigne;
+  Either<Failure, ClotureTask> launch;
+
+  /// Les réponses successives du suivi ; la dernière se répète.
+  List<Either<Failure, ClotureTask>> polls;
   Either<Failure, PrintableDocument> document;
+
+  /// Les pièces déjà sur la tablette (par id de bulletin).
+  final Set<String> held = {};
   final List<BulletinCible> listed = [];
   final List<BulletinCible> closed = [];
+  final List<String> polled = [];
   final List<String> opened = [];
 
   FakeBulletinsRepository({
     this.list = const Right([]),
-    this.cloture = const Right(
-      ClotureResult(terminal: false, emis: 0, ignores: 0),
-    ),
+    this.horsLigne = false,
+    Either<Failure, ClotureTask>? launch,
+    this.polls = const [],
     Either<Failure, PrintableDocument>? document,
-  }) : document = document ?? Right(pdf);
+  }) : launch = launch ?? Right(task()),
+       document = document ?? Right(pdf);
 
   @override
-  Future<Either<Failure, List<BulletinScelle>>> bulletins(
-    BulletinCible cible,
-  ) async {
+  Future<Either<Failure, BulletinsListe>> bulletins(BulletinCible cible) async {
     listed.add(cible);
-    return list;
+    return list.map(
+      (bulletins) => BulletinsListe(
+        bulletins: bulletins,
+        horsLigne: horsLigne,
+        recueLe: horsLigne ? DateTime(2026, 12, 8, 10, 12) : null,
+      ),
+    );
   }
 
   @override
-  Future<Either<Failure, ClotureResult>> cloturer(BulletinCible cible) async {
+  Future<Either<Failure, ClotureTask>> cloturer(BulletinCible cible) async {
     closed.add(cible);
-    return cloture;
+    return launch;
   }
 
   @override
-  Future<Either<Failure, PrintableDocument>> bulletinPdf(String id) async {
-    opened.add(id);
+  Future<Either<Failure, ClotureTask>> cloture(String clotureId) async {
+    polled.add(clotureId);
+    if (polls.isEmpty) return launch;
+    final index = polled.length - 1;
+    return polls[index < polls.length ? index : polls.length - 1];
+  }
+
+  @override
+  Future<bool> detientPdf(BulletinScelle bulletin) async =>
+      held.contains(bulletin.id);
+
+  @override
+  Future<Either<Failure, PrintableDocument>> bulletinPdf(
+    BulletinScelle bulletin,
+  ) async {
+    opened.add(bulletin.id);
+    if (document.isRight()) held.add(bulletin.id);
     return document;
   }
 

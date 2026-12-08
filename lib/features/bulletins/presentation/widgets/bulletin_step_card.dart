@@ -24,6 +24,9 @@ class BulletinStepCard extends StatelessWidget {
 
   /// L'effectif de la classe, pour « n / effectif » d'une étape partielle.
   final int effectif;
+
+  /// La génération qui tourne pour cette case : (faits, total).
+  final (int, int)? running;
   final VoidCallback onTap;
 
   const BulletinStepCard({
@@ -34,6 +37,7 @@ class BulletinStepCard extends StatelessWidget {
     required this.effectif,
     required this.onTap,
     this.previous,
+    this.running,
   });
 
   @override
@@ -98,31 +102,41 @@ class BulletinStepCard extends StatelessWidget {
     );
   }
 
-  (String, Color, Color) _badge(AppLocalizations l10n) =>
-      switch (unite.scellement) {
-        Scellement.complet => (
-          l10n.bulletinsBadgeSealed,
-          AppColors.bulletinSealedSoft,
-          AppColors.bulletinSealedInk,
-        ),
-        Scellement.partiel => (
-          l10n.bulletinsBadgePartial,
+  (String, Color, Color) _badge(AppLocalizations l10n) => running != null
+      ? (
+          l10n.bulletinsBadgeRunning,
           AppColors.bulletinNextSoft,
           AppColors.bulletinNextInk,
-        ),
-        Scellement.aucun when next => (
-          l10n.bulletinsBadgeNext,
-          AppColors.bulletinNextSoft,
-          AppColors.bulletinNextInk,
-        ),
-        Scellement.aucun => (
-          l10n.bulletinsBadgeLater,
-          AppColors.bulletinLaterSoft,
-          AppColors.bulletinLaterInk,
-        ),
-      };
+        )
+      : switch (unite.scellement) {
+          Scellement.complet => (
+            l10n.bulletinsBadgeSealed,
+            AppColors.bulletinSealedSoft,
+            AppColors.bulletinSealedInk,
+          ),
+          Scellement.partiel => (
+            l10n.bulletinsBadgePartial,
+            AppColors.bulletinNextSoft,
+            AppColors.bulletinNextInk,
+          ),
+          Scellement.aucun when next => (
+            l10n.bulletinsBadgeNext,
+            AppColors.bulletinNextSoft,
+            AppColors.bulletinNextInk,
+          ),
+          Scellement.aucun => (
+            l10n.bulletinsBadgeLater,
+            AppColors.bulletinLaterSoft,
+            AppColors.bulletinLaterInk,
+          ),
+        };
 
-  String _detail(AppLocalizations l10n) => switch (unite.scellement) {
+  String _detail(AppLocalizations l10n) => switch (running) {
+    (final done, final total) => l10n.bulletinsDetailRunning(done, total),
+    null => _sealedDetail(l10n),
+  };
+
+  String _sealedDetail(AppLocalizations l10n) => switch (unite.scellement) {
     Scellement.complet => l10n.bulletinsDetailSealed(unite.bulletinsScelles),
     Scellement.partiel => l10n.bulletinsDetailPartial(
       unite.bulletinsScelles,

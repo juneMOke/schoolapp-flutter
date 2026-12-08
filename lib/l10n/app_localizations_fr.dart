@@ -28986,10 +28986,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bulletinsRunning =>
-      'Clôture en cours : un bulletin est scellé pour chaque élève. Ne fermez pas l\'écran.';
-
-  @override
   String bulletinsClosePreviousOpen(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'period': 'La période précédente',
@@ -28999,12 +28995,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bulletinsCloseInProgress =>
-      'Une clôture de cette classe est déjà en cours. L\'état vient d\'être relu.';
-
-  @override
   String get bulletinsCloseUncertain =>
-      'La réponse du serveur n\'est pas arrivée. L\'état vient d\'être relu : si la clôture est incomplète, reprenez-la.';
+      'La réponse du serveur n\'est pas arrivée. L\'état vient d\'être relu : une génération lancée s\'affiche ; si l\'étape est incomplète, reprenez-la.';
 
   @override
   String get bulletinsCloseForbidden =>
@@ -29069,7 +29061,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulletinsDialogWait =>
-      'Comptez environ une seconde par élève ; ne fermez pas l\'écran.';
+      'La génération se fait sur le serveur, environ une seconde par élève. Vous pouvez quitter l\'écran : elle continue.';
 
   @override
   String bulletinsListTitle(String label) {
@@ -29184,4 +29176,54 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulletinsViewerTitle => 'Bulletin';
+
+  @override
+  String get bulletinsBadgeRunning => 'En cours';
+
+  @override
+  String bulletinsDetailRunning(int done, int total) {
+    return '$done / $total bulletins générés';
+  }
+
+  @override
+  String get bulletinsRunningStarting => 'Lancement de la clôture…';
+
+  @override
+  String bulletinsRunningLine(int done, int total) {
+    return 'Génération en cours : $done / $total. Elle continue sur le serveur, même si vous quittez l\'écran.';
+  }
+
+  @override
+  String get bulletinsRunningLost =>
+      'Le suivi n\'a plus de réseau ; la génération continue sur le serveur. Nouvel essai en cours.';
+
+  @override
+  String get bulletinsCloseInterrupted =>
+      'La génération a été interrompue par un redémarrage du serveur. Les bulletins déjà scellés sont gardés : reprenez la clôture pour les élèves qui manquent.';
+
+  @override
+  String get bulletinsDownloadClass => 'Télécharger la classe';
+
+  @override
+  String bulletinsHeldSummary(int held, int total) {
+    return '$held / $total bulletins sur la tablette';
+  }
+
+  @override
+  String get bulletinsHeldAll =>
+      'Tous les bulletins sont sur la tablette, consultables sans réseau';
+
+  @override
+  String bulletinsDownloadOffline(int held, int total) {
+    return 'Pas de réseau : $held bulletins sur $total sont sur la tablette.';
+  }
+
+  @override
+  String get bulletinsDownloadFailed =>
+      'Un bulletin n\'a pas pu être téléchargé. Réessayez.';
+
+  @override
+  String bulletinsOfflineCopy(String date) {
+    return 'Hors ligne : liste du $date. Les bulletins déjà téléchargés s\'ouvrent sans réseau.';
+  }
 }

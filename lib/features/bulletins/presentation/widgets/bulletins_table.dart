@@ -67,7 +67,7 @@ class BulletinsTable extends StatelessWidget {
   ) {
     final ranked = b.classe;
     final ink = ranked ? AppColors.bleuProfond : AppColors.textMutedAa;
-    final busy = print.busy == BulletinPrintRequest.eleve(b.id);
+    final busy = print.busy == BulletinPrintRequest.eleve(b);
     return EteeloColumnTableRow(
       widths: _widths,
       cells: [
@@ -104,7 +104,7 @@ class BulletinsTable extends StatelessWidget {
               onPressed: print.busy != null
                   ? null
                   : () => context.read<BulletinPrintCubit>().request(
-                      BulletinPrintRequest.eleve(b.id),
+                      BulletinPrintRequest.eleve(b),
                     ),
             ),
           ),

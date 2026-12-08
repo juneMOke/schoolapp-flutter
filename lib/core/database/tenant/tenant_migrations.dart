@@ -10,6 +10,7 @@ import 'package:school_app_flutter/core/database/schema/academics_offline_schema
 import 'package:school_app_flutter/core/database/schema/attendance_justification_schema.dart';
 import 'package:school_app_flutter/core/database/schema/evaluation_depot_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_journal_schema.dart';
 import 'package:school_app_flutter/core/database/schema/cote_saisie_schema.dart';
@@ -294,6 +295,11 @@ Future<void> migrateTenantDatabase(
   }
   if (upTo(96)) {
     await _tenderCashDayV1(db);
+  }
+  if (upTo(97)) {
+    // Résultats ▸ Bulletins : les listes et les PDF déjà ouverts, gardés.
+    // Deux tables neuves, vides : rien à redescendre.
+    await _createTables(db, bulletinsCacheTables);
   }
 }
 

@@ -18,6 +18,11 @@ class BulletinsState extends Equatable {
   final List<BulletinScelle> bulletins;
   final ResultatsErrorType listErrorType;
 
+  /// La liste affichée est la copie gardée, faute de réseau ; [recueLe] dit
+  /// de quand elle date.
+  final bool horsLigne;
+  final DateTime? recueLe;
+
   const BulletinsState({
     this.status = BulletinsStatus.idle,
     this.classroomId,
@@ -28,6 +33,8 @@ class BulletinsState extends Equatable {
     this.listStatus = BulletinsStatus.idle,
     this.bulletins = const [],
     this.listErrorType = ResultatsErrorType.none,
+    this.horsLigne = false,
+    this.recueLe,
   });
 
   BulletinUnite? get selected =>
@@ -43,6 +50,8 @@ class BulletinsState extends Equatable {
     BulletinsStatus? listStatus,
     List<BulletinScelle>? bulletins,
     ResultatsErrorType? listErrorType,
+    bool? horsLigne,
+    DateTime? recueLe,
   }) => BulletinsState(
     status: status ?? this.status,
     classroomId: classroomId ?? this.classroomId,
@@ -53,6 +62,9 @@ class BulletinsState extends Equatable {
     listStatus: listStatus ?? this.listStatus,
     bulletins: bulletins ?? this.bulletins,
     listErrorType: listErrorType ?? this.listErrorType,
+    horsLigne: horsLigne ?? this.horsLigne,
+    // Une liste neuve porte sa propre date, ou aucune.
+    recueLe: horsLigne == null ? this.recueLe : recueLe,
   );
 
   @override
@@ -66,5 +78,7 @@ class BulletinsState extends Equatable {
     listStatus,
     bulletins,
     listErrorType,
+    horsLigne,
+    recueLe,
   ];
 }

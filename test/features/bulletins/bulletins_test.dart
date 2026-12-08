@@ -7,9 +7,10 @@ import 'package:school_app_flutter/features/academics/domain/entities/notation/s
 import 'package:school_app_flutter/features/bulletins/data/bulletins_wire.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_unite.dart';
-import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_result.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_print_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_download_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_state.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
 import 'package:school_app_flutter/features/resultats/data/models/periode_scolaire_model.dart';
@@ -65,22 +66,63 @@ void main() {
       },
     );
 
-    test('clôture : comptes en nombres ou en listes, numéros', () {
-      final r = BulletinsWire.cloture({
-        'terminal': false,
+    test('tâche de clôture : statut, comptes, numéros, erreur, relance', () {
+      final t = BulletinsWire.cloture({
+        'clotureId': 't1',
+        'statut': 'ECHOUEE',
+        'total': 8,
         'emis': 3,
-        'ignores': ['a'],
+        'ignores': 2,
         'numeros': ['N1', 'N2', 'N3'],
-      });
+        'erreur': {'code': 'CLOTURE_INTERRUPTED', 'message': 'Redémarrage'},
+      }, relance: const Duration(seconds: 5));
+      expect(t.id, 't1');
+      expect(t.statut, ClotureTaskStatut.echouee);
+      expect(t.faits, 5);
+      expect(t.numeros, ['N1', 'N2', 'N3']);
+      expect(t.erreurCode, ClotureTask.interruptedCode);
+      expect(t.erreurMessage, 'Redémarrage');
+      expect(t.relance, const Duration(seconds: 5));
+      // Statut inconnu : on continue de suivre ; sans Retry-After : 2 s.
+      final u = BulletinsWire.cloture({'clotureId': 't2', 'statut': 'X'});
+      expect(u.enCours, isTrue);
+      expect(u.relance, const Duration(seconds: 2));
       expect(
-        r,
-        const ClotureResult(
-          terminal: false,
-          emis: 3,
-          ignores: 1,
-          numeros: ['N1', 'N2', 'N3'],
-        ),
+        () => BulletinsWire.cloture({'statut': 'EN_COURS'}),
+        throwsFormatException,
       );
+      expect(BulletinsWire.retryAfter('2'), const Duration(seconds: 2));
+      expect(BulletinsWire.retryAfter('demain'), isNull);
+    });
+
+    test('liste : empreinte lue en minuscules', () {
+      final list = BulletinsWire.bulletins([
+        {'id': 'b1', 'editiqueDocumentId': 'd1', 'empreinte': 'ABCD'},
+      ]);
+      expect(list.single.empreinte, 'abcd');
+    });
+
+    test('périodes : clôture en cours lue, absente = null', () {
+      final p = PeriodeScolaireModel.fromJson(const {
+        'periodeScolaireId': 'p1',
+        'ordre': 1,
+        'uniteBulletin': 'ETAPE',
+        'sousPeriodes': [
+          {
+            'sousPeriodeId': 'e1',
+            'ordre': 1,
+            'clotureEnCours': {'clotureId': 't9', 'total': 41, 'emis': 23},
+          },
+          {'sousPeriodeId': 'e2', 'ordre': 2, 'clotureEnCours': null},
+        ],
+      }).toEntity();
+      expect(
+        p.sousPeriodes.first.clotureEnCours,
+        const ClotureEnCours(clotureId: 't9', total: 41, emis: 23),
+      );
+      expect(p.sousPeriodes.last.clotureEnCours, isNull);
+      expect(p.clotureEnCours, isNull);
+      expect(BulletinUnite.of([p]).enCours?.id, 'e1');
     });
 
     test('périodes : scellement et bulletinsScelles lus, absents = aucun', () {
@@ -255,26 +297,26 @@ void main() {
       return state;
     }
 
-    test('succès : le résultat est gardé', () async {
+    test('le lancement rend une tâche : l\'écran la suit', () async {
+      final state = await run(FakeBulletinsRepository());
+      expect(state.status, ClotureStatus.running);
+      expect(state.task?.id, 't1');
+      expect(state.busy, isTrue);
+    });
+
+    test('tout déjà scellé : une tâche terminée d\'emblée', () async {
       final state = await run(
         FakeBulletinsRepository(
-          cloture: const Right(
-            ClotureResult(
-              terminal: false,
-              emis: 8,
-              ignores: 0,
-              numeros: ['A', 'B'],
-            ),
-          ),
+          launch: Right(task(statut: ClotureTaskStatut.terminee, ignores: 8)),
         ),
       );
       expect(state.status, ClotureStatus.done);
-      expect(state.result?.emis, 8);
+      expect(state.task?.ignores, 8);
     });
 
-    test('chaque refus a sa raison', () async {
+    test('chaque refus du lancement a sa raison', () async {
       Future<ClotureFailure?> kind(Failure f) async =>
-          (await run(FakeBulletinsRepository(cloture: Left(f)))).failure;
+          (await run(FakeBulletinsRepository(launch: Left(f)))).failure;
       expect(
         await kind(
           const ApiValidationFailure(
@@ -284,7 +326,7 @@ void main() {
         ),
         ClotureFailure.previousOpen,
       );
-      expect(await kind(const ConflictFailure()), ClotureFailure.inProgress);
+      expect(await kind(const ConflictFailure()), ClotureFailure.uncertain);
       expect(await kind(const NetworkFailure()), ClotureFailure.uncertain);
       expect(await kind(const ServerFailure('504')), ClotureFailure.uncertain);
       expect(await kind(const UnauthorizedFailure()), ClotureFailure.forbidden);
@@ -299,12 +341,141 @@ void main() {
       );
     });
 
-    test('un second appel pendant le premier est ignoré', () async {
+    test('un second lancement pendant le premier est ignoré', () async {
       final repo = FakeBulletinsRepository();
       final cubit = ClotureCubit(repo);
       unawaited(cubit.cloturer(cible));
       await cubit.cloturer(cible);
       expect(repo.closed, hasLength(1));
+      await cubit.close();
+    });
+
+    testWidgets('suivi : progression au rythme du serveur, puis terminée', (
+      tester,
+    ) async {
+      final repo = FakeBulletinsRepository(
+        polls: [
+          Right(task(emis: 4)),
+          Right(
+            task(
+              statut: ClotureTaskStatut.terminee,
+              emis: 8,
+              numeros: const ['N1', 'N8'],
+            ),
+          ),
+        ],
+      );
+      final cubit = ClotureCubit(repo);
+      unawaited(cubit.cloturer(cible));
+      await tester.pump();
+      expect(repo.polled, isEmpty);
+      await tester.pump(const Duration(seconds: 2));
+      expect(repo.polled, ['t1']);
+      expect(cubit.state.task?.emis, 4);
+      expect(cubit.state.status, ClotureStatus.running);
+      await tester.pump(const Duration(seconds: 2));
+      expect(cubit.state.status, ClotureStatus.done);
+      expect(cubit.state.task?.numeros, ['N1', 'N8']);
+      // Plus rien n'est demandé une fois la tâche finie.
+      await tester.pump(const Duration(seconds: 10));
+      expect(repo.polled, hasLength(2));
+      await cubit.close();
+    });
+
+    testWidgets('suivi : redémarrage du serveur ⇒ interrompue, cause lue', (
+      tester,
+    ) async {
+      final repo = FakeBulletinsRepository(
+        polls: [
+          Right(
+            task(
+              statut: ClotureTaskStatut.echouee,
+              emis: 3,
+              erreurCode: ClotureTask.interruptedCode,
+            ),
+          ),
+        ],
+      );
+      final cubit = ClotureCubit(repo);
+      unawaited(cubit.cloturer(cible));
+      await tester.pump(const Duration(seconds: 2));
+      expect(cubit.state.status, ClotureStatus.failure);
+      expect(cubit.state.failure, ClotureFailure.interrupted);
+      await cubit.close();
+    });
+
+    testWidgets('suivi sans réseau : la progression reste, l\'attente double', (
+      tester,
+    ) async {
+      final repo = FakeBulletinsRepository(
+        polls: [
+          const Left(NetworkFailure()),
+          const Left(NetworkFailure()),
+          Right(task(emis: 6)),
+        ],
+      );
+      final cubit = ClotureCubit(repo);
+      unawaited(cubit.cloturer(cible));
+      await tester.pump(const Duration(seconds: 2));
+      expect(cubit.state.suiviPerdu, isTrue);
+      expect(cubit.state.status, ClotureStatus.running);
+      await tester.pump(const Duration(seconds: 3));
+      expect(repo.polled, hasLength(1));
+      await tester.pump(const Duration(seconds: 1));
+      expect(repo.polled, hasLength(2));
+      await tester.pump(const Duration(seconds: 8));
+      expect(repo.polled, hasLength(3));
+      expect(cubit.state.suiviPerdu, isFalse);
+      expect(cubit.state.task?.emis, 6);
+      await cubit.close();
+    });
+
+    testWidgets(
+      'se rattacher à une clôture en cours ; fermer arrête le suivi',
+      (tester) async {
+        final repo = FakeBulletinsRepository(polls: [Right(task(emis: 30))]);
+        final cubit = ClotureCubit(repo);
+        const enCours = ClotureEnCours(clotureId: 't1', total: 41, emis: 23);
+        cubit.suivre(cible, enCours);
+        expect(cubit.state.status, ClotureStatus.running);
+        expect(cubit.state.task?.faits, 23);
+        // Déjà suivie : pas de second suivi.
+        cubit.suivre(cible, enCours);
+        await tester.pump(const Duration(seconds: 2));
+        expect(repo.polled, ['t1']);
+        unawaited(cubit.close());
+        await tester.pump(const Duration(seconds: 10));
+        expect(repo.polled, ['t1']);
+        expect(repo.closed, isEmpty);
+      },
+    );
+  });
+
+  group('BulletinsDownloadCubit', () {
+    test('compte ce qui est gardé, puis télécharge le reste', () async {
+      final repo = FakeBulletinsRepository()..held.add('1');
+      final cubit = BulletinsDownloadCubit(repo);
+      final list = [bulletin('1'), bulletin('2'), bulletin('3')];
+      await cubit.inspect(list);
+      expect(cubit.state.held, 1);
+      expect(cubit.state.total, 3);
+      await cubit.download();
+      expect(repo.opened, ['2', '3']);
+      expect(cubit.state.complete, isTrue);
+      expect(cubit.state.running, isFalse);
+      await cubit.close();
+    });
+
+    test('le réseau manque : arrêt, ce qui est gardé le reste', () async {
+      final repo = FakeBulletinsRepository(
+        document: const Left(NetworkFailure()),
+      );
+      final cubit = BulletinsDownloadCubit(repo);
+      await cubit.inspect([bulletin('1'), bulletin('2')]);
+      await cubit.download();
+      expect(repo.opened, ['1']);
+      expect(cubit.state.issue, BulletinsDownloadIssue.offline);
+      expect(cubit.state.held, 0);
       await cubit.close();
     });
   });
@@ -315,7 +486,7 @@ void main() {
       () async {
         final repo = FakeBulletinsRepository();
         final cubit = BulletinPrintCubit(repo);
-        await cubit.request(const BulletinPrintRequest.eleve('b1'));
+        await cubit.request(BulletinPrintRequest.eleve(bulletin('b1')));
         expect(cubit.state.serial, 1);
         expect(repo.opened, ['b1']);
 

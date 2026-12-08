@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/database/schema/attendance_justification
 import 'package:school_app_flutter/core/database/schema/evaluation_depot_schema.dart';
 import 'package:school_app_flutter/core/database/schema/auth_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
@@ -150,4 +151,5 @@ List<TableSchema> buildOfflineSchema() => [
   ...reenrollmentBatchTables, // Inscriptions — réinscription par classe (lot)
   ...studentDocumentTables, // Inscriptions — pièces jointes du dossier
   ...receiptBookTables, // Finances — carnet de reçus (FAC-01, v96)
+  ...bulletinsCacheTables, // Résultats — bulletins scellés gardés (v97)
 ];

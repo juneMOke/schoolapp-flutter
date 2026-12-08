@@ -15,6 +15,9 @@ class BulletinUnite extends Equatable {
   final Scellement scellement;
   final int bulletinsScelles;
 
+  /// La clôture qui tourne sur le serveur pour cette case, s'il y en a une.
+  final ClotureEnCours? clotureEnCours;
+
   const BulletinUnite({
     required this.id,
     required this.etape,
@@ -22,6 +25,7 @@ class BulletinUnite extends Equatable {
     this.libelle,
     this.scellement = Scellement.aucun,
     this.bulletinsScelles = 0,
+    this.clotureEnCours,
   });
 
   BulletinCible cibleDe(String classroomId) =>
@@ -41,6 +45,7 @@ class BulletinUnite extends Equatable {
             libelle: p.libelle,
             scellement: p.scellement,
             bulletinsScelles: p.bulletinsScelles,
+            clotureEnCours: p.clotureEnCours,
           ),
       ];
     }
@@ -57,6 +62,7 @@ class BulletinUnite extends Equatable {
           libelle: s.intitule?.libelle,
           scellement: s.scellement,
           bulletinsScelles: s.bulletinsScelles,
+          clotureEnCours: s.clotureEnCours,
         ),
     ];
   }
@@ -69,6 +75,7 @@ class BulletinUnite extends Equatable {
     libelle,
     scellement,
     bulletinsScelles,
+    clotureEnCours,
   ];
 }
 
@@ -92,6 +99,10 @@ extension BulletinUnitesX on List<BulletinUnite> {
 
   /// À l'ouverture : la dernière case scellée (les bulletins à imprimer),
   /// sinon la première.
+  /// La case dont la clôture tourne sur le serveur, s'il y en a une.
+  BulletinUnite? get enCours =>
+      where((u) => u.clotureEnCours != null).firstOrNull;
+
   BulletinUnite? get parDefaut =>
       lastWhere((u) => u.scellement.scelle, orElse: () => first);
 }

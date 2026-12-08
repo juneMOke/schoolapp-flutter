@@ -1,63 +1,102 @@
+import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/scellement.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
-import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_result.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
 import 'package:school_app_flutter/features/bulletins/domain/repositories/bulletins_repository.dart';
 
-enum ClotureStatus { idle, running, done, failure }
+enum ClotureStatus {
+  idle,
+
+  /// Le lancement est parti, la tâche n'est pas encore connue.
+  starting,
+
+  /// La tâche tourne sur le serveur ; l'écran la suit.
+  running,
+  done,
+  failure,
+}
 
 /// Pourquoi une clôture n'a pas abouti — chaque cas a sa phrase.
 enum ClotureFailure {
-  /// 422 `STAGE_PREVIOUS_OPEN` : l'étape d'avant n'a aucune pièce.
+  /// 422 `STAGE_PREVIOUS_OPEN` : l'étape (ou la période) d'avant n'a aucune
+  /// pièce.
   previousOpen,
 
-  /// 409 : une clôture de la classe est déjà en cours.
-  inProgress,
+  /// Le serveur a redémarré pendant la tâche (`CLOTURE_INTERRUPTED`) : les
+  /// bulletins scellés sont acquis, la reprise scelle les manquants.
+  interrupted,
 
-  /// Coupure, délai dépassé, 5xx : la clôture a pu aboutir en partie. L'écran
-  /// relit l'état ; une étape coupée revient « incomplète » et se reprend.
+  /// Le lancement n'a pas eu de réponse (coupure, 5xx) : la tâche a pu
+  /// démarrer. L'écran relit l'état et s'y rattache si elle tourne.
   uncertain,
   forbidden,
 
-  /// Un autre refus du serveur : sa phrase s'affiche telle quelle.
+  /// Un autre refus ou un autre échec de la tâche : la phrase du serveur
+  /// s'affiche telle quelle.
   refused,
 }
 
 class ClotureState extends Equatable {
   final ClotureStatus status;
   final BulletinCible? cible;
-  final ClotureResult? result;
+  final ClotureTask? task;
   final ClotureFailure? failure;
   final String? serverMessage;
+
+  /// Le dernier suivi n'a pas eu de réponse : l'écran le dit, et redemande.
+  final bool suiviPerdu;
 
   const ClotureState({
     this.status = ClotureStatus.idle,
     this.cible,
-    this.result,
+    this.task,
     this.failure,
     this.serverMessage,
+    this.suiviPerdu = false,
   });
 
+  bool get busy =>
+      status == ClotureStatus.starting || status == ClotureStatus.running;
+
   @override
-  List<Object?> get props => [status, cible, result, failure, serverMessage];
+  List<Object?> get props => [
+    status,
+    cible,
+    task,
+    failure,
+    serverMessage,
+    suiviPerdu,
+  ];
 }
 
-/// La clôture d'une étape ou d'une période : un appel, long et irréversible.
-/// Un seul à la fois ; l'écran relit l'état quelle que soit l'issue.
+/// La clôture d'une étape ou d'une période. Elle tourne sur le serveur
+/// (contrat du 2026-12-08, D3) : l'écran la lance, puis suit sa progression
+/// au rythme que le serveur indique (`Retry-After`), tant qu'il est ouvert.
+/// Quitter l'écran n'arrête rien : au retour, [suivre] s'y rattache.
 class ClotureCubit extends Cubit<ClotureState> {
   final BulletinsRepository _repository;
+  Timer? _timer;
+
+  /// Change à chaque nouvelle tâche suivie : un suivi d'une tâche précédente
+  /// qui répond en retard ne la remplace pas.
+  int _generation = 0;
 
   ClotureCubit(this._repository) : super(const ClotureState());
 
   Future<void> cloturer(BulletinCible cible) async {
-    if (state.status == ClotureStatus.running) return;
-    emit(ClotureState(status: ClotureStatus.running, cible: cible));
+    if (state.busy) return;
+    _stop();
+    emit(ClotureState(status: ClotureStatus.starting, cible: cible));
     final result = await _repository.cloturer(cible);
     if (isClosed) return;
-    emit(
-      result.fold(
-        (failure) => ClotureState(
+    result.fold(
+      (failure) => emit(
+        ClotureState(
           status: ClotureStatus.failure,
           cible: cible,
           failure: _kind(failure),
@@ -65,26 +104,143 @@ class ClotureCubit extends Cubit<ClotureState> {
               ? failure.serverMessage
               : null,
         ),
-        (result) => ClotureState(
-          status: ClotureStatus.done,
-          cible: cible,
-          result: result,
-        ),
+      ),
+      (task) => _follow(cible, task),
+    );
+  }
+
+  /// Se rattache à une clôture que le serveur dit en cours (ouverture de
+  /// l'écran, autre poste). Sans effet si elle est déjà suivie.
+  void suivre(BulletinCible cible, ClotureEnCours enCours) {
+    if (isClosed) return;
+    if (state.busy && state.task?.id == enCours.clotureId) return;
+    if (state.status == ClotureStatus.starting) return;
+    _stop();
+    _follow(
+      cible,
+      ClotureTask(
+        id: enCours.clotureId,
+        statut: ClotureTaskStatut.enCours,
+        total: enCours.total,
+        emis: enCours.emis,
       ),
     );
   }
 
-  /// Le bandeau d'issue disparaît quand on change de classe.
+  /// Le bandeau d'issue disparaît quand on change de classe. Une tâche en
+  /// cours n'est plus suivie, mais continue sur le serveur.
   void dismiss() {
-    if (state.status == ClotureStatus.running) return;
+    if (state.status == ClotureStatus.starting) return;
+    _stop();
     emit(const ClotureState());
+  }
+
+  void _follow(BulletinCible cible, ClotureTask task) {
+    final generation = ++_generation;
+    _apply(cible, task, generation);
+  }
+
+  void _apply(BulletinCible cible, ClotureTask task, int generation) {
+    if (isClosed || generation != _generation) return;
+    switch (task.statut) {
+      case ClotureTaskStatut.enCours:
+        emit(
+          ClotureState(status: ClotureStatus.running, cible: cible, task: task),
+        );
+        _schedule(cible, task, generation, task.relance);
+      case ClotureTaskStatut.terminee:
+        emit(
+          ClotureState(status: ClotureStatus.done, cible: cible, task: task),
+        );
+      case ClotureTaskStatut.echouee:
+        emit(
+          ClotureState(
+            status: ClotureStatus.failure,
+            cible: cible,
+            task: task,
+            failure: task.erreurCode == ClotureTask.interruptedCode
+                ? ClotureFailure.interrupted
+                : ClotureFailure.refused,
+            serverMessage: task.erreurMessage,
+          ),
+        );
+    }
+  }
+
+  void _schedule(
+    BulletinCible cible,
+    ClotureTask task,
+    int generation,
+    Duration after,
+  ) {
+    _timer?.cancel();
+    _timer = Timer(after, () => _poll(cible, task, generation, after));
+  }
+
+  Future<void> _poll(
+    BulletinCible cible,
+    ClotureTask last,
+    int generation,
+    Duration previousDelay,
+  ) async {
+    final result = await _repository.cloture(last.id);
+    if (isClosed || generation != _generation) return;
+    result.fold((failure) {
+      if (failure is NotFoundFailure || failure is UnauthorizedFailure) {
+        emit(
+          ClotureState(
+            status: ClotureStatus.failure,
+            cible: cible,
+            task: last,
+            failure: failure is UnauthorizedFailure
+                ? ClotureFailure.forbidden
+                : ClotureFailure.uncertain,
+          ),
+        );
+        return;
+      }
+      // Réseau perdu : on garde la dernière progression et on redemande, de
+      // plus en plus espacé.
+      emit(
+        ClotureState(
+          status: ClotureStatus.running,
+          cible: cible,
+          task: last,
+          suiviPerdu: true,
+        ),
+      );
+      final next = previousDelay * 2;
+      _schedule(
+        cible,
+        last,
+        generation,
+        next > AppConstants.bulletinsCloturePollMax
+            ? AppConstants.bulletinsCloturePollMax
+            : next,
+      );
+    }, (task) => _apply(cible, task, generation));
+  }
+
+  void _stop() {
+    _generation++;
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  @override
+  Future<void> close() {
+    _stop();
+    return super.close();
   }
 
   static ClotureFailure _kind(Failure failure) => switch (failure) {
     ApiValidationFailure(detailCode: 'STAGE_PREVIOUS_OPEN') =>
       ClotureFailure.previousOpen,
-    ConflictFailure() => ClotureFailure.inProgress,
-    NetworkFailure() || ServerFailure() => ClotureFailure.uncertain,
+    // Un 409 ne sort plus (une tâche par cible) ; s'il sortait, une clôture
+    // tourne : l'écran relit l'état et s'y rattache.
+    ConflictFailure() ||
+    NetworkFailure() ||
+    ServerFailure() => ClotureFailure.uncertain,
     UnauthorizedFailure() => ClotureFailure.forbidden,
     _ => ClotureFailure.refused,
   };

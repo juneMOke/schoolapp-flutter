@@ -41,4 +41,15 @@ abstract final class BulletinsFormat {
 
   static String date(MaterialLocalizations dates, DateTime? value) =>
       value == null ? PalmaresFormat.dash : dates.formatCompactDate(value);
+
+  /// « 8 déc. 2026, 10:12 » : la date d'une copie gardée.
+  static String dateTime(BuildContext context, DateTime? value) {
+    if (value == null) return PalmaresFormat.dash;
+    final dates = MaterialLocalizations.of(context);
+    final time = dates.formatTimeOfDay(
+      TimeOfDay.fromDateTime(value),
+      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
+    return '${dates.formatMediumDate(value)}, $time';
+  }
 }

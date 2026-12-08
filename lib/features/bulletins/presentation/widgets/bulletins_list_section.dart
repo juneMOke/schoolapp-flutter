@@ -20,6 +20,7 @@ import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_state.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_format.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/widgets/bulletins_download_button.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/widgets/bulletins_table.dart';
 import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_error_state.dart';
@@ -38,7 +39,9 @@ class BulletinsListSection extends StatelessWidget {
           previous.listStatus != current.listStatus ||
           previous.bulletins != current.bulletins ||
           previous.selectedId != current.selectedId ||
-          previous.unites != current.unites,
+          previous.unites != current.unites ||
+          previous.horsLigne != current.horsLigne ||
+          previous.recueLe != current.recueLe,
       builder: (context, state) {
         final unite = state.selected;
         if (unite == null) return const SizedBox.shrink();
@@ -110,39 +113,68 @@ class BulletinsListSection extends StatelessWidget {
               color: AppColors.textSecondary,
             ),
           ),
+        if (shown) const BulletinsHeldLine(),
+        if (shown && state.horsLigne)
+          Text(
+            l10n.bulletinsOfflineCopy(
+              BulletinsFormat.dateTime(context, state.recueLe),
+            ),
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.bulletinNextInk,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
       ],
     );
     if (!shown) return titles;
-    Widget button({required bool full}) =>
-        BlocBuilder<BulletinPrintCubit, BulletinPrintState>(
-          buildWhen: (previous, current) => previous.busy != current.busy,
-          builder: (context, print) => EteeloButton.primary(
-            label: l10n.bulletinsPrintClass,
-            icon: Icons.print_outlined,
-            fullWidth: full,
-            isLoading: print.busy?.cible != null,
-            onPressed: print.busy != null
-                ? null
-                : () => printWholeClass(context),
-          ),
+    Widget buttons({required bool full}) {
+      final print = BlocBuilder<BulletinPrintCubit, BulletinPrintState>(
+        buildWhen: (previous, current) => previous.busy != current.busy,
+        builder: (context, print) => EteeloButton.primary(
+          label: l10n.bulletinsPrintClass,
+          icon: Icons.print_outlined,
+          fullWidth: full,
+          isLoading: print.busy?.cible != null,
+          onPressed: print.busy != null ? null : () => printWholeClass(context),
+        ),
+      );
+      final download = BulletinsDownloadButton(fullWidth: full);
+      if (full) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            print,
+            const SizedBox(height: AppSpacing.sm),
+            download,
+          ],
         );
+      }
+      return Wrap(
+        spacing: AppSpacing.sm,
+        runSpacing: AppSpacing.sm,
+        alignment: WrapAlignment.end,
+        children: [download, print],
+      );
+    }
+
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Sur téléphone, le bouton passe sous le titre : à côté, il s'abrégeait.
+        // Sur téléphone, les boutons passent sous le titre : à côté, ils
+        // s'abrégeaient.
         if (constraints.maxWidth < AppBreakpoints.dataTableCardsMax) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               titles,
               const SizedBox(height: AppSpacing.sm),
-              button(full: true),
+              buttons(full: true),
             ],
           );
         }
         return LeadingTrailingRow(
           gap: AppSpacing.md,
           leading: titles,
-          trailing: button(full: false),
+          trailing: buttons(full: false),
         );
       },
     );
