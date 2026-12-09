@@ -73,43 +73,57 @@ class ResultsClosureLineView extends StatelessWidget {
           ResultsClosureProgress(state: closing),
         ],
         const Divider(height: AppDimensions.spacingXL),
-        Wrap(
-          spacing: AppDimensions.spacingS,
-          runSpacing: AppDimensions.spacingS,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          alignment: WrapAlignment.end,
-          children: [
-            ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppDimensions.rtbModalMaxWidth,
+        // Le message à gauche, les gestes à droite (maquette) ; en deçà, les
+        // gestes passent sous le message.
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final message = Text(
+              footer,
+              style: AppTextStyles.caption.copyWith(
+                color: AppColors.textSecondary,
               ),
-              child: Text(
-                footer,
-                style: AppTextStyles.caption.copyWith(
-                  color: AppColors.textSecondary,
+            );
+            final actions = <Widget>[
+              if (reopenable != null && onReopen != null)
+                Tooltip(
+                  message: reopenable.possible
+                      ? ''
+                      : reopenable.refus?.message ?? l10n.rtbReopenImpossible,
+                  child: EteeloButton.ghost(
+                    label: l10n.rtbReopenCode(reopenable.code),
+                    icon: Icons.replay,
+                    onPressed: reopenable.possible && !running
+                        ? onReopen
+                        : null,
+                    fullWidth: false,
+                  ),
                 ),
-              ),
-            ),
-            if (reopenable != null && onReopen != null)
-              Tooltip(
-                message: reopenable.possible
-                    ? ''
-                    : reopenable.refus?.message ?? l10n.rtbReopenImpossible,
-                child: EteeloButton.ghost(
-                  label: l10n.rtbReopenCode(reopenable.code),
-                  icon: Icons.lock_open_outlined,
-                  onPressed: reopenable.possible && !running ? onReopen : null,
+              if (!line.allClosed && onClose != null)
+                EteeloButton.primary(
+                  label: l10n.rtbCloseCode(line.code ?? ''),
+                  icon: Icons.lock_outline,
+                  onPressed: line.peutCloturer && !running ? onClose : null,
                   fullWidth: false,
                 ),
-              ),
-            if (!line.allClosed && onClose != null)
-              EteeloButton.primary(
-                label: l10n.rtbCloseCode(line.code ?? ''),
-                icon: Icons.lock_outline,
-                onPressed: line.peutCloturer && !running ? onClose : null,
-                fullWidth: false,
-              ),
-          ],
+            ];
+            if (constraints.maxWidth < AppDimensions.rtbWatchInlineMin) {
+              return Wrap(
+                spacing: AppDimensions.spacingS,
+                runSpacing: AppDimensions.spacingS,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [message, ...actions],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: message),
+                for (final a in actions) ...[
+                  const SizedBox(width: AppDimensions.spacingS),
+                  a,
+                ],
+              ],
+            );
+          },
         ),
       ],
     );

@@ -17,6 +17,8 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/widge
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_student_row.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sections/results_podium.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/states/results_dashboard_error_state.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_header.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les meilleurs élèves de l'école sur une période close : les dix premiers
@@ -109,7 +111,19 @@ class ResultsSchoolLeadersView extends StatelessWidget {
             isLoading: state.documentBusy,
             onPressed: context.read<SchoolLeadersCubit>().requestPdf,
           ),
-          child: ResultsPodium(students: leaders.ecole, showClass: true),
+          child: ResultsPodium(
+            students: leaders.ecole,
+            showClass: true,
+            // Le palmarès s'ouvre depuis le tableau : même seuil que lui.
+            seuil:
+                context
+                    .read<ResultsDashboardCubit>()
+                    .state
+                    .dashboard
+                    ?.entete
+                    .seuil ??
+                ResultsHeader.defaultSeuil,
+          ),
         ),
         const SizedBox(height: AppDimensions.spacingM),
         _Groups(

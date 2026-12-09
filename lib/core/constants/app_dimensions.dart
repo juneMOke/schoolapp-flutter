@@ -2236,15 +2236,34 @@ class AppDimensions {
   static const rtbPodiumStep = 18.0;
   static const rtbPodiumMinHeight = 150.0;
   static const rtbRankColumn = 34.0;
+  static const rtbBestRankColumn = 44.0;
+
+  /// En deçà, l'écart d'une ligne du classement passe sous le pourcentage.
+  static const rtbBestRowStackMax = 420.0;
+  static const rtbPodiumScore = 26.0;
 
   /// En deçà, l'écart d'une ligne d'élève passe sous son pourcentage.
   static const rtbStudentRowStackMax = 340.0;
   static const rtbWatchIcon = 36.0;
+
+  /// Au-delà, le nombre et le bouton d'une ligne « À surveiller » se placent
+  /// à droite, sur la ligne du titre (maquette).
+  static const rtbWatchInlineMin = 560.0;
   static const rtbRing = 86.0;
   static const rtbRingStroke = 9.0;
   static const rtbTrackDot = 32.0;
   static const rtbTrackLine = 3.0;
+
+  /// La place d'une pastille de la frise de clôture et de son libellé.
+  static const rtbTrackSlot = 72.0;
+
+  /// Le rail le plus court entre deux pastilles avant de faire défiler.
+  static const rtbTrackRailMin = 24.0;
+
+  /// Le halo de la période à clore.
+  static const rtbTrackHalo = 4.0;
   static const rtbLateCardWidth = 140.0;
+  static const rtbLateCardsPerRow = 3;
   static const rtbChipRadius = 999.0;
   static const rtbModalMaxWidth = 560.0;
   static const rtbLeadersMax = 10;

@@ -115,6 +115,7 @@ class ResultsDashboardSections extends StatelessWidget {
       child: ResultsPodium(
         students: dashboard.meilleurs,
         showClass: header.scope != ResultsScope.classroom,
+        seuil: header.seuil,
       ),
     );
     final watchPanel = ResultsPanel(

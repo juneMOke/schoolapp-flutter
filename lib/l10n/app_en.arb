@@ -14423,6 +14423,15 @@
   "@rtbNearPassText": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
   "rtbPlace": "#{place}",
   "@rtbPlace": {"placeholders": {"place": {"type": "int"}}},
+  "rtbPodiumPlace": "{place, select, 1{1st} 2{2nd} 3{3rd} other{{place}th}}",
+  "@rtbPodiumPlace": {
+    "description": "Pastille de rang sur le podium des meilleurs élèves.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "rtbPlaceTied": "#{place} tie",
   "@rtbPlaceTied": {"placeholders": {"place": {"type": "int"}}},
   "rtbUnranked": "Unranked",

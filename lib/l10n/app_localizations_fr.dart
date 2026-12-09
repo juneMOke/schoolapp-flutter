@@ -29482,6 +29482,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String rtbPodiumPlace(String place) {
+    String _temp0 = intl.Intl.selectLogic(place, {
+      '1': '1er',
+      'other': '${place}e',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String rtbPlaceTied(int place) {
     return '${place}e ex.';
   }

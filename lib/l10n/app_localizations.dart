@@ -44282,6 +44282,12 @@ abstract class AppLocalizations {
   /// **'#{place}'**
   String rtbPlace(int place);
 
+  /// Pastille de rang sur le podium des meilleurs élèves.
+  ///
+  /// In en, this message translates to:
+  /// **'{place, select, 1{1st} 2{2nd} 3{3rd} other{{place}th}}'**
+  String rtbPodiumPlace(String place);
+
   /// No description provided for @rtbPlaceTied.
   ///
   /// In en, this message translates to:

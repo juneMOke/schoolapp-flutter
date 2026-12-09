@@ -134,6 +134,16 @@ class _Item extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          _row(inline: constraints.maxWidth >= AppDimensions.rtbWatchInlineMin),
+    );
+  }
+
+  /// En ligne (maquette) : le nombre et le bouton à droite, centrés sur la
+  /// ligne. Étroit : le bouton passe sous le texte, le nombre reste à droite
+  /// du titre. Un nombre nul ne s'affiche pas (« Personne depuis P3. »).
+  Widget _row({required bool inline}) {
     final button = action == null || onAction == null
         ? null
         : OutlinedButton(
@@ -141,26 +151,79 @@ class _Item extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(0, AppDimensions.minTouchTarget),
               foregroundColor: AppColors.bleuProfond,
+              side: const BorderSide(color: AppColors.bleuProfond),
+              shape: const StadiumBorder(),
             ),
             child: Text(action!),
           );
+    final shownCount = count == null || count == 0 ? null : count;
+    final countText = shownCount == null
+        ? null
+        : Text(
+            '$shownCount',
+            style: AppTextStyles.sectionTitle.copyWith(
+              color: ink,
+              fontWeight: FontWeight.w800,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          );
+    final iconTile = Container(
+      width: AppDimensions.rtbWatchIcon,
+      height: AppDimensions.rtbWatchIcon,
+      decoration: BoxDecoration(
+        color: soft,
+        borderRadius: BorderRadius.circular(AppDimensions.rtbCellRadius),
+      ),
+      child: Icon(
+        icon,
+        color: ink,
+        size: AppDimensions.spacingM + AppDimensions.spacingXS,
+      ),
+    );
+    final titleText = Text(
+      title,
+      style: AppTextStyles.bodyStrong.copyWith(color: AppColors.textPrimary),
+    );
+    final body = Text(
+      text,
+      maxLines: inline ? 1 : null,
+      overflow: inline ? TextOverflow.ellipsis : null,
+      style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+    );
+    const gap = SizedBox(
+      width: AppDimensions.spacingM - AppDimensions.spacingXS,
+    );
+    if (inline) {
+      return Row(
+        children: [
+          iconTile,
+          gap,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                titleText,
+                const SizedBox(height: AppDimensions.spacingXS / 2),
+                body,
+              ],
+            ),
+          ),
+          if (countText != null) ...[
+            const SizedBox(width: AppDimensions.spacingM),
+            countText,
+          ],
+          if (button != null) ...[
+            const SizedBox(width: AppDimensions.spacingM),
+            button,
+          ],
+        ],
+      );
+    }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: AppDimensions.rtbWatchIcon,
-          height: AppDimensions.rtbWatchIcon,
-          decoration: BoxDecoration(
-            color: soft,
-            borderRadius: BorderRadius.circular(AppDimensions.rtbCellRadius),
-          ),
-          child: Icon(
-            icon,
-            color: ink,
-            size: AppDimensions.spacingM + AppDimensions.spacingXS,
-          ),
-        ),
-        const SizedBox(width: AppDimensions.spacingM - AppDimensions.spacingXS),
+        iconTile,
+        gap,
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,31 +231,12 @@ class _Item extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: AppTextStyles.bodyStrong.copyWith(
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                  ),
-                  if (count != null)
-                    Text(
-                      '$count',
-                      style: AppTextStyles.sectionTitle.copyWith(
-                        color: ink,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                  Expanded(child: titleText),
+                  ?countText,
                 ],
               ),
               const SizedBox(height: AppDimensions.spacingXS),
-              Text(
-                text,
-                style: AppTextStyles.caption.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
+              body,
               if (button != null) ...[
                 const SizedBox(height: AppDimensions.spacingS),
                 button,

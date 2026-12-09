@@ -7,7 +7,8 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/helpe
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La frise de clôture : une pastille par période (cadenas si close, crayon
-/// pour celle à clore, vide si à venir), reliées par un rail. Elle défile
+/// et halo pour celle à clore, calendrier si à venir), reliées par un rail
+/// vert après une période close. Elle défile
 /// horizontalement quand l'écran est trop étroit (étapes, téléphone).
 class ResultsClosureTrack extends StatelessWidget {
   final List<ResultsFriseCase> cases;
@@ -20,35 +21,59 @@ class ResultsClosureTrack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final (i, c) in cases.indexed) ...[
-            if (i > 0)
-              Container(
-                width: AppDimensions.spacingL,
-                height: AppDimensions.rtbTrackLine,
-                margin: const EdgeInsets.only(
-                  top:
-                      (AppDimensions.rtbTrackDot - AppDimensions.rtbTrackLine) /
-                      2,
-                ),
-                color: c.statut.isClosed
-                    ? AppColors.vertSavane
-                    : AppColors.rtbTrack,
-              ),
-            _Dot(
-              item: c,
-              current: c.cibleKey == currentKey,
-              label: c.cibleKey == currentKey
-                  ? l10n.rtbTrackToClose
-                  : ResultsFormat.statut(l10n, c.statut).toLowerCase(),
-            ),
-          ],
-        ],
+    final dots = [
+      for (final c in cases)
+        _Dot(
+          item: c,
+          current: c.cibleKey == currentKey,
+          label: ResultsFormat.statut(l10n, c.statut).toLowerCase(),
+        ),
+    ];
+    // Le rail qui mène à une période est vert quand la précédente est close.
+    Widget rail(int i) => Container(
+      height: AppDimensions.rtbTrackLine,
+      margin: const EdgeInsets.only(
+        top: (AppDimensions.rtbTrackDot - AppDimensions.rtbTrackLine) / 2,
       ),
+      color: cases[i - 1].statut.isClosed
+          ? AppColors.vertSavane
+          : AppColors.rtbTrack,
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final natural =
+            cases.length * AppDimensions.rtbTrackSlot +
+            (cases.length - 1) * AppDimensions.rtbTrackRailMin;
+        // Assez de place : la frise occupe toute la largeur (maquette) ;
+        // sinon elle défile (étapes, téléphone).
+        if (natural <= constraints.maxWidth) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (i, d) in dots.indexed) ...[
+                if (i > 0) Expanded(child: rail(i)),
+                d,
+              ],
+            ],
+          );
+        }
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (i, d) in dots.indexed) ...[
+                if (i > 0)
+                  SizedBox(
+                    width: AppDimensions.rtbTrackRailMin,
+                    child: rail(i),
+                  ),
+                d,
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -68,11 +93,17 @@ class _Dot extends StatelessWidget {
         ? (AppColors.vertSavane, AppColors.textOnDark, Icons.lock)
         : current
         ? (AppColors.warning, AppColors.textOnDark, Icons.edit)
-        : (AppColors.surfaceRaised, AppColors.rtbTrackUpcoming, null);
+        : (
+            AppColors.surfaceRaised,
+            AppColors.rtbTrackUpcoming,
+            // Calendrier pour une période à venir seulement : une période en
+            // cours qui n'est pas la prochaine à clore reste vide.
+            upcoming ? Icons.calendar_today_outlined : null,
+          );
     return Semantics(
       label: '${item.code}, $label',
       child: SizedBox(
-        width: AppDimensions.rtbTrackDot + AppDimensions.spacingM,
+        width: AppDimensions.rtbTrackSlot,
         child: Column(
           children: [
             Container(
@@ -87,10 +118,24 @@ class _Dot extends StatelessWidget {
                         width: AppDimensions.rtbRankMarker,
                       )
                     : null,
+                boxShadow: current && !closed
+                    ? const [
+                        BoxShadow(
+                          color: AppColors.rtbCurrentSoft,
+                          spreadRadius: AppDimensions.rtbTrackHalo,
+                        ),
+                      ]
+                    : null,
               ),
               child: icon == null
                   ? null
-                  : Icon(icon, size: AppDimensions.spacingM, color: ink),
+                  : Icon(
+                      icon,
+                      size: upcoming
+                          ? AppDimensions.rtbStatusIcon
+                          : AppDimensions.spacingM,
+                      color: ink,
+                    ),
             ),
             const SizedBox(height: AppDimensions.spacingXS),
             Text(
@@ -102,6 +147,9 @@ class _Dot extends StatelessWidget {
             ),
             Text(
               label,
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.visible,
               textAlign: TextAlign.center,
               style: AppTextStyles.caption.copyWith(color: AppColors.textMuted),
             ),

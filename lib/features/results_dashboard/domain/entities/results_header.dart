@@ -26,6 +26,9 @@ class ResultsCibleOption extends Equatable {
 /// L'en-tête : ce que la réponse décrit **réellement** — la question posée
 /// peut avoir été remplacée par le défaut du serveur.
 class ResultsHeader extends Equatable {
+  /// Le seuil fixe du contrat (50 %, sans réglage).
+  static const defaultSeuil = 50;
+
   final String anneeScolaire;
   final ResultsScope scope;
   final String? scopeId;
@@ -70,7 +73,7 @@ class ResultsHeader extends Equatable {
     required this.nonClasses,
     this.saisiePercent,
     this.saisieCibleKey,
-    this.seuil = 50,
+    this.seuil = defaultSeuil,
     this.rythmesMixtes = false,
     this.ciblesOffertes = const [],
     this.vide = false,
