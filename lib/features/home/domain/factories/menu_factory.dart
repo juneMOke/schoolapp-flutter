@@ -507,14 +507,19 @@ class MenuFactory {
     );
   }
 
-  /// Menu Résultats : la saisie des notes, les résultats par classe, puis le
-  /// palmarès.
+  /// Menu Résultats : le tableau de bord, la saisie des notes, les résultats par classe, le
+  /// palmarès, puis les bulletins scellés.
   static MenuItem _createResultatsMenu(AppLocalizations l10n) {
     return MenuItem(
       id: MenuConstants.resultatsMenuId,
       title: l10n.menuResultats,
       icon: Icons.leaderboard_outlined,
       subMenus: [
+        SubMenuItem(
+          id: MenuConstants.resultatsTableauId,
+          title: l10n.subMenuDashboard,
+          route: AppRoutesNames.resultatsTableau,
+        ),
         SubMenuItem(
           id: MenuConstants.resultatsSaisieId,
           title: l10n.subMenuResultatsSaisie,
@@ -529,6 +534,11 @@ class MenuFactory {
           id: MenuConstants.resultatsPalmaresId,
           title: l10n.palmaresMenu,
           route: AppRoutesNames.resultatsPalmares,
+        ),
+        SubMenuItem(
+          id: MenuConstants.resultatsBulletinsId,
+          title: l10n.bulletinsMenu,
+          route: AppRoutesNames.resultatsBulletins,
         ),
       ],
     );

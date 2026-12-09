@@ -1,0 +1,35 @@
+import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/core/components/documents/printable_document.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_liste.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
+
+/// Les bulletins scellés d'une classe : la clôture (en ligne, en arrière-plan
+/// sur le serveur), la liste et les PDF (lus en ligne, gardés sur la
+/// tablette). Ni outbox ni flux de synchronisation.
+abstract interface class BulletinsRepository {
+  /// Lance la clôture et rend la tâche, sans attendre les PDF. Une tâche déjà
+  /// en cours pour la même cible est rendue telle quelle.
+  Future<Either<Failure, ClotureTask>> cloturer(BulletinCible cible);
+
+  /// Où en est une clôture lancée.
+  Future<Either<Failure, ClotureTask>> cloture(String clotureId);
+
+  /// La liste de la cible ; hors ligne, la copie gardée s'il y en a une.
+  Future<Either<Failure, BulletinsListe>> bulletins(BulletinCible cible);
+
+  /// La pièce scellée d'un élève : la copie gardée si elle a l'empreinte de
+  /// la liste, sinon le serveur (puis gardée).
+  Future<Either<Failure, PrintableDocument>> bulletinPdf(
+    BulletinScelle bulletin,
+  );
+
+  /// Vrai si la pièce de cet élève est déjà sur la tablette.
+  Future<bool> detientPdf(BulletinScelle bulletin);
+
+  /// Toutes les pièces de la cible, assemblées par le serveur, sans nouveau
+  /// numéro ; gardé, et redemandé seulement s'il a changé.
+  Future<Either<Failure, PrintableDocument>> classePdf(BulletinCible cible);
+}

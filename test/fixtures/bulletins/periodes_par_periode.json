@@ -1,0 +1,74 @@
+[
+  {
+    "periodeScolaireId": "cbb39725-741f-4843-a55d-2bb22c27df82",
+    "ordre": 1,
+    "periodType": "SEMESTER",
+    "libelle": "Semestre 1",
+    "startDate": "2026-09-01",
+    "endDate": "2027-02-17",
+    "statut": "OUVERTE",
+    "courant": true,
+    "sousPeriodes": [
+      {
+        "sousPeriodeId": "0fdb004d-9ed5-4a39-9e70-46b575dc9420",
+        "ordre": 1,
+        "libelle": "Période 1",
+        "libelleCourt": "P1",
+        "statut": "OUVERTE",
+        "scellement": "AUCUN",
+        "bulletinsScelles": 0,
+        "clotureEnCours": null
+      },
+      {
+        "sousPeriodeId": "7f7285e2-d151-43d0-962d-7a00a16c1037",
+        "ordre": 2,
+        "libelle": "Période 2",
+        "libelleCourt": "P2",
+        "statut": "OUVERTE",
+        "scellement": "AUCUN",
+        "bulletinsScelles": 0,
+        "clotureEnCours": null
+      }
+    ],
+    "uniteBulletin": "PERIODE",
+    "scellement": "COMPLET",
+    "bulletinsScelles": 18,
+    "clotureEnCours": null
+  },
+  {
+    "periodeScolaireId": "ed432620-c2eb-47bd-80f4-f058c425b38b",
+    "ordre": 2,
+    "periodType": "SEMESTER",
+    "libelle": "Semestre 2",
+    "startDate": "2027-02-22",
+    "endDate": "2027-07-02",
+    "statut": "OUVERTE",
+    "courant": false,
+    "sousPeriodes": [
+      {
+        "sousPeriodeId": "cefdea6f-df54-4c50-a4e3-20e5fac2d294",
+        "ordre": 1,
+        "libelle": "Période 3",
+        "libelleCourt": "P3",
+        "statut": "OUVERTE",
+        "scellement": "AUCUN",
+        "bulletinsScelles": 0,
+        "clotureEnCours": null
+      },
+      {
+        "sousPeriodeId": "7b3f22de-a7d0-4dba-9cb6-5ee0f52257c0",
+        "ordre": 2,
+        "libelle": "Période 4",
+        "libelleCourt": "P4",
+        "statut": "OUVERTE",
+        "scellement": "AUCUN",
+        "bulletinsScelles": 0,
+        "clotureEnCours": null
+      }
+    ],
+    "uniteBulletin": "PERIODE",
+    "scellement": "AUCUN",
+    "bulletinsScelles": 0,
+    "clotureEnCours": null
+  }
+]

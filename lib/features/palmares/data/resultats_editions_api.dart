@@ -29,12 +29,12 @@ class ResultatsEditionsApi {
   }
 
   Future<PrintableDocument> palmaresPdf(Map<String, dynamic> query) =>
-      _pdf(AppConstants.palmaresPdfEndpoint, query, 'palmares.pdf');
+      pdfAt(AppConstants.palmaresPdfEndpoint, query, 'palmares.pdf');
 
   Future<PrintableDocument> ficheCours(
     String coursId, {
     required bool vierge,
-  }) => _pdf(
+  }) => pdfAt(
     AppConstants.ficheCentralisatriceCoursEndpoint.replaceFirst(
       '{coursId}',
       coursId,
@@ -46,7 +46,7 @@ class ResultatsEditionsApi {
   Future<PrintableDocument> fichesClasse(
     String classroomId, {
     required bool vierge,
-  }) => _pdf(
+  }) => pdfAt(
     AppConstants.fichesCentralisatricesClasseEndpoint.replaceFirst(
       '{classroomId}',
       classroomId,
@@ -55,7 +55,9 @@ class ResultatsEditionsApi {
     'fiches-centralisatrices.pdf',
   );
 
-  Future<PrintableDocument> _pdf(
+  /// Un PDF du module Résultats composé par le serveur, vérifié, avec son
+  /// numéro de pièce (`X-Document-Number`) quand il en porte un.
+  Future<PrintableDocument> pdfAt(
     String path,
     Map<String, dynamic> query,
     String fallbackName,

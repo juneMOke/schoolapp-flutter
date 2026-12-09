@@ -19,6 +19,9 @@ class AppMotion {
   static const Duration stepIn = Duration(milliseconds: 340);
   static const Duration pop = Duration(milliseconds: 420);
 
+  /// Un reflet qui traverse une carte, une seule fois.
+  static const Duration shine = Duration(milliseconds: 900);
+
   /// Une pulsation lente : l'anneau du dernier point d'une courbe.
   static const Duration pulse = Duration(milliseconds: 1800);
   static const Duration skeletonPulse = Duration(milliseconds: 1500);

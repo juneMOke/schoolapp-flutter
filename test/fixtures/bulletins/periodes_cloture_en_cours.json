@@ -1,0 +1,78 @@
+[
+  {
+    "periodeScolaireId": "de9cc7a6-eb15-4f99-b997-2b27ed55783a",
+    "ordre": 1,
+    "periodType": "SEMESTER",
+    "libelle": "Semestre 1",
+    "startDate": "2026-08-01",
+    "endDate": "2027-01-29",
+    "statut": "OUVERTE",
+    "courant": true,
+    "sousPeriodes": [
+      {
+        "sousPeriodeId": "d9430c72-02ab-4b49-aff6-357ce610a04d",
+        "ordre": 1,
+        "libelle": "Étape 1",
+        "libelleCourt": "É1",
+        "statut": "OUVERTE",
+        "scellement": "COMPLET",
+        "bulletinsScelles": 8,
+        "clotureEnCours": null
+      },
+      {
+        "sousPeriodeId": "3692b82a-a487-4150-898c-d42c140b44d7",
+        "ordre": 2,
+        "libelle": "Étape 2",
+        "libelleCourt": "É2",
+        "statut": "OUVERTE",
+        "scellement": "AUCUN",
+        "bulletinsScelles": 0,
+        "clotureEnCours": {
+          "clotureId": "0eeeeb64-52a0-44cb-9940-a409c96b3ed6",
+          "total": 8,
+          "emis": 0
+        }
+      }
+    ],
+    "uniteBulletin": "ETAPE",
+    "scellement": null,
+    "bulletinsScelles": null,
+    "clotureEnCours": null
+  },
+  {
+    "periodeScolaireId": "0aeb4ccb-a7f1-4aa3-a4f4-7e384cbc910f",
+    "ordre": 2,
+    "periodType": "SEMESTER",
+    "libelle": "Semestre 2",
+    "startDate": "2027-01-30",
+    "endDate": "2027-07-31",
+    "statut": "OUVERTE",
+    "courant": false,
+    "sousPeriodes": [
+      {
+        "sousPeriodeId": "d3aa26ce-f75b-4432-92d4-ef6c8a0ce5dc",
+        "ordre": 1,
+        "libelle": "Étape 3",
+        "libelleCourt": "É3",
+        "statut": "OUVERTE",
+        "scellement": "AUCUN",
+        "bulletinsScelles": 0,
+        "clotureEnCours": null
+      },
+      {
+        "sousPeriodeId": "1ba3e26a-425b-4792-ae4f-25aa09e72cb3",
+        "ordre": 2,
+        "libelle": "Étape 4",
+        "libelleCourt": "É4",
+        "statut": "OUVERTE",
+        "scellement": "AUCUN",
+        "bulletinsScelles": 0,
+        "clotureEnCours": null
+      }
+    ],
+    "uniteBulletin": "ETAPE",
+    "scellement": null,
+    "bulletinsScelles": null,
+    "clotureEnCours": null
+  }
+]

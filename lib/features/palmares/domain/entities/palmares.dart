@@ -23,20 +23,27 @@ class PalmaresQuery extends Equatable {
   /// La période ou l'étape ; `null` pour l'année.
   final String? id;
 
+  /// La cible du tableau de bord (clé opaque, §5.3 du contrat) : posée, elle
+  /// remplace portée et id — le serveur refuse les deux ensemble.
+  final String? cibleKey;
+
   const PalmaresQuery({
     required this.classroomId,
     this.portee = PalmaresPortee.annee,
     this.id,
+    this.cibleKey,
   });
 
-  Map<String, dynamic> toQuery() => {
-    'classroomId': classroomId,
-    'portee': portee.wire,
-    if (portee != PalmaresPortee.annee && id != null) 'id': id,
-  };
+  Map<String, dynamic> toQuery() => cibleKey != null
+      ? {'classroomId': classroomId, 'cibleKey': cibleKey}
+      : {
+          'classroomId': classroomId,
+          'portee': portee.wire,
+          if (portee != PalmaresPortee.annee && id != null) 'id': id,
+        };
 
   @override
-  List<Object?> get props => [classroomId, portee, id];
+  List<Object?> get props => [classroomId, portee, id, cibleKey];
 }
 
 /// Le palmarès d'une classe, calculé par le serveur (`GET /academics/palmares`).

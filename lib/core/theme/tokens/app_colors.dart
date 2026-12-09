@@ -1016,4 +1016,150 @@ class AppColors {
 
   /// Ombre des cartes et panneaux (texte 5 %).
   static const treasuryCardShadow = Color(0x0D2C2A26);
+
+  // ── Résultats ▸ Bulletins ─────────────────────────────────────────────────
+  /// « Scellée » : le vert savane, son voile et son encre sombre.
+  static const bulletinSealedSoft = Color(0xFFE8F0EA);
+  static const bulletinSealedInk = Color(0xFF2F5439);
+
+  /// « À clôturer », « Incomplète » et le bandeau de clôture : la terre cuite.
+  static const bulletinNextSoft = terreCuiteSoft;
+  static const bulletinNextInk = terreCuiteDark;
+
+  /// « Pas encore ».
+  static const bulletinLaterSoft = papier;
+  static const bulletinLaterInk = textSecondary;
+
+  /// Les trois premières places en plein, les autres en voile, les non
+  /// classés en gris.
+  static const bulletinPodium = bleuProfond;
+  static const bulletinRankSoft = bleuArdoiseSoft;
+  static const bulletinUnrankedSoft = border;
+
+  // ── Résultats ▸ Tableau de bord ────────────────────────────────────────────────
+  /// « Clôturée » : le voile du vert savane (statut, pastille d'écart en hausse).
+  static const rtbClosedSoft = Color(0xFFE6F0E8);
+
+  /// L'encre d'une hausse et du taux de réussite.
+  static const rtbUpInk = Color(0xFF2F5A3B);
+
+  /// « En cours », « Provisoire » : le voile ocre.
+  static const rtbCurrentSoft = Color(0xFFFBF1DF);
+
+  /// Le liseré du bandeau « Provisoire ».
+  static const rtbCurrentBorder = Color(0xFFEBCB8B);
+
+  /// Le texte courant du bandeau « Provisoire ».
+  static const rtbCurrentText = Color(0xFF5E4508);
+
+  /// « À venir » : le voile gris chaud.
+  static const rtbUpcomingSoft = Color(0xFFEFECE4);
+
+  /// Une baisse, un élève sous le seuil : le voile rouge.
+  static const rtbDownSoft = Color(0xFFFBEAE7);
+
+  /// L'encre d'une baisse et du seuil (6,1:1 sur blanc).
+  static const rtbDownInk = Color(0xFFA93226);
+
+  /// Un groupe de la frise (trimestre, semestre).
+  static const rtbGroupSurface = Color(0xFFF4F7F9);
+  static const rtbGroupBorder = Color(0xFFE3EAEF);
+
+  /// Le groupe qui contient la cible choisie.
+  static const rtbGroupSelectedSurface = Color(0xFFFFF6E5);
+  static const rtbGroupSelectedBorder = Color(0xFFE6BD6E);
+
+  /// L'encre or sur fond clair : libellé du groupe choisi, période choisie sur la courbe.
+  static const rtbGoldInk = Color(0xFF8A5A12);
+
+  /// Une case de la frise.
+  static const rtbCellBorder = Color(0xFFDCE6ED);
+
+  /// La case choisie (fond or doux).
+  static const rtbCellSelectedBorder = Color(0xFFC8902F);
+
+  /// Le pointillé d'une case à venir.
+  static const rtbCellUpcomingBorder = Color(0xFFCBD6DE);
+  static const rtbCellHoverBorder = Color(0xFF9FB8C8);
+
+  /// Le rail des jauges de réussite.
+  static const rtbGaugeTrack = Color(0xFFE6EDF2);
+
+  /// Le filet entre les listes de temps et de périmètre.
+  static const rtbPicker = Color(0xFFD2DEE6);
+
+  /// Le contour des boutons secondaires du bandeau.
+  static const rtbOutlineButton = Color(0xFFB9CBD7);
+
+  /// Une tranche sous le seuil (histogramme).
+  static const rtbFail = Color(0xFFD9746A);
+
+  /// Une tranche entre le seuil et 70 %.
+  static const rtbMid = Color(0xFF2F6688);
+
+  /// Une tranche de 70 % et plus.
+  static const rtbGood = Color(0xFF4F8A5E);
+
+  /// La prune de la répartition et des cours faibles.
+  static const rtbPlum = Color(0xFF7A4E68);
+  static const rtbPlumSoft = Color(0xFFF5EDF2);
+
+  /// La médaille d'or du podium.
+  static const rtbGold = Color(0xFFC8962E);
+  static const rtbGoldFrom = Color(0xFFFBF1DC);
+  static const rtbGoldTo = Color(0xFFF3DDAE);
+
+  /// La médaille d'argent.
+  static const rtbSilver = Color(0xFF7D8794);
+  static const rtbSilverFrom = Color(0xFFF4F6F8);
+  static const rtbSilverTo = Color(0xFFE2E7EC);
+
+  /// La médaille de bronze.
+  static const rtbBronze = Color(0xFFA0603A);
+  static const rtbBronzeFrom = Color(0xFFF8ECE3);
+  static const rtbBronzeTo = Color(0xFFEBD3C2);
+
+  /// Le titre or de la bulle de la courbe, sur bleu profond.
+  static const rtbTooltipTitle = Color(0xFFF3D9A8);
+
+  /// La pastille de la série bleue dans la bulle sombre.
+  static const rtbLineSoft = Color(0xFF8FB8D4);
+
+  /// Le rail de la frise de clôture et de l'anneau de saisie.
+  static const rtbTrack = Color(0xFFE5E0D5);
+  static const rtbTrackUpcoming = Color(0xFFC9C3B5);
+
+  /// Une classe prête (carte de préparation).
+  static const rtbReadySurface = Color(0xFFF2F7F3);
+
+  /// Une classe en retard de saisie.
+  static const rtbLateSurface = Color(0xFFFFF9EE);
+  static const rtbLateBorder = Color(0x44D68910);
+  static const rtbReadyBorder = Color(0x333D6B4A);
+
+  /// Le haut du dégradé sous la courbe principale (16 %).
+  static const rtbAreaTop = Color(0x291B4D6B);
+  static const rtbAreaBottom = Color(0x001B4D6B);
+
+  /// La bande or de la période choisie sur la courbe.
+  static const rtbSelectionBand = Color(0x66FBEBD0);
+
+  /// L'ombre des panneaux (bleu profond 7 %).
+  static const rtbPanelShadow = Color(0x120E2D42);
+
+  /// Ombre d'une carte soulevée au survol (podium, classe en préparation).
+  static const rtbHoverShadow = Color(0x260E2D42);
+
+  /// Sans ombre : même teinte, opacité nulle (l'ombre s'estompe sans gris).
+  static const rtbHoverShadowNone = Color(0x000E2D42);
+
+  /// Le reflet qui passe sur la carte du 1er, et ses bords transparents.
+  /// Fond d'une ligne ou d'une cellule survolée : elle s'éclaire.
+  static const rtbHoverWash = Color(0xFFF4F7FA);
+
+  static const rtbShine = Color(0x73FFFFFF);
+  static const rtbShineClear = Color(0x00FFFFFF);
+
+  /// L'ombre de la case choisie.
+  static const rtbSelectedShadow = Color(0x52C8902F);
 }

@@ -227,6 +227,11 @@ enum Perm {
   // n'écrit pas ici.
   academicsGradeEnter('academics.grade.enter'),
   academicsResultRead('academics.result.read'),
+  // Résultats ▸ Tableau de bord : les chiffres de toute l'école (direction,
+  // administration académique).
+  academicsStatsRead('academics.stats.read'),
+  // Rouvrir une période close (motif obligatoire) : la direction seule.
+  academicsPeriodReopen('academics.period.reopen'),
   academicsReferentialRead('academics.referential.read'),
   academicsReferentialWrite('academics.referential.write'),
   // Le programme de cours : seul le professeur affecté au cours écrit ; la

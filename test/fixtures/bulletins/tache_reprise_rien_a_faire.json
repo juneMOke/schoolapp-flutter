@@ -1,0 +1,16 @@
+{
+  "clotureId": "8098d054-eb12-4765-a3d6-ecb38aed4023",
+  "classroomId": "1fcde80f-2b21-40bf-af54-d963fc9e1f21",
+  "cible": {
+    "periodeScolaireId": "de9cc7a6-eb15-4f99-b997-2b27ed55783a",
+    "sousPeriodeId": "d9430c72-02ab-4b49-aff6-357ce610a04d"
+  },
+  "statut": "TERMINEE",
+  "total": 8,
+  "emis": 0,
+  "ignores": 8,
+  "numeros": [],
+  "erreur": null,
+  "debuteLe": "2026-12-08T11:44:50.882225138Z",
+  "termineLe": "2026-12-08T11:44:50.882225138Z"
+}

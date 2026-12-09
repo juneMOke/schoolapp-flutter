@@ -82,6 +82,8 @@ void main() {
     Perm.academicsGradeSeal: 'academics.grade.seal',
     Perm.academicsGradeEnter: 'academics.grade.enter',
     Perm.academicsResultRead: 'academics.result.read',
+    Perm.academicsStatsRead: 'academics.stats.read',
+    Perm.academicsPeriodReopen: 'academics.period.reopen',
     Perm.academicsReferentialRead: 'academics.referential.read',
     Perm.academicsReferentialWrite: 'academics.referential.write',
     Perm.editiqueRead: 'editique.read',
@@ -112,7 +114,7 @@ void main() {
   };
 
   test(
-    'le catalogue compte 81 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
+    'le catalogue compte 97 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
     () {
       // 48 → 49 : `attendance.amend` sépare corriger un appel d'un jour révolu de
       // le prendre. Un ajout, pas un renommage — aucune ligne de
@@ -205,7 +207,12 @@ void main() {
       // secrétariat et direction).
       // 94 → 95 : `finance.device.enroll`, enregistrer une tablette de
       // caisse (carnet de reçus, direction — contrat S1, back V242).
-      expect(Perm.values, hasLength(95));
+      // 95 → 97 : `academics.stats.read` (le tableau de bord Résultats,
+      // direction et ACADEMIC_ADMIN) et `academics.period.reopen` (rouvrir
+      // une période close, direction seule — D1) ; contrat
+      // RESULTATS_TABLEAU_CONTRAT_BACK §1.1.
+      // ⚠️ Déclarées avant que le serveur ne les sème (lot back RTB).
+      expect(Perm.values, hasLength(97));
     },
   );
 

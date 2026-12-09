@@ -56,7 +56,10 @@ import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/recouvrement_dashboard_page.dart';
 import 'package:school_app_flutter/features/cotes/presentation/pages/cote_saisie_page.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/pages/bulletins_feature_scope.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/pages/bulletins_page.dart';
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_feature_scope.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/pages/results_dashboard_page.dart';
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_page.dart';
 import 'package:school_app_flutter/features/cotes/presentation/pages/cotes_feature_scope.dart';
 import 'package:school_app_flutter/features/resultats/presentation/pages/resultats_coordinator_page.dart';
@@ -272,12 +275,16 @@ class ShellScreen extends StatelessWidget {
         return const ScheduleFeatureScope(child: ScheduleCoordinatorPage());
       case MenuConstants.classJournalId:
         return const JournalFeatureScope(child: JournalCoordinatorPage());
+      case MenuConstants.resultatsTableauId:
+        return const ResultsDashboardPage();
       case MenuConstants.resultatsClasseId:
         return const ResultatsFeatureScope(child: ResultatsCoordinatorPage());
       case MenuConstants.resultatsSaisieId:
         return const CotesFeatureScope(child: CoteSaisiePage());
       case MenuConstants.resultatsPalmaresId:
         return const PalmaresFeatureScope(child: PalmaresPage());
+      case MenuConstants.resultatsBulletinsId:
+        return const BulletinsFeatureScope(child: BulletinsPage());
       // Même page que la route hors coquille `/configuration/settings`, qui
       // reste servie pour le lien profond. Elle ne monte ni Scaffold ni AppBar
       // — elle peint son propre `AppPageBackground` — donc elle s'insère ici

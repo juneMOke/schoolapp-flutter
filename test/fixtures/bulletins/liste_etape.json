@@ -1,0 +1,154 @@
+[
+  {
+    "id": "29c7ca8f-1af0-4ebe-8e3c-e7d3883f5a60",
+    "studentId": "cfb6b14a-b72d-5543-984a-e620d9c94aa4",
+    "classroomId": "1fcde80f-2b21-40bf-af54-d963fc9e1f21",
+    "periodeScolaireId": "de9cc7a6-eb15-4f99-b997-2b27ed55783a",
+    "sousPeriodeId": "d9430c72-02ab-4b49-aff6-357ce610a04d",
+    "rang": 1,
+    "nbClasses": 4,
+    "pourcentage": 6.79,
+    "numeroBulletin": "CPL-BU-2627-000001",
+    "editiqueDocumentId": "d70ba19a-16b3-4cb9-8d50-828d4a7bd195",
+    "scelleLe": "2026-12-06T00:00:00Z",
+    "empreinte": "f272105bd96310ce68a59d42df462e4229139af56e636673d42a5f9e4b9a7b80",
+    "eleve": {
+      "nom": "BABIENE",
+      "postNom": "Mandenba",
+      "prenom": "Marie-la-Grâce"
+    }
+  },
+  {
+    "id": "9e039214-7185-416a-afe6-77764ee3fd46",
+    "studentId": "653b0414-66b0-5d96-b076-e11ce5b529d4",
+    "classroomId": "1fcde80f-2b21-40bf-af54-d963fc9e1f21",
+    "periodeScolaireId": "de9cc7a6-eb15-4f99-b997-2b27ed55783a",
+    "sousPeriodeId": "d9430c72-02ab-4b49-aff6-357ce610a04d",
+    "rang": 2,
+    "nbClasses": 4,
+    "pourcentage": 5.11,
+    "numeroBulletin": "CPL-BU-2627-000002",
+    "editiqueDocumentId": "b5958217-6387-4cf5-b3b5-178b52930aa2",
+    "scelleLe": "2026-12-06T00:00:00Z",
+    "empreinte": "232d8ca4b106947fc352afc6683fa0e9329ea51517537d250f217742ee8812ed",
+    "eleve": {
+      "nom": "KALEMA",
+      "postNom": "Kitenge",
+      "prenom": "Richi"
+    }
+  },
+  {
+    "id": "fdf2dd14-3897-46df-b2ec-3a50a4160e8b",
+    "studentId": "28ef4ae5-c43b-5e9a-b744-3f43d457f1f2",
+    "classroomId": "1fcde80f-2b21-40bf-af54-d963fc9e1f21",
+    "periodeScolaireId": "de9cc7a6-eb15-4f99-b997-2b27ed55783a",
+    "sousPeriodeId": "d9430c72-02ab-4b49-aff6-357ce610a04d",
+    "rang": 3,
+    "nbClasses": 4,
+    "pourcentage": 4.26,
+    "numeroBulletin": "CPL-BU-2627-000003",
+    "editiqueDocumentId": "3bc6525e-2a1a-4f3b-8f9f-6bcdaff34a77",
+    "scelleLe": "2026-12-06T00:00:00Z",
+    "empreinte": "6e3820c701c71f163ddfe86bdb67cdd68d474cc3994384f1dd1b7f46b07851a8",
+    "eleve": {
+      "nom": "KASONGA",
+      "postNom": "Kasonga",
+      "prenom": "KASONGA"
+    }
+  },
+  {
+    "id": "6be0f646-9253-4343-b8da-037a0c45c009",
+    "studentId": "f0561afd-0ecc-515f-a103-df82f9f2dd64",
+    "classroomId": "1fcde80f-2b21-40bf-af54-d963fc9e1f21",
+    "periodeScolaireId": "de9cc7a6-eb15-4f99-b997-2b27ed55783a",
+    "sousPeriodeId": "d9430c72-02ab-4b49-aff6-357ce610a04d",
+    "rang": 4,
+    "nbClasses": 4,
+    "pourcentage": 1.47,
+    "numeroBulletin": "CPL-BU-2627-000004",
+    "editiqueDocumentId": "0cfcf2b0-a19a-4060-acd6-fa1fadbb3fff",
+    "scelleLe": "2026-12-06T00:00:00Z",
+    "empreinte": "a0ee17f490cd1bde31d696f9e49228428ce659d675b5fe70822054a594bd6ed7",
+    "eleve": {
+      "nom": "BEGO",
+      "postNom": "Gulli",
+      "prenom": "BEGO"
+    }
+  },
+  {
+    "id": "a1e28f46-8d5f-4245-9235-261bf257c561",
+    "studentId": "9d488c27-8934-5400-a891-1fd4994cc80c",
+    "classroomId": "1fcde80f-2b21-40bf-af54-d963fc9e1f21",
+    "periodeScolaireId": "de9cc7a6-eb15-4f99-b997-2b27ed55783a",
+    "sousPeriodeId": "d9430c72-02ab-4b49-aff6-357ce610a04d",
+    "rang": null,
+    "nbClasses": 4,
+    "pourcentage": 0.0,
+    "numeroBulletin": "CPL-BU-2627-000006",
+    "editiqueDocumentId": "eabb4238-572b-499b-8ea4-2fdac086e71d",
+    "scelleLe": "2026-12-06T00:00:00Z",
+    "empreinte": "5beb4607ccca9843b78f59a68543446ba74cb581299ecd10451959c37190e43c",
+    "eleve": {
+      "nom": "LUBAKI",
+      "postNom": "Makola",
+      "prenom": "Tommy"
+    }
+  },
+  {
+    "id": "bb21722e-5fec-41cb-89b9-463b3e6906b6",
+    "studentId": "15fa5d5b-0de0-5836-9006-b555ab1f981d",
+    "classroomId": "1fcde80f-2b21-40bf-af54-d963fc9e1f21",
+    "periodeScolaireId": "de9cc7a6-eb15-4f99-b997-2b27ed55783a",
+    "sousPeriodeId": "d9430c72-02ab-4b49-aff6-357ce610a04d",
+    "rang": null,
+    "nbClasses": 4,
+    "pourcentage": 0.0,
+    "numeroBulletin": "CPL-BU-2627-000005",
+    "editiqueDocumentId": "7464b902-cb3e-4d9c-b35e-fb6c781d0c03",
+    "scelleLe": "2026-12-06T00:00:00Z",
+    "empreinte": "ebbaafa5d682f9f6e8b3c7d41c9c33a411d95767b543a5396943b2ef339349d5",
+    "eleve": {
+      "nom": "MBIKABANDEZE",
+      "postNom": "Tegara",
+      "prenom": "MBIKABANDEZE"
+    }
+  },
+  {
+    "id": "fece6906-af2c-4423-9805-ed5fcfd8cded",
+    "studentId": "d296b18a-db49-57f1-8bec-1358ad839156",
+    "classroomId": "1fcde80f-2b21-40bf-af54-d963fc9e1f21",
+    "periodeScolaireId": "de9cc7a6-eb15-4f99-b997-2b27ed55783a",
+    "sousPeriodeId": "d9430c72-02ab-4b49-aff6-357ce610a04d",
+    "rang": null,
+    "nbClasses": 4,
+    "pourcentage": 0.0,
+    "numeroBulletin": "CPL-BU-2627-000007",
+    "editiqueDocumentId": "df74e938-4702-42fc-8313-90af7a7e5aa8",
+    "scelleLe": "2026-12-06T00:00:00Z",
+    "empreinte": "fece71b3fc86803013993e0b4f41d5f7d7e7993f3dd86bf66931895614c6af6e",
+    "eleve": {
+      "nom": "MUSISISK",
+      "postNom": "Adonis",
+      "prenom": "Sarabella"
+    }
+  },
+  {
+    "id": "0869f826-f6f5-4766-8e31-b25ebd8a6e30",
+    "studentId": "175561c5-8dbe-55ab-b5a9-faf618c9ae75",
+    "classroomId": "1fcde80f-2b21-40bf-af54-d963fc9e1f21",
+    "periodeScolaireId": "de9cc7a6-eb15-4f99-b997-2b27ed55783a",
+    "sousPeriodeId": "d9430c72-02ab-4b49-aff6-357ce610a04d",
+    "rang": null,
+    "nbClasses": 4,
+    "pourcentage": 0.0,
+    "numeroBulletin": "CPL-BU-2627-000008",
+    "editiqueDocumentId": "62b28ac0-f6c5-4184-b1e6-90547948549b",
+    "scelleLe": "2026-12-06T00:00:00Z",
+    "empreinte": "80e9996cd182215ece30f50ec1e4617005f92ae291a764999b41e451796feffb",
+    "eleve": {
+      "nom": "SUMBU",
+      "postNom": "Munaminu",
+      "prenom": "Héroïne"
+    }
+  }
+]

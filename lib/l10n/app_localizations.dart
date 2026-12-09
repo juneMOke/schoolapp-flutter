@@ -43399,6 +43399,1734 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{currency}: {reason}'**
   String expenseTrendCurrencyGap(String currency, String reason);
+
+  /// No description provided for @bulletinsMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards'**
+  String get bulletinsMenu;
+
+  /// No description provided for @bulletinsEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get bulletinsEyebrow;
+
+  /// No description provided for @bulletinsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards'**
+  String get bulletinsTitle;
+
+  /// No description provided for @bulletinsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View report cards'**
+  String get bulletinsOpen;
+
+  /// No description provided for @bulletinsSelectionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{classe} · {detail}'**
+  String bulletinsSelectionSummary(String classe, String detail);
+
+  /// No description provided for @bulletinsUnitByStage.
+  ///
+  /// In en, this message translates to:
+  /// **'report card per stage'**
+  String get bulletinsUnitByStage;
+
+  /// No description provided for @bulletinsUnitByPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'report card per term'**
+  String get bulletinsUnitByPeriod;
+
+  /// No description provided for @bulletinsIdleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class'**
+  String get bulletinsIdleTitle;
+
+  /// No description provided for @bulletinsIdleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Close a stage to seal one report card per student, then open or print the sealed report cards.'**
+  String get bulletinsIdleDescription;
+
+  /// No description provided for @bulletinsStepsTitleStages.
+  ///
+  /// In en, this message translates to:
+  /// **'The class\'s stages'**
+  String get bulletinsStepsTitleStages;
+
+  /// No description provided for @bulletinsStepsTitlePeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'The class\'s terms'**
+  String get bulletinsStepsTitlePeriods;
+
+  /// No description provided for @bulletinsStepsRuleStages.
+  ///
+  /// In en, this message translates to:
+  /// **'Stages are closed in order. Closing seals one report card per student and freezes the marks up to that stage.'**
+  String get bulletinsStepsRuleStages;
+
+  /// No description provided for @bulletinsStepsRulePeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms are closed in order. Closing a term seals one report card per student and freezes its marks.'**
+  String get bulletinsStepsRulePeriods;
+
+  /// No description provided for @bulletinsStepsRuleMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods close in order, then their semester (or term) with the exam. Each closing seals one report card per student and freezes its marks.'**
+  String get bulletinsStepsRuleMixed;
+
+  /// No description provided for @bulletinsStageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage {n}'**
+  String bulletinsStageLabel(int n);
+
+  /// No description provided for @bulletinsPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Term {n}'**
+  String bulletinsPeriodLabel(int n);
+
+  /// No description provided for @bulletinsBadgeSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed'**
+  String get bulletinsBadgeSealed;
+
+  /// No description provided for @bulletinsBadgePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete'**
+  String get bulletinsBadgePartial;
+
+  /// No description provided for @bulletinsBadgeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'To close'**
+  String get bulletinsBadgeNext;
+
+  /// No description provided for @bulletinsBadgeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get bulletinsBadgeLater;
+
+  /// No description provided for @bulletinsDetailSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sealed report card} other{{count} sealed report cards}}'**
+  String bulletinsDetailSealed(int count);
+
+  /// No description provided for @bulletinsDetailPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{sealed} / {total} students sealed'**
+  String bulletinsDetailPartial(int sealed, int total);
+
+  /// No description provided for @bulletinsDetailNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks open · next to close'**
+  String get bulletinsDetailNext;
+
+  /// No description provided for @bulletinsDetailOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks open'**
+  String get bulletinsDetailOpen;
+
+  /// No description provided for @bulletinsDetailLater.
+  ///
+  /// In en, this message translates to:
+  /// **'After stage {n}'**
+  String bulletinsDetailLater(int n);
+
+  /// No description provided for @bulletinsNextLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stage to close: {label}. The following stages wait until it is sealed.'**
+  String bulletinsNextLine(String label);
+
+  /// No description provided for @bulletinsPeriodNextLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Next term to close: {label}. The following terms wait until it is sealed.'**
+  String bulletinsPeriodNextLine(String label);
+
+  /// No description provided for @bulletinsDetailLaterPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'After {label}'**
+  String bulletinsDetailLaterPeriod(String label);
+
+  /// No description provided for @bulletinsResumeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} is incomplete: {sealed} of {total} students have their report card. Resuming seals the missing ones.'**
+  String bulletinsResumeLine(String label, int sealed, int total);
+
+  /// No description provided for @bulletinsCloseStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Close stage {n}'**
+  String bulletinsCloseStage(int n);
+
+  /// No description provided for @bulletinsClosePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Close: {label}'**
+  String bulletinsClosePeriod(String label);
+
+  /// No description provided for @bulletinsResumeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume closing'**
+  String get bulletinsResumeAction;
+
+  /// No description provided for @bulletinsClerkNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing is reserved for management and academic administration. You can open and print the sealed report cards.'**
+  String get bulletinsClerkNote;
+
+  /// No description provided for @bulletinsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} sealed: {count, plural, =0{no new report card} =1{1 report card issued} other{{count} report cards issued}}.'**
+  String bulletinsDone(String label, int count);
+
+  /// No description provided for @bulletinsDoneRange.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {first} to {last}.'**
+  String bulletinsDoneRange(String first, String last);
+
+  /// No description provided for @bulletinsDoneSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student already had a report card.} other{{count} students already had a report card.}}'**
+  String bulletinsDoneSkipped(int count);
+
+  /// No description provided for @bulletinsClosePreviousOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, period{The previous term} other{The previous stage}} is not sealed yet: close it first.'**
+  String bulletinsClosePreviousOpen(String kind);
+
+  /// No description provided for @bulletinsCloseUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s answer did not arrive. The status has been reloaded: a started generation shows up; if the step is incomplete, resume it.'**
+  String get bulletinsCloseUncertain;
+
+  /// No description provided for @bulletinsCloseForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not allowed to close.'**
+  String get bulletinsCloseForbidden;
+
+  /// No description provided for @bulletinsCloseRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The closing was refused.'**
+  String get bulletinsCloseRefused;
+
+  /// No description provided for @bulletinsDialogTitleStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Close stage {n} of {classe}?'**
+  String bulletinsDialogTitleStage(int n, String classe);
+
+  /// No description provided for @bulletinsDialogTitlePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Close “{label}” of {classe}?'**
+  String bulletinsDialogTitlePeriod(String label, String classe);
+
+  /// No description provided for @bulletinsDialogTitleResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume closing “{label}” of {classe}?'**
+  String bulletinsDialogTitleResume(String label, String classe);
+
+  /// No description provided for @bulletinsDialogEmit.
+  ///
+  /// In en, this message translates to:
+  /// **'A numbered, sealed report card is issued for {count, plural, =1{the student} other{each of the {count} students}}, unranked ones included.'**
+  String bulletinsDialogEmit(int count);
+
+  /// No description provided for @bulletinsDialogEmitAll.
+  ///
+  /// In en, this message translates to:
+  /// **'A numbered, sealed report card is issued for each student, unranked ones included.'**
+  String get bulletinsDialogEmitAll;
+
+  /// No description provided for @bulletinsDialogEmitResume.
+  ///
+  /// In en, this message translates to:
+  /// **'A report card is sealed for each student who has none yet; report cards already sealed do not change.'**
+  String get bulletinsDialogEmitResume;
+
+  /// No description provided for @bulletinsDialogFreezeStages.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{The marks of stage 1 are frozen.} other{The marks of stages 1 to {n} are frozen.}}'**
+  String bulletinsDialogFreezeStages(int n);
+
+  /// No description provided for @bulletinsDialogFreezePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'The marks of “{label}” are frozen.'**
+  String bulletinsDialogFreezePeriod(String label);
+
+  /// No description provided for @bulletinsDialogIrreversible.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone. A forgotten mark can no longer be entered.'**
+  String get bulletinsDialogIrreversible;
+
+  /// No description provided for @bulletinsDialogWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation runs on the server, about one second per student. You can leave the screen: it continues.'**
+  String get bulletinsDialogWait;
+
+  /// No description provided for @bulletinsListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards · {label}'**
+  String bulletinsListTitle(String label);
+
+  /// No description provided for @bulletinsListSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =0{none ranked} =1{1 ranked} other{{classes} ranked}} · {unranked, plural, =0{no unranked} =1{1 unranked} other{{unranked} unranked}} · in ranking order'**
+  String bulletinsListSummary(int classes, int unranked);
+
+  /// No description provided for @bulletinsPrintClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the whole class'**
+  String get bulletinsPrintClass;
+
+  /// No description provided for @bulletinsOpenBulletin.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get bulletinsOpenBulletin;
+
+  /// No description provided for @bulletinsOpenA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}\'s report card'**
+  String bulletinsOpenA11y(String name);
+
+  /// No description provided for @bulletinsColPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get bulletinsColPlace;
+
+  /// No description provided for @bulletinsColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get bulletinsColStudent;
+
+  /// No description provided for @bulletinsColPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'%'**
+  String get bulletinsColPercent;
+
+  /// No description provided for @bulletinsColNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Report card no.'**
+  String get bulletinsColNumber;
+
+  /// No description provided for @bulletinsColSealedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed on'**
+  String get bulletinsColSealedOn;
+
+  /// No description provided for @bulletinsNotRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unranked'**
+  String get bulletinsNotRanked;
+
+  /// No description provided for @bulletinsNotRankedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'UR'**
+  String get bulletinsNotRankedShort;
+
+  /// No description provided for @bulletinsRank.
+  ///
+  /// In en, this message translates to:
+  /// **'#{rank}'**
+  String bulletinsRank(int rank);
+
+  /// No description provided for @bulletinsPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} %'**
+  String bulletinsPercent(String value);
+
+  /// No description provided for @bulletinsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No sealed report card: {label}'**
+  String bulletinsEmptyTitle(String label);
+
+  /// No description provided for @bulletinsEmptyCanClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close it to seal one report card per student.'**
+  String get bulletinsEmptyCanClose;
+
+  /// No description provided for @bulletinsEmptyClerk.
+  ///
+  /// In en, this message translates to:
+  /// **'Management closes it to seal the report cards.'**
+  String get bulletinsEmptyClerk;
+
+  /// No description provided for @bulletinsEmptyWaitPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, period{The previous term} other{The previous stage}} must be sealed first.'**
+  String bulletinsEmptyWaitPrevious(String kind);
+
+  /// No description provided for @bulletinsNoUnitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No stage or term'**
+  String get bulletinsNoUnitsTitle;
+
+  /// No description provided for @bulletinsNoUnitsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This class has no breakdown of the year yet: no report card can be sealed.'**
+  String get bulletinsNoUnitsDescription;
+
+  /// No description provided for @bulletinsChangeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Change class'**
+  String get bulletinsChangeClass;
+
+  /// No description provided for @bulletinsPrintFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF could not be obtained. Try again.'**
+  String get bulletinsPrintFailed;
+
+  /// No description provided for @bulletinsNothingSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'No sealed report card to print.'**
+  String get bulletinsNothingSealed;
+
+  /// No description provided for @bulletinsViewerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report card'**
+  String get bulletinsViewerTitle;
+
+  /// No description provided for @bulletinsBadgeRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get bulletinsBadgeRunning;
+
+  /// No description provided for @bulletinsDetailRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} report cards generated'**
+  String bulletinsDetailRunning(int done, int total);
+
+  /// No description provided for @bulletinsRunningStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the closing…'**
+  String get bulletinsRunningStarting;
+
+  /// No description provided for @bulletinsRunningLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating: {done} / {total}. It continues on the server, even if you leave the screen.'**
+  String bulletinsRunningLine(int done, int total);
+
+  /// No description provided for @bulletinsRunningLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking lost the network; generation continues on the server. Retrying.'**
+  String get bulletinsRunningLost;
+
+  /// No description provided for @bulletinsCloseInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation was interrupted by a server restart. Report cards already sealed are kept: resume the closing for the missing students.'**
+  String get bulletinsCloseInterrupted;
+
+  /// No description provided for @bulletinsCloseStalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation stopped making progress. Report cards already sealed are kept: launch the closing again for the missing students.'**
+  String get bulletinsCloseStalled;
+
+  /// No description provided for @bulletinsCloseBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is already generating many report cards. Nothing has started: try again in a few minutes.'**
+  String get bulletinsCloseBusy;
+
+  /// No description provided for @bulletinsDownloadClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the class'**
+  String get bulletinsDownloadClass;
+
+  /// No description provided for @bulletinsHeldSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{held} / {total} report cards on this tablet'**
+  String bulletinsHeldSummary(int held, int total);
+
+  /// No description provided for @bulletinsHeldAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All report cards are on this tablet, available offline'**
+  String get bulletinsHeldAll;
+
+  /// No description provided for @bulletinsDownloadOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No network: {held} of {total} report cards are on this tablet.'**
+  String bulletinsDownloadOffline(int held, int total);
+
+  /// No description provided for @bulletinsDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'A report card could not be downloaded. Try again.'**
+  String get bulletinsDownloadFailed;
+
+  /// No description provided for @bulletinsOfflineCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: list from {date}. Report cards already downloaded open without network.'**
+  String bulletinsOfflineCopy(String date);
+
+  /// No description provided for @rtbStable.
+  ///
+  /// In en, this message translates to:
+  /// **'stable'**
+  String get rtbStable;
+
+  /// No description provided for @rtbDeltaPts.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} pts'**
+  String rtbDeltaPts(String delta);
+
+  /// No description provided for @rtbStatutClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get rtbStatutClosed;
+
+  /// No description provided for @rtbStatutClosedGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get rtbStatutClosedGroup;
+
+  /// No description provided for @rtbStatutCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get rtbStatutCurrent;
+
+  /// No description provided for @rtbStatutProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional'**
+  String get rtbStatutProvisional;
+
+  /// No description provided for @rtbStatutUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get rtbStatutUpcoming;
+
+  /// No description provided for @rtbVersus.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} vs {versus}'**
+  String rtbVersus(String delta, String versus);
+
+  /// No description provided for @rtbFriseUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'upcoming'**
+  String get rtbFriseUpcoming;
+
+  /// No description provided for @rtbFriseRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate}% pass'**
+  String rtbFriseRate(String rate);
+
+  /// No description provided for @rtbFriseRateCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate}% pass · in progress'**
+  String rtbFriseRateCurrent(String rate);
+
+  /// No description provided for @rtbWholePeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'All its periods'**
+  String get rtbWholePeriods;
+
+  /// No description provided for @rtbPickerTrimester.
+  ///
+  /// In en, this message translates to:
+  /// **'Term'**
+  String get rtbPickerTrimester;
+
+  /// No description provided for @rtbPickerSemester.
+  ///
+  /// In en, this message translates to:
+  /// **'Semester'**
+  String get rtbPickerSemester;
+
+  /// No description provided for @rtbPickerStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get rtbPickerStep;
+
+  /// No description provided for @rtbPickerPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get rtbPickerPeriod;
+
+  /// No description provided for @rtbPickerCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get rtbPickerCycle;
+
+  /// No description provided for @rtbPickerLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get rtbPickerLevel;
+
+  /// No description provided for @rtbPickerClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get rtbPickerClassroom;
+
+  /// No description provided for @rtbAllCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'All cycles'**
+  String get rtbAllCycles;
+
+  /// No description provided for @rtbAllLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'All levels'**
+  String get rtbAllLevels;
+
+  /// No description provided for @rtbAllClassrooms.
+  ///
+  /// In en, this message translates to:
+  /// **'All classes'**
+  String get rtbAllClassrooms;
+
+  /// No description provided for @rtbPalmares.
+  ///
+  /// In en, this message translates to:
+  /// **'Rankings'**
+  String get rtbPalmares;
+
+  /// No description provided for @rtbCloseCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Close {code}'**
+  String rtbCloseCode(String code);
+
+  /// No description provided for @rtbHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope} · {cible}'**
+  String rtbHeaderTitle(String scope, String cible);
+
+  /// No description provided for @rtbHeaderRankedProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'{ranked} ranked pupils out of {total} · provisional results'**
+  String rtbHeaderRankedProvisional(int ranked, int total);
+
+  /// No description provided for @rtbHeaderRankedFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'{ranked} ranked pupils out of {total} · final results'**
+  String rtbHeaderRankedFinal(int ranked, int total);
+
+  /// No description provided for @rtbCrumbSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get rtbCrumbSchool;
+
+  /// No description provided for @rtbCrumbLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scope'**
+  String get rtbCrumbLabel;
+
+  /// No description provided for @rtbProvisionalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional.'**
+  String get rtbProvisionalTitle;
+
+  /// No description provided for @rtbProvisionalSomeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Some periods are not closed yet'**
+  String get rtbProvisionalSomeOpen;
+
+  /// No description provided for @rtbProvisionalCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry for “{label}” is in progress'**
+  String rtbProvisionalCurrent(String label);
+
+  /// No description provided for @rtbProvisionalCurrentPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry for “{label}” is in progress ({percent}% of marks entered)'**
+  String rtbProvisionalCurrentPercent(String label, String percent);
+
+  /// No description provided for @rtbProvisionalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{lead}. Averages and ranks will move until closing.'**
+  String rtbProvisionalBody(String lead);
+
+  /// No description provided for @rtbFigureAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get rtbFigureAverage;
+
+  /// No description provided for @rtbFigurePassRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass rate'**
+  String get rtbFigurePassRate;
+
+  /// No description provided for @rtbFigurePassRateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked pupils at {seuil}% or more'**
+  String rtbFigurePassRateNote(int seuil);
+
+  /// No description provided for @rtbFigureRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked pupils'**
+  String get rtbFigureRanked;
+
+  /// No description provided for @rtbFigureOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {total}'**
+  String rtbFigureOutOf(int total);
+
+  /// No description provided for @rtbFigureUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unranked, no marks} other{{count} unranked, no marks}}'**
+  String rtbFigureUnranked(int count);
+
+  /// No description provided for @rtbFigureAllRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'All ranked'**
+  String get rtbFigureAllRanked;
+
+  /// No description provided for @rtbFigureEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks entered'**
+  String get rtbFigureEntry;
+
+  /// No description provided for @rtbFigureEntryIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks entered in {code}'**
+  String rtbFigureEntryIn(String code);
+
+  /// No description provided for @rtbFigureYearClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Year closed'**
+  String get rtbFigureYearClosed;
+
+  /// No description provided for @rtbFigureLateClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class behind} other{{count} classes behind}}'**
+  String rtbFigureLateClasses(int count);
+
+  /// No description provided for @rtbFigureAllClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'All classes'**
+  String get rtbFigureAllClasses;
+
+  /// No description provided for @rtbTooltipLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}%'**
+  String rtbTooltipLine(String label, String value);
+
+  /// No description provided for @rtbEvolutionDashed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashed: period in progress, provisional'**
+  String get rtbEvolutionDashed;
+
+  /// No description provided for @rtbMetricAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get rtbMetricAverage;
+
+  /// No description provided for @rtbMetricPassRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass rate'**
+  String get rtbMetricPassRate;
+
+  /// No description provided for @rtbSortNatural.
+  ///
+  /// In en, this message translates to:
+  /// **'In order'**
+  String get rtbSortNatural;
+
+  /// No description provided for @rtbSortBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best first'**
+  String get rtbSortBest;
+
+  /// No description provided for @rtbDetailPassRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate}% pass rate'**
+  String rtbDetailPassRate(String rate);
+
+  /// No description provided for @rtbDetailRankedRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{ranked} ranked pupils · {rate}% pass rate'**
+  String rtbDetailRankedRate(int ranked, String rate);
+
+  /// No description provided for @rtbDetailBest.
+  ///
+  /// In en, this message translates to:
+  /// **'The best'**
+  String get rtbDetailBest;
+
+  /// No description provided for @rtbHistogramBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Band {tranche}: {count} pupils'**
+  String rtbHistogramBar(String tranche, int count);
+
+  /// No description provided for @rtbNearPassCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pupil} other{{count} pupils}}'**
+  String rtbNearPassCount(int count);
+
+  /// No description provided for @rtbNearPassText.
+  ///
+  /// In en, this message translates to:
+  /// **' between {min} and {max}%: the closest to passing, to support first.'**
+  String rtbNearPassText(String min, String max);
+
+  /// No description provided for @rtbPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'#{place}'**
+  String rtbPlace(int place);
+
+  /// Pastille de rang sur le podium des meilleurs élèves.
+  ///
+  /// In en, this message translates to:
+  /// **'{place, select, 1{1st} 2{2nd} 3{3rd} other{{place}th}}'**
+  String rtbPodiumPlace(String place);
+
+  /// No description provided for @rtbPlaceTied.
+  ///
+  /// In en, this message translates to:
+  /// **'#{place} tie'**
+  String rtbPlaceTied(int place);
+
+  /// No description provided for @rtbUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unranked'**
+  String get rtbUnranked;
+
+  /// No description provided for @rtbBestEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No ranked pupil yet.'**
+  String get rtbBestEmpty;
+
+  /// No description provided for @rtbWatchBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pupils below {seuil}%'**
+  String rtbWatchBelow(int seuil);
+
+  /// No description provided for @rtbWatchBelowText.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of ranked pupils · {cible}.'**
+  String rtbWatchBelowText(String percent, String cible);
+
+  /// No description provided for @rtbSeeStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'See the pupils'**
+  String get rtbSeeStudents;
+
+  /// No description provided for @rtbWatchDropping.
+  ///
+  /// In en, this message translates to:
+  /// **'Down 10 points or more'**
+  String get rtbWatchDropping;
+
+  /// No description provided for @rtbWatchDroppingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody since {since}.'**
+  String rtbWatchDroppingNone(String since);
+
+  /// No description provided for @rtbWatchDroppingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with {since}.'**
+  String rtbWatchDroppingText(String since);
+
+  /// No description provided for @rtbWatchWeakCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'Weakest courses'**
+  String get rtbWatchWeakCourses;
+
+  /// No description provided for @rtbWatchCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {value}%'**
+  String rtbWatchCourse(String label, String value);
+
+  /// No description provided for @rtbWatchLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes behind on entry'**
+  String get rtbWatchLate;
+
+  /// No description provided for @rtbWatchLateIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes behind on entry ({code})'**
+  String rtbWatchLateIn(String code);
+
+  /// No description provided for @rtbSeeClosure.
+  ///
+  /// In en, this message translates to:
+  /// **'See closing'**
+  String get rtbSeeClosure;
+
+  /// No description provided for @rtbCloseDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close: {libelle}'**
+  String rtbCloseDialogTitle(String libelle);
+
+  /// No description provided for @rtbCloseDialogAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After closing:'**
+  String get rtbCloseDialogAfter;
+
+  /// No description provided for @rtbCloseDialogNoEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'no more mark entry or correction, in every class;'**
+  String get rtbCloseDialogNoEntry;
+
+  /// No description provided for @rtbCloseDialogRanksFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'averages and ranks are frozen;'**
+  String get rtbCloseDialogRanksFrozen;
+
+  /// No description provided for @rtbCloseDialogBulletins.
+  ///
+  /// In en, this message translates to:
+  /// **'report cards and rankings become available;'**
+  String get rtbCloseDialogBulletins;
+
+  /// No description provided for @rtbCloseDialogReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'only the management can reopen the period, with a reason.'**
+  String get rtbCloseDialogReopen;
+
+  /// No description provided for @rtbCloseDialogAck.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Close anyway: 1 pupil without marks will be unranked in {code}.} other{Close anyway: {count} pupils without marks will be unranked in {code}.}}'**
+  String rtbCloseDialogAck(int count, String code);
+
+  /// No description provided for @rtbCloseDialogMissingCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 course without marks} other{{count} courses without marks}}'**
+  String rtbCloseDialogMissingCourses(int count);
+
+  /// No description provided for @rtbCloseDialogReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class has its marks: the period is ready.'**
+  String get rtbCloseDialogReady;
+
+  /// No description provided for @rtbCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get rtbCancel;
+
+  /// No description provided for @rtbTrackToClose.
+  ///
+  /// In en, this message translates to:
+  /// **'to close'**
+  String get rtbTrackToClose;
+
+  /// No description provided for @rtbPrepReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} / {total} classes ready'**
+  String rtbPrepReady(int ready, int total);
+
+  /// No description provided for @rtbPrepCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no course without marks} =1{1 course without marks} other{{count} courses without marks}}'**
+  String rtbPrepCourses(int count);
+
+  /// No description provided for @rtbPrepStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no pupil without marks} =1{1 pupil without marks} other{{count} pupils without marks}}'**
+  String rtbPrepStudents(int count);
+
+  /// No description provided for @rtbPrepAllClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'All classes'**
+  String get rtbPrepAllClasses;
+
+  /// No description provided for @rtbPrepAllReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class is ready'**
+  String get rtbPrepAllReady;
+
+  /// No description provided for @rtbPrepLateClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes behind'**
+  String get rtbPrepLateClasses;
+
+  /// No description provided for @rtbPrepLateToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind ({count})'**
+  String rtbPrepLateToggle(int count);
+
+  /// No description provided for @rtbPrepAllToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String rtbPrepAllToggle(int count);
+
+  /// No description provided for @rtbPrepClassReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get rtbPrepClassReady;
+
+  /// No description provided for @rtbErrorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get rtbErrorNetworkTitle;
+
+  /// No description provided for @rtbErrorNetworkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Results are computed on the server. Check the connection, then try again.'**
+  String get rtbErrorNetworkMessage;
+
+  /// No description provided for @rtbErrorUnauthorizedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get rtbErrorUnauthorizedTitle;
+
+  /// No description provided for @rtbErrorUnauthorizedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to see the results.'**
+  String get rtbErrorUnauthorizedMessage;
+
+  /// No description provided for @rtbErrorForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted access'**
+  String get rtbErrorForbiddenTitle;
+
+  /// No description provided for @rtbErrorForbiddenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The results dashboard is reserved for the management. Ask them if you need it.'**
+  String get rtbErrorForbiddenMessage;
+
+  /// No description provided for @rtbErrorServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not answer'**
+  String get rtbErrorServerTitle;
+
+  /// No description provided for @rtbErrorServerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Computing the results failed. Try again in a moment.'**
+  String get rtbErrorServerMessage;
+
+  /// No description provided for @rtbErrorIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident code: {code}'**
+  String rtbErrorIncident(String code);
+
+  /// No description provided for @rtbRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get rtbRetry;
+
+  /// No description provided for @rtbClosureNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to close.'**
+  String get rtbClosureNothing;
+
+  /// No description provided for @rtbClosureRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing is not possible for now.'**
+  String get rtbClosureRefused;
+
+  /// No description provided for @rtbClosureCanCloseAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'You can close now: pupils without marks will be unranked for {code}.'**
+  String rtbClosureCanCloseAnyway(String code);
+
+  /// No description provided for @rtbClosureAllReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class is ready.'**
+  String get rtbClosureAllReady;
+
+  /// No description provided for @rtbReopenImpossible.
+  ///
+  /// In en, this message translates to:
+  /// **'This period cannot be reopened.'**
+  String get rtbReopenImpossible;
+
+  /// No description provided for @rtbReopenCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen {code}'**
+  String rtbReopenCode(String code);
+
+  /// No description provided for @rtbClosingStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing {code}: starting…'**
+  String rtbClosingStarting(String code);
+
+  /// No description provided for @rtbClosingRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing {code}: {done} / {total} classes'**
+  String rtbClosingRunning(String code, int done, int total);
+
+  /// No description provided for @rtbClosingPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} closed, except {count, plural, =1{1 refused class} other{{count} refused classes}}.'**
+  String rtbClosingPartial(String code, int count);
+
+  /// No description provided for @rtbClosingDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} closed: marks locked, ranks frozen. Report cards and rankings are available.'**
+  String rtbClosingDone(String code);
+
+  /// No description provided for @rtbClosingLost.
+  ///
+  /// In en, this message translates to:
+  /// **'No news from the server: trying again soon. Closing goes on on the server.'**
+  String get rtbClosingLost;
+
+  /// No description provided for @rtbClosingRefusedClass.
+  ///
+  /// In en, this message translates to:
+  /// **'{classe}: {reason}'**
+  String rtbClosingRefusedClass(String classe, String reason);
+
+  /// No description provided for @rtbClosingStale.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{The number of pupils without marks changed: there are none left. Start closing again.} =1{The number of pupils without marks changed: 1 pupil. Check, then start again.} other{The number of pupils without marks changed: {count} pupils. Check, then start again.}}'**
+  String rtbClosingStale(int count);
+
+  /// No description provided for @rtbClosingPreviousOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'The previous period is not closed: close it first.'**
+  String get rtbClosingPreviousOpen;
+
+  /// No description provided for @rtbClosingNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'This period has not started yet.'**
+  String get rtbClosingNotStarted;
+
+  /// No description provided for @rtbClosingAlreadyClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This period is already closed.'**
+  String get rtbClosingAlreadyClosed;
+
+  /// No description provided for @rtbClosingForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to close a period.'**
+  String get rtbClosingForbidden;
+
+  /// No description provided for @rtbClosingUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the server: closing may have started. Start again: nothing will be done twice.'**
+  String get rtbClosingUncertain;
+
+  /// No description provided for @rtbClosingTaskFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing stopped on the server. Start it again: classes already closed stay closed.'**
+  String get rtbClosingTaskFailed;
+
+  /// No description provided for @rtbClosingRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing was refused.'**
+  String get rtbClosingRefused;
+
+  /// No description provided for @rtbHistoryCodeCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} ({cycles})'**
+  String rtbHistoryCodeCycles(String code, String cycles);
+
+  /// No description provided for @rtbHistoryClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} closed on {day} by {who}'**
+  String rtbHistoryClosed(String what, String day, String who);
+
+  /// No description provided for @rtbHistoryReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} reopened on {day} by {who}'**
+  String rtbHistoryReopened(String what, String day, String who);
+
+  /// No description provided for @rtbHistoryMotif.
+  ///
+  /// In en, this message translates to:
+  /// **'{base}, reason: “{motif}”'**
+  String rtbHistoryMotif(String base, String motif);
+
+  /// No description provided for @rtbReopenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen {code}'**
+  String rtbReopenTitle(String code);
+
+  /// No description provided for @rtbReopenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards issued for this period are cancelled and entry resumes: marks can be corrected, ranks will move until the next closing.'**
+  String get rtbReopenHint;
+
+  /// No description provided for @rtbReopenMotif.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get rtbReopenMotif;
+
+  /// No description provided for @rtbReopenHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The reason stays in the closing history.'**
+  String get rtbReopenHelper;
+
+  /// No description provided for @rtbReopenMotifRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the reason for reopening.'**
+  String get rtbReopenMotifRequired;
+
+  /// No description provided for @rtbReopenMotifShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The reason must be at least {min} characters long.'**
+  String rtbReopenMotifShort(int min);
+
+  /// No description provided for @rtbReopenDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} reopened: entry resumes.'**
+  String rtbReopenDone(String code);
+
+  /// No description provided for @rtbReopenNotLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the last closed period can be reopened.'**
+  String get rtbReopenNotLast;
+
+  /// No description provided for @rtbReopenPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'A report card of this period was published to parents: it can no longer be reopened.'**
+  String get rtbReopenPublished;
+
+  /// No description provided for @rtbReopenForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to reopen a period.'**
+  String get rtbReopenForbidden;
+
+  /// No description provided for @rtbReopenNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the server. Try again: nothing will be done twice.'**
+  String get rtbReopenNetwork;
+
+  /// No description provided for @rtbClosureAllClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every period is closed'**
+  String get rtbClosureAllClosedTitle;
+
+  /// No description provided for @rtbClosureAllClosedText.
+  ///
+  /// In en, this message translates to:
+  /// **'The year\'s results are final.'**
+  String get rtbClosureAllClosedText;
+
+  /// No description provided for @rtbClosureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close: {libelle}'**
+  String rtbClosureTitle(String libelle);
+
+  /// No description provided for @rtbClosureTitleMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing periods'**
+  String get rtbClosureTitleMany;
+
+  /// No description provided for @rtbClosureSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved for the management, for the whole school. Once closed, the period no longer moves: marks locked, ranks frozen, report cards and rankings available.'**
+  String get rtbClosureSubtitle;
+
+  /// No description provided for @rtbStudentsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No pupil'**
+  String get rtbStudentsEmptyTitle;
+
+  /// No description provided for @rtbStudentsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody in this list for the chosen period.'**
+  String get rtbStudentsEmptyMessage;
+
+  /// No description provided for @rtbStudentsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pupil} other{{count} pupils}}'**
+  String rtbStudentsCount(int count);
+
+  /// No description provided for @rtbStudentsCountVersus.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pupil, compared with {versus}} other{{count} pupils, compared with {versus}}}'**
+  String rtbStudentsCountVersus(int count, String versus);
+
+  /// No description provided for @rtbStudentsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get rtbStudentsMore;
+
+  /// No description provided for @rtbStudentsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get rtbStudentsLoading;
+
+  /// No description provided for @rtbLeadersPrintBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is already composing a document. Try again in a moment.'**
+  String get rtbLeadersPrintBusy;
+
+  /// No description provided for @rtbLeadersPrintForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to print these rankings.'**
+  String get rtbLeadersPrintForbidden;
+
+  /// No description provided for @rtbLeadersPrintFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The rankings could not be printed. Try again.'**
+  String get rtbLeadersPrintFailed;
+
+  /// No description provided for @rtbLeadersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School rankings'**
+  String get rtbLeadersTitle;
+
+  /// No description provided for @rtbPalmaresNotClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Period not closed yet'**
+  String get rtbPalmaresNotClosedTitle;
+
+  /// No description provided for @rtbPalmaresNotClosedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Rankings are drawn up on a closed period. Choose a closed period.'**
+  String get rtbPalmaresNotClosedMessage;
+
+  /// No description provided for @rtbLeadersEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No ranked pupil'**
+  String get rtbLeadersEmptyTitle;
+
+  /// No description provided for @rtbLeadersEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is ranked for this period.'**
+  String get rtbLeadersEmptyMessage;
+
+  /// No description provided for @rtbLeadersSchoolTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The school\'s top 10'**
+  String get rtbLeadersSchoolTitle;
+
+  /// No description provided for @rtbLeadersSchoolSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All classes together. Same average, same rank.'**
+  String get rtbLeadersSchoolSubtitle;
+
+  /// No description provided for @rtbLeadersPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the school rankings'**
+  String get rtbLeadersPrint;
+
+  /// No description provided for @rtbLeadersCycleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle: {cycle}'**
+  String rtbLeadersCycleTitle(String cycle);
+
+  /// No description provided for @rtbLeadersCycleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The top 5.'**
+  String get rtbLeadersCycleSubtitle;
+
+  /// No description provided for @rtbLeadersLevelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The top 3.'**
+  String get rtbLeadersLevelSubtitle;
+
+  /// No description provided for @rtbBackToDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the dashboard'**
+  String get rtbBackToDashboard;
+
+  /// No description provided for @rtbPalmaresNoClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No closed period'**
+  String get rtbPalmaresNoClosedTitle;
+
+  /// No description provided for @rtbPalmaresNoClosedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Rankings are drawn up on a closed period. Close the first period from the dashboard to see them here.'**
+  String get rtbPalmaresNoClosedMessage;
+
+  /// No description provided for @rtbPalmaresTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rankings'**
+  String get rtbPalmaresTitle;
+
+  /// No description provided for @rtbPalmaresByClass.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get rtbPalmaresByClass;
+
+  /// No description provided for @rtbPalmaresSchoolBest.
+  ///
+  /// In en, this message translates to:
+  /// **'School\'s best pupils'**
+  String get rtbPalmaresSchoolBest;
+
+  /// No description provided for @rtbPalmaresClosedPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed period'**
+  String get rtbPalmaresClosedPeriod;
+
+  /// No description provided for @rtbPalmaresPickClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class'**
+  String get rtbPalmaresPickClass;
+
+  /// No description provided for @rtbPalmaresPickClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class'**
+  String get rtbPalmaresPickClassTitle;
+
+  /// No description provided for @rtbPalmaresPickClassMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen class\'s rankings show here, on the closed period.'**
+  String get rtbPalmaresPickClassMessage;
+
+  /// No description provided for @rtbDetailByLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'By level'**
+  String get rtbDetailByLevel;
+
+  /// No description provided for @rtbDetailByClass.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get rtbDetailByClass;
+
+  /// No description provided for @rtbDetailByCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'By course'**
+  String get rtbDetailByCourse;
+
+  /// No description provided for @rtbEvolutionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change in averages'**
+  String get rtbEvolutionTitle;
+
+  /// No description provided for @rtbEvolutionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average per period, compared with the scopes above. Hover or tap a period to read the values.'**
+  String get rtbEvolutionSubtitle;
+
+  /// No description provided for @rtbEvolutionSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one period entered so far: the curve will appear with the second period.'**
+  String get rtbEvolutionSingle;
+
+  /// No description provided for @rtbDetailCourseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Each course · {cible}.'**
+  String rtbDetailCourseSubtitle(String cible);
+
+  /// No description provided for @rtbDetailDrillSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a row to go one level down.'**
+  String get rtbDetailDrillSubtitle;
+
+  /// No description provided for @rtbDetailEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to detail for this scope.'**
+  String get rtbDetailEmpty;
+
+  /// No description provided for @rtbDistributionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Distribution of pupils'**
+  String get rtbDistributionTitle;
+
+  /// No description provided for @rtbDistributionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ranked pupils, by average band. Tap a bar to see the pupils.'**
+  String rtbDistributionSubtitle(int count);
+
+  /// No description provided for @rtbStudentsBucketTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {tranche}% · {scope}'**
+  String rtbStudentsBucketTitle(String tranche, String scope);
+
+  /// No description provided for @rtbBestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best pupils · {scope}'**
+  String rtbBestTitle(String scope);
+
+  /// No description provided for @rtbBestSubtitleProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'{cible} · provisional ranks. Same average, same rank; unranked pupils do not appear.'**
+  String rtbBestSubtitleProvisional(String cible);
+
+  /// No description provided for @rtbBestSubtitleFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'{cible} · final ranks. Same average, same rank; unranked pupils do not appear.'**
+  String rtbBestSubtitleFinal(String cible);
+
+  /// No description provided for @rtbBestFullRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Full rankings'**
+  String get rtbBestFullRanking;
+
+  /// No description provided for @rtbWatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To watch'**
+  String get rtbWatchTitle;
+
+  /// No description provided for @rtbWatchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs action, for {scope}.'**
+  String rtbWatchSubtitle(String scope);
+
+  /// No description provided for @rtbStudentsDroppingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Down since {since} · {scope}'**
+  String rtbStudentsDroppingTitle(String since, String scope);
+
+  /// No description provided for @rtbStudentsBelowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pupils below {seuil}% · {scope}'**
+  String rtbStudentsBelowTitle(int seuil, String scope);
+
+  /// No description provided for @rtbPageSubtitleNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the school year'**
+  String get rtbPageSubtitleNoYear;
+
+  /// No description provided for @rtbPageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School year {year} · as of {today} · pass mark {seuil}%'**
+  String rtbPageSubtitle(String year, String today, int seuil);
+
+  /// No description provided for @rtbEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No results yet'**
+  String get rtbEmptyTitle;
+
+  /// No description provided for @rtbEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No marks have been entered this year yet. Results will appear here as soon as the first marks are entered.'**
+  String get rtbEmptyMessage;
+
+  /// No description provided for @rtbEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open mark entry'**
+  String get rtbEmptyAction;
+
+  /// No description provided for @rtbOfflineCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: figures from {date}. They will be updated when the network is back.'**
+  String rtbOfflineCopy(String date);
 }
 
 class _AppLocalizationsDelegate

@@ -2163,4 +2163,132 @@ class AppDimensions {
   /// La fenêtre des fiches centralisatrices.
   static const coteFicheDialogPinnedMin = 220.0;
   static const coteFicheBusyIndicator = 20.0;
+
+  /// Résultats ▸ Bulletins : les cartes d'étape, puis le tableau des
+  /// bulletins scellés (en cartes sous `AppBreakpoints.dataTableCardsMax`).
+  static const bulletinsStepCardMinWidth = 220.0;
+  static const bulletinsSkeletonRows = 6;
+  static const bulletinsTableMinWidth = 760.0;
+  static const bulletinsColPlace = 96.0;
+  static const bulletinsColPercent = 110.0;
+  static const bulletinsColNumber = 200.0;
+  static const bulletinsColSealedOn = 130.0;
+  static const bulletinsColAction = 120.0;
+  static const bulletinsRankBadgeMinWidth = 40.0;
+  static const bulletinsRankBadgeHeight = 26.0;
+  static const bulletinsSelectedBorder = 2.0;
+  static const bulletinsProgressBar = 8.0;
+
+  // ── Résultats ▸ Tableau de bord ──────────────────────────────────────────
+  static const rtbContentMax = 1180.0;
+  static const rtbBannerRadius = 22.0;
+  static const rtbPanelRadius = 20.0;
+  static const rtbPanelPaddingH = 22.0;
+  static const rtbPanelPaddingV = 18.0;
+  static const rtbPanelPaddingCompact = 16.0;
+  static const rtbPanelShadowBlur = 22.0;
+  static const rtbPanelShadowY = 6.0;
+  static const rtbGroupRadius = 16.0;
+  static const rtbGroupPadding = 8.0;
+  static const rtbCellRadius = 12.0;
+  static const rtbCellMinHeight = 76.0;
+  static const rtbCellMinWidth = 104.0;
+  static const rtbCellLift = 2.0;
+  static const rtbGauge = 4.0;
+  static const rtbStatusIcon = 12.0;
+  static const rtbPickerMinWidth = 180.0;
+  static const rtbPickerHeight = 56.0;
+  static const rtbPillHeight = 44.0;
+  static const rtbDivider = 1.0;
+  static const rtbKeyFigureBar = 4.0;
+  static const rtbKeyFigureValue = 34.0;
+  static const rtbKeyFigureValueCompact = 28.0;
+  static const rtbChartHeight = 260.0;
+  static const rtbChartHeightCompact = 190.0;
+  static const rtbChartAxis = 36.0;
+  static const rtbChartLine = 3.0;
+  static const rtbChartLineParent = 2.0;
+  static const rtbChartDot = 4.5;
+  static const rtbChartMin = 0.0;
+  static const rtbChartMax = 100.0;
+  static const rtbChartDash = 5.0;
+  static const rtbLegendDot = 8.0;
+  static const rtbLegendBorder = 1.5;
+  static const rtbSegmentRadius = 12.0;
+  static const rtbSegmentInset = 4.0;
+  static const rtbSegmentShadowBlur = 4.0;
+  static const rtbSegmentShadowY = 1.0;
+
+  /// Le libellé d'une ligne de détail, à gauche de sa jauge (maquette).
+  static const rtbDetailLabelWidth = 170.0;
+
+  /// En deçà, la jauge d'une ligne de détail passe sous son libellé.
+  static const rtbDetailInlineMin = 520.0;
+  static const rtbRankBar = 10.0;
+  static const rtbRankBarWidth = 170.0;
+  static const rtbRankMarker = 2.0;
+  static const rtbBestDot = 8.0;
+  static const rtbHistogramHeight = 150.0;
+  static const rtbHistogramBarRadius = 6.0;
+  static const rtbHistogramMinBar = 3.0;
+  static const rtbPodiumAvatar = 52.0;
+  static const rtbPodiumBadge = 22.0;
+  static const rtbPodiumStep = 18.0;
+  static const rtbPodiumMinHeight = 150.0;
+  static const rtbRankColumn = 34.0;
+  static const rtbBestRankColumn = 44.0;
+
+  /// En deçà, l'écart d'une ligne du classement passe sous le pourcentage.
+  static const rtbBestRowStackMax = 420.0;
+  static const rtbPodiumScore = 26.0;
+
+  /// En deçà, l'écart d'une ligne d'élève passe sous son pourcentage.
+  static const rtbStudentRowStackMax = 340.0;
+  static const rtbWatchIcon = 36.0;
+
+  /// Au-delà, le nombre et le bouton d'une ligne « À surveiller » se placent
+  /// à droite, sur la ligne du titre (maquette).
+  static const rtbWatchInlineMin = 560.0;
+  static const rtbRing = 86.0;
+  static const rtbRingStroke = 9.0;
+
+  /// Le pourcentage au centre de l'anneau de préparation (maquette).
+  static const rtbRingLabel = 18.0;
+
+  /// Une carte soulevée au survol : hauteur, flou et décalage de l'ombre.
+  static const rtbHoverLift = 3.0;
+  static const rtbHoverShadowBlur = 16.0;
+  static const rtbHoverShadowY = 6.0;
+
+  /// Le chevron d'une ligne de classement glisse de tant au survol.
+  static const rtbChevronSlide = 3.0;
+  static const rtbChevronSize = 24.0;
+
+  /// Le panneau de l'anneau sur poste : assez large pour « 11 / 18 classes
+  /// prêtes » sur une ligne.
+  static const rtbPrepPanelWidth = 300.0;
+
+  /// Interligne des comptes à côté de l'anneau.
+  static const rtbPrepLineHeight = 1.6;
+
+  /// La jauge d'une carte de classe en retard.
+  static const rtbClassGauge = 5.0;
+  static const rtbTrackDot = 32.0;
+  static const rtbTrackLine = 3.0;
+
+  /// La place d'une pastille de la frise de clôture et de son libellé.
+  static const rtbTrackSlot = 72.0;
+
+  /// Le rail le plus court entre deux pastilles avant de faire défiler.
+  static const rtbTrackRailMin = 24.0;
+
+  /// Le halo de la période à clore.
+  static const rtbTrackHalo = 4.0;
+  static const rtbLateCardWidth = 140.0;
+  static const rtbLateCardsPerRow = 3;
+  static const rtbChipRadius = 999.0;
+  static const rtbModalMaxWidth = 560.0;
+  static const rtbLeadersMax = 10;
+  static const rtbLeadersCompactColumns = 1;
+  static const rtbLateCardsPreview = 6;
 }

@@ -484,7 +484,8 @@ class AccueilModulesFactory {
     );
   }
 
-  /// Résultats — la saisie des notes, puis les résultats par classe.
+  /// Résultats — le tableau de bord, la saisie des notes, puis les
+  /// résultats par classe.
   static AccueilModule _resultats(AppLocalizations l10n) {
     const menuId = MenuConstants.resultatsMenuId;
     return AccueilModule(
@@ -494,6 +495,11 @@ class AccueilModulesFactory {
       icon: Icons.percent,
       tone: AccueilModuleTones.of(menuId),
       subModules: [
+        _dashboard(
+          l10n,
+          menuId: menuId,
+          subMenuId: MenuConstants.resultatsTableauId,
+        ),
         _page(
           menuId: menuId,
           subMenuId: MenuConstants.resultatsSaisieId,
@@ -508,6 +514,11 @@ class AccueilModulesFactory {
           menuId: menuId,
           subMenuId: MenuConstants.resultatsPalmaresId,
           title: l10n.palmaresMenu,
+        ),
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.resultatsBulletinsId,
+          title: l10n.bulletinsMenu,
         ),
       ],
     );

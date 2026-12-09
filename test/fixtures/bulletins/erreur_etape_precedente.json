@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-08T11:44:51.033959603Z",
+  "status": 422,
+  "error": "Unprocessable Content",
+  "message": "L'étape précédente n'a aucun bulletin scellé : clôturez-la d'abord.",
+  "code": "UNPROCESSABLE",
+  "detailCode": "STAGE_PREVIOUS_OPEN",
+  "details": {
+    "sousPeriodeId": "3692b82a-a487-4150-898c-d42c140b44d7"
+  }
+}

@@ -1,0 +1,79 @@
+{
+ "situationAt": "2027-04-15T10:03:11Z",
+ "lignes": [
+  {
+   "cibleKey": "TRIMESTER:SOUS_PERIODE:5",
+   "code": "P5",
+   "libelle": "5e période",
+   "rythme": "TRIMESTER",
+   "uniteCloture": "PERIODE",
+   "cycles": [
+    {
+     "id": "33333333-3333-3333-3333-333333333333",
+     "libelle": "Primaire"
+    }
+   ],
+   "classesPretes": 10,
+   "classes": 12,
+   "saisiePercent": 91.3,
+   "coursSansNote": 6,
+   "elevesSansNote": 12,
+   "classesDetail": [
+    {
+     "classroomId": "11111111-1111-1111-1111-111111111112",
+     "classe": "5e A",
+     "saisiePercent": 46.0,
+     "coursSansNote": 4,
+     "elevesSansNote": 3,
+     "prete": false,
+     "scellee": false
+    },
+    {
+     "classroomId": "11111111-1111-1111-1111-111111111113",
+     "classe": "6e B",
+     "saisiePercent": 100.0,
+     "coursSansNote": 0,
+     "elevesSansNote": 0,
+     "prete": true,
+     "scellee": false
+    }
+   ],
+   "peutCloturer": true,
+   "refusCloture": null,
+   "tacheEnCours": null,
+   "rouvrable": {
+    "cibleKey": "TRIMESTER:SOUS_PERIODE:4",
+    "code": "P4",
+    "possible": true,
+    "refus": null
+   }
+  }
+ ],
+ "toutesCloturees": false,
+ "historique": [
+  {
+   "geste": "CLOTURE",
+   "cibleKey": "TRIMESTER:SOUS_PERIODE:4",
+   "code": "P4",
+   "cycles": [
+    "Primaire"
+   ],
+   "auteur": "Jeanne MUKENDI",
+   "le": "2027-03-02T09:12:00Z",
+   "motif": null,
+   "classesScellees": 12,
+   "classesRefusees": 0
+  },
+  {
+   "geste": "REOUVERTURE",
+   "cibleKey": "TRIMESTER:SOUS_PERIODE:3",
+   "code": "P3",
+   "cycles": [
+    "Primaire"
+   ],
+   "auteur": "Jeanne MUKENDI",
+   "le": "2027-02-01T09:12:00Z",
+   "motif": "Notes de sciences en 6e B à corriger"
+  }
+ ]
+}

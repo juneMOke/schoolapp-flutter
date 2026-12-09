@@ -580,6 +580,75 @@ class AppConstants {
   static const String fichesCentralisatricesClasseEndpoint =
       '/api/v1/academics/classes/{classroomId}/fiches-centralisatrices.pdf';
 
+  /// Les bulletins d'une classe (`classroomId`, puis `sousPeriodeId` ou
+  /// `periodeScolaireId`) : un par élève, scellé si `editiqueDocumentId` est
+  /// posé. `academics.result.read`.
+  static const String bulletinsEndpoint = '/api/v1/academics/bulletins';
+
+  /// Clôture d'une étape ou d'une période (sans corps) : un bulletin scellé
+  /// et numéroté par élève actif. `academics.grade.seal` + `editique.write`.
+  static const String bulletinsClotureEndpoint =
+      '/api/v1/academics/bulletins/cloturer';
+
+  /// La pièce scellée d'un bulletin, octet pour octet.
+  static const String bulletinPdfEndpoint =
+      '/api/v1/academics/bulletins/{id}/pdf';
+
+  /// Toutes les pièces d'une étape ou d'une période, assemblées (pas de
+  /// nouveau numéro).
+  static const String bulletinsClassePdfEndpoint =
+      '/api/v1/academics/bulletins/classe.pdf';
+
+  /// Une clôture lancée (`POST …/cloturer` rend 202 et l'id de la tâche) :
+  /// l'écran suit sa progression ici.
+  static const String bulletinsClotureTaskEndpoint =
+      '/api/v1/academics/bulletins/clotures/{id}';
+
+  /// L'intervalle de suivi d'une clôture quand le serveur n'envoie pas de
+  /// `Retry-After`, et le plafond quand le réseau manque.
+  static const Duration bulletinsCloturePoll = Duration(seconds: 2);
+  static const Duration bulletinsCloturePollMax = Duration(seconds: 30);
+
+  // ─── Résultats ▸ Tableau de bord (contrat RESULTATS_TABLEAU, 2026-12-08) ───
+  /// La page entière, calculée par le serveur : `academicYearId`, `cibleKey`
+  /// (clé opaque, jamais décodée), `scope`, `scopeId`. ETag/304.
+  static const String resultsDashboardEndpoint =
+      '/api/v1/academics/tableau-de-bord';
+
+  /// Les listes des modales (`filtre` TRANCHE:…, SOUS_SEUIL, EN_BAISSE,
+  /// NON_CLASSES), paginées.
+  static const String resultsDashboardStudentsEndpoint =
+      '/api/v1/academics/tableau-de-bord/eleves';
+
+  /// La préparation de la clôture, toujours pour toute l'école.
+  static const String resultsDashboardClosureEndpoint =
+      '/api/v1/academics/tableau-de-bord/cloture';
+
+  /// Lance la clôture d'école d'une cible : 202 et la tâche.
+  static const String resultsDashboardCloseEndpoint =
+      '/api/v1/academics/tableau-de-bord/cloturer';
+
+  /// Le suivi de la tâche d'école.
+  static const String resultsDashboardTaskEndpoint =
+      '/api/v1/academics/tableau-de-bord/clotures/{id}';
+
+  /// Rouvre la dernière cible close d'un rythme, avec un motif.
+  static const String resultsDashboardReopenEndpoint =
+      '/api/v1/academics/tableau-de-bord/rouvrir';
+
+  /// Les meilleurs élèves de l'école sur une cible close, et leur PDF (PE).
+  static const String resultsDashboardLeadersEndpoint =
+      '/api/v1/academics/tableau-de-bord/meilleurs-eleves';
+  static const String resultsDashboardLeadersPdfEndpoint =
+      '/api/v1/academics/tableau-de-bord/meilleurs-eleves.pdf';
+
+  /// La taille d'une page de liste d'élèves (≤ 200 côté serveur).
+  static const int resultsDashboardStudentsPageSize = 50;
+
+  /// Le motif d'une réouverture : 5 caractères au moins après trim.
+  static const int resultsDashboardReopenMotifMin = 5;
+  static const int resultsDashboardReopenMotifMax = 500;
+
   // ─── Schedule (emploi du temps) ────────────────────────────────────────────
   /// Emploi du temps de l'enseignant connecté (résolu via le JWT).
   static const String myTimetableEndpoint = '/api/v1/schedule/my-timetable';
@@ -996,7 +1065,12 @@ class AppConstants {
   // FAC-05) — trois colonnes en fin de `payment_tenders` — et le doublon
   // possible d'un versement (FAC-11, `payments`), curseur des
   // versements effacé pour les redescendre. Palier d'école.
-  static const int offlineDbSchemaVersion = 96;
+  // v97 : Résultats ▸ Bulletins — `bulletins_list_cache` et
+  // `bulletins_pdf_cache`, les listes et les PDF déjà ouverts, gardés.
+  // Deux tables neuves. Palier d'école.
+  // v98 (2026-12-08) : Résultats ▸ Tableau de bord — `results_dashboard_cache`,
+  // la dernière réponse du serveur et son ETag. Table neuve, palier d'école.
+  static const int offlineDbSchemaVersion = 98;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1067,6 +1141,12 @@ class AppConstants {
   /// renomme pas** : un autre nom rendrait orphelines les pièces en attente
   /// d'envoi.
   static const String staffDocumentsDirectoryName = 'staff_documents';
+
+  /// Les PDF des bulletins gardés sur la tablette : leur magasin chiffré, sa
+  /// clé, et ce qu'il peut peser avant d'évincer les plus anciens.
+  static const String bulletinsCacheDirectoryName = 'bulletins';
+  static const String bulletinsCacheKeyStorageKey = 'bulletins_cache_key';
+  static const int bulletinsCacheBudgetBytes = 200 * 1024 * 1024;
 
   /// Clé du secure storage qui scelle les photos des bons de dépense.
   static const String expenseVouchersKeyStorageKey = 'expense_vouchers_key';

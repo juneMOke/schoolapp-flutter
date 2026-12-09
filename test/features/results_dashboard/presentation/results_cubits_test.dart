@@ -1,0 +1,216 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/repositories/results_dashboard_repository.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_closing_cubit.dart';
+
+import '../fixtures/results_fixtures.dart';
+
+class _Repo extends Mock implements ResultsDashboardRepository {}
+
+ApiValidationFailure _refusal(String code, [Map<String, dynamic>? details]) =>
+    ApiValidationFailure(
+      code: ApiErrorCode.businessRule,
+      detailCode: code,
+      details: details,
+    );
+
+void main() {
+  late _Repo repo;
+
+  setUpAll(() => registerFallbackValue(ResultsQuestion.opening));
+  setUp(() => repo = _Repo());
+
+  group('ResultsDashboardCubit', () {
+    test('cible non offerte : rejoue une fois sur le défaut du serveur, '
+        'au périmètre demandé', () async {
+      const asked = ResultsQuestion(
+        cibleKey: 'TRIMESTER:SOUS_PERIODE:4',
+        scope: ResultsScope.level,
+        scopeId: 'l-1',
+      );
+      when(() => repo.dashboard('ay-1', asked)).thenAnswer(
+        (_) async =>
+            Left(_refusal('CIBLE_NOT_OFFERED', {'defaultCibleKey': 'ANNEE'})),
+      );
+      when(
+        () => repo.dashboard('ay-1', asked.withCible('ANNEE')),
+      ).thenAnswer((_) async => Right(schoolDashboard()));
+
+      final cubit = ResultsDashboardCubit(repo);
+      await cubit.load('ay-1', asked);
+
+      expect(cubit.state.status, ResultsDashboardStatus.success);
+      expect(cubit.state.corrected, isTrue);
+      expect(cubit.state.question, asked.withCible('ANNEE'));
+    });
+
+    test('rythme mixte : le défaut nomme aussi le périmètre', () async {
+      when(() => repo.dashboard('ay-1', ResultsQuestion.opening)).thenAnswer(
+        (_) async => Left(
+          _refusal('CIBLE_NOT_OFFERED', {
+            'defaultCibleKey': 'TRIMESTER:SOUS_PERIODE:4',
+            'defaultScope': 'CYCLE',
+            'defaultScopeId': 'c-1',
+          }),
+        ),
+      );
+      const fallback = ResultsQuestion(
+        cibleKey: 'TRIMESTER:SOUS_PERIODE:4',
+        scope: ResultsScope.cycle,
+        scopeId: 'c-1',
+      );
+      when(
+        () => repo.dashboard('ay-1', fallback),
+      ).thenAnswer((_) async => Right(schoolDashboard()));
+
+      final cubit = ResultsDashboardCubit(repo);
+      await cubit.load('ay-1', ResultsQuestion.opening);
+
+      expect(cubit.state.question, fallback);
+    });
+
+    test('jamais en boucle : un second refus est une erreur', () async {
+      when(() => repo.dashboard(any(), any())).thenAnswer(
+        (_) async =>
+            Left(_refusal('CIBLE_NOT_OFFERED', {'defaultCibleKey': 'ANNEE'})),
+      );
+      final cubit = ResultsDashboardCubit(repo);
+      await cubit.load('ay-1', ResultsQuestion.opening);
+
+      expect(cubit.state.status, ResultsDashboardStatus.failure);
+      verify(() => repo.dashboard(any(), any())).called(2);
+    });
+
+    test('une réponse périmée est jetée', () async {
+      const first = ResultsQuestion(cibleKey: 'ANNEE');
+      const second = ResultsQuestion(cibleKey: 'TRIMESTER:SOUS_PERIODE:4');
+      when(() => repo.dashboard('ay-1', first)).thenAnswer((_) async {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        return Right(mixedDashboard());
+      });
+      when(
+        () => repo.dashboard('ay-1', second),
+      ).thenAnswer((_) async => Right(schoolDashboard()));
+
+      final cubit = ResultsDashboardCubit(repo);
+      final slow = cubit.load('ay-1', first);
+      await cubit.load('ay-1', second);
+      await slow;
+
+      expect(cubit.state.dashboard!.entete.rythmesMixtes, isFalse);
+    });
+  });
+
+  group('SchoolClosingCubit', () {
+    test(
+      'nombre d’élèves sans note périmé : le nouveau compte est rendu',
+      () async {
+        when(
+          () => repo.close(
+            academicYearId: any(named: 'academicYearId'),
+            cibleKey: any(named: 'cibleKey'),
+            elevesSansNoteVus: any(named: 'elevesSansNoteVus'),
+            gesteId: any(named: 'gesteId'),
+          ),
+        ).thenAnswer(
+          (_) async =>
+              Left(_refusal('CLOSURE_PREVIEW_STALE', {'elevesSansNote': 14})),
+        );
+        final cubit = SchoolClosingCubit(repo);
+        await cubit.launch(
+          academicYearId: 'ay-1',
+          cibleKey: 'TRIMESTER:SOUS_PERIODE:5',
+          code: 'P5',
+          elevesSansNoteVus: 12,
+          gesteId: 'g-1',
+        );
+
+        expect(cubit.state.status, SchoolClosingStatus.failure);
+        expect(cubit.state.failure, SchoolClosingFailure.previewStale);
+        expect(cubit.state.elevesSansNote, 14);
+      },
+    );
+
+    test('suit la tâche au rythme du serveur jusqu’à son terme', () async {
+      final fixture = closureTask();
+      // Un Retry-After court : le suivi relit après lui, pas avant.
+      final running = ResultsClosureTask(
+        id: fixture.id,
+        cibleKey: fixture.cibleKey,
+        statut: ResultsTaskStatut.enCours,
+        classes: 18,
+        faites: 14,
+        relance: const Duration(milliseconds: 5),
+      );
+      final done = ResultsClosureTask(
+        id: fixture.id,
+        cibleKey: fixture.cibleKey,
+        statut: ResultsTaskStatut.terminee,
+        classes: 18,
+        faites: 18,
+      );
+      when(
+        () => repo.close(
+          academicYearId: any(named: 'academicYearId'),
+          cibleKey: any(named: 'cibleKey'),
+          elevesSansNoteVus: any(named: 'elevesSansNoteVus'),
+          gesteId: any(named: 'gesteId'),
+        ),
+      ).thenAnswer((_) async => Right(running));
+      when(
+        () => repo.closureTask(fixture.id),
+      ).thenAnswer((_) async => Right(done));
+
+      final cubit = SchoolClosingCubit(repo);
+      await cubit.launch(
+        academicYearId: 'ay-1',
+        cibleKey: 'TRIMESTER:SOUS_PERIODE:5',
+        code: 'P5',
+        elevesSansNoteVus: 12,
+        gesteId: 'g-1',
+      );
+      expect(cubit.state.status, SchoolClosingStatus.running);
+
+      await cubit.stream.firstWhere(
+        (s) => s.status == SchoolClosingStatus.done,
+      );
+      expect(cubit.state.task!.faites, 18);
+      await cubit.close();
+    });
+  });
+
+  group('ResultsClosureCubit', () {
+    test('réouverture refusée : bulletin publié', () async {
+      when(
+        () => repo.closureBoard('ay-1'),
+      ).thenAnswer((_) async => Right(closureBoard()));
+      when(
+        () => repo.reopen(
+          academicYearId: any(named: 'academicYearId'),
+          cibleKey: any(named: 'cibleKey'),
+          motif: any(named: 'motif'),
+          gesteId: any(named: 'gesteId'),
+        ),
+      ).thenAnswer((_) async => Left(_refusal('BULLETIN_PUBLISHED')));
+
+      final cubit = ResultsClosureCubit(repo);
+      await cubit.load('ay-1');
+      final ok = await cubit.reopen(
+        cibleKey: 'TRIMESTER:SOUS_PERIODE:4',
+        code: 'P4',
+        motif: 'Erreur de saisie',
+        gesteId: 'g-2',
+      );
+
+      expect(ok, isFalse);
+      expect(cubit.state.reopenFailure, ResultsReopenFailure.published);
+      expect(cubit.state.board, isNotNull);
+    });
+  });
+}

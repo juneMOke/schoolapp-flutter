@@ -10,6 +10,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
+import 'package:school_app_flutter/core/storage/encrypted_blob/blob_key_service.dart';
+import 'package:school_app_flutter/core/storage/encrypted_blob/encrypted_blob_store.dart';
+import 'package:school_app_flutter/core/storage/encrypted_blob/platform_blob_files.dart';
 import 'package:school_app_flutter/core/web/app_update/app_update_cubit.dart';
 import 'package:school_app_flutter/core/web/app_update/deployed_build_source.dart';
 import 'package:school_app_flutter/features/home/data/sidebar_preference_store.dart';
@@ -71,6 +75,14 @@ import 'package:school_app_flutter/features/academics/presentation/bloc/course_b
 import 'package:school_app_flutter/features/academics/presentation/bloc/create_evaluation_bloc.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/evaluation_notes_bloc.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/saisie_notes_bloc.dart';
+import 'package:school_app_flutter/features/bulletins/data/bulletins_api.dart';
+import 'package:school_app_flutter/features/bulletins/data/bulletins_repository_impl.dart';
+import 'package:school_app_flutter/features/bulletins/domain/repositories/bulletins_repository.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_print_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/data/local/bulletins_local_store.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_download_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
 import 'package:school_app_flutter/features/palmares/data/resultats_editions_api.dart';
 import 'package:school_app_flutter/features/palmares/data/resultats_editions_repository_impl.dart';
 import 'package:school_app_flutter/features/palmares/domain/repositories/resultats_editions_repository.dart';
@@ -1476,6 +1488,56 @@ Future<void> configureDependencies({
   );
   getIt.registerFactory<FicheCentralisatriceCubit>(
     () => FicheCentralisatriceCubit(getIt<ResultatsEditionsRepository>()),
+  );
+
+  // ── Bulletins scellés : clôture (tâche serveur), liste et PDF lus en
+  // ligne puis gardés sur la tablette (base de l'école + magasin chiffré).
+  getIt.registerLazySingleton<BulletinsApi>(
+    () => BulletinsApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+  );
+  getIt.registerLazySingleton<EncryptedBlobStore>(
+    instanceName: AppConstants.bulletinsCacheDirectoryName,
+    () => EncryptedBlobStore(
+      directoryName: AppConstants.bulletinsCacheDirectoryName,
+      files: platformBlobFiles(AppConstants.bulletinsCacheDirectoryName),
+      keyService: BlobKeyService(
+        getIt<FlutterSecureStorage>(),
+        storageKey: AppConstants.bulletinsCacheKeyStorageKey,
+      ),
+      // Clé neuve : les fichiers sont partis, l'index de l'école les suit.
+      onKeyRotated: () => getIt<BulletinsLocalStore>().forgetAllPdfs(),
+    ),
+  );
+  getIt.registerLazySingleton<BulletinsLocalStore>(
+    () => BulletinsLocalStore(
+      db: getIt<Database>(),
+      blobs: getIt<EncryptedBlobStore>(
+        instanceName: AppConstants.bulletinsCacheDirectoryName,
+      ),
+      ids: getIt<IdGenerator>(),
+    ),
+  );
+  getIt.registerLazySingleton<BulletinsRepository>(
+    () => BulletinsRepositoryImpl(
+      api: getIt<BulletinsApi>(),
+      connectivity: getIt<ConnectivityService>(),
+      local: getIt<BulletinsLocalStore>(),
+    ),
+  );
+  getIt.registerFactory<BulletinsCubit>(
+    () => BulletinsCubit(
+      getIt<GetPeriodesScolairesUseCase>(),
+      getIt<BulletinsRepository>(),
+    ),
+  );
+  getIt.registerFactory<ClotureCubit>(
+    () => ClotureCubit(getIt<BulletinsRepository>()),
+  );
+  getIt.registerFactory<BulletinPrintCubit>(
+    () => BulletinPrintCubit(getIt<BulletinsRepository>()),
+  );
+  getIt.registerFactory<BulletinsDownloadCubit>(
+    () => BulletinsDownloadCubit(getIt<BulletinsRepository>()),
   );
 
   // ── Modules offline (branches A/B) ──────────────────────────────────────────

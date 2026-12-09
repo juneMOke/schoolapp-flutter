@@ -33,6 +33,12 @@ class EteeloReasonDialog extends StatefulWidget {
   /// Le texte déjà là, à modifier plutôt qu'à retaper.
   final String? initialText;
 
+  /// Longueur minimale du mot (rogné) ; `null` — le défaut — : aucune.
+  final int? minLength;
+
+  /// Le message quand le mot est plus court que [minLength].
+  final String? minLengthError;
+
   const EteeloReasonDialog({
     super.key,
     required this.title,
@@ -46,6 +52,8 @@ class EteeloReasonDialog extends StatefulWidget {
     this.isRequired = true,
     this.maxLength,
     this.initialText,
+    this.minLength,
+    this.minLengthError,
   });
 
   static Future<String?> show(
@@ -62,6 +70,7 @@ class _EteeloReasonDialogState extends State<EteeloReasonDialog> {
     text: widget.initialText,
   );
   bool _showError = false;
+  bool _tooShort = false;
 
   @override
   void dispose() {
@@ -73,6 +82,11 @@ class _EteeloReasonDialogState extends State<EteeloReasonDialog> {
     final reason = _reason.text.trim();
     if (reason.isEmpty && widget.isRequired) {
       setState(() => _showError = true);
+      return;
+    }
+    final min = widget.minLength;
+    if (min != null && reason.isNotEmpty && reason.length < min) {
+      setState(() => _tooShort = true);
       return;
     }
     Navigator.of(context).pop(reason);
@@ -110,7 +124,11 @@ class _EteeloReasonDialogState extends State<EteeloReasonDialog> {
               if (maxLength != null)
                 LengthLimitingTextInputFormatter(maxLength),
             ],
-            errorText: _showError ? widget.requiredError : null,
+            errorText: _showError
+                ? widget.requiredError
+                : _tooShort
+                ? widget.minLengthError ?? widget.requiredError
+                : null,
           ),
           if (helper != null) ...[
             const SizedBox(height: AppSpacing.sm),
