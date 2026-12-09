@@ -120,6 +120,9 @@ class _ResultsShineState extends State<ResultsShine>
 
   @override
   Widget build(BuildContext context) => Stack(
+    // La carte garde toute la place offerte (marche du podium étirée) :
+    // une pile lâche la réduirait à son contenu.
+    fit: StackFit.passthrough,
     children: [
       widget.child,
       Positioned.fill(
