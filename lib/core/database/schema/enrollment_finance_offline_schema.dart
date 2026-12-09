@@ -313,7 +313,8 @@ const TableSchema refSchoolTable = TableSchema(
       synced_at INTEGER NOT NULL DEFAULT 0,
       former_student_source TEXT,
       receipt_book_numbering INTEGER NOT NULL DEFAULT 0,
-      receipt_verify_base_url TEXT
+      receipt_verify_base_url TEXT,
+      default_recovery_rule TEXT
     )
   ''',
 );

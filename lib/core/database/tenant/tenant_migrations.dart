@@ -307,6 +307,20 @@ Future<void> migrateTenantDatabase(
     // pour la lecture hors ligne. Table neuve, vide : rien à redescendre.
     await _createTables(db, resultsDashboardCacheTables);
   }
+  if (upTo(99)) {
+    // Recouvrement v3 (§ 1.5) : la règle présélectionnée par l'école descend
+    // avec elle. Le marqueur du référentiel s'efface pour qu'il se re-tire.
+    await _addColumnIfTable(db, 'ref_school', 'default_recovery_rule');
+    final hasSyncMeta = (await db.rawQuery(
+      'PRAGMA table_info(sync_meta)',
+    )).isNotEmpty;
+    if (hasSyncMeta) {
+      await db.execute(
+        'DELETE FROM sync_meta '
+        "WHERE resource LIKE 'enrollment_referential%'",
+      );
+    }
+  }
 }
 
 /// v96 — le doublon possible d'un versement (audit FAC-11,

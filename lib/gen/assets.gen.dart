@@ -48,6 +48,37 @@ class $AssetsCatalogsGen {
   List<String> get values => [addressGeoCatalog, educationCyclesCatalog];
 }
 
+class $AssetsFlagsGen {
+  const $AssetsFlagsGen();
+
+  /// File path: assets/flags/ao.svg
+  String get ao => 'assets/flags/ao.svg';
+
+  /// File path: assets/flags/be.svg
+  String get be => 'assets/flags/be.svg';
+
+  /// File path: assets/flags/cd.svg
+  String get cd => 'assets/flags/cd.svg';
+
+  /// File path: assets/flags/cg.svg
+  String get cg => 'assets/flags/cg.svg';
+
+  /// File path: assets/flags/fr.svg
+  String get fr => 'assets/flags/fr.svg';
+
+  /// File path: assets/flags/rw.svg
+  String get rw => 'assets/flags/rw.svg';
+
+  /// File path: assets/flags/ug.svg
+  String get ug => 'assets/flags/ug.svg';
+
+  /// File path: assets/flags/zm.svg
+  String get zm => 'assets/flags/zm.svg';
+
+  /// List of all assets
+  List<String> get values => [ao, be, cd, cg, fr, rw, ug, zm];
+}
+
 class $AssetsPatternsGen {
   const $AssetsPatternsGen();
 
@@ -161,15 +192,25 @@ class $LibFeaturesAuthDataDatasourcesGen {
   String get authRemoteDataSource =>
       'lib/features/auth/data/datasources/auth_remote_data_source.dart';
 
+  /// File path: lib/features/auth/data/datasources/auth_remote_data_source.g.dart
+  String get authRemoteDataSourceG =>
+      'lib/features/auth/data/datasources/auth_remote_data_source.g.dart';
+
   /// File path: lib/features/auth/data/datasources/forgot_password_remote_data_source.dart
   String get forgotPasswordRemoteDataSource =>
       'lib/features/auth/data/datasources/forgot_password_remote_data_source.dart';
+
+  /// File path: lib/features/auth/data/datasources/forgot_password_remote_data_source.g.dart
+  String get forgotPasswordRemoteDataSourceG =>
+      'lib/features/auth/data/datasources/forgot_password_remote_data_source.g.dart';
 
   /// List of all assets
   List<String> get values => [
     authLocalDataSource,
     authRemoteDataSource,
+    authRemoteDataSourceG,
     forgotPasswordRemoteDataSource,
+    forgotPasswordRemoteDataSourceG,
   ];
 }
 
@@ -178,6 +219,7 @@ class Assets {
 
   static const $AssetsBrandingGen branding = $AssetsBrandingGen();
   static const $AssetsCatalogsGen catalogs = $AssetsCatalogsGen();
+  static const $AssetsFlagsGen flags = $AssetsFlagsGen();
   static const $AssetsPatternsGen patterns = $AssetsPatternsGen();
   static const $LibGen lib = $LibGen();
 }

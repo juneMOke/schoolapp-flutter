@@ -43,11 +43,17 @@ class RelanceLineModel {
   final List<RelanceAmountModel> paid;
   final List<RelanceAmountModel> outstanding;
 
+  /// Échu restant à ce jour, une entrée par devise, 0 compris (v3). Toujours
+  /// envoyé : obligatoire sous `UP_TO_DATE`, il fait imprimer la colonne
+  /// « Échu à ce jour » sous les autres filtres.
+  final List<RelanceAmountModel> exigible;
+
   const RelanceLineModel({
     required this.studentId,
     required this.due,
     required this.paid,
     required this.outstanding,
+    required this.exigible,
   });
 
   factory RelanceLineModel.fromLine(LocalRecoveryLine line) => RelanceLineModel(
@@ -55,6 +61,7 @@ class RelanceLineModel {
     due: _amounts(line.expected),
     paid: _amounts(line.paidTotal),
     outstanding: _amounts(line.remaining),
+    exigible: _amounts(line.exigible),
   );
 
   static List<RelanceAmountModel> _amounts(MoneyBag bag) => [

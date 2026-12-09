@@ -10211,6 +10211,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feeControlSituationThreshold => 'A payé au moins…';
 
   @override
+  String get feeControlSituationUpToDate => 'À jour';
+
+  @override
   String get feeControlThresholdMixedWarning =>
       'Les frais retenus ne partagent pas la même devise : un montant plancher unique n\'aurait pas de sens. Ne gardez qu\'une devise.';
 
@@ -25569,6 +25572,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recoveryStudentsRuleAtLeast => 'a payé au moins';
 
   @override
+  String get recoveryStudentsRuleExigibleSettled => 'a payé tout l\'échu';
+
+  @override
   String get recoveryStudentsRuleAmountLabel => 'Montant minimum';
 
   @override
@@ -25586,6 +25592,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get recoveryStudentsRuleContraryFullySettled =>
       'Donc pas en ordre : n\'a rien payé ou a payé en partie.';
+
+  @override
+  String get recoveryStudentsRuleContraryExigibleSettled =>
+      'Donc pas en ordre : une tranche échue reste impayée.';
 
   @override
   String recoveryStudentsRuleContraryAtLeast(String amount) {
@@ -25629,6 +25639,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recoveryStudentsVerbKoFullySettled => 'n\'ont pas tout soldé';
+
+  @override
+  String get recoveryStudentsVerbOkExigibleSettled => 'ont payé tout l\'échu';
+
+  @override
+  String get recoveryStudentsVerbKoExigibleSettled => 'ont de l\'échu impayé';
 
   @override
   String recoveryStudentsVerbOkAtLeast(String amount) {
@@ -25964,6 +25980,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recoverySimulationCriterionNotSettled => 'N\'ont pas tout soldé';
 
   @override
+  String get recoverySimulationCriterionExigibleUnpaid =>
+      'Ont de l\'échu impayé';
+
+  @override
   String recoverySimulationCriterionBelow(String amount) {
     return 'Ont payé moins que $amount';
   }
@@ -25975,6 +25995,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get recoverySimulationTargetedNotSettled =>
       'Rien payé ou paiement partiel';
+
+  @override
+  String get recoverySimulationTargetedExigibleUnpaid =>
+      'Une tranche échue reste impayée';
 
   @override
   String get recoverySimulationTargetedBelow => 'Sous un montant plancher';

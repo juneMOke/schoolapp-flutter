@@ -21,18 +21,59 @@ class FeeChargePosition extends Equatable {
   /// Encaissements de ce poste non encore remontés (composés au read).
   final int paidPendingInCents;
 
+  /// Reste planché **créance par créance** (Σ max(0, dû − payé)), quand la
+  /// position somme plusieurs créances — les tranches d'un même frais. `null`
+  /// pour une créance seule : le plancher de l'agrégat est alors le bon.
+  ///
+  /// Sans lui, un trop-perçu sur une tranche couvrirait l'impayé d'une autre,
+  /// ce que le serveur refuse (vecteur « trop-perçu sur une tranche échue »).
+  final int? _flooredRemainingInCents;
+
+  /// Ce qui est **échu à ce jour** et reste dû : le reste de chaque créance
+  /// dont l'échéance est au plus aujourd'hui (jour de l'école), 0 sinon ; une
+  /// créance sans échéance n'est jamais exigible (Recouvrement v3, § 1.2).
+  final int exigibleInCents;
+
   const FeeChargePosition({
     required this.currency,
     required this.expectedInCents,
     required this.paidMirrorInCents,
     required this.paidPendingInCents,
-  });
+    int? flooredRemainingInCents,
+    this.exigibleInCents = 0,
+  }) : _flooredRemainingInCents = flooredRemainingInCents;
+
+  /// La position d'**une** créance, jugée au jour [today] de l'école.
+  ///
+  /// [dueDay] est le jour de l'échéance (`SchoolTime.dueDay`), `null` sans
+  /// échéance. Même règle que `StudentCharge.exigibleCentsOn`.
+  factory FeeChargePosition.ofCharge({
+    required String currency,
+    required int expectedInCents,
+    required int paidInCents,
+    required DateTime? dueDay,
+    required DateTime today,
+  }) {
+    final remaining = expectedInCents - paidInCents;
+    final floored = remaining < 0 ? 0 : remaining;
+    final echu = dueDay != null && !dueDay.isAfter(today);
+    return FeeChargePosition(
+      currency: currency,
+      expectedInCents: expectedInCents,
+      paidMirrorInCents: paidInCents,
+      paidPendingInCents: 0,
+      exigibleInCents: echu ? floored : 0,
+    );
+  }
 
   /// Payé TOTAL (FRONT §5 « paid_total »). Dérivé, jamais stocké.
   int get paidTotalInCents => paidMirrorInCents + paidPendingInCents;
 
-  /// Reste composé : `max(0, expected - paid_total)` (FRONT §5).
+  /// Reste composé : `max(0, expected - paid_total)` (FRONT §5), planché par
+  /// créance quand la position en somme plusieurs.
   int get remainingInCents {
+    final floored = _flooredRemainingInCents;
+    if (floored != null) return floored;
     final remaining = expectedInCents - paidTotalInCents;
     return remaining < 0 ? 0 : remaining;
   }
@@ -43,6 +84,8 @@ class FeeChargePosition extends Equatable {
     expectedInCents,
     paidMirrorInCents,
     paidPendingInCents,
+    _flooredRemainingInCents,
+    exigibleInCents,
   ];
 }
 

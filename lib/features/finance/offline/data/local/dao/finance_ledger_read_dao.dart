@@ -606,17 +606,31 @@ class FinanceLedgerReadDao {
   ///
   /// Les élèves **désactivés** sur l'année en sont exclus, des deux côtés du
   /// taux (dû et encaissé) : ils sortent du recouvrement, comme au serveur.
+  ///
+  /// **Plancher par créance** (Recouvrement v3) : les tranches d'un frais
+  /// partagent le même `fee_code`, donc la même ligne. Le reste et l'échu sont
+  /// sommés créance par créance — `max(0, dû − payé)` de chacune — pour qu'un
+  /// trop-perçu sur une tranche ne couvre jamais l'impayé d'une autre, comme au
+  /// serveur (vecteurs partagés).
+  ///
+  /// [today] est le jour de l'école (`yyyy-MM-dd`, Kinshasa) : une créance est
+  /// échue si son échéance, lue par ses dix premiers caractères (le jour tel
+  /// qu'écrit, cf. `SchoolTime.dueDay`), est au plus ce jour. Sans échéance,
+  /// jamais échue.
   Future<List<LocalRecoveryLine>> getRecoveryPositions({
     required String academicYearId,
     required List<String> feeCodes,
     String? schoolLevelGroupId,
+    required String today,
   }) async {
     if (feeCodes.isEmpty) return const <LocalRecoveryLine>[];
 
     // Aucun argument nullable n'est lié : le validateur de sqflite refuse
     // `null` en `whereArgs`, et le cycle absent retire sa clause plutôt que de
     // lier un `null` qui lèverait.
+    // L'ordre des `?` est celui du texte : [today] (requête externe) d'abord.
     final args = <Object>[
+      today,
       ...feeCodes,
       academicYearId,
       ?schoolLevelGroupId,
@@ -627,21 +641,39 @@ class FinanceLedgerReadDao {
         ? ''
         : 'AND sc.school_level_group_id = ?';
 
+    // La sous-requête lit une ligne par CRÉANCE (payé en attente composé une
+    // seule fois) ; la requête externe somme, plancher compris.
     final rows = await _db.rawQuery('''
-      SELECT sc.student_id                    AS student_id,
-             sc.school_level_id               AS school_level_id,
-             sc.fee_code                      AS fee_code,
-             sc.currency                      AS currency,
-             SUM(sc.expected_amount_in_cents) AS expected,
-             SUM(sc.amount_paid_in_cents)     AS paid_mirror,
-             SUM(${PaymentInForceSql.pendingPaidForCharge('sc')})                           AS paid_pending
-      FROM student_charges sc
-      WHERE sc.fee_code IN ($placeholders)
-        AND (sc.academic_year_id = ? OR sc.academic_year_id IS NULL)
-        $cycleClause
-        AND NOT ${EnrollmentSuspensionSql.studentSuspended('sc.student_id', '?')}
-      GROUP BY sc.student_id, sc.school_level_id, sc.fee_code, sc.currency
-      ORDER BY sc.student_id, sc.school_level_id, sc.fee_code, sc.currency
+      SELECT c.student_id                                   AS student_id,
+             c.school_level_id                              AS school_level_id,
+             c.fee_code                                     AS fee_code,
+             c.currency                                     AS currency,
+             SUM(c.expected)                                AS expected,
+             SUM(c.paid_mirror)                             AS paid_mirror,
+             SUM(c.paid_pending)                            AS paid_pending,
+             SUM(MAX(0, c.expected - c.paid_mirror - c.paid_pending))
+                                                            AS floored_remaining,
+             SUM(CASE WHEN c.due_day IS NOT NULL AND c.due_day <> ''
+                       AND c.due_day <= ?
+                      THEN MAX(0, c.expected - c.paid_mirror - c.paid_pending)
+                      ELSE 0 END)                           AS exigible
+      FROM (
+        SELECT sc.student_id                                AS student_id,
+               sc.school_level_id                           AS school_level_id,
+               sc.fee_code                                  AS fee_code,
+               sc.currency                                  AS currency,
+               COALESCE(sc.expected_amount_in_cents, 0)     AS expected,
+               COALESCE(sc.amount_paid_in_cents, 0)         AS paid_mirror,
+               ${PaymentInForceSql.pendingPaidForCharge('sc')} AS paid_pending,
+               substr(sc.due_at, 1, 10)                     AS due_day
+        FROM student_charges sc
+        WHERE sc.fee_code IN ($placeholders)
+          AND (sc.academic_year_id = ? OR sc.academic_year_id IS NULL)
+          $cycleClause
+          AND NOT ${EnrollmentSuspensionSql.studentSuspended('sc.student_id', '?')}
+      ) c
+      GROUP BY c.student_id, c.school_level_id, c.fee_code, c.currency
+      ORDER BY c.student_id, c.school_level_id, c.fee_code, c.currency
       ''', args);
 
     // Une LIGNE par (élève, niveau, frais, devise) → une entrée par
@@ -662,6 +694,8 @@ class FinanceLedgerReadDao {
             expectedInCents: (r['expected'] as int?) ?? 0,
             paidMirrorInCents: (r['paid_mirror'] as int?) ?? 0,
             paidPendingInCents: (r['paid_pending'] as int?) ?? 0,
+            flooredRemainingInCents: (r['floored_remaining'] as int?) ?? 0,
+            exigibleInCents: (r['exigible'] as int?) ?? 0,
           ),
         ),
       );

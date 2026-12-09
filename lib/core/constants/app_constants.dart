@@ -1108,7 +1108,10 @@ class AppConstants {
   // Deux tables neuves. Palier d'école.
   // v98 (2026-12-08) : Résultats ▸ Tableau de bord — `results_dashboard_cache`,
   // la dernière réponse du serveur et son ETag. Table neuve, palier d'école.
-  static const int offlineDbSchemaVersion = 98;
+  // v99 (2026-12-09) : la règle « en ordre » présélectionnée par l'école
+  // (Recouvrement v3), colonne de `ref_school`, référentiel re-tiré. 97 et 98
+  // sont pris par les Bulletins et le tableau de bord Résultats. Palier d'école.
+  static const int offlineDbSchemaVersion = 99;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

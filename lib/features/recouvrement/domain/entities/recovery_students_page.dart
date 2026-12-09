@@ -21,6 +21,10 @@ class RecoveryStudentRow extends Equatable {
   /// Versé, brut.
   final List<Money> paid;
   final List<Money> outstanding;
+
+  /// Échu restant à ce jour, une entrée par devise de la ligne, 0 compris
+  /// (v3) ; vide dans une photo d'avant la v3.
+  final List<Money> exigible;
   final StudentChargeStatus situation;
   final bool inOrder;
 
@@ -34,6 +38,7 @@ class RecoveryStudentRow extends Equatable {
     required this.due,
     required this.paid,
     required this.outstanding,
+    this.exigible = const [],
     required this.situation,
     required this.inOrder,
   });
@@ -49,6 +54,7 @@ class RecoveryStudentRow extends Equatable {
     due,
     paid,
     outstanding,
+    exigible,
     situation,
     inOrder,
   ];
@@ -74,6 +80,9 @@ class RecoveryTabCounts extends Equatable {
 /// Une page de `GET /finance-stats/recovery/students`.
 class RecoveryStudentsPage extends Equatable {
   final DateTime situationAt;
+
+  /// Le jour de Kinshasa du calcul de l'échu (v3) ; `null` avant la v3.
+  final DateTime? asOf;
   final int pendingWrites;
 
   /// Le titre R10, composé par le serveur — le même que celui des exports.
@@ -92,6 +101,7 @@ class RecoveryStudentsPage extends Equatable {
 
   const RecoveryStudentsPage({
     required this.situationAt,
+    this.asOf,
     required this.pendingWrites,
     required this.title,
     this.perimeterLabel,
@@ -111,6 +121,7 @@ class RecoveryStudentsPage extends Equatable {
 
   RecoveryStudentsPage cached(DateTime at) => RecoveryStudentsPage(
     situationAt: situationAt,
+    asOf: asOf,
     pendingWrites: pendingWrites,
     title: title,
     perimeterLabel: perimeterLabel,
@@ -129,6 +140,7 @@ class RecoveryStudentsPage extends Equatable {
   @override
   List<Object?> get props => [
     situationAt,
+    asOf,
     pendingWrites,
     title,
     perimeterLabel,

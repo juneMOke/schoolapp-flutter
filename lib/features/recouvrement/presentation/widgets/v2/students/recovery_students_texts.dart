@@ -64,6 +64,10 @@ String? recoveryThresholdText(int? thresholdInCents, List<String> currencies) {
     ok: l10n.recoveryStudentsVerbOkFullySettled,
     ko: l10n.recoveryStudentsVerbKoFullySettled,
   ),
+  RecoveryRuleKind.exigibleSettled => (
+    ok: l10n.recoveryStudentsVerbOkExigibleSettled,
+    ko: l10n.recoveryStudentsVerbKoExigibleSettled,
+  ),
   // « Au moins » sans montant : le serveur répond sur la règle par défaut
   // (`RecoveryQuestion.effectiveRule`), la ligne d'aide la suit.
   _ => (
@@ -85,6 +89,8 @@ String recoveryRuleContrary(
     threshold == null
         ? l10n.recoveryStudentsRuleContraryAtLeastEmpty
         : l10n.recoveryStudentsRuleContraryAtLeast(threshold),
+  RecoveryRuleKind.exigibleSettled =>
+    l10n.recoveryStudentsRuleContraryExigibleSettled,
 };
 
 /// Le message d'une liste vide, selon l'onglet et la recherche (§7

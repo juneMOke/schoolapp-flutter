@@ -28,6 +28,10 @@ class RecoveryFigures extends Equatable {
   final int paidInCents;
   final int outstandingInCents;
 
+  /// Échu restant à ce jour (`asOf`), servi tel quel, jamais recalculé ;
+  /// `null` dans une photo prise avant la v3.
+  final int? exigibleInCents;
+
   /// `null` quand le dû vaut 0.
   final int? ratePercent;
 
@@ -37,6 +41,7 @@ class RecoveryFigures extends Equatable {
     required this.paidInCents,
     required this.outstandingInCents,
     this.ratePercent,
+    this.exigibleInCents,
   });
 
   Money get due => Money(dueInCents, currency);
@@ -50,6 +55,7 @@ class RecoveryFigures extends Equatable {
     paidInCents,
     outstandingInCents,
     ratePercent,
+    exigibleInCents,
   ];
 }
 
@@ -112,6 +118,9 @@ class RecoveryClassFeeRow extends Equatable {
   final int noPaymentStudents;
   final Money due;
   final Money outstanding;
+
+  /// Échu restant de la classe ; `null` dans une photo d'avant la v3.
+  final Money? exigible;
   final int? ratePercent;
 
   const RecoveryClassFeeRow({
@@ -124,6 +133,7 @@ class RecoveryClassFeeRow extends Equatable {
     required this.due,
     required this.outstanding,
     this.ratePercent,
+    this.exigible,
   });
 
   bool get isUnassigned => classroomId == null;
@@ -139,6 +149,7 @@ class RecoveryClassFeeRow extends Equatable {
     due,
     outstanding,
     ratePercent,
+    exigible,
   ];
 }
 
@@ -180,14 +191,24 @@ class RecoveryRuleCounts extends Equatable {
   /// `null` sans montant ou en mixte.
   final int? atLeast;
 
+  /// « A payé tout l'échu » (v3), toujours servi ; `null` seulement dans une
+  /// photo hors ligne prise avant la v3.
+  final int? exigibleSettled;
+
   const RecoveryRuleCounts({
     required this.somePayment,
     required this.fullySettled,
     this.atLeast,
+    this.exigibleSettled,
   });
 
   @override
-  List<Object?> get props => [somePayment, fullySettled, atLeast];
+  List<Object?> get props => [
+    somePayment,
+    fullySettled,
+    atLeast,
+    exigibleSettled,
+  ];
 }
 
 /// Une classe de la simulation (F).
@@ -262,6 +283,10 @@ class RecoverySimulation extends Equatable {
 /// serveur, à l'instant [situationAt].
 class RecoveryDashboard extends Equatable {
   final DateTime situationAt;
+
+  /// Le jour de Kinshasa sur lequel l'échu a été jugé (v3) ; `null` dans une
+  /// photo d'avant la v3. Gardé tel quel en cache, jamais avancé.
+  final DateTime? asOf;
   final String academicYear;
   final int pendingWrites;
   final String? perimeterLabel;
@@ -282,6 +307,7 @@ class RecoveryDashboard extends Equatable {
 
   const RecoveryDashboard({
     required this.situationAt,
+    this.asOf,
     required this.academicYear,
     required this.pendingWrites,
     this.perimeterLabel,
@@ -302,6 +328,7 @@ class RecoveryDashboard extends Equatable {
 
   RecoveryDashboard cached(DateTime at) => RecoveryDashboard(
     situationAt: situationAt,
+    asOf: asOf,
     academicYear: academicYear,
     pendingWrites: pendingWrites,
     perimeterLabel: perimeterLabel,
@@ -321,6 +348,7 @@ class RecoveryDashboard extends Equatable {
   @override
   List<Object?> get props => [
     situationAt,
+    asOf,
     academicYear,
     pendingWrites,
     perimeterLabel,

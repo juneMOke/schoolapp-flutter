@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_reconciliation_dao.dart';
@@ -197,6 +198,31 @@ void main() {
         expect(await referentialDao.receiptBookNumbering(), isTrue);
       },
     );
+
+    test('règle « en ordre » de l école (Recouvrement v3) : rangée, relue, '
+        'une valeur inconnue ne se devine pas', () async {
+      expect(await referentialDao.defaultRecoveryRule(), isNull);
+      Future<void> store(String? rule) => referentialDao.upsertReferential(
+        bundle(
+          school: RefSchoolDto(
+            id: 'sch-1',
+            name: 'Ecole Etoile',
+            defaultRecoveryRule: rule,
+          ),
+        ),
+        syncedAt: 500,
+        schoolId: 'school-1',
+      );
+
+      await store('EXIGIBLE_SETTLED');
+      expect(
+        await referentialDao.defaultRecoveryRule(),
+        RecoveryRuleKind.exigibleSettled,
+      );
+
+      await store('SOMETHING_NEW');
+      expect(await referentialDao.defaultRecoveryRule(), isNull);
+    });
 
     test('QR signé (FAC-13) : la base de vérification, sans / final', () async {
       expect(await referentialDao.receiptVerifyBaseUrl(), isNull);

@@ -17,6 +17,7 @@ abstract final class RecoveryDashboardWire {
     final rules = _map(m['ruleCounts'], 'ruleCounts');
     return RecoveryDashboard(
       situationAt: _date(m['situationAt']),
+      asOf: _day(m['asOf']),
       academicYear: _str(m['academicYear']),
       pendingWrites: _int(m['pendingWrites']),
       perimeterLabel: m['perimeterLabel'] as String?,
@@ -32,6 +33,7 @@ abstract final class RecoveryDashboardWire {
         somePayment: _int(rules['SOME_PAYMENT']),
         fullySettled: _int(rules['FULLY_SETTLED']),
         atLeast: (rules['AT_LEAST'] as num?)?.toInt(),
+        exigibleSettled: (rules['EXIGIBLE_SETTLED'] as num?)?.toInt(),
       ),
       simulation: RecoverySimulation(
         rows: [for (final r in _list(sim['rows'])) _simRow(r)],
@@ -49,6 +51,7 @@ abstract final class RecoveryDashboardWire {
     final counts = _map(m['counts'], 'counts');
     return RecoveryStudentsPage(
       situationAt: _date(m['situationAt']),
+      asOf: _day(m['asOf']),
       pendingWrites: _int(m['pendingWrites']),
       title: _str(m['title']),
       perimeterLabel: m['perimeterLabel'] as String?,
@@ -109,6 +112,7 @@ abstract final class RecoveryDashboardWire {
       paidInCents: _int(m['paidInCents']),
       outstandingInCents: _int(m['outstandingInCents']),
       ratePercent: (m['ratePercent'] as num?)?.toInt(),
+      exigibleInCents: (m['exigibleInCents'] as num?)?.toInt(),
     );
   }
 
@@ -146,6 +150,9 @@ abstract final class RecoveryDashboardWire {
       due: Money.parse(_int(m['dueInCents']), currency),
       outstanding: Money.parse(_int(m['outstandingInCents']), currency),
       ratePercent: (m['ratePercent'] as num?)?.toInt(),
+      exigible: m['exigibleInCents'] == null
+          ? null
+          : Money.parse(_int(m['exigibleInCents']), currency),
     );
   }
 
@@ -176,6 +183,7 @@ abstract final class RecoveryDashboardWire {
       due: _moneys(m['due']),
       paid: _moneys(m['paid']),
       outstanding: _moneys(m['outstanding']),
+      exigible: _moneys(m['exigible']),
       situation: situationFromWire(_str(m['situation'])),
       inOrder: m['inOrder'] as bool,
     );
@@ -213,4 +221,12 @@ abstract final class RecoveryDashboardWire {
   }
 
   static DateTime _date(Object? json) => DateTime.parse(_str(json)).toLocal();
+
+  /// Une date civile (`yyyy-MM-dd`), lue par ses champs de calendrier, sans
+  /// fuseau ; `null` si absente (photo d'avant la v3).
+  static DateTime? _day(Object? json) {
+    if (json == null) return null;
+    final d = DateTime.parse(_str(json));
+    return DateTime(d.year, d.month, d.day);
+  }
 }

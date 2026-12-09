@@ -80,6 +80,7 @@ class RecoveryDashboardAddress extends Equatable {
     RecoveryRuleKind.somePayment: 'quelque-chose',
     RecoveryRuleKind.fullySettled: 'tout-solde',
     RecoveryRuleKind.atLeast: 'au-moins',
+    RecoveryRuleKind.exigibleSettled: 'tout-echu',
   };
   static const _tabWire = {
     RecoveryTab.toChase: 'a-relancer',

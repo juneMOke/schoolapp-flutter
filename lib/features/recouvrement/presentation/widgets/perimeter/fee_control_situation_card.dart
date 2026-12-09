@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
+import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -13,8 +14,9 @@ import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_c
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// **Situation recherchée** (spec v2, §4.6 B ; maquette `RecControleTab`) :
-/// cinq segments de 48 dp — icône, mot, compteur —, exclusifs, qui filtrent
-/// à l'instant. Le cinquième, « A payé au moins… », ouvre son champ de
+/// six segments de 48 dp — icône, mot, compteur —, exclusifs, qui filtrent
+/// à l'instant. « À jour » retient l'élève sans rien d'échu (v3). Le dernier,
+/// « A payé au moins… », ouvre son champ de
 /// montant dans le segment même ; il est **désactivé** quand la classe porte
 /// deux devises, avec sa raison en info-bulle.
 class FeeControlSituationCard extends StatelessWidget {
@@ -44,6 +46,7 @@ class FeeControlSituationCard extends StatelessWidget {
     FeeControlPaymentFilter.none,
     FeeControlPaymentFilter.partial,
     FeeControlPaymentFilter.settled,
+    FeeControlPaymentFilter.upToDate,
     FeeControlPaymentFilter.threshold,
   ];
 
@@ -92,12 +95,18 @@ class FeeControlSituationCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final on = selected == filter;
     final disabled = filter.needsThreshold && !atLeastAvailable;
-    final (color, soft) = RecouvrementV2Tones.situation(filter.targetStatus);
+    // « À jour » est une façon d'être en ordre : il prend le vert du soldé.
+    final (color, soft) = RecouvrementV2Tones.situation(
+      filter == FeeControlPaymentFilter.upToDate
+          ? StudentChargeStatus.paid
+          : filter.targetStatus,
+    );
     final count = switch (filter) {
       FeeControlPaymentFilter.all => counts.total,
       FeeControlPaymentFilter.none => counts.none,
       FeeControlPaymentFilter.partial => counts.partial,
       FeeControlPaymentFilter.settled => counts.settled,
+      FeeControlPaymentFilter.upToDate => counts.upToDate,
       FeeControlPaymentFilter.threshold => null,
     };
     final icon = switch (filter) {
@@ -105,6 +114,7 @@ class FeeControlSituationCard extends StatelessWidget {
       FeeControlPaymentFilter.none => Icons.cancel_outlined,
       FeeControlPaymentFilter.partial => Icons.schedule,
       FeeControlPaymentFilter.settled => Icons.check_circle_outline,
+      FeeControlPaymentFilter.upToDate => Icons.event_available_outlined,
       FeeControlPaymentFilter.threshold => Icons.toll_outlined,
     };
     final ink = on ? color : AppColors.textSecondary;

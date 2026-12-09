@@ -16172,6 +16172,12 @@ abstract class AppLocalizations {
   /// **'Paid at least…'**
   String get feeControlSituationThreshold;
 
+  /// No description provided for @feeControlSituationUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get feeControlSituationUpToDate;
+
   /// No description provided for @feeControlThresholdMixedWarning.
   ///
   /// In en, this message translates to:
@@ -38605,6 +38611,12 @@ abstract class AppLocalizations {
   /// **'has paid at least'**
   String get recoveryStudentsRuleAtLeast;
 
+  /// No description provided for @recoveryStudentsRuleExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'has paid everything due'**
+  String get recoveryStudentsRuleExigibleSettled;
+
   /// No description provided for @recoveryStudentsRuleAmountLabel.
   ///
   /// In en, this message translates to:
@@ -38634,6 +38646,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'So not in good standing: has paid nothing or only part.'**
   String get recoveryStudentsRuleContraryFullySettled;
+
+  /// No description provided for @recoveryStudentsRuleContraryExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'So not in order: an instalment already due is still unpaid.'**
+  String get recoveryStudentsRuleContraryExigibleSettled;
 
   /// No description provided for @recoveryStudentsRuleContraryAtLeast.
   ///
@@ -38706,6 +38724,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'have not settled everything'**
   String get recoveryStudentsVerbKoFullySettled;
+
+  /// No description provided for @recoveryStudentsVerbOkExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'have paid everything due'**
+  String get recoveryStudentsVerbOkExigibleSettled;
+
+  /// No description provided for @recoveryStudentsVerbKoExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'still owe an instalment due'**
+  String get recoveryStudentsVerbKoExigibleSettled;
 
   /// No description provided for @recoveryStudentsVerbOkAtLeast.
   ///
@@ -39133,6 +39163,12 @@ abstract class AppLocalizations {
   /// **'Have not settled everything'**
   String get recoverySimulationCriterionNotSettled;
 
+  /// No description provided for @recoverySimulationCriterionExigibleUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owe an instalment due'**
+  String get recoverySimulationCriterionExigibleUnpaid;
+
   /// No description provided for @recoverySimulationCriterionBelow.
   ///
   /// In en, this message translates to:
@@ -39150,6 +39186,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing paid or partly paid'**
   String get recoverySimulationTargetedNotSettled;
+
+  /// No description provided for @recoverySimulationTargetedExigibleUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'An instalment already due is still unpaid'**
+  String get recoverySimulationTargetedExigibleUnpaid;
 
   /// No description provided for @recoverySimulationTargetedBelow.
   ///

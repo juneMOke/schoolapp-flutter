@@ -10,6 +10,7 @@ import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dar
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/bootstrap_context_error.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_question.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_catalog_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_dashboard_cubit.dart';
@@ -113,7 +114,13 @@ class _RecouvrementDashboardViewState
     }
     final titles = context.read<FeeSectionTitlesCubit>().state;
     final known = {for (final n in catalog.natures) n.feeCode};
-    final base = address ?? const RecoveryDashboardAddress();
+    // Aucune question connue : l'écran ouvre sur la règle de l'école (v3),
+    // qu'il pose ensuite en clair dans l'adresse et la requête.
+    final base =
+        address ??
+        RecoveryDashboardAddress(
+          rule: catalog.defaultRule ?? RecoveryRuleKind.somePayment,
+        );
     var fees = [
       for (final c in recouvrementSchoolOrder(base.feeCodes, titles))
         if (known.contains(c)) c,

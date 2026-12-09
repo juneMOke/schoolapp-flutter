@@ -116,6 +116,13 @@ class LocalRecoveryLine extends Equatable implements RecoveryPosition {
     (c) => Money.parse(c.remainingInCents, c.currency),
   );
 
+  /// Échu restant à ce jour, une entrée par devise de la ligne, **0 compris**
+  /// — ce que la liste de relance envoie (`exigible`, Recouvrement v3).
+  MoneyBag get exigible => MoneyBag.sumBy(
+    charges,
+    (c) => Money.parse(c.position.exigibleInCents, c.currency),
+  );
+
   @override
   List<Object?> get props => [schoolLevelId, studentId, charges];
 }

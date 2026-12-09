@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:school_app_flutter/core/helpers/date_only_json_helper.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/dao/finance_payment_write_dao.dart'
     show LevelCorrectionHoldException;
 import 'package:school_app_flutter/features/finance/offline/data/sync/exchange_rate_remote_data_source.dart';
@@ -397,6 +399,10 @@ class FinanceOfflineRepositoryImpl implements FinanceOfflineRepository {
       academicYearId: academicYearId,
       feeCodes: feeCodes,
       schoolLevelGroupId: schoolLevelGroupId,
+      // L'échu se juge au jour de l'école, jamais à celui du poste.
+      today: DateOnlyJsonHelper.toJson(
+        SchoolTime.today(DateTime.fromMillisecondsSinceEpoch(_now())),
+      ),
     ),
   );
 

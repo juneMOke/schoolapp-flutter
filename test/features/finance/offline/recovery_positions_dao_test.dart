@@ -39,6 +39,7 @@ void main() {
     String? level = 'lvl-1',
     String? group = 'grp-1',
     String? year = 'ay-1',
+    String? dueAt,
   }) => db.insert('student_charges', {
     'id': id,
     'student_id': studentId,
@@ -53,6 +54,7 @@ void main() {
     'currency': currency,
     'status': 'DUE',
     'sync_status': 'SYNCED',
+    'due_at': dueAt,
   });
 
   /// Un encaissement imputé sur une créance.
@@ -93,10 +95,12 @@ void main() {
   Future<List<LocalRecoveryLine>> read({
     List<String> feeCodes = const ['TUITION', 'BOOKS'],
     String? group,
+    String today = '2026-12-09',
   }) => dao.getRecoveryPositions(
     academicYearId: 'ay-1',
     feeCodes: feeCodes,
     schoolLevelGroupId: group,
+    today: today,
   );
 
   RecoveryChargePosition posOf(LocalRecoveryLine line, String feeCode) =>
@@ -425,6 +429,86 @@ void main() {
             'élagué',
       );
       expect(line.remaining.amountIn('USD')!.amountInCents, 0);
+    });
+  });
+
+  group('les tranches (v3) : plancher par créance et échu', () {
+    test(
+      'un trop-perçu sur une tranche ne couvre pas l\'impayé d\'une autre',
+      () async {
+        // Vecteur « trop-perçu sur une tranche échue » : 9 000 sur la
+        // première, rien sur les deux autres.
+        await charge(
+          'c1',
+          's1',
+          'TUITION',
+          expected: 5000,
+          paid: 9000,
+          dueAt: '2026-10-05',
+        );
+        await charge(
+          'c2',
+          's1',
+          'TUITION',
+          expected: 5000,
+          dueAt: '2026-11-05',
+        );
+        await charge(
+          'c3',
+          's1',
+          'TUITION',
+          expected: 5000,
+          dueAt: '2027-01-05',
+        );
+
+        final p = posOf((await read()).single, 'TUITION');
+
+        expect(p.remainingInCents, 10000, reason: 'et non 15 000 − 9 000');
+        expect(p.position.exigibleInCents, 5000);
+      },
+    );
+
+    test('l\'échéance du jour compte, celle de demain non', () async {
+      await charge(
+        'c1',
+        's1',
+        'TUITION',
+        expected: 5000,
+        dueAt: '2026-12-09T23:59:59Z',
+      );
+      await charge('c2', 's1', 'TUITION', expected: 5000, dueAt: '2026-12-10');
+
+      final p = posOf((await read()).single, 'TUITION');
+
+      expect(p.position.exigibleInCents, 5000);
+      expect(p.remainingInCents, 10000);
+    });
+
+    test('sans échéance, jamais échu', () async {
+      await charge('c1', 's1', 'TUITION', expected: 5000);
+
+      final p = posOf((await read()).single, 'TUITION');
+
+      expect(p.position.exigibleInCents, 0);
+    });
+
+    test('un encaissement non remonté réduit l\'échu de sa tranche', () async {
+      await charge('c1', 's1', 'TUITION', expected: 5000, dueAt: '2026-12-01');
+      await payment('p1', 'c1', studentId: 's1', amount: 3000);
+
+      final p = posOf((await read()).single, 'TUITION');
+
+      expect(p.position.exigibleInCents, 2000);
+    });
+
+    test('le jour se lit dans la question, jamais sur l\'horloge', () async {
+      await charge('c1', 's1', 'TUITION', expected: 5000, dueAt: '2026-12-10');
+
+      final before = posOf((await read()).single, 'TUITION');
+      final after = posOf((await read(today: '2026-12-10')).single, 'TUITION');
+
+      expect(before.position.exigibleInCents, 0);
+      expect(after.position.exigibleInCents, 5000);
     });
   });
 }

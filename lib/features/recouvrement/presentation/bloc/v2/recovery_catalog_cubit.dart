@@ -4,6 +4,8 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/classes/domain/entities/offline/offline_classroom.dart';
 import 'package:school_app_flutter/features/classes/domain/usecases/offline/get_offline_classrooms_usecase.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_fee_natures_for_year_use_case.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_settings_reader.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/contracts/fee_control_contracts.dart';
 
@@ -16,17 +18,28 @@ class RecoveryCatalogState extends Equatable {
 
   /// Les classes de l'année — le choix du périmètre.
   final List<OfflineClassroom> classrooms;
+
+  /// La règle que l'école présélectionne (v3) ; `null` = « a payé quelque
+  /// chose », le défaut d'avant. Ne vaut qu'à l'ouverture sans question.
+  final RecoveryRuleKind? defaultRule;
   final Failure? failure;
 
   const RecoveryCatalogState({
     this.status = RecoveryLoadStatus.initial,
     this.natures = const [],
     this.classrooms = const [],
+    this.defaultRule,
     this.failure,
   });
 
   @override
-  List<Object?> get props => [status, natures, classrooms, failure];
+  List<Object?> get props => [
+    status,
+    natures,
+    classrooms,
+    defaultRule,
+    failure,
+  ];
 }
 
 /// Ce que la carte de périmètre propose (A) — lu **sur l'appareil**, pour que
@@ -34,18 +47,22 @@ class RecoveryCatalogState extends Equatable {
 class RecoveryCatalogCubit extends Cubit<RecoveryCatalogState> {
   final GetFeeNaturesForYearUseCase _getNatures;
   final GetOfflineClassroomsUseCase _getClassrooms;
+  final RecoverySettingsReader? _settings;
 
   RecoveryCatalogCubit({
     required GetFeeNaturesForYearUseCase getNatures,
     required GetOfflineClassroomsUseCase getClassrooms,
+    RecoverySettingsReader? settings,
   }) : _getNatures = getNatures,
        _getClassrooms = getClassrooms,
+       _settings = settings,
        super(const RecoveryCatalogState());
 
   Future<void> load(String academicYearId) async {
     emit(const RecoveryCatalogState(status: RecoveryLoadStatus.loading));
     final natures = await _getNatures(academicYearId: academicYearId);
     final classrooms = await _getClassrooms(academicYearId: academicYearId);
+    final defaultRule = await _readDefaultRule();
     if (isClosed) return;
     natures.fold(
       (failure) => emit(
@@ -64,8 +81,21 @@ class RecoveryCatalogCubit extends Cubit<RecoveryCatalogState> {
           // Sans classes locales, le périmètre se réduit à l'établissement et
           // aux cycles : ce n'est pas une panne.
           classrooms: classrooms.fold((_) => const [], (c) => c),
+          defaultRule: defaultRule,
         ),
       ),
     );
+  }
+
+  /// Une lecture qui bronche n'empêche pas l'écran : il retombe sur le défaut
+  /// d'avant (« a payé quelque chose »).
+  Future<RecoveryRuleKind?> _readDefaultRule() async {
+    final settings = _settings;
+    if (settings == null) return null;
+    try {
+      return await settings.defaultRecoveryRule();
+    } catch (_) {
+      return null;
+    }
   }
 }

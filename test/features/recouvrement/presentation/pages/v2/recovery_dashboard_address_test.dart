@@ -24,6 +24,31 @@ void main() {
     expect(RecoveryDashboardAddress.fromQueryParameters(query), address);
   });
 
+  test('chaque règle a son nom dans l’adresse et y revient (v3 comprise)', () {
+    for (final rule in RecoveryRuleKind.values) {
+      final address = RecoveryDashboardAddress(
+        feeCodes: const ['TUITION'],
+        rule: rule,
+      );
+      final query = {
+        for (final e in address.toQueryParameters().entries)
+          if (e.value != null) e.key: e.value!,
+      };
+      expect(
+        RecoveryDashboardAddress.fromQueryParameters(query)?.rule,
+        rule,
+        reason: rule.wire,
+      );
+    }
+    expect(
+      const RecoveryDashboardAddress(
+        feeCodes: ['TUITION'],
+        rule: RecoveryRuleKind.exigibleSettled,
+      ).toQueryParameters()['regle'],
+      'tout-echu',
+    );
+  });
+
   test('les défauts ne s’écrivent pas dans l’adresse', () {
     final query = const RecoveryDashboardAddress(
       feeCodes: ['TUITION'],

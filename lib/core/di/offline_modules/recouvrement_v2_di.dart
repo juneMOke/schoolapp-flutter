@@ -7,6 +7,7 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/s
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/count_pending_payments_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_fee_natures_for_year_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_recovery_positions_use_case.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_settings_reader.dart';
 import 'package:school_app_flutter/features/recouvrement/data/control/fee_control_export_api.dart';
 import 'package:school_app_flutter/features/recouvrement/data/control/fee_control_export_repository_impl.dart';
 import 'package:school_app_flutter/features/recouvrement/data/dashboard/recovery_dashboard_api.dart';
@@ -54,6 +55,9 @@ void registerRecouvrementV2(GetIt getIt) {
     () => RecoveryCatalogCubit(
       getNatures: getIt<GetFeeNaturesForYearUseCase>(),
       getClassrooms: getIt<GetOfflineClassroomsUseCase>(),
+      settings: getIt.isRegistered<RecoverySettingsReader>()
+          ? getIt<RecoverySettingsReader>()
+          : null,
     ),
   );
   getIt.registerFactory<RecoveryStudentsCubit>(

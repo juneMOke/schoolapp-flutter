@@ -10123,6 +10123,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlSituationThreshold => 'Paid at least…';
 
   @override
+  String get feeControlSituationUpToDate => 'Up to date';
+
+  @override
   String get feeControlThresholdMixedWarning =>
       'The selected fees do not share one currency: a single floor amount would mean nothing. Keep only one currency.';
 
@@ -25395,6 +25398,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryStudentsRuleAtLeast => 'has paid at least';
 
   @override
+  String get recoveryStudentsRuleExigibleSettled => 'has paid everything due';
+
+  @override
   String get recoveryStudentsRuleAmountLabel => 'Minimum amount';
 
   @override
@@ -25412,6 +25418,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recoveryStudentsRuleContraryFullySettled =>
       'So not in good standing: has paid nothing or only part.';
+
+  @override
+  String get recoveryStudentsRuleContraryExigibleSettled =>
+      'So not in order: an instalment already due is still unpaid.';
 
   @override
   String recoveryStudentsRuleContraryAtLeast(String amount) {
@@ -25456,6 +25466,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recoveryStudentsVerbKoFullySettled =>
       'have not settled everything';
+
+  @override
+  String get recoveryStudentsVerbOkExigibleSettled =>
+      'have paid everything due';
+
+  @override
+  String get recoveryStudentsVerbKoExigibleSettled =>
+      'still owe an instalment due';
 
   @override
   String recoveryStudentsVerbOkAtLeast(String amount) {
@@ -25791,6 +25809,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Have not settled everything';
 
   @override
+  String get recoverySimulationCriterionExigibleUnpaid =>
+      'Still owe an instalment due';
+
+  @override
   String recoverySimulationCriterionBelow(String amount) {
     return 'Have paid less than $amount';
   }
@@ -25802,6 +25824,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recoverySimulationTargetedNotSettled =>
       'Nothing paid or partly paid';
+
+  @override
+  String get recoverySimulationTargetedExigibleUnpaid =>
+      'An instalment already due is still unpaid';
 
   @override
   String get recoverySimulationTargetedBelow => 'Below a minimum amount';

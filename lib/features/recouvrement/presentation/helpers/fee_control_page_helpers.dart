@@ -46,6 +46,7 @@ class FeeControlPageHelpers {
     // Un seuil n'est pas un statut : il ne peut pas emprunter un libellé de
     // créance, et les points de suspension disent qu'il attend une saisie.
     FeeControlPaymentFilter.threshold => l10n.feeControlSituationThreshold,
+    FeeControlPaymentFilter.upToDate => l10n.feeControlSituationUpToDate,
     _ => filter.targetStatus!.localizedLabel(l10n),
   };
 }
