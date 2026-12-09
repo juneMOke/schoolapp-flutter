@@ -2213,6 +2213,7 @@ class AppDimensions {
   static const rtbChartMax = 100.0;
   static const rtbChartDash = 5.0;
   static const rtbLegendDot = 8.0;
+  static const rtbLegendBorder = 1.5;
   static const rtbRankBar = 10.0;
   static const rtbRankBarWidth = 170.0;
   static const rtbRankMarker = 2.0;

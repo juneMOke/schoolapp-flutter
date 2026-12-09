@@ -43,4 +43,20 @@ void main() {
       expect(band.x2, greaterThan(band.x1));
     });
   }
+
+  // Recette du 2026-12-09 : toutes les séries masquées, le seuil disparaissait
+  // avec la courbe (fl_chart ne peint rien sans ligne).
+  test('le seuil reste quand toutes les séries sont masquées', () {
+    final data = ResultsEvolutionData(
+      l10n: l10n,
+      series: series,
+      codes: const ['É1', 'É2'],
+      hidden: const {0},
+      seuil: 50,
+      selectedCodes: const {'É1'},
+    ).build(motion);
+    expect(data.lineBarsData, isNotEmpty);
+    expect(data.lineBarsData.every((b) => !b.show), isTrue);
+    expect(data.extraLinesData.horizontalLines.single.y, 50);
+  });
 }

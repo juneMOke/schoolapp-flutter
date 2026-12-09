@@ -76,31 +76,7 @@ class _ResultsEvolutionChartState extends State<ResultsEvolutionChart> {
               runSpacing: AppDimensions.spacingXS,
               children: [
                 for (final (i, s) in series.indexed)
-                  FilterChip(
-                    selected: !_hidden.contains(i),
-                    showCheckmark: false,
-                    avatar: CircleAvatar(
-                      radius: AppDimensions.rtbLegendDot / 2,
-                      backgroundColor: _colorOf(i),
-                    ),
-                    label: Text(s.libelle),
-                    // Puce neutre : la couleur du thème (terre cuite)
-                    // effaçait la pastille de la série de même teinte.
-                    labelStyle: AppTextStyles.caption.copyWith(
-                      color: _hidden.contains(i)
-                          ? AppColors.textMuted
-                          : AppColors.textPrimary,
-                    ),
-                    selectedColor: AppColors.surfaceRaised,
-                    backgroundColor: AppColors.surface,
-                    side: const BorderSide(color: AppColors.border),
-                    materialTapTargetSize: MaterialTapTargetSize.padded,
-                    onSelected: series.length < 2
-                        ? null
-                        : (on) => setState(
-                            () => on ? _hidden.remove(i) : _hidden.add(i),
-                          ),
-                  ),
+                  _legendChip(i, s, toggleable: series.length > 1),
               ],
             ),
             const SizedBox(height: AppDimensions.spacingXS),
@@ -115,4 +91,49 @@ class _ResultsEvolutionChartState extends State<ResultsEvolutionChart> {
   }
 
   Color _colorOf(int i) => resultsSeriesColor(i);
+
+  /// Une série montrée : bordure à sa couleur, pastille pleine, texte
+  /// foncé. Masquée : puce pâle, pastille creuse, texte barré. La couleur du
+  /// thème (terre cuite) n'y sert pas : elle effaçait la pastille de la
+  /// série de même teinte.
+  Widget _legendChip(
+    int i,
+    ResultsEvolutionSeries s, {
+    required bool toggleable,
+  }) {
+    final shown = !_hidden.contains(i);
+    final color = _colorOf(i);
+    return FilterChip(
+      selected: shown,
+      showCheckmark: false,
+      avatar: Container(
+        width: AppDimensions.rtbLegendDot,
+        height: AppDimensions.rtbLegendDot,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: shown ? color : null,
+          border: Border.all(
+            color: shown ? color : AppColors.textMuted,
+            width: AppDimensions.rtbLegendBorder,
+          ),
+        ),
+      ),
+      label: Text(s.libelle),
+      labelStyle: AppTextStyles.caption.copyWith(
+        color: shown ? AppColors.textPrimary : AppColors.textMuted,
+        fontWeight: shown ? FontWeight.w600 : FontWeight.w400,
+        decoration: shown ? null : TextDecoration.lineThrough,
+      ),
+      selectedColor: AppColors.surfaceRaised,
+      backgroundColor: AppColors.surface,
+      side: BorderSide(
+        color: shown ? color : AppColors.border,
+        width: shown ? AppDimensions.rtbLegendBorder : AppDimensions.rtbDivider,
+      ),
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      onSelected: toggleable
+          ? (on) => setState(() => on ? _hidden.remove(i) : _hidden.add(i))
+          : null,
+    );
+  }
 }

@@ -111,6 +111,12 @@ class ResultsEvolutionData {
         owners.add(i);
       }
     }
+    // fl_chart ne peint plus rien, seuil compris, sans aucune ligne : une
+    // ligne invisible garde l'axe et le seuil quand toutes sont masquées.
+    if (bars.isEmpty) {
+      bars.add(LineChartBarData(show: false, spots: const [FlSpot(0, 0)]));
+      owners.add(0);
+    }
     final selected = [
       for (final (x, code) in codes.indexed)
         if (selectedCodes.contains(code)) x,
