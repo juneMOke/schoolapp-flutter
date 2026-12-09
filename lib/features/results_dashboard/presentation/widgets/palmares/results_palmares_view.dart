@@ -20,10 +20,10 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_dashboard_address.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_panel.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/header/results_status_picker.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/palmares/results_school_leaders_view.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_segmented.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le palmarès ouvert depuis le tableau de bord (spec §4.10) : seulement sur

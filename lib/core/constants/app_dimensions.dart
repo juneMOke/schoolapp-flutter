@@ -2214,6 +2214,16 @@ class AppDimensions {
   static const rtbChartDash = 5.0;
   static const rtbLegendDot = 8.0;
   static const rtbLegendBorder = 1.5;
+  static const rtbSegmentRadius = 12.0;
+  static const rtbSegmentInset = 4.0;
+  static const rtbSegmentShadowBlur = 4.0;
+  static const rtbSegmentShadowY = 1.0;
+
+  /// Le libellé d'une ligne de détail, à gauche de sa jauge (maquette).
+  static const rtbDetailLabelWidth = 170.0;
+
+  /// En deçà, la jauge d'une ligne de détail passe sous son libellé.
+  static const rtbDetailInlineMin = 520.0;
   static const rtbRankBar = 10.0;
   static const rtbRankBarWidth = 170.0;
   static const rtbRankMarker = 2.0;

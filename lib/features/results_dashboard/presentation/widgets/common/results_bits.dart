@@ -157,10 +157,16 @@ class ResultsGauge extends StatelessWidget {
         child: Stack(
           children: [
             Positioned.fill(child: ColoredBox(color: track)),
-            FractionallySizedBox(
-              widthFactor: f,
-              heightFactor: 1,
-              child: ColoredBox(color: color),
+            // L'Align prend toute la largeur offerte : sans lui, la pile
+            // n'était large que du remplissage et le rail disparaissait
+            // (recette du 2026-12-09, « les jauges ne sont pas pleines »).
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FractionallySizedBox(
+                widthFactor: f,
+                heightFactor: 1,
+                child: ColoredBox(color: color),
+              ),
             ),
           ],
         ),
@@ -172,43 +178,6 @@ class ResultsGauge extends StatelessWidget {
       duration: AppMotion.entranceSlow,
       curve: AppMotion.outCurve,
       builder: (context, f, _) => bar(f),
-    );
-  }
-}
-
-/// Deux boutons segmentés (« Moyenne / Réussite », « Dans l'ordre / Du
-/// meilleur »), cibles ≥ 48 dp.
-class ResultsSegmented<T> extends StatelessWidget {
-  final T value;
-  final List<(T, String)> options;
-  final ValueChanged<T> onChanged;
-
-  const ResultsSegmented({
-    super.key,
-    required this.value,
-    required this.options,
-    required this.onChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SegmentedButton<T>(
-      segments: [
-        for (final (v, label) in options)
-          ButtonSegment<T>(value: v, label: Text(label)),
-      ],
-      selected: {value},
-      showSelectedIcon: false,
-      onSelectionChanged: (s) => onChanged(s.first),
-      style: SegmentedButton.styleFrom(
-        minimumSize: const Size(0, AppDimensions.minTouchTarget),
-        selectedBackgroundColor: AppColors.surfaceRaised,
-        selectedForegroundColor: AppColors.bleuProfond,
-        backgroundColor: AppColors.surfaceAlt,
-        foregroundColor: AppColors.textSecondary,
-        textStyle: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w600),
-        visualDensity: VisualDensity.compact,
-      ),
     );
   }
 }

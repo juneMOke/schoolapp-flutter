@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_segmented.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La préparation d'une clôture : l'anneau des notes saisies, les comptes
