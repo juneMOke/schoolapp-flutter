@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/follow_up/recovery_follow_up.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
 
@@ -59,6 +60,7 @@ abstract final class RecoveryDashboardWire {
       atLeastAvailable: m['atLeastAvailable'] as bool,
       counts: RecoveryTabCounts(
         toChase: _int(counts['TO_CHASE']),
+        promised: counts['PROMISED'] == null ? 0 : _int(counts['PROMISED']),
         inOrder: _int(counts['IN_ORDER']),
         all: _int(counts['ALL']),
       ),
@@ -186,6 +188,32 @@ abstract final class RecoveryDashboardWire {
       exigible: _moneys(m['exigible']),
       situation: situationFromWire(_str(m['situation'])),
       inOrder: m['inOrder'] as bool,
+      marked: m['marked'] as bool? ?? false,
+      markState: RecoveryMarkState.fromWire(m['markState'] as String?),
+      markedAt: m['markedAt'] == null ? null : _date(m['markedAt']),
+      markedBy: m['markedBy'] as String?,
+      promise: m['promise'] == null ? null : _promise(m['promise']),
+    );
+  }
+
+  /// La promesse d'une ligne ; un état inconnu se lit « en vigueur », le seul
+  /// qui ne dise rien de faux sur la date.
+  static RecoveryRowPromise _promise(Object? json) {
+    final m = _map(json, 'promise');
+    final amount = m['amount'];
+    return RecoveryRowPromise(
+      id: _str(m['id']),
+      promisedFor: _day(m['promisedFor'])!,
+      amount: amount == null
+          ? null
+          : Money.parse(
+              _int(_map(amount, 'amount')['amountInCents']),
+              _str(_map(amount, 'amount')['currency']),
+            ),
+      note: m['note'] as String?,
+      state:
+          PaymentPromiseState.fromWire(m['state'] as String?) ??
+          PaymentPromiseState.inForce,
     );
   }
 

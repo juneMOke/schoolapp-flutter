@@ -38755,6 +38755,60 @@ abstract class AppLocalizations {
   /// **'These students {verb}: to chase.'**
   String recoveryStudentsHelpToChase(String verb);
 
+  /// No description provided for @recoveryStudentsTabPromised.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised'**
+  String get recoveryStudentsTabPromised;
+
+  /// No description provided for @recoveryStudentsTabPromisedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'promise in force'**
+  String get recoveryStudentsTabPromisedSub;
+
+  /// No description provided for @recoveryStudentsHelpPromised.
+  ///
+  /// In en, this message translates to:
+  /// **'These students {verb}, but promised to pay: sending home waits for the promised date.'**
+  String recoveryStudentsHelpPromised(String verb);
+
+  /// No description provided for @recoveryStudentsEmptyPromised.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment promise in force.'**
+  String get recoveryStudentsEmptyPromised;
+
+  /// No description provided for @recoveryStudentsMarkedFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked to send home only'**
+  String get recoveryStudentsMarkedFilter;
+
+  /// No description provided for @recoveryStudentsMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'To send home'**
+  String get recoveryStudentsMarked;
+
+  /// No description provided for @recoveryStudentsMarkedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'To send home · marked on {date}'**
+  String recoveryStudentsMarkedOn(String date);
+
+  /// No description provided for @recoveryStudentsMarkedOnBy.
+  ///
+  /// In en, this message translates to:
+  /// **'To send home · marked on {date} by {name}'**
+  String recoveryStudentsMarkedOnBy(String date, String name);
+
+  /// No description provided for @recoveryStudentsPromiseKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise kept'**
+  String get recoveryStudentsPromiseKept;
+
   /// No description provided for @recoveryStudentsHelpInOrder.
   ///
   /// In en, this message translates to:

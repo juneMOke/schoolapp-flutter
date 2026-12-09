@@ -15,6 +15,9 @@ class RecoveryDashboardAddress extends Equatable {
   final RecoveryRuleKind rule;
   final int? thresholdInCents;
   final RecoveryTab tab;
+
+  /// Seuls les élèves marqués « à renvoyer » (v3) : `marques=1`.
+  final bool marked;
   final String search;
 
   /// Seuil « ingérable » de la simulation, en % de l'effectif (30–90, pas 5).
@@ -28,6 +31,7 @@ class RecoveryDashboardAddress extends Equatable {
     this.rule = RecoveryRuleKind.somePayment,
     this.thresholdInCents,
     this.tab = RecoveryTab.toChase,
+    this.marked = false,
     this.search = '',
     this.unmanageableBelow = AppConstants.recoveryUnmanageableDefault,
   });
@@ -63,6 +67,7 @@ class RecoveryDashboardAddress extends Equatable {
     _rule,
     _amount,
     _tab,
+    _marked,
     _search,
     _threshold,
   ];
@@ -73,6 +78,7 @@ class RecoveryDashboardAddress extends Equatable {
   static const _rule = 'regle';
   static const _amount = 'montant';
   static const _tab = 'onglet';
+  static const _marked = 'marques';
   static const _search = 'q';
   static const _threshold = 'seuil';
 
@@ -84,6 +90,7 @@ class RecoveryDashboardAddress extends Equatable {
   };
   static const _tabWire = {
     RecoveryTab.toChase: 'a-relancer',
+    RecoveryTab.promised: 'promis',
     RecoveryTab.inOrder: 'en-ordre',
     RecoveryTab.all: 'tous',
   };
@@ -116,6 +123,7 @@ class RecoveryDashboardAddress extends Equatable {
     _rule: rule == RecoveryRuleKind.somePayment ? null : _ruleWire[rule],
     _amount: thresholdInCents?.toString(),
     _tab: tab == RecoveryTab.toChase ? null : _tabWire[tab],
+    _marked: marked ? '1' : null,
     _search: search.trim().isEmpty ? null : search.trim(),
     _threshold: unmanageableBelow == AppConstants.recoveryUnmanageableDefault
         ? null
@@ -161,6 +169,7 @@ class RecoveryDashboardAddress extends Equatable {
       rule: lookup(_ruleWire, read(_rule)) ?? RecoveryRuleKind.somePayment,
       thresholdInCents: amount != null && amount >= 0 ? amount : null,
       tab: lookup(_tabWire, read(_tab)) ?? RecoveryTab.toChase,
+      marked: read(_marked) == '1',
       search: read(_search) ?? '',
       unmanageableBelow: clampUnmanageable(threshold),
     );
@@ -184,6 +193,7 @@ class RecoveryDashboardAddress extends Equatable {
     RecoveryRuleKind? rule,
     Object? thresholdInCents = _keep,
     RecoveryTab? tab,
+    bool? marked,
     String? search,
     int? unmanageableBelow,
   }) => RecoveryDashboardAddress(
@@ -198,6 +208,7 @@ class RecoveryDashboardAddress extends Equatable {
         ? this.thresholdInCents
         : thresholdInCents as int?,
     tab: tab ?? this.tab,
+    marked: marked ?? this.marked,
     search: search ?? this.search,
     unmanageableBelow: unmanageableBelow ?? this.unmanageableBelow,
   );
@@ -211,6 +222,7 @@ class RecoveryDashboardAddress extends Equatable {
     rule,
     thresholdInCents,
     tab,
+    marked,
     search,
     unmanageableBelow,
   ];

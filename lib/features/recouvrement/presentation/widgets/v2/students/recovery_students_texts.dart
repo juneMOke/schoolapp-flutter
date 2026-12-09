@@ -28,6 +28,7 @@ abstract final class RecoveryStudentsTones {
 
   static Color of(RecoveryTab tab) => switch (tab) {
     RecoveryTab.toChase => DashboardSense.manquant,
+    RecoveryTab.promised => DashboardSense.attente,
     RecoveryTab.inOrder => DashboardSense.encaisse,
     RecoveryTab.all => DashboardSense.attendu,
   };
@@ -104,6 +105,7 @@ String recoveryEmptyText(
   if (s.isNotEmpty) return l10n.recoveryStudentsEmptySearch(s);
   return switch (tab) {
     RecoveryTab.toChase => l10n.recoveryStudentsEmptyToChase,
+    RecoveryTab.promised => l10n.recoveryStudentsEmptyPromised,
     RecoveryTab.inOrder => l10n.recoveryStudentsEmptyInOrder,
     RecoveryTab.all => l10n.recoveryStudentsEmptyAll,
   };

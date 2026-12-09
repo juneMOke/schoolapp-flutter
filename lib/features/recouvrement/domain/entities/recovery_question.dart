@@ -26,7 +26,12 @@ enum RecoveryScopeKind {
 
 /// Les trois onglets de « Où en est chaque élève ? ».
 enum RecoveryTab {
+  /// Pas en ordre et sans promesse en vigueur ; une promesse non tenue y
+  /// revient.
   toChase('TO_CHASE'),
+
+  /// Pas en ordre, promesse en vigueur (Recouvrement v3).
+  promised('PROMISED'),
   inOrder('IN_ORDER'),
   all('ALL');
 
@@ -147,6 +152,10 @@ class RecoveryStudentsQuery extends Equatable {
   /// Filtre de situation de la fiche de classe (`NO_PAYMENT`, `PARTIAL`,
   /// `SETTLED`).
   final String? situation;
+
+  /// Seuls les élèves dont la marque « à renvoyer » est active (v3) : au même
+  /// étage que la fiche de classe, avant situation et onglet.
+  final bool marked;
   final String? search;
   final int page;
   final int size;
@@ -156,6 +165,7 @@ class RecoveryStudentsQuery extends Equatable {
     this.tab = RecoveryTab.toChase,
     this.classroomId,
     this.situation,
+    this.marked = false,
     this.search,
     this.page = 0,
     this.size = 10,
@@ -172,7 +182,8 @@ class RecoveryStudentsQuery extends Equatable {
       page == 0 &&
       trimmedSearch == null &&
       classroomId == null &&
-      situation == null;
+      situation == null &&
+      !marked;
 
   /// Paramètres des exports : la recherche ne restreint pas l'export (Q5).
   Map<String, dynamic> toExportParameters() => {
@@ -180,6 +191,7 @@ class RecoveryStudentsQuery extends Equatable {
     'tab': tab.wire,
     if (classroomId != null) 'classroomId': classroomId,
     if (situation != null) 'situation': situation,
+    if (marked) 'marked': true,
   };
 
   Map<String, dynamic> toQueryParameters() => {
@@ -194,6 +206,7 @@ class RecoveryStudentsQuery extends Equatable {
     RecoveryTab? tab,
     Object? classroomId = _keep,
     Object? situation = _keep,
+    bool? marked,
     Object? search = _keep,
     int? page,
   }) => RecoveryStudentsQuery(
@@ -205,6 +218,7 @@ class RecoveryStudentsQuery extends Equatable {
     situation: identical(situation, _keep)
         ? this.situation
         : situation as String?,
+    marked: marked ?? this.marked,
     search: identical(search, _keep) ? this.search : search as String?,
     page: page ?? this.page,
     size: size,
@@ -216,6 +230,7 @@ class RecoveryStudentsQuery extends Equatable {
     tab,
     classroomId,
     situation,
+    marked,
     search,
     page,
     size,

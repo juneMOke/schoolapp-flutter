@@ -100,8 +100,13 @@ void main() {
       );
       expect(done, isTrue);
       expect(cubit.state.done, RecoveryFollowUpGesture.marked);
-      await pumpEventQueue();
-      expect(cubit.state.isMarked(kStudent), isTrue);
+      // Le relu passe par la base : on attend l'état, pas la file d'événements.
+      final marked = cubit.state.isMarked(kStudent)
+          ? cubit.state
+          : await cubit.stream
+                .firstWhere((s) => s.isMarked(kStudent))
+                .timeout(const Duration(seconds: 5));
+      expect(marked.isMarked(kStudent), isTrue);
       await cubit.close();
     });
 

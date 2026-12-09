@@ -144,7 +144,10 @@ class _RecouvrementDashboardViewState
     final previous = _address;
     final changed = questionChanged || previous?.question != next.question;
     final listChanged =
-        changed || previous?.tab != next.tab || previous?.search != next.search;
+        changed ||
+        previous?.tab != next.tab ||
+        previous?.marked != next.marked ||
+        previous?.search != next.search;
     setState(() {
       _address = next;
       if (listChanged) _page = 0;
@@ -163,6 +166,7 @@ class _RecouvrementDashboardViewState
       RecoveryStudentsQuery(
         question: a.question,
         tab: a.tab,
+        marked: a.marked,
         search: a.search,
         page: _page,
       );

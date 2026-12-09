@@ -129,7 +129,11 @@ class _RecoveryDashboardBlocksState extends State<RecoveryDashboardBlocks> {
     final l10n = AppLocalizations.of(context)!;
     final question = _a.question;
     final students = context.watch<RecoveryStudentsCubit>().state;
-    final exportQuery = RecoveryStudentsQuery(question: question, tab: _a.tab);
+    final exportQuery = RecoveryStudentsQuery(
+      question: question,
+      tab: _a.tab,
+      marked: _a.marked,
+    );
     const gap = SizedBox(height: AppSpacing.lg);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -164,6 +168,7 @@ class _RecoveryDashboardBlocksState extends State<RecoveryDashboardBlocks> {
           rule: question.rule,
           thresholdInCents: question.thresholdInCents,
           tab: _a.tab,
+          marked: _a.marked,
           search: _a.search,
           exportQuery: exportQuery,
           exportsEnabled: _online,
@@ -175,6 +180,8 @@ class _RecoveryDashboardBlocksState extends State<RecoveryDashboardBlocks> {
               widget.onAddressChanged(_a.copyWith(rule: rule)),
           onThresholdChanged: _onAmount,
           onTabChanged: (tab) => widget.onAddressChanged(_a.copyWith(tab: tab)),
+          onMarkedChanged: (marked) =>
+              widget.onAddressChanged(_a.copyWith(marked: marked)),
           onSearchChanged: (q) => widget.onAddressChanged(
             _a.copyWith(search: RecoveryDashboardAddress.cleanSearch(q)),
           ),

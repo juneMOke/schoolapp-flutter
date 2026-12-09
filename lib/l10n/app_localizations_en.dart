@@ -25491,6 +25491,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get recoveryStudentsTabPromised => 'Promised';
+
+  @override
+  String get recoveryStudentsTabPromisedSub => 'promise in force';
+
+  @override
+  String recoveryStudentsHelpPromised(String verb) {
+    return 'These students $verb, but promised to pay: sending home waits for the promised date.';
+  }
+
+  @override
+  String get recoveryStudentsEmptyPromised => 'No payment promise in force.';
+
+  @override
+  String get recoveryStudentsMarkedFilter => 'Marked to send home only';
+
+  @override
+  String get recoveryStudentsMarked => 'To send home';
+
+  @override
+  String recoveryStudentsMarkedOn(String date) {
+    return 'To send home · marked on $date';
+  }
+
+  @override
+  String recoveryStudentsMarkedOnBy(String date, String name) {
+    return 'To send home · marked on $date by $name';
+  }
+
+  @override
+  String get recoveryStudentsPromiseKept => 'Promise kept';
+
+  @override
   String recoveryStudentsHelpInOrder(String verb) {
     return 'These students $verb: nothing to claim.';
   }

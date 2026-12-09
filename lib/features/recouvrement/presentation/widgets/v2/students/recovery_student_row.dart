@@ -10,6 +10,7 @@ import 'package:school_app_flutter/core/widgets/eteelo_overflow_text.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_student_exigible.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_student_follow_up.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_student_row_parts.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_texts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -245,6 +246,7 @@ class _Identity extends StatelessWidget {
                   color: AppColors.textMuted,
                 ),
               ),
+            RecoveryStudentFollowUp(row: row),
           ],
         ),
       ),

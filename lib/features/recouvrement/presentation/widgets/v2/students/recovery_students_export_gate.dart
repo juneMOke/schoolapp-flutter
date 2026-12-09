@@ -86,12 +86,9 @@ class RecoveryStudentsExportGate {
         asked.tab == shown.tab &&
         asked.classroomId == shown.classroomId &&
         asked.situation == shown.situation &&
+        asked.marked == shown.marked &&
         asked.trimmedSearch == (trimmed.isEmpty ? null : trimmed);
   }
 
-  static int countOf(RecoveryTabCounts c, RecoveryTab t) => switch (t) {
-    RecoveryTab.toChase => c.toChase,
-    RecoveryTab.inOrder => c.inOrder,
-    RecoveryTab.all => c.all,
-  };
+  static int countOf(RecoveryTabCounts c, RecoveryTab t) => c.of(t);
 }

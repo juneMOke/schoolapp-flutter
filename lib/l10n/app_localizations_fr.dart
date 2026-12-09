@@ -25661,6 +25661,40 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get recoveryStudentsTabPromised => 'Promis';
+
+  @override
+  String get recoveryStudentsTabPromisedSub => 'promesse en vigueur';
+
+  @override
+  String recoveryStudentsHelpPromised(String verb) {
+    return 'Ces élèves $verb, mais ont promis de payer : le renvoi attend la date promise.';
+  }
+
+  @override
+  String get recoveryStudentsEmptyPromised =>
+      'Aucune promesse de paiement en vigueur.';
+
+  @override
+  String get recoveryStudentsMarkedFilter => 'Marqués à renvoyer seulement';
+
+  @override
+  String get recoveryStudentsMarked => 'À renvoyer';
+
+  @override
+  String recoveryStudentsMarkedOn(String date) {
+    return 'À renvoyer · marqué le $date';
+  }
+
+  @override
+  String recoveryStudentsMarkedOnBy(String date, String name) {
+    return 'À renvoyer · marqué le $date par $name';
+  }
+
+  @override
+  String get recoveryStudentsPromiseKept => 'Promesse tenue';
+
+  @override
   String recoveryStudentsHelpInOrder(String verb) {
     return 'Ces élèves $verb : rien à réclamer.';
   }

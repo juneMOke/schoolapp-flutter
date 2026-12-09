@@ -4,6 +4,29 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_question.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/follow_up/recovery_follow_up.dart';
+
+/// La promesse vivante d'un élève, telle que le serveur la juge sous la règle
+/// de la lecture (Recouvrement v3, lot 2).
+class RecoveryRowPromise extends Equatable {
+  final String id;
+  final DateTime promisedFor;
+  final Money? amount;
+  final String? note;
+  final PaymentPromiseState state;
+
+  const RecoveryRowPromise({
+    required this.id,
+    required this.promisedFor,
+    this.amount,
+    this.note,
+    required this.state,
+  });
+
+  @override
+  List<Object?> get props => [id, promisedFor, amount, note, state];
+}
 
 /// Un élève de la liste nominative (E) : ses montants par devise, sa
 /// situation, et s'il est en ordre selon la règle posée.
@@ -28,6 +51,18 @@ class RecoveryStudentRow extends Equatable {
   final StudentChargeStatus situation;
   final bool inOrder;
 
+  /// La marque « à renvoyer » est active (v3, lot 2) ; `false` dans une photo
+  /// d'avant.
+  final bool marked;
+
+  /// L'état de la marque, `null` sans marque.
+  final RecoveryMarkState? markState;
+  final DateTime? markedAt;
+
+  /// Le nom de qui a marqué, jamais son adresse.
+  final String? markedBy;
+  final RecoveryRowPromise? promise;
+
   const RecoveryStudentRow({
     required this.studentId,
     required this.displayName,
@@ -41,6 +76,11 @@ class RecoveryStudentRow extends Equatable {
     this.exigible = const [],
     required this.situation,
     required this.inOrder,
+    this.marked = false,
+    this.markState,
+    this.markedAt,
+    this.markedBy,
+    this.promise,
   });
 
   @override
@@ -57,24 +97,40 @@ class RecoveryStudentRow extends Equatable {
     exigible,
     situation,
     inOrder,
+    marked,
+    markState,
+    markedAt,
+    markedBy,
+    promise,
   ];
 }
 
-/// Compteurs des trois onglets (après le filtre de situation, avant la
+/// Compteurs des quatre onglets (après le filtre de situation, avant la
 /// recherche).
 class RecoveryTabCounts extends Equatable {
   final int toChase;
+
+  /// Pas en ordre, promesse en vigueur (v3) ; 0 dans une photo d'avant.
+  final int promised;
   final int inOrder;
   final int all;
 
   const RecoveryTabCounts({
     required this.toChase,
+    this.promised = 0,
     required this.inOrder,
     required this.all,
   });
 
+  int of(RecoveryTab tab) => switch (tab) {
+    RecoveryTab.toChase => toChase,
+    RecoveryTab.promised => promised,
+    RecoveryTab.inOrder => inOrder,
+    RecoveryTab.all => all,
+  };
+
   @override
-  List<Object?> get props => [toChase, inOrder, all];
+  List<Object?> get props => [toChase, promised, inOrder, all];
 }
 
 /// Une page de `GET /finance-stats/recovery/students`.
