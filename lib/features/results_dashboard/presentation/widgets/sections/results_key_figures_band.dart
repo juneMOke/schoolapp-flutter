@@ -8,7 +8,7 @@ import 'package:school_app_flutter/features/results_dashboard/domain/entities/re
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_panel.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les quatre chiffres clés (spec §4.2) : moyenne, taux de réussite, élèves

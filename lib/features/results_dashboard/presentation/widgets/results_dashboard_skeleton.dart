@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_dashboard_skeletons.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_panel.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
 
 /// Le premier chargement : la forme de la page (bandeau, chiffres clés,
 /// courbe, barres), sans spinner. Les squelettes partagés respectent déjà

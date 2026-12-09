@@ -414,4 +414,21 @@ class AppColors {
   static const rtbGaugeMarker = tokens.AppColors.rtbGaugeMarker;
   static const rtbExamSurface = tokens.AppColors.rtbExamSurface;
   static const rtbExamBorder = tokens.AppColors.rtbExamBorder;
+
+  static const coteModeRail = tokens.AppColors.coteModeRail;
+  static const coteModeIconTileOn = tokens.AppColors.coteModeIconTileOn;
+  static const coteModeHintOn = tokens.AppColors.coteModeHintOn;
+  static const coteClosedSurface = tokens.AppColors.coteClosedSurface;
+  static const coteClosedBorder = tokens.AppColors.coteClosedBorder;
+
+  static const coteListActiveBorder = tokens.AppColors.coteListActiveBorder;
+
+  static const coteRibbonSurface = tokens.AppColors.coteRibbonSurface;
+  static const coteRibbonShadow = tokens.AppColors.coteRibbonShadow;
+  static const coteBelowSoft = tokens.AppColors.coteBelowSoft;
+
+  static const coteGridHeader = tokens.AppColors.coteGridHeader;
+  static const coteGridZebra = tokens.AppColors.coteGridZebra;
+  static const coteCompleteSurface = tokens.AppColors.coteCompleteSurface;
+  static const coteCompleteBorder = tokens.AppColors.coteCompleteBorder;
 }

@@ -14,7 +14,7 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_close_dialog.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_closure_history.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_closure_line_view.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_panel.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/states/results_dashboard_error_state.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:uuid/uuid.dart';

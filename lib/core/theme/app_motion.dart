@@ -46,6 +46,23 @@ class AppMotion {
   // récente reste surlignée.
   static const Duration changedCellHighlight = Duration(seconds: 2);
 
+  // Famille Résultats (saisie des notes §4.7) : une ligne qui arrive en
+  // cascade et son décalage, une case qui tremble, le halo d'un cours
+  // complet (joué deux fois).
+  static const Duration cascade = Duration(milliseconds: 450);
+  static const Duration cascadeStagger = Duration(milliseconds: 35);
+  // Les lignes de la grille de saisie qui rejouent à chaque cours.
+  static const Duration gridStagger = Duration(milliseconds: 32);
+  static const Duration shake = Duration(milliseconds: 380);
+  static const Duration halo = Duration(milliseconds: 900);
+  static const int haloRepeat = 2;
+  // La bascule Par cours / Par élève : le fond qui glisse.
+  static const Duration modeSwitch = Duration(milliseconds: 350);
+  // Le titre du bandeau de la saisie qui se renouvelle.
+  static const Duration titleSwap = Duration(milliseconds: 400);
+  // Le bulletin qui glisse vers l’élève suivant ou précédent.
+  static const Duration slideIn = Duration(milliseconds: 400);
+
   static const Curve inCurve = Curves.easeInCubic;
   static const Curve outCurve = Curves.easeOutCubic;
   static const Curve gentleOut = Curves.easeOut;

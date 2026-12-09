@@ -279,12 +279,16 @@ class AppBreakpoints {
 
   /// En deçà, un téléphone : une colonne à la fois, le total sans jauge, et
   /// plus d'aide clavier.
-  /// Saisie par cours : la liste des branches, la fiche et ses chiffres côte
-  /// à côte au-delà ; en deçà, les chiffres passent sous la fiche.
-  static const double coteCourseThreeColMin = 1080.0;
+  /// Saisie par cours (spec §4.1, largeur de contenu) : Cours · Saisie ·
+  /// En direct au-delà ; en deçà, les chiffres passent dans le ruban collant.
+  static const double coteCourseThreeColMin = 1240.0;
 
-  /// En deçà, la liste des branches devient un sélecteur au-dessus de la fiche.
-  static const double coteCourseRailMin = 760.0;
+  /// En deçà, la liste des cours devient une liste déroulante au-dessus de
+  /// cartes d'élèves.
+  static const double coteCourseRailMin = 700.0;
+
+  /// En deçà, la grille perd sa colonne « Note / maximum ».
+  static const double coteCourseBarMin = 1100.0;
 
   static const double coteGridPhoneMax = dataTableCardsMax;
 
@@ -397,4 +401,8 @@ class AppBreakpoints {
   /// Résultats ▸ Tableau de bord : les listes de temps et de périmètre sur
   /// une seule ligne au-delà ; en deçà, deux lignes.
   static const double resultsPickersOneLineMin = 1100.0;
+
+  /// Résultats ▸ Saisie des notes : largeur utile du bandeau au-delà de
+  /// laquelle les cinq listes tiennent sur une ligne (maquette, poste 1280).
+  static const double coteBandPickersOneLineMin = 1000.0;
 }

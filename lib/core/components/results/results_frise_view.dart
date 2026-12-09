@@ -56,6 +56,9 @@ class ResultsFriseView extends StatelessWidget {
   /// Le rang du premier groupe dans la cascade d'entrée de la page.
   final int entranceIndex;
 
+  /// La largeur sous laquelle une case passe à la ligne.
+  final double cellMinWidth;
+
   const ResultsFriseView({
     super.key,
     required this.groups,
@@ -65,6 +68,7 @@ class ResultsFriseView extends StatelessWidget {
     this.flat = false,
     this.dashedUpcoming = false,
     this.entranceIndex = 2,
+    this.cellMinWidth = AppDimensions.rtbCellMinWidth,
   });
 
   @override
@@ -82,6 +86,7 @@ class ResultsFriseView extends StatelessWidget {
                 onPick: onPick,
                 flat: flat,
                 dashedUpcoming: dashedUpcoming,
+                cellMinWidth: cellMinWidth,
               ),
             ),
         ];
@@ -136,6 +141,7 @@ class _Group extends StatelessWidget {
   final ValueChanged<String>? onPick;
   final bool flat;
   final bool dashedUpcoming;
+  final double cellMinWidth;
 
   const _Group({
     required this.group,
@@ -143,6 +149,7 @@ class _Group extends StatelessWidget {
     required this.onPick,
     required this.flat,
     required this.dashedUpcoming,
+    required this.cellMinWidth,
   });
 
   @override
@@ -215,9 +222,7 @@ class _Group extends StatelessWidget {
             builder: (context, c) {
               // Une case garde sa largeur utile : au-delà, elles passent à
               // la ligne (étapes à plat, téléphone).
-              final fit = (c.maxWidth / AppDimensions.rtbCellMinWidth)
-                  .floor()
-                  .clamp(1, 6);
+              final fit = (c.maxWidth / cellMinWidth).floor().clamp(1, 6);
               final perRow = group.cells.length.clamp(1, fit);
               final width =
                   (c.maxWidth - AppDimensions.spacingS * (perRow - 1)) / perRow;
