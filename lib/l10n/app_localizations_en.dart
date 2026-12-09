@@ -10202,21 +10202,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feeControlMarkedNote =>
-      'This list is a working draft: nothing is sent to the families. Measure the effect on headcount in the dashboard before deciding.';
+      'These marks are saved and shared between devices. A mark lifts by itself as soon as the student is in order under its question; a payment promise suspends it until its date. Nothing is sent to the families.';
 
   @override
-  String get feeControlMarkedClear => 'Clear the send-home list';
+  String get feeControlMarkedClear => 'Lift all marks';
 
   @override
-  String get feeControlMarkedCleared => 'Send-home list cleared.';
+  String get feeControlMarkedCleared => 'Marks lifted.';
 
   @override
   String feeControlMarkedDone(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count students marked to send home — the list stays editable.',
-      one: '1 student marked to send home — the list stays editable.',
+      other: '$count students marked to send home.',
+      one: '1 student marked to send home.',
     );
     return '$_temp0';
   }
@@ -10247,7 +10247,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlSheetOpenRecord => 'Open the full record';
 
   @override
-  String get feeControlSheetUnmark => 'Remove from send-home list';
+  String get feeControlSheetUnmark => 'Lift the mark';
 
   @override
   String feeControlSheetMarked(String name) {
@@ -10256,7 +10256,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String feeControlSheetUnmarked(String name) {
-    return '$name removed from the send-home list.';
+    return '$name\'s mark lifted.';
   }
 
   @override
@@ -31014,4 +31014,112 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String recoveryLiftTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lift $count marks',
+      one: 'Lift the mark',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveryLiftHint => 'The lift stays on record, with its reason.';
+
+  @override
+  String get recoveryLiftField => 'Reason for lifting';
+
+  @override
+  String get recoveryLiftRequired => 'Give the reason for lifting.';
+
+  @override
+  String get recoveryLiftConfirm => 'Lift';
+
+  @override
+  String get recoveryMarkSuspended => 'Send-home suspended: promise in force';
+
+  @override
+  String get recoveryPromiseSection => 'Payment promise';
+
+  @override
+  String get recoveryPromiseNone => 'No promise in force.';
+
+  @override
+  String recoveryPromiseFor(String date) {
+    return 'Promised for $date';
+  }
+
+  @override
+  String recoveryPromiseAmount(String amount) {
+    return 'Promised amount: $amount';
+  }
+
+  @override
+  String get recoveryPromiseStateInForce => 'In force';
+
+  @override
+  String get recoveryPromiseStateBroken => 'Promise not kept';
+
+  @override
+  String get recoveryPromiseStateKept => 'Kept';
+
+  @override
+  String get recoveryPromiseAdd => 'Record a promise';
+
+  @override
+  String get recoveryPromiseEdit => 'Edit the promise';
+
+  @override
+  String get recoveryPromiseCancel => 'Cancel the promise';
+
+  @override
+  String get recoveryPromiseDialogTitle => 'Payment promise';
+
+  @override
+  String get recoveryPromiseDialogHint =>
+      'Until the date has passed, the student leaves the students to chase and their send-home mark is suspended.';
+
+  @override
+  String get recoveryPromiseDateLabel => 'Promised date';
+
+  @override
+  String get recoveryPromiseDateRequired => 'Choose the promised date.';
+
+  @override
+  String recoveryPromiseAmountLabel(String currency) {
+    return 'Promised amount in $currency (optional)';
+  }
+
+  @override
+  String get recoveryPromiseAmountInvalid => 'Unreadable amount.';
+
+  @override
+  String get recoveryPromiseNoteLabel => 'Note (optional)';
+
+  @override
+  String get recoveryPromiseSave => 'Save';
+
+  @override
+  String get recoveryPromiseSaved => 'Promise saved.';
+
+  @override
+  String get recoveryPromiseCancelled => 'Promise cancelled.';
+
+  @override
+  String get recoveryPromiseCancelField => 'Reason for cancelling (optional)';
+
+  @override
+  String get recoveryFollowUpErrorPast =>
+      'The promised date has already passed.';
+
+  @override
+  String get recoveryFollowUpErrorReason =>
+      'Give a reason of at most 200 characters.';
+
+  @override
+  String get recoveryFollowUpErrorStorage =>
+      'The action could not be saved on this device.';
 }

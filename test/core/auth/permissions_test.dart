@@ -30,6 +30,7 @@ void main() {
     Perm.financeGridRead: 'finance.grid.read',
     Perm.financeGridWrite: 'finance.grid.write',
     Perm.financeStatsRead: 'finance.stats.read',
+    Perm.financeRecoveryWrite: 'finance.recovery.write',
     Perm.financeRateOverride: 'finance.rate.override',
     Perm.boutiqueCatalogRead: 'boutique.catalog.read',
     Perm.boutiqueCatalogWrite: 'boutique.catalog.write',
@@ -212,7 +213,9 @@ void main() {
       // une période close, direction seule — D1) ; contrat
       // RESULTATS_TABLEAU_CONTRAT_BACK §1.1.
       // ⚠️ Déclarées avant que le serveur ne les sème (lot back RTB).
-      expect(Perm.values, hasLength(97));
+      // 97 → 98 : `finance.recovery.write`, marquer « à renvoyer » et
+      // promettre (Recouvrement v3, § 2 — ACCOUNTANT, DIRECTOR, back V251).
+      expect(Perm.values, hasLength(98));
     },
   );
 

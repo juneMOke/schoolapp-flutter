@@ -15,9 +15,12 @@ import 'package:school_app_flutter/features/enrollment/presentation/widgets/boot
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_bloc.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_selection_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/follow_up/recovery_follow_up_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_follow_up_actions.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_page_actions.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_question.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/actions/fee_control_action_bar.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/actions/fee_control_follow_up_loader.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/actions/fee_control_marked_card.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/fee_control_results_view.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/fee_control_summary_band.dart';
@@ -50,9 +53,13 @@ class FeeControlPage extends StatelessWidget {
         BlocProvider<FeeSectionTitlesCubit>(
           create: (_) => getIt<FeeSectionTitlesCubit>()..load(),
         ),
-        // Brouillon de séance : les cochés et les marqués « à renvoyer ».
+        // Les cochés, et le miroir des marques « à renvoyer ».
         BlocProvider<FeeControlSelectionCubit>(
           create: (_) => FeeControlSelectionCubit(),
+        ),
+        // Les marques et les promesses de l'année (Recouvrement v3, § 2).
+        BlocProvider<RecoveryFollowUpCubit>(
+          create: (_) => getIt<RecoveryFollowUpCubit>(),
         ),
       ],
       child: _FeeControlView(intent: intent),
@@ -167,53 +174,56 @@ class _FeeControlViewState extends State<_FeeControlView> {
         final yearContext = academicYearState.context!;
         final academicYearId = yearContext.academicYear.id;
 
-        return BlocListener<FeeControlBloc, FeeControlState>(
-          // Une sélection n'a de sens que dans son périmètre : changer de
-          // frais, de classe, de situation ou de plancher la vide (R7).
-          listenWhen: (prev, curr) =>
-              prev.lastQuery?.copyWithPage(0) !=
-              curr.lastQuery?.copyWithPage(0),
-          listener: (context, _) =>
-              context.read<FeeControlSelectionCubit>().clearSelection(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              EteeloPageHeader(
-                eyebrow: l10n.recouvrementControlEyebrow(
-                  yearContext.academicYear.name,
+        return FeeControlFollowUpLoader(
+          academicYearId: academicYearId,
+          child: BlocListener<FeeControlBloc, FeeControlState>(
+            // Une sélection n'a de sens que dans son périmètre : changer de
+            // frais, de classe, de situation ou de plancher la vide (R7).
+            listenWhen: (prev, curr) =>
+                prev.lastQuery?.copyWithPage(0) !=
+                curr.lastQuery?.copyWithPage(0),
+            listener: (context, _) =>
+                context.read<FeeControlSelectionCubit>().clearSelection(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                EteeloPageHeader(
+                  eyebrow: l10n.recouvrementControlEyebrow(
+                    yearContext.academicYear.name,
+                  ),
+                  title: l10n.recouvrementControlTitle,
+                  subtitle: l10n.recouvrementControlSubtitle,
                 ),
-                title: l10n.recouvrementControlTitle,
-                subtitle: l10n.recouvrementControlSubtitle,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              FeeControlPerimeter(
-                academicYearId: academicYearId,
-                groups: yearContext.schoolLevelGroups,
-                initial: widget.intent == null
-                    ? null
-                    : FeeControlQuestion.fromIntent(widget.intent!),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              const FeeControlSummaryBand(),
-              // La relance attend le réseau (Q2) : hors ligne, son bouton
-              // reste en place mais inactif.
-              OnlineOnly(
-                builder: (context, online) => FeeControlActionBar(
-                  onCallList: () => printCallSheet(context),
-                  onNotify: online ? () => notifyParents(context) : null,
-                  onMark: () => markSelection(context),
+                const SizedBox(height: AppSpacing.lg),
+                FeeControlPerimeter(
+                  academicYearId: academicYearId,
+                  groups: yearContext.schoolLevelGroups,
+                  initial: widget.intent == null
+                      ? null
+                      : FeeControlQuestion.fromIntent(widget.intent!),
                 ),
-              ),
-              FeeControlResultsView(
-                titles: context.watch<FeeSectionTitlesCubit>().state,
-                onViewRequested: (row) =>
-                    openFinancialRecord(context, row, academicYearId),
-                onRowTapped: (row) => _openSheet(row, academicYearId),
-                openedStudentId: _docked ? _dockedStudentId : null,
-                onBilling: () => openBilling(context),
-              ),
-              const FeeControlMarkedCard(),
-            ],
+                const SizedBox(height: AppSpacing.lg),
+                const FeeControlSummaryBand(),
+                // La relance attend le réseau (Q2) : hors ligne, son bouton
+                // reste en place mais inactif.
+                OnlineOnly(
+                  builder: (context, online) => FeeControlActionBar(
+                    onCallList: () => printCallSheet(context),
+                    onNotify: online ? () => notifyParents(context) : null,
+                    onMark: () => markSelection(context),
+                  ),
+                ),
+                FeeControlResultsView(
+                  titles: context.watch<FeeSectionTitlesCubit>().state,
+                  onViewRequested: (row) =>
+                      openFinancialRecord(context, row, academicYearId),
+                  onRowTapped: (row) => _openSheet(row, academicYearId),
+                  openedStudentId: _docked ? _dockedStudentId : null,
+                  onBilling: () => openBilling(context),
+                ),
+                FeeControlMarkedCard(onLiftAll: () => liftAllMarks(context)),
+              ],
+            ),
           ),
         );
       },

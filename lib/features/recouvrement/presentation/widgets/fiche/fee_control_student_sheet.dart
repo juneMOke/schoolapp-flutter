@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/core/components/dialogs/dialog_height.dart';
 import 'package:school_app_flutter/core/widgets/outlined_panel.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_summary.dart';
@@ -48,6 +50,10 @@ class FeeControlStudentSheet extends StatelessWidget {
   /// carte, avec sa croix [onClose].
   final VoidCallback? onClose;
 
+  /// Le suivi de l'élève sous ses frais : sa promesse de paiement
+  /// (Recouvrement v3, § 2.2). Composé par la page, qui tient le suivi.
+  final Widget? followUp;
+
   const FeeControlStudentSheet({
     super.key,
     required this.row,
@@ -56,6 +62,7 @@ class FeeControlStudentSheet extends StatelessWidget {
     required this.onOpenRecord,
     this.sectionTitles = const FeeSectionTitlesState(),
     this.onClose,
+    this.followUp,
   });
 
   /// Le même aperçu, ancré à côté du tableau : on passe d'un élève au suivant
@@ -68,6 +75,7 @@ class FeeControlStudentSheet extends StatelessWidget {
     required this.onOpenRecord,
     required VoidCallback this.onClose,
     this.sectionTitles = const FeeSectionTitlesState(),
+    this.followUp,
   });
 
   @override
@@ -100,6 +108,7 @@ class FeeControlStudentSheet extends StatelessWidget {
             ),
           ],
           const SizedBox(height: AppDimensions.spacingS),
+          ?followUp,
         ],
       ),
       footer: [
@@ -111,14 +120,19 @@ class FeeControlStudentSheet extends StatelessWidget {
           size: EteeloButtonSize.compact,
         ),
         const SizedBox(width: AppDimensions.spacingS),
-        EteeloButton.primary(
-          label: marked
-              ? l10n.feeControlSheetUnmark
-              : l10n.feeControlMarkAction,
-          icon: Icons.person_off_outlined,
-          onPressed: onToggleMark,
-          fullWidth: false,
-          size: EteeloButtonSize.compact,
+        // Le geste part par l'outbox, où un 403 est terminal : masqué sans
+        // le droit.
+        PermissionGate.access(
+          kRecoveryFollowUpWriteAccess,
+          child: EteeloButton.primary(
+            label: marked
+                ? l10n.feeControlSheetUnmark
+                : l10n.feeControlMarkAction,
+            icon: Icons.person_off_outlined,
+            onPressed: onToggleMark,
+            fullWidth: false,
+            size: EteeloButtonSize.compact,
+          ),
         ),
       ],
     );

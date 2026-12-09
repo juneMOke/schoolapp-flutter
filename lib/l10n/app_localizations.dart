@@ -16271,25 +16271,25 @@ abstract class AppLocalizations {
   /// No description provided for @feeControlMarkedNote.
   ///
   /// In en, this message translates to:
-  /// **'This list is a working draft: nothing is sent to the families. Measure the effect on headcount in the dashboard before deciding.'**
+  /// **'These marks are saved and shared between devices. A mark lifts by itself as soon as the student is in order under its question; a payment promise suspends it until its date. Nothing is sent to the families.'**
   String get feeControlMarkedNote;
 
   /// No description provided for @feeControlMarkedClear.
   ///
   /// In en, this message translates to:
-  /// **'Clear the send-home list'**
+  /// **'Lift all marks'**
   String get feeControlMarkedClear;
 
   /// No description provided for @feeControlMarkedCleared.
   ///
   /// In en, this message translates to:
-  /// **'Send-home list cleared.'**
+  /// **'Marks lifted.'**
   String get feeControlMarkedCleared;
 
   /// No description provided for @feeControlMarkedDone.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 student marked to send home — the list stays editable.} other{{count} students marked to send home — the list stays editable.}}'**
+  /// **'{count, plural, =1{1 student marked to send home.} other{{count} students marked to send home.}}'**
   String feeControlMarkedDone(num count);
 
   /// No description provided for @feeControlSheetDossier.
@@ -16331,7 +16331,7 @@ abstract class AppLocalizations {
   /// No description provided for @feeControlSheetUnmark.
   ///
   /// In en, this message translates to:
-  /// **'Remove from send-home list'**
+  /// **'Lift the mark'**
   String get feeControlSheetUnmark;
 
   /// No description provided for @feeControlSheetMarked.
@@ -16343,7 +16343,7 @@ abstract class AppLocalizations {
   /// No description provided for @feeControlSheetUnmarked.
   ///
   /// In en, this message translates to:
-  /// **'{name} removed from the send-home list.'**
+  /// **'{name}\'s mark lifted.'**
   String feeControlSheetUnmarked(String name);
 
   /// No description provided for @feeControlCallSheetTitle.
@@ -46754,6 +46754,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 charge moved to the new due date.} other{{count} charges moved to the new due date.}}'**
   String configurationTariffRescheduled(int count);
+
+  /// No description provided for @recoveryLiftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Lift the mark} other{Lift {count} marks}}'**
+  String recoveryLiftTitle(int count);
+
+  /// No description provided for @recoveryLiftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The lift stays on record, with its reason.'**
+  String get recoveryLiftHint;
+
+  /// No description provided for @recoveryLiftField.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for lifting'**
+  String get recoveryLiftField;
+
+  /// No description provided for @recoveryLiftRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the reason for lifting.'**
+  String get recoveryLiftRequired;
+
+  /// No description provided for @recoveryLiftConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift'**
+  String get recoveryLiftConfirm;
+
+  /// No description provided for @recoveryMarkSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Send-home suspended: promise in force'**
+  String get recoveryMarkSuspended;
+
+  /// No description provided for @recoveryPromiseSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment promise'**
+  String get recoveryPromiseSection;
+
+  /// No description provided for @recoveryPromiseNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No promise in force.'**
+  String get recoveryPromiseNone;
+
+  /// No description provided for @recoveryPromiseFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised for {date}'**
+  String recoveryPromiseFor(String date);
+
+  /// No description provided for @recoveryPromiseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised amount: {amount}'**
+  String recoveryPromiseAmount(String amount);
+
+  /// No description provided for @recoveryPromiseStateInForce.
+  ///
+  /// In en, this message translates to:
+  /// **'In force'**
+  String get recoveryPromiseStateInForce;
+
+  /// No description provided for @recoveryPromiseStateBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise not kept'**
+  String get recoveryPromiseStateBroken;
+
+  /// No description provided for @recoveryPromiseStateKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept'**
+  String get recoveryPromiseStateKept;
+
+  /// No description provided for @recoveryPromiseAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a promise'**
+  String get recoveryPromiseAdd;
+
+  /// No description provided for @recoveryPromiseEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the promise'**
+  String get recoveryPromiseEdit;
+
+  /// No description provided for @recoveryPromiseCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the promise'**
+  String get recoveryPromiseCancel;
+
+  /// No description provided for @recoveryPromiseDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment promise'**
+  String get recoveryPromiseDialogTitle;
+
+  /// No description provided for @recoveryPromiseDialogHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Until the date has passed, the student leaves the students to chase and their send-home mark is suspended.'**
+  String get recoveryPromiseDialogHint;
+
+  /// No description provided for @recoveryPromiseDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised date'**
+  String get recoveryPromiseDateLabel;
+
+  /// No description provided for @recoveryPromiseDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the promised date.'**
+  String get recoveryPromiseDateRequired;
+
+  /// No description provided for @recoveryPromiseAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised amount in {currency} (optional)'**
+  String recoveryPromiseAmountLabel(String currency);
+
+  /// No description provided for @recoveryPromiseAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreadable amount.'**
+  String get recoveryPromiseAmountInvalid;
+
+  /// No description provided for @recoveryPromiseNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get recoveryPromiseNoteLabel;
+
+  /// No description provided for @recoveryPromiseSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get recoveryPromiseSave;
+
+  /// No description provided for @recoveryPromiseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise saved.'**
+  String get recoveryPromiseSaved;
+
+  /// No description provided for @recoveryPromiseCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise cancelled.'**
+  String get recoveryPromiseCancelled;
+
+  /// No description provided for @recoveryPromiseCancelField.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for cancelling (optional)'**
+  String get recoveryPromiseCancelField;
+
+  /// No description provided for @recoveryFollowUpErrorPast.
+  ///
+  /// In en, this message translates to:
+  /// **'The promised date has already passed.'**
+  String get recoveryFollowUpErrorPast;
+
+  /// No description provided for @recoveryFollowUpErrorReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a reason of at most 200 characters.'**
+  String get recoveryFollowUpErrorReason;
+
+  /// No description provided for @recoveryFollowUpErrorStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'The action could not be saved on this device.'**
+  String get recoveryFollowUpErrorStorage;
 }
 
 class _AppLocalizationsDelegate

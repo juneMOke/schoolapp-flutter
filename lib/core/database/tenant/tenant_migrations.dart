@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
+import 'package:school_app_flutter/core/database/schema/recovery_follow_up_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
 import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -320,6 +321,11 @@ Future<void> migrateTenantDatabase(
         "WHERE resource LIKE 'enrollment_referential%'",
       );
     }
+  }
+  if (upTo(100)) {
+    // Recouvrement v3 (§ 2) : marques « à renvoyer » et promesses de
+    // paiement. Création pure ; leurs flux partent de zéro.
+    await _createTables(db, recoveryFollowUpTables);
   }
 }
 

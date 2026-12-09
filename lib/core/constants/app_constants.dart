@@ -1116,7 +1116,9 @@ class AppConstants {
   // v99 (2026-12-09) : la règle « en ordre » présélectionnée par l'école
   // (Recouvrement v3), colonne de `ref_school`, référentiel re-tiré. 97 et 98
   // sont pris par les Bulletins et le tableau de bord Résultats. Palier d'école.
-  static const int offlineDbSchemaVersion = 99;
+  // v100 (2026-12-09) : Recouvrement v3 — marques « à renvoyer » et promesses
+  // de paiement, deux tables neuves. Palier d'école.
+  static const int offlineDbSchemaVersion = 100;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1790,6 +1792,15 @@ class AppConstants {
 
   static const String syncEnrollmentSuspensionsEndpoint =
       '/api/v1/sync/enrollment-suspensions';
+
+  /// Marques « à renvoyer » (Recouvrement v3, § 2.1) : `POST` d'un lot de
+  /// gestes (`finance.recovery.write`), `GET` du flux keyset par année
+  /// (`finance.charge.read`).
+  static const String syncRecoveryMarksEndpoint = '/api/v1/sync/recovery-marks';
+
+  /// Promesses de paiement (§ 2.2) : mêmes droits que les marques.
+  static const String syncPaymentPromisesEndpoint =
+      '/api/v1/sync/payment-promises';
 
   /// Réactiver un élève désactivé : ferme la période ouverte de l'inscription,
   /// quelle que soit la tablette qui l'a posée (`enrollment.suspend`).

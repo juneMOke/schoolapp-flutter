@@ -10290,22 +10290,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get feeControlMarkedNote =>
-      'Cette liste est un brouillon de travail : rien n\'est notifié aux familles. Mesurez l\'effet sur l\'effectif dans le tableau de bord avant de décider.';
+      'Ces marques sont enregistrées et partagées entre les postes. Une marque se lève seule dès que l\'élève est en ordre sous sa question ; une promesse de paiement la suspend jusqu\'à sa date. Rien n\'est notifié aux familles.';
 
   @override
-  String get feeControlMarkedClear => 'Vider la liste des renvois';
+  String get feeControlMarkedClear => 'Lever toutes les marques';
 
   @override
-  String get feeControlMarkedCleared => 'Liste des renvois vidée.';
+  String get feeControlMarkedCleared => 'Marques levées.';
 
   @override
   String feeControlMarkedDone(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count élèves marqués « à renvoyer » — la liste reste modifiable.',
-      one: '1 élève marqué « à renvoyer » — la liste reste modifiable.',
+      other: '$count élèves marqués « à renvoyer ».',
+      one: '1 élève marqué « à renvoyer ».',
     );
     return '$_temp0';
   }
@@ -10337,7 +10336,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feeControlSheetOpenRecord => 'Ouvrir la fiche complète';
 
   @override
-  String get feeControlSheetUnmark => 'Retirer des renvois';
+  String get feeControlSheetUnmark => 'Lever la marque';
 
   @override
   String feeControlSheetMarked(String name) {
@@ -10346,7 +10345,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String feeControlSheetUnmarked(String name) {
-    return '$name retiré des renvois.';
+    return 'Marque de $name levée.';
   }
 
   @override
@@ -31210,4 +31209,112 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String recoveryLiftTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lever $count marques',
+      one: 'Lever la marque',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveryLiftHint => 'La levée reste au dossier, avec son motif.';
+
+  @override
+  String get recoveryLiftField => 'Motif de la levée';
+
+  @override
+  String get recoveryLiftRequired => 'Indiquez le motif de la levée.';
+
+  @override
+  String get recoveryLiftConfirm => 'Lever';
+
+  @override
+  String get recoveryMarkSuspended => 'Renvoi suspendu : promesse en cours';
+
+  @override
+  String get recoveryPromiseSection => 'Promesse de paiement';
+
+  @override
+  String get recoveryPromiseNone => 'Aucune promesse en cours.';
+
+  @override
+  String recoveryPromiseFor(String date) {
+    return 'Promis pour le $date';
+  }
+
+  @override
+  String recoveryPromiseAmount(String amount) {
+    return 'Montant promis : $amount';
+  }
+
+  @override
+  String get recoveryPromiseStateInForce => 'En vigueur';
+
+  @override
+  String get recoveryPromiseStateBroken => 'Promesse non tenue';
+
+  @override
+  String get recoveryPromiseStateKept => 'Tenue';
+
+  @override
+  String get recoveryPromiseAdd => 'Enregistrer une promesse';
+
+  @override
+  String get recoveryPromiseEdit => 'Modifier la promesse';
+
+  @override
+  String get recoveryPromiseCancel => 'Annuler la promesse';
+
+  @override
+  String get recoveryPromiseDialogTitle => 'Promesse de paiement';
+
+  @override
+  String get recoveryPromiseDialogHint =>
+      'Tant que la date n\'est pas passée, l\'élève sort des élèves à relancer et sa marque « à renvoyer » est suspendue.';
+
+  @override
+  String get recoveryPromiseDateLabel => 'Date promise';
+
+  @override
+  String get recoveryPromiseDateRequired => 'Choisissez la date promise.';
+
+  @override
+  String recoveryPromiseAmountLabel(String currency) {
+    return 'Montant promis en $currency (facultatif)';
+  }
+
+  @override
+  String get recoveryPromiseAmountInvalid => 'Montant illisible.';
+
+  @override
+  String get recoveryPromiseNoteLabel => 'Note (facultative)';
+
+  @override
+  String get recoveryPromiseSave => 'Enregistrer';
+
+  @override
+  String get recoveryPromiseSaved => 'Promesse enregistrée.';
+
+  @override
+  String get recoveryPromiseCancelled => 'Promesse annulée.';
+
+  @override
+  String get recoveryPromiseCancelField =>
+      'Motif de l\'annulation (facultatif)';
+
+  @override
+  String get recoveryFollowUpErrorPast => 'La date promise est déjà passée.';
+
+  @override
+  String get recoveryFollowUpErrorReason =>
+      'Indiquez un motif de 200 caractères au plus.';
+
+  @override
+  String get recoveryFollowUpErrorStorage =>
+      'Le geste n\'a pas pu être enregistré sur cet appareil.';
 }

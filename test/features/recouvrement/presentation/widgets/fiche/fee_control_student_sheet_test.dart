@@ -204,10 +204,12 @@ void main() {
     expect(records, 1);
   });
 
-  testWidgets('déjà marqué : le bouton propose de retirer', (tester) async {
+  testWidgets('déjà marqué : le bouton propose de lever la marque', (
+    tester,
+  ) async {
     await pumpSheet(tester, row: buildRow(), marked: true);
 
-    expect(find.text('Retirer des renvois'), findsOneWidget);
+    expect(find.text('Lever la marque'), findsOneWidget);
     expect(find.text('Marquer à renvoyer'), findsNothing);
   });
 
