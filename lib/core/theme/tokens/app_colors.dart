@@ -1147,6 +1147,19 @@ class AppColors {
   /// L'ombre des panneaux (bleu profond 7 %).
   static const rtbPanelShadow = Color(0x120E2D42);
 
+  /// Ombre d'une carte soulevée au survol (podium, classe en préparation).
+  static const rtbHoverShadow = Color(0x260E2D42);
+
+  /// Sans ombre : même teinte, opacité nulle (l'ombre s'estompe sans gris).
+  static const rtbHoverShadowNone = Color(0x000E2D42);
+
+  /// Le reflet qui passe sur la carte du 1er, et ses bords transparents.
+  /// Fond d'une ligne ou d'une cellule survolée : elle s'éclaire.
+  static const rtbHoverWash = Color(0xFFF4F7FA);
+
+  static const rtbShine = Color(0x73FFFFFF);
+  static const rtbShineClear = Color(0x00FFFFFF);
+
   /// L'ombre de la case choisie.
   static const rtbSelectedShadow = Color(0x52C8902F);
 }

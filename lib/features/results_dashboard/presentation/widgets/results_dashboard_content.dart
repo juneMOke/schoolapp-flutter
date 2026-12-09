@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -105,13 +106,16 @@ class ResultsDashboardContent extends StatelessWidget {
         ),
         if (!header.vide && (canClose || canReopen)) ...[
           const SizedBox(height: AppDimensions.spacingM),
-          ResultsClosureSection(
-            key: closureKey,
-            academicYearId: state.academicYearId!,
-            dashboard: dashboard,
-            canClose: canClose,
-            canReopen: canReopen,
-            onChanged: () => context.read<ResultsDashboardCubit>().retry(),
+          EteeloEntrance(
+            index: 7,
+            child: ResultsClosureSection(
+              key: closureKey,
+              academicYearId: state.academicYearId!,
+              dashboard: dashboard,
+              canClose: canClose,
+              canReopen: canReopen,
+              onChanged: () => context.read<ResultsDashboardCubit>().retry(),
+            ),
           ),
         ],
       ],

@@ -404,5 +404,10 @@ class AppColors {
   static const rtbAreaBottom = tokens.AppColors.rtbAreaBottom;
   static const rtbSelectionBand = tokens.AppColors.rtbSelectionBand;
   static const rtbPanelShadow = tokens.AppColors.rtbPanelShadow;
+  static const rtbHoverShadow = tokens.AppColors.rtbHoverShadow;
+  static const rtbHoverShadowNone = tokens.AppColors.rtbHoverShadowNone;
+  static const rtbHoverWash = tokens.AppColors.rtbHoverWash;
+  static const rtbShine = tokens.AppColors.rtbShine;
+  static const rtbShineClear = tokens.AppColors.rtbShineClear;
   static const rtbSelectedShadow = tokens.AppColors.rtbSelectedShadow;
 }

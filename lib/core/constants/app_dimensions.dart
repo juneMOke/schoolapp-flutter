@@ -2255,6 +2255,15 @@ class AppDimensions {
   /// Le pourcentage au centre de l'anneau de préparation (maquette).
   static const rtbRingLabel = 18.0;
 
+  /// Une carte soulevée au survol : hauteur, flou et décalage de l'ombre.
+  static const rtbHoverLift = 3.0;
+  static const rtbHoverShadowBlur = 16.0;
+  static const rtbHoverShadowY = 6.0;
+
+  /// Le chevron d'une ligne de classement glisse de tant au survol.
+  static const rtbChevronSlide = 3.0;
+  static const rtbChevronSize = 24.0;
+
   /// Le panneau de l'anneau sur poste : assez large pour « 11 / 18 classes
   /// prêtes » sur une ligne.
   static const rtbPrepPanelWidth = 300.0;

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_blocks.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_hover.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -43,49 +45,69 @@ class ResultsDetailRow extends StatelessWidget {
             ResultsFormat.whole(line.tauxReussite),
           );
     final gauge = _ThresholdGauge(value: value, seuil: seuil, color: color);
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppDimensions.rtbCellRadius),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          minHeight: AppDimensions.minTouchTarget,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            vertical: AppDimensions.spacingS - AppDimensions.spacingXS / 2,
-            horizontal: AppDimensions.spacingXS,
+    final motion = resultsMotion(context);
+    return ResultsHover(
+      builder: (context, hovered) => InkWell(
+        onTap: onTap,
+        hoverColor: AppColors.rtbHoverWash,
+        borderRadius: BorderRadius.circular(AppDimensions.rtbCellRadius),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AppDimensions.minTouchTarget,
           ),
-          child: Row(
-            children: [
-              if (inline) ...[
-                SizedBox(
-                  width: AppDimensions.rtbDetailLabelWidth,
-                  child: _label(l10n, sub),
-                ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              vertical: AppDimensions.spacingS - AppDimensions.spacingXS / 2,
+              horizontal: AppDimensions.spacingXS,
+            ),
+            child: Row(
+              children: [
+                if (inline) ...[
+                  SizedBox(
+                    width: AppDimensions.rtbDetailLabelWidth,
+                    child: _label(l10n, sub),
+                  ),
+                  const SizedBox(width: AppDimensions.spacingM),
+                  Expanded(child: gauge),
+                ] else
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _label(l10n, sub),
+                        const SizedBox(height: AppDimensions.spacingXS),
+                        gauge,
+                      ],
+                    ),
+                  ),
                 const SizedBox(width: AppDimensions.spacingM),
-                Expanded(child: gauge),
-              ] else
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _label(l10n, sub),
-                      const SizedBox(height: AppDimensions.spacingXS),
-                      gauge,
-                    ],
+                Text(
+                  value == null ? '—' : '${ResultsFormat.whole(value)} %',
+                  style: AppTextStyles.bodyStrong.copyWith(
+                    color: color,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
-              const SizedBox(width: AppDimensions.spacingM),
-              Text(
-                value == null ? '—' : '${ResultsFormat.whole(value)} %',
-                style: AppTextStyles.bodyStrong.copyWith(
-                  color: color,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-              ),
-              if (onTap != null)
-                const Icon(Icons.chevron_right, color: AppColors.textMuted),
-            ],
+                if (onTap != null)
+                  AnimatedSlide(
+                    offset: Offset(
+                      hovered && motion
+                          ? AppDimensions.rtbChevronSlide /
+                                AppDimensions.rtbChevronSize
+                          : 0,
+                      0,
+                    ),
+                    duration: motion ? AppMotion.fast : Duration.zero,
+                    child: Icon(
+                      Icons.chevron_right,
+                      size: AppDimensions.rtbChevronSize,
+                      color: hovered
+                          ? AppColors.bleuProfond
+                          : AppColors.textMuted,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

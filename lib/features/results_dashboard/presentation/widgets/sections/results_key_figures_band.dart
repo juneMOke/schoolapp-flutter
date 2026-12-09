@@ -3,8 +3,10 @@ import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_hover.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -166,68 +168,72 @@ class _FigureCell extends StatelessWidget {
       color: figure.value == null ? AppColors.textMuted : figure.color,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
-    return Semantics(
-      container: true,
-      child: Padding(
-        padding: EdgeInsets.all(
-          compact
-              ? AppDimensions.spacingM - AppDimensions.spacingXS
-              : AppDimensions.spacingM + AppDimensions.spacingXS,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              figure.label,
-              style: AppTextStyles.caption.copyWith(
-                color: AppColors.textSecondary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: AppDimensions.spacingXS),
-            Wrap(
-              crossAxisAlignment: WrapCrossAlignment.end,
-              spacing: AppDimensions.spacingXS,
-              children: [
-                ResultsCount(
-                  value: figure.value,
-                  format: (v) => ResultsFormat.whole(v),
-                  style: valueStyle,
+    return ResultsHover(
+      builder: (context, hovered) => Semantics(
+        container: true,
+        child: AnimatedContainer(
+          duration: resultsMotion(context) ? AppMotion.fast : Duration.zero,
+          color: hovered ? AppColors.rtbHoverWash : AppColors.surfaceRaised,
+          padding: EdgeInsets.all(
+            compact
+                ? AppDimensions.spacingM - AppDimensions.spacingXS
+                : AppDimensions.spacingM + AppDimensions.spacingXS,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                figure.label,
+                style: AppTextStyles.caption.copyWith(
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w600,
                 ),
-                if (figure.value != null)
-                  Padding(
-                    padding: const EdgeInsets.only(
-                      bottom: AppDimensions.spacingXS,
-                    ),
-                    child: Text(
-                      figure.unit,
-                      style: AppTextStyles.body.copyWith(
-                        color: AppColors.textSecondary,
+              ),
+              const SizedBox(height: AppDimensions.spacingXS),
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.end,
+                spacing: AppDimensions.spacingXS,
+                children: [
+                  ResultsCount(
+                    value: figure.value,
+                    format: (v) => ResultsFormat.whole(v),
+                    style: valueStyle,
+                  ),
+                  if (figure.value != null)
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        bottom: AppDimensions.spacingXS,
+                      ),
+                      child: Text(
+                        figure.unit,
+                        style: AppTextStyles.body.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppDimensions.spacingS),
-            ResultsGauge(
-              percent: figure.gauge,
-              color: figure.gaugeColor ?? figure.color,
-              height: AppDimensions.rtbKeyFigureBar,
-            ),
-            if (figure.chip != null) ...[
-              const SizedBox(height: AppDimensions.spacingS),
-              figure.chip!,
-            ],
-            if (figure.note != null) ...[
-              const SizedBox(height: AppDimensions.spacingS),
-              Text(
-                figure.note!,
-                style: AppTextStyles.caption.copyWith(
-                  color: AppColors.textMuted,
-                ),
+                ],
               ),
+              const SizedBox(height: AppDimensions.spacingS),
+              ResultsGauge(
+                percent: figure.gauge,
+                color: figure.gaugeColor ?? figure.color,
+                height: AppDimensions.rtbKeyFigureBar,
+              ),
+              if (figure.chip != null) ...[
+                const SizedBox(height: AppDimensions.spacingS),
+                figure.chip!,
+              ],
+              if (figure.note != null) ...[
+                const SizedBox(height: AppDimensions.spacingS),
+                Text(
+                  figure.note!,
+                  style: AppTextStyles.caption.copyWith(
+                    color: AppColors.textMuted,
+                  ),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

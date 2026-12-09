@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_blocks.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_hover.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -71,32 +72,42 @@ class ResultsHistogram extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: AppDimensions.spacingXS),
-                            TweenAnimationBuilder<double>(
-                              tween: Tween(begin: motion ? 0 : 1, end: 1),
-                              duration: motion
-                                  ? AppMotion.entranceSlow
-                                  : Duration.zero,
-                              curve: AppMotion.outCurve,
-                              builder: (context, f, _) => Container(
-                                height: most == 0
-                                    ? AppDimensions.rtbHistogramMinBar
-                                    : (AppDimensions.rtbHistogramHeight *
-                                              b.eleves /
-                                              most *
-                                              f)
-                                          .clamp(
-                                            AppDimensions.rtbHistogramMinBar,
-                                            AppDimensions.rtbHistogramHeight,
-                                          ),
-                                decoration: BoxDecoration(
-                                  color: _colorOf(b),
-                                  borderRadius: const BorderRadius.vertical(
-                                    top: Radius.circular(
-                                      AppDimensions.rtbHistogramBarRadius,
+                            ResultsHover(
+                              builder: (context, hovered) =>
+                                  TweenAnimationBuilder<double>(
+                                    tween: Tween(begin: motion ? 0 : 1, end: 1),
+                                    duration: motion
+                                        ? AppMotion.entranceSlow
+                                        : Duration.zero,
+                                    curve: AppMotion.outCurve,
+                                    builder: (context, f, _) => Container(
+                                      height: most == 0
+                                          ? AppDimensions.rtbHistogramMinBar
+                                          : (AppDimensions.rtbHistogramHeight *
+                                                    b.eleves /
+                                                    most *
+                                                    f)
+                                                .clamp(
+                                                  AppDimensions
+                                                      .rtbHistogramMinBar,
+                                                  AppDimensions
+                                                      .rtbHistogramHeight,
+                                                ),
+                                      decoration: BoxDecoration(
+                                        // La barre survolée s'éclaircit.
+                                        color: hovered && b.eleves > 0
+                                            ? _colorOf(b).withValues(alpha: 0.7)
+                                            : _colorOf(b),
+                                        borderRadius:
+                                            const BorderRadius.vertical(
+                                              top: Radius.circular(
+                                                AppDimensions
+                                                    .rtbHistogramBarRadius,
+                                              ),
+                                            ),
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ),
                             ),
                             const SizedBox(height: AppDimensions.spacingXS),
                             FittedBox(

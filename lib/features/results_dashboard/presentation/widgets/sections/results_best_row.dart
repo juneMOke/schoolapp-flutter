@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_hover.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -46,67 +48,71 @@ class ResultsBestRow extends StatelessWidget {
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
-    return Container(
-      constraints: const BoxConstraints(
-        minHeight: AppDimensions.minTouchTarget,
-      ),
-      padding: const EdgeInsets.symmetric(
-        vertical: AppDimensions.spacingS + AppDimensions.spacingXS / 2,
-        horizontal: AppDimensions.spacingS,
-      ),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.border)),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: AppDimensions.rtbBestRankColumn,
-            child: Text(
-              place == null ? '—' : l10n.rtbPlace(place),
-              style: AppTextStyles.bodyStrong.copyWith(
-                color: AppColors.textMuted,
-                fontWeight: FontWeight.w700,
+    return ResultsHover(
+      builder: (context, hovered) => AnimatedContainer(
+        duration: resultsMotion(context) ? AppMotion.fast : Duration.zero,
+        constraints: const BoxConstraints(
+          minHeight: AppDimensions.minTouchTarget,
+        ),
+        padding: const EdgeInsets.symmetric(
+          vertical: AppDimensions.spacingS + AppDimensions.spacingXS / 2,
+          horizontal: AppDimensions.spacingS,
+        ),
+        decoration: BoxDecoration(
+          color: hovered ? AppColors.rtbHoverWash : AppColors.surfaceRaised,
+          border: const Border(bottom: BorderSide(color: AppColors.border)),
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: AppDimensions.rtbBestRankColumn,
+              child: Text(
+                place == null ? '—' : l10n.rtbPlace(place),
+                style: AppTextStyles.bodyStrong.copyWith(
+                  color: AppColors.textMuted,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  student.fullName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodyStrong.copyWith(
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                if (classe != null && classe.isNotEmpty)
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Text(
-                    classe,
+                    student.fullName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.caption.copyWith(
-                      color: AppColors.textMuted,
+                    style: AppTextStyles.bodyStrong.copyWith(
+                      color: AppColors.textPrimary,
                     ),
                   ),
+                  if (classe != null && classe.isNotEmpty)
+                    Text(
+                      classe,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.caption.copyWith(
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (delta != null && !stacked) ...[
+              const SizedBox(width: AppDimensions.spacingS),
+              ResultsDeltaChip(delta: delta),
+            ],
+            const SizedBox(width: AppDimensions.spacingM),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                pct,
+                if (delta != null && stacked) ResultsDeltaChip(delta: delta),
               ],
             ),
-          ),
-          if (delta != null && !stacked) ...[
-            const SizedBox(width: AppDimensions.spacingS),
-            ResultsDeltaChip(delta: delta),
           ],
-          const SizedBox(width: AppDimensions.spacingM),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              pct,
-              if (delta != null && stacked) ResultsDeltaChip(delta: delta),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }

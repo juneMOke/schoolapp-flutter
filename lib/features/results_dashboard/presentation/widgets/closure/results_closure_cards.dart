@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_hover.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -19,7 +20,7 @@ class ResultsClassCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final ready = item.prete || item.scellee;
-    return Container(
+    final card = Container(
       padding: const EdgeInsets.all(
         AppDimensions.spacingS + AppDimensions.spacingXS / 2,
       ),
@@ -69,6 +70,7 @@ class ResultsClassCard extends StatelessWidget {
         ],
       ),
     );
+    return ResultsLift(radius: AppDimensions.rtbCellRadius, child: card);
   }
 }
 
