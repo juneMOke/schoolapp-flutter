@@ -22,6 +22,12 @@ Color resultsSeriesColor(int i) => _seriesColors[i % _seriesColors.length];
 /// série, prolongée en pointillés jusqu'à la période en cours ; le seuil ;
 /// la bande or des périodes choisies ; la bulle sombre au toucher.
 class ResultsEvolutionData {
+  /// L'air de part et d'autre de la première et de la dernière période.
+  static const _axisMargin = 0.3;
+
+  /// La demi-largeur de la bande or d'une période choisie.
+  static const _bandHalfWidth = 0.4;
+
   final AppLocalizations l10n;
   final List<ResultsEvolutionSeries> series;
   final List<String> codes;
@@ -109,18 +115,22 @@ class ResultsEvolutionData {
       for (final (x, code) in codes.indexed)
         if (selectedCodes.contains(code)) x,
     ];
+    final minX = -_axisMargin;
+    final maxX = codes.length - 1 + _axisMargin;
     return LineChartData(
-      minX: -0.3,
-      maxX: codes.length - 0.7,
+      minX: minX,
+      maxX: maxX,
       minY: AppDimensions.rtbChartMin,
       maxY: AppDimensions.rtbChartMax,
       lineBarsData: bars,
       rangeAnnotations: RangeAnnotations(
         verticalRangeAnnotations: [
           for (final x in selected)
+            // fl_chart ne rogne pas les bandes : bornées à l'axe, sinon celle
+            // de la première période déborde sur les graduations.
             VerticalRangeAnnotation(
-              x1: x - 0.4,
-              x2: x + 0.4,
+              x1: (x - _bandHalfWidth).clamp(minX, maxX),
+              x2: (x + _bandHalfWidth).clamp(minX, maxX),
               color: AppColors.rtbSelectionBand,
             ),
         ],

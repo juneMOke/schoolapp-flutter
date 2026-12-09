@@ -84,7 +84,16 @@ class _ResultsEvolutionChartState extends State<ResultsEvolutionChart> {
                       backgroundColor: _colorOf(i),
                     ),
                     label: Text(s.libelle),
-                    labelStyle: AppTextStyles.caption,
+                    // Puce neutre : la couleur du thème (terre cuite)
+                    // effaçait la pastille de la série de même teinte.
+                    labelStyle: AppTextStyles.caption.copyWith(
+                      color: _hidden.contains(i)
+                          ? AppColors.textMuted
+                          : AppColors.textPrimary,
+                    ),
+                    selectedColor: AppColors.surfaceRaised,
+                    backgroundColor: AppColors.surface,
+                    side: const BorderSide(color: AppColors.border),
                     materialTapTargetSize: MaterialTapTargetSize.padded,
                     onSelected: series.length < 2
                         ? null
