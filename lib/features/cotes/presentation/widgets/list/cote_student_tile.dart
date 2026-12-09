@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -161,18 +162,22 @@ class CoteStudentTile extends StatelessWidget {
           Positioned(
             right: -AppDimensions.coteStatusBadgeOffset,
             bottom: -AppDimensions.coteStatusBadgeOffset,
-            child: Container(
-              width: AppDimensions.coteStatusBadge,
-              height: AppDimensions.coteStatusBadge,
-              decoration: BoxDecoration(
-                color: invalid ? AppColors.error : AppColors.vertSavane,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.surfaceRaised, width: 2),
-              ),
-              child: Icon(
-                invalid ? Icons.priority_high_rounded : Icons.check_rounded,
-                size: AppDimensions.coteStatusBadgeIcon,
-                color: AppColors.textOnDark,
+            // Le badge saute en apparaissant, et à chaque changement d'état.
+            child: ResultsPop(
+              key: ValueKey(invalid),
+              child: Container(
+                width: AppDimensions.coteStatusBadge,
+                height: AppDimensions.coteStatusBadge,
+                decoration: BoxDecoration(
+                  color: invalid ? AppColors.error : AppColors.vertSavane,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.surfaceRaised, width: 2),
+                ),
+                child: Icon(
+                  invalid ? Icons.priority_high_rounded : Icons.check_rounded,
+                  size: AppDimensions.coteStatusBadgeIcon,
+                  color: AppColors.textOnDark,
+                ),
               ),
             ),
           ),

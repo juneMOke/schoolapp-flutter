@@ -5,14 +5,16 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_domains.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_focus.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_selection.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_units.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_step_board.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_step_labels.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_layout.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_list.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_pickers.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_sheet.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_units_bar.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_stats.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -92,10 +94,9 @@ class _CoteCourseViewState extends State<CoteCourseView> {
     );
   }
 
-  void _select({String? coursId, String? unitId}) {
+  void _select(String coursId) {
     widget.onPlaceChanged?.call();
-    if (unitId != null) widget.selection.unitId = unitId;
-    if (coursId != null) widget.selection.coursId = coursId;
+    widget.selection.coursId = coursId;
   }
 
   @override
@@ -111,8 +112,8 @@ class _CoteCourseViewState extends State<CoteCourseView> {
               previous.cours != current.cours),
       builder: (context, state) {
         if (state is! CoteSaisieReady) return const SizedBox.shrink();
-        final units = CoteCourseUnit.of(state.year);
-        if (units.isEmpty) {
+        final step = state.stepBoard.resolve(widget.selection.unitId);
+        if (step == null) {
           return Text(
             l10n.coteCourseNoUnit,
             style: AppTypography.bodyMedium.copyWith(
@@ -120,103 +121,92 @@ class _CoteCourseViewState extends State<CoteCourseView> {
             ),
           );
         }
-        final progress = {
-          for (final u in units)
-            u.id: CoteCourseProgress.ofUnit(
-              eleves: state.eleves,
-              cours: state.cours,
-              unit: u,
-              cells: state.cells,
-            ),
-        };
-        final unit =
-            units.where((u) => u.id == widget.selection.unitId).firstOrNull ??
-            units.where((u) => progress[u.id]! < 1).firstOrNull ??
-            units.first;
+        final unit = step.unit;
+        final stepName = CoteStepLabels.long(l10n, state.classe, step);
         final students = state.eleves.length;
-        final counts = <CoteCourseCount>[
+        final summaries = {
           for (final c in state.cours)
             if (unit.inputsOf(c).isNotEmpty)
-              (
+              c.coursId: CoteCourseSummary.of(
+                eleves: state.eleves,
                 cours: c,
-                done: CoteCourseProgress.completeOf(
-                  eleves: state.eleves,
-                  cours: c,
-                  unit: unit,
-                  cells: state.cells,
-                ),
+                unit: unit,
+                cells: state.cells,
+              ),
+        };
+        final items = [
+          for (final c in state.cours)
+            if (summaries[c.coursId] case final summary?)
+              CoteCourseItem(
+                cours: c,
+                done: summary.complete,
+                invalid: summary.invalid,
+                max: unit.head.maxFor(c),
               ),
         ];
-        if (counts.isEmpty) return const SizedBox.shrink();
-        final current =
-            counts
-                .where((c) => c.cours.coursId == widget.selection.coursId)
+        if (items.isEmpty) return const SizedBox.shrink();
+        final domains = CoteCourseDomain.of(state.classe, items);
+        // L'ordre du bulletin : celui des domaines.
+        final ordered = [for (final d in domains) ...d.items];
+        final CoteCourseItem current =
+            ordered
+                .where((i) => i.cours.coursId == widget.selection.coursId)
                 .firstOrNull ??
-            counts.where((c) => c.done < students).firstOrNull ??
-            counts.first;
+            ordered.where((i) => !i.completeFor(students)).firstOrNull ??
+            ordered.first;
         final cours = current.cours;
+        final at = ordered.indexOf(current);
+        // Le prochain cours incomplet, dans l'ordre du bulletin (S13).
+        final next = [
+          ...ordered.skip(at + 1),
+          ...ordered.take(at),
+        ].where((i) => !i.completeFor(students)).firstOrNull?.cours;
         final focus = _focusFor(cours, unit, state.eleves);
-        final summary = CoteCourseSummary.of(
-          eleves: state.eleves,
-          cours: cours,
-          unit: unit,
-          cells: state.cells,
-        );
-        void nextCourse() {
-          final i = counts.indexOf(current);
-          _select(coursId: counts[(i + 1) % counts.length].cours.coursId);
-        }
-
-        final unitsBar = CoteUnitsBar(
-          units: [
-            for (final u in units)
-              (
-                id: u.id,
-                label: CoteLabels.unitLong(l10n, state.classe, u.head),
-                progress: progress[u.id]!,
-              ),
-          ],
-          selectedId: unit.id,
-          onSelected: (id) => _select(unitId: id),
-        );
-        final sheet = CoteCourseSheet(
-          state: state,
-          cours: cours,
-          unit: unit,
-          focus: focus,
-          summary: summary,
-          onNextEmpty: () => focus
-              .firstEmpty(
-                (sid, column) =>
-                    state.cells
-                        .cell(sid, cours.coursId, column.id)
-                        ?.countedValue ==
-                    null,
-              )
-              ?.requestFocus(),
-          onNextCourse: nextCourse,
-        );
-        final stats = CoteCourseStats(
-          summary: summary,
-          students: students,
-          showPartialNote: unit.result != null,
-        );
+        final summary = summaries[cours.coursId]!;
+        final replayKey = '${cours.coursId}|${unit.id}';
         return CoteCourseLayout(
-          unitsBar: unitsBar,
-          rail: CoteCourseRail(
-            counts: counts,
+          list: CoteCourseList(
+            domains: domains,
             students: students,
             selectedId: cours.coursId,
-            onSelected: (id) => _select(coursId: id),
+            stepName: stepName,
+            replayKey: unit.id,
+            onSelected: _select,
           ),
-          select: CoteCourseSelect(
-            counts: counts,
+          picker: CoteCoursePicker(
+            domains: domains,
             students: students,
             selectedId: cours.coursId,
-            onSelected: (id) => _select(coursId: id),
+            onSelected: _select,
           ),
-          sheet: sheet,
-          stats: stats,
+          sheet: (layout) => CoteCourseSheet(
+            state: state,
+            cours: cours,
+            unit: unit,
+            stepName: stepName,
+            focus: focus,
+            summary: summary,
+            layout: layout,
+            next: next,
+            onNextEmpty: () => focus
+                .firstEmpty(
+                  (sid, column) =>
+                      state.cells
+                          .cell(sid, cours.coursId, column.id)
+                          ?.countedValue ==
+                      null,
+                )
+                ?.requestFocus(),
+            onGoNext: () {
+              if (next != null) _select(next.coursId);
+            },
+          ),
+          live: CoteCourseStats(
+            summary: summary,
+            students: students,
+            showPartialNote: unit.result != null,
+            replayKey: replayKey,
+          ),
         );
       },
     );

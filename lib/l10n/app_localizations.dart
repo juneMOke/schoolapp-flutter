@@ -45127,6 +45127,439 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline: figures from {date}. They will be updated when the network is back.'**
   String rtbOfflineCopy(String date);
+
+  /// No description provided for @coteBandSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School year {year} · {decoupage} · saved automatically'**
+  String coteBandSubtitle(String year, String decoupage);
+
+  /// No description provided for @coteBandSubtitleNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'School year {year} · saved automatically'**
+  String coteBandSubtitleNoClass(String year);
+
+  /// No description provided for @coteBandDecoupageTrimestres.
+  ///
+  /// In en, this message translates to:
+  /// **'terms'**
+  String get coteBandDecoupageTrimestres;
+
+  /// No description provided for @coteBandDecoupageSemestres.
+  ///
+  /// In en, this message translates to:
+  /// **'semesters'**
+  String get coteBandDecoupageSemestres;
+
+  /// No description provided for @coteBandDecoupageEtapes.
+  ///
+  /// In en, this message translates to:
+  /// **'stages'**
+  String get coteBandDecoupageEtapes;
+
+  /// No description provided for @coteBandTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {classe} · {etape}'**
+  String coteBandTitle(String classe, String etape);
+
+  /// No description provided for @coteBandTitleNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class open'**
+  String get coteBandTitleNoClass;
+
+  /// No description provided for @coteBandStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}}'**
+  String coteBandStudents(int count);
+
+  /// No description provided for @coteBandStepShare.
+  ///
+  /// In en, this message translates to:
+  /// **'of the stage’s grades'**
+  String get coteBandStepShare;
+
+  /// No description provided for @coteBandPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String coteBandPercent(String value);
+
+  /// No description provided for @coteBandSaveIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved automatically'**
+  String get coteBandSaveIdle;
+
+  /// No description provided for @coteModeCourseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By course'**
+  String get coteModeCourseTitle;
+
+  /// No description provided for @coteModeCourseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One course, the whole class'**
+  String get coteModeCourseHint;
+
+  /// No description provided for @coteModeStudentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By student'**
+  String get coteModeStudentTitle;
+
+  /// No description provided for @coteModeStudentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One student’s report card'**
+  String get coteModeStudentHint;
+
+  /// No description provided for @cotePickerTrimester.
+  ///
+  /// In en, this message translates to:
+  /// **'Term'**
+  String get cotePickerTrimester;
+
+  /// No description provided for @cotePickerSemester.
+  ///
+  /// In en, this message translates to:
+  /// **'Semester'**
+  String get cotePickerSemester;
+
+  /// No description provided for @cotePickerStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage'**
+  String get cotePickerStep;
+
+  /// No description provided for @coteStepPeriodLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{numero, plural, =1{1st period} =2{2nd period} other{Period {numero}}}'**
+  String coteStepPeriodLong(int numero);
+
+  /// No description provided for @coteStepExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam'**
+  String get coteStepExam;
+
+  /// No description provided for @coteStepExamOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam · {group}'**
+  String coteStepExamOf(String group);
+
+  /// No description provided for @coteStepSaisi.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}% entered'**
+  String coteStepSaisi(String value);
+
+  /// No description provided for @coteStepSaisiExam.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}% entered · out of 2 × the maximum'**
+  String coteStepSaisiExam(String value);
+
+  /// No description provided for @coteStepStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get coteStepStatusClosed;
+
+  /// No description provided for @coteStepStatusClosedGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get coteStepStatusClosedGroup;
+
+  /// No description provided for @coteStepStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get coteStepStatusOpen;
+
+  /// No description provided for @coteStepStatusCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get coteStepStatusCurrent;
+
+  /// No description provided for @coteStepStatusUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get coteStepStatusUpcoming;
+
+  /// No description provided for @coteClosedBannerLead.
+  ///
+  /// In en, this message translates to:
+  /// **'{etape} closed.'**
+  String coteClosedBannerLead(String etape);
+
+  /// No description provided for @coteClosedBannerText.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades are locked. To correct them, the management reopens the stage from the dashboard.'**
+  String get coteClosedBannerText;
+
+  /// No description provided for @coteClosedBannerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get coteClosedBannerAction;
+
+  /// No description provided for @coteCourseListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses'**
+  String get coteCourseListTitle;
+
+  /// No description provided for @coteCourseListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{etape} · by domain'**
+  String coteCourseListSubtitle(String etape);
+
+  /// No description provided for @coteCourseListDoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'complete courses'**
+  String get coteCourseListDoneLabel;
+
+  /// No description provided for @coteCourseListDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total}'**
+  String coteCourseListDone(int done, int total);
+
+  /// No description provided for @coteCourseFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get coteCourseFilterAll;
+
+  /// No description provided for @coteCourseFilterIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete'**
+  String get coteCourseFilterIncomplete;
+
+  /// No description provided for @coteCourseFilterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Every course of this step is complete.'**
+  String get coteCourseFilterEmpty;
+
+  /// No description provided for @coteCourseOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'out of {max}'**
+  String coteCourseOutOf(int max);
+
+  /// No description provided for @coteCourseInvalidCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 out of range} other{{count} out of range}}'**
+  String coteCourseInvalidCount(int count);
+
+  /// No description provided for @coteCourseDomainOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other courses'**
+  String get coteCourseDomainOther;
+
+  /// No description provided for @coteCourseCompleteSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{branche}, complete'**
+  String coteCourseCompleteSemantics(String branche);
+
+  /// No description provided for @coteCourseSheetHead.
+  ///
+  /// In en, this message translates to:
+  /// **'{branche} · {etape}'**
+  String coteCourseSheetHead(String branche, String etape);
+
+  /// No description provided for @coteCourseSheetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of {max} · {done} / {total} entered'**
+  String coteCourseSheetSub(int max, int done, int total);
+
+  /// No description provided for @coteCourseHelpLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the mark then press '**
+  String get coteCourseHelpLead;
+
+  /// No description provided for @coteCourseHelpKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get coteCourseHelpKey;
+
+  /// No description provided for @coteCourseHelpTail.
+  ///
+  /// In en, this message translates to:
+  /// **' to move to the next student. Commas are accepted (12,5).'**
+  String get coteCourseHelpTail;
+
+  /// No description provided for @coteCourseNextEmptyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Next empty box · {name}'**
+  String coteCourseNextEmptyShort(String name);
+
+  /// No description provided for @coteCourseColNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{etape} · out of {max}'**
+  String coteCourseColNote(String etape, int max);
+
+  /// No description provided for @coteCourseColBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark / maximum'**
+  String get coteCourseColBar;
+
+  /// No description provided for @coteCourseStateEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered'**
+  String get coteCourseStateEntered;
+
+  /// No description provided for @coteCourseStateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of range'**
+  String get coteCourseStateInvalid;
+
+  /// No description provided for @coteCourseRangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'mark from 0 to {max}'**
+  String coteCourseRangeHint(int max);
+
+  /// No description provided for @coteCourseCompleteGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {next}'**
+  String coteCourseCompleteGo(String next);
+
+  /// No description provided for @coteRibbonEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered'**
+  String get coteRibbonEntered;
+
+  /// No description provided for @coteRibbonAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get coteRibbonAverage;
+
+  /// No description provided for @coteRibbonHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest'**
+  String get coteRibbonHigh;
+
+  /// No description provided for @coteRibbonLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest'**
+  String get coteRibbonLow;
+
+  /// No description provided for @coteRibbonBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Below half'**
+  String get coteRibbonBelow;
+
+  /// No description provided for @coteRibbonOf.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {total}'**
+  String coteRibbonOf(int total);
+
+  /// No description provided for @coteRibbonSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} entered, average {average}, highest {high}, lowest {low}, {below} below half'**
+  String coteRibbonSemantics(
+    int done,
+    int total,
+    String average,
+    String high,
+    String low,
+    int below,
+  );
+
+  /// No description provided for @coteLiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get coteLiveTitle;
+
+  /// No description provided for @coteLiveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{branche} · {etape}'**
+  String coteLiveSubtitle(String branche, String etape);
+
+  /// No description provided for @coteCourseKpiLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest'**
+  String get coteCourseKpiLow;
+
+  /// No description provided for @coteLiveBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student below {half} / {max}} other{{count} students below {half} / {max}}}'**
+  String coteLiveBelow(int count, String half, int max);
+
+  /// No description provided for @coteLiveNoneBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'No student below half'**
+  String get coteLiveNoneBelow;
+
+  /// No description provided for @coteCourseOptionDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} · out of {max}'**
+  String coteCourseOptionDetail(int done, int total, int max);
+
+  /// No description provided for @coteCourseLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get coteCourseLocked;
+
+  /// No description provided for @coteCourseCompleteLead.
+  ///
+  /// In en, this message translates to:
+  /// **'{branche} complete'**
+  String coteCourseCompleteLead(String branche);
+
+  /// No description provided for @coteCourseCompleteNext.
+  ///
+  /// In en, this message translates to:
+  /// **'for {etape}. Next course: {next}'**
+  String coteCourseCompleteNext(String etape, String next);
+
+  /// No description provided for @coteCourseCompleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'for {etape}. Every course of the step is entered.'**
+  String coteCourseCompleteAll(String etape);
 }
 
 class _AppLocalizationsDelegate

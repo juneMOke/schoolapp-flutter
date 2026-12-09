@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/keyboard/route_key_shortcut.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
@@ -39,6 +40,12 @@ class _CoteBulletinCardState extends State<CoteBulletinCard> {
 
   /// Un élève après l'autre, on garde les mêmes rubriques ouvertes.
   Set<String> _collapsed = const {};
+
+  /// Le rang de l'élève affiché : le suivant glisse depuis la droite, le
+  /// précédent depuis la gauche.
+  int? _shownIndex;
+  bool _fromStart = false;
+  bool _slides = false;
 
   void _toggleRubrique(String id) {
     setState(() {
@@ -119,10 +126,8 @@ class _CoteBulletinCardState extends State<CoteBulletinCard> {
   Widget _card() {
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: AppColors.surfaceRaised,
-        borderRadius: AppRadius.brLg,
-        border: Border.all(color: AppColors.border),
+      decoration: ResultsPanel.decoration(
+        radius: AppDimensions.rtbBannerRadius,
       ),
       child: BlocConsumer<CoteSaisieBloc, CoteSaisieState>(
         listenWhen: (previous, current) => _gridChanged(previous, current),
@@ -137,34 +142,48 @@ class _CoteBulletinCardState extends State<CoteBulletinCard> {
         buildWhen: _gridChanged,
         builder: (context, state) {
           if (state is! CoteSaisieReady) return const SizedBox.shrink();
+          // Le premier bulletin entre avec la page ; seul un autre élève
+          // glisse.
+          final index = state.currentIndex;
+          if (index != _shownIndex) {
+            _slides = _shownIndex != null;
+            _fromStart = _shownIndex != null && index < _shownIndex!;
+            _shownIndex = index;
+          }
           return LayoutBuilder(
             builder: (context, constraints) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  CoteBulletinHeader(
-                    classroomName: widget.classroomName,
-                    onStepped: _stepped,
-                  ),
-                  CoteBulletinLegend(
-                    columns: state.columns,
-                    enterMove: _enterMove,
-                    showKeyboardHelp:
-                        constraints.maxWidth >= AppBreakpoints.coteGridPhoneMax,
-                    onToggleEnter: () => setState(
-                      () => _enterMove = _enterMove == CoteMove.down
-                          ? CoteMove.right
-                          : CoteMove.down,
+              return ResultsSlideIn(
+                key: ValueKey(state.currentId),
+                enabled: _slides,
+                fromStart: _fromStart,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CoteBulletinHeader(
+                      classroomName: widget.classroomName,
+                      onStepped: _stepped,
                     ),
-                  ),
-                  CoteGrid(
-                    key: _gridKey,
-                    enterMove: _enterMove,
-                    collapsed: _collapsed,
-                    onToggleRubrique: _toggleRubrique,
-                  ),
-                  CoteBulletinFooter(onStepped: _stepped),
-                ],
+                    CoteBulletinLegend(
+                      columns: state.columns,
+                      enterMove: _enterMove,
+                      showKeyboardHelp:
+                          constraints.maxWidth >=
+                          AppBreakpoints.coteGridPhoneMax,
+                      onToggleEnter: () => setState(
+                        () => _enterMove = _enterMove == CoteMove.down
+                            ? CoteMove.right
+                            : CoteMove.down,
+                      ),
+                    ),
+                    CoteGrid(
+                      key: _gridKey,
+                      enterMove: _enterMove,
+                      collapsed: _collapsed,
+                      onToggleRubrique: _toggleRubrique,
+                    ),
+                    CoteBulletinFooter(onStepped: _stepped),
+                  ],
+                ),
               );
             },
           );

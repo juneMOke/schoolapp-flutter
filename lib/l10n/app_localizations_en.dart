@@ -29899,4 +29899,309 @@ class AppLocalizationsEn extends AppLocalizations {
   String rtbOfflineCopy(String date) {
     return 'Offline: figures from $date. They will be updated when the network is back.';
   }
+
+  @override
+  String coteBandSubtitle(String year, String decoupage) {
+    return 'School year $year · $decoupage · saved automatically';
+  }
+
+  @override
+  String coteBandSubtitleNoClass(String year) {
+    return 'School year $year · saved automatically';
+  }
+
+  @override
+  String get coteBandDecoupageTrimestres => 'terms';
+
+  @override
+  String get coteBandDecoupageSemestres => 'semesters';
+
+  @override
+  String get coteBandDecoupageEtapes => 'stages';
+
+  @override
+  String coteBandTitle(String classe, String etape) {
+    return 'Class $classe · $etape';
+  }
+
+  @override
+  String get coteBandTitleNoClass => 'No class open';
+
+  @override
+  String coteBandStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coteBandStepShare => 'of the stage’s grades';
+
+  @override
+  String coteBandPercent(String value) {
+    return '$value%';
+  }
+
+  @override
+  String get coteBandSaveIdle => 'Saved automatically';
+
+  @override
+  String get coteModeCourseTitle => 'By course';
+
+  @override
+  String get coteModeCourseHint => 'One course, the whole class';
+
+  @override
+  String get coteModeStudentTitle => 'By student';
+
+  @override
+  String get coteModeStudentHint => 'One student’s report card';
+
+  @override
+  String get cotePickerTrimester => 'Term';
+
+  @override
+  String get cotePickerSemester => 'Semester';
+
+  @override
+  String get cotePickerStep => 'Stage';
+
+  @override
+  String coteStepPeriodLong(int numero) {
+    String _temp0 = intl.Intl.pluralLogic(
+      numero,
+      locale: localeName,
+      other: 'Period $numero',
+      two: '2nd period',
+      one: '1st period',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coteStepExam => 'Exam';
+
+  @override
+  String coteStepExamOf(String group) {
+    return 'Exam · $group';
+  }
+
+  @override
+  String coteStepSaisi(String value) {
+    return '$value% entered';
+  }
+
+  @override
+  String coteStepSaisiExam(String value) {
+    return '$value% entered · out of 2 × the maximum';
+  }
+
+  @override
+  String get coteStepStatusClosed => 'Closed';
+
+  @override
+  String get coteStepStatusClosedGroup => 'Closed';
+
+  @override
+  String get coteStepStatusOpen => 'Open';
+
+  @override
+  String get coteStepStatusCurrent => 'In progress';
+
+  @override
+  String get coteStepStatusUpcoming => 'Upcoming';
+
+  @override
+  String coteClosedBannerLead(String etape) {
+    return '$etape closed.';
+  }
+
+  @override
+  String get coteClosedBannerText =>
+      'Grades are locked. To correct them, the management reopens the stage from the dashboard.';
+
+  @override
+  String get coteClosedBannerAction => 'Dashboard';
+
+  @override
+  String get coteCourseListTitle => 'Courses';
+
+  @override
+  String coteCourseListSubtitle(String etape) {
+    return '$etape · by domain';
+  }
+
+  @override
+  String get coteCourseListDoneLabel => 'complete courses';
+
+  @override
+  String coteCourseListDone(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get coteCourseFilterAll => 'All';
+
+  @override
+  String get coteCourseFilterIncomplete => 'Incomplete';
+
+  @override
+  String get coteCourseFilterEmpty => 'Every course of this step is complete.';
+
+  @override
+  String coteCourseOutOf(int max) {
+    return 'out of $max';
+  }
+
+  @override
+  String coteCourseInvalidCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count out of range',
+      one: '1 out of range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coteCourseDomainOther => 'Other courses';
+
+  @override
+  String coteCourseCompleteSemantics(String branche) {
+    return '$branche, complete';
+  }
+
+  @override
+  String coteCourseSheetHead(String branche, String etape) {
+    return '$branche · $etape';
+  }
+
+  @override
+  String coteCourseSheetSub(int max, int done, int total) {
+    return 'Out of $max · $done / $total entered';
+  }
+
+  @override
+  String get coteCourseHelpLead => 'Type the mark then press ';
+
+  @override
+  String get coteCourseHelpKey => 'Enter';
+
+  @override
+  String get coteCourseHelpTail =>
+      ' to move to the next student. Commas are accepted (12,5).';
+
+  @override
+  String coteCourseNextEmptyShort(String name) {
+    return 'Next empty box · $name';
+  }
+
+  @override
+  String coteCourseColNote(String etape, int max) {
+    return '$etape · out of $max';
+  }
+
+  @override
+  String get coteCourseColBar => 'Mark / maximum';
+
+  @override
+  String get coteCourseStateEntered => 'Entered';
+
+  @override
+  String get coteCourseStateInvalid => 'Out of range';
+
+  @override
+  String coteCourseRangeHint(int max) {
+    return 'mark from 0 to $max';
+  }
+
+  @override
+  String coteCourseCompleteGo(String next) {
+    return 'Go to $next';
+  }
+
+  @override
+  String get coteRibbonEntered => 'Entered';
+
+  @override
+  String get coteRibbonAverage => 'Average';
+
+  @override
+  String get coteRibbonHigh => 'Highest';
+
+  @override
+  String get coteRibbonLow => 'Lowest';
+
+  @override
+  String get coteRibbonBelow => 'Below half';
+
+  @override
+  String coteRibbonOf(int total) {
+    return '/ $total';
+  }
+
+  @override
+  String coteRibbonSemantics(
+    int done,
+    int total,
+    String average,
+    String high,
+    String low,
+    int below,
+  ) {
+    return '$done of $total entered, average $average, highest $high, lowest $low, $below below half';
+  }
+
+  @override
+  String get coteLiveTitle => 'Live';
+
+  @override
+  String coteLiveSubtitle(String branche, String etape) {
+    return '$branche · $etape';
+  }
+
+  @override
+  String get coteCourseKpiLow => 'Lowest';
+
+  @override
+  String coteLiveBelow(int count, String half, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students below $half / $max',
+      one: '1 student below $half / $max',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coteLiveNoneBelow => 'No student below half';
+
+  @override
+  String coteCourseOptionDetail(int done, int total, int max) {
+    return '$done / $total · out of $max';
+  }
+
+  @override
+  String get coteCourseLocked => 'Closed';
+
+  @override
+  String coteCourseCompleteLead(String branche) {
+    return '$branche complete';
+  }
+
+  @override
+  String coteCourseCompleteNext(String etape, String next) {
+    return 'for $etape. Next course: $next';
+  }
+
+  @override
+  String coteCourseCompleteAll(String etape) {
+    return 'for $etape. Every course of the step is entered.';
+  }
 }

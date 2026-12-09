@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_stats_card.dart';
 import 'package:school_app_flutter/core/components/charts/bar_chart_item.dart';
 import 'package:school_app_flutter/core/components/charts/cycle_bar_chart.dart';
@@ -21,11 +23,15 @@ class CoteCourseStats extends StatelessWidget {
   final int students;
   final bool showPartialNote;
 
+  /// Un autre cours : les tuiles arrivent l'une après l'autre.
+  final Object replayKey;
+
   const CoteCourseStats({
     super.key,
     required this.summary,
     required this.students,
     required this.showPartialNote,
+    required this.replayKey,
   });
 
   static const _softPercent = 12;
@@ -35,6 +41,8 @@ class CoteCourseStats extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final average = summary.averagePercent;
     final best = summary.bestCentis;
+    final low = summary.lowestCentis;
+    final max = summary.maxCentis ~/ 100;
     EteeloKpiCardData card(
       String label,
       String value,
@@ -51,59 +59,112 @@ class CoteCourseStats extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EteeloKpiBand(
-          cards: [
-            card(
-              l10n.coteCourseKpiComplete,
-              l10n.coteCourseCount(summary.complete, students),
-              DashboardSense.attendu,
-              Icons.task_alt_rounded,
-            ),
-            card(
-              l10n.coteCourseKpiAverage,
-              average == null
-                  ? '—'
-                  : l10n.palmaresPercentValue(average.round().toString()),
-              DashboardSense.marque,
-              Icons.insights_outlined,
-            ),
-            card(
-              l10n.coteCourseKpiBest,
-              best == null ? '—' : formatCentis(best),
-              DashboardSense.encaisse,
-              Icons.emoji_events_outlined,
-            ),
-            card(
-              l10n.coteCourseKpiBelow,
-              '${summary.below}',
-              AppColors.warning,
-              Icons.trending_down_rounded,
-            ),
-          ],
+        ResultsCascade(
+          index: 0,
+          replayKey: replayKey,
+          child: EteeloKpiBand(
+            key: ValueKey(replayKey),
+            cards: [
+              card(
+                l10n.coteCourseKpiComplete,
+                l10n.coteCourseCount(summary.complete, students),
+                DashboardSense.attendu,
+                Icons.task_alt_rounded,
+              ),
+              card(
+                l10n.coteCourseKpiAverage,
+                average == null
+                    ? '—'
+                    : l10n.palmaresPercentValue(average.round().toString()),
+                DashboardSense.marque,
+                Icons.insights_outlined,
+              ),
+              card(
+                l10n.coteCourseKpiBest,
+                best == null ? '—' : formatCentis(best),
+                DashboardSense.encaisse,
+                Icons.emoji_events_outlined,
+              ),
+              card(
+                l10n.coteCourseKpiLow,
+                low == null ? '—' : formatCentis(low),
+                AppColors.error,
+                Icons.trending_down_rounded,
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: AppSpacing.md),
-        EteeloStatsCard(
-          title: l10n.coteCourseDistribution,
-          subtitle: l10n.coteCourseDistributionSubtitle,
-          icon: Icons.stacked_bar_chart_rounded,
-          tone: DashboardSense.marque,
-          toneStrength: DashboardTones.forceDe(DashboardSense.marque),
-          toneSurface: false,
-          child: CycleBarChart(
-            items: [
-              for (final (i, count) in summary.bins.indexed)
-                BarChartItem(
-                  label: l10n.coteCourseBin(i * width, (i + 1) * width),
-                  value: count.toDouble(),
-                  color: (i + 1) * width <= 50
-                      ? AppColors.terreCuite
-                      : AppColors.bleuArdoise,
+        ResultsCascade(
+          index: 4,
+          replayKey: replayKey,
+          child: Container(
+            padding: AppSpacing.cardPadding,
+            decoration: BoxDecoration(
+              color: summary.below > 0
+                  ? AppColors.coteBelowSoft
+                  : AppColors.surfaceRaised,
+              borderRadius: AppRadius.brLg,
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.flag_outlined,
+                  size: AppDimensions.detailMiniIconSize,
+                  color: summary.below > 0
+                      ? AppColors.warningInk
+                      : AppColors.textMuted,
                 ),
-            ],
-            showValueLabels: true,
-            showLeftAxis: false,
-            minTop: 1,
-            valueLabelFormatter: (value) => value.round().toString(),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    summary.below > 0
+                        ? l10n.coteLiveBelow(
+                            summary.below,
+                            formatCentis(summary.maxCentis ~/ 2),
+                            max,
+                          )
+                        : l10n.coteLiveNoneBelow,
+                    style: AppTypography.labelLarge.copyWith(
+                      color: summary.below > 0
+                          ? AppColors.warningInk
+                          : AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        ResultsCascade(
+          index: 5,
+          replayKey: replayKey,
+          child: EteeloStatsCard(
+            key: ValueKey(replayKey),
+            title: l10n.coteCourseDistribution,
+            subtitle: l10n.coteCourseDistributionSubtitle,
+            icon: Icons.stacked_bar_chart_rounded,
+            tone: DashboardSense.marque,
+            toneStrength: DashboardTones.forceDe(DashboardSense.marque),
+            toneSurface: false,
+            child: CycleBarChart(
+              items: [
+                for (final (i, count) in summary.bins.indexed)
+                  BarChartItem(
+                    label: l10n.coteCourseBin(i * width, (i + 1) * width),
+                    value: count.toDouble(),
+                    color: (i + 1) * width <= 50
+                        ? AppColors.terreCuite
+                        : AppColors.bleuArdoise,
+                  ),
+              ],
+              showValueLabels: true,
+              showLeftAxis: false,
+              minTop: 1,
+              valueLabelFormatter: (value) => value.round().toString(),
+            ),
           ),
         ),
         if (showPartialNote) ...[

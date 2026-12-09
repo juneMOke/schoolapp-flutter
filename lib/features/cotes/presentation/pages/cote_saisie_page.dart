@@ -25,12 +25,11 @@ import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_save_cubit.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_selection.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_saisie_address.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_query.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/selection/cote_scope_bar.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/selection/cote_selection_card.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_step_board.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_saisie_top.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/states/cote_saisie_states.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_workspace.dart';
 import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
@@ -61,9 +60,6 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
 
   /// La classe de l'adresse attend la première mesure pour s'ouvrir.
   bool _openPending = false;
-
-  /// Le nombre de classes ouvertes : chacune replie la carte de sélection.
-  int _openCount = 0;
 
   /// La recherche et le filtre de la liste : au-dessus d'elle, qui va et
   /// vient avec la largeur, et dans l'adresse.
@@ -221,9 +217,9 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
     if (state is! CoteSaisieReady) return;
     final bloc = context.read<CoteSaisieBloc>();
     if (previous is! CoteSaisieReady) {
-      _openCount++;
       context.read<CoteSaveCubit>().attach(bloc.classroomId!);
       _writeAddress(state);
+      _followStep(state);
       return;
     }
     if (previous.currentId != state.currentId) {
@@ -330,62 +326,61 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
     List<ClassesListCycleOption> cycleOptions,
     ClassroomOfflineState classrooms,
   ) {
-    return BlocBuilder<CoteSaisieBloc, CoteSaisieState>(
-      buildWhen: (previous, current) =>
-          previous.runtimeType != current.runtimeType ||
-          (previous is CoteSaisieReady &&
-              current is CoteSaisieReady &&
-              previous.scope != current.scope),
-      builder: (context, state) {
-        final ready = state is CoteSaisieReady ? state : null;
-        final bloc = context.read<CoteSaisieBloc>();
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            CoteSelectionCard(
-              cycleOptions: cycleOptions,
-              initialClassroomId: _addressClassroomId,
-              isOpening: state is CoteSaisieLoading,
-              onOpen: _open,
-              openCount: _openCount,
-              summary: ready == null
-                  ? null
-                  : _summary(context, ready, classrooms),
-              scopeBar: ready == null
-                  ? null
-                  : CoteScopeBar(
-                      classe: ready.classe,
-                      scope: ready.scope,
-                      year: ready.year,
-                      onChanged: (scope) => bloc.add(CoteScopeChanged(scope)),
-                    ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            _zone(context, state, classrooms),
-          ],
-        );
-      },
+    final yearName =
+        context
+            .read<AcademicYearContextBloc>()
+            .state
+            .context
+            ?.academicYear
+            .name ??
+        '';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CoteSaisieTop(
+          yearName: yearName,
+          cycleOptions: cycleOptions,
+          classroomId:
+              context.read<CoteSaisieBloc>().classroomId ?? _addressClassroomId,
+          classroomName: _nameOf(
+            classrooms,
+            context.read<CoteSaisieBloc>().classroomId ?? _addressClassroomId,
+          ),
+          selection: _selection,
+          onClassroom: _open,
+          onStep: _pickStep,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        BlocBuilder<CoteSaisieBloc, CoteSaisieState>(
+          buildWhen: (previous, current) =>
+              previous.runtimeType != current.runtimeType,
+          builder: (context, state) => _zone(context, state, classrooms),
+        ),
+        const SizedBox(height: AppSpacing.xl),
+      ],
     );
   }
 
-  /// « 7e A · Semestre 1 » ; la portée seule tant que la classe n'a pas de nom.
-  String _summary(
-    BuildContext context,
-    CoteSaisieReady ready,
-    ClassroomOfflineState classrooms,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    final name = _nameOf(
-      classrooms,
-      context.read<CoteSaisieBloc>().classroomId,
-    );
-    final scope = CoteLabels.scope(
-      l10n,
-      ready.classe,
-      ready.scope,
-      ready.columns,
-    );
-    return name.isEmpty ? scope : l10n.coteSelectionSummary(name, scope);
+  /// L'étape choisie (frise, listes) : la fiche par cours la suit, le
+  /// bulletin montre son trimestre.
+  void _pickStep(String stepId) {
+    final state = context.read<CoteSaisieBloc>().state;
+    if (state is! CoteSaisieReady) return;
+    _flush();
+    _selection.unitId = stepId;
+    _followStep(state);
+  }
+
+  /// L'adresse et la portée du bulletin suivent l'étape retenue (S4 par
+  /// défaut).
+  void _followStep(CoteSaisieReady state) {
+    final step = state.stepBoard.resolve(_selection.unitId);
+    if (step == null) return;
+    if (_selection.unitId != step.id) _selection.unitId = step.id;
+    final scope = coteScopeForStep(step, singleColumn: _isPhone);
+    if (scope != state.scope) {
+      context.read<CoteSaisieBloc>().add(CoteScopeChanged(scope));
+    }
   }
 
   Widget _zone(

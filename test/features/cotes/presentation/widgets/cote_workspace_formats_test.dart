@@ -15,7 +15,7 @@ import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_cour
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_note_cell.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_panel.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_picker.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/selection/cote_scope_bar.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_saisie_top.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_workspace.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -66,18 +66,16 @@ Future<(CoteSaisieBloc, CoteSaveCubit)> _pump(
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  BlocBuilder<CoteSaisieBloc, CoteSaisieState>(
-                    builder: (context, state) {
-                      if (state is! CoteSaisieReady) {
-                        return const SizedBox.shrink();
-                      }
-                      return CoteScopeBar(
-                        classe: state.classe,
-                        scope: state.scope,
-                        year: state.year,
-                        onChanged: (_) {},
-                      );
-                    },
+                  // Le bandeau (titre, bascule, listes, frise) à chaque
+                  // format, au-dessus du bulletin.
+                  CoteSaisieTop(
+                    yearName: '2026-2027',
+                    cycleOptions: const [],
+                    classroomId: 'c1',
+                    classroomName: '7e A',
+                    selection: selection,
+                    onClassroom: (_) {},
+                    onStep: (_) {},
                   ),
                   // La vue par cours a sa propre suite
                   // (cote_course_view_test) : ici, le bulletin.

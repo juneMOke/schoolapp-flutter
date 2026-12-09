@@ -45,6 +45,11 @@ class CoteNoteCell extends StatefulWidget {
   /// montre aussi au-dessus d'elle.
   final ValueListenable<double>? hintBandHeight;
 
+  /// La grande case de la saisie par cours (spec : chiffre en gras, coins
+  /// plus ronds). `null` : la case du bulletin.
+  final TextStyle? largeStyle;
+  final BorderRadius? radius;
+
   const CoteNoteCell({
     super.key,
     required this.cours,
@@ -56,6 +61,8 @@ class CoteNoteCell extends StatefulWidget {
     this.headerHeight = 0,
     this.hintBandHeight,
     this.dense = false,
+    this.largeStyle,
+    this.radius,
   });
 
   @override
@@ -232,7 +239,11 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
       focused: _focusNode.hasFocus,
       changed: changed,
       empty: _controller.text.isEmpty,
-      scoreInk: value == null ? null : coteScoreInk(toCentis(value), max * 100),
+      // La grande case : le chiffre reste bleu, la barre de la ligne dit
+      // la moitié.
+      scoreInk: value == null || widget.largeStyle != null
+          ? null
+          : coteScoreInk(toCentis(value), max * 100),
     );
     // Le survol ne touche ni l'erreur ni le focus, qui parlent déjà.
     final edge = _hovered && !(cell?.isInvalid ?? false)
@@ -255,18 +266,27 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
         // « 139,25 » : les chiffres du maximum, la virgule, deux décimales.
         LengthLimitingTextInputFormatter('$max'.length + 3),
       ],
-      style: (widget.dense ? AppTypography.bodyMedium : AppTypography.bodyLarge)
-          .copyWith(
-            color: look.ink,
-            fontWeight: look.dashed ? FontWeight.w500 : FontWeight.w600,
-            decoration: value == null
-                ? TextDecoration.none
-                : coteScoreMark(toCentis(value), max * 100),
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
+      style:
+          (widget.largeStyle ??
+                  (widget.dense
+                      ? AppTypography.bodyMedium
+                      : AppTypography.bodyLarge))
+              .copyWith(
+                color: look.ink,
+                fontWeight: look.dashed ? FontWeight.w500 : FontWeight.w600,
+                decoration: value == null || widget.largeStyle != null
+                    ? TextDecoration.none
+                    : coteScoreMark(toCentis(value), max * 100),
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
       decoration: const InputDecoration(
         isCollapsed: true,
         border: InputBorder.none,
+        // La case n'a qu'un cadre, le sien (maquette) : ni fond ni filet du
+        // thème autour du champ.
+        enabledBorder: InputBorder.none,
+        focusedBorder: InputBorder.none,
+        filled: false,
         hintText: '—',
         hintStyle: TextStyle(color: AppColors.textMutedAa),
       ),
@@ -283,7 +303,7 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: look.surface,
-        borderRadius: AppRadius.brSm,
+        borderRadius: widget.radius ?? AppRadius.brSm,
         border: look.dashed
             ? null
             : Border.all(color: edge, width: look.borderWidth),
@@ -302,7 +322,7 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
         painter: look.dashed
             ? DashedRRectPainter(
                 color: edge,
-                borderRadius: AppRadius.brSm,
+                borderRadius: widget.radius ?? AppRadius.brSm,
                 strokeWidth: 1,
                 dash: AppDimensions.coteCellDash,
                 gap: AppDimensions.coteCellDashGap,

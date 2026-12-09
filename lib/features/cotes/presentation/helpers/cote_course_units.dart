@@ -158,6 +158,18 @@ class CoteCourseSummary {
     return scored.isEmpty ? null : scored.reduce((a, b) => a > b ? a : b);
   }
 
+  int? get lowestCentis {
+    final scored = [for (final r in _scored) r.centis!];
+    return scored.isEmpty ? null : scored.reduce((a, b) => a < b ? a : b);
+  }
+
+  /// Les lignes hors barème (S8).
+  int get invalid =>
+      rows.values.where((r) => r.status == CoteRowStatus.invalid).length;
+
+  /// Le maximum de la note qui résume la ligne, en centièmes.
+  int get maxCentis => rows.values.firstOrNull?.maxCentis ?? 0;
+
   int get below => _scored.where((r) => r.centis! * 2 < r.maxCentis).length;
 
   List<int> get bins {

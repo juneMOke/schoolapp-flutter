@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -23,17 +24,17 @@ class CoteSaveStatusIndicator extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final (IconData icon, Color color, String label) = switch (status) {
       CoteSaveIdle() => (
-        Icons.edit_outlined,
-        AppColors.textMuted,
-        l10n.coteSaveIdle,
+        Icons.cloud_done_outlined,
+        AppColors.vertSavane,
+        l10n.coteBandSaveIdle,
       ),
       CoteSaving() => (
-        Icons.edit_outlined,
-        AppColors.textMuted,
+        Icons.sync_rounded,
+        AppColors.textSecondary,
         l10n.coteSaving,
       ),
       CoteSaved(:final atMs) => (
-        Icons.check_rounded,
+        Icons.cloud_done_outlined,
         AppColors.vertSavane,
         l10n.coteSavedAt(_time(context, atMs)),
       ),
@@ -56,12 +57,14 @@ class CoteSaveStatusIndicator extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: AppDimensions.coteInlineIconSize, color: color),
+          _animated(
+            Icon(icon, size: AppDimensions.coteInlineIconSize, color: color),
+          ),
           const SizedBox(width: AppSpacing.xs),
           Flexible(
             child: Text(
               label,
-              style: AppTypography.bodySmall.copyWith(color: color),
+              style: AppTypography.bodyMedium.copyWith(color: color),
             ),
           ),
           if (retryable)
@@ -77,4 +80,12 @@ class CoteSaveStatusIndicator extends StatelessWidget {
       context,
     ).formatTimeOfDay(TimeOfDay.fromDateTime(at), alwaysUse24HourFormat: true);
   }
+
+  /// L'icône tourne pendant l'envoi ; le nuage coché saute à chaque
+  /// enregistrement (§4.7).
+  Widget _animated(Widget icon) => switch (status) {
+    CoteSaving() => ResultsSpin(child: icon),
+    CoteSaved(:final atMs) => ResultsPop(key: ValueKey(atMs), child: icon),
+    _ => icon,
+  };
 }
