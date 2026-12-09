@@ -204,6 +204,8 @@ class AppRoutesNames {
   static const String timetable = '/cours/${MenuConstants.timetableId}';
   static const String classJournal = '/cours/${MenuConstants.classJournalId}';
 
+  static const String resultatsTableau =
+      '/resultats/${MenuConstants.resultatsTableauId}';
   static const String resultatsClasse =
       '/resultats/${MenuConstants.resultatsClasseId}';
   static const String resultatsSaisie =

@@ -647,6 +647,7 @@ class AppConstants {
 
   /// Le motif d'une réouverture : 5 caractères au moins après trim.
   static const int resultsDashboardReopenMotifMin = 5;
+  static const int resultsDashboardReopenMotifMax = 500;
 
   // ─── Schedule (emploi du temps) ────────────────────────────────────────────
   /// Emploi du temps de l'enseignant connecté (résolu via le JWT).

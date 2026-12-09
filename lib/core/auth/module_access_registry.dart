@@ -294,6 +294,22 @@ const ModuleAccess kBulletinsClotureAccess = ModuleAccess([
   Perm.editiqueWrite,
 ], requiresAll: true);
 
+/// Clôturer une période pour toute l'école depuis le tableau de bord
+/// Résultats : sceller, comme l'écran Bulletins, et lire les chiffres.
+const ModuleAccess kResultsCloseAccess = ModuleAccess([
+  Perm.academicsStatsRead,
+  Perm.academicsGradeSeal,
+  Perm.editiqueWrite,
+], requiresAll: true);
+
+/// Rouvrir la dernière période close, avec un motif : la direction seule
+/// (D1). Hors de [kGuardedWriteActions], comme la mise en service : aucun
+/// rôle opérationnel n'a à la porter.
+const ModuleAccess kPeriodReopenAccess = ModuleAccess([
+  Perm.academicsStatsRead,
+  Perm.academicsPeriodReopen,
+], requiresAll: true);
+
 /// Toutes les actions d'écriture gardées, avec le libellé qui sert aux
 /// messages d'échec. Énumérées pour qu'un test puisse vérifier qu'aucune n'est
 /// hors de portée de tous les rôles.
@@ -303,6 +319,7 @@ const Map<String, ModuleAccess> kGuardedWriteActions = {
   'encaisser une vente boutique': kBoutiqueCollectAccess,
   'émettre une pièce': ModuleAccess([Perm.editiqueWrite]),
   'clôturer une étape (bulletins)': kBulletinsClotureAccess,
+  'clôturer une période pour l\'école': kResultsCloseAccess,
   'enregistrer un appel': kAttendanceRecordAccess,
   'corriger un appel d\'un jour révolu': kAttendanceAmendAccess,
   'instruire un cas disciplinaire': kDisciplineInstructAccess,
@@ -475,6 +492,7 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     MenuConstants.myCoursesId: ModuleAccess([Perm.academicsCourseRead]),
   },
   MenuConstants.resultatsMenuId: {
+    MenuConstants.resultatsTableauId: ModuleAccess([Perm.academicsStatsRead]),
     MenuConstants.resultatsClasseId: ModuleAccess([Perm.academicsResultRead]),
     MenuConstants.resultatsSaisieId: ModuleAccess([Perm.academicsGradeEnter]),
     MenuConstants.resultatsPalmaresId: ModuleAccess([Perm.academicsResultRead]),

@@ -59,6 +59,7 @@ import 'package:school_app_flutter/features/cotes/presentation/pages/cote_saisie
 import 'package:school_app_flutter/features/bulletins/presentation/pages/bulletins_feature_scope.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/pages/bulletins_page.dart';
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_feature_scope.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/pages/results_dashboard_page.dart';
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_page.dart';
 import 'package:school_app_flutter/features/cotes/presentation/pages/cotes_feature_scope.dart';
 import 'package:school_app_flutter/features/resultats/presentation/pages/resultats_coordinator_page.dart';
@@ -274,6 +275,8 @@ class ShellScreen extends StatelessWidget {
         return const ScheduleFeatureScope(child: ScheduleCoordinatorPage());
       case MenuConstants.classJournalId:
         return const JournalFeatureScope(child: JournalCoordinatorPage());
+      case MenuConstants.resultatsTableauId:
+        return const ResultsDashboardPage();
       case MenuConstants.resultatsClasseId:
         return const ResultatsFeatureScope(child: ResultatsCoordinatorPage());
       case MenuConstants.resultatsSaisieId:

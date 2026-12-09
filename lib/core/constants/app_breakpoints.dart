@@ -389,4 +389,12 @@ class AppBreakpoints {
   /// basse et étroite (écran partagé, 370 × 360) garde la colonne : à côté
   /// du viseur, « Passer » et « Absent » n'y avaient plus que quelques dp.
   static const double photoSessionLandscapeMinWidth = 600.0;
+
+  /// Résultats ▸ Tableau de bord : « Par niveau » et « Répartition » côte à
+  /// côte au-delà (spec §4.1, « empilés sous 900 environ »).
+  static const double resultsPanelsSideBySideMin = 900.0;
+
+  /// Résultats ▸ Tableau de bord : les listes de temps et de périmètre sur
+  /// une seule ligne au-delà ; en deçà, deux lignes.
+  static const double resultsPickersOneLineMin = 1100.0;
 }

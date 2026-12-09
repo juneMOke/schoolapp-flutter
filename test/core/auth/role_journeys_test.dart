@@ -99,6 +99,9 @@ const _directionEtudes = <String>[
   'academics.referential.read',
   'academics.referential.write',
   'academics.grade.seal',
+  // Le tableau de bord Résultats (contrat RTB §1.1) : lire, et clôturer
+  // avec le sceau et l'éditique déjà semés. Rouvrir reste à la direction.
+  'academics.stats.read',
   'editique.read',
   'editique.write',
 ];

@@ -1,0 +1,26 @@
+{
+ "tacheId": "t-1",
+ "cibleKey": "TRIMESTER:SOUS_PERIODE:5",
+ "statut": "EN_COURS",
+ "classes": 18,
+ "faites": 14,
+ "scellees": 13,
+ "dejaScellees": 1,
+ "refusees": 1,
+ "resultats": [
+  {
+   "classroomId": "11111111-1111-1111-1111-111111111112",
+   "classe": "6e B",
+   "statut": "REFUSEE",
+   "erreur": {
+    "code": "STAGE_PREVIOUS_OPEN",
+    "message": "La 4e période n'est pas scellée dans cette classe."
+   },
+   "bulletinsEmis": 0
+  }
+ ],
+ "cyclesClotures": [],
+ "erreur": null,
+ "debuteLe": "2027-04-15T10:03:11Z",
+ "termineLe": null
+}

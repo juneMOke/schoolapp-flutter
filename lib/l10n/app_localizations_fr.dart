@@ -29238,4 +29238,849 @@ class AppLocalizationsFr extends AppLocalizations {
   String bulletinsOfflineCopy(String date) {
     return 'Hors ligne : liste du $date. Les bulletins déjà téléchargés s\'ouvrent sans réseau.';
   }
+
+  @override
+  String get rtbStable => 'stable';
+
+  @override
+  String rtbDeltaPts(String delta) {
+    return '$delta pts';
+  }
+
+  @override
+  String get rtbStatutClosed => 'Clôturée';
+
+  @override
+  String get rtbStatutClosedGroup => 'Clôturé';
+
+  @override
+  String get rtbStatutCurrent => 'En cours';
+
+  @override
+  String get rtbStatutProvisional => 'Provisoire';
+
+  @override
+  String get rtbStatutUpcoming => 'À venir';
+
+  @override
+  String rtbVersus(String delta, String versus) {
+    return '$delta vs $versus';
+  }
+
+  @override
+  String get rtbFriseUpcoming => 'à venir';
+
+  @override
+  String rtbFriseRate(String rate) {
+    return '$rate% réussite';
+  }
+
+  @override
+  String rtbFriseRateCurrent(String rate) {
+    return '$rate% réussite · en cours';
+  }
+
+  @override
+  String get rtbWholePeriods => 'Toutes ses périodes';
+
+  @override
+  String get rtbPickerTrimester => 'Trimestre';
+
+  @override
+  String get rtbPickerSemester => 'Semestre';
+
+  @override
+  String get rtbPickerStep => 'Étape';
+
+  @override
+  String get rtbPickerPeriod => 'Période';
+
+  @override
+  String get rtbPickerCycle => 'Cycle';
+
+  @override
+  String get rtbPickerLevel => 'Niveau';
+
+  @override
+  String get rtbPickerClassroom => 'Classe';
+
+  @override
+  String get rtbAllCycles => 'Tous les cycles';
+
+  @override
+  String get rtbAllLevels => 'Tous les niveaux';
+
+  @override
+  String get rtbAllClassrooms => 'Toutes les classes';
+
+  @override
+  String get rtbPalmares => 'Palmarès';
+
+  @override
+  String rtbCloseCode(String code) {
+    return 'Clôturer $code';
+  }
+
+  @override
+  String rtbHeaderTitle(String scope, String cible) {
+    return '$scope · $cible';
+  }
+
+  @override
+  String rtbHeaderRankedProvisional(int ranked, int total) {
+    return '$ranked élèves classés sur $total · résultats provisoires';
+  }
+
+  @override
+  String rtbHeaderRankedFinal(int ranked, int total) {
+    return '$ranked élèves classés sur $total · résultats définitifs';
+  }
+
+  @override
+  String get rtbCrumbSchool => 'École';
+
+  @override
+  String get rtbCrumbLabel => 'Périmètre';
+
+  @override
+  String get rtbProvisionalTitle => 'Provisoire.';
+
+  @override
+  String get rtbProvisionalSomeOpen =>
+      'Des périodes ne sont pas encore clôturées';
+
+  @override
+  String rtbProvisionalCurrent(String label) {
+    return 'La saisie de « $label » est en cours';
+  }
+
+  @override
+  String rtbProvisionalCurrentPercent(String label, String percent) {
+    return 'La saisie de « $label » est en cours ($percent % des notes saisies)';
+  }
+
+  @override
+  String rtbProvisionalBody(String lead) {
+    return '$lead. Moyennes et rangs bougeront jusqu\'à la clôture.';
+  }
+
+  @override
+  String get rtbFigureAverage => 'Moyenne';
+
+  @override
+  String get rtbFigurePassRate => 'Taux de réussite';
+
+  @override
+  String rtbFigurePassRateNote(int seuil) {
+    return 'Élèves classés à $seuil % ou plus';
+  }
+
+  @override
+  String get rtbFigureRanked => 'Élèves classés';
+
+  @override
+  String rtbFigureOutOf(int total) {
+    return '/ $total';
+  }
+
+  @override
+  String rtbFigureUnranked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count non classés, sans note',
+      one: '1 non classé, sans note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rtbFigureAllRanked => 'Tous classés';
+
+  @override
+  String get rtbFigureEntry => 'Notes saisies';
+
+  @override
+  String rtbFigureEntryIn(String code) {
+    return 'Notes saisies en $code';
+  }
+
+  @override
+  String get rtbFigureYearClosed => 'Année clôturée';
+
+  @override
+  String rtbFigureLateClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes en retard',
+      one: '1 classe en retard',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rtbFigureAllClasses => 'Toutes les classes';
+
+  @override
+  String rtbTooltipLine(String label, String value) {
+    return '$label : $value %';
+  }
+
+  @override
+  String get rtbEvolutionDashed => 'Pointillés : période en cours, provisoire';
+
+  @override
+  String get rtbMetricAverage => 'Moyenne';
+
+  @override
+  String get rtbMetricPassRate => 'Réussite';
+
+  @override
+  String get rtbSortNatural => 'Dans l\'ordre';
+
+  @override
+  String get rtbSortBest => 'Du meilleur';
+
+  @override
+  String rtbDetailPassRate(String rate) {
+    return '$rate % de réussite';
+  }
+
+  @override
+  String rtbDetailRankedRate(int ranked, String rate) {
+    return '$ranked élèves classés · $rate % de réussite';
+  }
+
+  @override
+  String get rtbDetailBest => 'Le meilleur';
+
+  @override
+  String rtbHistogramBar(String tranche, int count) {
+    return 'Tranche $tranche : $count élèves';
+  }
+
+  @override
+  String rtbNearPassCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rtbNearPassText(String min, String max) {
+    return ' entre $min et $max % : les plus proches de la réussite, à accompagner en priorité.';
+  }
+
+  @override
+  String rtbPlace(int place) {
+    return '${place}e';
+  }
+
+  @override
+  String rtbPlaceTied(int place) {
+    return '${place}e ex.';
+  }
+
+  @override
+  String get rtbUnranked => 'Non classé';
+
+  @override
+  String get rtbBestEmpty => 'Aucun élève classé pour l\'instant.';
+
+  @override
+  String rtbWatchBelow(int seuil) {
+    return 'Élèves sous $seuil %';
+  }
+
+  @override
+  String rtbWatchBelowText(String percent, String cible) {
+    return '$percent % des élèves classés · $cible.';
+  }
+
+  @override
+  String get rtbSeeStudents => 'Voir les élèves';
+
+  @override
+  String get rtbWatchDropping => 'En baisse de 10 points ou plus';
+
+  @override
+  String rtbWatchDroppingNone(String since) {
+    return 'Personne depuis $since.';
+  }
+
+  @override
+  String rtbWatchDroppingText(String since) {
+    return 'Par rapport à $since.';
+  }
+
+  @override
+  String get rtbWatchWeakCourses => 'Cours les plus faibles';
+
+  @override
+  String rtbWatchCourse(String label, String value) {
+    return '$label $value %';
+  }
+
+  @override
+  String get rtbWatchLate => 'Classes en retard de saisie';
+
+  @override
+  String rtbWatchLateIn(String code) {
+    return 'Classes en retard de saisie ($code)';
+  }
+
+  @override
+  String get rtbSeeClosure => 'Voir la clôture';
+
+  @override
+  String rtbCloseDialogTitle(String libelle) {
+    return 'Clôturer : $libelle';
+  }
+
+  @override
+  String get rtbCloseDialogAfter => 'Après la clôture :';
+
+  @override
+  String get rtbCloseDialogNoEntry =>
+      'plus de saisie ni de correction des notes, dans toutes les classes ;';
+
+  @override
+  String get rtbCloseDialogRanksFrozen =>
+      'les moyennes et les rangs sont figés ;';
+
+  @override
+  String get rtbCloseDialogBulletins =>
+      'les bulletins et le palmarès deviennent disponibles ;';
+
+  @override
+  String get rtbCloseDialogReopen =>
+      'seule la direction peut rouvrir la période, avec un motif.';
+
+  @override
+  String rtbCloseDialogAck(int count, String code) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Je clôture quand même : $count élèves sans note seront non classés en $code.',
+      one:
+          'Je clôture quand même : 1 élève sans note sera non classé en $code.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rtbCloseDialogMissingCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours sans note',
+      one: '1 cours sans note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rtbCloseDialogReady =>
+      'Toutes les classes ont leurs notes : la période est prête.';
+
+  @override
+  String get rtbCancel => 'Annuler';
+
+  @override
+  String get rtbTrackToClose => 'à clôturer';
+
+  @override
+  String rtbPrepReady(int ready, int total) {
+    return '$ready / $total classes prêtes';
+  }
+
+  @override
+  String rtbPrepCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours sans note',
+      one: '1 cours sans note',
+      zero: 'aucun cours sans note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rtbPrepStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves sans note',
+      one: '1 élève sans note',
+      zero: 'aucun élève sans note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rtbPrepAllClasses => 'Toutes les classes';
+
+  @override
+  String get rtbPrepAllReady => 'Toutes les classes sont prêtes';
+
+  @override
+  String get rtbPrepLateClasses => 'Classes en retard';
+
+  @override
+  String rtbPrepLateToggle(int count) {
+    return 'En retard ($count)';
+  }
+
+  @override
+  String rtbPrepAllToggle(int count) {
+    return 'Toutes ($count)';
+  }
+
+  @override
+  String get rtbPrepClassReady => 'Prête';
+
+  @override
+  String get rtbErrorNetworkTitle => 'Pas de connexion';
+
+  @override
+  String get rtbErrorNetworkMessage =>
+      'Les résultats se calculent sur le serveur. Vérifiez la connexion puis réessayez.';
+
+  @override
+  String get rtbErrorUnauthorizedTitle => 'Session expirée';
+
+  @override
+  String get rtbErrorUnauthorizedMessage =>
+      'Reconnectez-vous pour voir les résultats.';
+
+  @override
+  String get rtbErrorForbiddenTitle => 'Accès réservé';
+
+  @override
+  String get rtbErrorForbiddenMessage =>
+      'Le tableau de bord des résultats est réservé à la direction. Adressez-vous à elle si vous en avez besoin.';
+
+  @override
+  String get rtbErrorServerTitle => 'Le serveur n\'a pas pu répondre';
+
+  @override
+  String get rtbErrorServerMessage =>
+      'Le calcul des résultats a échoué. Réessayez dans un instant.';
+
+  @override
+  String rtbErrorIncident(String code) {
+    return 'Code d\'incident : $code';
+  }
+
+  @override
+  String get rtbRetry => 'Réessayer';
+
+  @override
+  String get rtbClosureNothing => 'Rien à clôturer.';
+
+  @override
+  String get rtbClosureRefused =>
+      'La clôture n\'est pas possible pour l\'instant.';
+
+  @override
+  String rtbClosureCanCloseAnyway(String code) {
+    return 'Vous pouvez clôturer maintenant : les élèves sans note seront non classés pour $code.';
+  }
+
+  @override
+  String get rtbClosureAllReady => 'Toutes les classes sont prêtes.';
+
+  @override
+  String get rtbReopenImpossible => 'Cette période ne peut pas être rouverte.';
+
+  @override
+  String rtbReopenCode(String code) {
+    return 'Rouvrir $code';
+  }
+
+  @override
+  String rtbClosingStarting(String code) {
+    return 'Clôture de $code : lancement…';
+  }
+
+  @override
+  String rtbClosingRunning(String code, int done, int total) {
+    return 'Clôture de $code : $done / $total classes';
+  }
+
+  @override
+  String rtbClosingPartial(String code, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes refusées',
+      one: '1 classe refusée',
+    );
+    return '$code clôturée, sauf $_temp0.';
+  }
+
+  @override
+  String rtbClosingDone(String code) {
+    return '$code clôturée : notes verrouillées, rangs figés. Bulletins et palmarès sont disponibles.';
+  }
+
+  @override
+  String get rtbClosingLost =>
+      'Pas de nouvelles du serveur : nouvel essai bientôt. La clôture continue sur le serveur.';
+
+  @override
+  String rtbClosingRefusedClass(String classe, String reason) {
+    return '$classe : $reason';
+  }
+
+  @override
+  String rtbClosingStale(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Le nombre d\'élèves sans note a changé : $count élèves. Vérifiez puis relancez.',
+      one:
+          'Le nombre d\'élèves sans note a changé : 1 élève. Vérifiez puis relancez.',
+      zero:
+          'Le nombre d\'élèves sans note a changé : il n\'y en a plus. Relancez la clôture.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rtbClosingPreviousOpen =>
+      'La période précédente n\'est pas clôturée : clôturez-la d\'abord.';
+
+  @override
+  String get rtbClosingNotStarted => 'Cette période n\'a pas encore commencé.';
+
+  @override
+  String get rtbClosingAlreadyClosed => 'Cette période est déjà clôturée.';
+
+  @override
+  String get rtbClosingForbidden =>
+      'Vous n\'avez pas le droit de clôturer une période.';
+
+  @override
+  String get rtbClosingUncertain =>
+      'Pas de réponse du serveur : la clôture a peut-être démarré. Relancez : rien ne sera fait deux fois.';
+
+  @override
+  String get rtbClosingTaskFailed =>
+      'La clôture s\'est interrompue sur le serveur. Relancez-la : les classes déjà closes le restent.';
+
+  @override
+  String get rtbClosingRefused => 'La clôture a été refusée.';
+
+  @override
+  String rtbHistoryCodeCycles(String code, String cycles) {
+    return '$code ($cycles)';
+  }
+
+  @override
+  String rtbHistoryClosed(String what, String day, String who) {
+    return '$what clôturée le $day par $who';
+  }
+
+  @override
+  String rtbHistoryReopened(String what, String day, String who) {
+    return '$what rouverte le $day par $who';
+  }
+
+  @override
+  String rtbHistoryMotif(String base, String motif) {
+    return '$base, motif : « $motif »';
+  }
+
+  @override
+  String rtbReopenTitle(String code) {
+    return 'Rouvrir $code';
+  }
+
+  @override
+  String get rtbReopenHint =>
+      'Les bulletins émis pour cette période sont annulés et la saisie reprend : les notes peuvent être corrigées, les rangs bougeront jusqu\'à la prochaine clôture.';
+
+  @override
+  String get rtbReopenMotif => 'Motif';
+
+  @override
+  String get rtbReopenHelper => 'Le motif reste dans l\'historique de clôture.';
+
+  @override
+  String get rtbReopenMotifRequired => 'Indiquez le motif de la réouverture.';
+
+  @override
+  String rtbReopenMotifShort(int min) {
+    return 'Le motif doit compter au moins $min caractères.';
+  }
+
+  @override
+  String rtbReopenDone(String code) {
+    return '$code rouverte : la saisie reprend.';
+  }
+
+  @override
+  String get rtbReopenNotLast =>
+      'Seule la dernière période clôturée peut être rouverte.';
+
+  @override
+  String get rtbReopenPublished =>
+      'Un bulletin de cette période a été publié aux parents : elle ne peut plus être rouverte.';
+
+  @override
+  String get rtbReopenForbidden =>
+      'Vous n\'avez pas le droit de rouvrir une période.';
+
+  @override
+  String get rtbReopenNetwork =>
+      'Pas de réponse du serveur. Réessayez : rien ne sera fait deux fois.';
+
+  @override
+  String get rtbClosureAllClosedTitle => 'Toutes les périodes sont clôturées';
+
+  @override
+  String get rtbClosureAllClosedText =>
+      'Les résultats de l\'année sont définitifs.';
+
+  @override
+  String rtbClosureTitle(String libelle) {
+    return 'Clôturer : $libelle';
+  }
+
+  @override
+  String get rtbClosureTitleMany => 'Clôture des périodes';
+
+  @override
+  String get rtbClosureSubtitle =>
+      'Réservé à la direction, pour toute l\'école. Une fois clôturée, la période ne bouge plus : notes verrouillées, rangs figés, bulletins et palmarès disponibles.';
+
+  @override
+  String get rtbStudentsEmptyTitle => 'Aucun élève';
+
+  @override
+  String get rtbStudentsEmptyMessage =>
+      'Personne dans cette liste pour la période choisie.';
+
+  @override
+  String rtbStudentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rtbStudentsCountVersus(int count, String versus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves, par rapport à $versus',
+      one: '1 élève, par rapport à $versus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rtbStudentsMore => 'Afficher la suite';
+
+  @override
+  String get rtbStudentsLoading => 'Chargement…';
+
+  @override
+  String get rtbLeadersPrintBusy =>
+      'Le serveur compose déjà un document. Réessayez dans un instant.';
+
+  @override
+  String get rtbLeadersPrintForbidden =>
+      'Vous n\'avez pas le droit d\'imprimer ce palmarès.';
+
+  @override
+  String get rtbLeadersPrintFailed =>
+      'Le palmarès n\'a pas pu être imprimé. Réessayez.';
+
+  @override
+  String get rtbLeadersTitle => 'Palmarès de l\'école';
+
+  @override
+  String get rtbPalmaresNotClosedTitle => 'Période pas encore clôturée';
+
+  @override
+  String get rtbPalmaresNotClosedMessage =>
+      'Le palmarès s\'établit sur une période clôturée. Choisissez une période close.';
+
+  @override
+  String get rtbLeadersEmptyTitle => 'Aucun élève classé';
+
+  @override
+  String get rtbLeadersEmptyMessage =>
+      'Personne n\'est classé sur cette période.';
+
+  @override
+  String get rtbLeadersSchoolTitle => 'Les 10 meilleurs de l\'école';
+
+  @override
+  String get rtbLeadersSchoolSubtitle =>
+      'Toutes classes confondues. Même moyenne, même rang.';
+
+  @override
+  String get rtbLeadersPrint => 'Imprimer le palmarès de l\'école';
+
+  @override
+  String rtbLeadersCycleTitle(String cycle) {
+    return 'Cycle : $cycle';
+  }
+
+  @override
+  String get rtbLeadersCycleSubtitle => 'Les 5 premiers.';
+
+  @override
+  String get rtbLeadersLevelSubtitle => 'Les 3 premiers.';
+
+  @override
+  String get rtbBackToDashboard => 'Retour au tableau de bord';
+
+  @override
+  String get rtbPalmaresNoClosedTitle => 'Aucune période clôturée';
+
+  @override
+  String get rtbPalmaresNoClosedMessage =>
+      'Le palmarès s\'établit sur une période clôturée. Clôturez la première période depuis le tableau de bord pour le voir ici.';
+
+  @override
+  String get rtbPalmaresTitle => 'Palmarès';
+
+  @override
+  String get rtbPalmaresByClass => 'Par classe';
+
+  @override
+  String get rtbPalmaresSchoolBest => 'Meilleurs élèves de l\'école';
+
+  @override
+  String get rtbPalmaresClosedPeriod => 'Période clôturée';
+
+  @override
+  String get rtbPalmaresPickClass => 'Choisir une classe';
+
+  @override
+  String get rtbPalmaresPickClassTitle => 'Choisissez une classe';
+
+  @override
+  String get rtbPalmaresPickClassMessage =>
+      'Le palmarès de la classe choisie s\'affiche ici, sur la période clôturée.';
+
+  @override
+  String get rtbDetailByLevel => 'Par niveau';
+
+  @override
+  String get rtbDetailByClass => 'Par classe';
+
+  @override
+  String get rtbDetailByCourse => 'Par cours';
+
+  @override
+  String get rtbEvolutionTitle => 'Évolution des moyennes';
+
+  @override
+  String get rtbEvolutionSubtitle =>
+      'Moyenne par période, comparée aux périmètres au-dessus. Survolez ou touchez une période pour lire les valeurs.';
+
+  @override
+  String get rtbEvolutionSingle =>
+      'Une seule période saisie pour l\'instant : la courbe apparaîtra avec la deuxième période.';
+
+  @override
+  String rtbDetailCourseSubtitle(String cible) {
+    return 'Chaque cours · $cible.';
+  }
+
+  @override
+  String get rtbDetailDrillSubtitle =>
+      'Touchez une ligne pour descendre d\'un cran.';
+
+  @override
+  String get rtbDetailEmpty => 'Rien à détailler pour ce périmètre.';
+
+  @override
+  String get rtbDistributionTitle => 'Répartition des élèves';
+
+  @override
+  String rtbDistributionSubtitle(int count) {
+    return '$count élèves classés, par tranche de moyenne. Touchez une barre pour voir les élèves.';
+  }
+
+  @override
+  String rtbStudentsBucketTitle(String tranche, String scope) {
+    return 'Moyenne $tranche % · $scope';
+  }
+
+  @override
+  String rtbBestTitle(String scope) {
+    return 'Meilleurs élèves · $scope';
+  }
+
+  @override
+  String rtbBestSubtitleProvisional(String cible) {
+    return '$cible · rangs provisoires. Même moyenne, même rang ; les non classés n\'apparaissent pas.';
+  }
+
+  @override
+  String rtbBestSubtitleFinal(String cible) {
+    return '$cible · rangs définitifs. Même moyenne, même rang ; les non classés n\'apparaissent pas.';
+  }
+
+  @override
+  String get rtbBestFullRanking => 'Palmarès complet';
+
+  @override
+  String get rtbWatchTitle => 'À surveiller';
+
+  @override
+  String rtbWatchSubtitle(String scope) {
+    return 'Ce qui demande une action, pour $scope.';
+  }
+
+  @override
+  String rtbStudentsDroppingTitle(String since, String scope) {
+    return 'En baisse depuis $since · $scope';
+  }
+
+  @override
+  String rtbStudentsBelowTitle(int seuil, String scope) {
+    return 'Élèves sous $seuil % · $scope';
+  }
+
+  @override
+  String get rtbPageSubtitleNoYear => 'Année scolaire en cours de chargement';
+
+  @override
+  String rtbPageSubtitle(String year, String today, int seuil) {
+    return 'Année scolaire $year · au $today · seuil de réussite $seuil %';
+  }
+
+  @override
+  String get rtbEmptyTitle => 'Aucun résultat pour l\'instant';
+
+  @override
+  String get rtbEmptyMessage =>
+      'Aucune note n\'a encore été saisie cette année. Les résultats apparaîtront ici dès la saisie des premières notes.';
+
+  @override
+  String get rtbEmptyAction => 'Ouvrir la saisie des notes';
+
+  @override
+  String rtbOfflineCopy(String date) {
+    return 'Hors ligne : chiffres du $date. Ils seront remis à jour au retour du réseau.';
+  }
 }

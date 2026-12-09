@@ -233,6 +233,7 @@ class MenuConstants {
   static const String classJournalId = 'class-journal';
   static const String timetableId = 'timetable';
 
+  static const String resultatsTableauId = 'resultats-tableau';
   static const String resultatsClasseId = 'resultats-classe';
   static const String resultatsSaisieId = 'resultats-saisie';
   static const String resultatsPalmaresId = 'resultats-palmares';
