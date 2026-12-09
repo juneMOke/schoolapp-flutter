@@ -61,9 +61,10 @@ class _ResultsClosurePrepState extends State<ResultsClosurePrep> {
                 child: Center(
                   child: Text(
                     '${v.round()}%',
-                    style: AppTextStyles.bodyStrong.copyWith(
+                    style: AppTextStyles.sectionTitle.copyWith(
+                      fontSize: AppDimensions.rtbRingLabel,
                       color: AppColors.bleuProfond,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
@@ -73,8 +74,9 @@ class _ResultsClosurePrepState extends State<ResultsClosurePrep> {
           const SizedBox(width: AppDimensions.spacingM),
           Expanded(
             child: DefaultTextStyle.merge(
-              style: AppTextStyles.caption.copyWith(
+              style: AppTextStyles.body.copyWith(
                 color: AppColors.textSecondary,
+                height: AppDimensions.rtbPrepLineHeight,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,10 +160,7 @@ class _ResultsClosurePrepState extends State<ResultsClosurePrep> {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              width: AppDimensions.rtbPickerMinWidth + AppDimensions.rtbRing,
-              child: ring,
-            ),
+            SizedBox(width: AppDimensions.rtbPrepPanelWidth, child: ring),
             const SizedBox(width: AppDimensions.spacingM),
             Expanded(child: list),
           ],

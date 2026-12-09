@@ -47,16 +47,17 @@ class ResultsClassCard extends StatelessWidget {
                     ? l10n.rtbPrepClassReady
                     : '${ResultsFormat.whole(item.saisiePercent)} %',
                 style: AppTextStyles.caption.copyWith(
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                   color: ready ? AppColors.rtbUpInk : AppColors.rtbGoldInk,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: AppDimensions.spacingXS),
+          const SizedBox(height: AppDimensions.spacingS),
           ResultsGauge(
             percent: ready ? 100 : item.saisiePercent,
             color: ready ? AppColors.vertSavane : AppColors.warning,
+            height: AppDimensions.rtbClassGauge,
           ),
           if (!ready) ...[
             const SizedBox(height: AppDimensions.spacingXS),

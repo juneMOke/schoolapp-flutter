@@ -89,17 +89,20 @@ class _Dot extends StatelessWidget {
   Widget build(BuildContext context) {
     final closed = item.statut.isClosed;
     final upcoming = item.statut == ResultsStatut.aVenir;
-    final (Color fill, Color ink, IconData? icon) = closed
+    final (Color fill, Color ink, IconData icon) = closed
         ? (AppColors.vertSavane, AppColors.textOnDark, Icons.lock)
         : current
         ? (AppColors.warning, AppColors.textOnDark, Icons.edit)
         : (
             AppColors.surfaceRaised,
             AppColors.rtbTrackUpcoming,
-            // Calendrier pour une période à venir seulement : une période en
-            // cours qui n'est pas la prochaine à clore reste vide.
-            upcoming ? Icons.calendar_today_outlined : null,
+            // Calendrier pour une période à venir ; crayon fin pour une
+            // période en cours qui n'est pas la prochaine à clore.
+            upcoming ? Icons.calendar_today_outlined : Icons.edit_outlined,
           );
+    // Hors close et hors période à clore, la pastille est blanche : un
+    // contour la rend visible sur le fond de la carte.
+    final outlined = !closed && !current;
     return Semantics(
       label: '${item.code}, $label',
       child: SizedBox(
@@ -112,7 +115,7 @@ class _Dot extends StatelessWidget {
               decoration: BoxDecoration(
                 color: fill,
                 shape: BoxShape.circle,
-                border: upcoming
+                border: outlined
                     ? Border.all(
                         color: AppColors.rtbTrackUpcoming,
                         width: AppDimensions.rtbRankMarker,
@@ -127,15 +130,13 @@ class _Dot extends StatelessWidget {
                       ]
                     : null,
               ),
-              child: icon == null
-                  ? null
-                  : Icon(
-                      icon,
-                      size: upcoming
-                          ? AppDimensions.rtbStatusIcon
-                          : AppDimensions.spacingM,
-                      color: ink,
-                    ),
+              child: Icon(
+                icon,
+                size: outlined
+                    ? AppDimensions.rtbStatusIcon
+                    : AppDimensions.spacingM,
+                color: ink,
+              ),
             ),
             const SizedBox(height: AppDimensions.spacingXS),
             Text(

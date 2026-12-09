@@ -2251,6 +2251,19 @@ class AppDimensions {
   static const rtbWatchInlineMin = 560.0;
   static const rtbRing = 86.0;
   static const rtbRingStroke = 9.0;
+
+  /// Le pourcentage au centre de l'anneau de préparation (maquette).
+  static const rtbRingLabel = 18.0;
+
+  /// Le panneau de l'anneau sur poste : assez large pour « 11 / 18 classes
+  /// prêtes » sur une ligne.
+  static const rtbPrepPanelWidth = 300.0;
+
+  /// Interligne des comptes à côté de l'anneau.
+  static const rtbPrepLineHeight = 1.6;
+
+  /// La jauge d'une carte de classe en retard.
+  static const rtbClassGauge = 5.0;
   static const rtbTrackDot = 32.0;
   static const rtbTrackLine = 3.0;
 
