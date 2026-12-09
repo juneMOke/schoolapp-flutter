@@ -27,6 +27,10 @@ class RecoveryFigurePave extends StatelessWidget {
   final List<String> values;
   final String subline;
 
+  /// Une seconde sous-ligne, plus marquée — « Dont échu au … » (v3) ;
+  /// `null` : rien.
+  final String? note;
+
   /// Le taux perçu, ou `null` : pas d'anneau (mixte, ou rien d'attendu).
   final int? ringPercent;
   final String? ringLabel;
@@ -39,6 +43,7 @@ class RecoveryFigurePave extends StatelessWidget {
     required this.accent,
     required this.values,
     required this.subline,
+    this.note,
     this.ringPercent,
     this.ringLabel,
     this.ringSemantics,
@@ -101,6 +106,16 @@ class RecoveryFigurePave extends StatelessWidget {
                     color: AppColors.insInkSub,
                   ),
                 ),
+                if (note case final text?) ...[
+                  const SizedBox(height: AppDimensions.spacingXS),
+                  Text(
+                    text,
+                    style: AppTextStyles.kpiPaveSubline.copyWith(
+                      color: AppColors.insInkMain,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

@@ -234,6 +234,11 @@ class EnrollmentReferentialDao
     return rows.isEmpty ? null : rows.first['former_student_source'] as String?;
   }
 
+  /// Range la règle que le serveur vient d'accepter, sans attendre le
+  /// prochain tirage du référentiel (qui la redescendra telle quelle).
+  Future<void> storeDefaultRecoveryRule(RecoveryRuleKind rule) =>
+      _db.update('ref_school', {'default_recovery_rule': rule.wire});
+
   /// Règle « en ordre » présélectionnée par l'école (Recouvrement v3) ;
   /// `null` si le référentiel ne l'a pas dite ou porte une valeur inconnue.
   @override

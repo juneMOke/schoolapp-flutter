@@ -17,6 +17,9 @@ class FeeTariff extends Equatable {
   final String schoolLevelId;
   final String? schoolLevelGroupId;
 
+  /// Créances reportées par le PUT qui a rendu ce tarif (v3) ; `null` ailleurs.
+  final int? rescheduledCharges;
+
   const FeeTariff({
     required this.id,
     required this.feeCode,
@@ -26,6 +29,7 @@ class FeeTariff extends Equatable {
     required this.dueAt,
     required this.schoolLevelId,
     required this.schoolLevelGroupId,
+    this.rescheduledCharges,
   });
 
   @override
@@ -38,6 +42,7 @@ class FeeTariff extends Equatable {
     dueAt,
     schoolLevelId,
     schoolLevelGroupId,
+    rescheduledCharges,
   ];
 }
 

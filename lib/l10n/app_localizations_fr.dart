@@ -25732,10 +25732,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String recoveryStudentsExigibleUnder(String amount) {
+    return 'dont $amount échu';
+  }
+
+  @override
   String get recoveryStudentsCardPaid => 'Payé';
 
   @override
   String get recoveryStudentsCardOutstanding => 'Reste';
+
+  @override
+  String get recoveryStudentsCardExigible => 'Échu';
 
   @override
   String recoveryStudentsRange(int from, int to, int total) {
@@ -25833,6 +25841,11 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'Tous les élèves ont soldé',
     );
     return '$_temp0';
+  }
+
+  @override
+  String recoveryFiguresExigibleNote(String date, String amounts) {
+    return 'Dont échu au $date : $amounts';
   }
 
   @override
@@ -31135,4 +31148,66 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rplCeremonyEnd => 'Fin de la proclamation';
+
+  @override
+  String get recoverySettingsTitle => 'Recouvrement';
+
+  @override
+  String get recoverySettingsSubtitle =>
+      'La règle « en ordre » que le tableau de bord du recouvrement propose à l\'ouverture.';
+
+  @override
+  String recoverySettingsCurrent(String rule) {
+    return 'Règle présélectionnée : $rule.';
+  }
+
+  @override
+  String get recoverySettingsCurrentNone =>
+      'Aucune règle reçue du serveur : le tableau de bord ouvre sur « a payé quelque chose ».';
+
+  @override
+  String get recoverySettingsRuleLabel => 'Est en ordre l\'élève qui…';
+
+  @override
+  String get recoverySettingsRuleFullySettled => 'a tout soldé';
+
+  @override
+  String get recoverySettingsRuleExigibleSettled => 'a payé tout l\'échu';
+
+  @override
+  String get recoverySettingsHintFullySettled =>
+      'Le moindre reste, échu ou non, fait relancer.';
+
+  @override
+  String get recoverySettingsHintExigibleSettled =>
+      'Seules les tranches arrivées à échéance comptent ; un élève sans tranche échue est en ordre.';
+
+  @override
+  String get recoverySettingsSave => 'Enregistrer';
+
+  @override
+  String get recoverySettingsSaved => 'Règle du recouvrement enregistrée.';
+
+  @override
+  String get recoverySettingsErrorNetwork =>
+      'Pas de connexion : la règle n\'a pas été enregistrée.';
+
+  @override
+  String get recoverySettingsErrorForbidden =>
+      'Vous n\'avez pas le droit de modifier ce réglage.';
+
+  @override
+  String get recoverySettingsErrorServer =>
+      'Le serveur n\'a pas enregistré la règle. Réessayez plus tard.';
+
+  @override
+  String configurationTariffRescheduled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count créances reportées à la nouvelle échéance.',
+      one: '1 créance reportée à la nouvelle échéance.',
+    );
+    return '$_temp0';
+  }
 }

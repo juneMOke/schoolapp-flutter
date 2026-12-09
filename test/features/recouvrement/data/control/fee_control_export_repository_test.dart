@@ -115,10 +115,10 @@ void main() {
 
   test('« À jour » (v3) : UP_TO_DATE, échu par devise sur chaque ligne, '
       'zéro compris', () async {
-    final line = LocalRecoveryLine(
+    const line = LocalRecoveryLine(
       schoolLevelId: 'lvl-1',
       studentId: 's-1',
-      charges: const [
+      charges: [
         RecoveryChargePosition(
           feeCode: 'TUITION',
           position: FeeChargePosition(

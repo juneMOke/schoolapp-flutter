@@ -154,6 +154,11 @@ class AppConstants {
   /// du jeton : un écart rend **403**, pas 404 — toujours passer le `schoolId`
   /// de la session en cours.
   static const String schoolByIdEndpoint = '/api/v1/schools/{schoolId}';
+
+  /// La règle « en ordre » présélectionnée par l'école (Recouvrement v3,
+  /// § 1.5), sous `school.write`, sur sa propre école ; le PUT se rejoue.
+  static const String schoolRecoverySettingsEndpoint =
+      '/api/v1/schools/{schoolId}/recovery-settings';
   static const String initializeStudentChargesEndpoint =
       '/api/v1/finance/student-charges/{studentId}/initialize-charges';
   static const String listStudentChargesByStudentAndAcademicYearEndpoint =

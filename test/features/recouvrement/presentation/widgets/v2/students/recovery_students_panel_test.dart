@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/recouvrement/data/dashboard/recovery_dashboard_wire.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
@@ -458,6 +459,54 @@ void main() {
       await pumpPanel(tester, width: 1280);
       expect(find.text('Élève'), findsOneWidget);
       expect(find.text('Classe'), findsOneWidget);
+    });
+  });
+
+  group('Recouvrement v3 — l\'échu', () {
+    RecoveryStudentsState withExigible() {
+      final json = recoveryStudentsJson();
+      ((json['content'] as List).first as Map)['exigible'] = [
+        {'currency': 'USD', 'amountInCents': 5000},
+      ];
+      return loaded(RecoveryDashboardWire.studentsFromJson(json));
+    }
+
+    for (final (width, label) in [
+      (1280.0, 'large'),
+      (700.0, 'compacte'),
+      (380.0, 'carte'),
+    ]) {
+      testWidgets('disposition $label, texte ×1,3 : la part échue se lit', (
+        tester,
+      ) async {
+        await pumpPanel(
+          tester,
+          students: withExigible(),
+          width: width,
+          textScale: 1.3,
+        );
+        expect(tester.takeException(), isNull);
+        expect(
+          find.textContaining(fmt(5000, 'USD'), findRichText: true),
+          findsWidgets,
+        );
+        expect(
+          find.textContaining(
+            width < 600 ? 'Échu ' : 'dont ${fmt(5000, 'USD')} échu',
+            findRichText: true,
+          ),
+          findsOneWidget,
+        );
+      });
+    }
+
+    testWidgets('les quatre règles se proposent, « a payé tout l\'échu » '
+        'comprise', (tester) async {
+      final calls = await pumpPanel(tester, width: 600, textScale: 1.3);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text("a payé tout l'échu"));
+      await tester.pump();
+      expect(calls.rules, [RecoveryRuleKind.exigibleSettled]);
     });
   });
 }

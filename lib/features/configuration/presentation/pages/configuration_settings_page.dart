@@ -18,6 +18,8 @@ import 'package:school_app_flutter/features/configuration/presentation/widgets/f
 import 'package:school_app_flutter/features/configuration/presentation/widgets/settings_structure_view.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/exchange_rate_settings_cubit.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/exchange_rate_settings_card.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/settings/recovery_settings_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/settings/recovery_settings_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Onglets des réglages, après mise en service.
@@ -151,6 +153,14 @@ class _ConfigurationSettingsPageState extends State<ConfigurationSettingsPage> {
                                         getIt<ExchangeRateSettingsCubit>()
                                           ..load(),
                                     child: const ExchangeRateSettingsCard(),
+                                  ),
+                                  const SizedBox(height: AppSpacing.lg),
+                                  // La règle « en ordre » du recouvrement
+                                  // (v3) : un réglage d'école sur les frais.
+                                  BlocProvider<RecoverySettingsCubit>(
+                                    create: (_) =>
+                                        getIt<RecoverySettingsCubit>()..load(),
+                                    child: const RecoverySettingsCard(),
                                   ),
                                   const SizedBox(height: AppSpacing.lg),
                                   // Le nommage des sections AVANT la grille :

@@ -38875,6 +38875,12 @@ abstract class AppLocalizations {
   /// **'paid {amount}'**
   String recoveryStudentsPaidUnder(String amount);
 
+  /// No description provided for @recoveryStudentsExigibleUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'of which {amount} due'**
+  String recoveryStudentsExigibleUnder(String amount);
+
   /// No description provided for @recoveryStudentsCardPaid.
   ///
   /// In en, this message translates to:
@@ -38886,6 +38892,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Outstanding'**
   String get recoveryStudentsCardOutstanding;
+
+  /// No description provided for @recoveryStudentsCardExigible.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get recoveryStudentsCardExigible;
 
   /// No description provided for @recoveryStudentsRange.
   ///
@@ -38994,6 +39006,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Every student has fully paid} =1{From {count} student not fully paid} other{From {count} students not fully paid}}'**
   String recoveryFiguresRemainingSubline(int count);
+
+  /// No description provided for @recoveryFiguresExigibleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Already due on {date}: {amounts}'**
+  String recoveryFiguresExigibleNote(String date, String amounts);
 
   /// No description provided for @recoveryFiguresRateRing.
   ///
@@ -46646,6 +46664,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End of the proclamation'**
   String get rplCeremonyEnd;
+
+  /// No description provided for @recoverySettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt recovery'**
+  String get recoverySettingsTitle;
+
+  /// No description provided for @recoverySettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The \"in order\" rule the recovery dashboard proposes when it opens.'**
+  String get recoverySettingsSubtitle;
+
+  /// No description provided for @recoverySettingsCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Preselected rule: {rule}.'**
+  String recoverySettingsCurrent(String rule);
+
+  /// No description provided for @recoverySettingsCurrentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No rule received from the server: the dashboard opens on \"has paid something\".'**
+  String get recoverySettingsCurrentNone;
+
+  /// No description provided for @recoverySettingsRuleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'A student is in order who…'**
+  String get recoverySettingsRuleLabel;
+
+  /// No description provided for @recoverySettingsRuleFullySettled.
+  ///
+  /// In en, this message translates to:
+  /// **'has paid everything'**
+  String get recoverySettingsRuleFullySettled;
+
+  /// No description provided for @recoverySettingsRuleExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'has paid everything due'**
+  String get recoverySettingsRuleExigibleSettled;
+
+  /// No description provided for @recoverySettingsHintFullySettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Any remaining amount, due or not, means a reminder.'**
+  String get recoverySettingsHintFullySettled;
+
+  /// No description provided for @recoverySettingsHintExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Only instalments already due count; a student with nothing due yet is in order.'**
+  String get recoverySettingsHintExigibleSettled;
+
+  /// No description provided for @recoverySettingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get recoverySettingsSave;
+
+  /// No description provided for @recoverySettingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery rule saved.'**
+  String get recoverySettingsSaved;
+
+  /// No description provided for @recoverySettingsErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection: the rule was not saved.'**
+  String get recoverySettingsErrorNetwork;
+
+  /// No description provided for @recoverySettingsErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to change this setting.'**
+  String get recoverySettingsErrorForbidden;
+
+  /// No description provided for @recoverySettingsErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not save the rule. Try again later.'**
+  String get recoverySettingsErrorServer;
+
+  /// No description provided for @configurationTariffRescheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 charge moved to the new due date.} other{{count} charges moved to the new due date.}}'**
+  String configurationTariffRescheduled(int count);
 }
 
 class _AppLocalizationsDelegate

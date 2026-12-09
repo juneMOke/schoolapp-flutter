@@ -25561,10 +25561,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String recoveryStudentsExigibleUnder(String amount) {
+    return 'of which $amount due';
+  }
+
+  @override
   String get recoveryStudentsCardPaid => 'Paid';
 
   @override
   String get recoveryStudentsCardOutstanding => 'Outstanding';
+
+  @override
+  String get recoveryStudentsCardExigible => 'Due';
 
   @override
   String recoveryStudentsRange(int from, int to, int total) {
@@ -25661,6 +25669,11 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'Every student has fully paid',
     );
     return '$_temp0';
+  }
+
+  @override
+  String recoveryFiguresExigibleNote(String date, String amounts) {
+    return 'Already due on $date: $amounts';
   }
 
   @override
@@ -30939,4 +30952,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rplCeremonyEnd => 'End of the proclamation';
+
+  @override
+  String get recoverySettingsTitle => 'Debt recovery';
+
+  @override
+  String get recoverySettingsSubtitle =>
+      'The \"in order\" rule the recovery dashboard proposes when it opens.';
+
+  @override
+  String recoverySettingsCurrent(String rule) {
+    return 'Preselected rule: $rule.';
+  }
+
+  @override
+  String get recoverySettingsCurrentNone =>
+      'No rule received from the server: the dashboard opens on \"has paid something\".';
+
+  @override
+  String get recoverySettingsRuleLabel => 'A student is in order who…';
+
+  @override
+  String get recoverySettingsRuleFullySettled => 'has paid everything';
+
+  @override
+  String get recoverySettingsRuleExigibleSettled => 'has paid everything due';
+
+  @override
+  String get recoverySettingsHintFullySettled =>
+      'Any remaining amount, due or not, means a reminder.';
+
+  @override
+  String get recoverySettingsHintExigibleSettled =>
+      'Only instalments already due count; a student with nothing due yet is in order.';
+
+  @override
+  String get recoverySettingsSave => 'Save';
+
+  @override
+  String get recoverySettingsSaved => 'Recovery rule saved.';
+
+  @override
+  String get recoverySettingsErrorNetwork =>
+      'No connection: the rule was not saved.';
+
+  @override
+  String get recoverySettingsErrorForbidden =>
+      'You are not allowed to change this setting.';
+
+  @override
+  String get recoverySettingsErrorServer =>
+      'The server did not save the rule. Try again later.';
+
+  @override
+  String configurationTariffRescheduled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count charges moved to the new due date.',
+      one: '1 charge moved to the new due date.',
+    );
+    return '$_temp0';
+  }
 }

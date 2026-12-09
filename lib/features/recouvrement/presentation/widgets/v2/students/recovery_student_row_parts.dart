@@ -8,6 +8,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_student_exigible.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_texts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -206,6 +207,7 @@ class RecoveryCardAmounts extends StatelessWidget {
       fontFeatures: _tabular,
     );
     final strong = muted.copyWith(fontWeight: FontWeight.w700);
+    final owed = recoveryExigibleOwed(row.exigible);
     return Wrap(
       spacing: AppSpacing.sm + 2,
       runSpacing: AppSpacing.xs,
@@ -233,6 +235,14 @@ class RecoveryCardAmounts extends StatelessWidget {
                 ).join(_mixedJoin),
                 style: strong.copyWith(color: outstandingTone),
               ),
+              if (owed.isNotEmpty) ...[
+                const TextSpan(text: ' · '),
+                TextSpan(text: '${l10n.recoveryStudentsCardExigible} '),
+                TextSpan(
+                  text: recoveryAmountLines(owed, currencies).join(_mixedJoin),
+                  style: strong.copyWith(color: outstandingTone),
+                ),
+              ],
             ],
           ),
         ),
