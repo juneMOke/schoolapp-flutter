@@ -1,35 +1,44 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
+import 'package:school_app_flutter/core/components/results/results_status.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
 
 /// Une option d'une liste à statut.
 class ResultsPickerOption<T> {
   final T value;
   final String label;
 
-  /// Une ligne secondaire (« P3 + P4 ») ; `null` : aucune.
+  /// Une ligne secondaire (« P3 + P4 », « 91 % saisi ») ; `null` : aucune.
   final String? detail;
-  final ResultsStatut? statut;
-  final bool groupStatut;
+  final ResultsStatusLook? status;
   final bool enabled;
+
+  /// Un titre de groupe dans la liste ouverte (un domaine du bulletin) :
+  /// ni choisi ni touché.
+  final bool isHeader;
 
   const ResultsPickerOption({
     required this.value,
     required this.label,
     this.detail,
-    this.statut,
-    this.groupStatut = false,
+    this.status,
     this.enabled = true,
-  });
+  }) : isHeader = false;
+
+  const ResultsPickerOption.header({required this.value, required this.label})
+    : detail = null,
+      status = null,
+      enabled = false,
+      isHeader = true;
 }
 
-/// La liste déroulante à statut (spec §4.8) : libellé, valeur, ligne
-/// secondaire (périodes couvertes + pastille de statut), flèche. Ouverte :
-/// coche sur le choix courant, statut à droite, options « À venir » grisées.
-/// Le clavier (flèches, Entrée, Échap) et le clic à côté viennent du menu.
+/// La liste déroulante à statut : libellé, valeur, ligne secondaire (et
+/// pastille de statut), flèche. Ouverte : coche sur le choix courant, ligne
+/// secondaire sous chaque option, statut à droite, options « À venir »
+/// grisées. Le clavier (flèches, Entrée, Échap) et le clic à côté viennent
+/// du menu.
 class ResultsStatusPicker<T> extends StatelessWidget {
   final String label;
   final List<ResultsPickerOption<T>> options;
@@ -37,6 +46,12 @@ class ResultsStatusPicker<T> extends StatelessWidget {
   final String? placeholder;
   final ValueChanged<T> onChanged;
   final bool enabled;
+
+  /// La ligne secondaire tient sous chaque option de la liste ouverte.
+  final bool detailInMenu;
+
+  /// La coche du choix courant dans la liste ouverte.
+  final Color checkColor;
 
   const ResultsStatusPicker({
     super.key,
@@ -46,11 +61,13 @@ class ResultsStatusPicker<T> extends StatelessWidget {
     required this.onChanged,
     this.placeholder,
     this.enabled = true,
+    this.detailInMenu = false,
+    this.checkColor = AppColors.bleuArdoise,
   });
 
   ResultsPickerOption<T>? get _selected {
     for (final option in options) {
-      if (option.value == value) return option;
+      if (!option.isHeader && option.value == value) return option;
     }
     return null;
   }
@@ -75,43 +92,37 @@ class ResultsStatusPicker<T> extends StatelessWidget {
           ),
           menuChildren: [
             for (final option in options)
-              MenuItemButton(
-                onPressed: option.enabled
-                    ? () => onChanged(option.value)
-                    : null,
-                leadingIcon: SizedBox(
-                  width: AppDimensions.spacingM,
-                  child: option.value == value
-                      ? const Icon(
-                          Icons.check,
-                          size: AppDimensions.spacingM,
-                          color: AppColors.bleuArdoise,
-                        )
+              if (option.isHeader)
+                _Header(label: option.label)
+              else
+                MenuItemButton(
+                  onPressed: option.enabled
+                      ? () => onChanged(option.value)
                       : null,
-                ),
-                trailingIcon: option.statut == null
-                    ? null
-                    : ResultsStatusTag(
-                        statut: option.statut!,
-                        group: option.groupStatut,
-                      ),
-                style: const ButtonStyle(
-                  minimumSize: WidgetStatePropertyAll(
-                    Size(0, AppDimensions.minTouchTarget),
+                  leadingIcon: SizedBox(
+                    width: AppDimensions.spacingM,
+                    child: option.value == value
+                        ? Icon(
+                            Icons.check,
+                            size: AppDimensions.spacingM,
+                            color: checkColor,
+                          )
+                        : null,
+                  ),
+                  trailingIcon: option.status == null
+                      ? null
+                      : ResultsStatusTag(look: option.status!),
+                  style: const ButtonStyle(
+                    minimumSize: WidgetStatePropertyAll(
+                      Size(0, AppDimensions.minTouchTarget),
+                    ),
+                  ),
+                  child: _OptionLabel(
+                    option: option,
+                    selected: option.value == value,
+                    withDetail: detailInMenu,
                   ),
                 ),
-                child: Text(
-                  option.label,
-                  style: AppTextStyles.body.copyWith(
-                    color: option.enabled
-                        ? AppColors.textPrimary
-                        : AppColors.textMuted,
-                    fontWeight: option.value == value
-                        ? FontWeight.w600
-                        : FontWeight.w400,
-                  ),
-                ),
-              ),
           ],
           builder: (context, controller, _) => _Field(
             selected: selected,
@@ -126,6 +137,68 @@ class ResultsStatusPicker<T> extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  final String label;
+
+  const _Header({required this.label});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppDimensions.spacingM,
+      AppDimensions.spacingS,
+      AppDimensions.spacingM,
+      AppDimensions.spacingXS,
+    ),
+    child: Text(
+      label,
+      style: AppTextStyles.caption.copyWith(
+        color: AppColors.textSecondary,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+  );
+}
+
+class _OptionLabel<T> extends StatelessWidget {
+  final ResultsPickerOption<T> option;
+  final bool selected;
+  final bool withDetail;
+
+  const _OptionLabel({
+    required this.option,
+    required this.selected,
+    required this.withDetail,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Text(
+      option.label,
+      style: AppTextStyles.body.copyWith(
+        color: option.enabled ? AppColors.textPrimary : AppColors.textMuted,
+        fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+      ),
+    );
+    final detail = option.detail;
+    if (!withDetail || detail == null || detail.isEmpty) return text;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppDimensions.spacingXS),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          text,
+          Text(
+            detail,
+            style: AppTextStyles.caption.copyWith(color: AppColors.textMuted),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -194,7 +267,7 @@ class _Field<T> extends StatelessWidget {
                           ),
                         ),
                         if (option != null &&
-                            (option.detail != null || option.statut != null))
+                            (option.detail != null || option.status != null))
                           Padding(
                             padding: const EdgeInsets.only(
                               top: AppDimensions.spacingXS,
@@ -212,11 +285,8 @@ class _Field<T> extends StatelessWidget {
                                       color: AppColors.textMuted,
                                     ),
                                   ),
-                                if (option.statut != null)
-                                  ResultsStatusTag(
-                                    statut: option.statut!,
-                                    group: option.groupStatut,
-                                  ),
+                                if (option.status != null)
+                                  ResultsStatusTag(look: option.status!),
                               ],
                             ),
                           ),

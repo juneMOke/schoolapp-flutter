@@ -4,9 +4,10 @@ import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_time_choices.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/header/results_status_picker.dart';
+import 'package:school_app_flutter/core/components/results/results_status_picker.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les listes du bandeau : le temps (trimestre › période, ou étape), puis le
@@ -41,8 +42,7 @@ class ResultsPickers extends StatelessWidget {
       value: o.cibleKey,
       label: o.libelle,
       detail: o.whole && !group ? l10n.rtbWholePeriods : o.covers,
-      statut: o.statut,
-      groupStatut: group || o.whole,
+      status: ResultsFormat.look(l10n, o.statut, group: group || o.whole),
       enabled: o.selectable,
     );
 

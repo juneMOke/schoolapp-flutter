@@ -410,4 +410,8 @@ class AppColors {
   static const rtbShine = tokens.AppColors.rtbShine;
   static const rtbShineClear = tokens.AppColors.rtbShineClear;
   static const rtbSelectedShadow = tokens.AppColors.rtbSelectedShadow;
+
+  static const rtbGaugeMarker = tokens.AppColors.rtbGaugeMarker;
+  static const rtbExamSurface = tokens.AppColors.rtbExamSurface;
+  static const rtbExamBorder = tokens.AppColors.rtbExamBorder;
 }

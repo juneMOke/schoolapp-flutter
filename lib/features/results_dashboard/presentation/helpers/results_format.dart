@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_status.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -59,6 +60,23 @@ abstract final class ResultsFormat {
     ResultsStatut.aVenir => Icons.calendar_today_outlined,
     ResultsStatut.unknown => Icons.circle_outlined,
   };
+
+  /// L'allure d'un statut, pour la pastille et les listes du socle.
+  static ResultsStatusLook look(
+    AppLocalizations l10n,
+    ResultsStatut statut, {
+    bool group = false,
+  }) {
+    final (ink, soft) = statutColors(statut);
+    return ResultsStatusLook(
+      icon: statutIcon(statut),
+      label: group
+          ? groupStatut(l10n, statut)
+          : ResultsFormat.statut(l10n, statut),
+      ink: ink,
+      soft: soft,
+    );
+  }
 
   /// (encre, voile) d'un statut.
   static (Color, Color) statutColors(ResultsStatut statut) => switch (statut) {

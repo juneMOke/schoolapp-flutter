@@ -2291,4 +2291,13 @@ class AppDimensions {
   static const rtbLeadersMax = 10;
   static const rtbLeadersCompactColumns = 1;
   static const rtbLateCardsPreview = 6;
+
+  /// Le repère de la moitié sur une jauge : largeur et débord.
+  static const rtbGaugeMarker = 1.5;
+  static const rtbGaugeMarkerOverhang = 3.0;
+
+  /// Le pointillé d'une case à venir.
+  static const rtbDashStroke = 1.2;
+  static const rtbDash = 5.0;
+  static const rtbDashGap = 4.0;
 }

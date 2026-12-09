@@ -5,7 +5,124 @@ import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
+
+/// Le mouvement de la famille Résultats (tableau de bord, saisie des notes,
+/// bulletins) : le même langage partout, et rien en « réduire les
+/// animations ».
+
+/// L'animation est-elle permise ? (reduced-motion respecté partout.)
+bool resultsMotion(BuildContext context) =>
+    !(MediaQuery.maybeOf(context)?.disableAnimations ?? false);
+
+/// Un nombre qui monte vers sa valeur, et défile vers la suivante quand la
+/// page change de question. Sans animation, la valeur est posée d'emblée.
+class ResultsCount extends StatelessWidget {
+  final double? value;
+  final String Function(double value) format;
+  final TextStyle style;
+
+  /// Le texte sans valeur.
+  final String empty;
+
+  const ResultsCount({
+    super.key,
+    required this.value,
+    required this.format,
+    required this.style,
+    this.empty = '—',
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final target = value;
+    if (target == null) return Text(empty, style: style);
+    if (!resultsMotion(context)) return Text(format(target), style: style);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: target),
+      duration: AppMotion.entranceSlow,
+      curve: AppMotion.outCurve,
+      builder: (context, v, _) => Text(format(v), style: style),
+    );
+  }
+}
+
+/// Une jauge horizontale qui pousse depuis zéro (`percent` sur 100), et
+/// glisse vers sa nouvelle valeur quand elle change.
+class ResultsGauge extends StatelessWidget {
+  final double? percent;
+  final Color color;
+  final Color track;
+  final double height;
+
+  /// Un repère vertical (la moitié des points), en % de la largeur.
+  final double? marker;
+
+  const ResultsGauge({
+    super.key,
+    required this.percent,
+    required this.color,
+    this.track = AppColors.rtbGaugeTrack,
+    this.height = AppDimensions.rtbGauge,
+    this.marker,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final target = ((percent ?? 0) / 100).clamp(0.0, 1.0);
+    Widget bar(double f, Color c) => SizedBox(
+      height: height,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(height / 2),
+              child: Stack(
+                children: [
+                  Positioned.fill(child: ColoredBox(color: track)),
+                  // L'Align prend toute la largeur offerte : sans lui, la pile
+                  // n'était large que du remplissage et le rail disparaissait
+                  // (recette du 2026-12-09, « les jauges ne sont pas pleines »).
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: FractionallySizedBox(
+                      widthFactor: f,
+                      heightFactor: 1,
+                      child: ColoredBox(color: c),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (marker != null)
+            Align(
+              alignment: Alignment(-1 + 2 * (marker! / 100).clamp(0.0, 1.0), 0),
+              child: OverflowBox(
+                maxHeight: height + AppDimensions.rtbGaugeMarkerOverhang * 2,
+                child: Container(
+                  width: AppDimensions.rtbGaugeMarker,
+                  height: height + AppDimensions.rtbGaugeMarkerOverhang * 2,
+                  color: AppColors.rtbGaugeMarker,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (!resultsMotion(context)) return bar(target, color);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: target),
+      duration: AppMotion.entranceSlow,
+      curve: AppMotion.outCurve,
+      builder: (context, f, _) => TweenAnimationBuilder<Color?>(
+        tween: ColorTween(end: color),
+        duration: AppMotion.standard,
+        builder: (context, c, _) => bar(f, c ?? color),
+      ),
+    );
+  }
+}
 
 /// Le survol d'un élément de la page (spec §4.7) : [builder] reçoit `true`
 /// tant que le pointeur est dessus. Sans souris (tablette), il reste `false`.

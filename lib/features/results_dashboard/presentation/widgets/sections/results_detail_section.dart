@@ -3,7 +3,7 @@ import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_blocks.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_segmented.dart';
+import 'package:school_app_flutter/core/components/results/results_segmented.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sections/results_detail_row.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 

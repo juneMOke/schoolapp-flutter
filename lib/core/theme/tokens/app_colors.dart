@@ -1162,4 +1162,11 @@ class AppColors {
 
   /// L'ombre de la case choisie.
   static const rtbSelectedShadow = Color(0x52C8902F);
+
+  /// Le repère de la moitié sur une jauge.
+  static const rtbGaugeMarker = Color(0x660E2D42);
+
+  /// Une case d'examen, posée sur le sable.
+  static const rtbExamSurface = Color(0xFFFBF6EA);
+  static const rtbExamBorder = Color(0xFFEFE0C2);
 }
