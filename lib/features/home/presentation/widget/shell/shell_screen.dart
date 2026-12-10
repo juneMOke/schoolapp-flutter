@@ -58,10 +58,9 @@ import 'package:school_app_flutter/features/recouvrement/presentation/pages/reco
 import 'package:school_app_flutter/features/cotes/presentation/pages/cote_saisie_page.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/pages/bulletins_feature_scope.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/pages/bulletins_page.dart';
-import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_feature_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/pages/results_dashboard_page.dart';
 import 'package:school_app_flutter/features/class_results/presentation/pages/class_results_page.dart';
-import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_page.dart';
+import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_home_page.dart';
 import 'package:school_app_flutter/features/cotes/presentation/pages/cotes_feature_scope.dart';
 import 'package:school_app_flutter/features/schedule/presentation/pages/schedule_coordinator_page.dart';
 import 'package:school_app_flutter/features/schedule/presentation/pages/schedule_feature_scope.dart';
@@ -281,7 +280,7 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.resultatsSaisieId:
         return const CotesFeatureScope(child: CoteSaisiePage());
       case MenuConstants.resultatsPalmaresId:
-        return const PalmaresFeatureScope(child: PalmaresPage());
+        return const PalmaresHomePage();
       case MenuConstants.resultatsBulletinsId:
         return const BulletinsFeatureScope(child: BulletinsPage());
       // Même page que la route hors coquille `/configuration/settings`, qui

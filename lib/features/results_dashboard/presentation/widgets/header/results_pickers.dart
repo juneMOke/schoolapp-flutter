@@ -3,6 +3,8 @@ import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_header.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
@@ -14,25 +16,53 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// périmètre (cycle › niveau › classe). Une seule ligne sur poste large,
 /// deux sur tablette, une colonne sur téléphone.
 class ResultsPickers extends StatelessWidget {
-  final ResultsDashboard dashboard;
+  final ResultsHeader header;
+  final List<ResultsFrise> frises;
   final ResultsScopeCatalog catalog;
   final ResultsQuestion question;
   final ValueChanged<ResultsQuestion> onAsk;
 
+  /// Choisir un trimestre ouvre-t-il sur sa dernière période close (R1 du
+  /// tableau de bord) ou sur le trimestre entier (palmarès, P3) ?
+  final bool groupOpensWhole;
+
   const ResultsPickers({
     super.key,
-    required this.dashboard,
+    required this.header,
+    required this.frises,
     required this.catalog,
     required this.question,
     required this.onAsk,
+    this.groupOpensWhole = false,
   });
+
+  /// Les listes du tableau de bord.
+  ResultsPickers.ofDashboard({
+    Key? key,
+    required ResultsDashboard dashboard,
+    required ResultsScopeCatalog catalog,
+    required ResultsQuestion question,
+    required ValueChanged<ResultsQuestion> onAsk,
+  }) : this(
+         key: key,
+         header: dashboard.entete,
+         frises: dashboard.frises,
+         catalog: catalog,
+         question: question,
+         onAsk: onAsk,
+       );
 
   static const _all = '';
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final time = ResultsTimeChoices.of(dashboard);
+    final time = ResultsTimeChoices.from(
+      current: header.cibleKey,
+      offered: header.ciblesOffertes,
+      frises: frises,
+      mixed: header.rythmesMixtes,
+    );
     final path = catalog.pathOf(question);
 
     ResultsPickerOption<String> opt(
@@ -63,10 +93,15 @@ class ResultsPickers extends StatelessWidget {
         onChanged: (key) {
           // Un groupe choisi ouvre sur sa dernière période close (R1).
           final target =
-              time.kind == ResultsTimeKind.etape ||
+              groupOpensWhole ||
+                  time.kind == ResultsTimeKind.etape ||
                   time.kind == ResultsTimeKind.year
               ? key
-              : ResultsTimeChoices.defaultFor(dashboard, key);
+              : ResultsTimeChoices.defaultIn(
+                  frises,
+                  header.ciblesOffertes,
+                  key,
+                );
           onAsk(question.withCible(target));
         },
       ),

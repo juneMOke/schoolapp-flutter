@@ -83,11 +83,17 @@ import 'package:school_app_flutter/features/bulletins/data/local/bulletins_local
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_download_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
+import 'package:school_app_flutter/features/palmares/data/palmares_repository_impl.dart';
 import 'package:school_app_flutter/features/palmares/data/resultats_editions_api.dart';
 import 'package:school_app_flutter/features/palmares/data/resultats_editions_repository_impl.dart';
+import 'package:school_app_flutter/features/palmares/domain/repositories/palmares_repository.dart';
 import 'package:school_app_flutter/features/palmares/domain/repositories/resultats_editions_repository.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/fiche_centralisatrice_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_cubit.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_print_cubit.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_proclamation_cubit.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_tab_cubits.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_view_cubit.dart';
 import 'package:school_app_flutter/features/resultats/data/datasources/resultats_remote_data_source.dart';
 import 'package:school_app_flutter/features/resultats/data/repositories/resultats_repository_impl.dart';
 import 'package:school_app_flutter/features/resultats/domain/repositories/resultats_repository.dart';
@@ -1451,8 +1457,28 @@ Future<void> configureDependencies({
       connectivity: getIt<ConnectivityService>(),
     ),
   );
+  getIt.registerLazySingleton<PalmaresRepository>(
+    () => PalmaresRepositoryImpl(
+      api: getIt<ResultatsEditionsApi>(),
+      connectivity: getIt<ConnectivityService>(),
+    ),
+  );
   getIt.registerFactory<PalmaresCubit>(
     () => PalmaresCubit(getIt<ResultatsEditionsRepository>()),
+  );
+  getIt.registerFactory<PalmaresProclamationCubit>(
+    () => PalmaresProclamationCubit(getIt<PalmaresRepository>()),
+  );
+  getIt.registerFactory<PalmaresViewCubit>(PalmaresViewCubit.new);
+  getIt.registerFactory<PalmaresPrintCubit>(PalmaresPrintCubit.new);
+  getIt.registerFactory<PalmaresGridCubit>(
+    () => PalmaresGridCubit(getIt<PalmaresRepository>()),
+  );
+  getIt.registerFactory<PalmaresBranchesCubit>(
+    () => PalmaresBranchesCubit(getIt<PalmaresRepository>()),
+  );
+  getIt.registerFactory<PalmaresLeadersCubit>(
+    () => PalmaresLeadersCubit(getIt<PalmaresRepository>()),
   );
   getIt.registerFactory<FicheCentralisatriceCubit>(
     () => FicheCentralisatriceCubit(getIt<ResultatsEditionsRepository>()),

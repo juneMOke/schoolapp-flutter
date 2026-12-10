@@ -1,6 +1,8 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -16,15 +18,12 @@ import 'package:school_app_flutter/features/classes/presentation/bloc/offline/cl
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
-import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_cubit.dart';
-import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_state.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/repositories/results_dashboard_repository.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_view_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_closing_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/pages/results_dashboard_page.dart';
@@ -43,8 +42,6 @@ class _MockClassrooms
     extends MockBloc<ClassroomOfflineEvent, ClassroomOfflineState>
     implements ClassroomOfflineBloc {}
 
-class _MockPalmares extends MockCubit<PalmaresState> implements PalmaresCubit {}
-
 const resultsPath = '/resultats/resultats-tableau';
 const _cycleId = '33333333-3333-3333-3333-333333333333';
 const _levelId = '22222222-2222-2222-2222-222222222222';
@@ -57,7 +54,6 @@ class ResultsDashboardHarness {
   final repository = MockResultsRepository();
   final year = _MockYear();
   final classrooms = _MockClassrooms();
-  final palmares = _MockPalmares();
   GoRouter? router;
 
   static void registerFallbacks() {
@@ -69,19 +65,12 @@ class ResultsDashboardHarness {
     final getIt = GetIt.instance;
     getIt.registerSingleton<ResultsDashboardRepository>(repository);
     getIt.registerFactory(() => ResultsDashboardCubit(repository));
-    getIt.registerFactory(ResultsViewCubit.new);
     getIt.registerFactory(() => ResultsClosureCubit(repository));
     getIt.registerFactory(() => SchoolClosingCubit(repository));
     getIt.registerFactory(() => SchoolLeadersCubit(repository));
-    getIt.registerFactory<PalmaresCubit>(() => palmares);
     getIt.registerFactory<AcademicYearContextBloc>(() => year);
     getIt.registerFactory<ClassroomOfflineBloc>(() => classrooms);
 
-    whenListen(
-      palmares,
-      const Stream<PalmaresState>.empty(),
-      initialState: const PalmaresState(),
-    );
     whenListen(
       year,
       const Stream<AcademicYearContextState>.empty(),
@@ -154,6 +143,8 @@ class ResultsDashboardHarness {
     await GetIt.instance.reset();
   }
 
+  String get path => router!.routerDelegate.currentConfiguration.uri.path;
+
   Map<String, String> get address =>
       router!.routerDelegate.currentConfiguration.uri.queryParameters;
 
@@ -177,6 +168,13 @@ class ResultsDashboardHarness {
         GoRoute(
           path: resultsPath,
           builder: (_, _) => const Scaffold(body: ResultsDashboardPage()),
+        ),
+        // « Palmarès » (I12) quitte le tableau de bord pour sa page.
+        GoRoute(
+          path: AppRoutesNames.homeSubMenuPath(
+            MenuConstants.resultatsPalmaresId,
+          ),
+          builder: (_, _) => const Scaffold(body: SizedBox.shrink()),
         ),
       ],
     );

@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -91,14 +92,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Palmarès ouvre la vue et l’écrit dans l’adresse', (
+  testWidgets('Palmarès ouvre sa page sur la même période (I12)', (
     tester,
   ) async {
     await h.pump(tester);
     await tester.tap(find.text('Palmarès').first);
     await tester.pumpAndSettle();
-    expect(h.address['vue'], 'palmares');
-    expect(find.text('Retour au tableau de bord'), findsWidgets);
+    expect(h.path, endsWith(MenuConstants.resultatsPalmaresId));
+    expect(h.address['cible'], isNotNull);
     expect(tester.takeException(), isNull);
   });
 

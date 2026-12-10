@@ -4,7 +4,6 @@ import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_save_cubit.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_save_status_indicator.dart';
@@ -33,34 +32,15 @@ class CoteBandTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final motion = resultsMotion(context);
     final percent = progress;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        AnimatedSwitcher(
-          duration: motion ? AppMotion.titleSwap : Duration.zero,
-          transitionBuilder: (child, animation) => FadeTransition(
-            opacity: animation,
-            child: SlideTransition(
-              position: Tween(
-                begin: const Offset(0, AppDimensions.coteTitleSlide),
-                end: Offset.zero,
-              ).animate(animation),
-              child: child,
-            ),
-          ),
-          layoutBuilder: (current, previous) => Stack(
-            alignment: AlignmentDirectional.topStart,
-            children: [...previous, ?current],
-          ),
-          child: Text(
-            title,
-            key: ValueKey(title),
-            style: AppTypography.coteBandTitle.copyWith(
-              color: AppColors.bleuProfond,
-            ),
+        ResultsTitleSwap(
+          text: title,
+          style: AppTypography.coteBandTitle.copyWith(
+            color: AppColors.bleuProfond,
           ),
         ),
         if (detail != null) ...[

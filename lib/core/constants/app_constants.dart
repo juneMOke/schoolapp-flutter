@@ -552,9 +552,37 @@ class AppConstants {
   /// seulement. `academics.result.read`.
   static const String palmaresEndpoint = '/api/v1/academics/palmares';
 
-  /// Son PDF (pièce `PA`, numérotée à CHAQUE appel, non archivée), sur les
-  /// mêmes paramètres que l'écran.
+  /// La grille d'une classe en PDF (pièce `GN` depuis le palmarès v1,
+  /// numérotée à CHAQUE appel, non archivée) ; `affichage` NOTES |
+  /// POURCENTAGES | LES_DEUX.
   static const String palmaresPdfEndpoint = '/api/v1/academics/palmares.pdf';
+
+  /// La proclamation au périmètre (`academicYearId`, `scope`, `scopeId`,
+  /// `cibleKey`) : un bloc par classe. `academics.result.read`.
+  static const String palmaresProclamationEndpoint =
+      '/api/v1/academics/palmares/proclamation';
+
+  /// Pièce `PA` (une feuille par classe), numérotée à CHAQUE appel.
+  static const String palmaresProclamationPdfEndpoint =
+      '/api/v1/academics/palmares/proclamation.pdf';
+
+  /// Un onglet par classe, non numéroté.
+  static const String palmaresProclamationXlsxEndpoint =
+      '/api/v1/academics/palmares/proclamation.xlsx';
+
+  /// Lauréats et classement par branche ; périmètres classe et niveau
+  /// seulement (`422 SCOPE_NOT_OFFERED` ailleurs).
+  static const String palmaresBranchesEndpoint =
+      '/api/v1/academics/palmares/branches';
+
+  /// Les meilleurs élèves du périmètre, cibles provisoires comprises.
+  /// `academics.stats.read`.
+  static const String palmaresLeadersEndpoint =
+      '/api/v1/academics/palmares/meilleurs';
+
+  /// Pièce `PE` étendue au périmètre, numérotée à CHAQUE appel.
+  static const String palmaresLeadersPdfEndpoint =
+      '/api/v1/academics/palmares/meilleurs.pdf';
 
   /// La fiche centralisatrice d'un cours (pièce `FC`) ; `vierge=true` : les
   /// noms seuls, à remettre à l'enseignant, horodatée sans numéro.

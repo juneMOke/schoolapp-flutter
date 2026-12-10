@@ -3,7 +3,10 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/features/class_results/domain/entities/class_results_documents.dart';
 import 'package:school_app_flutter/features/documents/data/utils/content_disposition_parser.dart';
+import 'package:school_app_flutter/features/recouvrement/data/export_bytes_guard.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
 
 /// Les routes du palmarès et des fiches centralisatrices, sur Dio — toutes en
 /// lecture, en ligne. Les PDF sont composés par le serveur ; chaque appel d'une
@@ -28,8 +31,76 @@ class ResultatsEditionsApi {
     throw const FormatException('Réponse du palmarès illisible.');
   }
 
+  /// La grille d'une classe (pièce GN depuis la v1) ; `affichage` dans
+  /// [query].
   Future<PrintableDocument> palmaresPdf(Map<String, dynamic> query) =>
-      pdfAt(AppConstants.palmaresPdfEndpoint, query, 'palmares.pdf');
+      pdfAt(AppConstants.palmaresPdfEndpoint, query, 'grille.pdf');
+
+  Future<Map<String, dynamic>> proclamation(Map<String, dynamic> query) =>
+      _json(AppConstants.palmaresProclamationEndpoint, query);
+
+  Future<Map<String, dynamic>> branches(Map<String, dynamic> query) =>
+      _json(AppConstants.palmaresBranchesEndpoint, query);
+
+  Future<Map<String, dynamic>> leaders(Map<String, dynamic> query) =>
+      _json(AppConstants.palmaresLeadersEndpoint, query);
+
+  /// ⚠️ Pièce PA : chaque appel consomme un numéro.
+  Future<PrintableDocument> proclamationPdf(Map<String, dynamic> query) =>
+      pdfAt(
+        AppConstants.palmaresProclamationPdfEndpoint,
+        query,
+        'palmares.pdf',
+      );
+
+  /// ⚠️ Pièce PE : chaque appel consomme un numéro.
+  Future<PrintableDocument> leadersPdf(Map<String, dynamic> query) =>
+      pdfAt(AppConstants.palmaresLeadersPdfEndpoint, query, 'meilleurs.pdf');
+
+  /// Un onglet par classe, non numéroté.
+  Future<ClassResultsSpreadsheet> proclamationXlsx(
+    Map<String, dynamic> query,
+  ) async {
+    final response = await _dio.get<List<int>>(
+      AppConstants.palmaresProclamationXlsxEndpoint,
+      queryParameters: query,
+      options: Options(
+        extra: _extras,
+        responseType: ResponseType.bytes,
+        headers: {'Accept': AppConstants.xlsxAcceptHeader},
+        receiveTimeout: AppConstants.recouvrementRelanceListTimeout,
+      ),
+    );
+    final bytes = Uint8List.fromList(response.data ?? const []);
+    ExportBytesGuard.check(
+      bytes,
+      response.headers.value(Headers.contentTypeHeader),
+      RecoveryExportFormat.xlsx,
+    );
+    return ClassResultsSpreadsheet(
+      bytes: bytes,
+      fileName:
+          ContentDispositionParser.fileName(
+            response.headers.value('content-disposition'),
+          ) ??
+          'palmares.xlsx',
+    );
+  }
+
+  Future<Map<String, dynamic>> _json(
+    String path,
+    Map<String, dynamic> query,
+  ) async {
+    final response = await _dio.get<Object?>(
+      path,
+      queryParameters: query,
+      options: Options(extra: _extras),
+    );
+    final data = response.data;
+    if (data is Map<String, dynamic>) return data;
+    if (data is Map) return data.cast<String, dynamic>();
+    throw const FormatException('Réponse du palmarès illisible.');
+  }
 
   Future<PrintableDocument> ficheCours(
     String coursId, {

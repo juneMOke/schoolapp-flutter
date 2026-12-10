@@ -413,4 +413,12 @@ class AppBreakpoints {
   /// Résultats ▸ Saisie des notes : largeur utile du bandeau au-delà de
   /// laquelle les cinq listes tiennent sur une ligne (maquette, poste 1280).
   static const double coteBandPickersOneLineMin = 1000.0;
+
+  /// Palmarès (spec §4.1, largeur de la zone de contenu) : sous ce seuil,
+  /// podium empilé, décision sous le nom, grille resserrée (Place 46, Élève
+  /// 118, sans le genre).
+  static const double palmaresCompactMax = 700.0;
+
+  /// Palmarès : la colonne Mention de la grille n'apparaît qu'au-delà.
+  static const double palmaresMentionColumnMin = 1240.0;
 }

@@ -2298,6 +2298,57 @@ class AppDimensions {
   static const rclRowMinHeight = 64.0;
   static const rclPlaceColumn = 52.0;
   static const rclStudentColumnMin = 200.0;
+
+  // ── Palmarès (spec rpl v1) ──
+  /// « 6e ex æquo » tient sur une ligne au texte ×1.
+  static const rplPlaceColumn = 120.0;
+
+  /// Avatar d'une ligne de proclamation (maquette : 30).
+  static const rplLineAvatar = 30.0;
+
+  /// Pastille de couleur d'un en-tête de groupe de mention.
+  static const rplGroupDot = 9.0;
+
+  /// Filet sous un en-tête de groupe de mention.
+  static const rplGroupRule = 1.5;
+
+  /// Médaillon de l'en-tête d'un bloc de classe.
+  static const rplClassMedallion = 34.0;
+  static const rplClassMedallionIcon = 18.0;
+  static const rplGoldDot = 7.0;
+
+  /// Domaine sur trois lignes au plus (« Mathématiques, sciences &
+  /// technologie »).
+  static const rplGridPartHeader = 52.0;
+
+  /// Une colonne de branche : le nom en entier tient sur deux lignes.
+  static const rplGridBranch = 80.0;
+
+  /// Le filet bleu profond sous l'en-tête de la grille (maquette).
+  static const rplGridHeaderRule = 2.0;
+
+  /// L'en-tête d'une branche : nom sur deux lignes et maximum dessous.
+  static const rplGridHeader = 66.0;
+
+  /// Par branche : la barre de moyenne, la colonne du % et la médaille.
+  static const rplBranchBar = 8.0;
+  static const rplBranchPercent = 56.0;
+  static const rplBranchMedal = 18.0;
+
+  /// Le filet bleu à gauche d'une ligne de branche ouverte.
+  static const rplBranchOpenRule = 3.0;
+  static const rplGridFooter = 62.0;
+  static const rplGridPlacePhone = 46.0;
+  static const rplGridStudentPhone = 118.0;
+  static const rplGridMention = 150.0;
+  static const rplCeremonyMaxWidth = 720.0;
+  static const rplCeremonyPlace = 96.0;
+
+  /// Cérémonie : montée d'un élément (en dp), son grossissement de départ,
+  /// et le flou de la lueur dorée des places 1 à 3 (au plus fort).
+  static const rplCeremonyRise = 18.0;
+  static const rplCeremonyRiseScale = 0.94;
+  static const rplCeremonyGlowBlur = 28.0;
   static const rclScoreColumn = 84.0;
   static const rclAverageColumn = 120.0;
   static const rclAverageBarWidth = 64.0;

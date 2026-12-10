@@ -60,6 +60,11 @@ class AppMotion {
   static const Duration modeSwitch = Duration(milliseconds: 350);
   // Le titre du bandeau de la saisie qui se renouvelle.
   static const Duration titleSwap = Duration(milliseconds: 400);
+
+  /// Cérémonie du palmarès (spec §4.10) : les éléments d'un écran montent
+  /// l'un après l'autre ; les places 1 à 3 luisent en boucle.
+  static const Duration ceremonyStagger = Duration(milliseconds: 120);
+  static const Duration ceremonyGlow = Duration(milliseconds: 2400);
   // Le bulletin qui glisse vers l’élève suivant ou précédent.
   static const Duration slideIn = Duration(milliseconds: 400);
 

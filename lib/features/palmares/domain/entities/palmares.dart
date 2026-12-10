@@ -1,50 +1,11 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/class_results/domain/entities/class_results_header.dart';
 import 'package:school_app_flutter/features/classes/domain/entities/classroom_member.dart';
+import 'package:school_app_flutter/features/palmares/domain/entities/palmares_scope.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_header.dart';
 
-/// La portée d'un palmarès : l'année, une période, ou une étape.
-enum PalmaresPortee {
-  annee('ANNEE'),
-  periode('PERIODE'),
-  sousPeriode('SOUS_PERIODE');
-
-  final String wire;
-
-  const PalmaresPortee(this.wire);
-
-  static PalmaresPortee? tryParse(String? value) =>
-      values.where((p) => p.name == value).firstOrNull;
-}
-
-/// Ce que l'écran et le PDF demandent : les mêmes paramètres, toujours.
-class PalmaresQuery extends Equatable {
-  final String classroomId;
-  final PalmaresPortee portee;
-
-  /// La période ou l'étape ; `null` pour l'année.
-  final String? id;
-
-  /// La cible du tableau de bord (clé opaque, §5.3 du contrat) : posée, elle
-  /// remplace portée et id — le serveur refuse les deux ensemble.
-  final String? cibleKey;
-
-  const PalmaresQuery({
-    required this.classroomId,
-    this.portee = PalmaresPortee.annee,
-    this.id,
-    this.cibleKey,
-  });
-
-  Map<String, dynamic> toQuery() => cibleKey != null
-      ? {'classroomId': classroomId, 'cibleKey': cibleKey}
-      : {
-          'classroomId': classroomId,
-          'portee': portee.wire,
-          if (portee != PalmaresPortee.annee && id != null) 'id': id,
-        };
-
-  @override
-  List<Object?> get props => [classroomId, portee, id, cibleKey];
-}
+export 'palmares_query.dart';
 
 /// Le palmarès d'une classe, calculé par le serveur (`GET /academics/palmares`).
 class Palmares extends Equatable {
@@ -69,13 +30,31 @@ class Palmares extends Equatable {
   List<Object?> get props => [entete, parties, maxTotal, eleves];
 }
 
+/// L'en-tête de la grille. Les champs v1 (cible, statut, chiffres) sont
+/// facultatifs : un serveur d'avant la v1 ne les envoie pas.
 class PalmaresEntete extends Equatable {
   final String classe;
   final String? titulaire;
   final String anneeScolaire;
   final String porteeLibelle;
   final int effectif;
+
+  /// Le nombre d'élèves **classés** (nom historique du contrat).
   final int classes;
+  final String? classroomId;
+  final String? cibleKey;
+  final String? cibleCode;
+  final ResultsStatut? cibleStatut;
+  final List<ResultsCibleOption> ciblesOffertes;
+  final String? levelId;
+  final String? niveau;
+  final bool provisoire;
+  final List<ResultsMotif> motifs;
+  final int seuil;
+  final double? moyenneClasse;
+  final int reussites;
+  final String? aujourdhui;
+  final DateTime? situationAt;
 
   const PalmaresEntete({
     required this.classe,
@@ -84,6 +63,20 @@ class PalmaresEntete extends Equatable {
     required this.effectif,
     required this.classes,
     this.titulaire,
+    this.classroomId,
+    this.cibleKey,
+    this.cibleCode,
+    this.cibleStatut,
+    this.ciblesOffertes = const [],
+    this.levelId,
+    this.niveau,
+    this.provisoire = false,
+    this.motifs = const [],
+    this.seuil = ResultsHeader.defaultSeuil,
+    this.moyenneClasse,
+    this.reussites = 0,
+    this.aujourdhui,
+    this.situationAt,
   });
 
   @override
@@ -94,6 +87,20 @@ class PalmaresEntete extends Equatable {
     porteeLibelle,
     effectif,
     classes,
+    classroomId,
+    cibleKey,
+    cibleCode,
+    cibleStatut,
+    ciblesOffertes,
+    levelId,
+    niveau,
+    provisoire,
+    motifs,
+    seuil,
+    moyenneClasse,
+    reussites,
+    aujourdhui,
+    situationAt,
   ];
 }
 
@@ -114,25 +121,69 @@ class PalmaresPartie extends Equatable {
   List<Object?> get props => [id, libelle, branches];
 }
 
+/// Une branche de la grille. [max] est celui de la classe (le plus grand des
+/// maxima de ses élèves) : l'en-tête « /80 ».
 class PalmaresBranche extends Equatable {
   final String ligneId;
   final String libelle;
   final String libelleCourt;
   final double max;
 
+  /// Moyenne des % des classés qui ont la branche ; `null` sans aucun.
+  final double? moyenneClasse;
+  final int? sousLaMoitie;
+
+  /// Moyenne de leurs points, pour l'affichage « Notes ».
+  final double? moyennePoints;
+
   const PalmaresBranche({
     required this.ligneId,
     required this.libelle,
     required this.libelleCourt,
     required this.max,
+    this.moyenneClasse,
+    this.sousLaMoitie,
+    this.moyennePoints,
   });
 
   @override
-  List<Object?> get props => [ligneId, libelle, libelleCourt, max];
+  List<Object?> get props => [
+    ligneId,
+    libelle,
+    libelleCourt,
+    max,
+    moyenneClasse,
+    sousLaMoitie,
+    moyennePoints,
+  ];
+}
+
+/// Une case de la grille : le total de l'élève sur **son** maximum (§1 de
+/// Résultats par classe). Rien de compté : tout à `null`.
+class PalmaresCase extends Equatable {
+  final double? total;
+  final double? max;
+  final double? pourcentage;
+
+  /// Le point or (P12) : le plus grand % de la branche parmi les classés.
+  final bool meilleure;
+
+  const PalmaresCase({
+    this.total,
+    this.max,
+    this.pourcentage,
+    this.meilleure = false,
+  });
+
+  bool get counted => total != null;
+
+  @override
+  List<Object?> get props => [total, max, pourcentage, meilleure];
 }
 
 /// Une ligne du palmarès. Non classé : ni place, ni total, ni pourcentage.
 /// [totaux] : par `ligneId` ; une branche sans note y vaut `null`.
+/// [cases] : la même chose avec le maximum et le % de l'élève (v1).
 class PalmaresEleve extends Equatable {
   final String studentId;
   final String nom;
@@ -140,25 +191,38 @@ class PalmaresEleve extends Equatable {
   final String prenom;
   final ClassroomMemberGender? genre;
   final Map<String, double?> totaux;
+  final Map<String, PalmaresCase> cases;
   final double? total;
+
+  /// La somme des maxima de l'élève : son total s'écrit `343 /440`.
+  final double? max;
   final double? pourcentage;
   final int? place;
   final bool exAequo;
   final bool nonClasse;
+  final ResultsMention? mention;
+  final PalmaresDecision? decision;
 
   const PalmaresEleve({
     required this.studentId,
     required this.nom,
     required this.prenom,
     required this.totaux,
+    this.cases = const {},
     this.postnom,
     this.genre,
     this.total,
+    this.max,
     this.pourcentage,
     this.place,
     this.exAequo = false,
     this.nonClasse = false,
+    this.mention,
+    this.decision,
   });
+
+  PalmaresCase caseOf(String ligneId) =>
+      cases[ligneId] ?? PalmaresCase(total: totaux[ligneId]);
 
   @override
   List<Object?> get props => [
@@ -168,10 +232,14 @@ class PalmaresEleve extends Equatable {
     prenom,
     genre,
     totaux,
+    cases,
     total,
+    max,
     pourcentage,
     place,
     exAequo,
     nonClasse,
+    mention,
+    decision,
   ];
 }

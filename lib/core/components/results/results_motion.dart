@@ -197,10 +197,15 @@ class ResultsShine extends StatefulWidget {
   final Widget child;
   final double radius;
 
+  /// Le reflet passe à chaque survol plutôt qu'une fois après l'entrée (le
+  /// bouton or du palmarès). Désactivé par défaut.
+  final bool onHover;
+
   const ResultsShine({
     super.key,
     required this.child,
     this.radius = AppDimensions.rtbGroupRadius,
+    this.onHover = false,
   });
 
   @override
@@ -219,7 +224,7 @@ class _ResultsShineState extends State<ResultsShine>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_scheduled || !resultsMotion(context)) return;
+    if (_scheduled || widget.onHover || !resultsMotion(context)) return;
     _scheduled = true;
     final wait =
         AppMotion.stagger * EntranceRank.of(context) + AppMotion.entranceSlow;
@@ -236,7 +241,20 @@ class _ResultsShineState extends State<ResultsShine>
   }
 
   @override
-  Widget build(BuildContext context) => Stack(
+  Widget build(BuildContext context) {
+    final stack = _stack();
+    if (!widget.onHover) return stack;
+    return MouseRegion(
+      onEnter: (_) {
+        if (resultsMotion(context) && !_sweep.isAnimating) {
+          _sweep.forward(from: 0);
+        }
+      },
+      child: stack,
+    );
+  }
+
+  Widget _stack() => Stack(
     // La carte garde toute la place offerte (marche du podium étirée) :
     // une pile lâche la réduirait à son contenu.
     fit: StackFit.passthrough,
@@ -272,5 +290,35 @@ class _ResultsShineState extends State<ResultsShine>
         ),
       ),
     ],
+  );
+}
+
+/// Un titre qui se renouvelle quand son texte change : l'ancien s'efface,
+/// le nouveau monte en fondu (bandeau de la saisie des notes, du palmarès).
+/// Sans animation, le texte change d'emblée.
+class ResultsTitleSwap extends StatelessWidget {
+  final String text;
+  final TextStyle style;
+
+  const ResultsTitleSwap({super.key, required this.text, required this.style});
+
+  @override
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    duration: resultsMotion(context) ? AppMotion.titleSwap : Duration.zero,
+    transitionBuilder: (child, animation) => FadeTransition(
+      opacity: animation,
+      child: SlideTransition(
+        position: Tween(
+          begin: const Offset(0, AppDimensions.coteTitleSlide),
+          end: Offset.zero,
+        ).animate(animation),
+        child: child,
+      ),
+    ),
+    layoutBuilder: (current, previous) => Stack(
+      alignment: AlignmentDirectional.topStart,
+      children: [...previous, ?current],
+    ),
+    child: Text(text, key: ValueKey(text), style: style),
   );
 }

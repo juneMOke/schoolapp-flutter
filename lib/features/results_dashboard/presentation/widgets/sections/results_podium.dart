@@ -19,11 +19,16 @@ class ResultsPodium extends StatelessWidget {
   /// Le seuil de réussite : la teinte des pourcentages de la liste.
   final int seuil;
 
+  /// Les pourcentages du podium comptent jusqu'à leur valeur (palmarès).
+  /// Désactivé par défaut.
+  final bool countUp;
+
   const ResultsPodium({
     super.key,
     required this.students,
     required this.showClass,
     required this.seuil,
+    this.countUp = false,
   });
 
   @override
@@ -50,6 +55,7 @@ class ResultsPodium extends StatelessWidget {
                         bottom: AppDimensions.spacingS,
                       ),
                       child: ResultsPodiumStep(
+                        countUp: countUp,
                         student: s,
                         medal: i,
                         showClass: showClass,
@@ -73,6 +79,7 @@ class ResultsPodium extends StatelessWidget {
                             child: EteeloEntrance(
                               index: i,
                               child: ResultsPodiumStep(
+                                countUp: countUp,
                                 student: top[i],
                                 medal: i,
                                 showClass: showClass,

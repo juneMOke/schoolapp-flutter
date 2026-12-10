@@ -169,7 +169,7 @@ class ResultsHeaderBand extends StatelessWidget {
                   ],
                 ),
               const SizedBox(height: AppDimensions.spacingM),
-              ResultsPickers(
+              ResultsPickers.ofDashboard(
                 dashboard: dashboard,
                 catalog: catalog,
                 question: question,
