@@ -1,10 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:school_app_flutter/router/app_routes_names.dart';
-import 'package:school_app_flutter/core/constants/menu_constants.dart';
-import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_page_address.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_palmares_link.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
@@ -20,11 +17,9 @@ import 'package:school_app_flutter/features/results_dashboard/domain/entities/re
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_view_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/pages/results_dashboard_feature_scope.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/palmares/results_palmares_view.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_content.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_location.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_skeleton.dart';
@@ -100,23 +95,6 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
       cubit.retry(),
       context.read<ResultsClosureCubit>().refresh(),
     ]);
-  }
-
-  /// « Palmarès » (I12) : la page Palmarès, sur le même périmètre et la
-  /// même période.
-  void _openPalmares(ResultsDashboard dashboard) {
-    final params = PalmaresPageAddress(
-      question: dashboard.entete.question,
-    ).toParams();
-    context.go(
-      Uri(
-        path: AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsPalmaresId),
-        queryParameters: {
-          for (final e in params.entries)
-            if (e.value != null) e.key: e.value,
-        },
-      ).toString(),
-    );
   }
 
   void _goToClosure() {
@@ -202,41 +180,31 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
       builder: (context, rooms) {
         final year = context.watch<AcademicYearContextBloc>().state.context;
         final catalog = ResultsScopeCatalog.of(year, rooms.classrooms);
-        return BlocBuilder<ResultsViewCubit, ResultsViewState>(
-          buildWhen: (p, c) => p.palmares != c.palmares,
-          builder: (context, view) =>
-              BlocBuilder<ResultsDashboardCubit, ResultsDashboardState>(
-                builder: (context, state) {
-                  final dashboard = state.dashboard;
-                  if (dashboard == null) {
-                    if (state.status == ResultsDashboardStatus.failure) {
-                      return ResultsDashboardErrorState(
-                        failure: state.failure!,
-                        onRetry: context.read<ResultsDashboardCubit>().retry,
-                      );
-                    }
-                    return const ResultsDashboardSkeleton();
-                  }
-                  if (view.palmares) {
-                    return ResultsPalmaresView(
-                      academicYearId: state.academicYearId!,
-                      dashboard: dashboard,
-                      catalog: catalog,
-                    );
-                  }
-                  return ResultsDashboardContent(
-                    state: state,
-                    dashboard: dashboard,
-                    catalog: catalog,
-                    closureKey: _closureKey,
-                    onAsk: _ask,
-                    onPalmares: () => _openPalmares(dashboard),
-                    onGoToClosure: _goToClosure,
-                    onStudents: (filter, title) =>
-                        _students(dashboard, filter, title),
-                  );
-                },
-              ),
+        return BlocBuilder<ResultsDashboardCubit, ResultsDashboardState>(
+          builder: (context, state) {
+            final dashboard = state.dashboard;
+            if (dashboard == null) {
+              if (state.status == ResultsDashboardStatus.failure) {
+                return ResultsDashboardErrorState(
+                  failure: state.failure!,
+                  onRetry: context.read<ResultsDashboardCubit>().retry,
+                );
+              }
+              return const ResultsDashboardSkeleton();
+            }
+            return ResultsDashboardContent(
+              state: state,
+              dashboard: dashboard,
+              catalog: catalog,
+              closureKey: _closureKey,
+              onAsk: _ask,
+              onPalmares: () =>
+                  openPalmaresPage(context, dashboard.entete.question),
+              onGoToClosure: _goToClosure,
+              onStudents: (filter, title) =>
+                  _students(dashboard, filter, title),
+            );
+          },
         );
       },
     );

@@ -3,10 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
-import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_view_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_closing_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
 
@@ -27,11 +25,9 @@ class _ResultsDashboardFeatureScopeState
     extends State<ResultsDashboardFeatureScope> {
   final _getIt = GetIt.instance;
   late final ResultsDashboardCubit _dashboard = _getIt();
-  late final ResultsViewCubit _view = _getIt();
   late final ResultsClosureCubit _closure = _getIt();
   late final SchoolClosingCubit _closing = _getIt();
   late final SchoolLeadersCubit _leaders = _getIt();
-  late final PalmaresCubit _palmares = _getIt();
   late final AcademicYearContextBloc _year = _getIt<AcademicYearContextBloc>()
     ..add(const AcademicYearContextRequested());
   late final ClassroomOfflineBloc _classrooms = _getIt();
@@ -39,11 +35,9 @@ class _ResultsDashboardFeatureScopeState
   @override
   void dispose() {
     _dashboard.close();
-    _view.close();
     _closure.close();
     _closing.close();
     _leaders.close();
-    _palmares.close();
     _year.close();
     _classrooms.close();
     super.dispose();
@@ -53,11 +47,9 @@ class _ResultsDashboardFeatureScopeState
   Widget build(BuildContext context) => MultiBlocProvider(
     providers: [
       BlocProvider<ResultsDashboardCubit>.value(value: _dashboard),
-      BlocProvider<ResultsViewCubit>.value(value: _view),
       BlocProvider<ResultsClosureCubit>.value(value: _closure),
       BlocProvider<SchoolClosingCubit>.value(value: _closing),
       BlocProvider<SchoolLeadersCubit>.value(value: _leaders),
-      BlocProvider<PalmaresCubit>.value(value: _palmares),
       BlocProvider<AcademicYearContextBloc>.value(value: _year),
       BlocProvider<ClassroomOfflineBloc>.value(value: _classrooms),
     ],

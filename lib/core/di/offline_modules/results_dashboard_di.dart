@@ -7,7 +7,6 @@ import 'package:school_app_flutter/features/results_dashboard/data/results_dashb
 import 'package:school_app_flutter/features/results_dashboard/domain/repositories/results_dashboard_repository.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_view_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_closing_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -39,7 +38,6 @@ void registerResultsDashboard(GetIt getIt) {
   getIt.registerFactory<SchoolClosingCubit>(
     () => SchoolClosingCubit(getIt<ResultsDashboardRepository>()),
   );
-  getIt.registerFactory<ResultsViewCubit>(ResultsViewCubit.new);
   getIt.registerFactory<SchoolLeadersCubit>(
     () => SchoolLeadersCubit(getIt<ResultsDashboardRepository>()),
   );

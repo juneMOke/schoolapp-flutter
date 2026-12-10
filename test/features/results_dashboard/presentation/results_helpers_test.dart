@@ -70,21 +70,43 @@ void main() {
   });
 
   group('adresse', () {
-    test('aller-retour d’une question et du palmarès', () {
+    test('aller-retour d’une question', () {
       const address = ResultsDashboardAddress(
         question: ResultsQuestion(
           cibleKey: 'TRIMESTER:SOUS_PERIODE:4',
           scope: ResultsScope.level,
           scopeId: '22222222-2222-2222-2222-222222222222',
         ),
-        palmares: true,
-        palmaresCible: 'TRIMESTER:PERIODE:2',
-        palmaresMode: ResultsPalmaresMode.school,
       );
       final params = address.toParams();
       expect(params['perimetre'], 'niveau');
-      expect(params['liste'], 'ecole');
       expect(ResultsDashboardAddress.fromParams(params), address);
+    });
+
+    test('un ancien lien du palmarès intégré rouvre sa classe', () {
+      final address = ResultsDashboardAddress.fromParams(const {
+        'vue': 'palmares',
+        'palmares': 'TRIMESTER:PERIODE:2',
+        'classe': '22222222-2222-2222-2222-222222222222',
+      });
+      expect(
+        address.legacyPalmares,
+        const ResultsQuestion(
+          cibleKey: 'TRIMESTER:PERIODE:2',
+          scope: ResultsScope.classroom,
+          scopeId: '22222222-2222-2222-2222-222222222222',
+        ),
+      );
+    });
+
+    test('la liste de l’école d’un ancien lien rouvre le périmètre', () {
+      final address = ResultsDashboardAddress.fromParams(const {
+        'vue': 'palmares',
+        'liste': 'ecole',
+        'cible': 'TRIMESTER:PERIODE:1',
+      });
+      expect(address.legacyPalmares?.scope, ResultsScope.school);
+      expect(address.legacyPalmares?.cibleKey, 'TRIMESTER:PERIODE:1');
     });
 
     test('l’ouverture nue est l’école, cible du serveur', () {

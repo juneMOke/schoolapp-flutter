@@ -1,10 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 
-/// Le palmarès ouvert depuis le tableau de bord : par classe, ou les
-/// meilleurs élèves de l'école.
-enum ResultsPalmaresMode { classroom, school }
-
 /// La question de la page, telle qu'elle vit dans l'adresse (règle 13) : un
 /// F5 retrouve la cible, le périmètre et la vue.
 ///
@@ -39,17 +35,14 @@ class ResultsDashboardAddress extends Equatable {
   );
 
   final ResultsQuestion question;
-  final bool palmares;
-  final String? palmaresCible;
-  final ResultsPalmaresMode palmaresMode;
-  final String? palmaresClassroomId;
+
+  /// Un ancien lien vers le palmarès intégré (`vue=palmares`) : la question
+  /// du palmarès à rouvrir sur sa page ; `null` sinon.
+  final ResultsQuestion? legacyPalmares;
 
   const ResultsDashboardAddress({
     this.question = ResultsQuestion.opening,
-    this.palmares = false,
-    this.palmaresCible,
-    this.palmaresMode = ResultsPalmaresMode.classroom,
-    this.palmaresClassroomId,
+    this.legacyPalmares,
   });
 
   static String? _scopeWord(ResultsScope scope) => switch (scope) {
@@ -73,15 +66,6 @@ class ResultsDashboardAddress extends Equatable {
     scopeIdParam: question.scope == ResultsScope.school
         ? null
         : question.scopeId,
-    viewParam: palmares ? palmaresView : null,
-    palmaresCibleParam: palmares ? palmaresCible : null,
-    palmaresModeParam: palmares && palmaresMode == ResultsPalmaresMode.school
-        ? schoolMode
-        : null,
-    palmaresClassParam:
-        palmares && palmaresMode == ResultsPalmaresMode.classroom
-        ? palmaresClassroomId
-        : null,
   };
 
   /// Lit une adresse, en retombant sur le défaut pour toute valeur douteuse :
@@ -94,22 +78,32 @@ class ResultsDashboardAddress extends Equatable {
     if (scope != ResultsScope.school && validId == null) {
       scope = ResultsScope.school;
     }
-    final palmares = values[viewParam] == palmaresView;
+    final question = ResultsQuestion(
+      cibleKey: key,
+      scope: scope,
+      scopeId: scope == ResultsScope.school ? null : validId,
+    );
+    if (values[viewParam] != palmaresView) {
+      return ResultsDashboardAddress(question: question);
+    }
+    // L'ancien palmarès intégré : sa période, et sa classe s'il en montrait
+    // une ; la liste de l'école rouvre l'école.
     final classId = values[palmaresClassParam]?.trim();
+    final school = values[palmaresModeParam] == schoolMode;
+    final cible = _keyOf(values[palmaresCibleParam]) ?? key;
     return ResultsDashboardAddress(
-      question: ResultsQuestion(
-        cibleKey: key,
-        scope: scope,
-        scopeId: scope == ResultsScope.school ? null : validId,
-      ),
-      palmares: palmares,
-      palmaresCible: palmares ? _keyOf(values[palmaresCibleParam]) : null,
-      palmaresMode: values[palmaresModeParam] == schoolMode
-          ? ResultsPalmaresMode.school
-          : ResultsPalmaresMode.classroom,
-      palmaresClassroomId: classId != null && _uuid.hasMatch(classId)
-          ? classId
-          : null,
+      question: question,
+      legacyPalmares: !school && classId != null && _uuid.hasMatch(classId)
+          ? ResultsQuestion(
+              cibleKey: cible,
+              scope: ResultsScope.classroom,
+              scopeId: classId,
+            )
+          : ResultsQuestion(
+              cibleKey: cible,
+              scope: question.scope,
+              scopeId: question.scopeId,
+            ),
     );
   }
 
@@ -118,26 +112,6 @@ class ResultsDashboardAddress extends Equatable {
     return value != null && _key.hasMatch(value) ? value : null;
   }
 
-  ResultsDashboardAddress copyWith({
-    ResultsQuestion? question,
-    bool? palmares,
-    String? palmaresCible,
-    ResultsPalmaresMode? palmaresMode,
-    String? palmaresClassroomId,
-  }) => ResultsDashboardAddress(
-    question: question ?? this.question,
-    palmares: palmares ?? this.palmares,
-    palmaresCible: palmaresCible ?? this.palmaresCible,
-    palmaresMode: palmaresMode ?? this.palmaresMode,
-    palmaresClassroomId: palmaresClassroomId ?? this.palmaresClassroomId,
-  );
-
   @override
-  List<Object?> get props => [
-    question,
-    palmares,
-    palmaresCible,
-    palmaresMode,
-    palmaresClassroomId,
-  ];
+  List<Object?> get props => [question, legacyPalmares];
 }

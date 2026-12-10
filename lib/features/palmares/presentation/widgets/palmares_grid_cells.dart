@@ -8,7 +8,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/classes/domain/entities/classroom_member.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_format.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/palmares_charts.dart';
+import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_tones.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que montrent les cases d'une branche.
