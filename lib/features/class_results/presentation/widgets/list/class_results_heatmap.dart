@@ -116,7 +116,7 @@ class ClassResultsHeatmap extends StatelessWidget {
           band(
             inset: true,
             _headHeight,
-            color: AppColors.surfaceAlt,
+            color: AppColors.rtbGroupSurface,
             Align(
               alignment: Alignment.centerLeft,
               child: Text(l10n.rclColStudent, style: head),
@@ -160,7 +160,7 @@ class ClassResultsHeatmap extends StatelessWidget {
       children: [
         band(
           _headHeight,
-          color: AppColors.surfaceAlt,
+          color: AppColors.rtbGroupSurface,
           Row(
             children: [
               for (final c in courses)

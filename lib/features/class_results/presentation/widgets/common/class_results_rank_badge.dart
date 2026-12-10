@@ -18,10 +18,20 @@ class ClassResultsRankBadge extends StatelessWidget {
       color: AppColors.textSecondary,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
+    // Pastilles pleines or, argent, bronze (maquette C16), comme le podium
+    // du tableau de bord.
     final podium = switch (place) {
-      1 => (AppColors.rtbGoldFrom, AppColors.rtbGold),
-      2 => (AppColors.rtbSilverFrom, AppColors.rtbSilver),
-      3 => (AppColors.rtbBronzeFrom, AppColors.rtbBronze),
+      1 => (AppColors.rtbGoldFrom, AppColors.rtbGoldTo, AppColors.rtbGold),
+      2 => (
+        AppColors.rtbSilverFrom,
+        AppColors.rtbSilverTo,
+        AppColors.rtbSilver,
+      ),
+      3 => (
+        AppColors.rtbBronzeFrom,
+        AppColors.rtbBronzeTo,
+        AppColors.rtbBronze,
+      ),
       _ => null,
     };
     if (podium == null) {
@@ -34,19 +44,23 @@ class ClassResultsRankBadge extends StatelessWidget {
         ),
       );
     }
-    final (Color fill, Color ring) = podium;
+    final (Color from, Color to, Color ring) = podium;
     return Container(
       width: AppDimensions.rclRankBadge,
       height: AppDimensions.rclRankBadge,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: fill,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [from, to],
+        ),
         shape: BoxShape.circle,
         border: Border.all(color: ring),
       ),
       child: Text(
         '$place',
-        style: style.copyWith(color: AppColors.bleuProfond),
+        style: style.copyWith(color: ring, fontWeight: FontWeight.w700),
       ),
     );
   }

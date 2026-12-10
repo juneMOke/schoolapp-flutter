@@ -46,7 +46,8 @@ class ClassResultsTable extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            color: AppColors.surfaceAlt,
+            // L'en-tête gris-bleu des tableaux Résultats (maquette C16).
+            color: AppColors.rtbGroupSurface,
             padding: const EdgeInsets.symmetric(
               horizontal: AppDimensions.spacingM,
               vertical: AppDimensions.spacingS,
@@ -149,7 +150,12 @@ class _Head extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final active = sort.key == sortKey;
+    // Le rang suit la moyenne : trier par rang, c'est trier par moyenne
+    // (du plus haut au plus bas). La flèche se montre sur « Moyenne ».
+    final byPlace = sort.key == ClassResultsSort.place;
+    final shownKey = byPlace ? ClassResultsSortKeys.average : sort.key;
+    final descending = byPlace ? !sort.descending : sort.descending;
+    final active = sortKey != ClassResultsSort.place && shownKey == sortKey;
     final content = InkWell(
       onTap: () => onSort(sortKey),
       borderRadius: BorderRadius.circular(AppDimensions.rtbChipRadius),
@@ -177,7 +183,7 @@ class _Head extends StatelessWidget {
                 ),
                 if (active)
                   Icon(
-                    sort.descending
+                    descending
                         ? Icons.keyboard_arrow_down
                         : Icons.keyboard_arrow_up,
                     size: AppDimensions.detailMiniIconSize,

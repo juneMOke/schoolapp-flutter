@@ -43,9 +43,10 @@ abstract final class ClassResultsFormat {
   static String mention(AppLocalizations l10n, ResultsMention mention) =>
       ResultsMentionLook.label(l10n, mention);
 
-  /// L'encre d'une mention : la source partagée ([ResultsMentionLook]).
-  static Color mentionInk(ResultsMention mention) =>
-      ResultsMentionLook.ink(mention);
+  /// L'encre d'une mention sur cette page : l'ocre de la maquette pour
+  /// toutes (classement, cartes, fiche) — la barre et la couleur du % disent
+  /// déjà le niveau. Le palmarès garde ses teintes ([ResultsMentionLook]).
+  static Color mentionInk(ResultsMention mention) => AppColors.rtbGoldInk;
 
   /// « Fille » / « Garçon » ; `null` sans genre connu.
   static String? gender(AppLocalizations l10n, ClassroomMemberGender? genre) =>

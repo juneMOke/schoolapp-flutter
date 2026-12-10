@@ -75,7 +75,7 @@ class ClassResultsCourseDetail extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              color: AppColors.surfaceAlt,
+              color: AppColors.rtbGroupSurface,
               padding: const EdgeInsets.symmetric(
                 horizontal: AppDimensions.spacingM,
                 vertical: AppDimensions.spacingS,
