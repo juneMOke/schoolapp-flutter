@@ -11,7 +11,7 @@ class RecoveryClassRankingBody extends StatelessWidget {
   final RecoveryClassRanking ranking;
   final bool twoColumns;
   final bool narrow;
-  final ValueChanged<RecoveryClassFeeRow> onClassTapped;
+  final ValueChanged<RecoveryClassFeeRow>? onClassTapped;
 
   const RecoveryClassRankingBody({
     super.key,
@@ -72,7 +72,9 @@ class RecoveryClassRankingBody extends StatelessWidget {
             row: unassigned,
             tone: AppColors.bleuArdoise,
             narrow: narrow,
-            onTap: () => onClassTapped(unassigned),
+            onTap: onClassTapped == null
+                ? null
+                : () => onClassTapped!(unassigned),
           ),
         ],
       ],
@@ -86,7 +88,7 @@ class _Group extends StatelessWidget {
   final Color tone;
   final List<RecoveryClassFeeRow> rows;
   final bool narrow;
-  final ValueChanged<RecoveryClassFeeRow> onClassTapped;
+  final ValueChanged<RecoveryClassFeeRow>? onClassTapped;
 
   const _Group({
     required this.title,
@@ -111,7 +113,7 @@ class _Group extends StatelessWidget {
             row: row,
             tone: tone,
             narrow: narrow,
-            onTap: () => onClassTapped(row),
+            onTap: onClassTapped == null ? null : () => onClassTapped!(row),
           ),
         ],
     ],

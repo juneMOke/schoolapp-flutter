@@ -38999,6 +38999,24 @@ abstract class AppLocalizations {
   /// **'By amount owed'**
   String get recoveryClassOrderOutstanding;
 
+  /// No description provided for @recoveryYearLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get recoveryYearLabel;
+
+  /// No description provided for @recoveryYearCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (current)'**
+  String recoveryYearCurrent(String name);
+
+  /// No description provided for @recoveryPastYearNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {name}, closed: everything in it is due. Whole school only, without student sheets or reminders.'**
+  String recoveryPastYearNote(String name);
+
   /// No description provided for @recoveryStudentsHelpInOrder.
   ///
   /// In en, this message translates to:

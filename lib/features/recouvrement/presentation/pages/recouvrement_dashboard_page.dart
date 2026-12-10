@@ -132,7 +132,17 @@ class _RecouvrementDashboardViewState
         if (known.contains(c)) c,
     ];
     if (fees.isEmpty) fees = [catalog.natures.first.feeCode];
-    _apply(base.copyWith(feeCodes: fees), questionChanged: true);
+    // Une année passée inconnue de l'appareil (autre école, lien périmé) :
+    // retour à l'année en cours. Connue : l'établissement entier seulement.
+    final past = base.pastYearId;
+    final pastKnown =
+        past != null && catalog.pastYears.any((y) => y.id == past);
+    var next = base.copyWith(
+      feeCodes: fees,
+      pastYearId: pastKnown ? past : null,
+    );
+    if (next.isPastYear) next = next.pastYearPerimeter();
+    _apply(next, questionChanged: true);
   }
 
   /// Change la question : l'adresse et la dernière visite suivent ; les
@@ -148,7 +158,10 @@ class _RecouvrementDashboardViewState
     final yearId = _yearId;
     if (yearId == null) return;
     final previous = _address;
-    final changed = questionChanged || previous?.question != next.question;
+    final changed =
+        questionChanged ||
+        previous?.question != next.question ||
+        previous?.pastYearId != next.pastYearId;
     // L'ordre du classement relit les chiffres, pas la liste.
     final reorder = previous?.classOrder != next.classOrder;
     final listChanged =
@@ -177,6 +190,8 @@ class _RecouvrementDashboardViewState
     RecoveryDashboardAddress a, {
     bool refresh = false,
   }) async {
+    // Une année passée relue (v3) : chiffres, courbe et liste sont les siens.
+    yearId = a.pastYearId ?? yearId;
     // La courbe ne suit que les frais et le périmètre : elle ne se relit pas
     // pour une autre règle, sauf « Actualiser ».
     unawaited(
@@ -207,7 +222,10 @@ class _RecouvrementDashboardViewState
     final yearId = _yearId;
     final address = _address;
     if (yearId == null || address == null) return;
-    context.read<RecoveryStudentsCubit>().load(yearId, _studentsQuery(address));
+    context.read<RecoveryStudentsCubit>().load(
+      address.pastYearId ?? yearId,
+      _studentsQuery(address),
+    );
   }
 
   Future<void> _refresh() async {
@@ -217,7 +235,7 @@ class _RecouvrementDashboardViewState
     await Future.wait([
       _ask(yearId, address, refresh: true),
       context.read<RecoveryStudentsCubit>().load(
-        yearId,
+        address.pastYearId ?? yearId,
         _studentsQuery(address),
       ),
     ]);

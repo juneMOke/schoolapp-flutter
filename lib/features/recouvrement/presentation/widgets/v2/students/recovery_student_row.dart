@@ -40,7 +40,10 @@ class RecoveryStudentRowTile extends StatelessWidget {
   final RecoveryStudentRowLayout layout;
   final List<String> currencies;
   final bool first;
-  final VoidCallback onTap;
+
+  /// `null` : la ligne se lit sans s'ouvrir (année passée, v3) ; l'œil
+  /// garde sa place pour l'alignement des colonnes, invisible.
+  final VoidCallback? onTap;
 
   const RecoveryStudentRowTile({
     super.key,
@@ -72,8 +75,14 @@ class RecoveryStudentRowTile extends StatelessWidget {
         ? DashboardSense.encaisse
         : DashboardSense.manquant;
     final identity = _Identity(row: row, subtitle: sub);
-    final eye = RecoveryEye(
-      label: l10n.recoveryStudentsViewSheet(row.displayName),
+    final eye = Visibility(
+      visible: onTap != null,
+      maintainSize: true,
+      maintainAnimation: true,
+      maintainState: true,
+      child: RecoveryEye(
+        label: l10n.recoveryStudentsViewSheet(row.displayName),
+      ),
     );
     final situation = RecoverySituationBadges(row: row);
     // La part déjà échue, sous le reste (v3) ; rien quand rien n'est échu.

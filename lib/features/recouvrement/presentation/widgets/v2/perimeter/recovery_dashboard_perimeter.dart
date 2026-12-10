@@ -33,6 +33,9 @@ class RecoveryDashboardPerimeter extends StatelessWidget {
   /// le serveur n'a pas répondu.
   final int? studentCount;
   final bool enabled;
+
+  /// Faux sur une année passée (v3) : l'établissement entier seulement.
+  final bool scopeEnabled;
   final ValueChanged<List<String>> onFeesChanged;
   final void Function(RecoveryScopeKind scope, String? scopeId) onScopeChanged;
 
@@ -49,6 +52,7 @@ class RecoveryDashboardPerimeter extends StatelessWidget {
     required this.onFeesChanged,
     required this.onScopeChanged,
     this.enabled = true,
+    this.scopeEnabled = true,
   });
 
   static const _school = 'school';
@@ -115,7 +119,7 @@ class RecoveryDashboardPerimeter extends StatelessWidget {
         scope: EteeloSelectInput<String>(
           label: l10n.recouvrementScopeLabel,
           value: known ? _value : _school,
-          enabled: enabled,
+          enabled: enabled && scopeEnabled,
           onChanged: _onSelected,
           items: items,
         ),

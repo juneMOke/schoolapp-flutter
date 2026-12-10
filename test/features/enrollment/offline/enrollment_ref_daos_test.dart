@@ -610,6 +610,30 @@ void main() {
         },
       );
 
+      test('pastAcademicYears : les années antérieures de la même école, '
+          'la plus récente d\'abord (Recouvrement v3)', () async {
+        for (final (id, name, start, current) in [
+          ('ay-cur', '2026-2027', '2026-09-01T00:00:00Z', 1),
+          ('ay-prev', '2025-2026', '2025-09-01T00:00:00Z', 0),
+          ('ay-prev-prev', '2024-2025', '2024-09-01T00:00:00Z', 0),
+          ('ay-next', '2027-2028', '2027-09-01T00:00:00Z', 0),
+        ]) {
+          await db.insert('ref_academic_years', {
+            'id': id,
+            'name': name,
+            'start_date': start,
+            'is_current': current,
+            'school_id': 'school-1',
+            'synced_at': 1,
+          });
+        }
+
+        final years = await referentialDao.pastAcademicYears('ay-cur');
+        expect(years.map((y) => y.id), ['ay-prev', 'ay-prev-prev']);
+        expect(years.first.name, '2025-2026');
+        expect(await referentialDao.pastAcademicYears('inconnue'), isEmpty);
+      });
+
       test(
         'findPreviousAcademicYearId : pas d\'année courante résolue → null',
         () async {

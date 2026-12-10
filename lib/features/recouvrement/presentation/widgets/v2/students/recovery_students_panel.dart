@@ -55,7 +55,9 @@ class RecoveryStudentsPanel extends StatelessWidget {
   final ValueChanged<String> onSearchChanged;
   final ValueChanged<int> onPageChanged;
   final VoidCallback onFeesTapped;
-  final ValueChanged<RecoveryStudentRow> onStudentTapped;
+
+  /// `null` : pas de fiche (année passée, v3).
+  final ValueChanged<RecoveryStudentRow>? onStudentTapped;
 
   /// « Réessayer » de la liste en échec.
   final VoidCallback onRetry;
@@ -82,7 +84,7 @@ class RecoveryStudentsPanel extends StatelessWidget {
     required this.onSearchChanged,
     required this.onPageChanged,
     required this.onFeesTapped,
-    required this.onStudentTapped,
+    this.onStudentTapped,
     required this.onRetry,
   });
 

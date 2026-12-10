@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/re
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/v2/recovery_dashboard_address.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/v2/recovery_dashboard_blocks.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/perimeter/recovery_dashboard_perimeter.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/perimeter/recovery_year_choice.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/states/recovery_dashboard_states.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -46,17 +47,38 @@ class RecoveryDashboardBody extends StatelessWidget {
       builder: (context, state) {
         final dashboard = state.dashboard;
         final address = this.address;
+        final pastYear = catalog.pastYears
+            .where((y) => y.id == address?.pastYearId)
+            .firstOrNull;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             EteeloPageHeader(
-              eyebrow: l10n.recouvrementControlEyebrow(yearName),
+              eyebrow: l10n.recouvrementControlEyebrow(
+                pastYear?.name ?? yearName,
+              ),
               title: l10n.recoveryDashboardTitle,
               subtitle: dashboard == null
                   ? l10n.recoveryDashboardSubtitleNoDate
                   : l10n.recoveryDashboardSubtitle(
                       recoveryDay(dashboard.situationAt),
                     ),
+              actions: [
+                if (catalog.pastYears.isNotEmpty)
+                  RecoveryYearChoice(
+                    currentName: yearName,
+                    pastYears: catalog.pastYears,
+                    selectedId: address?.pastYearId,
+                    enabled: address != null,
+                    onChanged: (id) {
+                      if (address == null) return;
+                      final next = address.copyWith(pastYearId: id);
+                      onAddressChanged(
+                        id == null ? next : next.pastYearPerimeter(),
+                      );
+                    },
+                  ),
+              ],
             ),
             if (dashboard?.cachedAt != null)
               RecoveryOfflineBanner(cachedAt: dashboard!.cachedAt!),
@@ -75,6 +97,7 @@ class RecoveryDashboardBody extends StatelessWidget {
                 scopeId: address?.scopeId,
                 studentCount: dashboard?.studentCount,
                 enabled: address != null,
+                scopeEnabled: address?.isPastYear != true,
                 onFeesChanged: (fees) {
                   if (address == null || fees.isEmpty) return;
                   onAddressChanged(address.copyWith(feeCodes: fees));
@@ -84,6 +107,8 @@ class RecoveryDashboardBody extends StatelessWidget {
                   onAddressChanged(address.copyWith(scope: scope, scopeId: id));
                 },
               ),
+              if (pastYear != null)
+                RecoveryPastYearNote(yearName: pastYear.name),
               const SizedBox(height: AppSpacing.lg),
               _results(context, state, dashboard, address),
             ],
@@ -114,7 +139,8 @@ class RecoveryDashboardBody extends StatelessWidget {
         if (failure != null)
           RecoveryResultsErrorBlock(failure: failure, onRetry: onRetry),
         RecoveryDashboardBlocks(
-          academicYearId: academicYearId,
+          academicYearId: address.pastYearId ?? academicYearId,
+          pastYear: address.isPastYear,
           dashboard: dashboard,
           address: address,
           onAddressChanged: onAddressChanged,

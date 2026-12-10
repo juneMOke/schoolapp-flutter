@@ -25831,6 +25831,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recoveryClassOrderOutstanding => 'Par reste dû';
 
   @override
+  String get recoveryYearLabel => 'Année';
+
+  @override
+  String recoveryYearCurrent(String name) {
+    return '$name (en cours)';
+  }
+
+  @override
+  String recoveryPastYearNote(String name) {
+    return 'Année $name, close : tout y est échu. Établissement entier seulement, sans fiches d\'élèves ni relances.';
+  }
+
+  @override
   String recoveryStudentsHelpInOrder(String verb) {
     return 'Ces élèves $verb : rien à réclamer.';
   }

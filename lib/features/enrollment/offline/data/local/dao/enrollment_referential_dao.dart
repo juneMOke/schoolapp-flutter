@@ -1,5 +1,7 @@
 import 'package:school_app_flutter/features/enrollment/domain/repositories/former_student_source_reader.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/receipt_book/receipt_book_flag_reader.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_past_years_reader.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_settings_reader.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -17,7 +19,8 @@ class EnrollmentReferentialDao
     implements
         FormerStudentSourceReader,
         ReceiptBookFlagReader,
-        RecoverySettingsReader {
+        RecoverySettingsReader,
+        RecoveryPastYearsReader {
   final Database _db;
 
   const EnrollmentReferentialDao(this._db);
@@ -317,6 +320,27 @@ class EnrollmentReferentialDao
     );
     if (rows.isEmpty) return null;
     return rows.first['id'] as String?;
+  }
+
+  @override
+  Future<List<RecoveryPastYear>> pastAcademicYears(String currentYearId) async {
+    final rows = await _db.rawQuery(
+      '''
+      SELECT y.id, y.name FROM ref_academic_years y
+      JOIN ref_academic_years c ON c.id = ?
+      WHERE y.school_id = c.school_id
+        AND y.id <> c.id
+        AND y.start_date IS NOT NULL
+        AND c.start_date IS NOT NULL
+        AND y.start_date < c.start_date
+      ORDER BY y.start_date DESC
+      ''',
+      [currentYearId],
+    );
+    return [
+      for (final r in rows)
+        RecoveryPastYear(id: r['id'] as String, name: r['name'] as String),
+    ];
   }
 
   /// Année scolaire complète par `id` (nom, dates, `is_current`). `null` = id

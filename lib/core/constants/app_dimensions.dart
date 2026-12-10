@@ -1740,6 +1740,9 @@ class AppDimensions {
   /// Largeur plancher du choix de l'ordre des classes (v3, § 4.1).
   static const recoveryClassOrderSelectMinWidth = 150.0;
 
+  /// Largeur plancher du choix de l'année relue (v3, § 4).
+  static const recoveryYearSelectMinWidth = 170.0;
+
   /// La barre de taux d'une classe (`RecFill`, h = 7).
   static const recoveryClassBarHeight = 7.0;
 

@@ -18,13 +18,13 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class RecoverySituationCard extends StatelessWidget {
   final RecoverySituationCounts counts;
   final int studentCount;
-  final ValueChanged<StudentChargeStatus> onSituationTapped;
+  final ValueChanged<StudentChargeStatus>? onSituationTapped;
 
   const RecoverySituationCard({
     super.key,
     required this.counts,
     required this.studentCount,
-    required this.onSituationTapped,
+    this.onSituationTapped,
   });
 
   /// L'ordre de la maquette : rien payé, partiel, soldé — et leurs sens.
@@ -117,7 +117,9 @@ class RecoverySituationCard extends StatelessWidget {
               label: labelOf(status, l10n),
               count: counts.of(status),
               color: color,
-              onTap: () => onSituationTapped(status),
+              onTap: onSituationTapped == null
+                  ? null
+                  : () => onSituationTapped!(status),
             ),
         ],
       ),
@@ -130,7 +132,7 @@ class _SituationRow extends StatelessWidget {
   final String label;
   final int count;
   final Color color;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   const _SituationRow({
     required this.label,
@@ -145,15 +147,15 @@ class _SituationRow extends StatelessWidget {
     final ink = DashboardTones.encreLisible(color);
 
     return Semantics(
-      button: true,
+      button: onTap != null,
       label: l10n.recoveryFiguresSituationRowA11y(label, count),
-      hint: l10n.recoveryFiguresSituationRowHint,
+      hint: onTap == null ? null : l10n.recoveryFiguresSituationRowHint,
       // L'enfant est tu : l'action « toucher » est portée ici (sinon le
       // lecteur d'écran annonce un bouton qui ne fait rien).
       onTap: onTap,
       excludeSemantics: true,
       child: Tooltip(
-        message: l10n.recoveryFiguresSituationRowHint,
+        message: onTap == null ? '' : l10n.recoveryFiguresSituationRowHint,
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(AppDimensions.spacingS),
@@ -193,12 +195,14 @@ class _SituationRow extends StatelessWidget {
                     fontFeatures: AppTextStyles.tabularFigures,
                   ),
                 ),
-                const SizedBox(width: AppDimensions.spacingXS),
-                const Icon(
-                  Icons.chevron_right,
-                  size: AppDimensions.recouvrementChevronSize,
-                  color: AppColors.textMutedAa,
-                ),
+                if (onTap != null) ...[
+                  const SizedBox(width: AppDimensions.spacingXS),
+                  const Icon(
+                    Icons.chevron_right,
+                    size: AppDimensions.recouvrementChevronSize,
+                    color: AppColors.textMutedAa,
+                  ),
+                ],
               ],
             ),
           ),

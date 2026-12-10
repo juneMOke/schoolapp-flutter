@@ -29,7 +29,7 @@ class RecoveryStudentsList extends StatelessWidget {
   final String search;
   final List<String> currencies;
   final ValueChanged<int> onPageChanged;
-  final ValueChanged<RecoveryStudentRow> onStudentTapped;
+  final ValueChanged<RecoveryStudentRow>? onStudentTapped;
   final VoidCallback onRetry;
 
   /// La disposition des lignes, d'après la largeur reçue par le bloc.
@@ -42,7 +42,7 @@ class RecoveryStudentsList extends StatelessWidget {
     required this.search,
     required this.currencies,
     required this.onPageChanged,
-    required this.onStudentTapped,
+    this.onStudentTapped,
     required this.onRetry,
     required this.layout,
   });
@@ -120,7 +120,9 @@ class RecoveryStudentsList extends StatelessWidget {
                           layout: layout,
                           currencies: pageCurrencies,
                           first: i == 0,
-                          onTap: () => onStudentTapped(row),
+                          onTap: onStudentTapped == null
+                              ? null
+                              : () => onStudentTapped!(row),
                         ),
                   ],
                 ),

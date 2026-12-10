@@ -35,7 +35,7 @@ class RecoveryClassRankingPanel extends StatelessWidget {
   /// par le serveur.
   final RecoveryClassOrder classOrder;
   final ValueChanged<RecoveryClassOrder>? onClassOrderChanged;
-  final ValueChanged<RecoveryClassFeeRow> onClassTapped;
+  final ValueChanged<RecoveryClassFeeRow>? onClassTapped;
 
   const RecoveryClassRankingPanel({
     super.key,
@@ -44,7 +44,7 @@ class RecoveryClassRankingPanel extends StatelessWidget {
     required this.onRankingFeeChanged,
     this.classOrder = RecoveryClassOrder.rate,
     this.onClassOrderChanged,
-    required this.onClassTapped,
+    this.onClassTapped,
   });
 
   @override

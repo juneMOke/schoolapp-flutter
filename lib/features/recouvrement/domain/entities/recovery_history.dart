@@ -2,6 +2,18 @@ import 'package:equatable/equatable.dart';
 
 /// L'ordre des classes du classement (Recouvrement v3, § 4.1) : par taux, le
 /// défaut, ou par reste dû décroissant. « Non affectés » reste à part.
+/// Une année passée que le tableau de bord peut relire (v3, § 4) : le serveur
+/// la compte tout entière échue.
+class RecoveryPastYear extends Equatable {
+  final String id;
+  final String name;
+
+  const RecoveryPastYear({required this.id, required this.name});
+
+  @override
+  List<Object?> get props => [id, name];
+}
+
 enum RecoveryClassOrder {
   rate('RATE'),
   outstanding('OUTSTANDING');

@@ -82,4 +82,24 @@ void main() {
       45,
     );
   });
+
+  test('une année passée vit dans l’adresse, au périmètre de l’école (v3)', () {
+    const address = RecoveryDashboardAddress(
+      feeCodes: ['TUITION'],
+      scope: RecoveryScopeKind.classroom,
+      scopeId: 'c-7',
+      pastYearId: 'ay-prev',
+    );
+    expect(address.toQueryParameters()['annee'], 'ay-prev');
+    final back = RecoveryDashboardAddress.fromQueryParameters({
+      'frais': 'TUITION',
+      'annee': 'ay-prev',
+    })!;
+    expect(back.pastYearId, 'ay-prev');
+    expect(back.isPastYear, isTrue);
+    final school = address.pastYearPerimeter();
+    expect(school.scope, RecoveryScopeKind.school);
+    expect(school.scopeId, isNull);
+    expect(school.copyWith(pastYearId: null).isPastYear, isFalse);
+  });
 }
