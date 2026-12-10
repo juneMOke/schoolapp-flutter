@@ -21239,12 +21239,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get palmaresGridTitle => 'Marks per subject';
-
-  @override
-  String get palmaresGridModeLabel => 'Show in the cells';
-
-  @override
   String get palmaresGridModeNotes => 'Marks';
 
   @override
@@ -21252,9 +21246,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get palmaresGridModeBoth => 'Both';
-
-  @override
-  String get palmaresGridSortHint => 'Tap a subject to rank by that subject.';
 
   @override
   String palmaresGridSortedBy(String branche) {
@@ -21279,11 +21270,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get palmaresGridNotRankedShort => 'NR';
-
-  @override
-  String palmaresGridTiedShort(int place) {
-    return '$place tie';
-  }
 
   @override
   String palmaresGridCode(String code, String branche) {
@@ -30694,6 +30680,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String rplPlaceTiedShort(String ordinal) {
+    return '$ordinal tied';
+  }
+
+  @override
   String get rplDecisionPass => 'Passes';
 
   @override
@@ -30740,9 +30731,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rplGridClassroom => 'Class';
 
   @override
-  String get rplGridPrint => 'Print the grid';
-
-  @override
   String rplGridSortedChip(String branche) {
     return 'Sorted by $branche';
   }
@@ -30768,6 +30756,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rplGridNoneBelow => 'none';
+
+  @override
+  String get rplGridPanelNote =>
+      'grades out of the selection’s maximum, students in ranking order';
+
+  @override
+  String get rplGridHint =>
+      'Tap a subject to rank the students in that subject';
+
+  @override
+  String get rplGridBelowLegend => 'in red: below half';
+
+  @override
+  String rplGridUnranked(String selection) {
+    return 'Unranked: no grade entered for $selection.';
+  }
+
+  @override
+  String get rplGridAverageSub => 'and students below half';
+
+  @override
+  String get rplGridTotalSub => 'points';
+
+  @override
+  String rplBranchLaureateTied(String percent) {
+    return '$percent · tied';
+  }
 
   @override
   String get rplLeadersTitle => 'Top 10';

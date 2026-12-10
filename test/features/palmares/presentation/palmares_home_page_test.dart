@@ -55,7 +55,7 @@ void main() {
     await h.pump(tester, query: 'onglet=grille');
     await tester.tap(find.text('Pourcentages').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Imprimer la grille'));
+    await tester.tap(find.text('Imprimer'));
     await tester.pumpAndSettle();
     expect(h.repository.calls, contains('gridPdf:POURCENTAGES'));
   });

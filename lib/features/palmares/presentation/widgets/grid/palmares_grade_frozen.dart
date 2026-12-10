@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -47,28 +46,40 @@ class PalmaresGradeGeometry {
           ? AppDimensions.rplGridStudentPhone * scale
           : AppDimensions.palmaresGridStudent,
       partH: AppDimensions.rplGridPartHeader * scale,
-      headH: AppDimensions.palmaresGridHeader * scale,
+      headH: AppDimensions.rplGridHeader * scale,
       rowH: AppDimensions.palmaresGridRow * scale,
       footH: AppDimensions.rplGridFooter * scale,
     );
   }
 }
 
+const _headPadding = EdgeInsets.only(
+  left: AppSpacing.md,
+  right: AppSpacing.xs,
+  bottom: AppSpacing.sm,
+);
+
+/// Au téléphone, la colonne Place (46) garde « Place » et « NC » entiers.
+const _headPaddingTight = EdgeInsets.only(
+  left: AppSpacing.xs,
+  right: AppSpacing.xs,
+  bottom: AppSpacing.sm,
+);
+
 /// Place et Élève, figés pendant que les branches défilent.
 class PalmaresGradeFrozen extends StatelessWidget {
   final List<PalmaresEleve> rows;
   final PalmaresGradeGeometry geometry;
-  final Color Function(int index) zebra;
 
   const PalmaresGradeFrozen({
     super.key,
     required this.rows,
     required this.geometry,
-    required this.zebra,
   });
 
-  static Color zebraOf(int i) =>
-      i.isOdd ? ListingTones.table.zebra : AppColors.surfaceRaised;
+  /// Le fond d'une ligne : blanc, gris clair pour un non classé.
+  static Color rowColor(PalmaresEleve e) =>
+      e.nonClasse ? AppColors.surfaceAlt : AppColors.surfaceRaised;
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +90,7 @@ class PalmaresGradeFrozen extends StatelessWidget {
         PalmaresGridBox(
           width: g.placeW + g.studentW,
           height: g.partH,
-          color: ListingTones.table.header,
+          color: PalmaresGridBox.headerSurface,
           child: const SizedBox.shrink(),
         ),
         Row(
@@ -87,32 +98,46 @@ class PalmaresGradeFrozen extends StatelessWidget {
             PalmaresGridBox(
               width: g.placeW,
               height: g.headH,
-              color: ListingTones.table.header,
-              child: PalmaresHeaderLabel(l10n.palmaresGridPlace),
+              color: PalmaresGridBox.headerSurface,
+              bottom: PalmaresGridBox.headerRule,
+              alignment: Alignment.bottomLeft,
+              padding: g.compact ? _headPaddingTight : _headPadding,
+              child: PalmaresHeaderLabel(
+                l10n.palmaresGridPlace,
+                align: TextAlign.start,
+              ),
             ),
             PalmaresGridBox(
               width: g.studentW,
               height: g.headH,
-              color: ListingTones.table.header,
-              alignment: Alignment.centerLeft,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: PalmaresHeaderLabel(l10n.palmaresColStudent),
+              color: PalmaresGridBox.headerSurface,
+              bottom: PalmaresGridBox.headerRule,
+              alignment: Alignment.bottomLeft,
+              padding: _headPadding,
+              child: PalmaresHeaderLabel(
+                l10n.palmaresColStudent,
+                align: TextAlign.start,
+              ),
             ),
           ],
         ),
-        for (final (i, eleve) in rows.indexed)
+        for (final eleve in rows)
           Row(
             children: [
               PalmaresGridBox(
                 width: g.placeW,
                 height: g.rowH,
-                color: zebra(i),
+                color: rowColor(eleve),
+                alignment: Alignment.centerLeft,
+                padding: EdgeInsets.symmetric(
+                  horizontal: g.compact ? AppSpacing.xs : AppSpacing.md,
+                ),
                 child: PalmaresPlaceBadge(eleve: eleve),
               ),
               PalmaresGridBox(
                 width: g.studentW,
                 height: g.rowH,
-                color: zebra(i),
+                color: rowColor(eleve),
                 alignment: Alignment.centerLeft,
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                 child: PalmaresStudentCell(eleve: eleve, showSex: !g.compact),
@@ -125,12 +150,28 @@ class PalmaresGradeFrozen extends StatelessWidget {
           color: AppColors.bleuArdoiseSoft,
           alignment: Alignment.centerLeft,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-          child: Text(
-            l10n.rplGridClassAverage,
-            style: AppTypography.labelLarge.copyWith(
-              color: AppColors.bleuProfond,
-              fontWeight: FontWeight.w700,
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.rplGridClassAverage,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.labelLarge.copyWith(
+                  color: AppColors.bleuProfond,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                l10n.rplGridAverageSub,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.textMuted,
+                ),
+              ),
+            ],
           ),
         ),
       ],

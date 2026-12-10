@@ -1,27 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/classes/domain/entities/classroom_member.dart';
+import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_format.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_format.dart';
-import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_tones.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que montrent les cases d'une branche.
 enum PalmaresCellMode { notes, percents, both }
 
-/// Une case de la grille : ses filets à droite et en bas, toujours. Les deux
-/// côtés de la grille (figé, défilant) en sont faits, aux mêmes hauteurs.
+/// Une case de la grille : un filet clair à droite et en bas. Les deux côtés
+/// de la grille (figé, défilant) en sont faits, aux mêmes hauteurs ; l'en-tête
+/// pose en bas le filet bleu profond de la maquette ([bottom]).
 class PalmaresGridBox extends StatelessWidget {
   final double width;
   final double height;
   final Color? color;
   final Alignment alignment;
   final EdgeInsetsGeometry padding;
+  final BorderSide? bottom;
   final Widget child;
 
   const PalmaresGridBox({
@@ -32,12 +31,22 @@ class PalmaresGridBox extends StatelessWidget {
     this.color,
     this.alignment = Alignment.center,
     this.padding = const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+    this.bottom,
   });
 
-  static final _rule = BorderSide(
-    color: ListingTones.table.border,
+  static const rule = BorderSide(
+    color: AppColors.border,
     width: AppDimensions.palmaresGridRule,
   );
+
+  /// Le filet sous l'en-tête des colonnes.
+  static const headerRule = BorderSide(
+    color: AppColors.bleuProfond,
+    width: AppDimensions.rplGridHeaderRule,
+  );
+
+  /// Le fond gris froid des en-têtes (celui de Résultats par classe).
+  static const headerSurface = AppColors.rtbGroupSurface;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -47,55 +56,84 @@ class PalmaresGridBox extends StatelessWidget {
     alignment: alignment,
     decoration: BoxDecoration(
       color: color,
-      border: Border(right: _rule, bottom: _rule),
+      border: Border(right: rule, bottom: bottom ?? rule),
     ),
     child: child,
   );
 }
 
-/// Un intitulé d'en-tête, sur la terre cuite des tables de résultats.
+/// L'intitulé d'une colonne : le nom en entier (deux lignes au plus) et,
+/// dessous, son maximum en gris ; « ▾ » quand la colonne classe la grille.
 class PalmaresHeaderLabel extends StatelessWidget {
   final String text;
   final String? sub;
   final bool sorted;
+  final TextAlign align;
 
   const PalmaresHeaderLabel(
     this.text, {
     super.key,
     this.sub,
     this.sorted = false,
+    this.align = TextAlign.center,
   });
 
   @override
   Widget build(BuildContext context) {
-    final tone = ListingTones.table;
-    final ink = sorted ? tone.headerInkSorted : tone.headerInk;
+    final cross = align == TextAlign.start
+        ? CrossAxisAlignment.start
+        : CrossAxisAlignment.center;
     return Column(
       mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.end,
+      crossAxisAlignment: cross,
       children: [
         Text(
           text,
-          maxLines: 1,
+          maxLines: 2,
           overflow: TextOverflow.ellipsis,
+          textAlign: align,
           style: AppTypography.labelMedium.copyWith(
-            color: ink,
-            fontWeight: sorted ? FontWeight.w800 : FontWeight.w700,
-            decoration: sorted ? TextDecoration.underline : null,
-            decorationColor: ink,
+            color: AppColors.bleuProfond,
+            fontWeight: FontWeight.w700,
           ),
         ),
         if (sub != null)
           Text(
-            sub!,
+            sorted ? '$sub ▾' : sub!,
             maxLines: 1,
-            style: AppTypography.labelSmall.copyWith(color: ink),
+            textAlign: align,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.textMuted,
+            ),
           ),
       ],
     );
   }
 }
 
-/// La place, en pastille : les trois premiers en bleu profond.
+/// Le nom d'un domaine au-dessus de ses branches : petites capitales terre
+/// cuite (maquette).
+class PalmaresPartLabel extends StatelessWidget {
+  final String text;
+
+  const PalmaresPartLabel(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text.toUpperCase(),
+    maxLines: 3,
+    overflow: TextOverflow.ellipsis,
+    textAlign: TextAlign.center,
+    style: AppTypography.labelSmall.copyWith(
+      color: AppColors.terreCuiteInk,
+      fontWeight: FontWeight.w700,
+    ),
+  );
+}
+
+/// La place, en texte : les trois premiers en terre cuite, « 2e ex » pour
+/// un ex æquo, « NC » en gris pour un non classé.
 class PalmaresPlaceBadge extends StatelessWidget {
   final PalmaresEleve eleve;
 
@@ -110,110 +148,30 @@ class PalmaresPlaceBadge extends StatelessWidget {
     return Semantics(
       label: PalmaresFormat.place(l10n, eleve),
       excludeSemantics: true,
-      child: Container(
-        constraints: const BoxConstraints(
-          minWidth: AppDimensions.palmaresGridBadgeWidth,
-          minHeight: AppDimensions.palmaresGridBadgeHeight,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.tight),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
+      child: Text(
+        !ranked
+            ? l10n.palmaresGridNotRankedShort
+            : eleve.exAequo
+            ? l10n.rplPlaceTiedShort(l10n.palmaresOrdinal(place))
+            : l10n.palmaresOrdinal(place),
+        maxLines: 1,
+        style: AppTypography.labelLarge.copyWith(
+          fontWeight: FontWeight.w700,
           color: !ranked
-              ? AppColors.border
+              ? AppColors.textMuted
               : podium
-              ? AppColors.bleuProfond
-              : AppColors.bleuArdoiseSoft,
-          borderRadius: AppRadius.brPill,
-        ),
-        child: Text(
-          !ranked
-              ? l10n.palmaresGridNotRankedShort
-              : eleve.exAequo
-              ? l10n.palmaresGridTiedShort(place)
-              : '$place',
-          style: AppTypography.labelMedium.copyWith(
-            fontWeight: FontWeight.w800,
-            color: !ranked
-                ? AppColors.textSecondary
-                : podium
-                ? AppColors.blancCasse
-                : AppColors.bleuProfond,
-          ),
+              ? AppColors.terreCuiteInk
+              : AppColors.textSecondary,
         ),
       ),
     );
   }
 }
 
-/// La note d'une branche et, selon [mode], son pourcentage des points.
-class PalmaresScoreCell extends StatelessWidget {
-  final double? value;
-  final double max;
-  final PalmaresCellMode mode;
-
-  const PalmaresScoreCell({
-    super.key,
-    required this.value,
-    required this.max,
-    required this.mode,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final percent = value == null || max <= 0 ? null : value! / max * 100;
-    final below = PalmaresTones.isBelow(percent);
-    final ink = value == null
-        ? AppColors.textMuted
-        : below
-        ? PalmaresTones.belowInk
-        : AppColors.textPrimary;
-    const figures = [FontFeature.tabularFigures()];
-    final pct = percent == null
-        ? PalmaresFormat.dash
-        : l10n.palmaresPercentValue(percent.round().toString());
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (mode != PalmaresCellMode.percents)
-          Text(
-            PalmaresFormat.score(value),
-            maxLines: 1,
-            style: AppTypography.labelLarge.copyWith(
-              color: ink,
-              fontFeatures: figures,
-            ),
-          ),
-        if (mode != PalmaresCellMode.notes && value != null)
-          Text(
-            pct,
-            maxLines: 1,
-            style:
-                (mode == PalmaresCellMode.both
-                        ? AppTypography.labelSmall
-                        : AppTypography.labelLarge)
-                    .copyWith(
-                      color: mode == PalmaresCellMode.both && !below
-                          ? AppColors.textSecondary
-                          : ink,
-                      fontFeatures: figures,
-                    ),
-          ),
-        if (mode == PalmaresCellMode.percents && value == null)
-          Text(
-            PalmaresFormat.dash,
-            style: AppTypography.labelLarge.copyWith(color: ink),
-          ),
-      ],
-    );
-  }
-}
-
-/// L'élève : le nom en gras, le post-nom, le prénom et le sexe dessous.
+/// L'élève : le nom complet en gras sur une ligne, « Fille » ou « Garçon »
+/// dessous (tu au téléphone, où la colonne est resserrée).
 class PalmaresStudentCell extends StatelessWidget {
   final PalmaresEleve eleve;
-
-  /// Le sexe se tait au téléphone, où la colonne est resserrée.
   final bool showSex;
 
   const PalmaresStudentCell({
@@ -225,37 +183,28 @@ class PalmaresStudentCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final rest = [
-      eleve.postnom,
-      eleve.prenom,
-    ].where((p) => p != null && p.trim().isNotEmpty).join(' ');
-    final sex = !showSex
-        ? null
-        : switch (eleve.genre) {
-            ClassroomMemberGender.male => l10n.palmaresSexMale,
-            ClassroomMemberGender.female => l10n.palmaresSexFemale,
-            _ => null,
-          };
+    final sex = showSex ? ClassResultsFormat.gender(l10n, eleve.genre) : null;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          eleve.nom,
+          PalmaresFormat.name(eleve),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTypography.labelLarge.copyWith(
+            fontWeight: FontWeight.w700,
             color: eleve.nonClasse
                 ? AppColors.textSecondary
                 : AppColors.textPrimary,
           ),
         ),
-        Text(
-          [rest, ?sex].where((p) => p.isNotEmpty).join(' · '),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
-        ),
+        if (sex != null && !eleve.nonClasse)
+          Text(
+            sex,
+            maxLines: 1,
+            style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
+          ),
       ],
     );
   }

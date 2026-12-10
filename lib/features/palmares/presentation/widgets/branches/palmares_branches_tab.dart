@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/components/results/results_segmented.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_panel_header.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
@@ -108,40 +108,30 @@ class _PalmaresBranchesTabState extends State<PalmaresBranchesTab> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                l10n.rplBranchesTitle,
-                style: AppTextStyles.sectionTitle.copyWith(
-                  color: AppColors.bleuProfond,
-                ),
-              ),
-              Text(
-                l10n.rplBranchesSubtitle,
-                style: AppTextStyles.body.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: AppDimensions.spacingM),
-              SegmentedTabFilter<PalmaresBranchOrder>(
-                style: SegmentedTabFilterStyle.window,
-                selected: _order,
-                onSelected: (o) => setState(() => _order = o),
-                options: [
-                  SegmentedTabOption(
-                    label: l10n.rplBranchesOrderBulletin,
-                    value: PalmaresBranchOrder.bulletin,
-                  ),
-                  SegmentedTabOption(
-                    label: l10n.rplBranchesOrderBest,
-                    value: PalmaresBranchOrder.best,
-                  ),
-                  SegmentedTabOption(
-                    label: l10n.rplBranchesOrderWeakest,
-                    value: PalmaresBranchOrder.weakest,
+              PalmaresPanelHeader(
+                icon: Icons.menu_book_outlined,
+                title: l10n.rplBranchesTitle,
+                subtitle: l10n.rplBranchesSubtitle,
+                actions: [
+                  ResultsSegmented<PalmaresBranchOrder>(
+                    value: _order,
+                    onChanged: (o) => setState(() => _order = o),
+                    options: [
+                      (
+                        PalmaresBranchOrder.bulletin,
+                        l10n.rplBranchesOrderBulletin,
+                      ),
+                      (PalmaresBranchOrder.best, l10n.rplBranchesOrderBest),
+                      (
+                        PalmaresBranchOrder.weakest,
+                        l10n.rplBranchesOrderWeakest,
+                      ),
+                    ],
                   ),
                 ],
               ),
               for (final grid in data.grilles) ...[
-                const SizedBox(height: AppDimensions.spacingM),
+                const SizedBox(height: AppDimensions.spacingS),
                 if (data.grilles.length > 1)
                   Text(
                     grid.classes.map((c) => c.classe).join(' · '),
@@ -153,22 +143,10 @@ class _PalmaresBranchesTabState extends State<PalmaresBranchesTab> {
                     branch: b,
                     seuil: data.entete.base.seuil,
                     showClass: data.entete.classes > 1,
-                  ),
-                if (grid.classes.isNotEmpty)
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      onPressed: () =>
-                          widget.onShowGrid(grid.classes.first.classroomId),
-                      icon: const Icon(Icons.grid_on_outlined),
-                      label: Text(l10n.rplBranchesShowGrid),
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size(
-                          0,
-                          AppDimensions.minTouchTarget,
-                        ),
-                      ),
-                    ),
+                    onShowGrid: grid.classes.isEmpty
+                        ? null
+                        : () =>
+                              widget.onShowGrid(grid.classes.first.classroomId),
                   ),
               ],
             ],

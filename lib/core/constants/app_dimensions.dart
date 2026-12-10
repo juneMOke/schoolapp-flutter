@@ -2316,8 +2316,28 @@ class AppDimensions {
   static const rplClassMedallion = 34.0;
   static const rplClassMedallionIcon = 18.0;
   static const rplGoldDot = 7.0;
-  static const rplGridPartHeader = 30.0;
-  static const rplGridFooter = 52.0;
+
+  /// Domaine sur trois lignes au plus (« Mathématiques, sciences &
+  /// technologie »).
+  static const rplGridPartHeader = 52.0;
+
+  /// Une colonne de branche : le nom en entier tient sur deux lignes.
+  static const rplGridBranch = 80.0;
+
+  /// Le filet bleu profond sous l'en-tête de la grille (maquette).
+  static const rplGridHeaderRule = 2.0;
+
+  /// L'en-tête d'une branche : nom sur deux lignes et maximum dessous.
+  static const rplGridHeader = 66.0;
+
+  /// Par branche : la barre de moyenne, la colonne du % et la médaille.
+  static const rplBranchBar = 8.0;
+  static const rplBranchPercent = 56.0;
+  static const rplBranchMedal = 18.0;
+
+  /// Le filet bleu à gauche d'une ligne de branche ouverte.
+  static const rplBranchOpenRule = 3.0;
+  static const rplGridFooter = 62.0;
   static const rplGridPlacePhone = 46.0;
   static const rplGridStudentPhone = 118.0;
   static const rplGridMention = 150.0;

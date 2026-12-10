@@ -21380,12 +21380,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get palmaresGridTitle => 'Notes par branche';
-
-  @override
-  String get palmaresGridModeLabel => 'Afficher dans les cases';
-
-  @override
   String get palmaresGridModeNotes => 'Notes';
 
   @override
@@ -21393,10 +21387,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get palmaresGridModeBoth => 'Les deux';
-
-  @override
-  String get palmaresGridSortHint =>
-      'Touchez une branche pour classer par cette branche.';
 
   @override
   String palmaresGridSortedBy(String branche) {
@@ -21421,11 +21411,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get palmaresGridNotRankedShort => 'NC';
-
-  @override
-  String palmaresGridTiedShort(int place) {
-    return '$place ex';
-  }
 
   @override
   String palmaresGridCode(String code, String branche) {
@@ -30894,6 +30879,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String rplPlaceTiedShort(String ordinal) {
+    return '$ordinal ex';
+  }
+
+  @override
   String get rplDecisionPass => 'Passe';
 
   @override
@@ -30940,9 +30930,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rplGridClassroom => 'Classe';
 
   @override
-  String get rplGridPrint => 'Imprimer la grille';
-
-  @override
   String rplGridSortedChip(String branche) {
     return 'Classé par $branche';
   }
@@ -30968,6 +30955,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rplGridNoneBelow => 'aucun';
+
+  @override
+  String get rplGridPanelNote =>
+      'notes sur le maximum de la sélection, élèves dans l’ordre du classement';
+
+  @override
+  String get rplGridHint =>
+      'Touchez une branche pour classer les élèves dans cette branche';
+
+  @override
+  String get rplGridBelowLegend => 'en rouge : sous la moitié';
+
+  @override
+  String rplGridUnranked(String selection) {
+    return 'Non classé : aucune note saisie pour $selection.';
+  }
+
+  @override
+  String get rplGridAverageSub => 'et élèves sous la moitié';
+
+  @override
+  String get rplGridTotalSub => 'points';
+
+  @override
+  String rplBranchLaureateTied(String percent) {
+    return '$percent · ex æquo';
+  }
 
   @override
   String get rplLeadersTitle => 'Les 10 meilleurs';

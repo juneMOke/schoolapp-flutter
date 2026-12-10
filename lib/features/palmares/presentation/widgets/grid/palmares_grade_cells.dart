@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares.dart';
@@ -52,52 +51,48 @@ class PalmaresGradeCell extends StatelessWidget {
         ? PalmaresFormat.dash
         : l10n.palmaresPercentValue(cell.pourcentage!.round().toString());
     final both = mode == PalmaresCellMode.both;
-    return Row(
+    final dot = Semantics(
+      label: l10n.rplGridBestNote,
+      child: Container(
+        margin: const EdgeInsets.only(right: AppDimensions.spacingXS),
+        width: AppDimensions.rplGoldDot,
+        height: AppDimensions.rplGoldDot,
+        decoration: const BoxDecoration(
+          color: AppColors.orDoux,
+          shape: BoxShape.circle,
+        ),
+      ),
+    );
+    final main = mode == PalmaresCellMode.percents
+        ? pct
+        : noteOf(cell, headerMax);
+    return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Flexible(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (mode != PalmaresCellMode.percents)
-                Text(
-                  noteOf(cell, headerMax),
-                  maxLines: 1,
-                  style: AppTypography.labelLarge.copyWith(
-                    color: ink,
-                    fontWeight: cell.meilleure ? FontWeight.w800 : null,
-                    fontFeatures: _figures,
-                  ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (cell.meilleure) dot,
+            Flexible(
+              child: Text(
+                main,
+                maxLines: 1,
+                style: AppTypography.labelLarge.copyWith(
+                  color: ink,
+                  fontWeight: FontWeight.w700,
+                  fontFeatures: _figures,
                 ),
-              if (mode != PalmaresCellMode.notes)
-                Text(
-                  pct,
-                  maxLines: 1,
-                  style:
-                      (both
-                              ? AppTypography.labelSmall
-                              : AppTypography.labelLarge)
-                          .copyWith(
-                            color: both && !below
-                                ? AppColors.textSecondary
-                                : ink,
-                            fontFeatures: _figures,
-                          ),
-                ),
-            ],
-          ),
-        ),
-        if (cell.meilleure)
-          Semantics(
-            label: l10n.rplGridBestNote,
-            child: Container(
-              margin: const EdgeInsets.only(left: AppDimensions.spacingXS),
-              width: AppDimensions.rplGoldDot,
-              height: AppDimensions.rplGoldDot,
-              decoration: const BoxDecoration(
-                color: AppColors.orDoux,
-                shape: BoxShape.circle,
               ),
+            ),
+          ],
+        ),
+        if (both)
+          Text(
+            pct,
+            maxLines: 1,
+            style: AppTypography.labelSmall.copyWith(
+              color: below ? ink : AppColors.textMuted,
+              fontFeatures: _figures,
             ),
           ),
       ],
@@ -126,11 +121,14 @@ class PalmaresBranchFooter extends StatelessWidget {
         ? PalmaresFormat.dash
         : l10n.palmaresPercentValue(branche.moyenneClasse!.round().toString());
     final below = branche.sousLaMoitie;
+    final pct = branche.moyenneClasse;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          average,
+          mode == PalmaresCellMode.both
+              ? PalmaresFormat.score(branche.moyennePoints)
+              : average,
           maxLines: 1,
           style: AppTypography.labelLarge.copyWith(
             color: AppColors.bleuProfond,
@@ -138,6 +136,15 @@ class PalmaresBranchFooter extends StatelessWidget {
             fontFeatures: _figures,
           ),
         ),
+        if (mode == PalmaresCellMode.both && pct != null)
+          Text(
+            l10n.palmaresPercentValue(pct.round().toString()),
+            maxLines: 1,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.textMuted,
+              fontFeatures: _figures,
+            ),
+          ),
         if (below != null)
           Text(
             below == 0 ? l10n.rplGridNoneBelow : l10n.rplGridBelow(below),
@@ -151,11 +158,10 @@ class PalmaresBranchFooter extends StatelessWidget {
   }
 }
 
-/// L'en-tête d'une branche : son abrégé et son maximum ; la toucher classe
+/// L'en-tête d'une branche : son nom entier et son maximum ; la toucher classe
 /// la grille par elle, la retoucher revient au classement.
 class PalmaresBranchHeader extends StatelessWidget {
   final PalmaresBranche branch;
-  final String? code;
   final bool sorted;
   final double width;
   final double height;
@@ -164,7 +170,6 @@ class PalmaresBranchHeader extends StatelessWidget {
   const PalmaresBranchHeader({
     super.key,
     required this.branch,
-    required this.code,
     required this.sorted,
     required this.width,
     required this.height,
@@ -183,14 +188,23 @@ class PalmaresBranchHeader extends StatelessWidget {
         label: l10n.palmaresGridSortAction(b.libelleCourt),
         excludeSemantics: true,
         child: Material(
-          color: sorted ? AppColors.bleuProfond : ListingTones.table.header,
+          color: sorted
+              ? AppColors.bleuArdoiseSoft
+              : PalmaresGridBox.headerSurface,
           child: InkWell(
             onTap: () => onSort(b.ligneId),
             child: PalmaresGridBox(
               width: width,
               height: height,
+              bottom: PalmaresGridBox.headerRule,
+              padding: const EdgeInsets.only(
+                left: AppDimensions.spacingXS,
+                right: AppDimensions.spacingXS,
+                bottom: AppDimensions.spacingS,
+              ),
+              alignment: Alignment.bottomCenter,
               child: PalmaresHeaderLabel(
-                code ?? b.libelleCourt,
+                b.libelle,
                 sub: l10n.palmaresGridMax(PalmaresFormat.score(b.max)),
                 sorted: sorted,
               ),
@@ -211,7 +225,6 @@ class PalmaresGradeBox extends StatelessWidget {
   final bool sorted;
   final double width;
   final double height;
-  final Color zebra;
 
   const PalmaresGradeBox({
     super.key,
@@ -221,7 +234,6 @@ class PalmaresGradeBox extends StatelessWidget {
     required this.sorted,
     required this.width,
     required this.height,
-    required this.zebra,
   });
 
   @override
@@ -232,7 +244,7 @@ class PalmaresGradeBox extends StatelessWidget {
         ? PalmaresTones.belowSurface
         : sorted
         ? AppColors.bleuArdoiseSoft
-        : zebra,
+        : AppColors.surfaceRaised,
     child: PalmaresGradeCell(cell: cell, headerMax: branch.max, mode: mode),
   );
 }

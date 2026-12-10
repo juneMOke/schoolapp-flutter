@@ -32699,18 +32699,6 @@ abstract class AppLocalizations {
   /// **'{place, plural, other{No. {place}}}'**
   String palmaresOrdinal(int place);
 
-  /// No description provided for @palmaresGridTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Marks per subject'**
-  String get palmaresGridTitle;
-
-  /// No description provided for @palmaresGridModeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Show in the cells'**
-  String get palmaresGridModeLabel;
-
   /// No description provided for @palmaresGridModeNotes.
   ///
   /// In en, this message translates to:
@@ -32728,12 +32716,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Both'**
   String get palmaresGridModeBoth;
-
-  /// No description provided for @palmaresGridSortHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a subject to rank by that subject.'**
-  String get palmaresGridSortHint;
 
   /// No description provided for @palmaresGridSortedBy.
   ///
@@ -32770,12 +32752,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'NR'**
   String get palmaresGridNotRankedShort;
-
-  /// No description provided for @palmaresGridTiedShort.
-  ///
-  /// In en, this message translates to:
-  /// **'{place} tie'**
-  String palmaresGridTiedShort(int place);
 
   /// No description provided for @palmaresGridCode.
   ///
@@ -46257,6 +46233,12 @@ abstract class AppLocalizations {
   /// **'{ordinal} tied'**
   String rplPlaceTied(String ordinal);
 
+  /// No description provided for @rplPlaceTiedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{ordinal} tied'**
+  String rplPlaceTiedShort(String ordinal);
+
   /// No description provided for @rplDecisionPass.
   ///
   /// In en, this message translates to:
@@ -46335,12 +46317,6 @@ abstract class AppLocalizations {
   /// **'Class'**
   String get rplGridClassroom;
 
-  /// No description provided for @rplGridPrint.
-  ///
-  /// In en, this message translates to:
-  /// **'Print the grid'**
-  String get rplGridPrint;
-
   /// No description provided for @rplGridSortedChip.
   ///
   /// In en, this message translates to:
@@ -46382,6 +46358,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'none'**
   String get rplGridNoneBelow;
+
+  /// No description provided for @rplGridPanelNote.
+  ///
+  /// In en, this message translates to:
+  /// **'grades out of the selection’s maximum, students in ranking order'**
+  String get rplGridPanelNote;
+
+  /// No description provided for @rplGridHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a subject to rank the students in that subject'**
+  String get rplGridHint;
+
+  /// No description provided for @rplGridBelowLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'in red: below half'**
+  String get rplGridBelowLegend;
+
+  /// No description provided for @rplGridUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unranked: no grade entered for {selection}.'**
+  String rplGridUnranked(String selection);
+
+  /// No description provided for @rplGridAverageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'and students below half'**
+  String get rplGridAverageSub;
+
+  /// No description provided for @rplGridTotalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'points'**
+  String get rplGridTotalSub;
+
+  /// No description provided for @rplBranchLaureateTied.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} · tied'**
+  String rplBranchLaureateTied(String percent);
 
   /// No description provided for @rplLeadersTitle.
   ///
