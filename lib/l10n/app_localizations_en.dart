@@ -30788,8 +30788,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rplLeadersTitle => 'Top 10';
 
   @override
-  String rplLeadersSubtitle(String scope, String cible) {
-    return '$scope · $cible, all classes together.';
+  String rplLeadersTitleOf(String scope) {
+    return 'Top 10 · $scope';
+  }
+
+  @override
+  String rplLeadersSubtitle(String cible) {
+    return '$cible, all classes together.';
   }
 
   @override

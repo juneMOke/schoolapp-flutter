@@ -13,13 +13,20 @@ class PalmaresPanelHeader extends StatelessWidget {
   final String subtitle;
   final List<Widget> actions;
 
+  /// Médaillon terre cuite (lauréats) plutôt que bleu pâle.
+  final bool warm;
+
   const PalmaresPanelHeader({
     super.key,
     required this.icon,
     required this.title,
     required this.subtitle,
     this.actions = const [],
+    this.warm = false,
   });
+
+  /// La part de largeur laissée aux gestes, au-delà de 700.
+  static const _actionsShare = 0.6;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -32,16 +39,20 @@ class PalmaresPanelHeader extends StatelessWidget {
             width: AppDimensions.rplClassMedallion,
             height: AppDimensions.rplClassMedallion,
             decoration: BoxDecoration(
-              color: AppColors.bleuArdoiseSoft,
+              color: warm
+                  ? AppColors.terreCuiteSoft
+                  : AppColors.bleuArdoiseSoft,
               borderRadius: BorderRadius.circular(
                 AppDimensions.insPaveMedallionRadius,
               ),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(
+                color: warm ? AppColors.terreCuiteMuted : AppColors.border,
+              ),
             ),
             child: Icon(
               icon,
               size: AppDimensions.rplClassMedallionIcon,
-              color: AppColors.bleuProfond,
+              color: warm ? AppColors.terreCuiteInk : AppColors.bleuProfond,
             ),
           ),
           const SizedBox(width: AppDimensions.spacingM),
@@ -69,6 +80,7 @@ class PalmaresPanelHeader extends StatelessWidget {
         ],
       );
       final gestures = Wrap(
+        alignment: WrapAlignment.end,
         spacing: AppDimensions.spacingS,
         runSpacing: AppDimensions.spacingS,
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -89,7 +101,14 @@ class PalmaresPanelHeader extends StatelessWidget {
               children: [
                 Expanded(child: text),
                 const SizedBox(width: AppDimensions.spacingM),
-                Flexible(child: gestures),
+                // Largeur naturelle, plafonnée : les gestes restent collés à
+                // droite (un Flexible lâche les laissait au milieu).
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: constraints.maxWidth * _actionsShare,
+                  ),
+                  child: gestures,
+                ),
               ],
             ),
           const SizedBox(height: AppDimensions.spacingM),

@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_text.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/tabs/palmares_fetch_view.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sections/results_podium.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_panel_header.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// L'onglet Meilleurs élèves (P13, sous `academics.stats.read`) : les 10
@@ -85,9 +86,10 @@ class _PalmaresLeadersTabState extends State<PalmaresLeadersTab> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Panel(
-                title: l10n.rplLeadersTitle,
-                subtitle: l10n.rplLeadersSubtitle(
+                title: l10n.rplLeadersTitleOf(
                   ranking?.libelle ?? leaders.entete.base.scopeLibelle,
+                ),
+                subtitle: l10n.rplLeadersSubtitle(
                   leaders.entete.base.cibleLibelle,
                 ),
                 trailing: BlocBuilder<PalmaresPrintCubit, PalmaresPrintState>(
@@ -168,33 +170,14 @@ class _Panel extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Wrap(
-          spacing: AppDimensions.spacingM,
-          runSpacing: AppDimensions.spacingS,
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: AppTextStyles.sectionTitle.copyWith(
-                    color: AppColors.bleuProfond,
-                  ),
-                ),
-                Text(
-                  subtitle,
-                  style: AppTextStyles.body.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-            ?trailing,
-          ],
+        PalmaresPanelHeader(
+          icon: Icons.workspace_premium_outlined,
+          warm: true,
+          title: title,
+          subtitle: subtitle,
+          actions: [?trailing],
         ),
-        const SizedBox(height: AppDimensions.spacingM),
+        const SizedBox(height: AppDimensions.spacingL),
         child,
       ],
     ),

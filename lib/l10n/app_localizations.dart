@@ -46407,11 +46407,17 @@ abstract class AppLocalizations {
   /// **'Top 10'**
   String get rplLeadersTitle;
 
+  /// No description provided for @rplLeadersTitleOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 10 · {scope}'**
+  String rplLeadersTitleOf(String scope);
+
   /// No description provided for @rplLeadersSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{scope} · {cible}, all classes together.'**
-  String rplLeadersSubtitle(String scope, String cible);
+  /// **'{cible}, all classes together.'**
+  String rplLeadersSubtitle(String cible);
 
   /// No description provided for @rplLeadersCycle.
   ///
