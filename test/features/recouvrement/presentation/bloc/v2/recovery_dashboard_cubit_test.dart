@@ -2,6 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/count_pending_payments_use_case.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_question.dart';
@@ -25,7 +26,10 @@ void main() {
     thresholdInCents: 15000,
   );
 
-  setUpAll(() => registerFallbackValue(tuition));
+  setUpAll(() {
+    registerFallbackValue(tuition);
+    registerFallbackValue(RecoveryClassOrder.rate);
+  });
   setUp(() {
     repo = _MockRepo();
     count = _MockCount();
@@ -43,11 +47,19 @@ void main() {
         any(),
         any(),
         pendingWrites: any(named: 'pendingWrites'),
+        classOrder: any(named: 'classOrder'),
+        criticalBelowPercent: any(named: 'criticalBelowPercent'),
       ),
     ).thenAnswer((_) async => Right(recoveryDashboardFixture())),
     act: (c) => c.ask('ay-1', tuition),
     verify: (_) => verify(
-      () => repo.dashboard('ay-1', tuition, pendingWrites: 2),
+      () => repo.dashboard(
+        'ay-1',
+        tuition,
+        pendingWrites: 2,
+        classOrder: RecoveryClassOrder.rate,
+        criticalBelowPercent: null,
+      ),
     ).called(1),
     expect: () => [
       isA<RecoveryDashboardState>().having(
@@ -70,6 +82,8 @@ void main() {
           any(),
           atLeast,
           pendingWrites: any(named: 'pendingWrites'),
+          classOrder: any(named: 'classOrder'),
+          criticalBelowPercent: any(named: 'criticalBelowPercent'),
         ),
       ).thenAnswer(
         (_) async => const Left(
@@ -84,6 +98,8 @@ void main() {
           any(),
           atLeast.copyWith(rule: RecoveryRuleKind.somePayment),
           pendingWrites: any(named: 'pendingWrites'),
+          classOrder: any(named: 'classOrder'),
+          criticalBelowPercent: any(named: 'criticalBelowPercent'),
         ),
       ).thenAnswer((_) async => Right(recoveryMixedDashboardFixture()));
     },
@@ -112,6 +128,8 @@ void main() {
         any(),
         any(),
         pendingWrites: any(named: 'pendingWrites'),
+        classOrder: any(named: 'classOrder'),
+        criticalBelowPercent: any(named: 'criticalBelowPercent'),
       ),
     ).thenAnswer((_) async => const Left(NetworkFailure('x'))),
     act: (c) => c.ask('ay-1', tuition),
@@ -136,6 +154,8 @@ void main() {
           any(),
           tuition,
           pendingWrites: any(named: 'pendingWrites'),
+          classOrder: any(named: 'classOrder'),
+          criticalBelowPercent: any(named: 'criticalBelowPercent'),
         ),
       ).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 30));
@@ -146,6 +166,8 @@ void main() {
           any(),
           atLeast,
           pendingWrites: any(named: 'pendingWrites'),
+          classOrder: any(named: 'classOrder'),
+          criticalBelowPercent: any(named: 'criticalBelowPercent'),
         ),
       ).thenAnswer((_) async => Right(recoveryDashboardFixture()));
       final cubit = build();
@@ -166,6 +188,8 @@ void main() {
           any(),
           tuition,
           pendingWrites: any(named: 'pendingWrites'),
+          classOrder: any(named: 'classOrder'),
+          criticalBelowPercent: any(named: 'criticalBelowPercent'),
         ),
       ).thenAnswer((_) async => Right(recoveryDashboardFixture()));
       when(
@@ -173,6 +197,8 @@ void main() {
           any(),
           atLeast,
           pendingWrites: any(named: 'pendingWrites'),
+          classOrder: any(named: 'classOrder'),
+          criticalBelowPercent: any(named: 'criticalBelowPercent'),
         ),
       ).thenAnswer((_) async => const Left(NetworkFailure('x')));
       final cubit = build();
@@ -197,6 +223,8 @@ void main() {
         any(),
         cycle,
         pendingWrites: any(named: 'pendingWrites'),
+        classOrder: any(named: 'classOrder'),
+        criticalBelowPercent: any(named: 'criticalBelowPercent'),
       ),
     ).thenAnswer((_) async => const Left(NotFoundFailure('404')));
     when(
@@ -204,6 +232,8 @@ void main() {
         any(),
         tuition,
         pendingWrites: any(named: 'pendingWrites'),
+        classOrder: any(named: 'classOrder'),
+        criticalBelowPercent: any(named: 'criticalBelowPercent'),
       ),
     ).thenAnswer((_) async => Right(recoveryDashboardFixture()));
     final cubit = build();

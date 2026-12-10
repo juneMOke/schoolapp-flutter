@@ -109,6 +109,8 @@ void main() {
         any(),
         any(),
         pendingWrites: any(named: 'pendingWrites'),
+        classOrder: any(named: 'classOrder'),
+        criticalBelowPercent: any(named: 'criticalBelowPercent'),
       ),
     );
   });
@@ -202,6 +204,8 @@ void main() {
         any(),
         any(),
         pendingWrites: any(named: 'pendingWrites'),
+        classOrder: any(named: 'classOrder'),
+        criticalBelowPercent: any(named: 'criticalBelowPercent'),
       ),
     );
 

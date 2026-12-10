@@ -225,6 +225,11 @@ class AppConstants {
   static const String recoveryStudentsXlsxEndpoint =
       '/api/v1/finance-stats/recovery/students.xlsx';
 
+  /// **GET** = la courbe du taux (Recouvrement v3, § 4.3), pas choisi par le
+  /// serveur.
+  static const String recoveryEvolutionEndpoint =
+      '/api/v1/finance-stats/recovery/evolution';
+
   /// `Accept` de l'export Excel : le classeur, ou le JSON d'un refus.
   static const String xlsxAcceptHeader =
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, '

@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
+import 'package:school_app_flutter/features/recouvrement/data/dashboard/recovery_history_wire.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/follow_up/recovery_follow_up.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
@@ -44,6 +45,7 @@ abstract final class RecoveryDashboardWire {
         lostCollected: _moneys(sim['lostCollected']),
         abandonedOutstanding: _moneys(sim['abandonedOutstanding']),
       ),
+      priorArrears: RecoveryHistoryWire.priorArrearsFromJson(m['priorArrears']),
     );
   }
 
@@ -170,6 +172,7 @@ abstract final class RecoveryDashboardWire {
       remainingHeadcount: _int(m['remainingHeadcount']),
       lostCollected: _moneys(m['lostCollected']),
       abandonedOutstanding: _moneys(m['abandonedOutstanding']),
+      critical: m['critical'] as bool?,
     );
   }
 

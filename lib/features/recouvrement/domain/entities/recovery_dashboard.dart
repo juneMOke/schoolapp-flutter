@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
@@ -233,7 +234,12 @@ class RecoverySimulationRow extends Equatable {
     required this.remainingHeadcount,
     this.lostCollected = const [],
     this.abandonedOutstanding = const [],
+    this.critical,
   });
+
+  /// Le verdict du serveur au seuil envoyé (v3, § 4.4) : `null` sans seuil,
+  /// ou dans une photo d'avant. Même formule que [RecoveryVerdict].
+  final bool? critical;
 
   bool get isUnassigned => classroomId == null;
 
@@ -248,6 +254,7 @@ class RecoverySimulationRow extends Equatable {
     remainingHeadcount,
     lostCollected,
     abandonedOutstanding,
+    critical,
   ];
 }
 
@@ -301,6 +308,10 @@ class RecoveryDashboard extends Equatable {
   final RecoveryRuleCounts ruleCounts;
   final RecoverySimulation simulation;
 
+  /// Le reste dû des années antérieures (v3, § 4.2), à part ; vide pour une
+  /// année passée ou dans une photo d'avant.
+  final List<RecoveryPriorArrear> priorArrears;
+
   /// Posé quand la réponse vient du cache hors ligne : l'heure où le serveur
   /// l'avait donnée.
   final DateTime? cachedAt;
@@ -321,6 +332,7 @@ class RecoveryDashboard extends Equatable {
     required this.classRankings,
     required this.ruleCounts,
     required this.simulation,
+    this.priorArrears = const [],
     this.cachedAt,
   });
 
@@ -342,6 +354,7 @@ class RecoveryDashboard extends Equatable {
     classRankings: classRankings,
     ruleCounts: ruleCounts,
     simulation: simulation,
+    priorArrears: priorArrears,
     cachedAt: at,
   );
 
@@ -362,6 +375,7 @@ class RecoveryDashboard extends Equatable {
     classRankings,
     ruleCounts,
     simulation,
+    priorArrears,
     cachedAt,
   ];
 }

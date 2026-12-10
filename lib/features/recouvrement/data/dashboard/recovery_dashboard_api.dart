@@ -9,7 +9,7 @@ import 'package:school_app_flutter/features/recouvrement/domain/entities/recover
 /// Une réponse JSON brute et l'heure du serveur — le cache la garde telle quelle.
 typedef RecoveryJson = Map<String, dynamic>;
 
-/// Les quatre routes du tableau de bord du Recouvrement v2, sur Dio — toutes en
+/// Les routes du tableau de bord du Recouvrement v2, sur Dio — toutes en
 /// **lecture** : rien ne s'écrit, rien ne passe par l'outbox.
 class RecoveryDashboardApi {
   final Dio _dio;
@@ -22,6 +22,9 @@ class RecoveryDashboardApi {
 
   Future<RecoveryJson> students(Map<String, dynamic> query) =>
       _json(AppConstants.recoveryStudentsEndpoint, query);
+
+  Future<RecoveryJson> evolution(Map<String, dynamic> query) =>
+      _json(AppConstants.recoveryEvolutionEndpoint, query);
 
   /// Le PDF ou le classeur. ⚠️ Chaque PDF **consomme un numéro de pièce** :
   /// l'appelant garde les octets plutôt que de redemander.

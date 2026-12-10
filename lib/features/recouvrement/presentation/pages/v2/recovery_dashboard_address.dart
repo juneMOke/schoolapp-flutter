@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_question.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 
@@ -16,6 +17,9 @@ class RecoveryDashboardAddress extends Equatable {
   final int? thresholdInCents;
   final RecoveryTab tab;
 
+  /// L'ordre du classement des classes (v3) : `ordre=reste` pour le reste dû.
+  final RecoveryClassOrder classOrder;
+
   /// Seuls les élèves marqués « à renvoyer » (v3) : `marques=1`.
   final bool marked;
   final String search;
@@ -31,6 +35,7 @@ class RecoveryDashboardAddress extends Equatable {
     this.rule = RecoveryRuleKind.somePayment,
     this.thresholdInCents,
     this.tab = RecoveryTab.toChase,
+    this.classOrder = RecoveryClassOrder.rate,
     this.marked = false,
     this.search = '',
     this.unmanageableBelow = AppConstants.recoveryUnmanageableDefault,
@@ -67,6 +72,7 @@ class RecoveryDashboardAddress extends Equatable {
     _rule,
     _amount,
     _tab,
+    _order,
     _marked,
     _search,
     _threshold,
@@ -79,6 +85,7 @@ class RecoveryDashboardAddress extends Equatable {
   static const _amount = 'montant';
   static const _tab = 'onglet';
   static const _marked = 'marques';
+  static const _order = 'ordre';
   static const _search = 'q';
   static const _threshold = 'seuil';
 
@@ -124,6 +131,7 @@ class RecoveryDashboardAddress extends Equatable {
     _amount: thresholdInCents?.toString(),
     _tab: tab == RecoveryTab.toChase ? null : _tabWire[tab],
     _marked: marked ? '1' : null,
+    _order: classOrder == RecoveryClassOrder.outstanding ? 'reste' : null,
     _search: search.trim().isEmpty ? null : search.trim(),
     _threshold: unmanageableBelow == AppConstants.recoveryUnmanageableDefault
         ? null
@@ -170,6 +178,9 @@ class RecoveryDashboardAddress extends Equatable {
       thresholdInCents: amount != null && amount >= 0 ? amount : null,
       tab: lookup(_tabWire, read(_tab)) ?? RecoveryTab.toChase,
       marked: read(_marked) == '1',
+      classOrder: read(_order) == 'reste'
+          ? RecoveryClassOrder.outstanding
+          : RecoveryClassOrder.rate,
       search: read(_search) ?? '',
       unmanageableBelow: clampUnmanageable(threshold),
     );
@@ -193,6 +204,7 @@ class RecoveryDashboardAddress extends Equatable {
     RecoveryRuleKind? rule,
     Object? thresholdInCents = _keep,
     RecoveryTab? tab,
+    RecoveryClassOrder? classOrder,
     bool? marked,
     String? search,
     int? unmanageableBelow,
@@ -208,6 +220,7 @@ class RecoveryDashboardAddress extends Equatable {
         ? this.thresholdInCents
         : thresholdInCents as int?,
     tab: tab ?? this.tab,
+    classOrder: classOrder ?? this.classOrder,
     marked: marked ?? this.marked,
     search: search ?? this.search,
     unmanageableBelow: unmanageableBelow ?? this.unmanageableBelow,
@@ -222,6 +235,7 @@ class RecoveryDashboardAddress extends Equatable {
     rule,
     thresholdInCents,
     tab,
+    classOrder,
     marked,
     search,
     unmanageableBelow,

@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
@@ -87,6 +88,7 @@ class DashboardHarness {
 
   static void registerFallbacks() {
     registerFallbackValue(const RecoveryQuestion(feeCodes: ['TUITION']));
+    registerFallbackValue(RecoveryClassOrder.rate);
     registerFallbackValue(
       const RecoveryStudentsQuery(
         question: RecoveryQuestion(feeCodes: ['TUITION']),
@@ -216,6 +218,8 @@ class DashboardHarness {
           any(),
           any(),
           pendingWrites: any(named: 'pendingWrites'),
+          classOrder: any(named: 'classOrder'),
+          criticalBelowPercent: any(named: 'criticalBelowPercent'),
         ),
       ).thenAnswer(
         (inv) async => answer(inv.positionalArguments[1] as RecoveryQuestion),
@@ -227,6 +231,8 @@ class DashboardHarness {
       any(),
       captureAny(),
       pendingWrites: any(named: 'pendingWrites'),
+      classOrder: any(named: 'classOrder'),
+      criticalBelowPercent: any(named: 'criticalBelowPercent'),
     ),
   ).captured.cast<RecoveryQuestion>();
 

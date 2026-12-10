@@ -143,6 +143,8 @@ class _RecouvrementDashboardViewState
     if (yearId == null) return;
     final previous = _address;
     final changed = questionChanged || previous?.question != next.question;
+    // L'ordre du classement relit les chiffres, pas la liste.
+    final reorder = previous?.classOrder != next.classOrder;
     final listChanged =
         changed ||
         previous?.tab != next.tab ||
@@ -156,11 +158,21 @@ class _RecouvrementDashboardViewState
     RecoveryDashboardAddress.lastVisitYearId = yearId;
     final router = LocationQuery.ownedBy(context);
     if (router != null) LocationQuery.write(router, next.toQueryParameters());
-    if (changed && ask) {
-      context.read<RecoveryDashboardCubit>().ask(yearId, next.question);
+    if ((changed || reorder) && ask) {
+      _ask(yearId, next);
     }
     if (listChanged) _loadStudents();
   }
+
+  /// Les chiffres de [a] : sa question, l'ordre du classement et le seuil de
+  /// l'effectif critique (v3).
+  Future<void> _ask(String yearId, RecoveryDashboardAddress a) =>
+      context.read<RecoveryDashboardCubit>().ask(
+        yearId,
+        a.question,
+        classOrder: a.classOrder,
+        criticalBelowPercent: a.unmanageableBelow,
+      );
 
   RecoveryStudentsQuery _studentsQuery(RecoveryDashboardAddress a) =>
       RecoveryStudentsQuery(
@@ -183,7 +195,7 @@ class _RecouvrementDashboardViewState
     final address = _address;
     if (yearId == null || address == null) return;
     await Future.wait([
-      context.read<RecoveryDashboardCubit>().ask(yearId, address.question),
+      _ask(yearId, address),
       context.read<RecoveryStudentsCubit>().load(
         yearId,
         _studentsQuery(address),
