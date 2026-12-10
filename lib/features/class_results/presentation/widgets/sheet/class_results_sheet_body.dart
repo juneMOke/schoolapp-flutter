@@ -45,7 +45,7 @@ class ClassResultsSheetBody extends StatelessWidget {
           label: l10n.rclSheetAverage(header.cibleLibelle),
           value: student.pourcentage,
           unit: '%',
-          format: (v) => ClassResultsFormat.tenth(l10n, v),
+          format: (v) => ClassResultsFormat.tenth(l10n, v, seuil: seuil),
           color: ResultsFormat.tone(student.pourcentage, seuil),
           gauge: student.pourcentage,
           note: header.provisoire
@@ -75,7 +75,7 @@ class ClassResultsSheetBody extends StatelessWidget {
           note: header.moyenne == null
               ? null
               : l10n.rclSheetClassAverage(
-                  ClassResultsFormat.tenth(l10n, header.moyenne),
+                  ClassResultsFormat.tenth(l10n, header.moyenne, seuil: seuil),
                 ),
         ),
         ResultsFigure(

@@ -10,18 +10,31 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// arrondit pour l'affichage et choisit des teintes.
 abstract final class ClassResultsFormat {
   /// « 49,6 » : une décimale, à la façon de la langue. La fiche d'un élève
-  /// la montre pour que 49,6 ne se lise pas « 50 » en rouge.
-  static String tenth(AppLocalizations l10n, double? value) {
+  /// la montre pour que 49,6 ne se lise pas « 50 » en rouge. Sous le
+  /// [seuil], on arrondit vers le bas : 49,96 se lit « 49,9 », jamais
+  /// « 50,0 » en rouge.
+  static String tenth(
+    AppLocalizations l10n,
+    double? value, {
+    required int seuil,
+  }) {
     if (value == null) return '—';
-    final text = value.toStringAsFixed(1);
+    // La marge absorbe l'erreur des flottants (49,9 × 10 = 498,999…).
+    final shown = value < seuil
+        ? (value * 10 + 1e-9).floorToDouble() / 10
+        : value;
+    final text = shown.toStringAsFixed(1);
     return l10n.localeName.startsWith('fr')
         ? text.replaceFirst('.', ',')
         : text;
   }
 
   /// « 49,6 % » ; « — » sans valeur. Pour la fiche d'un élève.
-  static String percentTenth(AppLocalizations l10n, double? value) =>
-      value == null ? '—' : l10n.rclPercent(tenth(l10n, value));
+  static String percentTenth(
+    AppLocalizations l10n,
+    double? value, {
+    required int seuil,
+  }) => value == null ? '—' : l10n.rclPercent(tenth(l10n, value, seuil: seuil));
 
   /// « 74 % » ; « — » sans valeur.
   static String percent(AppLocalizations l10n, double? value) =>

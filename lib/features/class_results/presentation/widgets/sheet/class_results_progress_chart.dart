@@ -158,13 +158,14 @@ class _Bar extends StatelessWidget {
             ),
           );
     return Semantics(
-      label: '${point.code} ${ClassResultsFormat.percentTenth(l10n, pct)}',
+      label:
+          '${point.code} ${ClassResultsFormat.percentTenth(l10n, pct, seuil: seuil)}',
       excludeSemantics: true,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Text(
-            ClassResultsFormat.percentTenth(l10n, pct),
+            ClassResultsFormat.percentTenth(l10n, pct, seuil: seuil),
             style: AppTextStyles.caption.copyWith(
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,

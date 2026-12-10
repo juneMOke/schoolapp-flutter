@@ -138,6 +138,7 @@ class ClassResultsCourseDetail extends StatelessWidget {
                             ClassResultsFormat.percentTenth(
                               l10n,
                               course.moyenneClasse,
+                              seuil: seuil,
                             ),
                             style: AppTextStyles.body.copyWith(
                               color: AppColors.textMuted,
@@ -240,7 +241,7 @@ class _StudentPercent extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          ClassResultsFormat.percentTenth(l10n, value),
+          ClassResultsFormat.percentTenth(l10n, value, seuil: seuil),
           style: AppTextStyles.sectionTitle.copyWith(
             fontWeight: FontWeight.w700,
             color: value != null && value! < seuil

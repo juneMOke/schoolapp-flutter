@@ -90,7 +90,11 @@ class ClassResultsStrengths extends StatelessWidget {
                         ),
                         const SizedBox(width: AppDimensions.spacingS),
                         Text(
-                          ClassResultsFormat.percentTenth(l10n, c.pourcentage),
+                          ClassResultsFormat.percentTenth(
+                            l10n,
+                            c.pourcentage,
+                            seuil: seuil,
+                          ),
                           style: AppTextStyles.body.copyWith(
                             fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary,
