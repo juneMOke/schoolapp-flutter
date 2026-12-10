@@ -25,6 +25,10 @@ import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_save_cu
 import 'package:school_app_flutter/features/cotes/presentation/pages/cote_saisie_page.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_note_cell.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_view.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_closed_banner.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_header_band.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_mode_switch.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_step_frise.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_panel.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_query.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_workspace.dart';
@@ -249,7 +253,7 @@ void main() {
     testWidgets('la bascule s\'écrit, et un F5 la retrouve', (tester) async {
       await pumpRouted(tester, location: '/saisie?classe=c1');
 
-      await tester.tap(find.text('Par élève (bulletin)'));
+      await tester.tap(find.text('Par élève'));
       await tester.pump();
 
       expect(address(), contains('vue=eleve'));
@@ -257,17 +261,22 @@ void main() {
     });
   });
 
-  testWidgets('sans classe : l\'invite, et le bouton désactivé', (
+  testWidgets('sans classe : le bandeau sans frise, et l\'invite', (
     tester,
   ) async {
     await pumpPage(tester);
 
+    expect(find.byType(CoteHeaderBand), findsOneWidget);
+    expect(find.text('Aucune classe ouverte'), findsOneWidget);
     expect(find.text('Choisissez une classe'), findsOneWidget);
-    expect(find.text('Ouvrir la saisie'), findsOneWidget);
+    expect(find.byType(CoteStepFrise), findsNothing);
+    expect(find.byType(CoteModeSwitch), findsNothing);
+    // Choisir une classe la charge : plus de bouton d'ouverture (I1).
+    expect(find.text('Ouvrir la saisie'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('une classe ouverte montre la portée et l\'espace de travail', (
+  testWidgets('une classe ouverte : la frise, la bascule et la saisie', (
     tester,
   ) async {
     await pumpPage(tester);
@@ -280,25 +289,14 @@ void main() {
     await tester.pump();
 
     expect(find.byType(CoteWorkspace), findsOneWidget);
-    // La carte de sélection s'est repliée : la portée vit derrière « Changer ».
-    expect(find.text('Semestre 1'), findsOneWidget);
-    expect(find.text('Un semestre'), findsNothing);
-    expect(find.text('Ouvrir la saisie'), findsNothing);
-
-    await tester.tap(find.text('Changer'));
-    await tester.pump();
-
-    expect(find.text('Un semestre'), findsOneWidget);
-    expect(find.text('Ouvrir la saisie'), findsOneWidget);
-
-    await tester.tap(find.text('Replier'));
-    await tester.pump();
-
-    expect(find.text('Un semestre'), findsNothing);
+    expect(find.byType(CoteStepFrise), findsOneWidget);
+    expect(find.byType(CoteModeSwitch), findsOneWidget);
+    // L'étape par défaut : la première ouverte et incomplète (S4).
+    expect(find.textContaining('1ère période'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('une autre classe ouverte replie de nouveau la carte', (
+  testWidgets('choisir une étape close dans la frise : le bandeau vert', (
     tester,
   ) async {
     await pumpPage(tester);
@@ -307,17 +305,21 @@ void main() {
       () => bloc.stream.firstWhere((s) => s is CoteSaisieReady),
     );
     await tester.pump();
-    await tester.tap(find.text('Changer'));
     await tester.pump();
+    expect(find.byType(CoteClosedBanner), findsNothing);
 
-    bloc.add(const CoteSaisieOpened('c1'));
-    await tester.runAsync(
-      () => bloc.stream.firstWhere((s) => s is CoteSaisieReady),
+    // P3 : toutes ses colonnes sont verrouillées (S5).
+    await tester.tap(
+      find.descendant(
+        of: find.byType(CoteStepFrise),
+        matching: find.text('P3'),
+      ),
     );
     await tester.pump();
+    await tester.pump();
 
-    expect(find.text('Changer'), findsOneWidget);
-    expect(find.text('Ouvrir la saisie'), findsNothing);
+    expect(find.byType(CoteClosedBanner), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('classe vide : changer de classe revient à l\'invite', (

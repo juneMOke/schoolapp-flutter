@@ -15,6 +15,10 @@ import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_cour
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_bulletin_card.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_note_cell.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_pickers.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_card.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_list.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_ribbon.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_stats.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_view.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_workspace.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
@@ -193,7 +197,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.byType(CoteCourseView), findsOneWidget);
-      expect(find.text('Mbaya'), findsOneWidget);
+      expect(find.textContaining('Mbaya'), findsWidgets);
     });
   }
 
@@ -203,13 +207,32 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('la liste des branches cède la place à un sélecteur', (
-    tester,
-  ) async {
+  testWidgets('sous 700 : la liste des cours devient une liste déroulante, '
+      'et la grille des cartes', (tester) async {
     await _pump(tester, size: const Size(600, 960));
 
-    expect(find.byType(CoteCourseRail), findsNothing);
-    expect(find.byType(CoteCourseSelect), findsOneWidget);
+    expect(find.byType(CoteCourseList), findsNothing);
+    expect(find.byType(CoteCoursePicker), findsOneWidget);
+    expect(find.byType(CoteCourseCard), findsWidgets);
+  });
+
+  testWidgets('de 700 à 1240 : le ruban, sans colonne « En direct »', (
+    tester,
+  ) async {
+    await _pump(tester, size: const Size(1024, 768));
+
+    expect(find.byType(CoteCourseList), findsOneWidget);
+    expect(find.byType(CoteCourseRibbon), findsWidgets);
+    expect(find.byType(CoteCourseStats), findsNothing);
+  });
+
+  testWidgets('au-delà de 1240 : la colonne « En direct » remplace le ruban', (
+    tester,
+  ) async {
+    await _pump(tester, size: const Size(1440, 900));
+
+    expect(find.byType(CoteCourseStats), findsOneWidget);
+    expect(find.byType(CoteCourseRibbon), findsNothing);
   });
 
   testWidgets('les cases de saisie font au moins 48 dp', (tester) async {
@@ -250,15 +273,17 @@ void main() {
     expect(bloc.state, isA<CoteSaisieReady>());
   });
 
-  testWidgets('la bascule ouvre le bulletin d\'un élève', (tester) async {
+  testWidgets('le mode Par élève ouvre le bulletin d\'un élève', (
+    tester,
+  ) async {
     final selection = CoteCourseSelection();
     addTearDown(selection.dispose);
     await _pump(tester, size: const Size(1440, 900), selection: selection);
 
-    await tester.tap(find.text('Par élève (bulletin)'));
+    // La bascule vit dans le bandeau ; l'espace de travail suit la sélection.
+    selection.view = CoteSaisieView.eleve;
     await tester.pump();
 
-    expect(selection.view, CoteSaisieView.eleve);
     expect(find.byType(CoteCourseView), findsNothing);
     expect(find.byType(CoteBulletinCard), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -271,13 +296,13 @@ void main() {
 
     await tester.tap(
       find.descendant(
-        of: find.byType(CoteCourseRail),
+        of: find.byType(CoteCourseList),
         matching: find.text('Français'),
       ),
     );
     await tester.pump();
 
     expect(selection.coursId, 'fr');
-    expect(find.textContaining('Français (/100) · Étape 1'), findsOneWidget);
+    expect(find.textContaining('Français · '), findsOneWidget);
   });
 }

@@ -13,7 +13,7 @@ import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/school_leaders.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_panel.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_student_row.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sections/results_podium.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/states/results_dashboard_error_state.dart';

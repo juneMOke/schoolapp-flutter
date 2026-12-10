@@ -8,7 +8,7 @@ import 'package:school_app_flutter/features/results_dashboard/domain/entities/re
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_panel.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sections/results_detail_section.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sections/results_evolution_chart.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sections/results_histogram.dart';

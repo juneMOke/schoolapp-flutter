@@ -1,59 +1,65 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
-import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_input.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_focus.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_units.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_focus_registry.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_note_cell.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_static_cell.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_bar.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_inputs.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Les largeurs fixes d'une ligne de la fiche ; l'élève et la barre se
+/// Les largeurs fixes d'une ligne de la grille ; l'élève et la barre se
 /// partagent le reste.
 class CoteCourseRowWidths {
+  final double number;
   final double input;
   final double result;
   final double status;
   final double height;
 
+  /// La colonne « Note / maximum » (absente sous 1100, §4.1).
+  final bool bar;
+
   const CoteCourseRowWidths._(
+    this.number,
     this.input,
     this.result,
     this.status,
     this.height,
+    this.bar,
   );
 
-  factory CoteCourseRowWidths.of(CoteCourseUnit unit, double scale) =>
+  factory CoteCourseRowWidths.of(double scale, {required bool bar}) =>
       CoteCourseRowWidths._(
-        AppDimensions.coteCourseInput * scale,
+        AppDimensions.coteCourseNumber * scale,
+        (AppDimensions.coteCourseCellWidth + AppSpacing.sm) * scale,
         AppDimensions.coteCourseResult * scale,
         AppDimensions.coteCourseStatus * scale,
         AppDimensions.coteCourseRow * scale,
+        bar,
       );
 }
 
 const _studentFlex = 3;
 const _barFlex = 2;
 
-/// L'en-tête de la fiche, sur la terre cuite des tables de résultats.
+/// L'en-tête de la grille : Élève, « P3 · sur 20 », Note / maximum, État.
 class CoteCourseHeaderRow extends StatelessWidget {
   final CoteSaisieReady state;
+  final CoteCours cours;
   final CoteCourseUnit unit;
   final CoteCourseRowWidths widths;
 
   const CoteCourseHeaderRow({
     super.key,
     required this.state,
+    required this.cours,
     required this.unit,
     required this.widths,
   });
@@ -61,73 +67,51 @@ class CoteCourseHeaderRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tone = ListingTones.table;
     final style = AppTypography.labelMedium.copyWith(
-      color: tone.headerInk,
-      fontWeight: FontWeight.w700,
+      color: AppColors.textSecondary,
+      fontWeight: FontWeight.w600,
     );
-    final result = unit.result;
-    // Mêmes marges et mêmes largeurs que les lignes : chaque titre tombe
-    // au-dessus de sa colonne.
+    Text cell(String text, {TextAlign align = TextAlign.start}) => Text(
+      text,
+      textAlign: align,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: style,
+    );
     return Container(
-      color: tone.header,
+      color: AppColors.coteGridHeader,
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.sm,
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm + AppSpacing.xs,
       ),
       child: Row(
         children: [
-          Expanded(
-            flex: _studentFlex,
-            child: Text(l10n.coteCourseColStudent, style: style),
-          ),
-          for (final column in unit.inputs)
-            Padding(
-              padding: const EdgeInsets.only(left: AppSpacing.sm),
-              child: SizedBox(
-                width: widths.input - AppSpacing.sm,
-                child: Tooltip(
-                  message: CoteLabels.columnLong(l10n, state.classe, column),
-                  child: Text(
+          Expanded(flex: _studentFlex, child: cell(l10n.coteCourseColStudent)),
+          for (final column in unit.inputsOf(cours))
+            SizedBox(
+              width: widths.input,
+              child: Tooltip(
+                message: CoteLabels.columnLong(l10n, state.classe, column),
+                child: cell(
+                  l10n.coteCourseColNote(
                     CoteLabels.courseColumn(l10n, state.classe, column),
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: style,
+                    column.maxFor(cours),
                   ),
+                  align: TextAlign.center,
                 ),
               ),
             ),
-          const SizedBox(width: AppSpacing.lg),
-          Expanded(
-            flex: _barFlex,
-            child: result == null
-                ? const SizedBox.shrink()
-                : Text.rich(
-                    TextSpan(
-                      text: l10n.coteCourseColResult,
-                      children: [
-                        TextSpan(
-                          text: ' · ${l10n.coteCourseResultHint}',
-                          style: style.copyWith(
-                            color: tone.headerInkSorted,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                      ],
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: style,
-                  ),
-          ),
+          if (unit.result != null)
+            SizedBox(
+              width: widths.result,
+              child: cell(l10n.coteCourseColResult, align: TextAlign.center),
+            ),
+          const SizedBox(width: AppSpacing.md),
+          if (widths.bar)
+            Expanded(flex: _barFlex, child: cell(l10n.coteCourseColBar)),
           SizedBox(
             width: widths.status,
-            child: Text(
-              l10n.coteCourseColStatus,
-              textAlign: TextAlign.end,
-              style: style,
-            ),
+            child: cell(l10n.coteCourseColStatus, align: TextAlign.end),
           ),
         ],
       ),
@@ -135,13 +119,15 @@ class CoteCourseHeaderRow extends StatelessWidget {
   }
 }
 
-/// Une ligne : l'élève, ses notes, la note qui le résume avec sa barre (le
-/// trait marque la moitié des points), et où il en est.
+/// Une ligne de la grille (D6) : n°, avatar, l'élève, sa case, la barre
+/// note / maximum (le trait marque la moitié) et l'état (D7). La barre
+/// s'allonge à la frappe ; hors barème, la ligne dit « note de 0 à 20 ».
 class CoteCourseRowView extends StatelessWidget {
   final CoteSaisieReady state;
   final CoteCours cours;
   final CoteCourseUnit unit;
   final CoteEleve eleve;
+  final int number;
   final CoteCourseEntry row;
   final CoteCourseFocus focus;
   final CoteCourseRowWidths widths;
@@ -153,6 +139,7 @@ class CoteCourseRowView extends StatelessWidget {
     required this.cours,
     required this.unit,
     required this.eleve,
+    required this.number,
     required this.row,
     required this.focus,
     required this.widths,
@@ -162,135 +149,198 @@ class CoteCourseRowView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tone = ListingTones.table;
+    final invalid = row.status == CoteRowStatus.invalid;
     final centis = row.centis;
-    final ink = centis == null
-        ? AppColors.textMuted
-        : coteScoreInk(centis, row.maxCentis) ?? AppColors.textPrimary;
     return Container(
-      height: widths.height,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      constraints: BoxConstraints(minHeight: widths.height),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       decoration: BoxDecoration(
-        color: zebra ? tone.zebra : AppColors.surfaceRaised,
-        border: Border(bottom: BorderSide(color: tone.border)),
+        color: zebra ? AppColors.coteGridZebra : AppColors.surfaceRaised,
+        border: const Border(top: BorderSide(color: AppColors.border)),
       ),
       child: Row(
         children: [
           Expanded(
             flex: _studentFlex,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  eleve.lastName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.labelLarge,
-                ),
-                Text(
-                  [
-                    eleve.middleName,
-                    eleve.firstName,
-                  ].where((p) => p != null && p.trim().isNotEmpty).join(' '),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textMuted,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          for (final column in unit.inputs)
-            Padding(
-              padding: const EdgeInsets.only(left: AppSpacing.sm),
-              child: SizedBox(
-                width: widths.input - AppSpacing.sm,
-                child: _input(l10n, column),
-              ),
-            ),
-          const SizedBox(width: AppSpacing.lg),
-          Expanded(
-            flex: _barFlex,
             child: Row(
               children: [
                 SizedBox(
-                  width: widths.result,
+                  width: widths.number,
                   child: Text(
-                    centis == null ? '—' : formatCentis(centis),
-                    style: AppTypography.labelLarge.copyWith(
-                      color: ink,
-                      fontWeight: FontWeight.w700,
-                      decoration: centis == null
-                          ? null
-                          : coteScoreMark(centis, row.maxCentis),
+                    '$number',
+                    textAlign: TextAlign.end,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.textMuted,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
                 ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(child: CoteCourseBar(row: row)),
+                const SizedBox(width: AppSpacing.sm),
+                PersonAvatar(
+                  firstName: eleve.firstName,
+                  lastName: eleve.lastName,
+                  personId: eleve.studentId,
+                  size: AvatarSize.md,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: CoteStudentName(
+                    eleve: eleve,
+                    rangeHint: invalid
+                        ? l10n.coteCourseRangeHint(row.maxCentis ~/ 100)
+                        : null,
+                  ),
+                ),
               ],
             ),
           ),
+          for (final column in unit.inputsOf(cours))
+            SizedBox(
+              width: widths.input,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.xs,
+                  vertical: AppSpacing.sm,
+                ),
+                child: CoteCourseInput(
+                  state: state,
+                  cours: cours,
+                  column: column,
+                  eleve: eleve,
+                  focus: focus,
+                  height: AppDimensions.coteCourseCellHeight,
+                ),
+              ),
+            ),
+          if (unit.result != null)
+            SizedBox(
+              width: widths.result,
+              child: Text(
+                centis == null ? '—' : formatCentis(centis),
+                textAlign: TextAlign.center,
+                style: AppTypography.labelLarge.copyWith(
+                  color: centis == null
+                      ? AppColors.textMuted
+                      : AppColors.textPrimary,
+                  fontWeight: FontWeight.w700,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+          const SizedBox(width: AppSpacing.md),
+          if (widths.bar)
+            Expanded(
+              flex: _barFlex,
+              child: CoteCourseRowBar(row: row),
+            ),
           SizedBox(
             width: widths.status,
-            child: Text(
-              _statusLabel(l10n),
-              textAlign: TextAlign.end,
-              style: AppTypography.labelMedium.copyWith(color: _statusInk),
-            ),
+            child: CoteCourseRowStatus(row: row),
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _input(AppLocalizations l10n, CoteColumn column) {
-    final height = widths.height - 2 * AppSpacing.sm;
-    if (!column.appliesTo(cours)) {
-      return CoteStaticCell(
-        text: '—',
-        height: height,
-        background: Colors.transparent,
-        ink: AppColors.textMuted,
-        tooltip: l10n.coteCourseNotApplicable,
-      );
-    }
-    if (!CoteFocusRegistry.isEditable(cours, column)) {
-      final value = state.cells
-          .cell(eleve.studentId, cours.coursId, column.id)
-          ?.displayedValue;
-      return CoteStaticCell(
-        text: value == null ? '—' : formatCote(value),
-        height: height,
-        tooltip: l10n.coteCellLocked,
-      );
-    }
-    return CoteNoteCell(
-      key: ValueKey('${eleve.studentId}|${cours.coursId}|${column.id}'),
-      cours: cours,
-      column: column,
-      registry: focus.rowOf(eleve.studentId),
-      height: height,
-      columnLabel:
-          '${CoteLabels.columnLong(l10n, state.classe, column)} · ${eleve.fullName}',
-      enterMove: CoteMove.down,
+/// Le nom (Nom Post-nom en gras, le prénom dessous) ; hors barème, la
+/// plage permise s'y ajoute en rouge.
+class CoteStudentName extends StatelessWidget {
+  final CoteEleve eleve;
+  final String? rangeHint;
+
+  const CoteStudentName({super.key, required this.eleve, this.rangeHint});
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        [
+          eleve.lastName,
+          eleve.middleName,
+        ].where((p) => p != null && p.trim().isNotEmpty).join(' '),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTypography.labelLarge.copyWith(
+          color: AppColors.textPrimary,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      Text.rich(
+        TextSpan(
+          text: eleve.firstName,
+          children: [
+            if (rangeHint != null)
+              TextSpan(
+                text: ' · $rangeHint',
+                style: const TextStyle(
+                  color: AppColors.error,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+          ],
+        ),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
+      ),
+    ],
+  );
+}
+
+/// La barre note / maximum : verte dès la moitié, corail en dessous, ambre
+/// pour une ligne partielle ; le trait marque la moitié.
+class CoteCourseRowBar extends StatelessWidget {
+  final CoteCourseEntry row;
+
+  const CoteCourseRowBar({super.key, required this.row});
+
+  @override
+  Widget build(BuildContext context) {
+    final percent = row.percent;
+    final color = row.status == CoteRowStatus.partial
+        ? AppColors.warning
+        : percent != null && percent * 2 < 100
+        ? AppColors.rtbFail
+        : AppColors.rtbGood;
+    return ResultsGauge(
+      percent: row.status == CoteRowStatus.invalid ? 0 : (percent ?? 0),
+      color: color,
+      height: AppDimensions.coteCourseBar,
+      marker: 50,
     );
   }
+}
 
-  String _statusLabel(AppLocalizations l10n) => switch (row.status) {
-    CoteRowStatus.complete => l10n.coteRowComplete,
-    CoteRowStatus.partial => l10n.coteRowPartial,
-    CoteRowStatus.empty => l10n.coteRowEmpty,
-    CoteRowStatus.invalid => l10n.coteRowInvalid,
-  };
+/// L'état d'une ligne (D7) : Saisie, À saisir, Hors barème ou Partielle.
+class CoteCourseRowStatus extends StatelessWidget {
+  final CoteCourseEntry row;
 
-  Color get _statusInk => switch (row.status) {
-    CoteRowStatus.complete => AppColors.vertSavane,
-    CoteRowStatus.partial => AppColors.warningInk,
-    CoteRowStatus.empty => AppColors.textMuted,
-    CoteRowStatus.invalid => AppColors.error,
-  };
+  const CoteCourseRowStatus({super.key, required this.row});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final (label, ink) = switch (row.status) {
+      CoteRowStatus.complete => (
+        l10n.coteCourseStateEntered,
+        AppColors.vertSavane,
+      ),
+      CoteRowStatus.partial => (l10n.coteRowPartial, AppColors.warningInk),
+      CoteRowStatus.empty => (l10n.coteRowEmpty, AppColors.textMuted),
+      CoteRowStatus.invalid => (l10n.coteCourseStateInvalid, AppColors.error),
+    };
+    return Text(
+      label,
+      textAlign: TextAlign.end,
+      style: AppTypography.labelMedium.copyWith(
+        color: ink,
+        fontWeight: row.status == CoteRowStatus.invalid
+            ? FontWeight.w700
+            : FontWeight.w500,
+      ),
+    );
+  }
 }

@@ -269,4 +269,13 @@ class AppTypography {
     fontSize: 20,
     fontWeight: FontWeight.w700,
   );
+
+  /// Saisie des notes : le titre du bandeau (« Classe 7e A · 3ème période »),
+  /// serif 600 26 à tous les formats (il passe à la ligne au téléphone).
+  static const coteBandTitle = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 26,
+    fontWeight: FontWeight.w600,
+    height: 1.15,
+  );
 }

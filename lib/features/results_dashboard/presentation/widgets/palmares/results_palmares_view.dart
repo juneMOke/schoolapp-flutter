@@ -20,10 +20,11 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_dashboard_address.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_panel.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/header/results_status_picker.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/core/components/results/results_status_picker.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/palmares/results_school_leaders_view.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_segmented.dart';
+import 'package:school_app_flutter/core/components/results/results_segmented.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le palmarès ouvert depuis le tableau de bord (spec §4.10) : seulement sur
@@ -47,7 +48,7 @@ class ResultsPalmaresView extends StatefulWidget {
 
 class _ResultsPalmaresViewState extends State<ResultsPalmaresView> {
   /// Les cibles closes, dans l'ordre de l'année (groupes et cases).
-  List<ResultsPickerOption<String>> get _closed {
+  List<ResultsPickerOption<String>> _closed(AppLocalizations l10n) {
     final offered = {
       for (final o in widget.dashboard.entete.ciblesOffertes) o.cibleKey: o,
     };
@@ -58,7 +59,11 @@ class _ResultsPalmaresViewState extends State<ResultsPalmaresView> {
       final o = offered[key];
       if (o == null || o.statut != ResultsStatut.cloturee) return;
       result.add(
-        ResultsPickerOption(value: key, label: o.libelle, statut: o.statut),
+        ResultsPickerOption(
+          value: key,
+          label: o.libelle,
+          status: ResultsFormat.look(l10n, o.statut),
+        ),
       );
     }
 
@@ -86,7 +91,7 @@ class _ResultsPalmaresViewState extends State<ResultsPalmaresView> {
 
   /// La vue a changé (geste, adresse) : la liste suit.
   void _sync(ResultsViewState view) {
-    final closed = _closed;
+    final closed = _closed(AppLocalizations.of(context)!);
     if (closed.isEmpty) return;
     final known = closed.any((o) => o.value == view.cibleKey);
     if (!known) {
@@ -132,7 +137,7 @@ class _ResultsPalmaresViewState extends State<ResultsPalmaresView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final closed = _closed;
+    final closed = _closed(l10n);
     final back = Align(
       alignment: Alignment.centerLeft,
       child: TextButton.icon(

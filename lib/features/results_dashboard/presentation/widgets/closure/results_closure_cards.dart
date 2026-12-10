@@ -1,12 +1,10 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_hover.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une classe de la préparation : saisie, jauge, cours sans note ; « Prête »
@@ -101,41 +99,4 @@ class ResultsLeadBold extends StatelessWidget {
       ),
     );
   }
-}
-
-/// L'anneau de préparation : rail, puis l'arc de la part de classes prêtes.
-class ResultsRingPainter extends CustomPainter {
-  final double fraction;
-  final Color color;
-
-  ResultsRingPainter({required this.fraction, required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const stroke = AppDimensions.rtbRingStroke;
-    final rect = Offset.zero & size;
-    final arc = rect.deflate(stroke / 2);
-    final track = Paint()
-      ..color = AppColors.rtbTrack
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke;
-    canvas.drawArc(arc, 0, 2 * math.pi, false, track);
-    if (fraction <= 0) return;
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke
-      ..strokeCap = StrokeCap.round;
-    canvas.drawArc(
-      arc,
-      -math.pi / 2,
-      2 * math.pi * fraction.clamp(0.0, 1.0),
-      false,
-      paint,
-    );
-  }
-
-  @override
-  bool shouldRepaint(ResultsRingPainter old) =>
-      old.fraction != fraction || old.color != color;
 }

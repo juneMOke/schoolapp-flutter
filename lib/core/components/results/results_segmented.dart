@@ -3,7 +3,7 @@ import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_bits.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 
 /// Une bascule à deux ou trois choix (« Moyenne / Réussite », « Dans l'ordre
 /// / Du meilleur »), comme la maquette : un rail papier, le choix actif en

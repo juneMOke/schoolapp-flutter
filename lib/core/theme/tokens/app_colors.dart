@@ -1162,4 +1162,40 @@ class AppColors {
 
   /// L'ombre de la case choisie.
   static const rtbSelectedShadow = Color(0x52C8902F);
+
+  /// Le repère de la moitié sur une jauge.
+  static const rtbGaugeMarker = Color(0x660E2D42);
+
+  /// Une case d'examen, posée sur le sable.
+  static const rtbExamSurface = Color(0xFFFBF6EA);
+  static const rtbExamBorder = Color(0xFFEFE0C2);
+
+  /// La bascule de mode : rail, tuile d'icône active, sous-titre actif.
+  static const coteModeRail = Color(0xFFEEF1F4);
+  static const coteModeIconTileOn = Color(0xFF2B4A5F);
+  static const coteModeHintOn = Color(0xB3FFFFFF);
+
+  /// Le bandeau d'une étape clôturée, et le message d'un cours complet.
+  static const coteClosedSurface = Color(0xFFEEF4EF);
+  static const coteClosedBorder = Color(0xFFCFE1D4);
+
+  /// Liste des cours : le liseré du cours actif, sur le bleu pâle.
+  static const coteListActiveBorder = Color(0xFFCFDDE8);
+
+  /// Le ruban collant : blanc légèrement transparent.
+  static const coteRibbonSurface = Color(0xF2FFFFFF);
+  static const coteRibbonShadow = Color(0x1A16324F);
+
+  /// « Sous la moitié » quand il y en a : l'ocre pâle.
+  static const coteBelowSoft = Color(0xFFFDF1DE);
+
+  /// La grille de la saisie par cours : l'en-tête.
+  static const coteGridHeader = Color(0xFFF4F7FA);
+
+  /// … une ligne sur deux.
+  static const coteGridZebra = Color(0xFFF9FBFC);
+
+  /// Le message « cours complet ».
+  static const coteCompleteSurface = Color(0xFFEEF5EF);
+  static const coteCompleteBorder = Color(0xFFCFE2D4);
 }

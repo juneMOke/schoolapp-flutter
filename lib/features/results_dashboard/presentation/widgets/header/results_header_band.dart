@@ -7,10 +7,11 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_frise_data.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/common/results_panel.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/header/results_breadcrumb.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/header/results_frise_view.dart';
+import 'package:school_app_flutter/core/components/results/results_frise_view.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/header/results_pickers.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/header/results_provisional_note.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -142,7 +143,8 @@ class ResultsHeaderBand extends StatelessWidget {
                 for (final frise in dashboard.frises) ...[
                   const SizedBox(height: AppDimensions.spacingM),
                   ResultsFriseView(
-                    frise: frise,
+                    groups: ResultsFriseData.groupsOf(l10n, frise),
+                    flat: frise.isFlat,
                     selectedKey: header.cibleKey,
                     caption: mixed ? _captionOf(frise) : null,
                     // Rythme mixte à l'école : l'année seule est offerte ;

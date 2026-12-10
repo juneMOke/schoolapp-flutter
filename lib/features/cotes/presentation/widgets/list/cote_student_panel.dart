@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
 import 'package:school_app_flutter/core/components/keyboard/search_shortcuts.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/export/csv_writer.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
@@ -100,11 +100,8 @@ class _CoteStudentPanelState extends State<CoteStudentPanel> {
     return Container(
       width: AppDimensions.coteListPanelWidth,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: AppColors.surfaceRaised,
-        borderRadius: AppRadius.brLg,
-        border: Border.all(color: AppColors.border),
-        boxShadow: AppElevation.shadowCard,
+      decoration: ResultsPanel.decoration(
+        radius: AppDimensions.rtbBannerRadius,
       ),
       child: BlocBuilder<CoteSaisieBloc, CoteSaisieState>(
         buildWhen: (previous, current) =>
@@ -196,10 +193,15 @@ class _CoteStudentPanelState extends State<CoteStudentPanel> {
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: visible.length,
-              itemBuilder: (context, index) => CoteStudentTile(
-                key: ValueKey(visible[index].studentId),
-                eleve: visible[index],
-                onSelected: widget.onStudentChanged,
+              // La liste arrive en cascade, et rejoue avec le filtre.
+              itemBuilder: (context, index) => ResultsCascade(
+                key: ValueKey('${_filter.name}|${visible[index].studentId}'),
+                index: index,
+                child: CoteStudentTile(
+                  key: ValueKey(visible[index].studentId),
+                  eleve: visible[index],
+                  onSelected: widget.onStudentChanged,
+                ),
               ),
             ),
           ),

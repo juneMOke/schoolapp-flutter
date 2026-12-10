@@ -1320,8 +1320,8 @@ class AppDimensions {
   static const coteCourseInput = 120.0;
   static const coteCourseResult = 72.0;
   static const coteCourseStatus = 96.0;
-  static const coteCourseRow = 64.0;
-  static const coteCourseBar = 8.0;
+  static const coteCourseRow = 61.0;
+  static const coteCourseBar = 7.0;
   static const coteCourseProgress = 4.0;
 
   /// Une étape de la barre « Étape à saisir » : toutes de la même largeur,
@@ -2291,4 +2291,101 @@ class AppDimensions {
   static const rtbLeadersMax = 10;
   static const rtbLeadersCompactColumns = 1;
   static const rtbLateCardsPreview = 6;
+
+  /// Le repère de la moitié sur une jauge : largeur et débord.
+  static const rtbGaugeMarker = 1.5;
+  static const rtbGaugeMarkerOverhang = 3.0;
+
+  /// Le pointillé d'une case à venir.
+  static const rtbDashStroke = 1.2;
+  static const rtbDash = 5.0;
+  static const rtbDashGap = 4.0;
+
+  /// L'anneau des saisies du ruban : diamètre et trait.
+  static const rtbRingSmall = 40.0;
+  static const rtbRingSmallStroke = 5.0;
+
+  /// Le halo d'un cours complet : étendue et opacité de départ.
+  static const rtbHaloSpread = 12.0;
+  static const rtbHaloAlpha = 0.45;
+
+  /// L'amplitude du tremblement d'une case hors barème.
+  static const rtbShakeOffset = 5.0;
+
+  /// La montée d'une ligne qui arrive en cascade.
+  static const rtbCascadeRise = 8.0;
+
+  /// La mini-répartition du ruban.
+  static const rtbMiniBarsHeight = 24.0;
+  static const rtbMiniBarWidth = 10.0;
+  static const rtbMiniBarGap = 4.0;
+  static const rtbMiniBarLabel = 9.0;
+  static const rtbMiniBarRadius = 2.0;
+
+  /// La bascule Par cours / Par élève : rail, tuile d'icône, icône.
+  static const coteModeInset = 4.0;
+  static const coteModeRadius = 14.0;
+  static const coteModeIconTile = 30.0;
+  static const coteModeIconRadius = 8.0;
+  static const coteModeIcon = 16.0;
+
+  /// Le titre du bandeau qui se renouvelle : glissement (part de sa hauteur).
+  static const coteTitleSlide = 0.15;
+
+  /// La jauge du % saisi sous le titre du bandeau.
+  static const coteBandGauge = 120.0;
+  static const coteBandGaugeHeight = 6.0;
+
+  /// Une case de la frise des étapes : trois par trimestre au téléphone.
+  static const coteFriseCellMinWidth = 76.0;
+
+  /// Liste des cours (saisie) : la tuile d'icône de l'en-tête.
+  static const coteListIconTile = 36.0;
+  static const coteListIconRadius = 10.0;
+
+  /// Le filet gauche du cours actif.
+  static const coteListActiveRule = 3.0;
+
+  /// Le glissement d'une ligne de cours survolée.
+  static const coteListHoverShift = 4.0;
+
+  /// La pastille d'un domaine.
+  static const coteListDot = 7.0;
+
+  /// La jauge d'un cours.
+  static const coteListGauge = 4.0;
+
+  /// La coche d'un cours complet.
+  static const coteListCheck = 20.0;
+  static const coteListItemRadius = 10.0;
+
+  /// Le ruban des statistiques de la saisie.
+  static const coteRibbonRadius = 16.0;
+  static const coteRibbonBlur = 18.0;
+  static const coteRibbonShadowY = 4.0;
+
+  /// La hauteur d'un filet entre deux chiffres du ruban.
+  static const coteRibbonDivider = 28.0;
+
+  /// La coche verte posée sur une case enregistrée.
+  static const coteSavedCheck = 18.0;
+  static const coteSavedCheckOffset = 6.0;
+
+  /// La grande case de la saisie par cours.
+  static const coteCourseCellRadius = 10.0;
+  static const coteCourseCellHeight = 48.0;
+  static const coteCourseCellHeightPhone = 50.0;
+  static const coteCourseCellWidth = 112.0;
+
+  /// Le n° d'un élève dans la grille de saisie.
+  static const coteCourseNumber = 22.0;
+
+  /// La coche du message « cours complet ».
+  static const coteCompleteCheck = 24.0;
+
+  /// Le ruban tient sur une ligne, filets compris, au-delà.
+  static const coteRibbonOneLineMin = 560.0;
+
+  /// Un panneau qui glisse vers le suivant : part de sa largeur.
+  static const rtbSlideShift = 0.04;
 }
