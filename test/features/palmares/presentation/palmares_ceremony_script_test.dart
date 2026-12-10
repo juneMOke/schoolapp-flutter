@@ -8,10 +8,22 @@ import '../palmares_v1_fixtures.dart';
 void main() {
   final block = PalmaresV1Wire.proclamation(proclamationJson()).blocs.single;
 
-  test('du premier au dernier, élève par élève, sans le seuil', () {
+  test('par défaut, toute la classe classée est citée', () {
     final slides = PalmaresCeremonyScript.of(
       block,
       const PalmaresCeremonySettings(),
+    );
+    final names = slides
+        .whereType<PalmaresStudentSlide>()
+        .map((s) => s.line.eleve.nom)
+        .toList();
+    expect(names, ['TSHALA', 'MBAYA', 'BUKASA']);
+  });
+
+  test('du premier au dernier, élève par élève, sans le seuil', () {
+    final slides = PalmaresCeremonyScript.of(
+      block,
+      const PalmaresCeremonySettings(includeBelow: false),
     );
     expect(slides.first, isA<PalmaresTitleSlide>());
     expect(slides.last, isA<PalmaresEndSlide>());

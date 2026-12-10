@@ -10,13 +10,15 @@ class PalmaresCeremonySettings {
   /// Un écran par élève (sinon un écran par mention avec ses élèves).
   final bool perStudent;
 
-  /// Citer aussi les élèves sous le seuil (non coché par défaut).
+  /// Citer aussi les élèves sous le seuil. Coché par défaut : toute la
+  /// classe est citée (décision du 2026-12-10, la spec proposait l'inverse
+  /// en Q3).
   final bool includeBelow;
 
   const PalmaresCeremonySettings({
     this.firstToLast = true,
     this.perStudent = true,
-    this.includeBelow = false,
+    this.includeBelow = true,
   });
 
   PalmaresCeremonySettings copyWith({

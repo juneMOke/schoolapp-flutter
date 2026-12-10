@@ -77,7 +77,8 @@ void main() {
     // jamais, on laisse passer l'arrivée de ses éléments.
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('TSHALA KASONGO Sarah'), findsOneWidget);
-    expect(find.text('1 / 2'), findsOneWidget);
+    // Toute la classe classée est citée par défaut : 3 élèves.
+    expect(find.text('1 / 3'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
     expect(find.text('Commencer'), findsNothing);
