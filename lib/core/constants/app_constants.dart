@@ -1985,6 +1985,11 @@ class AppConstants {
   static const String announcementGestureEndpoint =
       '/api/v1/announcements/{id}/{gesture}';
 
+  /// **GET** `?cursor&limit` = les communiqués envoyés qui ont laissé un
+  /// message pour l'élève, du plus récent au plus ancien (Recouvrement v3).
+  static const String announcementStudentDeliveriesEndpoint =
+      '/api/v1/announcements/students/{studentId}/deliveries';
+
   /// **POST** `{audience}` = la portée à l'instant, et `whatsappEnabled`.
   static const String announcementReachEndpoint = '/api/v1/announcements/reach';
 

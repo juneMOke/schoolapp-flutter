@@ -26359,6 +26359,90 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 student} other{{count} students}}'**
   String communicationAudienceStudentsCount(int count);
 
+  /// No description provided for @communicationAudienceRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery list'**
+  String get communicationAudienceRecovery;
+
+  /// No description provided for @communicationRecoveryFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees: {fees}'**
+  String communicationRecoveryFees(String fees);
+
+  /// No description provided for @communicationRecoveryTab.
+  ///
+  /// In en, this message translates to:
+  /// **'“{tab}” list'**
+  String communicationRecoveryTab(String tab);
+
+  /// No description provided for @communicationRecoveryRule.
+  ///
+  /// In en, this message translates to:
+  /// **'In good standing: a student who {rule}'**
+  String communicationRecoveryRule(String rule);
+
+  /// No description provided for @communicationRecoveryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The list comes from the recovery dashboard. It is worked out again when sent: a family that has paid in the meantime receives nothing.'**
+  String get communicationRecoveryHint;
+
+  /// No description provided for @communicationDeliveriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements received'**
+  String get communicationDeliveriesTitle;
+
+  /// No description provided for @communicationDeliveriesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No announcement sent for this student.'**
+  String get communicationDeliveriesEmpty;
+
+  /// No description provided for @communicationDeliveriesMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get communicationDeliveriesMore;
+
+  /// No description provided for @communicationDeliveriesReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get communicationDeliveriesReminder;
+
+  /// No description provided for @communicationDeliveriesParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get communicationDeliveriesParent;
+
+  /// No description provided for @communicationDeliveriesWhatsappPending.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp pending'**
+  String get communicationDeliveriesWhatsappPending;
+
+  /// No description provided for @communicationDeliveriesWhatsappAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp delivered'**
+  String get communicationDeliveriesWhatsappAccepted;
+
+  /// No description provided for @communicationDeliveriesWhatsappFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp failed'**
+  String get communicationDeliveriesWhatsappFailed;
+
+  /// No description provided for @communicationDeliveriesPortal.
+  ///
+  /// In en, this message translates to:
+  /// **'Portal'**
+  String get communicationDeliveriesPortal;
+
   /// No description provided for @communicationAudienceOverdue.
   ///
   /// In en, this message translates to:
@@ -26698,13 +26782,13 @@ abstract class AppLocalizations {
   /// No description provided for @communicationAmountOnlyOverdue.
   ///
   /// In en, this message translates to:
-  /// **'The amount due only exists for overdue payments.'**
+  /// **'The amount due only exists in a reminder: overdue payments, or the recovery list.'**
   String get communicationAmountOnlyOverdue;
 
   /// No description provided for @communicationAmountMisplaced.
   ///
   /// In en, this message translates to:
-  /// **'The amount due is only known for overdue payments: remove it, or pick that mode.'**
+  /// **'The amount due is only known in a reminder (overdue payments, recovery list): remove it, or choose overdue payments.'**
   String get communicationAmountMisplaced;
 
   /// No description provided for @communicationAmountInTitle.
@@ -38790,6 +38874,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To send home'**
   String get recoveryStudentsMarked;
+
+  /// No description provided for @recoveryStudentsRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind these families'**
+  String get recoveryStudentsRemind;
+
+  /// No description provided for @recoveryStudentsReminded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminded on {date} · {count, plural, =1{1 reminder} other{{count} reminders}}'**
+  String recoveryStudentsReminded(String date, int count);
 
   /// No description provided for @recoveryStudentsMarkedOn.
   ///

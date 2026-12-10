@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/communication/presentation/widgets/deliveries/student_deliveries_section.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_bloc.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_selection_cubit.dart';
@@ -43,10 +44,16 @@ class FeeControlStudentPanel extends StatelessWidget {
             sectionTitles: context.watch<FeeSectionTitlesCubit>().state,
             marked: selection.marked.contains(row.studentId),
             onToggleMark: () => toggleStudentMark(context, row),
-            followUp: FeeControlFollowUpBlock(
-              row: row,
-              followUp: context.read<RecoveryFollowUpCubit>(),
-              query: state.lastQuery,
+            followUp: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                FeeControlFollowUpBlock(
+                  row: row,
+                  followUp: context.read<RecoveryFollowUpCubit>(),
+                  query: state.lastQuery,
+                ),
+                StudentDeliveriesSection(studentId: row.studentId),
+              ],
             ),
             onOpenRecord: () =>
                 openFinancialRecord(context, row, academicYearId),

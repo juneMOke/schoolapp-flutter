@@ -16907,6 +16907,56 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get communicationAudienceRecovery => 'Recovery list';
+
+  @override
+  String communicationRecoveryFees(String fees) {
+    return 'Fees: $fees';
+  }
+
+  @override
+  String communicationRecoveryTab(String tab) {
+    return '“$tab” list';
+  }
+
+  @override
+  String communicationRecoveryRule(String rule) {
+    return 'In good standing: a student who $rule';
+  }
+
+  @override
+  String get communicationRecoveryHint =>
+      'The list comes from the recovery dashboard. It is worked out again when sent: a family that has paid in the meantime receives nothing.';
+
+  @override
+  String get communicationDeliveriesTitle => 'Announcements received';
+
+  @override
+  String get communicationDeliveriesEmpty =>
+      'No announcement sent for this student.';
+
+  @override
+  String get communicationDeliveriesMore => 'Show more';
+
+  @override
+  String get communicationDeliveriesReminder => 'Reminder';
+
+  @override
+  String get communicationDeliveriesParent => 'Parent';
+
+  @override
+  String get communicationDeliveriesWhatsappPending => 'WhatsApp pending';
+
+  @override
+  String get communicationDeliveriesWhatsappAccepted => 'WhatsApp delivered';
+
+  @override
+  String get communicationDeliveriesWhatsappFailed => 'WhatsApp failed';
+
+  @override
+  String get communicationDeliveriesPortal => 'Portal';
+
+  @override
   String get communicationAudienceOverdue => 'Overdue payments';
 
   @override
@@ -17118,11 +17168,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communicationAmountOnlyOverdue =>
-      'The amount due only exists for overdue payments.';
+      'The amount due only exists in a reminder: overdue payments, or the recovery list.';
 
   @override
   String get communicationAmountMisplaced =>
-      'The amount due is only known for overdue payments: remove it, or pick that mode.';
+      'The amount due is only known in a reminder (overdue payments, recovery list): remove it, or choose overdue payments.';
 
   @override
   String get communicationAmountInTitle =>
@@ -25509,6 +25559,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoveryStudentsMarked => 'To send home';
+
+  @override
+  String get recoveryStudentsRemind => 'Remind these families';
+
+  @override
+  String recoveryStudentsReminded(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reminders',
+      one: '1 reminder',
+    );
+    return 'Reminded on $date · $_temp0';
+  }
 
   @override
   String recoveryStudentsMarkedOn(String date) {

@@ -193,6 +193,10 @@ abstract final class RecoveryDashboardWire {
       markedAt: m['markedAt'] == null ? null : _date(m['markedAt']),
       markedBy: m['markedBy'] as String?,
       promise: m['promise'] == null ? null : _promise(m['promise']),
+      lastReminderAt: m['lastReminderAt'] == null
+          ? null
+          : _date(m['lastReminderAt']),
+      reminderCount: m['reminderCount'] == null ? 0 : _int(m['reminderCount']),
     );
   }
 

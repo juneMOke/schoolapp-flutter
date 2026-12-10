@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/components/documents/eteelo_document_vie
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
+import 'package:school_app_flutter/features/communication/presentation/widgets/deliveries/student_deliveries_section.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_level_labels.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
@@ -63,10 +64,16 @@ Future<void> openStudentSheet(
               Navigator.of(dialogContext).pop(false);
               toggleStudentMark(context, row, followUp: followUp, query: query);
             },
-            followUp: FeeControlFollowUpBlock(
-              row: row,
-              followUp: followUp,
-              query: query,
+            followUp: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                FeeControlFollowUpBlock(
+                  row: row,
+                  followUp: followUp,
+                  query: query,
+                ),
+                StudentDeliveriesSection(studentId: row.studentId),
+              ],
             ),
             onOpenRecord: () => Navigator.of(dialogContext).pop(true),
           ),

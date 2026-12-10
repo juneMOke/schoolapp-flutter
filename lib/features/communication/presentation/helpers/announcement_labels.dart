@@ -39,6 +39,7 @@ extension AnnouncementLabels on AppLocalizations {
     AudienceMode.classrooms => communicationAudienceModeClassrooms,
     AudienceMode.students => communicationAudienceModeStudents,
     AudienceMode.overdue => communicationAudienceOverdue,
+    AudienceMode.recovery => communicationAudienceRecovery,
   };
 
   String channelLabel(AnnouncementChannel channel) => switch (channel) {
@@ -63,6 +64,7 @@ extension AnnouncementLabels on AppLocalizations {
       studentIds.length,
     ),
     OverdueAudience() => communicationAudienceOverdue,
+    RecoveryAudience() => communicationAudienceRecovery,
   };
 
   /// L'extrait d'un message : chaque variable dite par son nom, entre

@@ -24,6 +24,9 @@ import 'package:school_app_flutter/features/communication/presentation/bloc/edit
 import 'package:school_app_flutter/features/communication/presentation/bloc/pending_announcement_seed.dart';
 import 'package:school_app_flutter/features/communication/presentation/bloc/templates/announcement_templates_cubit.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
+import 'package:school_app_flutter/features/communication/data/repositories/student_delivery_repository_impl.dart';
+import 'package:school_app_flutter/features/communication/domain/repositories/student_delivery_repository.dart';
+import 'package:school_app_flutter/features/communication/presentation/bloc/deliveries/student_deliveries_cubit.dart';
 import 'package:uuid/uuid.dart';
 
 /// Les communiqués aux parents — **en ligne seulement** : ni table locale, ni
@@ -40,6 +43,9 @@ void registerCommunication(GetIt getIt) {
       () => AnnouncementAudienceRepositoryImpl(
         AnnouncementAudienceApi(getIt<Dio>(), extras()),
       ),
+    )
+    ..registerLazySingleton<StudentDeliveryRepository>(
+      () => StudentDeliveryRepositoryImpl(getIt<Dio>(), extras()),
     )
     ..registerLazySingleton<AnnouncementTemplateRepository>(
       () => AnnouncementTemplateRepositoryImpl(
@@ -58,6 +64,9 @@ void registerCommunication(GetIt getIt) {
     );
 
   // ── Écrans : cubits en fabrique, jamais singleton ──
+  getIt.registerFactory<StudentDeliveriesCubit>(
+    () => StudentDeliveriesCubit(getIt<StudentDeliveryRepository>()),
+  );
   getIt
     // Les filtres de la liste survivent à la navigation pendant la session,
     // scopés au compte et à l'école.

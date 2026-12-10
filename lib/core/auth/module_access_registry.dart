@@ -263,6 +263,11 @@ const ModuleAccess kExpenseDeclareAccess = ModuleAccess([Perm.expenseDeclare]);
 /// jour où le back sème ces droits (lots C0→C3)**, en même temps que la copie
 /// du template dans `role_journeys_test.dart`, et pas avant.
 
+/// Lire les communiqués, et ce qu'un élève a reçu (Recouvrement v3).
+const ModuleAccess kAnnouncementReadAccess = ModuleAccess([
+  Perm.communicationAnnouncementRead,
+]);
+
 /// Rédiger, programmer, envoyer ou annuler un communiqué aux parents
 /// (`/api/v1/announcements`, en ligne). L'envoi est irréversible et ne passe
 /// par aucun circuit de validation : masquer le geste est le seul garde-fou

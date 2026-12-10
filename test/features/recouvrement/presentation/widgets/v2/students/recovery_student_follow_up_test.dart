@@ -94,4 +94,24 @@ void main() {
     await pump(tester, row(promise: promise(PaymentPromiseState.kept)));
     expect(find.text('Promesse tenue'), findsOneWidget);
   });
+
+  testWidgets('relancé : le jour de la dernière relance et leur nombre', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      RecoveryStudentRow(
+        studentId: 's',
+        displayName: 'MUKENDI Paul',
+        due: const [],
+        paid: const [],
+        outstanding: const [],
+        situation: StudentChargeStatus.partial,
+        inOrder: false,
+        lastReminderAt: DateTime(2026, 12, 8, 10),
+        reminderCount: 2,
+      ),
+    );
+    expect(find.text('Relancé le 08/12/2026 · 2 relances'), findsOneWidget);
+  });
 }

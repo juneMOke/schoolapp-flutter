@@ -3,7 +3,10 @@ import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/recouvrement/data/dashboard/recovery_dashboard_wire.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_question.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/follow_up/recovery_follow_up.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/pages/v2/recovery_dashboard_actions.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/v2/recovery_dashboard_address.dart';
+import 'package:school_app_flutter/features/communication/domain/entities/announcement_audience.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 
 import '../../fixtures/recovery_fixtures.dart';
 
@@ -109,5 +112,70 @@ void main() {
       ).toQueryParameters()['marques'],
       isNull,
     );
+  });
+
+  group('lot 3 : relances', () {
+    test('dernière relance et nombre de relances de l\'année', () {
+      final json = recoveryStudentsJson();
+      ((json['content'] as List).first as Map)
+        ..['lastReminderAt'] = '2026-12-08T09:30:00Z'
+        ..['reminderCount'] = 3;
+      final row = RecoveryDashboardWire.studentsFromJson(json).content.first;
+      expect(row.lastReminderAt, DateTime.utc(2026, 12, 8, 9, 30).toLocal());
+      expect(row.reminderCount, 3);
+    });
+
+    test('sans relance : null et 0, photo ancienne comprise', () {
+      final row = RecoveryDashboardWire.studentsFromJson(
+        recoveryStudentsJson(),
+      ).content.first;
+      expect(row.lastReminderAt, isNull);
+      expect(row.reminderCount, 0);
+    });
+
+    test('l\'audience reprend la liste à l\'écran, valeurs du fil', () {
+      const query = RecoveryStudentsQuery(
+        question: RecoveryQuestion(
+          feeCodes: ['TUITION', 'EXAM'],
+          scope: RecoveryScopeKind.cycle,
+          scopeId: 'cy1',
+          rule: RecoveryRuleKind.exigibleSettled,
+          thresholdInCents: 5000,
+        ),
+        tab: RecoveryTab.promised,
+        classroomId: 'UNASSIGNED',
+        situation: 'PARTIAL',
+        marked: true,
+        search: 'mukendi',
+        page: 3,
+      );
+      expect(
+        recoveryAudienceOf(query),
+        const RecoveryAudience(
+          feeCodes: ['TUITION', 'EXAM'],
+          scope: 'SCHOOL_LEVEL_GROUP',
+          scopeId: 'cy1',
+          rule: 'EXIGIBLE_SETTLED',
+          tab: 'PROMISED',
+          classroomId: 'UNASSIGNED',
+          situation: 'PARTIAL',
+          marked: true,
+        ),
+      );
+    });
+
+    test('le montant ne part que sous « a payé au moins »', () {
+      const query = RecoveryStudentsQuery(
+        question: RecoveryQuestion(
+          feeCodes: ['TUITION'],
+          rule: RecoveryRuleKind.atLeast,
+          thresholdInCents: 5000,
+        ),
+      );
+      final audience = recoveryAudienceOf(query);
+      expect(audience.rule, 'AT_LEAST');
+      expect(audience.thresholdInCents, 5000);
+      expect(audience.scopeId, isNull);
+    });
   });
 }

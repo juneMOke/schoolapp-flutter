@@ -63,6 +63,10 @@ class RecoveryStudentRow extends Equatable {
   final String? markedBy;
   final RecoveryRowPromise? promise;
 
+  /// La dernière relance de l'année (v3, lot 3), `null` sans relance.
+  final DateTime? lastReminderAt;
+  final int reminderCount;
+
   const RecoveryStudentRow({
     required this.studentId,
     required this.displayName,
@@ -81,6 +85,8 @@ class RecoveryStudentRow extends Equatable {
     this.markedAt,
     this.markedBy,
     this.promise,
+    this.lastReminderAt,
+    this.reminderCount = 0,
   });
 
   @override
@@ -102,6 +108,8 @@ class RecoveryStudentRow extends Equatable {
     markedAt,
     markedBy,
     promise,
+    lastReminderAt,
+    reminderCount,
   ];
 }
 

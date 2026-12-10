@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_filter_chip.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
@@ -60,33 +64,54 @@ List<RecoveryStudentsTabData> recoveryStudentsTabList(
   ];
 }
 
-/// « Marqués à renvoyer seulement » (v3) : la liste, ses compteurs et ses
-/// exports se restreignent aux marques actives.
-class RecoveryMarkedFilter extends StatelessWidget {
+/// Sous les onglets : « Marqués à renvoyer seulement » (v3, lot 2), et
+/// « Relancer ces familles » (lot 3) — un communiqué dont l'audience est la
+/// liste à l'écran, offert à qui peut envoyer.
+class RecoveryListActions extends StatelessWidget {
   final bool marked;
-  final ValueChanged<bool> onChanged;
+  final ValueChanged<bool> onMarkedChanged;
 
-  const RecoveryMarkedFilter({
+  /// `null` : rien à relancer (liste vide ou pas encore lue).
+  final VoidCallback? onRemind;
+
+  const RecoveryListActions({
     super.key,
     required this.marked,
-    required this.onChanged,
+    required this.onMarkedChanged,
+    this.onRemind,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     const tone = DashboardSense.marque;
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: EteeloFilterChip(
-        label: AppLocalizations.of(context)!.recoveryStudentsMarkedFilter,
-        selected: marked,
-        color: tone,
-        soft: DashboardTones.teinte(tone, RecoveryStudentsTones.softPercent),
-        ink: DashboardTones.encreLisible(tone),
-        icon: Icons.person_off_outlined,
-        padTapTarget: true,
-        onTap: () => onChanged(!marked),
-      ),
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
+      children: [
+        EteeloFilterChip(
+          label: l10n.recoveryStudentsMarkedFilter,
+          selected: marked,
+          color: tone,
+          soft: RecoveryStudentsTones.soft(tone),
+          ink: DashboardTones.encreLisible(tone),
+          icon: Icons.person_off_outlined,
+          padTapTarget: true,
+          onTap: () => onMarkedChanged(!marked),
+        ),
+        PermissionGate.access(
+          kAnnouncementSendAccess,
+          child: EteeloButton.secondary(
+            label: l10n.recoveryStudentsRemind,
+            icon: Icons.campaign_outlined,
+            onPressed: onRemind,
+            fullWidth: false,
+            size: EteeloButtonSize.compact,
+          ),
+        ),
+      ],
     );
   }
 }

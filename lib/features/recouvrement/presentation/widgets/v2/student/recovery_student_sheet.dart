@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/features/communication/presentation/widgets/deliveries/student_deliveries_section.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_student_sheet_cubit.dart';
@@ -76,6 +77,7 @@ Future<void> _open(
         onOpenControl();
       },
       onOpenRecord: () => Navigator.of(dialogContext).pop(true),
+      followUp: StudentDeliveriesSection(studentId: studentId),
     ),
   );
   if (openRecord != true || !context.mounted) return;

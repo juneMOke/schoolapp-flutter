@@ -14,6 +14,7 @@ import 'package:school_app_flutter/features/communication/presentation/widgets/a
 import 'package:school_app_flutter/features/communication/presentation/widgets/audience/level_selector.dart';
 import 'package:school_app_flutter/features/communication/presentation/widgets/audience/overdue_selector.dart';
 import 'package:school_app_flutter/features/communication/presentation/widgets/audience/reach_box.dart';
+import 'package:school_app_flutter/features/communication/presentation/widgets/audience/recovery_selector.dart';
 import 'package:school_app_flutter/features/communication/presentation/widgets/audience/student_selector.dart';
 import 'package:school_app_flutter/features/communication/presentation/widgets/editor/editor_section_card.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
@@ -44,6 +45,7 @@ class AudienceSection extends StatelessWidget {
           AudienceModePicker(
             value: selections.mode,
             onChanged: locked ? null : cubit.setAudienceMode,
+            recoveryOffered: selections.recovery != null,
           ),
           const SizedBox(height: AppSpacing.lg),
           _Selector(state: state, groups: groups, locked: locked),
@@ -123,6 +125,10 @@ class _Selector extends StatelessWidget {
         titles: context.watch<FeeSectionTitlesCubit>().state,
         onFee: locked ? null : cubit.setOverdueFee,
         onDays: locked ? null : cubit.setOverdueDays,
+      ),
+      AudienceMode.recovery => RecoverySelector(
+        audience: selections.recovery,
+        titles: context.watch<FeeSectionTitlesCubit>().state,
       ),
     };
   }

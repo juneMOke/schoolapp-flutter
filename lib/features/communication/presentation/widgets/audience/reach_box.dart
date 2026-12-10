@@ -6,7 +6,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
-import 'package:school_app_flutter/features/communication/domain/entities/announcement_audience.dart';
 import 'package:school_app_flutter/features/communication/domain/entities/announcement_reach.dart';
 import 'package:school_app_flutter/features/communication/presentation/bloc/audience/announcement_reach_cubit.dart';
 import 'package:school_app_flutter/features/communication/presentation/helpers/communication_failure_text.dart';
@@ -46,7 +45,7 @@ class ReachBox extends StatelessWidget {
           ReachStatus.failure => _Failure(state: state, onRetry: onRetry),
           _ => _Counts(
             reach: reach!,
-            overdue: state.audience is OverdueAudience,
+            overdue: state.audience?.allowsAmount ?? false,
             refreshing: state.status == ReachStatus.loading,
           ),
         },

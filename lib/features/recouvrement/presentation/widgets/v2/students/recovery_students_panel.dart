@@ -49,6 +49,9 @@ class RecoveryStudentsPanel extends StatelessWidget {
   final ValueChanged<int?> onThresholdChanged;
   final ValueChanged<RecoveryTab> onTabChanged;
   final ValueChanged<bool>? onMarkedChanged;
+
+  /// « Relancer ces familles » (v3, lot 3).
+  final VoidCallback? onRemind;
   final ValueChanged<String> onSearchChanged;
   final ValueChanged<int> onPageChanged;
   final VoidCallback onFeesTapped;
@@ -75,6 +78,7 @@ class RecoveryStudentsPanel extends StatelessWidget {
     required this.onThresholdChanged,
     required this.onTabChanged,
     this.onMarkedChanged,
+    this.onRemind,
     required this.onSearchChanged,
     required this.onPageChanged,
     required this.onFeesTapped,
@@ -174,9 +178,12 @@ class RecoveryStudentsPanel extends StatelessWidget {
                       spacing: AppSpacing.sm + 2,
                       children: [
                         if (onMarkedChanged case final onMarked?)
-                          RecoveryMarkedFilter(
+                          RecoveryListActions(
                             marked: marked,
-                            onChanged: onMarked,
+                            onMarkedChanged: onMarked,
+                            onRemind: (gate.tabCount ?? 0) > 0
+                                ? onRemind
+                                : null,
                           ),
                         RecoveryStudentsToolbar(
                           title: page?.title,

@@ -182,6 +182,7 @@ class _RecoveryDashboardBlocksState extends State<RecoveryDashboardBlocks> {
           onTabChanged: (tab) => widget.onAddressChanged(_a.copyWith(tab: tab)),
           onMarkedChanged: (marked) =>
               widget.onAddressChanged(_a.copyWith(marked: marked)),
+          onRemind: () => remindFromDashboard(context, exportQuery),
           onSearchChanged: (q) => widget.onAddressChanged(
             _a.copyWith(search: RecoveryDashboardAddress.cleanSearch(q)),
           ),

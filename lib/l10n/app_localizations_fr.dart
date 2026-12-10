@@ -17025,6 +17025,56 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get communicationAudienceRecovery => 'Liste du recouvrement';
+
+  @override
+  String communicationRecoveryFees(String fees) {
+    return 'Frais : $fees';
+  }
+
+  @override
+  String communicationRecoveryTab(String tab) {
+    return 'Liste « $tab »';
+  }
+
+  @override
+  String communicationRecoveryRule(String rule) {
+    return 'En ordre : l\'élève qui $rule';
+  }
+
+  @override
+  String get communicationRecoveryHint =>
+      'La liste vient du tableau de bord du recouvrement. Elle est recalculée à l\'envoi : une famille qui a payé entre-temps ne reçoit rien.';
+
+  @override
+  String get communicationDeliveriesTitle => 'Communiqués reçus';
+
+  @override
+  String get communicationDeliveriesEmpty =>
+      'Aucun communiqué envoyé pour cet élève.';
+
+  @override
+  String get communicationDeliveriesMore => 'Voir plus';
+
+  @override
+  String get communicationDeliveriesReminder => 'Relance';
+
+  @override
+  String get communicationDeliveriesParent => 'Parent';
+
+  @override
+  String get communicationDeliveriesWhatsappPending => 'WhatsApp en attente';
+
+  @override
+  String get communicationDeliveriesWhatsappAccepted => 'WhatsApp remis';
+
+  @override
+  String get communicationDeliveriesWhatsappFailed => 'WhatsApp en échec';
+
+  @override
+  String get communicationDeliveriesPortal => 'Portail';
+
+  @override
   String get communicationAudienceOverdue => 'Retards de paiement';
 
   @override
@@ -17239,11 +17289,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get communicationAmountOnlyOverdue =>
-      'Le montant dû n\'existe qu\'en mode Retards de paiement.';
+      'Le montant dû n\'existe que dans une relance : Retards de paiement, ou liste du recouvrement.';
 
   @override
   String get communicationAmountMisplaced =>
-      'Le montant dû n\'est connu qu\'en mode Retards de paiement : retirez-le, ou choisissez ce mode.';
+      'Le montant dû n\'est connu que dans une relance (Retards de paiement, liste du recouvrement) : retirez-le, ou choisissez Retards de paiement.';
 
   @override
   String get communicationAmountInTitle =>
@@ -25680,6 +25730,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recoveryStudentsMarked => 'À renvoyer';
+
+  @override
+  String get recoveryStudentsRemind => 'Relancer ces familles';
+
+  @override
+  String recoveryStudentsReminded(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count relances',
+      one: '1 relance',
+    );
+    return 'Relancé le $date · $_temp0';
+  }
 
   @override
   String recoveryStudentsMarkedOn(String date) {
