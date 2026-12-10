@@ -10,6 +10,10 @@ abstract final class PalmaresTones {
   static const belowInk = AppColors.terreCuiteDark;
   static const belowSurface = AppColors.terreCuiteSoft;
 
+  /// Opacité du filet d'un groupe de mention : la couleur de la mention,
+  /// adoucie (maquette).
+  static const groupRuleAlpha = 0.35;
+
   static bool isBelow(double? percent) =>
       percent != null && percent < halfPercent;
 }

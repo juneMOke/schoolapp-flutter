@@ -30889,11 +30889,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String rplMentionUnder(int value) {
-    return 'sous $value %';
-  }
-
-  @override
   String rplPlaceTied(String ordinal) {
     return '$ordinal ex æquo';
   }
@@ -30905,8 +30900,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rplDecisionRepeat => 'Double';
 
   @override
+  String get rplUnrankedTitle => 'Non classés';
+
+  @override
   String rplUnrankedList(String names) {
-    return 'Non classés (aucune note) : $names';
+    return ' (aucune note) : $names';
   }
 
   @override

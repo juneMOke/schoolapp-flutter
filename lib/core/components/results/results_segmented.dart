@@ -14,11 +14,16 @@ class ResultsSegmented<T> extends StatelessWidget {
   final List<(T, String)> options;
   final ValueChanged<T> onChanged;
 
+  /// Lignes d'un libellé ; 1 par défaut (rogné). Les onglets du palmarès
+  /// passent à 2 au téléphone plutôt que de rogner (maquette).
+  final int labelMaxLines;
+
   const ResultsSegmented({
     super.key,
     required this.value,
     required this.options,
     required this.onChanged,
+    this.labelMaxLines = 1,
   });
 
   @override
@@ -45,6 +50,7 @@ class ResultsSegmented<T> extends StatelessWidget {
               Flexible(
                 child: _Segment(
                   label: label,
+                  maxLines: labelMaxLines,
                   selected: v == value,
                   onTap: () => onChanged(v),
                 ),
@@ -58,11 +64,13 @@ class ResultsSegmented<T> extends StatelessWidget {
 
 class _Segment extends StatelessWidget {
   final String label;
+  final int maxLines;
   final bool selected;
   final VoidCallback onTap;
 
   const _Segment({
     required this.label,
+    required this.maxLines,
     required this.selected,
     required this.onTap,
   });
@@ -105,7 +113,8 @@ class _Segment extends StatelessWidget {
           ),
           child: Text(
             label,
-            maxLines: 1,
+            maxLines: maxLines,
+            textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.caption.copyWith(
               color: selected ? AppColors.textPrimary : AppColors.textSecondary,

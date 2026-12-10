@@ -50,10 +50,16 @@ class PalmaresClassBlockView extends StatelessWidget {
             children: [
               _action(Icons.print_outlined, l10n.rplBlockPrint, onPrint),
               if (ranked.isNotEmpty)
-                _action(
-                  Icons.campaign_outlined,
-                  l10n.rplBlockCeremony,
-                  onCeremony,
+                FilledButton.icon(
+                  onPressed: onCeremony,
+                  icon: const Icon(Icons.campaign_outlined),
+                  label: Text(l10n.rplBlockCeremony),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.orDoux,
+                    foregroundColor: AppColors.bleuProfond,
+                    minimumSize: const Size(0, AppDimensions.minTouchTarget),
+                    textStyle: AppTextStyles.action,
+                  ),
                 ),
             ],
           );
@@ -74,6 +80,12 @@ class PalmaresClassBlockView extends StatelessWidget {
                   ],
                 ),
               const SizedBox(height: AppDimensions.spacingM),
+              const Divider(
+                height: AppDimensions.rtbDivider,
+                thickness: AppDimensions.rtbDivider,
+                color: AppColors.border,
+              ),
+              const SizedBox(height: AppDimensions.spacingL),
               if (ranked.isEmpty)
                 Text(
                   l10n.rplBlockEmpty,
@@ -94,17 +106,30 @@ class PalmaresClassBlockView extends StatelessWidget {
               ],
               if (unranked.isNotEmpty) ...[
                 const SizedBox(height: AppDimensions.spacingL),
-                Text(
-                  l10n.rplUnrankedList(
-                    unranked
-                        .map(
-                          (l) => PalmaresText.name(
-                            l.eleve.nom,
-                            l.eleve.postnom,
-                            l.eleve.prenom,
-                          ),
-                        )
-                        .join(', '),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: l10n.rplUnrankedTitle,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      TextSpan(
+                        text: l10n.rplUnrankedList(
+                          unranked
+                              .map(
+                                (l) => PalmaresText.name(
+                                  l.eleve.nom,
+                                  l.eleve.postnom,
+                                  l.eleve.prenom,
+                                ),
+                              )
+                              .join(', '),
+                        ),
+                      ),
+                    ],
                   ),
                   style: AppTextStyles.body.copyWith(
                     color: AppColors.textSecondary,
@@ -123,7 +148,7 @@ class PalmaresClassBlockView extends StatelessWidget {
         ? ResultsStatut.provisoire
         : ResultsStatut.cloturee;
     final (ink, soft) = ResultsFormat.statutColors(statut);
-    return Column(
+    final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
@@ -133,20 +158,22 @@ class PalmaresClassBlockView extends StatelessWidget {
           children: [
             Text(
               palmaresClassTitle(l10n, block),
-              style: AppTextStyles.sectionTitle.copyWith(
-                color: AppColors.bleuProfond,
+              style: AppTextStyles.body.copyWith(
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
               ),
             ),
-            ResultsStatusTag(
-              look: ResultsStatusLook(
-                icon: ResultsFormat.statutIcon(statut),
-                label: block.provisoire
-                    ? l10n.rplStatusProvisional
-                    : l10n.rplStatusFinal,
-                ink: ink,
-                soft: soft,
+            if (block.provisoire)
+              ResultsStatusTag(
+                look: ResultsStatusLook(
+                  icon: ResultsFormat.statutIcon(statut),
+                  label: block.provisoire
+                      ? l10n.rplStatusProvisional
+                      : l10n.rplStatusFinal,
+                  ink: ink,
+                  soft: soft,
+                ),
               ),
-            ),
           ],
         ),
         const SizedBox(height: AppDimensions.spacingXS),
@@ -157,8 +184,31 @@ class PalmaresClassBlockView extends StatelessWidget {
             l10n.rplBlockPassed(block.reussites, block.elevesClasses),
             if (block.nonClasses > 0) l10n.rplBlockUnranked(block.nonClasses),
           ].join(' · '),
-          style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+          style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
         ),
+      ],
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: AppDimensions.rplClassMedallion,
+          height: AppDimensions.rplClassMedallion,
+          decoration: BoxDecoration(
+            color: AppColors.terreCuiteSoft,
+            borderRadius: BorderRadius.circular(
+              AppDimensions.insPaveMedallionRadius,
+            ),
+            border: Border.all(color: AppColors.terreCuiteMuted),
+          ),
+          child: const Icon(
+            Icons.workspace_premium_outlined,
+            size: AppDimensions.rplClassMedallionIcon,
+            color: AppColors.terreCuiteInk,
+          ),
+        ),
+        const SizedBox(width: AppDimensions.spacingM),
+        Expanded(child: text),
       ],
     );
   }

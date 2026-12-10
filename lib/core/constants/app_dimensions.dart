@@ -2301,7 +2301,20 @@ class AppDimensions {
 
   // ── Palmarès (spec rpl v1) ──
   /// « 6e ex æquo » tient sur une ligne au texte ×1.
-  static const rplPlaceColumn = 96.0;
+  static const rplPlaceColumn = 120.0;
+
+  /// Avatar d'une ligne de proclamation (maquette : 30).
+  static const rplLineAvatar = 30.0;
+
+  /// Pastille de couleur d'un en-tête de groupe de mention.
+  static const rplGroupDot = 9.0;
+
+  /// Filet sous un en-tête de groupe de mention.
+  static const rplGroupRule = 1.5;
+
+  /// Médaillon de l'en-tête d'un bloc de classe.
+  static const rplClassMedallion = 34.0;
+  static const rplClassMedallionIcon = 18.0;
   static const rplGoldDot = 7.0;
   static const rplGridPartHeader = 30.0;
   static const rplGridFooter = 52.0;

@@ -46251,12 +46251,6 @@ abstract class AppLocalizations {
   /// **'from {value}%'**
   String rplMentionFrom(int value);
 
-  /// No description provided for @rplMentionUnder.
-  ///
-  /// In en, this message translates to:
-  /// **'below {value}%'**
-  String rplMentionUnder(int value);
-
   /// No description provided for @rplPlaceTied.
   ///
   /// In en, this message translates to:
@@ -46275,10 +46269,16 @@ abstract class AppLocalizations {
   /// **'Repeats'**
   String get rplDecisionRepeat;
 
+  /// No description provided for @rplUnrankedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unranked'**
+  String get rplUnrankedTitle;
+
   /// No description provided for @rplUnrankedList.
   ///
   /// In en, this message translates to:
-  /// **'Unranked (no grade): {names}'**
+  /// **' (no grade): {names}'**
   String rplUnrankedList(String names);
 
   /// No description provided for @rplEmptyScopeTitle.
