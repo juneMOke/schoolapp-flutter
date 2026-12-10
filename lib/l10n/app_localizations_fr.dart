@@ -30432,7 +30432,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String rclHeaderSubtitle(String niveau, int effectif, int classes) {
-    return '$niveau · $effectif élèves · $classes classés';
+    String _temp0 = intl.Intl.pluralLogic(
+      effectif,
+      locale: localeName,
+      other: '$effectif élèves',
+      one: '1 élève',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classés',
+      one: '1 classé',
+      zero: 'aucun classé',
+    );
+    return '$niveau · $_temp0 · $_temp1';
   }
 
   @override
@@ -31034,5 +31047,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String rclMotifClasses(String classes) {
     return 'Classes concernées : $classes.';
+  }
+
+  @override
+  String rclDocumentOf(String document, String student) {
+    return '$document — $student';
+  }
+
+  @override
+  String rclHeatCellLabel(String student, String course, String value) {
+    return '$student, $course, $value';
   }
 }

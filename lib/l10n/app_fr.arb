@@ -14788,7 +14788,7 @@
   "rclChooseClassMessage": "Les résultats s'affichent classe par classe : choisissez le cycle, le niveau puis la classe.",
   "rclHeaderTitle": "Classe {classe} · {cible}",
   "@rclHeaderTitle": {"placeholders": {"classe": {"type": "String"}, "cible": {"type": "String"}}},
-  "rclHeaderSubtitle": "{niveau} · {effectif} élèves · {classes} classés",
+  "rclHeaderSubtitle": "{niveau} · {effectif, plural, =1{1 élève} other{{effectif} élèves}} · {classes, plural, =0{aucun classé} =1{1 classé} other{{classes} classés}}",
   "@rclHeaderSubtitle": {"placeholders": {"niveau": {"type": "String"}, "effectif": {"type": "int"}, "classes": {"type": "int"}}},
   "rclBadgeProvisional": "Résultats provisoires",
   "rclBadgeFinal": "Résultats définitifs",
@@ -14991,6 +14991,21 @@
   "@rclMotifClasses": {
     "placeholders": {
       "classes": {"type": "String"}
+    }
+  },
+  "rclDocumentOf": "{document} — {student}",
+  "@rclDocumentOf": {
+    "placeholders": {
+      "document": {"type": "String"},
+      "student": {"type": "String"}
+    }
+  },
+  "rclHeatCellLabel": "{student}, {course}, {value}",
+  "@rclHeatCellLabel": {
+    "placeholders": {
+      "student": {"type": "String"},
+      "course": {"type": "String"},
+      "value": {"type": "String"}
     }
   }
 }

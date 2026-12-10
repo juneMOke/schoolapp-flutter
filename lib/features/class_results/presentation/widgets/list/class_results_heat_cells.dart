@@ -18,10 +18,14 @@ class ClassResultsHeatCell extends StatelessWidget {
   /// La largeur de la colonne ; élargie quand le tableau a la place.
   final double width;
 
+  /// « élève, cours, 73 % » pour le lecteur d'écran.
+  final String semanticLabel;
+
   const ClassResultsHeatCell({
     super.key,
     required this.value,
     required this.onTap,
+    required this.semanticLabel,
     this.width = AppDimensions.rclHeatCellWidth,
   });
 
@@ -29,34 +33,48 @@ class ClassResultsHeatCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final (Color fill, Color ink) = ClassResultsFormat.heat(value);
     final motion = resultsMotion(context);
-    return SizedBox(
-      width: width,
-      child: Center(
-        child: ResultsHover(
-          builder: (context, hovered) => AnimatedScale(
-            scale: hovered && motion ? AppDimensions.rclHeatHoverScale : 1,
-            duration: motion ? AppMotion.fast : Duration.zero,
-            child: Material(
-              color: fill,
-              elevation: hovered && motion ? AppDimensions.spacingXS / 2 : 0,
-              borderRadius: BorderRadius.circular(
-                AppDimensions.rclHeatCellRadius,
-              ),
-              child: InkWell(
-                onTap: onTap,
-                borderRadius: BorderRadius.circular(
-                  AppDimensions.rclHeatCellRadius,
-                ),
-                child: SizedBox(
-                  width: width - AppDimensions.spacingS,
-                  height: AppDimensions.rclHeatCellHeight,
-                  child: Center(
-                    child: Text(
-                      value == null ? '—' : ResultsFormat.whole(value),
-                      style: AppTextStyles.body.copyWith(
-                        color: ink,
-                        fontWeight: FontWeight.w600,
-                        fontFeatures: const [FontFeature.tabularFigures()],
+    // La case colorée fait 32 dp ; toute la hauteur de la ligne (48 dp)
+    // reste à toucher.
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox(
+          width: width,
+          height: AppDimensions.minTouchTarget,
+          child: Center(
+            child: ResultsHover(
+              builder: (context, hovered) => AnimatedScale(
+                scale: hovered && motion ? AppDimensions.rclHeatHoverScale : 1,
+                duration: motion ? AppMotion.fast : Duration.zero,
+                child: Material(
+                  color: fill,
+                  elevation: hovered && motion
+                      ? AppDimensions.spacingXS / 2
+                      : 0,
+                  borderRadius: BorderRadius.circular(
+                    AppDimensions.rclHeatCellRadius,
+                  ),
+                  child: InkWell(
+                    onTap: onTap,
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.rclHeatCellRadius,
+                    ),
+                    child: SizedBox(
+                      width: width - AppDimensions.spacingS,
+                      height: AppDimensions.rclHeatCellHeight,
+                      child: Center(
+                        child: Text(
+                          value == null ? '—' : ResultsFormat.whole(value),
+                          style: AppTextStyles.body.copyWith(
+                            color: ink,
+                            fontWeight: FontWeight.w600,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
                       ),
                     ),
                   ),

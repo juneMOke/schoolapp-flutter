@@ -45618,7 +45618,7 @@ abstract class AppLocalizations {
   /// No description provided for @rclHeaderSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{niveau} · {effectif} students · {classes} ranked'**
+  /// **'{niveau} · {effectif, plural, =1{1 student} other{{effectif} students}} · {classes, plural, =0{none ranked} other{{classes} ranked}}'**
   String rclHeaderSubtitle(String niveau, int effectif, int classes);
 
   /// No description provided for @rclBadgeProvisional.
@@ -46526,6 +46526,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes concerned: {classes}.'**
   String rclMotifClasses(String classes);
+
+  /// No description provided for @rclDocumentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{document} — {student}'**
+  String rclDocumentOf(String document, String student);
+
+  /// No description provided for @rclHeatCellLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{student}, {course}, {value}'**
+  String rclHeatCellLabel(String student, String course, String value);
 }
 
 class _AppLocalizationsDelegate

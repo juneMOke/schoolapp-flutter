@@ -106,7 +106,20 @@ class ClassResultsStudentsPanel extends StatelessWidget {
                     onStudent: onStudent,
                   );
                 }
-                if (width < AppBreakpoints.classResultsCardsMax) {
+                final withEvolution =
+                    width >= AppBreakpoints.classResultsFullMin;
+                // Les colonnes fixes (place, une par étape, moyenne,
+                // évolution) laissent-elles au moins la colonne élève ? Une
+                // classe en étapes sur l'année peut en compter huit.
+                final fixed =
+                    AppDimensions.rclPlaceColumn +
+                    results.colonnes.length * AppDimensions.rclScoreColumn +
+                    AppDimensions.rclAverageColumn +
+                    (withEvolution ? AppDimensions.rclEvolutionColumn : 0) +
+                    AppDimensions.rtbChevronSize +
+                    AppDimensions.spacingM * 2;
+                if (width < AppBreakpoints.classResultsCardsMax ||
+                    width - fixed < AppDimensions.rclStudentColumnMin) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -133,7 +146,7 @@ class ClassResultsStudentsPanel extends StatelessWidget {
                   results: results,
                   rows: rows,
                   sort: filters.sort,
-                  withEvolution: width >= AppBreakpoints.classResultsFullMin,
+                  withEvolution: withEvolution,
                   replayKey: replay,
                   onSort: view.sortBy,
                   onStudent: onStudent,

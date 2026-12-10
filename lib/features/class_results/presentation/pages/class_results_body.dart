@@ -6,6 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
@@ -16,12 +19,14 @@ import 'package:school_app_flutter/features/class_results/presentation/bloc/clas
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_filters.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/class_results_class_view.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_actions.dart';
+import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_picker_layout.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_pickers.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/header/student_finder_field.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_results_sheet_view.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/states/class_results_error_state.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_state.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
+import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_event.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_state.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_skeleton.dart';
@@ -68,6 +73,12 @@ class _ClassResultsBodyState extends State<ClassResultsBody> {
     final year = state.academicYearId;
     final room = state.classroomId;
     if (year == null || room == null) return;
+    // « Non classés » ne survit pas au changement d'étape : la nouvelle
+    // peut n'en avoir aucun, et le filtre deviendrait invisible.
+    final view = context.read<ClassResultsViewCubit>();
+    if (view.state.outcome == ClassResultsOutcome.unranked) {
+      view.outcome(ClassResultsOutcome.all);
+    }
     unawaited(context.read<ClassResultsCubit>().load(year, room, key));
   }
 
@@ -82,9 +93,6 @@ class _ClassResultsBodyState extends State<ClassResultsBody> {
         cibleKey: state.shownCible,
       )),
     );
-    // La fiche s'ouvre en haut de page (I9).
-    final scroll = PrimaryScrollController.maybeOf(context);
-    if (scroll != null && scroll.hasClients) scroll.jumpTo(0);
   }
 
   void _pick(StudentFinderEntry entry) =>
@@ -131,6 +139,20 @@ class _ClassResultsBodyState extends State<ClassResultsBody> {
                 builder: (context, state) {
                   final results = state.results;
                   if (state.classroomId == null) {
+                    // Les classes de l'appareil illisibles : une erreur
+                    // qu'on relance, jamais un squelette sans fin.
+                    if (rooms.classroomsStatus == ClassroomStatus.failure) {
+                      return ClassResultsErrorState(
+                        failure: const StorageFailure(),
+                        onRetry: () {
+                          final yearId = year?.academicYear.id;
+                          if (yearId == null) return;
+                          context.read<ClassroomOfflineBloc>().add(
+                            OfflineClassroomsRequested(academicYearId: yearId),
+                          );
+                        },
+                      );
+                    }
                     if (rooms.classroomsStatus == ClassroomStatus.success &&
                         catalog.classrooms.isEmpty) {
                       return EteeloEmptyResult(
@@ -144,9 +166,34 @@ class _ClassResultsBodyState extends State<ClassResultsBody> {
                   }
                   if (results == null) {
                     if (state.status == ClassResultsStatus.failure) {
-                      return ClassResultsErrorState(
-                        failure: state.failure!,
-                        onRetry: context.read<ClassResultsCubit>().retry,
+                      // Les listes restent au-dessus de l'erreur : une classe
+                      // sans grille (NO_COURSE) ou disparue (404) ne bloque
+                      // jamais le choix d'une autre.
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Container(
+                            decoration: ResultsPanel.decoration(
+                              radius: AppDimensions.rtbBannerRadius,
+                            ),
+                            padding: const EdgeInsets.all(
+                              AppDimensions.spacingM,
+                            ),
+                            child: ClassResultsPickerRow(
+                              pickers: ClassResultsScopePickers.of(
+                                context,
+                                catalog: catalog,
+                                classroomId: state.classroomId,
+                                onClassroom: _classroom,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: AppDimensions.spacingM),
+                          ClassResultsErrorState(
+                            failure: state.failure!,
+                            onRetry: context.read<ClassResultsCubit>().retry,
+                          ),
+                        ],
                       );
                     }
                     return const ResultsDashboardSkeleton();

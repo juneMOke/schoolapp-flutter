@@ -47,6 +47,7 @@ class ClassResultsSheetDocuments extends StatelessWidget {
                     header.classroomId,
                     studentId,
                     header.cibleKey,
+                    studentName: sheet.eleve.identite.fullName,
                   ),
                 ),
         ),
@@ -58,7 +59,11 @@ class ClassResultsSheetDocuments extends StatelessWidget {
           onTap: busy != null
               ? null
               : () => unawaited(
-                  documents.evolution(header.classroomId, studentId),
+                  documents.evolution(
+                    header.classroomId,
+                    studentId,
+                    studentName: sheet.eleve.identite.fullName,
+                  ),
                 ),
         ),
         if (onOpenEntry != null)

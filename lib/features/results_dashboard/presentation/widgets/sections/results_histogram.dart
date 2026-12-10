@@ -178,8 +178,15 @@ class ResultsHistogram extends StatelessWidget {
                                 ),
                               ),
                             ),
+                            // Au-delà de la moitié, le libellé passe à
+                            // gauche du trait : il n'est jamais coupé.
                             Positioned(
-                              left: x + AppDimensions.spacingXS,
+                              left: x * 2 <= box.maxWidth
+                                  ? x + AppDimensions.spacingXS
+                                  : null,
+                              right: x * 2 > box.maxWidth
+                                  ? box.maxWidth - x + AppDimensions.spacingXS
+                                  : null,
                               top: 0,
                               child: Text(
                                 thresholdLabel!,

@@ -2307,6 +2307,15 @@ class AppDimensions {
   static const rclSparkDot = 2.5;
   static const rclEvolutionColumn = 150.0;
   static const rclHeatNameColumn = 230.0;
+
+  /// Part de la largeur laissée aux noms de la vue Par cours au téléphone.
+  /// Le panneau de « Retrouver un élève », plus large que le champ.
+  static const rclFinderPanelWidth = 420.0;
+
+  /// Le chevron d'un repère.
+  static const rclLandmarkChevron = 18.0;
+
+  static const rclHeatNameShareCompact = 0.42;
   static const rclHeatCellWidth = 76.0;
   static const rclHeatCellHeight = 32.0;
   static const rclHeatCellRadius = 8.0;

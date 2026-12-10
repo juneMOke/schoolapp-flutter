@@ -109,14 +109,27 @@ class ClassResultsFilters extends Equatable {
       return byOutcome && byGender && byBucket && byName;
     }
 
-    final ranked = [
-      for (final s in page.eleves)
-        if (!s.nonClasse && keep(s)) s,
-    ]..sort(_compare);
-    final unranked = [
-      for (final s in page.eleves)
-        if (s.nonClasse && keep(s)) s,
-    ]..sort((a, b) => a.identite.fullName.compareTo(b.identite.fullName));
+    // `List.sort` n'est pas stable : à égalité, l'ordre du serveur (place
+    // puis nom, §3) départage, comme sur le classement imprimé.
+    final arrival = {for (final (i, s) in page.eleves.indexed) s.studentId: i};
+    int served(ClassResultsStudent a, ClassResultsStudent b) =>
+        (arrival[a.studentId] ?? 0).compareTo(arrival[b.studentId] ?? 0);
+    final ranked =
+        [
+          for (final s in page.eleves)
+            if (!s.nonClasse && keep(s)) s,
+        ]..sort((a, b) {
+          final c = _compare(a, b);
+          return c != 0 ? c : served(a, b);
+        });
+    final unranked =
+        [
+          for (final s in page.eleves)
+            if (s.nonClasse && keep(s)) s,
+        ]..sort((a, b) {
+          final c = a.identite.fullName.compareTo(b.identite.fullName);
+          return c != 0 ? c : served(a, b);
+        });
     return [...ranked, ...unranked];
   }
 

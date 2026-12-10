@@ -140,7 +140,7 @@ class _StudentFinderFieldState extends State<StudentFinderField> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(
               maxHeight: AppDimensions.rclFinderPanelMaxHeight,
-              maxWidth: AppDimensions.rclFinderWidth * 1.4,
+              maxWidth: AppDimensions.rclFinderPanelWidth,
             ),
             child: ListView(
               shrinkWrap: true,

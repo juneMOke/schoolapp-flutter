@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -5,6 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
+import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
+import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 
 import '../../../test_helpers/reference_formats.dart';
 import '../fixtures/class_results_rich.dart';
@@ -174,5 +180,63 @@ void main() {
     await h.pump(tester, query: opening);
     expect(find.text('Aucune note pour cette étape'), findsOneWidget);
     expect(find.text('Ouvrir la saisie des notes'), findsOneWidget);
+  });
+
+  testWidgets('une classe sans cours laisse choisir une autre classe', (
+    tester,
+  ) async {
+    when(
+      () => h.repository.classResults(
+        academicYearId: any(named: 'academicYearId'),
+        classroomId: classroomId,
+        cibleKey: any(named: 'cibleKey'),
+      ),
+    ).thenAnswer(
+      (_) async => const Left(
+        ApiValidationFailure(
+          code: ApiErrorCode.businessRule,
+          detailCode: 'NO_COURSE',
+        ),
+      ),
+    );
+    await h.pump(tester, query: opening, size: const Size(360, 740));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Classe'), findsOneWidget);
+    expect(find.text('7e A'), findsOneWidget);
+  });
+
+  testWidgets('F5 avec un filtre : l’année tardive ne perd pas la classe', (
+    tester,
+  ) async {
+    final years = StreamController<AcademicYearContextState>();
+    addTearDown(years.close);
+    whenListen(
+      h.year,
+      years.stream,
+      initialState: const AcademicYearContextState(
+        status: AcademicYearContextLoadStatus.loading,
+      ),
+    );
+    await h.pump(
+      tester,
+      query: 'classe=$otherClassroomId&cible=$t2&filtre=echec',
+    );
+    years.add(
+      const AcademicYearContextState(
+        status: AcademicYearContextLoadStatus.success,
+        context: AcademicYearContext(
+          academicYear: AcademicYear(
+            id: 'ay-1',
+            name: '2026-2027',
+            current: true,
+          ),
+          schoolLevelGroups: [],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(h.address['classe'], otherClassroomId);
+    expect(h.address['cible'], t2);
+    expect(h.address['filtre'], 'echec');
   });
 }

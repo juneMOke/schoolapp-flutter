@@ -167,4 +167,42 @@ void main() {
       verifyNever(() => api.sheet('s1', {'classroomId': 'k7a'}));
     },
   );
+
+  test('hors ligne : la cible servie retrouve la copie du défaut', () async {
+    // Ouverte sans cible, la page a reçu le 2ème trimestre ; l'adresse
+    // porte désormais cette cible (F5, Précédent, lien partagé).
+    await primeCopy();
+    when(() => connectivity.isOnline()).thenAnswer((_) async => false);
+    final result = await repo.classResults(
+      academicYearId: 'y1',
+      classroomId: 'k7a',
+      cibleKey: 'TRIMESTER:PERIODE:2',
+    );
+    result.fold((_) => fail('copie attendue'), (v) {
+      expect(v.entete.cibleKey, 'TRIMESTER:PERIODE:2');
+      expect(v.cachedAt, fetchedAt);
+    });
+  });
+
+  test('copie illisible : son ETag ne part pas', () async {
+    await ClassResultsCacheDao(db).write(
+      academicYearId: 'y1',
+      classroomId: 'k7a',
+      cibleKey: null,
+      payload: const {'entete': 'cassé'},
+      etag: 'W/"0"',
+      fetchedAt: fetchedAt,
+    );
+    when(
+      () => api.classResults(any(), etag: any(named: 'etag')),
+    ).thenAnswer((_) async => _ok(classResultsJson(), etag: 'W/"1"'));
+    final result = await repo.classResults(
+      academicYearId: 'y1',
+      classroomId: 'k7a',
+    );
+    expect(result.isRight(), isTrue);
+    verify(
+      () => api.classResults({'classroomId': 'k7a'}, etag: null),
+    ).called(1);
+  });
 }

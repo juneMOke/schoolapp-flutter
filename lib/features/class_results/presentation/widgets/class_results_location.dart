@@ -30,15 +30,19 @@ class ClassResultsLocation extends StatelessWidget {
   /// Pose la question de [address]. Sans année ou sans classe, rien ne part :
   /// la page choisira sa première classe quand les listes seront là.
   static Future<void> ask(BuildContext context, ClassResultsAddress address) {
-    context.read<ClassResultsViewCubit>().apply(address.filters);
     final year = context
         .read<AcademicYearContextBloc>()
         .state
         .context
         ?.academicYear
         .id;
+    // Sans année (F5 : elle arrive après la première image), rien ne bouge,
+    // pas même les filtres : changer la vue réécrirait l'adresse sans sa
+    // classe ni sa cible, perdues avant d'avoir été lues.
+    if (year == null) return Future.value();
+    context.read<ClassResultsViewCubit>().apply(address.filters);
     final classroom = address.classroomId;
-    if (year == null || classroom == null) return Future.value();
+    if (classroom == null) return Future.value();
     final results = context.read<ClassResultsCubit>();
     final sheet = context.read<ClassResultsSheetCubit>();
     final student = address.studentId;

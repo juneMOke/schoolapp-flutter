@@ -20,7 +20,7 @@ class ClassResultsActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final header = results.entete;
-    final enabled = !header.vide && header.effectif > 0;
+    final enabled = !header.vide && header.elevesClasses > 0;
     void open(CashReportFormat format) => unawaited(
       openClassRanking(
         context,

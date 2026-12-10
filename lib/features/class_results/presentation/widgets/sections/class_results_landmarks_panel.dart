@@ -185,7 +185,7 @@ class _LandmarkRow extends StatelessWidget {
                   ),
                   child: Icon(
                     icon,
-                    size: AppDimensions.detailMiniIconSize + 2,
+                    size: AppDimensions.rclLandmarkChevron,
                     color: tone,
                   ),
                 ),

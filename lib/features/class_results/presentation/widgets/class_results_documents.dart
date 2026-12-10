@@ -7,7 +7,6 @@ import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/class_results/domain/repositories/class_results_repository.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_documents_cubit.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/states/class_results_error_state.dart';
-import 'package:school_app_flutter/features/documents/data/utils/content_disposition_parser.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/cash_report_viewer.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -26,6 +25,9 @@ Future<void> openClassRanking(
   FocusManager.instance.primaryFocus?.unfocus();
   final repository = GetIt.instance<ClassResultsRepository>();
   final l10n = AppLocalizations.of(context)!;
+  // Le numéro CL vient de l'en-tête X-Document-Number, jamais du nom de
+  // fichier (`classement-{classe}-{code}.pdf`, contrat §5).
+  String? number;
   return showEteeloAdaptiveDialog<void>(
     context: context,
     builder: (_) => CashReportViewer(
@@ -33,12 +35,10 @@ Future<void> openClassRanking(
       title: title,
       initialFormat: format,
       subtitleBuilder: (file) {
-        final number = file?.format == CashReportFormat.pdf
-            ? ContentDispositionParser.documentNumber(file?.fileName)
-            : null;
-        return number == null
+        final shown = file?.format == CashReportFormat.pdf ? number : null;
+        return shown == null
             ? l10n.rclRankingReference
-            : l10n.rclRankingReferenceNumber(number);
+            : l10n.rclRankingReferenceNumber(shown);
       },
       errorBuilder: (failure, retry) =>
           ClassResultsErrorState(failure: failure, onRetry: retry),
@@ -48,13 +48,14 @@ Future<void> openClassRanking(
             classroomId: classroomId,
             cibleKey: cibleKey,
           );
-          return result.map(
-            (d) => CashReportFile(
+          return result.map((d) {
+            number = d.reference;
+            return CashReportFile(
               bytes: d.bytes,
               fileName: d.fileName,
               format: format,
-            ),
-          );
+            );
+          });
         }
         final result = await repository.rankingXlsx(
           classroomId: classroomId,
@@ -91,11 +92,14 @@ Future<void> showClassResultsDocument(
   final document = state.document;
   if (document == null) return;
   final bulletin = state.kind == ClassResultsDocumentKind.bulletin;
+  final kindTitle = bulletin
+      ? (state.sealed ? l10n.rclBulletinSealed : l10n.rclBulletinProvisional)
+      : l10n.rclSheetEvolution;
   await showEteeloDocumentViewer(
     context,
-    title: bulletin
-        ? (state.sealed ? l10n.rclBulletinSealed : l10n.rclBulletinProvisional)
-        : l10n.rclSheetEvolution,
+    title: state.studentName == null
+        ? kindTitle
+        : l10n.rclDocumentOf(kindTitle, state.studentName!),
     description: bulletin && !state.sealed
         ? l10n.rclBulletinProvisionalNote
         : null,

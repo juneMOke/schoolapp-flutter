@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -39,11 +40,15 @@ class ClassResultsHeatmap extends StatelessWidget {
     ).scale(AppDimensions.rclRowMinHeight);
     final l10n = AppLocalizations.of(context)!;
     final courses = results.cours;
+    // Au téléphone, la colonne des noms cède de la place à la grille.
+    final nameColumn = maxWidth < AppBreakpoints.classResultsCardsMax
+        ? maxWidth * AppDimensions.rclHeatNameShareCompact
+        : AppDimensions.rclHeatNameColumn;
     // Le tableau prend toute la largeur quand il a la place ; sinon les
     // cases gardent leur largeur et la grille défile sous les noms.
     final room =
         maxWidth -
-        AppDimensions.rclHeatNameColumn -
+        nameColumn -
         AppDimensions.rclScoreColumn -
         AppDimensions.spacingM * 4;
     final cell = courses.isEmpty
@@ -104,7 +109,7 @@ class ClassResultsHeatmap extends StatelessWidget {
       ),
     );
     final names = SizedBox(
-      width: AppDimensions.rclHeatNameColumn,
+      width: nameColumn,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -218,6 +223,14 @@ class ClassResultsHeatmap extends StatelessWidget {
                     value: s.parCours[c.ligneBaremeId],
                     onTap: () => onStudent(s.studentId),
                     width: cell,
+                    semanticLabel: l10n.rclHeatCellLabel(
+                      s.identite.fullName,
+                      c.libelle,
+                      ClassResultsFormat.percent(
+                        l10n,
+                        s.parCours[c.ligneBaremeId],
+                      ),
+                    ),
                   ),
                 SizedBox(
                   width: AppDimensions.rclScoreColumn,

@@ -68,7 +68,8 @@ class ClassResultsSheetNav extends StatelessWidget {
     return Row(
       children: [
         if (wide)
-          back
+          // Flexible : un nom de classe long s'abrège au lieu de déborder.
+          Flexible(child: back)
         else
           Expanded(
             child: Align(

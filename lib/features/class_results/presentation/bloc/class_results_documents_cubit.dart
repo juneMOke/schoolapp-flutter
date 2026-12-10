@@ -22,6 +22,10 @@ class ClassResultsDocumentsState extends Equatable {
   final Failure? failure;
   final int ticket;
 
+  /// L'élève du document : la fiche affichée a pu changer pendant la
+  /// préparation (‹ ›) ; le titre le nomme pour ne pas les confondre.
+  final String? studentName;
+
   const ClassResultsDocumentsState({
     this.busy,
     this.kind,
@@ -29,10 +33,19 @@ class ClassResultsDocumentsState extends Equatable {
     this.sealed = false,
     this.failure,
     this.ticket = 0,
+    this.studentName,
   });
 
   @override
-  List<Object?> get props => [busy, kind, document, sealed, failure, ticket];
+  List<Object?> get props => [
+    busy,
+    kind,
+    document,
+    sealed,
+    failure,
+    ticket,
+    studentName,
+  ];
 }
 
 /// Les documents de la fiche, composés par le serveur (règle 14) : le
@@ -51,9 +64,11 @@ class ClassResultsDocumentsCubit extends Cubit<ClassResultsDocumentsState> {
   Future<void> bulletin(
     String classroomId,
     String studentId,
-    String cibleKey,
-  ) => _run(
+    String cibleKey, {
+    String? studentName,
+  }) => _run(
     ClassResultsDocumentKind.bulletin,
+    studentName,
     () async => (await _repository.bulletin(
       classroomId: classroomId,
       studentId: studentId,
@@ -61,8 +76,13 @@ class ClassResultsDocumentsCubit extends Cubit<ClassResultsDocumentsState> {
     )).map((b) => (document: b.document, sealed: b.sealed)),
   );
 
-  Future<void> evolution(String classroomId, String studentId) => _run(
+  Future<void> evolution(
+    String classroomId,
+    String studentId, {
+    String? studentName,
+  }) => _run(
     ClassResultsDocumentKind.evolution,
+    studentName,
     () async => (await _repository.evolutionPdf(
       classroomId: classroomId,
       studentId: studentId,
@@ -71,6 +91,7 @@ class ClassResultsDocumentsCubit extends Cubit<ClassResultsDocumentsState> {
 
   Future<void> _run(
     ClassResultsDocumentKind kind,
+    String? studentName,
     Future<Either<Failure, _Received>> Function() call,
   ) async {
     if (_busy) return;
@@ -83,6 +104,7 @@ class ClassResultsDocumentsCubit extends Cubit<ClassResultsDocumentsState> {
           kind: kind,
           failure: failure,
           ticket: state.ticket + 1,
+          studentName: studentName,
         ),
       ),
       (value) => emit(
@@ -91,6 +113,7 @@ class ClassResultsDocumentsCubit extends Cubit<ClassResultsDocumentsState> {
           document: value.document,
           sealed: value.sealed,
           ticket: state.ticket + 1,
+          studentName: studentName,
         ),
       ),
     );

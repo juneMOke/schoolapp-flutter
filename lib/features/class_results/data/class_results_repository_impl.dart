@@ -57,16 +57,22 @@ class ClassResultsRepositoryImpl implements ClassResultsRepository {
       copy = null; // Une copie illisible ne vaut pas mieux que pas de copie.
     }
 
-    Either<Failure, ClassResults> fromCopy(Failure failure) {
-      if (copy == null) return Left(failure);
+    // La copie est lue d'abord : illisible (une mise à jour a changé le
+    // format), elle n'existe pas — et son ETag ne part pas, sinon un 304
+    // la ramènerait pour toujours.
+    ClassResults? copied;
+    if (copy != null) {
       try {
-        return Right(
-          ClassResultsWire.classResults(copy.payload).cached(copy.fetchedAt),
-        );
+        copied = ClassResultsWire.classResults(copy.payload);
       } catch (_) {
-        return Left(failure);
+        copy = null;
       }
     }
+
+    Either<Failure, ClassResults> fromCopy(Failure failure) =>
+        copied == null || copy == null
+        ? Left(failure)
+        : Right(copied.cached(copy.fetchedAt));
 
     // Pré-garde, pas verdict : la radio « up » ne prouve pas la joignabilité.
     if (!await _connectivity.isOnline()) return fromCopy(_offlineFailure);
@@ -86,19 +92,18 @@ class ClassResultsRepositoryImpl implements ClassResultsRepository {
       return const Left(_unreadable);
     }
 
-    if (response.statusCode == 304 && copy != null) {
+    if (response.statusCode == 304 && copied != null) {
       try {
-        final value = ClassResultsWire.classResults(copy.payload);
         await _cache.touch(
           academicYearId: academicYearId,
           classroomId: classroomId,
           cibleKey: cibleKey,
           fetchedAt: _now(),
         );
-        return Right(value);
       } catch (_) {
-        return const Left(_unreadable);
+        // La copie reste bonne ; seule sa date n'a pas suivi.
       }
+      return Right(copied);
     }
 
     final ClassResults value;
@@ -109,17 +114,22 @@ class ClassResultsRepositoryImpl implements ClassResultsRepository {
     } catch (_) {
       return const Left(_unreadable);
     }
-    try {
-      await _cache.write(
-        academicYearId: academicYearId,
-        classroomId: classroomId,
-        cibleKey: cibleKey,
-        payload: json,
-        etag: response.headers.value('etag'),
-        fetchedAt: _now(),
-      );
-    } catch (_) {
-      // La réponse est en main : une copie qui bronche ne la fait pas perdre.
+    // Rangée sous la cible demandée ET sous la cible servie : une première
+    // ouverture sans cible (le défaut du serveur) se retrouve hors ligne
+    // par l'adresse, qui porte la cible servie.
+    for (final key in {cibleKey, value.entete.cibleKey}) {
+      try {
+        await _cache.write(
+          academicYearId: academicYearId,
+          classroomId: classroomId,
+          cibleKey: key,
+          payload: json,
+          etag: response.headers.value('etag'),
+          fetchedAt: _now(),
+        );
+      } catch (_) {
+        // La réponse est en main : une copie qui bronche ne la fait pas perdre.
+      }
     }
     return Right(value);
   }

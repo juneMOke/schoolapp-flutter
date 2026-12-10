@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
@@ -52,8 +53,17 @@ class _ClassResultsSheetViewState extends State<ClassResultsSheetView> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _focus.requestFocus();
+      if (!mounted) return;
+      _focus.requestFocus();
+      _toTop();
     });
+  }
+
+  /// La fiche s'ouvre en haut de page (I9), sur poste comme sur tablette :
+  /// le défilement de la page n'est pas un contrôleur primaire sur bureau.
+  void _toTop() {
+    if (!mounted) return;
+    unawaited(Scrollable.ensureVisible(context));
   }
 
   @override
@@ -70,6 +80,7 @@ class _ClassResultsSheetViewState extends State<ClassResultsSheetView> {
       _moved = true;
     });
     widget.onStudent(order[next]);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _toTop());
   }
 
   @override
@@ -157,13 +168,18 @@ class _ClassResultsSheetViewState extends State<ClassResultsSheetView> {
                 ),
                 const SizedBox(height: AppDimensions.spacingM),
                 content,
-                const SizedBox(height: AppDimensions.spacingM),
-                Text(
-                  l10n.rclSheetKeysHint,
-                  style: AppTextStyles.caption.copyWith(
-                    color: AppColors.textMuted,
+                // Le rappel des flèches, seulement là où un clavier est
+                // probable (pas au téléphone).
+                if (MediaQuery.sizeOf(context).width >=
+                    AppBreakpoints.classResultsCardsMax) ...[
+                  const SizedBox(height: AppDimensions.spacingM),
+                  Text(
+                    l10n.rclSheetKeysHint,
+                    style: AppTextStyles.caption.copyWith(
+                      color: AppColors.textMuted,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

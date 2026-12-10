@@ -14729,7 +14729,7 @@
   "rclChooseClassMessage": "Results are shown one class at a time: pick the cycle, the level, then the class.",
   "rclHeaderTitle": "Class {classe} · {cible}",
   "@rclHeaderTitle": {"placeholders": {"classe": {"type": "String"}, "cible": {"type": "String"}}},
-  "rclHeaderSubtitle": "{niveau} · {effectif} students · {classes} ranked",
+  "rclHeaderSubtitle": "{niveau} · {effectif, plural, =1{1 student} other{{effectif} students}} · {classes, plural, =0{none ranked} other{{classes} ranked}}",
   "@rclHeaderSubtitle": {"placeholders": {"niveau": {"type": "String"}, "effectif": {"type": "int"}, "classes": {"type": "int"}}},
   "rclBadgeProvisional": "Provisional results",
   "rclBadgeFinal": "Final results",
@@ -14932,6 +14932,21 @@
   "@rclMotifClasses": {
     "placeholders": {
       "classes": {"type": "String"}
+    }
+  },
+  "rclDocumentOf": "{document} — {student}",
+  "@rclDocumentOf": {
+    "placeholders": {
+      "document": {"type": "String"},
+      "student": {"type": "String"}
+    }
+  },
+  "rclHeatCellLabel": "{student}, {course}, {value}",
+  "@rclHeatCellLabel": {
+    "placeholders": {
+      "student": {"type": "String"},
+      "course": {"type": "String"},
+      "value": {"type": "String"}
     }
   }
 }
