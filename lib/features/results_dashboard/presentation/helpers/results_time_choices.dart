@@ -177,12 +177,21 @@ class ResultsTimeChoices {
 
   /// La cible que choisir un groupe sélectionne (R1) : sa dernière période
   /// close, sinon sa période en cours, sinon le groupe entier.
-  static String defaultFor(ResultsDashboard dashboard, String groupKey) {
-    for (final frise in dashboard.frises) {
+  static String defaultFor(ResultsDashboard dashboard, String groupKey) =>
+      defaultIn(dashboard.frises, dashboard.entete.ciblesOffertes, groupKey);
+
+  /// [defaultFor] sur les frises et les cibles offertes d'une réponse
+  /// quelconque.
+  static String defaultIn(
+    List<ResultsFrise> frises,
+    List<ResultsCibleOption> offeredOptions,
+    String groupKey,
+  ) {
+    for (final frise in frises) {
       for (final group in frise.groupes) {
         if (group.cibleKey != groupKey) continue;
         final offered = {
-          for (final o in dashboard.entete.ciblesOffertes)
+          for (final o in offeredOptions)
             if (o.selectable) o.cibleKey,
         };
         final closed = group.cases.lastWhere(

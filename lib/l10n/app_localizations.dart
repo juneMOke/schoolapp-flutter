@@ -46112,6 +46112,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{student}, {course}, {value}'**
   String rclHeatCellLabel(String student, String course, String value);
+
+  /// No description provided for @rplHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize list · {scope} · {cible}'**
+  String rplHeaderTitle(String scope, String cible);
+
+  /// No description provided for @rplHeaderCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {ranked, plural, =0{no ranked student} =1{1 ranked student} other{{ranked} ranked students}}, {unranked, plural, =0{none unranked} =1{1 unranked} other{{unranked} unranked}}'**
+  String rplHeaderCounts(int classes, int ranked, int unranked);
+
+  /// No description provided for @rplPageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School year {year} · as of {date} · proclamation list · pass mark {seuil}%'**
+  String rplPageSubtitle(String year, String date, int seuil);
+
+  /// No description provided for @rplStatusFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Final prize list'**
+  String get rplStatusFinal;
+
+  /// No description provided for @rplStatusProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional prize list'**
+  String get rplStatusProvisional;
+
+  /// No description provided for @rplProvisionalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional prize list.'**
+  String get rplProvisionalTitle;
+
+  /// No description provided for @rplCeremony.
+  ///
+  /// In en, this message translates to:
+  /// **'Ceremony mode'**
+  String get rplCeremony;
+
+  /// No description provided for @rplPrintAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the prize list'**
+  String get rplPrintAll;
+
+  /// No description provided for @rplExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get rplExcel;
+
+  /// No description provided for @rplTabByClass.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get rplTabByClass;
+
+  /// No description provided for @rplTabGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade grid'**
+  String get rplTabGrid;
+
+  /// No description provided for @rplTabLeaders.
+  ///
+  /// In en, this message translates to:
+  /// **'Top students'**
+  String get rplTabLeaders;
+
+  /// No description provided for @rplTabBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'By subject'**
+  String get rplTabBranches;
+
+  /// No description provided for @rplGoTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to:'**
+  String get rplGoTo;
+
+  /// No description provided for @rplClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {classe}'**
+  String rplClassTitle(String classe);
+
+  /// No description provided for @rplBlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {classe} · {niveau}'**
+  String rplBlockTitle(String classe, String niveau);
+
+  /// No description provided for @rplBlockAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average {value}%'**
+  String rplBlockAverage(String value);
+
+  /// No description provided for @rplBlockPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'{passed, plural, =0{no pass} =1{1 pass} other{{passed} passes}} out of {ranked} ranked students'**
+  String rplBlockPassed(int passed, int ranked);
+
+  /// No description provided for @rplBlockUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unranked'**
+  String rplBlockUnranked(int count);
+
+  /// No description provided for @rplBlockCeremony.
+  ///
+  /// In en, this message translates to:
+  /// **'Ceremony'**
+  String get rplBlockCeremony;
+
+  /// No description provided for @rplBlockPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get rplBlockPrint;
+
+  /// No description provided for @rplBlockEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No ranked student for this step.'**
+  String get rplBlockEmpty;
+
+  /// No description provided for @rplMentionFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {value}%'**
+  String rplMentionFrom(int value);
+
+  /// No description provided for @rplMentionUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'below {value}%'**
+  String rplMentionUnder(int value);
+
+  /// No description provided for @rplPlaceTied.
+  ///
+  /// In en, this message translates to:
+  /// **'{ordinal} tied'**
+  String rplPlaceTied(String ordinal);
+
+  /// No description provided for @rplDecisionPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes'**
+  String get rplDecisionPass;
+
+  /// No description provided for @rplDecisionRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get rplDecisionRepeat;
+
+  /// No description provided for @rplUnrankedList.
+  ///
+  /// In en, this message translates to:
+  /// **'Unranked (no grade): {names}'**
+  String rplUnrankedList(String names);
+
+  /// No description provided for @rplEmptyScopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this scope'**
+  String get rplEmptyScopeTitle;
+
+  /// No description provided for @rplEmptyScopeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the chosen scope or the class lists.'**
+  String get rplEmptyScopeMessage;
+
+  /// No description provided for @rplEmptyRankedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No ranked student for this step'**
+  String get rplEmptyRankedTitle;
+
+  /// No description provided for @rplEmptyRankedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No grade has been entered yet for {selection}.'**
+  String rplEmptyRankedMessage(String selection);
+
+  /// No description provided for @rplOpenEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Open grade entry'**
+  String get rplOpenEntry;
+
+  /// No description provided for @rplLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the prize list…'**
+  String get rplLoading;
+
+  /// No description provided for @rplDocumentReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize list'**
+  String get rplDocumentReference;
+
+  /// No description provided for @rplDocumentReferenceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize list no. {number}'**
+  String rplDocumentReferenceNumber(String number);
+
+  /// No description provided for @rplGridClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get rplGridClassroom;
+
+  /// No description provided for @rplGridPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the grid'**
+  String get rplGridPrint;
+
+  /// No description provided for @rplGridSortedChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted by {branche}'**
+  String rplGridSortedChip(String branche);
+
+  /// No description provided for @rplGridDocumentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade grid · Class {classe}'**
+  String rplGridDocumentTitle(String classe);
+
+  /// No description provided for @rplGridMention.
+  ///
+  /// In en, this message translates to:
+  /// **'Honour'**
+  String get rplGridMention;
+
+  /// No description provided for @rplGridClassAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average'**
+  String get rplGridClassAverage;
+
+  /// No description provided for @rplGridBestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'best grade in the subject'**
+  String get rplGridBestNote;
+
+  /// No description provided for @rplGridBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} below 50'**
+  String rplGridBelow(int count);
+
+  /// No description provided for @rplGridNoneBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get rplGridNoneBelow;
+
+  /// No description provided for @rplLeadersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 10'**
+  String get rplLeadersTitle;
+
+  /// No description provided for @rplLeadersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope} · {cible}, all classes together.'**
+  String rplLeadersSubtitle(String scope, String cible);
+
+  /// No description provided for @rplLeadersCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle {cycle}'**
+  String rplLeadersCycle(String cycle);
+
+  /// No description provided for @rplLeadersTopFive.
+  ///
+  /// In en, this message translates to:
+  /// **'The top 5.'**
+  String get rplLeadersTopFive;
+
+  /// No description provided for @rplLeadersTopThree.
+  ///
+  /// In en, this message translates to:
+  /// **'The top 3.'**
+  String get rplLeadersTopThree;
+
+  /// No description provided for @rplLeadersDocumentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top students · {scope}'**
+  String rplLeadersDocumentTitle(String scope);
+
+  /// No description provided for @rplBranchesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject winners'**
+  String get rplBranchesTitle;
+
+  /// No description provided for @rplBranchesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average and best grade of each subject. Tap a subject to see its ranking.'**
+  String get rplBranchesSubtitle;
+
+  /// No description provided for @rplBranchesOrderBulletin.
+  ///
+  /// In en, this message translates to:
+  /// **'Report card order'**
+  String get rplBranchesOrderBulletin;
+
+  /// No description provided for @rplBranchesOrderBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongest'**
+  String get rplBranchesOrderBest;
+
+  /// No description provided for @rplBranchesOrderWeakest.
+  ///
+  /// In en, this message translates to:
+  /// **'Weakest'**
+  String get rplBranchesOrderWeakest;
+
+  /// No description provided for @rplBranchesPickLevelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a level'**
+  String get rplBranchesPickLevelTitle;
+
+  /// No description provided for @rplBranchesPickLevelMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The subject ranking is read for a class or a level.'**
+  String get rplBranchesPickLevelMessage;
+
+  /// No description provided for @rplBranchesShowGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'See the grade grid'**
+  String get rplBranchesShowGrid;
+
+  /// No description provided for @rplBranchOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'out of {max}'**
+  String rplBranchOutOf(String max);
+
+  /// No description provided for @rplBranchBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} below half'**
+  String rplBranchBelow(int count);
+
+  /// No description provided for @rplBranchShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} students'**
+  String rplBranchShowAll(int count);
+
+  /// No description provided for @rplBranchShowTop.
+  ///
+  /// In en, this message translates to:
+  /// **'See the top 10'**
+  String get rplBranchShowTop;
+
+  /// No description provided for @rplCeremonyHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize list · Class {classe}'**
+  String rplCeremonyHeader(String classe);
+
+  /// No description provided for @rplCeremonyQuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get rplCeremonyQuit;
+
+  /// No description provided for @rplCeremonyProclamation.
+  ///
+  /// In en, this message translates to:
+  /// **'Proclamation'**
+  String get rplCeremonyProclamation;
+
+  /// No description provided for @rplCeremonyFirstToLast.
+  ///
+  /// In en, this message translates to:
+  /// **'First to last'**
+  String get rplCeremonyFirstToLast;
+
+  /// No description provided for @rplCeremonyLastToFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Last to first'**
+  String get rplCeremonyLastToFirst;
+
+  /// No description provided for @rplCeremonyPerStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student by student'**
+  String get rplCeremonyPerStudent;
+
+  /// No description provided for @rplCeremonyPerMention.
+  ///
+  /// In en, this message translates to:
+  /// **'Honour by honour'**
+  String get rplCeremonyPerMention;
+
+  /// No description provided for @rplCeremonyIncludeBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Also name students below the pass mark'**
+  String get rplCeremonyIncludeBelow;
+
+  /// No description provided for @rplCeremonyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get rplCeremonyStart;
+
+  /// No description provided for @rplCeremonyKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Space or → to advance · ← to go back · Esc to quit'**
+  String get rplCeremonyKeys;
+
+  /// No description provided for @rplCeremonyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get rplCeremonyBack;
+
+  /// No description provided for @rplCeremonyNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get rplCeremonyNext;
+
+  /// No description provided for @rplCeremonyStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}}'**
+  String rplCeremonyStudents(int count);
+
+  /// No description provided for @rplCeremonyCongratulations.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations to the winners'**
+  String get rplCeremonyCongratulations;
+
+  /// No description provided for @rplCeremonyEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End of the proclamation'**
+  String get rplCeremonyEnd;
 }
 
 class _AppLocalizationsDelegate

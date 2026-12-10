@@ -1,6 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
+import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_page_address.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
@@ -98,10 +102,20 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
     ]);
   }
 
+  /// « Palmarès » (I12) : la page Palmarès, sur le même périmètre et la
+  /// même période.
   void _openPalmares(ResultsDashboard dashboard) {
-    final header = dashboard.entete;
-    context.read<ResultsViewCubit>().openPalmares(
-      header.cibleStatut.isClosed ? header.cibleKey : null,
+    final params = PalmaresPageAddress(
+      question: dashboard.entete.question,
+    ).toParams();
+    context.go(
+      Uri(
+        path: AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsPalmaresId),
+        queryParameters: {
+          for (final e in params.entries)
+            if (e.value != null) e.key: e.value,
+        },
+      ).toString(),
     );
   }
 

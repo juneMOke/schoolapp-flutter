@@ -213,7 +213,14 @@ class PalmaresScoreCell extends StatelessWidget {
 class PalmaresStudentCell extends StatelessWidget {
   final PalmaresEleve eleve;
 
-  const PalmaresStudentCell({super.key, required this.eleve});
+  /// Le sexe se tait au téléphone, où la colonne est resserrée.
+  final bool showSex;
+
+  const PalmaresStudentCell({
+    super.key,
+    required this.eleve,
+    this.showSex = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -222,11 +229,13 @@ class PalmaresStudentCell extends StatelessWidget {
       eleve.postnom,
       eleve.prenom,
     ].where((p) => p != null && p.trim().isNotEmpty).join(' ');
-    final sex = switch (eleve.genre) {
-      ClassroomMemberGender.male => l10n.palmaresSexMale,
-      ClassroomMemberGender.female => l10n.palmaresSexFemale,
-      _ => null,
-    };
+    final sex = !showSex
+        ? null
+        : switch (eleve.genre) {
+            ClassroomMemberGender.male => l10n.palmaresSexMale,
+            ClassroomMemberGender.female => l10n.palmaresSexFemale,
+            _ => null,
+          };
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,

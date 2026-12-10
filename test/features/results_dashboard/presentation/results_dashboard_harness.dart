@@ -1,6 +1,8 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -154,6 +156,8 @@ class ResultsDashboardHarness {
     await GetIt.instance.reset();
   }
 
+  String get path => router!.routerDelegate.currentConfiguration.uri.path;
+
   Map<String, String> get address =>
       router!.routerDelegate.currentConfiguration.uri.queryParameters;
 
@@ -177,6 +181,13 @@ class ResultsDashboardHarness {
         GoRoute(
           path: resultsPath,
           builder: (_, _) => const Scaffold(body: ResultsDashboardPage()),
+        ),
+        // « Palmarès » (I12) quitte le tableau de bord pour sa page.
+        GoRoute(
+          path: AppRoutesNames.homeSubMenuPath(
+            MenuConstants.resultatsPalmaresId,
+          ),
+          builder: (_, _) => const Scaffold(body: SizedBox.shrink()),
         ),
       ],
     );

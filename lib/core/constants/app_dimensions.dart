@@ -2298,6 +2298,18 @@ class AppDimensions {
   static const rclRowMinHeight = 64.0;
   static const rclPlaceColumn = 52.0;
   static const rclStudentColumnMin = 200.0;
+
+  // ── Palmarès (spec rpl v1) ──
+  /// « 6e ex æquo » tient sur une ligne au texte ×1.
+  static const rplPlaceColumn = 96.0;
+  static const rplGoldDot = 7.0;
+  static const rplGridPartHeader = 30.0;
+  static const rplGridFooter = 52.0;
+  static const rplGridPlacePhone = 46.0;
+  static const rplGridStudentPhone = 118.0;
+  static const rplGridMention = 150.0;
+  static const rplCeremonyMaxWidth = 720.0;
+  static const rplCeremonyPlace = 96.0;
   static const rclScoreColumn = 84.0;
   static const rclAverageColumn = 120.0;
   static const rclAverageBarWidth = 64.0;

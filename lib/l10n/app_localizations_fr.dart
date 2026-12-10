@@ -30767,4 +30767,331 @@ class AppLocalizationsFr extends AppLocalizations {
   String rclHeatCellLabel(String student, String course, String value) {
     return '$student, $course, $value';
   }
+
+  @override
+  String rplHeaderTitle(String scope, String cible) {
+    return 'Palmarès · $scope · $cible';
+  }
+
+  @override
+  String rplHeaderCounts(int classes, int ranked, int unranked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      ranked,
+      locale: localeName,
+      other: '$ranked élèves classés',
+      one: '1 élève classé',
+      zero: 'aucun élève classé',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      unranked,
+      locale: localeName,
+      other: '$unranked non classés',
+      one: '1 non classé',
+      zero: 'aucun non classé',
+    );
+    return '$_temp0 · $_temp1, $_temp2';
+  }
+
+  @override
+  String rplPageSubtitle(String year, String date, int seuil) {
+    return 'Année scolaire $year · au $date · liste de proclamation · seuil de réussite $seuil %';
+  }
+
+  @override
+  String get rplStatusFinal => 'Palmarès définitif';
+
+  @override
+  String get rplStatusProvisional => 'Palmarès provisoire';
+
+  @override
+  String get rplProvisionalTitle => 'Palmarès provisoire.';
+
+  @override
+  String get rplCeremony => 'Mode cérémonie';
+
+  @override
+  String get rplPrintAll => 'Imprimer le palmarès';
+
+  @override
+  String get rplExcel => 'Excel';
+
+  @override
+  String get rplTabByClass => 'Par classe';
+
+  @override
+  String get rplTabGrid => 'Grille des notes';
+
+  @override
+  String get rplTabLeaders => 'Meilleurs élèves';
+
+  @override
+  String get rplTabBranches => 'Par branche';
+
+  @override
+  String get rplGoTo => 'Aller à :';
+
+  @override
+  String rplClassTitle(String classe) {
+    return 'Classe $classe';
+  }
+
+  @override
+  String rplBlockTitle(String classe, String niveau) {
+    return 'Classe $classe · $niveau';
+  }
+
+  @override
+  String rplBlockAverage(String value) {
+    return 'Moyenne de la classe $value %';
+  }
+
+  @override
+  String rplBlockPassed(int passed, int ranked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      passed,
+      locale: localeName,
+      other: '$passed réussites',
+      one: '1 réussite',
+      zero: 'aucune réussite',
+    );
+    return '$_temp0 sur $ranked élèves classés';
+  }
+
+  @override
+  String rplBlockUnranked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count non classés',
+      one: '1 non classé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rplBlockCeremony => 'Cérémonie';
+
+  @override
+  String get rplBlockPrint => 'Imprimer';
+
+  @override
+  String get rplBlockEmpty => 'Aucun élève classé pour cette étape.';
+
+  @override
+  String rplMentionFrom(int value) {
+    return 'à partir de $value %';
+  }
+
+  @override
+  String rplMentionUnder(int value) {
+    return 'sous $value %';
+  }
+
+  @override
+  String rplPlaceTied(String ordinal) {
+    return '$ordinal ex æquo';
+  }
+
+  @override
+  String get rplDecisionPass => 'Passe';
+
+  @override
+  String get rplDecisionRepeat => 'Double';
+
+  @override
+  String rplUnrankedList(String names) {
+    return 'Non classés (aucune note) : $names';
+  }
+
+  @override
+  String get rplEmptyScopeTitle => 'Aucun élève dans ce périmètre';
+
+  @override
+  String get rplEmptyScopeMessage =>
+      'Vérifiez le périmètre choisi ou la composition des classes.';
+
+  @override
+  String get rplEmptyRankedTitle => 'Aucun élève classé pour cette étape';
+
+  @override
+  String rplEmptyRankedMessage(String selection) {
+    return 'Aucune note n’a encore été saisie pour $selection.';
+  }
+
+  @override
+  String get rplOpenEntry => 'Ouvrir la saisie des notes';
+
+  @override
+  String get rplLoading => 'Chargement du palmarès…';
+
+  @override
+  String get rplDocumentReference => 'Palmarès';
+
+  @override
+  String rplDocumentReferenceNumber(String number) {
+    return 'Palmarès n° $number';
+  }
+
+  @override
+  String get rplGridClassroom => 'Classe';
+
+  @override
+  String get rplGridPrint => 'Imprimer la grille';
+
+  @override
+  String rplGridSortedChip(String branche) {
+    return 'Classé par $branche';
+  }
+
+  @override
+  String rplGridDocumentTitle(String classe) {
+    return 'Grille des notes · Classe $classe';
+  }
+
+  @override
+  String get rplGridMention => 'Mention';
+
+  @override
+  String get rplGridClassAverage => 'Moyenne de la classe';
+
+  @override
+  String get rplGridBestNote => 'meilleure note de la branche';
+
+  @override
+  String rplGridBelow(int count) {
+    return '$count sous 50';
+  }
+
+  @override
+  String get rplGridNoneBelow => 'aucun';
+
+  @override
+  String get rplLeadersTitle => 'Les 10 meilleurs';
+
+  @override
+  String rplLeadersSubtitle(String scope, String cible) {
+    return '$scope · $cible, toutes classes confondues.';
+  }
+
+  @override
+  String rplLeadersCycle(String cycle) {
+    return 'Cycle $cycle';
+  }
+
+  @override
+  String get rplLeadersTopFive => 'Les 5 premiers.';
+
+  @override
+  String get rplLeadersTopThree => 'Les 3 premiers.';
+
+  @override
+  String rplLeadersDocumentTitle(String scope) {
+    return 'Meilleurs élèves · $scope';
+  }
+
+  @override
+  String get rplBranchesTitle => 'Lauréats par branche';
+
+  @override
+  String get rplBranchesSubtitle =>
+      'Moyenne et meilleure note de chaque branche. Touchez une branche pour voir son classement.';
+
+  @override
+  String get rplBranchesOrderBulletin => 'Ordre du bulletin';
+
+  @override
+  String get rplBranchesOrderBest => 'Mieux réussies';
+
+  @override
+  String get rplBranchesOrderWeakest => 'Plus faibles';
+
+  @override
+  String get rplBranchesPickLevelTitle => 'Choisissez un niveau';
+
+  @override
+  String get rplBranchesPickLevelMessage =>
+      'Le classement par branche se lit pour une classe ou un niveau.';
+
+  @override
+  String get rplBranchesShowGrid => 'Voir la grille des notes';
+
+  @override
+  String rplBranchOutOf(String max) {
+    return 'sur $max';
+  }
+
+  @override
+  String rplBranchBelow(int count) {
+    return '$count sous la moitié';
+  }
+
+  @override
+  String rplBranchShowAll(int count) {
+    return 'Voir les $count élèves';
+  }
+
+  @override
+  String get rplBranchShowTop => 'Voir les 10 premiers';
+
+  @override
+  String rplCeremonyHeader(String classe) {
+    return 'Palmarès · Classe $classe';
+  }
+
+  @override
+  String get rplCeremonyQuit => 'Quitter';
+
+  @override
+  String get rplCeremonyProclamation => 'Proclamation';
+
+  @override
+  String get rplCeremonyFirstToLast => 'Du premier au dernier';
+
+  @override
+  String get rplCeremonyLastToFirst => 'Du dernier au premier';
+
+  @override
+  String get rplCeremonyPerStudent => 'Élève par élève';
+
+  @override
+  String get rplCeremonyPerMention => 'Mention par mention';
+
+  @override
+  String get rplCeremonyIncludeBelow => 'Citer aussi les élèves sous le seuil';
+
+  @override
+  String get rplCeremonyStart => 'Commencer';
+
+  @override
+  String get rplCeremonyKeys =>
+      'Espace ou → pour avancer · ← pour revenir · Échap pour quitter';
+
+  @override
+  String get rplCeremonyBack => 'Revenir';
+
+  @override
+  String get rplCeremonyNext => 'Avancer';
+
+  @override
+  String rplCeremonyStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rplCeremonyCongratulations => 'Félicitations aux lauréats';
+
+  @override
+  String get rplCeremonyEnd => 'Fin de la proclamation';
 }
