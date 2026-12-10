@@ -83,8 +83,10 @@ import 'package:school_app_flutter/features/bulletins/data/local/bulletins_local
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_download_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
+import 'package:school_app_flutter/features/palmares/data/palmares_repository_impl.dart';
 import 'package:school_app_flutter/features/palmares/data/resultats_editions_api.dart';
 import 'package:school_app_flutter/features/palmares/data/resultats_editions_repository_impl.dart';
+import 'package:school_app_flutter/features/palmares/domain/repositories/palmares_repository.dart';
 import 'package:school_app_flutter/features/palmares/domain/repositories/resultats_editions_repository.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/fiche_centralisatrice_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_cubit.dart';
@@ -1447,6 +1449,12 @@ Future<void> configureDependencies({
   );
   getIt.registerLazySingleton<ResultatsEditionsRepository>(
     () => ResultatsEditionsRepositoryImpl(
+      api: getIt<ResultatsEditionsApi>(),
+      connectivity: getIt<ConnectivityService>(),
+    ),
+  );
+  getIt.registerLazySingleton<PalmaresRepository>(
+    () => PalmaresRepositoryImpl(
       api: getIt<ResultatsEditionsApi>(),
       connectivity: getIt<ConnectivityService>(),
     ),
