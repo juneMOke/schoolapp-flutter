@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_proclamation.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_ceremony_script.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_text.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/ceremony/palmares_ceremony_motion.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le contenu d'un écran de cérémonie, en grand sur fond bleu profond. Les
@@ -64,12 +65,15 @@ class PalmaresCeremonySlideView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              for (final c in children)
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: AppDimensions.spacingS,
+              for (final (i, c) in children.indexed)
+                PalmaresCeremonyRise(
+                  index: i,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppDimensions.spacingS,
+                    ),
+                    child: c,
                   ),
-                  child: c,
                 ),
             ],
           ),
@@ -80,15 +84,17 @@ class PalmaresCeremonySlideView extends StatelessWidget {
 
   List<Widget> _student(AppLocalizations l10n, PalmaresLine line) {
     final podium = (line.place ?? 99) <= 3;
+    final place = PalmaresText.place(l10n, line.place, line.exAequo);
+    final placeStyle = AppTypography.displayLarge.copyWith(
+      fontSize: AppDimensions.rplCeremonyPlace,
+      color: podium ? AppColors.orDoux : _ink,
+    );
     return [
-      Text(
-        PalmaresText.place(l10n, line.place, line.exAequo),
-        textAlign: TextAlign.center,
-        style: AppTypography.displayLarge.copyWith(
-          fontSize: AppDimensions.rplCeremonyPlace,
-          color: podium ? AppColors.orDoux : _ink,
-        ),
-      ),
+      if (podium)
+        // Les places 1 à 3, en or, luisent doucement (spec §4.10).
+        PalmaresCeremonyGlow(text: place, style: placeStyle)
+      else
+        Text(place, textAlign: TextAlign.center, style: placeStyle),
       _big(_name(line)),
       _medium(
         '${PalmaresText.percent(l10n, line.pourcentage)} · '

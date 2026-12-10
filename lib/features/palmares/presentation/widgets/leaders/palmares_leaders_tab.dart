@@ -4,9 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_proclamation.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_rankings.dart';
 import 'package:school_app_flutter/features/palmares/domain/repositories/palmares_repository.dart';
@@ -17,6 +15,7 @@ import 'package:school_app_flutter/features/palmares/presentation/widgets/tabs/p
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sections/results_podium.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_panel_header.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_buttons.dart';
 
 /// L'onglet Meilleurs élèves (P13, sous `academics.stats.read`) : les 10
 /// premiers du périmètre (du niveau si une classe est choisie), puis les 5
@@ -94,16 +93,10 @@ class _PalmaresLeadersTabState extends State<PalmaresLeadersTab> {
                 ),
                 trailing: BlocBuilder<PalmaresPrintCubit, PalmaresPrintState>(
                   buildWhen: (p, c) => p.busy != c.busy,
-                  builder: (context, print) => OutlinedButton.icon(
+                  builder: (context, print) => PalmaresOutlinedAction(
+                    icon: Icons.print_outlined,
+                    label: l10n.rplBlockPrint,
                     onPressed: print.busy ? null : () => _print(l10n, leaders),
-                    icon: const Icon(Icons.print_outlined),
-                    label: Text(l10n.rplBlockPrint),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.bleuProfond,
-                      minimumSize: const Size(0, AppDimensions.minTouchTarget),
-                      side: const BorderSide(color: AppColors.rtbOutlineButton),
-                      textStyle: AppTextStyles.action,
-                    ),
                   ),
                 ),
                 child: ResultsPodium(
@@ -111,6 +104,7 @@ class _PalmaresLeadersTabState extends State<PalmaresLeadersTab> {
                     for (final s in leaders.principale) palmaresStudentOf(s),
                   ],
                   showClass: true,
+                  countUp: true,
                   seuil: seuil,
                 ),
               ),
@@ -145,6 +139,7 @@ class _PalmaresLeadersTabState extends State<PalmaresLeadersTab> {
     child: ResultsPodium(
       students: [for (final s in group.eleves) palmaresStudentOf(s)],
       showClass: true,
+      countUp: true,
       seuil: seuil,
     ),
   );

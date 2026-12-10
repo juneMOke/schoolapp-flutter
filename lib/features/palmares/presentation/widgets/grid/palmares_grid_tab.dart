@@ -7,7 +7,6 @@ import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/components/results/results_segmented.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_proclamation.dart';
 import 'package:school_app_flutter/features/palmares/domain/repositories/palmares_repository.dart';
@@ -19,6 +18,7 @@ import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/p
 import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_panel_header.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/tabs/palmares_fetch_view.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_buttons.dart';
 
 /// L'onglet Grille des notes (P12) : une classe du périmètre à la fois, la
 /// cible du bandeau ; affichage Notes / % / Les deux, tri par une branche
@@ -160,19 +160,10 @@ class _PalmaresGridTabState extends State<PalmaresGridTab> {
                   ),
                   BlocBuilder<PalmaresPrintCubit, PalmaresPrintState>(
                     buildWhen: (p, c) => p.busy != c.busy,
-                    builder: (context, print) => OutlinedButton.icon(
+                    builder: (context, print) => PalmaresOutlinedAction(
+                      icon: Icons.print_outlined,
+                      label: l10n.rplBlockPrint,
                       onPressed: print.busy ? null : () => _print(l10n),
-                      icon: const Icon(Icons.print_outlined),
-                      label: Text(l10n.rplBlockPrint),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.bleuProfond,
-                        minimumSize: const Size(
-                          0,
-                          AppDimensions.minTouchTarget,
-                        ),
-                        side: const BorderSide(color: AppColors.bleuProfond),
-                        textStyle: AppTextStyles.action,
-                      ),
                     ),
                   ),
                 ],

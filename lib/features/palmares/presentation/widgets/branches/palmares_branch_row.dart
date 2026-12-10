@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/components/results/results_mention.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -66,103 +68,130 @@ class _PalmaresBranchRowState extends State<PalmaresBranchRow> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              InkWell(
-                onTap: () => setState(() => _open = !_open),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: AppDimensions.minTouchTarget,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppDimensions.spacingS,
-                      vertical: AppDimensions.spacingM,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(flex: 3, child: _title(l10n, b)),
-                        const SizedBox(width: AppDimensions.spacingM),
-                        Expanded(
-                          flex: 3,
-                          child: _AverageBar(
-                            value: b.moyenne,
-                            seuil: widget.seuil,
-                            fill: below
-                                ? ResultsMentionLook.ink(null)
-                                : AppColors.bleuArdoise,
-                          ),
+              ResultsHover(
+                builder: (context, hovered) => Material(
+                  color: hovered
+                      ? AppColors.rtbHoverWash
+                      : AppColors.surfaceRaised,
+                  child: InkWell(
+                    onTap: () => setState(() => _open = !_open),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: AppDimensions.minTouchTarget,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppDimensions.spacingS,
+                          vertical: AppDimensions.spacingM,
                         ),
-                        SizedBox(
-                          width: AppDimensions.rplBranchPercent,
-                          child: Text(
-                            PalmaresText.percent(l10n, b.moyenne),
-                            textAlign: TextAlign.end,
-                            style: AppTextStyles.body.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: ink,
+                        child: Row(
+                          children: [
+                            Expanded(flex: 3, child: _title(l10n, b)),
+                            const SizedBox(width: AppDimensions.spacingM),
+                            Expanded(
+                              flex: 3,
+                              // La barre se remplit à l'arrivée (spec §4.10).
+                              child: ResultsGauge(
+                                percent: b.moyenne,
+                                color: below
+                                    ? ResultsMentionLook.ink(null)
+                                    : AppColors.bleuArdoise,
+                                track: AppColors.rtbTrack,
+                                height: AppDimensions.rplBranchBar,
+                                marker: widget.seuil.toDouble(),
+                              ),
                             ),
-                          ),
+                            SizedBox(
+                              width: AppDimensions.rplBranchPercent,
+                              child: Text(
+                                PalmaresText.percent(l10n, b.moyenne),
+                                textAlign: TextAlign.end,
+                                style: AppTextStyles.body.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: ink,
+                                ),
+                              ),
+                            ),
+                            if (!compact) ...[
+                              const SizedBox(width: AppDimensions.spacingL),
+                              Expanded(flex: 3, child: laureates),
+                            ],
+                            const SizedBox(width: AppDimensions.spacingS),
+                            AnimatedRotation(
+                              turns: _open ? 0.5 : 0,
+                              duration: motion ? AppMotion.fast : Duration.zero,
+                              child: const Icon(
+                                Icons.expand_more,
+                                color: AppColors.textMuted,
+                              ),
+                            ),
+                          ],
                         ),
-                        if (!compact) ...[
-                          const SizedBox(width: AppDimensions.spacingL),
-                          Expanded(flex: 3, child: laureates),
-                        ],
-                        const SizedBox(width: AppDimensions.spacingS),
-                        Icon(
-                          _open ? Icons.expand_less : Icons.expand_more,
-                          color: AppColors.textMuted,
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
               ),
-              if (_open)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppDimensions.spacingS,
-                    0,
-                    AppDimensions.spacingS,
-                    AppDimensions.spacingM,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (compact) ...[
-                        laureates,
-                        const SizedBox(height: AppDimensions.spacingS),
-                      ],
-                      PalmaresBranchRanking(
-                        students: ranking,
-                        seuil: widget.seuil,
-                        showClass: widget.showClass,
-                      ),
-                      Wrap(
-                        spacing: AppDimensions.spacingS,
-                        children: [
-                          if (b.classement.length > _preview)
-                            TextButton(
-                              onPressed: () => setState(() => _all = !_all),
-                              style: _link,
-                              child: Text(
-                                _all
-                                    ? l10n.rplBranchShowTop
-                                    : l10n.rplBranchShowAll(
-                                        b.classement.length,
-                                      ),
+              // Le classement se déplie en fondu (spec §4.10).
+              AnimatedSize(
+                duration: motion ? AppMotion.standard : Duration.zero,
+                curve: AppMotion.outCurve,
+                alignment: Alignment.topCenter,
+                child: !_open
+                    ? const SizedBox(width: double.infinity)
+                    : EteeloEntrance(
+                        index: 0,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppDimensions.spacingS,
+                            0,
+                            AppDimensions.spacingS,
+                            AppDimensions.spacingM,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (compact) ...[
+                                laureates,
+                                const SizedBox(height: AppDimensions.spacingS),
+                              ],
+                              PalmaresBranchRanking(
+                                students: ranking,
+                                seuil: widget.seuil,
+                                showClass: widget.showClass,
                               ),
-                            ),
-                          if (widget.onShowGrid != null)
-                            TextButton.icon(
-                              onPressed: widget.onShowGrid,
-                              icon: const Icon(Icons.grid_view_outlined),
-                              label: Text(l10n.rplBranchesShowGrid),
-                              style: _link,
-                            ),
-                        ],
+                              Wrap(
+                                spacing: AppDimensions.spacingS,
+                                children: [
+                                  if (b.classement.length > _preview)
+                                    TextButton(
+                                      onPressed: () =>
+                                          setState(() => _all = !_all),
+                                      style: _link,
+                                      child: Text(
+                                        _all
+                                            ? l10n.rplBranchShowTop
+                                            : l10n.rplBranchShowAll(
+                                                b.classement.length,
+                                              ),
+                                      ),
+                                    ),
+                                  if (widget.onShowGrid != null)
+                                    TextButton.icon(
+                                      onPressed: widget.onShowGrid,
+                                      icon: const Icon(
+                                        Icons.grid_view_outlined,
+                                      ),
+                                      label: Text(l10n.rplBranchesShowGrid),
+                                      style: _link,
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
-                    ],
-                  ),
-                ),
+              ),
             ],
           ),
         );
@@ -250,55 +279,6 @@ class _Laureates extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _AverageBar extends StatelessWidget {
-  final double? value;
-  final int seuil;
-  final Color fill;
-
-  const _AverageBar({
-    required this.value,
-    required this.seuil,
-    required this.fill,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final v = value;
-    final radius = BorderRadius.circular(AppDimensions.rplBranchBar);
-    return LayoutBuilder(
-      builder: (context, c) => SizedBox(
-        height: AppDimensions.rplBranchBar,
-        child: Stack(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                color: AppColors.rtbTrack,
-                borderRadius: radius,
-              ),
-            ),
-            if (v != null)
-              FractionallySizedBox(
-                widthFactor: (v / 100).clamp(0.0, 1.0),
-                child: Container(
-                  decoration: BoxDecoration(color: fill, borderRadius: radius),
-                ),
-              ),
-            Positioned(
-              left: c.maxWidth * seuil / 100,
-              top: 0,
-              bottom: 0,
-              child: Container(
-                width: AppDimensions.rtbDivider,
-                color: AppColors.textMuted,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

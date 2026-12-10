@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/components/results/results_frise_view.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
@@ -17,6 +18,7 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/helpe
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/header/results_breadcrumb.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/header/results_pickers.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_buttons.dart';
 
 /// Le bandeau du palmarès (P1-P4) : titre, statut définitif ou provisoire,
 /// gestes (cérémonie, impression, Excel), listes de temps et de périmètre
@@ -43,6 +45,9 @@ class PalmaresBand extends StatelessWidget {
     this.onOpenEntry,
   });
 
+  /// La part de largeur laissée aux boutons, au-delà de 700.
+  static const _actionsShare = 0.55;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -55,23 +60,27 @@ class PalmaresBand extends StatelessWidget {
         final compact =
             constraints.maxWidth < AppBreakpoints.palmaresCompactMax;
         final actions = Wrap(
+          alignment: compact ? WrapAlignment.start : WrapAlignment.end,
           spacing: AppDimensions.spacingS,
           runSpacing: AppDimensions.spacingS,
           children: [
             if (onCeremony != null)
-              FilledButton.icon(
+              // Le bouton or se soulève et un reflet le traverse au survol.
+              PalmaresGoldAction(
+                icon: Icons.campaign_outlined,
+                label: l10n.rplCeremony,
                 onPressed: onCeremony,
-                icon: const Icon(Icons.campaign_outlined),
-                label: Text(l10n.rplCeremony),
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.orDoux,
-                  foregroundColor: AppColors.bleuProfond,
-                  minimumSize: const Size(0, AppDimensions.minTouchTarget),
-                  textStyle: AppTextStyles.action,
-                ),
               ),
-            _outlined(Icons.print_outlined, l10n.rplPrintAll, onPrint),
-            _outlined(Icons.table_view_outlined, l10n.rplExcel, onExcel),
+            PalmaresOutlinedAction(
+              icon: Icons.print_outlined,
+              label: l10n.rplPrintAll,
+              onPressed: onPrint,
+            ),
+            PalmaresOutlinedAction(
+              icon: Icons.table_view_outlined,
+              label: l10n.rplExcel,
+              onPressed: onExcel,
+            ),
           ],
         );
         final title = Column(
@@ -83,8 +92,12 @@ class PalmaresBand extends StatelessWidget {
               onAsk: onAsk,
             ),
             const SizedBox(height: AppDimensions.spacingXS),
-            Text(
-              l10n.rplHeaderTitle(header.scopeLibelle, header.cibleLibelle),
+            // Le titre se renouvelle quand la question change (§4.10).
+            ResultsTitleSwap(
+              text: l10n.rplHeaderTitle(
+                header.scopeLibelle,
+                header.cibleLibelle,
+              ),
               style: AppTextStyles.pageTitle.copyWith(
                 color: AppColors.bleuProfond,
               ),
@@ -130,7 +143,14 @@ class PalmaresBand extends StatelessWidget {
                   children: [
                     Expanded(child: title),
                     const SizedBox(width: AppDimensions.spacingM),
-                    Flexible(child: actions),
+                    // Largeur naturelle, plafonnée : les boutons restent
+                    // collés à droite.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: constraints.maxWidth * _actionsShare,
+                      ),
+                      child: actions,
+                    ),
                   ],
                 ),
               const SizedBox(height: AppDimensions.spacingM),
@@ -193,19 +213,6 @@ class PalmaresBand extends StatelessWidget {
       soft: soft,
     );
   }
-
-  static Widget _outlined(IconData icon, String label, VoidCallback onTap) =>
-      OutlinedButton.icon(
-        onPressed: onTap,
-        icon: Icon(icon),
-        label: Text(label),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.bleuProfond,
-          minimumSize: const Size(0, AppDimensions.minTouchTarget),
-          side: const BorderSide(color: AppColors.rtbOutlineButton),
-          textStyle: AppTextStyles.action,
-        ),
-      );
 
   static String _captionOf(ResultsFrise frise) =>
       frise.cycles.map((c) => c.libelle).join(' · ');

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grid_hover.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_format.dart';
@@ -180,33 +183,36 @@ class PalmaresBranchHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final b = branch;
-    return Tooltip(
-      message: b.libelle,
-      child: Semantics(
-        button: true,
-        selected: sorted,
-        label: l10n.palmaresGridSortAction(b.libelleCourt),
-        excludeSemantics: true,
-        child: Material(
-          color: sorted
-              ? AppColors.bleuArdoiseSoft
-              : PalmaresGridBox.headerSurface,
-          child: InkWell(
-            onTap: () => onSort(b.ligneId),
-            child: PalmaresGridBox(
-              width: width,
-              height: height,
-              bottom: PalmaresGridBox.headerRule,
-              padding: const EdgeInsets.only(
-                left: AppDimensions.spacingXS,
-                right: AppDimensions.spacingXS,
-                bottom: AppDimensions.spacingS,
-              ),
-              alignment: Alignment.bottomCenter,
-              child: PalmaresHeaderLabel(
-                b.libelle,
-                sub: l10n.palmaresGridMax(PalmaresFormat.score(b.max)),
-                sorted: sorted,
+    return PalmaresGridColumnRegion(
+      ligneId: b.ligneId,
+      child: Tooltip(
+        message: b.libelle,
+        child: Semantics(
+          button: true,
+          selected: sorted,
+          label: l10n.palmaresGridSortAction(b.libelleCourt),
+          excludeSemantics: true,
+          child: Material(
+            color: sorted
+                ? AppColors.bleuArdoiseSoft
+                : PalmaresGridBox.headerSurface,
+            child: InkWell(
+              onTap: () => onSort(b.ligneId),
+              child: PalmaresGridBox(
+                width: width,
+                height: height,
+                bottom: PalmaresGridBox.headerRule,
+                padding: const EdgeInsets.only(
+                  left: AppDimensions.spacingXS,
+                  right: AppDimensions.spacingXS,
+                  bottom: AppDimensions.spacingS,
+                ),
+                alignment: Alignment.bottomCenter,
+                child: PalmaresHeaderLabel(
+                  b.libelle,
+                  sub: l10n.palmaresGridMax(PalmaresFormat.score(b.max)),
+                  sorted: sorted,
+                ),
               ),
             ),
           ),
@@ -217,12 +223,14 @@ class PalmaresBranchHeader extends StatelessWidget {
 }
 
 /// Une case de note dans sa boîte : rosée sous la moitié, teintée quand sa
-/// branche classe la grille.
+/// branche classe la grille, éclairée quand on survole sa ligne ou sa
+/// colonne (spec §4.10).
 class PalmaresGradeBox extends StatelessWidget {
   final PalmaresCase cell;
   final PalmaresBranche branch;
   final PalmaresCellMode mode;
   final bool sorted;
+  final bool rowHovered;
   final double width;
   final double height;
 
@@ -234,17 +242,37 @@ class PalmaresGradeBox extends StatelessWidget {
     required this.sorted,
     required this.width,
     required this.height,
+    this.rowHovered = false,
   });
 
   @override
-  Widget build(BuildContext context) => PalmaresGridBox(
-    width: width,
-    height: height,
-    color: cell.counted && PalmaresGradeCell.isBelow(cell)
-        ? PalmaresTones.belowSurface
-        : sorted
-        ? AppColors.bleuArdoiseSoft
-        : AppColors.surfaceRaised,
-    child: PalmaresGradeCell(cell: cell, headerMax: branch.max, mode: mode),
-  );
+  Widget build(BuildContext context) {
+    final lit =
+        rowHovered ||
+        PalmaresGridHoverScope.of(context)?.column == branch.ligneId;
+    return PalmaresGridColumnRegion(
+      ligneId: branch.ligneId,
+      child: AnimatedContainer(
+        duration: resultsMotion(context) ? AppMotion.fast : Duration.zero,
+        width: width,
+        height: height,
+        color: cell.counted && PalmaresGradeCell.isBelow(cell)
+            ? PalmaresTones.belowSurface
+            : sorted
+            ? AppColors.bleuArdoiseSoft
+            : lit
+            ? AppColors.rtbHoverWash
+            : AppColors.surfaceRaised,
+        child: PalmaresGridBox(
+          width: width,
+          height: height,
+          child: PalmaresGradeCell(
+            cell: cell,
+            headerMax: branch.max,
+            mode: mode,
+          ),
+        ),
+      ),
+    );
+  }
 }

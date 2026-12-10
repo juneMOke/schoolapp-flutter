@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/components/results/results_segmented.dart';
@@ -137,16 +138,23 @@ class _PalmaresBranchesTabState extends State<PalmaresBranchesTab> {
                     grid.classes.map((c) => c.classe).join(' · '),
                     style: AppTextStyles.bodyStrong,
                   ),
-                for (final b in _sorted(grid.branches))
-                  PalmaresBranchRow(
+                // Les lignes arrivent en cascade, rejouée quand l'ordre
+                // change (spec §4.10).
+                for (final (i, b) in _sorted(grid.branches).indexed)
+                  ResultsCascade(
                     key: ValueKey(b.ligneBaremeId),
-                    branch: b,
-                    seuil: data.entete.base.seuil,
-                    showClass: data.entete.classes > 1,
-                    onShowGrid: grid.classes.isEmpty
-                        ? null
-                        : () =>
-                              widget.onShowGrid(grid.classes.first.classroomId),
+                    index: i,
+                    replayKey: _order,
+                    child: PalmaresBranchRow(
+                      branch: b,
+                      seuil: data.entete.base.seuil,
+                      showClass: data.entete.classes > 1,
+                      onShowGrid: grid.classes.isEmpty
+                          ? null
+                          : () => widget.onShowGrid(
+                              grid.classes.first.classroomId,
+                            ),
+                    ),
                   ),
               ],
             ],

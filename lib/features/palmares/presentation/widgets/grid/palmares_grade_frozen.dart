@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grid_hover.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/palmares_grid_cells.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -71,15 +72,24 @@ class PalmaresGradeFrozen extends StatelessWidget {
   final List<PalmaresEleve> rows;
   final PalmaresGradeGeometry geometry;
 
+  /// Rejoue la cascade des lignes (le tri change), comme la partie qui
+  /// défile.
+  final Object? replayKey;
+
   const PalmaresGradeFrozen({
     super.key,
     required this.rows,
     required this.geometry,
+    this.replayKey,
   });
 
-  /// Le fond d'une ligne : blanc, gris clair pour un non classé.
-  static Color rowColor(PalmaresEleve e) =>
-      e.nonClasse ? AppColors.surfaceAlt : AppColors.surfaceRaised;
+  /// Le fond d'une ligne : blanc, gris clair pour un non classé, éclairé
+  /// au survol.
+  static Color _colorOf(PalmaresEleve e, bool hovered) => e.nonClasse
+      ? AppColors.surfaceAlt
+      : hovered
+      ? AppColors.rtbHoverWash
+      : AppColors.surfaceRaised;
 
   @override
   Widget build(BuildContext context) {
@@ -121,28 +131,35 @@ class PalmaresGradeFrozen extends StatelessWidget {
             ),
           ],
         ),
-        for (final eleve in rows)
-          Row(
-            children: [
-              PalmaresGridBox(
-                width: g.placeW,
-                height: g.rowH,
-                color: rowColor(eleve),
-                alignment: Alignment.centerLeft,
-                padding: EdgeInsets.symmetric(
-                  horizontal: g.compact ? AppSpacing.xs : AppSpacing.md,
+        for (final (i, eleve) in rows.indexed)
+          PalmaresGridRowFrame(
+            studentId: eleve.studentId,
+            index: i,
+            replayKey: replayKey,
+            builder: (hovered) => Row(
+              children: [
+                PalmaresGridBox(
+                  width: g.placeW,
+                  height: g.rowH,
+                  color: _colorOf(eleve, hovered),
+                  alignment: Alignment.centerLeft,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: g.compact ? AppSpacing.xs : AppSpacing.md,
+                  ),
+                  child: PalmaresPlaceBadge(eleve: eleve),
                 ),
-                child: PalmaresPlaceBadge(eleve: eleve),
-              ),
-              PalmaresGridBox(
-                width: g.studentW,
-                height: g.rowH,
-                color: rowColor(eleve),
-                alignment: Alignment.centerLeft,
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                child: PalmaresStudentCell(eleve: eleve, showSex: !g.compact),
-              ),
-            ],
+                PalmaresGridBox(
+                  width: g.studentW,
+                  height: g.rowH,
+                  color: _colorOf(eleve, hovered),
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                  ),
+                  child: PalmaresStudentCell(eleve: eleve, showSex: !g.compact),
+                ),
+              ],
+            ),
           ),
         PalmaresGridBox(
           width: g.placeW + g.studentW,

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
@@ -105,21 +107,26 @@ class PalmaresHomeBody extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                PalmaresBand(
-                  proclamation: p,
-                  catalog: catalog,
-                  onAsk: (q) => _ask(context, q),
-                  onPrint: () =>
-                      _print(context, p, question, CashReportFormat.pdf),
-                  onExcel: () =>
-                      _print(context, p, question, CashReportFormat.xlsx),
-                  onCeremony:
-                      question.scope == ResultsScope.classroom &&
-                          single != null &&
-                          single.classes.isNotEmpty
-                      ? () => openPalmaresCeremony(context, p, single)
-                      : null,
-                  onOpenEntry: canEnter ? () => _openEntry(context) : null,
+                // Le bandeau monte à l'arrivée ; la frise suit (§4.10).
+                EteeloEntrance(
+                  index: 0,
+                  duration: AppMotion.entranceSlow,
+                  child: PalmaresBand(
+                    proclamation: p,
+                    catalog: catalog,
+                    onAsk: (q) => _ask(context, q),
+                    onPrint: () =>
+                        _print(context, p, question, CashReportFormat.pdf),
+                    onExcel: () =>
+                        _print(context, p, question, CashReportFormat.xlsx),
+                    onCeremony:
+                        question.scope == ResultsScope.classroom &&
+                            single != null &&
+                            single.classes.isNotEmpty
+                        ? () => openPalmaresCeremony(context, p, single)
+                        : null,
+                    onOpenEntry: canEnter ? () => _openEntry(context) : null,
+                  ),
                 ),
                 const SizedBox(height: AppDimensions.spacingL),
                 BlocBuilder<PalmaresViewCubit, PalmaresViewState>(
@@ -136,7 +143,15 @@ class PalmaresHomeBody extends StatelessWidget {
                           onChanged: context.read<PalmaresViewCubit>().open,
                         ),
                         const SizedBox(height: AppDimensions.spacingM),
-                        _tab(context, l10n, p, tab, view, canEnter),
+                        // Une autre vue, ou une autre question : le contenu
+                        // rejoue son arrivée (podium, groupes, lignes).
+                        KeyedSubtree(
+                          key: ValueKey((tab, question)),
+                          child: EteeloEntrance(
+                            index: 1,
+                            child: _tab(context, l10n, p, tab, view, canEnter),
+                          ),
+                        ),
                       ],
                     );
                   },

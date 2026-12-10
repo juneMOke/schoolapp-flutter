@@ -21,12 +21,17 @@ class ResultsPodiumStep extends StatelessWidget {
   final bool showClass;
   final bool compact;
 
+  /// Le pourcentage compte jusqu'à sa valeur à l'arrivée (palmarès, spec
+  /// §4.10). Désactivé par défaut.
+  final bool countUp;
+
   const ResultsPodiumStep({
     super.key,
     required this.student,
     required this.medal,
     required this.showClass,
     required this.compact,
+    this.countUp = false,
   });
 
   static const _medals = [
@@ -105,15 +110,20 @@ class ResultsPodiumStep extends StatelessWidget {
       ],
     );
     final delta = student.deltaPts;
-    final pct = Text(
-      '${ResultsFormat.whole(student.pourcentage)}%',
-      style: AppTextStyles.sectionTitle.copyWith(
-        fontSize: AppDimensions.rtbPodiumScore,
-        color: AppColors.textPrimary,
-        fontWeight: FontWeight.w800,
-        fontFeatures: const [FontFeature.tabularFigures()],
-      ),
+    final pctStyle = AppTextStyles.sectionTitle.copyWith(
+      fontSize: AppDimensions.rtbPodiumScore,
+      color: AppColors.textPrimary,
+      fontWeight: FontWeight.w800,
+      fontFeatures: const [FontFeature.tabularFigures()],
     );
+    final pct = countUp
+        ? ResultsCount(
+            value: student.pourcentage,
+            format: (v) => '${ResultsFormat.whole(v)}%',
+            style: pctStyle,
+            empty: '${ResultsFormat.whole(null)}%',
+          )
+        : Text('${ResultsFormat.whole(student.pourcentage)}%', style: pctStyle);
     // Côte à côte sur une marche ; l'écart sous le pourcentage au téléphone,
     // où la ligne partage sa largeur avec le nom.
     final score = compact

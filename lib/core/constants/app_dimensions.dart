@@ -2343,6 +2343,12 @@ class AppDimensions {
   static const rplGridMention = 150.0;
   static const rplCeremonyMaxWidth = 720.0;
   static const rplCeremonyPlace = 96.0;
+
+  /// Cérémonie : montée d'un élément (en dp), son grossissement de départ,
+  /// et le flou de la lueur dorée des places 1 à 3 (au plus fort).
+  static const rplCeremonyRise = 18.0;
+  static const rplCeremonyRiseScale = 0.94;
+  static const rplCeremonyGlowBlur = 28.0;
   static const rclScoreColumn = 84.0;
   static const rclAverageColumn = 120.0;
   static const rclAverageBarWidth = 64.0;

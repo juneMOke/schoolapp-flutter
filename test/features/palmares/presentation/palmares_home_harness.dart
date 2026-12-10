@@ -170,8 +170,16 @@ class PalmaresHomeHarness {
     String query = '',
     Size size = const Size(1440, 3200),
     double textScale = 1.0,
+    bool reduceMotion = false,
   }) async {
     tester.view.physicalSize = size;
+    if (reduceMotion) {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+    }
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
     if (textScale != 1.0) {

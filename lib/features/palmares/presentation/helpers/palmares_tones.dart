@@ -14,6 +14,11 @@ abstract final class PalmaresTones {
   /// adoucie (maquette).
   static const groupRuleAlpha = 0.35;
 
+  /// La lueur des places 1 à 3 en cérémonie : opacité de l'or au plus bas,
+  /// et ce qu'elle gagne au plus fort de la respiration.
+  static const glowAlphaMin = 0.25;
+  static const glowAlphaSpan = 0.45;
+
   static bool isBelow(double? percent) =>
       percent != null && percent < halfPercent;
 }

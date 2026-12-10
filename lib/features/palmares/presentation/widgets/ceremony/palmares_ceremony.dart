@@ -142,10 +142,16 @@ class _PalmaresCeremonyState extends State<PalmaresCeremony> {
                 ),
               ),
               if (slides != null)
-                LinearProgressIndicator(
-                  value: (_index + 1) / slides.length,
-                  color: AppColors.orDoux,
-                  backgroundColor: AppColors.stateHoverOnDark,
+                // La barre de progression avance (spec §4.10).
+                TweenAnimationBuilder<double>(
+                  tween: Tween(end: (_index + 1) / slides.length),
+                  duration: motion ? AppMotion.standard : Duration.zero,
+                  curve: AppMotion.outCurve,
+                  builder: (context, value, _) => LinearProgressIndicator(
+                    value: value,
+                    color: AppColors.orDoux,
+                    backgroundColor: AppColors.stateHoverOnDark,
+                  ),
                 ),
               Expanded(
                 child: slides == null

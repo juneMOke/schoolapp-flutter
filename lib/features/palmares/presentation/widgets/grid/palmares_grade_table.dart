@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_mention.dart';
-import 'package:school_app_flutter/core/components/results/results_status.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_min_width_scroll.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_format.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grade_cells.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grade_frozen.dart';
-import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_tones.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grade_row.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grid_hover.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/palmares_grid_cells.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -20,7 +18,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// maximum de l'élève, %, Mention au-delà de 1240, pied « Moyenne de la
 /// classe ». Rendu de la maquette v-grille : en-têtes gris froid, filet
 /// bleu profond, noms entiers.
-class PalmaresGradeTable extends StatelessWidget {
+class PalmaresGradeTable extends StatefulWidget {
   final Palmares palmares;
   final PalmaresCellMode mode;
   final String? sortedLigneId;
@@ -33,6 +31,23 @@ class PalmaresGradeTable extends StatelessWidget {
     required this.sortedLigneId,
     required this.onSort,
   });
+
+  @override
+  State<PalmaresGradeTable> createState() => _PalmaresGradeTableState();
+}
+
+class _PalmaresGradeTableState extends State<PalmaresGradeTable> {
+  final _hover = PalmaresGridHover();
+
+  @override
+  void dispose() {
+    _hover.dispose();
+    super.dispose();
+  }
+
+  Palmares get palmares => widget.palmares;
+  PalmaresCellMode get mode => widget.mode;
+  String? get sortedLigneId => widget.sortedLigneId;
 
   /// L'ordre du serveur ; trié par une branche, le meilleur % d'abord, les
   /// cases non comptées en dernier, l'ordre du serveur pour départager.
@@ -55,8 +70,10 @@ class PalmaresGradeTable extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      LayoutBuilder(builder: (context, c) => _table(context, c.maxWidth));
+  Widget build(BuildContext context) => PalmaresGridHoverScope(
+    hover: _hover,
+    child: LayoutBuilder(builder: (context, c) => _table(context, c.maxWidth)),
+  );
 
   Widget _table(BuildContext context, double width) {
     final l10n = AppLocalizations.of(context)!;
@@ -112,7 +129,7 @@ class PalmaresGradeTable extends StatelessWidget {
                   sorted: b.ligneId == sortedLigneId,
                   width: bw,
                   height: headH,
-                  onSort: onSort,
+                  onSort: widget.onSort,
                 ),
               PalmaresGridBox(
                 width: tw,
@@ -147,73 +164,27 @@ class PalmaresGradeTable extends StatelessWidget {
                 ),
             ],
           ),
-          for (final eleve in rows)
-            if (eleve.nonClasse)
-              // Un non classé : une seule case sur toute la largeur.
-              PalmaresGridBox(
-                width: needed * stretch,
-                height: rowH,
-                color: PalmaresGradeFrozen.rowColor(eleve),
-                alignment: Alignment.centerLeft,
-                padding: cellPadding,
-                child: Text(
-                  l10n.rplGridUnranked(entete.porteeLibelle),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _muted,
+          for (final (i, eleve) in rows.indexed)
+            PalmaresGridRowFrame(
+              studentId: eleve.studentId,
+              index: i,
+              replayKey: sortedLigneId,
+              builder: (hovered) => PalmaresGradeRow(
+                eleve: eleve,
+                branches: branches,
+                mode: mode,
+                sortedLigneId: sortedLigneId,
+                porteeLibelle: entete.porteeLibelle,
+                columns: PalmaresGradeColumns(
+                  branch: bw,
+                  total: tw,
+                  percent: pw,
+                  mention: mw,
                 ),
-              )
-            else
-              Row(
-                children: [
-                  for (final b in branches)
-                    PalmaresGradeBox(
-                      cell: eleve.caseOf(b.ligneId),
-                      branch: b,
-                      mode: mode,
-                      sorted: b.ligneId == sortedLigneId,
-                      width: bw,
-                      height: rowH,
-                    ),
-                  PalmaresGridBox(
-                    width: tw,
-                    height: rowH,
-                    color: AppColors.surfaceRaised,
-                    child: _totalCell(eleve),
-                  ),
-                  PalmaresGridBox(
-                    width: pw,
-                    height: rowH,
-                    color: AppColors.surfaceRaised,
-                    alignment: Alignment.centerRight,
-                    padding: cellPadding,
-                    child: Text(
-                      eleve.pourcentage == null
-                          ? PalmaresFormat.dash
-                          : l10n.palmaresPercentValue(
-                              eleve.pourcentage!.round().toString(),
-                            ),
-                      style: _figures(
-                        PalmaresTones.isBelow(eleve.pourcentage)
-                            ? PalmaresTones.belowInk
-                            : AppColors.bleuProfond,
-                        FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  if (showMention)
-                    PalmaresGridBox(
-                      width: mw,
-                      height: rowH,
-                      color: AppColors.surfaceRaised,
-                      child: eleve.pourcentage == null
-                          ? Text(PalmaresFormat.dash, style: _muted)
-                          : ResultsStatusTag(
-                              look: ResultsMentionLook.tag(l10n, eleve.mention),
-                            ),
-                    ),
-                ],
+                height: rowH,
+                hovered: hovered,
               ),
+            ),
           Row(
             children: [
               for (final b in branches)
@@ -235,7 +206,10 @@ class PalmaresGradeTable extends StatelessWidget {
                       : l10n.palmaresPercentValue(
                           entete.moyenneClasse!.round().toString(),
                         ),
-                  style: _figures(AppColors.bleuProfond, FontWeight.w700),
+                  style: PalmaresGradeRow.figures(
+                    AppColors.bleuProfond,
+                    FontWeight.w700,
+                  ),
                 ),
               ),
             ],
@@ -247,7 +221,7 @@ class PalmaresGradeTable extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PalmaresGradeFrozen(rows: rows, geometry: g),
+        PalmaresGradeFrozen(rows: rows, geometry: g, replayKey: sortedLigneId),
         Expanded(
           child: EteeloMinWidthScroll(
             minWidth: needed,
@@ -259,32 +233,4 @@ class PalmaresGradeTable extends StatelessWidget {
       ],
     );
   }
-
-  /// « 343 » en gras, « /440 » dessous : le total sur le maximum **de
-  /// l'élève** (une branche dispensée le baisse).
-  static Widget _totalCell(PalmaresEleve e) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(
-        PalmaresFormat.score(e.total),
-        style: _figures(AppColors.textPrimary, FontWeight.w700),
-      ),
-      if (e.total != null && e.max != null)
-        Text(
-          '/${PalmaresFormat.score(e.max)}',
-          style: AppTypography.labelSmall.copyWith(color: AppColors.textMuted),
-        ),
-    ],
-  );
-
-  static final _muted = AppTypography.labelLarge.copyWith(
-    color: AppColors.textMuted,
-  );
-
-  static TextStyle _figures(Color color, FontWeight weight) =>
-      AppTypography.labelLarge.copyWith(
-        color: color,
-        fontWeight: weight,
-        fontFeatures: const [FontFeature.tabularFigures()],
-      );
 }

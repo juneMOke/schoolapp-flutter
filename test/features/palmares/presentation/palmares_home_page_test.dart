@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/ceremony/palmares_ceremony_motion.dart';
 
 import '../../../test_helpers/reference_formats.dart';
 import 'palmares_home_harness.dart';
@@ -72,12 +73,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Distinction'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.space);
-    await tester.pumpAndSettle();
+    // La 1re place luit en boucle (spec §4.10) : l'écran ne se « pose »
+    // jamais, on laisse passer l'arrivée de ses éléments.
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('TSHALA KASONGO Sarah'), findsOneWidget);
     expect(find.text('1 / 2'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
     expect(find.text('Commencer'), findsNothing);
     expect(find.text('Par classe'), findsOneWidget);
+  });
+
+  testWidgets('réduire les animations : la cérémonie ne luit pas, '
+      'l’écran se pose', (tester) async {
+    await h.pump(tester, reduceMotion: true);
+    await tester.tap(find.text('Cérémonie').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Commencer'));
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    // Sans animation, rien ne boucle : l'écran se pose.
+    await tester.pumpAndSettle();
+    expect(find.text('TSHALA KASONGO Sarah'), findsOneWidget);
+    expect(find.byType(PalmaresCeremonyGlow), findsOneWidget);
+    expect(tester.hasRunningAnimations, isFalse);
   });
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/components/results/results_mention.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -145,80 +147,85 @@ class PalmaresLineRow extends StatelessWidget {
             color: AppColors.textPrimary,
           ),
         );
-        return Container(
-          constraints: const BoxConstraints(
-            minHeight: AppDimensions.minTouchTarget,
-          ),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppDimensions.spacingXS,
-            vertical: AppDimensions.spacingXS,
-          ),
-          decoration: const BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: AppColors.border,
-                width: AppDimensions.rtbDivider,
+        // La ligne s'éclaire au survol (spec §4.10).
+        return ResultsHover(
+          builder: (context, hovered) => AnimatedContainer(
+            duration: resultsMotion(context) ? AppMotion.fast : Duration.zero,
+            constraints: const BoxConstraints(
+              minHeight: AppDimensions.minTouchTarget,
+            ),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.spacingXS,
+              vertical: AppDimensions.spacingXS,
+            ),
+            decoration: BoxDecoration(
+              color: hovered ? AppColors.rtbHoverWash : null,
+              border: const Border(
+                bottom: BorderSide(
+                  color: AppColors.border,
+                  width: AppDimensions.rtbDivider,
+                ),
               ),
             ),
-          ),
-          child: Row(
-            children: [
-              SizedBox(
-                width: narrow
-                    ? AppDimensions.rclPlaceColumn
-                    : AppDimensions.rplPlaceColumn,
-                child: Text(
-                  PalmaresText.place(l10n, place, line.exAequo),
-                  style: AppTextStyles.body.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: podium
-                        ? AppColors.terreCuiteInk
-                        : AppColors.textSecondary,
+            child: Row(
+              children: [
+                SizedBox(
+                  width: narrow
+                      ? AppDimensions.rclPlaceColumn
+                      : AppDimensions.rplPlaceColumn,
+                  child: Text(
+                    PalmaresText.place(l10n, place, line.exAequo),
+                    style: AppTextStyles.body.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: podium
+                          ? AppColors.terreCuiteInk
+                          : AppColors.textSecondary,
+                    ),
                   ),
                 ),
-              ),
-              PersonAvatar(
-                firstName: eleve.prenom ?? '',
-                lastName: eleve.nom,
-                personId: eleve.studentId,
-                studentPhotoOf: eleve.studentId,
-                size: AppDimensions.rplLineAvatar,
-              ),
-              const SizedBox(width: AppDimensions.spacingM),
-              Expanded(
-                child: narrow && decision != null
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          name,
-                          Text(
-                            PalmaresText.decision(l10n, decision),
-                            style: AppTextStyles.caption.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: _decisionInk(decision),
-                            ),
-                          ),
-                        ],
-                      )
-                    : name,
-              ),
-              const SizedBox(width: AppDimensions.spacingS),
-              Text(
-                PalmaresText.percent(l10n, line.pourcentage),
-                style: AppTextStyles.body.copyWith(
-                  fontWeight: FontWeight.w700,
-                  // Navy pour toute mention, rouge sous le seuil (maquette).
-                  color: line.mention == null
-                      ? ResultsMentionLook.ink(null)
-                      : AppColors.bleuProfond,
+                PersonAvatar(
+                  firstName: eleve.prenom ?? '',
+                  lastName: eleve.nom,
+                  personId: eleve.studentId,
+                  studentPhotoOf: eleve.studentId,
+                  size: AppDimensions.rplLineAvatar,
                 ),
-              ),
-              if (!narrow && decision != null) ...[
                 const SizedBox(width: AppDimensions.spacingM),
-                _DecisionPill(decision: decision),
+                Expanded(
+                  child: narrow && decision != null
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            name,
+                            Text(
+                              PalmaresText.decision(l10n, decision),
+                              style: AppTextStyles.caption.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: _decisionInk(decision),
+                              ),
+                            ),
+                          ],
+                        )
+                      : name,
+                ),
+                const SizedBox(width: AppDimensions.spacingS),
+                Text(
+                  PalmaresText.percent(l10n, line.pourcentage),
+                  style: AppTextStyles.body.copyWith(
+                    fontWeight: FontWeight.w700,
+                    // Navy pour toute mention, rouge sous le seuil (maquette).
+                    color: line.mention == null
+                        ? ResultsMentionLook.ink(null)
+                        : AppColors.bleuProfond,
+                  ),
+                ),
+                if (!narrow && decision != null) ...[
+                  const SizedBox(width: AppDimensions.spacingM),
+                  _DecisionPill(decision: decision),
+                ],
               ],
-            ],
+            ),
           ),
         );
       },

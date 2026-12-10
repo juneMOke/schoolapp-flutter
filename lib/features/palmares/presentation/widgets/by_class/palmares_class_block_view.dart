@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/components/results/results_status.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -13,6 +15,7 @@ import 'package:school_app_flutter/features/results_dashboard/domain/entities/re
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sections/results_podium.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_buttons.dart';
 
 /// Le bloc d'une classe (P10) : titre, chiffres et statut de la classe,
 /// gestes Imprimer et Cérémonie, podium des trois premiers, liste groupée
@@ -48,18 +51,17 @@ class PalmaresClassBlockView extends StatelessWidget {
             spacing: AppDimensions.spacingS,
             runSpacing: AppDimensions.spacingS,
             children: [
-              _action(Icons.print_outlined, l10n.rplBlockPrint, onPrint),
+              PalmaresOutlinedAction(
+                icon: Icons.print_outlined,
+                label: l10n.rplBlockPrint,
+                onPressed: onPrint,
+              ),
               if (ranked.isNotEmpty)
-                FilledButton.icon(
+                // Le bouton or : un reflet passe au survol (spec §4.10).
+                PalmaresGoldAction(
+                  icon: Icons.campaign_outlined,
+                  label: l10n.rplBlockCeremony,
                   onPressed: onCeremony,
-                  icon: const Icon(Icons.campaign_outlined),
-                  label: Text(l10n.rplBlockCeremony),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.orDoux,
-                    foregroundColor: AppColors.bleuProfond,
-                    minimumSize: const Size(0, AppDimensions.minTouchTarget),
-                    textStyle: AppTextStyles.action,
-                  ),
                 ),
             ],
           );
@@ -98,10 +100,19 @@ class PalmaresClassBlockView extends StatelessWidget {
                   students: [for (final l in ranked.take(3)) _student(l)],
                   showClass: false,
                   seuil: seuil,
+                  countUp: true,
                 ),
-                for (final group in PalmaresText.groups(ranked)) ...[
+                // Les groupes apparaissent l'un après l'autre, après le
+                // podium (spec §4.10 : 0,55 s, décalés de 120 ms).
+                for (final (i, group) in PalmaresText.groups(
+                  ranked,
+                ).indexed) ...[
                   const SizedBox(height: AppDimensions.spacingL),
-                  PalmaresMentionGroup(group: group, seuil: seuil),
+                  EteeloEntrance(
+                    index: (i + 2) * 2,
+                    duration: AppMotion.entranceSlow,
+                    child: PalmaresMentionGroup(group: group, seuil: seuil),
+                  ),
                 ],
               ],
               if (unranked.isNotEmpty) ...[
@@ -222,17 +233,4 @@ class PalmaresClassBlockView extends StatelessWidget {
     exAequo: l.exAequo,
     pourcentage: l.pourcentage,
   );
-
-  static Widget _action(IconData icon, String label, VoidCallback onTap) =>
-      OutlinedButton.icon(
-        onPressed: onTap,
-        icon: Icon(icon),
-        label: Text(label),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.bleuProfond,
-          minimumSize: const Size(0, AppDimensions.minTouchTarget),
-          side: const BorderSide(color: AppColors.rtbOutlineButton),
-          textStyle: AppTextStyles.action,
-        ),
-      );
 }
