@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -16,11 +17,17 @@ class ResultsHistogram extends StatelessWidget {
   final int seuil;
   final ValueChanged<ResultsBucket> onPick;
 
+  /// « seuil 50 % » : un trait pointillé entre la dernière tranche sous le
+  /// seuil et la première au-dessus (Résultats par classe). Sans libellé,
+  /// pas de trait (tableau de bord).
+  final String? thresholdLabel;
+
   const ResultsHistogram({
     super.key,
     required this.buckets,
     required this.seuil,
     required this.onPick,
+    this.thresholdLabel,
   });
 
   static const _good = 70;
@@ -37,99 +44,153 @@ class ResultsHistogram extends StatelessWidget {
     final most = buckets.fold<int>(0, (m, b) => b.eleves > m ? b.eleves : m);
     final near = buckets.where((b) => b.procheReussite).toList();
     final motion = resultsMotion(context);
+    final split = buckets.indexWhere((b) => !b.below(seuil));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SizedBox(
           height:
               AppDimensions.rtbHistogramHeight + AppDimensions.rtbChartAxis * 2,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+          child: Stack(
             children: [
-              for (final b in buckets)
-                Expanded(
-                  child: Semantics(
-                    button: b.eleves > 0,
-                    label: l10n.rtbHistogramBar(b.tranche, b.eleves),
-                    child: InkWell(
-                      onTap: b.eleves > 0 ? () => onPick(b) : null,
-                      borderRadius: BorderRadius.circular(
-                        AppDimensions.rtbHistogramBarRadius,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppDimensions.spacingXS / 2,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Text(
-                              '${b.eleves}',
-                              style: AppTextStyles.caption.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.textPrimary,
-                              ),
+              Positioned.fill(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    for (final b in buckets)
+                      Expanded(
+                        child: Semantics(
+                          button: b.eleves > 0,
+                          label: l10n.rtbHistogramBar(b.tranche, b.eleves),
+                          child: InkWell(
+                            onTap: b.eleves > 0 ? () => onPick(b) : null,
+                            borderRadius: BorderRadius.circular(
+                              AppDimensions.rtbHistogramBarRadius,
                             ),
-                            const SizedBox(height: AppDimensions.spacingXS),
-                            ResultsHover(
-                              builder: (context, hovered) =>
-                                  TweenAnimationBuilder<double>(
-                                    tween: Tween(begin: motion ? 0 : 1, end: 1),
-                                    duration: motion
-                                        ? AppMotion.entranceSlow
-                                        : Duration.zero,
-                                    curve: AppMotion.outCurve,
-                                    builder: (context, f, _) => Container(
-                                      height: most == 0
-                                          ? AppDimensions.rtbHistogramMinBar
-                                          : (AppDimensions.rtbHistogramHeight *
-                                                    b.eleves /
-                                                    most *
-                                                    f)
-                                                .clamp(
-                                                  AppDimensions
-                                                      .rtbHistogramMinBar,
-                                                  AppDimensions
-                                                      .rtbHistogramHeight,
-                                                ),
-                                      decoration: BoxDecoration(
-                                        // La barre survolée s'éclaircit.
-                                        color: hovered && b.eleves > 0
-                                            ? _colorOf(b).withValues(alpha: 0.7)
-                                            : _colorOf(b),
-                                        borderRadius:
-                                            const BorderRadius.vertical(
-                                              top: Radius.circular(
-                                                AppDimensions
-                                                    .rtbHistogramBarRadius,
-                                              ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppDimensions.spacingXS / 2,
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    '${b.eleves}',
+                                    style: AppTextStyles.caption.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.textPrimary,
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: AppDimensions.spacingXS,
+                                  ),
+                                  ResultsHover(
+                                    builder: (context, hovered) =>
+                                        TweenAnimationBuilder<double>(
+                                          tween: Tween(
+                                            begin: motion ? 0 : 1,
+                                            end: 1,
+                                          ),
+                                          duration: motion
+                                              ? AppMotion.entranceSlow
+                                              : Duration.zero,
+                                          curve: AppMotion.outCurve,
+                                          builder: (context, f, _) => Container(
+                                            height: most == 0
+                                                ? AppDimensions
+                                                      .rtbHistogramMinBar
+                                                : (AppDimensions
+                                                              .rtbHistogramHeight *
+                                                          b.eleves /
+                                                          most *
+                                                          f)
+                                                      .clamp(
+                                                        AppDimensions
+                                                            .rtbHistogramMinBar,
+                                                        AppDimensions
+                                                            .rtbHistogramHeight,
+                                                      ),
+                                            decoration: BoxDecoration(
+                                              // La barre survolée s'éclaircit.
+                                              color: hovered && b.eleves > 0
+                                                  ? _colorOf(
+                                                      b,
+                                                    ).withValues(alpha: 0.7)
+                                                  : _colorOf(b),
+                                              borderRadius:
+                                                  const BorderRadius.vertical(
+                                                    top: Radius.circular(
+                                                      AppDimensions
+                                                          .rtbHistogramBarRadius,
+                                                    ),
+                                                  ),
                                             ),
+                                          ),
+                                        ),
+                                  ),
+                                  const SizedBox(
+                                    height: AppDimensions.spacingXS,
+                                  ),
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      b.tranche,
+                                      style: AppTextStyles.caption.copyWith(
+                                        color: AppColors.textSecondary,
                                       ),
                                     ),
                                   ),
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      '${ResultsFormat.whole(b.part)} %',
+                                      style: AppTextStyles.caption.copyWith(
+                                        color: AppColors.textMuted,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                            const SizedBox(height: AppDimensions.spacingXS),
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                b.tranche,
-                                style: AppTextStyles.caption.copyWith(
-                                  color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              if (thresholdLabel != null && split > 0)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        final x = box.maxWidth * split / buckets.length;
+                        return Stack(
+                          children: [
+                            Positioned(
+                              left: x,
+                              top: AppDimensions.spacingM,
+                              bottom: AppDimensions.rtbChartAxis * 2,
+                              width: AppDimensions.rclProgressLine / 2,
+                              child: const CustomPaint(
+                                painter: DashedRRectPainter(
+                                  color: AppColors.rtbFail,
+                                  borderRadius: BorderRadius.zero,
                                 ),
                               ),
                             ),
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
+                            Positioned(
+                              left: x + AppDimensions.spacingXS,
+                              top: 0,
                               child: Text(
-                                '${ResultsFormat.whole(b.part)} %',
+                                thresholdLabel!,
                                 style: AppTextStyles.caption.copyWith(
-                                  color: AppColors.textMuted,
+                                  color: AppColors.rtbDownInk,
                                 ),
                               ),
                             ),
                           ],
-                        ),
-                      ),
+                        );
+                      },
                     ),
                   ),
                 ),

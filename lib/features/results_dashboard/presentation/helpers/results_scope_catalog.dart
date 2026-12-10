@@ -105,6 +105,17 @@ class ResultsScopeCatalog {
     return null;
   }
 
+  /// Remonte d'une classe à son niveau et son cycle.
+  ResultsScopePath pathOfClassroom(String? classroomId) {
+    final room = _find(classrooms, classroomId);
+    final level = _find(levels, room?.parentId);
+    return (
+      cycleId: level?.parentId,
+      levelId: room?.parentId,
+      classroomId: room?.id,
+    );
+  }
+
   /// Remonte du périmètre à ses parents.
   ResultsScopePath pathOf(ResultsQuestion question) {
     switch (question.scope) {
