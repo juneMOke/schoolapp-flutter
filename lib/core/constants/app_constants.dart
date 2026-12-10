@@ -609,6 +609,31 @@ class AppConstants {
   static const Duration bulletinsCloturePoll = Duration(seconds: 2);
   static const Duration bulletinsCloturePollMax = Duration(seconds: 30);
 
+  // ─── Résultats ▸ Résultats par classe (contrat RESULTATS_CLASSE, 2026-12-10) ───
+  /// La page d'une classe sur une cible (`classroomId`, `cibleKey` opaque,
+  /// facultative : le serveur choisit la cible par défaut). ETag/304.
+  static const String classResultsEndpoint =
+      '/api/v1/academics/resultats-classe';
+
+  /// La fiche d'un élève de la classe sur la même cible.
+  static const String classResultsStudentEndpoint =
+      '/api/v1/academics/resultats-classe/eleves/{studentId}';
+
+  /// Le classement imprimé (pièce CL, numérotée) et le même tableau en .xlsx.
+  static const String classResultsPdfEndpoint =
+      '/api/v1/academics/resultats-classe.pdf';
+  static const String classResultsXlsxEndpoint =
+      '/api/v1/academics/resultats-classe.xlsx';
+
+  /// Le bulletin de l'élève : scellé s'il en existe un, sinon provisoire
+  /// (`X-Document-Status`).
+  static const String classResultsBulletinEndpoint =
+      '/api/v1/academics/resultats-classe/eleves/{studentId}/bulletin.pdf';
+
+  /// La feuille d'évolution de l'année (pièce FE, numérotée).
+  static const String classResultsEvolutionEndpoint =
+      '/api/v1/academics/resultats-classe/eleves/{studentId}/evolution.pdf';
+
   // ─── Résultats ▸ Tableau de bord (contrat RESULTATS_TABLEAU, 2026-12-08) ───
   /// La page entière, calculée par le serveur : `academicYearId`, `cibleKey`
   /// (clé opaque, jamais décodée), `scope`, `scopeId`. ETag/304.

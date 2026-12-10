@@ -1,0 +1,64 @@
+{
+  "entete": {
+    "anneeScolaire": "2026-2027", "academicYearId": "y1",
+    "classroomId": "k7a", "classe": "7e A", "levelId": "l7", "niveau": "7ème (CTEB)",
+    "cycleId": "c1", "cycle": "Éducation de base",
+    "rythme": "TRIMESTER",
+    "cibleKey": "TRIMESTER:PERIODE:2", "cibleCode": "T2", "cibleLibelle": "2ème trimestre",
+    "cibleStatut": "PROVISOIRE", "provisoire": true,
+    "motifs": [
+      { "code": "EXAMEN_INCOMPLET", "cibleKey": "TRIMESTER:PERIODE:2", "libelle": "2ème trimestre", "saisis": 5, "total": 8 },
+      { "code": "UN_CODE_FUTUR" }
+    ],
+    "ciblesOffertes": [
+      { "cibleKey": "TRIMESTER:PERIODE:1", "code": "T1", "libelle": "1er trimestre", "statut": "CLOTUREE" },
+      { "cibleKey": "TRIMESTER:PERIODE:2", "code": "T2", "libelle": "2ème trimestre", "statut": "PROVISOIRE" },
+      { "cibleKey": "TRIMESTER:SOUS_PERIODE:6", "code": "P6", "libelle": "6ème période", "statut": "A_VENIR" },
+      { "cibleKey": "ANNEE", "code": null, "libelle": "Année entière", "statut": "PROVISOIRE" }
+    ],
+    "vide": false, "seuil": 50,
+    "effectif": 11, "elevesClasses": 10,
+    "moyenne": 57.12, "tauxReussite": 60.00, "reussites": 6, "echecs": 4,
+    "placeNiveau": { "place": 2, "exAequo": false, "classes": 3, "moyenneNiveau": 58.10 },
+    "comparaison": { "cibleKey": "TRIMESTER:PERIODE:1", "code": "T1", "libelle": "1er trimestre", "moyenneDeltaPts": 2.04, "tauxDeltaPts": -5.00 },
+    "aujourdhui": "2027-04-15", "situationAt": "2027-04-15T09:12:03Z"
+  },
+  "frise": {
+    "rythme": "TRIMESTER", "uniteCloture": "PERIODE", "cycles": [],
+    "groupes": [
+      { "cibleKey": "TRIMESTER:PERIODE:2", "libelle": "2ème trimestre", "statut": "PROVISOIRE", "moyenne": 57.12, "tauxReussite": 60.0, "selectionnable": true,
+        "cases": [
+          { "cibleKey": "TRIMESTER:SOUS_PERIODE:3", "code": "P3", "libelle": "3ème période", "statut": "CLOTUREE", "moyenne": 58.0, "tauxReussite": 70.0, "selectionnable": true },
+          { "cibleKey": "TRIMESTER:SOUS_PERIODE:4", "code": "P4", "libelle": "4ème période", "statut": "CLOTUREE", "moyenne": 55.0, "tauxReussite": 50.0, "selectionnable": true }
+        ] }
+    ]
+  },
+  "repartition": [ { "tranche": "40-49", "min": 40, "max": 50, "eleves": 4, "part": 40.00, "procheReussite": true } ],
+  "colonnes": [
+    { "cle": "TRIMESTER:SOUS_PERIODE:3", "type": "SOUS_PERIODE", "code": "P3", "libelle": "3ème période", "statut": "CLOTUREE", "fige": true },
+    { "cle": "TRIMESTER:SOUS_PERIODE:4", "type": "SOUS_PERIODE", "code": "P4", "libelle": "4ème période", "statut": "CLOTUREE", "fige": true },
+    { "cle": "TRIMESTER:EXAMEN:2", "type": "EXAMEN", "code": "Ex. T2", "libelle": "Examen du 2ème trimestre", "statut": "PROVISOIRE", "fige": false, "saisis": 5, "total": 8 }
+  ],
+  "cours": [
+    { "ligneBaremeId": "lb-fra", "libelle": "Français", "libelleCourt": "FRA", "partie": "Langues", "max": 80, "moyenneClasse": 58.20, "sousLaMoitie": 3 }
+  ],
+  "parcours": [
+    { "cibleKey": "TRIMESTER:SOUS_PERIODE:1", "code": "P1", "statut": "CLOTUREE" },
+    { "cibleKey": "TRIMESTER:SOUS_PERIODE:6", "code": "P6", "statut": "A_VENIR" }
+  ],
+  "eleves": [
+    {
+      "studentId": "s1", "nom": "MBAYA", "postnom": "NUMBI", "prenom": "Emmanuel", "genre": "MALE",
+      "nonClasse": false, "pourcentage": 74.05, "place": 2, "exAequo": false, "mention": "DISTINCTION",
+      "colonnes": { "TRIMESTER:SOUS_PERIODE:3": 82.00, "TRIMESTER:SOUS_PERIODE:4": 70.50, "TRIMESTER:EXAMEN:2": null },
+      "evolution": { "placePrecedente": 3, "pourcentagePrecedent": 69.10, "deltaPts": 4.95, "deltaPlaces": 1 },
+      "parcours": [ 61.00, null ],
+      "parCours": { "lb-fra": 73.00, "lb-absent": null }
+    },
+    {
+      "studentId": "s11", "nom": "KABONGO", "postnom": null, "prenom": "Ruth", "genre": "FEMALE",
+      "nonClasse": true, "pourcentage": null, "place": null, "exAequo": false, "mention": null,
+      "colonnes": {}, "evolution": null, "parcours": [ null, null ], "parCours": {}
+    }
+  ]
+}
