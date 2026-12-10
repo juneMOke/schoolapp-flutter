@@ -1,0 +1,24 @@
+{
+  "entete": {
+    "anneeScolaire": "2026-2027", "classroomId": "k7a", "classe": "7e A", "rythme": "TRIMESTER",
+    "cibleKey": "TRIMESTER:PERIODE:2", "cibleLibelle": "2ème trimestre", "cibleStatut": "PROVISOIRE", "provisoire": true,
+    "motifs": [], "effectif": 11, "elevesClasses": 10, "moyenne": 57.12, "seuil": 50, "placeNiveau": null, "comparaison": null
+  },
+  "eleve": {
+    "studentId": "s1", "nom": "MBAYA", "postnom": "NUMBI", "prenom": "Emmanuel", "genre": "MALE",
+    "nonClasse": false, "pourcentage": 74.05, "place": 2, "exAequo": false, "classes": 10,
+    "mention": "DISTINCTION", "ecartClasse": 16.93,
+    "evolution": { "placePrecedente": 3, "pourcentagePrecedent": 69.10, "deltaPts": 4.95, "deltaPlaces": 1 }
+  },
+  "progression": [
+    { "cibleKey": "TRIMESTER:SOUS_PERIODE:1", "code": "P1", "statut": "CLOTUREE", "pourcentage": 61.00, "moyenneClasse": 55.40, "place": 4, "classes": 10 }
+  ],
+  "cours": [
+    { "ligneBaremeId": "lb-fra", "libelle": "Français", "libelleCourt": "FRA", "partie": "Langues",
+      "colonnes": { "TRIMESTER:SOUS_PERIODE:3": { "obtenu": 15.00, "max": 20 },
+                    "TRIMESTER:SOUS_PERIODE:4": { "obtenu": 0, "max": 20 },
+                    "TRIMESTER:EXAMEN:2": null },
+      "pourcentage": 68.75, "moyenneClasse": 58.20 }
+  ],
+  "bulletin": { "scelle": false, "bulletinId": null }
+}

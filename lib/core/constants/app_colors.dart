@@ -382,6 +382,15 @@ class AppColors {
   static const rtbMid = tokens.AppColors.rtbMid;
   static const rtbGood = tokens.AppColors.rtbGood;
   static const rtbPlum = tokens.AppColors.rtbPlum;
+  static const rclHeat80 = tokens.AppColors.rclHeat80;
+  static const rclHeat70 = tokens.AppColors.rclHeat70;
+  static const rclHeat60 = tokens.AppColors.rclHeat60;
+  static const rclHeat50 = tokens.AppColors.rclHeat50;
+  static const rclHeat40 = tokens.AppColors.rclHeat40;
+  static const rclHeatLow = tokens.AppColors.rclHeatLow;
+  static const rclHeatInkGood = tokens.AppColors.rclHeatInkGood;
+  static const rclHeatInkMid = tokens.AppColors.rclHeatInkMid;
+  static const rclHeatInkLow = tokens.AppColors.rclHeatInkLow;
   static const rtbPlumSoft = tokens.AppColors.rtbPlumSoft;
   static const rtbGold = tokens.AppColors.rtbGold;
   static const rtbGoldFrom = tokens.AppColors.rtbGoldFrom;

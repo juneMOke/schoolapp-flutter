@@ -2292,6 +2292,47 @@ class AppDimensions {
   static const rtbLeadersCompactColumns = 1;
   static const rtbLateCardsPreview = 6;
 
+  // ── Résultats par classe (spec rcl v1) ──
+  static const rclRankBadge = 30.0;
+  static const rclAvatar = 36.0;
+  static const rclRowMinHeight = 64.0;
+  static const rclPlaceColumn = 52.0;
+  static const rclStudentColumnMin = 200.0;
+  static const rclScoreColumn = 84.0;
+  static const rclAverageColumn = 120.0;
+  static const rclAverageBarWidth = 64.0;
+  static const rclAverageBar = 4.0;
+  static const rclSparkWidth = 64.0;
+  static const rclSparkHeight = 18.0;
+  static const rclSparkDot = 2.5;
+  static const rclEvolutionColumn = 150.0;
+  static const rclHeatNameColumn = 230.0;
+
+  /// Part de la largeur laissée aux noms de la vue Par cours au téléphone.
+  /// Le panneau de « Retrouver un élève », plus large que le champ.
+  static const rclFinderPanelWidth = 420.0;
+
+  /// Le chevron d'un repère.
+  static const rclLandmarkChevron = 18.0;
+
+  static const rclHeatNameShareCompact = 0.42;
+  static const rclHeatCellWidth = 76.0;
+  static const rclHeatCellHeight = 32.0;
+  static const rclHeatCellRadius = 8.0;
+  static const rclHeatHoverScale = 1.06;
+  static const rclFinderWidth = 300.0;
+  static const rclFinderPanelMaxHeight = 420.0;
+  static const rclLandmarkIcon = 36.0;
+  static const rclSheetAvatar = 64.0;
+  static const rclSheetRank = 52.0;
+  static const rclProgressHeight = 140.0;
+  static const rclProgressBarWidth = 56.0;
+  static const rclProgressLine = 2.0;
+  static const rclStrengthBar = 6.0;
+  static const rclStrengthLabelWidth = 140.0;
+  static const rclDocButtonMinWidth = 220.0;
+  static const rclCardChipRadius = 8.0;
+
   /// Le repère de la moitié sur une jauge : largeur et débord.
   static const rtbGaugeMarker = 1.5;
   static const rtbGaugeMarkerOverhang = 3.0;

@@ -4555,238 +4555,7 @@
   },
   "menuResultats": "Results",
   "subMenuResultatsClasse": "Results by class",
-  "resultatsSearchEyebrow": "Results",
-  "resultatsSearchTitle": "Search results",
-  "resultatsSearchModeSemantics": "Search mode",
-  "resultatsSearchByClass": "By class",
-  "resultatsSearchByStudent": "By student",
-  "resultatsSearchActionClasse": "Show results",
-  "resultatsSearchActionEleve": "Find the student",
-  "resultatsFieldLastName": "Last name",
-  "resultatsFieldMiddleName": "Middle name",
-  "resultatsFieldFirstName": "First name(s)",
   "resultatsFieldClassroom": "Class",
-  "resultatsDecoupageTrimestres": "Terms",
-  "resultatsDecoupageSemestres": "Semesters",
-  "resultatsDecoupagePeriodes": "Periods",
-  "resultatsPeriodShortTrimestre": "T{ordre}",
-  "@resultatsPeriodShortTrimestre": {
-    "placeholders": {
-      "ordre": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsPeriodShortSemestre": "S{ordre}",
-  "@resultatsPeriodShortSemestre": {
-    "placeholders": {
-      "ordre": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsPeriodShortGeneric": "P{ordre}",
-  "@resultatsPeriodShortGeneric": {
-    "placeholders": {
-      "ordre": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsPeriodLongTrimestre": "Term {ordre}",
-  "@resultatsPeriodLongTrimestre": {
-    "placeholders": {
-      "ordre": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsPeriodLongSemestre": "Semester {ordre}",
-  "@resultatsPeriodLongSemestre": {
-    "placeholders": {
-      "ordre": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsPeriodLongGeneric": "Period {ordre}",
-  "@resultatsPeriodLongGeneric": {
-    "placeholders": {
-      "ordre": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsSubPeriodColumn": "P{ordre}",
-  "@resultatsSubPeriodColumn": {
-    "placeholders": {
-      "ordre": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsPeriodsError": "Unable to load periods.",
-  "resultatsPeriodsEmpty": "No period available.",
-  "resultatsGenderMale": "Boy",
-  "resultatsGenderFemale": "Girl",
-  "resultatsGenderOther": "Other",
-  "resultatsDash": "—",
-  "resultatsPercentValue": "{value}%",
-  "@resultatsPercentValue": {
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsNoteOverMax": "{note}/{max}",
-  "@resultatsNoteOverMax": {
-    "placeholders": {
-      "note": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "resultatsPlaceValue": "{place} / {total}",
-  "@resultatsPlaceValue": {
-    "placeholders": {
-      "place": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsDeltaPts": "{value} pts",
-  "@resultatsDeltaPts": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "resultatsColumnRank": "#",
-  "resultatsColumnEleve": "Student",
-  "resultatsColumnMoyenne": "Average {period}",
-  "@resultatsColumnMoyenne": {
-    "placeholders": {
-      "period": {
-        "type": "String"
-      }
-    }
-  },
-  "resultatsNonClasseBadge": "Unranked",
-  "resultatsSummaryAverageCaption": "Average · {period}",
-  "@resultatsSummaryAverageCaption": {
-    "placeholders": {
-      "period": {
-        "type": "String"
-      }
-    }
-  },
-  "resultatsSummaryReussites": "{count, plural, =0{0 passing} =1{1 passing} other{{count} passing}}",
-  "@resultatsSummaryReussites": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsSummaryEchecs": "{count, plural, =0{0 failing} =1{1 failing} other{{count} failing}}",
-  "@resultatsSummaryEchecs": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsSummaryNonClasses": "{count, plural, =0{0 unranked} =1{1 unranked} other{{count} unranked}}",
-  "@resultatsSummaryNonClasses": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsSummaryFootnote": "{effectif} students · pass threshold {seuil}%",
-  "@resultatsSummaryFootnote": {
-    "placeholders": {
-      "effectif": {
-        "type": "int"
-      },
-      "seuil": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsEleveResultsCount": "{count, plural, =0{0 students found} =1{1 student found} other{{count} students found}}",
-  "@resultatsEleveResultsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsFocusClassroom": "Class {classroom}",
-  "@resultatsFocusClassroom": {
-    "placeholders": {
-      "classroom": {
-        "type": "String"
-      }
-    }
-  },
-  "resultatsFocusBack": "Back to class view",
-  "resultatsFocusAnnualAverage": "Annual average",
-  "resultatsFocusRankOf": "of {count} ranked",
-  "@resultatsFocusRankOf": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsFocusNoBulletin": "Student unranked for this period: no detailed report.",
-  "resultatsProgressionTitle": "Progress over the year",
-  "resultatsProgressionPointLabel": "P{index}",
-  "@resultatsProgressionPointLabel": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "resultatsStrengthsTitle": "Strengths",
-  "resultatsWeaknessesTitle": "To improve",
-  "resultatsOfficialBulletinTitle": "Official report card",
-  "resultatsOfficialBulletinSubtitle": "Domains & subjects, coursework + exam marks, maxima, rank — printable national template.",
-  "resultatsComingSoon": "Coming soon",
-  "resultatsBulletinTitle": "Report by domain · {period}",
-  "@resultatsBulletinTitle": {
-    "placeholders": {
-      "period": {
-        "type": "String"
-      }
-    }
-  },
-  "resultatsBulletinLegend": "mark / maximum",
-  "resultatsBulletinSubtotal": "Subtotal",
-  "resultatsBulletinTotal": "Totals obtained",
-  "resultatsSynthesePercent": "Percentage",
-  "resultatsSynthesePlace": "Rank",
-  "resultatsSyntheseApplication": "Application",
-  "resultatsSyntheseConduite": "Conduct",
-  "resultatsIdleTitle": "Choose a class or a student",
-  "resultatsIdleDescription": "Select a cycle, a level and a class, then a period to display the results.",
-  "resultatsLoadingSemantics": "Loading results",
-  "resultatsEmptyClasse": "No students to display for this class.",
-  "resultatsEmptyClasseTitle": "No results for this class",
-  "resultatsEmptyEleveTitle": "No students found",
-  "resultatsEmptyEleveDescription": "Check the spelling of the last, middle or first name, or broaden your search.",
-  "resultatsEmptyAdjustAction": "Adjust search",
   "resultatsErrorRetry": "Try again",
   "resultatsErrorReconnect": "Sign in again",
   "resultatsErrorContactAdmin": "Contact the administrator",
@@ -11680,9 +11449,6 @@
   "coteLegendEtape": "Step average (:2)",
   "coteLegendPartielle": "Partial step",
   "palmaresEyebrow": "Results",
-  "resultatsByStepTitle": "A class with a report per step",
-  "resultatsByStepMessage": "Its results are not read by period: the Ranking gives them step by step, and for the year.",
-  "resultatsByStepOpenPalmares": "Open the Ranking",
   "palmaresTitle": "Ranking",
   "palmaresOpen": "Show the ranking",
   "palmaresMenu": "Ranking",
@@ -14717,5 +14483,236 @@
   "coteCourseCompleteAll": "for {etape}. Every course of the step is entered.",
   "@coteCourseCompleteLead": {"placeholders": {"branche": {"type": "String"}}},
   "@coteCourseCompleteNext": {"placeholders": {"etape": {"type": "String"}, "next": {"type": "String"}}},
-  "@coteCourseCompleteAll": {"placeholders": {"etape": {"type": "String"}}}
+  "@coteCourseCompleteAll": {"placeholders": {"etape": {"type": "String"}}},
+  "rclEyebrow": "Results",
+  "rclTitle": "Class results",
+  "rclSubtitle": "School year {annee} · as of {date} · read-only · pass mark {seuil}%",
+  "@rclSubtitle": {"placeholders": {"annee": {"type": "String"}, "date": {"type": "String"}, "seuil": {"type": "int"}}},
+  "rclPickCycle": "Cycle",
+  "rclPickLevel": "Level",
+  "rclPickClass": "Class",
+  "rclChooseClassTitle": "Choose a class",
+  "rclChooseClassMessage": "Results are shown one class at a time: pick the cycle, the level, then the class.",
+  "rclHeaderTitle": "Class {classe} · {cible}",
+  "@rclHeaderTitle": {"placeholders": {"classe": {"type": "String"}, "cible": {"type": "String"}}},
+  "rclHeaderSubtitle": "{niveau} · {effectif, plural, =1{1 student} other{{effectif} students}} · {classes, plural, =0{none ranked} other{{classes} ranked}}",
+  "@rclHeaderSubtitle": {"placeholders": {"niveau": {"type": "String"}, "effectif": {"type": "int"}, "classes": {"type": "int"}}},
+  "rclBadgeProvisional": "Provisional results",
+  "rclBadgeFinal": "Final results",
+  "rclProvisionalTitle": "Provisional.",
+  "rclMotifNotClosed": "{libelle} is still being entered.",
+  "@rclMotifNotClosed": {"placeholders": {"libelle": {"type": "String"}}},
+  "rclMotifExamIncomplete": "{libelle}: {saisis} of {total} subjects entered. Subjects without an exam grade count on their periods only, never as 0.",
+  "@rclMotifExamIncomplete": {"placeholders": {"libelle": {"type": "String"}, "saisis": {"type": "int"}, "total": {"type": "int"}}},
+  "rclMotifStepsAhead": "{nombre, plural, =1{1 upcoming step is not counted.} other{{nombre} upcoming steps are not counted.}}",
+  "@rclMotifStepsAhead": {"placeholders": {"nombre": {"type": "int"}}},
+  "rclMotifUnreturned": "{libelle}: {count, plural, =1{1 subject not returned, counted as 0} other{{count} subjects not returned, counted as 0}}",
+  "@rclMotifUnreturned": {"placeholders": {"libelle": {"type": "String"}, "count": {"type": "int"}}},
+  "rclOpenEntry": "Open grade entry",
+  "rclFigureAverage": "Class average",
+  "rclFigurePassRate": "Pass rate",
+  "rclFigurePassSplit": "{reussites} passed · {echecs} failed",
+  "@rclFigurePassSplit": {"placeholders": {"reussites": {"type": "int"}, "echecs": {"type": "int"}}},
+  "rclFigureRanked": "Ranked students",
+  "rclFigureOutOf": "/ {effectif}",
+  "@rclFigureOutOf": {"placeholders": {"effectif": {"type": "int"}}},
+  "rclFigureUnranked": "{count, plural, =1{1 unranked (no grade)} other{{count} unranked (no grade)}}",
+  "@rclFigureUnranked": {"placeholders": {"count": {"type": "int"}}},
+  "rclFigureAllRanked": "All ranked",
+  "rclFigureLevelPlace": "Place in the level",
+  "rclFigureLevelOutOf": "{classes, plural, =1{/ 1 class} other{/ {classes} classes}}",
+  "@rclFigureLevelOutOf": {"placeholders": {"classes": {"type": "int"}}},
+  "rclFigureLevelAverage": "Level: {value}%",
+  "@rclFigureLevelAverage": {"placeholders": {"value": {"type": "String"}}},
+  "rclFigureLevelAlone": "Only ranked class in the level",
+  "rclExAequo": "tied",
+  "rclDistributionTitle": "Distribution of averages",
+  "rclDistributionHint": "Click a bar to filter the ranking",
+  "rclLandmarksTitle": "Highlights",
+  "rclLandmarkBest": "Best average",
+  "rclLandmarkLowest": "Lowest average",
+  "rclLandmarkRise": "Biggest rise vs {etape}",
+  "@rclLandmarkRise": {"placeholders": {"etape": {"type": "String"}}},
+  "rclLandmarkDrop": "Biggest drop vs {etape}",
+  "@rclLandmarkDrop": {"placeholders": {"etape": {"type": "String"}}},
+  "rclLandmarkBestCourse": "Best subject",
+  "rclLandmarkWeakCourse": "Weakest subject",
+  "rclUnderHalf": "{count} under half",
+  "@rclUnderHalf": {"placeholders": {"count": {"type": "int"}}},
+  "rclTabRanking": "Ranking",
+  "rclTabCourses": "By subject",
+  "rclFilterAll": "All {count}",
+  "@rclFilterAll": {"placeholders": {"count": {"type": "int"}}},
+  "rclFilterPass": "Passed {count}",
+  "@rclFilterPass": {"placeholders": {"count": {"type": "int"}}},
+  "rclFilterFail": "Failed {count}",
+  "@rclFilterFail": {"placeholders": {"count": {"type": "int"}}},
+  "rclFilterUnranked": "Unranked {count}",
+  "@rclFilterUnranked": {"placeholders": {"count": {"type": "int"}}},
+  "rclGenderAll": "All",
+  "rclGenderGirls": "Girls",
+  "rclGenderBoys": "Boys",
+  "rclGirl": "Girl",
+  "rclBoy": "Boy",
+  "rclSearchInClass": "Search this class",
+  "rclStudentsCount": "{count, plural, =0{No student} =1{1 student} other{{count} students}}",
+  "@rclStudentsCount": {"placeholders": {"count": {"type": "int"}}},
+  "rclBucketChip": "Average {tranche}%",
+  "@rclBucketChip": {"placeholders": {"tranche": {"type": "String"}}},
+  "rclClearFilters": "Clear filters",
+  "rclNoMatchTitle": "No student matches",
+  "rclNoMatchMessage": "No student in this class matches these filters.",
+  "rclColPlace": "#",
+  "rclColStudent": "Student",
+  "rclColAverage": "Average",
+  "rclColCourse": "Subject",
+  "rclColPath": "Path",
+  "rclUnranked": "Unranked",
+  "rclUnrankedShort": "NR",
+  "rclPlaceOutOf": "{place} of {count}",
+  "@rclPlaceOutOf": {"placeholders": {"place": {"type": "int"}, "count": {"type": "int"}}},
+  "rclPlacesGained": "{count, plural, =1{+1 place} other{+{count} places}}",
+  "@rclPlacesGained": {"placeholders": {"count": {"type": "int"}}},
+  "rclPlacesLost": "{count, plural, =1{−1 place} other{−{count} places}}",
+  "@rclPlacesLost": {"placeholders": {"count": {"type": "int"}}},
+  "rclClassAverageRow": "Class average",
+  "rclMentionPassable": "Pass",
+  "rclMentionSatisfaction": "Satisfactory",
+  "rclMentionDistinction": "Distinction",
+  "rclMentionGrande": "High distinction",
+  "rclMentionPlusGrande": "Highest distinction",
+  "rclEmptyClassTitle": "No student in this class",
+  "rclEmptyClassMessage": "Check the chosen class or how classes are made up.",
+  "rclNoNotesTitle": "No grades for this step",
+  "rclNoNotesMessage": "No grade has been entered yet for {selection} in class {classe}.",
+  "@rclNoNotesMessage": {"placeholders": {"selection": {"type": "String"}, "classe": {"type": "String"}}},
+  "rclNoCourseTitle": "No subject in the grading scheme",
+  "rclNoCourseMessage": "This class's grading scheme has no subject.",
+  "rclClassNotFound": "This class no longer exists or is not from this year.",
+  "rclFinderLabel": "Find a student in the school",
+  "rclFinderHint": "Last, middle or first name",
+  "rclFinderTooShort": "Type at least 2 letters",
+  "rclFinderNone": "No student matches “{texte}”.",
+  "@rclFinderNone": {"placeholders": {"texte": {"type": "String"}}},
+  "rclFinderUnavailable": "School-wide search requires permission to view classes.",
+  "rclFinderClassLevel": "{classe} · {niveau}",
+  "@rclFinderClassLevel": {"placeholders": {"classe": {"type": "String"}, "niveau": {"type": "String"}}},
+  "rclPrintRanking": "Print",
+  "rclExportExcel": "Excel",
+  "rclRankingDocTitle": "Ranking · {classe} · {cible}",
+  "@rclRankingDocTitle": {"placeholders": {"classe": {"type": "String"}, "cible": {"type": "String"}}},
+  "rclRankingReference": "Class ranking",
+  "rclRankingReferenceNumber": "Ranking no. {number}",
+  "@rclRankingReferenceNumber": {"placeholders": {"number": {"type": "String"}}},
+  "rclOnlineOnly": "Available online only",
+  "rclOpenClassDetail": "Class detail",
+  "rclSheetBack": "Class {classe}",
+  "@rclSheetBack": {"placeholders": {"classe": {"type": "String"}}},
+  "rclSheetPosition": "{index} / {count}",
+  "@rclSheetPosition": {"placeholders": {"index": {"type": "int"}, "count": {"type": "int"}}},
+  "rclSheetPrevious": "Previous student",
+  "rclSheetNext": "Next student",
+  "rclSheetSubtitle": "{classe} · {niveau}",
+  "@rclSheetSubtitle": {"placeholders": {"classe": {"type": "String"}, "niveau": {"type": "String"}}},
+  "rclSheetBulletin": "Report card",
+  "rclSheetEvolution": "Progress sheet",
+  "rclSheetCorrect": "Correct in grade entry",
+  "rclSheetAverage": "Average · {cible}",
+  "@rclSheetAverage": {"placeholders": {"cible": {"type": "String"}}},
+  "rclSheetPlace": "Rank",
+  "rclSheetGap": "Gap to the class",
+  "rclSheetMention": "Grade",
+  "rclSheetNoMention": "None",
+  "rclSheetProgress": "Progress by period",
+  "rclSheetClassLine": "Class average",
+  "rclSheetStrengths": "Strengths",
+  "rclSheetToImprove": "To improve",
+  "rclSheetNothing": "Nothing to report",
+  "rclSheetDetail": "Detail by subject",
+  "rclSheetClass": "Class",
+  "rclSheetStudent": "Student",
+  "rclSheetUnrankedTitle": "Unranked student",
+  "rclSheetUnrankedMessage": "No grade has been entered for this student ({cible}). They are left out of the ranking and of the class averages.",
+  "@rclSheetUnrankedMessage": {"placeholders": {"cible": {"type": "String"}}},
+  "rclSheetNotInClass": "This student is no longer in this class.",
+  "rclBulletinSealed": "Sealed report card",
+  "rclBulletinProvisional": "Provisional report card",
+  "rclBulletinProvisionalNote": "Provisional: no number or QR, grades may still change.",
+  "rclDocumentPreparing": "Preparing the document…",
+  "rclDocumentForbidden": "You are not allowed to issue this document.",
+  "rclDocumentBusy": "The server is busy preparing documents. Try again in a moment.",
+  "rclDocumentFailed": "The document could not be prepared.",
+  "rclDocumentOffline": "Documents are prepared online.",
+  "rclPlaceShort": "{place}",
+  "@rclPlaceShort": {"placeholders": {"place": {"type": "int"}}},
+  "rclPercent": "{value}%",
+  "@rclPercent": {"placeholders": {"value": {"type": "String"}}},
+  "rclOutOf": "of {count}",
+  "@rclOutOf": {"placeholders": {"count": {"type": "int"}}},
+  "rclProvisionalClose": "Averages and ranks may still change.",
+  "rclThreshold": "pass mark {seuil}%",
+  "@rclThreshold": {"placeholders": {"seuil": {"type": "int"}}},
+  "rclVsLevelWord": "level",
+  "rclAverageProvisional": "provisional",
+  "rclAverageFinal": "final",
+  "rclStudentsTitle": "Students of the class",
+  "rclStudentsSubtitle": "{vue} · {cible}",
+  "@rclStudentsSubtitle": {"placeholders": {"vue": {"type": "String"}, "cible": {"type": "String"}}},
+  "rclColExam": "Exam",
+  "rclColExamCount": "{saisis}/{total} subjects",
+  "@rclColExamCount": {"placeholders": {"saisis": {"type": "int"}, "total": {"type": "int"}}},
+  "rclColExamShort": "Ex.",
+  "rclColEvolution": "Trend",
+  "rclSameRank": "= rank",
+  "rclPlaces": "{count, plural, =1{1 place} other{{count} places}}",
+  "@rclPlaces": {"placeholders": {"count": {"type": "int"}}},
+  "rclListFooter": "Click a student to open their sheet. Unranked: no grade entered, listed last.",
+  "rclHeatAverageHint": "and students under half",
+  "rclUnder50": "{count} under 50",
+  "@rclUnder50": {"placeholders": {"count": {"type": "int"}}},
+  "rclNoneUnder": "none",
+  "rclHeatLegend": "Colours:",
+  "rclOpenEntryFull": "Open grade entry",
+  "rclSheetEyebrow": "Student sheet",
+  "rclSheetBulletinHint": "The student's official report card",
+  "rclSheetEvolutionHint": "Period by period, subject by subject",
+  "rclSheetCorrectHint": "The step is still open",
+  "rclSheetClassAverage": "class average {value}%",
+  "@rclSheetClassAverage": {"placeholders": {"value": {"type": "String"}}},
+  "rclSheetEvolutionFigure": "Trend",
+  "rclSheetVersus": "compared with {etape}",
+  "@rclSheetVersus": {"placeholders": {"etape": {"type": "String"}}},
+  "rclSheetFirstStep": "first step",
+  "rclSheetProgressHint": "Bars: the student · line: the class average",
+  "rclSheetDetailHint": "{cible} · points scored out of the maximum",
+  "@rclSheetDetailHint": {"placeholders": {"cible": {"type": "String"}}},
+  "rclSheetKeysHint": "← → previous / next student",
+  "rclWholeOf": "All of {libelle}",
+  "@rclWholeOf": {
+    "placeholders": {
+      "libelle": {"type": "String"}
+    }
+  },
+  "rclBelowThreshold": "Below the pass mark",
+  "rclMotifClasses": "Classes concerned: {classes}.",
+  "@rclMotifClasses": {
+    "placeholders": {
+      "classes": {"type": "String"}
+    }
+  },
+  "rclDocumentOf": "{document} — {student}",
+  "@rclDocumentOf": {
+    "placeholders": {
+      "document": {"type": "String"},
+      "student": {"type": "String"}
+    }
+  },
+  "rclHeatCellLabel": "{student}, {course}, {value}",
+  "@rclHeatCellLabel": {
+    "placeholders": {
+      "student": {"type": "String"},
+      "course": {"type": "String"},
+      "value": {"type": "String"}
+    }
+  }
 }

@@ -402,6 +402,14 @@ class AppBreakpoints {
   /// une seule ligne au-delà ; en deçà, deux lignes.
   static const double resultsPickersOneLineMin = 1100.0;
 
+  /// Résultats par classe (spec §4.1, largeur de la zone de contenu) : sous
+  /// 700 le classement passe en cartes ; dès 1100 toutes les colonnes et la
+  /// répartition à côté des repères ; dès 1240 la fiche met la progression à
+  /// gauche et points forts / à renforcer empilés à droite.
+  static const double classResultsCardsMax = 700.0;
+  static const double classResultsFullMin = 1100.0;
+  static const double classResultsSheetWideMin = 1240.0;
+
   /// Résultats ▸ Saisie des notes : largeur utile du bandeau au-delà de
   /// laquelle les cinq listes tiennent sur une ligne (maquette, poste 1280).
   static const double coteBandPickersOneLineMin = 1000.0;

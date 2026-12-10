@@ -1100,6 +1100,18 @@ class AppColors {
   /// Une tranche de 70 % et plus.
   static const rtbGood = Color(0xFF4F8A5E);
 
+  /// Résultats par classe ▸ Par cours : six tranches (fond, encre), de
+  /// « 80 et plus » à « moins de 40 » (spec C17).
+  static const rclHeat80 = Color(0xFFB6D9BE);
+  static const rclHeat70 = Color(0xFFD5EAD9);
+  static const rclHeat60 = Color(0xFFDCE7F0);
+  static const rclHeat50 = Color(0xFFEEF1F4);
+  static const rclHeat40 = Color(0xFFF8DEDB);
+  static const rclHeatLow = Color(0xFFF0C1BA);
+  static const rclHeatInkGood = Color(0xFF2E5F3A);
+  static const rclHeatInkMid = Color(0xFF1B3D55);
+  static const rclHeatInkLow = Color(0xFFB23A2E);
+
   /// La prune de la répartition et des cours faibles.
   static const rtbPlum = Color(0xFF7A4E68);
   static const rtbPlumSoft = Color(0xFFF5EDF2);

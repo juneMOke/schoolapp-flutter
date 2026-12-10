@@ -53,11 +53,18 @@ class ResultsStatusTag extends StatelessWidget {
         children: [
           Icon(look.icon, size: AppDimensions.rtbStatusIcon, color: look.ink),
           const SizedBox(width: AppDimensions.spacingXS),
-          Text(
-            look.label,
-            style: AppTextStyles.caption.copyWith(
-              color: look.ink,
-              fontWeight: FontWeight.w600,
+          // Sans effet quand l'étiquette tient ; dans une case étroite
+          // (téléphone, texte agrandi), le libellé s'abrège au lieu de
+          // déborder.
+          Flexible(
+            child: Text(
+              look.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.caption.copyWith(
+                color: look.ink,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

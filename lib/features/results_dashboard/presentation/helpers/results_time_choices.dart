@@ -62,12 +62,26 @@ class ResultsTimeChoices {
 
   bool get single => second.isEmpty;
 
-  factory ResultsTimeChoices.of(ResultsDashboard dashboard) {
-    final header = dashboard.entete;
-    final current = header.cibleKey;
-    final frise = dashboard.frises.length == 1 ? dashboard.frises.first : null;
+  factory ResultsTimeChoices.of(ResultsDashboard dashboard) =>
+      ResultsTimeChoices.from(
+        current: dashboard.entete.cibleKey,
+        offered: dashboard.entete.ciblesOffertes,
+        frises: dashboard.frises,
+        mixed: dashboard.entete.rythmesMixtes,
+      );
+
+  /// Les listes d'une réponse quelconque (tableau de bord, Résultats par
+  /// classe) : la cible affichée, les cibles offertes et les frises.
+  factory ResultsTimeChoices.from({
+    required String current,
+    required List<ResultsCibleOption> offered,
+    required List<ResultsFrise> frises,
+    bool mixed = false,
+  }) {
+    final header = _Offer(offered);
+    final frise = frises.length == 1 ? frises.first : null;
     final inFrise = <String>{
-      for (final f in dashboard.frises)
+      for (final f in frises)
         for (final g in f.groupes) ...[
           ?g.cibleKey,
           for (final c in g.cases) c.cibleKey,
@@ -75,21 +89,21 @@ class ResultsTimeChoices {
     };
     // Ce qui n'est dans aucune frise : l'année (et rien d'autre à ce jour).
     final years = [
-      for (final o in header.ciblesOffertes)
+      for (final o in offered)
         if (!inFrise.contains(o.cibleKey))
           _option(header, o.cibleKey, o.libelle, o.statut),
     ];
 
     // Rythme mixte à l'école, ou réponse sans frise : la seule liste offerte.
-    if (frise == null || header.rythmesMixtes) {
-      final offered = [
-        for (final o in header.ciblesOffertes)
+    if (frise == null || mixed) {
+      final all = [
+        for (final o in offered)
           _option(header, o.cibleKey, o.libelle, o.statut),
       ];
       return ResultsTimeChoices(
         kind: ResultsTimeKind.year,
-        first: offered,
-        firstSelected: _find(offered, current),
+        first: all,
+        firstSelected: _find(all, current),
       );
     }
 
@@ -200,7 +214,7 @@ class ResultsTimeChoices {
   }
 
   static ResultsTimeOption _option(
-    ResultsHeader header,
+    _Offer header,
     String key,
     String libelle,
     ResultsStatut statut, {
@@ -219,6 +233,20 @@ class ResultsTimeChoices {
   }
 
   static ResultsTimeOption? _find(List<ResultsTimeOption> options, String key) {
+    for (final option in options) {
+      if (option.cibleKey == key) return option;
+    }
+    return null;
+  }
+}
+
+/// Les cibles offertes, lues par clé.
+class _Offer {
+  final List<ResultsCibleOption> options;
+
+  const _Offer(this.options);
+
+  ResultsCibleOption? option(String key) {
     for (final option in options) {
       if (option.cibleKey == key) return option;
     }

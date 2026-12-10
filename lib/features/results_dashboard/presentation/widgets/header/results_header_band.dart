@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_address.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -63,6 +70,35 @@ class ResultsHeaderBand extends StatelessWidget {
                 textStyle: AppTextStyles.action,
               ),
             ),
+            // Une classe choisie : sa page Résultats par classe, sur la
+            // même cible (I14).
+            if (question.scope == ResultsScope.classroom &&
+                question.scopeId != null &&
+                PermissionGate.allowsAccess(
+                  context,
+                  const ModuleAccess([Perm.academicsResultRead]),
+                ))
+              OutlinedButton.icon(
+                onPressed: () => context.go(
+                  Uri(
+                    path: AppRoutesNames.homeSubMenuPath(
+                      MenuConstants.resultatsClasseId,
+                    ),
+                    queryParameters: {
+                      ClassResultsAddress.classParam: question.scopeId!,
+                      ClassResultsAddress.cibleParam: header.cibleKey,
+                    },
+                  ).toString(),
+                ),
+                icon: const Icon(Icons.groups_outlined),
+                label: Text(l10n.rclOpenClassDetail),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.bleuProfond,
+                  minimumSize: const Size(0, AppDimensions.minTouchTarget),
+                  side: const BorderSide(color: AppColors.rtbOutlineButton),
+                  textStyle: AppTextStyles.action,
+                ),
+              ),
             if (closeCode != null && onGoToClosure != null)
               OutlinedButton.icon(
                 onPressed: onGoToClosure,

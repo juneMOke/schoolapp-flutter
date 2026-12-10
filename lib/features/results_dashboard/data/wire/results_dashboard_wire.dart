@@ -18,7 +18,7 @@ abstract final class ResultsDashboardWire {
       chiffresCles: _figures(json['chiffresCles']),
       evolution: _evolution(json['evolution']),
       detail: _detail(json['detail']),
-      repartition: [for (final b in _R.list(json['repartition'])) _bucket(b)],
+      repartition: [for (final b in _R.list(json['repartition'])) bucket(b)],
       meilleurs: [for (final s in _R.list(json['meilleurs'])) _R.student(s)],
       aSurveiller: _watch(json['aSurveiller']),
     );
@@ -190,7 +190,8 @@ abstract final class ResultsDashboardWire {
     );
   }
 
-  static ResultsBucket _bucket(Object? raw) {
+  /// Une tranche de la répartition (partagée avec Résultats par classe).
+  static ResultsBucket bucket(Object? raw) {
     final json = _R.map(raw);
     return ResultsBucket(
       tranche: _R.text(json['tranche']),
