@@ -9,6 +9,8 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_overflow_text.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_student_exigible.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_student_follow_up.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_student_row_parts.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_texts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -38,7 +40,10 @@ class RecoveryStudentRowTile extends StatelessWidget {
   final RecoveryStudentRowLayout layout;
   final List<String> currencies;
   final bool first;
-  final VoidCallback onTap;
+
+  /// `null` : la ligne se lit sans s'ouvrir (année passée, v3) ; l'œil
+  /// garde sa place pour l'alignement des colonnes, invisible.
+  final VoidCallback? onTap;
 
   const RecoveryStudentRowTile({
     super.key,
@@ -70,10 +75,21 @@ class RecoveryStudentRowTile extends StatelessWidget {
         ? DashboardSense.encaisse
         : DashboardSense.manquant;
     final identity = _Identity(row: row, subtitle: sub);
-    final eye = RecoveryEye(
-      label: l10n.recoveryStudentsViewSheet(row.displayName),
+    final eye = Visibility(
+      visible: onTap != null,
+      maintainSize: true,
+      maintainAnimation: true,
+      maintainState: true,
+      child: RecoveryEye(
+        label: l10n.recoveryStudentsViewSheet(row.displayName),
+      ),
     );
     final situation = RecoverySituationBadges(row: row);
+    // La part déjà échue, sous le reste (v3) ; rien quand rien n'est échu.
+    final exigible = RecoveryExigibleUnder(
+      exigible: row.exigible,
+      currencies: currencies,
+    );
 
     final Widget content = switch (layout) {
       RecoveryStudentRowLayout.wide => Row(
@@ -98,10 +114,17 @@ class RecoveryStudentRowTile extends StatelessWidget {
           ),
           Expanded(
             flex: recoveryWideFlex[3],
-            child: RecoveryMoneyLines(
-              amounts: row.outstanding,
-              currencies: currencies,
-              tone: outstandingTone,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                RecoveryMoneyLines(
+                  amounts: row.outstanding,
+                  currencies: currencies,
+                  tone: outstandingTone,
+                ),
+                exigible,
+              ],
             ),
           ),
           Expanded(flex: recoveryWideFlex[4], child: situation),
@@ -122,6 +145,7 @@ class RecoveryStudentRowTile extends StatelessWidget {
                   currencies: currencies,
                   tone: outstandingTone,
                 ),
+                exigible,
                 RecoveryPaidUnder(amounts: row.paid, currencies: currencies),
               ],
             ),
@@ -231,6 +255,7 @@ class _Identity extends StatelessWidget {
                   color: AppColors.textMuted,
                 ),
               ),
+            RecoveryStudentFollowUp(row: row),
           ],
         ),
       ),

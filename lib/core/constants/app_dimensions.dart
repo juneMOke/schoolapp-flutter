@@ -1734,6 +1734,15 @@ class AppDimensions {
   /// Largeur mini du choix du frais (maquette : 190).
   static const recoveryClassFeeSelectMinWidth = 190.0;
 
+  /// Hauteur d'une courbe du taux de recouvrement (v3, § 4.3).
+  static const recoveryEvolutionChartHeight = 180.0;
+
+  /// Largeur plancher du choix de l'ordre des classes (v3, § 4.1).
+  static const recoveryClassOrderSelectMinWidth = 150.0;
+
+  /// Largeur plancher du choix de l'année relue (v3, § 4).
+  static const recoveryYearSelectMinWidth = 170.0;
+
   /// La barre de taux d'une classe (`RecFill`, h = 7).
   static const recoveryClassBarHeight = 7.0;
 

@@ -4,22 +4,25 @@ import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
-import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_selection_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// **Le marquage est un brouillon, pas une décision.**
+/// **Les élèves marqués « à renvoyer »** dont la marque compte encore
+/// (Recouvrement v3, § 2.1).
 ///
-/// L'encart le dit dans cet ordre, et l'ordre compte : c'est un brouillon ·
-/// rien n'est notifié aux familles · l'étape suivante est de **mesurer**
-/// l'effet au tableau de bord, pas d'appliquer.
-///
-/// Il n'y a **aucun bouton « Appliquer les renvois »**, ni ici ni là-bas. Un
-/// renvoi effectif passe par le dossier d'inscription, élève par élève, avec sa
-/// propre traçabilité.
+/// La marque est une donnée enregistrée, partagée entre les postes : elle se
+/// lève seule quand l'élève est en ordre sous sa question, et une promesse la
+/// suspend. Rien n'est notifié aux familles, et il n'y a **aucun bouton
+/// « Appliquer les renvois »** : un renvoi effectif passe par le dossier
+/// d'inscription, élève par élève.
 class FeeControlMarkedCard extends StatelessWidget {
-  const FeeControlMarkedCard({super.key});
+  /// Lève toutes les marques, après un motif.
+  final VoidCallback onLiftAll;
+
+  const FeeControlMarkedCard({super.key, required this.onLiftAll});
 
   @override
   Widget build(BuildContext context) {
@@ -80,22 +83,17 @@ class FeeControlMarkedCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: AppDimensions.spacingS),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: EteeloButton.ghost(
-                            label: l10n.feeControlMarkedClear,
-                            icon: Icons.delete_outline,
-                            fullWidth: false,
-                            size: EteeloButtonSize.compact,
-                            onPressed: () {
-                              context
-                                  .read<FeeControlSelectionCubit>()
-                                  .clearMarks();
-                              AppSnackBar.showInfo(
-                                context,
-                                l10n.feeControlMarkedCleared,
-                              );
-                            },
+                        PermissionGate.access(
+                          kRecoveryFollowUpWriteAccess,
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: EteeloButton.ghost(
+                              label: l10n.feeControlMarkedClear,
+                              icon: Icons.delete_outline,
+                              fullWidth: false,
+                              size: EteeloButtonSize.compact,
+                              onPressed: onLiftAll,
+                            ),
                           ),
                         ),
                       ],

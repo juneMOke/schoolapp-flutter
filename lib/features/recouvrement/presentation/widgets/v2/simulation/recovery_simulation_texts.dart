@@ -45,6 +45,8 @@ String recoveryTargetedLabel(
         ? MoneyFormat.amountOnly(Money(thresholdInCents!, 'USD'))
         : MoneyFormat.compact(Money(thresholdInCents!, currency)),
   ),
+  RecoveryRuleKind.exigibleSettled =>
+    l10n.recoverySimulationCriterionExigibleUnpaid,
 };
 
 /// La sous-ligne du pavé « Élèves visés » (`REC_CRITERES.desc`).
@@ -56,6 +58,8 @@ String recoveryTargetedDescription(
   RecoveryRuleKind.somePayment => l10n.recoverySimulationTargetedNoPayment,
   RecoveryRuleKind.fullySettled => l10n.recoverySimulationTargetedNotSettled,
   RecoveryRuleKind.atLeast => l10n.recoverySimulationTargetedBelow,
+  RecoveryRuleKind.exigibleSettled =>
+    l10n.recoverySimulationTargetedExigibleUnpaid,
 };
 
 /// L'unique devise du périmètre, ou `null` en mixte.

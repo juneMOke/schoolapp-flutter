@@ -164,6 +164,10 @@ class _HelpLine extends StatelessWidget {
         l10n.recoveryStudentsHelpToChase(verbs.ko),
         {verbs.ko: bold},
       ),
+      RecoveryTab.promised => _highlight(
+        l10n.recoveryStudentsHelpPromised(verbs.ko),
+        {verbs.ko: bold},
+      ),
       RecoveryTab.inOrder => _highlight(
         l10n.recoveryStudentsHelpInOrder(verbs.ok),
         {verbs.ok: bold},

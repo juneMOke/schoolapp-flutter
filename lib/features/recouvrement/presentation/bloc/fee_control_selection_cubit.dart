@@ -3,20 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/helpers/selection_sets.dart';
 
 /// Ce que le percepteur **désigne** pendant sa séance : les élèves cochés, et
-/// ceux qu'il a marqués « à renvoyer ».
+/// ceux dont la marque « à renvoyer » compte encore.
 ///
-/// Deux ensembles, deux durées de vie :
+/// Deux ensembles, deux sources :
 ///
 ///  - [selected] n'a de sens que dans son périmètre. Changer de frais, de
 ///    classe, de situation ou de plancher la vide — une sélection faite sur une
 ///    population n'en désigne pas une autre.
-///  - [marked] traverse au contraire les classes : c'est **en les parcourant**
-///    qu'on constitue la liste. Elle survit aux filtres, aux erreurs et aux
-///    allers-retours, et se perd à la sortie du module.
-///
-/// ⚠️ **Rien n'est écrit nulle part.** C'est un brouillon de séance, pas une
-/// donnée : aucune persistance, aucun envoi, aucune trace au dossier. Un renvoi
-/// effectif passe par le dossier d'inscription, élève par élève.
+///  - [marked] n'est qu'un **miroir** des marques enregistrées (Recouvrement
+///    v3, § 2.1) : la page le recopie de `RecoveryFollowUpCubit` ([showMarks]),
+///    qui seul les écrit. Les widgets de la page le lisent ici, sans connaître
+///    le suivi.
 class FeeControlSelectionState extends Equatable {
   final Set<String> selected;
   final Set<String> marked;
@@ -63,23 +60,12 @@ class FeeControlSelectionCubit extends Cubit<FeeControlSelectionState> {
     emit(FeeControlSelectionState(marked: state.marked));
   }
 
-  /// Marque en lot, et **vide la sélection** : le geste est consommé.
-  ///
-  /// Additif : marquer deux fois les mêmes élèves n'empile rien.
-  void mark(Iterable<String> studentIds) {
-    emit(FeeControlSelectionState(marked: {...state.marked, ...studentIds}));
-  }
-
-  /// Bascule un seul élève — le geste du pied de fiche.
-  void toggleMark(String studentId) => emit(
-    FeeControlSelectionState(
-      selected: state.selected,
-      marked: SelectionSets.toggled(state.marked, studentId),
-    ),
-  );
-
-  void clearMarks() {
-    if (state.marked.isEmpty) return;
-    emit(FeeControlSelectionState(selected: state.selected));
+  /// Recopie les marques qui comptent encore, lues par le suivi.
+  void showMarks(Set<String> marked) {
+    if (state.marked.length == marked.length &&
+        state.marked.containsAll(marked)) {
+      return;
+    }
+    emit(FeeControlSelectionState(selected: state.selected, marked: marked));
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_reconciliation_dao.dart';
@@ -197,6 +198,31 @@ void main() {
         expect(await referentialDao.receiptBookNumbering(), isTrue);
       },
     );
+
+    test('règle « en ordre » de l école (Recouvrement v3) : rangée, relue, '
+        'une valeur inconnue ne se devine pas', () async {
+      expect(await referentialDao.defaultRecoveryRule(), isNull);
+      Future<void> store(String? rule) => referentialDao.upsertReferential(
+        bundle(
+          school: RefSchoolDto(
+            id: 'sch-1',
+            name: 'Ecole Etoile',
+            defaultRecoveryRule: rule,
+          ),
+        ),
+        syncedAt: 500,
+        schoolId: 'school-1',
+      );
+
+      await store('EXIGIBLE_SETTLED');
+      expect(
+        await referentialDao.defaultRecoveryRule(),
+        RecoveryRuleKind.exigibleSettled,
+      );
+
+      await store('SOMETHING_NEW');
+      expect(await referentialDao.defaultRecoveryRule(), isNull);
+    });
 
     test('QR signé (FAC-13) : la base de vérification, sans / final', () async {
       expect(await referentialDao.receiptVerifyBaseUrl(), isNull);
@@ -583,6 +609,30 @@ void main() {
           );
         },
       );
+
+      test('pastAcademicYears : les années antérieures de la même école, '
+          'la plus récente d\'abord (Recouvrement v3)', () async {
+        for (final (id, name, start, current) in [
+          ('ay-cur', '2026-2027', '2026-09-01T00:00:00Z', 1),
+          ('ay-prev', '2025-2026', '2025-09-01T00:00:00Z', 0),
+          ('ay-prev-prev', '2024-2025', '2024-09-01T00:00:00Z', 0),
+          ('ay-next', '2027-2028', '2027-09-01T00:00:00Z', 0),
+        ]) {
+          await db.insert('ref_academic_years', {
+            'id': id,
+            'name': name,
+            'start_date': start,
+            'is_current': current,
+            'school_id': 'school-1',
+            'synced_at': 1,
+          });
+        }
+
+        final years = await referentialDao.pastAcademicYears('ay-cur');
+        expect(years.map((y) => y.id), ['ay-prev', 'ay-prev-prev']);
+        expect(years.first.name, '2025-2026');
+        expect(await referentialDao.pastAcademicYears('inconnue'), isEmpty);
+      });
 
       test(
         'findPreviousAcademicYearId : pas d\'année courante résolue → null',

@@ -113,6 +113,42 @@ void main() {
     },
   );
 
+  test('« À jour » (v3) : UP_TO_DATE, échu par devise sur chaque ligne, '
+      'zéro compris', () async {
+    const line = LocalRecoveryLine(
+      schoolLevelId: 'lvl-1',
+      studentId: 's-1',
+      charges: [
+        RecoveryChargePosition(
+          feeCode: 'TUITION',
+          position: FeeChargePosition(
+            currency: 'USD',
+            expectedInCents: 10000,
+            paidMirrorInCents: 5000,
+            paidPendingInCents: 0,
+            exigibleInCents: 0,
+          ),
+        ),
+      ],
+    );
+    await repo.export(
+      classroomId: 'c-1',
+      feeCodes: const ['TUITION'],
+      filter: FeeControlExportFilter.upToDate,
+      lines: [line],
+      format: RecoveryExportFormat.pdf,
+    );
+    final body =
+        verify(
+              () => api.export(captureAny(), RecoveryExportFormat.pdf),
+            ).captured.single
+            as Map<String, dynamic>;
+    expect(body['filter'], 'UP_TO_DATE');
+    expect(((body['lines'] as List).single as Map)['exigible'], [
+      {'currency': 'USD', 'amountInCents': 0},
+    ]);
+  });
+
   test('au-delà de 5 000 lignes, refusé avant le voyage', () async {
     final result = await repo.export(
       classroomId: 'c-1',

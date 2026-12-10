@@ -108,6 +108,8 @@ const List<String> _kDeclaredPlanKeys = [
   SyncPlanKeys.calendarFramework,
   SyncPlanKeys.calendarCalendars,
   SyncPlanKeys.calendarEvents,
+  SyncPlanKeys.financeRecoveryMarks,
+  SyncPlanKeys.financePaymentPromises,
 ];
 
 /// Les douze ressources dont la clé de curseur réelle porte un suffixe.
@@ -162,6 +164,9 @@ const Set<String> _kSuffixedCursorResources = {
   'calendar_framework',
   'calendar_calendars',
   'calendar_events',
+  // Le suivi du recouvrement : `<ressource>@<schoolId>@<yearId>`.
+  'recovery_marks',
+  'payment_promises',
 };
 
 void main() {
@@ -288,7 +293,7 @@ void main() {
 
   // ── Le compte : vingt et une clés, vingt-deux ressources ──────────────────
 
-  test('quarante-neuf clés de plan pour cinquante ressources de handler', () {
+  test('cinquante et une clés de plan pour cinquante-deux ressources de handler', () {
     // Vingt et une depuis le registre des disparitions (V121), second flux de
     // socle : sans lui, une base locale garde indéfiniment ce que le serveur a
     // retiré. Vingt-deux avec le registre des dépenses (`expense.expenses`).
@@ -302,14 +307,15 @@ void main() {
     // quarante et une avec les clôtures de caisse (Trésorerie), quarante-quatre
     // avec les trois flux du calendrier scolaire, quarante-cinq avec les
     // grilles horaires, quarante-huit avec le programme, les en-têtes et les
-    // cases de l'emploi du temps par classe.
-    expect(kSyncPlanAliases.length, 49);
-    expect(registeredResources.length, 50);
+    // cases de l'emploi du temps par classe, cinquante et une avec les
+    // marques « à renvoyer » et les promesses de paiement (Recouvrement v3).
+    expect(kSyncPlanAliases.length, 51);
+    expect(registeredResources.length, 52);
 
     final aliased = [
       for (final resources in kSyncPlanAliases.values) ...resources,
     ];
-    expect(aliased.length, 50);
+    expect(aliased.length, 52);
     // Vingt et une ressources aliasées ET autant de handlers : les deux
     // ensembles coïncident donc exactement (F-I1a + F-I1b + ce compte).
     expect(aliased.toSet(), registeredResources.toSet());
@@ -327,12 +333,12 @@ void main() {
   });
 
   test(
-    'les quarante-neuf constantes déclarées sont exactement les clés de la table',
+    'les cinquante et une constantes déclarées sont exactement les clés de la table',
     () {
-      expect(_kDeclaredPlanKeys.length, 49);
+      expect(_kDeclaredPlanKeys.length, 51);
       expect(
         _kDeclaredPlanKeys.toSet().length,
-        49,
+        51,
         reason: 'deux constantes de SyncPlanKeys portent la même chaîne',
       );
       expect(_kDeclaredPlanKeys.toSet(), kSyncPlanAliases.keys.toSet());
@@ -441,6 +447,9 @@ void main() {
       'salary_advances',
       'payroll_disbursements',
       'payroll_arrear_priorities',
+      // finance.* — le suivi du recouvrement nomme ses tables par leur objet.
+      'recovery_marks',
+      'payment_promises',
     ]);
   });
 

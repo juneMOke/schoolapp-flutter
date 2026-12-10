@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/communication/presentation/widgets/deliveries/student_deliveries_section.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_bloc.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_selection_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/follow_up/recovery_follow_up_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_follow_up_actions.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_page_actions.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/fiche/fee_control_follow_up_block.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/fiche/fee_control_student_sheet.dart';
 
 /// L'aperçu d'un élève ancré à droite du tableau (grand écran).
@@ -40,6 +44,17 @@ class FeeControlStudentPanel extends StatelessWidget {
             sectionTitles: context.watch<FeeSectionTitlesCubit>().state,
             marked: selection.marked.contains(row.studentId),
             onToggleMark: () => toggleStudentMark(context, row),
+            followUp: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                FeeControlFollowUpBlock(
+                  row: row,
+                  followUp: context.read<RecoveryFollowUpCubit>(),
+                  query: state.lastQuery,
+                ),
+                StudentDeliveriesSection(studentId: row.studentId),
+              ],
+            ),
             onOpenRecord: () =>
                 openFinancialRecord(context, row, academicYearId),
             onClose: onClose,

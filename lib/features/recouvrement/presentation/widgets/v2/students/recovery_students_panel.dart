@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_chrome.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_export_gate.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_list.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_tab_list.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_tabs.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_texts.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_toolbar.dart';
@@ -31,6 +32,9 @@ class RecoveryStudentsPanel extends StatelessWidget {
   final RecoveryRuleKind rule;
   final int? thresholdInCents;
   final RecoveryTab tab;
+
+  /// Seuls les élèves marqués « à renvoyer » (v3).
+  final bool marked;
   final String search;
   final RecoveryStudentsQuery exportQuery;
   final bool exportsEnabled;
@@ -44,10 +48,16 @@ class RecoveryStudentsPanel extends StatelessWidget {
   final ValueChanged<RecoveryRuleKind> onRuleChanged;
   final ValueChanged<int?> onThresholdChanged;
   final ValueChanged<RecoveryTab> onTabChanged;
+  final ValueChanged<bool>? onMarkedChanged;
+
+  /// « Relancer ces familles » (v3, lot 3).
+  final VoidCallback? onRemind;
   final ValueChanged<String> onSearchChanged;
   final ValueChanged<int> onPageChanged;
   final VoidCallback onFeesTapped;
-  final ValueChanged<RecoveryStudentRow> onStudentTapped;
+
+  /// `null` : pas de fiche (année passée, v3).
+  final ValueChanged<RecoveryStudentRow>? onStudentTapped;
 
   /// « Réessayer » de la liste en échec.
   final VoidCallback onRetry;
@@ -59,6 +69,7 @@ class RecoveryStudentsPanel extends StatelessWidget {
     required this.rule,
     required this.thresholdInCents,
     required this.tab,
+    this.marked = false,
     required this.search,
     required this.exportQuery,
     required this.exportsEnabled,
@@ -68,10 +79,12 @@ class RecoveryStudentsPanel extends StatelessWidget {
     required this.onRuleChanged,
     required this.onThresholdChanged,
     required this.onTabChanged,
+    this.onMarkedChanged,
+    this.onRemind,
     required this.onSearchChanged,
     required this.onPageChanged,
     required this.onFeesTapped,
-    required this.onStudentTapped,
+    this.onStudentTapped,
     required this.onRetry,
   });
 
@@ -82,46 +95,6 @@ class RecoveryStudentsPanel extends StatelessWidget {
           (thresholdInCents == null || !dashboard.atLeastAvailable)
       ? RecoveryRuleKind.somePayment
       : rule;
-
-  List<RecoveryStudentsTabData> _tabs(AppLocalizations l10n) {
-    final counts = students.page?.counts;
-    // Le contrat ne donne pas de reste par onglet : celui d'« À relancer »
-    // est le reste dû des élèves visés par la simulation (F), posée sur la
-    // même règle — exactement les élèves pas en ordre (R8, R12).
-    final owed = dashboard.simulation.abandonedOutstanding;
-    final all = counts?.all ?? 0;
-    return [
-      (
-        tab: RecoveryTab.toChase,
-        icon: Icons.cancel_outlined,
-        title: l10n.recoveryStudentsTabToChase,
-        count: counts?.toChase,
-        subtitle: owed.isEmpty
-            ? null
-            : l10n.recoveryStudentsTabToChaseSub(
-                recoveryAmountLines(owed, dashboard.currencies).join(' / '),
-              ),
-      ),
-      (
-        tab: RecoveryTab.inOrder,
-        icon: Icons.check_circle_outline,
-        title: l10n.recoveryStudentsTabInOrder,
-        count: counts?.inOrder,
-        subtitle: counts == null || all == 0
-            ? null
-            : l10n.recoveryStudentsTabInOrderSub(
-                (counts.inOrder * 100 / all).round(),
-              ),
-      ),
-      (
-        tab: RecoveryTab.all,
-        icon: Icons.groups_outlined,
-        title: l10n.recoveryStudentsTabAll,
-        count: counts?.all,
-        subtitle: l10n.recoveryStudentsTabAllSub,
-      ),
-    ];
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +145,11 @@ class RecoveryStudentsPanel extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.md + 6),
                   RecoveryStudentsTabs(
-                    tabs: _tabs(l10n),
+                    tabs: recoveryStudentsTabList(
+                      l10n,
+                      dashboard: dashboard,
+                      counts: students.page?.counts,
+                    ),
                     active: tab,
                     narrow: narrow,
                     onSelect: onTabChanged,
@@ -202,6 +179,14 @@ class RecoveryStudentsPanel extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: AppSpacing.sm + 2,
                       children: [
+                        if (onMarkedChanged case final onMarked?)
+                          RecoveryListActions(
+                            marked: marked,
+                            onMarkedChanged: onMarked,
+                            onRemind: (gate.tabCount ?? 0) > 0
+                                ? onRemind
+                                : null,
+                          ),
                         RecoveryStudentsToolbar(
                           title: page?.title,
                           count: page?.totalElements,

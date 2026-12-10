@@ -7,7 +7,11 @@ enum AudienceMode {
   levels('LEVELS'),
   classrooms('CLASSROOMS'),
   students('STUDENTS'),
-  overdue('OVERDUE');
+  overdue('OVERDUE'),
+
+  /// Les élèves d'une question du tableau de bord du recouvrement
+  /// (Recouvrement v3) : ne se choisit pas dans l'éditeur, il y arrive.
+  recovery('RECOVERY');
 
   const AudienceMode(this.wire);
 
@@ -31,6 +35,10 @@ sealed class AnnouncementAudience extends Equatable {
 
   /// Vrai quand le mode demande une sélection et qu'elle est vide.
   bool get isEmpty;
+
+  /// `{montant}` est permis dans le message : une relance (retards de
+  /// paiement, recouvrement).
+  bool get allowsAmount => false;
 }
 
 /// Tous les élèves actifs de l'année.
@@ -133,5 +141,72 @@ final class OverdueAudience extends AnnouncementAudience {
   bool get isEmpty => false;
 
   @override
+  bool get allowsAmount => true;
+
+  @override
   List<Object?> get props => [feeCode, tariffCode, overdueDays];
+}
+
+/// La liste du tableau de bord du recouvrement, telle qu'elle est à l'écran :
+/// la question (frais, périmètre, règle et son montant), l'onglet, la classe
+/// ou la situation, et le filtre des marqués. Sans recherche ni page.
+///
+/// Le serveur la **résout à l'envoi** : une famille qui a payé entre-temps
+/// n'est plus visée. Les valeurs sont celles du fil ; le recouvrement les
+/// compose.
+final class RecoveryAudience extends AnnouncementAudience {
+  final List<String> feeCodes;
+
+  /// `SCHOOL`, `SCHOOL_LEVEL_GROUP` (un cycle) ou `CLASSROOM` ; [scopeId]
+  /// hors établissement.
+  final String scope;
+  final String? scopeId;
+
+  /// `SOME_PAYMENT`, `FULLY_SETTLED`, `AT_LEAST` ou `EXIGIBLE_SETTLED`.
+  final String rule;
+  final int? thresholdInCents;
+
+  /// `TO_CHASE`, `PROMISED`, `IN_ORDER` ou `ALL`.
+  final String tab;
+
+  /// Une classe, ou `UNASSIGNED`.
+  final String? classroomId;
+
+  /// `NO_PAYMENT`, `PARTIAL` ou `SETTLED`.
+  final String? situation;
+  final bool marked;
+
+  const RecoveryAudience({
+    required this.feeCodes,
+    this.scope = 'SCHOOL',
+    this.scopeId,
+    this.rule = 'SOME_PAYMENT',
+    this.thresholdInCents,
+    this.tab = 'TO_CHASE',
+    this.classroomId,
+    this.situation,
+    this.marked = false,
+  });
+
+  @override
+  AudienceMode get mode => AudienceMode.recovery;
+
+  @override
+  bool get isEmpty => feeCodes.isEmpty;
+
+  @override
+  bool get allowsAmount => true;
+
+  @override
+  List<Object?> get props => [
+    feeCodes,
+    scope,
+    scopeId,
+    rule,
+    thresholdInCents,
+    tab,
+    classroomId,
+    situation,
+    marked,
+  ];
 }

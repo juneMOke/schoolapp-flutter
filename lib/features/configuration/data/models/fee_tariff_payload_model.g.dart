@@ -30,4 +30,5 @@ FeeTariffResponseModel _$FeeTariffResponseModelFromJson(
   dueAt: json['dueAt'] as String?,
   schoolLevelId: json['schoolLevelId'] as String?,
   schoolLevelGroupId: json['schoolLevelGroupId'] as String?,
+  rescheduledCharges: (json['rescheduledCharges'] as num?)?.toInt(),
 );

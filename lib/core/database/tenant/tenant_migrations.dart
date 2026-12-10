@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
+import 'package:school_app_flutter/core/database/schema/recovery_follow_up_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
 import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -306,6 +307,25 @@ Future<void> migrateTenantDatabase(
     // Résultats ▸ Tableau de bord : la dernière réponse par question, gardée
     // pour la lecture hors ligne. Table neuve, vide : rien à redescendre.
     await _createTables(db, resultsDashboardCacheTables);
+  }
+  if (upTo(99)) {
+    // Recouvrement v3 (§ 1.5) : la règle présélectionnée par l'école descend
+    // avec elle. Le marqueur du référentiel s'efface pour qu'il se re-tire.
+    await _addColumnIfTable(db, 'ref_school', 'default_recovery_rule');
+    final hasSyncMeta = (await db.rawQuery(
+      'PRAGMA table_info(sync_meta)',
+    )).isNotEmpty;
+    if (hasSyncMeta) {
+      await db.execute(
+        'DELETE FROM sync_meta '
+        "WHERE resource LIKE 'enrollment_referential%'",
+      );
+    }
+  }
+  if (upTo(100)) {
+    // Recouvrement v3 (§ 2) : marques « à renvoyer » et promesses de
+    // paiement. Création pure ; leurs flux partent de zéro.
+    await _createTables(db, recoveryFollowUpTables);
   }
 }
 

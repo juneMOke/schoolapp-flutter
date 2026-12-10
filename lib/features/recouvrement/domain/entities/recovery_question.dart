@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 
 /// La rubrique « Non affectés » sur le fil (`classroomId=UNASSIGNED`,
@@ -26,7 +27,12 @@ enum RecoveryScopeKind {
 
 /// Les trois onglets de « Où en est chaque élève ? ».
 enum RecoveryTab {
+  /// Pas en ordre et sans promesse en vigueur ; une promesse non tenue y
+  /// revient.
   toChase('TO_CHASE'),
+
+  /// Pas en ordre, promesse en vigueur (Recouvrement v3).
+  promised('PROMISED'),
   inOrder('IN_ORDER'),
   all('ALL');
 
@@ -147,18 +153,34 @@ class RecoveryStudentsQuery extends Equatable {
   /// Filtre de situation de la fiche de classe (`NO_PAYMENT`, `PARTIAL`,
   /// `SETTLED`).
   final String? situation;
+
+  /// Seuls les élèves dont la marque « à renvoyer » est active (v3) : au même
+  /// étage que la fiche de classe, avant situation et onglet.
+  final bool marked;
   final String? search;
   final int page;
   final int size;
+
+  /// L'année lue (v3, § 4.2) ; `null` = l'année en cours du serveur.
+  final String? academicYearId;
+
+  /// Pour la pièce seulement : l'ordre des sections de classe (§ 4.1) et,
+  /// sous [marked], le seuil de l'effectif critique (§ 4.4).
+  final RecoveryClassOrder classOrder;
+  final int? criticalBelowPercent;
 
   const RecoveryStudentsQuery({
     required this.question,
     this.tab = RecoveryTab.toChase,
     this.classroomId,
     this.situation,
+    this.marked = false,
     this.search,
     this.page = 0,
     this.size = 10,
+    this.academicYearId,
+    this.classOrder = RecoveryClassOrder.rate,
+    this.criticalBelowPercent,
   });
 
   String? get trimmedSearch {
@@ -172,18 +194,28 @@ class RecoveryStudentsQuery extends Equatable {
       page == 0 &&
       trimmedSearch == null &&
       classroomId == null &&
-      situation == null;
+      situation == null &&
+      !marked;
 
-  /// Paramètres des exports : la recherche ne restreint pas l'export (Q5).
-  Map<String, dynamic> toExportParameters() => {
+  Map<String, dynamic> _listParameters() => {
     ...question.toQueryParameters(),
     'tab': tab.wire,
     if (classroomId != null) 'classroomId': classroomId,
     if (situation != null) 'situation': situation,
+    if (marked) 'marked': true,
+    'academicYearId': ?academicYearId,
+  };
+
+  /// Paramètres des exports : la recherche ne restreint pas l'export (Q5).
+  Map<String, dynamic> toExportParameters() => {
+    ..._listParameters(),
+    if (classOrder != RecoveryClassOrder.rate) 'classOrder': classOrder.wire,
+    if (marked && criticalBelowPercent != null)
+      'criticalBelowPercent': criticalBelowPercent,
   };
 
   Map<String, dynamic> toQueryParameters() => {
-    ...toExportParameters(),
+    ..._listParameters(),
     if (trimmedSearch != null) 'q': trimmedSearch,
     'page': page,
     'size': size,
@@ -194,6 +226,7 @@ class RecoveryStudentsQuery extends Equatable {
     RecoveryTab? tab,
     Object? classroomId = _keep,
     Object? situation = _keep,
+    bool? marked,
     Object? search = _keep,
     int? page,
   }) => RecoveryStudentsQuery(
@@ -205,9 +238,13 @@ class RecoveryStudentsQuery extends Equatable {
     situation: identical(situation, _keep)
         ? this.situation
         : situation as String?,
+    marked: marked ?? this.marked,
     search: identical(search, _keep) ? this.search : search as String?,
     page: page ?? this.page,
     size: size,
+    academicYearId: academicYearId,
+    classOrder: classOrder,
+    criticalBelowPercent: criticalBelowPercent,
   );
 
   @override
@@ -216,9 +253,13 @@ class RecoveryStudentsQuery extends Equatable {
     tab,
     classroomId,
     situation,
+    marked,
     search,
     page,
     size,
+    academicYearId,
+    classOrder,
+    criticalBelowPercent,
   ];
 }
 

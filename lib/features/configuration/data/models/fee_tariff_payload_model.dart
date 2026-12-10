@@ -70,6 +70,10 @@ class FeeTariffResponseModel {
   final String? schoolLevelId;
   final String? schoolLevelGroupId;
 
+  /// Créances non soldées reportées à la nouvelle échéance (Recouvrement v3,
+  /// § 1.1) ; `null` hors d'un PUT qui change l'échéance.
+  final int? rescheduledCharges;
+
   const FeeTariffResponseModel({
     required this.id,
     required this.feeCode,
@@ -79,6 +83,7 @@ class FeeTariffResponseModel {
     required this.dueAt,
     required this.schoolLevelId,
     required this.schoolLevelGroupId,
+    this.rescheduledCharges,
   });
 
   factory FeeTariffResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -93,5 +98,6 @@ class FeeTariffResponseModel {
     dueAt: ProvisioningInstant.parse(dueAt),
     schoolLevelId: schoolLevelId ?? '',
     schoolLevelGroupId: schoolLevelGroupId,
+    rescheduledCharges: rescheduledCharges,
   );
 }

@@ -24,6 +24,31 @@ void main() {
     expect(RecoveryDashboardAddress.fromQueryParameters(query), address);
   });
 
+  test('chaque règle a son nom dans l’adresse et y revient (v3 comprise)', () {
+    for (final rule in RecoveryRuleKind.values) {
+      final address = RecoveryDashboardAddress(
+        feeCodes: const ['TUITION'],
+        rule: rule,
+      );
+      final query = {
+        for (final e in address.toQueryParameters().entries)
+          if (e.value != null) e.key: e.value!,
+      };
+      expect(
+        RecoveryDashboardAddress.fromQueryParameters(query)?.rule,
+        rule,
+        reason: rule.wire,
+      );
+    }
+    expect(
+      const RecoveryDashboardAddress(
+        feeCodes: ['TUITION'],
+        rule: RecoveryRuleKind.exigibleSettled,
+      ).toQueryParameters()['regle'],
+      'tout-echu',
+    );
+  });
+
   test('les défauts ne s’écrivent pas dans l’adresse', () {
     final query = const RecoveryDashboardAddress(
       feeCodes: ['TUITION'],
@@ -56,5 +81,25 @@ void main() {
       })!.unmanageableBelow,
       45,
     );
+  });
+
+  test('une année passée vit dans l’adresse, au périmètre de l’école (v3)', () {
+    const address = RecoveryDashboardAddress(
+      feeCodes: ['TUITION'],
+      scope: RecoveryScopeKind.classroom,
+      scopeId: 'c-7',
+      pastYearId: 'ay-prev',
+    );
+    expect(address.toQueryParameters()['annee'], 'ay-prev');
+    final back = RecoveryDashboardAddress.fromQueryParameters({
+      'frais': 'TUITION',
+      'annee': 'ay-prev',
+    })!;
+    expect(back.pastYearId, 'ay-prev');
+    expect(back.isPastYear, isTrue);
+    final school = address.pastYearPerimeter();
+    expect(school.scope, RecoveryScopeKind.school);
+    expect(school.scopeId, isNull);
+    expect(school.copyWith(pastYearId: null).isPastYear, isFalse);
   });
 }

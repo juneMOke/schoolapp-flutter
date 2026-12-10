@@ -12,7 +12,16 @@ class AudienceModePicker extends StatelessWidget {
   final AudienceMode value;
   final ValueChanged<AudienceMode>? onChanged;
 
-  const AudienceModePicker({super.key, required this.value, this.onChanged});
+  /// La liste du recouvrement ne s'offre que si le brouillon en porte une :
+  /// elle se compose au tableau de bord, jamais ici.
+  final bool recoveryOffered;
+
+  const AudienceModePicker({
+    super.key,
+    required this.value,
+    this.onChanged,
+    this.recoveryOffered = false,
+  });
 
   static IconData iconOf(AudienceMode mode) => switch (mode) {
     AudienceMode.school => Icons.apartment_outlined,
@@ -20,6 +29,7 @@ class AudienceModePicker extends StatelessWidget {
     AudienceMode.classrooms => Icons.meeting_room_outlined,
     AudienceMode.students => Icons.person_search_outlined,
     AudienceMode.overdue => Icons.payments_outlined,
+    AudienceMode.recovery => Icons.how_to_reg_outlined,
   };
 
   @override
@@ -38,14 +48,15 @@ class AudienceModePicker extends StatelessWidget {
         runSpacing: AppSpacing.sm,
         children: [
           for (final mode in AudienceMode.values)
-            ChoiceTile(
-              label: l10n.audienceModeLabel(mode),
-              icon: iconOf(mode),
-              tone: tone,
-              selected: mode == value,
-              minHeight: AppDimensions.communicationChoiceMinHeight,
-              onTap: onChanged == null ? null : () => onChanged!(mode),
-            ),
+            if (mode != AudienceMode.recovery || recoveryOffered)
+              ChoiceTile(
+                label: l10n.audienceModeLabel(mode),
+                icon: iconOf(mode),
+                tone: tone,
+                selected: mode == value,
+                minHeight: AppDimensions.communicationChoiceMinHeight,
+                onTap: onChanged == null ? null : () => onChanged!(mode),
+              ),
         ],
       ),
     );

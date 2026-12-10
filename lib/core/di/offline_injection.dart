@@ -19,6 +19,7 @@ import 'package:school_app_flutter/core/database/tenant/offline_database_files.d
 import 'package:school_app_flutter/core/database/tenant/tenant_database.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_scope.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_session.dart';
+import 'package:school_app_flutter/core/di/offline_modules/recouvrement_follow_up_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/recouvrement_v2_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/class_results_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/results_dashboard_di.dart';
@@ -376,6 +377,9 @@ void registerOfflineModules(GetIt getIt) {
   registerDocumentsOffline(getIt); // Éditique — cache de restitution (ADR-012)
   registerStudentPhoto(getIt); // Photo de l'élève — après l'inscription
   registerEnrollmentSuspension(getIt); // Désactivation — après les classes
+  registerRecouvrementFollowUp(
+    getIt,
+  ); // Renvois et promesses — après l'inscription
   registerReenrollmentBatch(getIt); // Réinscription par classe (lot)
   registerStudentDocuments(getIt); // Pièces jointes du dossier de l'élève
   registerEnrollmentLevelCorrection(getIt); // Correction de niveau — idem

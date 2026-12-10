@@ -18,10 +18,13 @@ void main() {
   late int callLists;
   late int marks;
 
+  var liftAll = 0;
+
   setUp(() {
     cubit = FeeControlSelectionCubit();
     callLists = 0;
     marks = 0;
+    liftAll = 0;
   });
 
   tearDown(() => cubit.close());
@@ -46,7 +49,7 @@ void main() {
                   onCallList: () => callLists++,
                   onMark: () => marks++,
                 ),
-                const FeeControlMarkedCard(),
+                FeeControlMarkedCard(onLiftAll: () => liftAll++),
               ],
             ),
           ),
@@ -105,48 +108,42 @@ void main() {
     expect(callLists, 0);
   });
 
-  testWidgets('l\'encart de renvois dit que rien n\'est notifié', (
+  testWidgets('l\'encart des marques dit que rien n\'est notifié', (
     tester,
   ) async {
     await pump(tester);
 
-    cubit.mark(['s1', 's2', 's3']);
+    cubit.showMarks({'s1', 's2', 's3'});
     await tester.pumpAndSettle();
 
     expect(find.text('3 élèves marqués « à renvoyer »'), findsOneWidget);
     expect(
-      find.textContaining('rien n\'est notifié aux familles'),
+      find.textContaining('Rien n\'est notifié aux familles'),
       findsOneWidget,
     );
     // Ce qui n'existe pas : aucun bouton n'applique quoi que ce soit.
     expect(find.textContaining('Appliquer'), findsNothing);
   });
 
-  testWidgets('marquer en lot VIDE la sélection — le geste est consommé', (
-    tester,
-  ) async {
+  testWidgets('le miroir suit les marques enregistrées, sans toucher la '
+      'sélection', (tester) async {
     await pump(tester);
     cubit.toggle('s1');
-    cubit.toggle('s2');
+    cubit.showMarks({'s2'});
     await tester.pumpAndSettle();
 
-    cubit.mark(cubit.state.selected);
-    await tester.pumpAndSettle();
-
-    expect(cubit.state.marked, {'s1', 's2'});
-    expect(cubit.state.selected, isEmpty);
-    expect(find.text('2 élèves sélectionnés'), findsNothing);
+    expect(cubit.state.selected, {'s1'});
+    expect(cubit.state.marked, {'s2'});
   });
 
-  testWidgets('vider la liste des renvois la fait disparaître', (tester) async {
+  testWidgets('lever toutes les marques passe par la page', (tester) async {
     await pump(tester);
-    cubit.mark(['s1']);
+    cubit.showMarks({'s1'});
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Vider la liste des renvois'));
+    await tester.tap(find.text('Lever toutes les marques'));
     await tester.pumpAndSettle();
 
-    expect(cubit.state.marked, isEmpty);
-    expect(find.textContaining('marqué'), findsNothing);
+    expect(liftAll, 1);
   });
 }

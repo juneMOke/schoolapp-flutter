@@ -10123,6 +10123,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlSituationThreshold => 'Paid at least…';
 
   @override
+  String get feeControlSituationUpToDate => 'Up to date';
+
+  @override
   String get feeControlThresholdMixedWarning =>
       'The selected fees do not share one currency: a single floor amount would mean nothing. Keep only one currency.';
 
@@ -10199,21 +10202,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feeControlMarkedNote =>
-      'This list is a working draft: nothing is sent to the families. Measure the effect on headcount in the dashboard before deciding.';
+      'These marks are saved and shared between devices. A mark lifts by itself as soon as the student is in order under its question; a payment promise suspends it until its date. Nothing is sent to the families.';
 
   @override
-  String get feeControlMarkedClear => 'Clear the send-home list';
+  String get feeControlMarkedClear => 'Lift all marks';
 
   @override
-  String get feeControlMarkedCleared => 'Send-home list cleared.';
+  String get feeControlMarkedCleared => 'Marks lifted.';
 
   @override
   String feeControlMarkedDone(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count students marked to send home — the list stays editable.',
-      one: '1 student marked to send home — the list stays editable.',
+      other: '$count students marked to send home.',
+      one: '1 student marked to send home.',
     );
     return '$_temp0';
   }
@@ -10244,7 +10247,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlSheetOpenRecord => 'Open the full record';
 
   @override
-  String get feeControlSheetUnmark => 'Remove from send-home list';
+  String get feeControlSheetUnmark => 'Lift the mark';
 
   @override
   String feeControlSheetMarked(String name) {
@@ -10253,7 +10256,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String feeControlSheetUnmarked(String name) {
-    return '$name removed from the send-home list.';
+    return '$name\'s mark lifted.';
   }
 
   @override
@@ -16904,6 +16907,56 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get communicationAudienceRecovery => 'Recovery list';
+
+  @override
+  String communicationRecoveryFees(String fees) {
+    return 'Fees: $fees';
+  }
+
+  @override
+  String communicationRecoveryTab(String tab) {
+    return '“$tab” list';
+  }
+
+  @override
+  String communicationRecoveryRule(String rule) {
+    return 'In good standing: a student who $rule';
+  }
+
+  @override
+  String get communicationRecoveryHint =>
+      'The list comes from the recovery dashboard. It is worked out again when sent: a family that has paid in the meantime receives nothing.';
+
+  @override
+  String get communicationDeliveriesTitle => 'Announcements received';
+
+  @override
+  String get communicationDeliveriesEmpty =>
+      'No announcement sent for this student.';
+
+  @override
+  String get communicationDeliveriesMore => 'Show more';
+
+  @override
+  String get communicationDeliveriesReminder => 'Reminder';
+
+  @override
+  String get communicationDeliveriesParent => 'Parent';
+
+  @override
+  String get communicationDeliveriesWhatsappPending => 'WhatsApp pending';
+
+  @override
+  String get communicationDeliveriesWhatsappAccepted => 'WhatsApp delivered';
+
+  @override
+  String get communicationDeliveriesWhatsappFailed => 'WhatsApp failed';
+
+  @override
+  String get communicationDeliveriesPortal => 'Portal';
+
+  @override
   String get communicationAudienceOverdue => 'Overdue payments';
 
   @override
@@ -17115,11 +17168,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communicationAmountOnlyOverdue =>
-      'The amount due only exists for overdue payments.';
+      'The amount due only exists in a reminder: overdue payments, or the recovery list.';
 
   @override
   String get communicationAmountMisplaced =>
-      'The amount due is only known for overdue payments: remove it, or pick that mode.';
+      'The amount due is only known in a reminder (overdue payments, recovery list): remove it, or choose overdue payments.';
 
   @override
   String get communicationAmountInTitle =>
@@ -25395,6 +25448,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryStudentsRuleAtLeast => 'has paid at least';
 
   @override
+  String get recoveryStudentsRuleExigibleSettled => 'has paid everything due';
+
+  @override
   String get recoveryStudentsRuleAmountLabel => 'Minimum amount';
 
   @override
@@ -25412,6 +25468,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recoveryStudentsRuleContraryFullySettled =>
       'So not in good standing: has paid nothing or only part.';
+
+  @override
+  String get recoveryStudentsRuleContraryExigibleSettled =>
+      'So not in order: an instalment already due is still unpaid.';
 
   @override
   String recoveryStudentsRuleContraryAtLeast(String amount) {
@@ -25458,6 +25518,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'have not settled everything';
 
   @override
+  String get recoveryStudentsVerbOkExigibleSettled =>
+      'have paid everything due';
+
+  @override
+  String get recoveryStudentsVerbKoExigibleSettled =>
+      'still owe an instalment due';
+
+  @override
   String recoveryStudentsVerbOkAtLeast(String amount) {
     return 'have paid at least $amount';
   }
@@ -25470,6 +25538,138 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String recoveryStudentsHelpToChase(String verb) {
     return 'These students $verb: to chase.';
+  }
+
+  @override
+  String get recoveryStudentsTabPromised => 'Promised';
+
+  @override
+  String get recoveryStudentsTabPromisedSub => 'promise in force';
+
+  @override
+  String recoveryStudentsHelpPromised(String verb) {
+    return 'These students $verb, but promised to pay: sending home waits for the promised date.';
+  }
+
+  @override
+  String get recoveryStudentsEmptyPromised => 'No payment promise in force.';
+
+  @override
+  String get recoveryStudentsMarkedFilter => 'Marked to send home only';
+
+  @override
+  String get recoveryStudentsMarked => 'To send home';
+
+  @override
+  String get recoveryStudentsRemind => 'Remind these families';
+
+  @override
+  String recoveryStudentsReminded(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reminders',
+      one: '1 reminder',
+    );
+    return 'Reminded on $date · $_temp0';
+  }
+
+  @override
+  String recoveryStudentsMarkedOn(String date) {
+    return 'To send home · marked on $date';
+  }
+
+  @override
+  String recoveryStudentsMarkedOnBy(String date, String name) {
+    return 'To send home · marked on $date by $name';
+  }
+
+  @override
+  String get recoveryStudentsPromiseKept => 'Promise kept';
+
+  @override
+  String get recoveryEvolutionTitle => 'Recovery rate over time';
+
+  @override
+  String get recoveryEvolutionByWeek =>
+      'week by week, since the start of the year';
+
+  @override
+  String get recoveryEvolutionByMonth =>
+      'month by month, since the start of the year';
+
+  @override
+  String get recoveryEvolutionEmpty =>
+      'Nothing issued on these fees since the start of the year.';
+
+  @override
+  String recoveryEvolutionCurrent(
+    String currency,
+    int rate,
+    String paid,
+    String due,
+  ) {
+    return '$currency · $rate% recovered · $paid of $due';
+  }
+
+  @override
+  String recoveryEvolutionTooltip(
+    String date,
+    int rate,
+    String paid,
+    String due,
+  ) {
+    return 'On $date: $rate%\n$paid of $due';
+  }
+
+  @override
+  String recoveryEvolutionNothingDue(String date) {
+    return 'On $date: nothing issued';
+  }
+
+  @override
+  String recoveryEvolutionA11y(String currency) {
+    return 'Recovery rate curve in $currency';
+  }
+
+  @override
+  String get recoveryPriorArrearsTitle => 'Arrears from earlier years';
+
+  @override
+  String get recoveryPriorArrearsSubtitle =>
+      'kept apart: outside this year\'s rate, rule and counts';
+
+  @override
+  String recoveryPriorArrearsStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveryClassOrderLabel => 'Class order';
+
+  @override
+  String get recoveryClassOrderRate => 'By rate';
+
+  @override
+  String get recoveryClassOrderOutstanding => 'By amount owed';
+
+  @override
+  String get recoveryYearLabel => 'Year';
+
+  @override
+  String recoveryYearCurrent(String name) {
+    return '$name (current)';
+  }
+
+  @override
+  String recoveryPastYearNote(String name) {
+    return 'Year $name, closed: everything in it is due. Whole school only, without student sheets or reminders.';
   }
 
   @override
@@ -25543,10 +25743,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String recoveryStudentsExigibleUnder(String amount) {
+    return 'of which $amount due';
+  }
+
+  @override
   String get recoveryStudentsCardPaid => 'Paid';
 
   @override
   String get recoveryStudentsCardOutstanding => 'Outstanding';
+
+  @override
+  String get recoveryStudentsCardExigible => 'Due';
 
   @override
   String recoveryStudentsRange(int from, int to, int total) {
@@ -25643,6 +25851,11 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'Every student has fully paid',
     );
     return '$_temp0';
+  }
+
+  @override
+  String recoveryFiguresExigibleNote(String date, String amounts) {
+    return 'Already due on $date: $amounts';
   }
 
   @override
@@ -25791,6 +26004,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Have not settled everything';
 
   @override
+  String get recoverySimulationCriterionExigibleUnpaid =>
+      'Still owe an instalment due';
+
+  @override
   String recoverySimulationCriterionBelow(String amount) {
     return 'Have paid less than $amount';
   }
@@ -25804,11 +26021,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing paid or partly paid';
 
   @override
+  String get recoverySimulationTargetedExigibleUnpaid =>
+      'An instalment already due is still unpaid';
+
+  @override
   String get recoverySimulationTargetedBelow => 'Below a minimum amount';
 
   @override
   String recoverySimulationUnmanageableSlider(String percent) {
-    return 'Class unmanageable below $percent of its headcount';
+    return 'Critical headcount below $percent of the class';
   }
 
   @override
@@ -25834,7 +26055,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recoverySimulationUnmanageable => 'Unmanageable classes';
+  String get recoverySimulationUnmanageable => 'Classes at critical headcount';
 
   @override
   String get recoverySimulationUnmanageableNone => 'none below the threshold';
@@ -25882,7 +26103,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoverySimulationCardRemaining => 'Remaining';
 
   @override
-  String get recoveryVerdictUnmanageable => 'Unmanageable';
+  String get recoveryVerdictUnmanageable => 'Critical';
 
   @override
   String get recoveryVerdictFragile => 'Fragile';
@@ -30913,4 +31134,174 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rplCeremonyEnd => 'End of the proclamation';
+
+  @override
+  String get recoverySettingsTitle => 'Debt recovery';
+
+  @override
+  String get recoverySettingsSubtitle =>
+      'The \"in order\" rule the recovery dashboard proposes when it opens.';
+
+  @override
+  String recoverySettingsCurrent(String rule) {
+    return 'Preselected rule: $rule.';
+  }
+
+  @override
+  String get recoverySettingsCurrentNone =>
+      'No rule received from the server: the dashboard opens on \"has paid something\".';
+
+  @override
+  String get recoverySettingsRuleLabel => 'A student is in order who…';
+
+  @override
+  String get recoverySettingsRuleFullySettled => 'has paid everything';
+
+  @override
+  String get recoverySettingsRuleExigibleSettled => 'has paid everything due';
+
+  @override
+  String get recoverySettingsHintFullySettled =>
+      'Any remaining amount, due or not, means a reminder.';
+
+  @override
+  String get recoverySettingsHintExigibleSettled =>
+      'Only instalments already due count; a student with nothing due yet is in order.';
+
+  @override
+  String get recoverySettingsSave => 'Save';
+
+  @override
+  String get recoverySettingsSaved => 'Recovery rule saved.';
+
+  @override
+  String get recoverySettingsErrorNetwork =>
+      'No connection: the rule was not saved.';
+
+  @override
+  String get recoverySettingsErrorForbidden =>
+      'You are not allowed to change this setting.';
+
+  @override
+  String get recoverySettingsErrorServer =>
+      'The server did not save the rule. Try again later.';
+
+  @override
+  String configurationTariffRescheduled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count charges moved to the new due date.',
+      one: '1 charge moved to the new due date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recoveryLiftTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lift $count marks',
+      one: 'Lift the mark',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveryLiftHint => 'The lift stays on record, with its reason.';
+
+  @override
+  String get recoveryLiftField => 'Reason for lifting';
+
+  @override
+  String get recoveryLiftRequired => 'Give the reason for lifting.';
+
+  @override
+  String get recoveryLiftConfirm => 'Lift';
+
+  @override
+  String get recoveryMarkSuspended => 'Send-home suspended: promise in force';
+
+  @override
+  String get recoveryPromiseSection => 'Payment promise';
+
+  @override
+  String get recoveryPromiseNone => 'No promise in force.';
+
+  @override
+  String recoveryPromiseFor(String date) {
+    return 'Promised for $date';
+  }
+
+  @override
+  String recoveryPromiseAmount(String amount) {
+    return 'Promised amount: $amount';
+  }
+
+  @override
+  String get recoveryPromiseStateInForce => 'In force';
+
+  @override
+  String get recoveryPromiseStateBroken => 'Promise not kept';
+
+  @override
+  String get recoveryPromiseStateKept => 'Kept';
+
+  @override
+  String get recoveryPromiseAdd => 'Record a promise';
+
+  @override
+  String get recoveryPromiseEdit => 'Edit the promise';
+
+  @override
+  String get recoveryPromiseCancel => 'Cancel the promise';
+
+  @override
+  String get recoveryPromiseDialogTitle => 'Payment promise';
+
+  @override
+  String get recoveryPromiseDialogHint =>
+      'Until the date has passed, the student leaves the students to chase and their send-home mark is suspended.';
+
+  @override
+  String get recoveryPromiseDateLabel => 'Promised date';
+
+  @override
+  String get recoveryPromiseDateRequired => 'Choose the promised date.';
+
+  @override
+  String recoveryPromiseAmountLabel(String currency) {
+    return 'Promised amount in $currency (optional)';
+  }
+
+  @override
+  String get recoveryPromiseAmountInvalid => 'Unreadable amount.';
+
+  @override
+  String get recoveryPromiseNoteLabel => 'Note (optional)';
+
+  @override
+  String get recoveryPromiseSave => 'Save';
+
+  @override
+  String get recoveryPromiseSaved => 'Promise saved.';
+
+  @override
+  String get recoveryPromiseCancelled => 'Promise cancelled.';
+
+  @override
+  String get recoveryPromiseCancelField => 'Reason for cancelling (optional)';
+
+  @override
+  String get recoveryFollowUpErrorPast =>
+      'The promised date has already passed.';
+
+  @override
+  String get recoveryFollowUpErrorReason =>
+      'Give a reason of at most 200 characters.';
+
+  @override
+  String get recoveryFollowUpErrorStorage =>
+      'The action could not be saved on this device.';
 }

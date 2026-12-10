@@ -68,6 +68,11 @@ enum Perm {
   financeGridWrite('finance.grid.write'),
   financeStatsRead('finance.stats.read'),
 
+  /// Marquer un élève « à renvoyer », lever la marque, poser ou annuler une
+  /// promesse de paiement (Recouvrement v3, § 2). Semée pour ACCOUNTANT et
+  /// DIRECTOR : le percepteur qui tient le contrôle des frais l'a.
+  financeRecoveryWrite('finance.recovery.write'),
+
   /// Imposer au guichet un taux de change **autre** que celui de l'école, sur
   /// un versement en cours.
   ///

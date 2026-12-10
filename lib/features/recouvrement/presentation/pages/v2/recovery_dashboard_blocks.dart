@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_evolution_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/figures/recovery_evolution_panel.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/figures/recovery_prior_arrears_card.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
@@ -28,6 +31,11 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// E précède toujours F, puisque F reprend la règle de E.
 class RecoveryDashboardBlocks extends StatefulWidget {
   final String academicYearId;
+
+  /// Une année passée relue (v3) : version limitée — ni fiches, ni contrôle,
+  /// ni relance, ni simulation de renvoi ; les chiffres, la courbe, le
+  /// classement et la liste restent.
+  final bool pastYear;
   final RecoveryDashboard dashboard;
   final RecoveryDashboardAddress address;
   final ValueChanged<RecoveryDashboardAddress> onAddressChanged;
@@ -37,6 +45,7 @@ class RecoveryDashboardBlocks extends StatefulWidget {
   const RecoveryDashboardBlocks({
     super.key,
     required this.academicYearId,
+    this.pastYear = false,
     required this.dashboard,
     required this.address,
     required this.onAddressChanged,
@@ -129,32 +138,60 @@ class _RecoveryDashboardBlocksState extends State<RecoveryDashboardBlocks> {
     final l10n = AppLocalizations.of(context)!;
     final question = _a.question;
     final students = context.watch<RecoveryStudentsCubit>().state;
-    final exportQuery = RecoveryStudentsQuery(question: question, tab: _a.tab);
+    final exportQuery = RecoveryStudentsQuery(
+      question: question,
+      tab: _a.tab,
+      marked: _a.marked,
+      academicYearId: widget.academicYearId,
+      classOrder: _a.classOrder,
+      criticalBelowPercent: _a.unmanageableBelow,
+    );
     const gap = SizedBox(height: AppSpacing.lg);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         RecoveryKeyFiguresSection(
           dashboard: _d,
-          onSituationTapped: (s) => _openControl(situation: s),
+          onSituationTapped: widget.pastYear
+              ? null
+              : (s) => _openControl(situation: s),
         ),
         gap,
+        if (_d.priorArrears.isNotEmpty) ...[
+          RecoveryPriorArrearsCard(arrears: _d.priorArrears),
+          gap,
+        ],
         RecoveryFeeRatesPanel(dashboard: _d),
+        gap,
+        BlocBuilder<RecoveryEvolutionCubit, RecoveryEvolutionState>(
+          builder: (context, evolution) => RecoveryEvolutionPanel(
+            state: evolution,
+            onRetry: () => context.read<RecoveryEvolutionCubit>().retry(
+              widget.academicYearId,
+              question,
+            ),
+          ),
+        ),
         gap,
         RecoveryClassRankingPanel(
           dashboard: _d,
           rankingFeeCode: _rankingValue,
           onRankingFeeChanged: (code) =>
               widget.onAddressChanged(_a.copyWith(rankingFeeCode: code)),
-          onClassTapped: (row) => showRecoveryClassSheet(
-            context,
-            academicYearId: widget.academicYearId,
-            question: question,
-            feeCode: _rankingFeeCode,
-            feeLabel: _feeLabel(_rankingFeeCode),
-            row: row,
-            situationAt: _d.situationAt,
-          ),
+          classOrder: _a.classOrder,
+          onClassOrderChanged: (order) =>
+              widget.onAddressChanged(_a.copyWith(classOrder: order)),
+          onClassTapped: widget.pastYear
+              ? null
+              : (row) => showRecoveryClassSheet(
+                  context,
+                  academicYearId: widget.academicYearId,
+                  question: question,
+                  feeCode: _rankingFeeCode,
+                  feeLabel: _feeLabel(_rankingFeeCode),
+                  row: row,
+                  situationAt: _d.situationAt,
+                ),
         ),
         gap,
         RecoveryStudentsPanel(
@@ -164,6 +201,7 @@ class _RecoveryDashboardBlocksState extends State<RecoveryDashboardBlocks> {
           rule: question.rule,
           thresholdInCents: question.thresholdInCents,
           tab: _a.tab,
+          marked: _a.marked,
           search: _a.search,
           exportQuery: exportQuery,
           exportsEnabled: _online,
@@ -175,54 +213,73 @@ class _RecoveryDashboardBlocksState extends State<RecoveryDashboardBlocks> {
               widget.onAddressChanged(_a.copyWith(rule: rule)),
           onThresholdChanged: _onAmount,
           onTabChanged: (tab) => widget.onAddressChanged(_a.copyWith(tab: tab)),
+          onMarkedChanged: (marked) =>
+              widget.onAddressChanged(_a.copyWith(marked: marked)),
+          onRemind: widget.pastYear
+              ? null
+              : () => remindFromDashboard(context, exportQuery),
           onSearchChanged: (q) => widget.onAddressChanged(
             _a.copyWith(search: RecoveryDashboardAddress.cleanSearch(q)),
           ),
           onPageChanged: widget.onPageChanged,
           onFeesTapped: _openFees,
           onRetry: widget.onRetryList,
-          onStudentTapped: (row) => openRecoveryStudentSheet(
-            context,
-            academicYearId: widget.academicYearId,
-            studentId: row.studentId,
-            displayName: row.displayName,
-            classroomId: row.classroomId,
-            feeCodes: _a.feeCodes,
-          ),
+          onStudentTapped: widget.pastYear
+              ? null
+              : (row) => openRecoveryStudentSheet(
+                  context,
+                  academicYearId: widget.academicYearId,
+                  studentId: row.studentId,
+                  displayName: row.displayName,
+                  classroomId: row.classroomId,
+                  feeCodes: _a.feeCodes,
+                ),
         ),
-        gap,
-        RecoverySimulationPanel(
-          dashboard: _d,
-          rule: question.effectiveRule,
-          thresholdInCents: question.thresholdInCents,
-          unmanageableBelow: _a.unmanageableBelow,
-          onUnmanageableChanged: (p) =>
-              widget.onAddressChanged(_a.copyWith(unmanageableBelow: p)),
-          onChangeRule: () {
-            final target = _studentsKey.currentContext;
-            if (target != null) Scrollable.ensureVisible(target);
-          },
-          onClassTapped: (row) => showRecoverySimulationCallList(
-            context,
-            academicYearId: widget.academicYearId,
-            question: question,
-            row: row,
-            criterionLabel: recoveryCriterionLabel(
-              question,
-              l10n,
-              currency: _d.currencies.length == 1 ? _d.currencies.single : null,
-            ),
-          ),
-        ),
-        gap,
-        RecoveryInsightsRow(
-          dashboard: _d,
-          rankingFeeCode: _rankingValue,
-          unmanageableBelow: _a.unmanageableBelow,
-          onControlStudents: () =>
-              _openControl(situation: StudentChargeStatus.due),
-        ),
+        if (!widget.pastYear) ..._current(context, question, l10n, gap),
       ],
     );
+  }
+
+  /// La simulation de renvoi et ses suites : l'année en cours seulement.
+  List<Widget> _current(
+    BuildContext context,
+    RecoveryQuestion question,
+    AppLocalizations l10n,
+    Widget gap,
+  ) {
+    return [
+      gap,
+      RecoverySimulationPanel(
+        dashboard: _d,
+        rule: question.effectiveRule,
+        thresholdInCents: question.thresholdInCents,
+        unmanageableBelow: _a.unmanageableBelow,
+        onUnmanageableChanged: (p) =>
+            widget.onAddressChanged(_a.copyWith(unmanageableBelow: p)),
+        onChangeRule: () {
+          final target = _studentsKey.currentContext;
+          if (target != null) Scrollable.ensureVisible(target);
+        },
+        onClassTapped: (row) => showRecoverySimulationCallList(
+          context,
+          academicYearId: widget.academicYearId,
+          question: question,
+          row: row,
+          criterionLabel: recoveryCriterionLabel(
+            question,
+            l10n,
+            currency: _d.currencies.length == 1 ? _d.currencies.single : null,
+          ),
+        ),
+      ),
+      gap,
+      RecoveryInsightsRow(
+        dashboard: _d,
+        rankingFeeCode: _rankingValue,
+        unmanageableBelow: _a.unmanageableBelow,
+        onControlStudents: () =>
+            _openControl(situation: StudentChargeStatus.due),
+      ),
+    ];
   }
 }

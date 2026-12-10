@@ -16172,6 +16172,12 @@ abstract class AppLocalizations {
   /// **'Paid at least…'**
   String get feeControlSituationThreshold;
 
+  /// No description provided for @feeControlSituationUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get feeControlSituationUpToDate;
+
   /// No description provided for @feeControlThresholdMixedWarning.
   ///
   /// In en, this message translates to:
@@ -16265,25 +16271,25 @@ abstract class AppLocalizations {
   /// No description provided for @feeControlMarkedNote.
   ///
   /// In en, this message translates to:
-  /// **'This list is a working draft: nothing is sent to the families. Measure the effect on headcount in the dashboard before deciding.'**
+  /// **'These marks are saved and shared between devices. A mark lifts by itself as soon as the student is in order under its question; a payment promise suspends it until its date. Nothing is sent to the families.'**
   String get feeControlMarkedNote;
 
   /// No description provided for @feeControlMarkedClear.
   ///
   /// In en, this message translates to:
-  /// **'Clear the send-home list'**
+  /// **'Lift all marks'**
   String get feeControlMarkedClear;
 
   /// No description provided for @feeControlMarkedCleared.
   ///
   /// In en, this message translates to:
-  /// **'Send-home list cleared.'**
+  /// **'Marks lifted.'**
   String get feeControlMarkedCleared;
 
   /// No description provided for @feeControlMarkedDone.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 student marked to send home — the list stays editable.} other{{count} students marked to send home — the list stays editable.}}'**
+  /// **'{count, plural, =1{1 student marked to send home.} other{{count} students marked to send home.}}'**
   String feeControlMarkedDone(num count);
 
   /// No description provided for @feeControlSheetDossier.
@@ -16325,7 +16331,7 @@ abstract class AppLocalizations {
   /// No description provided for @feeControlSheetUnmark.
   ///
   /// In en, this message translates to:
-  /// **'Remove from send-home list'**
+  /// **'Lift the mark'**
   String get feeControlSheetUnmark;
 
   /// No description provided for @feeControlSheetMarked.
@@ -16337,7 +16343,7 @@ abstract class AppLocalizations {
   /// No description provided for @feeControlSheetUnmarked.
   ///
   /// In en, this message translates to:
-  /// **'{name} removed from the send-home list.'**
+  /// **'{name}\'s mark lifted.'**
   String feeControlSheetUnmarked(String name);
 
   /// No description provided for @feeControlCallSheetTitle.
@@ -26353,6 +26359,90 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 student} other{{count} students}}'**
   String communicationAudienceStudentsCount(int count);
 
+  /// No description provided for @communicationAudienceRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery list'**
+  String get communicationAudienceRecovery;
+
+  /// No description provided for @communicationRecoveryFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees: {fees}'**
+  String communicationRecoveryFees(String fees);
+
+  /// No description provided for @communicationRecoveryTab.
+  ///
+  /// In en, this message translates to:
+  /// **'“{tab}” list'**
+  String communicationRecoveryTab(String tab);
+
+  /// No description provided for @communicationRecoveryRule.
+  ///
+  /// In en, this message translates to:
+  /// **'In good standing: a student who {rule}'**
+  String communicationRecoveryRule(String rule);
+
+  /// No description provided for @communicationRecoveryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The list comes from the recovery dashboard. It is worked out again when sent: a family that has paid in the meantime receives nothing.'**
+  String get communicationRecoveryHint;
+
+  /// No description provided for @communicationDeliveriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements received'**
+  String get communicationDeliveriesTitle;
+
+  /// No description provided for @communicationDeliveriesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No announcement sent for this student.'**
+  String get communicationDeliveriesEmpty;
+
+  /// No description provided for @communicationDeliveriesMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get communicationDeliveriesMore;
+
+  /// No description provided for @communicationDeliveriesReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get communicationDeliveriesReminder;
+
+  /// No description provided for @communicationDeliveriesParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get communicationDeliveriesParent;
+
+  /// No description provided for @communicationDeliveriesWhatsappPending.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp pending'**
+  String get communicationDeliveriesWhatsappPending;
+
+  /// No description provided for @communicationDeliveriesWhatsappAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp delivered'**
+  String get communicationDeliveriesWhatsappAccepted;
+
+  /// No description provided for @communicationDeliveriesWhatsappFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp failed'**
+  String get communicationDeliveriesWhatsappFailed;
+
+  /// No description provided for @communicationDeliveriesPortal.
+  ///
+  /// In en, this message translates to:
+  /// **'Portal'**
+  String get communicationDeliveriesPortal;
+
   /// No description provided for @communicationAudienceOverdue.
   ///
   /// In en, this message translates to:
@@ -26692,13 +26782,13 @@ abstract class AppLocalizations {
   /// No description provided for @communicationAmountOnlyOverdue.
   ///
   /// In en, this message translates to:
-  /// **'The amount due only exists for overdue payments.'**
+  /// **'The amount due only exists in a reminder: overdue payments, or the recovery list.'**
   String get communicationAmountOnlyOverdue;
 
   /// No description provided for @communicationAmountMisplaced.
   ///
   /// In en, this message translates to:
-  /// **'The amount due is only known for overdue payments: remove it, or pick that mode.'**
+  /// **'The amount due is only known in a reminder (overdue payments, recovery list): remove it, or choose overdue payments.'**
   String get communicationAmountMisplaced;
 
   /// No description provided for @communicationAmountInTitle.
@@ -38605,6 +38695,12 @@ abstract class AppLocalizations {
   /// **'has paid at least'**
   String get recoveryStudentsRuleAtLeast;
 
+  /// No description provided for @recoveryStudentsRuleExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'has paid everything due'**
+  String get recoveryStudentsRuleExigibleSettled;
+
   /// No description provided for @recoveryStudentsRuleAmountLabel.
   ///
   /// In en, this message translates to:
@@ -38634,6 +38730,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'So not in good standing: has paid nothing or only part.'**
   String get recoveryStudentsRuleContraryFullySettled;
+
+  /// No description provided for @recoveryStudentsRuleContraryExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'So not in order: an instalment already due is still unpaid.'**
+  String get recoveryStudentsRuleContraryExigibleSettled;
 
   /// No description provided for @recoveryStudentsRuleContraryAtLeast.
   ///
@@ -38707,6 +38809,18 @@ abstract class AppLocalizations {
   /// **'have not settled everything'**
   String get recoveryStudentsVerbKoFullySettled;
 
+  /// No description provided for @recoveryStudentsVerbOkExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'have paid everything due'**
+  String get recoveryStudentsVerbOkExigibleSettled;
+
+  /// No description provided for @recoveryStudentsVerbKoExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'still owe an instalment due'**
+  String get recoveryStudentsVerbKoExigibleSettled;
+
   /// No description provided for @recoveryStudentsVerbOkAtLeast.
   ///
   /// In en, this message translates to:
@@ -38724,6 +38838,184 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These students {verb}: to chase.'**
   String recoveryStudentsHelpToChase(String verb);
+
+  /// No description provided for @recoveryStudentsTabPromised.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised'**
+  String get recoveryStudentsTabPromised;
+
+  /// No description provided for @recoveryStudentsTabPromisedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'promise in force'**
+  String get recoveryStudentsTabPromisedSub;
+
+  /// No description provided for @recoveryStudentsHelpPromised.
+  ///
+  /// In en, this message translates to:
+  /// **'These students {verb}, but promised to pay: sending home waits for the promised date.'**
+  String recoveryStudentsHelpPromised(String verb);
+
+  /// No description provided for @recoveryStudentsEmptyPromised.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment promise in force.'**
+  String get recoveryStudentsEmptyPromised;
+
+  /// No description provided for @recoveryStudentsMarkedFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked to send home only'**
+  String get recoveryStudentsMarkedFilter;
+
+  /// No description provided for @recoveryStudentsMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'To send home'**
+  String get recoveryStudentsMarked;
+
+  /// No description provided for @recoveryStudentsRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind these families'**
+  String get recoveryStudentsRemind;
+
+  /// No description provided for @recoveryStudentsReminded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminded on {date} · {count, plural, =1{1 reminder} other{{count} reminders}}'**
+  String recoveryStudentsReminded(String date, int count);
+
+  /// No description provided for @recoveryStudentsMarkedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'To send home · marked on {date}'**
+  String recoveryStudentsMarkedOn(String date);
+
+  /// No description provided for @recoveryStudentsMarkedOnBy.
+  ///
+  /// In en, this message translates to:
+  /// **'To send home · marked on {date} by {name}'**
+  String recoveryStudentsMarkedOnBy(String date, String name);
+
+  /// No description provided for @recoveryStudentsPromiseKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise kept'**
+  String get recoveryStudentsPromiseKept;
+
+  /// No description provided for @recoveryEvolutionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery rate over time'**
+  String get recoveryEvolutionTitle;
+
+  /// No description provided for @recoveryEvolutionByWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'week by week, since the start of the year'**
+  String get recoveryEvolutionByWeek;
+
+  /// No description provided for @recoveryEvolutionByMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'month by month, since the start of the year'**
+  String get recoveryEvolutionByMonth;
+
+  /// No description provided for @recoveryEvolutionEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing issued on these fees since the start of the year.'**
+  String get recoveryEvolutionEmpty;
+
+  /// No description provided for @recoveryEvolutionCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency} · {rate}% recovered · {paid} of {due}'**
+  String recoveryEvolutionCurrent(
+    String currency,
+    int rate,
+    String paid,
+    String due,
+  );
+
+  /// No description provided for @recoveryEvolutionTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}: {rate}%\n{paid} of {due}'**
+  String recoveryEvolutionTooltip(
+    String date,
+    int rate,
+    String paid,
+    String due,
+  );
+
+  /// No description provided for @recoveryEvolutionNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}: nothing issued'**
+  String recoveryEvolutionNothingDue(String date);
+
+  /// No description provided for @recoveryEvolutionA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery rate curve in {currency}'**
+  String recoveryEvolutionA11y(String currency);
+
+  /// No description provided for @recoveryPriorArrearsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears from earlier years'**
+  String get recoveryPriorArrearsTitle;
+
+  /// No description provided for @recoveryPriorArrearsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'kept apart: outside this year\'s rate, rule and counts'**
+  String get recoveryPriorArrearsSubtitle;
+
+  /// No description provided for @recoveryPriorArrearsStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}}'**
+  String recoveryPriorArrearsStudents(int count);
+
+  /// No description provided for @recoveryClassOrderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class order'**
+  String get recoveryClassOrderLabel;
+
+  /// No description provided for @recoveryClassOrderRate.
+  ///
+  /// In en, this message translates to:
+  /// **'By rate'**
+  String get recoveryClassOrderRate;
+
+  /// No description provided for @recoveryClassOrderOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'By amount owed'**
+  String get recoveryClassOrderOutstanding;
+
+  /// No description provided for @recoveryYearLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get recoveryYearLabel;
+
+  /// No description provided for @recoveryYearCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (current)'**
+  String recoveryYearCurrent(String name);
+
+  /// No description provided for @recoveryPastYearNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {name}, closed: everything in it is due. Whole school only, without student sheets or reminders.'**
+  String recoveryPastYearNote(String name);
 
   /// No description provided for @recoveryStudentsHelpInOrder.
   ///
@@ -38845,6 +39137,12 @@ abstract class AppLocalizations {
   /// **'paid {amount}'**
   String recoveryStudentsPaidUnder(String amount);
 
+  /// No description provided for @recoveryStudentsExigibleUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'of which {amount} due'**
+  String recoveryStudentsExigibleUnder(String amount);
+
   /// No description provided for @recoveryStudentsCardPaid.
   ///
   /// In en, this message translates to:
@@ -38856,6 +39154,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Outstanding'**
   String get recoveryStudentsCardOutstanding;
+
+  /// No description provided for @recoveryStudentsCardExigible.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get recoveryStudentsCardExigible;
 
   /// No description provided for @recoveryStudentsRange.
   ///
@@ -38964,6 +39268,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Every student has fully paid} =1{From {count} student not fully paid} other{From {count} students not fully paid}}'**
   String recoveryFiguresRemainingSubline(int count);
+
+  /// No description provided for @recoveryFiguresExigibleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Already due on {date}: {amounts}'**
+  String recoveryFiguresExigibleNote(String date, String amounts);
 
   /// No description provided for @recoveryFiguresRateRing.
   ///
@@ -39133,6 +39443,12 @@ abstract class AppLocalizations {
   /// **'Have not settled everything'**
   String get recoverySimulationCriterionNotSettled;
 
+  /// No description provided for @recoverySimulationCriterionExigibleUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owe an instalment due'**
+  String get recoverySimulationCriterionExigibleUnpaid;
+
   /// No description provided for @recoverySimulationCriterionBelow.
   ///
   /// In en, this message translates to:
@@ -39151,6 +39467,12 @@ abstract class AppLocalizations {
   /// **'Nothing paid or partly paid'**
   String get recoverySimulationTargetedNotSettled;
 
+  /// No description provided for @recoverySimulationTargetedExigibleUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'An instalment already due is still unpaid'**
+  String get recoverySimulationTargetedExigibleUnpaid;
+
   /// No description provided for @recoverySimulationTargetedBelow.
   ///
   /// In en, this message translates to:
@@ -39160,7 +39482,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoverySimulationUnmanageableSlider.
   ///
   /// In en, this message translates to:
-  /// **'Class unmanageable below {percent} of its headcount'**
+  /// **'Critical headcount below {percent} of the class'**
   String recoverySimulationUnmanageableSlider(String percent);
 
   /// No description provided for @recoverySimulationPercent.
@@ -39202,7 +39524,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoverySimulationUnmanageable.
   ///
   /// In en, this message translates to:
-  /// **'Unmanageable classes'**
+  /// **'Classes at critical headcount'**
   String get recoverySimulationUnmanageable;
 
   /// No description provided for @recoverySimulationUnmanageableNone.
@@ -39286,7 +39608,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoveryVerdictUnmanageable.
   ///
   /// In en, this message translates to:
-  /// **'Unmanageable'**
+  /// **'Critical'**
   String get recoveryVerdictUnmanageable;
 
   /// No description provided for @recoveryVerdictFragile.
@@ -46604,6 +46926,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End of the proclamation'**
   String get rplCeremonyEnd;
+
+  /// No description provided for @recoverySettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt recovery'**
+  String get recoverySettingsTitle;
+
+  /// No description provided for @recoverySettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The \"in order\" rule the recovery dashboard proposes when it opens.'**
+  String get recoverySettingsSubtitle;
+
+  /// No description provided for @recoverySettingsCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Preselected rule: {rule}.'**
+  String recoverySettingsCurrent(String rule);
+
+  /// No description provided for @recoverySettingsCurrentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No rule received from the server: the dashboard opens on \"has paid something\".'**
+  String get recoverySettingsCurrentNone;
+
+  /// No description provided for @recoverySettingsRuleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'A student is in order who…'**
+  String get recoverySettingsRuleLabel;
+
+  /// No description provided for @recoverySettingsRuleFullySettled.
+  ///
+  /// In en, this message translates to:
+  /// **'has paid everything'**
+  String get recoverySettingsRuleFullySettled;
+
+  /// No description provided for @recoverySettingsRuleExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'has paid everything due'**
+  String get recoverySettingsRuleExigibleSettled;
+
+  /// No description provided for @recoverySettingsHintFullySettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Any remaining amount, due or not, means a reminder.'**
+  String get recoverySettingsHintFullySettled;
+
+  /// No description provided for @recoverySettingsHintExigibleSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Only instalments already due count; a student with nothing due yet is in order.'**
+  String get recoverySettingsHintExigibleSettled;
+
+  /// No description provided for @recoverySettingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get recoverySettingsSave;
+
+  /// No description provided for @recoverySettingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery rule saved.'**
+  String get recoverySettingsSaved;
+
+  /// No description provided for @recoverySettingsErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection: the rule was not saved.'**
+  String get recoverySettingsErrorNetwork;
+
+  /// No description provided for @recoverySettingsErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to change this setting.'**
+  String get recoverySettingsErrorForbidden;
+
+  /// No description provided for @recoverySettingsErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not save the rule. Try again later.'**
+  String get recoverySettingsErrorServer;
+
+  /// No description provided for @configurationTariffRescheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 charge moved to the new due date.} other{{count} charges moved to the new due date.}}'**
+  String configurationTariffRescheduled(int count);
+
+  /// No description provided for @recoveryLiftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Lift the mark} other{Lift {count} marks}}'**
+  String recoveryLiftTitle(int count);
+
+  /// No description provided for @recoveryLiftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The lift stays on record, with its reason.'**
+  String get recoveryLiftHint;
+
+  /// No description provided for @recoveryLiftField.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for lifting'**
+  String get recoveryLiftField;
+
+  /// No description provided for @recoveryLiftRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the reason for lifting.'**
+  String get recoveryLiftRequired;
+
+  /// No description provided for @recoveryLiftConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift'**
+  String get recoveryLiftConfirm;
+
+  /// No description provided for @recoveryMarkSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Send-home suspended: promise in force'**
+  String get recoveryMarkSuspended;
+
+  /// No description provided for @recoveryPromiseSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment promise'**
+  String get recoveryPromiseSection;
+
+  /// No description provided for @recoveryPromiseNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No promise in force.'**
+  String get recoveryPromiseNone;
+
+  /// No description provided for @recoveryPromiseFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised for {date}'**
+  String recoveryPromiseFor(String date);
+
+  /// No description provided for @recoveryPromiseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised amount: {amount}'**
+  String recoveryPromiseAmount(String amount);
+
+  /// No description provided for @recoveryPromiseStateInForce.
+  ///
+  /// In en, this message translates to:
+  /// **'In force'**
+  String get recoveryPromiseStateInForce;
+
+  /// No description provided for @recoveryPromiseStateBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise not kept'**
+  String get recoveryPromiseStateBroken;
+
+  /// No description provided for @recoveryPromiseStateKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept'**
+  String get recoveryPromiseStateKept;
+
+  /// No description provided for @recoveryPromiseAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a promise'**
+  String get recoveryPromiseAdd;
+
+  /// No description provided for @recoveryPromiseEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the promise'**
+  String get recoveryPromiseEdit;
+
+  /// No description provided for @recoveryPromiseCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the promise'**
+  String get recoveryPromiseCancel;
+
+  /// No description provided for @recoveryPromiseDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment promise'**
+  String get recoveryPromiseDialogTitle;
+
+  /// No description provided for @recoveryPromiseDialogHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Until the date has passed, the student leaves the students to chase and their send-home mark is suspended.'**
+  String get recoveryPromiseDialogHint;
+
+  /// No description provided for @recoveryPromiseDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised date'**
+  String get recoveryPromiseDateLabel;
+
+  /// No description provided for @recoveryPromiseDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the promised date.'**
+  String get recoveryPromiseDateRequired;
+
+  /// No description provided for @recoveryPromiseAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised amount in {currency} (optional)'**
+  String recoveryPromiseAmountLabel(String currency);
+
+  /// No description provided for @recoveryPromiseAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreadable amount.'**
+  String get recoveryPromiseAmountInvalid;
+
+  /// No description provided for @recoveryPromiseNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get recoveryPromiseNoteLabel;
+
+  /// No description provided for @recoveryPromiseSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get recoveryPromiseSave;
+
+  /// No description provided for @recoveryPromiseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise saved.'**
+  String get recoveryPromiseSaved;
+
+  /// No description provided for @recoveryPromiseCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise cancelled.'**
+  String get recoveryPromiseCancelled;
+
+  /// No description provided for @recoveryPromiseCancelField.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for cancelling (optional)'**
+  String get recoveryPromiseCancelField;
+
+  /// No description provided for @recoveryFollowUpErrorPast.
+  ///
+  /// In en, this message translates to:
+  /// **'The promised date has already passed.'**
+  String get recoveryFollowUpErrorPast;
+
+  /// No description provided for @recoveryFollowUpErrorReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a reason of at most 200 characters.'**
+  String get recoveryFollowUpErrorReason;
+
+  /// No description provided for @recoveryFollowUpErrorStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'The action could not be saved on this device.'**
+  String get recoveryFollowUpErrorStorage;
 }
 
 class _AppLocalizationsDelegate

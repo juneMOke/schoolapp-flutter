@@ -270,9 +270,18 @@ class _SettingsTariffsPanelState extends State<SettingsTariffsPanel> {
 
     setState(() => _writing = false);
     outcome.fold((failure) => AppSnackBar.showError(context, failure.message), (
-      _,
+      saved,
     ) {
-      AppSnackBar.showSuccess(context, l10n.configurationTariffSaved);
+      // Une échéance déplacée reporte les créances non soldées (v3) : on dit
+      // combien, c'est ce qui bouge le recouvrement de toute l'école.
+      final moved = saved.rescheduledCharges ?? 0;
+      AppSnackBar.showSuccess(
+        context,
+        moved > 0
+            ? '${l10n.configurationTariffSaved} '
+                  '${l10n.configurationTariffRescheduled(moved)}'
+            : l10n.configurationTariffSaved,
+      );
       // On relit plutôt que de rapiécer la liste en mémoire : le serveur
       // peut avoir normalisé le libellé ou l'échéance, et un écran qui
       // affiche ce qu'il a envoyé plutôt que ce qui est écrit ment sur de

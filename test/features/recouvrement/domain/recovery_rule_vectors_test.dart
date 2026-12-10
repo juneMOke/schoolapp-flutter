@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_fee_charge_aggregate.dart';
@@ -21,13 +22,17 @@ void main() {
           )
           as Map<String, dynamic>;
 
+  // « Aujourd'hui » vient du fichier, jamais de l'horloge de l'appareil.
+  final today = DateTime.parse(json['today'] as String);
+
   List<FeeChargePosition> positions(List<dynamic> charges) => [
     for (final c in charges.cast<Map<String, dynamic>>())
-      FeeChargePosition(
+      FeeChargePosition.ofCharge(
         currency: c['currency'] as String,
         expectedInCents: c['expectedInCents'] as int,
-        paidMirrorInCents: c['paidInCents'] as int,
-        paidPendingInCents: 0,
+        paidInCents: c['paidInCents'] as int,
+        dueDay: SchoolTime.dueDay(c['dueDate'] as String?),
+        today: today,
       ),
   ];
 
@@ -49,6 +54,7 @@ void main() {
         expect(asMap(s.paid), c['paid']);
         expect(asMap(s.outstanding), c['outstanding']);
         expect(asMap(s.imputable), c['imputable']);
+        expect(asMap(s.exigible), c['exigible']);
         expect(s.situation, situations[c['situation']]);
         final inOrder = c['inOrder'] as Map<String, dynamic>;
         expect(
@@ -58,6 +64,10 @@ void main() {
         expect(
           s.inOrder(RecoveryRuleKind.fullySettled),
           inOrder['FULLY_SETTLED'],
+        );
+        expect(
+          s.inOrder(RecoveryRuleKind.exigibleSettled),
+          inOrder['EXIGIBLE_SETTLED'],
         );
         final atLeast = c['atLeast'] as List?;
         if (atLeast == null) {

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/count_pending_payments_use_case.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
@@ -61,7 +62,14 @@ class RecoveryDashboardCubit extends Cubit<RecoveryDashboardState> {
   Future<RecoveryQuestion?> lastCachedQuestion(String academicYearId) =>
       _repository.lastCachedQuestion(academicYearId);
 
-  Future<void> ask(String academicYearId, RecoveryQuestion question) async {
+  /// [classOrder] et [criticalBelowPercent] (v3) partent avec chaque lecture,
+  /// relances de repli comprises ; ils ne changent pas la question.
+  Future<void> ask(
+    String academicYearId,
+    RecoveryQuestion question, {
+    RecoveryClassOrder classOrder = RecoveryClassOrder.rate,
+    int? criticalBelowPercent,
+  }) async {
     final generation = ++_generation;
     // Les chiffres d'une AUTRE question ne restent pas sous la nouvelle :
     // seule une relecture de la même question garde la page en place.
@@ -78,6 +86,8 @@ class RecoveryDashboardCubit extends Cubit<RecoveryDashboardState> {
       academicYearId,
       question,
       pendingWrites: pending,
+      classOrder: classOrder,
+      criticalBelowPercent: criticalBelowPercent,
     );
     if (isClosed || generation != _generation) return;
     result.fold(
@@ -89,6 +99,8 @@ class RecoveryDashboardCubit extends Cubit<RecoveryDashboardState> {
           ask(
             academicYearId,
             question.copyWith(rule: RecoveryRuleKind.somePayment),
+            classOrder: classOrder,
+            criticalBelowPercent: criticalBelowPercent,
           );
           return;
         }
@@ -99,6 +111,8 @@ class RecoveryDashboardCubit extends Cubit<RecoveryDashboardState> {
           ask(
             academicYearId,
             question.copyWith(scope: RecoveryScopeKind.school, scopeId: null),
+            classOrder: classOrder,
+            criticalBelowPercent: criticalBelowPercent,
           );
           return;
         }

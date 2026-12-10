@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/follow_up/recovery_follow_up_cubit.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
@@ -20,6 +21,7 @@ import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_c
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_question.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import '../../data/follow_up/follow_up_test_support.dart';
 
 class _MockFeeControlBloc extends MockBloc<FeeControlEvent, FeeControlState>
     implements FeeControlBloc {}
@@ -129,6 +131,9 @@ void main() {
     );
 
     GetIt.instance.registerFactory<FeeControlBloc>(() => bloc);
+    GetIt.instance.registerFactory<RecoveryFollowUpCubit>(
+      () => RecoveryFollowUpCubit(EmptyFollowUpRepository()),
+    );
     GetIt.instance.registerFactory<FeeSectionTitlesCubit>(
       () => _StubFeeSectionTitlesCubit(),
     );

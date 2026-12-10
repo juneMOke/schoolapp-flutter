@@ -247,10 +247,12 @@ class FinanceLocalDao {
     required String academicYearId,
     required List<String> feeCodes,
     String? schoolLevelGroupId,
+    required String today,
   }) => _read.getRecoveryPositions(
     academicYearId: academicYearId,
     feeCodes: feeCodes,
     schoolLevelGroupId: schoolLevelGroupId,
+    today: today,
   );
 
   // ── Annuaire des payeurs ───────────────────────────────────────────────────

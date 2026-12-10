@@ -17,6 +17,19 @@ abstract final class AudienceWire {
           'tariffCode': tariffCode,
           'overdueDays': overdueDays,
         },
+      final RecoveryAudience r => {
+        'recovery': {
+          'feeCodes': r.feeCodes,
+          'scope': r.scope,
+          'scopeId': r.scopeId,
+          'rule': r.rule,
+          'thresholdInCents': r.thresholdInCents,
+          'tab': r.tab,
+          'classroomId': r.classroomId,
+          'situation': r.situation,
+          'marked': r.marked,
+        },
+      },
     },
   };
 
@@ -29,6 +42,7 @@ abstract final class AudienceWire {
       AudienceMode.classrooms => ClassroomsAudience(raw.texts('classroomIds')),
       AudienceMode.students => _students(raw),
       AudienceMode.overdue => _overdue(raw),
+      AudienceMode.recovery => _recovery(raw['recovery']),
       null => null,
     };
   }
@@ -52,6 +66,24 @@ abstract final class AudienceWire {
       feeCode: feeCode,
       tariffCode: feeCode == null ? null : raw.text('tariffCode'),
       overdueDays: raw.integer('overdueDays') ?? 0,
+    );
+  }
+
+  /// Les défauts sont ceux du serveur ; sans frais, l'audience est illisible.
+  static RecoveryAudience? _recovery(Object? raw) {
+    if (raw is! Map) return null;
+    final feeCodes = raw.texts('feeCodes');
+    if (feeCodes.isEmpty) return null;
+    return RecoveryAudience(
+      feeCodes: feeCodes,
+      scope: raw.text('scope') ?? 'SCHOOL',
+      scopeId: raw.text('scopeId'),
+      rule: raw.text('rule') ?? 'SOME_PAYMENT',
+      thresholdInCents: raw.integer('thresholdInCents'),
+      tab: raw.text('tab') ?? 'TO_CHASE',
+      classroomId: raw.text('classroomId'),
+      situation: raw.text('situation'),
+      marked: raw['marked'] == true,
     );
   }
 

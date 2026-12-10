@@ -75,6 +75,10 @@ void main() {
           'scopeId': 'g-1',
           'rule': 'AT_LEAST',
           'thresholdInCents': 15000,
+          // v3 : l'année lue et l'ordre du classement partent toujours ; le
+          // seuil critique seulement quand l'écran en donne un.
+          'academicYearId': 'ay-1',
+          'classOrder': 'RATE',
           'pendingWrites': 3,
         }),
       ).called(1);

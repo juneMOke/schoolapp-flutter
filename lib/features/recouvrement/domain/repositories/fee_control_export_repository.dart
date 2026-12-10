@@ -11,7 +11,10 @@ enum FeeControlExportFilter {
   noPayment('NO_PAYMENT'),
   partial('PARTIAL'),
   settled('SETTLED'),
-  paidAtLeast('PAID_AT_LEAST');
+  paidAtLeast('PAID_AT_LEAST'),
+
+  /// « À jour » (v3) : `exigible` obligatoire sur chaque ligne.
+  upToDate('UP_TO_DATE');
 
   final String wire;
 

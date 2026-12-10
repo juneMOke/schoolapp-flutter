@@ -19,6 +19,7 @@ FeeControlExportFilter feeControlExportFilterOf(FeeControlPaymentFilter f) =>
       FeeControlPaymentFilter.none => FeeControlExportFilter.noPayment,
       FeeControlPaymentFilter.partial => FeeControlExportFilter.partial,
       FeeControlPaymentFilter.settled => FeeControlExportFilter.settled,
+      FeeControlPaymentFilter.upToDate => FeeControlExportFilter.upToDate,
       FeeControlPaymentFilter.threshold => FeeControlExportFilter.paidAtLeast,
     };
 

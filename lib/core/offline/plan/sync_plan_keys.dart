@@ -234,6 +234,14 @@ abstract final class SyncPlanKeys {
 
   /// Les événements de l'école, suppressions en `deleted:true`.
   static const String calendarEvents = 'calendar.events';
+
+  /// Les marques « à renvoyer » de l'année, levées comprises, accordées par
+  /// `finance.charge.read` (Recouvrement v3, § 2.1).
+  static const String financeRecoveryMarks = 'finance.recovery-marks';
+
+  /// Les promesses de paiement de l'année, annulées comprises, accordées par
+  /// `finance.charge.read` (§ 2.2).
+  static const String financePaymentPromises = 'finance.payment-promises';
 }
 
 /// `planKey` → les `PullHandler.resource` qu'elle couvre.
@@ -293,6 +301,8 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.calendarFramework: ['calendar_framework'],
   SyncPlanKeys.calendarCalendars: ['calendar_calendars'],
   SyncPlanKeys.calendarEvents: ['calendar_events'],
+  SyncPlanKeys.financeRecoveryMarks: ['recovery_marks'],
+  SyncPlanKeys.financePaymentPromises: ['payment_promises'],
 };
 
 /// L'index inverse, construit une fois : `PullHandler.resource` → `planKey`.
@@ -372,6 +382,7 @@ Set<String> pullCompletionSubjectsOf(String resource) {
 /// | `editique_documents` | `editique_documents@<schoolId>` |
 /// | `boutique_sales` | `boutique_sales@<schoolId>` |
 /// | `enrollment_reenrollment_cohort` | `…:<yearId>`, nue en repli |
+/// | `recovery_marks`, `payment_promises` | `…@<schoolId>@<yearId>` |
 ///
 /// D'où une liste explicite plutôt qu'une déduction depuis `mode`/`scope` : la
 /// déduction serait fausse sur les trois dernières lignes.
@@ -424,4 +435,8 @@ const Set<String> _kCursorKeyPrefixes = {
   'calendar_framework',
   'calendar_calendars',
   'calendar_events',
+  // Le suivi du recouvrement, cadré par l'école et par l'année
+  // (`<ressource>@<école>@<année>`).
+  'recovery_marks',
+  'payment_promises',
 };

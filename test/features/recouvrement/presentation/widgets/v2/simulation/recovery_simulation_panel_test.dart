@@ -168,7 +168,7 @@ void main() {
     final names = ['1ère A', '2ème A', 'Non affectés'];
     final ys = [for (final n in names) tester.getTopLeft(find.text(n).last).dy];
     expect(ys, orderedEquals([...ys]..sort()));
-    expect(find.text('Ingérable'), findsOneWidget);
+    expect(find.text('Critique'), findsOneWidget);
     expect(find.text('Tenable'), findsOneWidget);
     await tester.tap(find.text('2ème A').last);
     expect(tapped, isEmpty);

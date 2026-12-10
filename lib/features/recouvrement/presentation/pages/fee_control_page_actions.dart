@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/components/documents/eteelo_document_vie
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
+import 'package:school_app_flutter/features/communication/presentation/widgets/deliveries/student_deliveries_section.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_level_labels.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
@@ -13,7 +14,10 @@ import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_
 import 'package:school_app_flutter/features/finance/presentation/context/facturation_detail_intent.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_bloc.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_selection_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/follow_up/recovery_follow_up_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/export/fee_control_call_sheet_pdf.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_follow_up_actions.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/fiche/fee_control_follow_up_block.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/export/fee_control_notify_pdf.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/helpers/fee_control_query_phrase.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/fiche/fee_control_student_sheet.dart';
@@ -44,6 +48,8 @@ Future<void> openStudentSheet(
   // Lus AVANT la modale : elle s'ouvre sur le navigateur racine, hors de portée
   // des blocs de la page.
   final titles = context.read<FeeSectionTitlesCubit>().state;
+  final followUp = context.read<RecoveryFollowUpCubit>();
+  final query = context.read<FeeControlBloc>().state.lastQuery;
 
   final openRecord = await showDialog<bool>(
     context: context,
@@ -56,8 +62,19 @@ Future<void> openStudentSheet(
             marked: state.marked.contains(row.studentId),
             onToggleMark: () {
               Navigator.of(dialogContext).pop(false);
-              toggleStudentMark(context, row, selection: selection);
+              toggleStudentMark(context, row, followUp: followUp, query: query);
             },
+            followUp: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                FeeControlFollowUpBlock(
+                  row: row,
+                  followUp: followUp,
+                  query: query,
+                ),
+                StudentDeliveriesSection(studentId: row.studentId),
+              ],
+            ),
             onOpenRecord: () => Navigator.of(dialogContext).pop(true),
           ),
         ),
@@ -65,44 +82,6 @@ Future<void> openStudentSheet(
 
   if (openRecord != true || !context.mounted) return;
   openFinancialRecord(context, row, academicYearId);
-}
-
-/// Porte l'élève sur la liste des renvois, ou l'en retire, et le dit.
-///
-/// [selection] : passé quand l'appel vient d'une modale, hors de portée des
-/// blocs de la page.
-void toggleStudentMark(
-  BuildContext context,
-  FeeControlRow row, {
-  FeeControlSelectionCubit? selection,
-}) {
-  final l10n = AppLocalizations.of(context)!;
-  final cubit = selection ?? context.read<FeeControlSelectionCubit>();
-  final wasMarked = cubit.state.marked.contains(row.studentId);
-  cubit.toggleMark(row.studentId);
-  final name =
-      '${row.summary.student.lastName} ${row.summary.student.firstName}';
-  AppSnackBar.showInfo(
-    context,
-    wasMarked
-        ? l10n.feeControlSheetUnmarked(name)
-        : l10n.feeControlSheetMarked(name),
-  );
-}
-
-/// Ajoute les élèves cochés à la liste de travail des renvois.
-///
-/// **Rien n'est écrit.** Le geste est additif — marquer deux fois n'empile
-/// rien — et il consomme la sélection : une fois portés sur la liste, les
-/// élèves n'ont plus à rester cochés.
-void markSelection(BuildContext context) {
-  final l10n = AppLocalizations.of(context)!;
-  final cubit = context.read<FeeControlSelectionCubit>();
-  final ids = cubit.state.selected;
-  if (ids.isEmpty) return;
-  final count = ids.length;
-  cubit.mark(ids);
-  AppSnackBar.showInfo(context, l10n.feeControlMarkedDone(count));
 }
 
 /// Édite la **feuille d'appel** des élèves cochés, et l'envoie à l'impression.

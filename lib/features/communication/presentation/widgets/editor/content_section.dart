@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/features/communication/domain/entities/announcement_audience.dart';
 import 'package:school_app_flutter/features/communication/domain/entities/announcement_category.dart';
 import 'package:school_app_flutter/features/communication/domain/entities/announcement_content.dart';
 import 'package:school_app_flutter/features/communication/domain/services/announcement_validation.dart';
@@ -79,7 +78,7 @@ class _ContentSectionState extends State<ContentSection> {
     final state = widget.state;
     final content = state.content;
     final locked = state.inputLocked;
-    final overdue = content.audience is OverdueAudience;
+    final overdue = content.audience.allowsAmount;
     return EditorSectionCard(
       number: 1,
       title: l10n.communicationSectionContent,

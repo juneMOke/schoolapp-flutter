@@ -1,0 +1,1125 @@
+{
+  "description": "Vecteurs de reference du suivi du recouvrement (Recouvrement v3, lot 2), copies tels quels cote tablette. Montants en centimes. today = jour de l'ecole a Kinshasa (UTC+1, sans heure d'ete). cases : l'etat d'une marque (LIFTED_MANUAL, puis LIFTED_SETTLED = en ordre sous SA question, puis SUSPENDED_PROMISE = promesse vivante dont promisedFor >= today, sinon ACTIVE) et l'effet d'une promesse vivante sous la regle de la lecture (KEPT = en ordre, sinon IN_FORCE si today <= promisedFor, sinon BROKEN ; null si annulee). inOrder = verdict de la lecture sur toutes les creances du cas. markGestures / promiseGestures : arrivees dans l'ordre, recordedAt borne a receivedAt (min des deux), dernier geste gagnant ; resultats attendus par arrivee et etat final. ids : markId = uuid5(studentId, 'recovery-mark:' + academicYearId).",
+  "today": "2026-12-09",
+  "studentId": "00000000-0000-0000-0000-0000000000a1",
+  "academicYearId": "00000000-0000-0000-0000-0000000000b1",
+  "cases": [
+    {
+      "name": "marque levee par paiement : l'eleve est en ordre sous la question de la marque",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 10000,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": false
+      },
+      "promise": null,
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "LIFTED_SETTLED",
+        "promiseState": null,
+        "inOrder": true
+      }
+    },
+    {
+      "name": "levee manuelle",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": true
+      },
+      "promise": null,
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "LIFTED_MANUAL",
+        "promiseState": null,
+        "inOrder": false
+      }
+    },
+    {
+      "name": "levee manuelle avant le paiement : la levee manuelle se lit en premier",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 10000,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": true
+      },
+      "promise": null,
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "LIFTED_MANUAL",
+        "promiseState": null,
+        "inOrder": true
+      }
+    },
+    {
+      "name": "marque nee d'un LIFT, sans question : levee a la main",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": null,
+        "rule": null,
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": true
+      },
+      "promise": null,
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "LIFTED_MANUAL",
+        "promiseState": null,
+        "inOrder": false
+      }
+    },
+    {
+      "name": "marque active, sans promesse",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": false
+      },
+      "promise": null,
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "ACTIVE",
+        "promiseState": null,
+        "inOrder": false
+      }
+    },
+    {
+      "name": "marque suspendue par une promesse en vigueur",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": false
+      },
+      "promise": {
+        "promisedFor": "2026-12-15",
+        "cancelled": false
+      },
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "SUSPENDED_PROMISE",
+        "promiseState": "IN_FORCE",
+        "inOrder": false
+      }
+    },
+    {
+      "name": "promesse le jour meme : encore en vigueur",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": false
+      },
+      "promise": {
+        "promisedFor": "2026-12-09",
+        "cancelled": false
+      },
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "SUSPENDED_PROMISE",
+        "promiseState": "IN_FORCE",
+        "inOrder": false
+      }
+    },
+    {
+      "name": "promesse non tenue le lendemain : la marque redevient active",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": false
+      },
+      "promise": {
+        "promisedFor": "2026-12-08",
+        "cancelled": false
+      },
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "ACTIVE",
+        "promiseState": "BROKEN",
+        "inOrder": false
+      }
+    },
+    {
+      "name": "promesse tenue apres sa date : en ordre, quelle que soit la date",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 10000,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": false
+      },
+      "promise": {
+        "promisedFor": "2026-12-08",
+        "cancelled": false
+      },
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "LIFTED_SETTLED",
+        "promiseState": "KEPT",
+        "inOrder": true
+      }
+    },
+    {
+      "name": "promesse tenue avant sa date",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 10000,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": null,
+      "promise": {
+        "promisedFor": "2026-12-20",
+        "cancelled": false
+      },
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": null,
+        "promiseState": "KEPT",
+        "inOrder": true
+      }
+    },
+    {
+      "name": "promesse annulee : sans effet",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": false
+      },
+      "promise": {
+        "promisedFor": "2026-12-15",
+        "cancelled": true
+      },
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "ACTIVE",
+        "promiseState": null,
+        "inOrder": false
+      }
+    },
+    {
+      "name": "marque AT_LEAST sous une lecture EXIGIBLE_SETTLED : la marque se juge sur sa question, la promesse sur la lecture",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 10000,
+          "dueDate": "2026-11-01"
+        },
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2027-01-15"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "AT_LEAST",
+        "thresholdInCents": 15000,
+        "thresholdCurrency": "USD",
+        "lifted": false
+      },
+      "promise": {
+        "promisedFor": "2026-12-20",
+        "cancelled": false
+      },
+      "rule": {
+        "kind": "EXIGIBLE_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "SUSPENDED_PROMISE",
+        "promiseState": "KEPT",
+        "inOrder": true
+      }
+    },
+    {
+      "name": "marque AT_LEAST sous une lecture EXIGIBLE_SETTLED, sans promesse : active alors que la lecture dit en ordre",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 10000,
+          "dueDate": "2026-11-01"
+        },
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2027-01-15"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "AT_LEAST",
+        "thresholdInCents": 15000,
+        "thresholdCurrency": "USD",
+        "lifted": false
+      },
+      "promise": null,
+      "rule": {
+        "kind": "EXIGIBLE_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "ACTIVE",
+        "promiseState": null,
+        "inOrder": true
+      }
+    },
+    {
+      "name": "marque sur un frais solde, l'autre frais impaye : levee sur sa propre question",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 10000,
+          "dueDate": "2026-11-01"
+        },
+        {
+          "feeCode": "BOOKS",
+          "currency": "USD",
+          "expectedInCents": 5000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": false
+      },
+      "promise": null,
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "LIFTED_SETTLED",
+        "promiseState": null,
+        "inOrder": false
+      }
+    },
+    {
+      "name": "marque sur un frais que l'eleve ne porte plus : il ne doit plus rien dessus",
+      "charges": [
+        {
+          "feeCode": "BOOKS",
+          "currency": "USD",
+          "expectedInCents": 5000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": false
+      },
+      "promise": null,
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "LIFTED_SETTLED",
+        "promiseState": null,
+        "inOrder": false
+      }
+    },
+    {
+      "name": "marque EXIGIBLE_SETTLED, aucune tranche echue : levee",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "CDF",
+          "expectedInCents": 500000,
+          "paidInCents": 0,
+          "dueDate": "2027-01-15"
+        }
+      ],
+      "mark": {
+        "feeCodes": [
+          "TUITION"
+        ],
+        "rule": "EXIGIBLE_SETTLED",
+        "thresholdInCents": null,
+        "thresholdCurrency": null,
+        "lifted": false
+      },
+      "promise": null,
+      "rule": {
+        "kind": "FULLY_SETTLED",
+        "thresholdInCents": null,
+        "currency": null
+      },
+      "expected": {
+        "markState": "LIFTED_SETTLED",
+        "promiseState": null,
+        "inOrder": false
+      }
+    }
+  ],
+  "markGestures": [
+    {
+      "name": "LIFT arrive avant son MARK : il cree la ligne levee, le MARK plus ancien est SUPERSEDED",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "arrivals": [
+        {
+          "gesture": "LIFT",
+          "recordedAt": "2026-12-09T10:00:00Z",
+          "receivedAt": "2026-12-09T10:00:00Z",
+          "reason": "Derogation de la direction"
+        },
+        {
+          "gesture": "MARK",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T10:05:00Z",
+          "feeCodes": [
+            "TUITION"
+          ],
+          "rule": "FULLY_SETTLED"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "state": "LIFTED_MANUAL"
+        },
+        {
+          "status": "SUPERSEDED",
+          "state": "LIFTED_MANUAL"
+        }
+      ],
+      "final": {
+        "hasQuestion": false,
+        "lifted": true,
+        "recordedAt": "2026-12-09T10:00:00Z"
+      }
+    },
+    {
+      "name": "un MARK plus recent efface la levee manuelle",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "arrivals": [
+        {
+          "gesture": "LIFT",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T09:00:00Z",
+          "reason": "Derogation"
+        },
+        {
+          "gesture": "MARK",
+          "recordedAt": "2026-12-09T10:00:00Z",
+          "receivedAt": "2026-12-09T10:00:00Z",
+          "feeCodes": [
+            "TUITION"
+          ],
+          "rule": "FULLY_SETTLED"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "state": "LIFTED_MANUAL"
+        },
+        {
+          "status": "APPLIED",
+          "state": "ACTIVE"
+        }
+      ],
+      "final": {
+        "hasQuestion": true,
+        "lifted": false,
+        "recordedAt": "2026-12-09T10:00:00Z"
+      }
+    },
+    {
+      "name": "rejeu a l'identique : APPLIED, rien de reecrit",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "arrivals": [
+        {
+          "gesture": "MARK",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T09:00:00Z",
+          "feeCodes": [
+            "TUITION"
+          ],
+          "rule": "FULLY_SETTLED"
+        },
+        {
+          "gesture": "MARK",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T11:00:00Z",
+          "feeCodes": [
+            "TUITION"
+          ],
+          "rule": "FULLY_SETTLED"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "state": "ACTIVE"
+        },
+        {
+          "status": "APPLIED",
+          "state": "ACTIVE"
+        }
+      ],
+      "final": {
+        "hasQuestion": true,
+        "lifted": false,
+        "recordedAt": "2026-12-09T09:00:00Z"
+      }
+    },
+    {
+      "name": "meme heure, autre contenu : le premier range reste",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "arrivals": [
+        {
+          "gesture": "MARK",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T09:00:00Z",
+          "feeCodes": [
+            "TUITION"
+          ],
+          "rule": "FULLY_SETTLED"
+        },
+        {
+          "gesture": "MARK",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T09:00:00Z",
+          "feeCodes": [
+            "TUITION"
+          ],
+          "rule": "SOME_PAYMENT"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "state": "ACTIVE"
+        },
+        {
+          "status": "SUPERSEDED",
+          "state": "ACTIVE"
+        }
+      ],
+      "final": {
+        "hasQuestion": true,
+        "lifted": false,
+        "rule": "FULLY_SETTLED",
+        "recordedAt": "2026-12-09T09:00:00Z"
+      }
+    },
+    {
+      "name": "horloge du poste en avance : bornee a l'heure de reception, elle ne gagne pas tout",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 0,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "arrivals": [
+        {
+          "gesture": "MARK",
+          "recordedAt": "2026-12-10T12:00:00Z",
+          "receivedAt": "2026-12-09T08:00:00Z",
+          "feeCodes": [
+            "TUITION"
+          ],
+          "rule": "FULLY_SETTLED"
+        },
+        {
+          "gesture": "LIFT",
+          "recordedAt": "2026-12-09T08:30:00Z",
+          "receivedAt": "2026-12-09T08:30:00Z",
+          "reason": "Paiement annonce"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "state": "ACTIVE"
+        },
+        {
+          "status": "APPLIED",
+          "state": "LIFTED_MANUAL"
+        }
+      ],
+      "final": {
+        "hasQuestion": true,
+        "lifted": true,
+        "recordedAt": "2026-12-09T08:30:00Z"
+      }
+    },
+    {
+      "name": "marque posee hors ligne sur un eleve deja en ordre : APPLIED, nee levee",
+      "charges": [
+        {
+          "feeCode": "TUITION",
+          "currency": "USD",
+          "expectedInCents": 10000,
+          "paidInCents": 10000,
+          "dueDate": "2026-11-01"
+        }
+      ],
+      "arrivals": [
+        {
+          "gesture": "MARK",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T09:00:00Z",
+          "feeCodes": [
+            "TUITION"
+          ],
+          "rule": "FULLY_SETTLED"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "state": "LIFTED_SETTLED"
+        }
+      ],
+      "final": {
+        "hasQuestion": true,
+        "lifted": false,
+        "recordedAt": "2026-12-09T09:00:00Z"
+      }
+    }
+  ],
+  "promiseGestures": [
+    {
+      "name": "CANCEL arrive avant son SET : il cree la promesse annulee, le SET plus ancien est SUPERSEDED",
+      "arrivals": [
+        {
+          "gesture": "CANCEL",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T10:00:00Z",
+          "receivedAt": "2026-12-09T10:00:00Z",
+          "reason": "La famille se retracte"
+        },
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T10:05:00Z",
+          "promisedFor": "2026-12-15"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "cancelled": true
+        },
+        {
+          "status": "SUPERSEDED",
+          "cancelled": true
+        }
+      ],
+      "final": {
+        "00000000-0000-0000-0000-0000000000c1": {
+          "cancelled": true,
+          "promisedFor": null,
+          "cancelReason": "La famille se retracte"
+        }
+      }
+    },
+    {
+      "name": "annuler une promesse deja annulee : APPLIED sans effet, jamais un refus",
+      "arrivals": [
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T09:00:00Z",
+          "promisedFor": "2026-12-15"
+        },
+        {
+          "gesture": "CANCEL",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T10:00:00Z",
+          "receivedAt": "2026-12-09T10:00:00Z"
+        },
+        {
+          "gesture": "CANCEL",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T11:00:00Z",
+          "receivedAt": "2026-12-09T11:00:00Z",
+          "reason": "Autre poste"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "cancelled": false
+        },
+        {
+          "status": "APPLIED",
+          "cancelled": true
+        },
+        {
+          "status": "APPLIED",
+          "cancelled": true
+        }
+      ],
+      "final": {
+        "00000000-0000-0000-0000-0000000000c1": {
+          "cancelled": true,
+          "promisedFor": "2026-12-15",
+          "cancelReason": null
+        }
+      }
+    },
+    {
+      "name": "deux postes promettent hors ligne : la plus recente reste vivante, l'autre est annulee par le serveur",
+      "arrivals": [
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T09:00:00Z",
+          "promisedFor": "2026-12-15"
+        },
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c2",
+          "recordedAt": "2026-12-09T10:00:00Z",
+          "receivedAt": "2026-12-09T10:00:00Z",
+          "promisedFor": "2026-12-20"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "cancelled": false
+        },
+        {
+          "status": "APPLIED",
+          "cancelled": false
+        }
+      ],
+      "final": {
+        "00000000-0000-0000-0000-0000000000c1": {
+          "cancelled": true,
+          "promisedFor": "2026-12-15",
+          "cancelReason": "SUPERSEDED"
+        },
+        "00000000-0000-0000-0000-0000000000c2": {
+          "cancelled": false,
+          "promisedFor": "2026-12-20",
+          "cancelReason": null
+        }
+      }
+    },
+    {
+      "name": "deux postes promettent, la plus recente arrive d'abord : l'autre nait annulee",
+      "arrivals": [
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c2",
+          "recordedAt": "2026-12-09T10:00:00Z",
+          "receivedAt": "2026-12-09T10:00:00Z",
+          "promisedFor": "2026-12-20"
+        },
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T10:05:00Z",
+          "promisedFor": "2026-12-15"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "cancelled": false
+        },
+        {
+          "status": "APPLIED",
+          "cancelled": true
+        }
+      ],
+      "final": {
+        "00000000-0000-0000-0000-0000000000c1": {
+          "cancelled": true,
+          "promisedFor": "2026-12-15",
+          "cancelReason": "SUPERSEDED"
+        },
+        "00000000-0000-0000-0000-0000000000c2": {
+          "cancelled": false,
+          "promisedFor": "2026-12-20",
+          "cancelReason": null
+        }
+      }
+    },
+    {
+      "name": "date promise passee au jour du geste (Kinshasa) : refusee a la creation",
+      "arrivals": [
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T08:00:00Z",
+          "receivedAt": "2026-12-09T08:00:00Z",
+          "promisedFor": "2026-12-08"
+        }
+      ],
+      "expected": [
+        {
+          "status": "REJECTED",
+          "code": "PROMISED_FOR_IN_PAST"
+        }
+      ],
+      "final": {}
+    },
+    {
+      "name": "le jour du geste compte, pas celui de la reception : 23:30 a Kinshasa le 08/12, recue le 09/12",
+      "arrivals": [
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-08T22:30:00Z",
+          "receivedAt": "2026-12-09T08:00:00Z",
+          "promisedFor": "2026-12-08"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "cancelled": false
+        }
+      ],
+      "final": {
+        "00000000-0000-0000-0000-0000000000c1": {
+          "cancelled": false,
+          "promisedFor": "2026-12-08",
+          "cancelReason": null
+        }
+      }
+    },
+    {
+      "name": "modifier une promesse dont la date est passee : la garde ne vaut qu'a la creation",
+      "arrivals": [
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T09:00:00Z",
+          "promisedFor": "2026-12-10"
+        },
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-12T09:00:00Z",
+          "receivedAt": "2026-12-12T09:00:00Z",
+          "promisedFor": "2026-12-10",
+          "note": "Rappele par telephone"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "cancelled": false
+        },
+        {
+          "status": "APPLIED",
+          "cancelled": false
+        }
+      ],
+      "final": {
+        "00000000-0000-0000-0000-0000000000c1": {
+          "cancelled": false,
+          "promisedFor": "2026-12-10",
+          "cancelReason": null
+        }
+      }
+    },
+    {
+      "name": "une promesse annulee ne revit pas : un SET plus recent est refuse",
+      "arrivals": [
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T09:00:00Z",
+          "receivedAt": "2026-12-09T09:00:00Z",
+          "promisedFor": "2026-12-15"
+        },
+        {
+          "gesture": "CANCEL",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T10:00:00Z",
+          "receivedAt": "2026-12-09T10:00:00Z"
+        },
+        {
+          "gesture": "SET",
+          "id": "00000000-0000-0000-0000-0000000000c1",
+          "recordedAt": "2026-12-09T11:00:00Z",
+          "receivedAt": "2026-12-09T11:00:00Z",
+          "promisedFor": "2026-12-18"
+        }
+      ],
+      "expected": [
+        {
+          "status": "APPLIED",
+          "cancelled": false
+        },
+        {
+          "status": "APPLIED",
+          "cancelled": true
+        },
+        {
+          "status": "REJECTED",
+          "code": "PROMISE_CANCELLED"
+        }
+      ],
+      "final": {
+        "00000000-0000-0000-0000-0000000000c1": {
+          "cancelled": true,
+          "promisedFor": "2026-12-15",
+          "cancelReason": null
+        }
+      }
+    }
+  ],
+  "ids": [
+    {
+      "studentId": "00000000-0000-0000-0000-0000000000a1",
+      "academicYearId": "00000000-0000-0000-0000-0000000000b1",
+      "markId": "56a136c0-8945-5e76-b5f8-0882f4a46ff2"
+    },
+    {
+      "studentId": "6f2c1d9e-0b3a-4c5d-8e7f-112233445566",
+      "academicYearId": "0a1b2c3d-4e5f-4a6b-8c7d-8e9fa0b1c2d3",
+      "markId": "af07b7ce-c08d-568b-81b5-fdcc2bfb57b9"
+    },
+    {
+      "studentId": "ffffffff-ffff-4fff-bfff-ffffffffffff",
+      "academicYearId": "00000000-0000-0000-0000-000000000000",
+      "markId": "7aa9efce-5afa-5853-94ec-f5dbb28de879"
+    }
+  ]
+}

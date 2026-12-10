@@ -38,10 +38,15 @@ class FeeControlBreakdown extends Equatable {
   final int partial;
   final int none;
 
+  /// Élèves sans rien d'échu à ce jour (v3). Recoupe les trois catégories :
+  /// il n'entre **pas** dans [total].
+  final int upToDate;
+
   const FeeControlBreakdown({
     this.settled = 0,
     this.partial = 0,
     this.none = 0,
+    this.upToDate = 0,
   });
 
   int get total => settled + partial + none;
@@ -57,7 +62,7 @@ class FeeControlBreakdown extends Equatable {
   int get settledPercent => feeSharePercent(settled, total);
 
   @override
-  List<Object?> get props => [settled, partial, none];
+  List<Object?> get props => [settled, partial, none, upToDate];
 }
 
 /// Résultat du croisement élèves × créances, avant et après le filtre.
@@ -134,6 +139,7 @@ class FeeControlProjector {
     var settled = 0;
     var partial = 0;
     var none = 0;
+    var upToDate = 0;
     var expected = MoneyBag.empty;
     var collected = MoneyBag.empty;
 
@@ -150,6 +156,7 @@ class FeeControlProjector {
         case StudentChargeStatus.due:
           none++;
       }
+      if (row.matches(FeeControlPaymentFilter.upToDate)) upToDate++;
       expected = expected + row.expected;
       collected = collected + row.paid;
     }
@@ -174,6 +181,7 @@ class FeeControlProjector {
         settled: settled,
         partial: partial,
         none: none,
+        upToDate: upToDate,
       ),
       expected: expected,
       collected: collected,

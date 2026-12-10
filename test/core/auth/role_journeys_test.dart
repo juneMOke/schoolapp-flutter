@@ -64,6 +64,8 @@ const _comptabilite = <String>[
   'finance.payment.write',
   'finance.grid.read',
   'finance.stats.read',
+  // Marquer « à renvoyer » et promettre (Recouvrement v3, back V251).
+  'finance.recovery.write',
   'boutique.catalog.read',
   'boutique.sale.read',
   'boutique.sale.write',

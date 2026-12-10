@@ -1,5 +1,7 @@
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
+import 'package:school_app_flutter/features/recouvrement/data/dashboard/recovery_history_wire.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/follow_up/recovery_follow_up.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
 
@@ -17,6 +19,7 @@ abstract final class RecoveryDashboardWire {
     final rules = _map(m['ruleCounts'], 'ruleCounts');
     return RecoveryDashboard(
       situationAt: _date(m['situationAt']),
+      asOf: _day(m['asOf']),
       academicYear: _str(m['academicYear']),
       pendingWrites: _int(m['pendingWrites']),
       perimeterLabel: m['perimeterLabel'] as String?,
@@ -32,6 +35,7 @@ abstract final class RecoveryDashboardWire {
         somePayment: _int(rules['SOME_PAYMENT']),
         fullySettled: _int(rules['FULLY_SETTLED']),
         atLeast: (rules['AT_LEAST'] as num?)?.toInt(),
+        exigibleSettled: (rules['EXIGIBLE_SETTLED'] as num?)?.toInt(),
       ),
       simulation: RecoverySimulation(
         rows: [for (final r in _list(sim['rows'])) _simRow(r)],
@@ -41,6 +45,7 @@ abstract final class RecoveryDashboardWire {
         lostCollected: _moneys(sim['lostCollected']),
         abandonedOutstanding: _moneys(sim['abandonedOutstanding']),
       ),
+      priorArrears: RecoveryHistoryWire.priorArrearsFromJson(m['priorArrears']),
     );
   }
 
@@ -49,6 +54,7 @@ abstract final class RecoveryDashboardWire {
     final counts = _map(m['counts'], 'counts');
     return RecoveryStudentsPage(
       situationAt: _date(m['situationAt']),
+      asOf: _day(m['asOf']),
       pendingWrites: _int(m['pendingWrites']),
       title: _str(m['title']),
       perimeterLabel: m['perimeterLabel'] as String?,
@@ -56,6 +62,7 @@ abstract final class RecoveryDashboardWire {
       atLeastAvailable: m['atLeastAvailable'] as bool,
       counts: RecoveryTabCounts(
         toChase: _int(counts['TO_CHASE']),
+        promised: counts['PROMISED'] == null ? 0 : _int(counts['PROMISED']),
         inOrder: _int(counts['IN_ORDER']),
         all: _int(counts['ALL']),
       ),
@@ -109,6 +116,7 @@ abstract final class RecoveryDashboardWire {
       paidInCents: _int(m['paidInCents']),
       outstandingInCents: _int(m['outstandingInCents']),
       ratePercent: (m['ratePercent'] as num?)?.toInt(),
+      exigibleInCents: (m['exigibleInCents'] as num?)?.toInt(),
     );
   }
 
@@ -146,6 +154,9 @@ abstract final class RecoveryDashboardWire {
       due: Money.parse(_int(m['dueInCents']), currency),
       outstanding: Money.parse(_int(m['outstandingInCents']), currency),
       ratePercent: (m['ratePercent'] as num?)?.toInt(),
+      exigible: m['exigibleInCents'] == null
+          ? null
+          : Money.parse(_int(m['exigibleInCents']), currency),
     );
   }
 
@@ -161,6 +172,7 @@ abstract final class RecoveryDashboardWire {
       remainingHeadcount: _int(m['remainingHeadcount']),
       lostCollected: _moneys(m['lostCollected']),
       abandonedOutstanding: _moneys(m['abandonedOutstanding']),
+      critical: m['critical'] as bool?,
     );
   }
 
@@ -176,8 +188,39 @@ abstract final class RecoveryDashboardWire {
       due: _moneys(m['due']),
       paid: _moneys(m['paid']),
       outstanding: _moneys(m['outstanding']),
+      exigible: _moneys(m['exigible']),
       situation: situationFromWire(_str(m['situation'])),
       inOrder: m['inOrder'] as bool,
+      marked: m['marked'] as bool? ?? false,
+      markState: RecoveryMarkState.fromWire(m['markState'] as String?),
+      markedAt: m['markedAt'] == null ? null : _date(m['markedAt']),
+      markedBy: m['markedBy'] as String?,
+      promise: m['promise'] == null ? null : _promise(m['promise']),
+      lastReminderAt: m['lastReminderAt'] == null
+          ? null
+          : _date(m['lastReminderAt']),
+      reminderCount: m['reminderCount'] == null ? 0 : _int(m['reminderCount']),
+    );
+  }
+
+  /// La promesse d'une ligne ; un état inconnu se lit « en vigueur », le seul
+  /// qui ne dise rien de faux sur la date.
+  static RecoveryRowPromise _promise(Object? json) {
+    final m = _map(json, 'promise');
+    final amount = m['amount'];
+    return RecoveryRowPromise(
+      id: _str(m['id']),
+      promisedFor: _day(m['promisedFor'])!,
+      amount: amount == null
+          ? null
+          : Money.parse(
+              _int(_map(amount, 'amount')['amountInCents']),
+              _str(_map(amount, 'amount')['currency']),
+            ),
+      note: m['note'] as String?,
+      state:
+          PaymentPromiseState.fromWire(m['state'] as String?) ??
+          PaymentPromiseState.inForce,
     );
   }
 
@@ -213,4 +256,12 @@ abstract final class RecoveryDashboardWire {
   }
 
   static DateTime _date(Object? json) => DateTime.parse(_str(json)).toLocal();
+
+  /// Une date civile (`yyyy-MM-dd`), lue par ses champs de calendrier, sans
+  /// fuseau ; `null` si absente (photo d'avant la v3).
+  static DateTime? _day(Object? json) {
+    if (json == null) return null;
+    final d = DateTime.parse(_str(json));
+    return DateTime(d.year, d.month, d.day);
+  }
 }

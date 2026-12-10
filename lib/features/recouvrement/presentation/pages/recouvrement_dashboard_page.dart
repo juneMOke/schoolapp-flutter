@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -5,11 +7,13 @@ import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_evolution_cubit.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/bootstrap_context_error.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_question.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_catalog_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_dashboard_cubit.dart';
@@ -36,6 +40,9 @@ class RecouvrementDashboardPage extends StatelessWidget {
       providers: [
         BlocProvider<RecoveryDashboardCubit>(
           create: (_) => getIt<RecoveryDashboardCubit>(),
+        ),
+        BlocProvider<RecoveryEvolutionCubit>(
+          create: (_) => getIt<RecoveryEvolutionCubit>(),
         ),
         BlocProvider<RecoveryStudentsCubit>(
           create: (_) => getIt<RecoveryStudentsCubit>(),
@@ -113,13 +120,29 @@ class _RecouvrementDashboardViewState
     }
     final titles = context.read<FeeSectionTitlesCubit>().state;
     final known = {for (final n in catalog.natures) n.feeCode};
-    final base = address ?? const RecoveryDashboardAddress();
+    // Aucune question connue : l'écran ouvre sur la règle de l'école (v3),
+    // qu'il pose ensuite en clair dans l'adresse et la requête.
+    final base =
+        address ??
+        RecoveryDashboardAddress(
+          rule: catalog.defaultRule ?? RecoveryRuleKind.somePayment,
+        );
     var fees = [
       for (final c in recouvrementSchoolOrder(base.feeCodes, titles))
         if (known.contains(c)) c,
     ];
     if (fees.isEmpty) fees = [catalog.natures.first.feeCode];
-    _apply(base.copyWith(feeCodes: fees), questionChanged: true);
+    // Une année passée inconnue de l'appareil (autre école, lien périmé) :
+    // retour à l'année en cours. Connue : l'établissement entier seulement.
+    final past = base.pastYearId;
+    final pastKnown =
+        past != null && catalog.pastYears.any((y) => y.id == past);
+    var next = base.copyWith(
+      feeCodes: fees,
+      pastYearId: pastKnown ? past : null,
+    );
+    if (next.isPastYear) next = next.pastYearPerimeter();
+    _apply(next, questionChanged: true);
   }
 
   /// Change la question : l'adresse et la dernière visite suivent ; les
@@ -135,9 +158,17 @@ class _RecouvrementDashboardViewState
     final yearId = _yearId;
     if (yearId == null) return;
     final previous = _address;
-    final changed = questionChanged || previous?.question != next.question;
+    final changed =
+        questionChanged ||
+        previous?.question != next.question ||
+        previous?.pastYearId != next.pastYearId;
+    // L'ordre du classement relit les chiffres, pas la liste.
+    final reorder = previous?.classOrder != next.classOrder;
     final listChanged =
-        changed || previous?.tab != next.tab || previous?.search != next.search;
+        changed ||
+        previous?.tab != next.tab ||
+        previous?.marked != next.marked ||
+        previous?.search != next.search;
     setState(() {
       _address = next;
       if (listChanged) _page = 0;
@@ -146,16 +177,43 @@ class _RecouvrementDashboardViewState
     RecoveryDashboardAddress.lastVisitYearId = yearId;
     final router = LocationQuery.ownedBy(context);
     if (router != null) LocationQuery.write(router, next.toQueryParameters());
-    if (changed && ask) {
-      context.read<RecoveryDashboardCubit>().ask(yearId, next.question);
+    if ((changed || reorder) && ask) {
+      _ask(yearId, next);
     }
     if (listChanged) _loadStudents();
+  }
+
+  /// Les chiffres de [a] : sa question, l'ordre du classement et le seuil de
+  /// l'effectif critique (v3).
+  Future<void> _ask(
+    String yearId,
+    RecoveryDashboardAddress a, {
+    bool refresh = false,
+  }) async {
+    // Une année passée relue (v3) : chiffres, courbe et liste sont les siens.
+    yearId = a.pastYearId ?? yearId;
+    // La courbe ne suit que les frais et le périmètre : elle ne se relit pas
+    // pour une autre règle, sauf « Actualiser ».
+    unawaited(
+      context.read<RecoveryEvolutionCubit>().load(
+        yearId,
+        a.question,
+        force: refresh,
+      ),
+    );
+    await context.read<RecoveryDashboardCubit>().ask(
+      yearId,
+      a.question,
+      classOrder: a.classOrder,
+      criticalBelowPercent: a.unmanageableBelow,
+    );
   }
 
   RecoveryStudentsQuery _studentsQuery(RecoveryDashboardAddress a) =>
       RecoveryStudentsQuery(
         question: a.question,
         tab: a.tab,
+        marked: a.marked,
         search: a.search,
         page: _page,
       );
@@ -164,7 +222,10 @@ class _RecouvrementDashboardViewState
     final yearId = _yearId;
     final address = _address;
     if (yearId == null || address == null) return;
-    context.read<RecoveryStudentsCubit>().load(yearId, _studentsQuery(address));
+    context.read<RecoveryStudentsCubit>().load(
+      address.pastYearId ?? yearId,
+      _studentsQuery(address),
+    );
   }
 
   Future<void> _refresh() async {
@@ -172,9 +233,9 @@ class _RecouvrementDashboardViewState
     final address = _address;
     if (yearId == null || address == null) return;
     await Future.wait([
-      context.read<RecoveryDashboardCubit>().ask(yearId, address.question),
+      _ask(yearId, address, refresh: true),
       context.read<RecoveryStudentsCubit>().load(
-        yearId,
+        address.pastYearId ?? yearId,
         _studentsQuery(address),
       ),
     ]);

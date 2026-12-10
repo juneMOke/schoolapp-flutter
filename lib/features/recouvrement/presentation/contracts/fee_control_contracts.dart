@@ -6,7 +6,7 @@ import 'package:school_app_flutter/features/finance/domain/entities/student_char
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_recovery_line.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 
-/// La **situation recherchée** — les cinq segments de l'écran.
+/// La **situation recherchée** — les six segments de l'écran.
 ///
 /// Les quatre premiers sont des catégories et coïncident exactement avec
 /// [StudentChargeStatus] : soldé = `paid`, partiel = `partial`, rien = `due`. On
@@ -16,7 +16,18 @@ import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_r
 /// [threshold] n'est **pas** une catégorie : c'est un seuil, et il se saisit.
 /// C'est aussi pourquoi aucune tuile de compteur ne l'active — un plancher ne se
 /// devine pas.
-enum FeeControlPaymentFilter { all, settled, partial, none, threshold }
+///
+/// [upToDate] (« À jour », Recouvrement v3) n'est pas non plus un statut :
+/// il retient l'élève qui n'a plus rien d'échu à ce jour, dans aucune devise
+/// — la règle `EXIGIBLE_SETTLED`, qui recoupe les trois catégories.
+enum FeeControlPaymentFilter {
+  all,
+  settled,
+  partial,
+  none,
+  upToDate,
+  threshold,
+}
 
 extension FeeControlPaymentFilterX on FeeControlPaymentFilter {
   /// Statut visé, ou `null` quand le filtre ne se joue pas sur le statut
@@ -26,6 +37,7 @@ extension FeeControlPaymentFilterX on FeeControlPaymentFilter {
     FeeControlPaymentFilter.settled => StudentChargeStatus.paid,
     FeeControlPaymentFilter.partial => StudentChargeStatus.partial,
     FeeControlPaymentFilter.none => StudentChargeStatus.due,
+    FeeControlPaymentFilter.upToDate => null,
     FeeControlPaymentFilter.threshold => null,
   };
 
@@ -65,6 +77,9 @@ class FeeControlRow extends Equatable {
 
   MoneyBag get remaining => line.remaining;
 
+  /// Échu restant à ce jour, une entrée par devise, 0 compris.
+  MoneyBag get exigible => line.exigible;
+
   /// Les devises que porte la ligne. Une seule dans le cas courant.
   Set<String> get currencies => {for (final c in line.charges) c.currency};
 
@@ -91,6 +106,9 @@ class FeeControlRow extends Equatable {
       if (threshold == null) return true;
       return standing.inOrder(RecoveryRuleKind.atLeast, threshold: threshold) ??
           false;
+    }
+    if (filter == FeeControlPaymentFilter.upToDate) {
+      return standing.inOrder(RecoveryRuleKind.exigibleSettled) ?? false;
     }
     final target = filter.targetStatus;
     return target == null || status == target;

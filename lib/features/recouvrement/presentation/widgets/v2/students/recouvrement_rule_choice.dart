@@ -11,12 +11,12 @@ import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/students/recovery_students_texts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// 🆕 La règle « est en ordre l'élève qui… » (R8, spec §4.6 E) : trois choix
+/// 🆕 La règle « est en ordre l'élève qui… » (R8, spec §4.6 E) : quatre choix
 /// exclusifs **tous visibles**, chacun avec son effet chiffré avant d'être
 /// touché (A8), le montant d'« a payé au moins » saisi dans le choix, et ce
 /// choix grisé avec sa raison quand francs et dollars sont cochés ensemble.
 ///
-/// Trois colonnes dès 600 reçus, empilées en deçà ; rôle radio, flèches au
+/// Quatre colonnes dès 600 reçus, empilées en deçà ; rôle radio, flèches au
 /// clavier.
 class RecouvrementRuleChoice extends StatefulWidget {
   final RecoveryRuleKind rule;
@@ -122,6 +122,8 @@ class _RecouvrementRuleChoiceState extends State<RecouvrementRuleChoice> {
     RecoveryRuleKind.fullySettled => widget.counts.fullySettled,
     RecoveryRuleKind.atLeast =>
       widget.thresholdInCents == null ? null : widget.counts.atLeast,
+    // Absent d'une photo prise avant la v3 : pas de chiffre plutôt qu'un 0.
+    RecoveryRuleKind.exigibleSettled => widget.counts.exigibleSettled,
   };
 
   @override
@@ -142,6 +144,8 @@ class _RecouvrementRuleChoiceState extends State<RecouvrementRuleChoice> {
                 RecoveryRuleKind.fullySettled =>
                   l10n.recoveryStudentsRuleFullySettled,
                 RecoveryRuleKind.atLeast => l10n.recoveryStudentsRuleAtLeast,
+                RecoveryRuleKind.exigibleSettled =>
+                  l10n.recoveryStudentsRuleExigibleSettled,
               },
               checked: r == _checked,
               enabled: _enabled(r),

@@ -93,6 +93,30 @@ void main() {
       'email': 'contact@etoile.cd',
     };
 
+    // ── Règle « en ordre » de l'école — racine, rangée avec l'école (v3) ──────
+    group('recoverySettings', () {
+      test('la règle servie à la racine se range sur l\'école', () {
+        final bundle = ReferentialBundleDto.fromJson({
+          'school': schoolJson(),
+          'current': yearBundleJson(yearId: 'ay-2', current: true),
+          'recoverySettings': {'defaultRule': 'EXIGIBLE_SETTLED'},
+          'serverTime': '2026-12-09T10:00:00Z',
+        });
+
+        expect(bundle.school.defaultRecoveryRule, 'EXIGIBLE_SETTLED');
+      });
+
+      test('absente : serveur d\'avant la v3, rien d\'inventé', () {
+        final bundle = ReferentialBundleDto.fromJson({
+          'school': schoolJson(),
+          'current': yearBundleJson(yearId: 'ay-2', current: true),
+          'serverTime': '2026-12-09T10:00:00Z',
+        });
+
+        expect(bundle.school.defaultRecoveryRule, isNull);
+      });
+    });
+
     // ── Titres de sections de frais — racine, jamais caviardés ───────────────
     //
     // Le serveur les dit jamais null et jamais vides. Ce qu'il reste à tenir

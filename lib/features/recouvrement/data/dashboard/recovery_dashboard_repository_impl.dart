@@ -9,7 +9,9 @@ import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/features/recouvrement/data/dashboard/recovery_dashboard_api.dart';
 import 'package:school_app_flutter/features/recouvrement/data/dashboard/recovery_dashboard_cache_dao.dart';
 import 'package:school_app_flutter/features/recouvrement/data/dashboard/recovery_dashboard_wire.dart';
+import 'package:school_app_flutter/features/recouvrement/data/dashboard/recovery_history_wire.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_question.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_students_page.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_dashboard_repository.dart';
@@ -49,13 +51,20 @@ class RecoveryDashboardRepositoryImpl implements RecoveryDashboardRepository {
     String academicYearId,
     RecoveryQuestion question, {
     int pendingWrites = 0,
+    RecoveryClassOrder classOrder = RecoveryClassOrder.rate,
+    int? criticalBelowPercent,
   }) => _fetch(
     academicYearId: academicYearId,
     kind: RecoveryCacheKind.dashboard,
-    key: {'question': question.toJson()},
+    // L'ordre change le classement montré : une photo d'un autre ordre ne
+    // répond pas. Le seuil ne change que `critical`, que l'écran recalcule.
+    key: {'question': question.toJson(), 'classOrder': classOrder.wire},
     cacheable: true,
     call: () => _api.dashboard({
       ...question.toQueryParameters(),
+      'academicYearId': academicYearId,
+      'classOrder': classOrder.wire,
+      'criticalBelowPercent': ?criticalBelowPercent,
       'pendingWrites': pendingWrites,
     }),
     decode: RecoveryDashboardWire.dashboardFromJson,
@@ -74,6 +83,7 @@ class RecoveryDashboardRepositoryImpl implements RecoveryDashboardRepository {
     cacheable: query.isCacheable,
     call: () => _api.students({
       ...query.toQueryParameters(),
+      'academicYearId': academicYearId,
       'pendingWrites': pendingWrites,
     }),
     decode: RecoveryDashboardWire.studentsFromJson,
@@ -91,6 +101,21 @@ class RecoveryDashboardRepositoryImpl implements RecoveryDashboardRepository {
       'pendingWrites': pendingWrites,
     }, format),
   );
+
+  @override
+  Future<Either<Failure, RecoveryEvolution>> evolution(
+    String academicYearId,
+    RecoveryQuestion question,
+  ) => guardOnline(() async {
+    final q = question.toQueryParameters();
+    final json = await _api.evolution({
+      'feeCodes': q['feeCodes'],
+      'scope': q['scope'],
+      'scopeId': ?q['scopeId'],
+      'academicYearId': academicYearId,
+    });
+    return RecoveryHistoryWire.evolutionFromJson(json);
+  });
 
   @override
   Future<RecoveryQuestion?> lastCachedQuestion(String academicYearId) async {

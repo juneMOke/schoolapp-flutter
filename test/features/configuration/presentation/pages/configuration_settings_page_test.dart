@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_settings_reader.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_settings_repository.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/settings/recovery_settings_cubit.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
@@ -81,6 +85,12 @@ final _enService = AcademicYearContext(
 /// D'où la vérification à trois tailles, dont celle d'où le défaut a été
 /// rapporté : la contrainte est verticale, mais un écran étroit est celui où la
 /// hauteur manque en premier.
+class _MockRecoverySettingsReader extends Mock
+    implements RecoverySettingsReader {}
+
+class _MockRecoverySettingsRepository extends Mock
+    implements RecoverySettingsRepository {}
+
 void main() {
   late _MockRepository repository;
   late _MockAcademicYearContextBloc yearBloc;
@@ -121,6 +131,16 @@ void main() {
       () => ExchangeRateSettingsCubit(
         getRates: getRates,
         saveRate: _MockSaveExchangeRate(),
+      ),
+    );
+    final recoveryReader = _MockRecoverySettingsReader();
+    when(
+      recoveryReader.defaultRecoveryRule,
+    ).thenAnswer((_) async => RecoveryRuleKind.fullySettled);
+    getIt.registerFactory<RecoverySettingsCubit>(
+      () => RecoverySettingsCubit(
+        reader: recoveryReader,
+        repository: _MockRecoverySettingsRepository(),
       ),
     );
 

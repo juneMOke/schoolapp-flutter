@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
+import 'package:school_app_flutter/features/recouvrement/data/dashboard/recovery_dashboard_wire.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/figures/recovery_key_figures_section.dart';
 
 import '../../../../fixtures/recovery_fixtures.dart';
@@ -160,4 +161,35 @@ void main() {
       }
     }
   }
+
+  testWidgets('v3 — « Dont échu au … » sous le reste, au jour du calcul', (
+    tester,
+  ) async {
+    final json = recoveryDashboardJson();
+    json['asOf'] = '2026-12-09';
+    ((json['keyFigures'] as List).first as Map)['exigibleInCents'] = 4200000;
+    await pumpFigures(
+      tester,
+      RecoveryKeyFiguresSection(
+        dashboard: RecoveryDashboardWire.dashboardFromJson(json),
+        onSituationTapped: tapped.add,
+      ),
+    );
+
+    expect(
+      inCard(
+        'recovery-figure-remaining',
+        find.text('Dont échu au 09/12/2026 : ${money(4200000, 'USD')}'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets("v3 — une photo d'avant la v3 ne dit rien de l'échu", (
+    tester,
+  ) async {
+    await pumpFigures(tester, section());
+
+    expect(find.textContaining('Dont échu'), findsNothing);
+  });
 }

@@ -22,7 +22,9 @@ class RecoveryClassRankingRow extends StatelessWidget {
 
   /// Sous 600 de largeur reçue : la barre passe sous le nom.
   final bool narrow;
-  final VoidCallback onTap;
+
+  /// `null` : la ligne se lit sans s'ouvrir (année passée, v3).
+  final VoidCallback? onTap;
 
   const RecoveryClassRankingRow({
     super.key,
@@ -147,7 +149,13 @@ class RecoveryClassRankingRow extends StatelessWidget {
       const SizedBox(width: AppSpacing.md),
       _figures(rateText, rest),
       const SizedBox(width: AppSpacing.md),
-      const RecoveryEye(),
+      Visibility(
+        visible: onTap != null,
+        maintainSize: true,
+        maintainAnimation: true,
+        maintainState: true,
+        child: const RecoveryEye(),
+      ),
     ],
   );
 
@@ -162,7 +170,13 @@ class RecoveryClassRankingRow extends StatelessWidget {
             children: [
               Expanded(child: _identity(name, counts)),
               const SizedBox(width: AppSpacing.md),
-              const RecoveryEye(),
+              Visibility(
+                visible: onTap != null,
+                maintainSize: true,
+                maintainAnimation: true,
+                maintainState: true,
+                child: const RecoveryEye(),
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.sm - 2),

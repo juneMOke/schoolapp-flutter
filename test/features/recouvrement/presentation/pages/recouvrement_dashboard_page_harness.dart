@@ -6,6 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_past_years_reader.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_evolution_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
@@ -48,6 +51,8 @@ class MockGetClassrooms extends Mock implements GetOfflineClassroomsUseCase {}
 
 class MockCountPending extends Mock implements CountPendingPaymentsUseCase {}
 
+class MockPastYears extends Mock implements RecoveryPastYearsReader {}
+
 class MockSearchEnrollments extends Mock
     implements SearchLocalEnrollmentsUseCase {}
 
@@ -81,12 +86,14 @@ class DashboardHarness {
   final natures = MockGetNatures();
   final classrooms = MockGetClassrooms();
   final countPending = MockCountPending();
+  final pastYears = MockPastYears();
   final academicYear = _MockAcademicYearBloc();
   final auth = _MockAuthBloc();
   GoRouter? router;
 
   static void registerFallbacks() {
     registerFallbackValue(const RecoveryQuestion(feeCodes: ['TUITION']));
+    registerFallbackValue(RecoveryClassOrder.rate);
     registerFallbackValue(
       const RecoveryStudentsQuery(
         question: RecoveryQuestion(feeCodes: ['TUITION']),
@@ -104,6 +111,9 @@ class DashboardHarness {
         countPending: countPending,
       ),
     );
+    getIt.registerFactory<RecoveryEvolutionCubit>(
+      () => RecoveryEvolutionCubit(repository),
+    );
     getIt.registerFactory<RecoveryStudentsCubit>(
       () => RecoveryStudentsCubit(
         repository: repository,
@@ -111,8 +121,11 @@ class DashboardHarness {
       ),
     );
     getIt.registerFactory<RecoveryCatalogCubit>(
-      () =>
-          RecoveryCatalogCubit(getNatures: natures, getClassrooms: classrooms),
+      () => RecoveryCatalogCubit(
+        getNatures: natures,
+        getClassrooms: classrooms,
+        pastYears: pastYears,
+      ),
     );
     getIt.registerFactory<RecoveryStudentSheetCubit>(
       () => RecoveryStudentSheetCubit(
@@ -146,6 +159,16 @@ class DashboardHarness {
       () => repository.lastCachedQuestion(any()),
     ).thenAnswer((_) async => null);
     stubDashboard((_) => Right(recoveryDashboardFixture()));
+    when(() => pastYears.pastAcademicYears(any())).thenAnswer((_) async => []);
+    when(() => repository.evolution(any(), any())).thenAnswer(
+      (_) async => Right(
+        RecoveryEvolution(
+          asOf: DateTime(2026, 12, 9),
+          granularity: RecoveryEvolutionGranularity.week,
+          points: const [],
+        ),
+      ),
+    );
     when(
       () => repository.students(
         any(),
@@ -216,6 +239,8 @@ class DashboardHarness {
           any(),
           any(),
           pendingWrites: any(named: 'pendingWrites'),
+          classOrder: any(named: 'classOrder'),
+          criticalBelowPercent: any(named: 'criticalBelowPercent'),
         ),
       ).thenAnswer(
         (inv) async => answer(inv.positionalArguments[1] as RecoveryQuestion),
@@ -227,8 +252,21 @@ class DashboardHarness {
       any(),
       captureAny(),
       pendingWrites: any(named: 'pendingWrites'),
+      classOrder: any(named: 'classOrder'),
+      criticalBelowPercent: any(named: 'criticalBelowPercent'),
     ),
   ).captured.cast<RecoveryQuestion>();
+
+  /// Les années demandées au dépôt pour les chiffres, dans l'ordre.
+  List<String> askedYears() => verify(
+    () => repository.dashboard(
+      captureAny(),
+      any(),
+      pendingWrites: any(named: 'pendingWrites'),
+      classOrder: any(named: 'classOrder'),
+      criticalBelowPercent: any(named: 'criticalBelowPercent'),
+    ),
+  ).captured.cast<String>();
 
   /// Les pages de liste demandées, dans l'ordre.
   List<RecoveryStudentsQuery> askedStudents() => verify(

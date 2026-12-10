@@ -18,4 +18,5 @@ Map<String, dynamic> _$RelanceLineModelToJson(RelanceLineModel instance) =>
       'due': instance.due.map((e) => e.toJson()).toList(),
       'paid': instance.paid.map((e) => e.toJson()).toList(),
       'outstanding': instance.outstanding.map((e) => e.toJson()).toList(),
+      'exigible': instance.exigible.map((e) => e.toJson()).toList(),
     };

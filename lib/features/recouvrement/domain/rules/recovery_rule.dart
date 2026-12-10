@@ -4,10 +4,10 @@ import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_fee_charge_aggregate.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 
-/// Les trois règles « est en ordre l'élève qui… » du Recouvrement v2.
+/// Les quatre règles « est en ordre l'élève qui… » du Recouvrement.
 ///
 /// Mêmes noms de fil que le serveur (`rule=SOME_PAYMENT|FULLY_SETTLED|
-/// AT_LEAST`) : le tableau de bord les envoie telles quelles.
+/// AT_LEAST|EXIGIBLE_SETTLED`) : le tableau de bord les envoie telles quelles.
 enum RecoveryRuleKind {
   /// A payé quelque chose — le défaut.
   somePayment('SOME_PAYMENT'),
@@ -16,11 +16,21 @@ enum RecoveryRuleKind {
   fullySettled('FULLY_SETTLED'),
 
   /// A payé au moins un montant, dans l'unique devise du périmètre.
-  atLeast('AT_LEAST');
+  atLeast('AT_LEAST'),
+
+  /// A payé tout l'échu : rien d'échu ne reste dans aucune devise (v3).
+  exigibleSettled('EXIGIBLE_SETTLED');
 
   final String wire;
 
   const RecoveryRuleKind(this.wire);
+
+  static RecoveryRuleKind? fromWire(String? value) {
+    for (final rule in values) {
+      if (rule.wire == value) return rule;
+    }
+    return null;
+  }
 }
 
 /// La position d'un élève sur une sélection de frais, telle que le Recouvrement
@@ -42,18 +52,29 @@ class RecoveryStanding extends Equatable {
   /// Payé **imputable** : ce que « a payé au moins » compare.
   final MoneyBag imputable;
 
+  /// Échu restant à ce jour, une entrée par devise de l'élève, 0 compris :
+  /// ce que « a payé tout l'échu » juge (v3).
+  final MoneyBag exigible;
+
   const RecoveryStanding._({
     required this.due,
     required this.paid,
     required this.outstanding,
     required this.imputable,
+    required this.exigible,
   });
 
   factory RecoveryStanding.of(Iterable<FeeChargePosition> positions) {
     final due = <String, int>{};
     final paid = <String, int>{};
     final outstanding = <String, int>{};
+    final exigible = <String, int>{};
     for (final p in positions) {
+      exigible.update(
+        p.currency,
+        (v) => v + p.exigibleInCents,
+        ifAbsent: () => p.exigibleInCents,
+      );
       due.update(
         p.currency,
         (v) => v + p.expectedInCents,
@@ -79,6 +100,7 @@ class RecoveryStanding extends Equatable {
       imputable: bag({
         for (final c in due.keys) c: due[c]! - (outstanding[c] ?? 0),
       }),
+      exigible: bag(exigible),
     );
   }
 
@@ -119,6 +141,10 @@ class RecoveryStanding extends Equatable {
         final mine = imputable.amountIn(threshold.currency);
         if (mine == null) return null;
         return mine.amountInCents >= threshold.amountInCents;
+      case RecoveryRuleKind.exigibleSettled:
+        // Devise par devise, jamais comparées entre elles : la règle vaut
+        // aussi dans un périmètre mixte.
+        return exigible.entries.every((m) => m.amountInCents <= 0);
     }
   }
 
@@ -171,5 +197,5 @@ class RecoveryStanding extends Equatable {
   }
 
   @override
-  List<Object?> get props => [due, paid, outstanding, imputable];
+  List<Object?> get props => [due, paid, outstanding, imputable, exigible];
 }

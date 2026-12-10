@@ -14,6 +14,10 @@ class AudienceSelections extends Equatable {
   final String? tariffCode;
   final int overdueDays;
 
+  /// La liste du recouvrement reçue avec le brouillon ; `null` sinon. Le mode
+  /// ne s'offre que si elle est là.
+  final RecoveryAudience? recovery;
+
   const AudienceSelections({
     this.mode = AudienceMode.school,
     this.levelIds = const [],
@@ -22,6 +26,7 @@ class AudienceSelections extends Equatable {
     this.feeCode,
     this.tariffCode,
     this.overdueDays = 0,
+    this.recovery,
   });
 
   /// Les sélections d'une audience reçue : seul son mode est renseigné.
@@ -54,6 +59,10 @@ class AudienceSelections extends Equatable {
             tariffCode: tariffCode,
             overdueDays: overdueDays,
           ),
+        final RecoveryAudience r => AudienceSelections(
+          mode: AudienceMode.recovery,
+          recovery: r,
+        ),
       };
 
   /// L'audience du mode actif.
@@ -67,6 +76,8 @@ class AudienceSelections extends Equatable {
       tariffCode: feeCode == null ? null : tariffCode,
       overdueDays: overdueDays,
     ),
+    // Sans liste reçue, le mode n'est pas offert : une audience vide.
+    AudienceMode.recovery => recovery ?? const RecoveryAudience(feeCodes: []),
   };
 
   AudienceSelections withMode(AudienceMode mode) => _copy(mode: mode);
@@ -117,6 +128,7 @@ class AudienceSelections extends Equatable {
         feeCode: feeCode,
         tariffCode: feeCode == null ? null : tariffCode,
         overdueDays: overdueDays,
+        recovery: recovery,
       );
 
   AudienceSelections withOverdueDays(int days) => _copy(overdueDays: days);
@@ -135,6 +147,7 @@ class AudienceSelections extends Equatable {
     feeCode: feeCode,
     tariffCode: tariffCode,
     overdueDays: overdueDays ?? this.overdueDays,
+    recovery: recovery,
   );
 
   static List<String> _toggled(List<String> ids, String id) => ids.contains(id)
@@ -153,5 +166,6 @@ class AudienceSelections extends Equatable {
     feeCode,
     tariffCode,
     overdueDays,
+    recovery,
   ];
 }

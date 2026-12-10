@@ -154,6 +154,11 @@ class AppConstants {
   /// du jeton : un écart rend **403**, pas 404 — toujours passer le `schoolId`
   /// de la session en cours.
   static const String schoolByIdEndpoint = '/api/v1/schools/{schoolId}';
+
+  /// La règle « en ordre » présélectionnée par l'école (Recouvrement v3,
+  /// § 1.5), sous `school.write`, sur sa propre école ; le PUT se rejoue.
+  static const String schoolRecoverySettingsEndpoint =
+      '/api/v1/schools/{schoolId}/recovery-settings';
   static const String initializeStudentChargesEndpoint =
       '/api/v1/finance/student-charges/{studentId}/initialize-charges';
   static const String listStudentChargesByStudentAndAcademicYearEndpoint =
@@ -219,6 +224,11 @@ class AppConstants {
       '/api/v1/finance-stats/recovery/students.pdf';
   static const String recoveryStudentsXlsxEndpoint =
       '/api/v1/finance-stats/recovery/students.xlsx';
+
+  /// **GET** = la courbe du taux (Recouvrement v3, § 4.3), pas choisi par le
+  /// serveur.
+  static const String recoveryEvolutionEndpoint =
+      '/api/v1/finance-stats/recovery/evolution';
 
   /// `Accept` de l'export Excel : le classeur, ou le JSON d'un refus.
   static const String xlsxAcceptHeader =
@@ -1108,7 +1118,12 @@ class AppConstants {
   // Deux tables neuves. Palier d'école.
   // v98 (2026-12-08) : Résultats ▸ Tableau de bord — `results_dashboard_cache`,
   // la dernière réponse du serveur et son ETag. Table neuve, palier d'école.
-  static const int offlineDbSchemaVersion = 98;
+  // v99 (2026-12-09) : la règle « en ordre » présélectionnée par l'école
+  // (Recouvrement v3), colonne de `ref_school`, référentiel re-tiré. 97 et 98
+  // sont pris par les Bulletins et le tableau de bord Résultats. Palier d'école.
+  // v100 (2026-12-09) : Recouvrement v3 — marques « à renvoyer » et promesses
+  // de paiement, deux tables neuves. Palier d'école.
+  static const int offlineDbSchemaVersion = 100;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1783,6 +1798,15 @@ class AppConstants {
   static const String syncEnrollmentSuspensionsEndpoint =
       '/api/v1/sync/enrollment-suspensions';
 
+  /// Marques « à renvoyer » (Recouvrement v3, § 2.1) : `POST` d'un lot de
+  /// gestes (`finance.recovery.write`), `GET` du flux keyset par année
+  /// (`finance.charge.read`).
+  static const String syncRecoveryMarksEndpoint = '/api/v1/sync/recovery-marks';
+
+  /// Promesses de paiement (§ 2.2) : mêmes droits que les marques.
+  static const String syncPaymentPromisesEndpoint =
+      '/api/v1/sync/payment-promises';
+
   /// Réactiver un élève désactivé : ferme la période ouverte de l'inscription,
   /// quelle que soit la tablette qui l'a posée (`enrollment.suspend`).
   static const String syncEnrollmentReactivationsEndpoint =
@@ -1965,6 +1989,11 @@ class AppConstants {
   /// **POST** = un geste (`schedule`, `unschedule`, `send`, `cancel`).
   static const String announcementGestureEndpoint =
       '/api/v1/announcements/{id}/{gesture}';
+
+  /// **GET** `?cursor&limit` = les communiqués envoyés qui ont laissé un
+  /// message pour l'élève, du plus récent au plus ancien (Recouvrement v3).
+  static const String announcementStudentDeliveriesEndpoint =
+      '/api/v1/announcements/students/{studentId}/deliveries';
 
   /// **POST** `{audience}` = la portée à l'instant, et `whatsappEnabled`.
   static const String announcementReachEndpoint = '/api/v1/announcements/reach';

@@ -28,6 +28,7 @@ abstract final class RecoveryStudentsTones {
 
   static Color of(RecoveryTab tab) => switch (tab) {
     RecoveryTab.toChase => DashboardSense.manquant,
+    RecoveryTab.promised => DashboardSense.attente,
     RecoveryTab.inOrder => DashboardSense.encaisse,
     RecoveryTab.all => DashboardSense.attendu,
   };
@@ -64,6 +65,10 @@ String? recoveryThresholdText(int? thresholdInCents, List<String> currencies) {
     ok: l10n.recoveryStudentsVerbOkFullySettled,
     ko: l10n.recoveryStudentsVerbKoFullySettled,
   ),
+  RecoveryRuleKind.exigibleSettled => (
+    ok: l10n.recoveryStudentsVerbOkExigibleSettled,
+    ko: l10n.recoveryStudentsVerbKoExigibleSettled,
+  ),
   // « Au moins » sans montant : le serveur répond sur la règle par défaut
   // (`RecoveryQuestion.effectiveRule`), la ligne d'aide la suit.
   _ => (
@@ -85,6 +90,8 @@ String recoveryRuleContrary(
     threshold == null
         ? l10n.recoveryStudentsRuleContraryAtLeastEmpty
         : l10n.recoveryStudentsRuleContraryAtLeast(threshold),
+  RecoveryRuleKind.exigibleSettled =>
+    l10n.recoveryStudentsRuleContraryExigibleSettled,
 };
 
 /// Le message d'une liste vide, selon l'onglet et la recherche (§7
@@ -98,6 +105,7 @@ String recoveryEmptyText(
   if (s.isNotEmpty) return l10n.recoveryStudentsEmptySearch(s);
   return switch (tab) {
     RecoveryTab.toChase => l10n.recoveryStudentsEmptyToChase,
+    RecoveryTab.promised => l10n.recoveryStudentsEmptyPromised,
     RecoveryTab.inOrder => l10n.recoveryStudentsEmptyInOrder,
     RecoveryTab.all => l10n.recoveryStudentsEmptyAll,
   };

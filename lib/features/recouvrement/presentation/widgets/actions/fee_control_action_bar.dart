@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -99,12 +101,15 @@ class FeeControlActionBar extends StatelessWidget {
                           fullWidth: false,
                           size: EteeloButtonSize.compact,
                         ),
-                        EteeloButton.primary(
-                          label: l10n.feeControlMarkAction,
-                          icon: Icons.person_off_outlined,
-                          onPressed: onMark,
-                          fullWidth: false,
-                          size: EteeloButtonSize.compact,
+                        PermissionGate.access(
+                          kRecoveryFollowUpWriteAccess,
+                          child: EteeloButton.primary(
+                            label: l10n.feeControlMarkAction,
+                            icon: Icons.person_off_outlined,
+                            onPressed: onMark,
+                            fullWidth: false,
+                            size: EteeloButtonSize.compact,
+                          ),
                         ),
                         // Sortie sans conséquence, toujours en dernier.
                         EteeloButton.ghost(

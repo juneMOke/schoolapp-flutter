@@ -1,4 +1,3 @@
-import 'package:school_app_flutter/features/communication/domain/entities/announcement_audience.dart';
 import 'package:school_app_flutter/features/communication/domain/entities/announcement_content.dart';
 import 'package:school_app_flutter/features/communication/domain/services/announcement_variables.dart';
 
@@ -72,10 +71,11 @@ abstract final class AnnouncementValidation {
     ];
   }
 
-  /// `{montant}` dans le message hors du mode Retards de paiement : le serveur
-  /// le refuse, et l'éditeur l'annonce en ambre dès qu'il apparaît.
+  /// `{montant}` dans le message hors d'une relance (retards de paiement,
+  /// recouvrement) : le serveur le refuse, et l'éditeur l'annonce en ambre dès
+  /// qu'il apparaît.
   static bool amountMisplaced(AnnouncementContent content) =>
-      content.audience is! OverdueAudience &&
+      !content.audience.allowsAmount &&
       AnnouncementVariables.usedIn(
         content.body,
       ).contains(AnnouncementVariable.amount);

@@ -118,6 +118,10 @@ class ReferentialBundleDto {
               null &&
           j['formerStudentSource'] != null)
         'formerStudentSource': j['formerStudentSource'],
+      // Recouvrement v3 (§ 1.5) : `recoverySettings` est servi à la racine du
+      // lot ; la règle se range avec l'école, comme la source ci-dessus.
+      if (j['recoverySettings'] is Map)
+        'defaultRecoveryRule': (j['recoverySettings'] as Map)['defaultRule'],
     }),
     current: ReferentialYearBundleDto.fromJson(
       j['current'] as Map<String, dynamic>,
@@ -386,6 +390,10 @@ class RefSchoolDto {
   /// `REENROLLMENT_MODULE`. `null` = serveur d'avant la v1 (case).
   final String? formerStudentSource;
 
+  /// Règle « en ordre » présélectionnée par l'école (Recouvrement v3) :
+  /// `FULLY_SETTLED` ou `EXIGIBLE_SETTLED`. `null` = serveur d'avant la v3.
+  final String? defaultRecoveryRule;
+
   /// Carnet de reçus activé par la plateforme (audit FAC-01). Absent = faux.
   final bool receiptBookNumbering;
 
@@ -408,6 +416,7 @@ class RefSchoolDto {
     this.ticketCopies,
     this.email,
     this.formerStudentSource,
+    this.defaultRecoveryRule,
     this.receiptBookNumbering = false,
     this.receiptVerifyBaseUrl,
   });
@@ -425,6 +434,7 @@ class RefSchoolDto {
     ticketCopies: (j['ticketCopies'] as num?)?.toInt(),
     email: j['email'] as String?,
     formerStudentSource: j['formerStudentSource'] as String?,
+    defaultRecoveryRule: j['defaultRecoveryRule'] as String?,
     receiptBookNumbering: j['receiptBookNumbering'] == true,
     receiptVerifyBaseUrl: j['receiptVerifyBaseUrl'] as String?,
   );

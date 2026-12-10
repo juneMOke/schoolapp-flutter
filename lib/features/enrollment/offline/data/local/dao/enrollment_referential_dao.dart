@@ -1,5 +1,9 @@
 import 'package:school_app_flutter/features/enrollment/domain/repositories/former_student_source_reader.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/receipt_book/receipt_book_flag_reader.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_past_years_reader.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_settings_reader.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/rules/recovery_rule.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/academic_referential_rows.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_ref_dao_support.dart';
@@ -12,7 +16,11 @@ import 'package:school_app_flutter/features/enrollment/offline/data/sync/enrollm
 /// bundle est confiée à `FinanceLocalDao.replaceTariffsForYears` (module
 /// Facturation).
 class EnrollmentReferentialDao
-    implements FormerStudentSourceReader, ReceiptBookFlagReader {
+    implements
+        FormerStudentSourceReader,
+        ReceiptBookFlagReader,
+        RecoverySettingsReader,
+        RecoveryPastYearsReader {
   final Database _db;
 
   const EnrollmentReferentialDao(this._db);
@@ -91,6 +99,7 @@ class EnrollmentReferentialDao
         'ticket_copies': bundle.school.ticketCopies,
         'email': bundle.school.email,
         'former_student_source': bundle.school.formerStudentSource,
+        'default_recovery_rule': bundle.school.defaultRecoveryRule,
         'receipt_book_numbering': bundle.school.receiptBookNumbering ? 1 : 0,
         'receipt_verify_base_url': bundle.school.receiptVerifyBaseUrl,
         // Les empreintes seules — les octets vivent dans `school_logo_cache`,
@@ -228,6 +237,26 @@ class EnrollmentReferentialDao
     return rows.isEmpty ? null : rows.first['former_student_source'] as String?;
   }
 
+  /// Range la règle que le serveur vient d'accepter, sans attendre le
+  /// prochain tirage du référentiel (qui la redescendra telle quelle).
+  Future<void> storeDefaultRecoveryRule(RecoveryRuleKind rule) =>
+      _db.update('ref_school', {'default_recovery_rule': rule.wire});
+
+  /// Règle « en ordre » présélectionnée par l'école (Recouvrement v3) ;
+  /// `null` si le référentiel ne l'a pas dite ou porte une valeur inconnue.
+  @override
+  Future<RecoveryRuleKind?> defaultRecoveryRule() async {
+    final rows = await _db.query(
+      'ref_school',
+      columns: ['default_recovery_rule'],
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    return RecoveryRuleKind.fromWire(
+      rows.first['default_recovery_rule'] as String?,
+    );
+  }
+
   @override
   Future<String?> receiptVerifyBaseUrl() async {
     final rows = await _db.query(
@@ -291,6 +320,27 @@ class EnrollmentReferentialDao
     );
     if (rows.isEmpty) return null;
     return rows.first['id'] as String?;
+  }
+
+  @override
+  Future<List<RecoveryPastYear>> pastAcademicYears(String currentYearId) async {
+    final rows = await _db.rawQuery(
+      '''
+      SELECT y.id, y.name FROM ref_academic_years y
+      JOIN ref_academic_years c ON c.id = ?
+      WHERE y.school_id = c.school_id
+        AND y.id <> c.id
+        AND y.start_date IS NOT NULL
+        AND c.start_date IS NOT NULL
+        AND y.start_date < c.start_date
+      ORDER BY y.start_date DESC
+      ''',
+      [currentYearId],
+    );
+    return [
+      for (final r in rows)
+        RecoveryPastYear(id: r['id'] as String, name: r['name'] as String),
+    ];
   }
 
   /// Année scolaire complète par `id` (nom, dates, `is_current`). `null` = id

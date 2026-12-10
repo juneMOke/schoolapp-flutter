@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
@@ -28,12 +31,14 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// reprend son espacement ([AppDimensions.spacingM]) et sa règle d'auto-fill.
 class RecoveryKeyFiguresSection extends StatelessWidget {
   final RecoveryDashboard dashboard;
-  final ValueChanged<StudentChargeStatus> onSituationTapped;
+
+  /// `null` : les situations ne mènent pas au contrôle (année passée, v3).
+  final ValueChanged<StudentChargeStatus>? onSituationTapped;
 
   const RecoveryKeyFiguresSection({
     super.key,
     required this.dashboard,
-    required this.onSituationTapped,
+    this.onSituationTapped,
   });
 
   /// Colonnes pour [width] reçus : auto-fill sur une carte de 230 dp au moins.
@@ -83,6 +88,22 @@ class RecoveryKeyFiguresSection extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+
+  /// « Dont échu au 09/12/2026 : 4 200 $ » (v3) : la part du reste déjà
+  /// échue au jour du calcul (`asOf`), servie par le serveur. `null` sur une
+  /// photo d'avant la v3, qui n'a ni l'un ni l'autre.
+  String? _exigibleNote(List<RecoveryFigures> figures, AppLocalizations l10n) {
+    final asOf = dashboard.asOf;
+    if (asOf == null || figures.isEmpty) return null;
+    if (figures.any((f) => f.exigibleInCents == null)) return null;
+    return l10n.recoveryFiguresExigibleNote(
+      formatLocalDay(asOf),
+      [
+        for (final f in figures)
+          MoneyFormat.compact(Money(f.exigibleInCents!, f.currency)),
+      ].join(' · '),
     );
   }
 
@@ -139,6 +160,7 @@ class RecoveryKeyFiguresSection extends StatelessWidget {
         subline: l10n.recoveryFiguresRemainingSubline(
           situations.noPayment + situations.partial,
         ),
+        note: _exigibleNote(figures, l10n),
       ),
       RecoverySituationCard(
         key: const ValueKey('recovery-figure-situation'),
