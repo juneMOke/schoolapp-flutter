@@ -45560,6 +45560,966 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'for {etape}. Every course of the step is entered.'**
   String coteCourseCompleteAll(String etape);
+
+  /// No description provided for @rclEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get rclEyebrow;
+
+  /// No description provided for @rclTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class results'**
+  String get rclTitle;
+
+  /// No description provided for @rclSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School year {annee} · as of {date} · read-only · pass mark {seuil}%'**
+  String rclSubtitle(String annee, String date, int seuil);
+
+  /// No description provided for @rclPickCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get rclPickCycle;
+
+  /// No description provided for @rclPickLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get rclPickLevel;
+
+  /// No description provided for @rclPickClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get rclPickClass;
+
+  /// No description provided for @rclChooseClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class'**
+  String get rclChooseClassTitle;
+
+  /// No description provided for @rclChooseClassMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Results are shown one class at a time: pick the cycle, the level, then the class.'**
+  String get rclChooseClassMessage;
+
+  /// No description provided for @rclHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {classe} · {cible}'**
+  String rclHeaderTitle(String classe, String cible);
+
+  /// No description provided for @rclHeaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{niveau} · {effectif} students · {classes} ranked'**
+  String rclHeaderSubtitle(String niveau, int effectif, int classes);
+
+  /// No description provided for @rclBadgeProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional results'**
+  String get rclBadgeProvisional;
+
+  /// No description provided for @rclBadgeFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Final results'**
+  String get rclBadgeFinal;
+
+  /// No description provided for @rclProvisionalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional.'**
+  String get rclProvisionalTitle;
+
+  /// No description provided for @rclMotifNotClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'{libelle} is still being entered.'**
+  String rclMotifNotClosed(String libelle);
+
+  /// No description provided for @rclMotifExamIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{libelle}: {saisis} of {total} subjects entered. Subjects without an exam grade count on their periods only, never as 0.'**
+  String rclMotifExamIncomplete(String libelle, int saisis, int total);
+
+  /// No description provided for @rclMotifStepsAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{nombre, plural, =1{1 upcoming step is not counted.} other{{nombre} upcoming steps are not counted.}}'**
+  String rclMotifStepsAhead(int nombre);
+
+  /// No description provided for @rclMotifUnreturned.
+  ///
+  /// In en, this message translates to:
+  /// **'{libelle}: {count, plural, =1{1 subject not returned, counted as 0} other{{count} subjects not returned, counted as 0}}'**
+  String rclMotifUnreturned(String libelle, int count);
+
+  /// No description provided for @rclOpenEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Open grade entry'**
+  String get rclOpenEntry;
+
+  /// No description provided for @rclFigureAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average'**
+  String get rclFigureAverage;
+
+  /// No description provided for @rclFigurePassRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass rate'**
+  String get rclFigurePassRate;
+
+  /// No description provided for @rclFigurePassSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'{reussites} passed · {echecs} failed'**
+  String rclFigurePassSplit(int reussites, int echecs);
+
+  /// No description provided for @rclFigureRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked students'**
+  String get rclFigureRanked;
+
+  /// No description provided for @rclFigureOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {effectif}'**
+  String rclFigureOutOf(int effectif);
+
+  /// No description provided for @rclFigureUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unranked (no grade)} other{{count} unranked (no grade)}}'**
+  String rclFigureUnranked(int count);
+
+  /// No description provided for @rclFigureAllRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'All ranked'**
+  String get rclFigureAllRanked;
+
+  /// No description provided for @rclFigureLevelPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place in the level'**
+  String get rclFigureLevelPlace;
+
+  /// No description provided for @rclFigureLevelOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{/ 1 class} other{/ {classes} classes}}'**
+  String rclFigureLevelOutOf(int classes);
+
+  /// No description provided for @rclFigureLevelAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Level: {value}%'**
+  String rclFigureLevelAverage(String value);
+
+  /// No description provided for @rclFigureLevelAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'Only ranked class in the level'**
+  String get rclFigureLevelAlone;
+
+  /// No description provided for @rclExAequo.
+  ///
+  /// In en, this message translates to:
+  /// **'tied'**
+  String get rclExAequo;
+
+  /// No description provided for @rclDistributionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Distribution of averages'**
+  String get rclDistributionTitle;
+
+  /// No description provided for @rclDistributionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click a bar to filter the ranking'**
+  String get rclDistributionHint;
+
+  /// No description provided for @rclLandmarksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights'**
+  String get rclLandmarksTitle;
+
+  /// No description provided for @rclLandmarkBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best average'**
+  String get rclLandmarkBest;
+
+  /// No description provided for @rclLandmarkLowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest average'**
+  String get rclLandmarkLowest;
+
+  /// No description provided for @rclLandmarkRise.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest rise vs {etape}'**
+  String rclLandmarkRise(String etape);
+
+  /// No description provided for @rclLandmarkDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest drop vs {etape}'**
+  String rclLandmarkDrop(String etape);
+
+  /// No description provided for @rclLandmarkBestCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Best subject'**
+  String get rclLandmarkBestCourse;
+
+  /// No description provided for @rclLandmarkWeakCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Weakest subject'**
+  String get rclLandmarkWeakCourse;
+
+  /// No description provided for @rclUnderHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} under half'**
+  String rclUnderHalf(int count);
+
+  /// No description provided for @rclTabRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get rclTabRanking;
+
+  /// No description provided for @rclTabCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'By subject'**
+  String get rclTabCourses;
+
+  /// No description provided for @rclFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count}'**
+  String rclFilterAll(int count);
+
+  /// No description provided for @rclFilterPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed {count}'**
+  String rclFilterPass(int count);
+
+  /// No description provided for @rclFilterFail.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed {count}'**
+  String rclFilterFail(int count);
+
+  /// No description provided for @rclFilterUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unranked {count}'**
+  String rclFilterUnranked(int count);
+
+  /// No description provided for @rclGenderAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get rclGenderAll;
+
+  /// No description provided for @rclGenderGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get rclGenderGirls;
+
+  /// No description provided for @rclGenderBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get rclGenderBoys;
+
+  /// No description provided for @rclGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get rclGirl;
+
+  /// No description provided for @rclBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get rclBoy;
+
+  /// No description provided for @rclSearchInClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Search this class'**
+  String get rclSearchInClass;
+
+  /// No description provided for @rclStudentsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No student} =1{1 student} other{{count} students}}'**
+  String rclStudentsCount(int count);
+
+  /// No description provided for @rclBucketChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {tranche}%'**
+  String rclBucketChip(String tranche);
+
+  /// No description provided for @rclClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get rclClearFilters;
+
+  /// No description provided for @rclNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches'**
+  String get rclNoMatchTitle;
+
+  /// No description provided for @rclNoMatchMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this class matches these filters.'**
+  String get rclNoMatchMessage;
+
+  /// No description provided for @rclColPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'#'**
+  String get rclColPlace;
+
+  /// No description provided for @rclColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get rclColStudent;
+
+  /// No description provided for @rclColAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get rclColAverage;
+
+  /// No description provided for @rclColCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get rclColCourse;
+
+  /// No description provided for @rclColPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get rclColPath;
+
+  /// No description provided for @rclUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unranked'**
+  String get rclUnranked;
+
+  /// No description provided for @rclUnrankedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'NR'**
+  String get rclUnrankedShort;
+
+  /// No description provided for @rclPlaceOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} of {count}'**
+  String rclPlaceOutOf(int place, int count);
+
+  /// No description provided for @rclPlacesGained.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{+1 place} other{+{count} places}}'**
+  String rclPlacesGained(int count);
+
+  /// No description provided for @rclPlacesLost.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{−1 place} other{−{count} places}}'**
+  String rclPlacesLost(int count);
+
+  /// No description provided for @rclClassAverageRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average'**
+  String get rclClassAverageRow;
+
+  /// No description provided for @rclMentionPassable.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get rclMentionPassable;
+
+  /// No description provided for @rclMentionSatisfaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Satisfactory'**
+  String get rclMentionSatisfaction;
+
+  /// No description provided for @rclMentionDistinction.
+  ///
+  /// In en, this message translates to:
+  /// **'Distinction'**
+  String get rclMentionDistinction;
+
+  /// No description provided for @rclMentionGrande.
+  ///
+  /// In en, this message translates to:
+  /// **'High distinction'**
+  String get rclMentionGrande;
+
+  /// No description provided for @rclMentionPlusGrande.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest distinction'**
+  String get rclMentionPlusGrande;
+
+  /// No description provided for @rclEmptyClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this class'**
+  String get rclEmptyClassTitle;
+
+  /// No description provided for @rclEmptyClassMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the chosen class or how classes are made up.'**
+  String get rclEmptyClassMessage;
+
+  /// No description provided for @rclNoNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No grades for this step'**
+  String get rclNoNotesTitle;
+
+  /// No description provided for @rclNoNotesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No grade has been entered yet for {selection} in class {classe}.'**
+  String rclNoNotesMessage(String selection, String classe);
+
+  /// No description provided for @rclNoCourseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No subject in the grading scheme'**
+  String get rclNoCourseTitle;
+
+  /// No description provided for @rclNoCourseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This class\'s grading scheme has no subject.'**
+  String get rclNoCourseMessage;
+
+  /// No description provided for @rclClassNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This class no longer exists or is not from this year.'**
+  String get rclClassNotFound;
+
+  /// No description provided for @rclFinderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a student in the school'**
+  String get rclFinderLabel;
+
+  /// No description provided for @rclFinderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Last, middle or first name'**
+  String get rclFinderHint;
+
+  /// No description provided for @rclFinderTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 letters'**
+  String get rclFinderTooShort;
+
+  /// No description provided for @rclFinderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches “{texte}”.'**
+  String rclFinderNone(String texte);
+
+  /// No description provided for @rclFinderUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'School-wide search requires permission to view classes.'**
+  String get rclFinderUnavailable;
+
+  /// No description provided for @rclFinderClassLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{classe} · {niveau}'**
+  String rclFinderClassLevel(String classe, String niveau);
+
+  /// No description provided for @rclPrintRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get rclPrintRanking;
+
+  /// No description provided for @rclExportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get rclExportExcel;
+
+  /// No description provided for @rclRankingDocTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking · {classe} · {cible}'**
+  String rclRankingDocTitle(String classe, String cible);
+
+  /// No description provided for @rclRankingReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Class ranking'**
+  String get rclRankingReference;
+
+  /// No description provided for @rclRankingReferenceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking no. {number}'**
+  String rclRankingReferenceNumber(String number);
+
+  /// No description provided for @rclOnlineOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Available online only'**
+  String get rclOnlineOnly;
+
+  /// No description provided for @rclOpenClassDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Class detail'**
+  String get rclOpenClassDetail;
+
+  /// No description provided for @rclSheetBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {classe}'**
+  String rclSheetBack(String classe);
+
+  /// No description provided for @rclSheetPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} / {count}'**
+  String rclSheetPosition(int index, int count);
+
+  /// No description provided for @rclSheetPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous student'**
+  String get rclSheetPrevious;
+
+  /// No description provided for @rclSheetNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next student'**
+  String get rclSheetNext;
+
+  /// No description provided for @rclSheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{classe} · {niveau}'**
+  String rclSheetSubtitle(String classe, String niveau);
+
+  /// No description provided for @rclSheetBulletin.
+  ///
+  /// In en, this message translates to:
+  /// **'Report card'**
+  String get rclSheetBulletin;
+
+  /// No description provided for @rclSheetEvolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress sheet'**
+  String get rclSheetEvolution;
+
+  /// No description provided for @rclSheetCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct in grade entry'**
+  String get rclSheetCorrect;
+
+  /// No description provided for @rclSheetAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average · {cible}'**
+  String rclSheetAverage(String cible);
+
+  /// No description provided for @rclSheetPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get rclSheetPlace;
+
+  /// No description provided for @rclSheetGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Gap to the class'**
+  String get rclSheetGap;
+
+  /// No description provided for @rclSheetMention.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get rclSheetMention;
+
+  /// No description provided for @rclSheetNoMention.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get rclSheetNoMention;
+
+  /// No description provided for @rclSheetProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress by period'**
+  String get rclSheetProgress;
+
+  /// No description provided for @rclSheetClassLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average'**
+  String get rclSheetClassLine;
+
+  /// No description provided for @rclSheetStrengths.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengths'**
+  String get rclSheetStrengths;
+
+  /// No description provided for @rclSheetToImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To improve'**
+  String get rclSheetToImprove;
+
+  /// No description provided for @rclSheetNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to report'**
+  String get rclSheetNothing;
+
+  /// No description provided for @rclSheetDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Detail by subject'**
+  String get rclSheetDetail;
+
+  /// No description provided for @rclSheetClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get rclSheetClass;
+
+  /// No description provided for @rclSheetStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get rclSheetStudent;
+
+  /// No description provided for @rclSheetUnrankedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unranked student'**
+  String get rclSheetUnrankedTitle;
+
+  /// No description provided for @rclSheetUnrankedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No grade has been entered for this student ({cible}). They are left out of the ranking and of the class averages.'**
+  String rclSheetUnrankedMessage(String cible);
+
+  /// No description provided for @rclSheetNotInClass.
+  ///
+  /// In en, this message translates to:
+  /// **'This student is no longer in this class.'**
+  String get rclSheetNotInClass;
+
+  /// No description provided for @rclBulletinSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed report card'**
+  String get rclBulletinSealed;
+
+  /// No description provided for @rclBulletinProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional report card'**
+  String get rclBulletinProvisional;
+
+  /// No description provided for @rclBulletinProvisionalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional: no number or QR, grades may still change.'**
+  String get rclBulletinProvisionalNote;
+
+  /// No description provided for @rclDocumentPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the document…'**
+  String get rclDocumentPreparing;
+
+  /// No description provided for @rclDocumentForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to issue this document.'**
+  String get rclDocumentForbidden;
+
+  /// No description provided for @rclDocumentBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is busy preparing documents. Try again in a moment.'**
+  String get rclDocumentBusy;
+
+  /// No description provided for @rclDocumentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be prepared.'**
+  String get rclDocumentFailed;
+
+  /// No description provided for @rclDocumentOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents are prepared online.'**
+  String get rclDocumentOffline;
+
+  /// No description provided for @rclPlaceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{place}'**
+  String rclPlaceShort(int place);
+
+  /// No description provided for @rclPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String rclPercent(String value);
+
+  /// No description provided for @rclOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {count}'**
+  String rclOutOf(int count);
+
+  /// No description provided for @rclProvisionalClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Averages and ranks may still change.'**
+  String get rclProvisionalClose;
+
+  /// No description provided for @rclThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'pass mark {seuil}%'**
+  String rclThreshold(int seuil);
+
+  /// No description provided for @rclVsLevelWord.
+  ///
+  /// In en, this message translates to:
+  /// **'level'**
+  String get rclVsLevelWord;
+
+  /// No description provided for @rclAverageProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'provisional'**
+  String get rclAverageProvisional;
+
+  /// No description provided for @rclAverageFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'final'**
+  String get rclAverageFinal;
+
+  /// No description provided for @rclStudentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students of the class'**
+  String get rclStudentsTitle;
+
+  /// No description provided for @rclStudentsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{vue} · {cible}'**
+  String rclStudentsSubtitle(String vue, String cible);
+
+  /// No description provided for @rclColExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam'**
+  String get rclColExam;
+
+  /// No description provided for @rclColExamCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{saisis}/{total} subjects'**
+  String rclColExamCount(int saisis, int total);
+
+  /// No description provided for @rclColExamShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Ex.'**
+  String get rclColExamShort;
+
+  /// No description provided for @rclColEvolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Trend'**
+  String get rclColEvolution;
+
+  /// No description provided for @rclSameRank.
+  ///
+  /// In en, this message translates to:
+  /// **'= rank'**
+  String get rclSameRank;
+
+  /// No description provided for @rclPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 place} other{{count} places}}'**
+  String rclPlaces(int count);
+
+  /// No description provided for @rclListFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Click a student to open their sheet. Unranked: no grade entered, listed last.'**
+  String get rclListFooter;
+
+  /// No description provided for @rclHeatAverageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'and students under half'**
+  String get rclHeatAverageHint;
+
+  /// No description provided for @rclUnder50.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} under 50'**
+  String rclUnder50(int count);
+
+  /// No description provided for @rclNoneUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get rclNoneUnder;
+
+  /// No description provided for @rclHeatLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours:'**
+  String get rclHeatLegend;
+
+  /// No description provided for @rclOpenEntryFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Open grade entry'**
+  String get rclOpenEntryFull;
+
+  /// No description provided for @rclSheetEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Student sheet'**
+  String get rclSheetEyebrow;
+
+  /// No description provided for @rclSheetBulletinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The student\'s official report card'**
+  String get rclSheetBulletinHint;
+
+  /// No description provided for @rclSheetEvolutionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Period by period, subject by subject'**
+  String get rclSheetEvolutionHint;
+
+  /// No description provided for @rclSheetCorrectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The step is still open'**
+  String get rclSheetCorrectHint;
+
+  /// No description provided for @rclSheetClassAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'class average {value}%'**
+  String rclSheetClassAverage(String value);
+
+  /// No description provided for @rclSheetEvolutionFigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Trend'**
+  String get rclSheetEvolutionFigure;
+
+  /// No description provided for @rclSheetVersus.
+  ///
+  /// In en, this message translates to:
+  /// **'compared with {etape}'**
+  String rclSheetVersus(String etape);
+
+  /// No description provided for @rclSheetFirstStep.
+  ///
+  /// In en, this message translates to:
+  /// **'first step'**
+  String get rclSheetFirstStep;
+
+  /// No description provided for @rclSheetProgressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bars: the student · line: the class average'**
+  String get rclSheetProgressHint;
+
+  /// No description provided for @rclSheetDetailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{cible} · points scored out of the maximum'**
+  String rclSheetDetailHint(String cible);
+
+  /// No description provided for @rclSheetKeysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'← → previous / next student'**
+  String get rclSheetKeysHint;
+
+  /// No description provided for @rclWholeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'All of {libelle}'**
+  String rclWholeOf(String libelle);
+
+  /// No description provided for @rclBelowThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the pass mark'**
+  String get rclBelowThreshold;
 }
 
 class _AppLocalizationsDelegate

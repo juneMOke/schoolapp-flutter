@@ -30204,4 +30204,636 @@ class AppLocalizationsEn extends AppLocalizations {
   String coteCourseCompleteAll(String etape) {
     return 'for $etape. Every course of the step is entered.';
   }
+
+  @override
+  String get rclEyebrow => 'Results';
+
+  @override
+  String get rclTitle => 'Class results';
+
+  @override
+  String rclSubtitle(String annee, String date, int seuil) {
+    return 'School year $annee · as of $date · read-only · pass mark $seuil%';
+  }
+
+  @override
+  String get rclPickCycle => 'Cycle';
+
+  @override
+  String get rclPickLevel => 'Level';
+
+  @override
+  String get rclPickClass => 'Class';
+
+  @override
+  String get rclChooseClassTitle => 'Choose a class';
+
+  @override
+  String get rclChooseClassMessage =>
+      'Results are shown one class at a time: pick the cycle, the level, then the class.';
+
+  @override
+  String rclHeaderTitle(String classe, String cible) {
+    return 'Class $classe · $cible';
+  }
+
+  @override
+  String rclHeaderSubtitle(String niveau, int effectif, int classes) {
+    return '$niveau · $effectif students · $classes ranked';
+  }
+
+  @override
+  String get rclBadgeProvisional => 'Provisional results';
+
+  @override
+  String get rclBadgeFinal => 'Final results';
+
+  @override
+  String get rclProvisionalTitle => 'Provisional.';
+
+  @override
+  String rclMotifNotClosed(String libelle) {
+    return '$libelle is still being entered.';
+  }
+
+  @override
+  String rclMotifExamIncomplete(String libelle, int saisis, int total) {
+    return '$libelle: $saisis of $total subjects entered. Subjects without an exam grade count on their periods only, never as 0.';
+  }
+
+  @override
+  String rclMotifStepsAhead(int nombre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nombre,
+      locale: localeName,
+      other: '$nombre upcoming steps are not counted.',
+      one: '1 upcoming step is not counted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rclMotifUnreturned(String libelle, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subjects not returned, counted as 0',
+      one: '1 subject not returned, counted as 0',
+    );
+    return '$libelle: $_temp0';
+  }
+
+  @override
+  String get rclOpenEntry => 'Open grade entry';
+
+  @override
+  String get rclFigureAverage => 'Class average';
+
+  @override
+  String get rclFigurePassRate => 'Pass rate';
+
+  @override
+  String rclFigurePassSplit(int reussites, int echecs) {
+    return '$reussites passed · $echecs failed';
+  }
+
+  @override
+  String get rclFigureRanked => 'Ranked students';
+
+  @override
+  String rclFigureOutOf(int effectif) {
+    return '/ $effectif';
+  }
+
+  @override
+  String rclFigureUnranked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unranked (no grade)',
+      one: '1 unranked (no grade)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rclFigureAllRanked => 'All ranked';
+
+  @override
+  String get rclFigureLevelPlace => 'Place in the level';
+
+  @override
+  String rclFigureLevelOutOf(int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '/ $classes classes',
+      one: '/ 1 class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rclFigureLevelAverage(String value) {
+    return 'Level: $value%';
+  }
+
+  @override
+  String get rclFigureLevelAlone => 'Only ranked class in the level';
+
+  @override
+  String get rclExAequo => 'tied';
+
+  @override
+  String get rclDistributionTitle => 'Distribution of averages';
+
+  @override
+  String get rclDistributionHint => 'Click a bar to filter the ranking';
+
+  @override
+  String get rclLandmarksTitle => 'Highlights';
+
+  @override
+  String get rclLandmarkBest => 'Best average';
+
+  @override
+  String get rclLandmarkLowest => 'Lowest average';
+
+  @override
+  String rclLandmarkRise(String etape) {
+    return 'Biggest rise vs $etape';
+  }
+
+  @override
+  String rclLandmarkDrop(String etape) {
+    return 'Biggest drop vs $etape';
+  }
+
+  @override
+  String get rclLandmarkBestCourse => 'Best subject';
+
+  @override
+  String get rclLandmarkWeakCourse => 'Weakest subject';
+
+  @override
+  String rclUnderHalf(int count) {
+    return '$count under half';
+  }
+
+  @override
+  String get rclTabRanking => 'Ranking';
+
+  @override
+  String get rclTabCourses => 'By subject';
+
+  @override
+  String rclFilterAll(int count) {
+    return 'All $count';
+  }
+
+  @override
+  String rclFilterPass(int count) {
+    return 'Passed $count';
+  }
+
+  @override
+  String rclFilterFail(int count) {
+    return 'Failed $count';
+  }
+
+  @override
+  String rclFilterUnranked(int count) {
+    return 'Unranked $count';
+  }
+
+  @override
+  String get rclGenderAll => 'All';
+
+  @override
+  String get rclGenderGirls => 'Girls';
+
+  @override
+  String get rclGenderBoys => 'Boys';
+
+  @override
+  String get rclGirl => 'Girl';
+
+  @override
+  String get rclBoy => 'Boy';
+
+  @override
+  String get rclSearchInClass => 'Search this class';
+
+  @override
+  String rclStudentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+      zero: 'No student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rclBucketChip(String tranche) {
+    return 'Average $tranche%';
+  }
+
+  @override
+  String get rclClearFilters => 'Clear filters';
+
+  @override
+  String get rclNoMatchTitle => 'No student matches';
+
+  @override
+  String get rclNoMatchMessage =>
+      'No student in this class matches these filters.';
+
+  @override
+  String get rclColPlace => '#';
+
+  @override
+  String get rclColStudent => 'Student';
+
+  @override
+  String get rclColAverage => 'Average';
+
+  @override
+  String get rclColCourse => 'Subject';
+
+  @override
+  String get rclColPath => 'Path';
+
+  @override
+  String get rclUnranked => 'Unranked';
+
+  @override
+  String get rclUnrankedShort => 'NR';
+
+  @override
+  String rclPlaceOutOf(int place, int count) {
+    return '$place of $count';
+  }
+
+  @override
+  String rclPlacesGained(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count places',
+      one: '+1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rclPlacesLost(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '−$count places',
+      one: '−1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rclClassAverageRow => 'Class average';
+
+  @override
+  String get rclMentionPassable => 'Pass';
+
+  @override
+  String get rclMentionSatisfaction => 'Satisfactory';
+
+  @override
+  String get rclMentionDistinction => 'Distinction';
+
+  @override
+  String get rclMentionGrande => 'High distinction';
+
+  @override
+  String get rclMentionPlusGrande => 'Highest distinction';
+
+  @override
+  String get rclEmptyClassTitle => 'No student in this class';
+
+  @override
+  String get rclEmptyClassMessage =>
+      'Check the chosen class or how classes are made up.';
+
+  @override
+  String get rclNoNotesTitle => 'No grades for this step';
+
+  @override
+  String rclNoNotesMessage(String selection, String classe) {
+    return 'No grade has been entered yet for $selection in class $classe.';
+  }
+
+  @override
+  String get rclNoCourseTitle => 'No subject in the grading scheme';
+
+  @override
+  String get rclNoCourseMessage =>
+      'This class\'s grading scheme has no subject.';
+
+  @override
+  String get rclClassNotFound =>
+      'This class no longer exists or is not from this year.';
+
+  @override
+  String get rclFinderLabel => 'Find a student in the school';
+
+  @override
+  String get rclFinderHint => 'Last, middle or first name';
+
+  @override
+  String get rclFinderTooShort => 'Type at least 2 letters';
+
+  @override
+  String rclFinderNone(String texte) {
+    return 'No student matches “$texte”.';
+  }
+
+  @override
+  String get rclFinderUnavailable =>
+      'School-wide search requires permission to view classes.';
+
+  @override
+  String rclFinderClassLevel(String classe, String niveau) {
+    return '$classe · $niveau';
+  }
+
+  @override
+  String get rclPrintRanking => 'Print';
+
+  @override
+  String get rclExportExcel => 'Excel';
+
+  @override
+  String rclRankingDocTitle(String classe, String cible) {
+    return 'Ranking · $classe · $cible';
+  }
+
+  @override
+  String get rclRankingReference => 'Class ranking';
+
+  @override
+  String rclRankingReferenceNumber(String number) {
+    return 'Ranking no. $number';
+  }
+
+  @override
+  String get rclOnlineOnly => 'Available online only';
+
+  @override
+  String get rclOpenClassDetail => 'Class detail';
+
+  @override
+  String rclSheetBack(String classe) {
+    return 'Class $classe';
+  }
+
+  @override
+  String rclSheetPosition(int index, int count) {
+    return '$index / $count';
+  }
+
+  @override
+  String get rclSheetPrevious => 'Previous student';
+
+  @override
+  String get rclSheetNext => 'Next student';
+
+  @override
+  String rclSheetSubtitle(String classe, String niveau) {
+    return '$classe · $niveau';
+  }
+
+  @override
+  String get rclSheetBulletin => 'Report card';
+
+  @override
+  String get rclSheetEvolution => 'Progress sheet';
+
+  @override
+  String get rclSheetCorrect => 'Correct in grade entry';
+
+  @override
+  String rclSheetAverage(String cible) {
+    return 'Average · $cible';
+  }
+
+  @override
+  String get rclSheetPlace => 'Rank';
+
+  @override
+  String get rclSheetGap => 'Gap to the class';
+
+  @override
+  String get rclSheetMention => 'Grade';
+
+  @override
+  String get rclSheetNoMention => 'None';
+
+  @override
+  String get rclSheetProgress => 'Progress by period';
+
+  @override
+  String get rclSheetClassLine => 'Class average';
+
+  @override
+  String get rclSheetStrengths => 'Strengths';
+
+  @override
+  String get rclSheetToImprove => 'To improve';
+
+  @override
+  String get rclSheetNothing => 'Nothing to report';
+
+  @override
+  String get rclSheetDetail => 'Detail by subject';
+
+  @override
+  String get rclSheetClass => 'Class';
+
+  @override
+  String get rclSheetStudent => 'Student';
+
+  @override
+  String get rclSheetUnrankedTitle => 'Unranked student';
+
+  @override
+  String rclSheetUnrankedMessage(String cible) {
+    return 'No grade has been entered for this student ($cible). They are left out of the ranking and of the class averages.';
+  }
+
+  @override
+  String get rclSheetNotInClass => 'This student is no longer in this class.';
+
+  @override
+  String get rclBulletinSealed => 'Sealed report card';
+
+  @override
+  String get rclBulletinProvisional => 'Provisional report card';
+
+  @override
+  String get rclBulletinProvisionalNote =>
+      'Provisional: no number or QR, grades may still change.';
+
+  @override
+  String get rclDocumentPreparing => 'Preparing the document…';
+
+  @override
+  String get rclDocumentForbidden =>
+      'You are not allowed to issue this document.';
+
+  @override
+  String get rclDocumentBusy =>
+      'The server is busy preparing documents. Try again in a moment.';
+
+  @override
+  String get rclDocumentFailed => 'The document could not be prepared.';
+
+  @override
+  String get rclDocumentOffline => 'Documents are prepared online.';
+
+  @override
+  String rclPlaceShort(int place) {
+    return '$place';
+  }
+
+  @override
+  String rclPercent(String value) {
+    return '$value%';
+  }
+
+  @override
+  String rclOutOf(int count) {
+    return 'of $count';
+  }
+
+  @override
+  String get rclProvisionalClose => 'Averages and ranks may still change.';
+
+  @override
+  String rclThreshold(int seuil) {
+    return 'pass mark $seuil%';
+  }
+
+  @override
+  String get rclVsLevelWord => 'level';
+
+  @override
+  String get rclAverageProvisional => 'provisional';
+
+  @override
+  String get rclAverageFinal => 'final';
+
+  @override
+  String get rclStudentsTitle => 'Students of the class';
+
+  @override
+  String rclStudentsSubtitle(String vue, String cible) {
+    return '$vue · $cible';
+  }
+
+  @override
+  String get rclColExam => 'Exam';
+
+  @override
+  String rclColExamCount(int saisis, int total) {
+    return '$saisis/$total subjects';
+  }
+
+  @override
+  String get rclColExamShort => 'Ex.';
+
+  @override
+  String get rclColEvolution => 'Trend';
+
+  @override
+  String get rclSameRank => '= rank';
+
+  @override
+  String rclPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rclListFooter =>
+      'Click a student to open their sheet. Unranked: no grade entered, listed last.';
+
+  @override
+  String get rclHeatAverageHint => 'and students under half';
+
+  @override
+  String rclUnder50(int count) {
+    return '$count under 50';
+  }
+
+  @override
+  String get rclNoneUnder => 'none';
+
+  @override
+  String get rclHeatLegend => 'Colours:';
+
+  @override
+  String get rclOpenEntryFull => 'Open grade entry';
+
+  @override
+  String get rclSheetEyebrow => 'Student sheet';
+
+  @override
+  String get rclSheetBulletinHint => 'The student\'s official report card';
+
+  @override
+  String get rclSheetEvolutionHint => 'Period by period, subject by subject';
+
+  @override
+  String get rclSheetCorrectHint => 'The step is still open';
+
+  @override
+  String rclSheetClassAverage(String value) {
+    return 'class average $value%';
+  }
+
+  @override
+  String get rclSheetEvolutionFigure => 'Trend';
+
+  @override
+  String rclSheetVersus(String etape) {
+    return 'compared with $etape';
+  }
+
+  @override
+  String get rclSheetFirstStep => 'first step';
+
+  @override
+  String get rclSheetProgressHint =>
+      'Bars: the student · line: the class average';
+
+  @override
+  String rclSheetDetailHint(String cible) {
+    return '$cible · points scored out of the maximum';
+  }
+
+  @override
+  String get rclSheetKeysHint => '← → previous / next student';
+
+  @override
+  String rclWholeOf(String libelle) {
+    return 'All of $libelle';
+  }
+
+  @override
+  String get rclBelowThreshold => 'Below the pass mark';
 }
