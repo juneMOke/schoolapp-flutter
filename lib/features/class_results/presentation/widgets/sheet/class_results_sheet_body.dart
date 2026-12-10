@@ -9,6 +9,7 @@ import 'package:school_app_flutter/features/class_results/domain/entities/class_
 import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_results_course_detail.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_results_progress_chart.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_results_strengths.dart';
+import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_format.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -44,6 +45,7 @@ class ClassResultsSheetBody extends StatelessWidget {
           label: l10n.rclSheetAverage(header.cibleLibelle),
           value: student.pourcentage,
           unit: '%',
+          format: (v) => ClassResultsFormat.tenth(l10n, v),
           color: ResultsFormat.tone(student.pourcentage, seuil),
           gauge: student.pourcentage,
           note: header.provisoire
@@ -72,7 +74,9 @@ class ClassResultsSheetBody extends StatelessWidget {
               : AppColors.rtbUpInk,
           note: header.moyenne == null
               ? null
-              : l10n.rclSheetClassAverage(ResultsFormat.whole(header.moyenne)),
+              : l10n.rclSheetClassAverage(
+                  ClassResultsFormat.tenth(l10n, header.moyenne),
+                ),
         ),
         ResultsFigure(
           showGauge: false,

@@ -135,7 +135,7 @@ class ClassResultsCourseDetail extends StatelessWidget {
                           cell(_Score(score: course.colonnes[key])),
                         cell(
                           Text(
-                            ClassResultsFormat.percent(
+                            ClassResultsFormat.percentTenth(
                               l10n,
                               course.moyenneClasse,
                             ),
@@ -240,7 +240,7 @@ class _StudentPercent extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          ClassResultsFormat.percent(l10n, value),
+          ClassResultsFormat.percentTenth(l10n, value),
           style: AppTextStyles.sectionTitle.copyWith(
             fontWeight: FontWeight.w700,
             color: value != null && value! < seuil

@@ -9,6 +9,20 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// Les écritures de Résultats par classe. Le front ne calcule rien : il
 /// arrondit pour l'affichage et choisit des teintes.
 abstract final class ClassResultsFormat {
+  /// « 49,6 » : une décimale, à la façon de la langue. La fiche d'un élève
+  /// la montre pour que 49,6 ne se lise pas « 50 » en rouge.
+  static String tenth(AppLocalizations l10n, double? value) {
+    if (value == null) return '—';
+    final text = value.toStringAsFixed(1);
+    return l10n.localeName.startsWith('fr')
+        ? text.replaceFirst('.', ',')
+        : text;
+  }
+
+  /// « 49,6 % » ; « — » sans valeur. Pour la fiche d'un élève.
+  static String percentTenth(AppLocalizations l10n, double? value) =>
+      value == null ? '—' : l10n.rclPercent(tenth(l10n, value));
+
   /// « 74 % » ; « — » sans valeur.
   static String percent(AppLocalizations l10n, double? value) =>
       value == null ? '—' : l10n.rclPercent(ResultsFormat.whole(value));
