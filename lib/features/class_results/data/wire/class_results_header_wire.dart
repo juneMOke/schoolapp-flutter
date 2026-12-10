@@ -76,11 +76,11 @@ abstract final class ClassResultsHeaderWire {
 
   /// Un motif au code inconnu est ignoré : un ajout du serveur ne casse pas
   /// la page (le badge suit `provisoire`, jamais la liste).
-  static ClassResultsMotif? _motif(Object? raw) {
+  static ResultsMotif? _motif(Object? raw) {
     final json = _R.mapOrNull(raw);
-    final code = ClassResultsMotifCode.fromWire(json?['code']);
+    final code = ResultsMotifCode.fromWire(json?['code']);
     if (json == null || code == null) return null;
-    return ClassResultsMotif(
+    return ResultsMotif(
       code: code,
       cibleKey: _R.textOrNull(json['cibleKey']),
       libelle: _R.textOrNull(json['libelle']),

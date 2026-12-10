@@ -46520,6 +46520,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Below the pass mark'**
   String get rclBelowThreshold;
+
+  /// No description provided for @rclMotifClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes concerned: {classes}.'**
+  String rclMotifClasses(String classes);
 }
 
 class _AppLocalizationsDelegate

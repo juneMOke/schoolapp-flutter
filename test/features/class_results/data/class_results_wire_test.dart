@@ -19,7 +19,7 @@ void main() {
       expect(h.provisoire, isTrue);
       expect(h.nonClasses, 1);
       expect(h.motifs, hasLength(1), reason: 'un code inconnu est ignoré');
-      expect(h.motifs.single.code, ClassResultsMotifCode.examenIncomplet);
+      expect(h.motifs.single.code, ResultsMotifCode.examenIncomplet);
       expect(h.motifs.single.saisis, 5);
       expect(h.motifs.single.total, 8);
       expect(h.unreturnedExam, isNull);

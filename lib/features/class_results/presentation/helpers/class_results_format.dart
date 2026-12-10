@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_mention.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results.dart';
-import 'package:school_app_flutter/features/class_results/domain/entities/class_results_header.dart';
 import 'package:school_app_flutter/features/classes/domain/entities/classroom_member.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -14,23 +14,11 @@ abstract final class ClassResultsFormat {
       value == null ? '—' : l10n.rclPercent(ResultsFormat.whole(value));
 
   static String mention(AppLocalizations l10n, ResultsMention mention) =>
-      switch (mention) {
-        ResultsMention.passable => l10n.rclMentionPassable,
-        ResultsMention.satisfaction => l10n.rclMentionSatisfaction,
-        ResultsMention.distinction => l10n.rclMentionDistinction,
-        ResultsMention.grandeDistinction => l10n.rclMentionGrande,
-        ResultsMention.plusGrandeDistinction => l10n.rclMentionPlusGrande,
-      };
+      ResultsMentionLook.label(l10n, mention);
 
-  /// L'encre d'une mention : or pour les deux plus hautes, vert ensuite,
-  /// bleu pour Passable (maquette).
-  static Color mentionInk(ResultsMention mention) => switch (mention) {
-    ResultsMention.grandeDistinction ||
-    ResultsMention.plusGrandeDistinction => AppColors.rtbGoldInk,
-    ResultsMention.distinction ||
-    ResultsMention.satisfaction => AppColors.rtbUpInk,
-    ResultsMention.passable => AppColors.bleuArdoise,
-  };
+  /// L'encre d'une mention : la source partagée ([ResultsMentionLook]).
+  static Color mentionInk(ResultsMention mention) =>
+      ResultsMentionLook.ink(mention);
 
   /// « Fille » / « Garçon » ; `null` sans genre connu.
   static String? gender(AppLocalizations l10n, ClassroomMemberGender? genre) =>

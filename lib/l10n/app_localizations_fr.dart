@@ -31030,4 +31030,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rclBelowThreshold => 'Sous le seuil';
+
+  @override
+  String rclMotifClasses(String classes) {
+    return 'Classes concernées : $classes.';
+  }
 }

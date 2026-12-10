@@ -30836,4 +30836,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rclBelowThreshold => 'Below the pass mark';
+
+  @override
+  String rclMotifClasses(String classes) {
+    return 'Classes concerned: $classes.';
+  }
 }

@@ -14986,5 +14986,11 @@
       "libelle": {"type": "String"}
     }
   },
-  "rclBelowThreshold": "Sous le seuil"
+  "rclBelowThreshold": "Sous le seuil",
+  "rclMotifClasses": "Classes concernées : {classes}.",
+  "@rclMotifClasses": {
+    "placeholders": {
+      "classes": {"type": "String"}
+    }
+  }
 }

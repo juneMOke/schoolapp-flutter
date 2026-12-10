@@ -14927,5 +14927,11 @@
       "libelle": {"type": "String"}
     }
   },
-  "rclBelowThreshold": "Below the pass mark"
+  "rclBelowThreshold": "Below the pass mark",
+  "rclMotifClasses": "Classes concerned: {classes}.",
+  "@rclMotifClasses": {
+    "placeholders": {
+      "classes": {"type": "String"}
+    }
+  }
 }
