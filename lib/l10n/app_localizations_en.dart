@@ -25588,6 +25588,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryStudentsPromiseKept => 'Promise kept';
 
   @override
+  String get recoveryEvolutionTitle => 'Recovery rate over time';
+
+  @override
+  String get recoveryEvolutionByWeek =>
+      'week by week, since the start of the year';
+
+  @override
+  String get recoveryEvolutionByMonth =>
+      'month by month, since the start of the year';
+
+  @override
+  String get recoveryEvolutionEmpty =>
+      'Nothing issued on these fees since the start of the year.';
+
+  @override
+  String recoveryEvolutionCurrent(
+    String currency,
+    int rate,
+    String paid,
+    String due,
+  ) {
+    return '$currency · $rate% recovered · $paid of $due';
+  }
+
+  @override
+  String recoveryEvolutionTooltip(
+    String date,
+    int rate,
+    String paid,
+    String due,
+  ) {
+    return 'On $date: $rate%\n$paid of $due';
+  }
+
+  @override
+  String recoveryEvolutionNothingDue(String date) {
+    return 'On $date: nothing issued';
+  }
+
+  @override
+  String recoveryEvolutionA11y(String currency) {
+    return 'Recovery rate curve in $currency';
+  }
+
+  @override
+  String get recoveryPriorArrearsTitle => 'Arrears from earlier years';
+
+  @override
+  String get recoveryPriorArrearsSubtitle =>
+      'kept apart: outside this year\'s rate, rule and counts';
+
+  @override
+  String recoveryPriorArrearsStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveryClassOrderLabel => 'Class order';
+
+  @override
+  String get recoveryClassOrderRate => 'By rate';
+
+  @override
+  String get recoveryClassOrderOutstanding => 'By amount owed';
+
+  @override
   String recoveryStudentsHelpInOrder(String verb) {
     return 'These students $verb: nothing to claim.';
   }
@@ -25944,7 +26016,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String recoverySimulationUnmanageableSlider(String percent) {
-    return 'Class unmanageable below $percent of its headcount';
+    return 'Critical headcount below $percent of the class';
   }
 
   @override
@@ -25970,7 +26042,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recoverySimulationUnmanageable => 'Unmanageable classes';
+  String get recoverySimulationUnmanageable => 'Classes at critical headcount';
 
   @override
   String get recoverySimulationUnmanageableNone => 'none below the threshold';
@@ -26018,7 +26090,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoverySimulationCardRemaining => 'Remaining';
 
   @override
-  String get recoveryVerdictUnmanageable => 'Unmanageable';
+  String get recoveryVerdictUnmanageable => 'Critical';
 
   @override
   String get recoveryVerdictFragile => 'Fragile';

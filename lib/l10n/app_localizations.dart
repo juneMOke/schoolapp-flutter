@@ -38905,6 +38905,100 @@ abstract class AppLocalizations {
   /// **'Promise kept'**
   String get recoveryStudentsPromiseKept;
 
+  /// No description provided for @recoveryEvolutionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery rate over time'**
+  String get recoveryEvolutionTitle;
+
+  /// No description provided for @recoveryEvolutionByWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'week by week, since the start of the year'**
+  String get recoveryEvolutionByWeek;
+
+  /// No description provided for @recoveryEvolutionByMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'month by month, since the start of the year'**
+  String get recoveryEvolutionByMonth;
+
+  /// No description provided for @recoveryEvolutionEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing issued on these fees since the start of the year.'**
+  String get recoveryEvolutionEmpty;
+
+  /// No description provided for @recoveryEvolutionCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency} · {rate}% recovered · {paid} of {due}'**
+  String recoveryEvolutionCurrent(
+    String currency,
+    int rate,
+    String paid,
+    String due,
+  );
+
+  /// No description provided for @recoveryEvolutionTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}: {rate}%\n{paid} of {due}'**
+  String recoveryEvolutionTooltip(
+    String date,
+    int rate,
+    String paid,
+    String due,
+  );
+
+  /// No description provided for @recoveryEvolutionNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}: nothing issued'**
+  String recoveryEvolutionNothingDue(String date);
+
+  /// No description provided for @recoveryEvolutionA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery rate curve in {currency}'**
+  String recoveryEvolutionA11y(String currency);
+
+  /// No description provided for @recoveryPriorArrearsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears from earlier years'**
+  String get recoveryPriorArrearsTitle;
+
+  /// No description provided for @recoveryPriorArrearsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'kept apart: outside this year\'s rate, rule and counts'**
+  String get recoveryPriorArrearsSubtitle;
+
+  /// No description provided for @recoveryPriorArrearsStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}}'**
+  String recoveryPriorArrearsStudents(int count);
+
+  /// No description provided for @recoveryClassOrderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class order'**
+  String get recoveryClassOrderLabel;
+
+  /// No description provided for @recoveryClassOrderRate.
+  ///
+  /// In en, this message translates to:
+  /// **'By rate'**
+  String get recoveryClassOrderRate;
+
+  /// No description provided for @recoveryClassOrderOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'By amount owed'**
+  String get recoveryClassOrderOutstanding;
+
   /// No description provided for @recoveryStudentsHelpInOrder.
   ///
   /// In en, this message translates to:
@@ -39370,7 +39464,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoverySimulationUnmanageableSlider.
   ///
   /// In en, this message translates to:
-  /// **'Class unmanageable below {percent} of its headcount'**
+  /// **'Critical headcount below {percent} of the class'**
   String recoverySimulationUnmanageableSlider(String percent);
 
   /// No description provided for @recoverySimulationPercent.
@@ -39412,7 +39506,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoverySimulationUnmanageable.
   ///
   /// In en, this message translates to:
-  /// **'Unmanageable classes'**
+  /// **'Classes at critical headcount'**
   String get recoverySimulationUnmanageable;
 
   /// No description provided for @recoverySimulationUnmanageableNone.
@@ -39496,7 +39590,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoveryVerdictUnmanageable.
   ///
   /// In en, this message translates to:
-  /// **'Unmanageable'**
+  /// **'Critical'**
   String get recoveryVerdictUnmanageable;
 
   /// No description provided for @recoveryVerdictFragile.

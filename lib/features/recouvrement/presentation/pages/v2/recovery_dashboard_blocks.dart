@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_evolution_cubit.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/figures/recovery_evolution_panel.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/figures/recovery_prior_arrears_card.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
@@ -133,6 +136,9 @@ class _RecoveryDashboardBlocksState extends State<RecoveryDashboardBlocks> {
       question: question,
       tab: _a.tab,
       marked: _a.marked,
+      academicYearId: widget.academicYearId,
+      classOrder: _a.classOrder,
+      criticalBelowPercent: _a.unmanageableBelow,
     );
     const gap = SizedBox(height: AppSpacing.lg);
     return Column(
@@ -143,13 +149,30 @@ class _RecoveryDashboardBlocksState extends State<RecoveryDashboardBlocks> {
           onSituationTapped: (s) => _openControl(situation: s),
         ),
         gap,
+        if (_d.priorArrears.isNotEmpty) ...[
+          RecoveryPriorArrearsCard(arrears: _d.priorArrears),
+          gap,
+        ],
         RecoveryFeeRatesPanel(dashboard: _d),
+        gap,
+        BlocBuilder<RecoveryEvolutionCubit, RecoveryEvolutionState>(
+          builder: (context, evolution) => RecoveryEvolutionPanel(
+            state: evolution,
+            onRetry: () => context.read<RecoveryEvolutionCubit>().retry(
+              widget.academicYearId,
+              question,
+            ),
+          ),
+        ),
         gap,
         RecoveryClassRankingPanel(
           dashboard: _d,
           rankingFeeCode: _rankingValue,
           onRankingFeeChanged: (code) =>
               widget.onAddressChanged(_a.copyWith(rankingFeeCode: code)),
+          classOrder: _a.classOrder,
+          onClassOrderChanged: (order) =>
+              widget.onAddressChanged(_a.copyWith(classOrder: order)),
           onClassTapped: (row) => showRecoveryClassSheet(
             context,
             academicYearId: widget.academicYearId,

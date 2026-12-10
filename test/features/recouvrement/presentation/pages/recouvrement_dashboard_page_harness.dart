@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_evolution_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
@@ -106,6 +107,9 @@ class DashboardHarness {
         countPending: countPending,
       ),
     );
+    getIt.registerFactory<RecoveryEvolutionCubit>(
+      () => RecoveryEvolutionCubit(repository),
+    );
     getIt.registerFactory<RecoveryStudentsCubit>(
       () => RecoveryStudentsCubit(
         repository: repository,
@@ -148,6 +152,15 @@ class DashboardHarness {
       () => repository.lastCachedQuestion(any()),
     ).thenAnswer((_) async => null);
     stubDashboard((_) => Right(recoveryDashboardFixture()));
+    when(() => repository.evolution(any(), any())).thenAnswer(
+      (_) async => Right(
+        RecoveryEvolution(
+          asOf: DateTime(2026, 12, 9),
+          granularity: RecoveryEvolutionGranularity.week,
+          points: const [],
+        ),
+      ),
+    );
     when(
       () => repository.students(
         any(),

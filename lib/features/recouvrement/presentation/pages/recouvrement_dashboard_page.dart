@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -5,6 +7,7 @@ import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_evolution_cubit.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
@@ -37,6 +40,9 @@ class RecouvrementDashboardPage extends StatelessWidget {
       providers: [
         BlocProvider<RecoveryDashboardCubit>(
           create: (_) => getIt<RecoveryDashboardCubit>(),
+        ),
+        BlocProvider<RecoveryEvolutionCubit>(
+          create: (_) => getIt<RecoveryEvolutionCubit>(),
         ),
         BlocProvider<RecoveryStudentsCubit>(
           create: (_) => getIt<RecoveryStudentsCubit>(),
@@ -166,13 +172,27 @@ class _RecouvrementDashboardViewState
 
   /// Les chiffres de [a] : sa question, l'ordre du classement et le seuil de
   /// l'effectif critique (v3).
-  Future<void> _ask(String yearId, RecoveryDashboardAddress a) =>
-      context.read<RecoveryDashboardCubit>().ask(
+  Future<void> _ask(
+    String yearId,
+    RecoveryDashboardAddress a, {
+    bool refresh = false,
+  }) async {
+    // La courbe ne suit que les frais et le périmètre : elle ne se relit pas
+    // pour une autre règle, sauf « Actualiser ».
+    unawaited(
+      context.read<RecoveryEvolutionCubit>().load(
         yearId,
         a.question,
-        classOrder: a.classOrder,
-        criticalBelowPercent: a.unmanageableBelow,
-      );
+        force: refresh,
+      ),
+    );
+    await context.read<RecoveryDashboardCubit>().ask(
+      yearId,
+      a.question,
+      classOrder: a.classOrder,
+      criticalBelowPercent: a.unmanageableBelow,
+    );
+  }
 
   RecoveryStudentsQuery _studentsQuery(RecoveryDashboardAddress a) =>
       RecoveryStudentsQuery(
@@ -195,7 +215,7 @@ class _RecouvrementDashboardViewState
     final address = _address;
     if (yearId == null || address == null) return;
     await Future.wait([
-      _ask(yearId, address),
+      _ask(yearId, address, refresh: true),
       context.read<RecoveryStudentsCubit>().load(
         yearId,
         _studentsQuery(address),

@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_history.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/entities/recovery_dashboard.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/classes/recovery_class_panel_head.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/v2/classes/recovery_class_ranking_groups.dart';
@@ -29,6 +30,11 @@ class RecoveryClassRankingPanel extends StatelessWidget {
   final RecoveryDashboard dashboard;
   final String rankingFeeCode;
   final ValueChanged<String> onRankingFeeChanged;
+
+  /// L'ordre des classes (v3, § 4.1) : par taux, ou par reste dû — rangé
+  /// par le serveur.
+  final RecoveryClassOrder classOrder;
+  final ValueChanged<RecoveryClassOrder>? onClassOrderChanged;
   final ValueChanged<RecoveryClassFeeRow> onClassTapped;
 
   const RecoveryClassRankingPanel({
@@ -36,6 +42,8 @@ class RecoveryClassRankingPanel extends StatelessWidget {
     required this.dashboard,
     required this.rankingFeeCode,
     required this.onRankingFeeChanged,
+    this.classOrder = RecoveryClassOrder.rate,
+    this.onClassOrderChanged,
     required this.onClassTapped,
   });
 
@@ -63,7 +71,7 @@ class RecoveryClassRankingPanel extends StatelessWidget {
             children: [
               RecoveryClassPanelHead(
                 stacked: narrow,
-                action: _feeChoice(context, options, selected),
+                action: _actions(context, options, selected),
               ),
               if (selected != null)
                 RecoveryClassRankingBody(
@@ -80,6 +88,46 @@ class RecoveryClassRankingPanel extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  /// L'ordre, puis le frais classé.
+  Widget? _actions(
+    BuildContext context,
+    List<RecoveryRankingOption> options,
+    RecoveryRankingOption? selected,
+  ) {
+    final fee = _feeChoice(context, options, selected);
+    final onOrder = onClassOrderChanged;
+    if (onOrder == null || selected == null) return fee;
+    final l10n = AppLocalizations.of(context)!;
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        EteeloSelectInput<RecoveryClassOrder>(
+          label: l10n.recoveryClassOrderLabel,
+          hideLabel: true,
+          density: EteeloSelectDensity.compact,
+          minWidth: AppDimensions.recoveryClassOrderSelectMinWidth,
+          value: classOrder,
+          items: [
+            EteeloSelectItem(
+              value: RecoveryClassOrder.rate,
+              label: l10n.recoveryClassOrderRate,
+            ),
+            EteeloSelectItem(
+              value: RecoveryClassOrder.outstanding,
+              label: l10n.recoveryClassOrderOutstanding,
+            ),
+          ],
+          onChanged: (value) {
+            if (value != null && value != classOrder) onOrder(value);
+          },
+        ),
+        ?fee,
+      ],
     );
   }
 
