@@ -5,10 +5,10 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 
 /// Le rang : pastille or, argent, bronze pour 1 à 3 (C16), chiffre nu
 /// ensuite, « — » pour un non classé.
-class ClassResultsRankBadge extends StatelessWidget {
+class ResultsRankBadge extends StatelessWidget {
   final int? place;
 
-  const ClassResultsRankBadge({super.key, required this.place});
+  const ResultsRankBadge({super.key, required this.place});
 
   @override
   Widget build(BuildContext context) {

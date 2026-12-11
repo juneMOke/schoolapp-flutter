@@ -5,14 +5,14 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 
 /// Les listes en ligne, à parts égales ; par deux sous
 /// [AppBreakpoints.classResultsCardsMax].
-class ClassResultsPickerRow extends StatelessWidget {
+class ResultsPickerRow extends StatelessWidget {
   final List<Widget> pickers;
 
   /// Listes par ligne sous [AppBreakpoints.classResultsCardsMax] : deux pour
   /// Cycle › Niveau › Classe, une pour Trimestre / Période (leur statut).
   final int compactPerRow;
 
-  const ClassResultsPickerRow({
+  const ResultsPickerRow({
     super.key,
     required this.pickers,
     this.compactPerRow = 2,
@@ -51,11 +51,11 @@ class ClassResultsPickerRow extends StatelessWidget {
 
 /// Les deux familles de listes : sur une ligne séparées d'un filet dès
 /// [AppBreakpoints.resultsPickersOneLineMin], sinon l'une sous l'autre.
-class ClassResultsPickersBlock extends StatelessWidget {
+class ResultsPickersBlock extends StatelessWidget {
   final List<Widget> scope;
   final List<Widget> time;
 
-  const ClassResultsPickersBlock({
+  const ResultsPickersBlock({
     super.key,
     required this.scope,
     required this.time,
@@ -72,7 +72,7 @@ class ClassResultsPickersBlock extends StatelessWidget {
           children: [
             Expanded(
               flex: scope.length * 3,
-              child: ClassResultsPickerRow(
+              child: ResultsPickerRow(
                 pickers: scope,
                 compactPerRow: scope.length,
               ),
@@ -91,7 +91,7 @@ class ClassResultsPickersBlock extends StatelessWidget {
             ),
             Expanded(
               flex: time.length * 4,
-              child: ClassResultsPickerRow(
+              child: ResultsPickerRow(
                 pickers: time,
                 compactPerRow: time.length,
               ),
@@ -102,9 +102,9 @@ class ClassResultsPickersBlock extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ClassResultsPickerRow(pickers: scope),
+          ResultsPickerRow(pickers: scope),
           const SizedBox(height: AppDimensions.spacingS),
-          ClassResultsPickerRow(pickers: time, compactPerRow: 1),
+          ResultsPickerRow(pickers: time, compactPerRow: 1),
         ],
       );
     },

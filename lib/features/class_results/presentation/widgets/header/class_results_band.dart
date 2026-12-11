@@ -8,7 +8,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_pickers.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_picker_layout.dart';
+import 'package:school_app_flutter/core/components/results/results_picker_layout.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_provisional_banner.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_frise_data.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -129,7 +129,7 @@ class ClassResultsBand extends StatelessWidget {
                   tools,
               ],
               const SizedBox(height: AppDimensions.spacingM),
-              ClassResultsPickersBlock(
+              ResultsPickersBlock(
                 scope: scopePickers,
                 time: ClassResultsTimePickers.of(
                   context,

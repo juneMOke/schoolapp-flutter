@@ -5,7 +5,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results.dart';
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_format.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_results_rank_badge.dart';
+import 'package:school_app_flutter/core/components/results/results_rank_badge.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/list/class_results_heat_cells.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -91,7 +91,7 @@ class ClassResultsHeatmap extends StatelessWidget {
         _rowHeight,
         Row(
           children: [
-            ClassResultsRankBadge(place: s.place),
+            ResultsRankBadge(place: s.place),
             const SizedBox(width: AppDimensions.spacingS),
             Expanded(
               child: Text(

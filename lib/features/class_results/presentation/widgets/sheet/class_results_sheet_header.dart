@@ -10,7 +10,7 @@ import 'package:school_app_flutter/features/class_results/domain/entities/class_
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_documents_cubit.dart';
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_format.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_pickers.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_picker_layout.dart';
+import 'package:school_app_flutter/core/components/results/results_picker_layout.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_results_sheet_documents.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -144,7 +144,7 @@ class ClassResultsSheetHeader extends StatelessWidget {
                 meta,
               ],
               const SizedBox(height: AppDimensions.spacingM),
-              ClassResultsPickerRow(
+              ResultsPickerRow(
                 compactPerRow: 1,
                 pickers: ClassResultsTimePickers.of(
                   context,

@@ -19,7 +19,7 @@ import 'package:school_app_flutter/features/class_results/presentation/bloc/clas
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_filters.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/class_results_class_view.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_actions.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_picker_layout.dart';
+import 'package:school_app_flutter/core/components/results/results_picker_layout.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_pickers.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/header/student_finder_field.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_results_sheet_view.dart';
@@ -179,7 +179,7 @@ class _ClassResultsBodyState extends State<ClassResultsBody> {
                             padding: const EdgeInsets.all(
                               AppDimensions.spacingM,
                             ),
-                            child: ClassResultsPickerRow(
+                            child: ResultsPickerRow(
                               pickers: ClassResultsScopePickers.of(
                                 context,
                                 catalog: catalog,

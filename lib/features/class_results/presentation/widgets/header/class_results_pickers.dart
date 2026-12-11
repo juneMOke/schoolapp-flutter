@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_picker_layout.dart';
+import 'package:school_app_flutter/core/components/results/results_picker_layout.dart';
 import 'package:school_app_flutter/core/components/results/results_status_picker.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results_header.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
@@ -86,7 +86,7 @@ class ClassResultsTimePickers extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => ClassResultsPickerRow(
+  Widget build(BuildContext context) => ResultsPickerRow(
     pickers: of(context, header: header, frise: frise, onCible: onCible),
     compactPerRow: 1,
   );
