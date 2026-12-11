@@ -26,6 +26,9 @@ class PeriodeScolaireModel extends Equatable {
   final Scellement scellement;
   final int bulletinsScelles;
   final ClotureEnCours? clotureEnCours;
+  final int? bulletinsIncomplets;
+  final int? elevesSansNote;
+  final DateTime? scelleLe;
 
   const PeriodeScolaireModel({
     required this.id,
@@ -41,6 +44,9 @@ class PeriodeScolaireModel extends Equatable {
     this.scellement = Scellement.aucun,
     this.bulletinsScelles = 0,
     this.clotureEnCours,
+    this.bulletinsIncomplets,
+    this.elevesSansNote,
+    this.scelleLe,
   });
 
   factory PeriodeScolaireModel.fromJson(Map<String, dynamic> json) {
@@ -91,11 +97,19 @@ class PeriodeScolaireModel extends Equatable {
                 bulletinsScelles:
                     _firstInt(raw, const ['bulletinsScelles']) ?? 0,
                 clotureEnCours: ClotureEnCours.fromApi(raw['clotureEnCours']),
+                bulletinsIncomplets: _firstInt(raw, const [
+                  'bulletinsIncomplets',
+                ]),
+                elevesSansNote: _firstInt(raw, const ['elevesSansNote']),
+                scelleLe: _instant(raw['scelleLe']),
               ),
       ],
       scellement: Scellement.fromApi(json['scellement']),
       bulletinsScelles: _firstInt(json, const ['bulletinsScelles']) ?? 0,
       clotureEnCours: ClotureEnCours.fromApi(json['clotureEnCours']),
+      bulletinsIncomplets: _firstInt(json, const ['bulletinsIncomplets']),
+      elevesSansNote: _firstInt(json, const ['elevesSansNote']),
+      scelleLe: _instant(json['scelleLe']),
     );
   }
 
@@ -113,7 +127,14 @@ class PeriodeScolaireModel extends Equatable {
     scellement: scellement,
     bulletinsScelles: bulletinsScelles,
     clotureEnCours: clotureEnCours,
+    bulletinsIncomplets: bulletinsIncomplets,
+    elevesSansNote: elevesSansNote,
+    scelleLe: scelleLe,
   );
+
+  /// Un instant ISO (`scelleLe`), lu à l'heure locale ; illisible : `null`.
+  static DateTime? _instant(dynamic value) =>
+      value is String ? DateTime.tryParse(value.trim())?.toLocal() : null;
 
   /// Date pure (`"2025-09-01"`) sous garde null : le helper attend un `String`.
   static DateTime? _parseDate(dynamic value) =>
@@ -165,5 +186,8 @@ class PeriodeScolaireModel extends Equatable {
     scellement,
     bulletinsScelles,
     clotureEnCours,
+    bulletinsIncomplets,
+    elevesSansNote,
+    scelleLe,
   ];
 }
