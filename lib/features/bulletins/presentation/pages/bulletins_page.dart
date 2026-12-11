@@ -25,6 +25,8 @@ import 'package:school_app_flutter/features/bulletins/presentation/widgets/dialo
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_event.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
 /// Résultats ▸ Bulletins (spec Bulletins v1) : une classe, les étapes de
@@ -45,6 +47,9 @@ class _BulletinsPageState extends State<BulletinsPage>
 
   /// Le bulletin ouvert : l'id du bulletin scellé, ou celui de l'élève.
   String? _rowKey;
+
+  /// Les lignes de la case affichée (toutes, avant filtre).
+  List<BulletinRow> _rows = const [];
 
   @override
   String? get openRowKey => _rowKey;
@@ -156,7 +161,19 @@ class _BulletinsPageState extends State<BulletinsPage>
   @override
   void printSelection(List<BulletinRow> rows) {
     final ids = [for (final r in rows) ?r.studentId];
-    final request = _classRequest(studentIds: ids);
+    // Toute la classe cochée : le PDF de classe, sans liste — le serveur
+    // borne `studentIds` à 100 (contrat §3.1).
+    final all = ids.length >= _rows.length;
+    if (!all && ids.length > AppConstants.bulletinsBatchMax) {
+      AppSnackBar.showWarning(
+        context,
+        AppLocalizations.of(
+          context,
+        )!.bulletinsPrintTooMany(AppConstants.bulletinsBatchMax),
+      );
+      return;
+    }
+    final request = _classRequest(studentIds: all ? null : ids);
     if (request != null && ids.isNotEmpty) {
       unawaited(context.read<BulletinPrintCubit>().request(request));
     }
@@ -226,8 +243,9 @@ class _BulletinsPageState extends State<BulletinsPage>
 
   /// Un bulletin pris à l'adresse s'ouvre quand ses lignes sont là.
   void _syncDocument(List<BulletinRow> rows) {
+    _rows = rows;
     final key = _rowKey;
-    if (key == null) return;
+    if (!mounted || key == null) return;
     if (context.read<BulletinDocumentCubit>().state.key == key) return;
     final row = rows.where((r) => r.key == key).firstOrNull;
     if (row != null) _loadDocument(row);
@@ -292,6 +310,14 @@ class _BulletinsPageState extends State<BulletinsPage>
               c.status == BulletinsStatus.ready && p.selected != c.selected,
           listener: (context, state) => _askCible(state),
         ),
+        // Une autre classe ou une autre étape : le bulletin gardé en mémoire
+        // (clé = l'élève, la même d'une étape à l'autre) ne vaut plus.
+        BlocListener<BulletinsCubit, BulletinsState>(
+          listenWhen: (p, c) =>
+              p.classroomId != c.classroomId || p.selectedId != c.selectedId,
+          listener: (context, _) =>
+              context.read<BulletinDocumentCubit>().forget(),
+        ),
         BlocListener<BulletinsCubit, BulletinsState>(
           listenWhen: (p, c) => p.unites != c.unites,
           listener: (context, state) => _attach(state),
@@ -315,7 +341,10 @@ class _BulletinsPageState extends State<BulletinsPage>
           listenWhen: (p, c) => p.serial != c.serial,
           listener: (context, state) {
             BulletinsFeedback.onRemise(context, state);
-            context.read<BulletinsViewCubit>().clearSelection();
+            // Un échec garde la sélection : on la relance sans tout recocher.
+            if (state.error == null) {
+              context.read<BulletinsViewCubit>().clearSelection();
+            }
             unawaited(context.read<BulletinsCubit>().reloadList());
           },
         ),

@@ -15068,7 +15068,6 @@
   "@bulletinsClassLabel": {"placeholders": {"classe": {"type": "String"}}},
   "bulletinsPrintOne": "Imprimer le bulletin",
   "bulletinsDocumentFailed": "Le bulletin n'a pas pu être ouvert.",
-  "bulletinsRetry": "Réessayer",
   "bulletinsEditionsTitle": "Les pièces de ce bulletin",
   "bulletinsEditionSealedOn": "scellé le {date}",
   "@bulletinsEditionSealedOn": {"placeholders": {"date": {"type": "String"}}},
@@ -15101,5 +15100,7 @@
   "bulletinsFilledTo": "{kind, select, periode{rempli jusqu'à la {etape}} masculin{rempli jusqu'au {etape}} other{rempli jusqu'à : {etape}}}",
   "@bulletinsFilledTo": {"placeholders": {"kind": {"type": "String"}, "etape": {"type": "String"}}},
   "bulletinsFilledToExam": "{kind, select, masculin{rempli jusqu'à l'examen du {etape}} other{rempli jusqu'à l'examen : {etape}}}",
-  "@bulletinsFilledToExam": {"placeholders": {"kind": {"type": "String"}, "etape": {"type": "String"}}}
+  "@bulletinsFilledToExam": {"placeholders": {"kind": {"type": "String"}, "etape": {"type": "String"}}},
+  "bulletinsPrintTooMany": "Imprimez au plus {max} bulletins à la fois, ou toute la classe.",
+  "@bulletinsPrintTooMany": {"placeholders": {"max": {"type": "int"}}}
 }

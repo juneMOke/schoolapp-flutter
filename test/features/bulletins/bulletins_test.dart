@@ -283,6 +283,25 @@ void main() {
     );
 
     test(
+      'une liste arrivée après un changement de classe est ignorée',
+      () async {
+        // Les ids d'étape sont communs aux classes d'un même rythme.
+        final gate = Completer<void>();
+        repo.listGates['a'] = gate;
+        repo.listByClass['a'] = [bulletin('A1', rang: 1)];
+        repo.listByClass['b'] = [bulletin('B1', rang: 1)];
+        final first = cubit.open('a');
+        await Future<void>.delayed(Duration.zero);
+        await cubit.open('b');
+        expect(cubit.state.bulletins.map((b) => b.id), ['B1']);
+        gate.complete();
+        await first;
+        expect(cubit.state.classroomId, 'b');
+        expect(cubit.state.bulletins.map((b) => b.id), ['B1']);
+      },
+    );
+
+    test(
       'l\'étape de l\'adresse prime ; inconnue ou à venir, elle retombe',
       () async {
         await cubit.open('c', selectedId: 'e1');

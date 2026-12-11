@@ -12,7 +12,9 @@ import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_remise_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_view_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_rows.dart';
+import 'package:school_app_flutter/features/resultats/data/models/periode_scolaire_model.dart';
 import 'package:school_app_flutter/features/resultats/presentation/bloc/resultats_error_type.dart';
+import 'package:school_app_flutter/features/results_dashboard/data/wire/results_closure_wire.dart';
 
 import '../class_results/fixtures/class_results_rich.dart';
 import 'bulletins_fakes.dart';
@@ -225,6 +227,37 @@ void main() {
     });
   });
 
+  group('lecture des étapes et de la réouverture', () {
+    test('période : incomplets, sans note, date de scellement', () {
+      final model = PeriodeScolaireModel.fromJson(const {
+        'id': 'p1',
+        'numero': 1,
+        'libelle': '1ère période',
+        'scellement': 'SCELLE',
+        'bulletinsScelles': 11,
+        'bulletinsIncomplets': 0,
+        'elevesSansNote': 2,
+        'scelleLe': '2026-10-30T08:15:00Z',
+      });
+      expect(model.bulletinsIncomplets, 0);
+      expect(model.elevesSansNote, 2);
+      expect(model.scelleLe, DateTime.utc(2026, 10, 30, 8, 15).toLocal());
+    });
+
+    test('réouverture : bulletins remis', () {
+      final line = ResultsClosureWire.line({
+        'cibleKey': 'TRIMESTRE:PERIODE:1',
+        'rouvrable': {
+          'cibleKey': 'TRIMESTRE:PERIODE:1',
+          'code': 'P1',
+          'possible': true,
+          'bulletinsRemis': 7,
+        },
+      });
+      expect(line.rouvrable?.bulletinsRemis, 7);
+    });
+  });
+
   group('BulletinsRemiseCubit', () {
     test('découpe par 100, compte appliquées et refusées', () async {
       final repo = FakeBulletinsRepository();
@@ -260,7 +293,11 @@ void main() {
       expect(cubit.state.selected, {'a', 'b'});
       cubit.toggleAll(['a', 'b']);
       expect(cubit.state.selected, isEmpty);
+      cubit.toggle('a');
+      // Un autre filtre vide la sélection : rien de caché n'est touché.
       cubit.filter(BulletinsFilter.nonRemis);
+      expect(cubit.state.selected, isEmpty);
+      expect(cubit.state.filter, BulletinsFilter.nonRemis);
       cubit.reset();
       expect(cubit.state.filter, BulletinsFilter.tous);
       await cubit.close();

@@ -53,12 +53,18 @@ class BulletinsUniteView extends StatelessWidget {
   /// Un bulletin à remettre : scellé, pas encore remis.
   static bool deliverable(BulletinScelle b) => b.remisLe == null;
 
-  /// Une remise s'annule le jour même (contrat §1.2 bis ; le serveur juge
-  /// sur le jour de Kinshasa et refuse sinon).
-  static bool cancellable(BulletinScelle b) {
+  /// Une remise s'annule le jour même (contrat §1.2 bis). Le serveur juge
+  /// sur SON jour (Kinshasa) : on compare à son `aujourdhui`, l'horloge de
+  /// la tablette ne sert qu'à défaut.
+  static bool cancellable(BulletinScelle b, DateTime today) {
     final remisLe = b.remisLe;
-    return remisLe != null && BulletinsFormat.sameDay(remisLe, DateTime.now());
+    return remisLe != null && BulletinsFormat.sameDay(remisLe, today);
   }
+
+  /// Le jour du serveur, lu dans l'en-tête des résultats de la classe.
+  static DateTime today(BulletinsCibleState cible) =>
+      DateTime.tryParse(cible.results?.entete.aujourdhui ?? '') ??
+      DateTime.now();
 
   /// La page d'un bulletin, à la place de la case.
   static Widget document({
@@ -70,6 +76,7 @@ class BulletinsUniteView extends StatelessWidget {
     required BulletinsGestures gestures,
     required BulletinsRights rights,
     required bool printing,
+    required DateTime today,
   }) => BlocBuilder<BulletinsRemiseCubit, BulletinsRemiseState>(
     buildWhen: (p, c) => p.busy != c.busy,
     builder: (context, remise) {
@@ -89,7 +96,7 @@ class BulletinsUniteView extends StatelessWidget {
             ? () => gestures.deliver([bulletin.id])
             : null,
         onCancelDelivery:
-            rights.deliver && bulletin != null && cancellable(bulletin)
+            rights.deliver && bulletin != null && cancellable(bulletin, today)
             ? () => gestures.cancelDelivery([bulletin.id])
             : null,
         onRetry: () => gestures.retryDocument(row),
@@ -155,9 +162,20 @@ class BulletinsUniteView extends StatelessWidget {
               preparation: cible.preparation,
               loading: cible.prepStatus == BulletinsCibleStatus.loading,
               blockedBy: next != null && next.id != unite.id ? next : null,
-              sealing: cloture.busy,
+              // Pendant la clôture, le bouton reste et tourne.
+              sealing: cloture.busy && rights.seal && next?.id == unite.id,
               onSeal: rights.seal && next?.id == unite.id && !cloture.busy
                   ? gestures.seal
+                  : null,
+              error: cible.prepStatus == BulletinsCibleStatus.failure
+                  ? ResultatsResultsErrorState(
+                      type: cible.prepError,
+                      onRetry: context.read<BulletinsCibleCubit>().reload,
+                      onReconnect: () => context.read<AuthBloc>().add(
+                        const AuthLogoutRequested(),
+                      ),
+                      onContactAdmin: resultatsContactSupport,
+                    )
                   : null,
               onGoToNext: () {
                 if (next != null) gestures.select(next.id);
@@ -193,7 +211,8 @@ class BulletinsUniteView extends StatelessWidget {
                       if (deliverable(b)) b.id,
                   ];
                   final canCancel =
-                      picked.isNotEmpty && picked.every(cancellable);
+                      picked.isNotEmpty &&
+                      picked.every((b) => cancellable(b, today(cible)));
                   return BulletinsListPanel(
                     unite: unite,
                     rows: rows,

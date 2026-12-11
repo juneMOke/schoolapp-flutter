@@ -370,6 +370,10 @@ class AppConstants {
   /// transfert.
   static const Duration recouvrementRelanceListTimeout = Duration(seconds: 30);
 
+  /// Le PDF de classe des bulletins : le serveur compose jusqu'à ~30 s
+  /// (contrat Bulletins v1 §3.2) avant de passer en tâche de fond.
+  static const Duration bulletinsClassePdfTimeout = Duration(seconds: 90);
+
   /// Délai d'**envoi** de la liste de relance.
   ///
   /// ⚠️ **Celui-ci est bien un budget TOTAL** : l'adaptateur l'applique à

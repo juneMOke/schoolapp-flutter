@@ -31779,9 +31779,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bulletinsDocumentFailed => 'Le bulletin n\'a pas pu être ouvert.';
 
   @override
-  String get bulletinsRetry => 'Réessayer';
-
-  @override
   String get bulletinsEditionsTitle => 'Les pièces de ce bulletin';
 
   @override
@@ -31921,5 +31918,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'other': 'rempli jusqu\'à l\'examen : $etape',
     });
     return '$_temp0';
+  }
+
+  @override
+  String bulletinsPrintTooMany(int max) {
+    return 'Imprimez au plus $max bulletins à la fois, ou toute la classe.';
   }
 }

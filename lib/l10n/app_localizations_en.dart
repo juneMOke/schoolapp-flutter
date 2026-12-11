@@ -31101,14 +31101,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bulletinsPeriodOrdinal(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Period $n',
-      two: '2nd period',
-      one: '1st period',
-    );
-    return '$_temp0';
+    return 'Period $n';
   }
 
   @override
@@ -31118,14 +31111,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bulletinsTrimesterOrdinal(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Term $n',
-      two: '2nd term',
-      one: '1st term',
-    );
-    return '$_temp0';
+    return 'Term $n';
   }
 
   @override
@@ -31141,14 +31127,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bulletinsSemesterOrdinal(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Semester $n',
-      two: '2nd semester',
-      one: '1st semester',
-    );
-    return '$_temp0';
+    return 'Semester $n';
   }
 
   @override
@@ -31591,9 +31570,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulletinsDocumentFailed => 'The report card could not be opened.';
 
   @override
-  String get bulletinsRetry => 'Try again';
-
-  @override
   String get bulletinsEditionsTitle => 'The versions of this report card';
 
   @override
@@ -31717,11 +31693,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bulletinsFilledTo(String kind, String etape) {
-    return 'filled in up to the $etape';
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'other': 'filled in through $etape',
+    });
+    return '$_temp0';
   }
 
   @override
   String bulletinsFilledToExam(String kind, String etape) {
-    return 'filled in up to the exam of the $etape';
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'other': 'filled in through the $etape exam',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsPrintTooMany(int max) {
+    return 'Print at most $max report cards at a time, or the whole class.';
   }
 }

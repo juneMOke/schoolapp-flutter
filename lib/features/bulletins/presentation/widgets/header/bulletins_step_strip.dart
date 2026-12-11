@@ -67,10 +67,15 @@ class BulletinsStepStrip extends StatelessWidget {
           buildWhen: (p, c) => p.task != c.task || p.status != c.status,
           builder: (context, cloture) => SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            clipBehavior: Clip.none,
-            // La place de l'étiquette « À sceller », au-dessus des cases.
-            padding: const EdgeInsets.only(
-              top: AppDimensions.bulletinsStepTagHeight / 2,
+            // Découpé : au téléphone, les cases hors de vue ne débordent pas
+            // du bandeau. Le padding garde la place de l'étiquette « À
+            // sceller », du soulèvement et du halo.
+            clipBehavior: Clip.hardEdge,
+            padding: const EdgeInsets.fromLTRB(
+              AppDimensions.spacingXS,
+              AppDimensions.bulletinsStepTagHeight,
+              AppDimensions.spacingS,
+              AppDimensions.spacingS,
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,

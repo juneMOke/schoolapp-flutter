@@ -14,6 +14,10 @@ import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulle
 import 'package:school_app_flutter/features/bulletins/presentation/widgets/document/bulletins_editions_list.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/widgets/list/bulletins_row_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
+import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
+import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_error_state.dart';
 
 /// La page d'un bulletin (spec §4.7) : retour à la classe, l'élève
 /// précédent ou suivant dans l'ordre de la liste, la remise, l'impression,
@@ -164,8 +168,9 @@ class BulletinsDocumentView extends StatelessWidget {
                     ),
                   ],
                 );
-                if (constraints.maxWidth <
-                    AppBreakpoints.classResultsCardsMax) {
+                // Les actions à côté du titre au poste seulement : plus étroit,
+                // deux boutons pleins écraseraient le nom de l'élève.
+                if (constraints.maxWidth < AppBreakpoints.classResultsFullMin) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -180,7 +185,7 @@ class BulletinsDocumentView extends StatelessWidget {
                   children: [
                     Expanded(child: heading),
                     const SizedBox(width: AppDimensions.spacingM),
-                    actions,
+                    Flexible(child: actions),
                   ],
                 );
               },
@@ -215,7 +220,6 @@ class _Document extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     final height =
         (MediaQuery.sizeOf(context).height *
                 AppDimensions.bulletinsDocumentHeightShare)
@@ -234,26 +238,13 @@ class _Document extends StatelessWidget {
               fileName: document.fileName,
             ),
           ),
-          BulletinDocumentStatus.failure => Padding(
-            padding: const EdgeInsets.all(AppDimensions.spacingL),
-            child: Column(
-              children: [
-                Text(
-                  l10n.bulletinsDocumentFailed,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.body.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: AppDimensions.spacingM),
-                EteeloButton.secondary(
-                  label: l10n.bulletinsRetry,
-                  icon: Icons.refresh,
-                  fullWidth: false,
-                  onPressed: onRetry,
-                ),
-              ],
-            ),
+          // Les états partagés : un 403 ne propose jamais « Réessayer ».
+          BulletinDocumentStatus.failure => ResultatsResultsErrorState(
+            type: state.error,
+            onRetry: onRetry,
+            onReconnect: () =>
+                context.read<AuthBloc>().add(const AuthLogoutRequested()),
+            onContactAdmin: resultatsContactSupport,
           ),
           _ => EteeloSkeletonBox(height: height),
         };

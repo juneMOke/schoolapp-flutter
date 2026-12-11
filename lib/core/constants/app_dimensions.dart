@@ -2186,6 +2186,12 @@ class AppDimensions {
   static const bulletinsStepExamWidth = 150.0;
   static const bulletinsStepHeight = 74.0;
   static const bulletinsStepTagHeight = 16.0;
+
+  /// Le rembourrage d'une case d'étape, la hauteur d'une puce, l'icône
+  /// d'une ligne de la fenêtre de scellement.
+  static const bulletinsStepPadding = 10.0;
+  static const bulletinsChipPaddingV = 6.0;
+  static const bulletinsSealLineIcon = 20.0;
   static const bulletinsStepSelectedBorder = 2.0;
 
   /// Le grand nombre de « Avant de sceller ».

@@ -127,7 +127,7 @@ class BulletinsStatePill extends StatelessWidget {
     final (icon, label, ink, soft) = _look(l10n);
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppDimensions.spacingS + 2,
+        horizontal: AppDimensions.chipPaddingH,
         vertical: AppDimensions.spacingXS,
       ),
       decoration: BoxDecoration(color: soft, borderRadius: AppRadius.brPill),

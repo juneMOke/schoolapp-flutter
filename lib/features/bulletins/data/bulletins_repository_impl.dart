@@ -166,6 +166,10 @@ class BulletinsRepositoryImpl implements BulletinsRepository {
           ? null
           : BulletinsLocalStore.classeKey(cible.classroomId, cible.id),
       fileName: 'bulletins.pdf',
+      // Jamais de copie à défaut de réseau : une classe rescellée depuis
+      // (rectificatifs) imprimerait d'anciennes pièces sans valeur. La copie
+      // ne sert qu'à un `304`, que le serveur a confirmé.
+      offlineCopy: false,
       call: (etag) => api.classePdf(
         cible.toQuery(studentIds: studentIds),
         etag: selection ? null : etag,

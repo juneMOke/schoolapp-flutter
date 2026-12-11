@@ -31,6 +31,9 @@ class BulletinsPrepPanel extends StatelessWidget {
   final VoidCallback? onOpenEntry;
   final bool sealing;
 
+  /// L'état d'erreur partagé, quand la préparation n'a pu être lue.
+  final Widget? error;
+
   const BulletinsPrepPanel({
     super.key,
     required this.unite,
@@ -41,6 +44,7 @@ class BulletinsPrepPanel extends StatelessWidget {
     required this.onGoToNext,
     required this.onOpenEntry,
     this.sealing = false,
+    this.error,
   });
 
   @override
@@ -62,6 +66,8 @@ class BulletinsPrepPanel extends StatelessWidget {
           ? const EteeloSkeletonBox(
               height: AppDimensions.bulletinsStepHeight * 2,
             )
+          : p == null && error != null
+          ? error!
           : p == null
           ? Text(
               l10n.bulletinsPrepUnavailable,
@@ -169,7 +175,7 @@ class _Summary extends StatelessWidget {
         const SizedBox(height: AppDimensions.spacingL),
         if (blocked != null)
           BulletinsSealFirst(etape: blocked, onGo: onGoToNext)
-        else if (onSeal != null)
+        else if (onSeal != null || sealing)
           EteeloButton.primary(
             label: l10n.bulletinsPrepSeal(BulletinsFormat.unite(l10n, unite)),
             icon: Icons.lock_outline,

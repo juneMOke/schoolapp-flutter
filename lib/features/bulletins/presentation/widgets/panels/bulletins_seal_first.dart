@@ -22,50 +22,53 @@ class BulletinsSealFirst extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return InkWell(
-      onTap: onGo,
-      borderRadius: AppRadius.brPill,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          minHeight: AppDimensions.minTouchTarget,
-        ),
-        child: Row(
-          children: [
-            const Icon(
-              Icons.lock_outline,
-              size: AppDimensions.detailMiniIconSize,
-              color: AppColors.textSecondary,
-            ),
-            const SizedBox(width: AppDimensions.spacingXS),
-            Expanded(
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(text: l10n.bulletinsPrepSealFirstLead),
-                    TextSpan(
-                      text: BulletinsFormat.uniteAvecExamen(l10n, etape),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        onTap: onGo,
+        borderRadius: AppRadius.brPill,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AppDimensions.minTouchTarget,
+          ),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.lock_outline,
+                size: AppDimensions.detailMiniIconSize,
+                color: AppColors.textSecondary,
+              ),
+              const SizedBox(width: AppDimensions.spacingXS),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: l10n.bulletinsPrepSealFirstLead),
+                      TextSpan(
+                        text: BulletinsFormat.uniteAvecExamen(l10n, etape),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
-                    ),
-                    const TextSpan(text: '. '),
-                    TextSpan(
-                      text: l10n.bulletinsPrepGoThere,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.bleuArdoise,
-                        decoration: TextDecoration.underline,
+                      const TextSpan(text: '. '),
+                      TextSpan(
+                        text: l10n.bulletinsPrepGoThere,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.bleuArdoise,
+                          decoration: TextDecoration.underline,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                style: AppTextStyles.caption.copyWith(
-                  color: AppColors.textSecondary,
+                    ],
+                  ),
+                  style: AppTextStyles.caption.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

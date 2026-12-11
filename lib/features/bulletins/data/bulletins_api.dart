@@ -107,7 +107,7 @@ class BulletinsApi {
       // `studentIds` répété : `studentIds=a&studentIds=b`.
       listFormat: ListFormat.multi,
       // L'assemblage d'une classe se compose en mémoire.
-      receiveTimeout: AppConstants.recouvrementRelanceListTimeout,
+      receiveTimeout: AppConstants.bulletinsClassePdfTimeout,
     ),
   );
 

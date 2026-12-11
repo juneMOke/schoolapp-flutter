@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_rows.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/widgets/list/bulletins_card.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/widgets/list/bulletins_row_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -50,7 +51,7 @@ class BulletinsTable extends StatelessWidget {
                 ResultsCascade(
                   index: i,
                   replayKey: replayKey,
-                  child: _Card(
+                  child: BulletinsCard(
                     row: row,
                     seuil: seuil,
                     selected: selected.contains(row.key),
@@ -192,7 +193,7 @@ class _Line extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return ResultsHover(
       builder: (context, hover) => AnimatedContainer(
-        duration: AppMotion.fast,
+        duration: resultsMotion(context) ? AppMotion.fast : Duration.zero,
         constraints: const BoxConstraints(
           minHeight: AppDimensions.bulletinsRowMinHeight,
         ),
@@ -204,133 +205,60 @@ class _Line extends StatelessWidget {
               : null,
           border: const Border(bottom: BorderSide(color: AppColors.border)),
         ),
-        child: InkWell(
-          onTap: onOpen,
-          child: Row(
-            children: [
-              SizedBox(
-                width: AppDimensions.bulletinsColCheck,
-                child: Checkbox(
-                  value: selected,
-                  onChanged: (_) => onToggle(),
-                  semanticLabel: l10n.bulletinsSelectStudent(row.nom),
-                ),
-              ),
-              SizedBox(
-                width: AppDimensions.bulletinsColPlace,
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: ResultsRankBadge(place: row.place),
-                ),
-              ),
-              Expanded(child: BulletinsStudentCell(row: row)),
-              SizedBox(
-                width: AppDimensions.bulletinsColPercent,
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: BulletinsPercentText(row: row, seuil: seuil),
-                ),
-              ),
-              const SizedBox(width: AppDimensions.spacingL),
-              if (full)
+        // Material transparent : l'ondulation se peint au-dessus du fond.
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onOpen,
+            child: Row(
+              children: [
                 SizedBox(
-                  width: AppDimensions.bulletinsColNumber,
-                  child: BulletinsNumberText(row: row),
-                ),
-              SizedBox(
-                width: AppDimensions.bulletinsColRemise,
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: BulletinsStatePill(row: row),
-                ),
-              ),
-              SizedBox(
-                width: AppDimensions.bulletinsColAction,
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: EteeloButton.secondary(
-                    label: l10n.bulletinsOpenBulletin,
-                    icon: Icons.description_outlined,
-                    size: EteeloButtonSize.compact,
-                    fullWidth: false,
-                    onPressed: onOpen,
+                  width: AppDimensions.bulletinsColCheck,
+                  child: Checkbox(
+                    value: selected,
+                    onChanged: (_) => onToggle(),
+                    semanticLabel: l10n.bulletinsSelectStudent(row.nom),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Card extends StatelessWidget {
-  final BulletinRow row;
-  final int? seuil;
-  final bool selected;
-  final VoidCallback onToggle;
-  final VoidCallback onOpen;
-
-  const _Card({
-    required this.row,
-    required this.seuil,
-    required this.selected,
-    required this.onToggle,
-    required this.onOpen,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Container(
-      margin: const EdgeInsets.only(bottom: AppDimensions.spacingS),
-      decoration: BoxDecoration(
-        color: selected ? AppColors.rtbSelectionBand : AppColors.surfaceRaised,
-        borderRadius: BorderRadius.circular(AppDimensions.rtbCellRadius),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppDimensions.rtbCellRadius),
-          onTap: onOpen,
-          child: Padding(
-            padding: const EdgeInsets.all(AppDimensions.spacingS),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Checkbox(
-                  value: selected,
-                  onChanged: (_) => onToggle(),
-                  semanticLabel: l10n.bulletinsSelectStudent(row.nom),
+                SizedBox(
+                  width: AppDimensions.bulletinsColPlace,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: ResultsRankBadge(place: row.place),
+                  ),
                 ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          ResultsRankBadge(place: row.place),
-                          const SizedBox(width: AppDimensions.spacingS),
-                          Expanded(
-                            child: BulletinsStudentCell(row: row, nameLines: 2),
-                          ),
-                          const SizedBox(width: AppDimensions.spacingS),
-                          BulletinsPercentText(row: row, seuil: seuil),
-                        ],
-                      ),
-                      const SizedBox(height: AppDimensions.spacingS),
-                      Wrap(
-                        spacing: AppDimensions.spacingS,
-                        runSpacing: AppDimensions.spacingXS,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          BulletinsStatePill(row: row),
-                          if (row.scelle) BulletinsNumberText(row: row),
-                        ],
-                      ),
-                    ],
+                Expanded(child: BulletinsStudentCell(row: row)),
+                SizedBox(
+                  width: AppDimensions.bulletinsColPercent,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: BulletinsPercentText(row: row, seuil: seuil),
+                  ),
+                ),
+                const SizedBox(width: AppDimensions.spacingL),
+                if (full)
+                  SizedBox(
+                    width: AppDimensions.bulletinsColNumber,
+                    child: BulletinsNumberText(row: row),
+                  ),
+                SizedBox(
+                  width: AppDimensions.bulletinsColRemise,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: BulletinsStatePill(row: row),
+                  ),
+                ),
+                SizedBox(
+                  width: AppDimensions.bulletinsColAction,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: EteeloButton.secondary(
+                      label: l10n.bulletinsOpenBulletin,
+                      icon: Icons.description_outlined,
+                      size: EteeloButtonSize.compact,
+                      fullWidth: false,
+                      onPressed: onOpen,
+                    ),
                   ),
                 ),
               ],

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_rows.dart';
 
 /// Le filtre de la liste et les bulletins cochés (spec B15, B16). Changer
-/// de classe ou de case vide la sélection.
+/// de classe, de case ou de filtre vide la sélection.
 class BulletinsViewState extends Equatable {
   final BulletinsFilter filter;
   final Set<String> selected;
@@ -20,8 +20,10 @@ class BulletinsViewState extends Equatable {
 class BulletinsViewCubit extends Cubit<BulletinsViewState> {
   BulletinsViewCubit() : super(const BulletinsViewState());
 
+  /// Un autre filtre vide la sélection : un geste ne touche jamais une
+  /// ligne que le filtre cache.
   void filter(BulletinsFilter filter) =>
-      emit(BulletinsViewState(filter: filter, selected: state.selected));
+      emit(BulletinsViewState(filter: filter));
 
   void toggle(String key) {
     final selected = {...state.selected};

@@ -48,8 +48,8 @@ const _secretariat = <String>[
   'communication.announcement.read',
   'communication.announcement.send',
   'communication.template.write',
-  // Marquer un bulletin comme remis (Bulletins v1, contrat §1.2). ⚠️ Recopié
-  // du contrat AVANT que le back ne le sème : à confronter à sa livraison.
+  // Marquer un bulletin comme remis (Bulletins v1, contrat §1.2) : semé par
+  // la branche back bulletins-v1 (RolePermissionTemplate), pas encore en prod.
   'academics.bulletin.deliver',
 ];
 
@@ -109,7 +109,7 @@ const _directionEtudes = <String>[
   'academics.stats.read',
   'editique.read',
   'editique.write',
-  // Bulletins v1, contrat §1.2 (⚠️ avant que le back ne le sème).
+  // Bulletins v1, contrat §1.2 (semé par la branche back bulletins-v1).
   'academics.bulletin.deliver',
 ];
 
@@ -237,6 +237,8 @@ void main() {
       // Il lit la situation financière sans tenir la caisse (§ template).
       expect(ids, contains(MenuConstants.facturationsId));
       expect(can(kPaymentCollectAccess, _secretariat), isFalse);
+      // Bulletins v1 : il remet les bulletins aux familles, sans sceller.
+      expect(can(kBulletinsRemiseAccess, _secretariat), isTrue);
     });
 
     test('comptabilité : encaisse et édite, sans toucher au pédagogique', () {

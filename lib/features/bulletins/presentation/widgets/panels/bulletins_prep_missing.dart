@@ -106,7 +106,7 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(
-      horizontal: AppDimensions.spacingS + 2,
+      horizontal: AppDimensions.chipPaddingH,
       vertical: AppDimensions.spacingXS,
     ),
     decoration: BoxDecoration(color: soft, borderRadius: AppRadius.brPill),
@@ -128,7 +128,9 @@ class _StudentLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(vertical: AppDimensions.spacingXS + 2),
+    padding: const EdgeInsets.symmetric(
+      vertical: AppDimensions.bulletinsChipPaddingV,
+    ),
     decoration: const BoxDecoration(
       border: Border(bottom: BorderSide(color: AppColors.border)),
     ),

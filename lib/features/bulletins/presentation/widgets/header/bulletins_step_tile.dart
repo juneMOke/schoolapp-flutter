@@ -111,7 +111,9 @@ class _BulletinsStepTileState extends State<BulletinsStepTile> {
         border: dashed
             ? null
             : Border.all(
-                width: on ? AppDimensions.bulletinsStepSelectedBorder : 1,
+                width: on
+                    ? AppDimensions.bulletinsStepSelectedBorder
+                    : AppDimensions.tileBorderWidth,
                 color: on
                     ? AppColors.rtbCellSelectedBorder
                     : _hover && enabled
@@ -137,7 +139,7 @@ class _BulletinsStepTileState extends State<BulletinsStepTile> {
             onTap: widget.onTap,
             borderRadius: radius,
             child: Padding(
-              padding: const EdgeInsets.all(AppDimensions.spacingS + 2),
+              padding: const EdgeInsets.all(AppDimensions.bulletinsStepPadding),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -188,6 +190,9 @@ class _BulletinsStepTileState extends State<BulletinsStepTile> {
       selected: on,
       enabled: enabled,
       label: '${BulletinsFormat.unite(l10n, unite)} · $label',
+      // Le libellé dit tout : les textes de la case ne sont pas relus.
+      excludeSemantics: true,
+      onTap: widget.onTap,
       child: MouseRegion(
         cursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
         onEnter: (_) => setState(() => _hover = true),
@@ -221,7 +226,10 @@ class _NextTag extends StatelessWidget {
     right: 0,
     child: Center(
       child: Container(
-        height: AppDimensions.bulletinsStepTagHeight,
+        // Hauteur plancher : le texte agrandi la dépasse sans être rogné.
+        constraints: const BoxConstraints(
+          minHeight: AppDimensions.bulletinsStepTagHeight,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: AppDimensions.spacingS),
         alignment: Alignment.center,
         decoration: BoxDecoration(

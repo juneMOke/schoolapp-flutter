@@ -96,21 +96,27 @@ class BulletinsSealedPanel extends StatelessWidget {
                   WidgetSpan(
                     alignment: PlaceholderAlignment.baseline,
                     baseline: TextBaseline.alphabetic,
-                    child: InkWell(
-                      onTap: () => context.go(
-                        AppRoutesNames.homeSubMenuPath(
-                          MenuConstants.resultatsTableauId,
-                        ),
-                      ),
-                      // Le texte d'un WidgetSpan est déjà agrandi par son
-                      // paragraphe : ne pas l'agrandir une seconde fois.
-                      child: Text(
-                        l10n.bulletinsSealedHelpLink,
-                        textScaler: TextScaler.noScaling,
-                        style: AppTextStyles.caption.copyWith(
-                          color: AppColors.bleuArdoise,
-                          fontWeight: FontWeight.w700,
-                          decoration: TextDecoration.underline,
+                    child: Semantics(
+                      link: true,
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: InkWell(
+                          onTap: () => context.go(
+                            AppRoutesNames.homeSubMenuPath(
+                              MenuConstants.resultatsTableauId,
+                            ),
+                          ),
+                          // Le texte d'un WidgetSpan est déjà agrandi par son
+                          // paragraphe : ne pas l'agrandir une seconde fois.
+                          child: Text(
+                            l10n.bulletinsSealedHelpLink,
+                            textScaler: TextScaler.noScaling,
+                            style: AppTextStyles.caption.copyWith(
+                              color: AppColors.bleuArdoise,
+                              fontWeight: FontWeight.w700,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -170,8 +176,8 @@ class _RemiseChip extends StatelessWidget {
     final look = BulletinsRemiseLook.of(AppLocalizations.of(context)!, remise);
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppDimensions.spacingS + 2,
-        vertical: AppDimensions.spacingXS + 2,
+        horizontal: AppDimensions.chipPaddingH,
+        vertical: AppDimensions.bulletinsChipPaddingV,
       ),
       decoration: BoxDecoration(
         color: look.soft,

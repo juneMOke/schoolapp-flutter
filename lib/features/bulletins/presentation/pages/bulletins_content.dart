@@ -151,6 +151,7 @@ class BulletinsContent extends StatelessWidget {
             gestures: gestures,
             rights: rights,
             printing: printing,
+            today: BulletinsUniteView.today(cible),
           );
         }
         return Column(

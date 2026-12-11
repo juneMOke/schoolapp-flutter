@@ -156,7 +156,9 @@ class BulletinsListPanel extends StatelessWidget {
               const SizedBox(height: AppDimensions.spacingM),
             ],
             BulletinsSelectionBar(
-              count: selected.length,
+              // Les cochées encore dans la liste (une relecture a pu en
+              // retirer).
+              count: rows.where((r) => selected.contains(r.key)).length,
               onPrint: onPrintSelection,
               onDeliver: onDeliver,
               onCancelDelivery: onCancelDelivery,

@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_error_state.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_preparation.dart';
 
@@ -86,7 +87,9 @@ void main() {
     await tester.tap(find.byType(CheckboxListTile));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sceller les 11 bulletins'));
-    await tester.pumpAndSettle();
+    // La clôture tourne (le bouton aussi) : pas d'attente de repos.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(h.repo.closed.single.id, 't1');
   });
 
@@ -142,7 +145,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(h.address['eleve'], 'b3');
     expect(find.text('3 / 11'), findsOneWidget);
-    expect(find.text('Le bulletin n\'a pas pu être ouvert.'), findsOneWidget);
+    // L'échec passe par l'état d'erreur partagé (réseau : « Réessayer »).
+    expect(find.byType(ResultatsResultsErrorState), findsOneWidget);
     await tester.tap(find.byTooltip('Bulletin suivant'));
     await tester.pumpAndSettle();
     expect(h.address['eleve'], 'b4');

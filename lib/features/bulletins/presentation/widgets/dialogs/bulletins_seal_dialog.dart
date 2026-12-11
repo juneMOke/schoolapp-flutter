@@ -55,7 +55,7 @@ class _BulletinsSealDialogState extends State<BulletinsSealDialog> {
         children: [
           Icon(
             icon,
-            size: AppDimensions.spacingM + AppDimensions.spacingXS,
+            size: AppDimensions.bulletinsSealLineIcon,
             color: AppColors.bleuArdoise,
           ),
           const SizedBox(width: AppDimensions.spacingS),

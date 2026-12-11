@@ -46930,7 +46930,7 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsPeriodOrdinal.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1st period} =2{2nd period} other{Period {n}}}'**
+  /// **'Period {n}'**
   String bulletinsPeriodOrdinal(int n);
 
   /// No description provided for @bulletinsPeriodShort.
@@ -46942,7 +46942,7 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsTrimesterOrdinal.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1st term} =2{2nd term} other{Term {n}}}'**
+  /// **'Term {n}'**
   String bulletinsTrimesterOrdinal(int n);
 
   /// No description provided for @bulletinsTrimesterShort.
@@ -46954,7 +46954,7 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsSemesterOrdinal.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1st semester} =2{2nd semester} other{Semester {n}}}'**
+  /// **'Semester {n}'**
   String bulletinsSemesterOrdinal(int n);
 
   /// No description provided for @bulletinsSemesterShort.
@@ -47455,12 +47455,6 @@ abstract class AppLocalizations {
   /// **'The report card could not be opened.'**
   String get bulletinsDocumentFailed;
 
-  /// No description provided for @bulletinsRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get bulletinsRetry;
-
   /// No description provided for @bulletinsEditionsTitle.
   ///
   /// In en, this message translates to:
@@ -47584,14 +47578,20 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsFilledTo.
   ///
   /// In en, this message translates to:
-  /// **'filled in up to the {etape}'**
+  /// **'{kind, select, other{filled in through {etape}}}'**
   String bulletinsFilledTo(String kind, String etape);
 
   /// No description provided for @bulletinsFilledToExam.
   ///
   /// In en, this message translates to:
-  /// **'filled in up to the exam of the {etape}'**
+  /// **'{kind, select, other{filled in through the {etape} exam}}'**
   String bulletinsFilledToExam(String kind, String etape);
+
+  /// No description provided for @bulletinsPrintTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Print at most {max} report cards at a time, or the whole class.'**
+  String bulletinsPrintTooMany(int max);
 }
 
 class _AppLocalizationsDelegate

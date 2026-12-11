@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:typed_data';
 
 import 'package:dartz/dartz.dart';
@@ -247,6 +249,12 @@ class FakeBulletinsRepository implements BulletinsRepository {
   final List<List<String>> delivered = [];
   final List<List<String>> undone = [];
 
+  /// Retient la liste d'une classe jusqu'à ce que la porte s'ouvre.
+  final Map<String, Completer<void>> listGates = {};
+
+  /// Une liste propre à une classe, à la place de [list].
+  final Map<String, List<BulletinScelle>> listByClass = {};
+
   /// La réponse de `/preparation` ; par défaut, tout est complet.
   Either<Failure, BulletinsPreparation> prep = const Right(
     BulletinsPreparation(
@@ -273,6 +281,11 @@ class FakeBulletinsRepository implements BulletinsRepository {
   @override
   Future<Either<Failure, BulletinsListe>> bulletins(BulletinCible cible) async {
     listed.add(cible);
+    await listGates[cible.classroomId]?.future;
+    final own = listByClass[cible.classroomId];
+    if (own != null) {
+      return Right(BulletinsListe(bulletins: own, horsLigne: horsLigne));
+    }
     return list.map(
       (bulletins) => BulletinsListe(
         bulletins: bulletins,

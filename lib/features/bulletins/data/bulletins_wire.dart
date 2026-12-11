@@ -75,10 +75,12 @@ abstract final class BulletinsWire {
             studentId: _string(raw['studentId'])!,
             nom: _string(raw['nom']) ?? '',
             sansNote: raw['sansNote'] == true,
-            cours: [
+            // Un cours par nom : deux colonnes manquantes du même cours
+            // (journalier et examen) ne le répètent pas.
+            cours: {
               for (final c in _list(raw['cours']))
                 if (c is Map) ?_string(c['ligneBaremeId']),
-            ],
+            }.toList(),
           ),
     ];
     return BulletinsPreparation(

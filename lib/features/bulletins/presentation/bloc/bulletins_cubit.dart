@@ -109,7 +109,13 @@ class BulletinsCubit extends Cubit<BulletinsState> {
       emit(state.copyWith(listStatus: BulletinsStatus.loading));
     }
     final result = await _repository.bulletins(unite.cibleDe(classroomId));
-    if (isClosed || state.selectedId != unite.id) return;
+    // Les ids d'étape sont communs aux classes d'un même rythme : la réponse
+    // doit répondre à la même classe ET à la même étape.
+    if (isClosed ||
+        state.classroomId != classroomId ||
+        state.selectedId != unite.id) {
+      return;
+    }
     result.fold(
       (failure) => emit(
         state.copyWith(

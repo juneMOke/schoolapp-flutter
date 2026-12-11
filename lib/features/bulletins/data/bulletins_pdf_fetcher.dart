@@ -26,8 +26,15 @@ class BulletinsPdfFetcher {
     required Future<Response<List<int>>> Function(String? etag) call,
     String? expectedSha256,
     String? reference,
+
+    /// `false` : la copie ne sert qu'à un `304`, jamais à défaut de réseau.
+    bool offlineCopy = true,
   }) async {
-    Future<Either<Failure, PrintableDocument>> copyOr(Failure failure) async {
+    Future<Either<Failure, PrintableDocument>> copyOr(
+      Failure failure, {
+      bool revalidated = false,
+    }) async {
+      if (!offlineCopy && !revalidated) return Left(failure);
       final copy = key == null
           ? null
           : await local.readPdf(key, expectedSha256: expectedSha256);
@@ -46,7 +53,10 @@ class BulletinsPdfFetcher {
       final etag = key == null ? null : await local.pdfEtag(key);
       var response = await call(etag);
       if (response.statusCode == 304 && key != null) {
-        final copy = await copyOr(const ServerFailure('No local copy'));
+        final copy = await copyOr(
+          const ServerFailure('No local copy'),
+          revalidated: true,
+        );
         if (copy.isRight()) {
           await local.touchPdf(key);
           return copy;
