@@ -1,5 +1,8 @@
 import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_edition.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_remise_resultat.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_preparation.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
 
 /// La lecture des réponses des bulletins, tolérante : un champ absent ou d'un
@@ -22,8 +25,11 @@ abstract final class BulletinsWire {
     if (id == null) return null;
     final eleve = json['eleve'];
     final names = eleve is Map ? eleve.cast<String, dynamic>() : const {};
+    final remplace = json['remplace'];
+    final replaced = remplace is Map ? remplace.cast<String, dynamic>() : null;
     return BulletinScelle(
       id: id,
+      studentId: _string(json['studentId']),
       nom: _string(names['nom']) ?? '',
       postNom: _string(names['postNom']),
       prenom: _string(names['prenom']),
@@ -33,7 +39,110 @@ abstract final class BulletinsWire {
       editiqueDocumentId: _string(json['editiqueDocumentId']),
       scelleLe: DateTime.tryParse(_string(json['scelleLe']) ?? '')?.toLocal(),
       empreinte: _string(json['empreinte'])?.toLowerCase(),
+      remisLe: _day(json['remisLe']),
+      publieLe: _instant(json['publieLe']),
+      rectificatif: _int(json['rectificatif']),
+      remplace: replaced == null
+          ? null
+          : BulletinRemplace(
+              rectificatif: _int(replaced['rectificatif']),
+              scelleLe: _instant(replaced['scelleLe']),
+              documentId: _string(replaced['documentId']),
+            ),
     );
+  }
+
+  /// « Avant de sceller » (`GET /bulletins/preparation`).
+  static BulletinsPreparation preparation(Object? data) {
+    if (data is! Map) {
+      throw const FormatException('Préparation illisible.');
+    }
+    final json = data.cast<String, dynamic>();
+    final parCours = [
+      for (final raw in _list(json['parCours']))
+        if (raw is Map && _string(raw['ligneBaremeId']) != null)
+          PreparationCours(
+            ligneBaremeId: _string(raw['ligneBaremeId'])!,
+            libelle: _string(raw['libelle']) ?? '',
+            colonne: PreparationColonne.fromApi(raw['colonne']),
+            eleves: _count(raw['eleves']),
+          ),
+    ];
+    final parEleve = [
+      for (final raw in _list(json['parEleve']))
+        if (raw is Map && _string(raw['studentId']) != null)
+          PreparationEleve(
+            studentId: _string(raw['studentId'])!,
+            nom: _string(raw['nom']) ?? '',
+            sansNote: raw['sansNote'] == true,
+            // Un cours par nom : deux colonnes manquantes du même cours
+            // (journalier et examen) ne le répètent pas.
+            cours: {
+              for (final c in _list(raw['cours']))
+                if (c is Map) ?_string(c['ligneBaremeId']),
+            }.toList(),
+          ),
+    ];
+    return BulletinsPreparation(
+      total: _count(json['total']),
+      complets: _count(json['complets']),
+      bulletinsIncomplets: _count(json['bulletinsIncomplets']),
+      elevesSansNote: _count(json['elevesSansNote']),
+      examen: json['examen'] == true,
+      parCours: parCours,
+      parEleve: parEleve,
+    );
+  }
+
+  /// Un lot de remises ou d'annulations : une issue par ligne.
+  static RemiseResultat remises(Object? data) {
+    if (data is! Map) {
+      throw const FormatException('Réponse de remise illisible.');
+    }
+    return RemiseResultat([
+      for (final raw in _list(data['resultats']))
+        if (raw is Map && _string(raw['bulletinId']) != null)
+          RemiseLigne(
+            bulletinId: _string(raw['bulletinId'])!,
+            statut: RemiseLigneStatut.fromApi(raw['statut'], raw['code']),
+            remisLe: _day(raw['remisLe']),
+          ),
+    ]);
+  }
+
+  /// L'historique des pièces d'un bulletin, la plus récente d'abord.
+  static List<BulletinEdition> editions(Object? data) {
+    if (data is! List) {
+      throw const FormatException('Historique illisible.');
+    }
+    return [
+      for (final raw in data)
+        if (raw is Map && _string(raw['documentId']) != null)
+          BulletinEdition(
+            documentId: _string(raw['documentId'])!,
+            numero: _string(raw['numero']) ?? '',
+            rectificatif: _int(raw['rectificatif']),
+            scelleLe: _instant(raw['scelleLe']),
+            statut: BulletinEditionStatut.fromApi(raw['statut']),
+            annuleeLe: _instant(raw['annuleeLe']),
+            motif: _string(raw['motif']),
+            empreinte: _string(raw['empreinte'])?.toLowerCase(),
+            remisLe: _day(raw['remisLe']),
+          ),
+    ];
+  }
+
+  static List<dynamic> _list(Object? value) => value is List ? value : const [];
+
+  static DateTime? _instant(Object? value) =>
+      DateTime.tryParse(_string(value) ?? '')?.toLocal();
+
+  /// Un jour pur (`2027-04-15`), sans fuseau : il se lit tel quel.
+  static DateTime? _day(Object? value) {
+    final raw = _string(value);
+    if (raw == null || raw.length < 10) return null;
+    final day = DateTime.tryParse(raw.substring(0, 10));
+    return day == null ? null : DateTime(day.year, day.month, day.day);
   }
 
   /// Une tâche de clôture (202 du lancement, ou son suivi). [relance] vient
@@ -59,6 +168,8 @@ abstract final class BulletinsWire {
       total: _count(json['total']),
       emis: _count(json['emis']),
       ignores: _count(json['ignores']),
+      gardes: _count(json['gardes']),
+      rectificatifs: _count(json['rectificatifs']),
       numeros: numeros,
       erreurCode: _string(details['code']),
       erreurMessage: _string(details['message']),

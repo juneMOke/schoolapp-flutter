@@ -37,15 +37,21 @@ class BulletinsCubit extends Cubit<BulletinsState> {
     await _load(classroomId, keep);
   }
 
+  /// Choisit une case ; une case à venir ne se choisit pas (spec B2).
   Future<void> select(String unitId) async {
     if (state.status != BulletinsStatus.ready || unitId == state.selectedId) {
       return;
     }
-    emit(state.copyWith(selectedId: unitId));
+    final unite = state.unites.where((u) => u.id == unitId).firstOrNull;
+    if (unite == null || !state.unites.choisissable(unite)) return;
+    emit(state.copyWith(selectedId: unitId, bulletins: const []));
     await _loadList();
   }
 
   void reset() => emit(const BulletinsState());
+
+  /// Relit la liste seule (après une remise : `remisLe` a changé).
+  Future<void> reloadList() => _loadList();
 
   Future<void> _load(String classroomId, String? wanted) async {
     final result = await _periodes(classroomId);
@@ -60,9 +66,10 @@ class BulletinsCubit extends Cubit<BulletinsState> {
       ),
       (periodes) async {
         final unites = BulletinUnite.of(periodes);
-        final selected =
-            unites.where((u) => u.id == wanted).firstOrNull ??
-            (unites.isEmpty ? null : unites.parDefaut);
+        final asked = unites.where((u) => u.id == wanted).firstOrNull;
+        final selected = asked != null && unites.choisissable(asked)
+            ? asked
+            : unites.parDefaut;
         emit(
           BulletinsState(
             status: BulletinsStatus.ready,
@@ -84,12 +91,31 @@ class BulletinsCubit extends Cubit<BulletinsState> {
     final classroomId = state.classroomId;
     final unite = state.selected;
     if (classroomId == null || unite == null) return;
+    // Une case sans pièce n'a pas de bulletin scellé à lister : la liste
+    // provisoire vient des résultats de la classe.
+    if (!unite.scellement.scelle) {
+      emit(
+        state.copyWith(
+          listStatus: BulletinsStatus.ready,
+          listErrorType: ResultatsErrorType.none,
+          bulletins: const [],
+          horsLigne: false,
+        ),
+      );
+      return;
+    }
     // Une liste déjà sous les yeux reste affichée pendant qu'on la relit.
     if (state.bulletins.isEmpty) {
       emit(state.copyWith(listStatus: BulletinsStatus.loading));
     }
     final result = await _repository.bulletins(unite.cibleDe(classroomId));
-    if (isClosed || state.selectedId != unite.id) return;
+    // Les ids d'étape sont communs aux classes d'un même rythme : la réponse
+    // doit répondre à la même classe ET à la même étape.
+    if (isClosed ||
+        state.classroomId != classroomId ||
+        state.selectedId != unite.id) {
+      return;
+    }
     result.fold(
       (failure) => emit(
         state.copyWith(

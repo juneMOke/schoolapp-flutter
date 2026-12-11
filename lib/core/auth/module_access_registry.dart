@@ -306,6 +306,12 @@ const ModuleAccess kBulletinsClotureAccess = ModuleAccess([
   Perm.editiqueWrite,
 ], requiresAll: true);
 
+/// Marquer des bulletins scellés comme remis aux parents, et annuler une
+/// remise le jour même (`POST /academics/bulletins/remises…`).
+const ModuleAccess kBulletinsRemiseAccess = ModuleAccess([
+  Perm.academicsBulletinDeliver,
+]);
+
 /// Clôturer une période pour toute l'école depuis le tableau de bord
 /// Résultats : sceller, comme l'écran Bulletins, et lire les chiffres.
 const ModuleAccess kResultsCloseAccess = ModuleAccess([
@@ -331,6 +337,7 @@ const Map<String, ModuleAccess> kGuardedWriteActions = {
   'encaisser une vente boutique': kBoutiqueCollectAccess,
   'émettre une pièce': ModuleAccess([Perm.editiqueWrite]),
   'clôturer une étape (bulletins)': kBulletinsClotureAccess,
+  'marquer un bulletin comme remis': kBulletinsRemiseAccess,
   'clôturer une période pour l\'école': kResultsCloseAccess,
   'enregistrer un appel': kAttendanceRecordAccess,
   'corriger un appel d\'un jour révolu': kAttendanceAmendAccess,

@@ -226,6 +226,9 @@ enum Perm {
   academicsGradeRead('academics.grade.read'),
   academicsGradeWrite('academics.grade.write'),
   academicsGradeSeal('academics.grade.seal'),
+  // Marquer un bulletin scellé comme remis, ou annuler la remise le jour
+  // même (direction, administration académique, secrétariat).
+  academicsBulletinDeliver('academics.bulletin.deliver'),
   // Saisir les cotes finales d'une classe (Résultats ▸ Saisie des notes) : le
   // rôle dédié `GRADE_CLERK` et le directeur. Rien à voir avec
   // `academicsGradeWrite`, qui porte les notes d'une évaluation : l'enseignant

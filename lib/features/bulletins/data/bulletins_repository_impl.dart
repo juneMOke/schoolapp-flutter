@@ -7,9 +7,13 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/network/api_error_parser.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/bulletins/data/bulletins_api.dart';
+import 'package:school_app_flutter/features/bulletins/data/bulletins_pdf_fetcher.dart';
 import 'package:school_app_flutter/features/bulletins/data/bulletins_wire.dart';
 import 'package:school_app_flutter/features/bulletins/data/local/bulletins_local_store.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_edition.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_remise_resultat.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_preparation.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_liste.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
@@ -21,11 +25,13 @@ class BulletinsRepositoryImpl implements BulletinsRepository {
   final ConnectivityService connectivity;
   final BulletinsLocalStore local;
 
-  const BulletinsRepositoryImpl({
+  final BulletinsPdfFetcher _pdf;
+
+  BulletinsRepositoryImpl({
     required this.api,
     required this.connectivity,
     required this.local,
-  });
+  }) : _pdf = BulletinsPdfFetcher(connectivity: connectivity, local: local);
 
   static const _offline = NetworkFailure('Offline: bulletins skipped');
 
@@ -123,9 +129,9 @@ class BulletinsRepositoryImpl implements BulletinsRepository {
     BulletinScelle bulletin,
   ) async {
     final documentId = bulletin.editiqueDocumentId;
-    final fileName = 'bulletin-${bulletin.numero ?? bulletin.id}.pdf';
+    final fileName = 'bulletin-${bulletin.numeroImprime ?? bulletin.id}.pdf';
     if (documentId == null) {
-      return _fetchPdf(
+      return _pdf.fetch(
         key: null,
         fileName: fileName,
         call: (etag) => api.bulletinPdf(bulletin.id),
@@ -139,80 +145,110 @@ class BulletinsRepositoryImpl implements BulletinsRepository {
       final copy = await local.readPdf(key, expectedSha256: empreinte);
       if (copy != null) return Right(_document(copy.bytes, fileName, bulletin));
     }
-    return _fetchPdf(
+    return _pdf.fetch(
       key: key,
       fileName: fileName,
       expectedSha256: empreinte,
-      reference: bulletin.numero,
+      reference: bulletin.numeroImprime,
       call: (etag) => api.bulletinPdf(bulletin.id, etag: etag),
     );
   }
 
   @override
-  Future<Either<Failure, PrintableDocument>> classePdf(BulletinCible cible) =>
-      _fetchPdf(
-        key: BulletinsLocalStore.classeKey(cible.classroomId, cible.id),
-        fileName: 'bulletins.pdf',
-        call: (etag) => api.classePdf(cible.toQuery(), etag: etag),
+  Future<Either<Failure, PrintableDocument>> classePdf(
+    BulletinCible cible, {
+    List<String>? studentIds,
+  }) {
+    final selection = studentIds != null && studentIds.isNotEmpty;
+    return _pdf.fetch(
+      // Seule la classe entière se garde : une sélection change à chaque fois.
+      key: selection
+          ? null
+          : BulletinsLocalStore.classeKey(cible.classroomId, cible.id),
+      fileName: 'bulletins.pdf',
+      // Jamais de copie à défaut de réseau : une classe rescellée depuis
+      // (rectificatifs) imprimerait d'anciennes pièces sans valeur. La copie
+      // ne sert qu'à un `304`, que le serveur a confirmé.
+      offlineCopy: false,
+      call: (etag) => api.classePdf(
+        cible.toQuery(studentIds: studentIds),
+        etag: selection ? null : etag,
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, PrintableDocument>> classeProvisoirePdf(
+    BulletinCible cible, {
+    List<String>? studentIds,
+  }) => _online(
+    () async => PdfResponseReader.read(
+      await api.classeProvisoirePdf(cible.toQuery(studentIds: studentIds)),
+      fallbackFileName: 'bulletins-provisoires.pdf',
+    ),
+  );
+
+  @override
+  Future<Either<Failure, BulletinsPreparation>> preparation(
+    BulletinCible cible,
+  ) => _online(
+    () async => Right(
+      BulletinsWire.preparation((await api.preparation(cible.toQuery())).data),
+    ),
+  );
+
+  @override
+  Future<Either<Failure, RemiseResultat>> remettre(List<String> bulletinIds) =>
+      _online(
+        () async =>
+            Right(BulletinsWire.remises((await api.remises(bulletinIds)).data)),
       );
 
-  /// Le serveur, avec l'`ETag` de la copie s'il y en a une ; `304` ⇒ la
-  /// copie. Hors ligne, ou réseau coupé : la copie, sinon l'échec.
-  Future<Either<Failure, PrintableDocument>> _fetchPdf({
-    required String? key,
-    required String fileName,
-    required Future<Response<List<int>>> Function(String? etag) call,
-    String? expectedSha256,
-    String? reference,
-  }) async {
-    Future<Either<Failure, PrintableDocument>> copyOr(Failure failure) async {
-      final copy = key == null
-          ? null
-          : await local.readPdf(key, expectedSha256: expectedSha256);
-      if (copy == null) return Left(failure);
-      return Right(
-        PrintableDocument(
-          bytes: copy.bytes,
-          fileName: fileName,
-          reference: reference,
+  @override
+  Future<Either<Failure, RemiseResultat>> annulerRemises(
+    List<String> bulletinIds,
+  ) => _online(
+    () async => Right(
+      BulletinsWire.remises((await api.annulerRemises(bulletinIds)).data),
+    ),
+  );
+
+  @override
+  Future<Either<Failure, List<BulletinEdition>>> editions(String bulletinId) =>
+      _online(
+        () async => Right(
+          BulletinsWire.editions((await api.editions(bulletinId)).data),
         ),
       );
-    }
 
-    if (!await connectivity.isOnline()) return copyOr(_offline);
-    try {
-      final etag = key == null ? null : await local.pdfEtag(key);
-      var response = await call(etag);
-      if (response.statusCode == 304 && key != null) {
-        final copy = await copyOr(const ServerFailure('No local copy'));
-        if (copy.isRight()) {
-          await local.touchPdf(key);
-          return copy;
-        }
-        // La copie annoncée ne se relit plus : la pièce entière, sans ETag.
-        response = await call(null);
+  @override
+  Future<Either<Failure, PrintableDocument>> editionPdf(
+    String bulletinId,
+    BulletinEdition edition,
+  ) async {
+    final key = BulletinsLocalStore.eleveKey(edition.documentId);
+    final fileName = 'bulletin-${edition.numeroImprime}.pdf';
+    final empreinte = edition.empreinte;
+    if (empreinte != null) {
+      final copy = await local.readPdf(key, expectedSha256: empreinte);
+      if (copy != null) {
+        return Right(
+          PrintableDocument(
+            bytes: copy.bytes,
+            fileName: fileName,
+            reference: edition.numeroImprime,
+          ),
+        );
       }
-      final read = PdfResponseReader.read(response, fallbackFileName: fileName);
-      if (key != null) {
-        await read.fold((_) async {}, (document) async {
-          await local.putPdf(
-            key: key,
-            bytes: document.bytes,
-            etag: response.headers.value('etag'),
-            expectedSha256: expectedSha256,
-          );
-        });
-      }
-      return read;
-    } on DioException catch (e) {
-      final failure = ApiErrorParser.failureOf(e);
-      if (failure is NetworkFailure || failure is ServerFailure) {
-        return copyOr(failure);
-      }
-      return Left(failure);
-    } catch (_) {
-      return const Left(ServerFailure('Unexpected error occurred'));
     }
+    return _pdf.fetch(
+      key: key,
+      fileName: fileName,
+      expectedSha256: empreinte,
+      reference: edition.numeroImprime,
+      call: (etag) =>
+          api.editionPdf(bulletinId, edition.documentId, etag: etag),
+    );
   }
 
   static PrintableDocument _document(
@@ -222,7 +258,7 @@ class BulletinsRepositoryImpl implements BulletinsRepository {
   ) => PrintableDocument(
     bytes: bytes,
     fileName: fileName,
-    reference: bulletin.numero,
+    reference: bulletin.numeroImprime,
   );
 
   /// Sans réseau, on ne tente rien : la tablette attendrait le délai HTTP.

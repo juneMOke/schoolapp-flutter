@@ -370,6 +370,10 @@ class AppConstants {
   /// transfert.
   static const Duration recouvrementRelanceListTimeout = Duration(seconds: 30);
 
+  /// Le PDF de classe des bulletins : le serveur compose jusqu'à ~30 s
+  /// (contrat Bulletins v1 §3.2) avant de passer en tâche de fond.
+  static const Duration bulletinsClassePdfTimeout = Duration(seconds: 90);
+
   /// Délai d'**envoi** de la liste de relance.
   ///
   /// ⚠️ **Celui-ci est bien un budget TOTAL** : l'adaptateur l'applique à
@@ -626,6 +630,29 @@ class AppConstants {
   /// l'écran suit sa progression ici.
   static const String bulletinsClotureTaskEndpoint =
       '/api/v1/academics/bulletins/clotures/{id}';
+
+  /// « Avant de sceller » : ce qui manque sur la cible, cours et élèves.
+  static const String bulletinsPreparationEndpoint =
+      '/api/v1/academics/bulletins/preparation';
+
+  /// Marquer des bulletins comme remis (≤ 100), puis annuler le jour même.
+  static const String bulletinsRemisesEndpoint =
+      '/api/v1/academics/bulletins/remises';
+  static const String bulletinsRemisesAnnulationsEndpoint =
+      '/api/v1/academics/bulletins/remises/annulations';
+
+  /// Les pièces d'un bulletin (rectificatifs), et les octets de chacune.
+  static const String bulletinEditionsEndpoint =
+      '/api/v1/academics/bulletins/{id}/editions';
+  static const String bulletinEditionPdfEndpoint =
+      '/api/v1/academics/bulletins/{id}/editions/{documentId}/pdf';
+
+  /// Les bulletins provisoires (filigrane) d'une cible non scellée, assemblés.
+  static const String bulletinsClasseProvisoirePdfEndpoint =
+      '/api/v1/academics/bulletins/classe-provisoire.pdf';
+
+  /// Au plus 100 bulletins par lot (remise, sélection imprimée).
+  static const int bulletinsBatchMax = 100;
 
   /// L'intervalle de suivi d'une clôture quand le serveur n'envoie pas de
   /// `Retry-After`, et le plafond quand le réseau manque.

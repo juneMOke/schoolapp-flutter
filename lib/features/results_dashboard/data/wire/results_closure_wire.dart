@@ -67,6 +67,7 @@ abstract final class ResultsClosureWire {
               code: _R.textOrNull(reopen['code']) ?? '',
               possible: _R.flag(reopen['possible']),
               refus: _refusal(reopen['refus']),
+              bulletinsRemis: _R.intOr(reopen['bulletinsRemis'], 0),
             ),
     );
   }

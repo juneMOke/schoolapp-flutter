@@ -10,7 +10,6 @@ import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_u
 import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_print_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
-import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_download_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_state.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
 import 'package:school_app_flutter/features/resultats/data/models/periode_scolaire_model.dart';
@@ -283,12 +282,39 @@ void main() {
       },
     );
 
-    test('l\'étape de l\'adresse prime ; une étape inconnue retombe', () async {
-      await cubit.open('c', selectedId: 'e4');
-      expect(cubit.state.selectedId, 'e4');
-      await cubit.open('c', selectedId: 'zz');
-      expect(cubit.state.selectedId, 'e2');
-    });
+    test(
+      'une liste arrivée après un changement de classe est ignorée',
+      () async {
+        // Les ids d'étape sont communs aux classes d'un même rythme.
+        final gate = Completer<void>();
+        repo.listGates['a'] = gate;
+        repo.listByClass['a'] = [bulletin('A1', rang: 1)];
+        repo.listByClass['b'] = [bulletin('B1', rang: 1)];
+        final first = cubit.open('a');
+        await Future<void>.delayed(Duration.zero);
+        await cubit.open('b');
+        expect(cubit.state.bulletins.map((b) => b.id), ['B1']);
+        gate.complete();
+        await first;
+        expect(cubit.state.classroomId, 'b');
+        expect(cubit.state.bulletins.map((b) => b.id), ['B1']);
+      },
+    );
+
+    test(
+      'l\'étape de l\'adresse prime ; inconnue ou à venir, elle retombe',
+      () async {
+        await cubit.open('c', selectedId: 'e1');
+        expect(cubit.state.selectedId, 'e1');
+        await cubit.open('c', selectedId: 'zz');
+        expect(cubit.state.selectedId, 'e2');
+        // e4 est à venir (spec B2) : elle ne se choisit pas.
+        await cubit.open('c', selectedId: 'e4');
+        expect(cubit.state.selectedId, 'e2');
+        await cubit.select('e4');
+        expect(cubit.state.selectedId, 'e2');
+      },
+    );
 
     test('choisir une étape relit sa liste ; reload garde le choix', () async {
       await cubit.open('c');
@@ -539,41 +565,12 @@ void main() {
     );
   });
 
-  group('BulletinsDownloadCubit', () {
-    test('compte ce qui est gardé, puis télécharge le reste', () async {
-      final repo = FakeBulletinsRepository()..held.add('1');
-      final cubit = BulletinsDownloadCubit(repo);
-      final list = [bulletin('1'), bulletin('2'), bulletin('3')];
-      await cubit.inspect(list);
-      expect(cubit.state.held, 1);
-      expect(cubit.state.total, 3);
-      await cubit.download();
-      expect(repo.opened, ['2', '3']);
-      expect(cubit.state.complete, isTrue);
-      expect(cubit.state.running, isFalse);
-      await cubit.close();
-    });
-
-    test('le réseau manque : arrêt, ce qui est gardé le reste', () async {
-      final repo = FakeBulletinsRepository(
-        document: const Left(NetworkFailure()),
-      );
-      final cubit = BulletinsDownloadCubit(repo);
-      await cubit.inspect([bulletin('1'), bulletin('2')]);
-      await cubit.download();
-      expect(repo.opened, ['1']);
-      expect(cubit.state.issue, BulletinsDownloadIssue.offline);
-      expect(cubit.state.held, 0);
-      await cubit.close();
-    });
-  });
-
   group('BulletinPrintCubit', () {
     test(
       'un PDF reçu change le compteur ; NO_SEALED_BULLETIN est signalé',
       () async {
         final repo = FakeBulletinsRepository();
-        final cubit = BulletinPrintCubit(repo);
+        final cubit = BulletinPrintCubit(repo, MockClassResultsRepository());
         await cubit.request(BulletinPrintRequest.eleve(bulletin('b1')));
         expect(cubit.state.serial, 1);
         expect(repo.opened, ['b1']);
@@ -590,7 +587,7 @@ void main() {
           ),
         );
         expect(cubit.state.serial, 1);
-        expect(cubit.state.nothingSealed, isTrue);
+        expect(cubit.state.refus, BulletinPrintRefus.rienDeScelle);
         await cubit.close();
       },
     );

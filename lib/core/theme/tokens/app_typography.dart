@@ -256,18 +256,13 @@ class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
-  /// Résultats ▸ Bulletins : les titres de section, en Lora comme la
-  /// maquette (« Les étapes de la classe », « Bulletins · Étape n »).
-  static const bulletinsSectionTitle = TextStyle(
+  /// Résultats ▸ Bulletins : le titre du bandeau (« Bulletins · Classe 7e A
+  /// · 4ème période »), serif comme la maquette.
+  static const bulletinsBandTitle = TextStyle(
     fontFamily: 'Lora',
-    fontSize: 18,
-    fontWeight: FontWeight.w700,
-  );
-
-  static const bulletinsListTitle = TextStyle(
-    fontFamily: 'Lora',
-    fontSize: 20,
-    fontWeight: FontWeight.w700,
+    fontSize: 26,
+    fontWeight: FontWeight.w600,
+    height: 1.15,
   );
 
   /// Saisie des notes : le titre du bandeau (« Classe 7e A · 3ème période »),

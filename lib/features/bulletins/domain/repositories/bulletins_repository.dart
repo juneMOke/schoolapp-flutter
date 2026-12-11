@@ -2,6 +2,9 @@ import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_edition.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_remise_resultat.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_preparation.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_liste.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
@@ -30,6 +33,39 @@ abstract interface class BulletinsRepository {
   Future<bool> detientPdf(BulletinScelle bulletin);
 
   /// Toutes les pièces de la cible, assemblées par le serveur, sans nouveau
-  /// numéro ; gardé, et redemandé seulement s'il a changé.
-  Future<Either<Failure, PrintableDocument>> classePdf(BulletinCible cible);
+  /// numéro ; gardé, et redemandé seulement s'il a changé. Avec
+  /// [studentIds] : la sélection seule, jamais gardée.
+  Future<Either<Failure, PrintableDocument>> classePdf(
+    BulletinCible cible, {
+    List<String>? studentIds,
+  });
+
+  /// Les bulletins provisoires (filigrane) d'une cible non scellée, dans
+  /// l'ordre du palmarès provisoire. En ligne seulement.
+  Future<Either<Failure, PrintableDocument>> classeProvisoirePdf(
+    BulletinCible cible, {
+    List<String>? studentIds,
+  });
+
+  /// Ce qui manque sur la cible avant de la sceller. En ligne seulement.
+  Future<Either<Failure, BulletinsPreparation>> preparation(
+    BulletinCible cible,
+  );
+
+  /// Marque ces bulletins comme remis aujourd'hui (jour du serveur).
+  Future<Either<Failure, RemiseResultat>> remettre(List<String> bulletinIds);
+
+  /// Annule des remises faites aujourd'hui.
+  Future<Either<Failure, RemiseResultat>> annulerRemises(
+    List<String> bulletinIds,
+  );
+
+  /// Les pièces d'un bulletin, la plus récente d'abord.
+  Future<Either<Failure, List<BulletinEdition>>> editions(String bulletinId);
+
+  /// Les octets d'une pièce, telle qu'elle a été scellée.
+  Future<Either<Failure, PrintableDocument>> editionPdf(
+    String bulletinId,
+    BulletinEdition edition,
+  );
 }

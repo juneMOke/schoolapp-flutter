@@ -62,6 +62,9 @@ class BulletinsClotureOutcome extends StatelessWidget {
       l10n.bulletinsDone(label, result.emis),
       if (numeros.isNotEmpty)
         l10n.bulletinsDoneRange(numeros.first, numeros.last),
+      if (result.rectificatifs > 0)
+        l10n.bulletinsDoneRectified(result.rectificatifs),
+      if (result.gardes > 0) l10n.bulletinsDoneKept(result.gardes),
       if (result.ignores > 0) l10n.bulletinsDoneSkipped(result.ignores),
     ].join(' ');
   }

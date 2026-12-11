@@ -2175,18 +2175,41 @@ class AppDimensions {
 
   /// Résultats ▸ Bulletins : les cartes d'étape, puis le tableau des
   /// bulletins scellés (en cartes sous `AppBreakpoints.dataTableCardsMax`).
-  static const bulletinsStepCardMinWidth = 220.0;
   static const bulletinsSkeletonRows = 6;
-  static const bulletinsTableMinWidth = 760.0;
-  static const bulletinsColPlace = 96.0;
-  static const bulletinsColPercent = 110.0;
-  static const bulletinsColNumber = 200.0;
-  static const bulletinsColSealedOn = 130.0;
-  static const bulletinsColAction = 120.0;
-  static const bulletinsRankBadgeMinWidth = 40.0;
-  static const bulletinsRankBadgeHeight = 26.0;
-  static const bulletinsSelectedBorder = 2.0;
+
+  /// La barre de progression d'une clôture (aussi au tableau de bord).
   static const bulletinsProgressBar = 8.0;
+
+  /// La ligne d'étapes : une case de période, une case de trimestre (plus
+  /// large), l'étiquette « À sceller » qui chevauche le bord.
+  static const bulletinsStepWidth = 118.0;
+  static const bulletinsStepExamWidth = 150.0;
+  static const bulletinsStepHeight = 74.0;
+  static const bulletinsStepTagHeight = 16.0;
+
+  /// Le rembourrage d'une case d'étape, la hauteur d'une puce, l'icône
+  /// d'une ligne de la fenêtre de scellement.
+  static const bulletinsStepPadding = 10.0;
+  static const bulletinsChipPaddingV = 6.0;
+  static const bulletinsSealLineIcon = 20.0;
+  static const bulletinsStepSelectedBorder = 2.0;
+
+  /// Le grand nombre de « Avant de sceller ».
+  static const bulletinsBigNumber = 36.0;
+  static const bulletinsGauge = 8.0;
+
+  /// La liste : colonnes du tableau.
+  static const bulletinsColCheck = 48.0;
+  static const bulletinsColPlace = 64.0;
+  static const bulletinsColPercent = 72.0;
+  static const bulletinsColNumber = 190.0;
+  static const bulletinsColRemise = 200.0;
+  static const bulletinsColAction = 120.0;
+  static const bulletinsRowMinHeight = 58.0;
+
+  /// La page d'un bulletin : la hauteur de l'aperçu du document.
+  static const bulletinsDocumentMinHeight = 520.0;
+  static const bulletinsDocumentHeightShare = 0.82;
 
   // ── Résultats ▸ Tableau de bord ──────────────────────────────────────────
   static const rtbContentMax = 1180.0;

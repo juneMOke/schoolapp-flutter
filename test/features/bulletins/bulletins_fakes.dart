@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'dart:typed_data';
 
 import 'package:dartz/dartz.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
@@ -8,10 +11,14 @@ import 'package:school_app_flutter/features/academics/domain/entities/notation/s
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_periode.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_edition.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_remise_resultat.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_liste.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_preparation.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
 import 'package:school_app_flutter/features/bulletins/domain/repositories/bulletins_repository.dart';
+import 'package:school_app_flutter/features/class_results/domain/repositories/class_results_repository.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/periode_scolaire.dart';
 import 'package:school_app_flutter/features/resultats/domain/repositories/resultats_repository.dart';
@@ -63,6 +70,52 @@ List<PeriodeScolaire> cplPeriodes({
         scellement: e2,
         bulletinsScelles: 5,
       ),
+    ],
+  ),
+];
+
+/// Une année en trimestres : P1, P2 scellées, T1 prêt (avec l'examen), P3 et
+/// P4 à venir.
+List<PeriodeScolaire> trimestres() => [
+  PeriodeScolaire(
+    id: 't1',
+    ordre: 1,
+    decoupage: Decoupage.trimestre,
+    statut: StatutPeriode.ouverte,
+    bulletinsIncomplets: 0,
+    elevesSansNote: 0,
+    sousPeriodes: [
+      SousPeriodeResume(
+        id: 'p1',
+        ordre: 1,
+        statut: StatutPeriode.ouverte,
+        scellement: Scellement.complet,
+        bulletinsScelles: 11,
+        scelleLe: DateTime(2026, 10, 30),
+      ),
+      const SousPeriodeResume(
+        id: 'p2',
+        ordre: 2,
+        statut: StatutPeriode.ouverte,
+        scellement: Scellement.complet,
+        bulletinsScelles: 11,
+      ),
+    ],
+  ),
+  const PeriodeScolaire(
+    id: 't2',
+    ordre: 2,
+    decoupage: Decoupage.trimestre,
+    statut: StatutPeriode.ouverte,
+    sousPeriodes: [
+      SousPeriodeResume(
+        id: 'p3',
+        ordre: 1,
+        statut: StatutPeriode.ouverte,
+        bulletinsIncomplets: 3,
+        elevesSansNote: 1,
+      ),
+      SousPeriodeResume(id: 'p4', ordre: 2, statut: StatutPeriode.ouverte),
     ],
   ),
 ];
@@ -192,6 +245,29 @@ class FakeBulletinsRepository implements BulletinsRepository {
   final List<BulletinCible> closed = [];
   final List<String> polled = [];
   final List<String> opened = [];
+  final List<BulletinCible> prepared = [];
+  final List<List<String>> delivered = [];
+  final List<List<String>> undone = [];
+
+  /// Retient la liste d'une classe jusqu'à ce que la porte s'ouvre.
+  final Map<String, Completer<void>> listGates = {};
+
+  /// Une liste propre à une classe, à la place de [list].
+  final Map<String, List<BulletinScelle>> listByClass = {};
+
+  /// La réponse de `/preparation` ; par défaut, tout est complet.
+  Either<Failure, BulletinsPreparation> prep = const Right(
+    BulletinsPreparation(
+      total: 8,
+      complets: 8,
+      bulletinsIncomplets: 0,
+      elevesSansNote: 0,
+    ),
+  );
+
+  /// La réponse d'une remise ; `null` : tout est appliqué.
+  Either<Failure, RemiseResultat>? remise;
+  List<BulletinEdition> editionsOf = const [];
 
   FakeBulletinsRepository({
     this.list = const Right([]),
@@ -205,6 +281,11 @@ class FakeBulletinsRepository implements BulletinsRepository {
   @override
   Future<Either<Failure, BulletinsListe>> bulletins(BulletinCible cible) async {
     listed.add(cible);
+    await listGates[cible.classroomId]?.future;
+    final own = listByClass[cible.classroomId];
+    if (own != null) {
+      return Right(BulletinsListe(bulletins: own, horsLigne: horsLigne));
+    }
     return list.map(
       (bulletins) => BulletinsListe(
         bulletins: bulletins,
@@ -243,9 +324,79 @@ class FakeBulletinsRepository implements BulletinsRepository {
 
   @override
   Future<Either<Failure, PrintableDocument>> classePdf(
+    BulletinCible cible, {
+    List<String>? studentIds,
+  }) async {
+    opened.add('classe:${cible.id}${_ids(studentIds)}');
+    return document;
+  }
+
+  @override
+  Future<Either<Failure, PrintableDocument>> classeProvisoirePdf(
+    BulletinCible cible, {
+    List<String>? studentIds,
+  }) async {
+    opened.add('provisoire:${cible.id}${_ids(studentIds)}');
+    return document;
+  }
+
+  static String _ids(List<String>? ids) =>
+      ids == null ? '' : '?${ids.join(',')}';
+
+  @override
+  Future<Either<Failure, BulletinsPreparation>> preparation(
     BulletinCible cible,
   ) async {
-    opened.add('classe:${cible.id}');
+    prepared.add(cible);
+    return prep;
+  }
+
+  @override
+  Future<Either<Failure, RemiseResultat>> remettre(
+    List<String> bulletinIds,
+  ) async {
+    delivered.add(bulletinIds);
+    return remise ??
+        Right(
+          RemiseResultat([
+            for (final id in bulletinIds)
+              RemiseLigne(
+                bulletinId: id,
+                statut: RemiseLigneStatut.applied,
+                remisLe: DateTime(2026, 12, 11),
+              ),
+          ]),
+        );
+  }
+
+  @override
+  Future<Either<Failure, RemiseResultat>> annulerRemises(
+    List<String> bulletinIds,
+  ) async {
+    undone.add(bulletinIds);
+    return remise ??
+        Right(
+          RemiseResultat([
+            for (final id in bulletinIds)
+              RemiseLigne(bulletinId: id, statut: RemiseLigneStatut.applied),
+          ]),
+        );
+  }
+
+  @override
+  Future<Either<Failure, List<BulletinEdition>>> editions(
+    String bulletinId,
+  ) async => Right(editionsOf);
+
+  @override
+  Future<Either<Failure, PrintableDocument>> editionPdf(
+    String bulletinId,
+    BulletinEdition edition,
+  ) async {
+    opened.add('edition:${edition.documentId}');
     return document;
   }
 }
+
+class MockClassResultsRepository extends Mock
+    implements ClassResultsRepository {}

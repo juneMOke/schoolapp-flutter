@@ -15,10 +15,12 @@ class BulletinCible extends Equatable {
     required this.etape,
   });
 
-  /// Les paramètres de requête communs aux quatre routes.
-  Map<String, dynamic> toQuery() => {
+  /// Les paramètres de requête communs aux routes ; [studentIds] restreint
+  /// un PDF de classe à une sélection (≤ 100, ordre de la classe imposé).
+  Map<String, dynamic> toQuery({List<String>? studentIds}) => {
     'classroomId': classroomId,
     etape ? 'sousPeriodeId' : 'periodeScolaireId': id,
+    if (studentIds != null && studentIds.isNotEmpty) 'studentIds': studentIds,
   };
 
   @override

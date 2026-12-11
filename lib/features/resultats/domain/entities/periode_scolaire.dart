@@ -40,6 +40,17 @@ class PeriodeScolaire extends Equatable {
   /// La clôture de ses bulletins qui tourne sur le serveur, s'il y en a une.
   final ClotureEnCours? clotureEnCours;
 
+  /// Ses bulletins encore incomplets (élèves actifs non scellés avec au moins
+  /// une case attendue vide) ; `null` : cible à venir ou entièrement scellée.
+  final int? bulletinsIncomplets;
+
+  /// Parmi eux, ceux qui n'ont aucune note comptée : non classés si l'on
+  /// scelle maintenant. `null` comme [bulletinsIncomplets].
+  final int? elevesSansNote;
+
+  /// Le jour du scellement de ses bulletins, si le serveur le donne.
+  final DateTime? scelleLe;
+
   const PeriodeScolaire({
     required this.id,
     required this.ordre,
@@ -54,6 +65,9 @@ class PeriodeScolaire extends Equatable {
     this.scellement = Scellement.aucun,
     this.bulletinsScelles = 0,
     this.clotureEnCours,
+    this.bulletinsIncomplets,
+    this.elevesSansNote,
+    this.scelleLe,
   });
 
   @override
@@ -71,6 +85,9 @@ class PeriodeScolaire extends Equatable {
     scellement,
     bulletinsScelles,
     clotureEnCours,
+    bulletinsIncomplets,
+    elevesSansNote,
+    scelleLe,
   ];
 }
 
@@ -86,6 +103,13 @@ class SousPeriodeResume extends Equatable {
   final int bulletinsScelles;
   final ClotureEnCours? clotureEnCours;
 
+  /// Voir [PeriodeScolaire.bulletinsIncomplets].
+  final int? bulletinsIncomplets;
+  final int? elevesSansNote;
+
+  /// Le jour du scellement de ses bulletins, si le serveur le donne.
+  final DateTime? scelleLe;
+
   const SousPeriodeResume({
     required this.id,
     required this.ordre,
@@ -94,6 +118,9 @@ class SousPeriodeResume extends Equatable {
     this.scellement = Scellement.aucun,
     this.bulletinsScelles = 0,
     this.clotureEnCours,
+    this.bulletinsIncomplets,
+    this.elevesSansNote,
+    this.scelleLe,
   });
 
   @override
@@ -105,5 +132,8 @@ class SousPeriodeResume extends Equatable {
     scellement,
     bulletinsScelles,
     clotureEnCours,
+    bulletinsIncomplets,
+    elevesSansNote,
+    scelleLe,
   ];
 }

@@ -48,6 +48,9 @@ const _secretariat = <String>[
   'communication.announcement.read',
   'communication.announcement.send',
   'communication.template.write',
+  // Marquer un bulletin comme remis (Bulletins v1, contrat §1.2) : semé par
+  // la branche back bulletins-v1 (RolePermissionTemplate), pas encore en prod.
+  'academics.bulletin.deliver',
 ];
 
 /// ⚠️ Elle tient la caisse boutique, et le seul droit boutique qui lui manque
@@ -106,6 +109,8 @@ const _directionEtudes = <String>[
   'academics.stats.read',
   'editique.read',
   'editique.write',
+  // Bulletins v1, contrat §1.2 (semé par la branche back bulletins-v1).
+  'academics.bulletin.deliver',
 ];
 
 /// ⚠️ `DISCIPLINE_SUPERVISOR` a perdu les **quatre routes `/schedule/*` en
@@ -232,6 +237,8 @@ void main() {
       // Il lit la situation financière sans tenir la caisse (§ template).
       expect(ids, contains(MenuConstants.facturationsId));
       expect(can(kPaymentCollectAccess, _secretariat), isFalse);
+      // Bulletins v1 : il remet les bulletins aux familles, sans sceller.
+      expect(can(kBulletinsRemiseAccess, _secretariat), isTrue);
     });
 
     test('comptabilité : encaisse et édite, sans toucher au pédagogique', () {

@@ -7,7 +7,7 @@ import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results.dart';
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_format.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_results_places.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_results_rank_badge.dart';
+import 'package:school_app_flutter/core/components/results/results_rank_badge.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_results_sparkline.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_results_student_name.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
@@ -59,7 +59,7 @@ class ClassResultsTableRow extends StatelessWidget {
                     width: AppDimensions.rclPlaceColumn,
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: ClassResultsRankBadge(place: student.place),
+                      child: ResultsRankBadge(place: student.place),
                     ),
                   ),
                   Expanded(

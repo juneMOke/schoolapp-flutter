@@ -6,7 +6,7 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results.dart';
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_format.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_results_places.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_results_rank_badge.dart';
+import 'package:school_app_flutter/core/components/results/results_rank_badge.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_results_student_name.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -49,7 +49,7 @@ class ClassResultsCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    ClassResultsRankBadge(place: student.place),
+                    ResultsRankBadge(place: student.place),
                     const SizedBox(width: AppDimensions.spacingS),
                     Expanded(
                       child: ClassResultsStudentName(
