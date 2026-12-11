@@ -139,6 +139,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # L'image windows-latest ne fournit plus `unzip` (2026-12-11) : sans lui,
+      # flutter-action échoue avant même de télécharger le SDK.
+      - name: Install unzip
+        run: command -v unzip || choco install unzip --no-progress -y
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
