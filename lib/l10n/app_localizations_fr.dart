@@ -31924,4 +31924,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String bulletinsPrintTooMany(int max) {
     return 'Imprimez au plus $max bulletins à la fois, ou toute la classe.';
   }
+
+  @override
+  String get bulletinsNoCourseTitle => 'Aucun cours au barème';
+
+  @override
+  String get bulletinsNoCourseMessage =>
+      'Le barème de cette classe ne compte aucun cours : ses bulletins ne peuvent pas être composés.';
 }

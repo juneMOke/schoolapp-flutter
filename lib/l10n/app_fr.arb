@@ -15102,5 +15102,7 @@
   "bulletinsFilledToExam": "{kind, select, masculin{rempli jusqu'à l'examen du {etape}} other{rempli jusqu'à l'examen : {etape}}}",
   "@bulletinsFilledToExam": {"placeholders": {"kind": {"type": "String"}, "etape": {"type": "String"}}},
   "bulletinsPrintTooMany": "Imprimez au plus {max} bulletins à la fois, ou toute la classe.",
-  "@bulletinsPrintTooMany": {"placeholders": {"max": {"type": "int"}}}
+  "@bulletinsPrintTooMany": {"placeholders": {"max": {"type": "int"}}},
+  "bulletinsNoCourseTitle": "Aucun cours au barème",
+  "bulletinsNoCourseMessage": "Le barème de cette classe ne compte aucun cours : ses bulletins ne peuvent pas être composés."
 }

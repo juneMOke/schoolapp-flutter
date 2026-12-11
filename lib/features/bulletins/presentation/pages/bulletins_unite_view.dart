@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
@@ -118,17 +119,25 @@ class BulletinsUniteView extends StatelessWidget {
         : BulletinsListPhase.loading;
   }
 
-  Widget _error(BuildContext context) => ResultatsResultsErrorState(
-    type: unite.etat == BulletinUniteEtat.scellee
-        ? state.listErrorType
-        : cible.resultsError,
-    onRetry: unite.etat == BulletinUniteEtat.scellee
-        ? context.read<BulletinsCubit>().reloadList
-        : context.read<BulletinsCibleCubit>().reload,
-    onReconnect: () =>
-        context.read<AuthBloc>().add(const AuthLogoutRequested()),
-    onContactAdmin: resultatsContactSupport,
-  );
+  Widget _error(BuildContext context) =>
+      unite.etat != BulletinUniteEtat.scellee && cible.noCourse
+      ? EteeloEmptyResult(
+          medallionIcon: Icons.menu_book_outlined,
+          label: AppLocalizations.of(context)!.bulletinsNoCourseTitle,
+          description: AppLocalizations.of(context)!.bulletinsNoCourseMessage,
+          fullWidthCard: true,
+        )
+      : ResultatsResultsErrorState(
+          type: unite.etat == BulletinUniteEtat.scellee
+              ? state.listErrorType
+              : cible.resultsError,
+          onRetry: unite.etat == BulletinUniteEtat.scellee
+              ? context.read<BulletinsCubit>().reloadList
+              : context.read<BulletinsCibleCubit>().reload,
+          onReconnect: () =>
+              context.read<AuthBloc>().add(const AuthLogoutRequested()),
+          onContactAdmin: resultatsContactSupport,
+        );
 
   @override
   Widget build(BuildContext context) {

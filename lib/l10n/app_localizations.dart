@@ -47592,6 +47592,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Print at most {max} report cards at a time, or the whole class.'**
   String bulletinsPrintTooMany(int max);
+
+  /// No description provided for @bulletinsNoCourseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No subject in the grading scheme'**
+  String get bulletinsNoCourseTitle;
+
+  /// No description provided for @bulletinsNoCourseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This class\'s grading scheme has no subject: its report cards cannot be composed.'**
+  String get bulletinsNoCourseMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -15043,5 +15043,7 @@
   "bulletinsFilledToExam": "{kind, select, other{filled in through the {etape} exam}}",
   "@bulletinsFilledToExam": {"placeholders": {"kind": {"type": "String"}, "etape": {"type": "String"}}},
   "bulletinsPrintTooMany": "Print at most {max} report cards at a time, or the whole class.",
-  "@bulletinsPrintTooMany": {"placeholders": {"max": {"type": "int"}}}
+  "@bulletinsPrintTooMany": {"placeholders": {"max": {"type": "int"}}},
+  "bulletinsNoCourseTitle": "No subject in the grading scheme",
+  "bulletinsNoCourseMessage": "This class's grading scheme has no subject: its report cards cannot be composed."
 }

@@ -356,6 +356,29 @@ void main() {
         await cubit.close();
       },
     );
+
+    test('422 NO_COURSE : un refus métier, pas une panne', () async {
+      when(
+        () => results.classResults(
+          academicYearId: any(named: 'academicYearId'),
+          classroomId: any(named: 'classroomId'),
+          cibleKey: any(named: 'cibleKey'),
+        ),
+      ).thenAnswer(
+        (_) async => const Left(
+          ApiValidationFailure(
+            code: ApiErrorCode.businessRule,
+            detailCode: BulletinsCibleCubit.noCourseCode,
+          ),
+        ),
+      );
+      final cubit = BulletinsCibleCubit(FakeBulletinsRepository(), results);
+      final p3 = BulletinUnite.of(trimestres()).firstWhere((u) => u.id == 'p3');
+      await cubit.load((academicYearId: 'ay', classroomId: 'c', unite: p3));
+      expect(cubit.state.resultsStatus, BulletinsCibleStatus.failure);
+      expect(cubit.state.noCourse, isTrue);
+      await cubit.close();
+    });
   });
 
   test('un bulletin scellé sans remise : non remis', () {

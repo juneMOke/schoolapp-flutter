@@ -31711,4 +31711,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String bulletinsPrintTooMany(int max) {
     return 'Print at most $max report cards at a time, or the whole class.';
   }
+
+  @override
+  String get bulletinsNoCourseTitle => 'No subject in the grading scheme';
+
+  @override
+  String get bulletinsNoCourseMessage =>
+      'This class\'s grading scheme has no subject: its report cards cannot be composed.';
 }

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_unite.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_preparation.dart';
 import 'package:school_app_flutter/features/bulletins/domain/repositories/bulletins_repository.dart';
@@ -29,6 +30,10 @@ class BulletinsCibleState extends Equatable {
   final ResultatsErrorType prepError;
   final ResultatsErrorType resultsError;
 
+  /// 422 `NO_COURSE` : le barème de la classe ne compte aucun cours. Un refus
+  /// métier, pas une panne : réessayer n'y changerait rien.
+  final bool noCourse;
+
   const BulletinsCibleState({
     this.question,
     this.resultsStatus = BulletinsCibleStatus.idle,
@@ -37,6 +42,7 @@ class BulletinsCibleState extends Equatable {
     this.preparation,
     this.prepError = ResultatsErrorType.none,
     this.resultsError = ResultatsErrorType.none,
+    this.noCourse = false,
   });
 
   /// La mention et le nom d'un élève, par son id.
@@ -54,6 +60,7 @@ class BulletinsCibleState extends Equatable {
     preparation,
     prepError,
     resultsError,
+    noCourse,
   ];
 }
 
@@ -61,6 +68,8 @@ class BulletinsCibleState extends Equatable {
 /// que Résultats par classe, copie datée hors ligne comprise) et, si la case
 /// n'est pas scellée, ce qui manque avant de la sceller (en ligne).
 class BulletinsCibleCubit extends Cubit<BulletinsCibleState> {
+  static const noCourseCode = 'NO_COURSE';
+
   final BulletinsRepository _bulletins;
   final ClassResultsRepository _results;
 
@@ -117,6 +126,9 @@ class BulletinsCibleCubit extends Cubit<BulletinsCibleState> {
           resultsStatus: BulletinsCibleStatus.failure,
           results: state.results,
           resultsError: palmaresErrorType(failure),
+          noCourse:
+              failure is ApiValidationFailure &&
+              failure.detailCode == noCourseCode,
         ),
       ),
       (results) => emit(
@@ -155,6 +167,7 @@ class BulletinsCibleCubit extends Cubit<BulletinsCibleState> {
     BulletinsPreparation? preparation,
     ResultatsErrorType? prepError,
     ResultatsErrorType? resultsError,
+    bool? noCourse,
   }) => BulletinsCibleState(
     question: state.question,
     resultsStatus: resultsStatus ?? state.resultsStatus,
@@ -163,5 +176,6 @@ class BulletinsCibleCubit extends Cubit<BulletinsCibleState> {
     preparation: prepStatus == null ? state.preparation : preparation,
     prepError: prepError ?? state.prepError,
     resultsError: resultsError ?? state.resultsError,
+    noCourse: noCourse ?? (resultsStatus == null && state.noCourse),
   );
 }
