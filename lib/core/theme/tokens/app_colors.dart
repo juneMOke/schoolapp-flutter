@@ -1182,6 +1182,25 @@ class AppColors {
   static const rtbExamSurface = Color(0xFFFBF6EA);
   static const rtbExamBorder = Color(0xFFEFE0C2);
 
+  // ── Résultats ▸ Bulletins (spec Bulletins v1, §4.10) ──────────────────
+  /// La case d'un trimestre (semestre) « avec l'examen » : bleu pâle.
+  static const bulTrimesterSurface = Color(0xFFF0F4F7);
+  static const bulTrimesterBorder = Color(0xFFD7E1E8);
+
+  /// La prochaine étape à sceller : pointillés et étiquette orange.
+  static const bulNextBorder = Color(0xFFD68910);
+
+  /// Les pastilles d'état d'un bulletin provisoire et de remise.
+  static const bulCompleteSoft = Color(0xFFEBF2F7);
+  static const bulCompleteInk = Color(0xFF1B4D6B);
+  static const bulSentSoft = Color(0xFFE4EEF5);
+  static const bulSentInk = Color(0xFF1B4D6B);
+  static const bulPendingSoft = Color(0xFFEFEEEA);
+  static const bulPendingInk = Color(0xFF6B675F);
+
+  /// L'encadré d'aide du panneau scellé.
+  static const bulHelpSurface = Color(0xFFF2F6F9);
+
   /// La bascule de mode : rail, tuile d'icône active, sous-titre actif.
   static const coteModeRail = Color(0xFFEEF1F4);
   static const coteModeIconTileOn = Color(0xFF2B4A5F);

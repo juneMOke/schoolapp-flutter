@@ -51,15 +51,20 @@ class ResultsReopenable extends Equatable {
   final bool possible;
   final ResultsRefusal? refus;
 
+  /// Les bulletins déjà remis aux familles (Bulletins v1, contrat §1.3) :
+  /// la réouverture reste permise, la modale le dit.
+  final int bulletinsRemis;
+
   const ResultsReopenable({
     required this.cibleKey,
     required this.code,
     this.possible = false,
     this.refus,
+    this.bulletinsRemis = 0,
   });
 
   @override
-  List<Object?> get props => [cibleKey, code, possible, refus];
+  List<Object?> get props => [cibleKey, code, possible, refus, bulletinsRemis];
 }
 
 /// Une ligne du bloc Clôture : un rythme (et son unité) de toute l'école.

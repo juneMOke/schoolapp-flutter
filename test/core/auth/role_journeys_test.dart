@@ -48,6 +48,9 @@ const _secretariat = <String>[
   'communication.announcement.read',
   'communication.announcement.send',
   'communication.template.write',
+  // Marquer un bulletin comme remis (Bulletins v1, contrat §1.2). ⚠️ Recopié
+  // du contrat AVANT que le back ne le sème : à confronter à sa livraison.
+  'academics.bulletin.deliver',
 ];
 
 /// ⚠️ Elle tient la caisse boutique, et le seul droit boutique qui lui manque
@@ -106,6 +109,8 @@ const _directionEtudes = <String>[
   'academics.stats.read',
   'editique.read',
   'editique.write',
+  // Bulletins v1, contrat §1.2 (⚠️ avant que le back ne le sème).
+  'academics.bulletin.deliver',
 ];
 
 /// ⚠️ `DISCIPLINE_SUPERVISOR` a perdu les **quatre routes `/schedule/*` en

@@ -39,6 +39,15 @@ class ClotureTask extends Equatable {
   final int total;
   final int emis;
   final int ignores;
+
+  /// Re-clôture après une réouverture (contrat §2.2 bis) : pièces gardées
+  /// telles quelles (même empreinte) et rectificatifs émis. `emis` compte les
+  /// premières éditions et les rectificatifs ; `total = emis + gardes +
+  /// ignores`.
+  final int gardes;
+  final int rectificatifs;
+
+  /// Les pièces émises sous leur forme imprimée (« …-006244-R1 »).
   final List<String> numeros;
   final String? erreurCode;
   final String? erreurMessage;
@@ -52,6 +61,8 @@ class ClotureTask extends Equatable {
     required this.total,
     this.emis = 0,
     this.ignores = 0,
+    this.gardes = 0,
+    this.rectificatifs = 0,
     this.numeros = const [],
     this.erreurCode,
     this.erreurMessage,
@@ -61,7 +72,7 @@ class ClotureTask extends Equatable {
   bool get enCours => statut == ClotureTaskStatut.enCours;
 
   /// Les élèves déjà traités, pour « n / total ».
-  int get faits => emis + ignores;
+  int get faits => emis + gardes + ignores;
 
   @override
   List<Object?> get props => [
@@ -70,6 +81,8 @@ class ClotureTask extends Equatable {
     total,
     emis,
     ignores,
+    gardes,
+    rectificatifs,
     numeros,
     erreurCode,
     erreurMessage,

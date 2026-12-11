@@ -123,7 +123,11 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
       context,
       EteeloReasonDialog(
         title: l10n.rtbReopenTitle(target.code),
-        hint: l10n.rtbReopenHint,
+        hint: [
+          l10n.rtbReopenHint,
+          if (target.bulletinsRemis > 0)
+            l10n.rtbReopenDelivered(target.bulletinsRemis),
+        ].join(' '),
         fieldLabel: l10n.rtbReopenMotif,
         helper: l10n.rtbReopenHelper,
         requiredError: l10n.rtbReopenMotifRequired,

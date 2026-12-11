@@ -423,6 +423,16 @@ class AppColors {
   static const rtbGaugeMarker = tokens.AppColors.rtbGaugeMarker;
   static const rtbExamSurface = tokens.AppColors.rtbExamSurface;
   static const rtbExamBorder = tokens.AppColors.rtbExamBorder;
+  static const bulTrimesterSurface = tokens.AppColors.bulTrimesterSurface;
+  static const bulTrimesterBorder = tokens.AppColors.bulTrimesterBorder;
+  static const bulNextBorder = tokens.AppColors.bulNextBorder;
+  static const bulCompleteSoft = tokens.AppColors.bulCompleteSoft;
+  static const bulCompleteInk = tokens.AppColors.bulCompleteInk;
+  static const bulSentSoft = tokens.AppColors.bulSentSoft;
+  static const bulSentInk = tokens.AppColors.bulSentInk;
+  static const bulPendingSoft = tokens.AppColors.bulPendingSoft;
+  static const bulPendingInk = tokens.AppColors.bulPendingInk;
+  static const bulHelpSurface = tokens.AppColors.bulHelpSurface;
 
   static const coteModeRail = tokens.AppColors.coteModeRail;
   static const coteModeIconTileOn = tokens.AppColors.coteModeIconTileOn;

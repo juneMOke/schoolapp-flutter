@@ -81,7 +81,11 @@ import 'package:school_app_flutter/features/bulletins/domain/repositories/bullet
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_print_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/data/local/bulletins_local_store.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
-import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_download_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_document_cubit.dart';
+import 'package:school_app_flutter/features/class_results/domain/repositories/class_results_repository.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cible_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_remise_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_view_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
 import 'package:school_app_flutter/features/palmares/data/palmares_repository_impl.dart';
 import 'package:school_app_flutter/features/palmares/data/resultats_editions_api.dart';
@@ -1528,10 +1532,26 @@ Future<void> configureDependencies({
     () => ClotureCubit(getIt<BulletinsRepository>()),
   );
   getIt.registerFactory<BulletinPrintCubit>(
-    () => BulletinPrintCubit(getIt<BulletinsRepository>()),
+    () => BulletinPrintCubit(
+      getIt<BulletinsRepository>(),
+      getIt<ClassResultsRepository>(),
+    ),
   );
-  getIt.registerFactory<BulletinsDownloadCubit>(
-    () => BulletinsDownloadCubit(getIt<BulletinsRepository>()),
+  getIt.registerFactory<BulletinsCibleCubit>(
+    () => BulletinsCibleCubit(
+      getIt<BulletinsRepository>(),
+      getIt<ClassResultsRepository>(),
+    ),
+  );
+  getIt.registerFactory<BulletinsViewCubit>(BulletinsViewCubit.new);
+  getIt.registerFactory<BulletinsRemiseCubit>(
+    () => BulletinsRemiseCubit(getIt<BulletinsRepository>()),
+  );
+  getIt.registerFactory<BulletinDocumentCubit>(
+    () => BulletinDocumentCubit(
+      getIt<BulletinsRepository>(),
+      getIt<ClassResultsRepository>(),
+    ),
   );
 
   // ── Modules offline (branches A/B) ──────────────────────────────────────────

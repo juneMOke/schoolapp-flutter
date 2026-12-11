@@ -81,6 +81,7 @@ void main() {
     Perm.academicsGradeRead: 'academics.grade.read',
     Perm.academicsGradeWrite: 'academics.grade.write',
     Perm.academicsGradeSeal: 'academics.grade.seal',
+    Perm.academicsBulletinDeliver: 'academics.bulletin.deliver',
     Perm.academicsGradeEnter: 'academics.grade.enter',
     Perm.academicsResultRead: 'academics.result.read',
     Perm.academicsStatsRead: 'academics.stats.read',
@@ -215,7 +216,10 @@ void main() {
       // ⚠️ Déclarées avant que le serveur ne les sème (lot back RTB).
       // 97 → 98 : `finance.recovery.write`, marquer « à renvoyer » et
       // promettre (Recouvrement v3, § 2 — ACCOUNTANT, DIRECTOR, back V251).
-      expect(Perm.values, hasLength(98));
+      // 98 → 99 : `academics.bulletin.deliver`, marquer un bulletin comme
+      // remis (Bulletins v1, contrat §1.2 — DIRECTOR, ACADEMIC_ADMIN,
+      // SECRETARY, back V256). ⚠️ Déclarée avant que le serveur ne la sème.
+      expect(Perm.values, hasLength(99));
     },
   );
 

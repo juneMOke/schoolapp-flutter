@@ -50,6 +50,48 @@ class BulletinsApi {
     String? etag,
   }) => _pdf(AppConstants.bulletinsClassePdfEndpoint, query, etag);
 
+  /// Sans ETag : le provisoire est calculé à l'instant.
+  Future<Response<List<int>>> classeProvisoirePdf(Map<String, dynamic> query) =>
+      _pdf(AppConstants.bulletinsClasseProvisoirePdfEndpoint, query, null);
+
+  Future<Response<Object?>> preparation(Map<String, dynamic> query) =>
+      _dio.get<Object?>(
+        AppConstants.bulletinsPreparationEndpoint,
+        queryParameters: query,
+        options: Options(extra: _extras),
+      );
+
+  Future<Response<Object?>> remises(List<String> bulletinIds) =>
+      _dio.post<Object?>(
+        AppConstants.bulletinsRemisesEndpoint,
+        data: {'bulletinIds': bulletinIds},
+        options: Options(extra: _extras),
+      );
+
+  Future<Response<Object?>> annulerRemises(List<String> bulletinIds) =>
+      _dio.post<Object?>(
+        AppConstants.bulletinsRemisesAnnulationsEndpoint,
+        data: {'bulletinIds': bulletinIds},
+        options: Options(extra: _extras),
+      );
+
+  Future<Response<Object?>> editions(String bulletinId) => _dio.get<Object?>(
+    AppConstants.bulletinEditionsEndpoint.replaceFirst('{id}', bulletinId),
+    options: Options(extra: _extras),
+  );
+
+  Future<Response<List<int>>> editionPdf(
+    String bulletinId,
+    String documentId, {
+    String? etag,
+  }) => _pdf(
+    AppConstants.bulletinEditionPdfEndpoint
+        .replaceFirst('{id}', bulletinId)
+        .replaceFirst('{documentId}', documentId),
+    const {},
+    etag,
+  );
+
   Future<Response<List<int>>> _pdf(
     String path,
     Map<String, dynamic> query,
@@ -62,6 +104,8 @@ class BulletinsApi {
       responseType: ResponseType.bytes,
       headers: {'Accept': AppConstants.pdfAcceptHeader, ..._ifNoneMatch(etag)},
       validateStatus: _okOrNotModified,
+      // `studentIds` répété : `studentIds=a&studentIds=b`.
+      listFormat: ListFormat.multi,
       // L'assemblage d'une classe se compose en mémoire.
       receiveTimeout: AppConstants.recouvrementRelanceListTimeout,
     ),
