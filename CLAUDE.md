@@ -75,8 +75,15 @@ Elle n'est exposée à aucun utilisateur avant la bascule.
    (correctifs seulement) ; la v2 démarre à **v200**
    (`AppConstants.offlineDbSchemaVersion`). Le passage v1 → v2 est une
    **migration de bascule** testée sur une copie de vraie base de tablette,
-   pas seulement sur une base neuve. Côté back, plage Flyway réservée à la v2
+   pas seulement sur une base neuve. Côté back, V500+ réservé à la v2
    (cf. CLAUDE.md du back).
+   **Correctif de base venu de `main`** : une tablette v2 déjà au-delà de
+   v200 ne rejoue jamais un palier v10x (le moteur ne fait que monter, pas
+   d'équivalent de `out-of-order`). Tout palier de `main` fusionné dans `v2`
+   est donc **recopié en un nouveau palier v2** (v2xx suivant), écrit pour
+   être rejoué sans risque (`IF NOT EXISTS`, colonne testée avant
+   `ALTER TABLE`, mise à jour de données idempotente). Le palier v10x
+   d'origine reste tel quel pour les bases v1 qui montent à la bascule.
 4. **Contrats** — un contrat v2 par chantier, figé avant de coder ; chaque
    contrat liste ce qu'il **casse** par rapport à la v1 (pour préparer la
    bascule). Les contrats v1 ne sont pas modifiés depuis `v2`.
