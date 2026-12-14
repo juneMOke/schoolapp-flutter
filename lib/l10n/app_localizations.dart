@@ -47604,6 +47604,133 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This class\'s grading scheme has no subject: its report cards cannot be composed.'**
   String get bulletinsNoCourseMessage;
+
+  /// No description provided for @insTdbOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolment · school year {year}'**
+  String insTdbOvertitle(String year);
+
+  /// No description provided for @insTdbHeadcountUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{student enrolled} other{students enrolled}}'**
+  String insTdbHeadcountUnit(int count);
+
+  /// No description provided for @insTdbAddedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} today'**
+  String insTdbAddedToday(String count);
+
+  /// No description provided for @insTdbAddedWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} this week'**
+  String insTdbAddedWeek(String count);
+
+  /// No description provided for @insTdbAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'as of {date}'**
+  String insTdbAsOf(String date);
+
+  /// No description provided for @insTdbGaugeGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get insTdbGaugeGirls;
+
+  /// No description provided for @insTdbGaugeGirlsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{girls} girls · {boys} boys'**
+  String insTdbGaugeGirlsDetail(String girls, String boys);
+
+  /// No description provided for @insTdbGaugeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New students'**
+  String get insTdbGaugeNew;
+
+  /// No description provided for @insTdbGaugeNewDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{newCount} new · {former} returning'**
+  String insTdbGaugeNewDetail(String newCount, String former);
+
+  /// No description provided for @insTdbGaugeComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete files'**
+  String get insTdbGaugeComplete;
+
+  /// No description provided for @insTdbGaugeCompleteDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No file to complete} =1{1 file to complete} other{{shown} files to complete}}'**
+  String insTdbGaugeCompleteDetail(int count, String shown);
+
+  /// No description provided for @insTdbPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String insTdbPercent(String value);
+
+  /// No description provided for @insTdbBannerA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} students enrolled for {year}, as of {date}. {girls}% girls, {newPercent}% new students, {complete}% complete files.'**
+  String insTdbBannerA11y(
+    String count,
+    String year,
+    String date,
+    int girls,
+    int newPercent,
+    int complete,
+  );
+
+  /// No description provided for @insTdbOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · figures from {date} at {time}. Exports wait for the network.'**
+  String insTdbOffline(String date, String time);
+
+  /// No description provided for @insTdbTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get insTdbTabOverview;
+
+  /// No description provided for @insTdbTabOverviewShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get insTdbTabOverviewShort;
+
+  /// No description provided for @insTdbTabStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get insTdbTabStudents;
+
+  /// No description provided for @insTdbTabReenrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolment'**
+  String get insTdbTabReenrollment;
+
+  /// No description provided for @insTdbTabsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard sections'**
+  String get insTdbTabsLabel;
+
+  /// No description provided for @insTdbRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The dashboard could not be refreshed; the figures shown are the previous ones.'**
+  String get insTdbRefreshFailed;
 }
 
 class _AppLocalizationsDelegate

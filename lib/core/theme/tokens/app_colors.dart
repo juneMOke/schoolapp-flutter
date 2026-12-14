@@ -152,6 +152,14 @@ class AppColors {
   static const enrollmentStatsInProgressSoft = Color(0xFFF2F0EC);
   static const enrollmentStatsMale = bleuArdoise;
   static const enrollmentStatsFemale = Color(0xFF9D174D);
+
+  // Tableau de bord Inscriptions v2 — les jauges claires du bandeau sombre.
+  static const enrollmentBannerGaugeGirls = Color(0xFFEFA3C1);
+  static const enrollmentBannerGaugeNew = Color(0xFF9CC3DD);
+  static const enrollmentBannerGaugeComplete = feeStatusPaidOnDark;
+  // Le plateau sombre des onglets, et le compteur de l'onglet choisi.
+  static const enrollmentBannerTabTray = Color(0x40061724);
+  static const enrollmentBannerTabBadgeSelected = Color(0x140E2D42);
   static const enrollmentStatsCardSurface = surfaceRaised;
   static const enrollmentStatsChartGrid = border;
 

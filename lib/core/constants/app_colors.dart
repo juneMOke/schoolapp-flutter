@@ -231,6 +231,16 @@ class AppColors {
       tokens.AppColors.enrollmentStatsInProgressSoft;
   static const enrollmentStatsMale = tokens.AppColors.enrollmentStatsMale;
   static const enrollmentStatsFemale = tokens.AppColors.enrollmentStatsFemale;
+  static const enrollmentBannerGaugeGirls =
+      tokens.AppColors.enrollmentBannerGaugeGirls;
+  static const enrollmentBannerGaugeNew =
+      tokens.AppColors.enrollmentBannerGaugeNew;
+  static const enrollmentBannerGaugeComplete =
+      tokens.AppColors.enrollmentBannerGaugeComplete;
+  static const enrollmentBannerTabTray =
+      tokens.AppColors.enrollmentBannerTabTray;
+  static const enrollmentBannerTabBadgeSelected =
+      tokens.AppColors.enrollmentBannerTabBadgeSelected;
   static const enrollmentStatsCardSurface =
       tokens.AppColors.enrollmentStatsCardSurface;
   static const enrollmentStatsChartGrid =

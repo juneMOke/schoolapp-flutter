@@ -6,11 +6,13 @@ import 'package:school_app_flutter/features/enrollment/data/dashboard_v2/enrollm
 import 'package:school_app_flutter/features/enrollment/data/dashboard_v2/enrollment_dashboard_cache_dao.dart';
 import 'package:school_app_flutter/features/enrollment/data/dashboard_v2/enrollment_dashboard_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_dashboard_repository.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_overview_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_rhythm_cubit.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Inscriptions v2 ▸ Tableau de bord : calculé par le serveur, la dernière
-/// vue d'ensemble datée hors ligne. Ordre : source → dépôt ; les cubits
-/// s'ajoutent avec la page (L4).
+/// vue d'ensemble datée hors ligne. Ordre : source → dépôt → cubits (en
+/// factory, fermés par `InsTdbScope`).
 void registerEnrollmentDashboardV2(GetIt getIt) {
   getIt.registerLazySingleton<EnrollmentDashboardRepository>(
     () => EnrollmentDashboardRepositoryImpl(
@@ -19,5 +21,11 @@ void registerEnrollmentDashboardV2(GetIt getIt) {
       currentUser: getIt<CurrentUserContext>(),
       connectivity: getIt<ConnectivityService>(),
     ),
+  );
+  getIt.registerFactory<EnrollmentOverviewCubit>(
+    () => EnrollmentOverviewCubit(getIt<EnrollmentDashboardRepository>()),
+  );
+  getIt.registerFactory<EnrollmentRhythmCubit>(
+    () => EnrollmentRhythmCubit(getIt<EnrollmentDashboardRepository>()),
   );
 }

@@ -31718,4 +31718,107 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bulletinsNoCourseMessage =>
       'This class\'s grading scheme has no subject: its report cards cannot be composed.';
+
+  @override
+  String insTdbOvertitle(String year) {
+    return 'Enrolment · school year $year';
+  }
+
+  @override
+  String insTdbHeadcountUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'students enrolled',
+      one: 'student enrolled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbAddedToday(String count) {
+    return '+$count today';
+  }
+
+  @override
+  String insTdbAddedWeek(String count) {
+    return '+$count this week';
+  }
+
+  @override
+  String insTdbAsOf(String date) {
+    return 'as of $date';
+  }
+
+  @override
+  String get insTdbGaugeGirls => 'Girls';
+
+  @override
+  String insTdbGaugeGirlsDetail(String girls, String boys) {
+    return '$girls girls · $boys boys';
+  }
+
+  @override
+  String get insTdbGaugeNew => 'New students';
+
+  @override
+  String insTdbGaugeNewDetail(String newCount, String former) {
+    return '$newCount new · $former returning';
+  }
+
+  @override
+  String get insTdbGaugeComplete => 'Complete files';
+
+  @override
+  String insTdbGaugeCompleteDetail(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown files to complete',
+      one: '1 file to complete',
+      zero: 'No file to complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbPercent(String value) {
+    return '$value%';
+  }
+
+  @override
+  String insTdbBannerA11y(
+    String count,
+    String year,
+    String date,
+    int girls,
+    int newPercent,
+    int complete,
+  ) {
+    return '$count students enrolled for $year, as of $date. $girls% girls, $newPercent% new students, $complete% complete files.';
+  }
+
+  @override
+  String insTdbOffline(String date, String time) {
+    return 'Offline · figures from $date at $time. Exports wait for the network.';
+  }
+
+  @override
+  String get insTdbTabOverview => 'Overview';
+
+  @override
+  String get insTdbTabOverviewShort => 'Overview';
+
+  @override
+  String get insTdbTabStudents => 'Students';
+
+  @override
+  String get insTdbTabReenrollment => 'Re-enrolment';
+
+  @override
+  String get insTdbTabsLabel => 'Dashboard sections';
+
+  @override
+  String get insTdbRefreshFailed =>
+      'The dashboard could not be refreshed; the figures shown are the previous ones.';
 }

@@ -373,6 +373,18 @@ class AppDimensions {
 
   // Barres empilées + courbe sur une échelle de droite (StackedBarLineChart).
   // La largeur d'une barre reprend la part du pas de CycleBarChart ci-dessus.
+  // Tableau de bord Inscriptions v2 — bandeau (spec §4.5 A).
+  static const enrollmentBannerHeadcount = 66.0;
+  static const enrollmentBannerHeadcountCompact = 52.0;
+  static const enrollmentBannerUnit = 24.0;
+  static const enrollmentBannerUnitCompact = 20.0;
+  static const enrollmentBannerPercent = 22.0;
+  static const enrollmentBannerGaugeLabel = 13.0;
+  static const enrollmentBannerGauge = 5.0;
+  static const enrollmentBannerGaugeTileMax = 210.0;
+  static const enrollmentBannerSkeleton = 300.0;
+  static const enrollmentBannerOvertitleSpacing = 1.6;
+
   static const stackedChartMinHeight = 200.0;
   static const stackedChartLineWidth = 2.0;
   static const stackedChartPointRadius = 3.5;

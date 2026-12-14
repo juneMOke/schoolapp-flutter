@@ -31931,4 +31931,107 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bulletinsNoCourseMessage =>
       'Le barème de cette classe ne compte aucun cours : ses bulletins ne peuvent pas être composés.';
+
+  @override
+  String insTdbOvertitle(String year) {
+    return 'Inscriptions · année scolaire $year';
+  }
+
+  @override
+  String insTdbHeadcountUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'élèves inscrits',
+      one: 'élève inscrit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbAddedToday(String count) {
+    return '+$count aujourd’hui';
+  }
+
+  @override
+  String insTdbAddedWeek(String count) {
+    return '+$count cette semaine';
+  }
+
+  @override
+  String insTdbAsOf(String date) {
+    return 'au $date';
+  }
+
+  @override
+  String get insTdbGaugeGirls => 'Filles';
+
+  @override
+  String insTdbGaugeGirlsDetail(String girls, String boys) {
+    return '$girls filles · $boys garçons';
+  }
+
+  @override
+  String get insTdbGaugeNew => 'Nouveaux élèves';
+
+  @override
+  String insTdbGaugeNewDetail(String newCount, String former) {
+    return '$newCount nouveaux · $former anciens';
+  }
+
+  @override
+  String get insTdbGaugeComplete => 'Dossiers complets';
+
+  @override
+  String insTdbGaugeCompleteDetail(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown dossiers à compléter',
+      one: '1 dossier à compléter',
+      zero: 'Aucun dossier à compléter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbPercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String insTdbBannerA11y(
+    String count,
+    String year,
+    String date,
+    int girls,
+    int newPercent,
+    int complete,
+  ) {
+    return '$count élèves inscrits pour l’année $year, au $date. $girls % de filles, $newPercent % de nouveaux élèves, $complete % de dossiers complets.';
+  }
+
+  @override
+  String insTdbOffline(String date, String time) {
+    return 'Hors ligne · chiffres du $date à $time. Les exports attendent le réseau.';
+  }
+
+  @override
+  String get insTdbTabOverview => 'Vue d’ensemble';
+
+  @override
+  String get insTdbTabOverviewShort => 'Ensemble';
+
+  @override
+  String get insTdbTabStudents => 'Élèves';
+
+  @override
+  String get insTdbTabReenrollment => 'Réinscription';
+
+  @override
+  String get insTdbTabsLabel => 'Sections du tableau de bord';
+
+  @override
+  String get insTdbRefreshFailed =>
+      'Le tableau de bord n’a pas pu être relu ; les chiffres affichés sont ceux d’avant.';
 }

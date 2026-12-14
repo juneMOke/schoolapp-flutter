@@ -25,8 +25,8 @@ import 'package:school_app_flutter/features/course_programme/presentation/pages/
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_feature_scope.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_feature_scope.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_stats_dashboard_page.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_stats_dashboard_scope.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/pages/dashboard_v2/ins_tdb_page.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/pages/dashboard_v2/ins_tdb_scope.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/first_registration_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/re_registrations_page.dart';
@@ -86,9 +86,8 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.accueilId:
         return const AccueilPage();
       case MenuConstants.inscriptionsDashboardId:
-        return const EnrollmentStatsDashboardScope(
-          child: EnrollmentStatsDashboardPage(),
-        );
+        // Tableau de bord v2 ; l'écran v1 part au lot L10.
+        return const InsTdbScope(child: InsTdbPage());
       // Key distinct par sous-menu : sans elle, Flutter réutilise le même
       // Element `EnrollmentFeatureScope` (même type, même emplacement dans le
       // switch) en basculant entre ces 3 pages — son State n'est alors jamais
