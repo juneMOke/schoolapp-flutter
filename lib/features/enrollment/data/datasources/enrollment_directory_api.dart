@@ -126,6 +126,7 @@ class EnrollmentDirectoryApi {
         incomplete: _int(counts['incomplete']),
         deactivated: _int(counts['deactivated']),
         noGuardian: _int(counts['noGuardian']),
+        withoutGuardian: _int(counts['withoutGuardian']),
         withArrears: (counts['withArrears'] as num?)?.toInt(),
       ),
       page: _int(j['page']),

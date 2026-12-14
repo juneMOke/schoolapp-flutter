@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/database/schema/auth_offline_schema.dart
 import 'package:school_app_flutter/core/database/schema/boutique_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/enrollment_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/results_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
@@ -142,6 +143,7 @@ List<TableSchema> buildOfflineSchema() => [
   ...classJournalTables, // Cours ▸ Mon journal — le journal de classe
   ...boutiqueDashboardCacheTables, // Boutique — photo hors ligne du tableau de bord
   ...recouvrementDashboardCacheTables, // Recouvrement — photo hors ligne du tableau de bord
+  ...enrollmentDashboardCacheTables, // Inscriptions v2 — photo de la vue d'ensemble
   ...attendanceJustificationTables, // Présences — justifications des parents
   ...evaluationDepotTables, // Cours — copies déposées par les parents
   ...ticketPrintJobsTables, // Caisse — tickets à imprimer (continuité RC)

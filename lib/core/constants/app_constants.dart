@@ -66,6 +66,20 @@ class AppConstants {
   static const String enrollmentDirectoryPdfEndpoint =
       '/api/v1/enrollment-stats/students.pdf';
 
+  /// Tableau de bord v2 des inscriptions (contrat INSCRIPTIONS_TDB_V2) :
+  /// vue d'ensemble de l'année, rythme d'une période, réinscription par
+  /// classe, et le tableau « Effectif par classe » imprimé.
+  static const String enrollmentOverviewEndpoint =
+      '/api/v1/enrollment-stats/overview';
+  static const String enrollmentRhythmEndpoint =
+      '/api/v1/enrollment-stats/rhythm';
+  static const String enrollmentReenrollmentEndpoint =
+      '/api/v1/enrollment-stats/reenrollment';
+  static const String enrollmentClassesPdfEndpoint =
+      '/api/v1/enrollment-stats/classes.pdf';
+  static const String enrollmentClassesXlsxEndpoint =
+      '/api/v1/enrollment-stats/classes.xlsx';
+
   /// Date du passage en « Non réinscrit » d'une année (R25, Q4).
   static String academicYearReenrollmentDeadlineEndpoint(String yearId) =>
       '/api/v1/academic-years/$yearId/reenrollment-deadline';
@@ -1154,7 +1168,9 @@ class AppConstants {
   // v200 (2026-12-14) : TDB Inscriptions v2 — `enrollments.recorded_at`,
   // l'instant de la confirmation au guichet, poussé avec l'agrégat. Colonne
   // nullable, aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 200;
+  // v201 (2026-12-14) : TDB Inscriptions v2 — `enrollment_dashboard_cache`,
+  // la photo hors ligne de la vue d'ensemble. Création pure. Palier d'école.
+  static const int offlineDbSchemaVersion = 201;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

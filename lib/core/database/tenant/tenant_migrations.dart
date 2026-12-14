@@ -13,6 +13,7 @@ import 'package:school_app_flutter/core/database/schema/evaluation_depot_schema.
 import 'package:school_app_flutter/core/database/schema/boutique_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/enrollment_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/results_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_journal_schema.dart';
 import 'package:school_app_flutter/core/database/schema/cote_saisie_schema.dart';
@@ -333,6 +334,11 @@ Future<void> migrateTenantDatabase(
     // guichet. Nullable, aucune reprise : une inscription confirmée avant ce
     // palier garde une heure inconnue.
     await _addColumnIfTable(db, 'enrollments', 'recorded_at');
+  }
+  if (upTo(201)) {
+    // TDB Inscriptions v2 (Q3) : la photo hors ligne de la vue d'ensemble.
+    // Création pure, sans reprise.
+    await _createTables(db, enrollmentDashboardCacheTables);
   }
 }
 
