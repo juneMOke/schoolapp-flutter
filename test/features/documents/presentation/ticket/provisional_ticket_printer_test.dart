@@ -13,6 +13,7 @@ import 'package:printing/printing.dart';
 // entièrement non testé.
 // ignore: implementation_imports
 import 'package:printing/src/interface.dart';
+import 'package:school_app_flutter/features/documents/data/ticket/ticket_pdf_fonts.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/documents/data/ticket/ticket_block_geometry.dart';
@@ -30,6 +31,13 @@ import 'package:school_app_flutter/core/money/money_bag.dart';
 /// d'impression, là où le rendu était auparavant fait AVANT l'appel plateforme
 /// et donc attrapable.
 void main() {
+  // Le ticket embarque sa police : chargée ici, hors de l'horloge simulée de
+  // `testWidgets`, où le chargement d'une ressource n'aboutit jamais.
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await TicketPdfFonts.load();
+  });
+
   late _FakePrinting printing;
   late _FakeTicketRepository repository;
 

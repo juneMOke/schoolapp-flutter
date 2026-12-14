@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:school_app_flutter/features/documents/data/ticket/ticket_block_geometry.dart';
+import 'package:school_app_flutter/features/documents/data/ticket/ticket_pdf_fonts.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_logo_band.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_receipt_model.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_line.dart';
@@ -20,10 +21,11 @@ import 'package:school_app_flutter/features/documents/domain/ticket/ticket_qr_ba
 ///    très longue produit une page unique très haute, ce qui est le comportement
 ///    naturel d'un rouleau. Sur une **feuille**, la hauteur est finie : la
 ///    contrainte tombe et `pw.MultiPage` redevient le bon outil.
-/// 2. **Police intégrée `courier`.** Le gabarit raisonne en colonnes de
-///    caractères : seule une chasse fixe garantit l'alignement. `courier` est
-///    embarquée dans le format PDF (encodage WinAnsi, accents français couverts)
-///    — aucun asset à déclarer, aucun chargement à faire.
+/// 2. **Police à chasse fixe EMBARQUÉE : Roboto Mono** ([TicketPdfFonts]). Le
+///    gabarit raisonne en colonnes de caractères : seule une chasse fixe
+///    garantit l'alignement. Jamais les polices intégrées au format
+///    (`Courier`) : la machine les fournit à l'affichage, et un poste mis à
+///    jour a cessé de dessiner le Courier maigre — cf. [TicketPdfFonts].
 /// 3. Le contenu vient **entièrement** de [TicketTextLayout]. Ce renderer ne
 ///    décide d'aucune mise en page : c'est ce qui rend le critère d'acceptation
 ///    de l'ADR — même contenu textuel entre les deux sorties — vérifiable par
@@ -135,8 +137,8 @@ abstract final class PdfTicketRenderer {
 
   /// Même rendu, à partir de lignes **attribuées**.
   ///
-  /// Le gras y est rendu par `Courier-Bold`, qui a **exactement la chasse de
-  /// Courier** (600/1000) : le corps dérivé par `TicketBlockGeometry` reste
+  /// Le gras y est rendu par Roboto Mono gras, qui a **exactement la chasse du
+  /// maigre** (1229/2048) : le corps dérivé par `TicketBlockGeometry` reste
   /// juste, et aucune ligne ne se replie parce qu'on l'a emphatisée. C'est la
   /// contrepartie exacte de `ESC E` sur la thermique — même papier, mêmes
   /// colonnes.
@@ -164,6 +166,7 @@ abstract final class PdfTicketRenderer {
     int copies = 1,
   }) async {
     final document = pw.Document();
+    final fonts = TicketPdfFonts.ready ?? await TicketPdfFonts.load();
     final band = (logoBand != null && logoBand.isUsable) ? logoBand : null;
 
     // Un `addPage` par exemplaire : chacun ouvre une page neuve, si bien que
@@ -172,9 +175,9 @@ abstract final class PdfTicketRenderer {
     for (final lines in tickets) {
       for (var i = 0; i < (copies < 1 ? 1 : copies); i++) {
         if (format.height.isInfinite) {
-          _addRollPage(document, lines, format, band);
+          _addRollPage(document, lines, format, band, fonts);
         } else {
-          _addSheetPages(document, lines, format, cutNotice, band);
+          _addSheetPages(document, lines, format, cutNotice, band, fonts);
         }
       }
     }
@@ -225,12 +228,13 @@ abstract final class PdfTicketRenderer {
     List<TicketLine> lines,
     PdfPageFormat format,
     TicketLogoBand? band,
+    TicketPdfFonts fonts,
   ) {
     final size = TicketBlockGeometry.fontSizeFor(
       TicketBlockGeometry.textWidthFor(format),
     );
-    final style = _textStyle(size);
-    final boldStyle = _textStyle(size, bold: true);
+    final style = _textStyle(size, fonts.regular);
+    final boldStyle = _textStyle(size, fonts.bold);
 
     document.addPage(
       pw.Page(
@@ -262,12 +266,13 @@ abstract final class PdfTicketRenderer {
     PdfPageFormat format,
     String? cutNotice,
     TicketLogoBand? band,
+    TicketPdfFonts fonts,
   ) {
     final block = TicketBlockGeometry.blockWidthFor(format);
     final textWidth = TicketBlockGeometry.textWidthFor(format);
     final size = TicketBlockGeometry.fontSizeFor(textWidth);
-    final style = _textStyle(size);
-    final boldStyle = _textStyle(size, bold: true);
+    final style = _textStyle(size, fonts.regular);
+    final boldStyle = _textStyle(size, fonts.bold);
     final padding = (block - textWidth) / 2;
     final framed = TicketBlockGeometry.hasPaperToCut(format);
     final notice = framed ? cutNotice?.trim() : null;
@@ -404,14 +409,11 @@ abstract final class PdfTicketRenderer {
 
   // ── Communs ────────────────────────────────────────────────────────────────
 
-  /// Le style d'une ligne. **`Courier-Bold` a la chasse de `Courier`**, donc le
-  /// gras ne déplace aucune colonne — c'est la raison pour laquelle il est le
-  /// seul attribut admis ici.
-  static pw.TextStyle _textStyle(double size, {bool bold = false}) =>
-      pw.TextStyle(
-        font: bold ? pw.Font.courierBold() : pw.Font.courier(),
-        fontSize: size,
-      );
+  /// Le style d'une ligne. **Roboto Mono gras a la chasse du maigre**, donc
+  /// le gras ne déplace aucune colonne — c'est la raison pour laquelle il est
+  /// le seul attribut admis ici.
+  static pw.TextStyle _textStyle(double size, pw.Font font) =>
+      pw.TextStyle(font: font, fontSize: size);
 
   static pw.Widget _line(
     TicketLine line,
