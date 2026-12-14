@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -107,6 +108,22 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
     cubit.load(query);
   }
 
+  /// Un filtre Arriérés sans le droit `finance.charge.read` répond 403
+  /// (venu d'une adresse partagée, par exemple) : il quitte l'adresse, et
+  /// la liste se relit sans lui.
+  void _dropForbiddenArrears(StudentDirectoryState state) {
+    if (state.status != StudentDirectoryStatus.failure ||
+        state.failure is! UnauthorizedFailure ||
+        state.query.arrears == null) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.filter.arrears != null) {
+        widget.onFilter(widget.filter.withoutArrears());
+      }
+    });
+  }
+
   void _onSearch(String value) {
     _debounce?.cancel();
     _debounce = Timer(AppConstants.enrollmentDirectorySearchDebounce, () {
@@ -156,6 +173,7 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = context.watch<StudentDirectoryCubit>().state;
+    _dropForbiddenArrears(state);
     final cubit = context.read<StudentDirectoryCubit>();
     final exportable = (state.page?.totalElements ?? 0) > 0;
     const tone = AppColors.bleuArdoise;
@@ -172,6 +190,10 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
       ],
     );
     final names = {for (final c in widget.classes) c.id: c.name};
+    // Sans le droit de voir les arriérés, la colonne n'est pas servie :
+    // le filtre Arriérés n'est pas proposé.
+    final arrearsOffered =
+        widget.arrears == true && (state.page?.arrearsServed ?? true);
     final chips = insTdbChips(
       widget.filter,
       l10n,
@@ -194,7 +216,7 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
           InsTdbStudentsFilters(
             filter: widget.filter,
             classes: widget.classes,
-            arrears: widget.arrears == true,
+            arrears: arrearsOffered,
             search: _search,
             onSearch: _onSearch,
             onChanged: widget.onFilter,
