@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/documents/data/utils/content_disposition_parser.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/reenrollment_overview.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/student_directory.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/recouvrement/data/export_bytes_guard.dart';
@@ -72,10 +73,18 @@ class EnrollmentDirectoryApi {
     );
   }
 
-  /// Classeur des élèves de l'an dernier en attente de réinscription (R31).
-  Future<CashReportFile> pendingReenrollmentXlsx() async {
+  /// Classeur des élèves de l'an dernier en attente de réinscription (R31) ;
+  /// avec [query], le statut et la classe de la liste à l'écran (sans page).
+  Future<CashReportFile> pendingReenrollmentXlsx([
+    PendingReenrollmentQuery? query,
+  ]) async {
     final response = await _dio.get<List<int>>(
       AppConstants.enrollmentReenrollmentPendingXlsxEndpoint,
+      queryParameters: query == null
+          ? null
+          : ({...query.toQuery()}
+              ..remove('page')
+              ..remove('size')),
       options: Options(
         extra: _extras,
         responseType: ResponseType.bytes,

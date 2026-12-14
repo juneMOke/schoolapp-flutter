@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_overview_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_reenrollment_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_rhythm_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/directory/student_directory_cubit.dart';
 
@@ -22,12 +23,14 @@ class _InsTdbScopeState extends State<InsTdbScope> {
   late final EnrollmentOverviewCubit _overview = _getIt();
   late final EnrollmentRhythmCubit _rhythm = _getIt();
   late final StudentDirectoryCubit _directory = _getIt();
+  late final EnrollmentReenrollmentCubit _reenrollment = _getIt();
 
   @override
   void dispose() {
     _overview.close();
     _rhythm.close();
     _directory.close();
+    _reenrollment.close();
     super.dispose();
   }
 
@@ -37,6 +40,7 @@ class _InsTdbScopeState extends State<InsTdbScope> {
       BlocProvider.value(value: _overview),
       BlocProvider.value(value: _rhythm),
       BlocProvider.value(value: _directory),
+      BlocProvider.value(value: _reenrollment),
     ],
     child: widget.child,
   );

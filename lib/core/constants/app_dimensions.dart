@@ -417,6 +417,16 @@ class AppDimensions {
   // Tableau de bord Inscriptions v2 · liste nominative (spec §4.5 E).
   static const insTdbFilterMin = 150.0;
   static const insTdbColEye = 64.0;
+
+  // Tableau de bord Inscriptions v2 · réinscription (spec §4.5 F).
+  static const insTdbReRing = 104.0;
+  static const insTdbReRingStroke = 12.0;
+  static const insTdbReRingLabel = 26.0;
+  static const insTdbReBar = 10.0;
+  static const insTdbReMarker = 18.0;
+  static const insTdbReSituationLabel = 170.0;
+  static const insTdbReClassLabel = 230.0;
+  static const insTdbReClassDetail = 150.0;
   static const insTdbRhythmChartHeight = 280.0;
   static const insTdbRhythmChartHeightCompact = 220.0;
   static const insTdbFigureValue = 24.0;

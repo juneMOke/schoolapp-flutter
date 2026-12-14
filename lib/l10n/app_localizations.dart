@@ -48769,6 +48769,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No class'**
   String get insTdbNoClass;
+
+  /// No description provided for @insTdbReRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolment rate'**
+  String get insTdbReRateTitle;
+
+  /// No description provided for @insTdbReRateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students of {previous} back in {current}'**
+  String insTdbReRateSubtitle(String previous, String current);
+
+  /// No description provided for @insTdbReCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'D – {days}'**
+  String insTdbReCountdown(int days);
+
+  /// No description provided for @insTdbReToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get insTdbReToday;
+
+  /// No description provided for @insTdbRePassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch done'**
+  String get insTdbRePassed;
+
+  /// No description provided for @insTdbReCountdownText.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}, students still pending will automatically become “Not re-enrolled”. Adjourned students will not.'**
+  String insTdbReCountdownText(String date);
+
+  /// No description provided for @insTdbRePassedText.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}, students still pending became “Not re-enrolled”. Adjourned students did not.'**
+  String insTdbRePassedText(String date);
+
+  /// No description provided for @insTdbReNoDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'No date is set for the switch to “Not re-enrolled”.'**
+  String get insTdbReNoDeadline;
+
+  /// No description provided for @insTdbReRateA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of last year’s students re-enrolled'**
+  String insTdbReRateA11y(int percent);
+
+  /// No description provided for @insTdbReSituationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where last year’s students stand'**
+  String get insTdbReSituationsTitle;
+
+  /// No description provided for @insTdbReSituationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Each expected student is in exactly one of these three situations.'**
+  String get insTdbReSituationsSubtitle;
+
+  /// No description provided for @insTdbReExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get insTdbReExpected;
+
+  /// No description provided for @insTdbReExpectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'students of {previous}, final class excluded'**
+  String insTdbReExpectedHint(String previous);
+
+  /// No description provided for @insTdbReReenrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolled'**
+  String get insTdbReReenrolled;
+
+  /// No description provided for @insTdbReReenrolledHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of expected'**
+  String insTdbReReenrolledHint(int percent);
+
+  /// No description provided for @insTdbRePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet re-enrolled'**
+  String get insTdbRePending;
+
+  /// No description provided for @insTdbReNotReenrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not re-enrolled'**
+  String get insTdbReNotReenrolled;
+
+  /// No description provided for @insTdbReToChaseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'to follow up'**
+  String get insTdbReToChaseHint;
+
+  /// No description provided for @insTdbReAdjourned.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjourned'**
+  String get insTdbReAdjourned;
+
+  /// No description provided for @insTdbReAdjournedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'second session · counted apart'**
+  String get insTdbReAdjournedHint;
+
+  /// No description provided for @insTdbReClassesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolment by class'**
+  String get insTdbReClassesTitle;
+
+  /// No description provided for @insTdbReClassesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year’s class, this year’s target class. Green from 80%, red below 60%. Tap a class to see its students to follow up.'**
+  String get insTdbReClassesSubtitle;
+
+  /// No description provided for @insTdbReClassRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'{reenrolled}/{expected}'**
+  String insTdbReClassRatio(int reenrolled, int expected);
+
+  /// No description provided for @insTdbReClassToChase.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to follow up'**
+  String insTdbReClassToChase(int count);
+
+  /// No description provided for @insTdbReClassAdjourned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 adjourned} other{{count} adjourned}}'**
+  String insTdbReClassAdjourned(int count);
+
+  /// No description provided for @insTdbReNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class last year'**
+  String get insTdbReNoClass;
+
+  /// No description provided for @insTdbReClassA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}, to {to}: {percent}% re-enrolled, {detail}'**
+  String insTdbReClassA11y(String from, String to, int percent, String detail);
+
+  /// No description provided for @insTdbRePendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To follow up'**
+  String get insTdbRePendingTitle;
+
+  /// No description provided for @insTdbRePendingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No student} =1{1 student} other{{shown} students}} · {status}'**
+  String insTdbRePendingSubtitle(int count, String shown, String status);
+
+  /// No description provided for @insTdbRePendingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'not yet re-enrolled'**
+  String get insTdbRePendingStatus;
+
+  /// No description provided for @insTdbReNotReenrolledStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'not re-enrolled'**
+  String get insTdbReNotReenrolledStatus;
+
+  /// No description provided for @insTdbRePendingInClass.
+  ///
+  /// In en, this message translates to:
+  /// **'{text} · {className}'**
+  String insTdbRePendingInClass(String text, String className);
+
+  /// No description provided for @insTdbReOpenModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Re-enrolment'**
+  String get insTdbReOpenModule;
+
+  /// No description provided for @insTdbRePendingPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet re-enrolled'**
+  String get insTdbRePendingPill;
+
+  /// No description provided for @insTdbReNotReenrolledPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Not re-enrolled'**
+  String get insTdbReNotReenrolledPill;
+
+  /// No description provided for @insTdbRePendingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} in {year} → {target}'**
+  String insTdbRePendingLine(String level, String year, String target);
+
+  /// No description provided for @insTdbRePendingLineNoTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} in {year}'**
+  String insTdbRePendingLineNoTarget(String level, String year);
+
+  /// No description provided for @insTdbRePendingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No student to follow up.'**
+  String get insTdbRePendingEmpty;
+
+  /// No description provided for @insTdbRePendingEmptyClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No student to follow up in this class.'**
+  String get insTdbRePendingEmptyClass;
+
+  /// No description provided for @insTdbRePendingExportRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Students to follow up'**
+  String get insTdbRePendingExportRef;
 }
 
 class _AppLocalizationsDelegate

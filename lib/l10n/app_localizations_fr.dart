@@ -32745,4 +32745,171 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get insTdbNoClass => 'Sans classe';
+
+  @override
+  String get insTdbReRateTitle => 'Taux de réinscription';
+
+  @override
+  String insTdbReRateSubtitle(String previous, String current) {
+    return 'Anciens élèves de $previous revenus en $current';
+  }
+
+  @override
+  String insTdbReCountdown(int days) {
+    return 'J – $days';
+  }
+
+  @override
+  String get insTdbReToday => 'Aujourd’hui';
+
+  @override
+  String get insTdbRePassed => 'Passage effectué';
+
+  @override
+  String insTdbReCountdownText(String date) {
+    return 'Le $date, les élèves encore en attente passeront automatiquement en « Non réinscrit ». Les ajournés n’y passent pas.';
+  }
+
+  @override
+  String insTdbRePassedText(String date) {
+    return 'Le $date, les élèves encore en attente sont passés en « Non réinscrit ». Les ajournés n’y sont pas passés.';
+  }
+
+  @override
+  String get insTdbReNoDeadline =>
+      'Aucune date de passage en « Non réinscrit » n’est fixée.';
+
+  @override
+  String insTdbReRateA11y(int percent) {
+    return '$percent % des anciens élèves réinscrits';
+  }
+
+  @override
+  String get insTdbReSituationsTitle => 'Où en sont les anciens élèves';
+
+  @override
+  String get insTdbReSituationsSubtitle =>
+      'Chaque élève attendu est dans une seule de ces trois situations.';
+
+  @override
+  String get insTdbReExpected => 'Attendus';
+
+  @override
+  String insTdbReExpectedHint(String previous) {
+    return 'élèves de $previous, hors dernière classe';
+  }
+
+  @override
+  String get insTdbReReenrolled => 'Réinscrits';
+
+  @override
+  String insTdbReReenrolledHint(int percent) {
+    return '$percent % des attendus';
+  }
+
+  @override
+  String get insTdbRePending => 'Pas encore réinscrits';
+
+  @override
+  String get insTdbReNotReenrolled => 'Non réinscrits';
+
+  @override
+  String get insTdbReToChaseHint => 'à relancer';
+
+  @override
+  String get insTdbReAdjourned => 'Ajournés';
+
+  @override
+  String get insTdbReAdjournedHint => 'seconde session · comptés à part';
+
+  @override
+  String get insTdbReClassesTitle => 'Réinscription par classe';
+
+  @override
+  String get insTdbReClassesSubtitle =>
+      'Classe de l’an dernier, classe visée cette année. Vert dès 80 %, rouge sous 60 %. Touchez une classe pour voir ses élèves à relancer.';
+
+  @override
+  String insTdbReClassRatio(int reenrolled, int expected) {
+    return '$reenrolled/$expected';
+  }
+
+  @override
+  String insTdbReClassToChase(int count) {
+    return '$count à relancer';
+  }
+
+  @override
+  String insTdbReClassAdjourned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ajournés',
+      one: '1 ajourné',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbReNoClass => 'Sans classe l’an dernier';
+
+  @override
+  String insTdbReClassA11y(String from, String to, int percent, String detail) {
+    return '$from, vers $to : $percent % réinscrits, $detail';
+  }
+
+  @override
+  String get insTdbRePendingTitle => 'À relancer';
+
+  @override
+  String insTdbRePendingSubtitle(int count, String shown, String status) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown élèves',
+      one: '1 élève',
+      zero: 'Aucun élève',
+    );
+    return '$_temp0 · $status';
+  }
+
+  @override
+  String get insTdbRePendingStatus => 'pas encore réinscrit';
+
+  @override
+  String get insTdbReNotReenrolledStatus => 'non réinscrit';
+
+  @override
+  String insTdbRePendingInClass(String text, String className) {
+    return '$text · $className';
+  }
+
+  @override
+  String get insTdbReOpenModule => 'Ouvrir la Réinscription';
+
+  @override
+  String get insTdbRePendingPill => 'Pas encore réinscrit';
+
+  @override
+  String get insTdbReNotReenrolledPill => 'Non réinscrit';
+
+  @override
+  String insTdbRePendingLine(String level, String year, String target) {
+    return '$level en $year → $target';
+  }
+
+  @override
+  String insTdbRePendingLineNoTarget(String level, String year) {
+    return '$level en $year';
+  }
+
+  @override
+  String get insTdbRePendingEmpty => 'Aucun élève à relancer.';
+
+  @override
+  String get insTdbRePendingEmptyClass =>
+      'Aucun élève à relancer dans cette classe.';
+
+  @override
+  String get insTdbRePendingExportRef => 'Élèves à relancer';
 }

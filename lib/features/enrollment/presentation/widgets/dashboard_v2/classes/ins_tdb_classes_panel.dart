@@ -2,16 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_classes_table.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/classes/ins_tdb_classes_cells.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/classes/ins_tdb_classes_table.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/classes/ins_tdb_row_layout.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/ins_tdb_soft_button.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -70,7 +69,11 @@ class _InsTdbClassesPanelState extends State<InsTdbClassesPanel> {
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.sm,
       children: [
-        _FoldAllButton(open: _allOpen, onPressed: _toggleAll),
+        InsTdbSoftButton(
+          icon: _allOpen ? Icons.expand_less : Icons.expand_more,
+          label: _allOpen ? l10n.insTdbCollapseAll : l10n.insTdbExpandAll,
+          onPressed: _toggleAll,
+        ),
         EteeloExportButton.pdf(
           tooltip: reason,
           onPressed: widget.offline
@@ -136,37 +139,3 @@ extension on Set<String> {
 }
 
 /// « Tout déplier » / « Tout replier » : un bouton gris arrondi (§4.5 C).
-class _FoldAllButton extends StatelessWidget {
-  final bool open;
-  final VoidCallback onPressed;
-
-  const _FoldAllButton({required this.open, required this.onPressed});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return OutlinedButton.icon(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.textPrimary,
-        backgroundColor: AppColors.surfaceAlt,
-        side: const BorderSide(color: AppColors.border),
-        // La taille des boutons d'export voisins : 36 à l'œil, 48 au doigt.
-        minimumSize: const Size(0, AppDimensions.exportButtonHeight),
-        tapTargetSize: MaterialTapTargetSize.padded,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimensions.exportButtonRadius),
-        ),
-        textStyle: AppTypography.labelMedium.copyWith(
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      icon: Icon(
-        open ? Icons.expand_less : Icons.expand_more,
-        size: AppSpacing.lg,
-      ),
-      label: Text(open ? l10n.insTdbCollapseAll : l10n.insTdbExpandAll),
-    );
-  }
-}

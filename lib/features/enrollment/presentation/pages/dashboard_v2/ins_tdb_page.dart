@@ -2,11 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
-import 'package:school_app_flutter/core/constants/menu_constants.dart';
-import 'package:school_app_flutter/core/di/injection.dart';
-import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_dashboard_repository.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/ins_tdb_export.dart';
-import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
@@ -14,16 +9,13 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_overview_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_reenrollment_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/pages/dashboard_v2/ins_tdb_page_actions.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/pages/dashboard_v2/ins_tdb_tab_body.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/directory/student_directory_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_rhythm_cubit.dart';
-import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_address.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_points.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/ins_tdb_overview_tab.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/students/ins_tdb_students_tab.dart';
-import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
-import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/banner/ins_tdb_banner.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/banner/ins_tdb_head.dart';
 
@@ -65,7 +57,10 @@ class _InsTdbPageState extends State<InsTdbPage> {
     final year = _year(context);
     if (year == null) return;
     final directory = context.read<StudentDirectoryCubit>();
+    final reenrollment = context.read<EnrollmentReenrollmentCubit>();
     await Future.wait([
+      if (address.view == InsTdbView.reenrollment || reenrollment.state.loaded)
+        reenrollment.load(force: force),
       if (force && directory.state.status != StudentDirectoryStatus.initial)
         directory.retry(),
       context.read<EnrollmentOverviewCubit>().load(year),
@@ -83,22 +78,12 @@ class _InsTdbPageState extends State<InsTdbPage> {
     if (periodChanged) {
       context.read<EnrollmentRhythmCubit>().select(next.period);
     }
+    if (next.view == InsTdbView.reenrollment) {
+      context.read<EnrollmentReenrollmentCubit>().load();
+    }
   }
 
   void _showView(InsTdbView view) => _apply(address.copyWith(view: view));
-
-  /// L'effectif par classe entier, composé par le serveur (§7).
-  void _exportClasses(CashReportFormat format) {
-    final l10n = AppLocalizations.of(context)!;
-    final repository = getIt<EnrollmentDashboardRepository>();
-    openInsTdbExport(
-      context,
-      title: l10n.insTdbClassesTitle,
-      reference: l10n.insTdbClassesExportRef,
-      format: format,
-      loader: repository.classesExport,
-    );
-  }
 
   /// Un point « À traiter » (I2) : l'onglet Élèves filtré, l'onglet
   /// Réinscription, ou Première inscription ▸ Brouillons à terminer.
@@ -109,37 +94,9 @@ class _InsTdbPageState extends State<InsTdbPage> {
       case InsTdbReenrollmentTarget():
         _showView(InsTdbView.reenrollment);
       case InsTdbDraftsTarget():
-        EnrollmentListLaunch.maybe?.requestDossier(DossierFilter.drafts);
-        context.read<NavigationBloc>().add(
-          SubMenuItemSelected(
-            menuId: MenuConstants.inscriptionsMenuId,
-            subMenuId: MenuConstants.preInscriptionsId,
-            title: AppLocalizations.of(context)!.subMenuPreRegistrations,
-          ),
-        );
+        InsTdbPageActions.openDrafts(context);
     }
   }
-
-  /// E · liste nominative, sur les filtres de l'adresse.
-  Widget _students(bool narrow) =>
-      BlocBuilder<EnrollmentOverviewCubit, EnrollmentOverviewState>(
-        buildWhen: (p, c) => p.overview != c.overview,
-        builder: (context, state) {
-          final overview = state.overview;
-          return InsTdbStudentsTab(
-            filter: address.students,
-            arrears: overview?.arrearsAvailable,
-            total: overview?.headcount.total,
-            classes: [
-              for (final cycle in overview?.classes.cycles ?? const [])
-                for (final c in cycle.classes)
-                  (id: c.classroomId, name: c.name),
-            ],
-            compact: narrow,
-            onFilter: (filter) => _apply(address.copyWith(students: filter)),
-          );
-        },
-      );
 
   @override
   Widget build(BuildContext context) {
@@ -174,25 +131,18 @@ class _InsTdbPageState extends State<InsTdbPage> {
                       onRetry: () => _load(force: true),
                     ),
                     const SizedBox(height: AppSpacing.sectionGap),
-                    // L'onglet Réinscription arrive avec son lot (L9).
-                    if (address.view == InsTdbView.students) _students(narrow),
-                    if (address.view == InsTdbView.overview)
-                      InsTdbOverviewTab(
-                        compact: narrow,
-                        onOpen: _open,
-                        onExportClasses: _exportClasses,
-                        onPeriod: (period) =>
-                            _apply(address.copyWith(period: period)),
-                        onRetryRhythm: () => context
-                            .read<EnrollmentRhythmCubit>()
-                            .select(address.period, force: true),
-                        yearStart: context
-                            .read<AcademicYearContextBloc>()
-                            .state
-                            .context
-                            ?.academicYear
-                            .startDate,
-                      ),
+                    InsTdbTabBody(
+                      address: address,
+                      narrow: narrow,
+                      onOpen: _open,
+                      onPeriod: (period) =>
+                          _apply(address.copyWith(period: period)),
+                      onRetryRhythm: () => context
+                          .read<EnrollmentRhythmCubit>()
+                          .select(address.period, force: true),
+                      onFilter: (filter) =>
+                          _apply(address.copyWith(students: filter)),
+                    ),
                   ],
                 );
               },

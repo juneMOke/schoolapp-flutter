@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/reenrollment_overview.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/enrollment/data/datasources/enrollment_directory_api.dart';
@@ -28,8 +29,9 @@ class _Repo implements EnrollmentDirectoryRepository {
   ) => throw UnimplementedError();
 
   @override
-  Future<Either<Failure, CashReportFile>> pendingReenrollmentXlsx() =>
-      throw UnimplementedError();
+  Future<Either<Failure, CashReportFile>> pendingReenrollmentXlsx([
+    PendingReenrollmentQuery? query,
+  ]) => throw UnimplementedError();
 
   @override
   Future<Either<Failure, Unit>> setReenrollmentDeadline(
