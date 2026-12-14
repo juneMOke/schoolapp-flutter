@@ -2,10 +2,10 @@ name: Flutter CI
 
 on:
   push:
-    branches: [ main, master, develop, 'feature/**', 'fix/**' ]
+    branches: [ main, master, develop, 'feature/**', 'fix/**', v2 ]
     paths-ignore: [ '**.md' ]
   pull_request:
-    branches: [ main, master, develop ]
+    branches: [ main, master, develop, v2 ]
     paths-ignore: [ '**.md' ]
 
 # Un nouveau push sur une PR annule le run en cours de cette PR : seul le

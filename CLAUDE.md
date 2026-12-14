@@ -59,6 +59,39 @@ Si `build_runner` casse : `flutter clean` puis relancer (cf. AGENTS.md §"When B
     sur les mêmes paramètres ; le PDF d'une liste nominative est composé par
     le serveur, jamais sur l'appareil.
 
+## Branche `v2` — refonte (décidée le 2026-12-14)
+
+La v2 (refonte d'écrans, de parcours et de certains contrats) se construit sur
+la branche longue `v2`, en front **et** en back (même nom des deux côtés).
+Elle n'est exposée à aucun utilisateur avant la bascule.
+
+1. **`main` = prod, figée** — n'y entrent que les correctifs majeurs.
+   Tout correctif fusionné dans `main` est fusionné dans `v2` **le jour même**
+   (`git merge`, jamais de rebase de `v2`).
+2. **Chantiers** — `feat/v2-<sujet>` partent de `v2` et y reviennent par PR
+   (base `v2`, jamais `main`). Le gabarit et les règles non-négociables
+   ci-dessus valent aussi en v2.
+3. **Paliers de base hors ligne séparés** — `main` garde la suite v101, v102…
+   (correctifs seulement) ; la v2 démarre à **v200**
+   (`AppConstants.offlineDbSchemaVersion`). Le passage v1 → v2 est une
+   **migration de bascule** testée sur une copie de vraie base de tablette,
+   pas seulement sur une base neuve. Côté back, plage Flyway réservée à la v2
+   (cf. CLAUDE.md du back).
+4. **Contrats** — un contrat v2 par chantier, figé avant de coder ; chaque
+   contrat liste ce qu'il **casse** par rapport à la v1 (pour préparer la
+   bascule). Les contrats v1 ne sont pas modifiés depuis `v2`.
+5. **Bascule — invariants money-grade** : la v2 vide l'outbox v1 avant de
+   migrer (ou refuse de démarrer tant qu'elle ne l'est pas) ; le back expose
+   une version minimale d'app, en dessous l'app demande la mise à jour au lieu
+   d'appeler des routes disparues. **À trancher** : le back v2 accepte-t-il
+   encore la v1 quelques jours, ou bascule forcée (tous les postes à jour
+   avant l'ouverture) ?
+6. **Environnements** — aucun build v2 sur les canaux de mise à jour
+   staging/prod : back v2 + base v2 dédiés (staging-v2), canal de MAJ propre,
+   et pour la recette une variante d'app distincte (identifiant d'app, base
+   locale) installable à côté de la v1. Ne jamais lancer `build_*` /
+   `release_prod` vers staging ou prod depuis la ref `v2`.
+
 ## Modules (`lib/features/`)
 
 | Module | Rôle | Spécificités |
