@@ -37,6 +37,11 @@ class ReenrollmentBatchDao {
     required String? authorId,
     required int nowMs,
   }) => _db.transaction((txn) async {
+    // Une seule heure de guichet pour tout le lot : celle de sa confirmation.
+    final recordedAt = DateTime.fromMillisecondsSinceEpoch(
+      nowMs,
+      isUtc: true,
+    ).toIso8601String();
     final kept = <ReenrollmentBatchLine>[];
     for (final line in lines) {
       final existing = await txn.query(
@@ -89,7 +94,7 @@ class ReenrollmentBatchDao {
             'batchId': batchId,
             'targetAcademicYearId': targetAcademicYearId,
             'authorId': ?authorId,
-            'lines': [for (final l in chunk) l.toWire()],
+            'lines': [for (final l in chunk) l.toWire(recordedAt: recordedAt)],
           }),
           schoolId: schoolId,
           createdAt: nowMs,

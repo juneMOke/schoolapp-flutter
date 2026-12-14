@@ -606,6 +606,15 @@ class EnrollmentDraftDao {
         }
       }
 
+      // L'instant de la confirmation au guichet (TDB v2, contrat §1), posé
+      // une seule fois : un instant déjà là n'est jamais déplacé.
+      final recordedAt =
+          enrollment.recordedAt ??
+          DateTime.fromMillisecondsSinceEpoch(
+            nowMs,
+            isUtc: true,
+          ).toIso8601String();
+
       // Bascule élève + inscription.
       await txn.update(
         'students',
@@ -619,6 +628,7 @@ class EnrollmentDraftDao {
           'sync_status': SyncState.pendingSync.dbValue,
           'updated_at': nowMs,
           'status': ?finalStatus,
+          'recorded_at': recordedAt,
         },
         where: 'id = ?',
         whereArgs: [enrollmentId],
@@ -627,12 +637,11 @@ class EnrollmentDraftDao {
       // Outbox : le payload doit porter le statut POST-bascule (`finalStatus`
       // écrase `status` dans la ligne juste au-dessus) — `enrollment` a été lu
       // avant l'UPDATE et resterait périmé si on le poussait tel quel.
-      final outboxEnrollment = finalStatus == null
-          ? enrollment
-          : EnrollmentLocalModel.fromMap({
-              ...eRows.first,
-              'status': finalStatus,
-            });
+      final outboxEnrollment = EnrollmentLocalModel.fromMap({
+        ...eRows.first,
+        'status': ?finalStatus,
+        'recorded_at': recordedAt,
+      });
 
       // Outbox : 1 agrégat = 1 entrée, id déterministe (idempotence re-confirm).
       await enqueueEnrollmentAggregate(

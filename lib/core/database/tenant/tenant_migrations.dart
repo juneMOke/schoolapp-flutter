@@ -327,6 +327,13 @@ Future<void> migrateTenantDatabase(
     // paiement. Création pure ; leurs flux partent de zéro.
     await _createTables(db, recoveryFollowUpTables);
   }
+  // ── Branche v2 : les paliers repartent de 200 (cf. CLAUDE.md) ──────────────
+  if (upTo(200)) {
+    // TDB Inscriptions v2 (contrat §1) : l'instant de la confirmation au
+    // guichet. Nullable, aucune reprise : une inscription confirmée avant ce
+    // palier garde une heure inconnue.
+    await _addColumnIfTable(db, 'enrollments', 'recorded_at');
+  }
 }
 
 /// v96 — le doublon possible d'un versement (audit FAC-11,

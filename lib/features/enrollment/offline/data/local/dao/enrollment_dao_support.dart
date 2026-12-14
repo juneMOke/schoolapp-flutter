@@ -517,6 +517,7 @@ EnrollmentPayload enrollmentPayloadOf(
   transferReason: e.transferReason,
   cancellationReason: e.cancellationReason,
   reductionCodes: reductionCodes,
+  recordedAt: e.recordedAt,
 );
 
 /// Enfile **une** entrée outbox = l'agrégat inscription figé (student +

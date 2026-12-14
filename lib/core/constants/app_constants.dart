@@ -1150,7 +1150,11 @@ class AppConstants {
   // sont pris par les Bulletins et le tableau de bord Résultats. Palier d'école.
   // v100 (2026-12-09) : Recouvrement v3 — marques « à renvoyer » et promesses
   // de paiement, deux tables neuves. Palier d'école.
-  static const int offlineDbSchemaVersion = 100;
+  // ── Branche v2 (paliers à partir de 200) ──
+  // v200 (2026-12-14) : TDB Inscriptions v2 — `enrollments.recorded_at`,
+  // l'instant de la confirmation au guichet, poussé avec l'agrégat. Colonne
+  // nullable, aucune reprise. Palier d'école.
+  static const int offlineDbSchemaVersion = 200;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

@@ -49,6 +49,13 @@ class EnrollmentLocalModel {
   final int? syncedAt;
   final int updatedAt;
 
+  /// L'instant où le guichet a **confirmé** l'inscription (ISO-8601 UTC),
+  /// posé une seule fois, à la première confirmation : une re-confirmation ne
+  /// le déplace pas. C'est lui qui place l'inscription dans la tranche horaire
+  /// du rythme (TDB v2, contrat §1). `null` : brouillon, ou inscription
+  /// confirmée avant le palier v200 (« heure inconnue »).
+  final String? recordedAt;
+
   const EnrollmentLocalModel({
     required this.id,
     required this.studentId,
@@ -77,6 +84,7 @@ class EnrollmentLocalModel {
     this.syncError,
     this.syncedAt,
     this.updatedAt = 0,
+    this.recordedAt,
   });
 
   Map<String, Object?> toMap() => {
@@ -107,6 +115,7 @@ class EnrollmentLocalModel {
     'sync_error': syncError,
     'synced_at': syncedAt,
     'updated_at': updatedAt,
+    'recorded_at': recordedAt,
   };
 
   factory EnrollmentLocalModel.fromMap(Map<String, Object?> m) =>
@@ -140,6 +149,7 @@ class EnrollmentLocalModel {
         syncError: m['sync_error'] as String?,
         syncedAt: m['synced_at'] as int?,
         updatedAt: (m['updated_at'] as int?) ?? 0,
+        recordedAt: m['recorded_at'] as String?,
       );
 
   LocalEnrollment toEntity() => LocalEnrollment(
