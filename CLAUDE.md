@@ -90,9 +90,20 @@ Elle n'est exposée à aucun utilisateur avant la bascule.
 5. **Bascule — invariants money-grade** : la v2 vide l'outbox v1 avant de
    migrer (ou refuse de démarrer tant qu'elle ne l'est pas) ; le back expose
    une version minimale d'app, en dessous l'app demande la mise à jour au lieu
-   d'appeler des routes disparues. **À trancher** : le back v2 accepte-t-il
-   encore la v1 quelques jours, ou bascule forcée (tous les postes à jour
-   avant l'ouverture) ?
+   d'appeler des routes disparues.
+   **Coexistence (décidée le 2026-12-14)** : après la bascule, le back v2
+   sert encore la v1 pendant **quelques jours** (durée fixée dans le plan de
+   bascule), puis relève la version minimale. Conséquences pour chaque
+   contrat v2 :
+   - les routes v1 restent servies pendant la coexistence, et une entrée
+     d'outbox v1 qui arrive après la bascule est acceptée telle quelle
+     (jamais perdue, jamais rejouée deux fois) ;
+   - la synchro v1 (`/sync`) continue de livrer des données lisibles par une
+     tablette v1 : pas de valeur d'énum, d'état ou de champ obligatoire
+     nouveau qu'elle ne saurait pas lire — sinon le contrat dit comment le
+     back le replie pour la v1 ;
+   - les routes v1 ne sont retirées qu'après la coexistence, dans un lot
+     séparé.
 6. **Environnements** — aucun build v2 sur les canaux de mise à jour
    staging/prod : back v2 + base v2 dédiés (staging-v2), canal de MAJ propre,
    et pour la recette une variante d'app distincte (identifiant d'app, base
