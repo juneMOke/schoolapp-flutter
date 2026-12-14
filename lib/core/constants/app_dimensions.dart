@@ -413,6 +413,10 @@ class AppDimensions {
   static const insTdbRhythmSide = 300.0;
   static const insTdbRhythmHeadMin = 200.0;
   static const insTdbRhythmPastAlpha = 0.78;
+
+  // Tableau de bord Inscriptions v2 · liste nominative (spec §4.5 E).
+  static const insTdbFilterMin = 150.0;
+  static const insTdbColEye = 64.0;
   static const insTdbRhythmChartHeight = 280.0;
   static const insTdbRhythmChartHeightCompact = 220.0;
   static const insTdbFigureValue = 24.0;

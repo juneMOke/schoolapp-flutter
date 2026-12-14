@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_motion.dart';
+import 'package:school_app_flutter/core/components/results/results_filter_chip.dart';
 import 'package:school_app_flutter/core/components/results/results_segmented.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -96,7 +96,7 @@ class _ClassResultsFiltersBarState extends State<ClassResultsFiltersBar> {
     );
     final bucket = filters.bucket == null
         ? null
-        : _BucketChip(
+        : ResultsFilterChip(
             label: l10n.rclBucketChip(filters.bucket!),
             clearLabel: l10n.rclClearFilters,
             onClear: widget.onClearBucket,
@@ -150,34 +150,4 @@ class _ClassResultsFiltersBarState extends State<ClassResultsFiltersBar> {
       },
     );
   }
-}
-
-/// « Moyenne 40-49 % ✕ » : se soulève au survol ; la croix retire le filtre.
-class _BucketChip extends StatelessWidget {
-  final String label;
-  final String clearLabel;
-  final VoidCallback onClear;
-
-  const _BucketChip({
-    required this.label,
-    required this.clearLabel,
-    required this.onClear,
-  });
-
-  @override
-  Widget build(BuildContext context) => ResultsLift(
-    radius: AppDimensions.rtbChipRadius,
-    child: InputChip(
-      label: Text(label),
-      labelStyle: AppTextStyles.caption.copyWith(
-        color: AppColors.bleuProfond,
-        fontWeight: FontWeight.w600,
-      ),
-      backgroundColor: AppColors.rtbGroupSelectedSurface,
-      side: const BorderSide(color: AppColors.rtbGroupSelectedBorder),
-      onDeleted: onClear,
-      deleteButtonTooltipMessage: clearLabel,
-      materialTapTargetSize: MaterialTapTargetSize.padded,
-    ),
-  );
 }

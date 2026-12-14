@@ -48439,6 +48439,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{weekday} {date}'**
   String insTdbLongDayWithWeekday(String weekday, String date);
+
+  /// No description provided for @insTdbStudentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student list'**
+  String get insTdbStudentsTitle;
+
+  /// No description provided for @insTdbStudentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Most recently enrolled first · tap a student to open their file'**
+  String get insTdbStudentsHint;
+
+  /// No description provided for @insTdbStudentsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student · most recently enrolled first · tap a student to open their file} other{{shown} students · most recently enrolled first · tap a student to open their file}}'**
+  String insTdbStudentsSubtitle(int count, String shown);
+
+  /// No description provided for @insTdbStudentsSubtitleOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student of {total} · most recently enrolled first · tap a student to open their file} other{{shown} students of {total} · most recently enrolled first · tap a student to open their file}}'**
+  String insTdbStudentsSubtitleOf(int count, String shown, String total);
+
+  /// No description provided for @insTdbStudentsExportRef.
+  ///
+  /// In en, this message translates to:
+  /// **'List of enrolled students'**
+  String get insTdbStudentsExportRef;
+
+  /// No description provided for @insTdbSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get insTdbSearchLabel;
+
+  /// No description provided for @insTdbSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Student or guardian'**
+  String get insTdbSearchHint;
+
+  /// No description provided for @insTdbFilterClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get insTdbFilterClass;
+
+  /// No description provided for @insTdbFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get insTdbFilterType;
+
+  /// No description provided for @insTdbFilterGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex'**
+  String get insTdbFilterGender;
+
+  /// No description provided for @insTdbFilterDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get insTdbFilterDossier;
+
+  /// No description provided for @insTdbFilterMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get insTdbFilterMissing;
+
+  /// No description provided for @insTdbFilterGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get insTdbFilterGuardian;
+
+  /// No description provided for @insTdbFilterArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears'**
+  String get insTdbFilterArrears;
+
+  /// No description provided for @insTdbAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get insTdbAll;
+
+  /// No description provided for @insTdbAllFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get insTdbAllFeminine;
+
+  /// No description provided for @insTdbGenderGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get insTdbGenderGirl;
+
+  /// No description provided for @insTdbGenderBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get insTdbGenderBoy;
+
+  /// No description provided for @insTdbDossierComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get insTdbDossierComplete;
+
+  /// No description provided for @insTdbDossierIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get insTdbDossierIncomplete;
+
+  /// No description provided for @insTdbDossierDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get insTdbDossierDeactivated;
+
+  /// No description provided for @insTdbGuardianWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With guardian'**
+  String get insTdbGuardianWith;
+
+  /// No description provided for @insTdbGuardianWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian'**
+  String get insTdbGuardianWithout;
+
+  /// No description provided for @insTdbArrearsWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With arrears'**
+  String get insTdbArrearsWith;
+
+  /// No description provided for @insTdbArrearsUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get insTdbArrearsUpToDate;
+
+  /// No description provided for @insTdbChipSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'“{text}”'**
+  String insTdbChipSearch(String text);
+
+  /// No description provided for @insTdbChipGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get insTdbChipGirls;
+
+  /// No description provided for @insTdbChipBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get insTdbChipBoys;
+
+  /// No description provided for @insTdbChipComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete files'**
+  String get insTdbChipComplete;
+
+  /// No description provided for @insTdbChipIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Files to complete'**
+  String get insTdbChipIncomplete;
+
+  /// No description provided for @insTdbChipDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated students'**
+  String get insTdbChipDeactivated;
+
+  /// No description provided for @insTdbChipMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {gap}'**
+  String insTdbChipMissing(String gap);
+
+  /// No description provided for @insTdbChipToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled today'**
+  String get insTdbChipToday;
+
+  /// No description provided for @insTdbChipWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled this week'**
+  String get insTdbChipWeek;
+
+  /// No description provided for @insTdbChipMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled this month'**
+  String get insTdbChipMonth;
+
+  /// No description provided for @insTdbChipOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled since opening'**
+  String get insTdbChipOpening;
+
+  /// No description provided for @insTdbChipPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled in the period'**
+  String get insTdbChipPeriod;
+
+  /// No description provided for @insTdbChipOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled on {date}'**
+  String insTdbChipOn(String date);
+
+  /// No description provided for @insTdbChipRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled from {from} to {to}'**
+  String insTdbChipRange(String from, String to);
+
+  /// No description provided for @insTdbRemoveFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this filter'**
+  String get insTdbRemoveFilter;
+
+  /// No description provided for @insTdbClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get insTdbClearAll;
+
+  /// No description provided for @insTdbStudentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches these criteria. Remove a filter.'**
+  String get insTdbStudentsEmpty;
+
+  /// No description provided for @insTdbStudentsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} students'**
+  String insTdbStudentsRange(int from, int to, int total);
+
+  /// No description provided for @insTdbColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get insTdbColStudent;
+
+  /// No description provided for @insTdbColClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get insTdbColClassroom;
+
+  /// No description provided for @insTdbColType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get insTdbColType;
+
+  /// No description provided for @insTdbColGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get insTdbColGuardian;
+
+  /// No description provided for @insTdbColDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get insTdbColDossier;
+
+  /// No description provided for @insTdbOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}’s file'**
+  String insTdbOpenFile(String name);
+
+  /// No description provided for @insTdbEnrolledGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl · enrolled on {date}'**
+  String insTdbEnrolledGirl(String date);
+
+  /// No description provided for @insTdbEnrolledBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy · enrolled on {date}'**
+  String insTdbEnrolledBoy(String date);
+
+  /// No description provided for @insTdbEnrolledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled on {date}'**
+  String insTdbEnrolledOn(String date);
+
+  /// No description provided for @insTdbMissingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {list}'**
+  String insTdbMissingList(String list);
+
+  /// No description provided for @insTdbArrearsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears: {amount}'**
+  String insTdbArrearsLine(String amount);
+
+  /// No description provided for @insTdbNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class'**
+  String get insTdbNoClass;
 }
 
 class _AppLocalizationsDelegate

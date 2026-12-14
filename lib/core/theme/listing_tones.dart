@@ -140,4 +140,19 @@ class ListingTones {
 
   /// L'habillage d'une table de résultats de liste — la terre cuite.
   static DataTableTone get table => tableTone(zoneResultat);
+
+  /// La variante claire d'un tableau de bord (Inscriptions v2, liste
+  /// nominative) : bandeau terre cuite clair, libellés en terre cuite
+  /// assombrie, lignes blanches sans zébrure.
+  static DataTableTone get tableLight => DataTableTone(
+    header: DashboardTones.teinte(zoneResultat, _lightHeaderPercent),
+    headerInk: inkResultat,
+    headerInkSorted: inkResultat,
+    // Une zébrure entièrement transparente : la ligne ne se peint pas, le
+    // cadre reste visible de bout en bout.
+    zebra: AppColors.surfaceRaised.withValues(alpha: 0),
+    border: bordTeinte(zoneResultat, bordPercent),
+  );
+
+  static const int _lightHeaderPercent = 16;
 }

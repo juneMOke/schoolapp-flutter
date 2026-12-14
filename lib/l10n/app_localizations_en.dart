@@ -32322,4 +32322,213 @@ class AppLocalizationsEn extends AppLocalizations {
   String insTdbLongDayWithWeekday(String weekday, String date) {
     return '$weekday $date';
   }
+
+  @override
+  String get insTdbStudentsTitle => 'Student list';
+
+  @override
+  String get insTdbStudentsHint =>
+      'Most recently enrolled first · tap a student to open their file';
+
+  @override
+  String insTdbStudentsSubtitle(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown students · most recently enrolled first · tap a student to open their file',
+      one:
+          '1 student · most recently enrolled first · tap a student to open their file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbStudentsSubtitleOf(int count, String shown, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown students of $total · most recently enrolled first · tap a student to open their file',
+      one:
+          '1 student of $total · most recently enrolled first · tap a student to open their file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbStudentsExportRef => 'List of enrolled students';
+
+  @override
+  String get insTdbSearchLabel => 'Search';
+
+  @override
+  String get insTdbSearchHint => 'Student or guardian';
+
+  @override
+  String get insTdbFilterClass => 'Class';
+
+  @override
+  String get insTdbFilterType => 'Type';
+
+  @override
+  String get insTdbFilterGender => 'Sex';
+
+  @override
+  String get insTdbFilterDossier => 'File';
+
+  @override
+  String get insTdbFilterMissing => 'Missing';
+
+  @override
+  String get insTdbFilterGuardian => 'Guardian';
+
+  @override
+  String get insTdbFilterArrears => 'Arrears';
+
+  @override
+  String get insTdbAll => 'All';
+
+  @override
+  String get insTdbAllFeminine => 'All';
+
+  @override
+  String get insTdbGenderGirl => 'Girl';
+
+  @override
+  String get insTdbGenderBoy => 'Boy';
+
+  @override
+  String get insTdbDossierComplete => 'Complete';
+
+  @override
+  String get insTdbDossierIncomplete => 'To complete';
+
+  @override
+  String get insTdbDossierDeactivated => 'Deactivated';
+
+  @override
+  String get insTdbGuardianWith => 'With guardian';
+
+  @override
+  String get insTdbGuardianWithout => 'No guardian';
+
+  @override
+  String get insTdbArrearsWith => 'With arrears';
+
+  @override
+  String get insTdbArrearsUpToDate => 'Up to date';
+
+  @override
+  String insTdbChipSearch(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get insTdbChipGirls => 'Girls';
+
+  @override
+  String get insTdbChipBoys => 'Boys';
+
+  @override
+  String get insTdbChipComplete => 'Complete files';
+
+  @override
+  String get insTdbChipIncomplete => 'Files to complete';
+
+  @override
+  String get insTdbChipDeactivated => 'Deactivated students';
+
+  @override
+  String insTdbChipMissing(String gap) {
+    return 'Missing: $gap';
+  }
+
+  @override
+  String get insTdbChipToday => 'Enrolled today';
+
+  @override
+  String get insTdbChipWeek => 'Enrolled this week';
+
+  @override
+  String get insTdbChipMonth => 'Enrolled this month';
+
+  @override
+  String get insTdbChipOpening => 'Enrolled since opening';
+
+  @override
+  String get insTdbChipPeriod => 'Enrolled in the period';
+
+  @override
+  String insTdbChipOn(String date) {
+    return 'Enrolled on $date';
+  }
+
+  @override
+  String insTdbChipRange(String from, String to) {
+    return 'Enrolled from $from to $to';
+  }
+
+  @override
+  String get insTdbRemoveFilter => 'Remove this filter';
+
+  @override
+  String get insTdbClearAll => 'Clear all';
+
+  @override
+  String get insTdbStudentsEmpty =>
+      'No student matches these criteria. Remove a filter.';
+
+  @override
+  String insTdbStudentsRange(int from, int to, int total) {
+    return '$from–$to of $total students';
+  }
+
+  @override
+  String get insTdbColStudent => 'Student';
+
+  @override
+  String get insTdbColClassroom => 'Class';
+
+  @override
+  String get insTdbColType => 'Type';
+
+  @override
+  String get insTdbColGuardian => 'Guardian';
+
+  @override
+  String get insTdbColDossier => 'File';
+
+  @override
+  String insTdbOpenFile(String name) {
+    return 'Open $name’s file';
+  }
+
+  @override
+  String insTdbEnrolledGirl(String date) {
+    return 'Girl · enrolled on $date';
+  }
+
+  @override
+  String insTdbEnrolledBoy(String date) {
+    return 'Boy · enrolled on $date';
+  }
+
+  @override
+  String insTdbEnrolledOn(String date) {
+    return 'Enrolled on $date';
+  }
+
+  @override
+  String insTdbMissingList(String list) {
+    return 'Missing: $list';
+  }
+
+  @override
+  String insTdbArrearsLine(String amount) {
+    return 'Arrears: $amount';
+  }
+
+  @override
+  String get insTdbNoClass => 'No class';
 }

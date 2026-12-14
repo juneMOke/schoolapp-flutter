@@ -2,9 +2,10 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/student_directory.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 
-/// Les filtres de l'onglet Élèves qu'un point « À traiter » peut poser
-/// (I2, I3). Ils vivent dans l'adresse : un F5 retrouve la liste filtrée.
-/// Une valeur retouchée à la main est ignorée.
+/// Les filtres de l'onglet Élèves : ceux qu'un point « À traiter » pose
+/// (I2, I3), ceux qu'on choisit, et la recherche. Ils vivent dans
+/// l'adresse : un F5 retrouve la liste filtrée (Q2). Une valeur retouchée
+/// à la main est ignorée.
 class InsTdbStudentFilter extends Equatable {
   static const guardianParam = 'tuteur';
   static const dossierParam = 'dossier';
@@ -12,9 +13,18 @@ class InsTdbStudentFilter extends Equatable {
   static const arrearsParam = 'arrieres';
   static const classroomParam = 'classe';
   static const windowParam = 'inscrits';
+  static const searchParam = 'recherche';
+  static const typeParam = 'type';
+  static const genderParam = 'sexe';
+
+  /// Une recherche plus longue est coupée : l'adresse reste lisible.
+  static const searchMax = 80;
 
   static const keys = [
     windowParam,
+    searchParam,
+    typeParam,
+    genderParam,
     classroomParam,
     guardianParam,
     dossierParam,
@@ -48,6 +58,18 @@ class InsTdbStudentFilter extends Equatable {
       out[key] = value;
     }
     return out.containsKey('period') ? out : const {};
+  }
+
+  static const _typeWords = {
+    DirectoryType.newStudent: 'nouveau',
+    DirectoryType.formerStudent: 'ancien',
+  };
+
+  static const _genderWords = {'FEMALE': 'fille', 'MALE': 'garcon'};
+
+  static String _clip(String? q) {
+    final t = (q ?? '').trim();
+    return t.length > searchMax ? t.substring(0, searchMax) : t;
   }
 
   static const _guardianWords = {
@@ -84,8 +106,18 @@ class InsTdbStudentFilter extends Equatable {
   /// « Inscrits {période} » : la fenêtre du rythme (`studentsQuery`, I7).
   final Map<String, String> window;
 
+  /// « Élève ou tuteur ».
+  final String q;
+  final DirectoryType? type;
+
+  /// `FEMALE` ou `MALE`.
+  final String? gender;
+
   const InsTdbStudentFilter({
     this.window = const {},
+    this.q = '',
+    this.type,
+    this.gender,
     this.classroomId,
     this.guardian,
     this.dossier,
@@ -97,6 +129,9 @@ class InsTdbStudentFilter extends Equatable {
 
   bool get isEmpty =>
       window.isEmpty &&
+      q.isEmpty &&
+      type == null &&
+      gender == null &&
       classroomId == null &&
       guardian == null &&
       dossier == null &&
@@ -105,16 +140,45 @@ class InsTdbStudentFilter extends Equatable {
 
   /// Sans le filtre Arriérés : le serveur le refuse (422) quand il n'a pas
   /// d'arriérés à servir (§6).
-  InsTdbStudentFilter withoutArrears() => InsTdbStudentFilter(
-    window: window,
-    classroomId: classroomId,
-    guardian: guardian,
-    dossier: dossier,
-    missing: missing,
+  InsTdbStudentFilter withoutArrears() => copyWith(arrears: null);
+
+  static const Object _keep = Object();
+
+  InsTdbStudentFilter copyWith({
+    Map<String, String>? window,
+    String? q,
+    Object? type = _keep,
+    Object? gender = _keep,
+    Object? classroomId = _keep,
+    Object? guardian = _keep,
+    Object? dossier = _keep,
+    Object? missing = _keep,
+    Object? arrears = _keep,
+  }) => InsTdbStudentFilter(
+    window: window ?? this.window,
+    q: q == null ? this.q : _clip(q),
+    type: identical(type, _keep) ? this.type : type as DirectoryType?,
+    gender: identical(gender, _keep) ? this.gender : gender as String?,
+    classroomId: identical(classroomId, _keep)
+        ? this.classroomId
+        : classroomId as String?,
+    guardian: identical(guardian, _keep)
+        ? this.guardian
+        : guardian as DirectoryGuardian?,
+    dossier: identical(dossier, _keep)
+        ? this.dossier
+        : dossier as DirectoryDossier?,
+    missing: identical(missing, _keep) ? this.missing : missing as DossierGap?,
+    arrears: identical(arrears, _keep)
+        ? this.arrears
+        : arrears as DirectoryArrears?,
   );
 
   Map<String, String?> toParams() => {
     windowParam: _writeWindow(window),
+    searchParam: q.isEmpty ? null : q,
+    typeParam: _typeWords[type],
+    genderParam: _genderWords[gender],
     classroomParam: classroomId,
     guardianParam: _guardianWords[guardian],
     dossierParam: _dossierWords[dossier],
@@ -125,6 +189,9 @@ class InsTdbStudentFilter extends Equatable {
   factory InsTdbStudentFilter.fromParams(Map<String, String?> values) =>
       InsTdbStudentFilter(
         window: _readWindow(values[windowParam]),
+        q: _clip(values[searchParam]),
+        type: _read(_typeWords, values[typeParam]),
+        gender: _read(_genderWords, values[genderParam]),
         classroomId: _id.hasMatch(values[classroomParam] ?? '')
             ? values[classroomParam]
             : null,
@@ -140,6 +207,9 @@ class InsTdbStudentFilter extends Equatable {
   /// La requête de la liste nominative, filtres posés, première page.
   StudentDirectoryQuery applyTo(StudentDirectoryQuery query) => query.copyWith(
     window: window,
+    q: q,
+    type: type,
+    gender: gender,
     classroomId: classroomId,
     guardian: guardian,
     dossier: dossier,
@@ -151,6 +221,9 @@ class InsTdbStudentFilter extends Equatable {
   @override
   List<Object?> get props => [
     window,
+    q,
+    type,
+    gender,
     classroomId,
     guardian,
     dossier,

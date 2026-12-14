@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
+import 'package:school_app_flutter/core/components/buttons/eteelo_text_link.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -63,37 +64,13 @@ class InsTdbRhythmSide extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: Semantics(
-              button: true,
-              child: InkWell(
-                onTap: onSeeAll,
-                borderRadius: AppRadius.brSm,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: AppDimensions.minTouchTarget,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          l10n.insTdbSeePeriod(t.total, formatCount(t.total)),
-                          style: AppTextStyles.bodyStrong.copyWith(
-                            fontSize: AppDimensions.insTdbPointText,
-                            color: AppColors.bleuProfond,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.tight),
-                      const Icon(
-                        Icons.arrow_forward,
-                        size: AppDimensions.insTdbLegendLine,
-                        color: AppColors.bleuProfond,
-                      ),
-                    ],
-                  ),
-                ),
+            child: EteeloTextLink(
+              label: l10n.insTdbSeePeriod(t.total, formatCount(t.total)),
+              trailingIcon: Icons.arrow_forward,
+              style: AppTextStyles.bodyStrong.copyWith(
+                fontSize: AppDimensions.insTdbPointText,
               ),
+              onPressed: onSeeAll,
             ),
           ),
         ],
