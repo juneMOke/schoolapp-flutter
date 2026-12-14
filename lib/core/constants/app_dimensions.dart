@@ -371,6 +371,27 @@ class AppDimensions {
   static const statsCardIconBadgeRadius = 8.0;
   static const statsCardIconSize = 16.0;
 
+  // Barres empilées + courbe sur une échelle de droite (StackedBarLineChart).
+  // La largeur d'une barre reprend la part du pas de CycleBarChart ci-dessus.
+  static const stackedChartMinHeight = 200.0;
+  static const stackedChartLineWidth = 2.0;
+  static const stackedChartPointRadius = 3.5;
+  static const stackedChartPointStroke = 1.5;
+  static const stackedChartLabelGap = 4.0;
+  static const stackedChartAxisGap = 8.0;
+  static const stackedChartAccentHeight = 3.0;
+  static const stackedChartTooltipMaxWidth = 220.0;
+  static const stackedChartHoverAlpha = 0.35;
+  static const stackedChartAreaAlpha = 0.16;
+  static const stackedChartFirstLineLabelAlpha = 0.7;
+
+  // Barre en miroir filles | garçons (MirrorBar).
+  static const mirrorBarHeight = 18.0;
+  static const mirrorBarRadius = 6.0;
+  static const mirrorBarLabelGap = 6.0;
+  static const mirrorBarCompactHalfWidth = 12.0;
+  static const mirrorBarFadeAlpha = 0.55;
+
   static const enrollmentStatsChartBottomTitleHeight = 28.0;
   static const enrollmentStatsChartVerticalLabelMaxExtent = 84.0;
   static const enrollmentStatsPeriodFilterHeight = 38.0;
