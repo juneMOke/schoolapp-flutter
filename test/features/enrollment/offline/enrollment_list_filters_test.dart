@@ -89,6 +89,25 @@ void main() {
     expect(ids(filters.apply(rows)), ['2', '3', '4', '5', '6']);
   });
 
+  test('Brouillons à terminer : les brouillons de l’appareil seuls', () {
+    final withDraft = [
+      ...rows,
+      _row('d1', sync: SyncState.draft),
+      _row('d2', sync: SyncState.draft, suspended: true),
+    ];
+    const filters = EnrollmentListFilters(
+      showSuspended: false,
+      dossier: DossierFilter.drafts,
+    );
+    final kept = filters.apply(withDraft);
+    expect(ids(kept), containsAll(['d1', 'd2']));
+    expect(kept.every((s) => s.isLocalDraft), isTrue);
+    expect(
+      EnrollmentListFilters.draftCount(withDraft),
+      withDraft.where((s) => s.isLocalDraft).length,
+    );
+  });
+
   test('Désactivés seulement, bascule ignorée', () {
     const filters = EnrollmentListFilters(
       showSuspended: false,

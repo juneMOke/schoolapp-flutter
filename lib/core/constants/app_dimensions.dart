@@ -380,6 +380,21 @@ class AppDimensions {
   static const enrollmentBannerUnitCompact = 20.0;
   static const enrollmentBannerPercent = 22.0;
   static const enrollmentBannerGaugeLabel = 13.0;
+
+  // Tableau de bord Inscriptions v2 · « À traiter » (spec §4.5 B).
+  static const insTdbPointMinWidth = 340.0;
+  static const insTdbPointIcon = 40.0;
+  static const insTdbPointGlyph = 20.0;
+  static const insTdbPointAccent = 3.0;
+  static const insTdbPointText = 13.0;
+  static const insTdbGapMinWidth = 220.0;
+  static const insTdbGapIcon = 36.0;
+  static const insTdbGapCount = 18.0;
+  static const insTdbGapBar = 4.0;
+  static const insTdbFoldBorderAlpha = 0.45;
+  static const insTdbFoldDash = 4.0;
+  static const insTdbPulseSpread = 6.0;
+  static const insTdbPulseAlpha = 0.35;
   static const enrollmentBannerGauge = 5.0;
   static const enrollmentBannerGaugeTileMax = 210.0;
   static const enrollmentBannerSkeleton = 300.0;

@@ -9,7 +9,8 @@ import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Raccourcis du filtre « Dossier » dans la barre de résultats (R17) :
-/// « Dossiers incomplets (N) » et « Désactivés seulement ». Chacun bascule
+/// « Dossiers incomplets (N) », « Désactivés seulement » et « Brouillons à
+/// terminer (N) ». Chacun bascule
 /// entre son filtre et « Tous » ; un raccourci à 0 disparaît (§5, partiel).
 class FirstRegistrationDossierShortcuts extends StatelessWidget {
   const FirstRegistrationDossierShortcuts({super.key});
@@ -17,11 +18,12 @@ class FirstRegistrationDossierShortcuts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final (filter, incomplete, suspended) = context.select(
+    final (filter, incomplete, suspended, drafts) = context.select(
       (EnrollmentLocalListBloc b) => (
         b.state.dossierFilter,
         b.state.incompleteCount,
         b.state.suspendedCount,
+        b.state.draftCount,
       ),
     );
     void toggle(DossierFilter target) =>
@@ -55,6 +57,17 @@ class FirstRegistrationDossierShortcuts extends StatelessWidget {
             soft: AppColors.surfaceAlt,
             ink: AppColors.textPrimary,
             onTap: () => toggle(DossierFilter.deactivated),
+          ),
+        if (drafts > 0 || filter == DossierFilter.drafts)
+          EteeloFilterChip(
+            label: l10n.listDraftsShortcut,
+            count: drafts,
+            icon: Icons.edit_outlined,
+            selected: filter == DossierFilter.drafts,
+            color: AppColors.warning,
+            soft: AppColors.feeStatusPartialSoft,
+            ink: AppColors.warningInk,
+            onTap: () => toggle(DossierFilter.drafts),
           ),
       ],
     );

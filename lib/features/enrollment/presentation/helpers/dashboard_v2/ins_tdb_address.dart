@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_rhythm.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_student_filter.dart';
 
 /// Les onglets du tableau de bord.
 enum InsTdbView {
@@ -25,7 +26,13 @@ class InsTdbAddress extends Equatable {
   static const fromParam = 'du';
   static const toParam = 'au';
 
-  static const keys = [viewParam, periodParam, fromParam, toParam];
+  static const keys = [
+    viewParam,
+    periodParam,
+    fromParam,
+    toParam,
+    ...InsTdbStudentFilter.keys,
+  ];
 
   static const defaultPeriod = RhythmPeriod(RhythmPeriodKind.week);
 
@@ -42,19 +49,33 @@ class InsTdbAddress extends Equatable {
   final InsTdbView view;
   final RhythmPeriod period;
 
+  /// Les filtres de l'onglet Élèves ; ils ne s'écrivent que sur cet onglet.
+  final InsTdbStudentFilter students;
+
   const InsTdbAddress({
     this.view = InsTdbView.overview,
     this.period = defaultPeriod,
+    this.students = InsTdbStudentFilter.none,
   });
 
-  InsTdbAddress copyWith({InsTdbView? view, RhythmPeriod? period}) =>
-      InsTdbAddress(view: view ?? this.view, period: period ?? this.period);
+  InsTdbAddress copyWith({
+    InsTdbView? view,
+    RhythmPeriod? period,
+    InsTdbStudentFilter? students,
+  }) => InsTdbAddress(
+    view: view ?? this.view,
+    period: period ?? this.period,
+    students: students ?? this.students,
+  );
 
   Map<String, String?> toParams() => {
     viewParam: view == InsTdbView.overview ? null : view.word,
     periodParam: period == defaultPeriod ? null : _periodWords[period.kind],
     fromParam: period.from,
     toParam: period.to,
+    ...(view == InsTdbView.students
+        ? students.toParams()
+        : InsTdbStudentFilter.none.toParams()),
   };
 
   factory InsTdbAddress.fromParams(Map<String, String?> values) {
@@ -81,12 +102,16 @@ class InsTdbAddress extends Equatable {
     } else if (kind != null) {
       period = RhythmPeriod(kind);
     }
+    final view = InsTdbView.of(values[viewParam]);
     return InsTdbAddress(
-      view: InsTdbView.of(values[viewParam]),
+      view: view,
       period: period,
+      students: view == InsTdbView.students
+          ? InsTdbStudentFilter.fromParams(values)
+          : InsTdbStudentFilter.none,
     );
   }
 
   @override
-  List<Object?> get props => [view, period];
+  List<Object?> get props => [view, period, students];
 }

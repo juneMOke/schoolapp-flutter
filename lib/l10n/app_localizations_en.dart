@@ -31821,4 +31821,196 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get insTdbRefreshFailed =>
       'The dashboard could not be refreshed; the figures shown are the previous ones.';
+
+  @override
+  String get insTdbToProcessTitle => 'To process';
+
+  @override
+  String insTdbToProcessSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items, most urgent first. Tap an item to see the students concerned.',
+      one: '1 item. Tap it to see the students concerned.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbNothingToProcess =>
+      'Nothing to process: every file is complete.';
+
+  @override
+  String insTdbPointNoGuardian(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown students without a guardian',
+      one: '1 student without a guardian',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbPointNoGuardianDetail =>
+      'No number: no payment reminders, no parent portal.';
+
+  @override
+  String insTdbPointReenrollment(int count, String shown, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown students from $year not yet re-enrolled',
+      one: '1 student from $year not yet re-enrolled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbPointReenrollmentDetail(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return 'Automatically marked “Not re-enrolled” on $date, $_temp0.';
+  }
+
+  @override
+  String get insTdbPointReenrollmentNoDate =>
+      'Last year’s students who have not come back yet.';
+
+  @override
+  String insTdbPointIncomplete(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown files to complete',
+      one: '1 file to complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbPointIncompleteDetail(String list) {
+    return 'Missing: $list. These students are billed as usual.';
+  }
+
+  @override
+  String insTdbGapInline(String label, String count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String get insTdbGapGuardianInline => 'guardian';
+
+  @override
+  String get insTdbGapAddressInline => 'address';
+
+  @override
+  String get insTdbGapPreviousYearInline => 'previous year';
+
+  @override
+  String get insTdbGapFirstNameInline => 'first name';
+
+  @override
+  String get insTdbGapGuardian => 'Guardian';
+
+  @override
+  String get insTdbGapGuardianHint => 'no guardian with a valid number';
+
+  @override
+  String get insTdbGapAddress => 'Address';
+
+  @override
+  String get insTdbGapAddressHint => 'municipality or district missing';
+
+  @override
+  String get insTdbGapPreviousYear => 'Previous year';
+
+  @override
+  String get insTdbGapPreviousYearHint => 'last year’s school and class';
+
+  @override
+  String get insTdbGapFirstName => 'First name';
+
+  @override
+  String get insTdbGapFirstNameHint => 'the student’s first name';
+
+  @override
+  String insTdbPointDrafts(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown enrolments started on this device, not yet confirmed',
+      one: '1 enrolment started on this device, not yet confirmed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbPointDraftsDetail =>
+      'Drafts to finish in First enrolment. These students are not counted yet.';
+
+  @override
+  String insTdbPointArrears(int count, String shown, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown students with arrears from $year',
+      one: '1 student with arrears from $year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbPointArrearsDetail(String amounts) {
+    return '$amounts in total. Arrears do not block re-enrolment.';
+  }
+
+  @override
+  String get insTdbLastYear => 'last year';
+
+  @override
+  String insTdbPointDeactivated(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown deactivated students',
+      one: '1 deactivated student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbPointDeactivatedDetail =>
+      'Still enrolled, but out of roll calls, grades and future billing.';
+
+  @override
+  String get insTdbSeeStudents => 'See the students';
+
+  @override
+  String get insTdbSeeFiles => 'See the files';
+
+  @override
+  String get insTdbSeeDrafts => 'See the drafts';
+
+  @override
+  String get insTdbSeeReenrollment => 'See re-enrolment';
+
+  @override
+  String get insTdbMissingShow => 'What is missing, in detail';
+
+  @override
+  String get insTdbMissingHide => 'Hide the detail';
+
+  @override
+  String get insTdbMissingNote =>
+      'One file can miss several pieces of information: the numbers do not add up.';
+
+  @override
+  String get listDraftsShortcut => 'Drafts to finish';
 }

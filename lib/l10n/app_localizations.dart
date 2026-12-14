@@ -47731,6 +47731,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The dashboard could not be refreshed; the figures shown are the previous ones.'**
   String get insTdbRefreshFailed;
+
+  /// No description provided for @insTdbToProcessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To process'**
+  String get insTdbToProcessTitle;
+
+  /// No description provided for @insTdbToProcessSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item. Tap it to see the students concerned.} other{{count} items, most urgent first. Tap an item to see the students concerned.}}'**
+  String insTdbToProcessSubtitle(int count);
+
+  /// No description provided for @insTdbNothingToProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to process: every file is complete.'**
+  String get insTdbNothingToProcess;
+
+  /// No description provided for @insTdbPointNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student without a guardian} other{{shown} students without a guardian}}'**
+  String insTdbPointNoGuardian(int count, String shown);
+
+  /// No description provided for @insTdbPointNoGuardianDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'No number: no payment reminders, no parent portal.'**
+  String get insTdbPointNoGuardianDetail;
+
+  /// No description provided for @insTdbPointReenrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student from {year} not yet re-enrolled} other{{shown} students from {year} not yet re-enrolled}}'**
+  String insTdbPointReenrollment(int count, String shown, String year);
+
+  /// No description provided for @insTdbPointReenrollmentDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically marked “Not re-enrolled” on {date}, {days, plural, =0{today} =1{tomorrow} other{in {days} days}}.'**
+  String insTdbPointReenrollmentDetail(String date, int days);
+
+  /// No description provided for @insTdbPointReenrollmentNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year’s students who have not come back yet.'**
+  String get insTdbPointReenrollmentNoDate;
+
+  /// No description provided for @insTdbPointIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file to complete} other{{shown} files to complete}}'**
+  String insTdbPointIncomplete(int count, String shown);
+
+  /// No description provided for @insTdbPointIncompleteDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {list}. These students are billed as usual.'**
+  String insTdbPointIncompleteDetail(String list);
+
+  /// No description provided for @insTdbGapInline.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String insTdbGapInline(String label, String count);
+
+  /// No description provided for @insTdbGapGuardianInline.
+  ///
+  /// In en, this message translates to:
+  /// **'guardian'**
+  String get insTdbGapGuardianInline;
+
+  /// No description provided for @insTdbGapAddressInline.
+  ///
+  /// In en, this message translates to:
+  /// **'address'**
+  String get insTdbGapAddressInline;
+
+  /// No description provided for @insTdbGapPreviousYearInline.
+  ///
+  /// In en, this message translates to:
+  /// **'previous year'**
+  String get insTdbGapPreviousYearInline;
+
+  /// No description provided for @insTdbGapFirstNameInline.
+  ///
+  /// In en, this message translates to:
+  /// **'first name'**
+  String get insTdbGapFirstNameInline;
+
+  /// No description provided for @insTdbGapGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get insTdbGapGuardian;
+
+  /// No description provided for @insTdbGapGuardianHint.
+  ///
+  /// In en, this message translates to:
+  /// **'no guardian with a valid number'**
+  String get insTdbGapGuardianHint;
+
+  /// No description provided for @insTdbGapAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get insTdbGapAddress;
+
+  /// No description provided for @insTdbGapAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'municipality or district missing'**
+  String get insTdbGapAddressHint;
+
+  /// No description provided for @insTdbGapPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get insTdbGapPreviousYear;
+
+  /// No description provided for @insTdbGapPreviousYearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'last year’s school and class'**
+  String get insTdbGapPreviousYearHint;
+
+  /// No description provided for @insTdbGapFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get insTdbGapFirstName;
+
+  /// No description provided for @insTdbGapFirstNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'the student’s first name'**
+  String get insTdbGapFirstNameHint;
+
+  /// No description provided for @insTdbPointDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 enrolment started on this device, not yet confirmed} other{{shown} enrolments started on this device, not yet confirmed}}'**
+  String insTdbPointDrafts(int count, String shown);
+
+  /// No description provided for @insTdbPointDraftsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts to finish in First enrolment. These students are not counted yet.'**
+  String get insTdbPointDraftsDetail;
+
+  /// No description provided for @insTdbPointArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student with arrears from {year}} other{{shown} students with arrears from {year}}}'**
+  String insTdbPointArrears(int count, String shown, String year);
+
+  /// No description provided for @insTdbPointArrearsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{amounts} in total. Arrears do not block re-enrolment.'**
+  String insTdbPointArrearsDetail(String amounts);
+
+  /// No description provided for @insTdbLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'last year'**
+  String get insTdbLastYear;
+
+  /// No description provided for @insTdbPointDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 deactivated student} other{{shown} deactivated students}}'**
+  String insTdbPointDeactivated(int count, String shown);
+
+  /// No description provided for @insTdbPointDeactivatedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Still enrolled, but out of roll calls, grades and future billing.'**
+  String get insTdbPointDeactivatedDetail;
+
+  /// No description provided for @insTdbSeeStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'See the students'**
+  String get insTdbSeeStudents;
+
+  /// No description provided for @insTdbSeeFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'See the files'**
+  String get insTdbSeeFiles;
+
+  /// No description provided for @insTdbSeeDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'See the drafts'**
+  String get insTdbSeeDrafts;
+
+  /// No description provided for @insTdbSeeReenrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'See re-enrolment'**
+  String get insTdbSeeReenrollment;
+
+  /// No description provided for @insTdbMissingShow.
+  ///
+  /// In en, this message translates to:
+  /// **'What is missing, in detail'**
+  String get insTdbMissingShow;
+
+  /// No description provided for @insTdbMissingHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the detail'**
+  String get insTdbMissingHide;
+
+  /// No description provided for @insTdbMissingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One file can miss several pieces of information: the numbers do not add up.'**
+  String get insTdbMissingNote;
+
+  /// No description provided for @listDraftsShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts to finish'**
+  String get listDraftsShortcut;
 }
 
 class _AppLocalizationsDelegate

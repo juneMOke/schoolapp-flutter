@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
@@ -10,7 +11,13 @@ import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_overview_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_rhythm_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_address.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_points.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/ins_tdb_overview_tab.dart';
+import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/banner/ins_tdb_banner.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/banner/ins_tdb_head.dart';
 
@@ -71,6 +78,26 @@ class _InsTdbPageState extends State<InsTdbPage> {
 
   void _showView(InsTdbView view) => _apply(address.copyWith(view: view));
 
+  /// Un point « À traiter » (I2) : l'onglet Élèves filtré, l'onglet
+  /// Réinscription, ou Première inscription ▸ Brouillons à terminer.
+  void _open(InsTdbTarget target) {
+    switch (target) {
+      case InsTdbStudentsTarget(:final filter):
+        _apply(address.copyWith(view: InsTdbView.students, students: filter));
+      case InsTdbReenrollmentTarget():
+        _showView(InsTdbView.reenrollment);
+      case InsTdbDraftsTarget():
+        EnrollmentListLaunch.maybe?.requestDossier(DossierFilter.drafts);
+        context.read<NavigationBloc>().add(
+          SubMenuItemSelected(
+            menuId: MenuConstants.inscriptionsMenuId,
+            subMenuId: MenuConstants.preInscriptionsId,
+            title: AppLocalizations.of(context)!.subMenuPreRegistrations,
+          ),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<AcademicYearContextBloc, AcademicYearContextState>(
@@ -104,8 +131,10 @@ class _InsTdbPageState extends State<InsTdbPage> {
                       onRetry: () => _load(force: true),
                     ),
                     const SizedBox(height: AppSpacing.sectionGap),
-                    // Les blocs de chaque onglet (B à F) arrivent avec leurs
-                    // lots ; le bandeau et l'adresse les attendent ici.
+                    // Les onglets Élèves et Réinscription arrivent avec
+                    // leurs lots (L8, L9).
+                    if (address.view == InsTdbView.overview)
+                      InsTdbOverviewTab(compact: narrow, onOpen: _open),
                   ],
                 );
               },

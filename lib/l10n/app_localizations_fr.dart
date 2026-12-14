@@ -32034,4 +32034,197 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get insTdbRefreshFailed =>
       'Le tableau de bord n’a pas pu être relu ; les chiffres affichés sont ceux d’avant.';
+
+  @override
+  String get insTdbToProcessTitle => 'À traiter';
+
+  @override
+  String insTdbToProcessSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count points, du plus urgent au moins urgent. Touchez un point pour voir les élèves concernés.',
+      one: '1 point. Touchez-le pour voir les élèves concernés.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbNothingToProcess =>
+      'Rien à traiter : tous les dossiers sont complets.';
+
+  @override
+  String insTdbPointNoGuardian(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown élèves sans tuteur',
+      one: '1 élève sans tuteur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbPointNoGuardianDetail =>
+      'Aucun numéro : ni relance des paiements, ni portail parent.';
+
+  @override
+  String insTdbPointReenrollment(int count, String shown, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown élèves de $year pas encore réinscrits',
+      one: '1 élève de $year pas encore réinscrit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbPointReenrollmentDetail(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'dans $days jours',
+      one: 'demain',
+      zero: 'aujourd’hui',
+    );
+    return 'Passage automatique en « Non réinscrit » le $date, $_temp0.';
+  }
+
+  @override
+  String get insTdbPointReenrollmentNoDate =>
+      'Élèves de l’an dernier pas encore revenus.';
+
+  @override
+  String insTdbPointIncomplete(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown dossiers à compléter',
+      one: '1 dossier à compléter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbPointIncompleteDetail(String list) {
+    return 'Il manque : $list. Ces élèves sont facturés normalement.';
+  }
+
+  @override
+  String insTdbGapInline(String label, String count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String get insTdbGapGuardianInline => 'tuteur';
+
+  @override
+  String get insTdbGapAddressInline => 'adresse';
+
+  @override
+  String get insTdbGapPreviousYearInline => 'année précédente';
+
+  @override
+  String get insTdbGapFirstNameInline => 'prénom';
+
+  @override
+  String get insTdbGapGuardian => 'Tuteur';
+
+  @override
+  String get insTdbGapGuardianHint => 'aucun tuteur avec un numéro valide';
+
+  @override
+  String get insTdbGapAddress => 'Adresse';
+
+  @override
+  String get insTdbGapAddressHint => 'commune ou quartier manquant';
+
+  @override
+  String get insTdbGapPreviousYear => 'Année précédente';
+
+  @override
+  String get insTdbGapPreviousYearHint => 'école et classe de l’an dernier';
+
+  @override
+  String get insTdbGapFirstName => 'Prénom';
+
+  @override
+  String get insTdbGapFirstNameHint => 'prénom de l’élève';
+
+  @override
+  String insTdbPointDrafts(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$shown inscriptions commencées sur cet appareil, pas encore confirmées',
+      one: '1 inscription commencée sur cet appareil, pas encore confirmée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbPointDraftsDetail =>
+      'Brouillons à terminer dans Première inscription. Ces élèves ne comptent pas encore dans l’effectif.';
+
+  @override
+  String insTdbPointArrears(int count, String shown, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown élèves avec des arriérés de $year',
+      one: '1 élève avec des arriérés de $year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbPointArrearsDetail(String amounts) {
+    return '$amounts au total. Les arriérés ne bloquent pas la réinscription.';
+  }
+
+  @override
+  String get insTdbLastYear => 'l’an dernier';
+
+  @override
+  String insTdbPointDeactivated(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown élèves désactivés',
+      one: '1 élève désactivé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbPointDeactivatedDetail =>
+      'Toujours inscrits, mais hors appels, notes et facturation à venir.';
+
+  @override
+  String get insTdbSeeStudents => 'Voir les élèves';
+
+  @override
+  String get insTdbSeeFiles => 'Voir les dossiers';
+
+  @override
+  String get insTdbSeeDrafts => 'Voir les brouillons';
+
+  @override
+  String get insTdbSeeReenrollment => 'Voir la réinscription';
+
+  @override
+  String get insTdbMissingShow => 'Ce qui manque, en détail';
+
+  @override
+  String get insTdbMissingHide => 'Masquer le détail';
+
+  @override
+  String get insTdbMissingNote =>
+      'Un même dossier peut manquer de plusieurs informations : les nombres ne s’additionnent pas.';
+
+  @override
+  String get listDraftsShortcut => 'Brouillons à terminer';
 }

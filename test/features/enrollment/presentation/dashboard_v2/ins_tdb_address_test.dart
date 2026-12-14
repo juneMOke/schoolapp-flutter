@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/student_directory.dart';
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_student_filter.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_rhythm.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_address.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/banner/ins_tdb_banner.dart';
@@ -23,6 +26,10 @@ void main() {
         'periode': 'precise',
         'du': '2026-09-01',
         'au': '2026-09-30',
+        'tuteur': null,
+        'dossier': null,
+        'manque': null,
+        'arrieres': null,
       });
     });
 
@@ -52,6 +59,41 @@ void main() {
         InsTdbAddress.fromParams(const {'periode': 'ouverture'}).period.kind,
         RhythmPeriodKind.opening,
       );
+    });
+
+    test('les filtres de l’onglet Élèves vivent dans l’adresse (I2)', () {
+      const address = InsTdbAddress(
+        view: InsTdbView.students,
+        students: InsTdbStudentFilter(
+          guardian: DirectoryGuardian.withoutGuardian,
+          missing: DossierGap.previousYear,
+        ),
+      );
+      final params = address.toParams();
+      expect(params['tuteur'], 'sans');
+      expect(params['manque'], 'annee-precedente');
+      expect(params['dossier'], isNull);
+      expect(InsTdbAddress.fromParams(params), address);
+    });
+
+    test('hors de l’onglet Élèves, aucun filtre ne s’écrit ni ne se lit', () {
+      const address = InsTdbAddress(
+        students: InsTdbStudentFilter(dossier: DirectoryDossier.incomplete),
+      );
+      expect(address.toParams()['dossier'], isNull);
+      expect(
+        InsTdbAddress.fromParams(const {'dossier': 'incomplet'}).students,
+        InsTdbStudentFilter.none,
+      );
+    });
+
+    test('un filtre retouché à la main est ignoré', () {
+      final filter = InsTdbStudentFilter.fromParams(const {
+        'tuteur': 'peut-etre',
+        'arrieres': 'avec',
+      });
+      expect(filter.guardian, isNull);
+      expect(filter.arrears, DirectoryArrears.withArrears);
     });
   });
 
