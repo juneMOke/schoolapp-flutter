@@ -10,8 +10,45 @@ class InsTdbStudentFilter extends Equatable {
   static const dossierParam = 'dossier';
   static const missingParam = 'manque';
   static const arrearsParam = 'arrieres';
+  static const classroomParam = 'classe';
+  static const windowParam = 'inscrits';
 
-  static const keys = [guardianParam, dossierParam, missingParam, arrearsParam];
+  static const keys = [
+    windowParam,
+    classroomParam,
+    guardianParam,
+    dossierParam,
+    missingParam,
+    arrearsParam,
+  ];
+
+  static final _id = RegExp(r'^[A-Za-z0-9-]{1,64}$');
+
+  /// Les clés de fenêtre que `/students` connaît (contrat §4).
+  static const _windowKeys = ['period', 'date', 'from', 'to', 'month', 'week'];
+
+  /// « period.custom_from.2026-08-31_to.2026-09-05 » : lisible dans
+  /// l'adresse, relu clé par clé.
+  static String? _writeWindow(Map<String, String> window) => window.isEmpty
+      ? null
+      : [
+          for (final k in _windowKeys)
+            if (window[k] != null) '$k.${window[k]}',
+        ].join('_');
+
+  static Map<String, String> _readWindow(String? raw) {
+    if (raw == null) return const {};
+    final out = <String, String>{};
+    for (final part in raw.split('_')) {
+      final dot = part.indexOf('.');
+      if (dot <= 0) return const {};
+      final key = part.substring(0, dot);
+      final value = part.substring(dot + 1);
+      if (!_windowKeys.contains(key) || !_id.hasMatch(value)) return const {};
+      out[key] = value;
+    }
+    return out.containsKey('period') ? out : const {};
+  }
 
   static const _guardianWords = {
     DirectoryGuardian.withGuardian: 'avec',
@@ -41,7 +78,15 @@ class InsTdbStudentFilter extends Equatable {
   final DossierGap? missing;
   final DirectoryArrears? arrears;
 
+  /// Une classe de l'effectif par classe (I4).
+  final String? classroomId;
+
+  /// « Inscrits {période} » : la fenêtre du rythme (`studentsQuery`, I7).
+  final Map<String, String> window;
+
   const InsTdbStudentFilter({
+    this.window = const {},
+    this.classroomId,
     this.guardian,
     this.dossier,
     this.missing,
@@ -51,9 +96,26 @@ class InsTdbStudentFilter extends Equatable {
   static const none = InsTdbStudentFilter();
 
   bool get isEmpty =>
-      guardian == null && dossier == null && missing == null && arrears == null;
+      window.isEmpty &&
+      classroomId == null &&
+      guardian == null &&
+      dossier == null &&
+      missing == null &&
+      arrears == null;
+
+  /// Sans le filtre Arriérés : le serveur le refuse (422) quand il n'a pas
+  /// d'arriérés à servir (§6).
+  InsTdbStudentFilter withoutArrears() => InsTdbStudentFilter(
+    window: window,
+    classroomId: classroomId,
+    guardian: guardian,
+    dossier: dossier,
+    missing: missing,
+  );
 
   Map<String, String?> toParams() => {
+    windowParam: _writeWindow(window),
+    classroomParam: classroomId,
     guardianParam: _guardianWords[guardian],
     dossierParam: _dossierWords[dossier],
     missingParam: _missingWords[missing],
@@ -62,6 +124,10 @@ class InsTdbStudentFilter extends Equatable {
 
   factory InsTdbStudentFilter.fromParams(Map<String, String?> values) =>
       InsTdbStudentFilter(
+        window: _readWindow(values[windowParam]),
+        classroomId: _id.hasMatch(values[classroomParam] ?? '')
+            ? values[classroomParam]
+            : null,
         guardian: _read(_guardianWords, values[guardianParam]),
         dossier: _read(_dossierWords, values[dossierParam]),
         missing: _read(_missingWords, values[missingParam]),
@@ -73,6 +139,8 @@ class InsTdbStudentFilter extends Equatable {
 
   /// La requête de la liste nominative, filtres posés, première page.
   StudentDirectoryQuery applyTo(StudentDirectoryQuery query) => query.copyWith(
+    window: window,
+    classroomId: classroomId,
     guardian: guardian,
     dossier: dossier,
     missing: missing,
@@ -81,5 +149,12 @@ class InsTdbStudentFilter extends Equatable {
   );
 
   @override
-  List<Object?> get props => [guardian, dossier, missing, arrears];
+  List<Object?> get props => [
+    window,
+    classroomId,
+    guardian,
+    dossier,
+    missing,
+    arrears,
+  ];
 }

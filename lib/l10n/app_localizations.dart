@@ -47959,6 +47959,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drafts to finish'**
   String get listDraftsShortcut;
+
+  /// No description provided for @insTdbClassesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount by class'**
+  String get insTdbClassesTitle;
+
+  /// No description provided for @insTdbClassesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The {count} enrolled students, by cycle. Unfold a cycle to see its classes; tap a class to see its students.'**
+  String insTdbClassesSubtitle(String count);
+
+  /// No description provided for @insTdbExpandAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfold all'**
+  String get insTdbExpandAll;
+
+  /// No description provided for @insTdbCollapseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold all'**
+  String get insTdbCollapseAll;
+
+  /// No description provided for @insTdbColCycleClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle and class'**
+  String get insTdbColCycleClass;
+
+  /// No description provided for @insTdbColCycleClassShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle · class'**
+  String get insTdbColCycleClassShort;
+
+  /// No description provided for @insTdbColGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get insTdbColGirls;
+
+  /// No description provided for @insTdbColBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get insTdbColBoys;
+
+  /// No description provided for @insTdbColTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount'**
+  String get insTdbColTotal;
+
+  /// No description provided for @insTdbColNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get insTdbColNew;
+
+  /// No description provided for @insTdbColFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning'**
+  String get insTdbColFormer;
+
+  /// No description provided for @insTdbColIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get insTdbColIncomplete;
+
+  /// No description provided for @insTdbColNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian'**
+  String get insTdbColNoGuardian;
+
+  /// No description provided for @insTdbColArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears'**
+  String get insTdbColArrears;
+
+  /// No description provided for @insTdbCycleClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class} other{{count} classes}}'**
+  String insTdbCycleClasses(int count);
+
+  /// No description provided for @insTdbCycleMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes} · {percent} %'**
+  String insTdbCycleMeta(String classes, int percent);
+
+  /// No description provided for @insTdbUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get insTdbUnassigned;
+
+  /// No description provided for @insTdbUnassignedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'students without a class'**
+  String get insTdbUnassignedHint;
+
+  /// No description provided for @insTdbSchoolTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'School total'**
+  String get insTdbSchoolTotal;
+
+  /// No description provided for @insTdbSchoolTotalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get insTdbSchoolTotalShort;
+
+  /// No description provided for @insTdbSchoolGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} girls · {percent} %'**
+  String insTdbSchoolGirls(String count, int percent);
+
+  /// No description provided for @insTdbSchoolBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} boys · {percent} %'**
+  String insTdbSchoolBoys(String count, int percent);
+
+  /// No description provided for @insTdbClassesNarrowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'New, returning and files by class: on a wider screen, or in the export.'**
+  String get insTdbClassesNarrowNote;
+
+  /// No description provided for @insTdbMirrorA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{girls} girls, {boys} boys'**
+  String insTdbMirrorA11y(String girls, String boys);
+
+  /// No description provided for @insTdbNone.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get insTdbNone;
+
+  /// No description provided for @insTdbCycleA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {classes}, headcount {total}'**
+  String insTdbCycleA11y(String label, String classes, String total);
+
+  /// No description provided for @insTdbClassA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, headcount {total}. See its students.'**
+  String insTdbClassA11y(String name, String total);
+
+  /// No description provided for @insTdbClassesExportRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount by class and gender'**
+  String get insTdbClassesExportRef;
+
+  /// No description provided for @insTdbExportRefNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Document {number}'**
+  String insTdbExportRefNumber(String number);
+
+  /// No description provided for @insTdbExportsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Exports wait for the network.'**
+  String get insTdbExportsOffline;
+
+  /// No description provided for @insTdbRhythmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolment pace'**
+  String get insTdbRhythmTitle;
+
+  /// No description provided for @insTdbRhythmHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour by hour, {date}'**
+  String insTdbRhythmHourly(String date);
+
+  /// No description provided for @insTdbRhythmDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Day by day, from {from} to {to}'**
+  String insTdbRhythmDaily(String from, String to);
+
+  /// No description provided for @insTdbRhythmWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Week by week since {date}'**
+  String insTdbRhythmWeekly(String date);
+
+  /// No description provided for @insTdbRhythmTodayRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'{text} · today highlighted'**
+  String insTdbRhythmTodayRelief(String text);
+
+  /// No description provided for @insTdbRhythmWeekRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'{text} · current week highlighted'**
+  String insTdbRhythmWeekRelief(String text);
+
+  /// No description provided for @insTdbPeriodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get insTdbPeriodToday;
+
+  /// No description provided for @insTdbPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get insTdbPeriodWeek;
+
+  /// No description provided for @insTdbPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get insTdbPeriodMonth;
+
+  /// No description provided for @insTdbPeriodOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Since opening'**
+  String get insTdbPeriodOpening;
+
+  /// No description provided for @insTdbPeriodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom period'**
+  String get insTdbPeriodCustom;
+
+  /// No description provided for @insTdbPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get insTdbPeriodLabel;
+
+  /// No description provided for @insTdbLegendNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New students'**
+  String get insTdbLegendNew;
+
+  /// No description provided for @insTdbLegendFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning students'**
+  String get insTdbLegendFormer;
+
+  /// No description provided for @insTdbLegendHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'School headcount (right scale)'**
+  String get insTdbLegendHeadcount;
+
+  /// No description provided for @insTdbFigureEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get insTdbFigureEnrolled;
+
+  /// No description provided for @insTdbFigureNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get insTdbFigureNew;
+
+  /// No description provided for @insTdbFigureFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning'**
+  String get insTdbFigureFormer;
+
+  /// No description provided for @insTdbLatestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest enrolments'**
+  String get insTdbLatestTitle;
+
+  /// No description provided for @insTdbLatestNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New student'**
+  String get insTdbLatestNew;
+
+  /// No description provided for @insTdbLatestFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning student'**
+  String get insTdbLatestFormer;
+
+  /// No description provided for @insTdbLatestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None in this period.'**
+  String get insTdbLatestNone;
+
+  /// No description provided for @insTdbSeePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{See the enrolment of the period} other{See the {shown} enrolments of the period}}'**
+  String insTdbSeePeriod(int count, String shown);
+
+  /// No description provided for @insTdbRhythmEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No enrolment in this period.'**
+  String get insTdbRhythmEmpty;
+
+  /// No description provided for @insTdbUnknownHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 enrolment with no known time} other{{shown} enrolments with no known time}}'**
+  String insTdbUnknownHour(int count, String shown);
+
+  /// No description provided for @insTdbHourLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour}h'**
+  String insTdbHourLabel(int hour);
+
+  /// No description provided for @insTdbTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour}:{minute}'**
+  String insTdbTimeLabel(String hour, String minute);
+
+  /// No description provided for @insTdbChartA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolment pace: {count} enrolments in the period, school headcount {headcount}.'**
+  String insTdbChartA11y(String count, String headcount);
+
+  /// No description provided for @insTdbTipNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New: {count}'**
+  String insTdbTipNew(String count);
+
+  /// No description provided for @insTdbTipFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning: {count}'**
+  String insTdbTipFormer(String count);
+
+  /// No description provided for @insTdbTipHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount at the end: {count}'**
+  String insTdbTipHeadcount(String count);
+
+  /// No description provided for @insTdbWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'wk {date}'**
+  String insTdbWeekLabel(String date);
+
+  /// No description provided for @insTdbRhythmFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The pace could not be read.'**
+  String get insTdbRhythmFailed;
+
+  /// No description provided for @insTdbRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get insTdbRetry;
+
+  /// No description provided for @insTdbDayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get insTdbDayMon;
+
+  /// No description provided for @insTdbDayLongMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get insTdbDayLongMon;
+
+  /// No description provided for @insTdbDayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get insTdbDayTue;
+
+  /// No description provided for @insTdbDayLongTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get insTdbDayLongTue;
+
+  /// No description provided for @insTdbDayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get insTdbDayWed;
+
+  /// No description provided for @insTdbDayLongWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get insTdbDayLongWed;
+
+  /// No description provided for @insTdbDayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get insTdbDayThu;
+
+  /// No description provided for @insTdbDayLongThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get insTdbDayLongThu;
+
+  /// No description provided for @insTdbDayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get insTdbDayFri;
+
+  /// No description provided for @insTdbDayLongFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get insTdbDayLongFri;
+
+  /// No description provided for @insTdbDaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get insTdbDaySat;
+
+  /// No description provided for @insTdbDayLongSat.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get insTdbDayLongSat;
+
+  /// No description provided for @insTdbDaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get insTdbDaySun;
+
+  /// No description provided for @insTdbDayLongSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get insTdbDayLongSun;
+
+  /// No description provided for @insTdbDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday} {day}'**
+  String insTdbDayLabel(String weekday, int day);
+
+  /// No description provided for @insTdbLongDayWithWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday} {date}'**
+  String insTdbLongDayWithWeekday(String weekday, String date);
 }
 
 class _AppLocalizationsDelegate

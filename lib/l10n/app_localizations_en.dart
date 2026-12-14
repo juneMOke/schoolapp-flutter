@@ -32013,4 +32013,313 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listDraftsShortcut => 'Drafts to finish';
+
+  @override
+  String get insTdbClassesTitle => 'Headcount by class';
+
+  @override
+  String insTdbClassesSubtitle(String count) {
+    return 'The $count enrolled students, by cycle. Unfold a cycle to see its classes; tap a class to see its students.';
+  }
+
+  @override
+  String get insTdbExpandAll => 'Unfold all';
+
+  @override
+  String get insTdbCollapseAll => 'Fold all';
+
+  @override
+  String get insTdbColCycleClass => 'Cycle and class';
+
+  @override
+  String get insTdbColCycleClassShort => 'Cycle · class';
+
+  @override
+  String get insTdbColGirls => 'Girls';
+
+  @override
+  String get insTdbColBoys => 'Boys';
+
+  @override
+  String get insTdbColTotal => 'Headcount';
+
+  @override
+  String get insTdbColNew => 'New';
+
+  @override
+  String get insTdbColFormer => 'Returning';
+
+  @override
+  String get insTdbColIncomplete => 'To complete';
+
+  @override
+  String get insTdbColNoGuardian => 'No guardian';
+
+  @override
+  String get insTdbColArrears => 'Arrears';
+
+  @override
+  String insTdbCycleClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes',
+      one: '1 class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbCycleMeta(String classes, int percent) {
+    return '$classes · $percent %';
+  }
+
+  @override
+  String get insTdbUnassigned => 'Not assigned';
+
+  @override
+  String get insTdbUnassignedHint => 'students without a class';
+
+  @override
+  String get insTdbSchoolTotal => 'School total';
+
+  @override
+  String get insTdbSchoolTotalShort => 'School';
+
+  @override
+  String insTdbSchoolGirls(String count, int percent) {
+    return '$count girls · $percent %';
+  }
+
+  @override
+  String insTdbSchoolBoys(String count, int percent) {
+    return '$count boys · $percent %';
+  }
+
+  @override
+  String get insTdbClassesNarrowNote =>
+      'New, returning and files by class: on a wider screen, or in the export.';
+
+  @override
+  String insTdbMirrorA11y(String girls, String boys) {
+    return '$girls girls, $boys boys';
+  }
+
+  @override
+  String get insTdbNone => '—';
+
+  @override
+  String insTdbCycleA11y(String label, String classes, String total) {
+    return '$label, $classes, headcount $total';
+  }
+
+  @override
+  String insTdbClassA11y(String name, String total) {
+    return '$name, headcount $total. See its students.';
+  }
+
+  @override
+  String get insTdbClassesExportRef => 'Headcount by class and gender';
+
+  @override
+  String insTdbExportRefNumber(String number) {
+    return 'Document $number';
+  }
+
+  @override
+  String get insTdbExportsOffline => 'Exports wait for the network.';
+
+  @override
+  String get insTdbRhythmTitle => 'Enrolment pace';
+
+  @override
+  String insTdbRhythmHourly(String date) {
+    return 'Hour by hour, $date';
+  }
+
+  @override
+  String insTdbRhythmDaily(String from, String to) {
+    return 'Day by day, from $from to $to';
+  }
+
+  @override
+  String insTdbRhythmWeekly(String date) {
+    return 'Week by week since $date';
+  }
+
+  @override
+  String insTdbRhythmTodayRelief(String text) {
+    return '$text · today highlighted';
+  }
+
+  @override
+  String insTdbRhythmWeekRelief(String text) {
+    return '$text · current week highlighted';
+  }
+
+  @override
+  String get insTdbPeriodToday => 'Today';
+
+  @override
+  String get insTdbPeriodWeek => 'This week';
+
+  @override
+  String get insTdbPeriodMonth => 'This month';
+
+  @override
+  String get insTdbPeriodOpening => 'Since opening';
+
+  @override
+  String get insTdbPeriodCustom => 'Custom period';
+
+  @override
+  String get insTdbPeriodLabel => 'Period';
+
+  @override
+  String get insTdbLegendNew => 'New students';
+
+  @override
+  String get insTdbLegendFormer => 'Returning students';
+
+  @override
+  String get insTdbLegendHeadcount => 'School headcount (right scale)';
+
+  @override
+  String get insTdbFigureEnrolled => 'Enrolled';
+
+  @override
+  String get insTdbFigureNew => 'New';
+
+  @override
+  String get insTdbFigureFormer => 'Returning';
+
+  @override
+  String get insTdbLatestTitle => 'Latest enrolments';
+
+  @override
+  String get insTdbLatestNew => 'New student';
+
+  @override
+  String get insTdbLatestFormer => 'Returning student';
+
+  @override
+  String get insTdbLatestNone => 'None in this period.';
+
+  @override
+  String insTdbSeePeriod(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'See the $shown enrolments of the period',
+      one: 'See the enrolment of the period',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insTdbRhythmEmpty => 'No enrolment in this period.';
+
+  @override
+  String insTdbUnknownHour(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown enrolments with no known time',
+      one: '1 enrolment with no known time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insTdbHourLabel(int hour) {
+    return '${hour}h';
+  }
+
+  @override
+  String insTdbTimeLabel(String hour, String minute) {
+    return '$hour:$minute';
+  }
+
+  @override
+  String insTdbChartA11y(String count, String headcount) {
+    return 'Enrolment pace: $count enrolments in the period, school headcount $headcount.';
+  }
+
+  @override
+  String insTdbTipNew(String count) {
+    return 'New: $count';
+  }
+
+  @override
+  String insTdbTipFormer(String count) {
+    return 'Returning: $count';
+  }
+
+  @override
+  String insTdbTipHeadcount(String count) {
+    return 'Headcount at the end: $count';
+  }
+
+  @override
+  String insTdbWeekLabel(String date) {
+    return 'wk $date';
+  }
+
+  @override
+  String get insTdbRhythmFailed => 'The pace could not be read.';
+
+  @override
+  String get insTdbRetry => 'Retry';
+
+  @override
+  String get insTdbDayMon => 'Mon';
+
+  @override
+  String get insTdbDayLongMon => 'Monday';
+
+  @override
+  String get insTdbDayTue => 'Tue';
+
+  @override
+  String get insTdbDayLongTue => 'Tuesday';
+
+  @override
+  String get insTdbDayWed => 'Wed';
+
+  @override
+  String get insTdbDayLongWed => 'Wednesday';
+
+  @override
+  String get insTdbDayThu => 'Thu';
+
+  @override
+  String get insTdbDayLongThu => 'Thursday';
+
+  @override
+  String get insTdbDayFri => 'Fri';
+
+  @override
+  String get insTdbDayLongFri => 'Friday';
+
+  @override
+  String get insTdbDaySat => 'Sat';
+
+  @override
+  String get insTdbDayLongSat => 'Saturday';
+
+  @override
+  String get insTdbDaySun => 'Sun';
+
+  @override
+  String get insTdbDayLongSun => 'Sunday';
+
+  @override
+  String insTdbDayLabel(String weekday, int day) {
+    return '$weekday $day';
+  }
+
+  @override
+  String insTdbLongDayWithWeekday(String weekday, String date) {
+    return '$weekday $date';
+  }
 }

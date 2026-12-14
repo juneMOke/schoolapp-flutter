@@ -3,6 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
+import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_dashboard_repository.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/ins_tdb_export.dart';
+import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
@@ -78,6 +82,19 @@ class _InsTdbPageState extends State<InsTdbPage> {
 
   void _showView(InsTdbView view) => _apply(address.copyWith(view: view));
 
+  /// L'effectif par classe entier, composé par le serveur (§7).
+  void _exportClasses(CashReportFormat format) {
+    final l10n = AppLocalizations.of(context)!;
+    final repository = getIt<EnrollmentDashboardRepository>();
+    openInsTdbExport(
+      context,
+      title: l10n.insTdbClassesTitle,
+      reference: l10n.insTdbClassesExportRef,
+      format: format,
+      loader: repository.classesExport,
+    );
+  }
+
   /// Un point « À traiter » (I2) : l'onglet Élèves filtré, l'onglet
   /// Réinscription, ou Première inscription ▸ Brouillons à terminer.
   void _open(InsTdbTarget target) {
@@ -134,7 +151,22 @@ class _InsTdbPageState extends State<InsTdbPage> {
                     // Les onglets Élèves et Réinscription arrivent avec
                     // leurs lots (L8, L9).
                     if (address.view == InsTdbView.overview)
-                      InsTdbOverviewTab(compact: narrow, onOpen: _open),
+                      InsTdbOverviewTab(
+                        compact: narrow,
+                        onOpen: _open,
+                        onExportClasses: _exportClasses,
+                        onPeriod: (period) =>
+                            _apply(address.copyWith(period: period)),
+                        onRetryRhythm: () => context
+                            .read<EnrollmentRhythmCubit>()
+                            .select(address.period, force: true),
+                        yearStart: context
+                            .read<AcademicYearContextBloc>()
+                            .state
+                            .context
+                            ?.academicYear
+                            .startDate,
+                      ),
                   ],
                 );
               },

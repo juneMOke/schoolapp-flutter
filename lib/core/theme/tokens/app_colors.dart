@@ -184,9 +184,9 @@ class AppColors {
   // `school_level_groups.code`, unique par année scolaire, donc **configuré
   // par chaque école**. Ces trois teintes couvrent les cycles usuels ; tout
   // code inconnu retombe sur la palette de repli (cf. enrollment_cycle_palette).
-  static const enrollmentStatsCycleMaternelle = info;
+  static const enrollmentStatsCycleMaternelle = insOcre;
   static const enrollmentStatsCyclePrimaire = bleuArdoise;
-  static const enrollmentStatsCycleSecondaire = terreCuite;
+  static const enrollmentStatsCycleSecondaire = vertSavane;
 
   // Disciplines — tableau de bord des presences (etats present/justifie/non
   // justifie + tints doux des cartes KPI, et l'or du donut des motifs).

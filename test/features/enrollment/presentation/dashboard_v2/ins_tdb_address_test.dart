@@ -26,6 +26,8 @@ void main() {
         'periode': 'precise',
         'du': '2026-09-01',
         'au': '2026-09-30',
+        'inscrits': null,
+        'classe': null,
         'tuteur': null,
         'dossier': null,
         'manque': null,
@@ -85,6 +87,32 @@ void main() {
         InsTdbAddress.fromParams(const {'dossier': 'incomplet'}).students,
         InsTdbStudentFilter.none,
       );
+    });
+
+    test('une classe se garde ; un identifiant étrange est ignoré', () {
+      const filter = InsTdbStudentFilter(classroomId: 'k-2a');
+      expect(InsTdbStudentFilter.fromParams(filter.toParams()), filter);
+      expect(
+        InsTdbStudentFilter.fromParams(const {'classe': '../x'}).classroomId,
+        isNull,
+      );
+    });
+
+    test('la fenêtre du rythme se garde ; une fenêtre abîmée est ignorée', () {
+      const filter = InsTdbStudentFilter(
+        window: {'period': 'custom', 'from': '2026-08-31', 'to': '2026-09-05'},
+      );
+      expect(
+        filter.toParams()['inscrits'],
+        'period.custom_from.2026-08-31_to.2026-09-05',
+      );
+      expect(InsTdbStudentFilter.fromParams(filter.toParams()), filter);
+      for (final raw in ['from.2026-08-31', 'period.x_evil.1', 'period']) {
+        expect(
+          InsTdbStudentFilter.fromParams({'inscrits': raw}).window,
+          isEmpty,
+        );
+      }
     });
 
     test('un filtre retouché à la main est ignoré', () {

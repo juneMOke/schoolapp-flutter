@@ -69,7 +69,8 @@ class MirrorBar extends StatelessWidget {
             )..layout()).width
             // Un texte rendu occupe sa largeur arrondie au pixel supérieur.
             .ceilToDouble() +
-        AppDimensions.mirrorBarLabelGap;
+        AppDimensions.mirrorBarLabelGap +
+        AppDimensions.mirrorBarAxisGap / 2;
 
     return Semantics(
       label: semanticsLabel,
@@ -99,12 +100,14 @@ class MirrorBar extends StatelessWidget {
                     leftColor,
                     towardsAxis: Alignment.centerRight,
                   ),
+                  const SizedBox(width: AppDimensions.mirrorBarAxisGap / 2),
                 ],
               ),
               _half(
                 expand: !compact,
                 alignment: MainAxisAlignment.start,
                 children: [
+                  const SizedBox(width: AppDimensions.mirrorBarAxisGap / 2),
                   _bar(
                     lengthOf(right),
                     rightColor,
@@ -140,13 +143,13 @@ class MirrorBar extends StatelessWidget {
 
   /// Une demi-barre, qui fonce vers l'axe : la lecture part du centre.
   Widget _bar(double length, Color color, {required Alignment towardsAxis}) {
+    // Arrondie au bout, à peine contre l'axe : les deux moitiés se lisent
+    // séparément, de part et d'autre d'un fin interstice.
+    const outer = Radius.circular(AppDimensions.mirrorBarRadius);
+    const inner = Radius.circular(AppDimensions.mirrorBarAxisRadius);
     final radius = BorderRadius.horizontal(
-      left: towardsAxis == Alignment.centerRight
-          ? const Radius.circular(AppDimensions.mirrorBarRadius)
-          : Radius.zero,
-      right: towardsAxis == Alignment.centerLeft
-          ? const Radius.circular(AppDimensions.mirrorBarRadius)
-          : Radius.zero,
+      left: towardsAxis == Alignment.centerRight ? outer : inner,
+      right: towardsAxis == Alignment.centerLeft ? outer : inner,
     );
     return Container(
       width: length,

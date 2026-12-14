@@ -395,6 +395,29 @@ class AppDimensions {
   static const insTdbFoldDash = 4.0;
   static const insTdbPulseSpread = 6.0;
   static const insTdbPulseAlpha = 0.35;
+
+  // Tableau de bord Inscriptions v2 · effectif par classe (spec §4.5 C).
+  static const insTdbColLabelMin = 180.0;
+  static const insTdbColMirror = 300.0;
+  static const insTdbColNumber = 84.0;
+  static const insTdbColMirrorCompact = 96.0;
+  static const insTdbColNumberCompact = 44.0;
+  static const insTdbCycleRowMin = 58.0;
+  static const insTdbChevronBox = 26.0;
+  static const insTdbCycleLabel = 16.0;
+  static const insTdbCycleTotal = 18.0;
+  static const insTdbCellNumber = 15.0;
+
+  // Tableau de bord Inscriptions v2 · rythme (spec §4.5 D).
+  static const insTdbSegmentShadowBlur = 4.0;
+  static const insTdbRhythmSide = 300.0;
+  static const insTdbRhythmHeadMin = 200.0;
+  static const insTdbRhythmPastAlpha = 0.78;
+  static const insTdbRhythmChartHeight = 280.0;
+  static const insTdbRhythmChartHeightCompact = 220.0;
+  static const insTdbFigureValue = 24.0;
+  static const insTdbLegendLine = 14.0;
+  static const insTdbLegendStroke = 2.0;
   static const enrollmentBannerGauge = 5.0;
   static const enrollmentBannerGaugeTileMax = 210.0;
   static const enrollmentBannerSkeleton = 300.0;
@@ -418,6 +441,8 @@ class AppDimensions {
   static const mirrorBarLabelGap = 6.0;
   static const mirrorBarCompactHalfWidth = 12.0;
   static const mirrorBarFadeAlpha = 0.55;
+  static const mirrorBarAxisGap = 2.0;
+  static const mirrorBarAxisRadius = 2.0;
 
   static const enrollmentStatsChartBottomTitleHeight = 28.0;
   static const enrollmentStatsChartVerticalLabelMaxExtent = 84.0;
