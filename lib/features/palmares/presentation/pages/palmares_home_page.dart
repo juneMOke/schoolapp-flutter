@@ -18,7 +18,7 @@ import 'package:school_app_flutter/features/palmares/presentation/pages/palmares
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_home_scope.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_location.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Résultats ▸ Palmarès — **la liste de proclamation de chaque classe**, à
@@ -106,7 +106,7 @@ class _PalmaresHomeViewState extends State<PalmaresHomeView> {
         ),
       ],
       child: PalmaresLocation(
-        child: TreasuryRefreshScope(
+        child: PageRefreshScope(
           onRefresh: context.read<PalmaresProclamationCubit>().retry,
           child: AppPageBackground(
             width: PageContentWidth.wide,

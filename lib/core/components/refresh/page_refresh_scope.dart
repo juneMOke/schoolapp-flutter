@@ -8,8 +8,8 @@ import 'package:school_app_flutter/core/components/status/sync_status_state.dart
 import 'package:school_app_flutter/core/device/desktop_platform.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 
-/// Relire un écran de la trésorerie. Les écrans lisent en ligne — rien ne se
-/// met à jour tout seul pendant la journée :
+/// Relire un écran qui lit en ligne (Trésorerie, tableau de bord des
+/// Inscriptions) — rien ne s'y met à jour tout seul pendant la journée :
 ///
 /// - sur un poste, F5 ou Ctrl+R ([keyboard]) ;
 /// - sur une tablette ou un téléphone, tirer la page vers le bas ([pull]),
@@ -19,7 +19,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 ///
 /// [pull] se pose AU-DESSUS du défilement de la page (`AppPageBackground`) ;
 /// le geste de la coquille, plus haut, ne se déclenche alors pas en double.
-class TreasuryRefreshScope extends StatefulWidget {
+class PageRefreshScope extends StatefulWidget {
   final Future<void> Function() onRefresh;
   final bool keyboard;
   final bool pull;
@@ -31,7 +31,7 @@ class TreasuryRefreshScope extends StatefulWidget {
   final bool refreshOnSynced;
   final Widget child;
 
-  const TreasuryRefreshScope({
+  const PageRefreshScope({
     super.key,
     required this.onRefresh,
     this.keyboard = true,
@@ -49,16 +49,16 @@ class TreasuryRefreshScope extends StatefulWidget {
             defaultTargetPlatform == TargetPlatform.iOS;
 
   /// La relecture de l'écran qui englobe [context], pour un bouton
-  /// « Actualiser » ; `null` hors d'un [TreasuryRefreshScope].
+  /// « Actualiser » ; `null` hors d'un [PageRefreshScope].
   static Future<void> Function()? maybeOf(BuildContext context) => context
-      .dependOnInheritedWidgetOfExactType<_TreasuryRefreshInherited>()
+      .dependOnInheritedWidgetOfExactType<_PageRefreshInherited>()
       ?.onRefresh;
 
   @override
-  State<TreasuryRefreshScope> createState() => _TreasuryRefreshScopeState();
+  State<PageRefreshScope> createState() => _PageRefreshScopeState();
 }
 
-class _TreasuryRefreshScopeState extends State<TreasuryRefreshScope> {
+class _PageRefreshScopeState extends State<PageRefreshScope> {
   /// La page tirée relit elle-même après la synchronisation : la fin de
   /// celle-ci ne relance pas une deuxième lecture.
   var _pulling = false;
@@ -91,7 +91,7 @@ class _TreasuryRefreshScopeState extends State<TreasuryRefreshScope> {
   @override
   Widget build(BuildContext context) {
     var screen = widget.child;
-    if (widget.pull && TreasuryRefreshScope.pullsToRefresh) {
+    if (widget.pull && PageRefreshScope.pullsToRefresh) {
       screen = NotificationListener<ScrollNotification>(
         // Le défilement de la page s'arrête ici : la coquille ne relance
         // pas une deuxième fois la synchronisation.
@@ -116,10 +116,7 @@ class _TreasuryRefreshScopeState extends State<TreasuryRefreshScope> {
         child: screen,
       );
     }
-    screen = _TreasuryRefreshInherited(
-      onRefresh: widget.onRefresh,
-      child: screen,
-    );
+    screen = _PageRefreshInherited(onRefresh: widget.onRefresh, child: screen);
     if (!widget.keyboard) return screen;
     return PageActionShortcut(
       action: PageAction.refresh,
@@ -129,15 +126,12 @@ class _TreasuryRefreshScopeState extends State<TreasuryRefreshScope> {
   }
 }
 
-class _TreasuryRefreshInherited extends InheritedWidget {
+class _PageRefreshInherited extends InheritedWidget {
   final Future<void> Function() onRefresh;
 
-  const _TreasuryRefreshInherited({
-    required this.onRefresh,
-    required super.child,
-  });
+  const _PageRefreshInherited({required this.onRefresh, required super.child});
 
   @override
-  bool updateShouldNotify(_TreasuryRefreshInherited oldWidget) =>
+  bool updateShouldNotify(_PageRefreshInherited oldWidget) =>
       onRefresh != oldWidget.onRefresh;
 }

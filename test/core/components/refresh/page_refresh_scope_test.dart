@@ -9,7 +9,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
 import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
 import 'package:school_app_flutter/core/components/status/sync_status_state.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 
 class _Sync extends MockCubit<SyncStatusState> implements SyncStatusCubit {}
 
@@ -26,7 +26,7 @@ void main() {
         // Le geste de la coquille, au-dessus de la page.
         home: RefreshIndicator(
           onRefresh: () async => shell++,
-          child: TreasuryRefreshScope(
+          child: PageRefreshScope(
             pull: pull,
             onRefresh: () async => screen++,
             child: const SingleChildScrollView(
@@ -90,7 +90,7 @@ void main() {
         BlocProvider<SyncStatusCubit>.value(
           value: sync,
           child: MaterialApp(
-            home: TreasuryRefreshScope(
+            home: PageRefreshScope(
               refreshOnSynced: true,
               onRefresh: () async => screen++,
               child: const SingleChildScrollView(

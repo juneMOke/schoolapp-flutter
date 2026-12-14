@@ -25,7 +25,7 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/widge
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_skeleton.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/states/results_dashboard_error_state.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/students/results_students_dialog.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Résultats ▸ Tableau de bord — **où en sont les élèves, et que reste-t-il
@@ -137,7 +137,7 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
           p.context?.academicYear.id != c.context?.academicYear.id,
       listener: _onYear,
       child: ResultsDashboardLocation(
-        child: TreasuryRefreshScope(
+        child: PageRefreshScope(
           onRefresh: _refresh,
           child: AppPageBackground(
             width: PageContentWidth.wide,

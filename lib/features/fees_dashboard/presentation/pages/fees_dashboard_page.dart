@@ -22,7 +22,7 @@ import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fe
 import 'package:school_app_flutter/features/finance/presentation/widgets/finance_till_rate_bar.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/tickets_to_print/tickets_to_print_banner.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/recovery_catalog_cubit.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
@@ -105,7 +105,7 @@ class FeesDashboardViewState extends State<FeesDashboardView> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return FeesDashboardLocation(
-      child: TreasuryRefreshScope(
+      child: PageRefreshScope(
         onRefresh: _refresh,
         child: AppPageBackground(
           width: PageContentWidth.wide,

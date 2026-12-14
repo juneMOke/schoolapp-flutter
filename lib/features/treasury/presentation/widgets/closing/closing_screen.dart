@@ -14,7 +14,7 @@ import 'package:school_app_flutter/features/treasury/presentation/widgets/closin
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_day_view.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_panel.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_location_sync.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
 import 'package:school_app_flutter/core/navigation/screen_back_scope.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_location.dart';
@@ -136,7 +136,7 @@ class ClosingScreenState extends State<ClosingScreen> {
       canPop: _returnTo == null || _scope != ClosingScope.day,
       onBack: _backToPeriod,
       // La page tirée se pose au-dessus du défilement, dans la page.
-      child: TreasuryRefreshScope(
+      child: PageRefreshScope(
         onRefresh: refresh,
         pull: false,
         child: BlocBuilder<CashClosingCubit, CashClosingState>(

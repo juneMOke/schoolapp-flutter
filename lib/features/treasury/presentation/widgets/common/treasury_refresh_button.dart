@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/device/pointer_kind_scope.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Actualiser », dans l'en-tête d'un écran de la trésorerie : l'équivalent
@@ -9,7 +9,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// page se tire (tablette, téléphone) ; un écran tactile de bureau, où rien
 /// ne se tire, le garde.
 ///
-/// Rien hors d'un [TreasuryRefreshScope].
+/// Rien hors d'un [PageRefreshScope].
 class TreasuryRefreshButton extends StatefulWidget {
   const TreasuryRefreshButton({super.key});
 
@@ -17,14 +17,13 @@ class TreasuryRefreshButton extends StatefulWidget {
   /// doigt — un enfant vide ouvrirait une rangée de plus dans le `Wrap` de
   /// l'en-tête sur un téléphone.
   static List<Widget> headerActions(BuildContext context) =>
-      TreasuryRefreshScope.maybeOf(context) != null && _offered(context)
+      PageRefreshScope.maybeOf(context) != null && _offered(context)
       ? const [TreasuryRefreshButton()]
       : const [];
 
   /// À la souris, ou là où la page ne se tire pas.
   static bool _offered(BuildContext context) =>
-      PointerKindScope.usesMouseOf(context) ||
-      !TreasuryRefreshScope.pullsToRefresh;
+      PointerKindScope.usesMouseOf(context) || !PageRefreshScope.pullsToRefresh;
 
   @override
   State<TreasuryRefreshButton> createState() => _TreasuryRefreshButtonState();
@@ -44,7 +43,7 @@ class _TreasuryRefreshButtonState extends State<TreasuryRefreshButton> {
 
   @override
   Widget build(BuildContext context) {
-    final refresh = TreasuryRefreshScope.maybeOf(context);
+    final refresh = PageRefreshScope.maybeOf(context);
     if (refresh == null || !TreasuryRefreshButton._offered(context)) {
       return const SizedBox.shrink();
     }
