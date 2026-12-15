@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
@@ -328,7 +329,7 @@ void main() {
     test('construit et insère les 2 lignes DRAFT (updatedAt = now)', () async {
       when(() => draftDao.insertDraftStudent(any())).thenAnswer((_) async {});
       when(
-        () => draftDao.insertDraftEnrollment(any()),
+        () => draftDao.insertDraftEnrollment(any(), stage: any(named: 'stage')),
       ).thenAnswer((_) async {});
 
       final result = await repo.saveDraftIdentity(
@@ -358,7 +359,10 @@ void main() {
       expect(s.updatedAt, clock);
       final e =
           verify(
-                () => draftDao.insertDraftEnrollment(captureAny()),
+                () => draftDao.insertDraftEnrollment(
+                  captureAny(),
+                  stage: DraftStage.identity,
+                ),
               ).captured.single
               as EnrollmentLocalModel;
       expect(e.id, 'e1');
@@ -373,7 +377,7 @@ void main() {
         'requalifie jamais en dur', () async {
       when(() => draftDao.insertDraftStudent(any())).thenAnswer((_) async {});
       when(
-        () => draftDao.insertDraftEnrollment(any()),
+        () => draftDao.insertDraftEnrollment(any(), stage: any(named: 'stage')),
       ).thenAnswer((_) async {});
 
       await repo.saveDraftIdentity(
@@ -391,7 +395,10 @@ void main() {
 
       final e =
           verify(
-                () => draftDao.insertDraftEnrollment(captureAny()),
+                () => draftDao.insertDraftEnrollment(
+                  captureAny(),
+                  stage: DraftStage.identity,
+                ),
               ).captured.single
               as EnrollmentLocalModel;
       expect(e.enrollmentType, 'RE_ENROLLMENT');
@@ -428,6 +435,7 @@ void main() {
           any(),
           any(),
           nowMs: any(named: 'nowMs'),
+          stage: any(named: 'stage'),
         ),
       ).thenAnswer((_) async {});
 
@@ -440,6 +448,7 @@ void main() {
                   's1',
                   captureAny(),
                   nowMs: clock,
+                  stage: DraftStage.address,
                 ),
               ).captured.single
               as Map<String, Object?>;
@@ -457,6 +466,7 @@ void main() {
           any(),
           any(),
           nowMs: any(named: 'nowMs'),
+          stage: any(named: 'stage'),
         ),
       ).thenAnswer((_) async {});
 
@@ -474,6 +484,7 @@ void main() {
                   'e1',
                   captureAny(),
                   nowMs: clock,
+                  stage: DraftStage.previousYear,
                 ),
               ).captured.single
               as Map<String, Object?>;
@@ -499,6 +510,7 @@ void main() {
           any(),
           any(),
           nowMs: any(named: 'nowMs'),
+          stage: any(named: 'stage'),
         ),
       ).thenAnswer((_) async {});
 
@@ -510,6 +522,7 @@ void main() {
                   'e1',
                   captureAny(),
                   nowMs: clock,
+                  stage: DraftStage.previousYear,
                 ),
               ).captured.single
               as Map<String, Object?>;
@@ -540,6 +553,7 @@ void main() {
           any(),
           any(),
           nowMs: any(named: 'nowMs'),
+          stage: any(named: 'stage'),
         ),
       ).thenAnswer((_) async {});
 
@@ -554,6 +568,7 @@ void main() {
                   'e1',
                   captureAny(),
                   nowMs: clock,
+                  stage: DraftStage.previousYear,
                 ),
               ).captured.single
               as Map<String, Object?>;
@@ -568,6 +583,7 @@ void main() {
           any(),
           any(),
           nowMs: any(named: 'nowMs'),
+          stage: any(named: 'stage'),
         ),
       ).thenAnswer((_) async {});
 
@@ -582,6 +598,7 @@ void main() {
                   'e1',
                   captureAny(),
                   nowMs: clock,
+                  stage: DraftStage.target,
                 ),
               ).captured.single
               as Map<String, Object?>;
@@ -599,6 +616,7 @@ void main() {
           any(),
           nowMs: any(named: 'nowMs'),
           enforcePhoneUniqueness: any(named: 'enforcePhoneUniqueness'),
+          stage: any(named: 'stage'),
         ),
       ).thenAnswer((_) async {});
 
@@ -621,6 +639,7 @@ void main() {
                   captureAny(),
                   nowMs: clock,
                   enforcePhoneUniqueness: true,
+                  stage: DraftStage.guardians,
                 ),
               ).captured.single
               as List<ParentDraft>;
@@ -641,6 +660,7 @@ void main() {
             any(),
             nowMs: any(named: 'nowMs'),
             enforcePhoneUniqueness: any(named: 'enforcePhoneUniqueness'),
+            stage: any(named: 'stage'),
           ),
         ).thenAnswer((_) async {});
 
@@ -665,6 +685,7 @@ void main() {
                     captureAny(),
                     nowMs: clock,
                     enforcePhoneUniqueness: true,
+                    stage: DraftStage.guardians,
                   ),
                 ).captured.single
                 as List<ParentDraft>;
@@ -683,6 +704,7 @@ void main() {
             any(),
             nowMs: any(named: 'nowMs'),
             enforcePhoneUniqueness: any(named: 'enforcePhoneUniqueness'),
+            stage: any(named: 'stage'),
           ),
         ).thenThrow(
           const ParentPhoneConflictException('+243111', 'p-existing'),
@@ -724,6 +746,7 @@ void main() {
             any(),
             nowMs: any(named: 'nowMs'),
             enforcePhoneUniqueness: any(named: 'enforcePhoneUniqueness'),
+            stage: any(named: 'stage'),
           ),
         ).thenThrow(const AmbiguousEmergencyContactException('s1', 2));
 
@@ -759,6 +782,7 @@ void main() {
           any(),
           nowMs: any(named: 'nowMs'),
           enforcePhoneUniqueness: any(named: 'enforcePhoneUniqueness'),
+          stage: any(named: 'stage'),
         ),
       ).thenAnswer((_) async {});
 
@@ -790,6 +814,7 @@ void main() {
                   captureAny(),
                   nowMs: any(named: 'nowMs'),
                   enforcePhoneUniqueness: any(named: 'enforcePhoneUniqueness'),
+                  stage: DraftStage.guardians,
                 ),
               ).captured.single
               as List<ParentDraft>;

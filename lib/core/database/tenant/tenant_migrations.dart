@@ -340,6 +340,20 @@ Future<void> migrateTenantDatabase(
     // Création pure, sans reprise.
     await _createTables(db, enrollmentDashboardCacheTables);
   }
+  if (upTo(202)) {
+    // Première inscription v2 (F1) : la dernière étape enregistrée d'un
+    // brouillon et l'instant de son début, pour « Brouillon · étape n/8 ·
+    // commencé hier » et la reprise à la bonne étape. Locales, jamais
+    // poussées ; nullables, aucune reprise (un ancien brouillon reprend à la
+    // première étape).
+    await _addColumnIfTable(db, 'enrollments', 'draft_stage');
+    await _addColumnIfTable(
+      db,
+      'enrollments',
+      'draft_started_at',
+      type: 'INTEGER',
+    );
+  }
 }
 
 /// v96 — le doublon possible d'un versement (audit FAC-11,

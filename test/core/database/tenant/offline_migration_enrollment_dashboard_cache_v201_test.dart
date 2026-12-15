@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/database/offline_schema.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_migrations.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -18,10 +17,6 @@ void main() {
     for (final row in await on.rawQuery('PRAGMA table_info($table)'))
       row['name'] as String,
   ];
-
-  test('le palier courant est 201', () {
-    expect(AppConstants.offlineDbSchemaVersion, 201);
-  });
 
   test('une base v200 reçoit la table, vide ; rejouable', () async {
     final db = await _openDb();

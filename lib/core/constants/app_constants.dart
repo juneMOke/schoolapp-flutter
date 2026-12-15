@@ -1145,7 +1145,10 @@ class AppConstants {
   // nullable, aucune reprise. Palier d'école.
   // v201 (2026-12-14) : TDB Inscriptions v2 — `enrollment_dashboard_cache`,
   // la photo hors ligne de la vue d'ensemble. Création pure. Palier d'école.
-  static const int offlineDbSchemaVersion = 201;
+  // v202 (2026-12-15) : Première inscription v2 — `enrollments.draft_stage`
+  // et `draft_started_at`, l'étape et le début d'un brouillon. Locales,
+  // nullables, aucune reprise. Palier d'école.
+  static const int offlineDbSchemaVersion = 202;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

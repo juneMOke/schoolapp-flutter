@@ -238,7 +238,9 @@ const TableSchema enrollmentsTable = TableSchema(
       sync_error TEXT,
       synced_at INTEGER,
       updated_at INTEGER NOT NULL DEFAULT 0,
-      recorded_at TEXT
+      recorded_at TEXT,
+      draft_stage TEXT,
+      draft_started_at INTEGER
     )
   ''',
   createIndexSql: [

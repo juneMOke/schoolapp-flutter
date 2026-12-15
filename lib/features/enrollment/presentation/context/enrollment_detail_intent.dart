@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/constants/enrollment_constants.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_origin.dart';
@@ -7,6 +8,7 @@ class EnrollmentDetailIntent extends Equatable {
   static const String studentIdQueryParameter = 'studentId';
   static const String statusQueryParameter = 'status';
   static const String enrollmentTypeQueryParameter = 'enrollmentType';
+  static const String resumeStageQueryParameter = 'stage';
 
   final EnrollmentDetailOrigin origin;
   final String enrollmentId;
@@ -14,12 +16,17 @@ class EnrollmentDetailIntent extends Equatable {
   final String? status;
   final String? enrollmentType;
 
+  /// Reprise d'un brouillon : sa dernière étape enregistrée (F1). Le parcours
+  /// rouvre l'étape qui la suit ; `null` = la première.
+  final DraftStage? resumeStage;
+
   const EnrollmentDetailIntent({
     required this.origin,
     required this.enrollmentId,
     this.studentId,
     this.status,
     this.enrollmentType,
+    this.resumeStage,
   });
 
   /// [studentId] réutilise le slot générique pour porter le `preEnrollmentId`
@@ -64,11 +71,13 @@ class EnrollmentDetailIntent extends Equatable {
     required String enrollmentId,
     String? studentId,
     String? enrollmentType,
+    DraftStage? resumeStage,
   }) : this(
          origin: EnrollmentDetailOrigin.localDraftResume,
          enrollmentId: enrollmentId,
          studentId: studentId,
          enrollmentType: enrollmentType,
+         resumeStage: resumeStage,
        );
 
   /// Correction d'un dossier **déjà complété**, ouvert depuis sa consultation.
@@ -94,6 +103,7 @@ class EnrollmentDetailIntent extends Equatable {
       studentId: studentId,
       status: status,
       enrollmentType: enrollmentType,
+      resumeStage: resumeStage,
     );
   }
 
@@ -105,6 +115,7 @@ class EnrollmentDetailIntent extends Equatable {
       if (status != null && status!.isNotEmpty) statusQueryParameter: status!,
       if (enrollmentType != null && enrollmentType!.isNotEmpty)
         enrollmentTypeQueryParameter: enrollmentType!,
+      if (resumeStage != null) resumeStageQueryParameter: resumeStage!.wire,
     };
   }
 
@@ -174,6 +185,9 @@ class EnrollmentDetailIntent extends Equatable {
           enrollmentType: (enrollmentType != null && enrollmentType.isNotEmpty)
               ? enrollmentType
               : null,
+          resumeStage: DraftStage.fromWire(
+            queryParameters[resumeStageQueryParameter],
+          ),
         ),
       EnrollmentDetailOrigin.completedReedition =>
         EnrollmentDetailIntent.completedReedition(
@@ -201,5 +215,6 @@ class EnrollmentDetailIntent extends Equatable {
     studentId,
     status,
     enrollmentType,
+    resumeStage,
   ];
 }

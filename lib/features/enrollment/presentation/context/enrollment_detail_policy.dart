@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_detail.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_intent.dart';
@@ -29,6 +30,17 @@ extension EnrollmentWizardStepX on EnrollmentWizardStep {
     EnrollmentWizardStep.attachments => 5,
     EnrollmentWizardStep.studentCharges => 6,
     EnrollmentWizardStep.summary => 7,
+  };
+
+  /// L'étape à rouvrir après la dernière étape enregistrée d'un brouillon
+  /// (F1) : celle qui la suit. Sans étape connue, la première.
+  static EnrollmentWizardStep resumeAfter(DraftStage? stage) => switch (stage) {
+    null => EnrollmentWizardStep.personalInfo,
+    DraftStage.identity => EnrollmentWizardStep.address,
+    DraftStage.address => EnrollmentWizardStep.previousAcademic,
+    DraftStage.previousYear => EnrollmentWizardStep.targetAcademic,
+    DraftStage.target => EnrollmentWizardStep.guardian,
+    DraftStage.guardians => EnrollmentWizardStep.attachments,
   };
 
   static EnrollmentWizardStep fromIndex(int index) {
