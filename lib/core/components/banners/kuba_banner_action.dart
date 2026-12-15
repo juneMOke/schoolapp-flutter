@@ -10,7 +10,9 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 /// photo », « Nouvelle inscription »).
 class KubaBannerAction extends StatelessWidget {
   final String label;
-  final IconData icon;
+
+  /// `null` : le libellé seul (« Annuler » de la barre de sélection).
+  final IconData? icon;
   final VoidCallback? onPressed;
   final bool primary;
 
@@ -28,7 +30,7 @@ class KubaBannerAction extends StatelessWidget {
   const KubaBannerAction({
     super.key,
     required this.label,
-    required this.icon,
+    this.icon,
     required this.onPressed,
     this.primary = false,
     this.expand = false,
@@ -76,12 +78,16 @@ class KubaBannerAction extends StatelessWidget {
         ),
       ),
     );
-    final button = OutlinedButton.icon(
-      onPressed: onPressed,
-      style: style,
-      icon: Icon(icon, size: AppDimensions.kubaBannerActionIcon),
-      label: Text(label, overflow: TextOverflow.ellipsis),
-    );
+    final icon = this.icon;
+    final label = Text(this.label, overflow: TextOverflow.ellipsis);
+    final button = icon == null
+        ? OutlinedButton(onPressed: onPressed, style: style, child: label)
+        : OutlinedButton.icon(
+            onPressed: onPressed,
+            style: style,
+            icon: Icon(icon, size: AppDimensions.kubaBannerActionIcon),
+            label: label,
+          );
     final tip = tooltip;
     return tip == null ? button : Tooltip(message: tip, child: button);
   }

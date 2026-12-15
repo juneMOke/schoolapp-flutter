@@ -153,6 +153,9 @@ class FirstEnrollmentTable extends StatelessWidget {
           : check != null && check.isSelected(row)
           ? DashboardTones.teinte(AppColors.bleuArdoise, feSoftPercent ~/ 2)
           : null,
+      accent: check != null && check.isSelected(row)
+          ? AppColors.bleuProfond
+          : null,
       widths: widths,
       cells: [
         if (check != null)

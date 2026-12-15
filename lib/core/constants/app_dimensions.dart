@@ -398,6 +398,10 @@ class AppDimensions {
 
   /// La barre de sélection flotte au-dessus de la liste qui défile.
   static const feSelectionBarElevation = 6.0;
+  static const feSelectionBarRadius = 12.0;
+
+  /// Liseré d'une ligne de tableau marquée (élève coché).
+  static const tableRowAccentWidth = 3.0;
   static const feColMatricule = 108.0;
   static const feColClassroom = 150.0;
   static const feColGuardian = 144.0;

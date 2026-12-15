@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_overflow_text.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_gap.dart';
@@ -300,6 +301,10 @@ class EteeloColumnTableRow extends StatelessWidget {
   /// ligne de total du ton de l'en-tête). `null` — le défaut — : gris atténué.
   final Color? labelInk;
 
+  /// Un liseré à gauche de la ligne (élève coché, Première inscription v2).
+  /// `null` — le défaut — : aucun.
+  final Color? accent;
+
   const EteeloColumnTableRow({
     super.key,
     required this.widths,
@@ -307,6 +312,7 @@ class EteeloColumnTableRow extends StatelessWidget {
     this.onTap,
     this.background,
     this.labelInk,
+    this.accent,
   });
 
   /// Le style des chiffres d'une cellule : tabulaires, pour qu'ils
@@ -337,6 +343,16 @@ class EteeloColumnTableRow extends StatelessWidget {
             decoration: const BoxDecoration(
               border: Border(bottom: BorderSide(color: AppColors.border)),
             ),
+            foregroundDecoration: accent == null
+                ? null
+                : BoxDecoration(
+                    border: Border(
+                      left: BorderSide(
+                        color: accent!,
+                        width: AppDimensions.tableRowAccentWidth,
+                      ),
+                    ),
+                  ),
             child: EteeloColumns(
               widths: widths,
               cells: cells,

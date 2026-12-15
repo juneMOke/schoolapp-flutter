@@ -53,7 +53,7 @@ class FirstEnrollmentSelectionBar extends StatelessWidget {
       icon: icon,
       onPressed: g.enabled ? g.onPressed : null,
       tooltip: g.enabled ? null : g.reason,
-      fill: gold ? AppColors.rtbGold : null,
+      fill: gold ? AppColors.feSelectionGold : null,
       ink: gold ? AppColors.bleuProfond : null,
     );
     final print = this.print;
@@ -71,11 +71,7 @@ class FirstEnrollmentSelectionBar extends StatelessWidget {
           Icons.person_remove_outlined,
           gold: true,
         ),
-      KubaBannerAction(
-        label: l10n.feSelectionCancel,
-        icon: Icons.close,
-        onPressed: onCancel,
-      ),
+      KubaBannerAction(label: l10n.feSelectionCancel, onPressed: onCancel),
     ];
     final title = Row(
       mainAxisSize: MainAxisSize.min,
@@ -102,7 +98,7 @@ class FirstEnrollmentSelectionBar extends StatelessWidget {
       child: Material(
         color: AppColors.bleuProfond,
         elevation: AppDimensions.feSelectionBarElevation,
-        borderRadius: BorderRadius.circular(AppDimensions.rtbPanelRadius),
+        borderRadius: BorderRadius.circular(AppDimensions.feSelectionBarRadius),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,

@@ -1130,6 +1130,9 @@ class AppColors {
 
   /// La médaille d'or du podium.
   static const rtbGold = Color(0xFFC8962E);
+
+  /// « Désactiver (n) » sur la barre de sélection (Première inscription v2).
+  static const feSelectionGold = absenceReasonGold;
   static const rtbGoldFrom = Color(0xFFFBF1DC);
   static const rtbGoldTo = Color(0xFFF3DDAE);
 
