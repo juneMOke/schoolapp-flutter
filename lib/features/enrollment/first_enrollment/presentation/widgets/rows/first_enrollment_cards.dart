@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
@@ -24,6 +25,10 @@ class FirstEnrollmentCards extends StatelessWidget {
   final FeRowCallbacks callbacks;
   final Set<String> lit;
 
+  /// Les lignes arrivent en cascade (§6) ; une autre question (page, liste,
+  /// tri, critère) la rejoue, une relecture non.
+  final Object? replayKey;
+
   const FirstEnrollmentCards({
     super.key,
     required this.rows,
@@ -32,6 +37,7 @@ class FirstEnrollmentCards extends StatelessWidget {
     required this.check,
     required this.callbacks,
     this.lit = const {},
+    this.replayKey,
   });
 
   @override
@@ -40,7 +46,11 @@ class FirstEnrollmentCards extends StatelessWidget {
     children: [
       for (final (i, row) in rows.indexed) ...[
         if (i > 0) const SizedBox(height: AppSpacing.sm),
-        _card(context, row),
+        ResultsCascade(
+          index: i,
+          replayKey: replayKey,
+          child: _card(context, row),
+        ),
       ],
     ],
   );

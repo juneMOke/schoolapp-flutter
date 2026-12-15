@@ -41,7 +41,9 @@ void main() {
       );
       expect(find.byType(FilterListNav<dynamic, dynamic>), findsNothing);
       expect(
-        find.byType(FirstEnrollmentListsNav),
+        // La carte collante garde une copie invisible à sa place : on compte
+        // celle qu'on touche.
+        find.byType(FirstEnrollmentListsNav).hitTestable(),
         received >= 976 ? findsOneWidget : findsNothing,
       );
       expect(

@@ -112,6 +112,7 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
         check: check,
         callbacks: callbacks,
         lit: lit,
+        replayKey: state.query,
       );
     }
     return FirstEnrollmentTable(
@@ -122,6 +123,7 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
       check: check,
       callbacks: callbacks,
       lit: lit,
+      replayKey: state.query,
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_sticky.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
@@ -157,20 +158,26 @@ class FirstEnrollmentBody extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.sectionGap),
                 if (side)
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        width: AppDimensions.filterNavWidth,
-                        child: FirstEnrollmentListsNav(
-                          counts: counts,
-                          selected: choice,
-                          onChoice: choose,
-                        ),
+                  // La carte « Listes » reste en haut au défilement, sans
+                  // quitter la hauteur des résultats.
+                  ResultsStickyFrame(
+                    top: AppSpacing.md,
+                    sticky: SizedBox(
+                      width: AppDimensions.filterNavWidth,
+                      child: FirstEnrollmentListsNav(
+                        counts: counts,
+                        selected: choice,
+                        onChoice: choose,
                       ),
-                      const SizedBox(width: AppSpacing.lg),
-                      Expanded(child: results),
-                    ],
+                    ),
+                    builder: (context, slot) => Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        slot,
+                        const SizedBox(width: AppSpacing.lg),
+                        Expanded(child: results),
+                      ],
+                    ),
                   )
                 else
                   results,

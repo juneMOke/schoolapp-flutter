@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -52,6 +53,10 @@ class FirstEnrollmentTable extends StatelessWidget {
   final FeRowCallbacks callbacks;
   final Set<String> lit;
 
+  /// Les lignes arrivent en cascade (§6) ; une autre question (page, liste,
+  /// tri, critère) la rejoue, une relecture non.
+  final Object? replayKey;
+
   const FirstEnrollmentTable({
     super.key,
     required this.rows,
@@ -61,6 +66,7 @@ class FirstEnrollmentTable extends StatelessWidget {
     required this.check,
     required this.callbacks,
     this.lit = const {},
+    this.replayKey,
   });
 
   @override
@@ -114,8 +120,11 @@ class FirstEnrollmentTable extends StatelessWidget {
               ),
           },
           rowCount: rows.length,
-          row: (context, i) =>
-              _row(context, rows[i], split: split, widths: widths),
+          row: (context, i) => ResultsCascade(
+            index: i,
+            replayKey: replayKey,
+            child: _row(context, rows[i], split: split, widths: widths),
+          ),
         );
       },
     );
