@@ -24,7 +24,7 @@ class FirstEnrollmentReadDao {
     SELECT e.id AS enrollment_id, e.student_id AS student_id,
            e.enrollment_type AS enrollment_type,
            e.enrollment_date AS enrollment_date, e.recorded_at AS recorded_at,
-           e.sync_status AS sync_status,
+           e.sync_status AS sync_status, e.status AS status,
            e.annual_matriculation_number AS annual_matricule,
            e.draft_stage AS draft_stage,
            e.draft_started_at AS draft_started_at,
@@ -177,6 +177,7 @@ class FirstEnrollmentReadDao {
           ? _blankToNull(guardian[1])
           : null,
       isDraft: isDraft,
+      isCompleted: r['status'] == 'COMPLETED',
       draftStage: DraftStage.fromWire(r['draft_stage'] as String?),
       draftStartedAt: startedMs == null
           ? null

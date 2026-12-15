@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
@@ -22,21 +23,27 @@ abstract final class FirstEnrollmentOrder {
   static int _chain(int first, FirstEnrollmentRow a, FirstEnrollmentRow b) =>
       first != 0 ? first : _name(a, b);
 
-  /// Les brouillons d'abord, du plus récent au plus ancien (front seul) ;
-  /// puis la date d'inscription, l'instant du guichet (nuls en dernier),
-  /// l'id d'inscription.
+  /// Le jour d'inscription — pour un brouillon, celui où il a été commencé
+  /// (img18 : un brouillon du jour parmi les inscrits du jour) ; puis
+  /// l'instant du guichet ou du début (nuls en dernier), l'id d'inscription.
   static int _newest(FirstEnrollmentRow a, FirstEnrollmentRow b) {
-    if (a.isDraft != b.isDraft) return a.isDraft ? -1 : 1;
-    if (a.isDraft) {
-      final started = _descNullsLast(a.draftStartedAt, b.draftStartedAt);
-      if (started != 0) return started;
-    }
-    final date = b.enrollmentDate.compareTo(a.enrollmentDate);
+    final date = _day(b).compareTo(_day(a));
     if (date != 0) return date;
-    final at = _descNullsLast(a.recordedAt, b.recordedAt);
+    final at = _descNullsLast(_instant(a), _instant(b));
     if (at != 0) return at;
     return a.enrollmentId.compareTo(b.enrollmentId);
   }
+
+  static String _day(FirstEnrollmentRow r) {
+    final started = r.draftStartedAt;
+    if (!r.isDraft || started == null) return r.enrollmentDate;
+    final d = SchoolTime.wallClock(started);
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${d.year}-${two(d.month)}-${two(d.day)}';
+  }
+
+  static DateTime? _instant(FirstEnrollmentRow r) =>
+      r.isDraft ? r.draftStartedAt : r.recordedAt;
 
   static int _descNullsLast(DateTime? a, DateTime? b) {
     if (a == null && b == null) return 0;
@@ -60,29 +67,16 @@ abstract final class FirstEnrollmentOrder {
     return a.studentId.compareTo(b.studentId);
   }
 
-  /// Le matricule classique (code, année, séquence) ; sans matricule en
-  /// dernier.
+  /// Le matricule classique comparé comme une chaîne (CODE-2026-000137,
+  /// séquence complétée de zéros), sans matricule en dernier : l'ordre du
+  /// serveur pour l'export (contrat §2.4).
   static int _matricule(FirstEnrollmentRow a, FirstEnrollmentRow b) {
-    final ka = _matriculeKey(a.classicMatricule);
-    final kb = _matriculeKey(b.classicMatricule);
+    final ka = a.classicMatricule;
+    final kb = b.classicMatricule;
     if (ka == null && kb == null) return 0;
     if (ka == null) return 1;
     if (kb == null) return -1;
-    final code = ka.$1.compareTo(kb.$1);
-    if (code != 0) return code;
-    final year = ka.$2.compareTo(kb.$2);
-    return year != 0 ? year : ka.$3.compareTo(kb.$3);
-  }
-
-  static (String, int, int)? _matriculeKey(String? value) {
-    if (value == null) return null;
-    final parts = value.split('-');
-    if (parts.length < 3) return (value, 0, 0);
-    return (
-      parts.first,
-      int.tryParse(parts[parts.length - 2]) ?? 0,
-      int.tryParse(parts.last) ?? 0,
-    );
+    return ka.compareTo(kb);
   }
 
   /// Cycle, niveau (rang), classe (nom) ; sans niveau en dernier, un

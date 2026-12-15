@@ -221,6 +221,18 @@ void main() {
     expect(await dao.rowsOf('ay-2026'), isEmpty);
   });
 
+  test('dossier du web resté en cours : listé, mais pas imprimable', () async {
+    await student('s1');
+    await enrollment('e1', 's1', status: 'ADMIN_COMPLETED');
+
+    final row = (await dao.rowsOf('ay-2026')).single;
+
+    expect(row.isDraft, isFalse);
+    expect(row.isCompleted, isFalse);
+    expect(row.isPrintable, isFalse);
+    expect(row.isSelectable, isTrue);
+  });
+
   test(
     'confirmé hors ligne : pas encore envoyé, donc pas imprimable',
     () async {

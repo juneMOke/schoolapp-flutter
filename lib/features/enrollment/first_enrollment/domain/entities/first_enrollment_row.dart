@@ -58,6 +58,11 @@ class FirstEnrollmentRow extends Equatable {
   /// fiche (contrat §4).
   final bool isUnsynced;
 
+  /// Dossier achevé (`COMPLETED`). Une inscription commencée sur le web et
+  /// restée en cours figure dans la liste, mais sa fiche ne s'imprime pas
+  /// (avenant du 15/12, option a).
+  final bool isCompleted;
+
   const FirstEnrollmentRow({
     required this.enrollmentId,
     required this.studentId,
@@ -87,6 +92,7 @@ class FirstEnrollmentRow extends Equatable {
     this.gaps = const [],
     this.fees = YearFees.none,
     this.isUnsynced = false,
+    this.isCompleted = true,
     this.isFormerStudent = false,
   });
 
@@ -105,7 +111,7 @@ class FirstEnrollmentRow extends Equatable {
   String? get displayMatricule => annualMatricule ?? classicMatricule;
 
   /// Imprimable : confirmé et connu du serveur (contrat §4).
-  bool get isPrintable => !isDraft && !isUnsynced;
+  bool get isPrintable => !isDraft && !isUnsynced && isCompleted;
 
   /// Sélectionnable (R10) : tout élève confirmé.
   bool get isSelectable => !isDraft;
@@ -140,6 +146,7 @@ class FirstEnrollmentRow extends Equatable {
     gaps,
     fees,
     isUnsynced,
+    isCompleted,
     isFormerStudent,
   ];
 }

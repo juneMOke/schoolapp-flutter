@@ -32153,4 +32153,396 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get insTdbRePendingExportRef => 'Élèves à relancer';
+
+  @override
+  String get feTitle => 'Première inscription';
+
+  @override
+  String feSchoolYear(String year) {
+    return 'Année scolaire $year';
+  }
+
+  @override
+  String get feNewEnrollment => 'Nouvelle inscription';
+
+  @override
+  String get feSearchTitle => 'Rechercher un élève';
+
+  @override
+  String get feSearchSubtitle =>
+      'Par cycle et niveau, puis nom, post-nom et prénom. Entrée pour lancer.';
+
+  @override
+  String get feCycle => 'Cycle';
+
+  @override
+  String get feAllCycles => 'Tous les cycles';
+
+  @override
+  String get feLevel => 'Niveau';
+
+  @override
+  String get feAllLevels => 'Tous les niveaux';
+
+  @override
+  String get feDossier => 'Dossier';
+
+  @override
+  String get feAllDossiers => 'Tous les dossiers';
+
+  @override
+  String get feDossierDraft => 'Brouillon';
+
+  @override
+  String get feDossierComplete => 'Complet';
+
+  @override
+  String get feDossierIncomplete => 'À compléter';
+
+  @override
+  String get feDossierWithoutGuardian => 'Sans tuteur';
+
+  @override
+  String get feDossierDeactivated => 'Désactivé';
+
+  @override
+  String get feLastName => 'Nom';
+
+  @override
+  String get feSurname => 'Post-nom';
+
+  @override
+  String get feFirstName => 'Prénom';
+
+  @override
+  String get feSearchAction => 'Rechercher';
+
+  @override
+  String get feMoreCriteria => 'Matricule, période d’inscription';
+
+  @override
+  String get feLessCriteria => 'Moins de critères';
+
+  @override
+  String get feMatricule => 'Matricule';
+
+  @override
+  String get feEnrolled => 'Inscrits';
+
+  @override
+  String get fePeriodYear => 'Toute l’année';
+
+  @override
+  String get fePeriodWeek => 'Cette semaine';
+
+  @override
+  String get fePeriodDay => 'Aujourd’hui';
+
+  @override
+  String get feCriteria => 'Critères :';
+
+  @override
+  String get feClearAll => 'Tout effacer';
+
+  @override
+  String feChip(String label, String value) {
+    return '$label $value';
+  }
+
+  @override
+  String feChipRemove(String label) {
+    return 'Retirer le critère $label';
+  }
+
+  @override
+  String get feLists => 'Listes';
+
+  @override
+  String get feList => 'Liste';
+
+  @override
+  String get feListAll => 'Tous les élèves';
+
+  @override
+  String get feListDrafts => 'Brouillons à terminer';
+
+  @override
+  String get feListComplete => 'Dossiers complets';
+
+  @override
+  String get feListIncomplete => 'Dossiers à compléter';
+
+  @override
+  String get feListWithoutGuardian => 'Sans tuteur';
+
+  @override
+  String get feListDeactivated => 'Désactivés';
+
+  @override
+  String get feGapGuardian => 'Tuteur';
+
+  @override
+  String get feGapAddress => 'Adresse';
+
+  @override
+  String get feGapPreviousYear => 'Année précédente';
+
+  @override
+  String get feGapFirstName => 'Prénom';
+
+  @override
+  String get feListsFooter =>
+      'Les dossiers à compléter sont inscrits et facturés normalement.';
+
+  @override
+  String feListWithCount(String label, String count) {
+    return '$label · $count';
+  }
+
+  @override
+  String feStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feMatchCount(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves sur $total',
+      one: '1 élève sur $total',
+      zero: '0 élève sur $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feSearching => 'Recherche…';
+
+  @override
+  String get feListDraftsHint =>
+      'inscriptions commencées, pas encore confirmées';
+
+  @override
+  String get feListIncompleteHint => 'inscrits et facturés normalement';
+
+  @override
+  String get feNewestFirst => 'Les plus récents d’abord';
+
+  @override
+  String get feViewList => 'Liste';
+
+  @override
+  String get feViewByLevel => 'Par classe';
+
+  @override
+  String get feExcel => 'Excel';
+
+  @override
+  String get fePdf => 'PDF';
+
+  @override
+  String get feSortBy => 'Trier par';
+
+  @override
+  String get feSortNewest => 'Plus récents';
+
+  @override
+  String get feSortMatricule => 'Matricule';
+
+  @override
+  String get feSortName => 'Nom';
+
+  @override
+  String get feSortClassroom => 'Classe';
+
+  @override
+  String get feSortOutstanding => 'Reste dû';
+
+  @override
+  String get feSearchExpand => 'Déplier la recherche';
+
+  @override
+  String get feSearchCollapse => 'Replier la recherche';
+
+  @override
+  String get feColMatricule => 'Matricule';
+
+  @override
+  String get feColStudentClass => 'Élève · classe';
+
+  @override
+  String get feColStudentFull => 'Élève · matricule · classe';
+
+  @override
+  String get feColStudent => 'Élève';
+
+  @override
+  String get feColClassroom => 'Classe';
+
+  @override
+  String get feColGuardian => 'Tuteur';
+
+  @override
+  String get feColDossierFees => 'Dossier · frais';
+
+  @override
+  String get feColDossier => 'Dossier';
+
+  @override
+  String get feColFees => 'Frais de l’année';
+
+  @override
+  String get feColActions => 'Actions';
+
+  @override
+  String get feGirl => 'Fille';
+
+  @override
+  String get feBoy => 'Garçon';
+
+  @override
+  String feAge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: '1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feFirstNameMissing => 'prénom à compléter';
+
+  @override
+  String get feNoClassroom => 'Niveau non choisi';
+
+  @override
+  String feDraftStep(int step, int total) {
+    return 'Brouillon · étape $step/$total';
+  }
+
+  @override
+  String get feStartedToday => 'commencé aujourd’hui';
+
+  @override
+  String get feStartedYesterday => 'commencé hier';
+
+  @override
+  String feStartedDaysAgo(int count) {
+    return 'commencé il y a $count jours';
+  }
+
+  @override
+  String get feFeesPaid => 'Payés';
+
+  @override
+  String feFeesDue(String amount) {
+    return '$amount dus';
+  }
+
+  @override
+  String feFeesPaidOf(String paid, String due) {
+    return '$paid payés sur $due';
+  }
+
+  @override
+  String feFeesNothingPaid(String due) {
+    return 'rien payé sur $due';
+  }
+
+  @override
+  String get feFeesAfterConfirmation => 'après confirmation';
+
+  @override
+  String get feResume => 'Reprendre';
+
+  @override
+  String get fePrintSheet => 'Imprimer la fiche d’inscription';
+
+  @override
+  String get feDeactivate => 'Désactiver l’élève';
+
+  @override
+  String get feSeeFile => 'Voir le dossier';
+
+  @override
+  String get feAlreadyDeactivated => 'Élève désactivé';
+
+  @override
+  String feSelectRow(String name) {
+    return 'Sélectionner $name';
+  }
+
+  @override
+  String get feSelectPage => 'Tout sélectionner sur la page';
+
+  @override
+  String fePageRange(String from, String to, String total) {
+    return '$from–$to sur $total';
+  }
+
+  @override
+  String get feEmptyTitle => 'Aucun élève inscrit pour l’instant';
+
+  @override
+  String get feEmptyBody =>
+      'Commencez par une première inscription : l’assistant vous guide étape par étape.';
+
+  @override
+  String get feNoMatchTitle => 'Aucun élève ne correspond';
+
+  @override
+  String get feNoMatchBodyIdentity =>
+      'Vérifiez le matricule ou l’orthographe. Si l’élève n’est pas encore enregistré, inscrivez-le.';
+
+  @override
+  String get feNoMatchBodyOther =>
+      'Retirez un critère ou choisissez une autre liste.';
+
+  @override
+  String get feEnrollThis => 'Inscrire cet élève';
+
+  @override
+  String get feClearCriteria => 'Effacer les critères';
+
+  @override
+  String feGroupDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count brouillons',
+      one: '1 brouillon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feGroupIncomplete(int count) {
+    return '$count à compléter';
+  }
+
+  @override
+  String feGroupWithoutGuardian(int count) {
+    return '$count sans tuteur';
+  }
+
+  @override
+  String feGroupToggle(String level, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+    );
+    return '$level : $_temp0';
+  }
 }
