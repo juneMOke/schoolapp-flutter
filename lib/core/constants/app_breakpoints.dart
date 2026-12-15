@@ -440,6 +440,7 @@ class AppBreakpoints {
   /// sous le titre (img04).
   static const feHeadOneRowMin = 480.0;
 
-  /// Largeur du tableau dès laquelle Classe et Frais ont leur colonne (Q8).
-  static const feTableSplitMin = 1240.0;
+  /// Largeur du tableau dès laquelle Classe et Frais ont leur colonne : la
+  /// maquette les sépare dès ~1060 (avant : 1240, recette du 15/12).
+  static const feTableSplitMin = 1060.0;
 }

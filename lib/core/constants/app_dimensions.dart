@@ -411,13 +411,15 @@ class AppDimensions {
   /// Liseré d'une ligne de tableau marquée (élève coché).
   static const tableRowAccentWidth = 3.0;
   static const feColMatricule = 108.0;
-  static const feColClassroom = 150.0;
+  // Classe et Frais étroites, comme la maquette : leurs colonnes tiennent
+  // dès un tableau de 1060 (recette 15/12).
+  static const feColClassroom = 116.0;
   static const feColGuardian = 144.0;
-  static const feColDossier = 160.0;
-  static const feColFees = 170.0;
+  static const feColDossier = 156.0;
+  static const feColFees = 120.0;
 
-  /// Trois boutons de 48, leurs deux écarts et la marge de la cellule.
-  static const feColActions = 164.0;
+  /// Trois cibles de 48 (carrés de 36 accolés) et la marge de la cellule.
+  static const feColActions = 160.0;
   static const feTableMinWidth = 720.0;
   static const feTableCompactMinWidth = 520.0;
 

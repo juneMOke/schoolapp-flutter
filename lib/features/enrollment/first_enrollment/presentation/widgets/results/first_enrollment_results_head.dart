@@ -72,9 +72,17 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
     final exports = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        EteeloExportButton.excel(onPressed: onExcel, tooltip: exportHint),
+        EteeloExportButton.excel(
+          onPressed: onExcel,
+          tooltip: exportHint,
+          plain: true,
+        ),
         const SizedBox(width: AppSpacing.sm),
-        EteeloExportButton.pdf(onPressed: onPdf, tooltip: exportHint),
+        EteeloExportButton.pdf(
+          onPressed: onPdf,
+          tooltip: exportHint,
+          plain: true,
+        ),
       ],
     );
     return LayoutBuilder(
