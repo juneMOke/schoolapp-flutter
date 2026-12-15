@@ -186,19 +186,18 @@ class FeFees extends StatelessWidget {
         if (!row.isDraft && l.remainingCents > 0) l,
     ];
     if (dues.isEmpty) return const SizedBox.shrink();
-    return Wrap(
-      spacing: AppSpacing.xs,
-      runSpacing: AppSpacing.xs,
-      children: [
-        for (final l in dues)
-          fePill(
-            Icons.payments_outlined,
-            l10n.feFeesDue(
-              MoneyFormat.compact(Money(l.remainingCents, l.currency)),
-            ),
-            AppColors.error,
-          ),
-      ],
+    // Une seule pastille, les devises côte à côte (jamais additionnées) :
+    // deux pastilles empilées doublaient la hauteur de la ligne.
+    return fePill(
+      Icons.payments_outlined,
+      l10n.feFeesDue(
+        dues
+            .map(
+              (l) => MoneyFormat.compact(Money(l.remainingCents, l.currency)),
+            )
+            .join(' · '),
+      ),
+      AppColors.error,
     );
   }
 }

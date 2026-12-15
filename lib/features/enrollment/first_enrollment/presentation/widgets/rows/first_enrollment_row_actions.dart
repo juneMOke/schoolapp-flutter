@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -67,7 +69,6 @@ class FeRowActions extends StatelessWidget {
     final print = callbacks.onPrint;
     final deactivate = callbacks.onDeactivate;
     return Wrap(
-      spacing: AppSpacing.xs,
       alignment: WrapAlignment.end,
       children: [
         if (print != null)
@@ -123,17 +124,27 @@ class _Square extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppDimensions.filterNavRowRadius);
+    // Ligne survolée : l'œil se remplit, comme sur la maquette.
+    final filled = tinted && EteeloColumnRowHover.of(context);
     final button = IconButton(
       tooltip: tooltip,
       onPressed: onPressed,
-      constraints: const BoxConstraints.tightFor(
-        width: AppDimensions.minTouchTarget,
-        height: AppDimensions.minTouchTarget,
-      ),
+      // Un carré compact (maquette) dans une cible tactile de 48 dp.
       style: IconButton.styleFrom(
-        foregroundColor: tinted ? AppColors.bleuArdoise : AppColors.textPrimary,
+        fixedSize: const Size.square(AppDimensions.feRowActionSquare),
+        minimumSize: const Size.square(AppDimensions.feRowActionSquare),
+        tapTargetSize: MaterialTapTargetSize.padded,
+        padding: EdgeInsets.zero,
+        animationDuration: AppMotion.micro,
+        foregroundColor: filled
+            ? AppColors.textOnDark
+            : tinted
+            ? AppColors.bleuArdoise
+            : AppColors.textPrimary,
         disabledForegroundColor: AppColors.textMuted,
-        backgroundColor: tinted
+        backgroundColor: filled
+            ? AppColors.bleuProfond
+            : tinted
             ? DashboardTones.teinte(AppColors.bleuArdoise, feSoftPercent)
             : AppColors.surfaceRaised,
         shape: RoundedRectangleBorder(

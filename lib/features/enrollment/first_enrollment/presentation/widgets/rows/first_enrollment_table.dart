@@ -149,6 +149,9 @@ class FirstEnrollmentTable extends StatelessWidget {
     );
     final identity = FeIdentity(row: row, meta: meta);
     return EteeloColumnTableRow(
+      // Survol de la maquette : la ligne prend la teinte pêche, l'œil se
+      // remplit (FeRowActions).
+      hoverBackground: DashboardTones.teinte(AppColors.insOcre, _litPercent),
       // Un brouillon ne se reprend qu'avec le droit d'inscrire (U7).
       onTap: row.isDraft && !callbacks.canResume
           ? null

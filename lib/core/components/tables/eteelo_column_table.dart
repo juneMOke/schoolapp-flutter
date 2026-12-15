@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_overflow_text.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
@@ -290,7 +291,7 @@ class _EteeloColumnTableState extends State<EteeloColumnTable> {
 }
 
 /// Une ligne de [EteeloColumnTable] : filet bas, toucher facultatif.
-class EteeloColumnTableRow extends StatelessWidget {
+class EteeloColumnTableRow extends StatefulWidget {
   final List<double?> widths;
   final List<Widget> cells;
   final VoidCallback? onTap;
@@ -305,6 +306,12 @@ class EteeloColumnTableRow extends StatelessWidget {
   /// `null` — le défaut — : aucun.
   final Color? accent;
 
+  /// Le fond de la ligne sous la souris, qui s'installe en douceur, avec le
+  /// curseur main sur une ligne qui s'ouvre ; les cellules savent qu'elle
+  /// est survolée par [EteeloColumnRowHover.of]. `null` — le défaut — : le
+  /// seul voile de l'`InkWell`, comme avant.
+  final Color? hoverBackground;
+
   const EteeloColumnTableRow({
     super.key,
     required this.widths,
@@ -313,6 +320,7 @@ class EteeloColumnTableRow extends StatelessWidget {
     this.background,
     this.labelInk,
     this.accent,
+    this.hoverBackground,
   });
 
   /// Le style des chiffres d'une cellule : tabulaires, pour qu'ils
@@ -323,19 +331,38 @@ class EteeloColumnTableRow extends StatelessWidget {
         fontFeatures: const [FontFeature.tabularFigures()],
       );
 
+  @override
+  State<EteeloColumnTableRow> createState() => _EteeloColumnTableRowState();
+}
+
+class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
+  bool _hovered = false;
+
   // Le fond est porté par le `Material` et non par le `Container` : l'encre
   // de l'`InkWell` (survol, focus, appui) se peint SOUS l'enfant, et un fond
   // opaque posé dessus la masquait — la ligne ne réagissait plus à rien.
   @override
   Widget build(BuildContext context) {
-    final background = this.background ?? EteeloColumnRowScope.zebraOf(context);
-    return Material(
-      type: background == null
+    final hover = widget.hoverBackground != null;
+    final lifted = hover && _hovered;
+    final base = widget.background ?? EteeloColumnRowScope.zebraOf(context);
+    // Un fond voulu (ligne cochée, ligne éclairée) prime sur le survol, comme
+    // une ligne sélectionnée de [DataTableRowItem].
+    final background = lifted && widget.background == null
+        ? widget.hoverBackground
+        : base;
+    final accent = widget.accent;
+    final row = Material(
+      type: background == null && !hover
           ? MaterialType.transparency
           : MaterialType.canvas,
-      color: background,
+      color: background ?? (hover ? Colors.transparent : null),
+      animationDuration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : AppMotion.micro,
       child: InkWell(
-        onTap: onTap,
+        onTap: widget.onTap,
+        hoverColor: hover ? Colors.transparent : null,
         child: EteeloColumnRule.under(
           context,
           child: Container(
@@ -348,19 +375,49 @@ class EteeloColumnTableRow extends StatelessWidget {
                 : BoxDecoration(
                     border: Border(
                       left: BorderSide(
-                        color: accent!,
+                        color: accent,
                         width: AppDimensions.tableRowAccentWidth,
                       ),
                     ),
                   ),
             child: EteeloColumns(
-              widths: widths,
-              cells: cells,
+              widths: widget.widths,
+              cells: widget.cells,
               frozenBackground: background ?? AppColors.surfaceRaised,
             ),
           ),
         ),
       ),
     );
+    if (!hover) return row;
+    return MouseRegion(
+      cursor: widget.onTap != null
+          ? SystemMouseCursors.click
+          : MouseCursor.defer,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: EteeloColumnRowHover(hovered: lifted, child: row),
+    );
   }
+}
+
+/// Dit aux cellules d'une [EteeloColumnTableRow] que la souris la survole
+/// (l'œil de la maquette se remplit). `false` hors d'une ligne à survol.
+class EteeloColumnRowHover extends InheritedWidget {
+  final bool hovered;
+
+  const EteeloColumnRowHover({
+    super.key,
+    required this.hovered,
+    required super.child,
+  });
+
+  static bool of(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<EteeloColumnRowHover>()
+          ?.hovered ??
+      false;
+
+  @override
+  bool updateShouldNotify(EteeloColumnRowHover old) => old.hovered != hovered;
 }

@@ -1,4 +1,6 @@
 import 'package:dartz/dartz.dart';
+import 'package:flutter/gestures.dart';
+import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -145,6 +147,28 @@ void main() {
       h.controllers.find();
       await tester.pumpAndSettle();
       expect(h.controllers.lastNameFocus.hasFocus, isTrue);
+    });
+
+    testWidgets('survol (maquette) : la ligne se teinte, son œil se remplit', (
+      tester,
+    ) async {
+      await h.pump(tester, window: const Size(1440, 3000), received: 1200);
+      final eye = find.byTooltip('Voir le dossier').hitTestable().first;
+      Color? eyeFill() => tester
+          .widget<IconButton>(
+            find.ancestor(of: eye, matching: find.byType(IconButton)).first,
+          )
+          .style
+          ?.backgroundColor
+          ?.resolve({});
+      final before = eyeFill();
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(mouse.removePointer);
+      await mouse.addPointer(location: Offset.zero);
+      await mouse.moveTo(tester.getCenter(eye));
+      await tester.pumpAndSettle();
+      expect(eyeFill(), AppColors.bleuProfond);
+      expect(before, isNot(AppColors.bleuProfond));
     });
 
     testWidgets('sans droit d’inscrire, toucher un brouillon n’ouvre rien', (

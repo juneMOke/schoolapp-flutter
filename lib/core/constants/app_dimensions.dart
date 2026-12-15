@@ -396,6 +396,10 @@ class AppDimensions {
   /// passent dessous.
   static const feCardDossierMin = 160.0;
 
+  /// Première inscription v2 : carré visible d'une action de ligne
+  /// (maquette), dans une cible tactile de 48 dp.
+  static const feRowActionSquare = 36.0;
+
   /// La barre de sélection flotte au-dessus de la liste qui défile.
   static const feSelectionBarElevation = 6.0;
   static const feSelectionBarRadius = 12.0;
