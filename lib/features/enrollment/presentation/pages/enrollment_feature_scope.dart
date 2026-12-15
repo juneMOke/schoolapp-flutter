@@ -40,7 +40,11 @@ class _EnrollmentFeatureScopeState extends State<EnrollmentFeatureScope> {
     _enrollmentBloc = GetIt.instance<EnrollmentBloc>();
     _enrollmentOfflineBloc = GetIt.instance<EnrollmentOfflineBloc>();
     _enrollmentLocalListBloc = GetIt.instance<EnrollmentLocalListBloc>();
-    _academicYearContextBloc = GetIt.instance<AcademicYearContextBloc>();
+    // Le bloc est une fabrique neuve : il faut demander l'année, sinon les
+    // pages qui la lisent sans la demander (Première inscription, tableau de
+    // bord) restent sur « Recherche… ». L'ex-v1 le faisait page par page.
+    _academicYearContextBloc = GetIt.instance<AcademicYearContextBloc>()
+      ..add(const AcademicYearContextRequested());
     _academicYearPreviousContextBloc =
         GetIt.instance<AcademicYearPreviousContextBloc>();
     _parentBloc = GetIt.instance<ParentBloc>();
