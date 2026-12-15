@@ -55,6 +55,13 @@ abstract final class InsTdbPageActions {
     );
   }
 
+  /// Première inscription, depuis l'état vide.
+  static void openFirstRegistration(BuildContext context) => _subMenu(
+    context,
+    MenuConstants.premiereInscriptionId,
+    AppLocalizations.of(context)!.subMenuFirstRegistration,
+  );
+
   /// Le module Réinscription.
   static void openReenrollment(BuildContext context) => _subMenu(
     context,

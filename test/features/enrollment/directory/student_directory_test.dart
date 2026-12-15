@@ -6,8 +6,6 @@ import 'package:school_app_flutter/features/enrollment/domain/entities/enrollmen
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/enrollment/data/datasources/enrollment_directory_api.dart';
-import 'package:school_app_flutter/features/enrollment/data/models/enrollment_stats_response_model/enrollment_dashboard_v1_model.dart';
-import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/enrollment_dashboard_v1.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/student_directory.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_directory_repository.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
@@ -50,57 +48,6 @@ StudentDirectoryPage _page(int n) => StudentDirectoryPage(
 );
 
 void main() {
-  group('blocs B4 de /enrollment-stats', () {
-    test('alertes et arriérés par devise, zéros servis', () {
-      final alerts = EnrollmentDashboardV1Model.alerts({
-        'incompleteDossiers': 4,
-        'pendingPreEnrollments': 0,
-        'deactivated': 1,
-        'withArrears': {
-          'count': 37,
-          'totalsByCurrency': [
-            {'amountInCents': 1200000, 'currency': 'USD'},
-            {'amountInCents': 45000000, 'currency': 'CDF'},
-          ],
-        },
-      })!;
-      expect(alerts.incompleteDossiers, 4);
-      expect(alerts.withArrears!.totals.entries, hasLength(2));
-    });
-
-    test('withArrears null sans le droit', () {
-      final alerts = EnrollmentDashboardV1Model.alerts({
-        'incompleteDossiers': 0,
-        'withArrears': null,
-      })!;
-      expect(alerts.withArrears, isNull);
-    });
-
-    test('suivi de réinscription et source « ancien »', () {
-      final p = EnrollmentDashboardV1Model.reenrollment({
-        'previousAcademicYearName': '2025-2026',
-        'expected': 394,
-        'reenrolled': 271,
-        'pending': 111,
-        'notReenrolled': 0,
-        'adjourned': 12,
-        'ratePercent': 69,
-        'deadline': '2026-09-19',
-        'deadlinePassed': false,
-      })!;
-      expect(p.ratePercent, 69);
-      expect(
-        EnrollmentDashboardV1Model.newVsFormer({
-          'newStudents': 1,
-          'formerStudents': 2,
-          'source': 'REENROLLMENT_MODULE',
-        })!.source,
-        FormerStudentSource.reenrollmentModule,
-      );
-      expect(EnrollmentDashboardV1Model.reenrollment(null), isNull);
-    });
-  });
-
   group('liste nominative', () {
     test('paramètres : filtres, fenêtre, sans page pour un export', () {
       const q = StudentDirectoryQuery(

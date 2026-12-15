@@ -77,6 +77,8 @@ class InsTdbTabBody extends StatelessWidget {
               onPeriod: onPeriod,
               onRetryRhythm: onRetryRhythm,
               yearStart: year?.academicYear.startDate,
+              onOpenFirstRegistration: () =>
+                  InsTdbPageActions.openFirstRegistration(context),
             );
         }
       },

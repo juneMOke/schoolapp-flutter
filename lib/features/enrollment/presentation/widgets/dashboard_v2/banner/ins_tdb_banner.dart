@@ -116,6 +116,8 @@ class InsTdbBanner extends StatelessWidget {
         percent: h.girlsPercent,
         percentText: (v) => l10n.insTdbPercent('$v'),
         detail: l10n.insTdbGaugeGirlsDetail(
+          h.girls,
+          h.boys,
           formatCount(h.girls),
           formatCount(h.boys),
         ),

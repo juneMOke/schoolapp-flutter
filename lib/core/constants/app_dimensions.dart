@@ -427,6 +427,11 @@ class AppDimensions {
   static const insTdbReSituationLabel = 170.0;
   static const insTdbReClassLabel = 230.0;
   static const insTdbReClassDetail = 150.0;
+
+  /// Panneaux fantômes du premier chargement : « À traiter », puis
+  /// l'effectif par classe et le rythme.
+  static const insTdbGhostShort = 90.0;
+  static const insTdbGhostTall = 420.0;
   static const insTdbRhythmChartHeight = 280.0;
   static const insTdbRhythmChartHeightCompact = 220.0;
   static const insTdbFigureValue = 24.0;

@@ -56,8 +56,6 @@ class AppConstants {
   static const String enrollmentPreviewByStudentEndpoint =
       '/api/v1/enrollments/students/{studentId}/preview';
 
-  static const String enrollmentStatsEndpoint = '/api/v1/enrollment-stats';
-
   /// Liste nominative du tableau de bord et ses exports (Inscriptions v1).
   static const String enrollmentDirectoryEndpoint =
       '/api/v1/enrollment-stats/students';
@@ -89,29 +87,6 @@ class AppConstants {
       '/api/v1/enrollment-stats/reenrollment/pending';
   static const String enrollmentReenrollmentPendingXlsxEndpoint =
       '/api/v1/enrollment-stats/reenrollment/pending.xlsx';
-
-  /// La liste nominative de la fenêtre, paginée — mêmes paramètres de fenêtre
-  /// que l'agrégat, dont elle ne peut donc pas diverger.
-  ///
-  /// Remplace `/day-entries`, qui ne savait servir qu'une journée ; le serveur
-  /// le garde pour les clients déjà déployés.
-  static const String enrollmentEntriesEndpoint =
-      '/api/v1/enrollment-stats/entries';
-
-  /// Le **registre des inscrits** de la fenêtre, en PDF paginé et scellé.
-  ///
-  /// ⚠️ **Pièce numérotée mais NON archivée** : le serveur n'en garde pas les
-  /// octets, et la redemander en produit une nouvelle sous un nouveau numéro.
-  /// Rien à mettre en cache.
-  ///
-  /// ⚠️ **Plafonnée à 5 000 lignes**, refusée en 400 `REPORT_LINE_CAP`
-  /// au-delà plutôt que tronquée — le refus porte le compte réel. Aucune issue
-  /// CSV : la liste nominative des inscriptions n'a pas d'export.
-  ///
-  /// ⚠️ **Un rendu long à la fois côté serveur**, file partagée avec la caisse
-  /// et la relance : un second appel concurrent part en 429.
-  static const String enrollmentEntriesReportEndpoint =
-      '/api/v1/enrollment-stats/entries.pdf';
 
   /// Délai de réception du registre PDF.
   ///

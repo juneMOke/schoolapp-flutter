@@ -7369,9 +7369,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le document est bien là, mais cet appareil n\'a pas pu en afficher les pages. Vous pouvez tout de même l\'imprimer ou le partager.';
 
   @override
-  String get enrollmentDashboardEntriesReportTitle => 'Registre des inscrits';
-
-  @override
   String get recouvrementRelanceListTitle => 'Liste de relance';
 
   @override
@@ -9305,45 +9302,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get enrollmentDuplicateContinueAction => 'Continuer quand même';
 
   @override
-  String get enrollmentDashboardOvertitle => 'Inscriptions';
-
-  @override
-  String get enrollmentDashboardTitle => 'Tableau de bord';
-
-  @override
-  String enrollmentDashboardSubtitle(String schoolYear, String generatedOn) {
-    return 'Année scolaire $schoolYear · au $generatedOn · effectif inscrit, répartition par niveau et rythme d\'inscription';
-  }
-
-  @override
-  String get enrollmentDashboardSubtitleNoYear =>
-      'Effectif inscrit, répartition par niveau et rythme d\'inscription';
-
-  @override
-  String get enrollmentDashboardLoadingA11yLabel =>
-      'Chargement du tableau de bord des inscriptions';
-
-  @override
-  String enrollmentDashboardEmptyTitle(String window) {
-    return 'Aucune inscription · $window';
-  }
-
-  @override
-  String get enrollmentDashboardEmptyWidestMessage =>
-      'C\'est la fenêtre la plus large : il n\'y a rien à élargir. Aucun élève n\'a encore été inscrit pour cette année scolaire.';
-
-  @override
-  String get enrollmentDashboardEmptyNarrowMessage =>
-      'Élargissez la fenêtre pour voir davantage d\'inscriptions, ou enregistrez une première inscription.';
-
-  @override
-  String get enrollmentDashboardEmptyOpenFirstRegistration =>
-      'Ouvrir Première inscription';
-
-  @override
-  String get enrollmentDashboardEmptySeeWholeYear => 'Voir l\'année entière';
-
-  @override
   String get enrollmentDashboardErrorNetworkTitle => 'Pas de connexion';
 
   @override
@@ -9399,209 +9357,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une erreur inattendue est survenue.';
 
   @override
-  String get enrollmentDashboardWindowDay => 'Aujourd\'hui';
-
-  @override
-  String get enrollmentDashboardWindowWeek => 'Cette semaine';
-
-  @override
-  String get enrollmentDashboardWindowMonth => 'Ce mois';
-
-  @override
-  String get enrollmentDashboardWindowYear => 'Année';
-
-  @override
-  String get enrollmentDashboardWindowCustom => 'Période précise';
-
-  @override
-  String get enrollmentDashboardWindowTabsA11yLabel => 'Fenêtre de temps';
-
-  @override
-  String enrollmentDashboardRangeFromTo(String from, String to) {
-    return 'Du $from au $to';
-  }
-
-  @override
-  String enrollmentDashboardRangeSchoolYear(String schoolYear) {
-    return 'Année scolaire $schoolYear';
-  }
-
-  @override
-  String get enrollmentDashboardRangeSinceOpening =>
-      'Depuis l\'ouverture des inscriptions';
-
-  @override
-  String get enrollmentDashboardRangeFieldFrom => 'Du';
-
-  @override
-  String get enrollmentDashboardRangeFieldTo => 'Au';
-
-  @override
-  String get enrollmentDashboardHeadcountOvertitle =>
-      'Élèves inscrits · toujours présents';
-
-  @override
-  String enrollmentDashboardHeadcountCaption(int count, String schoolYear) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'élèves · année $schoolYear',
-      one: 'élève · année $schoolYear',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get enrollmentDashboardHeadcountExclusion =>
-      'Total cumulé depuis l\'ouverture des inscriptions, hors demandes en ligne non validées';
-
-  @override
-  String enrollmentDashboardHeadcountA11yLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves inscrits',
-      one: '1 élève inscrit',
-      zero: 'Aucun élève inscrit',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String enrollmentDashboardKpiEnrollments(String window) {
-    return 'Inscriptions · $window';
-  }
-
-  @override
-  String get enrollmentDashboardKpiEnrollmentsSubline =>
-      'Élèves enregistrés sur la fenêtre choisie';
-
-  @override
-  String get enrollmentDashboardKpiFirst => 'Premières inscriptions';
-
-  @override
-  String enrollmentDashboardKpiFirstSubline(int percent) {
-    return '$percent % des inscriptions de la période · élèves venus de l\'extérieur';
-  }
-
-  @override
-  String get enrollmentDashboardKpiRe => 'Réinscriptions';
-
-  @override
-  String enrollmentDashboardKpiReSubline(int percent) {
-    return '$percent % des inscriptions de la période · élèves déjà connus';
-  }
-
-  @override
-  String get enrollmentDashboardKpiPre => 'Pré-inscriptions en attente';
-
-  @override
-  String get enrollmentDashboardKpiPreSubline =>
-      'Demandes reçues en ligne, à vérifier puis valider';
-
-  @override
-  String get enrollmentDashboardKpiNoneOnWindow => 'Aucune sur la période';
-
-  @override
-  String get enrollmentDashboardKpiNoOnlineRequest =>
-      'Aucune demande en ligne à traiter';
-
-  @override
-  String get enrollmentDashboardKpiNote =>
-      'Une pré-inscription validée devient une première inscription à la date de validation.';
-
-  @override
-  String get enrollmentDashboardPaceTitle => 'Rythme d\'inscription';
-
-  @override
-  String get enrollmentDashboardPaceEmpty =>
-      'Aucune inscription sur cette fenêtre.';
-
-  @override
-  String enrollmentDashboardPaceA11yLabel(int count) {
-    return 'Rythme d\'inscription, $count barres';
-  }
-
-  @override
-  String enrollmentDashboardStudentsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves',
-      one: '1 élève',
-      zero: '0 élève',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get enrollmentDashboardGenderTitle => 'Filles / Garçons';
-
-  @override
-  String get enrollmentDashboardSubtitleDay => 'du jour';
-
-  @override
-  String get enrollmentDashboardSubtitlePeriod => 'de la période';
-
-  @override
-  String get enrollmentDashboardGenderGirls => 'Filles';
-
-  @override
-  String get enrollmentDashboardGenderBoys => 'Garçons';
-
-  @override
-  String get enrollmentDashboardGenderOther => 'Autre';
-
-  @override
-  String enrollmentDashboardNothingToSplitInProgress(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count dossiers sont en cours',
-      one: '1 dossier est en cours',
-    );
-    return '$_temp0 : aucune inscription n\'est encore finalisée sur cette fenêtre, il n\'y a donc rien à répartir pour l\'instant.';
-  }
-
-  @override
-  String get enrollmentDashboardNothingToSplit =>
-      'Aucune inscription finalisée sur cette fenêtre : il n\'y a rien à répartir.';
-
-  @override
-  String enrollmentDashboardGenderHint(int count, String scope) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Sur les $count inscrits $scope',
-      one: 'Sur l\'unique inscrit $scope',
-      zero: 'Aucun inscrit $scope',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get enrollmentDashboardTypeHint =>
-      'Extérieur contre cohorte déjà scolarisée';
-
-  @override
-  String enrollmentDashboardGenderNote(int windowShare, int totalShare) {
-    return '$windowShare % de filles sur la fenêtre, $totalShare % sur l\'effectif complet. Le second chiffre évite de surinterpréter un petit échantillon.';
-  }
-
-  @override
-  String get enrollmentDashboardTypeTitle => 'Par type';
-
-  @override
-  String get enrollmentDashboardTypeFirst => 'Première inscription';
-
-  @override
-  String get enrollmentDashboardTypeRe => 'Réinscription';
-
-  @override
-  String get enrollmentDashboardTypeNote =>
-      'Seules les premières inscriptions font croître l\'effectif ; les réinscriptions le reconduisent.';
-
-  @override
   String get enrollmentDashboardLevelTitle => 'Répartition par niveau';
 
   @override
@@ -9621,229 +9376,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get enrollmentDashboardLevelEmpty =>
-      'Aucun niveau n\'a reçu d\'inscription sur cette fenêtre.';
-
-  @override
   String get enrollmentDashboardLevelToday => 'aujourd\'hui';
 
   @override
   String get enrollmentDashboardCycleTitle => 'Par cycle';
-
-  @override
-  String get enrollmentDashboardInsightsTitle => 'Lectures & alertes';
-
-  @override
-  String get enrollmentDashboardInsightPeakDay => 'Jour le plus fort';
-
-  @override
-  String get enrollmentDashboardInsightPeakWeek => 'Semaine la plus forte';
-
-  @override
-  String get enrollmentDashboardInsightPeakMonth => 'Mois le plus fort';
-
-  @override
-  String enrollmentDashboardInsightPeakBody(String label, String count) {
-    return '$label — $count';
-  }
-
-  @override
-  String get enrollmentDashboardInsightParityTitle => 'Parité';
-
-  @override
-  String enrollmentDashboardInsightParityBalanced(int share) {
-    return '$share % de filles : la répartition est équilibrée.';
-  }
-
-  @override
-  String enrollmentDashboardInsightParitySkewed(int share) {
-    return '$share % de filles : la répartition penche d\'un côté.';
-  }
-
-  @override
-  String get enrollmentDashboardInsightPreTitle =>
-      'Demandes en ligne à traiter';
-
-  @override
-  String enrollmentDashboardInsightPreBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count demandes attendent une vérification.',
-      one: '1 demande attend une vérification.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get enrollmentDashboardInsightPreAction =>
-      'Ouvrir les pré-inscriptions';
-
-  @override
-  String get enrollmentDashboardEntriesTitle => 'Liste nominative des inscrits';
-
-  @override
-  String enrollmentDashboardEntriesSubtitleDay(String day) {
-    return 'Élèves inscrits le $day';
-  }
-
-  @override
-  String get enrollmentDashboardEntriesSubtitleWeek =>
-      'Élèves inscrits cette semaine';
-
-  @override
-  String get enrollmentDashboardEntriesSubtitleMonth =>
-      'Élèves inscrits ce mois-ci';
-
-  @override
-  String enrollmentDashboardEntriesSubtitleYear(String schoolYear) {
-    return 'Élèves inscrits sur l\'année scolaire $schoolYear';
-  }
-
-  @override
-  String get enrollmentDashboardEntriesSubtitleSinceOpening =>
-      'Élèves inscrits depuis l\'ouverture des inscriptions';
-
-  @override
-  String enrollmentDashboardEntriesSubtitleRange(String from, String to) {
-    return 'Élèves inscrits du $from au $to';
-  }
-
-  @override
-  String get enrollmentDashboardEntriesColumnHour => 'Heure';
-
-  @override
-  String get enrollmentDashboardEntriesColumnDate => 'Date';
-
-  @override
-  String get enrollmentDashboardEntriesColumnStudent => 'Élève';
-
-  @override
-  String get enrollmentDashboardEntriesColumnLevel => 'Niveau';
-
-  @override
-  String get enrollmentDashboardEntriesColumnType => 'Type';
-
-  @override
-  String get enrollmentDashboardEntriesColumnRecordedBy => 'Enregistré par';
-
-  @override
-  String get enrollmentDashboardEntriesUnit => 'inscription';
-
-  @override
-  String enrollmentDashboardEntriesCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count inscriptions',
-      one: '1 inscription',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get enrollmentDashboardEntriesUnknownAgent => '—';
-
-  @override
-  String get enrollmentDashboardEntriesNoHour => '—';
-
-  @override
-  String get enrollmentDashboardEntriesLoading =>
-      'Chargement de la liste des inscrits';
-
-  @override
-  String get enrollmentDashboardEntriesEmpty =>
-      'Aucune inscription enregistrée sur cette période.';
-
-  @override
-  String get enrollmentDashboardEntriesForbidden =>
-      'Vous n\'avez pas le droit de consulter la liste nominative. Le pilotage reste accessible.';
-
-  @override
-  String get enrollmentDashboardEntriesError =>
-      'La liste des inscrits n\'a pas pu être chargée.';
-
-  @override
-  String get enrollmentDashboardEntriesReportTooltip =>
-      'Télécharger la liste des inscrits de la période en PDF';
-
-  @override
-  String get enrollmentDashboardEntriesReportPreparing => 'Préparation…';
-
-  @override
-  String get enrollmentDashboardEntriesReportWaiting => 'Patientez…';
-
-  @override
-  String enrollmentDashboardEntriesReportBusy(int seconds) {
-    String _temp0 = intl.Intl.pluralLogic(
-      seconds,
-      locale: localeName,
-      other:
-          'Un document est déjà en préparation. Réessayez dans $seconds secondes.',
-      one:
-          'Un document est déjà en préparation. Réessayez dans $seconds seconde.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get enrollmentDashboardEntriesReportForbidden =>
-      'La liste nominative demande le droit de lecture des inscriptions.';
-
-  @override
-  String enrollmentDashboardEntriesReportTooLarge(int lines, int cap) {
-    return 'Cette période compte $lines inscriptions ; le document est plafonné à $cap. Resserrez la période.';
-  }
-
-  @override
-  String get enrollmentDashboardEntriesReportFailed =>
-      'Le document n\'a pas pu être produit.';
-
-  @override
-  String get enrollmentDashboardExportPdf => 'PDF';
-
-  @override
-  String get enrollmentDashboardExportPdfTooltip =>
-      'Exporter la répartition par niveau en PDF';
-
-  @override
-  String get enrollmentDashboardPdfOvertitle => 'ETEELO CONNECT · Inscriptions';
-
-  @override
-  String get enrollmentDashboardPdfTitle => 'Répartition par niveau';
-
-  @override
-  String enrollmentDashboardPdfSubtitle(String schoolYear, String generatedOn) {
-    return 'Année scolaire $schoolYear · au $generatedOn';
-  }
-
-  @override
-  String enrollmentDashboardPdfFooter(
-    int rowCount,
-    String schoolYear,
-    String generatedOn,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      rowCount,
-      locale: localeName,
-      other: '$rowCount niveaux',
-      one: '1 niveau',
-    );
-    return '$_temp0 · année scolaire $schoolYear · généré le $generatedOn';
-  }
-
-  @override
-  String get enrollmentDashboardPdfColumnLevel => 'Niveau';
-
-  @override
-  String get enrollmentDashboardPdfColumnCycle => 'Cycle';
-
-  @override
-  String get enrollmentDashboardPdfColumnCount => 'Inscrits';
-
-  @override
-  String get enrollmentDashboardPdfFailed =>
-      'L\'export PDF n\'a pas abouti. Réessayez.';
 
   @override
   String get recouvrementFeePickerLabel => 'Frais retenus';
@@ -16517,25 +16053,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
     return '$firstName · $classroom · depuis le $dateString';
   }
-
-  @override
-  String get suspensionInsightTitle => 'Élèves désactivés';
-
-  @override
-  String suspensionInsightBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count élèves sont temporairement désactivés : toujours inscrits, mais hors effectif, appels, notes et recouvrement.',
-      one:
-          '1 élève est temporairement désactivé : toujours inscrit, mais hors effectif, appels, notes et recouvrement.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get suspensionInsightAction => 'Gérer les élèves désactivés';
 
   @override
   String get editiqueViewerSheetTitle => 'Fiche d\'inscription';
@@ -27060,160 +26577,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get adjournedManageSaved => 'Ajournés enregistrés.';
 
   @override
-  String get tdbIncompleteTitle => 'Dossiers à compléter';
-
-  @override
-  String tdbIncompleteBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves sont inscrits avec un dossier « à compléter »',
-      one: '1 élève est inscrit avec un dossier « à compléter »',
-    );
-    return '$_temp0 (prénom, adresse, année précédente ou tuteur manquant). Ils sont facturés normalement ; sans tuteur, ni relance ni portail parent.';
-  }
-
-  @override
-  String get tdbIncompleteAction => 'Voir les dossiers à compléter';
-
-  @override
-  String get tdbArrearsTitle => 'Élèves avec arriérés';
-
-  @override
-  String tdbArrearsBody(int count, String year, String amount) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves de $year doivent encore $amount au total.',
-      one: '1 élève de $year doit encore $amount au total.',
-    );
-    return '$_temp0 Les arriérés ne bloquent pas la réinscription : c\'est la base des relances de début d\'année.';
-  }
-
-  @override
-  String get tdbArrearsAction => 'Voir les élèves avec arriérés';
-
-  @override
-  String tdbHeadcountDeactivated(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'dont $count désactivés temporairement',
-      one: 'dont 1 désactivé temporairement',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get tdbKpiNewStudents => 'Nouveaux élèves';
-
-  @override
-  String get tdbKpiFormerStudents => 'Anciens élèves';
-
-  @override
-  String get tdbSourceModule => 'd\'après le module Réinscription';
-
-  @override
-  String get tdbSourceCheckbox =>
-      'd\'après la case « Ancien élève » cochée en première inscription';
-
-  @override
-  String get dirTitle => 'Liste nominative';
-
-  @override
-  String dirSubtitle(int count, String year) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves',
-      one: '1 élève',
-    );
-    return '$_temp0 · année $year';
-  }
-
-  @override
-  String get dirSearchLabel => 'Rechercher un élève';
-
-  @override
-  String get dirSearchHint => 'Nom, post-nom ou prénom';
-
-  @override
-  String get dirFilterClass => 'Classe';
-
-  @override
-  String get dirFilterType => 'Type';
-
-  @override
-  String get dirFilterGender => 'Sexe';
-
-  @override
-  String get dirFilterDossier => 'Dossier';
-
-  @override
-  String get dirFilterArrears => 'Arriérés';
-
-  @override
-  String get dirAll => 'Tous';
-
-  @override
-  String get dirAllFeminine => 'Toutes';
-
-  @override
   String get dirTypeNew => 'Nouvel élève';
 
   @override
   String get dirTypeFormer => 'Ancien élève';
-
-  @override
-  String get dirGenderFemale => 'Fille';
-
-  @override
-  String get dirGenderMale => 'Garçon';
-
-  @override
-  String get dirDossierComplete => 'Complet';
-
-  @override
-  String get dirDossierIncomplete => 'À compléter';
-
-  @override
-  String get dirDossierDeactivated => 'Désactivé';
-
-  @override
-  String get dirDossierNoGuardian => 'Aucun tuteur';
-
-  @override
-  String get dirNoGuardian => 'Aucun tuteur';
-
-  @override
-  String get dirUnassigned => 'Non affecté';
-
-  @override
-  String get dirColStudent => 'Élève';
-
-  @override
-  String get dirColClass => 'Classe';
-
-  @override
-  String get dirColType => 'Type';
-
-  @override
-  String get dirColGuardian => 'Tuteur';
-
-  @override
-  String get dirColDossier => 'Dossier';
-
-  @override
-  String get dirEmpty =>
-      'Aucun élève ne correspond à ces critères. Retirez un filtre ou élargissez la fenêtre de temps.';
-
-  @override
-  String get dirReset => 'Réinitialiser';
-
-  @override
-  String dirPageRange(int from, int to, int total) {
-    return '$from–$to sur $total élèves';
-  }
 
   @override
   String get dirPrevious => 'Page précédente';
@@ -27226,86 +26593,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dirExportExcel => 'Excel';
-
-  @override
-  String get dirExportTitle => 'Liste nominative';
-
-  @override
-  String get dirErrorNetworkTitle => 'Liste indisponible hors connexion';
-
-  @override
-  String get dirErrorNetworkMessage =>
-      'La liste nominative est calculée par le serveur. Vérifiez votre connexion, puis réessayez.';
-
-  @override
-  String get dirErrorForbiddenTitle => 'Accès refusé';
-
-  @override
-  String get dirErrorForbiddenMessage =>
-      'Votre profil ne permet pas de consulter cette liste. Contactez l\'administrateur.';
-
-  @override
-  String get dirErrorServerTitle => 'La liste n\'a pas pu être chargée';
-
-  @override
-  String get dirErrorServerMessage =>
-      'Une erreur est survenue côté serveur. Réessayez dans un instant.';
-
-  @override
-  String get dirRetry => 'Réessayer';
-
-  @override
-  String get reinscTitle => 'Réinscription des anciens élèves';
-
-  @override
-  String reinscSubtitle(String previous) {
-    return 'Élèves de $previous attendus · hors dernière classe de l\'école';
-  }
-
-  @override
-  String reinscRate(int rate) {
-    return '$rate % · taux de réinscription';
-  }
-
-  @override
-  String get reinscReenrolled => 'Réinscrits';
-
-  @override
-  String reinscReenrolledOf(int expected) {
-    return 'sur $expected élèves attendus';
-  }
-
-  @override
-  String get reinscPending => 'Pas encore réinscrits';
-
-  @override
-  String get reinscNotReenrolled => 'Non réinscrits';
-
-  @override
-  String get reinscAdjourned => 'Ajournés';
-
-  @override
-  String get reinscAdjournedHint =>
-      'seconde session en attente · comptés à part';
-
-  @override
-  String reinscDeadlineNote(String date) {
-    return 'Le $date, les élèves encore en attente passeront automatiquement au statut « Non réinscrit » (distinct de « Désactivé »). Les ajournés n\'y passent pas tant que la seconde session n\'est pas tranchée.';
-  }
-
-  @override
-  String reinscDeadlinePassed(String date) {
-    return 'Depuis le $date, les élèves non revenus sont « Non réinscrits » (distinct de « Désactivé »).';
-  }
-
-  @override
-  String get reinscOpen => 'Ouvrir la Réinscription';
-
-  @override
-  String get reinscPendingExcel => 'Élèves en attente · Excel';
-
-  @override
-  String get reinscPendingExportTitle => 'Réinscription en attente';
 
   @override
   String get guardianPhonesTitle => 'Téléphones';
@@ -27447,19 +26734,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le rattachement n\'a pas pu être enregistré. Réessayez.';
 
   @override
-  String get reinscDeadlineEdit => 'Modifier la date';
-
-  @override
-  String get reinscDeadlineHelp => 'Date du passage en « Non réinscrit »';
-
-  @override
-  String get reinscDeadlineSaved => 'Date enregistrée.';
-
-  @override
-  String get reinscDeadlineFailed =>
-      'La date n\'a pas pu être enregistrée. Vérifiez votre connexion, puis réessayez.';
-
-  @override
   String get attachmentsStepTitle => 'Pièces';
 
   @override
@@ -27543,13 +26817,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get attachmentsPdf => 'PDF';
 
   @override
-  String get dirErrorBusyTitle => 'Un autre document est en cours de rendu';
-
-  @override
-  String get dirErrorBusyMessage =>
-      'Le serveur compose un document à la fois. Réessayez dans un instant.';
-
-  @override
   String optionalFieldLabel(String label) {
     return '$label (facultatif)';
   }
@@ -27611,75 +26878,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get attachmentsRefusedLevel =>
       'La classe de ce bulletin n\'est pas reconnue. Retirez-le et ajoutez-le de nouveau.';
-
-  @override
-  String get enrollmentDashboardDistributionTitle =>
-      'Répartition par cycle et niveau';
-
-  @override
-  String enrollmentDashboardDistributionSubtitle(
-    String when,
-    String cycles,
-    String levels,
-  ) {
-    return '$when · $cycles, $levels';
-  }
-
-  @override
-  String enrollmentDashboardDistributionCycles(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count cycles',
-      one: '1 cycle',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String enrollmentDashboardDistributionLevels(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count niveaux',
-      one: '1 niveau',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get enrollmentDashboardDistributionToday => 'Inscrits du jour';
-
-  @override
-  String get enrollmentDashboardDistributionPeriod => 'Inscrits sur la période';
-
-  @override
-  String enrollmentDashboardCycleShare(String students, int percent) {
-    return '$students · $percent % du total';
-  }
-
-  @override
-  String enrollmentDashboardLevelShareOfCycle(int percent) {
-    return '$percent % du cycle';
-  }
-
-  @override
-  String enrollmentDashboardCycleCollapse(String cycle) {
-    return 'Replier $cycle';
-  }
-
-  @override
-  String enrollmentDashboardCycleExpand(String cycle) {
-    return 'Déplier $cycle';
-  }
-
-  @override
-  String get dirExportNote =>
-      'L\'export Excel reprend la liste filtrée, colonnes : Nom · Post-nom · Prénom, Classe, Cycle, Sexe, Type, Date d\'inscription, Tuteur, Téléphone principal, Dossier.';
-
-  @override
-  String get dirExportNoteWithArrears =>
-      'L\'export Excel reprend la liste filtrée, colonnes : Nom · Post-nom · Prénom, Classe, Cycle, Sexe, Type, Date d\'inscription, Tuteur, Téléphone principal, Dossier, Arriéré.';
 
   @override
   String paginationGoToPage(int page) {
@@ -31944,6 +31142,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'élèves inscrits',
       one: 'élève inscrit',
+      zero: 'élèves inscrits',
     );
     return '$_temp0';
   }
@@ -31967,8 +31166,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get insTdbGaugeGirls => 'Filles';
 
   @override
-  String insTdbGaugeGirlsDetail(String girls, String boys) {
-    return '$girls filles · $boys garçons';
+  String insTdbGaugeGirlsDetail(
+    int girlsCount,
+    int boysCount,
+    String girls,
+    String boys,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      girlsCount,
+      locale: localeName,
+      other: '$girls filles',
+      one: '1 fille',
+      zero: '0 fille',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      boysCount,
+      locale: localeName,
+      other: '$boys garçons',
+      one: '1 garçon',
+      zero: '0 garçon',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -31989,7 +31207,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$shown dossiers à compléter',
       one: '1 dossier à compléter',
-      zero: 'Aucun dossier à compléter',
+      zero: 'aucun dossier à compléter',
     );
     return '$_temp0';
   }
@@ -32901,6 +32119,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String insTdbRePendingLineNoTarget(String level, String year) {
     return '$level en $year';
+  }
+
+  @override
+  String get insTdbNoStudentsTitle => 'Aucun élève inscrit pour l’instant';
+
+  @override
+  String get insTdbNoStudentsOpen => 'Ouvrir Première inscription';
+
+  @override
+  String insTdbNoStudentsBody(String year) {
+    return 'Les inscriptions de l’année $year apparaîtront ici dès la première.';
   }
 
   @override
