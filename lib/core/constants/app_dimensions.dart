@@ -395,6 +395,9 @@ class AppDimensions {
   /// Carte téléphone : largeur gardée au dossier avant que ses gestes ne
   /// passent dessous.
   static const feCardDossierMin = 160.0;
+
+  /// La barre de sélection flotte au-dessus de la liste qui défile.
+  static const feSelectionBarElevation = 6.0;
   static const feColMatricule = 108.0;
   static const feColClassroom = 150.0;
   static const feColGuardian = 144.0;
@@ -416,6 +419,9 @@ class AppDimensions {
   // ── Liste de filtres verticale (FilterListNav, Première inscription v2) ──
   /// Voile clair d'un bouton secondaire sur bandeau kuba.
   static const kubaBannerActionVeil = 0.08;
+
+  /// Encre d'un bouton de bandeau grisé.
+  static const kubaBannerActionDisabled = 0.45;
   static const kubaBannerActionIcon = 18.0;
 
   static const filterNavWidth = 264.0;

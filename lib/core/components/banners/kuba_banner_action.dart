@@ -17,6 +17,14 @@ class KubaBannerAction extends StatelessWidget {
   /// Prend toute la largeur reçue (boutons sous le titre, sous 820).
   final bool expand;
 
+  /// Un plein d'une autre couleur que la terre cuite, et son encre (« Désactiver »
+  /// en or sur la barre de sélection). Sans eux, le bouton garde son style.
+  final Color? fill;
+  final Color? ink;
+
+  /// Ce qu'un bouton grisé explique au survol (plafond, hors ligne).
+  final String? tooltip;
+
   const KubaBannerAction({
     super.key,
     required this.label,
@@ -24,6 +32,9 @@ class KubaBannerAction extends StatelessWidget {
     required this.onPressed,
     this.primary = false,
     this.expand = false,
+    this.fill,
+    this.ink,
+    this.tooltip,
   });
 
   @override
@@ -39,16 +50,23 @@ class KubaBannerAction extends StatelessWidget {
         RoundedRectangleBorder(borderRadius: BorderRadius.all(AppRadius.pill)),
       ),
       textStyle: const WidgetStatePropertyAll(AppTypography.labelLarge),
-      foregroundColor: const WidgetStatePropertyAll(AppColors.kubaBannerOn),
+      foregroundColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.disabled)
+            ? AppColors.kubaBannerOn.withValues(
+                alpha: AppDimensions.kubaBannerActionDisabled,
+              )
+            : ink ?? AppColors.kubaBannerOn,
+      ),
       backgroundColor: WidgetStatePropertyAll(
-        primary
-            ? AppColors.terreCuite
-            : AppColors.kubaBannerOn.withValues(
-                alpha: AppDimensions.kubaBannerActionVeil,
-              ),
+        fill ??
+            (primary
+                ? AppColors.terreCuite
+                : AppColors.kubaBannerOn.withValues(
+                    alpha: AppDimensions.kubaBannerActionVeil,
+                  )),
       ),
       side: WidgetStatePropertyAll(
-        primary
+        primary || fill != null
             ? BorderSide.none
             : const BorderSide(color: AppColors.presenceMarkOnBannerFaint),
       ),
@@ -58,11 +76,13 @@ class KubaBannerAction extends StatelessWidget {
         ),
       ),
     );
-    return OutlinedButton.icon(
+    final button = OutlinedButton.icon(
       onPressed: onPressed,
       style: style,
       icon: Icon(icon, size: AppDimensions.kubaBannerActionIcon),
       label: Text(label, overflow: TextOverflow.ellipsis),
     );
+    final tip = tooltip;
+    return tip == null ? button : Tooltip(message: tip, child: button);
   }
 }
