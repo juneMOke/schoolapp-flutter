@@ -2834,10 +2834,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchStudents => 'Search Students';
 
   @override
-  String get searchFormSubtitleFirstRegistration =>
-      'Filter the enrollments list';
-
-  @override
   String get reRegistrationSearchHint =>
       'Find a student or a class from the previous year to re-enroll';
 
@@ -2888,9 +2884,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get preRegistrationSearchInvitationMessage =>
       'Fill the form above then click Search to display requests.';
-
-  @override
-  String get firstRegistrationSearchLevelPlaceholder => 'Choose a cycle';
 
   @override
   String get firstName => 'First Name';
@@ -3083,9 +3076,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enrollmentUnknownStudent => 'Student not specified';
-
-  @override
-  String get firstRegistrationNewEnrollmentAction => 'New enrollment';
 
   @override
   String get enrollmentDetailLoadingTitle => 'Loading enrollment file';
@@ -15697,34 +15687,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suspensionStartSelection => 'Deactivate students';
 
   @override
-  String suspensionSelectionCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count students selected',
-      one: '1 student selected',
-      zero: 'Select the students to deactivate',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get suspensionSelectionHint =>
-      'Only completed files can be deactivated.';
-
-  @override
-  String get suspensionSelectAllPage => 'Select all (page)';
-
-  @override
-  String get suspensionUnselectAllPage => 'Unselect all (page)';
-
-  @override
   String get suspensionCancel => 'Cancel';
-
-  @override
-  String suspensionConfirmSelection(int count) {
-    return 'Deactivate ($count)';
-  }
 
   @override
   String suspensionSelectStudent(String name) {
@@ -26198,25 +26161,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'To complete — no guardian provided';
 
   @override
-  String get listIncompleteShortcut => 'Incomplete records';
-
-  @override
-  String get listDeactivatedOnly => 'Deactivated only';
-
-  @override
-  String get listByClassroom => 'By class';
-
-  @override
-  String get listAllClassrooms => 'All';
-
-  @override
-  String get listUnassignedClassroom => 'Not assigned';
-
-  @override
-  String get listIncompleteBilledNote =>
-      'These students are enrolled and billed as usual.';
-
-  @override
   String get listColumnClassroom => 'Class';
 
   @override
@@ -31229,9 +31173,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get insTdbMissingNote =>
       'One file can miss several pieces of information: the numbers do not add up.';
-
-  @override
-  String get listDraftsShortcut => 'Drafts to finish';
 
   @override
   String get insTdbClassesTitle => 'Headcount by class';

@@ -62,7 +62,8 @@ void main() {
         'period': 'year',
         'q': 'kab',
         'type': 'FORMER',
-        'dossier': 'INCOMPLETE',
+        // Avenant U8 : l'état exclusif de Première inscription.
+        'list': 'INCOMPLETE',
         'arrears': 'WITH',
         'page': 2,
         'size': 8,

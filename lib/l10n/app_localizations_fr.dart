@@ -2849,10 +2849,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchStudents => 'Rechercher des élèves';
 
   @override
-  String get searchFormSubtitleFirstRegistration =>
-      'Filtrez la liste des inscriptions';
-
-  @override
   String get reRegistrationSearchHint =>
       'Retrouvez un élève ou une classe de l\'année précédente à réinscrire';
 
@@ -2903,9 +2899,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get preRegistrationSearchInvitationMessage =>
       'Remplissez le formulaire ci-dessus puis cliquez sur Rechercher pour afficher les demandes.';
-
-  @override
-  String get firstRegistrationSearchLevelPlaceholder => 'Choisissez un cycle';
 
   @override
   String get firstName => 'Prénom';
@@ -3098,9 +3091,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get enrollmentUnknownStudent => 'Élève non renseigné';
-
-  @override
-  String get firstRegistrationNewEnrollmentAction => 'Nouvelle inscription';
 
   @override
   String get enrollmentDetailLoadingTitle => 'Chargement du dossier';
@@ -15805,34 +15795,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suspensionStartSelection => 'Désactiver des élèves';
 
   @override
-  String suspensionSelectionCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves sélectionnés',
-      one: '1 élève sélectionné',
-      zero: 'Sélectionnez les élèves à désactiver',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get suspensionSelectionHint =>
-      'Seuls les dossiers complétés peuvent être désactivés.';
-
-  @override
-  String get suspensionSelectAllPage => 'Tout sélectionner (page)';
-
-  @override
-  String get suspensionUnselectAllPage => 'Tout désélectionner (page)';
-
-  @override
   String get suspensionCancel => 'Annuler';
-
-  @override
-  String suspensionConfirmSelection(int count) {
-    return 'Désactiver ($count)';
-  }
 
   @override
   String suspensionSelectStudent(String name) {
@@ -26363,25 +26326,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'À compléter — aucun tuteur renseigné';
 
   @override
-  String get listIncompleteShortcut => 'Dossiers incomplets';
-
-  @override
-  String get listDeactivatedOnly => 'Désactivés seulement';
-
-  @override
-  String get listByClassroom => 'Par classe';
-
-  @override
-  String get listAllClassrooms => 'Toutes';
-
-  @override
-  String get listUnassignedClassroom => 'Non affectés';
-
-  @override
-  String get listIncompleteBilledNote =>
-      'Ces élèves sont inscrits et facturés normalement.';
-
-  @override
   String get listColumnClassroom => 'Classe';
 
   @override
@@ -31442,9 +31386,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get insTdbMissingNote =>
       'Un même dossier peut manquer de plusieurs informations : les nombres ne s’additionnent pas.';
-
-  @override
-  String get listDraftsShortcut => 'Brouillons à terminer';
 
   @override
   String get insTdbClassesTitle => 'Effectif par classe';

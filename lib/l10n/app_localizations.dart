@@ -4376,12 +4376,6 @@ abstract class AppLocalizations {
   /// **'Search Students'**
   String get searchStudents;
 
-  /// No description provided for @searchFormSubtitleFirstRegistration.
-  ///
-  /// In en, this message translates to:
-  /// **'Filter the enrollments list'**
-  String get searchFormSubtitleFirstRegistration;
-
   /// No description provided for @reRegistrationSearchHint.
   ///
   /// In en, this message translates to:
@@ -4465,12 +4459,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fill the form above then click Search to display requests.'**
   String get preRegistrationSearchInvitationMessage;
-
-  /// No description provided for @firstRegistrationSearchLevelPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a cycle'**
-  String get firstRegistrationSearchLevelPlaceholder;
 
   /// No description provided for @firstName.
   ///
@@ -4783,12 +4771,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Student not specified'**
   String get enrollmentUnknownStudent;
-
-  /// No description provided for @firstRegistrationNewEnrollmentAction.
-  ///
-  /// In en, this message translates to:
-  /// **'New enrollment'**
-  String get firstRegistrationNewEnrollmentAction;
 
   /// No description provided for @enrollmentDetailLoadingTitle.
   ///
@@ -24746,41 +24728,11 @@ abstract class AppLocalizations {
   /// **'Deactivate students'**
   String get suspensionStartSelection;
 
-  /// No description provided for @suspensionSelectionCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{Select the students to deactivate} =1{1 student selected} other{{count} students selected}}'**
-  String suspensionSelectionCount(int count);
-
-  /// No description provided for @suspensionSelectionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Only completed files can be deactivated.'**
-  String get suspensionSelectionHint;
-
-  /// No description provided for @suspensionSelectAllPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Select all (page)'**
-  String get suspensionSelectAllPage;
-
-  /// No description provided for @suspensionUnselectAllPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Unselect all (page)'**
-  String get suspensionUnselectAllPage;
-
   /// No description provided for @suspensionCancel.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get suspensionCancel;
-
-  /// No description provided for @suspensionConfirmSelection.
-  ///
-  /// In en, this message translates to:
-  /// **'Deactivate ({count})'**
-  String suspensionConfirmSelection(int count);
 
   /// No description provided for @suspensionSelectStudent.
   ///
@@ -39802,42 +39754,6 @@ abstract class AppLocalizations {
   /// **'To complete — no guardian provided'**
   String get summaryToCompleteNoGuardian;
 
-  /// No description provided for @listIncompleteShortcut.
-  ///
-  /// In en, this message translates to:
-  /// **'Incomplete records'**
-  String get listIncompleteShortcut;
-
-  /// No description provided for @listDeactivatedOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Deactivated only'**
-  String get listDeactivatedOnly;
-
-  /// No description provided for @listByClassroom.
-  ///
-  /// In en, this message translates to:
-  /// **'By class'**
-  String get listByClassroom;
-
-  /// No description provided for @listAllClassrooms.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get listAllClassrooms;
-
-  /// No description provided for @listUnassignedClassroom.
-  ///
-  /// In en, this message translates to:
-  /// **'Not assigned'**
-  String get listUnassignedClassroom;
-
-  /// No description provided for @listIncompleteBilledNote.
-  ///
-  /// In en, this message translates to:
-  /// **'These students are enrolled and billed as usual.'**
-  String get listIncompleteBilledNote;
-
   /// No description provided for @listColumnClassroom.
   ///
   /// In en, this message translates to:
@@ -46828,12 +46744,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One file can miss several pieces of information: the numbers do not add up.'**
   String get insTdbMissingNote;
-
-  /// No description provided for @listDraftsShortcut.
-  ///
-  /// In en, this message translates to:
-  /// **'Drafts to finish'**
-  String get listDraftsShortcut;
 
   /// No description provided for @insTdbClassesTitle.
   ///
