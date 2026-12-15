@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_text_link.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -130,8 +131,9 @@ class _Figures extends StatelessWidget {
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: AlignmentDirectional.centerStart,
-                          child: Text(
-                            formatCount(entries[i].$2),
+                          child: ResultsCount(
+                            value: entries[i].$2.toDouble(),
+                            format: formatCount,
                             style: AppTextStyles.bodyStrong.copyWith(
                               fontSize: AppDimensions.insTdbFigureValue,
                               color: entries[i].$3,

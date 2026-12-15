@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -39,84 +40,84 @@ class InsTdbGapCard extends StatelessWidget {
       button: true,
       label: '${look.label}, $shown. ${look.hint}',
       excludeSemantics: true,
-      child: Material(
-        color: AppColors.surfaceRaised,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadius.brMd,
-          side: BorderSide(color: AppColors.border),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Row(
-              children: [
-                Container(
-                  width: AppDimensions.insTdbGapIcon,
-                  height: AppDimensions.insTdbGapIcon,
-                  decoration: BoxDecoration(
-                    color: insTdbToneSoft(urgency),
-                    borderRadius: AppRadius.brSm,
+      child: ResultsLift(
+        radius: AppRadius.md.x,
+        child: Material(
+          color: AppColors.surfaceRaised,
+          shape: const RoundedRectangleBorder(
+            borderRadius: AppRadius.brMd,
+            side: BorderSide(color: AppColors.border),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Row(
+                children: [
+                  Container(
+                    width: AppDimensions.insTdbGapIcon,
+                    height: AppDimensions.insTdbGapIcon,
+                    decoration: BoxDecoration(
+                      color: insTdbToneSoft(urgency),
+                      borderRadius: AppRadius.brSm,
+                    ),
+                    child: Icon(
+                      look.icon,
+                      size: AppDimensions.insTdbPointGlyph - 2,
+                      color: tone,
+                    ),
                   ),
-                  child: Icon(
-                    look.icon,
-                    size: AppDimensions.insTdbPointGlyph - 2,
-                    color: tone,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.baseline,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              look.label,
-                              style: AppTextStyles.bodyStrong.copyWith(
-                                color: AppColors.textPrimary,
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                look.label,
+                                style: AppTextStyles.bodyStrong.copyWith(
+                                  color: AppColors.textPrimary,
+                                ),
                               ),
                             ),
-                          ),
-                          Text(
-                            shown,
-                            style: AppTextStyles.bodyStrong.copyWith(
-                              fontSize: AppDimensions.insTdbGapCount,
-                              color: DashboardTones.entete(tone),
+                            Text(
+                              shown,
+                              style: AppTextStyles.bodyStrong.copyWith(
+                                fontSize: AppDimensions.insTdbGapCount,
+                                color: DashboardTones.entete(tone),
+                              ),
                             ),
+                          ],
+                        ),
+                        Text(
+                          look.hint,
+                          style: AppTextStyles.caption.copyWith(
+                            color: AppColors.textSecondary,
                           ),
-                        ],
-                      ),
-                      Text(
-                        look.hint,
-                        style: AppTextStyles.caption.copyWith(
-                          color: AppColors.textSecondary,
                         ),
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      ClipRRect(
-                        borderRadius: AppRadius.brPill,
-                        child: LinearProgressIndicator(
-                          value: share.clamp(0, 1),
-                          minHeight: AppDimensions.insTdbGapBar,
+                        const SizedBox(height: AppSpacing.xs),
+                        ResultsGauge(
+                          percent: share.clamp(0, 1) * 100,
                           color: insTdbBarTone(urgency),
-                          backgroundColor: insTdbToneSoft(urgency),
+                          track: insTdbToneSoft(urgency),
+                          height: AppDimensions.insTdbGapBar,
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                const Icon(
-                  Icons.arrow_forward,
-                  size: AppDimensions.insTdbPointGlyph - 4,
-                  color: AppColors.bleuProfond,
-                ),
-              ],
+                  const SizedBox(width: AppSpacing.sm),
+                  const Icon(
+                    Icons.arrow_forward,
+                    size: AppDimensions.insTdbPointGlyph - 4,
+                    color: AppColors.bleuProfond,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

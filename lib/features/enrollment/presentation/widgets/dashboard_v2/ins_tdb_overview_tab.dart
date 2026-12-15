@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_scroll_reveal.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -59,34 +60,43 @@ class InsTdbOverviewTab extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            InsTdbToProcessPanel(
-              toProcess: overview.toProcess,
-              drafts: state.deviceDrafts,
-              compact: compact,
-              onOpen: onOpen,
-            ),
-            const SizedBox(height: AppSpacing.sectionGap),
-            InsTdbClassesPanel(
-              table: overview.classes,
-              arrears: overview.arrearsAvailable,
-              compact: compact,
-              offline: overview.fromCache,
-              onClass: (c) => onOpen(
-                InsTdbStudentsTarget(
-                  InsTdbStudentFilter(classroomId: c.classroomId),
-                ),
+            EteeloScrollReveal(
+              index: 0,
+              child: InsTdbToProcessPanel(
+                toProcess: overview.toProcess,
+                drafts: state.deviceDrafts,
+                compact: compact,
+                onOpen: onOpen,
               ),
-              onExport: onExportClasses,
             ),
             const SizedBox(height: AppSpacing.sectionGap),
-            InsTdbRhythmPanel(
-              compact: compact,
-              yearStart: yearStart,
-              onPeriod: onPeriod,
-              onRetry: onRetryRhythm,
-              onSeeAll: (r) => onOpen(
-                InsTdbStudentsTarget(
-                  InsTdbStudentFilter(window: r.studentsQuery),
+            EteeloScrollReveal(
+              index: 1,
+              child: InsTdbClassesPanel(
+                table: overview.classes,
+                arrears: overview.arrearsAvailable,
+                compact: compact,
+                offline: overview.fromCache,
+                onClass: (c) => onOpen(
+                  InsTdbStudentsTarget(
+                    InsTdbStudentFilter(classroomId: c.classroomId),
+                  ),
+                ),
+                onExport: onExportClasses,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sectionGap),
+            EteeloScrollReveal(
+              index: 2,
+              child: InsTdbRhythmPanel(
+                compact: compact,
+                yearStart: yearStart,
+                onPeriod: onPeriod,
+                onRetry: onRetryRhythm,
+                onSeeAll: (r) => onOpen(
+                  InsTdbStudentsTarget(
+                    InsTdbStudentFilter(window: r.studentsQuery),
+                  ),
                 ),
               ),
             ),

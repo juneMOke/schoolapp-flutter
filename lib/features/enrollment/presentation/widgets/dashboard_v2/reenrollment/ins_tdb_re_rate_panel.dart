@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/formatters/count_format.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/components/results/results_ring.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -65,8 +67,9 @@ class InsTdbReRatePanel extends StatelessWidget {
             ),
             FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text(
-                '${o.ratePercent} %',
+              child: ResultsCount(
+                value: o.ratePercent.toDouble(),
+                format: (v) => l10n.insTdbPercent(formatCount(v)),
                 style: AppTextStyles.bodyStrong.copyWith(
                   fontSize: AppDimensions.insTdbReRingLabel,
                   color: color,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -123,22 +124,22 @@ class _Situation extends StatelessWidget {
         ),
       ],
     );
-    final bar = ClipRRect(
-      borderRadius: BorderRadius.circular(AppDimensions.insTdbReBar),
-      child: LinearProgressIndicator(
-        value: of == 0 ? 0 : (count / of).clamp(0, 1),
-        minHeight: AppDimensions.insTdbReBar,
-        color: insTdbReBarColor(color),
-        backgroundColor: AppColors.insTdbBarTrack,
-      ),
+    final bar = ResultsGauge(
+      percent: of == 0 ? 0 : (count / of).clamp(0, 1) * 100,
+      color: insTdbReBarColor(color),
+      track: AppColors.insTdbBarTrack,
+      height: AppDimensions.insTdbReBar,
     );
-    final figure = Text(
-      formatCount(count),
-      textAlign: TextAlign.end,
-      style: AppTextStyles.bodyStrong.copyWith(
-        fontSize: AppDimensions.insTdbCycleTotal,
-        color: color,
-        fontFeatures: AppTextStyles.tabularFigures,
+    final figure = Align(
+      alignment: AlignmentDirectional.centerEnd,
+      child: ResultsCount(
+        value: count.toDouble(),
+        format: formatCount,
+        style: AppTextStyles.bodyStrong.copyWith(
+          fontSize: AppDimensions.insTdbCycleTotal,
+          color: color,
+          fontFeatures: AppTextStyles.tabularFigures,
+        ),
       ),
     );
     return Semantics(

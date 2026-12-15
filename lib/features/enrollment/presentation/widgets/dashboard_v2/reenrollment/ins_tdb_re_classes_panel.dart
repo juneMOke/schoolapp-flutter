@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -209,14 +210,11 @@ class _MarkedBar extends StatelessWidget {
         child: Stack(
           alignment: AlignmentDirectional.centerStart,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(AppDimensions.insTdbReBar),
-              child: LinearProgressIndicator(
-                value: fraction.clamp(0, 1),
-                minHeight: AppDimensions.insTdbReBar,
-                color: color,
-                backgroundColor: AppColors.insTdbBarTrack,
-              ),
+            ResultsGauge(
+              percent: fraction.clamp(0, 1) * 100,
+              color: color,
+              track: AppColors.insTdbBarTrack,
+              height: AppDimensions.insTdbReBar,
             ),
             PositionedDirectional(
               start: w * insTdbReGoodPercent / 100,

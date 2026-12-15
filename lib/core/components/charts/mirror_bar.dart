@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 
 /// Deux effectifs en miroir autour d'un axe : une pyramide à une ligne.
 ///
@@ -45,6 +46,7 @@ class MirrorBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textScaler = MediaQuery.textScalerOf(context);
+    final animate = !MediaQuery.disableAnimationsOf(context);
     // Mesurer avec le style effectivement peint : le Text hérite de la police
     // du thème (DefaultTextStyle) avant d'appliquer le nôtre.
     final ambient = DefaultTextStyle.of(context).style;
@@ -99,6 +101,7 @@ class MirrorBar extends StatelessWidget {
                     lengthOf(left),
                     leftColor,
                     towardsAxis: Alignment.centerRight,
+                    animate: animate,
                   ),
                   const SizedBox(width: AppDimensions.mirrorBarAxisGap / 2),
                 ],
@@ -112,6 +115,7 @@ class MirrorBar extends StatelessWidget {
                     lengthOf(right),
                     rightColor,
                     towardsAxis: Alignment.centerLeft,
+                    animate: animate,
                   ),
                   const SizedBox(width: AppDimensions.mirrorBarLabelGap),
                   Text(formatCount(right), style: numberStyle(rightColor)),
@@ -141,8 +145,24 @@ class MirrorBar extends StatelessWidget {
         : row;
   }
 
-  /// Une demi-barre, qui fonce vers l'axe : la lecture part du centre.
-  Widget _bar(double length, Color color, {required Alignment towardsAxis}) {
+  /// Une demi-barre, qui fonce vers l'axe : la lecture part du centre. Elle
+  /// pousse depuis l'axe à son arrivée (rien en « réduire les animations »).
+  Widget _bar(
+    double length,
+    Color color, {
+    required Alignment towardsAxis,
+    required bool animate,
+  }) {
+    if (!animate) return _barOf(length, color, towardsAxis);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: length),
+      duration: AppMotion.entranceSlow,
+      curve: AppMotion.outCurve,
+      builder: (context, l, _) => _barOf(l, color, towardsAxis),
+    );
+  }
+
+  Widget _barOf(double length, Color color, Alignment towardsAxis) {
     // Arrondie au bout, à peine contre l'axe : les deux moitiés se lisent
     // séparément, de part et d'autre d'un fin interstice.
     const outer = Radius.circular(AppDimensions.mirrorBarRadius);

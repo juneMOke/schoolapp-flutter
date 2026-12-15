@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_scroll_reveal.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/core/components/grid/equal_height_row.dart';
@@ -82,24 +83,30 @@ class InsTdbReenrollmentTab extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _top(overview),
+            EteeloScrollReveal(index: 0, child: _top(overview)),
             const SizedBox(height: AppSpacing.sectionGap),
-            InsTdbReClassesPanel(
-              overview: overview,
-              compact: compact,
-              selected: state.classFilter,
-              // Toucher une classe filtre ; la retoucher retire le filtre.
-              onClass: (id) => onClass(state.classFilter == id ? null : id),
+            EteeloScrollReveal(
+              index: 1,
+              child: InsTdbReClassesPanel(
+                overview: overview,
+                compact: compact,
+                selected: state.classFilter,
+                // Toucher une classe filtre ; la retoucher retire le filtre.
+                onClass: (id) => onClass(state.classFilter == id ? null : id),
+              ),
             ),
             const SizedBox(height: AppSpacing.sectionGap),
-            InsTdbRePendingPanel(
-              state: state,
-              compact: compact,
-              className: _className(overview, state.classFilter),
-              onPage: cubit.goToPage,
-              onRetry: cubit.retryPending,
-              onExport: onExport,
-              onOpenModule: onOpenModule,
+            EteeloScrollReveal(
+              index: 2,
+              child: InsTdbRePendingPanel(
+                state: state,
+                compact: compact,
+                className: _className(overview, state.classFilter),
+                onPage: cubit.goToPage,
+                onRetry: cubit.retryPending,
+                onExport: onExport,
+                onOpenModule: onOpenModule,
+              ),
             ),
             const SizedBox(height: AppSpacing.sectionGap),
           ],

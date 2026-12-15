@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -129,47 +130,50 @@ class InsTdbPointCard extends StatelessWidget {
         ],
       ),
     );
-    return Material(
-      color: AppColors.surfaceRaised,
-      shape: RoundedRectangleBorder(
-        borderRadius: AppRadius.brMd,
-        side: BorderSide(
-          color: footer == null
-              ? AppColors.border
-              : tone.withValues(alpha: AppDimensions.insTdbFoldBorderAlpha),
+    return ResultsLift(
+      radius: AppRadius.md.x,
+      child: Material(
+        color: AppColors.surfaceRaised,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.brMd,
+          side: BorderSide(
+            color: footer == null
+                ? AppColors.border
+                : tone.withValues(alpha: AppDimensions.insTdbFoldBorderAlpha),
+          ),
         ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Semantics(
-                button: true,
-                label: '$title. $detail',
-                excludeSemantics: true,
-                child: InkWell(
-                  onTap: onTap,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minHeight: AppDimensions.minTouchTarget,
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  button: true,
+                  label: '$title. $detail',
+                  excludeSemantics: true,
+                  child: InkWell(
+                    onTap: onTap,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: AppDimensions.minTouchTarget,
+                      ),
+                      child: body,
                     ),
-                    child: body,
                   ),
                 ),
-              ),
-              ?footer,
-            ],
-          ),
-          PositionedDirectional(
-            start: 0,
-            top: 0,
-            bottom: 0,
-            width: AppDimensions.insTdbPointAccent,
-            child: ColoredBox(color: tone),
-          ),
-        ],
+                ?footer,
+              ],
+            ),
+            PositionedDirectional(
+              start: 0,
+              top: 0,
+              bottom: 0,
+              width: AppDimensions.insTdbPointAccent,
+              child: ColoredBox(color: tone),
+            ),
+          ],
+        ),
       ),
     );
   }

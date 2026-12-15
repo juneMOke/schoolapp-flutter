@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_rhythm.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_overview_cubit.dart';
@@ -54,18 +55,23 @@ class InsTdbTabBody extends StatelessWidget {
             : address.view;
         switch (view) {
           case InsTdbView.students:
-            return InsTdbStudentsTab(
-              filter: address.students,
-              arrears: overview?.arrearsAvailable,
-              total: overview?.headcount.total,
-              classes: [
-                for (final cycle in overview?.classes.cycles ?? const [])
-                  for (final c in cycle.classes)
-                    (id: c.classroomId, name: c.name),
-              ],
-              compact: narrow,
-              onFilter: onFilter,
-              onCorrect: onCorrect,
+            // Une entrée au montage seulement : remonter l'onglet relirait la
+            // liste (EteeloScrollReveal le ferait en apparaissant).
+            return EteeloEntrance(
+              index: 0,
+              child: InsTdbStudentsTab(
+                filter: address.students,
+                arrears: overview?.arrearsAvailable,
+                total: overview?.headcount.total,
+                classes: [
+                  for (final cycle in overview?.classes.cycles ?? const [])
+                    for (final c in cycle.classes)
+                      (id: c.classroomId, name: c.name),
+                ],
+                compact: narrow,
+                onFilter: onFilter,
+                onCorrect: onCorrect,
+              ),
             );
           case InsTdbView.reenrollment:
             return InsTdbReenrollmentTab(
