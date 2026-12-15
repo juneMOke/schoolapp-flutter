@@ -1,7 +1,7 @@
-import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/rules/first_enrollment_text.dart';
 
 /// Les règles de la liste (R1-R7, contrat §2), les mêmes que celles de
 /// l'export du serveur : périmètre, listes, critères.
@@ -47,15 +47,10 @@ abstract final class FirstEnrollmentRules {
       _matriculeContains(row, query.matricule) &&
       enrolledWithin(row.enrollmentDate, query.period, today: today);
 
-  /// Le texte saisi commence un mot du champ, accents et casse ignorés.
-  /// Saisie vide : tout passe.
-  static bool startsAWord(String field, String term) {
-    final t = SearchNormalizationHelper.normalize(term.trim());
-    if (t.isEmpty) return true;
-    final f = SearchNormalizationHelper.normalize(field);
-    if (f.startsWith(t)) return true;
-    return f.contains(' $t') || f.contains('-$t') || f.contains("'$t");
-  }
+  /// Chaque mot saisi commence un mot du champ, accents et casse ignorés,
+  /// comme sur le serveur (`WordPrefix`). Saisie vide : tout passe.
+  static bool startsAWord(String field, String term) =>
+      FirstEnrollmentText.startsWords(field, term);
 
   static bool _matriculeContains(FirstEnrollmentRow row, String term) {
     final t = term.trim().toUpperCase();

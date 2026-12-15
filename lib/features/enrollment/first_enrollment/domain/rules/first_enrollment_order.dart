@@ -1,7 +1,7 @@
 import 'package:school_app_flutter/core/helpers/school_time.dart';
-import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/rules/first_enrollment_text.dart';
 
 /// Les tris (R8, contrat §2.4), appliqués à toute l'année **avant** la
 /// pagination.
@@ -59,9 +59,7 @@ abstract final class FirstEnrollmentOrder {
       (a.surname, b.surname),
       (a.firstName, b.firstName),
     ]) {
-      final c = SearchNormalizationHelper.normalize(
-        pair.$1,
-      ).compareTo(SearchNormalizationHelper.normalize(pair.$2));
+      final c = FirstEnrollmentText.compare(pair.$1, pair.$2);
       if (c != 0) return c;
     }
     return a.studentId.compareTo(b.studentId);
@@ -79,19 +77,30 @@ abstract final class FirstEnrollmentOrder {
     return ka.compareTo(kb);
   }
 
-  /// Cycle, niveau (rang), classe (nom) ; sans niveau en dernier, un
+  /// Cycle, niveau, classe (nom plié) ; sans niveau en dernier, un
   /// non-affecté en dernier dans son niveau.
   static int _classroom(FirstEnrollmentRow a, FirstEnrollmentRow b) {
+    final byLevel = level(a, b);
+    if (byLevel != 0) return byLevel;
+    final ca = a.classroomName, cb = b.classroomName;
+    if ((ca == null) != (cb == null)) return ca == null ? 1 : -1;
+    return FirstEnrollmentText.compare(ca, cb);
+  }
+
+  /// Le rang du niveau, comme le serveur le calcule : cycle, rang du niveau,
+  /// puis son nom plié et son id — deux options d'une même année ne se
+  /// mêlent pas. Sans niveau en dernier.
+  static int level(FirstEnrollmentRow a, FirstEnrollmentRow b) {
     if ((a.levelId == null) != (b.levelId == null)) {
       return a.levelId == null ? 1 : -1;
     }
     final cycle = a.cycleOrder.compareTo(b.cycleOrder);
     if (cycle != 0) return cycle;
-    final level = a.levelOrder.compareTo(b.levelOrder);
-    if (level != 0) return level;
-    final ca = a.classroomName, cb = b.classroomName;
-    if ((ca == null) != (cb == null)) return ca == null ? 1 : -1;
-    return (ca ?? '').compareTo(cb ?? '');
+    final order = a.levelOrder.compareTo(b.levelOrder);
+    if (order != 0) return order;
+    final name = FirstEnrollmentText.compare(a.levelName, b.levelName);
+    if (name != 0) return name;
+    return (a.levelId ?? '').compareTo(b.levelId ?? '');
   }
 
   /// Le reste de l'année en USD, puis en CDF, du plus élevé au plus bas.

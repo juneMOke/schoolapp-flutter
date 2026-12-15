@@ -170,6 +170,22 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
     FirstEnrollmentDocuments(context).exportList(state.query, view, format);
   }
 
+  /// « Reste dû » sans `finance.charge.read` (une adresse partagée) : le
+  /// menu le cache et le serveur refuserait l'export (403) — retour au tri
+  /// par défaut.
+  void _guardFeesSort(
+    FirstEnrollmentQuery query,
+    FirstEnrollmentRights rights,
+  ) {
+    if (rights.seesFees || query.sort != FirstEnrollmentSort.outstanding) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _cubit.apply(query.copyWith(sort: FirstEnrollmentSort.newest));
+    });
+  }
+
   /// Changer de liste, de critère, de tri ou de vue revient à la page 1 (R8).
   void _apply(FirstEnrollmentQuery next) {
     final current = _cubit.state.query;
@@ -209,6 +225,7 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
               child: PermissionAware(
                 builder: (context) {
                   final rights = FirstEnrollmentRights.of(context);
+                  _guardFeesSort(query, rights);
                   final nav = FirstEnrollmentNavigation(context);
                   final create = rights.canEnroll
                       ? () => nav.newEnrollment(_cubit.state.query)

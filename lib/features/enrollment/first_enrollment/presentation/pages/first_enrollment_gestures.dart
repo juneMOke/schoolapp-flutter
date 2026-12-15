@@ -76,7 +76,7 @@ class FirstEnrollmentGestures {
       deactivatable: selected.where((r) => !r.isSuspended).length,
       print: rights.canPrint
           ? FeSelectionGesture(
-              () => docs.printSheets(selected),
+              () => docs.printSheets(selected, sort),
               enabled: printReason == null,
               reason: printReason,
             )

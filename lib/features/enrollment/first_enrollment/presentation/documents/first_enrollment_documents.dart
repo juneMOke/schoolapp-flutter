@@ -10,6 +10,7 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/e
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_view_data.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/repositories/first_enrollment_documents_repository.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/rules/first_enrollment_order.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/documents/first_enrollment_document_error.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_look.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
@@ -66,9 +67,13 @@ class FirstEnrollmentDocuments {
     );
   }
 
-  /// Les fiches des élèves cochés. Les dossiers pas encore envoyés, et ceux
+  /// Les fiches des élèves cochés, dans l'ordre de l'écran ([sort]) et non
+  /// dans celui où on les a cochés. Les dossiers pas encore envoyés, et ceux
   /// du web encore en cours (avenant 3), sont retirés avec un message.
-  Future<void> printSheets(List<FirstEnrollmentRow> rows) async {
+  Future<void> printSheets(
+    List<FirstEnrollmentRow> rows,
+    FirstEnrollmentSort sort,
+  ) async {
     final l10n = AppLocalizations.of(context)!;
     final waiting = rows.where((r) => r.isUnsynced).length;
     final inProgress = rows
@@ -77,7 +82,7 @@ class FirstEnrollmentDocuments {
     final printable = [
       for (final r in rows)
         if (r.isPrintable) r,
-    ];
+    ]..sort(FirstEnrollmentOrder.of(sort));
     final removed = [
       if (waiting > 0) l10n.feSheetsWaitingSync(waiting),
       if (inProgress > 0) l10n.feSheetsNotCompleted(inProgress),

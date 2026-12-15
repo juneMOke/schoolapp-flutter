@@ -91,12 +91,10 @@ abstract final class FirstEnrollmentProjector {
       (byLevel[row.levelId] ??= []).add(row);
     }
     final keys = byLevel.keys.toList()
-      ..sort((a, b) {
-        if (a == null || b == null) return a == null ? (b == null ? 0 : 1) : -1;
-        final ra = byLevel[a]!.first, rb = byLevel[b]!.first;
-        final c = ra.cycleOrder.compareTo(rb.cycleOrder);
-        return c != 0 ? c : ra.levelOrder.compareTo(rb.levelOrder);
-      });
+      ..sort(
+        (a, b) =>
+            FirstEnrollmentOrder.level(byLevel[a]!.first, byLevel[b]!.first),
+      );
     return [for (final key in keys) _group(key, byLevel[key]!)];
   }
 
