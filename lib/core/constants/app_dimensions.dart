@@ -382,6 +382,18 @@ class AppDimensions {
   static const enrollmentBannerGaugeLabel = 13.0;
 
   // Tableau de bord Inscriptions v2 · « À traiter » (spec §4.5 B).
+  // ── Liste de filtres verticale (FilterListNav, Première inscription v2) ──
+  static const filterNavWidth = 264.0;
+  static const filterNavRowMin = minTouchTarget;
+  static const filterNavIcon = 32.0;
+  static const filterNavGlyph = 16.0;
+  static const filterNavAccent = 3.0;
+  static const filterNavRowRadius = 12.0;
+  static const filterNavSubIndent = 44.0;
+  static const filterNavCountMin = 30.0;
+  static const filterNavCountPadV = 2.0;
+  static const filterNavPastilleAlpha = 0.12;
+  static const filterNavCountAlpha = 0.1;
   static const insTdbPointMinWidth = 340.0;
   static const insTdbPointIcon = 40.0;
   static const insTdbPointGlyph = 20.0;
