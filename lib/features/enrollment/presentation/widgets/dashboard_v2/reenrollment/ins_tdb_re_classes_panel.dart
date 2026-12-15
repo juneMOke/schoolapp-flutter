@@ -107,7 +107,10 @@ class _ClassLine extends StatelessWidget {
         ],
       ),
     );
-    final bar = _MarkedBar(fraction: row.ratePercent / 100, color: color);
+    final bar = _MarkedBar(
+      fraction: row.ratePercent / 100,
+      color: insTdbReBarColor(color),
+    );
     final percent = Text(
       '${row.ratePercent} %',
       textAlign: TextAlign.end,
@@ -212,7 +215,7 @@ class _MarkedBar extends StatelessWidget {
                 value: fraction.clamp(0, 1),
                 minHeight: AppDimensions.insTdbReBar,
                 color: color,
-                backgroundColor: AppColors.surfaceAlt,
+                backgroundColor: AppColors.insTdbBarTrack,
               ),
             ),
             PositionedDirectional(

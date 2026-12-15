@@ -14988,6 +14988,8 @@
   "insTdbNoStudentsOpen": "Ouvrir Première inscription",
   "insTdbNoStudentsBody": "Les inscriptions de l’année {year} apparaîtront ici dès la première.",
   "@insTdbNoStudentsBody": {"placeholders": {"year": {"type": "String"}}},
+  "insTdbReNothingTitle": "Aucune réinscription à suivre",
+  "insTdbReNothingBody": "L’année précédente n’est pas encore dans Eteelo : la réinscription se suivra ici à partir de l’an prochain.",
   "insTdbRePendingEmpty": "Aucun élève à relancer.",
   "insTdbRePendingEmptyClass": "Aucun élève à relancer dans cette classe.",
   "insTdbRePendingExportRef": "Élèves à relancer"

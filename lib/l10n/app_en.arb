@@ -14935,6 +14935,8 @@
   "insTdbNoStudentsOpen": "Open First enrolment",
   "insTdbNoStudentsBody": "Enrolments for {year} will appear here from the first one.",
   "@insTdbNoStudentsBody": {"placeholders": {"year": {"type": "String"}}},
+  "insTdbReNothingTitle": "No re-enrolment to follow",
+  "insTdbReNothingBody": "Last year is not in Eteelo yet: re-enrolment will be followed here from next year.",
   "insTdbRePendingEmpty": "No student to follow up.",
   "insTdbRePendingEmptyClass": "No student to follow up in this class.",
   "insTdbRePendingExportRef": "Students to follow up"

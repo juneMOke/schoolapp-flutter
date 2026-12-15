@@ -32133,6 +32133,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get insTdbReNothingTitle => 'Aucune réinscription à suivre';
+
+  @override
+  String get insTdbReNothingBody =>
+      'L’année précédente n’est pas encore dans Eteelo : la réinscription se suivra ici à partir de l’an prochain.';
+
+  @override
   String get insTdbRePendingEmpty => 'Aucun élève à relancer.';
 
   @override

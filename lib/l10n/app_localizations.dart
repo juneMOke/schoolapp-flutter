@@ -47885,6 +47885,18 @@ abstract class AppLocalizations {
   /// **'Enrolments for {year} will appear here from the first one.'**
   String insTdbNoStudentsBody(String year);
 
+  /// No description provided for @insTdbReNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No re-enrolment to follow'**
+  String get insTdbReNothingTitle;
+
+  /// No description provided for @insTdbReNothingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year is not in Eteelo yet: re-enrolment will be followed here from next year.'**
+  String get insTdbReNothingBody;
+
   /// No description provided for @insTdbRePendingEmpty.
   ///
   /// In en, this message translates to:

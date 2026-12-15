@@ -167,6 +167,18 @@ void main() {
     expect(spy.filters.single.arrears, isNull);
   });
 
+  testWidgets('422 sur le filtre Arriérés : il quitte l’adresse', (
+    tester,
+  ) async {
+    final (spy, _) = await _pump(
+      tester,
+      size: const Size(1440, 900),
+      filter: const InsTdbStudentFilter(arrears: DirectoryArrears.withArrears),
+      failure: const ValidationFailure(),
+    );
+    expect(spy.filters.last.arrears, isNull);
+  });
+
   testWidgets('403 sur le filtre Arriérés : il quitte l’adresse', (
     tester,
   ) async {

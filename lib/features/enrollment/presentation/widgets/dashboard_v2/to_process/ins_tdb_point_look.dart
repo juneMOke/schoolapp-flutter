@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/formatters/long_date_format.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
@@ -17,6 +18,11 @@ Color insTdbTone(InsTdbUrgency urgency) => switch (urgency) {
   InsTdbUrgency.ocre => DashboardSense.attente,
   InsTdbUrgency.blue => DashboardSense.attendu,
 };
+
+/// Le remplissage d'une barre : l'ambre de surface tient la place de
+/// l'ocre, gardé pour les chiffres (maquette, cartes « ce qui manque »).
+Color insTdbBarTone(InsTdbUrgency urgency) =>
+    urgency == InsTdbUrgency.ocre ? AppColors.warning : insTdbTone(urgency);
 
 Color insTdbToneSoft(InsTdbUrgency urgency) =>
     DashboardTones.teinte(insTdbTone(urgency), insTdbPointSoftPercent);

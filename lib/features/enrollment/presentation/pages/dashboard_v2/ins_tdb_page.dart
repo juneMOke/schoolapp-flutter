@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/enrollment/presentation/pages/dashbo
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/directory/student_directory_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_rhythm_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_address.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_student_filter.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_points.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/banner/ins_tdb_banner.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/banner/ins_tdb_head.dart';
@@ -31,6 +32,11 @@ class InsTdbPage extends StatefulWidget {
 
 class _InsTdbPageState extends State<InsTdbPage> {
   InsTdbAddress? _address;
+
+  /// La dernière écriture de l'adresse vient d'une correction de l'écran :
+  /// elle remplace l'entrée d'historique (Précédent ne ramène pas le filtre
+  /// refusé). Un geste la remet à faux.
+  bool _correcting = false;
 
   InsTdbAddress get address => _address ?? const InsTdbAddress();
 
@@ -58,6 +64,9 @@ class _InsTdbPageState extends State<InsTdbPage> {
     if (year == null) return;
     final directory = context.read<StudentDirectoryCubit>();
     final reenrollment = context.read<EnrollmentReenrollmentCubit>();
+    if (address.view == InsTdbView.reenrollment) {
+      reenrollment.selectClass(address.reClass);
+    }
     await Future.wait([
       if (address.view == InsTdbView.reenrollment || reenrollment.state.loaded)
         reenrollment.load(force: force),
@@ -79,7 +88,9 @@ class _InsTdbPageState extends State<InsTdbPage> {
       context.read<EnrollmentRhythmCubit>().select(next.period);
     }
     if (next.view == InsTdbView.reenrollment) {
-      context.read<EnrollmentReenrollmentCubit>().load();
+      context.read<EnrollmentReenrollmentCubit>()
+        ..selectClass(next.reClass)
+        ..load();
     }
   }
 
@@ -106,6 +117,12 @@ class _InsTdbPageState extends State<InsTdbPage> {
       listener: (context, _) => _load(force: true),
       child: LocationParamsSync(
         current: address.toParams(),
+        // La recherche suit la frappe : elle remplace l'entrée au lieu d'en
+        // empiler une par pause.
+        quietKeys: {
+          InsTdbStudentFilter.searchParam,
+          if (_correcting) InsTdbStudentFilter.arrearsParam,
+        },
         onLocation: (values) => _apply(InsTdbAddress.fromParams(values)),
         child: PageRefreshScope(
           onRefresh: () => _load(force: true),
@@ -140,8 +157,15 @@ class _InsTdbPageState extends State<InsTdbPage> {
                       onRetryRhythm: () => context
                           .read<EnrollmentRhythmCubit>()
                           .select(address.period, force: true),
-                      onFilter: (filter) =>
-                          _apply(address.copyWith(students: filter)),
+                      onFilter: (filter) {
+                        _correcting = false;
+                        _apply(address.copyWith(students: filter));
+                      },
+                      onCorrect: (filter) {
+                        _correcting = true;
+                        _apply(address.copyWith(students: filter));
+                      },
+                      onReClass: (id) => _apply(address.copyWith(reClass: id)),
                     ),
                   ],
                 );

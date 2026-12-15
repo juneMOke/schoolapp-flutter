@@ -28,6 +28,7 @@ Map<String, dynamic> _overview({bool passed = false, int? days = 10}) {
 class _Spy {
   var exports = 0;
   var opened = 0;
+  final classes = <String?>[];
 }
 
 Future<(_Spy, _Repo, EnrollmentReenrollmentCubit)> _pump(
@@ -36,6 +37,7 @@ Future<(_Spy, _Repo, EnrollmentReenrollmentCubit)> _pump(
   double textScale = 1,
   Map<String, dynamic>? overview,
   bool emptyPending = false,
+  bool nothing = false,
   Failure? failure,
 }) async {
   final spy = _Spy();
@@ -43,6 +45,8 @@ Future<(_Spy, _Repo, EnrollmentReenrollmentCubit)> _pump(
   when(() => repo.reenrollment()).thenAnswer(
     (_) async => failure != null
         ? Left(failure)
+        : nothing
+        ? const Right(null)
         : Right(
             EnrollmentRhythmWire.reenrollmentFromJson(overview ?? _overview()),
           ),
@@ -82,6 +86,11 @@ Future<(_Spy, _Repo, EnrollmentReenrollmentCubit)> _pump(
                   currentYearName: '2026-2027',
                   onExport: () => spy.exports++,
                   onOpenModule: () => spy.opened++,
+                  // La page écrit l'adresse, puis règle le cubit.
+                  onClass: (id) {
+                    spy.classes.add(id);
+                    cubit.selectClass(id);
+                  },
                 ),
               ),
             ),
@@ -177,15 +186,17 @@ void main() {
   testWidgets('toucher une classe filtre, la retoucher retire (I9)', (
     tester,
   ) async {
-    final (_, repo, cubit) = await _pump(tester, size: const Size(1440, 900));
+    final (spy, repo, cubit) = await _pump(tester, size: const Size(1440, 900));
     final line = find.textContaining('1ère primaire', findRichText: true);
     await tester.ensureVisible(line.first);
-    await tester.runAsync(() => cubit.toggleClass('k-1a-25'));
+    await tester.tap(line.first);
     await tester.pumpAndSettle();
     expect(cubit.state.classFilter, 'k-1a-25');
     expect(find.textContaining('· 1ère A'), findsOneWidget);
-    await tester.runAsync(() => cubit.toggleClass('k-1a-25'));
+    await tester.ensureVisible(line.first);
+    await tester.tap(line.first);
     await tester.pumpAndSettle();
+    expect(spy.classes, ['k-1a-25', null]);
     expect(cubit.state.classFilter, isNull);
     final queries = verify(
       () => repo.pendingReenrollment(captureAny()),
@@ -215,5 +226,50 @@ void main() {
       failure: const NetworkFailure(),
     );
     expect(find.text('Réessayer'), findsWidgets);
+  });
+
+  testWidgets('pas d’année précédente : « Aucune réinscription à suivre »', (
+    tester,
+  ) async {
+    await _pump(tester, size: const Size(1440, 900), nothing: true);
+    expect(find.text('Aucune réinscription à suivre'), findsOneWidget);
+  });
+
+  test('une page devenue hors bornes relit la dernière page', () async {
+    final repo = _Repo();
+    when(() => repo.reenrollment()).thenAnswer(
+      (_) async =>
+          Right(EnrollmentRhythmWire.reenrollmentFromJson(_overview())),
+    );
+    when(() => repo.pendingReenrollment(any())).thenAnswer((i) async {
+      final q = i.positionalArguments.first as PendingReenrollmentQuery;
+      final j = pendingJson();
+      j['totalPages'] = 6;
+      j['totalElements'] = 60;
+      if (q.page > 5) j['content'] = [];
+      j['page'] = q.page;
+      return Right(EnrollmentRhythmWire.pendingFromJson(j));
+    });
+    final cubit = EnrollmentReenrollmentCubit(repo);
+    addTearDown(cubit.close);
+    await cubit.load();
+    await cubit.goToPage(6);
+    expect(cubit.state.pendingQuery!.page, 5);
+    expect(cubit.state.pending!.rows, isNotEmpty);
+  });
+
+  test('deux lectures simultanées : un seul appel', () async {
+    final repo = _Repo();
+    when(() => repo.reenrollment()).thenAnswer(
+      (_) async =>
+          Right(EnrollmentRhythmWire.reenrollmentFromJson(_overview())),
+    );
+    when(() => repo.pendingReenrollment(any())).thenAnswer(
+      (_) async => Right(EnrollmentRhythmWire.pendingFromJson(pendingJson())),
+    );
+    final cubit = EnrollmentReenrollmentCubit(repo);
+    addTearDown(cubit.close);
+    await Future.wait([cubit.load(), cubit.load()]);
+    verify(() => repo.reenrollment()).called(1);
   });
 }

@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/reenrollment_overview.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/reenrollment/ins_tdb_re_look.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 const int _toneSoftPercent = 12;
@@ -127,8 +128,8 @@ class _Situation extends StatelessWidget {
       child: LinearProgressIndicator(
         value: of == 0 ? 0 : (count / of).clamp(0, 1),
         minHeight: AppDimensions.insTdbReBar,
-        color: color,
-        backgroundColor: AppColors.surfaceAlt,
+        color: insTdbReBarColor(color),
+        backgroundColor: AppColors.insTdbBarTrack,
       ),
     );
     final figure = Text(

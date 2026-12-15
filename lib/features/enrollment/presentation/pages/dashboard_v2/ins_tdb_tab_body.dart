@@ -23,6 +23,10 @@ class InsTdbTabBody extends StatelessWidget {
   final VoidCallback onRetryRhythm;
   final ValueChanged<InsTdbStudentFilter> onFilter;
 
+  /// Une correction de l'écran, sans geste (filtre refusé par le serveur).
+  final ValueChanged<InsTdbStudentFilter> onCorrect;
+  final ValueChanged<String?> onReClass;
+
   const InsTdbTabBody({
     super.key,
     required this.address,
@@ -31,6 +35,8 @@ class InsTdbTabBody extends StatelessWidget {
     required this.onPeriod,
     required this.onRetryRhythm,
     required this.onFilter,
+    required this.onCorrect,
+    required this.onReClass,
   });
 
   @override
@@ -59,6 +65,7 @@ class InsTdbTabBody extends StatelessWidget {
               ],
               compact: narrow,
               onFilter: onFilter,
+              onCorrect: onCorrect,
             );
           case InsTdbView.reenrollment:
             return InsTdbReenrollmentTab(
@@ -67,6 +74,7 @@ class InsTdbTabBody extends StatelessWidget {
                   overview?.academicYearName ?? year?.academicYear.name ?? '',
               onExport: () => InsTdbPageActions.exportPending(context),
               onOpenModule: () => InsTdbPageActions.openReenrollment(context),
+              onClass: onReClass,
             );
           case InsTdbView.overview:
             return InsTdbOverviewTab(

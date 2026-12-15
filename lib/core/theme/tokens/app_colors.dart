@@ -442,6 +442,10 @@ class AppColors {
   /// et teinte du cycle Maternelle, où il remplace l'or, illisible en surface.
   static const insOcre = feeStatusPartial;
 
+  /// La piste des barres de la Réinscription — **alias** de
+  /// [bulTrimesterSurface] (#F0F4F7), le gris froid relevé sur la maquette.
+  static const insTdbBarTrack = bulTrimesterSurface;
+
   /// Terre cuite **lisible en texte**.
   ///
   /// [terreCuite] (#B85C2C) est une couleur de surface : dès qu'elle porte un

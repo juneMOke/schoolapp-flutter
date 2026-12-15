@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
+import 'package:school_app_flutter/core/components/grid/equal_height_row.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -19,6 +22,9 @@ class InsTdbReenrollmentTab extends StatelessWidget {
   final bool compact;
   final String currentYearName;
   final VoidCallback onExport;
+
+  /// La classe choisie part dans l'adresse (I9).
+  final ValueChanged<String?> onClass;
   final VoidCallback onOpenModule;
 
   const InsTdbReenrollmentTab({
@@ -27,15 +33,27 @@ class InsTdbReenrollmentTab extends StatelessWidget {
     required this.currentYearName,
     required this.onExport,
     required this.onOpenModule,
+    required this.onClass,
   });
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<EnrollmentReenrollmentCubit>();
-    return BlocBuilder<
+    return BlocConsumer<
       EnrollmentReenrollmentCubit,
       EnrollmentReenrollmentState
     >(
+      // Une relecture en échec garde les chiffres d'avant : on le dit,
+      // comme la vue d'ensemble.
+      listenWhen: (p, c) =>
+          c.failure != null && c.overview != null && p.failure != c.failure,
+      listener: (context, _) => ScaffoldMessenger.maybeOf(context)
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.insTdbRefreshFailed),
+          ),
+        ),
       builder: (context, state) {
         final overview = state.overview;
         if (overview == null) {
@@ -45,8 +63,17 @@ class InsTdbReenrollmentTab extends StatelessWidget {
               onRetry: () => cubit.load(force: true),
             );
           }
-          // Lue, et rien à suivre : la page retombe sur la vue d'ensemble.
-          if (state.loaded) return const SizedBox.shrink();
+          // Lue, et rien à suivre : pas d'année précédente (404
+          // NO_PREVIOUS_YEAR), par exemple la première année de l'école.
+          if (state.loaded) {
+            final l10n = AppLocalizations.of(context)!;
+            return EteeloEmptyResult(
+              label: l10n.insTdbReNothingTitle,
+              description: l10n.insTdbReNothingBody,
+              medallionIcon: Icons.autorenew_rounded,
+              fullWidthCard: true,
+            );
+          }
           return const EteeloSkeletonBox(
             height: AppDimensions.insTdbRhythmChartHeight,
             borderRadius: AppRadius.brMd,
@@ -61,7 +88,8 @@ class InsTdbReenrollmentTab extends StatelessWidget {
               overview: overview,
               compact: compact,
               selected: state.classFilter,
-              onClass: cubit.toggleClass,
+              // Toucher une classe filtre ; la retoucher retire le filtre.
+              onClass: (id) => onClass(state.classFilter == id ? null : id),
             ),
             const SizedBox(height: AppSpacing.sectionGap),
             InsTdbRePendingPanel(
@@ -111,15 +139,11 @@ class InsTdbReenrollmentTab extends StatelessWidget {
             ],
           );
         }
-        // Hauteurs libres : une hauteur commune demanderait une mesure
-        // intrinsèque, que les `LayoutBuilder` des panneaux refusent.
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(flex: 2, child: rate),
-            const SizedBox(width: AppSpacing.sectionGap),
-            Expanded(flex: 5, child: situations),
-          ],
+        // Même hauteur pour les deux panneaux, comme la maquette.
+        return EqualHeightRow(
+          flexes: const [2, 5],
+          gap: AppSpacing.sectionGap,
+          children: [rate, situations],
         );
       },
     );

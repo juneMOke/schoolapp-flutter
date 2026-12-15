@@ -294,6 +294,7 @@ class AppColors {
   static const insVerdictBad = tokens.AppColors.insVerdictBad;
   static const ambreInk = tokens.AppColors.ambreInk;
   static const insOcre = tokens.AppColors.insOcre;
+  static const insTdbBarTrack = tokens.AppColors.insTdbBarTrack;
   static const textMutedAa = tokens.AppColors.textMutedAa;
 
   // Écrans de liste (spec Première inscription)

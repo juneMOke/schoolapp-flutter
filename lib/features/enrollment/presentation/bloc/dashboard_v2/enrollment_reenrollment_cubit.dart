@@ -48,14 +48,30 @@ class EnrollmentReenrollmentState extends Equatable {
 class EnrollmentReenrollmentCubit extends Cubit<EnrollmentReenrollmentState> {
   final EnrollmentDashboardRepository _repository;
   int _ticket = 0;
+  int _loadTicket = 0;
+  Future<void>? _loading;
+
+  /// La classe que l'adresse demande, retenue jusqu'à la lecture du haut.
+  String? _wantedClass;
 
   EnrollmentReenrollmentCubit(this._repository)
     : super(const EnrollmentReenrollmentState());
 
-  Future<void> load({bool force = false}) async {
-    if (!force && state.loaded && state.failure == null) return;
+  /// Lit le haut de l'onglet. Une lecture déjà en cours sert l'appelant
+  /// qui ne force pas ; seule la dernière lecture lancée émet.
+  Future<void> load({bool force = false}) {
+    if (!force && state.loaded && state.failure == null) return Future.value();
+    if (!force && _loading != null) return _loading!;
+    final run = _load(force, ++_loadTicket);
+    _loading = run;
+    return run.whenComplete(() {
+      if (identical(_loading, run)) _loading = null;
+    });
+  }
+
+  Future<void> _load(bool force, int ticket) async {
     final result = await _repository.reenrollment();
-    if (isClosed) return;
+    if (isClosed || ticket != _loadTicket) return;
     await result.fold(
       (failure) async => emit(
         EnrollmentReenrollmentState(
@@ -80,7 +96,7 @@ class EnrollmentReenrollmentCubit extends Cubit<EnrollmentReenrollmentState> {
         await _pending(
           PendingReenrollmentQuery(
             deadlinePassed: overview.deadlinePassed,
-            previousClassroomId: previous?.previousClassroomId,
+            previousClassroomId: _wantedClass,
             page: force ? (previous?.page ?? 0) : 0,
           ),
         );
@@ -88,15 +104,19 @@ class EnrollmentReenrollmentCubit extends Cubit<EnrollmentReenrollmentState> {
     );
   }
 
-  /// Toucher une classe filtre la liste ; la retoucher retire le filtre.
-  Future<void> toggleClass(String? previousClassroomId) {
+  /// La classe de l'adresse (I9) : `null` retire le filtre. Le geste
+  /// « toucher une classe, la retoucher » se décide dans la page, qui écrit
+  /// l'adresse.
+  Future<void> selectClass(String? previousClassroomId) {
+    _wantedClass = previousClassroomId;
     final overview = state.overview;
-    if (overview == null) return Future.value();
-    final same = state.classFilter == previousClassroomId;
+    if (overview == null || state.classFilter == previousClassroomId) {
+      return Future.value();
+    }
     return _pending(
       PendingReenrollmentQuery(
         deadlinePassed: overview.deadlinePassed,
-        previousClassroomId: same ? null : previousClassroomId,
+        previousClassroomId: previousClassroomId,
       ),
     );
   }
@@ -123,6 +143,23 @@ class EnrollmentReenrollmentCubit extends Cubit<EnrollmentReenrollmentState> {
     emit(_with(query: query, page: state.pending, loading: true));
     final result = await _repository.pendingReenrollment(query);
     if (isClosed || ticket != _ticket) return;
+    // Une page devenue hors bornes après une relecture : la dernière qui
+    // existe.
+    final outOfRange = result.fold(
+      (_) => null,
+      (page) => page.totalPages > 0 && query.page >= page.totalPages
+          ? page.totalPages - 1
+          : null,
+    );
+    if (outOfRange != null) {
+      return _pending(
+        PendingReenrollmentQuery(
+          deadlinePassed: query.deadlinePassed,
+          previousClassroomId: query.previousClassroomId,
+          page: outOfRange,
+        ),
+      );
+    }
     emit(
       result.fold(
         (failure) => _with(query: query, page: state.pending, failure: failure),

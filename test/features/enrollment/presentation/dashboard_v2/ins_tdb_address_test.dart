@@ -26,6 +26,7 @@ void main() {
         'periode': 'precise',
         'du': '2026-09-01',
         'au': '2026-09-30',
+        'classe_an_dernier': null,
         'inscrits': null,
         'recherche': null,
         'type': null,
@@ -145,6 +146,33 @@ void main() {
       expect(at(708, 360), InsTdbBannerLayout.low);
       // Trop étroit pour une ligne : on garde l'empilement.
       expect(at(328, 360), InsTdbBannerLayout.stacked);
+    });
+  });
+
+  group('classe de « À relancer » (I9)', () {
+    const id = '3f2b8c1e-9a4d-4c2e-8b1a-0d9e7f6a5b4c';
+
+    test('aller-retour sur l’onglet Réinscription', () {
+      const address = InsTdbAddress(view: InsTdbView.reenrollment, reClass: id);
+      expect(address.toParams()['classe_an_dernier'], id);
+      expect(InsTdbAddress.fromParams(address.toParams()), address);
+    });
+
+    test('un identifiant qui n’est pas un UUID est ignoré (400 évité)', () {
+      final address = InsTdbAddress.fromParams(const {
+        'onglet': 'reinscription',
+        'classe_an_dernier': 'k-1a',
+      });
+      expect(address.reClass, isNull);
+    });
+
+    test('ne s’écrit pas hors de l’onglet', () {
+      const address = InsTdbAddress(reClass: id);
+      expect(address.toParams()['classe_an_dernier'], isNull);
+      expect(
+        InsTdbAddress.fromParams(const {'classe_an_dernier': id}).reClass,
+        isNull,
+      );
     });
   });
 }

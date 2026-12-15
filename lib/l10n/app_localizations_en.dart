@@ -31920,6 +31920,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get insTdbReNothingTitle => 'No re-enrolment to follow';
+
+  @override
+  String get insTdbReNothingBody =>
+      'Last year is not in Eteelo yet: re-enrolment will be followed here from next year.';
+
+  @override
   String get insTdbRePendingEmpty => 'No student to follow up.';
 
   @override

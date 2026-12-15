@@ -48,6 +48,10 @@ class InsTdbStudentsTab extends StatefulWidget {
   final bool compact;
   final ValueChanged<InsTdbStudentFilter> onFilter;
 
+  /// Une correction sans geste (filtre refusé) : elle remplace l'entrée
+  /// d'historique au lieu d'en ajouter une. Par défaut, [onFilter].
+  final ValueChanged<InsTdbStudentFilter>? onCorrect;
+
   const InsTdbStudentsTab({
     super.key,
     required this.filter,
@@ -55,6 +59,7 @@ class InsTdbStudentsTab extends StatefulWidget {
     required this.classes,
     required this.compact,
     required this.onFilter,
+    this.onCorrect,
     this.total,
   });
 
@@ -81,7 +86,13 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
   @override
   void didUpdateWidget(InsTdbStudentsTab old) {
     super.didUpdateWidget(old);
-    if (widget.filter.q != _search.text.trim()) _search.text = widget.filter.q;
+    // L'adresse a changé de recherche (lien, Précédent) : le champ suit.
+    // Une simple reconstruction du parent ne touche pas à la frappe.
+    if (old.filter.q != widget.filter.q &&
+        widget.filter.q != _search.text.trim()) {
+      _debounce?.cancel();
+      _search.text = widget.filter.q;
+    }
     if (old.filter != widget.filter || old.arrears != widget.arrears) _load();
   }
 
@@ -95,7 +106,7 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
   void _load() {
     if (widget.arrears == false && widget.filter.arrears != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) widget.onFilter(widget.filter.withoutArrears());
+        if (mounted) _correct(widget.filter.withoutArrears());
       });
     }
     final query = _effective.applyTo(insTdbStudentsBase);
@@ -108,21 +119,25 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
     cubit.load(query);
   }
 
-  /// Un filtre Arriérés sans le droit `finance.charge.read` répond 403
-  /// (venu d'une adresse partagée, par exemple) : il quitte l'adresse, et
-  /// la liste se relit sans lui.
+  /// Un filtre Arriérés refusé — 403 sans le droit `finance.charge.read`,
+  /// 422 `ARREARS_NOT_AVAILABLE` quand la vue d'ensemble affichée est
+  /// périmée — quitte l'adresse, et la liste se relit sans lui.
   void _dropForbiddenArrears(StudentDirectoryState state) {
+    final failure = state.failure;
     if (state.status != StudentDirectoryStatus.failure ||
-        state.failure is! UnauthorizedFailure ||
+        (failure is! UnauthorizedFailure && failure is! ValidationFailure) ||
         state.query.arrears == null) {
       return;
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && widget.filter.arrears != null) {
-        widget.onFilter(widget.filter.withoutArrears());
+        _correct(widget.filter.withoutArrears());
       }
     });
   }
+
+  void _correct(InsTdbStudentFilter filter) =>
+      (widget.onCorrect ?? widget.onFilter)(filter);
 
   void _onSearch(String value) {
     _debounce?.cancel();
@@ -159,7 +174,7 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
     final shown = page?.totalElements;
     final total = widget.total;
     if (shown == null) return l10n.insTdbStudentsHint;
-    if (widget.filter.isEmpty || total == null || total == shown) {
+    if (_effective.isEmpty || total == null || total == shown) {
       return l10n.insTdbStudentsSubtitle(shown, formatCount(shown));
     }
     return l10n.insTdbStudentsSubtitleOf(
@@ -194,11 +209,7 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
     // le filtre Arriérés n'est pas proposé.
     final arrearsOffered =
         widget.arrears == true && (state.page?.arrearsServed ?? true);
-    final chips = insTdbChips(
-      widget.filter,
-      l10n,
-      className: (id) => names[id],
-    );
+    final chips = insTdbChips(_effective, l10n, className: (id) => names[id]);
     return ResultsPanel(
       icon: Icons.groups_outlined,
       tone: tone,
