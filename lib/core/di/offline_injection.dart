@@ -71,6 +71,7 @@ import 'package:school_app_flutter/features/configuration/domain/repositories/pr
 import 'package:school_app_flutter/core/di/offline_modules/class_presence_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/attendance_justification_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/class_journal_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/first_enrollment_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/course_programme_di.dart';
 import 'package:school_app_flutter/features/student_photo/data/student_photo_change_bus.dart';
 
@@ -391,6 +392,7 @@ void registerOfflineModules(GetIt getIt) {
   registerTreasury(getIt); // Trésorerie — caisses en ligne
   registerCotes(getIt); // Saisie des notes — cache de classe et file d'envoi
   registerSchoolCalendar(getIt); // Calendrier scolaire — flux et lot d'envoi
+  registerFirstEnrollment(getIt); // Première inscription v2 — liste locale
 }
 
 /// Plan de synchronisation par profil (ADR-015 F2).

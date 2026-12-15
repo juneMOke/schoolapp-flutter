@@ -117,7 +117,7 @@ class EnrollmentReadDao {
           r['suspended_at'] as String? ?? '',
         )?.toLocal(),
         suspensionReason: r['suspension_reason'] as String?,
-        dossierGaps: DossierCompleteness.missing(_completenessOf(r)),
+        dossierGaps: DossierCompleteness.missing(completenessOf(r)),
         classroomId: r['classroom_id'] as String?,
         classroomName: r['classroom_name'] as String?,
         reviewNote: ReviewNote.decode(r['review_note'] as String?),
@@ -126,7 +126,7 @@ class EnrollmentReadDao {
   /// Entrées de la règle R3 lues sur une ligne de [_listSelect]. Un tuteur
   /// sans numéro compte comme une liste vide : il ne rend pas le dossier
   /// joignable.
-  static DossierCompletenessInput _completenessOf(Map<String, Object?> r) {
+  static DossierCompletenessInput completenessOf(Map<String, Object?> r) {
     final phones = (r['guardian_phones'] as String? ?? '').split('\x1F');
     final count = r['guardian_count'] as int? ?? 0;
     return DossierCompletenessInput(

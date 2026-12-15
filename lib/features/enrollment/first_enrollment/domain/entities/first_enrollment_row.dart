@@ -1,0 +1,144 @@
+import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/year_fees.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
+
+/// L'état d'un dossier dans la liste (R2, contrat §2.2), un seul à la fois,
+/// dans cet ordre.
+enum DossierState { draft, deactivated, incomplete, complete }
+
+/// Une ligne de la liste Première inscription : tout ce que l'écran affiche,
+/// filtre et trie, lu sur la tablette (contrat §1).
+class FirstEnrollmentRow extends Equatable {
+  final String enrollmentId;
+  final String studentId;
+  final String enrollmentType;
+
+  /// Nom, post-nom, prénom, dans l'ordre de l'identité (INS-09).
+  final String lastName;
+  final String surname;
+  final String firstName;
+  final bool isFemale;
+  final DateTime? dateOfBirth;
+
+  /// Classique (`CODE-2026-000137`, la clé) et annuel (`CODE-P4-000137`,
+  /// celui qu'on affiche). Tous deux nuls avant la synchronisation.
+  final String? classicMatricule;
+  final String? annualMatricule;
+
+  /// Date métier `yyyy-MM-dd`, et instant du guichet s'il est connu.
+  final String enrollmentDate;
+  final DateTime? recordedAt;
+
+  final String? cycleId;
+  final String? cycleName;
+  final int cycleOrder;
+  final String? levelId;
+  final String? levelName;
+  final int levelOrder;
+  final String? classroomName;
+
+  /// Tuteur principal, et son numéro principal.
+  final String? guardianName;
+  final String? guardianPhone;
+
+  final bool isDraft;
+  final DraftStage? draftStage;
+  final DateTime? draftStartedAt;
+  final bool isSuspended;
+  final List<DossierGap> gaps;
+  final YearFees fees;
+
+  /// L'élève a une inscription confirmée l'année d'avant (cohorte N-1) :
+  /// c'est un ancien pour une école en module Réinscription (R1).
+  final bool inPreviousYearCohort;
+
+  /// Confirmé sur la tablette mais pas encore envoyé : ni matricule, ni
+  /// fiche (contrat §4).
+  final bool isUnsynced;
+
+  const FirstEnrollmentRow({
+    required this.enrollmentId,
+    required this.studentId,
+    required this.enrollmentType,
+    required this.lastName,
+    required this.surname,
+    required this.firstName,
+    required this.isFemale,
+    required this.enrollmentDate,
+    this.dateOfBirth,
+    this.classicMatricule,
+    this.annualMatricule,
+    this.recordedAt,
+    this.cycleId,
+    this.cycleName,
+    this.cycleOrder = 0,
+    this.levelId,
+    this.levelName,
+    this.levelOrder = 0,
+    this.classroomName,
+    this.guardianName,
+    this.guardianPhone,
+    this.isDraft = false,
+    this.draftStage,
+    this.draftStartedAt,
+    this.isSuspended = false,
+    this.gaps = const [],
+    this.fees = YearFees.none,
+    this.isUnsynced = false,
+    this.inPreviousYearCohort = false,
+  });
+
+  DossierState get state {
+    if (isDraft) return DossierState.draft;
+    if (isSuspended) return DossierState.deactivated;
+    if (gaps.isNotEmpty) return DossierState.incomplete;
+    return DossierState.complete;
+  }
+
+  /// R3 : aucun tuteur avec un numéro complet, hors désactivés et brouillons.
+  bool get isWithoutGuardian =>
+      state == DossierState.incomplete && gaps.contains(DossierGap.guardian);
+
+  /// Le matricule affiché : l'annuel, sinon le classique, sinon rien.
+  String? get displayMatricule => annualMatricule ?? classicMatricule;
+
+  /// Imprimable : confirmé et connu du serveur (contrat §4).
+  bool get isPrintable => !isDraft && !isUnsynced;
+
+  /// Sélectionnable (R10) : tout élève confirmé.
+  bool get isSelectable => !isDraft;
+
+  @override
+  List<Object?> get props => [
+    enrollmentId,
+    studentId,
+    enrollmentType,
+    lastName,
+    surname,
+    firstName,
+    isFemale,
+    dateOfBirth,
+    classicMatricule,
+    annualMatricule,
+    enrollmentDate,
+    recordedAt,
+    cycleId,
+    cycleName,
+    cycleOrder,
+    levelId,
+    levelName,
+    levelOrder,
+    classroomName,
+    guardianName,
+    guardianPhone,
+    isDraft,
+    draftStage,
+    draftStartedAt,
+    isSuspended,
+    gaps,
+    fees,
+    isUnsynced,
+    inPreviousYearCohort,
+  ];
+}
