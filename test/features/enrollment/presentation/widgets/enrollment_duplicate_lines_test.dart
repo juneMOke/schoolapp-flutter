@@ -44,7 +44,7 @@ void main() {
             surname: 'Kabeya',
           ),
         ),
-        'Mukendi Kabeya Jean',
+        'MUKENDI KABEYA Jean',
       );
     });
 
@@ -53,7 +53,7 @@ void main() {
         EnrollmentDuplicateLines.displayName(
           const EnrollmentIdentity(lastName: 'Mukendi', firstName: 'Jean'),
         ),
-        'Mukendi Jean',
+        'MUKENDI Jean',
       );
     });
   });
@@ -86,7 +86,7 @@ void main() {
     test('nomme et date', () {
       expect(
         EnrollmentDuplicateLines.identityOf(_candidate(), l10n),
-        'Mukendi Kabeya Jean · né(e) le 04/03/2015',
+        'MUKENDI KABEYA Jean · né(e) le 04/03/2015',
       );
     });
 
@@ -96,7 +96,7 @@ void main() {
         l10n,
       );
 
-      expect(line, 'Mukendi Kabeya Jean');
+      expect(line, 'MUKENDI KABEYA Jean');
       expect(line, isNot(contains('né(e)')));
     });
   });
