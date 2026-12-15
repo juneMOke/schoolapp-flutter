@@ -47,19 +47,25 @@ class FirstEnrollmentDocumentsApi {
         fallbackName: 'premiere-inscription-selection.xlsx',
       );
 
-  /// Les fiches d'inscription des élèves cochés, une par page, dans l'ordre
-  /// envoyé. Rappeler la route ne consomme aucun numéro (§4).
+  /// Les fiches d'inscription des élèves cochés, l'une après l'autre, dans
+  /// l'ordre envoyé. Rappeler la route ne consomme aucun numéro (§4).
   Future<PrintableDocument> sheets(List<String> ids) => _read(
     _dio.post<List<int>>(
       AppConstants.enrollmentSheetsEndpoint,
       data: {'enrollmentIds': ids},
-      options: _options(pdf: true),
+      options: _options(
+        pdf: true,
+        timeout: AppConstants.enrollmentSheetsTimeout,
+      ),
     ),
     pdf: true,
     fallbackName: 'fiches-inscription.pdf',
   );
 
-  Options _options({required bool pdf}) => Options(
+  Options _options({
+    required bool pdf,
+    Duration timeout = AppConstants.recouvrementRelanceListTimeout,
+  }) => Options(
     extra: _extras,
     responseType: ResponseType.bytes,
     headers: {
@@ -68,7 +74,7 @@ class FirstEnrollmentDocumentsApi {
           : AppConstants.xlsxAcceptHeader,
     },
     // Le serveur compose en mémoire avant de répondre.
-    receiveTimeout: AppConstants.recouvrementRelanceListTimeout,
+    receiveTimeout: timeout,
   );
 
   static Future<PrintableDocument> _read(

@@ -73,7 +73,7 @@ class FirstEnrollmentGestures {
     );
     return FirstEnrollmentSelectionBar(
       count: selected.length,
-      deactivatable: selected.where((r) => !r.isSuspended).length,
+      deactivatable: selected.where((r) => r.isSuspendable).length,
       print: rights.canPrint
           ? FeSelectionGesture(
               () => docs.printSheets(selected, sort),
@@ -100,7 +100,7 @@ class FirstEnrollmentGestures {
     final l10n = AppLocalizations.of(context)!;
     final targets = [
       for (final r in rows)
-        if (!r.isSuspended && !r.isDraft) r,
+        if (r.isSuspendable) r,
     ];
     if (year == null || targets.isEmpty) return;
     final selection = context.read<FirstEnrollmentSelectionCubit>();
@@ -119,9 +119,11 @@ class FirstEnrollmentGestures {
           classLabel: FirstEnrollmentRowText.classroom(r, l10n),
         ),
     ]);
-    if (done == 0) return;
+    // La page a pu se fermer pendant la boîte ou la relecture.
+    if (done == 0 || !context.mounted) return;
     selection.clear();
     await list.refresh();
+    if (!context.mounted) return;
     highlight.light([for (final r in targets) r.enrollmentId]);
   }
 }

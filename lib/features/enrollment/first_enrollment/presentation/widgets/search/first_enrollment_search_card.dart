@@ -51,27 +51,37 @@ class _FirstEnrollmentSearchCardState extends State<FirstEnrollmentSearchCard> {
   void initState() {
     super.initState();
     widget.controllers.sync(widget.query);
-    widget.controllers.lastNameFocus.addListener(_unfoldOnFocus);
+    widget.controllers.findRequests.addListener(_find);
   }
 
   @override
   void didUpdateWidget(covariant FirstEnrollmentSearchCard old) {
     super.didUpdateWidget(old);
-    // L'adresse (Précédent, lien, puce effacée) remet les saisies d'accord.
-    if (old.query != widget.query) widget.controllers.sync(widget.query);
+    // L'adresse (Précédent, lien, puce effacée) remet d'accord les saisies
+    // qu'elle a changées, et elles seules.
+    if (old.query != widget.query) {
+      widget.controllers.sync(widget.query, from: old.query);
+    }
   }
 
   @override
   void dispose() {
-    widget.controllers.lastNameFocus.removeListener(_unfoldOnFocus);
+    widget.controllers.findRequests.removeListener(_find);
     super.dispose();
   }
 
-  /// Ctrl+F sur une recherche repliée : elle se déplie.
-  void _unfoldOnFocus() {
-    if (widget.controllers.lastNameFocus.hasFocus && !_unfolded) {
-      setState(() => _unfolded = true);
+  /// Ctrl+F : la recherche se déplie, puis le Nom prend le focus une fois
+  /// dans l'arbre.
+  void _find() {
+    final focus = widget.controllers.lastNameFocus;
+    if (!widget.foldable || _unfolded) {
+      focus.requestFocus();
+      return;
     }
+    setState(() => _unfolded = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) focus.requestFocus();
+    });
   }
 
   void _submit() {

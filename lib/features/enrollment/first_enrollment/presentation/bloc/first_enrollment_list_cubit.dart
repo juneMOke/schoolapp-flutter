@@ -21,6 +21,7 @@ class FirstEnrollmentListCubit extends Cubit<FirstEnrollmentListState> {
 
   /// Lit (ou relit, I15) l'année [academicYearId] en gardant la requête.
   Future<void> load(String academicYearId) async {
+    if (isClosed) return;
     _yearId = academicYearId;
     emit(state.copyWith(status: FirstEnrollmentLoadStatus.loading));
     final result = await _load(academicYearId);

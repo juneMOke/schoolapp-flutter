@@ -48640,6 +48640,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reference: {code}'**
   String feDocIncident(String code);
+
+  /// No description provided for @feDeactivateInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'File still in progress: it can be deactivated once completed'**
+  String get feDeactivateInProgress;
+
+  /// No description provided for @feReadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be read'**
+  String get feReadFailedTitle;
+
+  /// No description provided for @feReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The tablet could not read its enrollments. Try again; if it persists, restart the app.'**
+  String get feReadFailed;
+
+  /// No description provided for @feSelectionUnsentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 enrollment not yet sent may be missing} other{{count} enrollments not yet sent may be missing}}'**
+  String feSelectionUnsentNote(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -71,7 +71,10 @@ class FirstEnrollmentCards extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => callbacks.onOpen(row),
+        // Un brouillon ne se reprend qu'avec le droit d'inscrire (U7).
+        onTap: row.isDraft && !callbacks.canResume
+            ? null
+            : () => callbacks.onOpen(row),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.sm),
           child: Column(

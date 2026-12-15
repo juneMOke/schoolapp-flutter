@@ -400,6 +400,10 @@ class AppDimensions {
   static const feSelectionBarElevation = 6.0;
   static const feSelectionBarRadius = 12.0;
 
+  /// Ce qu'un élément collé en haut laisse à la barre de sélection (sa
+  /// marge, ses 64 dp sur une ligne, un écart).
+  static const feSelectionBarClearance = 88.0;
+
   /// Liseré d'une ligne de tableau marquée (élève coché).
   static const tableRowAccentWidth = 3.0;
   static const feColMatricule = 108.0;
@@ -408,17 +412,10 @@ class AppDimensions {
   static const feColDossier = 160.0;
   static const feColFees = 170.0;
 
-  /// Tête de résultats : sous cette largeur de panneau, Excel et PDF passent
-  /// sous le titre (img04).
-  static const feHeadOneRowMin = 480.0;
-
   /// Trois boutons de 48, leurs deux écarts et la marge de la cellule.
   static const feColActions = 164.0;
   static const feTableMinWidth = 720.0;
   static const feTableCompactMinWidth = 520.0;
-
-  /// Largeur du tableau dès laquelle Classe et Frais ont leur colonne (Q8).
-  static const feTableSplitMin = 1240.0;
 
   // ── Liste de filtres verticale (FilterListNav, Première inscription v2) ──
   /// Voile clair d'un bouton secondaire sur bandeau kuba.

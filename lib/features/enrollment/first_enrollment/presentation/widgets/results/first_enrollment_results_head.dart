@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -78,7 +79,7 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
     );
     return LayoutBuilder(
       builder: (context, box) {
-        final oneRow = box.maxWidth >= AppDimensions.feHeadOneRowMin;
+        final oneRow = box.maxWidth >= AppBreakpoints.feHeadOneRowMin;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -95,12 +96,15 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
               )
             else ...[
               head,
-              if (query.list != FirstEnrollmentList.drafts)
+              // Pas d'export des brouillons (contrat §3) : ni ligne ni
+              // boutons.
+              if (query.list != FirstEnrollmentList.drafts) ...[
                 const SizedBox(height: AppSpacing.sm),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: exports,
-              ),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: exports,
+                ),
+              ],
             ],
             const Divider(height: AppSpacing.xl),
             _sort(l10n),

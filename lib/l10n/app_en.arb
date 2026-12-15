@@ -15087,5 +15087,10 @@
   "feDocServerTitle": "The document could not be prepared",
   "feDocServer": "The server did not respond as expected. Try again in a moment.",
   "feDocIncident": "Reference: {code}",
-  "@feDocIncident": {"placeholders": {"code": {"type": "String"}}}
+  "@feDocIncident": {"placeholders": {"code": {"type": "String"}}},
+  "feDeactivateInProgress": "File still in progress: it can be deactivated once completed",
+  "feReadFailedTitle": "The list could not be read",
+  "feReadFailed": "The tablet could not read its enrollments. Try again; if it persists, restart the app.",
+  "feSelectionUnsentNote": "{count, plural, =1{1 enrollment not yet sent may be missing} other{{count} enrollments not yet sent may be missing}}",
+  "@feSelectionUnsentNote": {"placeholders": {"count": {"type": "int"}}}
 }

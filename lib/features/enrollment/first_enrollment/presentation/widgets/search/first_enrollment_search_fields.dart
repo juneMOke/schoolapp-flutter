@@ -20,18 +20,29 @@ class FeSearchControllers {
   final matricule = TextEditingController();
   final lastNameFocus = FocusNode();
 
-  void sync(FirstEnrollmentQuery q) {
-    void set(TextEditingController c, String v) {
+  /// Ctrl+F (PageAction.find) : la carte se déplie si elle est repliée,
+  /// puis le Nom prend le focus — un champ hors de l'arbre ne le prend pas.
+  final findRequests = ValueNotifier<int>(0);
+
+  void find() => findRequests.value++;
+
+  /// Remet les saisies d'accord avec [q]. Avec [from], seuls les champs que
+  /// la question a changés : un nom tapé mais pas encore lancé survit au
+  /// choix d'un niveau, d'une liste, d'un tri ou d'une page.
+  void sync(FirstEnrollmentQuery q, {FirstEnrollmentQuery? from}) {
+    void set(TextEditingController c, String v, String? was) {
+      if (was != null && was == v) return;
       if (c.text != v) c.text = v;
     }
 
-    set(lastName, q.lastName);
-    set(surname, q.surname);
-    set(firstName, q.firstName);
-    set(matricule, q.matricule);
+    set(lastName, q.lastName, from?.lastName);
+    set(surname, q.surname, from?.surname);
+    set(firstName, q.firstName, from?.firstName);
+    set(matricule, q.matricule, from?.matricule);
   }
 
   void dispose() {
+    findRequests.dispose();
     lastName.dispose();
     surname.dispose();
     firstName.dispose();

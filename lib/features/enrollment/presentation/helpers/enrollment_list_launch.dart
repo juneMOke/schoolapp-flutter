@@ -17,7 +17,6 @@ class EnrollmentListLaunch {
       ? GetIt.I<EnrollmentListLaunch>()
       : null;
 
-  DossierFilter? _dossier;
   ArrearsFilter? _arrears;
   FirstEnrollmentQuery? _firstEnrollment;
 
@@ -31,17 +30,9 @@ class EnrollmentListLaunch {
     return q;
   }
 
-  void requestDossier(DossierFilter filter) => _dossier = filter;
-
   void requestArrears(ArrearsFilter filter) => _arrears = filter;
 
   /// Rend le filtre demandé, puis l'oublie.
-  DossierFilter? takeDossier() {
-    final f = _dossier;
-    _dossier = null;
-    return f;
-  }
-
   ArrearsFilter? takeArrears() {
     final f = _arrears;
     _arrears = null;

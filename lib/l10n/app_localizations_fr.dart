@@ -32620,4 +32620,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String feDocIncident(String code) {
     return 'Référence : $code';
   }
+
+  @override
+  String get feDeactivateInProgress =>
+      'Dossier encore en cours : il se désactive une fois terminé';
+
+  @override
+  String get feReadFailedTitle => 'La liste n’a pas pu être lue';
+
+  @override
+  String get feReadFailed =>
+      'La tablette n’a pas pu lire ses inscriptions. Réessayez ; si cela persiste, redémarrez l’application.';
+
+  @override
+  String feSelectionUnsentNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count inscriptions pas encore envoyées peuvent ne pas y figurer',
+      one: '1 inscription pas encore envoyée peut ne pas y figurer',
+    );
+    return '$_temp0';
+  }
 }

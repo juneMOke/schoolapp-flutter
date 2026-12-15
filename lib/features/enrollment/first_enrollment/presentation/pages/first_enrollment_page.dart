@@ -235,7 +235,7 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
                     onInvoke: create,
                     child: PageActionShortcut(
                       action: PageAction.find,
-                      onInvoke: _controllers.lastNameFocus.requestFocus,
+                      onInvoke: _controllers.find,
                       child: PageRefreshScope(
                         onRefresh: _cubit.refresh,
                         refreshOnSynced: true,

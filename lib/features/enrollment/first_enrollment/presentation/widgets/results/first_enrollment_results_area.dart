@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/bloc/first_enrollment_list_cubit.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_error_action.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_page_numbers.dart';
@@ -48,6 +52,22 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
   Widget build(BuildContext context) {
     final view = state.view;
     final query = state.query;
+    // La base locale n'a pas pu être lue (règle 10) : rien à montrer,
+    // « Réessayer » relit.
+    if (view == null && state.status == FirstEnrollmentLoadStatus.failure) {
+      final l10n = AppLocalizations.of(context)!;
+      return EteeloErrorResult(
+        type: EteeloErrorType.unknown,
+        title: l10n.feReadFailedTitle,
+        message: l10n.feReadFailed,
+        primaryAction: treasuryErrorAction(
+          context,
+          EteeloErrorType.unknown,
+          onRetry: () => context.read<FirstEnrollmentListCubit>().refresh(),
+          prominent: true,
+        ),
+      );
+    }
     if (view == null || state.isFirstLoad) {
       return const FirstEnrollmentLoading();
     }

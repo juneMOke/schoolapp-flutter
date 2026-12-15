@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/repositories/first_enrollment_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/network/online_guard.dart';
@@ -18,6 +19,7 @@ class EnrollmentDashboardRepositoryImpl
     implements EnrollmentDashboardRepository {
   final EnrollmentDashboardApi _api;
   final EnrollmentDashboardCacheDao _cache;
+  final FirstEnrollmentRepository? _firstEnrollment;
   final CurrentUserContext _currentUser;
   final ConnectivityService _connectivity;
   final DateTime Function() _now;
@@ -27,9 +29,11 @@ class EnrollmentDashboardRepositoryImpl
     required EnrollmentDashboardCacheDao cache,
     required CurrentUserContext currentUser,
     required ConnectivityService connectivity,
+    FirstEnrollmentRepository? firstEnrollment,
     DateTime Function() now = DateTime.now,
   }) : _api = api,
        _cache = cache,
+       _firstEnrollment = firstEnrollment,
        _currentUser = currentUser,
        _connectivity = connectivity,
        _now = now;
@@ -92,8 +96,19 @@ class EnrollmentDashboardRepositoryImpl
     return Right(value);
   }
 
+  /// Les brouillons que Première inscription montre (avenant U8) : son
+  /// périmètre R1 compris — en module Réinscription, un brouillon d'ancien
+  /// élève n'y est pas. Sans elle (tests), le compte brut de la tablette.
   @override
   Future<int> deviceDrafts(String academicYearId) async {
+    final firstEnrollment = _firstEnrollment;
+    if (firstEnrollment != null) {
+      final loaded = await firstEnrollment.load(academicYearId);
+      return loaded.fold(
+        (_) => 0,
+        (snapshot) => snapshot.rows.where((r) => r.isDraft).length,
+      );
+    }
     try {
       return await _cache.countDeviceDrafts(academicYearId);
     } catch (_) {

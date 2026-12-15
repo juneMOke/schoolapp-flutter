@@ -90,6 +90,11 @@ class FirstEnrollmentBody extends StatelessWidget {
             final query = state.query;
             final counts = state.view?.counts;
             final choice = FeListChoice(query.list, query.missing);
+            // La carte collée cède la place à la barre de sélection.
+            final selecting = context
+                .select<FirstEnrollmentSelectionCubit, bool>(
+                  (c) => c.state.isNotEmpty,
+                );
             void choose(FeListChoice c) =>
                 onQuery(query.copyWith(list: c.list, missing: c.missing));
             final results = Container(
@@ -161,7 +166,10 @@ class FirstEnrollmentBody extends StatelessWidget {
                   // La carte « Listes » reste en haut au défilement, sans
                   // quitter la hauteur des résultats.
                   ResultsStickyFrame(
-                    top: AppSpacing.md,
+                    // Sous la barre de sélection quand elle est là.
+                    top: selecting
+                        ? AppDimensions.feSelectionBarClearance
+                        : AppSpacing.md,
                     sticky: SizedBox(
                       width: AppDimensions.filterNavWidth,
                       child: FirstEnrollmentListsNav(

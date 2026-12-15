@@ -88,8 +88,10 @@ class FeRowActions extends StatelessWidget {
                 )
               : _Square(
                   icon: Icons.person_remove_outlined,
-                  tooltip: l10n.feDeactivate,
-                  onPressed: () => deactivate(row),
+                  tooltip: row.isSuspendable
+                      ? l10n.feDeactivate
+                      : l10n.feDeactivateInProgress,
+                  onPressed: row.isSuspendable ? () => deactivate(row) : null,
                 ),
         if (withEye)
           _Square(

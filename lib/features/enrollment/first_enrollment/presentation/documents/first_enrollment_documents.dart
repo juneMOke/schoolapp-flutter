@@ -56,9 +56,15 @@ class FirstEnrollmentDocuments {
     FirstEnrollmentSort sort,
   ) {
     final l10n = AppLocalizations.of(context)!;
+    // Le serveur ne connaît pas encore une inscription restée sur la
+    // tablette : il l'omet sans le dire (contrat §1, mention de l'export).
+    final unsent = rows.where((r) => r.isUnsynced).length;
     return _view(
       title: l10n.feExportSelectionTitle,
-      reference: l10n.feSelectedCount(rows.length),
+      reference: [
+        l10n.feSelectedCount(rows.length),
+        if (unsent > 0) l10n.feSelectionUnsentNote(unsent),
+      ].join(' · '),
       format: CashReportFormat.xlsx,
       singleFormat: true,
       load: (_) => _repository.selectionExport([

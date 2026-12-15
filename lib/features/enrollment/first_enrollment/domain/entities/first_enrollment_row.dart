@@ -113,6 +113,10 @@ class FirstEnrollmentRow extends Equatable {
   /// Imprimable : confirmé et connu du serveur (contrat §4).
   bool get isPrintable => !isDraft && !isUnsynced && isCompleted;
 
+  /// Se désactive : un dossier terminé (`COMPLETED`), pas encore désactivé ;
+  /// le serveur refuse les autres (`ENROLLMENT_NOT_SUSPENDABLE`).
+  bool get isSuspendable => !isDraft && !isSuspended && isCompleted;
+
   /// Sélectionnable (R10) : tout élève confirmé.
   bool get isSelectable => !isDraft;
 

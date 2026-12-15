@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
@@ -41,7 +42,7 @@ class FeCheck {
 
 /// Bloc E en colonnes. Large : case · Matricule · Élève · classe · Tuteur ·
 /// Dossier · frais · Actions, Classe et Frais séparés dès
-/// [AppDimensions.feTableSplitMin]. Resserré (600-975 de page) : élève,
+/// [AppBreakpoints.feTableSplitMin]. Resserré (600-975 de page) : élève,
 /// dossier et frais, actions. Toute la ligne ouvre le dossier (I7) ; la
 /// ligne [lit] s'éclaire au retour.
 class FirstEnrollmentTable extends StatelessWidget {
@@ -74,7 +75,8 @@ class FirstEnrollmentTable extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return LayoutBuilder(
       builder: (context, box) {
-        final split = !compact && box.maxWidth >= AppDimensions.feTableSplitMin;
+        final split =
+            !compact && box.maxWidth >= AppBreakpoints.feTableSplitMin;
         final check = this.check;
         final widths = <double?>[
           if (check != null) AppDimensions.feColCheck,
@@ -147,7 +149,10 @@ class FirstEnrollmentTable extends StatelessWidget {
     );
     final identity = FeIdentity(row: row, meta: meta);
     return EteeloColumnTableRow(
-      onTap: () => callbacks.onOpen(row),
+      // Un brouillon ne se reprend qu'avec le droit d'inscrire (U7).
+      onTap: row.isDraft && !callbacks.canResume
+          ? null
+          : () => callbacks.onOpen(row),
       background: lit.contains(row.enrollmentId)
           ? DashboardTones.teinte(AppColors.insOcre, _litPercent)
           : check != null && check.isSelected(row)

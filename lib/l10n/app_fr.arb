@@ -15140,5 +15140,10 @@
   "feDocServerTitle": "Le document n’a pas pu être préparé",
   "feDocServer": "Le serveur n’a pas répondu comme prévu. Réessayez dans un instant.",
   "feDocIncident": "Référence : {code}",
-  "@feDocIncident": {"placeholders": {"code": {"type": "String"}}}
+  "@feDocIncident": {"placeholders": {"code": {"type": "String"}}},
+  "feDeactivateInProgress": "Dossier encore en cours : il se désactive une fois terminé",
+  "feReadFailedTitle": "La liste n’a pas pu être lue",
+  "feReadFailed": "La tablette n’a pas pu lire ses inscriptions. Réessayez ; si cela persiste, redémarrez l’application.",
+  "feSelectionUnsentNote": "{count, plural, =1{1 inscription pas encore envoyée peut ne pas y figurer} other{{count} inscriptions pas encore envoyées peuvent ne pas y figurer}}",
+  "@feSelectionUnsentNote": {"placeholders": {"count": {"type": "int"}}}
 }

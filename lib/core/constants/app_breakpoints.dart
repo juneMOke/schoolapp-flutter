@@ -434,4 +434,12 @@ class AppBreakpoints {
 
   /// Palmarès : la colonne Mention de la grille n'apparaît qu'au-delà.
   static const double palmaresMentionColumnMin = 1240.0;
+
+  // Première inscription v2 : seuils de largeur du panneau de résultats.
+  /// Tête de résultats : sous cette largeur de panneau, Excel et PDF passent
+  /// sous le titre (img04).
+  static const feHeadOneRowMin = 480.0;
+
+  /// Largeur du tableau dès laquelle Classe et Frais ont leur colonne (Q8).
+  static const feTableSplitMin = 1240.0;
 }
