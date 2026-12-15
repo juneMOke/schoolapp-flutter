@@ -6,11 +6,15 @@ import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/offline/online_only.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/documents/first_enrollment_documents.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_gestures.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/selection/first_enrollment_selection_overlay.dart';
+import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/bloc/first_enrollment_selection_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_highlight.dart';
-import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_row_actions.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
@@ -103,6 +107,65 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
     _highlight.light([row.enrollmentId]);
   }
 
+  Widget _page(
+    BuildContext context,
+    AppLocalizations l10n, {
+    required FirstEnrollmentRights rights,
+    required bool online,
+    required VoidCallback? create,
+  }) {
+    final gestures = FirstEnrollmentGestures(
+      context,
+      rights: rights,
+      online: online,
+      onOpen: _open,
+      highlight: _highlight,
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        final size = MediaQuery.sizeOf(context);
+        final fab =
+            create != null &&
+            box.maxWidth < AppBreakpoints.searchUnfoldMin &&
+            size.height >= AppBreakpoints.bannerCompactMaxHeight;
+        return FirstEnrollmentSelectionOverlay(
+          bar: gestures.bar,
+          child: AppPageBackground(
+            width: PageContentWidth.wide,
+            scrollable: true,
+            floatingActionButton: fab
+                ? EteeloFab(
+                    label: l10n.feNewEnrollment,
+                    icon: Icons.person_add_alt_1_outlined,
+                    onPressed: create,
+                  )
+                : null,
+            floatingActionButtonLocation: const EndFloatEdgeOffsetFabLocation(),
+            child: FirstEnrollmentBody(
+              rights: rights,
+              controllers: _controllers,
+              onQuery: _apply,
+              onNewEnrollment: create,
+              onEnrollThis: create,
+              highlight: _highlight,
+              today: SchoolTime.today(DateTime.now()),
+              callbacks: gestures.row,
+              onExport: online ? _export : null,
+              exportHint: online ? null : l10n.feNeedsNetwork,
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _export(CashReportFormat format) {
+    final state = _cubit.state;
+    final view = state.view;
+    if (view == null) return;
+    FirstEnrollmentDocuments(context).exportList(state.query, view, format);
+  }
+
   /// Changer de liste, de critère, de tri ou de vue revient à la page 1 (R8).
   void _apply(FirstEnrollmentQuery next) {
     final current = _cubit.state.query;
@@ -113,10 +176,21 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return BlocListener<AcademicYearContextBloc, AcademicYearContextState>(
-      listenWhen: (p, c) =>
-          p.context?.academicYear.id != c.context?.academicYear.id,
-      listener: (_, _) => _load(),
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<AcademicYearContextBloc, AcademicYearContextState>(
+          listenWhen: (p, c) =>
+              p.context?.academicYear.id != c.context?.academicYear.id,
+          listener: (_, _) => _load(),
+        ),
+        // Une relecture : chaque élève coché prend son nouvel état (R10).
+        BlocListener<FirstEnrollmentListCubit, FirstEnrollmentListState>(
+          listenWhen: (p, c) => p.snapshot != c.snapshot,
+          listener: (context, state) => context
+              .read<FirstEnrollmentSelectionCubit>()
+              .retain(state.snapshot?.rows ?? const []),
+        ),
+      ],
       child:
           BlocSelector<
             FirstEnrollmentListCubit,
@@ -144,41 +218,14 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
                       child: PageRefreshScope(
                         onRefresh: _cubit.refresh,
                         refreshOnSynced: true,
-                        child: LayoutBuilder(
-                          builder: (context, box) {
-                            final size = MediaQuery.sizeOf(context);
-                            final fab =
-                                create != null &&
-                                box.maxWidth < AppBreakpoints.searchUnfoldMin &&
-                                size.height >=
-                                    AppBreakpoints.bannerCompactMaxHeight;
-                            return AppPageBackground(
-                              width: PageContentWidth.wide,
-                              scrollable: true,
-                              floatingActionButton: fab
-                                  ? EteeloFab(
-                                      label: l10n.feNewEnrollment,
-                                      icon: Icons.person_add_alt_1_outlined,
-                                      onPressed: create,
-                                    )
-                                  : null,
-                              floatingActionButtonLocation:
-                                  const EndFloatEdgeOffsetFabLocation(),
-                              child: FirstEnrollmentBody(
-                                rights: rights,
-                                controllers: _controllers,
-                                onQuery: _apply,
-                                onNewEnrollment: create,
-                                onEnrollThis: create,
-                                highlight: _highlight,
-                                today: SchoolTime.today(DateTime.now()),
-                                callbacks: FeRowCallbacks(
-                                  onOpen: _open,
-                                  canResume: rights.canEnroll,
-                                ),
-                              ),
-                            );
-                          },
+                        child: OnlineOnly(
+                          builder: (context, online) => _page(
+                            context,
+                            l10n,
+                            rights: rights,
+                            online: online,
+                            create: create,
+                          ),
                         ),
                       ),
                     ),

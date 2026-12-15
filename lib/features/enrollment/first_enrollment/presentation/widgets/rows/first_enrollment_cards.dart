@@ -52,6 +52,8 @@ class FirstEnrollmentCards extends StatelessWidget {
     return Material(
       color: lit
           ? DashboardTones.teinte(AppColors.insOcre, feSoftPercent)
+          : check != null && check.isSelected(row)
+          ? DashboardTones.teinte(AppColors.bleuArdoise, feSoftPercent ~/ 2)
           : AppColors.surfaceRaised,
       shape: const RoundedRectangleBorder(
         borderRadius: AppRadius.brMd,

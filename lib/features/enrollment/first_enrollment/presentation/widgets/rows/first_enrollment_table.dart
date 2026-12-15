@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_look.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_row_text.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_cells.dart';
@@ -140,6 +141,8 @@ class FirstEnrollmentTable extends StatelessWidget {
       onTap: () => callbacks.onOpen(row),
       background: lit.contains(row.enrollmentId)
           ? DashboardTones.teinte(AppColors.insOcre, _litPercent)
+          : check != null && check.isSelected(row)
+          ? DashboardTones.teinte(AppColors.bleuArdoise, feSoftPercent ~/ 2)
           : null,
       widths: widths,
       cells: [

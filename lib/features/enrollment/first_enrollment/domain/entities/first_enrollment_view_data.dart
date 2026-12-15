@@ -74,6 +74,12 @@ class FirstEnrollmentViewData extends Equatable {
   final FirstEnrollmentCounts counts;
   final List<LevelGroup> levelGroups;
 
+  /// Lignes retenues que l'export du serveur ne contient pas : les
+  /// brouillons (sur la tablette seulement) et les inscriptions pas encore
+  /// envoyées (L8).
+  final int draftMatches;
+  final int unsentMatches;
+
   const FirstEnrollmentViewData({
     required this.pageRows,
     required this.matchCount,
@@ -82,6 +88,8 @@ class FirstEnrollmentViewData extends Equatable {
     required this.page,
     required this.counts,
     this.levelGroups = const [],
+    this.draftMatches = 0,
+    this.unsentMatches = 0,
   });
 
   @override
@@ -93,5 +101,7 @@ class FirstEnrollmentViewData extends Equatable {
     page,
     counts,
     levelGroups,
+    draftMatches,
+    unsentMatches,
   ];
 }

@@ -54,6 +54,8 @@ abstract final class FirstEnrollmentProjector {
       levelGroups: query.view == FirstEnrollmentView.byLevel
           ? levelGroupsOf(matched)
           : const [],
+      draftMatches: matched.where((r) => r.isDraft).length,
+      unsentMatches: matched.where((r) => !r.isDraft && r.isUnsynced).length,
     );
   }
 

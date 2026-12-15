@@ -15863,7 +15863,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suspensionDialogInfoBody =>
-      'L\'élève sort des listes d\'appel, de la saisie des notes, de la facturation et du recouvrement. Son dossier, ses notes et ses paiements sont conservés, et la réactivation reste possible à tout moment.';
+      'L\'élève sort des listes d\'appel, de la saisie des notes et de la facturation à venir. Dossier, notes et paiements déjà enregistrés sont conservés — réactivation possible à tout moment.';
 
   @override
   String get suspensionReasonLabel => 'Motif (facultatif)';
@@ -16007,7 +16007,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suspensionBannerEffects =>
-      'Masqué des appels, de la saisie des notes, de la facturation et du recouvrement.';
+      'Masqué des appels, de la saisie des notes et de la facturation à venir.';
 
   @override
   String get suspensionBannerRefused =>
@@ -32544,5 +32544,139 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '1 élève',
     );
     return '$level : $_temp0';
+  }
+
+  @override
+  String feSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves sélectionnés',
+      one: '1 élève sélectionné',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feSelectionPrint => 'Imprimer les fiches';
+
+  @override
+  String feSelectionDeactivate(int count) {
+    return 'Désactiver ($count)';
+  }
+
+  @override
+  String get feSelectionCancel => 'Annuler';
+
+  @override
+  String get feSheetsTooMany => '100 fiches au plus par impression';
+
+  @override
+  String get feSelectionExportTooMany => '500 élèves au plus par export';
+
+  @override
+  String get feNeedsNetwork => 'Disponible en ligne seulement';
+
+  @override
+  String feSheetsWaitingSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fiches attendent l’envoi de l’inscription',
+      one: '1 fiche attend l’envoi de l’inscription',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feSheetsNotCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dossiers encore en cours ne s’impriment pas',
+      one: '1 dossier encore en cours ne s’imprime pas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feSheetsTitle => 'Fiches d’inscription';
+
+  @override
+  String feSheetsReference(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fiches',
+      one: '1 fiche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feExportTitle(String list) {
+    return 'Première inscription — $list';
+  }
+
+  @override
+  String get feExportSelectionTitle => 'Première inscription — sélection';
+
+  @override
+  String get feExportReference => 'Liste des élèves';
+
+  @override
+  String feExportReferenceNumber(String number) {
+    return 'Pièce n° $number';
+  }
+
+  @override
+  String feExportNotIncluded(int count) {
+    return 'Les brouillons et les inscriptions pas encore envoyées ($count) n’y figurent pas';
+  }
+
+  @override
+  String get feDocRefusedTitle => 'Aucune fiche n’a été imprimée';
+
+  @override
+  String feDocRefusedBody(String names) {
+    return 'Ces dossiers ne s’impriment pas encore : $names. Retirez-les de la sélection, puis relancez l’impression.';
+  }
+
+  @override
+  String get feDocBusyTitle => 'Un document est déjà en préparation';
+
+  @override
+  String get feDocBusy => 'Patientez quelques secondes, puis réessayez.';
+
+  @override
+  String get feDocNetworkTitle => 'Pas de connexion';
+
+  @override
+  String get feDocNetwork =>
+      'Le document se prépare sur le serveur : reconnectez la tablette, puis réessayez.';
+
+  @override
+  String get feDocUnauthorizedTitle => 'Session expirée';
+
+  @override
+  String get feDocUnauthorized => 'Reconnectez-vous pour préparer ce document.';
+
+  @override
+  String get feDocForbiddenTitle => 'Accès refusé';
+
+  @override
+  String get feDocForbidden =>
+      'Votre compte n’a pas le droit de produire ce document.';
+
+  @override
+  String get feDocServerTitle => 'Le document n’a pas pu être préparé';
+
+  @override
+  String get feDocServer =>
+      'Le serveur n’a pas répondu comme prévu. Réessayez dans un instant.';
+
+  @override
+  String feDocIncident(String code) {
+    return 'Référence : $code';
   }
 }

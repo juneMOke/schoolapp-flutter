@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -36,6 +37,10 @@ class FirstEnrollmentBody extends StatelessWidget {
   final FirstEnrollmentHighlight highlight;
   final DateTime today;
 
+  /// Excel ou PDF de la liste ; `null` hors ligne (grisés, avec [exportHint]).
+  final ValueChanged<CashReportFormat>? onExport;
+  final String? exportHint;
+
   const FirstEnrollmentBody({
     super.key,
     required this.rights,
@@ -46,6 +51,8 @@ class FirstEnrollmentBody extends StatelessWidget {
     required this.callbacks,
     required this.highlight,
     required this.today,
+    this.onExport,
+    this.exportHint,
   });
 
   /// La sélection vue du tableau (R10) ; rien à cocher sans geste permis.
@@ -105,6 +112,13 @@ class FirstEnrollmentBody extends StatelessWidget {
                     listsBeside: side,
                     seesFees: rights.seesFees,
                     onQuery: onQuery,
+                    onExcel: onExport == null
+                        ? null
+                        : () => onExport!(CashReportFormat.xlsx),
+                    onPdf: onExport == null
+                        ? null
+                        : () => onExport!(CashReportFormat.pdf),
+                    exportHint: exportHint,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   ListenableBuilder(

@@ -78,6 +78,21 @@ class AppConstants {
   static const String enrollmentClassesXlsxEndpoint =
       '/api/v1/enrollment-stats/classes.xlsx';
 
+  /// Première inscription v2 (contrat `INSCRIPTION_PREMIERE_V2_CONTRAT_BACK`,
+  /// §3-§4) : la liste entière sur les critères de l'écran, l'Excel de la
+  /// sélection (avenant 2, un POST), et les fiches en série (un seul PDF).
+  static const String firstEnrollmentXlsxEndpoint =
+      '/api/v1/enrollments/first-enrollment.xlsx';
+  static const String firstEnrollmentPdfEndpoint =
+      '/api/v1/enrollments/first-enrollment.pdf';
+  static const String firstEnrollmentSelectionXlsxEndpoint =
+      '/api/v1/enrollments/first-enrollment/selection.xlsx';
+  static const String enrollmentSheetsEndpoint = '/api/v1/enrollments/sheets';
+
+  /// Plafonds du contrat : au-delà, le bouton est grisé, rien n'est découpé.
+  static const int firstEnrollmentSelectionExportMax = 500;
+  static const int enrollmentSheetsMax = 100;
+
   /// Date du passage en « Non réinscrit » d'une année (R25, Q4).
   static String academicYearReenrollmentDeadlineEndpoint(String yearId) =>
       '/api/v1/academic-years/$yearId/reenrollment-deadline';

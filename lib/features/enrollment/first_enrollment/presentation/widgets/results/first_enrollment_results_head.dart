@@ -32,6 +32,9 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
   final VoidCallback? onExcel;
   final VoidCallback? onPdf;
 
+  /// Pourquoi Excel et PDF sont grisés (hors ligne).
+  final String? exportHint;
+
   const FirstEnrollmentResultsHead({
     super.key,
     required this.query,
@@ -42,6 +45,7 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
     required this.onQuery,
     this.onExcel,
     this.onPdf,
+    this.exportHint,
   });
 
   @override
@@ -67,9 +71,9 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
     final exports = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        EteeloExportButton.excel(onPressed: onExcel),
+        EteeloExportButton.excel(onPressed: onExcel, tooltip: exportHint),
         const SizedBox(width: AppSpacing.sm),
-        EteeloExportButton.pdf(onPressed: onPdf),
+        EteeloExportButton.pdf(onPressed: onPdf, tooltip: exportHint),
       ],
     );
     return LayoutBuilder(
@@ -86,12 +90,13 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
                     _viewSwitch(l10n),
                     const SizedBox(width: AppSpacing.md),
                   ],
-                  exports,
+                  if (query.list != FirstEnrollmentList.drafts) exports,
                 ],
               )
             else ...[
               head,
-              const SizedBox(height: AppSpacing.sm),
+              if (query.list != FirstEnrollmentList.drafts)
+                const SizedBox(height: AppSpacing.sm),
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: exports,

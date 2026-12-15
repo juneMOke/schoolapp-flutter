@@ -24809,7 +24809,7 @@ abstract class AppLocalizations {
   /// No description provided for @suspensionDialogInfoBody.
   ///
   /// In en, this message translates to:
-  /// **'The student leaves the roll calls, grade entry, billing and debt recovery. Their file, grades and payments are kept, and they can be reactivated at any time.'**
+  /// **'The student leaves the roll calls, grade entry and future billing. The file, grades and payments already recorded are kept — reactivation is possible at any time.'**
   String get suspensionDialogInfoBody;
 
   /// No description provided for @suspensionReasonLabel.
@@ -24969,7 +24969,7 @@ abstract class AppLocalizations {
   /// No description provided for @suspensionBannerEffects.
   ///
   /// In en, this message translates to:
-  /// **'Hidden from roll calls, grade entry, billing and debt recovery.'**
+  /// **'Hidden from roll calls, grade entry and future billing.'**
   String get suspensionBannerEffects;
 
   /// No description provided for @suspensionBannerRefused.
@@ -48556,6 +48556,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{level}: {count, plural, =1{1 student} other{{count} students}}'**
   String feGroupToggle(String level, int count);
+
+  /// No description provided for @feSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student selected} other{{count} students selected}}'**
+  String feSelectedCount(int count);
+
+  /// No description provided for @feSelectionPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the forms'**
+  String get feSelectionPrint;
+
+  /// No description provided for @feSelectionDeactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate ({count})'**
+  String feSelectionDeactivate(int count);
+
+  /// No description provided for @feSelectionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get feSelectionCancel;
+
+  /// No description provided for @feSheetsTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'100 forms at most per print'**
+  String get feSheetsTooMany;
+
+  /// No description provided for @feSelectionExportTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'500 students at most per export'**
+  String get feSelectionExportTooMany;
+
+  /// No description provided for @feNeedsNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Available online only'**
+  String get feNeedsNetwork;
+
+  /// No description provided for @feSheetsWaitingSync.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 form is waiting for its enrollment to be sent} other{{count} forms are waiting for their enrollment to be sent}}'**
+  String feSheetsWaitingSync(int count);
+
+  /// No description provided for @feSheetsNotCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file still in progress cannot be printed} other{{count} files still in progress cannot be printed}}'**
+  String feSheetsNotCompleted(int count);
+
+  /// No description provided for @feSheetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment forms'**
+  String get feSheetsTitle;
+
+  /// No description provided for @feSheetsReference.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 form} other{{count} forms}}'**
+  String feSheetsReference(int count);
+
+  /// No description provided for @feExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First enrollment — {list}'**
+  String feExportTitle(String list);
+
+  /// No description provided for @feExportSelectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First enrollment — selection'**
+  String get feExportSelectionTitle;
+
+  /// No description provided for @feExportReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Student list'**
+  String get feExportReference;
+
+  /// No description provided for @feExportReferenceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Document no. {number}'**
+  String feExportReferenceNumber(String number);
+
+  /// No description provided for @feExportNotIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts and enrollments not yet sent ({count}) are not included'**
+  String feExportNotIncluded(int count);
+
+  /// No description provided for @feDocRefusedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No form was printed'**
+  String get feDocRefusedTitle;
+
+  /// No description provided for @feDocRefusedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These files cannot be printed yet: {names}. Remove them from the selection, then print again.'**
+  String feDocRefusedBody(String names);
+
+  /// No description provided for @feDocBusyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A document is already being prepared'**
+  String get feDocBusyTitle;
+
+  /// No description provided for @feDocBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a few seconds, then try again.'**
+  String get feDocBusy;
+
+  /// No description provided for @feDocNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get feDocNetworkTitle;
+
+  /// No description provided for @feDocNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'The document is prepared on the server: reconnect the tablet, then try again.'**
+  String get feDocNetwork;
+
+  /// No description provided for @feDocUnauthorizedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get feDocUnauthorizedTitle;
+
+  /// No description provided for @feDocUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to prepare this document.'**
+  String get feDocUnauthorized;
+
+  /// No description provided for @feDocForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied'**
+  String get feDocForbiddenTitle;
+
+  /// No description provided for @feDocForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not allowed to produce this document.'**
+  String get feDocForbidden;
+
+  /// No description provided for @feDocServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be prepared'**
+  String get feDocServerTitle;
+
+  /// No description provided for @feDocServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not respond as expected. Try again in a moment.'**
+  String get feDocServer;
+
+  /// No description provided for @feDocIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference: {code}'**
+  String feDocIncident(String code);
 }
 
 class _AppLocalizationsDelegate

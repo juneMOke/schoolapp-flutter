@@ -15755,7 +15755,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suspensionDialogInfoBody =>
-      'The student leaves the roll calls, grade entry, billing and debt recovery. Their file, grades and payments are kept, and they can be reactivated at any time.';
+      'The student leaves the roll calls, grade entry and future billing. The file, grades and payments already recorded are kept — reactivation is possible at any time.';
 
   @override
   String get suspensionReasonLabel => 'Reason (optional)';
@@ -15899,7 +15899,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suspensionBannerEffects =>
-      'Hidden from roll calls, grade entry, billing and debt recovery.';
+      'Hidden from roll calls, grade entry and future billing.';
 
   @override
   String get suspensionBannerRefused =>
@@ -32329,5 +32329,139 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 student',
     );
     return '$level: $_temp0';
+  }
+
+  @override
+  String feSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students selected',
+      one: '1 student selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feSelectionPrint => 'Print the forms';
+
+  @override
+  String feSelectionDeactivate(int count) {
+    return 'Deactivate ($count)';
+  }
+
+  @override
+  String get feSelectionCancel => 'Cancel';
+
+  @override
+  String get feSheetsTooMany => '100 forms at most per print';
+
+  @override
+  String get feSelectionExportTooMany => '500 students at most per export';
+
+  @override
+  String get feNeedsNetwork => 'Available online only';
+
+  @override
+  String feSheetsWaitingSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count forms are waiting for their enrollment to be sent',
+      one: '1 form is waiting for its enrollment to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feSheetsNotCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files still in progress cannot be printed',
+      one: '1 file still in progress cannot be printed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feSheetsTitle => 'Enrollment forms';
+
+  @override
+  String feSheetsReference(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count forms',
+      one: '1 form',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feExportTitle(String list) {
+    return 'First enrollment — $list';
+  }
+
+  @override
+  String get feExportSelectionTitle => 'First enrollment — selection';
+
+  @override
+  String get feExportReference => 'Student list';
+
+  @override
+  String feExportReferenceNumber(String number) {
+    return 'Document no. $number';
+  }
+
+  @override
+  String feExportNotIncluded(int count) {
+    return 'Drafts and enrollments not yet sent ($count) are not included';
+  }
+
+  @override
+  String get feDocRefusedTitle => 'No form was printed';
+
+  @override
+  String feDocRefusedBody(String names) {
+    return 'These files cannot be printed yet: $names. Remove them from the selection, then print again.';
+  }
+
+  @override
+  String get feDocBusyTitle => 'A document is already being prepared';
+
+  @override
+  String get feDocBusy => 'Wait a few seconds, then try again.';
+
+  @override
+  String get feDocNetworkTitle => 'No connection';
+
+  @override
+  String get feDocNetwork =>
+      'The document is prepared on the server: reconnect the tablet, then try again.';
+
+  @override
+  String get feDocUnauthorizedTitle => 'Session expired';
+
+  @override
+  String get feDocUnauthorized => 'Sign in again to prepare this document.';
+
+  @override
+  String get feDocForbiddenTitle => 'Access denied';
+
+  @override
+  String get feDocForbidden =>
+      'Your account is not allowed to produce this document.';
+
+  @override
+  String get feDocServerTitle => 'The document could not be prepared';
+
+  @override
+  String get feDocServer =>
+      'The server did not respond as expected. Try again in a moment.';
+
+  @override
+  String feDocIncident(String code) {
+    return 'Reference: $code';
   }
 }

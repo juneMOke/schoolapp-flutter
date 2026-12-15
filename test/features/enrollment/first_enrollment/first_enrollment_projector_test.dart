@@ -23,6 +23,7 @@ void main() {
     int levelOrder = 0,
     YearFees fees = YearFees.none,
     bool former = false,
+    bool unsent = false,
   }) => FirstEnrollmentRow(
     enrollmentId: id,
     studentId: 's$id',
@@ -40,6 +41,7 @@ void main() {
     levelOrder: levelOrder,
     fees: fees,
     isFormerStudent: former,
+    isUnsynced: unsent,
   );
 
   /// La démonstration de la spec : 478 élèves, 10 brouillons, 409 complets,
@@ -82,6 +84,20 @@ void main() {
     );
     expect(counts.byGap, {DossierGap.guardian: 21, DossierGap.address: 46});
   });
+
+  test(
+    'L8 — ce que l’export laisse : brouillons et inscriptions non envoyées',
+    () {
+      final view = project([
+        row('d1', draft: true, unsent: true),
+        row('d2', draft: true),
+        row('u1', unsent: true),
+        row('c1'),
+      ]);
+      expect(view.draftMatches, 2);
+      expect(view.unsentMatches, 1);
+    },
+  );
 
   test('une liste filtre ; un motif ne vaut que sur « à compléter »', () {
     final incomplete = project(
