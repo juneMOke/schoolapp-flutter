@@ -49,9 +49,10 @@ class FirstEnrollmentRow extends Equatable {
   final List<DossierGap> gaps;
   final YearFees fees;
 
-  /// L'élève a une inscription confirmée l'année d'avant (cohorte N-1) :
-  /// c'est un ancien pour une école en module Réinscription (R1).
-  final bool inPreviousYearCohort;
+  /// Un ancien élève, pour une école en module Réinscription (R1) : il a une
+  /// inscription confirmée l'année d'avant (cohorte N-1). Tant que la
+  /// cohorte n'est pas tirée en entier, le type du dossier en tient lieu.
+  final bool isFormerStudent;
 
   /// Confirmé sur la tablette mais pas encore envoyé : ni matricule, ni
   /// fiche (contrat §4).
@@ -86,7 +87,7 @@ class FirstEnrollmentRow extends Equatable {
     this.gaps = const [],
     this.fees = YearFees.none,
     this.isUnsynced = false,
-    this.inPreviousYearCohort = false,
+    this.isFormerStudent = false,
   });
 
   DossierState get state {
@@ -139,6 +140,6 @@ class FirstEnrollmentRow extends Equatable {
     gaps,
     fees,
     isUnsynced,
-    inPreviousYearCohort,
+    isFormerStudent,
   ];
 }

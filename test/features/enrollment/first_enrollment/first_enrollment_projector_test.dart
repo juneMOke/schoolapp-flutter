@@ -39,7 +39,7 @@ void main() {
     levelName: level,
     levelOrder: levelOrder,
     fees: fees,
-    inPreviousYearCohort: former,
+    isFormerStudent: former,
   );
 
   /// La démonstration de la spec : 478 élèves, 10 brouillons, 409 complets,

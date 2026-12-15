@@ -234,4 +234,51 @@ void main() {
       expect(row.isSelectable, isTrue);
     },
   );
+
+  group('ancien élève (R1, contrat §2.1)', () {
+    Future<void> cohort(String studentId) =>
+        db.insert('ref_previous_year_students', {
+          'student_id': studentId,
+          'matriculation_number': 'GO-2025-000001',
+          'first_name': 'AMINA',
+          'last_name': 'ILUNGA',
+          'gender': 'FEMALE',
+          'date_of_birth': '2017-03-01',
+        });
+
+    Future<Map<String, bool>> formers() async => {
+      for (final r in await dao.rowsOf('ay-2026'))
+        r.enrollmentId: r.isFormerStudent,
+    };
+
+    setUp(() async {
+      await student('s1');
+      await student('s2');
+      await enrollment('e1', 's1'); // nouvelle inscription d'un élève de N-1
+      await db.insert('enrollments', {
+        'id': 'e2',
+        'student_id': 's2',
+        'enrollment_type': 'RE_ENROLLMENT',
+        'status': 'COMPLETED',
+        'academic_year_id': 'ay-2026',
+        'enrollment_date': '2026-09-05',
+        'sync_status': 'SYNCED',
+      });
+      await cohort('s1');
+    });
+
+    test('cohorte tirée en entier : elle seule décide, pas le type', () async {
+      await db.insert('sync_meta', {
+        'resource': 'enrollment_reenrollment_cohort:ay-2026',
+        'cursor': '2026-09-05T00:00:00Z',
+        'synced_at': 1,
+      });
+
+      expect(await formers(), {'e1': true, 'e2': false});
+    });
+
+    test('cohorte pas encore complète : le type en tient lieu', () async {
+      expect(await formers(), {'e1': false, 'e2': true});
+    });
+  });
 }

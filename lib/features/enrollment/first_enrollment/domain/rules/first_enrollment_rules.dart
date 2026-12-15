@@ -13,7 +13,7 @@ abstract final class FirstEnrollmentRules {
   /// confirmée l'année d'avant, quel que soit le type du dossier. Sinon, tout
   /// ce qui est inscrit.
   static bool inPerimeter(FirstEnrollmentRow row, String? formerSource) =>
-      formerSource != reenrollmentModule || !row.inPreviousYearCohort;
+      formerSource != reenrollmentModule || !row.isFormerStudent;
 
   /// R4 : la ligne appartient-elle à [list] (et au motif [missing] pour
   /// « Dossiers à compléter ») ?

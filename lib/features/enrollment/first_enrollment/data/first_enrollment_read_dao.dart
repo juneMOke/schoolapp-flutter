@@ -5,6 +5,8 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/e
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/payment_in_force_sql.dart';
+import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/repositories/enrollment_pull_repository_impl.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Lecture locale de la liste Première inscription (contrat §1) : toutes les
@@ -44,8 +46,11 @@ class FirstEnrollmentReadDao {
            e.previous_rank AS previous_rank,
            e.validated_previous_year AS validated_previous_year,
            (es.enrollment_id IS NOT NULL) AS suspended,
-           EXISTS (SELECT 1 FROM ref_previous_year_students py
-                    WHERE py.student_id = e.student_id) AS in_cohort,
+           CASE WHEN ? = 1
+                THEN EXISTS (SELECT 1 FROM ref_previous_year_students py
+                              WHERE py.student_id = e.student_id)
+                ELSE e.enrollment_type = 'RE_ENROLLMENT'
+           END AS is_former,
            (SELECT GROUP_CONCAT(
                      COALESCE(p.phone_number, '') || COALESCE(
                        (SELECT char(30) || GROUP_CONCAT(x.e164, char(30))
@@ -97,8 +102,28 @@ class FirstEnrollmentReadDao {
      GROUP BY student_id, currency
   ''';
 
+  /// La cohorte N-1 n'est jugée qu'une fois tirée en entier
+  /// (`bootstrapComplete`, marqueur posé par le tirage) : une cohorte
+  /// partielle ferait passer des anciens pour des nouveaux.
+  Future<bool> _cohortComplete(String academicYearId) async {
+    final rows = await _db.query(
+      SyncMetaDao.table,
+      columns: ['resource'],
+      where: 'resource = ?',
+      whereArgs: [
+        '${EnrollmentPullRepositoryImpl.cohortResource}:$academicYearId',
+      ],
+      limit: 1,
+    );
+    return rows.isNotEmpty;
+  }
+
   Future<List<FirstEnrollmentRow>> rowsOf(String academicYearId) async {
-    final rows = await _db.rawQuery(_rowsSql, [academicYearId]);
+    final cohortComplete = await _cohortComplete(academicYearId);
+    final rows = await _db.rawQuery(_rowsSql, [
+      if (cohortComplete) 1 else 0,
+      academicYearId,
+    ]);
     final fees = await _feesByStudent(academicYearId);
     return [for (final r in rows) _row(r, fees)];
   }
@@ -160,7 +185,7 @@ class FirstEnrollmentReadDao {
       gaps: DossierCompleteness.missing(EnrollmentReadDao.completenessOf(r)),
       fees: fees[r['student_id']] ?? YearFees.none,
       isUnsynced: sync == SyncState.pendingSync || sync == SyncState.syncError,
-      inPreviousYearCohort: (r['in_cohort'] as int? ?? 0) == 1,
+      isFormerStudent: (r['is_former'] as int? ?? 0) == 1,
     );
   }
 
