@@ -419,6 +419,12 @@ class AppDimensions {
   static const feColGuardian = 144.0;
   static const feColDossier = 156.0;
 
+  /// Ce que la colonne Élève garde avant que Classe, Tuteur et Dossier ne
+  /// s'élargissent, et la croissance maximale de chacune (recette 15/12 :
+  /// la place se répartit au lieu de rester au seul nom).
+  static const feColStudentIdeal = 340.0;
+  static const feColGrowMax = 160.0;
+
   /// Trois cibles de 48 (carrés de 36 accolés) et la marge de la cellule.
   static const feColActions = 160.0;
   static const feTableMinWidth = 720.0;

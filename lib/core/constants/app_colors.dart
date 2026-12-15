@@ -22,6 +22,8 @@ class AppColors {
   static const surface = tokens.AppColors.surface;
   static const surfaceAlt = tokens.AppColors.surfaceAlt;
   static const surfaceRaised = tokens.AppColors.surfaceRaised;
+  static const codeChipSurface = tokens.AppColors.codeChipSurface;
+  static const codeChipBorder = tokens.AppColors.codeChipBorder;
   static const surfaceDark = tokens.AppColors.surfaceDark;
   static const borderStrong = tokens.AppColors.borderStrong;
   static const stateHover = tokens.AppColors.stateHover;

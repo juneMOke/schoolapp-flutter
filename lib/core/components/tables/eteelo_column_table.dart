@@ -245,6 +245,8 @@ class _EteeloColumnTableState extends State<EteeloColumnTable> {
                             : TextAlign.start,
                         style: AppTypography.labelSmall.copyWith(
                           color: tone?.headerInk ?? AppColors.textMutedAa,
+                          // Titres en gras partout (recette 15/12).
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
               ],

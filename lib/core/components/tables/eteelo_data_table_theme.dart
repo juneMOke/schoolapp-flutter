@@ -26,7 +26,8 @@ class EteeloDataTableTheme {
   static const Color headerBackground = AppColors.surfaceRaised;
   static final TextStyle headerLabelStyle = AppTextStyles.tableHeader.copyWith(
     fontSize: 11,
-    fontWeight: FontWeight.w600,
+    // Titres en gras partout (recette 15/12).
+    fontWeight: FontWeight.w700,
     color: AppColors.textSecondary,
     letterSpacing: 0.9,
   );

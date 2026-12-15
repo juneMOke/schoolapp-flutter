@@ -6,7 +6,7 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/r
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/rules/first_enrollment_rules.dart';
 
 /// Projette les lignes de l'année sur une requête : périmètre (R1),
-/// compteurs (R4), liste et critères (R5-R6), tri puis page (R8), groupes
+/// compteurs sous les critères (R4, recette 15/12), liste et critères (R5-R6), tri puis page (R8), groupes
 /// par niveau (F9). Pur : la même entrée donne toujours la même page.
 abstract final class FirstEnrollmentProjector {
   /// L'ordre des motifs dans la liste (spec §7).
@@ -30,11 +30,15 @@ abstract final class FirstEnrollmentProjector {
     final missing = query.list == FirstEnrollmentList.incomplete
         ? query.missing
         : null;
-    final matched = [
+    // Recette 15/12 : les compteurs des listes suivent les critères de la
+    // recherche (niveau, classe, nom…) ; « sur N » garde tout le périmètre.
+    final searched = [
       for (final row in perimeter)
-        if (FirstEnrollmentRules.inList(row, query.list, missing: missing) &&
-            FirstEnrollmentRules.matches(row, query, today: today))
-          row,
+        if (FirstEnrollmentRules.matches(row, query, today: today)) row,
+    ];
+    final matched = [
+      for (final row in searched)
+        if (FirstEnrollmentRules.inList(row, query.list, missing: missing)) row,
     ]..sort(FirstEnrollmentOrder.of(query.sort));
 
     const size = FirstEnrollmentQuery.pageSize;
@@ -49,7 +53,7 @@ abstract final class FirstEnrollmentProjector {
       perimeterCount: perimeter.length,
       pageCount: pageCount,
       page: page,
-      counts: countsOf(perimeter),
+      counts: countsOf(searched),
       levelGroups: query.view == FirstEnrollmentView.byLevel
           ? levelGroupsOf(matched)
           : const [],

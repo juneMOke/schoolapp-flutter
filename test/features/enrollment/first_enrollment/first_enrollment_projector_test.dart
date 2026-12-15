@@ -129,6 +129,28 @@ void main() {
     expect(module.counts.of(FirstEnrollmentList.all), 1);
   });
 
+  test('A2b — les compteurs suivent les critères, pas la liste choisie', () {
+    final rows = [
+      row('1', level: 'P4'),
+      row('2', level: 'P4', gaps: const [DossierGap.address]),
+      row('3', level: 'P5'),
+      row('4', level: 'P5', draft: true),
+    ];
+    final p4 = project(
+      rows,
+      const FirstEnrollmentQuery(
+        levelId: 'P4',
+        list: FirstEnrollmentList.incomplete,
+      ),
+    );
+    expect(p4.counts.of(FirstEnrollmentList.all), 2);
+    expect(p4.counts.of(FirstEnrollmentList.incomplete), 1);
+    expect(p4.counts.of(FirstEnrollmentList.drafts), 0);
+    expect(p4.counts.byGap, {DossierGap.address: 1});
+    expect(p4.matchCount, 1);
+    expect(p4.perimeterCount, 4);
+  });
+
   test('A3 — nom : début d’un mot, accents et casse ignorés', () {
     final rows = [
       row('1', lastName: 'ILUNGA NSIMBA'),

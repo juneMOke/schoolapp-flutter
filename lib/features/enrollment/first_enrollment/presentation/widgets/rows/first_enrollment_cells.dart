@@ -41,11 +41,11 @@ class FeMatricule extends StatelessWidget {
         vertical: AppSpacing.xs,
       ),
       decoration: BoxDecoration(
-        color: AppColors.surfaceAlt,
+        color: AppColors.codeChipSurface,
         borderRadius: BorderRadius.circular(
           AppDimensions.filterNavRowRadius / 2,
         ),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.codeChipBorder),
       ),
       child: Text(value, style: style),
     );

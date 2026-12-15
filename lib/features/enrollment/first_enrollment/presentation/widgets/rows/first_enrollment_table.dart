@@ -8,6 +8,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_column_widths.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_look.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_row_text.dart';
@@ -76,15 +77,12 @@ class FirstEnrollmentTable extends StatelessWidget {
         final split =
             !compact && box.maxWidth >= AppBreakpoints.feTableSplitMin;
         final check = this.check;
-        final widths = <double?>[
-          if (check != null) AppDimensions.feColCheck,
-          if (!compact) AppDimensions.feColMatricule,
-          null,
-          if (split) AppDimensions.feColClassroom,
-          if (!compact) AppDimensions.feColGuardian,
-          AppDimensions.feColDossier,
-          AppDimensions.feColActions,
-        ];
+        final widths = FirstEnrollmentColumnWidths.of(
+          maxWidth: box.maxWidth,
+          withCheck: check != null,
+          compact: compact,
+          split: split,
+        );
         final headers = [
           if (check != null) '',
           if (!compact) l10n.feColMatricule,
