@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/reenrollment_overview.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/student_directory.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 
@@ -21,6 +22,9 @@ abstract class EnrollmentDirectoryRepository {
     String? deadline,
   );
 
-  /// Classeur des élèves en attente de réinscription (R31).
-  Future<Either<Failure, CashReportFile>> pendingReenrollmentXlsx();
+  /// Classeur des élèves en attente de réinscription (R31) ; [query] pose
+  /// les paramètres de la liste « À relancer » à l'écran (statut, classe).
+  Future<Either<Failure, CashReportFile>> pendingReenrollmentXlsx([
+    PendingReenrollmentQuery? query,
+  ]);
 }

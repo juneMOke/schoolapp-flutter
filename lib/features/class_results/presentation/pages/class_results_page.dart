@@ -17,7 +17,7 @@ import 'package:school_app_flutter/features/class_results/presentation/widgets/c
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_event.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Résultats ▸ Résultats par classe — **comment va cette classe, et chacun
@@ -116,7 +116,7 @@ class _ClassResultsViewState extends State<ClassResultsView> {
         ),
       ],
       child: ClassResultsLocation(
-        child: TreasuryRefreshScope(
+        child: PageRefreshScope(
           onRefresh: () => context.read<ClassResultsCubit>().retry(),
           child: AppPageBackground(
             width: PageContentWidth.wide,

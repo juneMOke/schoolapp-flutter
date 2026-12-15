@@ -152,6 +152,14 @@ class AppColors {
   static const enrollmentStatsInProgressSoft = Color(0xFFF2F0EC);
   static const enrollmentStatsMale = bleuArdoise;
   static const enrollmentStatsFemale = Color(0xFF9D174D);
+
+  // Tableau de bord Inscriptions v2 — les jauges claires du bandeau sombre.
+  static const enrollmentBannerGaugeGirls = Color(0xFFEFA3C1);
+  static const enrollmentBannerGaugeNew = Color(0xFF9CC3DD);
+  static const enrollmentBannerGaugeComplete = feeStatusPaidOnDark;
+  // Le plateau sombre des onglets, et le compteur de l'onglet choisi.
+  static const enrollmentBannerTabTray = Color(0x40061724);
+  static const enrollmentBannerTabBadgeSelected = Color(0x140E2D42);
   static const enrollmentStatsCardSurface = surfaceRaised;
   static const enrollmentStatsChartGrid = border;
 
@@ -176,9 +184,9 @@ class AppColors {
   // `school_level_groups.code`, unique par année scolaire, donc **configuré
   // par chaque école**. Ces trois teintes couvrent les cycles usuels ; tout
   // code inconnu retombe sur la palette de repli (cf. enrollment_cycle_palette).
-  static const enrollmentStatsCycleMaternelle = info;
+  static const enrollmentStatsCycleMaternelle = insOcre;
   static const enrollmentStatsCyclePrimaire = bleuArdoise;
-  static const enrollmentStatsCycleSecondaire = terreCuite;
+  static const enrollmentStatsCycleSecondaire = vertSavane;
 
   // Disciplines — tableau de bord des presences (etats present/justifie/non
   // justifie + tints doux des cartes KPI, et l'or du donut des motifs).
@@ -433,6 +441,10 @@ class AppColors {
   /// rôle. Ton de la section « par cycle », accent du pavé « pré-inscriptions »
   /// et teinte du cycle Maternelle, où il remplace l'or, illisible en surface.
   static const insOcre = feeStatusPartial;
+
+  /// La piste des barres de la Réinscription — **alias** de
+  /// [bulTrimesterSurface] (#F0F4F7), le gris froid relevé sur la maquette.
+  static const insTdbBarTrack = bulTrimesterSurface;
 
   /// Terre cuite **lisible en texte**.
   ///

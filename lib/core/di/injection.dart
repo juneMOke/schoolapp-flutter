@@ -203,22 +203,14 @@ import 'package:school_app_flutter/features/documents/domain/usecases/emit_payme
 import 'package:school_app_flutter/features/documents/presentation/bloc/editique_document_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/data/datasources/enrollment_remote_data_source.dart';
 import 'package:school_app_flutter/features/enrollment/data/repositories/enrollment_repository_impl.dart';
-import 'package:school_app_flutter/features/enrollment/data/repositories/enrollment_stats_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_repository.dart';
-import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_stats_repository.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_detail_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_preview_by_student_id_use_case.dart';
-import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_entries_report_use_case.dart';
-import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_entries_use_case.dart';
-import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_stats_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_summary_list_by_status_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/search_enrollment_summary_by_status_and_academic_year_and_date_of_birth_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/search_enrollment_summary_by_status_and_academic_year_and_student_name_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/search_enrollment_summary_by_status_and_academic_year_and_student_names_and_date_of_birth_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_bloc.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_entries_bloc.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_entries_report_cubit.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_stats_bloc.dart';
 import 'package:school_app_flutter/features/finance/data/datasources/finance_remote_data_source.dart';
 import 'package:school_app_flutter/features/finance/data/datasources/payments_remote_data_source.dart';
 import 'package:school_app_flutter/features/finance/data/datasources/student_charges_remote_data_source.dart';
@@ -664,13 +656,6 @@ Future<void> configureDependencies({
     ),
   );
 
-  getIt.registerLazySingleton<EnrollmentStatsRepository>(
-    () => EnrollmentStatsRepositoryImpl(
-      remoteDataSource: getIt<EnrollmentRemoteDataSource>(),
-      requiredAuth: getIt<Map<String, dynamic>>(),
-    ),
-  );
-
   getIt.registerFactory<GetEnrollmentSummaryListByStatusUseCase>(
     () =>
         GetEnrollmentSummaryListByStatusUseCase(getIt<EnrollmentRepository>()),
@@ -709,16 +694,6 @@ Future<void> configureDependencies({
     ),
   );
 
-  getIt.registerFactory<GetEnrollmentEntriesUseCase>(
-    () => GetEnrollmentEntriesUseCase(getIt<EnrollmentStatsRepository>()),
-  );
-  getIt.registerFactory<GetEnrollmentEntriesReportUseCase>(
-    () => GetEnrollmentEntriesReportUseCase(getIt<EnrollmentStatsRepository>()),
-  );
-  getIt.registerFactory<GetEnrollmentStatsUseCase>(
-    () => GetEnrollmentStatsUseCase(getIt<EnrollmentStatsRepository>()),
-  );
-
   getIt.registerFactory<EnrollmentBloc>(
     () => EnrollmentBloc(
       getEnrollmentSummariesUseCase:
@@ -741,21 +716,6 @@ Future<void> configureDependencies({
     ),
   );
 
-  getIt.registerFactory<EnrollmentEntriesBloc>(
-    () => EnrollmentEntriesBloc(
-      getEntriesUseCase: getIt<GetEnrollmentEntriesUseCase>(),
-    ),
-  );
-  getIt.registerFactory<EnrollmentEntriesReportCubit>(
-    () => EnrollmentEntriesReportCubit(
-      getReportUseCase: getIt<GetEnrollmentEntriesReportUseCase>(),
-    ),
-  );
-  getIt.registerFactory<EnrollmentStatsBloc>(
-    () => EnrollmentStatsBloc(
-      getEnrollmentStatsUseCase: getIt<GetEnrollmentStatsUseCase>(),
-    ),
-  );
   // Liste nominative du tableau de bord (Inscriptions v1, R29).
   getIt.registerLazySingleton<EnrollmentDirectoryRepository>(
     () => EnrollmentDirectoryRepositoryImpl(

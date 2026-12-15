@@ -56,8 +56,6 @@ class AppConstants {
   static const String enrollmentPreviewByStudentEndpoint =
       '/api/v1/enrollments/students/{studentId}/preview';
 
-  static const String enrollmentStatsEndpoint = '/api/v1/enrollment-stats';
-
   /// Liste nominative du tableau de bord et ses exports (Inscriptions v1).
   static const String enrollmentDirectoryEndpoint =
       '/api/v1/enrollment-stats/students';
@@ -65,6 +63,20 @@ class AppConstants {
       '/api/v1/enrollment-stats/students.xlsx';
   static const String enrollmentDirectoryPdfEndpoint =
       '/api/v1/enrollment-stats/students.pdf';
+
+  /// Tableau de bord v2 des inscriptions (contrat INSCRIPTIONS_TDB_V2) :
+  /// vue d'ensemble de l'année, rythme d'une période, réinscription par
+  /// classe, et le tableau « Effectif par classe » imprimé.
+  static const String enrollmentOverviewEndpoint =
+      '/api/v1/enrollment-stats/overview';
+  static const String enrollmentRhythmEndpoint =
+      '/api/v1/enrollment-stats/rhythm';
+  static const String enrollmentReenrollmentEndpoint =
+      '/api/v1/enrollment-stats/reenrollment';
+  static const String enrollmentClassesPdfEndpoint =
+      '/api/v1/enrollment-stats/classes.pdf';
+  static const String enrollmentClassesXlsxEndpoint =
+      '/api/v1/enrollment-stats/classes.xlsx';
 
   /// Date du passage en « Non réinscrit » d'une année (R25, Q4).
   static String academicYearReenrollmentDeadlineEndpoint(String yearId) =>
@@ -75,29 +87,6 @@ class AppConstants {
       '/api/v1/enrollment-stats/reenrollment/pending';
   static const String enrollmentReenrollmentPendingXlsxEndpoint =
       '/api/v1/enrollment-stats/reenrollment/pending.xlsx';
-
-  /// La liste nominative de la fenêtre, paginée — mêmes paramètres de fenêtre
-  /// que l'agrégat, dont elle ne peut donc pas diverger.
-  ///
-  /// Remplace `/day-entries`, qui ne savait servir qu'une journée ; le serveur
-  /// le garde pour les clients déjà déployés.
-  static const String enrollmentEntriesEndpoint =
-      '/api/v1/enrollment-stats/entries';
-
-  /// Le **registre des inscrits** de la fenêtre, en PDF paginé et scellé.
-  ///
-  /// ⚠️ **Pièce numérotée mais NON archivée** : le serveur n'en garde pas les
-  /// octets, et la redemander en produit une nouvelle sous un nouveau numéro.
-  /// Rien à mettre en cache.
-  ///
-  /// ⚠️ **Plafonnée à 5 000 lignes**, refusée en 400 `REPORT_LINE_CAP`
-  /// au-delà plutôt que tronquée — le refus porte le compte réel. Aucune issue
-  /// CSV : la liste nominative des inscriptions n'a pas d'export.
-  ///
-  /// ⚠️ **Un rendu long à la fois côté serveur**, file partagée avec la caisse
-  /// et la relance : un second appel concurrent part en 429.
-  static const String enrollmentEntriesReportEndpoint =
-      '/api/v1/enrollment-stats/entries.pdf';
 
   /// Délai de réception du registre PDF.
   ///
@@ -1150,7 +1139,13 @@ class AppConstants {
   // sont pris par les Bulletins et le tableau de bord Résultats. Palier d'école.
   // v100 (2026-12-09) : Recouvrement v3 — marques « à renvoyer » et promesses
   // de paiement, deux tables neuves. Palier d'école.
-  static const int offlineDbSchemaVersion = 100;
+  // ── Branche v2 (paliers à partir de 200) ──
+  // v200 (2026-12-14) : TDB Inscriptions v2 — `enrollments.recorded_at`,
+  // l'instant de la confirmation au guichet, poussé avec l'agrégat. Colonne
+  // nullable, aucune reprise. Palier d'école.
+  // v201 (2026-12-14) : TDB Inscriptions v2 — `enrollment_dashboard_cache`,
+  // la photo hors ligne de la vue d'ensemble. Création pure. Palier d'école.
+  static const int offlineDbSchemaVersion = 201;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

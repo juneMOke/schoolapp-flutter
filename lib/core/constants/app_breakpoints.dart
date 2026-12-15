@@ -42,7 +42,15 @@ class AppBreakpoints {
   /// Hauteur de fenêtre sous laquelle le bandeau d'une année du calendrier
   /// passe en replié, comme sous [calendarMonthCompactMax] de large : la
   /// fenêtre basse de la spec (téléphone en paysage).
-  static const double calendarBannerCompactMaxHeight = 480.0;
+  static const double calendarBannerCompactMaxHeight = bannerCompactMaxHeight;
+
+  /// Sous cette hauteur de fenêtre, un bandeau de tableau de bord se resserre
+  /// pour ne pas occuper tout le premier écran (téléphone en paysage).
+  static const double bannerCompactMaxHeight = 480.0;
+
+  /// Dès cette largeur reçue, les jauges d'un bandeau tiennent sur une ligne
+  /// (TDB Inscriptions v2, Q7).
+  static const double dashboardGaugesRowMin = 540.0;
 
   /// Largeur reçue sous laquelle le mois du calendrier abrège les jours
   /// (« Lun. ») et baisse ses cases.

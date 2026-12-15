@@ -49,6 +49,9 @@ class EnrollmentAggregateRequest {
         // `[]` systématique dirait « retire tout » à un serveur qui ne porte
         // pas encore le champ, et le dira demain à celui qui le porte.
         if (e.reductionCodes.isNotEmpty) 'reductionCodes': e.reductionCodes,
+        // L'instant du guichet (TDB v2, contrat §1) : omis quand inconnu, le
+        // serveur range alors l'inscription en « heure inconnue ».
+        'recordedAt': ?e.recordedAt,
       },
       'student': <String, dynamic>{
         'id': s.id,

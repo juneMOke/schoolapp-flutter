@@ -21,7 +21,7 @@ import 'package:school_app_flutter/features/recouvrement/presentation/bloc/v2/re
 import 'package:school_app_flutter/features/recouvrement/presentation/helpers/fee_control_fee_options.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/v2/recovery_dashboard_address.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/v2/recovery_dashboard_body.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 
 /// **Recouvrement ▸ Tableau de bord** (spec v2, page 1) : sur les frais
 /// choisis, combien il reste à percevoir et où — par frais, par classe, puis
@@ -270,7 +270,7 @@ class _RecouvrementDashboardViewState
   }
 
   Widget _gate(BuildContext context) {
-    return TreasuryRefreshScope(
+    return PageRefreshScope(
       onRefresh: _refresh,
       child: AppPageBackground(
         width: PageContentWidth.wide,

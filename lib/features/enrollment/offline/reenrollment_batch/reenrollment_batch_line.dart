@@ -47,13 +47,16 @@ class ReenrollmentBatchLine extends Equatable {
     this.code,
   });
 
-  Map<String, Object?> toWire() => {
+  /// [recordedAt] : l'instant où la tablette confirme le lot (ISO-8601 UTC),
+  /// l'heure de guichet de chaque ligne (TDB v2, contrat §1).
+  Map<String, Object?> toWire({required String recordedAt}) => {
     'enrollmentId': enrollmentId,
     'studentId': studentId,
     'schoolLevelGroupId': schoolLevelGroupId,
     'schoolLevelId': schoolLevelId,
     'enrollmentDate': enrollmentDate,
     'reductionCodes': const <String>[],
+    'recordedAt': recordedAt,
   };
 
   @override

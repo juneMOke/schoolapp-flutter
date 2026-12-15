@@ -11829,12 +11829,6 @@ abstract class AppLocalizations {
   /// **'The document is here, but this device could not display its pages. You can still print or share it.'**
   String get documentViewerRenderFailedMessage;
 
-  /// No description provided for @enrollmentDashboardEntriesReportTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enrolment register'**
-  String get enrollmentDashboardEntriesReportTitle;
-
   /// No description provided for @recouvrementRelanceListTitle.
   ///
   /// In en, this message translates to:
@@ -14843,66 +14837,6 @@ abstract class AppLocalizations {
   /// **'Continue anyway'**
   String get enrollmentDuplicateContinueAction;
 
-  /// No description provided for @enrollmentDashboardOvertitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enrolments'**
-  String get enrollmentDashboardOvertitle;
-
-  /// No description provided for @enrollmentDashboardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Dashboard'**
-  String get enrollmentDashboardTitle;
-
-  /// No description provided for @enrollmentDashboardSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'School year {schoolYear} · as of {generatedOn} · enrolled headcount, breakdown by level and enrolment pace'**
-  String enrollmentDashboardSubtitle(String schoolYear, String generatedOn);
-
-  /// No description provided for @enrollmentDashboardSubtitleNoYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Enrolled headcount, breakdown by level and enrolment pace'**
-  String get enrollmentDashboardSubtitleNoYear;
-
-  /// No description provided for @enrollmentDashboardLoadingA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading the enrolments dashboard'**
-  String get enrollmentDashboardLoadingA11yLabel;
-
-  /// No description provided for @enrollmentDashboardEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No enrolment · {window}'**
-  String enrollmentDashboardEmptyTitle(String window);
-
-  /// No description provided for @enrollmentDashboardEmptyWidestMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'This is the widest window: there is nothing left to widen. No student has been enrolled yet for this school year.'**
-  String get enrollmentDashboardEmptyWidestMessage;
-
-  /// No description provided for @enrollmentDashboardEmptyNarrowMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Widen the window to see more enrolments, or record a first enrolment.'**
-  String get enrollmentDashboardEmptyNarrowMessage;
-
-  /// No description provided for @enrollmentDashboardEmptyOpenFirstRegistration.
-  ///
-  /// In en, this message translates to:
-  /// **'Open First enrolment'**
-  String get enrollmentDashboardEmptyOpenFirstRegistration;
-
-  /// No description provided for @enrollmentDashboardEmptySeeWholeYear.
-  ///
-  /// In en, this message translates to:
-  /// **'See the whole year'**
-  String get enrollmentDashboardEmptySeeWholeYear;
-
   /// No description provided for @enrollmentDashboardErrorNetworkTitle.
   ///
   /// In en, this message translates to:
@@ -14993,276 +14927,6 @@ abstract class AppLocalizations {
   /// **'An unexpected error occurred.'**
   String get enrollmentDashboardUnknownError;
 
-  /// No description provided for @enrollmentDashboardWindowDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get enrollmentDashboardWindowDay;
-
-  /// No description provided for @enrollmentDashboardWindowWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'This week'**
-  String get enrollmentDashboardWindowWeek;
-
-  /// No description provided for @enrollmentDashboardWindowMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'This month'**
-  String get enrollmentDashboardWindowMonth;
-
-  /// No description provided for @enrollmentDashboardWindowYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Year'**
-  String get enrollmentDashboardWindowYear;
-
-  /// No description provided for @enrollmentDashboardWindowCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom range'**
-  String get enrollmentDashboardWindowCustom;
-
-  /// No description provided for @enrollmentDashboardWindowTabsA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Time window'**
-  String get enrollmentDashboardWindowTabsA11yLabel;
-
-  /// No description provided for @enrollmentDashboardRangeFromTo.
-  ///
-  /// In en, this message translates to:
-  /// **'From {from} to {to}'**
-  String enrollmentDashboardRangeFromTo(String from, String to);
-
-  /// No description provided for @enrollmentDashboardRangeSchoolYear.
-  ///
-  /// In en, this message translates to:
-  /// **'School year {schoolYear}'**
-  String enrollmentDashboardRangeSchoolYear(String schoolYear);
-
-  /// No description provided for @enrollmentDashboardRangeSinceOpening.
-  ///
-  /// In en, this message translates to:
-  /// **'Since enrolments opened'**
-  String get enrollmentDashboardRangeSinceOpening;
-
-  /// No description provided for @enrollmentDashboardRangeFieldFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'From'**
-  String get enrollmentDashboardRangeFieldFrom;
-
-  /// No description provided for @enrollmentDashboardRangeFieldTo.
-  ///
-  /// In en, this message translates to:
-  /// **'To'**
-  String get enrollmentDashboardRangeFieldTo;
-
-  /// No description provided for @enrollmentDashboardHeadcountOvertitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enrolled students · still present'**
-  String get enrollmentDashboardHeadcountOvertitle;
-
-  /// No description provided for @enrollmentDashboardHeadcountCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{student · year {schoolYear}} other{students · year {schoolYear}}}'**
-  String enrollmentDashboardHeadcountCaption(int count, String schoolYear);
-
-  /// No description provided for @enrollmentDashboardHeadcountExclusion.
-  ///
-  /// In en, this message translates to:
-  /// **'Running total since enrolments opened, excluding unvalidated online requests'**
-  String get enrollmentDashboardHeadcountExclusion;
-
-  /// No description provided for @enrollmentDashboardHeadcountA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No student enrolled} =1{1 student enrolled} other{{count} students enrolled}}'**
-  String enrollmentDashboardHeadcountA11yLabel(int count);
-
-  /// No description provided for @enrollmentDashboardKpiEnrollments.
-  ///
-  /// In en, this message translates to:
-  /// **'Enrolments · {window}'**
-  String enrollmentDashboardKpiEnrollments(String window);
-
-  /// No description provided for @enrollmentDashboardKpiEnrollmentsSubline.
-  ///
-  /// In en, this message translates to:
-  /// **'Students recorded within the chosen window'**
-  String get enrollmentDashboardKpiEnrollmentsSubline;
-
-  /// No description provided for @enrollmentDashboardKpiFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'First enrolments'**
-  String get enrollmentDashboardKpiFirst;
-
-  /// No description provided for @enrollmentDashboardKpiFirstSubline.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}% of the period\'s enrolments · students from outside'**
-  String enrollmentDashboardKpiFirstSubline(int percent);
-
-  /// No description provided for @enrollmentDashboardKpiRe.
-  ///
-  /// In en, this message translates to:
-  /// **'Re-enrolments'**
-  String get enrollmentDashboardKpiRe;
-
-  /// No description provided for @enrollmentDashboardKpiReSubline.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}% of the period\'s enrolments · students already known'**
-  String enrollmentDashboardKpiReSubline(int percent);
-
-  /// No description provided for @enrollmentDashboardKpiPre.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending pre-enrolments'**
-  String get enrollmentDashboardKpiPre;
-
-  /// No description provided for @enrollmentDashboardKpiPreSubline.
-  ///
-  /// In en, this message translates to:
-  /// **'Requests received online, to check then validate'**
-  String get enrollmentDashboardKpiPreSubline;
-
-  /// No description provided for @enrollmentDashboardKpiNoneOnWindow.
-  ///
-  /// In en, this message translates to:
-  /// **'None in this period'**
-  String get enrollmentDashboardKpiNoneOnWindow;
-
-  /// No description provided for @enrollmentDashboardKpiNoOnlineRequest.
-  ///
-  /// In en, this message translates to:
-  /// **'No online request to handle'**
-  String get enrollmentDashboardKpiNoOnlineRequest;
-
-  /// No description provided for @enrollmentDashboardKpiNote.
-  ///
-  /// In en, this message translates to:
-  /// **'A validated pre-enrolment becomes a first enrolment on its validation date.'**
-  String get enrollmentDashboardKpiNote;
-
-  /// No description provided for @enrollmentDashboardPaceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enrolment pace'**
-  String get enrollmentDashboardPaceTitle;
-
-  /// No description provided for @enrollmentDashboardPaceEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No enrolment in this window.'**
-  String get enrollmentDashboardPaceEmpty;
-
-  /// No description provided for @enrollmentDashboardPaceA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Enrolment pace, {count} bars'**
-  String enrollmentDashboardPaceA11yLabel(int count);
-
-  /// No description provided for @enrollmentDashboardStudentsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{0 students} =1{1 student} other{{count} students}}'**
-  String enrollmentDashboardStudentsCount(int count);
-
-  /// No description provided for @enrollmentDashboardGenderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Girls / Boys'**
-  String get enrollmentDashboardGenderTitle;
-
-  /// No description provided for @enrollmentDashboardSubtitleDay.
-  ///
-  /// In en, this message translates to:
-  /// **'for the day'**
-  String get enrollmentDashboardSubtitleDay;
-
-  /// No description provided for @enrollmentDashboardSubtitlePeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'for the period'**
-  String get enrollmentDashboardSubtitlePeriod;
-
-  /// No description provided for @enrollmentDashboardGenderGirls.
-  ///
-  /// In en, this message translates to:
-  /// **'Girls'**
-  String get enrollmentDashboardGenderGirls;
-
-  /// No description provided for @enrollmentDashboardGenderBoys.
-  ///
-  /// In en, this message translates to:
-  /// **'Boys'**
-  String get enrollmentDashboardGenderBoys;
-
-  /// No description provided for @enrollmentDashboardGenderOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get enrollmentDashboardGenderOther;
-
-  /// No description provided for @enrollmentDashboardNothingToSplitInProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 file is in progress} other{{count} files are in progress}}: no enrolment is finalised in this window yet, so there is nothing to split.'**
-  String enrollmentDashboardNothingToSplitInProgress(int count);
-
-  /// No description provided for @enrollmentDashboardNothingToSplit.
-  ///
-  /// In en, this message translates to:
-  /// **'No finalised enrolment in this window: there is nothing to split.'**
-  String get enrollmentDashboardNothingToSplit;
-
-  /// No description provided for @enrollmentDashboardGenderHint.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No enrolment {scope}} =1{Out of the single enrolment {scope}} other{Out of the {count} enrolments {scope}}}'**
-  String enrollmentDashboardGenderHint(int count, String scope);
-
-  /// No description provided for @enrollmentDashboardTypeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Newcomers versus the cohort already enrolled'**
-  String get enrollmentDashboardTypeHint;
-
-  /// No description provided for @enrollmentDashboardGenderNote.
-  ///
-  /// In en, this message translates to:
-  /// **'{windowShare}% girls in this window, {totalShare}% across the whole headcount. The second figure guards against over-reading a small sample.'**
-  String enrollmentDashboardGenderNote(int windowShare, int totalShare);
-
-  /// No description provided for @enrollmentDashboardTypeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'By type'**
-  String get enrollmentDashboardTypeTitle;
-
-  /// No description provided for @enrollmentDashboardTypeFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'First enrolment'**
-  String get enrollmentDashboardTypeFirst;
-
-  /// No description provided for @enrollmentDashboardTypeRe.
-  ///
-  /// In en, this message translates to:
-  /// **'Re-enrolment'**
-  String get enrollmentDashboardTypeRe;
-
-  /// No description provided for @enrollmentDashboardTypeNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Only first enrolments grow the headcount; re-enrolments carry it over.'**
-  String get enrollmentDashboardTypeNote;
-
   /// No description provided for @enrollmentDashboardLevelTitle.
   ///
   /// In en, this message translates to:
@@ -15281,12 +14945,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 level involved} other{{count} levels involved}}'**
   String enrollmentDashboardLevelCount(int count);
 
-  /// No description provided for @enrollmentDashboardLevelEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No level received an enrolment in this window.'**
-  String get enrollmentDashboardLevelEmpty;
-
   /// No description provided for @enrollmentDashboardLevelToday.
   ///
   /// In en, this message translates to:
@@ -15298,304 +14956,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By cycle'**
   String get enrollmentDashboardCycleTitle;
-
-  /// No description provided for @enrollmentDashboardInsightsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Readings & alerts'**
-  String get enrollmentDashboardInsightsTitle;
-
-  /// No description provided for @enrollmentDashboardInsightPeakDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Busiest day'**
-  String get enrollmentDashboardInsightPeakDay;
-
-  /// No description provided for @enrollmentDashboardInsightPeakWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Busiest week'**
-  String get enrollmentDashboardInsightPeakWeek;
-
-  /// No description provided for @enrollmentDashboardInsightPeakMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Busiest month'**
-  String get enrollmentDashboardInsightPeakMonth;
-
-  /// No description provided for @enrollmentDashboardInsightPeakBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{label} — {count}'**
-  String enrollmentDashboardInsightPeakBody(String label, String count);
-
-  /// No description provided for @enrollmentDashboardInsightParityTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Parity'**
-  String get enrollmentDashboardInsightParityTitle;
-
-  /// No description provided for @enrollmentDashboardInsightParityBalanced.
-  ///
-  /// In en, this message translates to:
-  /// **'{share}% girls: the split is balanced.'**
-  String enrollmentDashboardInsightParityBalanced(int share);
-
-  /// No description provided for @enrollmentDashboardInsightParitySkewed.
-  ///
-  /// In en, this message translates to:
-  /// **'{share}% girls: the split leans one way.'**
-  String enrollmentDashboardInsightParitySkewed(int share);
-
-  /// No description provided for @enrollmentDashboardInsightPreTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Online requests to handle'**
-  String get enrollmentDashboardInsightPreTitle;
-
-  /// No description provided for @enrollmentDashboardInsightPreBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 request is awaiting a check.} other{{count} requests are awaiting a check.}}'**
-  String enrollmentDashboardInsightPreBody(int count);
-
-  /// No description provided for @enrollmentDashboardInsightPreAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Open pre-enrolments'**
-  String get enrollmentDashboardInsightPreAction;
-
-  /// No description provided for @enrollmentDashboardEntriesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Named list of enrolled students'**
-  String get enrollmentDashboardEntriesTitle;
-
-  /// No description provided for @enrollmentDashboardEntriesSubtitleDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Students enrolled on {day}'**
-  String enrollmentDashboardEntriesSubtitleDay(String day);
-
-  /// No description provided for @enrollmentDashboardEntriesSubtitleWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Students enrolled this week'**
-  String get enrollmentDashboardEntriesSubtitleWeek;
-
-  /// No description provided for @enrollmentDashboardEntriesSubtitleMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Students enrolled this month'**
-  String get enrollmentDashboardEntriesSubtitleMonth;
-
-  /// No description provided for @enrollmentDashboardEntriesSubtitleYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Students enrolled over school year {schoolYear}'**
-  String enrollmentDashboardEntriesSubtitleYear(String schoolYear);
-
-  /// No description provided for @enrollmentDashboardEntriesSubtitleSinceOpening.
-  ///
-  /// In en, this message translates to:
-  /// **'Students enrolled since enrolment opened'**
-  String get enrollmentDashboardEntriesSubtitleSinceOpening;
-
-  /// No description provided for @enrollmentDashboardEntriesSubtitleRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Students enrolled from {from} to {to}'**
-  String enrollmentDashboardEntriesSubtitleRange(String from, String to);
-
-  /// No description provided for @enrollmentDashboardEntriesColumnHour.
-  ///
-  /// In en, this message translates to:
-  /// **'Time'**
-  String get enrollmentDashboardEntriesColumnHour;
-
-  /// No description provided for @enrollmentDashboardEntriesColumnDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Date'**
-  String get enrollmentDashboardEntriesColumnDate;
-
-  /// No description provided for @enrollmentDashboardEntriesColumnStudent.
-  ///
-  /// In en, this message translates to:
-  /// **'Student'**
-  String get enrollmentDashboardEntriesColumnStudent;
-
-  /// No description provided for @enrollmentDashboardEntriesColumnLevel.
-  ///
-  /// In en, this message translates to:
-  /// **'Level'**
-  String get enrollmentDashboardEntriesColumnLevel;
-
-  /// No description provided for @enrollmentDashboardEntriesColumnType.
-  ///
-  /// In en, this message translates to:
-  /// **'Type'**
-  String get enrollmentDashboardEntriesColumnType;
-
-  /// No description provided for @enrollmentDashboardEntriesColumnRecordedBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Recorded by'**
-  String get enrollmentDashboardEntriesColumnRecordedBy;
-
-  /// No description provided for @enrollmentDashboardEntriesUnit.
-  ///
-  /// In en, this message translates to:
-  /// **'enrolment'**
-  String get enrollmentDashboardEntriesUnit;
-
-  /// No description provided for @enrollmentDashboardEntriesCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 enrolment} other{{count} enrolments}}'**
-  String enrollmentDashboardEntriesCount(int count);
-
-  /// No description provided for @enrollmentDashboardEntriesUnknownAgent.
-  ///
-  /// In en, this message translates to:
-  /// **'—'**
-  String get enrollmentDashboardEntriesUnknownAgent;
-
-  /// No description provided for @enrollmentDashboardEntriesNoHour.
-  ///
-  /// In en, this message translates to:
-  /// **'—'**
-  String get enrollmentDashboardEntriesNoHour;
-
-  /// No description provided for @enrollmentDashboardEntriesLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading the list of enrolled students'**
-  String get enrollmentDashboardEntriesLoading;
-
-  /// No description provided for @enrollmentDashboardEntriesEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No enrolment recorded over this period.'**
-  String get enrollmentDashboardEntriesEmpty;
-
-  /// No description provided for @enrollmentDashboardEntriesForbidden.
-  ///
-  /// In en, this message translates to:
-  /// **'You are not allowed to view the named list. Analytics remain available.'**
-  String get enrollmentDashboardEntriesForbidden;
-
-  /// No description provided for @enrollmentDashboardEntriesError.
-  ///
-  /// In en, this message translates to:
-  /// **'The list of enrolled students could not be loaded.'**
-  String get enrollmentDashboardEntriesError;
-
-  /// No description provided for @enrollmentDashboardEntriesReportTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Download the period\'s list of enrolled students as PDF'**
-  String get enrollmentDashboardEntriesReportTooltip;
-
-  /// No description provided for @enrollmentDashboardEntriesReportPreparing.
-  ///
-  /// In en, this message translates to:
-  /// **'Preparing…'**
-  String get enrollmentDashboardEntriesReportPreparing;
-
-  /// No description provided for @enrollmentDashboardEntriesReportWaiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Please wait…'**
-  String get enrollmentDashboardEntriesReportWaiting;
-
-  /// No description provided for @enrollmentDashboardEntriesReportBusy.
-  ///
-  /// In en, this message translates to:
-  /// **'{seconds, plural, one{A document is already being prepared. Try again in 1 second.} other{A document is already being prepared. Try again in {seconds} seconds.}}'**
-  String enrollmentDashboardEntriesReportBusy(int seconds);
-
-  /// No description provided for @enrollmentDashboardEntriesReportForbidden.
-  ///
-  /// In en, this message translates to:
-  /// **'The named list requires the enrolment-read permission.'**
-  String get enrollmentDashboardEntriesReportForbidden;
-
-  /// No description provided for @enrollmentDashboardEntriesReportTooLarge.
-  ///
-  /// In en, this message translates to:
-  /// **'This period holds {lines} enrolments; the document is capped at {cap}. Narrow the period.'**
-  String enrollmentDashboardEntriesReportTooLarge(int lines, int cap);
-
-  /// No description provided for @enrollmentDashboardEntriesReportFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The document could not be produced.'**
-  String get enrollmentDashboardEntriesReportFailed;
-
-  /// No description provided for @enrollmentDashboardExportPdf.
-  ///
-  /// In en, this message translates to:
-  /// **'PDF'**
-  String get enrollmentDashboardExportPdf;
-
-  /// No description provided for @enrollmentDashboardExportPdfTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Export the breakdown by level as PDF'**
-  String get enrollmentDashboardExportPdfTooltip;
-
-  /// No description provided for @enrollmentDashboardPdfOvertitle.
-  ///
-  /// In en, this message translates to:
-  /// **'ETEELO CONNECT · Enrolments'**
-  String get enrollmentDashboardPdfOvertitle;
-
-  /// No description provided for @enrollmentDashboardPdfTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Breakdown by level'**
-  String get enrollmentDashboardPdfTitle;
-
-  /// No description provided for @enrollmentDashboardPdfSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'School year {schoolYear} · as of {generatedOn}'**
-  String enrollmentDashboardPdfSubtitle(String schoolYear, String generatedOn);
-
-  /// No description provided for @enrollmentDashboardPdfFooter.
-  ///
-  /// In en, this message translates to:
-  /// **'{rowCount, plural, =1{1 level} other{{rowCount} levels}} · school year {schoolYear} · generated on {generatedOn}'**
-  String enrollmentDashboardPdfFooter(
-    int rowCount,
-    String schoolYear,
-    String generatedOn,
-  );
-
-  /// No description provided for @enrollmentDashboardPdfColumnLevel.
-  ///
-  /// In en, this message translates to:
-  /// **'Level'**
-  String get enrollmentDashboardPdfColumnLevel;
-
-  /// No description provided for @enrollmentDashboardPdfColumnCycle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cycle'**
-  String get enrollmentDashboardPdfColumnCycle;
-
-  /// No description provided for @enrollmentDashboardPdfColumnCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Enrolled'**
-  String get enrollmentDashboardPdfColumnCount;
-
-  /// No description provided for @enrollmentDashboardPdfFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The PDF export did not complete. Try again.'**
-  String get enrollmentDashboardPdfFailed;
 
   /// No description provided for @recouvrementFeePickerLabel.
   ///
@@ -25653,24 +25013,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{firstName} · {classroom} · since {date}'**
   String suspendedMemberLine(String firstName, String classroom, DateTime date);
-
-  /// No description provided for @suspensionInsightTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Deactivated students'**
-  String get suspensionInsightTitle;
-
-  /// No description provided for @suspensionInsightBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 student is temporarily deactivated: still enrolled, but out of the headcount, roll calls, grades and debt recovery.} other{{count} students are temporarily deactivated: still enrolled, but out of the headcount, roll calls, grades and debt recovery.}}'**
-  String suspensionInsightBody(int count);
-
-  /// No description provided for @suspensionInsightAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage deactivated students'**
-  String get suspensionInsightAction;
 
   /// No description provided for @editiqueViewerSheetTitle.
   ///
@@ -40736,138 +40078,6 @@ abstract class AppLocalizations {
   /// **'Adjourned students saved.'**
   String get adjournedManageSaved;
 
-  /// No description provided for @tdbIncompleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Records to complete'**
-  String get tdbIncompleteTitle;
-
-  /// No description provided for @tdbIncompleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 student is enrolled with a record “to complete”} other{{count} students are enrolled with a record “to complete”}} (first name, address, previous year or guardian missing). They are billed as usual; without a guardian, no reminders and no parent portal.'**
-  String tdbIncompleteBody(int count);
-
-  /// No description provided for @tdbIncompleteAction.
-  ///
-  /// In en, this message translates to:
-  /// **'See records to complete'**
-  String get tdbIncompleteAction;
-
-  /// No description provided for @tdbArrearsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Students with arrears'**
-  String get tdbArrearsTitle;
-
-  /// No description provided for @tdbArrearsBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 student from {year} still owes {amount} in total.} other{{count} students from {year} still owe {amount} in total.}} Arrears do not block re-enrollment: they are the basis of start-of-year reminders.'**
-  String tdbArrearsBody(int count, String year, String amount);
-
-  /// No description provided for @tdbArrearsAction.
-  ///
-  /// In en, this message translates to:
-  /// **'See students with arrears'**
-  String get tdbArrearsAction;
-
-  /// No description provided for @tdbHeadcountDeactivated.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{including 1 temporarily deactivated} other{including {count} temporarily deactivated}}'**
-  String tdbHeadcountDeactivated(int count);
-
-  /// No description provided for @tdbKpiNewStudents.
-  ///
-  /// In en, this message translates to:
-  /// **'New students'**
-  String get tdbKpiNewStudents;
-
-  /// No description provided for @tdbKpiFormerStudents.
-  ///
-  /// In en, this message translates to:
-  /// **'Former students'**
-  String get tdbKpiFormerStudents;
-
-  /// No description provided for @tdbSourceModule.
-  ///
-  /// In en, this message translates to:
-  /// **'according to the Re-enrollment module'**
-  String get tdbSourceModule;
-
-  /// No description provided for @tdbSourceCheckbox.
-  ///
-  /// In en, this message translates to:
-  /// **'according to the “Former student” box ticked at first enrollment'**
-  String get tdbSourceCheckbox;
-
-  /// No description provided for @dirTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Student list'**
-  String get dirTitle;
-
-  /// No description provided for @dirSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 student} other{{count} students}} · year {year}'**
-  String dirSubtitle(int count, String year);
-
-  /// No description provided for @dirSearchLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Search a student'**
-  String get dirSearchLabel;
-
-  /// No description provided for @dirSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Last name, post-name or first name'**
-  String get dirSearchHint;
-
-  /// No description provided for @dirFilterClass.
-  ///
-  /// In en, this message translates to:
-  /// **'Class'**
-  String get dirFilterClass;
-
-  /// No description provided for @dirFilterType.
-  ///
-  /// In en, this message translates to:
-  /// **'Type'**
-  String get dirFilterType;
-
-  /// No description provided for @dirFilterGender.
-  ///
-  /// In en, this message translates to:
-  /// **'Sex'**
-  String get dirFilterGender;
-
-  /// No description provided for @dirFilterDossier.
-  ///
-  /// In en, this message translates to:
-  /// **'Record'**
-  String get dirFilterDossier;
-
-  /// No description provided for @dirFilterArrears.
-  ///
-  /// In en, this message translates to:
-  /// **'Arrears'**
-  String get dirFilterArrears;
-
-  /// No description provided for @dirAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get dirAll;
-
-  /// No description provided for @dirAllFeminine.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get dirAllFeminine;
-
   /// No description provided for @dirTypeNew.
   ///
   /// In en, this message translates to:
@@ -40879,102 +40089,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Former student'**
   String get dirTypeFormer;
-
-  /// No description provided for @dirGenderFemale.
-  ///
-  /// In en, this message translates to:
-  /// **'Girl'**
-  String get dirGenderFemale;
-
-  /// No description provided for @dirGenderMale.
-  ///
-  /// In en, this message translates to:
-  /// **'Boy'**
-  String get dirGenderMale;
-
-  /// No description provided for @dirDossierComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete'**
-  String get dirDossierComplete;
-
-  /// No description provided for @dirDossierIncomplete.
-  ///
-  /// In en, this message translates to:
-  /// **'To complete'**
-  String get dirDossierIncomplete;
-
-  /// No description provided for @dirDossierDeactivated.
-  ///
-  /// In en, this message translates to:
-  /// **'Deactivated'**
-  String get dirDossierDeactivated;
-
-  /// No description provided for @dirDossierNoGuardian.
-  ///
-  /// In en, this message translates to:
-  /// **'No guardian'**
-  String get dirDossierNoGuardian;
-
-  /// No description provided for @dirNoGuardian.
-  ///
-  /// In en, this message translates to:
-  /// **'No guardian'**
-  String get dirNoGuardian;
-
-  /// No description provided for @dirUnassigned.
-  ///
-  /// In en, this message translates to:
-  /// **'Not assigned'**
-  String get dirUnassigned;
-
-  /// No description provided for @dirColStudent.
-  ///
-  /// In en, this message translates to:
-  /// **'Student'**
-  String get dirColStudent;
-
-  /// No description provided for @dirColClass.
-  ///
-  /// In en, this message translates to:
-  /// **'Class'**
-  String get dirColClass;
-
-  /// No description provided for @dirColType.
-  ///
-  /// In en, this message translates to:
-  /// **'Type'**
-  String get dirColType;
-
-  /// No description provided for @dirColGuardian.
-  ///
-  /// In en, this message translates to:
-  /// **'Guardian'**
-  String get dirColGuardian;
-
-  /// No description provided for @dirColDossier.
-  ///
-  /// In en, this message translates to:
-  /// **'Record'**
-  String get dirColDossier;
-
-  /// No description provided for @dirEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No student matches these criteria. Remove a filter or widen the time window.'**
-  String get dirEmpty;
-
-  /// No description provided for @dirReset.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset'**
-  String get dirReset;
-
-  /// No description provided for @dirPageRange.
-  ///
-  /// In en, this message translates to:
-  /// **'{from}–{to} of {total} students'**
-  String dirPageRange(int from, int to, int total);
 
   /// No description provided for @dirPrevious.
   ///
@@ -40999,138 +40113,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Excel'**
   String get dirExportExcel;
-
-  /// No description provided for @dirExportTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Student list'**
-  String get dirExportTitle;
-
-  /// No description provided for @dirErrorNetworkTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'List unavailable offline'**
-  String get dirErrorNetworkTitle;
-
-  /// No description provided for @dirErrorNetworkMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The student list is computed by the server. Check your connection, then try again.'**
-  String get dirErrorNetworkMessage;
-
-  /// No description provided for @dirErrorForbiddenTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Access denied'**
-  String get dirErrorForbiddenTitle;
-
-  /// No description provided for @dirErrorForbiddenMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Your profile cannot view this list. Contact the administrator.'**
-  String get dirErrorForbiddenMessage;
-
-  /// No description provided for @dirErrorServerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The list could not be loaded'**
-  String get dirErrorServerTitle;
-
-  /// No description provided for @dirErrorServerMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'A server error occurred. Try again in a moment.'**
-  String get dirErrorServerMessage;
-
-  /// No description provided for @dirRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get dirRetry;
-
-  /// No description provided for @reinscTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Re-enrollment of former students'**
-  String get reinscTitle;
-
-  /// No description provided for @reinscSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Students from {previous} expected · excluding the school\'s last class'**
-  String reinscSubtitle(String previous);
-
-  /// No description provided for @reinscRate.
-  ///
-  /// In en, this message translates to:
-  /// **'{rate}% · re-enrollment rate'**
-  String reinscRate(int rate);
-
-  /// No description provided for @reinscReenrolled.
-  ///
-  /// In en, this message translates to:
-  /// **'Re-enrolled'**
-  String get reinscReenrolled;
-
-  /// No description provided for @reinscReenrolledOf.
-  ///
-  /// In en, this message translates to:
-  /// **'of {expected} expected students'**
-  String reinscReenrolledOf(int expected);
-
-  /// No description provided for @reinscPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Not yet re-enrolled'**
-  String get reinscPending;
-
-  /// No description provided for @reinscNotReenrolled.
-  ///
-  /// In en, this message translates to:
-  /// **'Not re-enrolled'**
-  String get reinscNotReenrolled;
-
-  /// No description provided for @reinscAdjourned.
-  ///
-  /// In en, this message translates to:
-  /// **'Adjourned'**
-  String get reinscAdjourned;
-
-  /// No description provided for @reinscAdjournedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'second session pending · counted apart'**
-  String get reinscAdjournedHint;
-
-  /// No description provided for @reinscDeadlineNote.
-  ///
-  /// In en, this message translates to:
-  /// **'On {date}, students still pending will automatically become “Not re-enrolled” (distinct from “Deactivated”). Adjourned students are not, until the second session is decided.'**
-  String reinscDeadlineNote(String date);
-
-  /// No description provided for @reinscDeadlinePassed.
-  ///
-  /// In en, this message translates to:
-  /// **'Since {date}, students who did not return are “Not re-enrolled” (distinct from “Deactivated”).'**
-  String reinscDeadlinePassed(String date);
-
-  /// No description provided for @reinscOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Re-enrollment'**
-  String get reinscOpen;
-
-  /// No description provided for @reinscPendingExcel.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending students · Excel'**
-  String get reinscPendingExcel;
-
-  /// No description provided for @reinscPendingExportTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending re-enrollment'**
-  String get reinscPendingExportTitle;
 
   /// No description provided for @guardianPhonesTitle.
   ///
@@ -41354,30 +40336,6 @@ abstract class AppLocalizations {
   /// **'The link could not be saved. Try again.'**
   String get remapFailed;
 
-  /// No description provided for @reinscDeadlineEdit.
-  ///
-  /// In en, this message translates to:
-  /// **'Change the date'**
-  String get reinscDeadlineEdit;
-
-  /// No description provided for @reinscDeadlineHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Date students become “Not re-enrolled”'**
-  String get reinscDeadlineHelp;
-
-  /// No description provided for @reinscDeadlineSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Date saved.'**
-  String get reinscDeadlineSaved;
-
-  /// No description provided for @reinscDeadlineFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The date could not be saved. Check your connection, then try again.'**
-  String get reinscDeadlineFailed;
-
   /// No description provided for @attachmentsStepTitle.
   ///
   /// In en, this message translates to:
@@ -41510,18 +40468,6 @@ abstract class AppLocalizations {
   /// **'PDF'**
   String get attachmentsPdf;
 
-  /// No description provided for @dirErrorBusyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Another document is being rendered'**
-  String get dirErrorBusyTitle;
-
-  /// No description provided for @dirErrorBusyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The server renders one document at a time. Try again in a moment.'**
-  String get dirErrorBusyMessage;
-
   /// No description provided for @optionalFieldLabel.
   ///
   /// In en, this message translates to:
@@ -41617,82 +40563,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This report card\'s class is not recognised. Remove it and add it again.'**
   String get attachmentsRefusedLevel;
-
-  /// No description provided for @enrollmentDashboardDistributionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Breakdown by cycle and level'**
-  String get enrollmentDashboardDistributionTitle;
-
-  /// No description provided for @enrollmentDashboardDistributionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{when} · {cycles}, {levels}'**
-  String enrollmentDashboardDistributionSubtitle(
-    String when,
-    String cycles,
-    String levels,
-  );
-
-  /// No description provided for @enrollmentDashboardDistributionCycles.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 cycle} other{{count} cycles}}'**
-  String enrollmentDashboardDistributionCycles(int count);
-
-  /// No description provided for @enrollmentDashboardDistributionLevels.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 level} other{{count} levels}}'**
-  String enrollmentDashboardDistributionLevels(int count);
-
-  /// No description provided for @enrollmentDashboardDistributionToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Enrolled today'**
-  String get enrollmentDashboardDistributionToday;
-
-  /// No description provided for @enrollmentDashboardDistributionPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Enrolled over the period'**
-  String get enrollmentDashboardDistributionPeriod;
-
-  /// No description provided for @enrollmentDashboardCycleShare.
-  ///
-  /// In en, this message translates to:
-  /// **'{students} · {percent}% of the total'**
-  String enrollmentDashboardCycleShare(String students, int percent);
-
-  /// No description provided for @enrollmentDashboardLevelShareOfCycle.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}% of the cycle'**
-  String enrollmentDashboardLevelShareOfCycle(int percent);
-
-  /// No description provided for @enrollmentDashboardCycleCollapse.
-  ///
-  /// In en, this message translates to:
-  /// **'Collapse {cycle}'**
-  String enrollmentDashboardCycleCollapse(String cycle);
-
-  /// No description provided for @enrollmentDashboardCycleExpand.
-  ///
-  /// In en, this message translates to:
-  /// **'Expand {cycle}'**
-  String enrollmentDashboardCycleExpand(String cycle);
-
-  /// No description provided for @dirExportNote.
-  ///
-  /// In en, this message translates to:
-  /// **'The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record.'**
-  String get dirExportNote;
-
-  /// No description provided for @dirExportNoteWithArrears.
-  ///
-  /// In en, this message translates to:
-  /// **'The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record, Arrears.'**
-  String get dirExportNoteWithArrears;
 
   /// No description provided for @paginationGoToPage.
   ///
@@ -47604,6 +46474,1452 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This class\'s grading scheme has no subject: its report cards cannot be composed.'**
   String get bulletinsNoCourseMessage;
+
+  /// No description provided for @insTdbOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolment · school year {year}'**
+  String insTdbOvertitle(String year);
+
+  /// No description provided for @insTdbHeadcountUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{student enrolled} other{students enrolled}}'**
+  String insTdbHeadcountUnit(int count);
+
+  /// No description provided for @insTdbAddedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} today'**
+  String insTdbAddedToday(String count);
+
+  /// No description provided for @insTdbAddedWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} this week'**
+  String insTdbAddedWeek(String count);
+
+  /// No description provided for @insTdbAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'as of {date}'**
+  String insTdbAsOf(String date);
+
+  /// No description provided for @insTdbGaugeGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get insTdbGaugeGirls;
+
+  /// No description provided for @insTdbGaugeGirlsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{girlsCount, plural, =1{1 girl} other{{girls} girls}} · {boysCount, plural, =1{1 boy} other{{boys} boys}}'**
+  String insTdbGaugeGirlsDetail(
+    int girlsCount,
+    int boysCount,
+    String girls,
+    String boys,
+  );
+
+  /// No description provided for @insTdbGaugeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New students'**
+  String get insTdbGaugeNew;
+
+  /// No description provided for @insTdbGaugeNewDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{newCount} new · {former} returning'**
+  String insTdbGaugeNewDetail(String newCount, String former);
+
+  /// No description provided for @insTdbGaugeComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete files'**
+  String get insTdbGaugeComplete;
+
+  /// No description provided for @insTdbGaugeCompleteDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no file to complete} =1{1 file to complete} other{{shown} files to complete}}'**
+  String insTdbGaugeCompleteDetail(int count, String shown);
+
+  /// No description provided for @insTdbPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String insTdbPercent(String value);
+
+  /// No description provided for @insTdbBannerA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} students enrolled for {year}, as of {date}. {girls}% girls, {newPercent}% new students, {complete}% complete files.'**
+  String insTdbBannerA11y(
+    String count,
+    String year,
+    String date,
+    int girls,
+    int newPercent,
+    int complete,
+  );
+
+  /// No description provided for @insTdbOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · figures from {date} at {time}. Exports wait for the network.'**
+  String insTdbOffline(String date, String time);
+
+  /// No description provided for @insTdbTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get insTdbTabOverview;
+
+  /// No description provided for @insTdbTabOverviewShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get insTdbTabOverviewShort;
+
+  /// No description provided for @insTdbTabStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get insTdbTabStudents;
+
+  /// No description provided for @insTdbTabReenrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolment'**
+  String get insTdbTabReenrollment;
+
+  /// No description provided for @insTdbTabsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard sections'**
+  String get insTdbTabsLabel;
+
+  /// No description provided for @insTdbRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The dashboard could not be refreshed; the figures shown are the previous ones.'**
+  String get insTdbRefreshFailed;
+
+  /// No description provided for @insTdbToProcessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To process'**
+  String get insTdbToProcessTitle;
+
+  /// No description provided for @insTdbToProcessSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item. Tap it to see the students concerned.} other{{count} items, most urgent first. Tap an item to see the students concerned.}}'**
+  String insTdbToProcessSubtitle(int count);
+
+  /// No description provided for @insTdbNothingToProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to process: every file is complete.'**
+  String get insTdbNothingToProcess;
+
+  /// No description provided for @insTdbPointNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student without a guardian} other{{shown} students without a guardian}}'**
+  String insTdbPointNoGuardian(int count, String shown);
+
+  /// No description provided for @insTdbPointNoGuardianDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'No number: no payment reminders, no parent portal.'**
+  String get insTdbPointNoGuardianDetail;
+
+  /// No description provided for @insTdbPointReenrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student from {year} not yet re-enrolled} other{{shown} students from {year} not yet re-enrolled}}'**
+  String insTdbPointReenrollment(int count, String shown, String year);
+
+  /// No description provided for @insTdbPointReenrollmentDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically marked “Not re-enrolled” on {date}, {days, plural, =0{today} =1{tomorrow} other{in {days} days}}.'**
+  String insTdbPointReenrollmentDetail(String date, int days);
+
+  /// No description provided for @insTdbPointReenrollmentNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year’s students who have not come back yet.'**
+  String get insTdbPointReenrollmentNoDate;
+
+  /// No description provided for @insTdbPointIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file to complete} other{{shown} files to complete}}'**
+  String insTdbPointIncomplete(int count, String shown);
+
+  /// No description provided for @insTdbPointIncompleteDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {list}. These students are billed as usual.'**
+  String insTdbPointIncompleteDetail(String list);
+
+  /// No description provided for @insTdbGapInline.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String insTdbGapInline(String label, String count);
+
+  /// No description provided for @insTdbGapGuardianInline.
+  ///
+  /// In en, this message translates to:
+  /// **'guardian'**
+  String get insTdbGapGuardianInline;
+
+  /// No description provided for @insTdbGapAddressInline.
+  ///
+  /// In en, this message translates to:
+  /// **'address'**
+  String get insTdbGapAddressInline;
+
+  /// No description provided for @insTdbGapPreviousYearInline.
+  ///
+  /// In en, this message translates to:
+  /// **'previous year'**
+  String get insTdbGapPreviousYearInline;
+
+  /// No description provided for @insTdbGapFirstNameInline.
+  ///
+  /// In en, this message translates to:
+  /// **'first name'**
+  String get insTdbGapFirstNameInline;
+
+  /// No description provided for @insTdbGapGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get insTdbGapGuardian;
+
+  /// No description provided for @insTdbGapGuardianHint.
+  ///
+  /// In en, this message translates to:
+  /// **'no guardian with a valid number'**
+  String get insTdbGapGuardianHint;
+
+  /// No description provided for @insTdbGapAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get insTdbGapAddress;
+
+  /// No description provided for @insTdbGapAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'municipality or district missing'**
+  String get insTdbGapAddressHint;
+
+  /// No description provided for @insTdbGapPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get insTdbGapPreviousYear;
+
+  /// No description provided for @insTdbGapPreviousYearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'last year’s school and class'**
+  String get insTdbGapPreviousYearHint;
+
+  /// No description provided for @insTdbGapFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get insTdbGapFirstName;
+
+  /// No description provided for @insTdbGapFirstNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'the student’s first name'**
+  String get insTdbGapFirstNameHint;
+
+  /// No description provided for @insTdbPointDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 enrolment started on this device, not yet confirmed} other{{shown} enrolments started on this device, not yet confirmed}}'**
+  String insTdbPointDrafts(int count, String shown);
+
+  /// No description provided for @insTdbPointDraftsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts to finish in First enrolment. These students are not counted yet.'**
+  String get insTdbPointDraftsDetail;
+
+  /// No description provided for @insTdbPointArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student with arrears from {year}} other{{shown} students with arrears from {year}}}'**
+  String insTdbPointArrears(int count, String shown, String year);
+
+  /// No description provided for @insTdbPointArrearsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{amounts} in total. Arrears do not block re-enrolment.'**
+  String insTdbPointArrearsDetail(String amounts);
+
+  /// No description provided for @insTdbLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'last year'**
+  String get insTdbLastYear;
+
+  /// No description provided for @insTdbPointDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 deactivated student} other{{shown} deactivated students}}'**
+  String insTdbPointDeactivated(int count, String shown);
+
+  /// No description provided for @insTdbPointDeactivatedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Still enrolled, but out of roll calls, grades and future billing.'**
+  String get insTdbPointDeactivatedDetail;
+
+  /// No description provided for @insTdbSeeStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'See the students'**
+  String get insTdbSeeStudents;
+
+  /// No description provided for @insTdbSeeFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'See the files'**
+  String get insTdbSeeFiles;
+
+  /// No description provided for @insTdbSeeDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'See the drafts'**
+  String get insTdbSeeDrafts;
+
+  /// No description provided for @insTdbSeeReenrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'See re-enrolment'**
+  String get insTdbSeeReenrollment;
+
+  /// No description provided for @insTdbMissingShow.
+  ///
+  /// In en, this message translates to:
+  /// **'What is missing, in detail'**
+  String get insTdbMissingShow;
+
+  /// No description provided for @insTdbMissingHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the detail'**
+  String get insTdbMissingHide;
+
+  /// No description provided for @insTdbMissingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One file can miss several pieces of information: the numbers do not add up.'**
+  String get insTdbMissingNote;
+
+  /// No description provided for @listDraftsShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts to finish'**
+  String get listDraftsShortcut;
+
+  /// No description provided for @insTdbClassesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount by class'**
+  String get insTdbClassesTitle;
+
+  /// No description provided for @insTdbClassesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The {count} enrolled students, by cycle. Unfold a cycle to see its classes; tap a class to see its students.'**
+  String insTdbClassesSubtitle(String count);
+
+  /// No description provided for @insTdbExpandAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfold all'**
+  String get insTdbExpandAll;
+
+  /// No description provided for @insTdbCollapseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold all'**
+  String get insTdbCollapseAll;
+
+  /// No description provided for @insTdbColCycleClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle and class'**
+  String get insTdbColCycleClass;
+
+  /// No description provided for @insTdbColCycleClassShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle · class'**
+  String get insTdbColCycleClassShort;
+
+  /// No description provided for @insTdbColGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get insTdbColGirls;
+
+  /// No description provided for @insTdbColBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get insTdbColBoys;
+
+  /// No description provided for @insTdbColTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount'**
+  String get insTdbColTotal;
+
+  /// No description provided for @insTdbColNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get insTdbColNew;
+
+  /// No description provided for @insTdbColFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning'**
+  String get insTdbColFormer;
+
+  /// No description provided for @insTdbColIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get insTdbColIncomplete;
+
+  /// No description provided for @insTdbColNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian'**
+  String get insTdbColNoGuardian;
+
+  /// No description provided for @insTdbColArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears'**
+  String get insTdbColArrears;
+
+  /// No description provided for @insTdbCycleClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class} other{{count} classes}}'**
+  String insTdbCycleClasses(int count);
+
+  /// No description provided for @insTdbCycleMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes} · {percent} %'**
+  String insTdbCycleMeta(String classes, int percent);
+
+  /// No description provided for @insTdbUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get insTdbUnassigned;
+
+  /// No description provided for @insTdbUnassignedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'students without a class'**
+  String get insTdbUnassignedHint;
+
+  /// No description provided for @insTdbSchoolTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'School total'**
+  String get insTdbSchoolTotal;
+
+  /// No description provided for @insTdbSchoolTotalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get insTdbSchoolTotalShort;
+
+  /// No description provided for @insTdbSchoolGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} girls · {percent} %'**
+  String insTdbSchoolGirls(String count, int percent);
+
+  /// No description provided for @insTdbSchoolBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} boys · {percent} %'**
+  String insTdbSchoolBoys(String count, int percent);
+
+  /// No description provided for @insTdbClassesNarrowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'New, returning and files by class: on a wider screen, or in the export.'**
+  String get insTdbClassesNarrowNote;
+
+  /// No description provided for @insTdbMirrorA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{girls} girls, {boys} boys'**
+  String insTdbMirrorA11y(String girls, String boys);
+
+  /// No description provided for @insTdbNone.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get insTdbNone;
+
+  /// No description provided for @insTdbCycleA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {classes}, headcount {total}'**
+  String insTdbCycleA11y(String label, String classes, String total);
+
+  /// No description provided for @insTdbClassA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, headcount {total}. See its students.'**
+  String insTdbClassA11y(String name, String total);
+
+  /// No description provided for @insTdbClassesExportRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount by class and gender'**
+  String get insTdbClassesExportRef;
+
+  /// No description provided for @insTdbExportRefNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Document {number}'**
+  String insTdbExportRefNumber(String number);
+
+  /// No description provided for @insTdbExportsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Exports wait for the network.'**
+  String get insTdbExportsOffline;
+
+  /// No description provided for @insTdbRhythmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolment pace'**
+  String get insTdbRhythmTitle;
+
+  /// No description provided for @insTdbRhythmHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour by hour, {date}'**
+  String insTdbRhythmHourly(String date);
+
+  /// No description provided for @insTdbRhythmDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Day by day, from {from} to {to}'**
+  String insTdbRhythmDaily(String from, String to);
+
+  /// No description provided for @insTdbRhythmWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Week by week since {date}'**
+  String insTdbRhythmWeekly(String date);
+
+  /// No description provided for @insTdbRhythmTodayRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'{text} · today highlighted'**
+  String insTdbRhythmTodayRelief(String text);
+
+  /// No description provided for @insTdbRhythmWeekRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'{text} · current week highlighted'**
+  String insTdbRhythmWeekRelief(String text);
+
+  /// No description provided for @insTdbPeriodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get insTdbPeriodToday;
+
+  /// No description provided for @insTdbPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get insTdbPeriodWeek;
+
+  /// No description provided for @insTdbPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get insTdbPeriodMonth;
+
+  /// No description provided for @insTdbPeriodOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Since opening'**
+  String get insTdbPeriodOpening;
+
+  /// No description provided for @insTdbPeriodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom period'**
+  String get insTdbPeriodCustom;
+
+  /// No description provided for @insTdbPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get insTdbPeriodLabel;
+
+  /// No description provided for @insTdbLegendNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New students'**
+  String get insTdbLegendNew;
+
+  /// No description provided for @insTdbLegendFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning students'**
+  String get insTdbLegendFormer;
+
+  /// No description provided for @insTdbLegendHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'School headcount (right scale)'**
+  String get insTdbLegendHeadcount;
+
+  /// No description provided for @insTdbFigureEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get insTdbFigureEnrolled;
+
+  /// No description provided for @insTdbFigureNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get insTdbFigureNew;
+
+  /// No description provided for @insTdbFigureFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning'**
+  String get insTdbFigureFormer;
+
+  /// No description provided for @insTdbLatestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest enrolments'**
+  String get insTdbLatestTitle;
+
+  /// No description provided for @insTdbLatestNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New student'**
+  String get insTdbLatestNew;
+
+  /// No description provided for @insTdbLatestFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning student'**
+  String get insTdbLatestFormer;
+
+  /// No description provided for @insTdbLatestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None in this period.'**
+  String get insTdbLatestNone;
+
+  /// No description provided for @insTdbSeePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{See the enrolment of the period} other{See the {shown} enrolments of the period}}'**
+  String insTdbSeePeriod(int count, String shown);
+
+  /// No description provided for @insTdbRhythmEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No enrolment in this period.'**
+  String get insTdbRhythmEmpty;
+
+  /// No description provided for @insTdbUnknownHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 enrolment with no known time} other{{shown} enrolments with no known time}}'**
+  String insTdbUnknownHour(int count, String shown);
+
+  /// No description provided for @insTdbHourLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour}h'**
+  String insTdbHourLabel(int hour);
+
+  /// No description provided for @insTdbTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour}:{minute}'**
+  String insTdbTimeLabel(String hour, String minute);
+
+  /// No description provided for @insTdbChartA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolment pace: {count} enrolments in the period, school headcount {headcount}.'**
+  String insTdbChartA11y(String count, String headcount);
+
+  /// No description provided for @insTdbTipNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New: {count}'**
+  String insTdbTipNew(String count);
+
+  /// No description provided for @insTdbTipFormer.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning: {count}'**
+  String insTdbTipFormer(String count);
+
+  /// No description provided for @insTdbTipHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount at the end: {count}'**
+  String insTdbTipHeadcount(String count);
+
+  /// No description provided for @insTdbWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wk {n}'**
+  String insTdbWeekLabel(int n);
+
+  /// No description provided for @insTdbWeekTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Wk {n} · week of {date}'**
+  String insTdbWeekTip(int n, String date);
+
+  /// No description provided for @insTdbRhythmFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The pace could not be read.'**
+  String get insTdbRhythmFailed;
+
+  /// No description provided for @insTdbRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get insTdbRetry;
+
+  /// No description provided for @insTdbDayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get insTdbDayMon;
+
+  /// No description provided for @insTdbDayLongMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get insTdbDayLongMon;
+
+  /// No description provided for @insTdbDayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get insTdbDayTue;
+
+  /// No description provided for @insTdbDayLongTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get insTdbDayLongTue;
+
+  /// No description provided for @insTdbDayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get insTdbDayWed;
+
+  /// No description provided for @insTdbDayLongWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get insTdbDayLongWed;
+
+  /// No description provided for @insTdbDayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get insTdbDayThu;
+
+  /// No description provided for @insTdbDayLongThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get insTdbDayLongThu;
+
+  /// No description provided for @insTdbDayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get insTdbDayFri;
+
+  /// No description provided for @insTdbDayLongFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get insTdbDayLongFri;
+
+  /// No description provided for @insTdbDaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get insTdbDaySat;
+
+  /// No description provided for @insTdbDayLongSat.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get insTdbDayLongSat;
+
+  /// No description provided for @insTdbDaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get insTdbDaySun;
+
+  /// No description provided for @insTdbDayLongSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get insTdbDayLongSun;
+
+  /// No description provided for @insTdbDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday} {day}'**
+  String insTdbDayLabel(String weekday, int day);
+
+  /// No description provided for @insTdbLongDayWithWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday} {date}'**
+  String insTdbLongDayWithWeekday(String weekday, String date);
+
+  /// No description provided for @insTdbStudentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student list'**
+  String get insTdbStudentsTitle;
+
+  /// No description provided for @insTdbStudentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Most recently enrolled first · tap a student to open their file'**
+  String get insTdbStudentsHint;
+
+  /// No description provided for @insTdbStudentsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student · most recently enrolled first · tap a student to open their file} other{{shown} students · most recently enrolled first · tap a student to open their file}}'**
+  String insTdbStudentsSubtitle(int count, String shown);
+
+  /// No description provided for @insTdbStudentsSubtitleOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student of {total} · most recently enrolled first · tap a student to open their file} other{{shown} students of {total} · most recently enrolled first · tap a student to open their file}}'**
+  String insTdbStudentsSubtitleOf(int count, String shown, String total);
+
+  /// No description provided for @insTdbStudentsExportRef.
+  ///
+  /// In en, this message translates to:
+  /// **'List of enrolled students'**
+  String get insTdbStudentsExportRef;
+
+  /// No description provided for @insTdbSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get insTdbSearchLabel;
+
+  /// No description provided for @insTdbSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Student or guardian'**
+  String get insTdbSearchHint;
+
+  /// No description provided for @insTdbFilterClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get insTdbFilterClass;
+
+  /// No description provided for @insTdbFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get insTdbFilterType;
+
+  /// No description provided for @insTdbFilterGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex'**
+  String get insTdbFilterGender;
+
+  /// No description provided for @insTdbFilterDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get insTdbFilterDossier;
+
+  /// No description provided for @insTdbFilterMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get insTdbFilterMissing;
+
+  /// No description provided for @insTdbFilterGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get insTdbFilterGuardian;
+
+  /// No description provided for @insTdbFilterArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears'**
+  String get insTdbFilterArrears;
+
+  /// No description provided for @insTdbAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get insTdbAll;
+
+  /// No description provided for @insTdbAllFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get insTdbAllFeminine;
+
+  /// No description provided for @insTdbGenderGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get insTdbGenderGirl;
+
+  /// No description provided for @insTdbGenderBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get insTdbGenderBoy;
+
+  /// No description provided for @insTdbDossierComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get insTdbDossierComplete;
+
+  /// No description provided for @insTdbDossierIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get insTdbDossierIncomplete;
+
+  /// No description provided for @insTdbDossierDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get insTdbDossierDeactivated;
+
+  /// No description provided for @insTdbGuardianWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With guardian'**
+  String get insTdbGuardianWith;
+
+  /// No description provided for @insTdbGuardianWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian'**
+  String get insTdbGuardianWithout;
+
+  /// No description provided for @insTdbArrearsWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With arrears'**
+  String get insTdbArrearsWith;
+
+  /// No description provided for @insTdbArrearsUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get insTdbArrearsUpToDate;
+
+  /// No description provided for @insTdbChipSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'“{text}”'**
+  String insTdbChipSearch(String text);
+
+  /// No description provided for @insTdbChipGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get insTdbChipGirls;
+
+  /// No description provided for @insTdbChipBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get insTdbChipBoys;
+
+  /// No description provided for @insTdbChipComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete files'**
+  String get insTdbChipComplete;
+
+  /// No description provided for @insTdbChipIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Files to complete'**
+  String get insTdbChipIncomplete;
+
+  /// No description provided for @insTdbChipDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated students'**
+  String get insTdbChipDeactivated;
+
+  /// No description provided for @insTdbChipMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {gap}'**
+  String insTdbChipMissing(String gap);
+
+  /// No description provided for @insTdbChipToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled today'**
+  String get insTdbChipToday;
+
+  /// No description provided for @insTdbChipWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled this week'**
+  String get insTdbChipWeek;
+
+  /// No description provided for @insTdbChipMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled this month'**
+  String get insTdbChipMonth;
+
+  /// No description provided for @insTdbChipOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled since opening'**
+  String get insTdbChipOpening;
+
+  /// No description provided for @insTdbChipPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled in the period'**
+  String get insTdbChipPeriod;
+
+  /// No description provided for @insTdbChipOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled on {date}'**
+  String insTdbChipOn(String date);
+
+  /// No description provided for @insTdbChipRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled from {from} to {to}'**
+  String insTdbChipRange(String from, String to);
+
+  /// No description provided for @insTdbRemoveFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this filter'**
+  String get insTdbRemoveFilter;
+
+  /// No description provided for @insTdbClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get insTdbClearAll;
+
+  /// No description provided for @insTdbStudentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches these criteria. Remove a filter.'**
+  String get insTdbStudentsEmpty;
+
+  /// No description provided for @insTdbStudentsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} students'**
+  String insTdbStudentsRange(int from, int to, int total);
+
+  /// No description provided for @insTdbColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get insTdbColStudent;
+
+  /// No description provided for @insTdbColClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get insTdbColClassroom;
+
+  /// No description provided for @insTdbColType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get insTdbColType;
+
+  /// No description provided for @insTdbColGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get insTdbColGuardian;
+
+  /// No description provided for @insTdbColDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get insTdbColDossier;
+
+  /// No description provided for @insTdbOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}’s file'**
+  String insTdbOpenFile(String name);
+
+  /// No description provided for @insTdbEnrolledGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl · enrolled on {date}'**
+  String insTdbEnrolledGirl(String date);
+
+  /// No description provided for @insTdbEnrolledBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy · enrolled on {date}'**
+  String insTdbEnrolledBoy(String date);
+
+  /// No description provided for @insTdbEnrolledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled on {date}'**
+  String insTdbEnrolledOn(String date);
+
+  /// No description provided for @insTdbMissingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {list}'**
+  String insTdbMissingList(String list);
+
+  /// No description provided for @insTdbArrearsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears: {amount}'**
+  String insTdbArrearsLine(String amount);
+
+  /// No description provided for @insTdbNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class'**
+  String get insTdbNoClass;
+
+  /// No description provided for @insTdbReRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolment rate'**
+  String get insTdbReRateTitle;
+
+  /// No description provided for @insTdbReRateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students of {previous} back in {current}'**
+  String insTdbReRateSubtitle(String previous, String current);
+
+  /// No description provided for @insTdbReCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'D – {days}'**
+  String insTdbReCountdown(int days);
+
+  /// No description provided for @insTdbReToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get insTdbReToday;
+
+  /// No description provided for @insTdbRePassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch done'**
+  String get insTdbRePassed;
+
+  /// No description provided for @insTdbReCountdownText.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}, students still pending will automatically become “Not re-enrolled”. Adjourned students will not.'**
+  String insTdbReCountdownText(String date);
+
+  /// No description provided for @insTdbRePassedText.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}, students still pending became “Not re-enrolled”. Adjourned students did not.'**
+  String insTdbRePassedText(String date);
+
+  /// No description provided for @insTdbReNoDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'No date is set for the switch to “Not re-enrolled”.'**
+  String get insTdbReNoDeadline;
+
+  /// No description provided for @insTdbReRateA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of last year’s students re-enrolled'**
+  String insTdbReRateA11y(int percent);
+
+  /// No description provided for @insTdbReSituationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where last year’s students stand'**
+  String get insTdbReSituationsTitle;
+
+  /// No description provided for @insTdbReSituationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Each expected student is in exactly one of these three situations.'**
+  String get insTdbReSituationsSubtitle;
+
+  /// No description provided for @insTdbReExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get insTdbReExpected;
+
+  /// No description provided for @insTdbReExpectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'students of {previous}, final class excluded'**
+  String insTdbReExpectedHint(String previous);
+
+  /// No description provided for @insTdbReReenrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolled'**
+  String get insTdbReReenrolled;
+
+  /// No description provided for @insTdbReReenrolledHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of expected'**
+  String insTdbReReenrolledHint(int percent);
+
+  /// No description provided for @insTdbRePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet re-enrolled'**
+  String get insTdbRePending;
+
+  /// No description provided for @insTdbReNotReenrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not re-enrolled'**
+  String get insTdbReNotReenrolled;
+
+  /// No description provided for @insTdbReToChaseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'to follow up'**
+  String get insTdbReToChaseHint;
+
+  /// No description provided for @insTdbReAdjourned.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjourned'**
+  String get insTdbReAdjourned;
+
+  /// No description provided for @insTdbReAdjournedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'second session · counted apart'**
+  String get insTdbReAdjournedHint;
+
+  /// No description provided for @insTdbReClassesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrolment by class'**
+  String get insTdbReClassesTitle;
+
+  /// No description provided for @insTdbReClassesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year’s class, this year’s target class. Green from 80%, red below 60%. Tap a class to see its students to follow up.'**
+  String get insTdbReClassesSubtitle;
+
+  /// No description provided for @insTdbReClassRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'{reenrolled}/{expected}'**
+  String insTdbReClassRatio(int reenrolled, int expected);
+
+  /// No description provided for @insTdbReClassToChase.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to follow up'**
+  String insTdbReClassToChase(int count);
+
+  /// No description provided for @insTdbReClassAdjourned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 adjourned} other{{count} adjourned}}'**
+  String insTdbReClassAdjourned(int count);
+
+  /// No description provided for @insTdbReNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class last year'**
+  String get insTdbReNoClass;
+
+  /// No description provided for @insTdbReClassA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}, to {to}: {percent}% re-enrolled, {detail}'**
+  String insTdbReClassA11y(String from, String to, int percent, String detail);
+
+  /// No description provided for @insTdbRePendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To follow up'**
+  String get insTdbRePendingTitle;
+
+  /// No description provided for @insTdbRePendingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No student} =1{1 student} other{{shown} students}} · {status}'**
+  String insTdbRePendingSubtitle(int count, String shown, String status);
+
+  /// No description provided for @insTdbRePendingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'not yet re-enrolled'**
+  String get insTdbRePendingStatus;
+
+  /// No description provided for @insTdbReNotReenrolledStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'not re-enrolled'**
+  String get insTdbReNotReenrolledStatus;
+
+  /// No description provided for @insTdbRePendingInClass.
+  ///
+  /// In en, this message translates to:
+  /// **'{text} · {className}'**
+  String insTdbRePendingInClass(String text, String className);
+
+  /// No description provided for @insTdbReOpenModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Re-enrolment'**
+  String get insTdbReOpenModule;
+
+  /// No description provided for @insTdbRePendingPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet re-enrolled'**
+  String get insTdbRePendingPill;
+
+  /// No description provided for @insTdbReNotReenrolledPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Not re-enrolled'**
+  String get insTdbReNotReenrolledPill;
+
+  /// No description provided for @insTdbRePendingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} in {year} → {target}'**
+  String insTdbRePendingLine(String level, String year, String target);
+
+  /// No description provided for @insTdbRePendingLineNoTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} in {year}'**
+  String insTdbRePendingLineNoTarget(String level, String year);
+
+  /// No description provided for @insTdbNoStudentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No students enrolled yet'**
+  String get insTdbNoStudentsTitle;
+
+  /// No description provided for @insTdbNoStudentsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open First enrolment'**
+  String get insTdbNoStudentsOpen;
+
+  /// No description provided for @insTdbNoStudentsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolments for {year} will appear here from the first one.'**
+  String insTdbNoStudentsBody(String year);
+
+  /// No description provided for @insTdbReNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No re-enrolment to follow'**
+  String get insTdbReNothingTitle;
+
+  /// No description provided for @insTdbReNothingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year is not in Eteelo yet: re-enrolment will be followed here from next year.'**
+  String get insTdbReNothingBody;
+
+  /// No description provided for @insTdbRePendingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No student to follow up.'**
+  String get insTdbRePendingEmpty;
+
+  /// No description provided for @insTdbRePendingEmptyClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No student to follow up in this class.'**
+  String get insTdbRePendingEmptyClass;
+
+  /// No description provided for @insTdbRePendingExportRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Students to follow up'**
+  String get insTdbRePendingExportRef;
 }
 
 class _AppLocalizationsDelegate

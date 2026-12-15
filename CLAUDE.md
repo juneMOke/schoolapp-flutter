@@ -119,7 +119,7 @@ Elle n'est exposée à aucun utilisateur avant la bascule.
 | `home` | Dashboard post-connexion | pattern standard |
 | `student` | CRUD élèves | pattern standard |
 | `classes` | Gestion des classes | pattern standard |
-| `enrollment` | Inscriptions des élèves | utilise `FeatureScope` (cf. AGENTS.md §11) |
+| `enrollment` | Inscriptions des élèves | utilise `FeatureScope` (cf. AGENTS.md §11) ; **tableau de bord v2** (refonte v2, 2026-12-15) : trois onglets (Vue d'ensemble, Élèves, Réinscription) **calculés par le serveur** (`/enrollment-dashboard/*`, contrat `INSCRIPTIONS_TDB_V2_CONTRAT_BACK.md` côté back), onglet, période et filtres dans l'adresse ; l'écran v1 (`enrollment-stats`, entrées, registre PDF local) est **supprimé** ; le filtre Arriérés n'est jamais envoyé sans `arrearsAvailable` (422) ni gardé après un 403 |
 | `attendances` | Présences | pattern standard |
 | `academic_year` | Contexte académique (année courante/précédente + cycles/niveaux) | remplace l'ex-module `bootstrap` — lecture 100% locale du référentiel Inscription (`ref_academic_years`/`ref_school_level_groups`/`ref_school_levels`), scopée par école (`CurrentUserContext`) ; `AcademicYearContextBloc` sert aussi de gate de navigation |
 | `finance` | Paiements et frais scolaires ; le tableau de bord Finances lit les **encaissements** (tous moyens de paiement, année affichée) — la caisse en espèces, elle, vit dans `treasury` | voir aussi `FINANCE_MOTION_MAP.md` ; décision du 2026-11-15 : l'écran Encaissements perd le mot « caisse » (pas encore fait) |

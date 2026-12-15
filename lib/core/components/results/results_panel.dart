@@ -16,6 +16,10 @@ class ResultsPanel extends StatelessWidget {
   final Widget? action;
   final Widget child;
 
+  /// Un voile de couleur qui part du haut du panneau (« À traiter » rosé
+  /// quand un point est rouge). Sans voile par défaut.
+  final Color? wash;
+
   const ResultsPanel({
     super.key,
     required this.icon,
@@ -25,12 +29,21 @@ class ResultsPanel extends StatelessWidget {
     this.subtitle,
     this.action,
     required this.child,
+    this.wash,
   });
 
   static BoxDecoration decoration({
     double radius = AppDimensions.rtbPanelRadius,
+    Color? wash,
   }) => BoxDecoration(
     color: AppColors.surfaceRaised,
+    gradient: wash == null
+        ? null
+        : LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [wash, AppColors.surfaceRaised],
+          ),
     borderRadius: BorderRadius.circular(radius),
     border: Border.all(color: AppColors.border),
     boxShadow: const [
@@ -59,7 +72,7 @@ class ResultsPanel extends StatelessWidget {
       accentSoft: toneSoft,
     );
     return Container(
-      decoration: decoration(),
+      decoration: decoration(wash: wash),
       padding: EdgeInsets.fromLTRB(
         compact
             ? AppDimensions.rtbPanelPaddingCompact

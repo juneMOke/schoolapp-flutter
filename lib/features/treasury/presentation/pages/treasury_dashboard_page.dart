@@ -8,7 +8,7 @@ import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
 import 'package:school_app_flutter/features/treasury/presentation/bloc/treasury_overview_cubit.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/dashboard/dashboard_screen.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -22,7 +22,7 @@ class TreasuryDashboardPage extends StatelessWidget {
     // Relire le tableau de bord le remonte : l'évolution et les rapports
     // repartent avec lui.
     child: Builder(
-      builder: (context) => TreasuryRefreshScope(
+      builder: (context) => PageRefreshScope(
         onRefresh: context.read<TreasuryOverviewCubit>().load,
         child: const AppPageBackground(
           width: PageContentWidth.wide,

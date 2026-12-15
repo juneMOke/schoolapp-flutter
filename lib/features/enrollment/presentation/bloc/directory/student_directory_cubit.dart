@@ -47,19 +47,36 @@ class StudentDirectoryCubit extends Cubit<StudentDirectoryState> {
 
   Future<void> load(StudentDirectoryQuery query) async {
     final generation = ++_generation;
-    emit(state.copyWith(status: StudentDirectoryStatus.loading, query: query));
+    // Un autre filtre : les lignes de l'ancien ne restent pas cliquables
+    // pendant la lecture. Une autre page du même filtre les garde.
+    final sameFilter = query.copyWith(page: 0) == state.query.copyWith(page: 0);
+    emit(
+      sameFilter
+          ? state.copyWith(status: StudentDirectoryStatus.loading, query: query)
+          : StudentDirectoryState(
+              status: StudentDirectoryStatus.loading,
+              query: query,
+            ),
+    );
     final result = await _repository.students(query);
     if (isClosed || generation != _generation) return;
-    result.fold(
-      (failure) => emit(
+    await result.fold(
+      (failure) async => emit(
         state.copyWith(
           status: StudentDirectoryStatus.failure,
           failure: failure,
         ),
       ),
-      (page) => emit(
-        state.copyWith(status: StudentDirectoryStatus.success, page: page),
-      ),
+      (page) async {
+        // Une page devenue hors bornes (la liste a rétréci entre deux
+        // lectures) : on relit la dernière page qui existe.
+        if (page.totalPages > 0 && query.page >= page.totalPages) {
+          return load(query.copyWith(page: page.totalPages - 1));
+        }
+        emit(
+          state.copyWith(status: StudentDirectoryStatus.success, page: page),
+        );
+      },
     );
   }
 

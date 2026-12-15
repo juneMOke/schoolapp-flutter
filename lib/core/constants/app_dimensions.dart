@@ -371,6 +371,98 @@ class AppDimensions {
   static const statsCardIconBadgeRadius = 8.0;
   static const statsCardIconSize = 16.0;
 
+  // Barres empilées + courbe sur une échelle de droite (StackedBarLineChart).
+  // La largeur d'une barre reprend la part du pas de CycleBarChart ci-dessus.
+  // Tableau de bord Inscriptions v2 — bandeau (spec §4.5 A).
+  static const enrollmentBannerHeadcount = 66.0;
+  static const enrollmentBannerHeadcountCompact = 52.0;
+  static const enrollmentBannerUnit = 24.0;
+  static const enrollmentBannerUnitCompact = 20.0;
+  static const enrollmentBannerPercent = 22.0;
+  static const enrollmentBannerGaugeLabel = 13.0;
+
+  // Tableau de bord Inscriptions v2 · « À traiter » (spec §4.5 B).
+  static const insTdbPointMinWidth = 340.0;
+  static const insTdbPointIcon = 40.0;
+  static const insTdbPointGlyph = 20.0;
+  static const insTdbPointAccent = 3.0;
+  static const insTdbPointText = 13.0;
+  static const insTdbGapMinWidth = 220.0;
+  static const insTdbGapIcon = 36.0;
+  static const insTdbGapCount = 18.0;
+  static const insTdbGapBar = 4.0;
+  static const insTdbFoldBorderAlpha = 0.45;
+  static const insTdbFoldDash = 4.0;
+  static const insTdbPulseSpread = 6.0;
+  static const insTdbPulseAlpha = 0.35;
+
+  // Tableau de bord Inscriptions v2 · effectif par classe (spec §4.5 C).
+  static const insTdbColLabelMin = 180.0;
+  static const insTdbColMirror = 300.0;
+  static const insTdbColNumber = 84.0;
+  static const insTdbColMirrorCompact = 96.0;
+  static const insTdbColNumberCompact = 44.0;
+  static const insTdbCycleRowMin = 58.0;
+  static const insTdbChevronBox = 26.0;
+  static const insTdbCycleLabel = 16.0;
+  static const insTdbCycleTotal = 18.0;
+  static const insTdbCellNumber = 15.0;
+
+  // Tableau de bord Inscriptions v2 · rythme (spec §4.5 D).
+  static const insTdbSegmentShadowBlur = 4.0;
+  static const insTdbRhythmSide = 300.0;
+  static const insTdbRhythmHeadMin = 200.0;
+  static const insTdbRhythmPastAlpha = 0.78;
+
+  // Tableau de bord Inscriptions v2 · liste nominative (spec §4.5 E).
+  static const insTdbFilterMin = 150.0;
+  static const insTdbColEye = 64.0;
+
+  // Tableau de bord Inscriptions v2 · réinscription (spec §4.5 F).
+  static const insTdbReRing = 104.0;
+  static const insTdbReRingStroke = 12.0;
+  static const insTdbReRingLabel = 26.0;
+  static const insTdbReBar = 10.0;
+  static const insTdbReMarker = 18.0;
+  static const insTdbReSituationLabel = 170.0;
+  static const insTdbReClassLabel = 230.0;
+  static const insTdbReClassDetail = 150.0;
+
+  /// Panneaux fantômes du premier chargement : « À traiter », puis
+  /// l'effectif par classe et le rythme.
+  static const insTdbGhostShort = 90.0;
+  static const insTdbGhostTall = 420.0;
+  static const insTdbRhythmChartHeight = 280.0;
+  static const insTdbRhythmChartHeightCompact = 220.0;
+  static const insTdbFigureValue = 24.0;
+  static const insTdbLegendLine = 14.0;
+  static const insTdbLegendStroke = 2.0;
+  static const enrollmentBannerGauge = 5.0;
+  static const enrollmentBannerGaugeTileMax = 210.0;
+  static const enrollmentBannerSkeleton = 300.0;
+  static const enrollmentBannerOvertitleSpacing = 1.6;
+
+  static const stackedChartMinHeight = 200.0;
+  static const stackedChartLineWidth = 2.0;
+  static const stackedChartPointRadius = 3.5;
+  static const stackedChartPointStroke = 1.5;
+  static const stackedChartLabelGap = 4.0;
+  static const stackedChartAxisGap = 8.0;
+  static const stackedChartAccentHeight = 3.0;
+  static const stackedChartTooltipMaxWidth = 220.0;
+  static const stackedChartHoverAlpha = 0.35;
+  static const stackedChartAreaAlpha = 0.16;
+  static const stackedChartFirstLineLabelAlpha = 0.7;
+
+  // Barre en miroir filles | garçons (MirrorBar).
+  static const mirrorBarHeight = 18.0;
+  static const mirrorBarRadius = 6.0;
+  static const mirrorBarLabelGap = 6.0;
+  static const mirrorBarCompactHalfWidth = 12.0;
+  static const mirrorBarFadeAlpha = 0.55;
+  static const mirrorBarAxisGap = 2.0;
+  static const mirrorBarAxisRadius = 2.0;
+
   static const enrollmentStatsChartBottomTitleHeight = 28.0;
   static const enrollmentStatsChartVerticalLabelMaxExtent = 84.0;
   static const enrollmentStatsPeriodFilterHeight = 38.0;

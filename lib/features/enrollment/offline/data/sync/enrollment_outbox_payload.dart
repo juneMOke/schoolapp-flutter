@@ -185,6 +185,12 @@ class EnrollmentPayload {
   /// montant ne change.
   final List<String> reductionCodes;
 
+  /// L'instant de la confirmation au guichet (ISO-8601 UTC), figé avec la
+  /// commande. Le serveur le retient à la création seulement et le borne à la
+  /// réception (TDB v2, contrat §1). Absent des payloads écrits avant le
+  /// palier v200 : l'heure de ces inscriptions reste inconnue.
+  final String? recordedAt;
+
   const EnrollmentPayload({
     required this.id,
     required this.enrollmentType,
@@ -206,6 +212,7 @@ class EnrollmentPayload {
     this.transferReason,
     this.cancellationReason,
     this.reductionCodes = const [],
+    this.recordedAt,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -233,6 +240,7 @@ class EnrollmentPayload {
     // requête réseau qui en dérive dirait « retire tout » à un serveur qui,
     // aujourd'hui, ne connaît pas encore le champ.
     if (reductionCodes.isNotEmpty) 'reductionCodes': reductionCodes,
+    'recordedAt': ?recordedAt,
   };
 
   factory EnrollmentPayload.fromJson(Map<String, dynamic> j) =>
@@ -273,6 +281,7 @@ class EnrollmentPayload {
               in (j['reductionCodes'] as List<dynamic>? ?? const []))
             if (code is String) code,
         ],
+        recordedAt: j['recordedAt'] as String?,
       );
 }
 

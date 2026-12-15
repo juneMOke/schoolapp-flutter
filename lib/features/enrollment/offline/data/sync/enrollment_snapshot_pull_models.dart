@@ -122,6 +122,10 @@ class EnrollmentSnapshotDto {
 
   final String? updatedAt; // ISO-8601 (LWW), optionnel au contrat
 
+  /// L'instant du guichet retenu par le serveur (TDB v2, contrat §1) ;
+  /// `null` pour une inscription confirmée avant le champ.
+  final String? recordedAt;
+
   const EnrollmentSnapshotDto({
     required this.id,
     required this.studentId,
@@ -150,6 +154,7 @@ class EnrollmentSnapshotDto {
     this.medicalNotes,
     this.cancellationReason,
     this.updatedAt,
+    this.recordedAt,
   });
 
   factory EnrollmentSnapshotDto.fromJson(Map<String, dynamic> j) =>
@@ -189,6 +194,7 @@ class EnrollmentSnapshotDto {
         // Hors du repli sur la liste vide, comme les sections du bundle : ici
         // aussi c'est la distinction qui décide d'écrire ou de se taire.
         updatedAt: j['updatedAt'] as String?,
+        recordedAt: j['recordedAt'] as String?,
       );
 }
 

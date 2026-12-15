@@ -4623,7 +4623,6 @@
   "documentViewerActionFailed": "L'action n'a pas pu aboutir sur cet appareil.",
   "documentViewerRenderFailedTitle": "Aperçu indisponible",
   "documentViewerRenderFailedMessage": "Le document est bien là, mais cet appareil n'a pas pu en afficher les pages. Vous pouvez tout de même l'imprimer ou le partager.",
-  "enrollmentDashboardEntriesReportTitle": "Registre des inscrits",
   "recouvrementRelanceListTitle": "Liste de relance",
   "editiqueViewerReceiptTitle": "Reçu de paiement",
   "editiqueViewerLoadingTitle": "Préparation du document…",
@@ -5782,33 +5781,6 @@
       }
     }
   },
-  "enrollmentDashboardOvertitle": "Inscriptions",
-  "enrollmentDashboardTitle": "Tableau de bord",
-  "enrollmentDashboardSubtitle": "Année scolaire {schoolYear} · au {generatedOn} · effectif inscrit, répartition par niveau et rythme d'inscription",
-  "@enrollmentDashboardSubtitle": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      },
-      "generatedOn": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardSubtitleNoYear": "Effectif inscrit, répartition par niveau et rythme d'inscription",
-  "enrollmentDashboardLoadingA11yLabel": "Chargement du tableau de bord des inscriptions",
-  "enrollmentDashboardEmptyTitle": "Aucune inscription · {window}",
-  "@enrollmentDashboardEmptyTitle": {
-    "placeholders": {
-      "window": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardEmptyWidestMessage": "C'est la fenêtre la plus large : il n'y a rien à élargir. Aucun élève n'a encore été inscrit pour cette année scolaire.",
-  "enrollmentDashboardEmptyNarrowMessage": "Élargissez la fenêtre pour voir davantage d'inscriptions, ou enregistrez une première inscription.",
-  "enrollmentDashboardEmptyOpenFirstRegistration": "Ouvrir Première inscription",
-  "enrollmentDashboardEmptySeeWholeYear": "Voir l'année entière",
   "enrollmentDashboardErrorNetworkTitle": "Pas de connexion",
   "enrollmentDashboardErrorUnauthorizedTitle": "Session expirée",
   "enrollmentDashboardErrorForbiddenTitle": "Accès refusé",
@@ -5831,147 +5803,6 @@
   "enrollmentDashboardStorageError": "Les données locales n'ont pas pu être lues.",
   "enrollmentDashboardAuthError": "L'authentification a échoué.",
   "enrollmentDashboardUnknownError": "Une erreur inattendue est survenue.",
-  "enrollmentDashboardWindowDay": "Aujourd'hui",
-  "enrollmentDashboardWindowWeek": "Cette semaine",
-  "enrollmentDashboardWindowMonth": "Ce mois",
-  "enrollmentDashboardWindowYear": "Année",
-  "enrollmentDashboardWindowCustom": "Période précise",
-  "enrollmentDashboardWindowTabsA11yLabel": "Fenêtre de temps",
-  "enrollmentDashboardRangeFromTo": "Du {from} au {to}",
-  "@enrollmentDashboardRangeFromTo": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardRangeSchoolYear": "Année scolaire {schoolYear}",
-  "@enrollmentDashboardRangeSchoolYear": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardRangeSinceOpening": "Depuis l'ouverture des inscriptions",
-  "enrollmentDashboardRangeFieldFrom": "Du",
-  "enrollmentDashboardRangeFieldTo": "Au",
-  "enrollmentDashboardHeadcountOvertitle": "Élèves inscrits · toujours présents",
-  "enrollmentDashboardHeadcountCaption": "{count, plural, =1{élève · année {schoolYear}} other{élèves · année {schoolYear}}}",
-  "@enrollmentDashboardHeadcountCaption": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardHeadcountExclusion": "Total cumulé depuis l'ouverture des inscriptions, hors demandes en ligne non validées",
-  "enrollmentDashboardHeadcountA11yLabel": "{count, plural, =0{Aucun élève inscrit} =1{1 élève inscrit} other{{count} élèves inscrits}}",
-  "@enrollmentDashboardHeadcountA11yLabel": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardKpiEnrollments": "Inscriptions · {window}",
-  "@enrollmentDashboardKpiEnrollments": {
-    "placeholders": {
-      "window": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardKpiEnrollmentsSubline": "Élèves enregistrés sur la fenêtre choisie",
-  "enrollmentDashboardKpiFirst": "Premières inscriptions",
-  "enrollmentDashboardKpiFirstSubline": "{percent} % des inscriptions de la période · élèves venus de l'extérieur",
-  "@enrollmentDashboardKpiFirstSubline": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardKpiRe": "Réinscriptions",
-  "enrollmentDashboardKpiReSubline": "{percent} % des inscriptions de la période · élèves déjà connus",
-  "@enrollmentDashboardKpiReSubline": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardKpiPre": "Pré-inscriptions en attente",
-  "enrollmentDashboardKpiPreSubline": "Demandes reçues en ligne, à vérifier puis valider",
-  "enrollmentDashboardKpiNoneOnWindow": "Aucune sur la période",
-  "enrollmentDashboardKpiNoOnlineRequest": "Aucune demande en ligne à traiter",
-  "enrollmentDashboardKpiNote": "Une pré-inscription validée devient une première inscription à la date de validation.",
-  "enrollmentDashboardPaceTitle": "Rythme d'inscription",
-  "enrollmentDashboardPaceEmpty": "Aucune inscription sur cette fenêtre.",
-  "enrollmentDashboardPaceA11yLabel": "Rythme d'inscription, {count} barres",
-  "@enrollmentDashboardPaceA11yLabel": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardStudentsCount": "{count, plural, =0{0 élève} =1{1 élève} other{{count} élèves}}",
-  "@enrollmentDashboardStudentsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardGenderTitle": "Filles / Garçons",
-  "enrollmentDashboardSubtitleDay": "du jour",
-  "enrollmentDashboardSubtitlePeriod": "de la période",
-  "enrollmentDashboardGenderGirls": "Filles",
-  "enrollmentDashboardGenderBoys": "Garçons",
-  "enrollmentDashboardGenderOther": "Autre",
-  "enrollmentDashboardNothingToSplitInProgress": "{count, plural, =1{1 dossier est en cours} other{{count} dossiers sont en cours}} : aucune inscription n'est encore finalisée sur cette fenêtre, il n'y a donc rien à répartir pour l'instant.",
-  "@enrollmentDashboardNothingToSplitInProgress": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardNothingToSplit": "Aucune inscription finalisée sur cette fenêtre : il n'y a rien à répartir.",
-  "enrollmentDashboardGenderHint": "{count, plural, =0{Aucun inscrit {scope}} =1{Sur l'unique inscrit {scope}} other{Sur les {count} inscrits {scope}}}",
-  "@enrollmentDashboardGenderHint": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "scope": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardTypeHint": "Extérieur contre cohorte déjà scolarisée",
-  "enrollmentDashboardGenderNote": "{windowShare} % de filles sur la fenêtre, {totalShare} % sur l'effectif complet. Le second chiffre évite de surinterpréter un petit échantillon.",
-  "@enrollmentDashboardGenderNote": {
-    "placeholders": {
-      "windowShare": {
-        "type": "int"
-      },
-      "totalShare": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardTypeTitle": "Par type",
-  "enrollmentDashboardTypeFirst": "Première inscription",
-  "enrollmentDashboardTypeRe": "Réinscription",
-  "enrollmentDashboardTypeNote": "Seules les premières inscriptions font croître l'effectif ; les réinscriptions le reconduisent.",
   "enrollmentDashboardLevelTitle": "Répartition par niveau",
   "enrollmentDashboardLevelSubtitle": "Où sont allés les élèves inscrits {when}",
   "@enrollmentDashboardLevelSubtitle": {
@@ -5989,166 +5820,8 @@
       }
     }
   },
-  "enrollmentDashboardLevelEmpty": "Aucun niveau n'a reçu d'inscription sur cette fenêtre.",
   "enrollmentDashboardLevelToday": "aujourd'hui",
   "enrollmentDashboardCycleTitle": "Par cycle",
-  "enrollmentDashboardInsightsTitle": "Lectures & alertes",
-  "enrollmentDashboardInsightPeakDay": "Jour le plus fort",
-  "enrollmentDashboardInsightPeakWeek": "Semaine la plus forte",
-  "enrollmentDashboardInsightPeakMonth": "Mois le plus fort",
-  "enrollmentDashboardInsightPeakBody": "{label} — {count}",
-  "@enrollmentDashboardInsightPeakBody": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardInsightParityTitle": "Parité",
-  "enrollmentDashboardInsightParityBalanced": "{share} % de filles : la répartition est équilibrée.",
-  "@enrollmentDashboardInsightParityBalanced": {
-    "placeholders": {
-      "share": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardInsightParitySkewed": "{share} % de filles : la répartition penche d'un côté.",
-  "@enrollmentDashboardInsightParitySkewed": {
-    "placeholders": {
-      "share": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardInsightPreTitle": "Demandes en ligne à traiter",
-  "enrollmentDashboardInsightPreBody": "{count, plural, =1{1 demande attend une vérification.} other{{count} demandes attendent une vérification.}}",
-  "@enrollmentDashboardInsightPreBody": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardInsightPreAction": "Ouvrir les pré-inscriptions",
-  "enrollmentDashboardEntriesTitle": "Liste nominative des inscrits",
-  "enrollmentDashboardEntriesSubtitleDay": "Élèves inscrits le {day}",
-  "@enrollmentDashboardEntriesSubtitleDay": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesSubtitleWeek": "Élèves inscrits cette semaine",
-  "enrollmentDashboardEntriesSubtitleMonth": "Élèves inscrits ce mois-ci",
-  "enrollmentDashboardEntriesSubtitleYear": "Élèves inscrits sur l'année scolaire {schoolYear}",
-  "@enrollmentDashboardEntriesSubtitleYear": {
-    "description": "Fenêtre « année » : la liste s'y borne par année scolaire et non par dates — un dossier antidaté en fait partie. On nomme donc l'année, jamais deux bornes que la liste ne respecterait pas.",
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesSubtitleSinceOpening": "Élèves inscrits depuis l'ouverture des inscriptions",
-  "enrollmentDashboardEntriesSubtitleRange": "Élèves inscrits du {from} au {to}",
-  "@enrollmentDashboardEntriesSubtitleRange": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesColumnHour": "Heure",
-  "enrollmentDashboardEntriesColumnDate": "Date",
-  "@enrollmentDashboardEntriesColumnDate": {
-    "description": "Remplace la colonne Heure dès que la fenêtre dépasse une journée : l'heure seule ne situerait plus la ligne."
-  },
-  "enrollmentDashboardEntriesColumnStudent": "Élève",
-  "enrollmentDashboardEntriesColumnLevel": "Niveau",
-  "enrollmentDashboardEntriesColumnType": "Type",
-  "enrollmentDashboardEntriesColumnRecordedBy": "Enregistré par",
-  "enrollmentDashboardEntriesUnit": "inscription",
-  "enrollmentDashboardEntriesCount": "{count, plural, =1{1 inscription} other{{count} inscriptions}}",
-  "@enrollmentDashboardEntriesCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesUnknownAgent": "—",
-  "enrollmentDashboardEntriesNoHour": "—",
-  "enrollmentDashboardEntriesLoading": "Chargement de la liste des inscrits",
-  "enrollmentDashboardEntriesEmpty": "Aucune inscription enregistrée sur cette période.",
-  "enrollmentDashboardEntriesForbidden": "Vous n'avez pas le droit de consulter la liste nominative. Le pilotage reste accessible.",
-  "enrollmentDashboardEntriesError": "La liste des inscrits n'a pas pu être chargée.",
-  "enrollmentDashboardEntriesReportTooltip": "Télécharger la liste des inscrits de la période en PDF",
-  "enrollmentDashboardEntriesReportPreparing": "Préparation…",
-  "enrollmentDashboardEntriesReportWaiting": "Patientez…",
-  "enrollmentDashboardEntriesReportBusy": "{seconds, plural, one{Un document est déjà en préparation. Réessayez dans {seconds} seconde.} other{Un document est déjà en préparation. Réessayez dans {seconds} secondes.}}",
-  "@enrollmentDashboardEntriesReportBusy": {
-    "description": "Le 429 du serveur : il ne compose qu'un document long à la fois, file partagée avec la caisse et la relance. La phrase n'accuse pas l'utilisateur — le rendu en cours peut être celui de quelqu'un d'autre.",
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesReportForbidden": "La liste nominative demande le droit de lecture des inscriptions.",
-  "enrollmentDashboardEntriesReportTooLarge": "Cette période compte {lines} inscriptions ; le document est plafonné à {cap}. Resserrez la période.",
-  "@enrollmentDashboardEntriesReportTooLarge": {
-    "description": "Le refus de plafond, écrit AVEC NOS MOTS et SES CHIFFRES : reconnu au `detailCode` REPORT_LINE_CAP, les deux nombres lus dans `details`. Aucune issue CSV n'est proposée — la liste nominative des inscriptions n'a pas d'export.",
-    "placeholders": {
-      "lines": {
-        "type": "int"
-      },
-      "cap": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesReportFailed": "Le document n'a pas pu être produit.",
-  "enrollmentDashboardExportPdf": "PDF",
-  "enrollmentDashboardExportPdfTooltip": "Exporter la répartition par niveau en PDF",
-  "enrollmentDashboardPdfOvertitle": "ETEELO CONNECT · Inscriptions",
-  "enrollmentDashboardPdfTitle": "Répartition par niveau",
-  "enrollmentDashboardPdfSubtitle": "Année scolaire {schoolYear} · au {generatedOn}",
-  "@enrollmentDashboardPdfSubtitle": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      },
-      "generatedOn": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardPdfFooter": "{rowCount, plural, =1{1 niveau} other{{rowCount} niveaux}} · année scolaire {schoolYear} · généré le {generatedOn}",
-  "@enrollmentDashboardPdfFooter": {
-    "placeholders": {
-      "rowCount": {
-        "type": "int"
-      },
-      "schoolYear": {
-        "type": "String"
-      },
-      "generatedOn": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardPdfColumnLevel": "Niveau",
-  "enrollmentDashboardPdfColumnCycle": "Cycle",
-  "enrollmentDashboardPdfColumnCount": "Inscrits",
-  "enrollmentDashboardPdfFailed": "L'export PDF n'a pas abouti. Réessayez.",
   "recouvrementFeePickerLabel": "Frais retenus",
   "@recouvrementFeePickerLabel": {
     "description": "Titre du sélecteur de frais du tableau de bord Recouvrement"
@@ -10215,10 +9888,6 @@
   "suspendedSectionSubtitle": "Hors effectif des classes tant qu'ils ne sont pas réactivés.",
   "suspendedMemberLine": "{firstName} · {classroom} · depuis le {date}",
   "@suspendedMemberLine": {"placeholders": {"firstName": {"type": "String"}, "classroom": {"type": "String"}, "date": {"type": "DateTime", "format": "yMMMMd"}}},
-  "suspensionInsightTitle": "Élèves désactivés",
-  "suspensionInsightBody": "{count, plural, =1{1 élève est temporairement désactivé : toujours inscrit, mais hors effectif, appels, notes et recouvrement.} other{{count} élèves sont temporairement désactivés : toujours inscrits, mais hors effectif, appels, notes et recouvrement.}}",
-  "@suspensionInsightBody": {"placeholders": {"count": {"type": "int"}}},
-  "suspensionInsightAction": "Gérer les élèves désactivés",
   "editiqueViewerSheetTitle": "Fiche d'inscription",
   "documentsHintSheet": "Le dossier d'inscription signé : identité, scolarité, tuteurs et frais. Une seule fiche en vigueur ; une correction du dossier en scelle une nouvelle.",
   "enrollmentSheetAction": "Fiche d'inscription",
@@ -13354,82 +13023,12 @@
   "adjournedManageSave": "Enregistrer",
   "adjournedManageNoLink": "Lien vers l'inscription de l'an dernier indisponible : synchronisez l'appareil.",
   "adjournedManageSaved": "Ajournés enregistrés.",
-  "tdbIncompleteTitle": "Dossiers à compléter",
-  "tdbIncompleteBody": "{count, plural, =1{1 élève est inscrit avec un dossier « à compléter »} other{{count} élèves sont inscrits avec un dossier « à compléter »}} (prénom, adresse, année précédente ou tuteur manquant). Ils sont facturés normalement ; sans tuteur, ni relance ni portail parent.",
-  "@tdbIncompleteBody": {"placeholders": {"count": {"type": "int"}}},
-  "tdbIncompleteAction": "Voir les dossiers à compléter",
-  "tdbArrearsTitle": "Élèves avec arriérés",
-  "tdbArrearsBody": "{count, plural, =1{1 élève de {year} doit encore {amount} au total.} other{{count} élèves de {year} doivent encore {amount} au total.}} Les arriérés ne bloquent pas la réinscription : c'est la base des relances de début d'année.",
-  "@tdbArrearsBody": {"placeholders": {"count": {"type": "int"}, "year": {"type": "String"}, "amount": {"type": "String"}}},
-  "tdbArrearsAction": "Voir les élèves avec arriérés",
-  "tdbHeadcountDeactivated": "{count, plural, =1{dont 1 désactivé temporairement} other{dont {count} désactivés temporairement}}",
-  "@tdbHeadcountDeactivated": {"placeholders": {"count": {"type": "int"}}},
-  "tdbKpiNewStudents": "Nouveaux élèves",
-  "tdbKpiFormerStudents": "Anciens élèves",
-  "tdbSourceModule": "d'après le module Réinscription",
-  "tdbSourceCheckbox": "d'après la case « Ancien élève » cochée en première inscription",
-  "dirTitle": "Liste nominative",
-  "dirSubtitle": "{count, plural, =1{1 élève} other{{count} élèves}} · année {year}",
-  "@dirSubtitle": {"placeholders": {"count": {"type": "int"}, "year": {"type": "String"}}},
-  "dirSearchLabel": "Rechercher un élève",
-  "dirSearchHint": "Nom, post-nom ou prénom",
-  "dirFilterClass": "Classe",
-  "dirFilterType": "Type",
-  "dirFilterGender": "Sexe",
-  "dirFilterDossier": "Dossier",
-  "dirFilterArrears": "Arriérés",
-  "dirAll": "Tous",
-  "dirAllFeminine": "Toutes",
   "dirTypeNew": "Nouvel élève",
   "dirTypeFormer": "Ancien élève",
-  "dirGenderFemale": "Fille",
-  "dirGenderMale": "Garçon",
-  "dirDossierComplete": "Complet",
-  "dirDossierIncomplete": "À compléter",
-  "dirDossierDeactivated": "Désactivé",
-  "dirDossierNoGuardian": "Aucun tuteur",
-  "dirNoGuardian": "Aucun tuteur",
-  "dirUnassigned": "Non affecté",
-  "dirColStudent": "Élève",
-  "dirColClass": "Classe",
-  "dirColType": "Type",
-  "dirColGuardian": "Tuteur",
-  "dirColDossier": "Dossier",
-  "dirEmpty": "Aucun élève ne correspond à ces critères. Retirez un filtre ou élargissez la fenêtre de temps.",
-  "dirReset": "Réinitialiser",
-  "dirPageRange": "{from}–{to} sur {total} élèves",
-  "@dirPageRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "total": {"type": "int"}}},
   "dirPrevious": "Page précédente",
   "dirNext": "Page suivante",
   "dirExportPdf": "PDF",
   "dirExportExcel": "Excel",
-  "dirExportTitle": "Liste nominative",
-  "dirErrorNetworkTitle": "Liste indisponible hors connexion",
-  "dirErrorNetworkMessage": "La liste nominative est calculée par le serveur. Vérifiez votre connexion, puis réessayez.",
-  "dirErrorForbiddenTitle": "Accès refusé",
-  "dirErrorForbiddenMessage": "Votre profil ne permet pas de consulter cette liste. Contactez l'administrateur.",
-  "dirErrorServerTitle": "La liste n'a pas pu être chargée",
-  "dirErrorServerMessage": "Une erreur est survenue côté serveur. Réessayez dans un instant.",
-  "dirRetry": "Réessayer",
-  "reinscTitle": "Réinscription des anciens élèves",
-  "reinscSubtitle": "Élèves de {previous} attendus · hors dernière classe de l'école",
-  "@reinscSubtitle": {"placeholders": {"previous": {"type": "String"}}},
-  "reinscRate": "{rate} % · taux de réinscription",
-  "@reinscRate": {"placeholders": {"rate": {"type": "int"}}},
-  "reinscReenrolled": "Réinscrits",
-  "reinscReenrolledOf": "sur {expected} élèves attendus",
-  "@reinscReenrolledOf": {"placeholders": {"expected": {"type": "int"}}},
-  "reinscPending": "Pas encore réinscrits",
-  "reinscNotReenrolled": "Non réinscrits",
-  "reinscAdjourned": "Ajournés",
-  "reinscAdjournedHint": "seconde session en attente · comptés à part",
-  "reinscDeadlineNote": "Le {date}, les élèves encore en attente passeront automatiquement au statut « Non réinscrit » (distinct de « Désactivé »). Les ajournés n'y passent pas tant que la seconde session n'est pas tranchée.",
-  "@reinscDeadlineNote": {"placeholders": {"date": {"type": "String"}}},
-  "reinscDeadlinePassed": "Depuis le {date}, les élèves non revenus sont « Non réinscrits » (distinct de « Désactivé »).",
-  "@reinscDeadlinePassed": {"placeholders": {"date": {"type": "String"}}},
-  "reinscOpen": "Ouvrir la Réinscription",
-  "reinscPendingExcel": "Élèves en attente · Excel",
-  "reinscPendingExportTitle": "Réinscription en attente",
   "guardianPhonesTitle": "Téléphones",
   "guardianPhonesCount": "{count} sur 3",
   "@guardianPhonesCount": {"placeholders": {"count": {"type": "int"}}},
@@ -13476,10 +13075,6 @@
   "remapDone": "Dossier rattaché : il repart vers le serveur.",
   "remapAlreadyEnrolled": "Cet élève a déjà son dossier de l'année sur la tablette : ouvrez-le et réactivez-le s'il est désactivé.",
   "remapFailed": "Le rattachement n'a pas pu être enregistré. Réessayez.",
-  "reinscDeadlineEdit": "Modifier la date",
-  "reinscDeadlineHelp": "Date du passage en « Non réinscrit »",
-  "reinscDeadlineSaved": "Date enregistrée.",
-  "reinscDeadlineFailed": "La date n'a pas pu être enregistrée. Vérifiez votre connexion, puis réessayez.",
   "attachmentsStepTitle": "Pièces",
   "attachmentsStepCardTitle": "Pièces jointes",
   "attachmentsStepSubtitle": "Acte de naissance, bulletins et autres pièces du dossier",
@@ -13505,8 +13100,6 @@
   "attachmentsTabletHint": "Sur tablette, « Photographier » ouvre l'appareil photo ; « Choisir un fichier » ouvre les fichiers déjà enregistrés.",
   "attachmentsNotProvided": "Non fournie",
   "attachmentsPdf": "PDF",
-  "dirErrorBusyTitle": "Un autre document est en cours de rendu",
-  "dirErrorBusyMessage": "Le serveur compose un document à la fois. Réessayez dans un instant.",
   "optionalFieldLabel": "{label} (facultatif)",
   "@optionalFieldLabel": {"placeholders": {"label": {"type": "String"}}},
   "addressUnknownFeminine": "Inconnue",
@@ -13528,25 +13121,6 @@
   "attachmentsRefusedLevelQuota": "Plafond atteint : 10 Mo de bulletins pour cette classe. Retirez un bulletin.",
   "attachmentsRefusedPerLevel": "Cette classe a déjà 5 bulletins. Retirez-en un.",
   "attachmentsRefusedLevel": "La classe de ce bulletin n'est pas reconnue. Retirez-le et ajoutez-le de nouveau.",
-  "enrollmentDashboardDistributionTitle": "Répartition par cycle et niveau",
-  "enrollmentDashboardDistributionSubtitle": "{when} · {cycles}, {levels}",
-  "@enrollmentDashboardDistributionSubtitle": {"placeholders": {"when": {"type": "String"}, "cycles": {"type": "String"}, "levels": {"type": "String"}}},
-  "enrollmentDashboardDistributionCycles": "{count, plural, =1{1 cycle} other{{count} cycles}}",
-  "@enrollmentDashboardDistributionCycles": {"placeholders": {"count": {"type": "int"}}},
-  "enrollmentDashboardDistributionLevels": "{count, plural, =1{1 niveau} other{{count} niveaux}}",
-  "@enrollmentDashboardDistributionLevels": {"placeholders": {"count": {"type": "int"}}},
-  "enrollmentDashboardDistributionToday": "Inscrits du jour",
-  "enrollmentDashboardDistributionPeriod": "Inscrits sur la période",
-  "enrollmentDashboardCycleShare": "{students} · {percent} % du total",
-  "@enrollmentDashboardCycleShare": {"placeholders": {"students": {"type": "String"}, "percent": {"type": "int"}}},
-  "enrollmentDashboardLevelShareOfCycle": "{percent} % du cycle",
-  "@enrollmentDashboardLevelShareOfCycle": {"placeholders": {"percent": {"type": "int"}}},
-  "enrollmentDashboardCycleCollapse": "Replier {cycle}",
-  "@enrollmentDashboardCycleCollapse": {"placeholders": {"cycle": {"type": "String"}}},
-  "enrollmentDashboardCycleExpand": "Déplier {cycle}",
-  "@enrollmentDashboardCycleExpand": {"placeholders": {"cycle": {"type": "String"}}},
-  "dirExportNote": "L'export Excel reprend la liste filtrée, colonnes : Nom · Post-nom · Prénom, Classe, Cycle, Sexe, Type, Date d'inscription, Tuteur, Téléphone principal, Dossier.",
-  "dirExportNoteWithArrears": "L'export Excel reprend la liste filtrée, colonnes : Nom · Post-nom · Prénom, Classe, Cycle, Sexe, Type, Date d'inscription, Tuteur, Téléphone principal, Dossier, Arriéré.",
   "paginationGoToPage": "Aller à la page {page}",
   "@paginationGoToPage": {"placeholders": {"page": {"type": "int"}}},
   "paginationCurrentPage": "Page {page}, page actuelle",
@@ -15104,5 +14678,321 @@
   "bulletinsPrintTooMany": "Imprimez au plus {max} bulletins à la fois, ou toute la classe.",
   "@bulletinsPrintTooMany": {"placeholders": {"max": {"type": "int"}}},
   "bulletinsNoCourseTitle": "Aucun cours au barème",
-  "bulletinsNoCourseMessage": "Le barème de cette classe ne compte aucun cours : ses bulletins ne peuvent pas être composés."
+  "bulletinsNoCourseMessage": "Le barème de cette classe ne compte aucun cours : ses bulletins ne peuvent pas être composés.",
+  "insTdbOvertitle": "Inscriptions · année scolaire {year}",
+  "@insTdbOvertitle": {"placeholders": {"year": {"type": "String"}}},
+  "insTdbHeadcountUnit": "{count, plural, =0{élèves inscrits} =1{élève inscrit} other{élèves inscrits}}",
+  "@insTdbHeadcountUnit": {"placeholders": {"count": {"type": "int"}}},
+  "insTdbAddedToday": "+{count} aujourd’hui",
+  "@insTdbAddedToday": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbAddedWeek": "+{count} cette semaine",
+  "@insTdbAddedWeek": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbAsOf": "au {date}",
+  "@insTdbAsOf": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbGaugeGirls": "Filles",
+  "insTdbGaugeGirlsDetail": "{girlsCount, plural, =0{0 fille} =1{1 fille} other{{girls} filles}} · {boysCount, plural, =0{0 garçon} =1{1 garçon} other{{boys} garçons}}",
+  "@insTdbGaugeGirlsDetail": {"placeholders": {"girlsCount": {"type": "int"}, "boysCount": {"type": "int"}, "girls": {"type": "String"}, "boys": {"type": "String"}}},
+  "insTdbGaugeNew": "Nouveaux élèves",
+  "insTdbGaugeNewDetail": "{newCount} nouveaux · {former} anciens",
+  "@insTdbGaugeNewDetail": {"placeholders": {"newCount": {"type": "String"}, "former": {"type": "String"}}},
+  "insTdbGaugeComplete": "Dossiers complets",
+  "insTdbGaugeCompleteDetail": "{count, plural, =0{aucun dossier à compléter} =1{1 dossier à compléter} other{{shown} dossiers à compléter}}",
+  "@insTdbGaugeCompleteDetail": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbPercent": "{value} %",
+  "@insTdbPercent": {"placeholders": {"value": {"type": "String"}}},
+  "insTdbBannerA11y": "{count} élèves inscrits pour l’année {year}, au {date}. {girls} % de filles, {newPercent} % de nouveaux élèves, {complete} % de dossiers complets.",
+  "@insTdbBannerA11y": {"placeholders": {"count": {"type": "String"}, "year": {"type": "String"}, "date": {"type": "String"}, "girls": {"type": "int"}, "newPercent": {"type": "int"}, "complete": {"type": "int"}}},
+  "insTdbOffline": "Hors ligne · chiffres du {date} à {time}. Les exports attendent le réseau.",
+  "@insTdbOffline": {"placeholders": {"date": {"type": "String"}, "time": {"type": "String"}}},
+  "insTdbTabOverview": "Vue d’ensemble",
+  "insTdbTabOverviewShort": "Ensemble",
+  "insTdbTabStudents": "Élèves",
+  "insTdbTabReenrollment": "Réinscription",
+  "insTdbTabsLabel": "Sections du tableau de bord",
+  "insTdbRefreshFailed": "Le tableau de bord n’a pas pu être relu ; les chiffres affichés sont ceux d’avant.",
+  "insTdbToProcessTitle": "À traiter",
+  "insTdbToProcessSubtitle": "{count, plural, =1{1 point. Touchez-le pour voir les élèves concernés.} other{{count} points, du plus urgent au moins urgent. Touchez un point pour voir les élèves concernés.}}",
+  "@insTdbToProcessSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "insTdbNothingToProcess": "Rien à traiter : tous les dossiers sont complets.",
+  "insTdbPointNoGuardian": "{count, plural, =1{1 élève sans tuteur} other{{shown} élèves sans tuteur}}",
+  "@insTdbPointNoGuardian": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbPointNoGuardianDetail": "Aucun numéro : ni relance des paiements, ni portail parent.",
+  "insTdbPointReenrollment": "{count, plural, =1{1 élève de {year} pas encore réinscrit} other{{shown} élèves de {year} pas encore réinscrits}}",
+  "@insTdbPointReenrollment": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}, "year": {"type": "String"}}},
+  "insTdbPointReenrollmentDetail": "Passage automatique en « Non réinscrit » le {date}, {days, plural, =0{aujourd’hui} =1{demain} other{dans {days} jours}}.",
+  "@insTdbPointReenrollmentDetail": {"placeholders": {"date": {"type": "String"}, "days": {"type": "int"}}},
+  "insTdbPointReenrollmentNoDate": "Élèves de l’an dernier pas encore revenus.",
+  "insTdbPointIncomplete": "{count, plural, =1{1 dossier à compléter} other{{shown} dossiers à compléter}}",
+  "@insTdbPointIncomplete": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbPointIncompleteDetail": "Il manque : {list}. Ces élèves sont facturés normalement.",
+  "@insTdbPointIncompleteDetail": {"placeholders": {"list": {"type": "String"}}},
+  "insTdbGapInline": "{label} ({count})",
+  "@insTdbGapInline": {"placeholders": {"label": {"type": "String"}, "count": {"type": "String"}}},
+  "insTdbGapGuardianInline": "tuteur",
+  "insTdbGapAddressInline": "adresse",
+  "insTdbGapPreviousYearInline": "année précédente",
+  "insTdbGapFirstNameInline": "prénom",
+  "insTdbGapGuardian": "Tuteur",
+  "insTdbGapGuardianHint": "aucun tuteur avec un numéro valide",
+  "insTdbGapAddress": "Adresse",
+  "insTdbGapAddressHint": "commune ou quartier manquant",
+  "insTdbGapPreviousYear": "Année précédente",
+  "insTdbGapPreviousYearHint": "école et classe de l’an dernier",
+  "insTdbGapFirstName": "Prénom",
+  "insTdbGapFirstNameHint": "prénom de l’élève",
+  "insTdbPointDrafts": "{count, plural, =1{1 inscription commencée sur cet appareil, pas encore confirmée} other{{shown} inscriptions commencées sur cet appareil, pas encore confirmées}}",
+  "@insTdbPointDrafts": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbPointDraftsDetail": "Brouillons à terminer dans Première inscription. Ces élèves ne comptent pas encore dans l’effectif.",
+  "insTdbPointArrears": "{count, plural, =1{1 élève avec des arriérés de {year}} other{{shown} élèves avec des arriérés de {year}}}",
+  "@insTdbPointArrears": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}, "year": {"type": "String"}}},
+  "insTdbPointArrearsDetail": "{amounts} au total. Les arriérés ne bloquent pas la réinscription.",
+  "@insTdbPointArrearsDetail": {"placeholders": {"amounts": {"type": "String"}}},
+  "insTdbLastYear": "l’an dernier",
+  "insTdbPointDeactivated": "{count, plural, =1{1 élève désactivé} other{{shown} élèves désactivés}}",
+  "@insTdbPointDeactivated": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbPointDeactivatedDetail": "Toujours inscrits, mais hors appels, notes et facturation à venir.",
+  "insTdbSeeStudents": "Voir les élèves",
+  "insTdbSeeFiles": "Voir les dossiers",
+  "insTdbSeeDrafts": "Voir les brouillons",
+  "insTdbSeeReenrollment": "Voir la réinscription",
+  "insTdbMissingShow": "Ce qui manque, en détail",
+  "insTdbMissingHide": "Masquer le détail",
+  "insTdbMissingNote": "Un même dossier peut manquer de plusieurs informations : les nombres ne s’additionnent pas.",
+  "listDraftsShortcut": "Brouillons à terminer",
+  "insTdbClassesTitle": "Effectif par classe",
+  "insTdbClassesSubtitle": "Les {count} élèves inscrits, par cycle. Dépliez un cycle pour voir ses classes ; touchez une classe pour voir ses élèves.",
+  "@insTdbClassesSubtitle": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbExpandAll": "Tout déplier",
+  "insTdbCollapseAll": "Tout replier",
+  "insTdbColCycleClass": "Cycle et classe",
+  "insTdbColCycleClassShort": "Cycle · classe",
+  "insTdbColGirls": "Filles",
+  "insTdbColBoys": "Garçons",
+  "insTdbColTotal": "Effectif",
+  "insTdbColNew": "Nouveaux",
+  "insTdbColFormer": "Anciens",
+  "insTdbColIncomplete": "À compléter",
+  "insTdbColNoGuardian": "Sans tuteur",
+  "insTdbColArrears": "Arriérés",
+  "insTdbCycleClasses": "{count, plural, =1{1 classe} other{{count} classes}}",
+  "@insTdbCycleClasses": {"placeholders": {"count": {"type": "int"}}},
+  "insTdbCycleMeta": "{classes} · {percent} %",
+  "@insTdbCycleMeta": {"placeholders": {"classes": {"type": "String"}, "percent": {"type": "int"}}},
+  "insTdbUnassigned": "Non affectés",
+  "insTdbUnassignedHint": "élèves sans classe",
+  "insTdbSchoolTotal": "Total école",
+  "insTdbSchoolTotalShort": "École",
+  "insTdbSchoolGirls": "{count} filles · {percent} %",
+  "@insTdbSchoolGirls": {"placeholders": {"count": {"type": "String"}, "percent": {"type": "int"}}},
+  "insTdbSchoolBoys": "{count} garçons · {percent} %",
+  "@insTdbSchoolBoys": {"placeholders": {"count": {"type": "String"}, "percent": {"type": "int"}}},
+  "insTdbClassesNarrowNote": "Nouveaux, anciens et dossiers par classe : sur un écran plus large, ou dans l’export.",
+  "insTdbMirrorA11y": "{girls} filles, {boys} garçons",
+  "@insTdbMirrorA11y": {"placeholders": {"girls": {"type": "String"}, "boys": {"type": "String"}}},
+  "insTdbNone": "—",
+  "insTdbCycleA11y": "{label}, {classes}, effectif {total}",
+  "@insTdbCycleA11y": {"placeholders": {"label": {"type": "String"}, "classes": {"type": "String"}, "total": {"type": "String"}}},
+  "insTdbClassA11y": "{name}, effectif {total}. Voir ses élèves.",
+  "@insTdbClassA11y": {"placeholders": {"name": {"type": "String"}, "total": {"type": "String"}}},
+  "insTdbClassesExportRef": "Effectif par classe et par sexe",
+  "insTdbExportRefNumber": "Pièce {number}",
+  "@insTdbExportRefNumber": {"placeholders": {"number": {"type": "String"}}},
+  "insTdbExportsOffline": "Les exports attendent le réseau.",
+  "insTdbRhythmTitle": "Rythme des inscriptions",
+  "insTdbRhythmHourly": "Heure par heure, {date}",
+  "@insTdbRhythmHourly": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbRhythmDaily": "Jour par jour, du {from} au {to}",
+  "@insTdbRhythmDaily": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "insTdbRhythmWeekly": "Semaine par semaine depuis le {date}",
+  "@insTdbRhythmWeekly": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbRhythmTodayRelief": "{text} · aujourd’hui en relief",
+  "@insTdbRhythmTodayRelief": {"placeholders": {"text": {"type": "String"}}},
+  "insTdbRhythmWeekRelief": "{text} · semaine en cours en relief",
+  "@insTdbRhythmWeekRelief": {"placeholders": {"text": {"type": "String"}}},
+  "insTdbPeriodToday": "Aujourd’hui",
+  "insTdbPeriodWeek": "Cette semaine",
+  "insTdbPeriodMonth": "Ce mois",
+  "insTdbPeriodOpening": "Depuis l’ouverture",
+  "insTdbPeriodCustom": "Période précise",
+  "insTdbPeriodLabel": "Période",
+  "insTdbLegendNew": "Nouveaux élèves",
+  "insTdbLegendFormer": "Anciens élèves",
+  "insTdbLegendHeadcount": "Effectif de l’école (échelle de droite)",
+  "insTdbFigureEnrolled": "Inscrits",
+  "insTdbFigureNew": "Nouveaux",
+  "insTdbFigureFormer": "Anciens",
+  "insTdbLatestTitle": "Dernières inscriptions",
+  "insTdbLatestNew": "Nouvel élève",
+  "insTdbLatestFormer": "Ancien élève",
+  "insTdbLatestNone": "Aucune sur la période.",
+  "insTdbSeePeriod": "{count, plural, =1{Voir l’inscription de la période} other{Voir les {shown} inscriptions de la période}}",
+  "@insTdbSeePeriod": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbRhythmEmpty": "Aucune inscription sur cette période.",
+  "insTdbUnknownHour": "{count, plural, =1{1 inscription sans heure connue} other{{shown} inscriptions sans heure connue}}",
+  "@insTdbUnknownHour": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbHourLabel": "{hour}h",
+  "@insTdbHourLabel": {"placeholders": {"hour": {"type": "int"}}},
+  "insTdbTimeLabel": "{hour}h{minute}",
+  "@insTdbTimeLabel": {"placeholders": {"hour": {"type": "String"}, "minute": {"type": "String"}}},
+  "insTdbChartA11y": "Rythme des inscriptions : {count} inscriptions sur la période, effectif de l’école {headcount}.",
+  "@insTdbChartA11y": {"placeholders": {"count": {"type": "String"}, "headcount": {"type": "String"}}},
+  "insTdbTipNew": "Nouveaux : {count}",
+  "@insTdbTipNew": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbTipFormer": "Anciens : {count}",
+  "@insTdbTipFormer": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbTipHeadcount": "Effectif en fin de tranche : {count}",
+  "@insTdbTipHeadcount": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbWeekLabel": "Sem. {n}",
+  "@insTdbWeekLabel": {"placeholders": {"n": {"type": "int"}}},
+  "insTdbWeekTip": "Sem. {n} · semaine du {date}",
+  "@insTdbWeekTip": {"placeholders": {"n": {"type": "int"}, "date": {"type": "String"}}},
+  "insTdbRhythmFailed": "Le rythme n’a pas pu être lu.",
+  "insTdbRetry": "Réessayer",
+  "insTdbDayMon": "lun",
+  "insTdbDayLongMon": "lundi",
+  "insTdbDayTue": "mar",
+  "insTdbDayLongTue": "mardi",
+  "insTdbDayWed": "mer",
+  "insTdbDayLongWed": "mercredi",
+  "insTdbDayThu": "jeu",
+  "insTdbDayLongThu": "jeudi",
+  "insTdbDayFri": "ven",
+  "insTdbDayLongFri": "vendredi",
+  "insTdbDaySat": "sam",
+  "insTdbDayLongSat": "samedi",
+  "insTdbDaySun": "dim",
+  "insTdbDayLongSun": "dimanche",
+  "insTdbDayLabel": "{weekday} {day}",
+  "@insTdbDayLabel": {"placeholders": {"weekday": {"type": "String"}, "day": {"type": "int"}}},
+  "insTdbLongDayWithWeekday": "{weekday} {date}",
+  "@insTdbLongDayWithWeekday": {"placeholders": {"weekday": {"type": "String"}, "date": {"type": "String"}}},
+  "insTdbStudentsTitle": "Liste nominative",
+  "insTdbStudentsHint": "Les plus récemment inscrits d’abord · touchez un élève pour ouvrir son dossier",
+  "insTdbStudentsSubtitle": "{count, plural, =1{1 élève · les plus récemment inscrits d’abord · touchez un élève pour ouvrir son dossier} other{{shown} élèves · les plus récemment inscrits d’abord · touchez un élève pour ouvrir son dossier}}",
+  "@insTdbStudentsSubtitle": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbStudentsSubtitleOf": "{count, plural, =1{1 élève sur {total} · les plus récemment inscrits d’abord · touchez un élève pour ouvrir son dossier} other{{shown} élèves sur {total} · les plus récemment inscrits d’abord · touchez un élève pour ouvrir son dossier}}",
+  "@insTdbStudentsSubtitleOf": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}, "total": {"type": "String"}}},
+  "insTdbStudentsExportRef": "Liste nominative des inscrits",
+  "insTdbSearchLabel": "Rechercher",
+  "insTdbSearchHint": "Élève ou tuteur",
+  "insTdbFilterClass": "Classe",
+  "insTdbFilterType": "Type",
+  "insTdbFilterGender": "Sexe",
+  "insTdbFilterDossier": "Dossier",
+  "insTdbFilterMissing": "Il manque",
+  "insTdbFilterGuardian": "Tuteur",
+  "insTdbFilterArrears": "Arriérés",
+  "insTdbAll": "Tous",
+  "insTdbAllFeminine": "Toutes",
+  "insTdbGenderGirl": "Fille",
+  "insTdbGenderBoy": "Garçon",
+  "insTdbDossierComplete": "Complet",
+  "insTdbDossierIncomplete": "À compléter",
+  "insTdbDossierDeactivated": "Désactivé",
+  "insTdbGuardianWith": "Avec tuteur",
+  "insTdbGuardianWithout": "Sans tuteur",
+  "insTdbArrearsWith": "Avec arriérés",
+  "insTdbArrearsUpToDate": "À jour",
+  "insTdbChipSearch": "« {text} »",
+  "@insTdbChipSearch": {"placeholders": {"text": {"type": "String"}}},
+  "insTdbChipGirls": "Filles",
+  "insTdbChipBoys": "Garçons",
+  "insTdbChipComplete": "Dossiers complets",
+  "insTdbChipIncomplete": "Dossiers à compléter",
+  "insTdbChipDeactivated": "Élèves désactivés",
+  "insTdbChipMissing": "Il manque : {gap}",
+  "@insTdbChipMissing": {"placeholders": {"gap": {"type": "String"}}},
+  "insTdbChipToday": "Inscrits aujourd’hui",
+  "insTdbChipWeek": "Inscrits cette semaine",
+  "insTdbChipMonth": "Inscrits ce mois",
+  "insTdbChipOpening": "Inscrits depuis l’ouverture",
+  "insTdbChipPeriod": "Inscrits sur la période",
+  "insTdbChipOn": "Inscrits le {date}",
+  "@insTdbChipOn": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbChipRange": "Inscrits du {from} au {to}",
+  "@insTdbChipRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "insTdbRemoveFilter": "Retirer ce filtre",
+  "insTdbClearAll": "Tout effacer",
+  "insTdbStudentsEmpty": "Aucun élève ne correspond à ces critères. Retirez un filtre.",
+  "insTdbStudentsRange": "{from}–{to} sur {total} élèves",
+  "@insTdbStudentsRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "total": {"type": "int"}}},
+  "insTdbColStudent": "Élève",
+  "insTdbColClassroom": "Classe",
+  "insTdbColType": "Type",
+  "insTdbColGuardian": "Tuteur",
+  "insTdbColDossier": "Dossier",
+  "insTdbOpenFile": "Ouvrir le dossier de {name}",
+  "@insTdbOpenFile": {"placeholders": {"name": {"type": "String"}}},
+  "insTdbEnrolledGirl": "Fille · inscrite le {date}",
+  "@insTdbEnrolledGirl": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbEnrolledBoy": "Garçon · inscrit le {date}",
+  "@insTdbEnrolledBoy": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbEnrolledOn": "Inscrit le {date}",
+  "@insTdbEnrolledOn": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbMissingList": "Manque : {list}",
+  "@insTdbMissingList": {"placeholders": {"list": {"type": "String"}}},
+  "insTdbArrearsLine": "Arriéré : {amount}",
+  "@insTdbArrearsLine": {"placeholders": {"amount": {"type": "String"}}},
+  "insTdbNoClass": "Sans classe",
+  "insTdbReRateTitle": "Taux de réinscription",
+  "insTdbReRateSubtitle": "Anciens élèves de {previous} revenus en {current}",
+  "@insTdbReRateSubtitle": {"placeholders": {"previous": {"type": "String"}, "current": {"type": "String"}}},
+  "insTdbReCountdown": "J – {days}",
+  "@insTdbReCountdown": {"placeholders": {"days": {"type": "int"}}},
+  "insTdbReToday": "Aujourd’hui",
+  "insTdbRePassed": "Passage effectué",
+  "insTdbReCountdownText": "Le {date}, les élèves encore en attente passeront automatiquement en « Non réinscrit ». Les ajournés n’y passent pas.",
+  "@insTdbReCountdownText": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbRePassedText": "Le {date}, les élèves encore en attente sont passés en « Non réinscrit ». Les ajournés n’y sont pas passés.",
+  "@insTdbRePassedText": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbReNoDeadline": "Aucune date de passage en « Non réinscrit » n’est fixée.",
+  "insTdbReRateA11y": "{percent} % des anciens élèves réinscrits",
+  "@insTdbReRateA11y": {"placeholders": {"percent": {"type": "int"}}},
+  "insTdbReSituationsTitle": "Où en sont les anciens élèves",
+  "insTdbReSituationsSubtitle": "Chaque élève attendu est dans une seule de ces trois situations.",
+  "insTdbReExpected": "Attendus",
+  "insTdbReExpectedHint": "élèves de {previous}, hors dernière classe",
+  "@insTdbReExpectedHint": {"placeholders": {"previous": {"type": "String"}}},
+  "insTdbReReenrolled": "Réinscrits",
+  "insTdbReReenrolledHint": "{percent} % des attendus",
+  "@insTdbReReenrolledHint": {"placeholders": {"percent": {"type": "int"}}},
+  "insTdbRePending": "Pas encore réinscrits",
+  "insTdbReNotReenrolled": "Non réinscrits",
+  "insTdbReToChaseHint": "à relancer",
+  "insTdbReAdjourned": "Ajournés",
+  "insTdbReAdjournedHint": "seconde session · comptés à part",
+  "insTdbReClassesTitle": "Réinscription par classe",
+  "insTdbReClassesSubtitle": "Classe de l’an dernier, classe visée cette année. Vert dès 80 %, rouge sous 60 %. Touchez une classe pour voir ses élèves à relancer.",
+  "insTdbReClassRatio": "{reenrolled}/{expected}",
+  "@insTdbReClassRatio": {"placeholders": {"reenrolled": {"type": "int"}, "expected": {"type": "int"}}},
+  "insTdbReClassToChase": "{count} à relancer",
+  "@insTdbReClassToChase": {"placeholders": {"count": {"type": "int"}}},
+  "insTdbReClassAdjourned": "{count, plural, =1{1 ajourné} other{{count} ajournés}}",
+  "@insTdbReClassAdjourned": {"placeholders": {"count": {"type": "int"}}},
+  "insTdbReNoClass": "Sans classe l’an dernier",
+  "insTdbReClassA11y": "{from}, vers {to} : {percent} % réinscrits, {detail}",
+  "@insTdbReClassA11y": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "percent": {"type": "int"}, "detail": {"type": "String"}}},
+  "insTdbRePendingTitle": "À relancer",
+  "insTdbRePendingSubtitle": "{count, plural, =0{Aucun élève} =1{1 élève} other{{shown} élèves}} · {status}",
+  "@insTdbRePendingSubtitle": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}, "status": {"type": "String"}}},
+  "insTdbRePendingStatus": "pas encore réinscrit",
+  "insTdbReNotReenrolledStatus": "non réinscrit",
+  "insTdbRePendingInClass": "{text} · {className}",
+  "@insTdbRePendingInClass": {"placeholders": {"text": {"type": "String"}, "className": {"type": "String"}}},
+  "insTdbReOpenModule": "Ouvrir la Réinscription",
+  "insTdbRePendingPill": "Pas encore réinscrit",
+  "insTdbReNotReenrolledPill": "Non réinscrit",
+  "insTdbRePendingLine": "{level} en {year} → {target}",
+  "@insTdbRePendingLine": {"placeholders": {"level": {"type": "String"}, "year": {"type": "String"}, "target": {"type": "String"}}},
+  "insTdbRePendingLineNoTarget": "{level} en {year}",
+  "@insTdbRePendingLineNoTarget": {"placeholders": {"level": {"type": "String"}, "year": {"type": "String"}}},
+  "insTdbNoStudentsTitle": "Aucun élève inscrit pour l’instant",
+  "insTdbNoStudentsOpen": "Ouvrir Première inscription",
+  "insTdbNoStudentsBody": "Les inscriptions de l’année {year} apparaîtront ici dès la première.",
+  "@insTdbNoStudentsBody": {"placeholders": {"year": {"type": "String"}}},
+  "insTdbReNothingTitle": "Aucune réinscription à suivre",
+  "insTdbReNothingBody": "L’année précédente n’est pas encore dans Eteelo : la réinscription se suivra ici à partir de l’an prochain.",
+  "insTdbRePendingEmpty": "Aucun élève à relancer.",
+  "insTdbRePendingEmptyClass": "Aucun élève à relancer dans cette classe.",
+  "insTdbRePendingExportRef": "Élèves à relancer"
 }

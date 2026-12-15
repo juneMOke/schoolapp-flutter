@@ -4647,7 +4647,6 @@
   "documentViewerActionFailed": "This action could not be completed on this device.",
   "documentViewerRenderFailedTitle": "Preview unavailable",
   "documentViewerRenderFailedMessage": "The document is here, but this device could not display its pages. You can still print or share it.",
-  "enrollmentDashboardEntriesReportTitle": "Enrolment register",
   "recouvrementRelanceListTitle": "Reminder list",
   "editiqueViewerReceiptTitle": "Payment receipt",
   "editiqueViewerLoadingTitle": "Preparing the document…",
@@ -5796,33 +5795,6 @@
       }
     }
   },
-  "enrollmentDashboardOvertitle": "Enrolments",
-  "enrollmentDashboardTitle": "Dashboard",
-  "enrollmentDashboardSubtitle": "School year {schoolYear} · as of {generatedOn} · enrolled headcount, breakdown by level and enrolment pace",
-  "@enrollmentDashboardSubtitle": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      },
-      "generatedOn": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardSubtitleNoYear": "Enrolled headcount, breakdown by level and enrolment pace",
-  "enrollmentDashboardLoadingA11yLabel": "Loading the enrolments dashboard",
-  "enrollmentDashboardEmptyTitle": "No enrolment · {window}",
-  "@enrollmentDashboardEmptyTitle": {
-    "placeholders": {
-      "window": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardEmptyWidestMessage": "This is the widest window: there is nothing left to widen. No student has been enrolled yet for this school year.",
-  "enrollmentDashboardEmptyNarrowMessage": "Widen the window to see more enrolments, or record a first enrolment.",
-  "enrollmentDashboardEmptyOpenFirstRegistration": "Open First enrolment",
-  "enrollmentDashboardEmptySeeWholeYear": "See the whole year",
   "enrollmentDashboardErrorNetworkTitle": "No connection",
   "enrollmentDashboardErrorUnauthorizedTitle": "Session expired",
   "enrollmentDashboardErrorForbiddenTitle": "Access denied",
@@ -5845,147 +5817,6 @@
   "enrollmentDashboardStorageError": "Local data could not be read.",
   "enrollmentDashboardAuthError": "Authentication failed.",
   "enrollmentDashboardUnknownError": "An unexpected error occurred.",
-  "enrollmentDashboardWindowDay": "Today",
-  "enrollmentDashboardWindowWeek": "This week",
-  "enrollmentDashboardWindowMonth": "This month",
-  "enrollmentDashboardWindowYear": "Year",
-  "enrollmentDashboardWindowCustom": "Custom range",
-  "enrollmentDashboardWindowTabsA11yLabel": "Time window",
-  "enrollmentDashboardRangeFromTo": "From {from} to {to}",
-  "@enrollmentDashboardRangeFromTo": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardRangeSchoolYear": "School year {schoolYear}",
-  "@enrollmentDashboardRangeSchoolYear": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardRangeSinceOpening": "Since enrolments opened",
-  "enrollmentDashboardRangeFieldFrom": "From",
-  "enrollmentDashboardRangeFieldTo": "To",
-  "enrollmentDashboardHeadcountOvertitle": "Enrolled students · still present",
-  "enrollmentDashboardHeadcountCaption": "{count, plural, =1{student · year {schoolYear}} other{students · year {schoolYear}}}",
-  "@enrollmentDashboardHeadcountCaption": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardHeadcountExclusion": "Running total since enrolments opened, excluding unvalidated online requests",
-  "enrollmentDashboardHeadcountA11yLabel": "{count, plural, =0{No student enrolled} =1{1 student enrolled} other{{count} students enrolled}}",
-  "@enrollmentDashboardHeadcountA11yLabel": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardKpiEnrollments": "Enrolments · {window}",
-  "@enrollmentDashboardKpiEnrollments": {
-    "placeholders": {
-      "window": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardKpiEnrollmentsSubline": "Students recorded within the chosen window",
-  "enrollmentDashboardKpiFirst": "First enrolments",
-  "enrollmentDashboardKpiFirstSubline": "{percent}% of the period's enrolments · students from outside",
-  "@enrollmentDashboardKpiFirstSubline": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardKpiRe": "Re-enrolments",
-  "enrollmentDashboardKpiReSubline": "{percent}% of the period's enrolments · students already known",
-  "@enrollmentDashboardKpiReSubline": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardKpiPre": "Pending pre-enrolments",
-  "enrollmentDashboardKpiPreSubline": "Requests received online, to check then validate",
-  "enrollmentDashboardKpiNoneOnWindow": "None in this period",
-  "enrollmentDashboardKpiNoOnlineRequest": "No online request to handle",
-  "enrollmentDashboardKpiNote": "A validated pre-enrolment becomes a first enrolment on its validation date.",
-  "enrollmentDashboardPaceTitle": "Enrolment pace",
-  "enrollmentDashboardPaceEmpty": "No enrolment in this window.",
-  "enrollmentDashboardPaceA11yLabel": "Enrolment pace, {count} bars",
-  "@enrollmentDashboardPaceA11yLabel": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardStudentsCount": "{count, plural, =0{0 students} =1{1 student} other{{count} students}}",
-  "@enrollmentDashboardStudentsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardGenderTitle": "Girls / Boys",
-  "enrollmentDashboardSubtitleDay": "for the day",
-  "enrollmentDashboardSubtitlePeriod": "for the period",
-  "enrollmentDashboardGenderGirls": "Girls",
-  "enrollmentDashboardGenderBoys": "Boys",
-  "enrollmentDashboardGenderOther": "Other",
-  "enrollmentDashboardNothingToSplitInProgress": "{count, plural, =1{1 file is in progress} other{{count} files are in progress}}: no enrolment is finalised in this window yet, so there is nothing to split.",
-  "@enrollmentDashboardNothingToSplitInProgress": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardNothingToSplit": "No finalised enrolment in this window: there is nothing to split.",
-  "enrollmentDashboardGenderHint": "{count, plural, =0{No enrolment {scope}} =1{Out of the single enrolment {scope}} other{Out of the {count} enrolments {scope}}}",
-  "@enrollmentDashboardGenderHint": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "scope": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardTypeHint": "Newcomers versus the cohort already enrolled",
-  "enrollmentDashboardGenderNote": "{windowShare}% girls in this window, {totalShare}% across the whole headcount. The second figure guards against over-reading a small sample.",
-  "@enrollmentDashboardGenderNote": {
-    "placeholders": {
-      "windowShare": {
-        "type": "int"
-      },
-      "totalShare": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardTypeTitle": "By type",
-  "enrollmentDashboardTypeFirst": "First enrolment",
-  "enrollmentDashboardTypeRe": "Re-enrolment",
-  "enrollmentDashboardTypeNote": "Only first enrolments grow the headcount; re-enrolments carry it over.",
   "enrollmentDashboardLevelTitle": "Breakdown by level",
   "enrollmentDashboardLevelSubtitle": "Where the students enrolled {when} went",
   "@enrollmentDashboardLevelSubtitle": {
@@ -6003,160 +5834,8 @@
       }
     }
   },
-  "enrollmentDashboardLevelEmpty": "No level received an enrolment in this window.",
   "enrollmentDashboardLevelToday": "today",
   "enrollmentDashboardCycleTitle": "By cycle",
-  "enrollmentDashboardInsightsTitle": "Readings & alerts",
-  "enrollmentDashboardInsightPeakDay": "Busiest day",
-  "enrollmentDashboardInsightPeakWeek": "Busiest week",
-  "enrollmentDashboardInsightPeakMonth": "Busiest month",
-  "enrollmentDashboardInsightPeakBody": "{label} — {count}",
-  "@enrollmentDashboardInsightPeakBody": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardInsightParityTitle": "Parity",
-  "enrollmentDashboardInsightParityBalanced": "{share}% girls: the split is balanced.",
-  "@enrollmentDashboardInsightParityBalanced": {
-    "placeholders": {
-      "share": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardInsightParitySkewed": "{share}% girls: the split leans one way.",
-  "@enrollmentDashboardInsightParitySkewed": {
-    "placeholders": {
-      "share": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardInsightPreTitle": "Online requests to handle",
-  "enrollmentDashboardInsightPreBody": "{count, plural, =1{1 request is awaiting a check.} other{{count} requests are awaiting a check.}}",
-  "@enrollmentDashboardInsightPreBody": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardInsightPreAction": "Open pre-enrolments",
-  "enrollmentDashboardEntriesTitle": "Named list of enrolled students",
-  "enrollmentDashboardEntriesSubtitleDay": "Students enrolled on {day}",
-  "@enrollmentDashboardEntriesSubtitleDay": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesSubtitleWeek": "Students enrolled this week",
-  "enrollmentDashboardEntriesSubtitleMonth": "Students enrolled this month",
-  "enrollmentDashboardEntriesSubtitleYear": "Students enrolled over school year {schoolYear}",
-  "@enrollmentDashboardEntriesSubtitleYear": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesSubtitleSinceOpening": "Students enrolled since enrolment opened",
-  "enrollmentDashboardEntriesSubtitleRange": "Students enrolled from {from} to {to}",
-  "@enrollmentDashboardEntriesSubtitleRange": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesColumnHour": "Time",
-  "enrollmentDashboardEntriesColumnDate": "Date",
-  "enrollmentDashboardEntriesColumnStudent": "Student",
-  "enrollmentDashboardEntriesColumnLevel": "Level",
-  "enrollmentDashboardEntriesColumnType": "Type",
-  "enrollmentDashboardEntriesColumnRecordedBy": "Recorded by",
-  "enrollmentDashboardEntriesUnit": "enrolment",
-  "enrollmentDashboardEntriesCount": "{count, plural, =1{1 enrolment} other{{count} enrolments}}",
-  "@enrollmentDashboardEntriesCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesUnknownAgent": "—",
-  "enrollmentDashboardEntriesNoHour": "—",
-  "enrollmentDashboardEntriesLoading": "Loading the list of enrolled students",
-  "enrollmentDashboardEntriesEmpty": "No enrolment recorded over this period.",
-  "enrollmentDashboardEntriesForbidden": "You are not allowed to view the named list. Analytics remain available.",
-  "enrollmentDashboardEntriesError": "The list of enrolled students could not be loaded.",
-  "enrollmentDashboardEntriesReportTooltip": "Download the period's list of enrolled students as PDF",
-  "enrollmentDashboardEntriesReportPreparing": "Preparing…",
-  "enrollmentDashboardEntriesReportWaiting": "Please wait…",
-  "enrollmentDashboardEntriesReportBusy": "{seconds, plural, one{A document is already being prepared. Try again in 1 second.} other{A document is already being prepared. Try again in {seconds} seconds.}}",
-  "@enrollmentDashboardEntriesReportBusy": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesReportForbidden": "The named list requires the enrolment-read permission.",
-  "enrollmentDashboardEntriesReportTooLarge": "This period holds {lines} enrolments; the document is capped at {cap}. Narrow the period.",
-  "@enrollmentDashboardEntriesReportTooLarge": {
-    "placeholders": {
-      "lines": {
-        "type": "int"
-      },
-      "cap": {
-        "type": "int"
-      }
-    }
-  },
-  "enrollmentDashboardEntriesReportFailed": "The document could not be produced.",
-  "enrollmentDashboardExportPdf": "PDF",
-  "enrollmentDashboardExportPdfTooltip": "Export the breakdown by level as PDF",
-  "enrollmentDashboardPdfOvertitle": "ETEELO CONNECT · Enrolments",
-  "enrollmentDashboardPdfTitle": "Breakdown by level",
-  "enrollmentDashboardPdfSubtitle": "School year {schoolYear} · as of {generatedOn}",
-  "@enrollmentDashboardPdfSubtitle": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      },
-      "generatedOn": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardPdfFooter": "{rowCount, plural, =1{1 level} other{{rowCount} levels}} · school year {schoolYear} · generated on {generatedOn}",
-  "@enrollmentDashboardPdfFooter": {
-    "placeholders": {
-      "rowCount": {
-        "type": "int"
-      },
-      "schoolYear": {
-        "type": "String"
-      },
-      "generatedOn": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollmentDashboardPdfColumnLevel": "Level",
-  "enrollmentDashboardPdfColumnCycle": "Cycle",
-  "enrollmentDashboardPdfColumnCount": "Enrolled",
-  "enrollmentDashboardPdfFailed": "The PDF export did not complete. Try again.",
   "recouvrementFeePickerLabel": "Selected fees",
   "recouvrementFeePickerA11yLabel": "Selected fees — multiple choice, at least one",
   "recouvrementFeeChipLockedA11y": "{fee} — only selected fee, cannot be unchecked",
@@ -9711,10 +9390,6 @@
   "suspendedSectionSubtitle": "Out of the class headcount until they are reactivated.",
   "suspendedMemberLine": "{firstName} · {classroom} · since {date}",
   "@suspendedMemberLine": {"placeholders": {"firstName": {"type": "String"}, "classroom": {"type": "String"}, "date": {"type": "DateTime", "format": "yMMMMd"}}},
-  "suspensionInsightTitle": "Deactivated students",
-  "suspensionInsightBody": "{count, plural, =1{1 student is temporarily deactivated: still enrolled, but out of the headcount, roll calls, grades and debt recovery.} other{{count} students are temporarily deactivated: still enrolled, but out of the headcount, roll calls, grades and debt recovery.}}",
-  "@suspensionInsightBody": {"placeholders": {"count": {"type": "int"}}},
-  "suspensionInsightAction": "Manage deactivated students",
   "editiqueViewerSheetTitle": "Enrollment form",
   "documentsHintSheet": "The signed enrollment file: identity, schooling, guardians and fees. One form in force; correcting the file seals a new one.",
   "enrollmentSheetAction": "Enrollment form",
@@ -13283,82 +12958,12 @@
   "adjournedManageSave": "Save",
   "adjournedManageNoLink": "Link to last year's enrollment unavailable: sync the device.",
   "adjournedManageSaved": "Adjourned students saved.",
-  "tdbIncompleteTitle": "Records to complete",
-  "tdbIncompleteBody": "{count, plural, =1{1 student is enrolled with a record “to complete”} other{{count} students are enrolled with a record “to complete”}} (first name, address, previous year or guardian missing). They are billed as usual; without a guardian, no reminders and no parent portal.",
-  "@tdbIncompleteBody": {"placeholders": {"count": {"type": "int"}}},
-  "tdbIncompleteAction": "See records to complete",
-  "tdbArrearsTitle": "Students with arrears",
-  "tdbArrearsBody": "{count, plural, =1{1 student from {year} still owes {amount} in total.} other{{count} students from {year} still owe {amount} in total.}} Arrears do not block re-enrollment: they are the basis of start-of-year reminders.",
-  "@tdbArrearsBody": {"placeholders": {"count": {"type": "int"}, "year": {"type": "String"}, "amount": {"type": "String"}}},
-  "tdbArrearsAction": "See students with arrears",
-  "tdbHeadcountDeactivated": "{count, plural, =1{including 1 temporarily deactivated} other{including {count} temporarily deactivated}}",
-  "@tdbHeadcountDeactivated": {"placeholders": {"count": {"type": "int"}}},
-  "tdbKpiNewStudents": "New students",
-  "tdbKpiFormerStudents": "Former students",
-  "tdbSourceModule": "according to the Re-enrollment module",
-  "tdbSourceCheckbox": "according to the “Former student” box ticked at first enrollment",
-  "dirTitle": "Student list",
-  "dirSubtitle": "{count, plural, =1{1 student} other{{count} students}} · year {year}",
-  "@dirSubtitle": {"placeholders": {"count": {"type": "int"}, "year": {"type": "String"}}},
-  "dirSearchLabel": "Search a student",
-  "dirSearchHint": "Last name, post-name or first name",
-  "dirFilterClass": "Class",
-  "dirFilterType": "Type",
-  "dirFilterGender": "Sex",
-  "dirFilterDossier": "Record",
-  "dirFilterArrears": "Arrears",
-  "dirAll": "All",
-  "dirAllFeminine": "All",
   "dirTypeNew": "New student",
   "dirTypeFormer": "Former student",
-  "dirGenderFemale": "Girl",
-  "dirGenderMale": "Boy",
-  "dirDossierComplete": "Complete",
-  "dirDossierIncomplete": "To complete",
-  "dirDossierDeactivated": "Deactivated",
-  "dirDossierNoGuardian": "No guardian",
-  "dirNoGuardian": "No guardian",
-  "dirUnassigned": "Not assigned",
-  "dirColStudent": "Student",
-  "dirColClass": "Class",
-  "dirColType": "Type",
-  "dirColGuardian": "Guardian",
-  "dirColDossier": "Record",
-  "dirEmpty": "No student matches these criteria. Remove a filter or widen the time window.",
-  "dirReset": "Reset",
-  "dirPageRange": "{from}–{to} of {total} students",
-  "@dirPageRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "total": {"type": "int"}}},
   "dirPrevious": "Previous page",
   "dirNext": "Next page",
   "dirExportPdf": "PDF",
   "dirExportExcel": "Excel",
-  "dirExportTitle": "Student list",
-  "dirErrorNetworkTitle": "List unavailable offline",
-  "dirErrorNetworkMessage": "The student list is computed by the server. Check your connection, then try again.",
-  "dirErrorForbiddenTitle": "Access denied",
-  "dirErrorForbiddenMessage": "Your profile cannot view this list. Contact the administrator.",
-  "dirErrorServerTitle": "The list could not be loaded",
-  "dirErrorServerMessage": "A server error occurred. Try again in a moment.",
-  "dirRetry": "Try again",
-  "reinscTitle": "Re-enrollment of former students",
-  "reinscSubtitle": "Students from {previous} expected · excluding the school's last class",
-  "@reinscSubtitle": {"placeholders": {"previous": {"type": "String"}}},
-  "reinscRate": "{rate}% · re-enrollment rate",
-  "@reinscRate": {"placeholders": {"rate": {"type": "int"}}},
-  "reinscReenrolled": "Re-enrolled",
-  "reinscReenrolledOf": "of {expected} expected students",
-  "@reinscReenrolledOf": {"placeholders": {"expected": {"type": "int"}}},
-  "reinscPending": "Not yet re-enrolled",
-  "reinscNotReenrolled": "Not re-enrolled",
-  "reinscAdjourned": "Adjourned",
-  "reinscAdjournedHint": "second session pending · counted apart",
-  "reinscDeadlineNote": "On {date}, students still pending will automatically become “Not re-enrolled” (distinct from “Deactivated”). Adjourned students are not, until the second session is decided.",
-  "@reinscDeadlineNote": {"placeholders": {"date": {"type": "String"}}},
-  "reinscDeadlinePassed": "Since {date}, students who did not return are “Not re-enrolled” (distinct from “Deactivated”).",
-  "@reinscDeadlinePassed": {"placeholders": {"date": {"type": "String"}}},
-  "reinscOpen": "Open Re-enrollment",
-  "reinscPendingExcel": "Pending students · Excel",
-  "reinscPendingExportTitle": "Pending re-enrollment",
   "guardianPhonesTitle": "Phone numbers",
   "guardianPhonesCount": "{count} of 3",
   "@guardianPhonesCount": {"placeholders": {"count": {"type": "int"}}},
@@ -13405,10 +13010,6 @@
   "remapDone": "Record linked: it is being sent again.",
   "remapAlreadyEnrolled": "This student already has this year's record on the tablet: open it and reactivate it if deactivated.",
   "remapFailed": "The link could not be saved. Try again.",
-  "reinscDeadlineEdit": "Change the date",
-  "reinscDeadlineHelp": "Date students become “Not re-enrolled”",
-  "reinscDeadlineSaved": "Date saved.",
-  "reinscDeadlineFailed": "The date could not be saved. Check your connection, then try again.",
   "attachmentsStepTitle": "Attachments",
   "attachmentsStepCardTitle": "Attachments",
   "attachmentsStepSubtitle": "Birth certificate, report cards and other record documents",
@@ -13434,8 +13035,6 @@
   "attachmentsTabletHint": "On a tablet, “Take a photo” opens the camera; “Choose a file” opens the files already saved.",
   "attachmentsNotProvided": "Not provided",
   "attachmentsPdf": "PDF",
-  "dirErrorBusyTitle": "Another document is being rendered",
-  "dirErrorBusyMessage": "The server renders one document at a time. Try again in a moment.",
   "optionalFieldLabel": "{label} (optional)",
   "@optionalFieldLabel": {"placeholders": {"label": {"type": "String"}}},
   "addressUnknownFeminine": "Unknown",
@@ -13457,25 +13056,6 @@
   "attachmentsRefusedLevelQuota": "Limit reached: 10 MB of report cards for this class. Remove one.",
   "attachmentsRefusedPerLevel": "This class already has 5 report cards. Remove one.",
   "attachmentsRefusedLevel": "This report card's class is not recognised. Remove it and add it again.",
-  "enrollmentDashboardDistributionTitle": "Breakdown by cycle and level",
-  "enrollmentDashboardDistributionSubtitle": "{when} · {cycles}, {levels}",
-  "@enrollmentDashboardDistributionSubtitle": {"placeholders": {"when": {"type": "String"}, "cycles": {"type": "String"}, "levels": {"type": "String"}}},
-  "enrollmentDashboardDistributionCycles": "{count, plural, =1{1 cycle} other{{count} cycles}}",
-  "@enrollmentDashboardDistributionCycles": {"placeholders": {"count": {"type": "int"}}},
-  "enrollmentDashboardDistributionLevels": "{count, plural, =1{1 level} other{{count} levels}}",
-  "@enrollmentDashboardDistributionLevels": {"placeholders": {"count": {"type": "int"}}},
-  "enrollmentDashboardDistributionToday": "Enrolled today",
-  "enrollmentDashboardDistributionPeriod": "Enrolled over the period",
-  "enrollmentDashboardCycleShare": "{students} · {percent}% of the total",
-  "@enrollmentDashboardCycleShare": {"placeholders": {"students": {"type": "String"}, "percent": {"type": "int"}}},
-  "enrollmentDashboardLevelShareOfCycle": "{percent}% of the cycle",
-  "@enrollmentDashboardLevelShareOfCycle": {"placeholders": {"percent": {"type": "int"}}},
-  "enrollmentDashboardCycleCollapse": "Collapse {cycle}",
-  "@enrollmentDashboardCycleCollapse": {"placeholders": {"cycle": {"type": "String"}}},
-  "enrollmentDashboardCycleExpand": "Expand {cycle}",
-  "@enrollmentDashboardCycleExpand": {"placeholders": {"cycle": {"type": "String"}}},
-  "dirExportNote": "The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record.",
-  "dirExportNoteWithArrears": "The Excel export follows the filtered list, columns: Last name · Post-name · First name, Class, Cycle, Sex, Type, Enrollment date, Guardian, Main phone, Record, Arrears.",
   "paginationGoToPage": "Go to page {page}",
   "@paginationGoToPage": {"placeholders": {"page": {"type": "int"}}},
   "paginationCurrentPage": "Page {page}, current page",
@@ -15045,5 +14625,321 @@
   "bulletinsPrintTooMany": "Print at most {max} report cards at a time, or the whole class.",
   "@bulletinsPrintTooMany": {"placeholders": {"max": {"type": "int"}}},
   "bulletinsNoCourseTitle": "No subject in the grading scheme",
-  "bulletinsNoCourseMessage": "This class's grading scheme has no subject: its report cards cannot be composed."
+  "bulletinsNoCourseMessage": "This class's grading scheme has no subject: its report cards cannot be composed.",
+  "insTdbOvertitle": "Enrolment · school year {year}",
+  "@insTdbOvertitle": {"placeholders": {"year": {"type": "String"}}},
+  "insTdbHeadcountUnit": "{count, plural, =1{student enrolled} other{students enrolled}}",
+  "@insTdbHeadcountUnit": {"placeholders": {"count": {"type": "int"}}},
+  "insTdbAddedToday": "+{count} today",
+  "@insTdbAddedToday": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbAddedWeek": "+{count} this week",
+  "@insTdbAddedWeek": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbAsOf": "as of {date}",
+  "@insTdbAsOf": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbGaugeGirls": "Girls",
+  "insTdbGaugeGirlsDetail": "{girlsCount, plural, =1{1 girl} other{{girls} girls}} · {boysCount, plural, =1{1 boy} other{{boys} boys}}",
+  "@insTdbGaugeGirlsDetail": {"placeholders": {"girlsCount": {"type": "int"}, "boysCount": {"type": "int"}, "girls": {"type": "String"}, "boys": {"type": "String"}}},
+  "insTdbGaugeNew": "New students",
+  "insTdbGaugeNewDetail": "{newCount} new · {former} returning",
+  "@insTdbGaugeNewDetail": {"placeholders": {"newCount": {"type": "String"}, "former": {"type": "String"}}},
+  "insTdbGaugeComplete": "Complete files",
+  "insTdbGaugeCompleteDetail": "{count, plural, =0{no file to complete} =1{1 file to complete} other{{shown} files to complete}}",
+  "@insTdbGaugeCompleteDetail": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbPercent": "{value}%",
+  "@insTdbPercent": {"placeholders": {"value": {"type": "String"}}},
+  "insTdbBannerA11y": "{count} students enrolled for {year}, as of {date}. {girls}% girls, {newPercent}% new students, {complete}% complete files.",
+  "@insTdbBannerA11y": {"placeholders": {"count": {"type": "String"}, "year": {"type": "String"}, "date": {"type": "String"}, "girls": {"type": "int"}, "newPercent": {"type": "int"}, "complete": {"type": "int"}}},
+  "insTdbOffline": "Offline · figures from {date} at {time}. Exports wait for the network.",
+  "@insTdbOffline": {"placeholders": {"date": {"type": "String"}, "time": {"type": "String"}}},
+  "insTdbTabOverview": "Overview",
+  "insTdbTabOverviewShort": "Overview",
+  "insTdbTabStudents": "Students",
+  "insTdbTabReenrollment": "Re-enrolment",
+  "insTdbTabsLabel": "Dashboard sections",
+  "insTdbRefreshFailed": "The dashboard could not be refreshed; the figures shown are the previous ones.",
+  "insTdbToProcessTitle": "To process",
+  "insTdbToProcessSubtitle": "{count, plural, =1{1 item. Tap it to see the students concerned.} other{{count} items, most urgent first. Tap an item to see the students concerned.}}",
+  "@insTdbToProcessSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "insTdbNothingToProcess": "Nothing to process: every file is complete.",
+  "insTdbPointNoGuardian": "{count, plural, =1{1 student without a guardian} other{{shown} students without a guardian}}",
+  "@insTdbPointNoGuardian": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbPointNoGuardianDetail": "No number: no payment reminders, no parent portal.",
+  "insTdbPointReenrollment": "{count, plural, =1{1 student from {year} not yet re-enrolled} other{{shown} students from {year} not yet re-enrolled}}",
+  "@insTdbPointReenrollment": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}, "year": {"type": "String"}}},
+  "insTdbPointReenrollmentDetail": "Automatically marked “Not re-enrolled” on {date}, {days, plural, =0{today} =1{tomorrow} other{in {days} days}}.",
+  "@insTdbPointReenrollmentDetail": {"placeholders": {"date": {"type": "String"}, "days": {"type": "int"}}},
+  "insTdbPointReenrollmentNoDate": "Last year’s students who have not come back yet.",
+  "insTdbPointIncomplete": "{count, plural, =1{1 file to complete} other{{shown} files to complete}}",
+  "@insTdbPointIncomplete": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbPointIncompleteDetail": "Missing: {list}. These students are billed as usual.",
+  "@insTdbPointIncompleteDetail": {"placeholders": {"list": {"type": "String"}}},
+  "insTdbGapInline": "{label} ({count})",
+  "@insTdbGapInline": {"placeholders": {"label": {"type": "String"}, "count": {"type": "String"}}},
+  "insTdbGapGuardianInline": "guardian",
+  "insTdbGapAddressInline": "address",
+  "insTdbGapPreviousYearInline": "previous year",
+  "insTdbGapFirstNameInline": "first name",
+  "insTdbGapGuardian": "Guardian",
+  "insTdbGapGuardianHint": "no guardian with a valid number",
+  "insTdbGapAddress": "Address",
+  "insTdbGapAddressHint": "municipality or district missing",
+  "insTdbGapPreviousYear": "Previous year",
+  "insTdbGapPreviousYearHint": "last year’s school and class",
+  "insTdbGapFirstName": "First name",
+  "insTdbGapFirstNameHint": "the student’s first name",
+  "insTdbPointDrafts": "{count, plural, =1{1 enrolment started on this device, not yet confirmed} other{{shown} enrolments started on this device, not yet confirmed}}",
+  "@insTdbPointDrafts": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbPointDraftsDetail": "Drafts to finish in First enrolment. These students are not counted yet.",
+  "insTdbPointArrears": "{count, plural, =1{1 student with arrears from {year}} other{{shown} students with arrears from {year}}}",
+  "@insTdbPointArrears": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}, "year": {"type": "String"}}},
+  "insTdbPointArrearsDetail": "{amounts} in total. Arrears do not block re-enrolment.",
+  "@insTdbPointArrearsDetail": {"placeholders": {"amounts": {"type": "String"}}},
+  "insTdbLastYear": "last year",
+  "insTdbPointDeactivated": "{count, plural, =1{1 deactivated student} other{{shown} deactivated students}}",
+  "@insTdbPointDeactivated": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbPointDeactivatedDetail": "Still enrolled, but out of roll calls, grades and future billing.",
+  "insTdbSeeStudents": "See the students",
+  "insTdbSeeFiles": "See the files",
+  "insTdbSeeDrafts": "See the drafts",
+  "insTdbSeeReenrollment": "See re-enrolment",
+  "insTdbMissingShow": "What is missing, in detail",
+  "insTdbMissingHide": "Hide the detail",
+  "insTdbMissingNote": "One file can miss several pieces of information: the numbers do not add up.",
+  "listDraftsShortcut": "Drafts to finish",
+  "insTdbClassesTitle": "Headcount by class",
+  "insTdbClassesSubtitle": "The {count} enrolled students, by cycle. Unfold a cycle to see its classes; tap a class to see its students.",
+  "@insTdbClassesSubtitle": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbExpandAll": "Unfold all",
+  "insTdbCollapseAll": "Fold all",
+  "insTdbColCycleClass": "Cycle and class",
+  "insTdbColCycleClassShort": "Cycle · class",
+  "insTdbColGirls": "Girls",
+  "insTdbColBoys": "Boys",
+  "insTdbColTotal": "Headcount",
+  "insTdbColNew": "New",
+  "insTdbColFormer": "Returning",
+  "insTdbColIncomplete": "To complete",
+  "insTdbColNoGuardian": "No guardian",
+  "insTdbColArrears": "Arrears",
+  "insTdbCycleClasses": "{count, plural, =1{1 class} other{{count} classes}}",
+  "@insTdbCycleClasses": {"placeholders": {"count": {"type": "int"}}},
+  "insTdbCycleMeta": "{classes} · {percent} %",
+  "@insTdbCycleMeta": {"placeholders": {"classes": {"type": "String"}, "percent": {"type": "int"}}},
+  "insTdbUnassigned": "Not assigned",
+  "insTdbUnassignedHint": "students without a class",
+  "insTdbSchoolTotal": "School total",
+  "insTdbSchoolTotalShort": "School",
+  "insTdbSchoolGirls": "{count} girls · {percent} %",
+  "@insTdbSchoolGirls": {"placeholders": {"count": {"type": "String"}, "percent": {"type": "int"}}},
+  "insTdbSchoolBoys": "{count} boys · {percent} %",
+  "@insTdbSchoolBoys": {"placeholders": {"count": {"type": "String"}, "percent": {"type": "int"}}},
+  "insTdbClassesNarrowNote": "New, returning and files by class: on a wider screen, or in the export.",
+  "insTdbMirrorA11y": "{girls} girls, {boys} boys",
+  "@insTdbMirrorA11y": {"placeholders": {"girls": {"type": "String"}, "boys": {"type": "String"}}},
+  "insTdbNone": "—",
+  "insTdbCycleA11y": "{label}, {classes}, headcount {total}",
+  "@insTdbCycleA11y": {"placeholders": {"label": {"type": "String"}, "classes": {"type": "String"}, "total": {"type": "String"}}},
+  "insTdbClassA11y": "{name}, headcount {total}. See its students.",
+  "@insTdbClassA11y": {"placeholders": {"name": {"type": "String"}, "total": {"type": "String"}}},
+  "insTdbClassesExportRef": "Headcount by class and gender",
+  "insTdbExportRefNumber": "Document {number}",
+  "@insTdbExportRefNumber": {"placeholders": {"number": {"type": "String"}}},
+  "insTdbExportsOffline": "Exports wait for the network.",
+  "insTdbRhythmTitle": "Enrolment pace",
+  "insTdbRhythmHourly": "Hour by hour, {date}",
+  "@insTdbRhythmHourly": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbRhythmDaily": "Day by day, from {from} to {to}",
+  "@insTdbRhythmDaily": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "insTdbRhythmWeekly": "Week by week since {date}",
+  "@insTdbRhythmWeekly": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbRhythmTodayRelief": "{text} · today highlighted",
+  "@insTdbRhythmTodayRelief": {"placeholders": {"text": {"type": "String"}}},
+  "insTdbRhythmWeekRelief": "{text} · current week highlighted",
+  "@insTdbRhythmWeekRelief": {"placeholders": {"text": {"type": "String"}}},
+  "insTdbPeriodToday": "Today",
+  "insTdbPeriodWeek": "This week",
+  "insTdbPeriodMonth": "This month",
+  "insTdbPeriodOpening": "Since opening",
+  "insTdbPeriodCustom": "Custom period",
+  "insTdbPeriodLabel": "Period",
+  "insTdbLegendNew": "New students",
+  "insTdbLegendFormer": "Returning students",
+  "insTdbLegendHeadcount": "School headcount (right scale)",
+  "insTdbFigureEnrolled": "Enrolled",
+  "insTdbFigureNew": "New",
+  "insTdbFigureFormer": "Returning",
+  "insTdbLatestTitle": "Latest enrolments",
+  "insTdbLatestNew": "New student",
+  "insTdbLatestFormer": "Returning student",
+  "insTdbLatestNone": "None in this period.",
+  "insTdbSeePeriod": "{count, plural, =1{See the enrolment of the period} other{See the {shown} enrolments of the period}}",
+  "@insTdbSeePeriod": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbRhythmEmpty": "No enrolment in this period.",
+  "insTdbUnknownHour": "{count, plural, =1{1 enrolment with no known time} other{{shown} enrolments with no known time}}",
+  "@insTdbUnknownHour": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbHourLabel": "{hour}h",
+  "@insTdbHourLabel": {"placeholders": {"hour": {"type": "int"}}},
+  "insTdbTimeLabel": "{hour}:{minute}",
+  "@insTdbTimeLabel": {"placeholders": {"hour": {"type": "String"}, "minute": {"type": "String"}}},
+  "insTdbChartA11y": "Enrolment pace: {count} enrolments in the period, school headcount {headcount}.",
+  "@insTdbChartA11y": {"placeholders": {"count": {"type": "String"}, "headcount": {"type": "String"}}},
+  "insTdbTipNew": "New: {count}",
+  "@insTdbTipNew": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbTipFormer": "Returning: {count}",
+  "@insTdbTipFormer": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbTipHeadcount": "Headcount at the end: {count}",
+  "@insTdbTipHeadcount": {"placeholders": {"count": {"type": "String"}}},
+  "insTdbWeekLabel": "Wk {n}",
+  "@insTdbWeekLabel": {"placeholders": {"n": {"type": "int"}}},
+  "insTdbWeekTip": "Wk {n} · week of {date}",
+  "@insTdbWeekTip": {"placeholders": {"n": {"type": "int"}, "date": {"type": "String"}}},
+  "insTdbRhythmFailed": "The pace could not be read.",
+  "insTdbRetry": "Retry",
+  "insTdbDayMon": "Mon",
+  "insTdbDayLongMon": "Monday",
+  "insTdbDayTue": "Tue",
+  "insTdbDayLongTue": "Tuesday",
+  "insTdbDayWed": "Wed",
+  "insTdbDayLongWed": "Wednesday",
+  "insTdbDayThu": "Thu",
+  "insTdbDayLongThu": "Thursday",
+  "insTdbDayFri": "Fri",
+  "insTdbDayLongFri": "Friday",
+  "insTdbDaySat": "Sat",
+  "insTdbDayLongSat": "Saturday",
+  "insTdbDaySun": "Sun",
+  "insTdbDayLongSun": "Sunday",
+  "insTdbDayLabel": "{weekday} {day}",
+  "@insTdbDayLabel": {"placeholders": {"weekday": {"type": "String"}, "day": {"type": "int"}}},
+  "insTdbLongDayWithWeekday": "{weekday} {date}",
+  "@insTdbLongDayWithWeekday": {"placeholders": {"weekday": {"type": "String"}, "date": {"type": "String"}}},
+  "insTdbStudentsTitle": "Student list",
+  "insTdbStudentsHint": "Most recently enrolled first · tap a student to open their file",
+  "insTdbStudentsSubtitle": "{count, plural, =1{1 student · most recently enrolled first · tap a student to open their file} other{{shown} students · most recently enrolled first · tap a student to open their file}}",
+  "@insTdbStudentsSubtitle": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}}},
+  "insTdbStudentsSubtitleOf": "{count, plural, =1{1 student of {total} · most recently enrolled first · tap a student to open their file} other{{shown} students of {total} · most recently enrolled first · tap a student to open their file}}",
+  "@insTdbStudentsSubtitleOf": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}, "total": {"type": "String"}}},
+  "insTdbStudentsExportRef": "List of enrolled students",
+  "insTdbSearchLabel": "Search",
+  "insTdbSearchHint": "Student or guardian",
+  "insTdbFilterClass": "Class",
+  "insTdbFilterType": "Type",
+  "insTdbFilterGender": "Sex",
+  "insTdbFilterDossier": "File",
+  "insTdbFilterMissing": "Missing",
+  "insTdbFilterGuardian": "Guardian",
+  "insTdbFilterArrears": "Arrears",
+  "insTdbAll": "All",
+  "insTdbAllFeminine": "All",
+  "insTdbGenderGirl": "Girl",
+  "insTdbGenderBoy": "Boy",
+  "insTdbDossierComplete": "Complete",
+  "insTdbDossierIncomplete": "To complete",
+  "insTdbDossierDeactivated": "Deactivated",
+  "insTdbGuardianWith": "With guardian",
+  "insTdbGuardianWithout": "No guardian",
+  "insTdbArrearsWith": "With arrears",
+  "insTdbArrearsUpToDate": "Up to date",
+  "insTdbChipSearch": "“{text}”",
+  "@insTdbChipSearch": {"placeholders": {"text": {"type": "String"}}},
+  "insTdbChipGirls": "Girls",
+  "insTdbChipBoys": "Boys",
+  "insTdbChipComplete": "Complete files",
+  "insTdbChipIncomplete": "Files to complete",
+  "insTdbChipDeactivated": "Deactivated students",
+  "insTdbChipMissing": "Missing: {gap}",
+  "@insTdbChipMissing": {"placeholders": {"gap": {"type": "String"}}},
+  "insTdbChipToday": "Enrolled today",
+  "insTdbChipWeek": "Enrolled this week",
+  "insTdbChipMonth": "Enrolled this month",
+  "insTdbChipOpening": "Enrolled since opening",
+  "insTdbChipPeriod": "Enrolled in the period",
+  "insTdbChipOn": "Enrolled on {date}",
+  "@insTdbChipOn": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbChipRange": "Enrolled from {from} to {to}",
+  "@insTdbChipRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "insTdbRemoveFilter": "Remove this filter",
+  "insTdbClearAll": "Clear all",
+  "insTdbStudentsEmpty": "No student matches these criteria. Remove a filter.",
+  "insTdbStudentsRange": "{from}–{to} of {total} students",
+  "@insTdbStudentsRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "total": {"type": "int"}}},
+  "insTdbColStudent": "Student",
+  "insTdbColClassroom": "Class",
+  "insTdbColType": "Type",
+  "insTdbColGuardian": "Guardian",
+  "insTdbColDossier": "File",
+  "insTdbOpenFile": "Open {name}’s file",
+  "@insTdbOpenFile": {"placeholders": {"name": {"type": "String"}}},
+  "insTdbEnrolledGirl": "Girl · enrolled on {date}",
+  "@insTdbEnrolledGirl": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbEnrolledBoy": "Boy · enrolled on {date}",
+  "@insTdbEnrolledBoy": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbEnrolledOn": "Enrolled on {date}",
+  "@insTdbEnrolledOn": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbMissingList": "Missing: {list}",
+  "@insTdbMissingList": {"placeholders": {"list": {"type": "String"}}},
+  "insTdbArrearsLine": "Arrears: {amount}",
+  "@insTdbArrearsLine": {"placeholders": {"amount": {"type": "String"}}},
+  "insTdbNoClass": "No class",
+  "insTdbReRateTitle": "Re-enrolment rate",
+  "insTdbReRateSubtitle": "Students of {previous} back in {current}",
+  "@insTdbReRateSubtitle": {"placeholders": {"previous": {"type": "String"}, "current": {"type": "String"}}},
+  "insTdbReCountdown": "D – {days}",
+  "@insTdbReCountdown": {"placeholders": {"days": {"type": "int"}}},
+  "insTdbReToday": "Today",
+  "insTdbRePassed": "Switch done",
+  "insTdbReCountdownText": "On {date}, students still pending will automatically become “Not re-enrolled”. Adjourned students will not.",
+  "@insTdbReCountdownText": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbRePassedText": "On {date}, students still pending became “Not re-enrolled”. Adjourned students did not.",
+  "@insTdbRePassedText": {"placeholders": {"date": {"type": "String"}}},
+  "insTdbReNoDeadline": "No date is set for the switch to “Not re-enrolled”.",
+  "insTdbReRateA11y": "{percent}% of last year’s students re-enrolled",
+  "@insTdbReRateA11y": {"placeholders": {"percent": {"type": "int"}}},
+  "insTdbReSituationsTitle": "Where last year’s students stand",
+  "insTdbReSituationsSubtitle": "Each expected student is in exactly one of these three situations.",
+  "insTdbReExpected": "Expected",
+  "insTdbReExpectedHint": "students of {previous}, final class excluded",
+  "@insTdbReExpectedHint": {"placeholders": {"previous": {"type": "String"}}},
+  "insTdbReReenrolled": "Re-enrolled",
+  "insTdbReReenrolledHint": "{percent}% of expected",
+  "@insTdbReReenrolledHint": {"placeholders": {"percent": {"type": "int"}}},
+  "insTdbRePending": "Not yet re-enrolled",
+  "insTdbReNotReenrolled": "Not re-enrolled",
+  "insTdbReToChaseHint": "to follow up",
+  "insTdbReAdjourned": "Adjourned",
+  "insTdbReAdjournedHint": "second session · counted apart",
+  "insTdbReClassesTitle": "Re-enrolment by class",
+  "insTdbReClassesSubtitle": "Last year’s class, this year’s target class. Green from 80%, red below 60%. Tap a class to see its students to follow up.",
+  "insTdbReClassRatio": "{reenrolled}/{expected}",
+  "@insTdbReClassRatio": {"placeholders": {"reenrolled": {"type": "int"}, "expected": {"type": "int"}}},
+  "insTdbReClassToChase": "{count} to follow up",
+  "@insTdbReClassToChase": {"placeholders": {"count": {"type": "int"}}},
+  "insTdbReClassAdjourned": "{count, plural, =1{1 adjourned} other{{count} adjourned}}",
+  "@insTdbReClassAdjourned": {"placeholders": {"count": {"type": "int"}}},
+  "insTdbReNoClass": "No class last year",
+  "insTdbReClassA11y": "{from}, to {to}: {percent}% re-enrolled, {detail}",
+  "@insTdbReClassA11y": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "percent": {"type": "int"}, "detail": {"type": "String"}}},
+  "insTdbRePendingTitle": "To follow up",
+  "insTdbRePendingSubtitle": "{count, plural, =0{No student} =1{1 student} other{{shown} students}} · {status}",
+  "@insTdbRePendingSubtitle": {"placeholders": {"count": {"type": "int"}, "shown": {"type": "String"}, "status": {"type": "String"}}},
+  "insTdbRePendingStatus": "not yet re-enrolled",
+  "insTdbReNotReenrolledStatus": "not re-enrolled",
+  "insTdbRePendingInClass": "{text} · {className}",
+  "@insTdbRePendingInClass": {"placeholders": {"text": {"type": "String"}, "className": {"type": "String"}}},
+  "insTdbReOpenModule": "Open Re-enrolment",
+  "insTdbRePendingPill": "Not yet re-enrolled",
+  "insTdbReNotReenrolledPill": "Not re-enrolled",
+  "insTdbRePendingLine": "{level} in {year} → {target}",
+  "@insTdbRePendingLine": {"placeholders": {"level": {"type": "String"}, "year": {"type": "String"}, "target": {"type": "String"}}},
+  "insTdbRePendingLineNoTarget": "{level} in {year}",
+  "@insTdbRePendingLineNoTarget": {"placeholders": {"level": {"type": "String"}, "year": {"type": "String"}}},
+  "insTdbNoStudentsTitle": "No students enrolled yet",
+  "insTdbNoStudentsOpen": "Open First enrolment",
+  "insTdbNoStudentsBody": "Enrolments for {year} will appear here from the first one.",
+  "@insTdbNoStudentsBody": {"placeholders": {"year": {"type": "String"}}},
+  "insTdbReNothingTitle": "No re-enrolment to follow",
+  "insTdbReNothingBody": "Last year is not in Eteelo yet: re-enrolment will be followed here from next year.",
+  "insTdbRePendingEmpty": "No student to follow up.",
+  "insTdbRePendingEmptyClass": "No student to follow up in this class.",
+  "insTdbRePendingExportRef": "Students to follow up"
 }

@@ -257,6 +257,10 @@ class EnrollmentReconciliationDao {
       'medical_notes': e.medicalNotes,
       'transfer_reason': e.transferReason,
       'cancellation_reason': e.cancellationReason,
+      // Écrit seulement quand le serveur le connaît : un `null` descendu (une
+      // inscription d'avant le champ) n'efface pas l'instant que ce poste a
+      // posé à sa confirmation.
+      if (e.recordedAt != null) 'recorded_at': e.recordedAt,
     };
     final wroteEnrollment = await _upsertSnapshotRow(
       txn,

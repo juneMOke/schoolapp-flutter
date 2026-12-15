@@ -12,7 +12,7 @@ import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bl
 import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_closing_cubit.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/closing_actions.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_screen.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Trésorerie ▸ Clôture de caisse.
@@ -32,7 +32,7 @@ class _CashClosingPageState extends State<CashClosingPage> {
   Widget build(BuildContext context) => BlocProvider<CashClosingCubit>(
     // L'écran lance la première lecture, sur la journée de l'adresse.
     create: (_) => GetIt.instance<CashClosingCubit>(),
-    child: TreasuryRefreshScope(
+    child: PageRefreshScope(
       keyboard: false,
       // La file d'envoi vidée, le compteur « pas encore envoyés » tombe : on
       // relit, sinon le bouton resterait bloqué jusqu'au prochain changement

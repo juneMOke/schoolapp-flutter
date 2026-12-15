@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/device/pointer_kind_scope.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_date_picker.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_button.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 
 import '../../treasury_fixtures.dart';
 
@@ -28,7 +28,7 @@ void main() {
       await tester.pumpWidget(
         treasuryHost(
           PointerKindScope(
-            child: TreasuryRefreshScope(
+            child: PageRefreshScope(
               onRefresh: () async => reads++,
               // La portée couvre l'écran dans l'app : ici, une surface où
               // la souris passe.
