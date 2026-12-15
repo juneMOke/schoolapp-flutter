@@ -35,6 +35,11 @@ class AppBreakpoints {
   /// l'ancien seuil de 1 024 les en privait.
   static const double sideBySideMin = 976.0;
 
+  /// Largeur de page dès laquelle une recherche de liste se montre dépliée ;
+  /// en deçà, repliée en une ligne et un bouton flottant « Nouveau »
+  /// apparaît (Première inscription v2, §4.1).
+  static const double searchUnfoldMin = 820.0;
+
   /// Le mois du calendrier scolaire passe en compact (traits sans texte,
   /// initiales des jours) sous cette largeur **reçue** (spec Calendrier §4.1).
   static const double calendarMonthCompactMax = dataTableCardsMax;

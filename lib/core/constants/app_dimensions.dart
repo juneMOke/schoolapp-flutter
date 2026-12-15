@@ -382,7 +382,42 @@ class AppDimensions {
   static const enrollmentBannerGaugeLabel = 13.0;
 
   // Tableau de bord Inscriptions v2 · « À traiter » (spec §4.5 B).
+  // ── Première inscription v2 ──
+  static const feBannerTitle = 30.0;
+  static const feBannerTitleCompact = 24.0;
+  static const feBannerIcon = 48.0;
+  static const feBannerGlyph = 22.0;
+  static const feBannerIconRadius = 14.0;
+  static const feAvatar = 36.0;
+  static const feDimmed = 0.55;
+  static const feColCheck = minTouchTarget;
+
+  /// Carte téléphone : largeur gardée au dossier avant que ses gestes ne
+  /// passent dessous.
+  static const feCardDossierMin = 160.0;
+  static const feColMatricule = 108.0;
+  static const feColClassroom = 150.0;
+  static const feColGuardian = 144.0;
+  static const feColDossier = 160.0;
+  static const feColFees = 170.0;
+
+  /// Tête de résultats : sous cette largeur de panneau, Excel et PDF passent
+  /// sous le titre (img04).
+  static const feHeadOneRowMin = 480.0;
+
+  /// Trois boutons de 48, leurs deux écarts et la marge de la cellule.
+  static const feColActions = 164.0;
+  static const feTableMinWidth = 720.0;
+  static const feTableCompactMinWidth = 520.0;
+
+  /// Largeur du tableau dès laquelle Classe et Frais ont leur colonne (Q8).
+  static const feTableSplitMin = 1240.0;
+
   // ── Liste de filtres verticale (FilterListNav, Première inscription v2) ──
+  /// Voile clair d'un bouton secondaire sur bandeau kuba.
+  static const kubaBannerActionVeil = 0.08;
+  static const kubaBannerActionIcon = 18.0;
+
   static const filterNavWidth = 264.0;
   static const filterNavRowMin = minTouchTarget;
   static const filterNavIcon = 32.0;

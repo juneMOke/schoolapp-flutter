@@ -143,6 +143,11 @@ class EteeloColumnTable extends StatefulWidget {
   /// arrondie, son en-tête collé au cadre. Faux — le défaut — : à plat.
   final bool raised;
 
+  /// Des cellules d'en-tête qui ne sont pas du texte (une case « tout
+  /// sélectionner »), par colonne ; elles remplacent [headers] à cet index.
+  /// Vide — le défaut — : tout l'en-tête est du texte.
+  final Map<int, Widget> headerWidgets;
+
   const EteeloColumnTable({
     super.key,
     required this.minWidth,
@@ -157,6 +162,7 @@ class EteeloColumnTable extends StatefulWidget {
     this.cardsBelow,
     this.ruleAfter,
     this.raised = false,
+    this.headerWidgets = const {},
   });
 
   @override
@@ -229,15 +235,16 @@ class _EteeloColumnTableState extends State<EteeloColumnTable> {
               frozenBackground: headerBackground,
               cells: [
                 for (final (index, text) in widget.headers.indexed)
-                  EteeloOverflowText(
-                    text.toUpperCase(),
-                    textAlign: widget.endAligned.contains(index)
-                        ? TextAlign.end
-                        : TextAlign.start,
-                    style: AppTypography.labelSmall.copyWith(
-                      color: tone?.headerInk ?? AppColors.textMutedAa,
-                    ),
-                  ),
+                  widget.headerWidgets[index] ??
+                      EteeloOverflowText(
+                        text.toUpperCase(),
+                        textAlign: widget.endAligned.contains(index)
+                            ? TextAlign.end
+                            : TextAlign.start,
+                        style: AppTypography.labelSmall.copyWith(
+                          color: tone?.headerInk ?? AppColors.textMutedAa,
+                        ),
+                      ),
               ],
             ),
           ),

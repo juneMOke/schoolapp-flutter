@@ -122,6 +122,16 @@ class SegmentedTabFilterStyle {
     itemContentGap: AppSpacing.sm,
     selectedBackgroundColor: AppColors.bleuArdoise,
   );
+
+  /// Choix d'affichage posé dans une tête de liste (« Liste | Par classe »,
+  /// « Trier par ») : l'onglet choisi est **blanc** sur le rail, l'encre
+  /// reste sombre — il ne doit pas rivaliser avec les boutons d'action.
+  static const light = SegmentedTabFilterStyle(
+    selectedBackgroundColor: AppColors.surfaceRaised,
+    selectedForegroundColor: AppColors.textPrimary,
+    selectedShadow: AppElevation.shadowKpi,
+    minimumTapTarget: AppDimensions.minTouchTarget,
+  );
 }
 
 /// Filtre à onglets segmentés générique.
