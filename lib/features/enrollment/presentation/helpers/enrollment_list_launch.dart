@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
 
 /// Filtre à appliquer à l'arrivée sur une liste d'inscription, posé par le
@@ -18,6 +19,17 @@ class EnrollmentListLaunch {
 
   DossierFilter? _dossier;
   ArrearsFilter? _arrears;
+  FirstEnrollmentQuery? _firstEnrollment;
+
+  /// Première inscription v2 ouvre cette question (avenant U8).
+  void requestFirstEnrollment(FirstEnrollmentQuery query) =>
+      _firstEnrollment = query;
+
+  FirstEnrollmentQuery? takeFirstEnrollment() {
+    final q = _firstEnrollment;
+    _firstEnrollment = null;
+    return q;
+  }
 
   void requestDossier(DossierFilter filter) => _dossier = filter;
 

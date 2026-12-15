@@ -83,7 +83,12 @@ class InsTdbStudentsFilters extends StatelessWidget {
           (DirectoryDossier.incomplete, l10n.insTdbDossierIncomplete),
           (DirectoryDossier.deactivated, l10n.insTdbDossierDeactivated),
         ],
-        (v) => f.copyWith(dossier: v),
+        // Un motif ne vaut que sur « à compléter » (R2) : un autre état
+        // l'efface.
+        (v) => f.copyWith(
+          dossier: v,
+          missing: v == DirectoryDossier.incomplete ? f.missing : null,
+        ),
       ),
       select<DossierGap>(
         l10n.insTdbFilterMissing,
@@ -93,7 +98,10 @@ class InsTdbStudentsFilters extends StatelessWidget {
           for (final gap in DossierGap.values)
             (gap, DossierGapLabels.of(l10n, gap)),
         ],
-        (v) => f.copyWith(missing: v),
+        (v) => f.copyWith(
+          missing: v,
+          dossier: v == null ? f.dossier : DirectoryDossier.incomplete,
+        ),
       ),
       select<DirectoryGuardian>(
         l10n.insTdbFilterGuardian,

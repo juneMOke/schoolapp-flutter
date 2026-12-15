@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_overview.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/student_directory.dart';
+import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_student_filter.dart';
 
 /// Les points de « À traiter » (R4), dans l'ordre de la capture : il ne
@@ -33,9 +35,47 @@ class InsTdbReenrollmentTarget extends InsTdbTarget {
   const InsTdbReenrollmentTarget();
 }
 
-/// Première inscription ▸ Brouillons à terminer.
-class InsTdbDraftsTarget extends InsTdbTarget {
-  const InsTdbDraftsTarget();
+/// Une liste de Première inscription (avenant U8) : elle annonce le même
+/// nombre que le point. La page l'ouvre selon la source « Ancien élève » de
+/// l'école ([resolve]) ; les brouillons, eux, n'existent que là.
+class InsTdbListTarget extends InsTdbTarget with EquatableMixin {
+  final FirstEnrollmentList list;
+  final DossierGap? missing;
+
+  const InsTdbListTarget(this.list, {this.missing});
+
+  /// En `CHECKBOX`, Première inscription compte les mêmes élèves que le
+  /// tableau de bord ; en module (ou source pas encore connue), elle ne
+  /// montre que les nouveaux : le point ouvre alors l'onglet Élèves, qui
+  /// compte toute l'école sous le même état (`list=`).
+  InsTdbTarget resolve({required bool checkbox}) {
+    if (checkbox || list == FirstEnrollmentList.drafts) return this;
+    return InsTdbStudentsTarget(switch (list) {
+      FirstEnrollmentList.withoutGuardian => const InsTdbStudentFilter(
+        guardian: DirectoryGuardian.withoutGuardian,
+      ),
+      FirstEnrollmentList.incomplete => InsTdbStudentFilter(
+        dossier: DirectoryDossier.incomplete,
+        missing: missing,
+      ),
+      FirstEnrollmentList.complete => const InsTdbStudentFilter(
+        dossier: DirectoryDossier.complete,
+      ),
+      FirstEnrollmentList.deactivated => const InsTdbStudentFilter(
+        dossier: DirectoryDossier.deactivated,
+      ),
+      _ => InsTdbStudentFilter.none,
+    });
+  }
+
+  /// La question posée à Première inscription.
+  FirstEnrollmentQuery get query => FirstEnrollmentQuery(
+    list: list,
+    missing: list == FirstEnrollmentList.incomplete ? missing : null,
+  );
+
+  @override
+  List<Object?> get props => [list, missing];
 }
 
 class InsTdbPoint extends Equatable {
@@ -50,19 +90,21 @@ class InsTdbPoint extends Equatable {
       kind == InsTdbPointKind.reenrollment && urgency == InsTdbUrgency.red;
 
   InsTdbTarget get target => switch (kind) {
-    InsTdbPointKind.noGuardian => const InsTdbStudentsTarget(
-      InsTdbStudentFilter(guardian: DirectoryGuardian.withoutGuardian),
+    InsTdbPointKind.noGuardian => const InsTdbListTarget(
+      FirstEnrollmentList.withoutGuardian,
     ),
     InsTdbPointKind.reenrollment => const InsTdbReenrollmentTarget(),
-    InsTdbPointKind.incomplete => const InsTdbStudentsTarget(
-      InsTdbStudentFilter(dossier: DirectoryDossier.incomplete),
+    InsTdbPointKind.incomplete => const InsTdbListTarget(
+      FirstEnrollmentList.incomplete,
     ),
-    InsTdbPointKind.drafts => const InsTdbDraftsTarget(),
+    InsTdbPointKind.drafts => const InsTdbListTarget(
+      FirstEnrollmentList.drafts,
+    ),
     InsTdbPointKind.arrears => const InsTdbStudentsTarget(
       InsTdbStudentFilter(arrears: DirectoryArrears.withArrears),
     ),
-    InsTdbPointKind.deactivated => const InsTdbStudentsTarget(
-      InsTdbStudentFilter(dossier: DirectoryDossier.deactivated),
+    InsTdbPointKind.deactivated => const InsTdbListTarget(
+      FirstEnrollmentList.deactivated,
     ),
   };
 

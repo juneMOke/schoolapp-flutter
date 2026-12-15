@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
+import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/enrollment_dashboard_v1.dart';
+import 'package:school_app_flutter/features/enrollment/domain/repositories/former_student_source_reader.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
@@ -98,15 +101,29 @@ class _InsTdbPageState extends State<InsTdbPage> {
 
   /// Un point « À traiter » (I2) : l'onglet Élèves filtré, l'onglet
   /// Réinscription, ou Première inscription ▸ Brouillons à terminer.
-  void _open(InsTdbTarget target) {
+  Future<void> _open(InsTdbTarget target) async {
+    if (target is InsTdbListTarget) {
+      final checkbox = await _isCheckboxSchool();
+      if (!mounted) return;
+      target = target.resolve(checkbox: checkbox);
+    }
     switch (target) {
       case InsTdbStudentsTarget(:final filter):
         _apply(address.copyWith(view: InsTdbView.students, students: filter));
       case InsTdbReenrollmentTarget():
         _showView(InsTdbView.reenrollment);
-      case InsTdbDraftsTarget():
-        InsTdbPageActions.openDrafts(context);
+      case InsTdbListTarget(:final query):
+        InsTdbPageActions.openFirstEnrollmentList(context, query);
     }
+  }
+
+  /// L'école coche « Ancien élève » (`CHECKBOX`) : Première inscription
+  /// compte alors toute l'école (avenant U8). Inconnue ⇒ non.
+  static Future<bool> _isCheckboxSchool() async {
+    if (!getIt.isRegistered<FormerStudentSourceReader>()) return false;
+    final source = await getIt<FormerStudentSourceReader>()
+        .formerStudentSource();
+    return FormerStudentSource.fromWire(source) == FormerStudentSource.checkbox;
   }
 
   @override

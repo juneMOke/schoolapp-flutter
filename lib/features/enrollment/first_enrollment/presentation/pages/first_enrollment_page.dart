@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.da
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/offline/online_only.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/documents/first_enrollment_documents.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_gestures.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/selection/first_enrollment_selection_overlay.dart';
@@ -68,8 +69,11 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
+    final launched = EnrollmentListLaunch.maybe?.takeFirstEnrollment();
     final router = LocationQuery.ownedBy(context);
-    if (router != null) {
+    if (launched != null) {
+      _cubit.apply(launched);
+    } else if (router != null) {
       _cubit.apply(
         FirstEnrollmentAddress.fromParams({
           for (final key in FirstEnrollmentAddress.keys)

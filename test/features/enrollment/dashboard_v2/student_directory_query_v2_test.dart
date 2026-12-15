@@ -19,6 +19,7 @@ void main() {
       size: 12,
     );
     expect(q.toQuery(), {
+      'list': 'INCOMPLETE',
       'missing': 'ADDRESS',
       'guardian': 'WITHOUT',
       'sort': 'newest',
@@ -29,6 +30,51 @@ void main() {
     // L'export porte les mêmes filtres, sans page.
     expect(q.toQuery(paged: false).containsKey('page'), isFalse);
     expect(q.toQuery(paged: false)['arrearsColumn'], 'AUTO');
+  });
+
+  group('avenant U8 — l’état exclusif part en list=', () {
+    Map<String, dynamic> of(StudentDirectoryQuery q) => q.toQuery(paged: false);
+
+    test('le filtre Dossier', () {
+      expect(
+        of(const StudentDirectoryQuery(dossier: DirectoryDossier.complete)),
+        {'list': 'COMPLETE'},
+      );
+      expect(
+        of(const StudentDirectoryQuery(dossier: DirectoryDossier.deactivated)),
+        {'list': 'DEACTIVATED'},
+      );
+    });
+
+    test('« sans tuteur » seul est la liste WITHOUT_GUARDIAN', () {
+      expect(
+        of(
+          const StudentDirectoryQuery(
+            guardian: DirectoryGuardian.withoutGuardian,
+          ),
+        ),
+        {'list': 'WITHOUT_GUARDIAN'},
+      );
+    });
+
+    test('un motif porte toujours list=INCOMPLETE (400 sinon)', () {
+      expect(of(const StudentDirectoryQuery(missing: DossierGap.guardian)), {
+        'list': 'INCOMPLETE',
+        'missing': 'GUARDIAN',
+      });
+    });
+
+    test('« avec tuteur » reste un filtre à part', () {
+      expect(
+        of(
+          const StudentDirectoryQuery(
+            dossier: DirectoryDossier.complete,
+            guardian: DirectoryGuardian.withGuardian,
+          ),
+        ),
+        {'list': 'COMPLETE', 'guardian': 'WITH'},
+      );
+    });
   });
 
   test('copyWith garde la taille, le tri et AUTO ; efface un filtre', () {

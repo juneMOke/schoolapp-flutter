@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
@@ -165,8 +166,9 @@ class _InsTdbToProcessPanelState extends State<InsTdbToProcessPanel> {
     );
   }
 
-  void _openGap(DossierGap gap) =>
-      widget.onOpen(InsTdbStudentsTarget(InsTdbStudentFilter(missing: gap)));
+  void _openGap(DossierGap gap) => widget.onOpen(
+    InsTdbListTarget(FirstEnrollmentList.incomplete, missing: gap),
+  );
 
   /// Rien à traiter (R4) : le panneau passe au vert.
   Widget _nothing(AppLocalizations l10n) {

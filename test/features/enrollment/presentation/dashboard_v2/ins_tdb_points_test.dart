@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_overview.dart';
@@ -96,22 +97,16 @@ void main() {
     );
     final byKind = {for (final p in points) p.kind: p.target};
     expect(
-      (byKind[InsTdbPointKind.noGuardian]! as InsTdbStudentsTarget)
-          .filter
-          .guardian,
-      DirectoryGuardian.withoutGuardian,
+      byKind[InsTdbPointKind.noGuardian],
+      const InsTdbListTarget(FirstEnrollmentList.withoutGuardian),
     );
     expect(
-      (byKind[InsTdbPointKind.incomplete]! as InsTdbStudentsTarget)
-          .filter
-          .dossier,
-      DirectoryDossier.incomplete,
+      byKind[InsTdbPointKind.incomplete],
+      const InsTdbListTarget(FirstEnrollmentList.incomplete),
     );
     expect(
-      (byKind[InsTdbPointKind.deactivated]! as InsTdbStudentsTarget)
-          .filter
-          .dossier,
-      DirectoryDossier.deactivated,
+      byKind[InsTdbPointKind.deactivated],
+      const InsTdbListTarget(FirstEnrollmentList.deactivated),
     );
     expect(
       (byKind[InsTdbPointKind.arrears]! as InsTdbStudentsTarget).filter.arrears,
@@ -121,6 +116,44 @@ void main() {
       byKind[InsTdbPointKind.reenrollment],
       isA<InsTdbReenrollmentTarget>(),
     );
-    expect(byKind[InsTdbPointKind.drafts], isA<InsTdbDraftsTarget>());
+    expect(
+      byKind[InsTdbPointKind.drafts],
+      const InsTdbListTarget(FirstEnrollmentList.drafts),
+    );
+  });
+
+  group('avenant U8 — la cible suit la source « Ancien élève »', () {
+    const gap = InsTdbListTarget(
+      FirstEnrollmentList.incomplete,
+      missing: DossierGap.address,
+    );
+
+    test('CHECKBOX : Première inscription, sur la même liste', () {
+      expect(gap.resolve(checkbox: true), gap);
+      expect(
+        gap.query,
+        const FirstEnrollmentQuery(
+          list: FirstEnrollmentList.incomplete,
+          missing: DossierGap.address,
+        ),
+      );
+    });
+
+    test('module : l’onglet Élèves, filtré sur le même état', () {
+      final students = gap.resolve(checkbox: false) as InsTdbStudentsTarget;
+      expect(students.filter.dossier, DirectoryDossier.incomplete);
+      expect(students.filter.missing, DossierGap.address);
+      final noGuardian =
+          const InsTdbListTarget(
+                FirstEnrollmentList.withoutGuardian,
+              ).resolve(checkbox: false)
+              as InsTdbStudentsTarget;
+      expect(noGuardian.filter.guardian, DirectoryGuardian.withoutGuardian);
+    });
+
+    test('les brouillons n’existent que dans Première inscription', () {
+      const drafts = InsTdbListTarget(FirstEnrollmentList.drafts);
+      expect(drafts.resolve(checkbox: false), drafts);
+    });
   });
 }

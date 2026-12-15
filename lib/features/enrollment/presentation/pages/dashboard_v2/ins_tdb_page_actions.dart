@@ -4,7 +4,7 @@ import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_dashboard_repository.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_directory_repository.dart';
-import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_reenrollment_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/ins_tdb_export.dart';
@@ -45,14 +45,13 @@ abstract final class InsTdbPageActions {
     );
   }
 
-  /// Première inscription ▸ Brouillons à terminer.
-  static void openDrafts(BuildContext context) {
-    EnrollmentListLaunch.maybe?.requestDossier(DossierFilter.drafts);
-    _subMenu(
-      context,
-      MenuConstants.preInscriptionsId,
-      AppLocalizations.of(context)!.subMenuPreRegistrations,
-    );
+  /// Première inscription, sur la liste d'un point « À traiter » (U8).
+  static void openFirstEnrollmentList(
+    BuildContext context,
+    FirstEnrollmentQuery query,
+  ) {
+    EnrollmentListLaunch.maybe?.requestFirstEnrollment(query);
+    openFirstRegistration(context);
   }
 
   /// Première inscription, depuis l'état vide.
