@@ -40,16 +40,9 @@ void main() {
         received >= 600 ? findsOneWidget : findsNothing,
       );
       expect(find.byType(FilterListNav<dynamic, dynamic>), findsNothing);
-      expect(
-        // La carte collante garde une copie invisible à sa place : on compte
-        // celle qu'on touche.
-        find.byType(FirstEnrollmentListsNav).hitTestable(),
-        received >= 976 ? findsOneWidget : findsNothing,
-      );
-      expect(
-        find.byType(FirstEnrollmentListSelect),
-        received >= 976 ? findsNothing : findsOneWidget,
-      );
+      // Le menu « Liste » à toutes les largeurs (recette du 15/12) : plus
+      // de colonne Listes à côté du tableau.
+      expect(find.byType(FirstEnrollmentListSelect), findsOneWidget);
     });
   }
 

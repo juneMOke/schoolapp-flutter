@@ -88,6 +88,5 @@ class FirstEnrollmentListLook {
         FirstEnrollmentSort.matricule => l10n.feSortMatricule,
         FirstEnrollmentSort.name => l10n.feSortName,
         FirstEnrollmentSort.classroom => l10n.feSortClassroom,
-        FirstEnrollmentSort.outstanding => l10n.feSortOutstanding,
       };
 }

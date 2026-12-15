@@ -41,14 +41,13 @@ class FeCheck {
 }
 
 /// Bloc E en colonnes. Large : case · Matricule · Élève · classe · Tuteur ·
-/// Dossier · frais · Actions, Classe et Frais séparés dès
-/// [AppBreakpoints.feTableSplitMin]. Resserré (600-975 de page) : élève,
-/// dossier et frais, actions. Toute la ligne ouvre le dossier (I7) ; la
+/// Dossier · Actions, la Classe séparée dès [AppBreakpoints.feTableSplitMin].
+/// Resserré (600-975 de page) : élève, dossier, actions. Aucun frais : la
+/// liste n'en parle plus (avenant 6). Toute la ligne ouvre le dossier (I7) ; la
 /// ligne [lit] s'éclaire au retour.
 class FirstEnrollmentTable extends StatelessWidget {
   final List<FirstEnrollmentRow> rows;
   final bool compact;
-  final bool seesFees;
   final DateTime today;
   final FeCheck? check;
   final FeRowCallbacks callbacks;
@@ -62,7 +61,6 @@ class FirstEnrollmentTable extends StatelessWidget {
     super.key,
     required this.rows,
     required this.compact,
-    required this.seesFees,
     required this.today,
     required this.check,
     required this.callbacks,
@@ -85,7 +83,6 @@ class FirstEnrollmentTable extends StatelessWidget {
           if (split) AppDimensions.feColClassroom,
           if (!compact) AppDimensions.feColGuardian,
           AppDimensions.feColDossier,
-          if (split && seesFees) AppDimensions.feColFees,
           AppDimensions.feColActions,
         ];
         final headers = [
@@ -98,8 +95,7 @@ class FirstEnrollmentTable extends StatelessWidget {
               : l10n.feColStudentClass,
           if (split) l10n.feColClassroom,
           if (!compact) l10n.feColGuardian,
-          split || !seesFees ? l10n.feColDossier : l10n.feColDossierFees,
-          if (split && seesFees) l10n.feColFees,
+          l10n.feColDossier,
           l10n.feColActions,
         ];
         return EteeloColumnTable(
@@ -205,13 +201,7 @@ class FirstEnrollmentTable extends StatelessWidget {
           identity,
         if (split) Text(classroom, maxLines: 2),
         if (!compact) FeGuardian(row: row),
-        FeDossierCell(
-          row: row,
-          today: today,
-          withGuardian: compact,
-          withFees: seesFees && !split,
-        ),
-        if (split && seesFees) FeFees(row: row),
+        FeDossierCell(row: row, today: today, withGuardian: compact),
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: FeRowActions(row: row, callbacks: callbacks),

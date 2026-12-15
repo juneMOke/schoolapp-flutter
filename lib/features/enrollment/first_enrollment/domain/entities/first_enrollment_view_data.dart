@@ -36,9 +36,6 @@ class LevelGroup extends Equatable {
   final int incomplete;
   final int withoutGuardian;
 
-  /// Reste dû par devise, devises sans reste omises (USD d'abord).
-  final Map<String, int> remainingByCurrency;
-
   const LevelGroup({
     required this.levelId,
     required this.levelName,
@@ -47,7 +44,6 @@ class LevelGroup extends Equatable {
     required this.drafts,
     required this.incomplete,
     required this.withoutGuardian,
-    required this.remainingByCurrency,
   });
 
   @override
@@ -59,7 +55,6 @@ class LevelGroup extends Equatable {
     drafts,
     incomplete,
     withoutGuardian,
-    remainingByCurrency,
   ];
 }
 

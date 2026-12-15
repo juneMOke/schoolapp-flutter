@@ -3,7 +3,6 @@ import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -23,12 +22,6 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
   /// `null` pendant le premier chargement : « Recherche… ».
   final FirstEnrollmentViewData? view;
   final bool wide;
-
-  /// La colonne Listes est à côté (dès 976) : la tête reprend son titre.
-  final bool listsBeside;
-
-  /// `finance.charge.read` : le tri « Reste dû » (U7).
-  final bool seesFees;
   final ValueChanged<FirstEnrollmentQuery> onQuery;
   final VoidCallback? onExcel;
   final VoidCallback? onPdf;
@@ -41,8 +34,6 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
     required this.query,
     required this.view,
     required this.wide,
-    required this.listsBeside,
-    required this.seesFees,
     required this.onQuery,
     this.onExcel,
     this.onPdf,
@@ -56,18 +47,14 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
     final sortHint = query.sort == FirstEnrollmentSort.newest && !wide
         ? l10n.feNewestFirst
         : null;
-    // La liste a son titre dans la colonne Listes ; sinon le menu « Liste »
-    // le porte déjà, et la tête dit le compte (img12, img04).
+    // Le menu « Liste » porte le titre de la liste ; la tête dit le compte
+    // (img12, img04).
     final head = FeSectionHead(
       icon: look.icon,
       tone: look.tone,
       soft: look.soft,
-      title: listsBeside ? look.label : _count(l10n),
-      subtitle: [
-        if (listsBeside) _count(l10n),
-        ?_hint(l10n),
-        ?sortHint,
-      ].join(' · '),
+      title: _count(l10n),
+      subtitle: [?_hint(l10n), ?sortHint].join(' · '),
     );
     final exports = Row(
       mainAxisSize: MainAxisSize.min,
@@ -157,10 +144,7 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
         ],
       );
 
-  List<FirstEnrollmentSort> get _sorts => [
-    for (final s in FirstEnrollmentSort.values)
-      if (s != FirstEnrollmentSort.outstanding || seesFees) s,
-  ];
+  List<FirstEnrollmentSort> get _sorts => FirstEnrollmentSort.values;
 
   Widget _sort(AppLocalizations l10n) {
     final label = Text(

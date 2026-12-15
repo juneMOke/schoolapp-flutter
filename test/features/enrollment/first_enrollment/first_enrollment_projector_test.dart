@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
-import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/year_fees.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_view_data.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/rules/first_enrollment_projector.dart';
 
@@ -21,7 +20,6 @@ void main() {
     String date = '2026-09-05',
     String? level,
     int levelOrder = 0,
-    YearFees fees = YearFees.none,
     bool former = false,
     bool unsent = false,
   }) => FirstEnrollmentRow(
@@ -39,7 +37,6 @@ void main() {
     levelId: level,
     levelName: level,
     levelOrder: levelOrder,
-    fees: fees,
     isFormerStudent: former,
     isUnsynced: unsent,
   );
@@ -190,39 +187,11 @@ void main() {
     ]);
   });
 
-  test('Reste dû : USD d’abord, puis CDF, puis le nom', () {
-    YearFees fees(int usd, int cdf) => YearFees([
-      CurrencyFees(currency: 'USD', dueCents: usd, paidCents: 0),
-      CurrencyFees(currency: 'CDF', dueCents: cdf, paidCents: 0),
-    ]);
-    final rows = [
-      row('a', lastName: 'A', fees: fees(100, 0)),
-      row('b', lastName: 'B', fees: fees(100, 900)),
-      row('c', lastName: 'C', fees: fees(500, 0)),
-      row('d', lastName: 'D'),
-    ];
-
-    final sorted = project(
-      rows,
-      const FirstEnrollmentQuery(sort: FirstEnrollmentSort.outstanding),
-    ).pageRows.map((r) => r.enrollmentId);
-
-    expect(sorted, ['c', 'b', 'a', 'd']);
-  });
-
   test('Par classe : un groupe par niveau, sans niveau en dernier', () {
     final rows = [
       row('1', level: 'P1', levelOrder: 1, gaps: const [DossierGap.guardian]),
       row('2', level: 'M1', levelOrder: 0, draft: true),
-      row(
-        '3',
-        level: 'P1',
-        levelOrder: 1,
-        fees: YearFees(const [
-          CurrencyFees(currency: 'CDF', dueCents: 900, paidCents: 0),
-          CurrencyFees(currency: 'USD', dueCents: 7500, paidCents: 0),
-        ]),
-      ),
+      row('3', level: 'P1', levelOrder: 1),
       row('4', draft: true),
     ];
 
@@ -236,7 +205,6 @@ void main() {
     expect(p1.rows, hasLength(2));
     expect(p1.incomplete, 1);
     expect(p1.withoutGuardian, 1);
-    expect(p1.remainingByCurrency.keys, ['USD', 'CDF']);
     expect(groups.first.drafts, 1);
   });
 }

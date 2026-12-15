@@ -48149,18 +48149,6 @@ abstract class AppLocalizations {
   /// **'By class'**
   String get feViewByLevel;
 
-  /// No description provided for @feExcel.
-  ///
-  /// In en, this message translates to:
-  /// **'Excel'**
-  String get feExcel;
-
-  /// No description provided for @fePdf.
-  ///
-  /// In en, this message translates to:
-  /// **'PDF'**
-  String get fePdf;
-
   /// No description provided for @feSortBy.
   ///
   /// In en, this message translates to:
@@ -48190,12 +48178,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Class'**
   String get feSortClassroom;
-
-  /// No description provided for @feSortOutstanding.
-  ///
-  /// In en, this message translates to:
-  /// **'Balance due'**
-  String get feSortOutstanding;
 
   /// No description provided for @feSearchExpand.
   ///
@@ -48244,12 +48226,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Guardian'**
   String get feColGuardian;
-
-  /// No description provided for @feColDossierFees.
-  ///
-  /// In en, this message translates to:
-  /// **'File · fees'**
-  String get feColDossierFees;
 
   /// No description provided for @feColDossier.
   ///
@@ -48322,36 +48298,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'started {count} days ago'**
   String feStartedDaysAgo(int count);
-
-  /// No description provided for @feFeesPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid'**
-  String get feFeesPaid;
-
-  /// No description provided for @feFeesDue.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} due'**
-  String feFeesDue(String amount);
-
-  /// No description provided for @feFeesPaidOf.
-  ///
-  /// In en, this message translates to:
-  /// **'{paid} paid of {due}'**
-  String feFeesPaidOf(String paid, String due);
-
-  /// No description provided for @feFeesNothingPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'nothing paid of {due}'**
-  String feFeesNothingPaid(String due);
-
-  /// No description provided for @feFeesAfterConfirmation.
-  ///
-  /// In en, this message translates to:
-  /// **'after confirmation'**
-  String get feFeesAfterConfirmation;
 
   /// No description provided for @feResume.
   ///

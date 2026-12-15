@@ -3,8 +3,6 @@ import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/core/money/money.dart';
-import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -14,17 +12,15 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La vue « Par classe » (F9) : un groupe repliable par niveau, avec son
 /// nombre d'élèves, ses brouillons, ses dossiers à compléter, ses élèves
-/// sans tuteur et le montant dû par devise. Fermés au départ s'il y a plus
+/// sans tuteur. Fermés au départ s'il y a plus
 /// de deux groupes. [body] rend les élèves d'un groupe ouvert.
 class FirstEnrollmentLevelGroups extends StatefulWidget {
   final List<LevelGroup> groups;
-  final bool seesFees;
   final Widget Function(LevelGroup group) body;
 
   const FirstEnrollmentLevelGroups({
     super.key,
     required this.groups,
-    required this.seesFees,
     required this.body,
   });
 
@@ -73,14 +69,6 @@ class _FirstEnrollmentLevelGroupsState
           l10n.feGroupWithoutGuardian(group.withoutGuardian),
           AppColors.error,
         ),
-      if (widget.seesFees)
-        for (final e in group.remainingByCurrency.entries)
-          if (e.value > 0)
-            fePill(
-              Icons.payments_outlined,
-              l10n.feFeesDue(MoneyFormat.compact(Money(e.value, e.key))),
-              AppColors.error,
-            ),
     ];
     return DecoratedBox(
       decoration: BoxDecoration(

@@ -3,7 +3,6 @@ import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/data/first_enrollment_read_dao.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
-import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/year_fees.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 
 import '../../offline_full_db.dart';
@@ -78,24 +77,6 @@ void main() {
     });
   }
 
-  Future<void> charge(
-    String id,
-    String studentId,
-    int expected,
-    int paid, {
-    String currency = 'USD',
-    String year = 'ay-2026',
-  }) => db.insert('student_charges', {
-    'id': id,
-    'student_id': studentId,
-    'academic_year_id': year,
-    'fee_code': 'TUITION',
-    'label': 'Minerval',
-    'expected_amount_in_cents': expected,
-    'amount_paid_in_cents': paid,
-    'currency': currency,
-  });
-
   test('un confirmé : matricules, tuteur principal, complet', () async {
     await student('s1', matricule: 'GO-2026-000137', city: 'Gombe');
     await enrollment('e1', 's1', annual: 'GO-P4-000137');
@@ -112,7 +93,7 @@ void main() {
 
     expect(row.classicMatricule, 'GO-2026-000137');
     expect(row.displayMatricule, 'GO-P4-000137');
-    expect(row.guardianName, 'ILUNGA MARIE');
+    expect(row.guardianName, 'ILUNGA Marie');
     expect(row.guardianPhone, '+243820000002');
     expect(row.state, DossierState.complete);
     expect(row.isUnsynced, isFalse);
@@ -221,56 +202,6 @@ void main() {
 
       expect((await dao.rowsOf('ay-2026')).single.classroomName, '1ère A');
     });
-  });
-
-  test(
-    'frais de l’année : par devise, payé borné, autre année ignorée',
-    () async {
-      await student('s1');
-      await enrollment('e1', 's1');
-      await charge('c1', 's1', 6000, 6000);
-      await charge('c2', 's1', 52000, 17300);
-      await charge('c3', 's1', 2500, 9000); // trop-perçu : borné à 2500
-      await charge('c4', 's1', 4500000, 0, currency: 'CDF');
-      await charge('c5', 's1', 99900, 0, year: 'ay-2025');
-
-      final fees = (await dao.rowsOf('ay-2026')).single.fees;
-
-      expect(fees.byCurrency, const [
-        CurrencyFees(currency: 'USD', dueCents: 60500, paidCents: 25800),
-        CurrencyFees(currency: 'CDF', dueCents: 4500000, paidCents: 0),
-      ]);
-      expect(fees.byCurrency.first.status, FeeStatus.partial);
-      expect(fees.byCurrency.last.status, FeeStatus.nothingPaid);
-    },
-  );
-
-  test('un versement encaissé mais pas encore envoyé compte déjà', () async {
-    await student('s1');
-    await enrollment('e1', 's1');
-    await charge('c1', 's1', 6000, 0);
-    await db.insert('payments', {
-      'id': 'pay1',
-      'client_uuid': 'pay1',
-      'student_id': 's1',
-      'paid_at': '2026-09-05T09:00:00Z',
-      'sync_status': 'PENDING_SYNC',
-    });
-    await db.insert('payment_allocations', {
-      'id': 'a1',
-      'client_uuid': 'a1',
-      'payment_id': 'pay1',
-      'student_charge_id': 'c1',
-      'fee_code': 'REGISTRATION',
-      'student_charge_label': 'Frais d’inscription',
-      'amount_in_cents': 6000,
-      'currency': 'USD',
-    });
-
-    final line = (await dao.rowsOf('ay-2026')).single.fees.byCurrency.single;
-
-    expect(line.paidCents, 6000);
-    expect(line.status, FeeStatus.paid);
   });
 
   test('annulées, pré-inscriptions et autres années sont hors liste', () async {

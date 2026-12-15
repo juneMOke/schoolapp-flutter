@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
@@ -118,11 +119,11 @@ class FirstEnrollmentDocuments {
         academicYearId: academicYearId,
       );
 
-  static String _name(FirstEnrollmentRow r) => [
-    r.lastName,
-    r.surname,
-    r.firstName,
-  ].where((p) => p.trim().isNotEmpty).join(' ');
+  static String _name(FirstEnrollmentRow r) => PersonNameFormat.full(
+    lastName: r.lastName,
+    surname: r.surname,
+    firstName: r.firstName,
+  );
 
   Future<void> _view({
     required String title,

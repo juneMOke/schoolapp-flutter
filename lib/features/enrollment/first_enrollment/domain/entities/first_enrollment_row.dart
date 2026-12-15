@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
-import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/year_fees.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 
 /// L'état d'un dossier dans la liste (R2, contrat §2.2), un seul à la fois,
@@ -47,7 +46,6 @@ class FirstEnrollmentRow extends Equatable {
   final DateTime? draftStartedAt;
   final bool isSuspended;
   final List<DossierGap> gaps;
-  final YearFees fees;
 
   /// Un ancien élève, pour une école en module Réinscription (R1) : il a une
   /// inscription confirmée l'année d'avant (cohorte N-1). Tant que la
@@ -90,7 +88,6 @@ class FirstEnrollmentRow extends Equatable {
     this.draftStartedAt,
     this.isSuspended = false,
     this.gaps = const [],
-    this.fees = YearFees.none,
     this.isUnsynced = false,
     this.isCompleted = true,
     this.isFormerStudent = false,
@@ -148,7 +145,6 @@ class FirstEnrollmentRow extends Equatable {
     draftStartedAt,
     isSuspended,
     gaps,
-    fees,
     isUnsynced,
     isCompleted,
     isFormerStudent,

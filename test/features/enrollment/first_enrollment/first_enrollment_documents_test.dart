@@ -64,7 +64,7 @@ void main() {
           levelId: 'p1',
           lastName: '  KABONGO ',
           period: EnrolledPeriod.week,
-          sort: FirstEnrollmentSort.outstanding,
+          sort: FirstEnrollmentSort.classroom,
         ),
       );
       expect(params, {
@@ -73,7 +73,7 @@ void main() {
         'levelId': 'p1',
         'lastName': 'KABONGO',
         'period': 'week',
-        'sort': 'outstanding',
+        'sort': 'classroom',
       });
     });
 
@@ -126,7 +126,7 @@ void main() {
         );
         expect(server.request!.queryParameters, {
           'list': 'ALL',
-          'sort': 'newest',
+          'sort': 'name',
         });
         expect(doc.reference, 'LN-2026-000042');
       },

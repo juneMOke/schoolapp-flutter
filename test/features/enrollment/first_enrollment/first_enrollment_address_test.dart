@@ -16,7 +16,7 @@ void main() {
       firstName: 'Daniel',
       matricule: 'GO-26-0023',
       period: EnrolledPeriod.week,
-      sort: FirstEnrollmentSort.outstanding,
+      sort: FirstEnrollmentSort.newest,
       view: FirstEnrollmentView.byLevel,
       page: 3,
     );

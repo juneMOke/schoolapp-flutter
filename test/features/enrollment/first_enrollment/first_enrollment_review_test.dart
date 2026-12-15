@@ -109,7 +109,6 @@ void main() {
             status: FirstEnrollmentLoadStatus.failure,
           ),
           pageWidth: 1000,
-          seesFees: true,
           today: DateTime(2026, 9, 5),
           check: null,
           callbacks: FeRowCallbacks(onOpen: (_) {}),
@@ -182,7 +181,6 @@ void main() {
           canEnroll: false,
           canSuspend: false,
           canPrint: false,
-          seesFees: true,
         ),
       );
       await tester.tap(find.textContaining('Brouillon').first);

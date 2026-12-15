@@ -13,11 +13,6 @@ abstract final class FirstEnrollmentOrder {
     FirstEnrollmentSort.matricule => (a, b) => _chain(_matricule(a, b), a, b),
     FirstEnrollmentSort.name => _name,
     FirstEnrollmentSort.classroom => (a, b) => _chain(_classroom(a, b), a, b),
-    FirstEnrollmentSort.outstanding => (a, b) => _chain(
-      _outstanding(a, b),
-      a,
-      b,
-    ),
   };
 
   static int _chain(int first, FirstEnrollmentRow a, FirstEnrollmentRow b) =>
@@ -101,16 +96,5 @@ abstract final class FirstEnrollmentOrder {
     final name = FirstEnrollmentText.compare(a.levelName, b.levelName);
     if (name != 0) return name;
     return (a.levelId ?? '').compareTo(b.levelId ?? '');
-  }
-
-  /// Le reste de l'année en USD, puis en CDF, du plus élevé au plus bas.
-  static int _outstanding(FirstEnrollmentRow a, FirstEnrollmentRow b) {
-    for (final currency in const ['USD', 'CDF']) {
-      final c = b.fees
-          .remainingIn(currency)
-          .compareTo(a.fees.remainingIn(currency));
-      if (c != 0) return c;
-    }
-    return 0;
   }
 }

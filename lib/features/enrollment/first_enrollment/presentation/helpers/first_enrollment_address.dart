@@ -57,11 +57,10 @@ abstract final class FirstEnrollmentAddress {
   };
 
   static const _sortWords = {
-    FirstEnrollmentSort.newest: null,
+    FirstEnrollmentSort.name: null,
     FirstEnrollmentSort.matricule: 'matricule',
-    FirstEnrollmentSort.name: 'nom',
     FirstEnrollmentSort.classroom: 'classe',
-    FirstEnrollmentSort.outstanding: 'reste-du',
+    FirstEnrollmentSort.newest: 'recents',
   };
 
   static const _viewWords = {
@@ -104,7 +103,7 @@ abstract final class FirstEnrollmentAddress {
       firstName: v[firstNameParam]?.trim() ?? '',
       matricule: v[matriculeParam]?.trim().toUpperCase() ?? '',
       period: _of(_periodWords, v[periodParam], EnrolledPeriod.year),
-      sort: _of(_sortWords, v[sortParam], FirstEnrollmentSort.newest),
+      sort: _of(_sortWords, v[sortParam], FirstEnrollmentSort.name),
       view: _of(_viewWords, v[viewParam], FirstEnrollmentView.list),
       // Une page au-delà de la dernière est rebornée par la projection.
       page: page != null && page > 1 ? page - 1 : 0,

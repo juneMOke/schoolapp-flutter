@@ -2,7 +2,6 @@ import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_comp
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_view_data.dart';
-import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/year_fees.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/rules/first_enrollment_order.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/rules/first_enrollment_rules.dart';
 
@@ -99,16 +98,6 @@ abstract final class FirstEnrollmentProjector {
   }
 
   static LevelGroup _group(String? levelId, List<FirstEnrollmentRow> rows) {
-    final remaining = <String, int>{};
-    for (final row in rows) {
-      for (final line in row.fees.byCurrency) {
-        if (line.remainingCents > 0) {
-          remaining[line.currency] =
-              (remaining[line.currency] ?? 0) + line.remainingCents;
-        }
-      }
-    }
-    final currencies = remaining.keys.toList()..sort(YearFees.currencyOrder);
     return LevelGroup(
       levelId: levelId,
       levelName: rows.first.levelName,
@@ -117,7 +106,6 @@ abstract final class FirstEnrollmentProjector {
       drafts: rows.where((r) => r.state == DossierState.draft).length,
       incomplete: rows.where((r) => r.state == DossierState.incomplete).length,
       withoutGuardian: rows.where((r) => r.isWithoutGuardian).length,
-      remainingByCurrency: {for (final c in currencies) c: remaining[c]!},
     );
   }
 }

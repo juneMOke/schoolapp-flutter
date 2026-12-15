@@ -17,7 +17,9 @@ enum FirstEnrollmentList {
 enum EnrolledPeriod { year, week, day }
 
 /// Les tris (R8, contrat §2.4).
-enum FirstEnrollmentSort { newest, matricule, name, classroom, outstanding }
+/// Le nom d'abord, par défaut (avenant 6) ; plus de « Reste dû » : la
+/// liste ne parle plus des frais.
+enum FirstEnrollmentSort { name, matricule, classroom, newest }
 
 /// La vue des résultats.
 enum FirstEnrollmentView { list, byLevel }
@@ -54,7 +56,7 @@ class FirstEnrollmentQuery extends Equatable {
     this.firstName = '',
     this.matricule = '',
     this.period = EnrolledPeriod.year,
-    this.sort = FirstEnrollmentSort.newest,
+    this.sort = FirstEnrollmentSort.name,
     this.view = FirstEnrollmentView.list,
     this.page = 0,
   });

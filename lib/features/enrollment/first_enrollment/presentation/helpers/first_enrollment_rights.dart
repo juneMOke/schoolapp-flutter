@@ -17,21 +17,16 @@ class FirstEnrollmentRights {
   /// Imprimer les fiches (`editique.write`).
   final bool canPrint;
 
-  /// Frais, tri « Reste dû », montants Par classe (`finance.charge.read`).
-  final bool seesFees;
-
   const FirstEnrollmentRights({
     required this.canEnroll,
     required this.canSuspend,
     required this.canPrint,
-    required this.seesFees,
   });
 
   static const FirstEnrollmentRights all = FirstEnrollmentRights(
     canEnroll: true,
     canSuspend: true,
     canPrint: true,
-    seesFees: true,
   );
 
   factory FirstEnrollmentRights.of(BuildContext context) {
@@ -44,7 +39,6 @@ class FirstEnrollmentRights {
           !frozen &&
           PermissionGate.allowsAccess(context, kEnrollmentSuspendAccess),
       canPrint: PermissionGate.allows(context, const [Perm.editiqueWrite]),
-      seesFees: PermissionGate.allows(context, const [Perm.financeChargeRead]),
     );
   }
 }

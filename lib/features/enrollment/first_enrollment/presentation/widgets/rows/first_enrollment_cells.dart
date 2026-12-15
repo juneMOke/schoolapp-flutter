@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/components/status/eteelo_tone_pill.dart'
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -20,8 +21,9 @@ EteeloTonePill fePill(IconData icon, String label, Color ink) => EteeloTonePill(
   soft: DashboardTones.teinte(ink, feSoftPercent),
 );
 
-/// Le matricule à chasse fixe dans sa pastille grise ; « — » sans matricule
-/// (brouillon, pas encore envoyé : U4).
+/// Le matricule à chasse fixe dans sa pastille grise, toujours en entier
+/// (il revient à la ligne sur ses tirets plutôt que d'être coupé) ; « — »
+/// sans matricule (brouillon, pas encore envoyé : U4).
 class FeMatricule extends StatelessWidget {
   final FirstEnrollmentRow row;
   const FeMatricule({super.key, required this.row});
@@ -45,18 +47,14 @@ class FeMatricule extends StatelessWidget {
         ),
         border: Border.all(color: AppColors.border),
       ),
-      child: Text(
-        value,
-        style: style,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      child: Text(value, style: style),
     );
   }
 }
 
-/// Avatar, « Nom Post-nom » en gras puis le prénom (ou « prénom à
-/// compléter » en ocre italique), et la ligne [meta]. Estompé si désactivé.
+/// Avatar, « NOM POST-NOM » en gras puis le « Prénom » (règle commune,
+/// [PersonNameFormat]) — ou « prénom à compléter » en ocre italique — et la
+/// ligne [meta]. Estompé si désactivé.
 class FeIdentity extends StatelessWidget {
   final FirstEnrollmentRow row;
   final String meta;
@@ -70,15 +68,15 @@ class FeIdentity extends StatelessWidget {
       color: AppColors.textPrimary,
       fontWeight: FontWeight.w700,
     );
-    final first = row.firstName.trim();
+    final first = PersonNameFormat.given(row.firstName);
     final name = Text.rich(
       TextSpan(
         children: [
           TextSpan(
-            text: [
-              row.lastName,
-              row.surname,
-            ].where((p) => p.trim().isNotEmpty).join(' '),
+            text: PersonNameFormat.family(
+              lastName: row.lastName,
+              surname: row.surname,
+            ),
             style: strong,
           ),
           const TextSpan(text: ' '),

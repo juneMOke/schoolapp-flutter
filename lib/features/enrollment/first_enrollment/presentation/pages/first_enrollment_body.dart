@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_sticky.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
@@ -84,17 +82,11 @@ class FirstEnrollmentBody extends StatelessWidget {
       builder: (context, box) {
         final width = box.maxWidth;
         final unfolded = width >= AppBreakpoints.searchUnfoldMin;
-        final side = width >= AppBreakpoints.sideBySideMin;
         return BlocBuilder<FirstEnrollmentListCubit, FirstEnrollmentListState>(
           builder: (context, state) {
             final query = state.query;
             final counts = state.view?.counts;
             final choice = FeListChoice(query.list, query.missing);
-            // La carte collée cède la place à la barre de sélection.
-            final selecting = context
-                .select<FirstEnrollmentSelectionCubit, bool>(
-                  (c) => c.state.isNotEmpty,
-                );
             void choose(FeListChoice c) =>
                 onQuery(query.copyWith(list: c.list, missing: c.missing));
             final results = Container(
@@ -103,20 +95,19 @@ class FirstEnrollmentBody extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (!side) ...[
-                    FirstEnrollmentListSelect(
-                      counts: counts,
-                      selected: choice,
-                      onChoice: choose,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                  ],
+                  // Le menu « Liste » à toutes les largeurs : la colonne
+                  // Listes à côté du tableau lui volait sa place (recette
+                  // du 15/12).
+                  FirstEnrollmentListSelect(
+                    counts: counts,
+                    selected: choice,
+                    onChoice: choose,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
                   FirstEnrollmentResultsHead(
                     query: query,
                     view: state.view,
                     wide: unfolded,
-                    listsBeside: side,
-                    seesFees: rights.seesFees,
                     onQuery: onQuery,
                     onExcel: onExport == null
                         ? null
@@ -132,7 +123,6 @@ class FirstEnrollmentBody extends StatelessWidget {
                     builder: (context, _) => FirstEnrollmentResultsArea(
                       state: state,
                       pageWidth: width,
-                      seesFees: rights.seesFees,
                       today: today,
                       check: (page) => _check(context, page),
                       callbacks: callbacks,
@@ -162,33 +152,7 @@ class FirstEnrollmentBody extends StatelessWidget {
                   onQuery: onQuery,
                 ),
                 const SizedBox(height: AppSpacing.sectionGap),
-                if (side)
-                  // La carte « Listes » reste en haut au défilement, sans
-                  // quitter la hauteur des résultats.
-                  ResultsStickyFrame(
-                    // Sous la barre de sélection quand elle est là.
-                    top: selecting
-                        ? AppDimensions.feSelectionBarClearance
-                        : AppSpacing.md,
-                    sticky: SizedBox(
-                      width: AppDimensions.filterNavWidth,
-                      child: FirstEnrollmentListsNav(
-                        counts: counts,
-                        selected: choice,
-                        onChoice: choose,
-                      ),
-                    ),
-                    builder: (context, slot) => Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        slot,
-                        const SizedBox(width: AppSpacing.lg),
-                        Expanded(child: results),
-                      ],
-                    ),
-                  )
-                else
-                  results,
+                results,
               ],
             );
           },

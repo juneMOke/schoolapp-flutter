@@ -32284,12 +32284,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feViewByLevel => 'Par classe';
 
   @override
-  String get feExcel => 'Excel';
-
-  @override
-  String get fePdf => 'PDF';
-
-  @override
   String get feSortBy => 'Trier par';
 
   @override
@@ -32303,9 +32297,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get feSortClassroom => 'Classe';
-
-  @override
-  String get feSortOutstanding => 'Reste dû';
 
   @override
   String get feSearchExpand => 'Déplier la recherche';
@@ -32330,9 +32321,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get feColGuardian => 'Tuteur';
-
-  @override
-  String get feColDossierFees => 'Dossier · frais';
 
   @override
   String get feColDossier => 'Dossier';
@@ -32381,27 +32369,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String feStartedDaysAgo(int count) {
     return 'commencé il y a $count jours';
   }
-
-  @override
-  String get feFeesPaid => 'Payés';
-
-  @override
-  String feFeesDue(String amount) {
-    return '$amount dus';
-  }
-
-  @override
-  String feFeesPaidOf(String paid, String due) {
-    return '$paid payés sur $due';
-  }
-
-  @override
-  String feFeesNothingPaid(String due) {
-    return 'rien payé sur $due';
-  }
-
-  @override
-  String get feFeesAfterConfirmation => 'après confirmation';
 
   @override
   String get feResume => 'Reprendre';

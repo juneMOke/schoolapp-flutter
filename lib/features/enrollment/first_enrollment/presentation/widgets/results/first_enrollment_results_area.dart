@@ -25,7 +25,6 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class FirstEnrollmentResultsArea extends StatelessWidget {
   final FirstEnrollmentListState state;
   final double pageWidth;
-  final bool seesFees;
   final DateTime today;
   final FeCheck? Function(List<FirstEnrollmentRow> page)? check;
   final FeRowCallbacks callbacks;
@@ -38,7 +37,6 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
     super.key,
     required this.state,
     required this.pageWidth,
-    required this.seesFees,
     required this.today,
     required this.check,
     required this.callbacks,
@@ -85,7 +83,6 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
       return FirstEnrollmentLevelGroups(
         key: ValueKey(query),
         groups: view.levelGroups,
-        seesFees: seesFees,
         body: (group) => _rows(group.rows),
       );
     }
@@ -127,7 +124,6 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
     if (pageWidth < AppBreakpoints.dataTableCardsMax) {
       return FirstEnrollmentCards(
         rows: rows,
-        seesFees: seesFees,
         today: today,
         check: check,
         callbacks: callbacks,
@@ -138,7 +134,6 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
     return FirstEnrollmentTable(
       rows: rows,
       compact: pageWidth < AppBreakpoints.sideBySideMin,
-      seesFees: seesFees,
       today: today,
       check: check,
       callbacks: callbacks,

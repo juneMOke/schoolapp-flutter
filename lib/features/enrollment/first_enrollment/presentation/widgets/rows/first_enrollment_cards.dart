@@ -19,7 +19,6 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// imprimer et désactiver en bas à droite (ou « Reprendre »).
 class FirstEnrollmentCards extends StatelessWidget {
   final List<FirstEnrollmentRow> rows;
-  final bool seesFees;
   final DateTime today;
   final FeCheck? check;
   final FeRowCallbacks callbacks;
@@ -32,7 +31,6 @@ class FirstEnrollmentCards extends StatelessWidget {
   const FirstEnrollmentCards({
     super.key,
     required this.rows,
-    required this.seesFees,
     required this.today,
     required this.check,
     required this.callbacks,
@@ -130,7 +128,6 @@ class FirstEnrollmentCards extends StatelessWidget {
                         row: row,
                         today: today,
                         withGuardian: true,
-                        withFees: seesFees,
                       ),
                       actions: FeRowActions(
                         row: row,

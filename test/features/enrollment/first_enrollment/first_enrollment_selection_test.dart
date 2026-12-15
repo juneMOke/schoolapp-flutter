@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/selection/first_enrollment_selection_bar.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -19,6 +20,8 @@ Widget _app(Widget child, {double width = 1280}) => MaterialApp(
     ),
   ),
 );
+
+const _newest = FirstEnrollmentQuery(sort: FirstEnrollmentSort.newest);
 
 /// R10, A7 : la sélection et sa barre.
 void main() {
@@ -106,7 +109,8 @@ void main() {
     testWidgets(
       'cocher une ligne la sélectionne ; un brouillon n’a pas de case',
       (tester) async {
-        await h.pump(tester, window: const Size(1280, 3000));
+        // Les plus récents : un brouillon tombe en page 1.
+        await h.pump(tester, window: const Size(1280, 3000), query: _newest);
         // 15 lignes dont un brouillon : 14 cases, plus « tout sélectionner ».
         expect(find.byType(Checkbox), findsNWidgets(15));
         await tester.tap(find.byType(Checkbox).at(1));
@@ -118,7 +122,7 @@ void main() {
     testWidgets('« Tout sélectionner » porte sur la page seulement (A7)', (
       tester,
     ) async {
-      await h.pump(tester, window: const Size(1280, 3000));
+      await h.pump(tester, window: const Size(1280, 3000), query: _newest);
       await tester.tap(find.byType(Checkbox).first);
       await tester.pump();
       expect(h.selection.state, hasLength(14));

@@ -3,7 +3,6 @@ import 'package:school_app_flutter/features/enrollment/domain/entities/school_le
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
-import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/year_fees.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 
 /// Les cycles et niveaux de la démonstration.
@@ -84,7 +83,7 @@ List<FirstEnrollmentRow> demoRows() {
   ];
   final today = DateTime.utc(2026, 9, 5, 15);
   return [
-    for (final (i, (kind, paid)) in kinds.indexed)
+    for (final (i, (kind, _)) in kinds.indexed)
       () {
         final (g, l) = levels[(i * 7) % levels.length];
         final at = today.subtract(Duration(minutes: 9 * i));
@@ -135,15 +134,6 @@ List<FirstEnrollmentRow> demoRows() {
           draftStartedAt: draft ? at : null,
           isSuspended: kind == _K.deactivated,
           gaps: gaps,
-          fees: draft
-              ? YearFees.none
-              : YearFees([
-                  CurrencyFees(
-                    currency: 'USD',
-                    dueCents: 7500,
-                    paidCents: paid,
-                  ),
-                ]),
         );
       }(),
   ];

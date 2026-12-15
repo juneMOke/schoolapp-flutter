@@ -1,10 +1,9 @@
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
-import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/year_fees.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
-import 'package:school_app_flutter/features/finance/offline/data/local/payment_in_force_sql.dart';
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/repositories/enrollment_pull_repository_impl.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -61,9 +60,11 @@ class FirstEnrollmentReadDao {
              WHERE sp.student_id = e.student_id) AS guardian_phones,
            (SELECT COUNT(*) FROM student_parent sp
              WHERE sp.student_id = e.student_id) AS guardian_count,
-           (SELECT p.last_name
-                   || COALESCE(' ' || NULLIF(TRIM(p.surname), ''), '')
-                   || ' ' || p.first_name || char(31)
+           -- Nom, post-nom, prénom et téléphone à part : le nom se
+           -- compose par la règle commune (PersonNameFormat, avenant 6).
+           (SELECT COALESCE(p.last_name, '') || char(31)
+                   || COALESCE(p.surname, '') || char(31)
+                   || COALESCE(p.first_name, '') || char(31)
                    || COALESCE(p.phone_number, '')
               FROM student_parent sp JOIN parents p ON p.id = sp.parent_id
              WHERE sp.student_id = e.student_id
@@ -89,23 +90,6 @@ class FirstEnrollmentReadDao {
        AND e.status NOT IN ('CANCELLED', 'PRE_REGISTERED')
   ''';
 
-  /// Les frais de l'année par élève et par devise (U1/U2, contrat §2.5) :
-  /// Σ attendu, Σ payé retenu = min(payé, attendu) créance par créance. Le
-  /// payé compte les versements pas encore envoyés, comme la caisse.
-  static final String _feesSql =
-      '''
-    SELECT student_id, currency,
-           SUM(expected) AS due,
-           SUM(MAX(0, MIN(paid, expected))) AS paid
-      FROM (SELECT sc.student_id AS student_id, sc.currency AS currency,
-                   sc.expected_amount_in_cents AS expected,
-                   sc.amount_paid_in_cents
-                     + ${PaymentInForceSql.pendingPaidForCharge('sc')} AS paid
-              FROM student_charges sc
-             WHERE sc.academic_year_id = ?)
-     GROUP BY student_id, currency
-  ''';
-
   /// La cohorte N-1 n'est jugée qu'une fois tirée en entier
   /// (`bootstrapComplete`, marqueur posé par le tirage) : une cohorte
   /// partielle ferait passer des anciens pour des nouveaux.
@@ -128,28 +112,10 @@ class FirstEnrollmentReadDao {
       if (cohortComplete) 1 else 0,
       academicYearId,
     ]);
-    final fees = await _feesByStudent(academicYearId);
-    return [for (final r in rows) _row(r, fees)];
+    return [for (final r in rows) _row(r)];
   }
 
-  Future<Map<String, YearFees>> _feesByStudent(String academicYearId) async {
-    final lines = <String, List<CurrencyFees>>{};
-    for (final r in await _db.rawQuery(_feesSql, [academicYearId])) {
-      (lines[r['student_id'] as String] ??= []).add(
-        CurrencyFees(
-          currency: r['currency'] as String,
-          dueCents: (r['due'] as num?)?.toInt() ?? 0,
-          paidCents: (r['paid'] as num?)?.toInt() ?? 0,
-        ),
-      );
-    }
-    return {for (final e in lines.entries) e.key: YearFees(e.value)};
-  }
-
-  static FirstEnrollmentRow _row(
-    Map<String, Object?> r,
-    Map<String, YearFees> fees,
-  ) {
+  static FirstEnrollmentRow _row(Map<String, Object?> r) {
     final sync = SyncState.fromDbValue(r['sync_status'] as String?);
     final guardian = (r['guardian'] as String?)?.split('\x1F');
     final startedMs = r['draft_started_at'] as int?;
@@ -176,10 +142,18 @@ class FirstEnrollmentReadDao {
       levelName: r['level_name'] as String?,
       levelOrder: r['level_order'] as int? ?? 0,
       classroomName: r['classroom_name'] as String?,
-      guardianName: _blankToNull(guardian?.first),
-      guardianPhone: guardian != null && guardian.length > 1
-          ? _blankToNull(guardian[1])
-          : null,
+      guardianName: guardian == null || guardian.length < 4
+          ? null
+          : _blankToNull(
+              PersonNameFormat.full(
+                lastName: guardian[0],
+                surname: guardian[1],
+                firstName: guardian[2],
+              ),
+            ),
+      guardianPhone: guardian == null || guardian.length < 4
+          ? null
+          : _blankToNull(guardian[3]),
       isDraft: isDraft,
       isCompleted: r['status'] == 'COMPLETED',
       draftStage: DraftStage.fromWire(r['draft_stage'] as String?),
@@ -188,7 +162,6 @@ class FirstEnrollmentReadDao {
           : DateTime.fromMillisecondsSinceEpoch(startedMs),
       isSuspended: (r['suspended'] as int? ?? 0) == 1,
       gaps: DossierCompleteness.missing(EnrollmentReadDao.completenessOf(r)),
-      fees: fees[r['student_id']] ?? YearFees.none,
       isUnsynced: sync == SyncState.pendingSync || sync == SyncState.syncError,
       isFormerStudent: (r['is_former'] as int? ?? 0) == 1,
     );
