@@ -160,6 +160,69 @@ void main() {
     },
   );
 
+  group('avenant 5 — la classe d’un désactivé', () {
+    Future<void> classroom(String id, String name) => db.insert(
+      'ref_classrooms',
+      {'id': id, 'academic_year_id': 'ay-2026', 'name': name},
+    );
+    Future<void> member(
+      String id,
+      String studentId,
+      String classroomId,
+      String status,
+      int updatedAt,
+    ) => db.insert('ref_classroom_members', {
+      'id': id,
+      'student_id': studentId,
+      'classroom_id': classroomId,
+      'academic_year_id': 'ay-2026',
+      'student_first_name': 'Eric',
+      'student_last_name': 'MBALA',
+      'status': status,
+      'updated_at': updatedAt,
+    });
+
+    test('désactivé : il garde sa dernière classe', () async {
+      await student('s1');
+      await enrollment('e1', 's1');
+      await classroom('c1', '1ère A');
+      await classroom('c2', '1ère B');
+      await member('m1', 's1', 'c1', 'INACTIVE', 1);
+      await member('m2', 's1', 'c2', 'INACTIVE', 2);
+      await db.insert('enrollment_suspensions', {
+        'id': 'x1',
+        'school_id': 'sch',
+        'enrollment_id': 'e1',
+        'student_id': 's1',
+        'academic_year_id': 'ay-2026',
+        'suspended_at': '2026-10-01T08:00:00Z',
+        'updated_at': 1,
+      });
+
+      expect((await dao.rowsOf('ay-2026')).single.classroomName, '1ère B');
+    });
+
+    test('sorti de sa classe sans désactivation : non affecté', () async {
+      await student('s1');
+      await enrollment('e1', 's1');
+      await classroom('c1', '1ère A');
+      await member('m1', 's1', 'c1', 'INACTIVE', 1);
+
+      expect((await dao.rowsOf('ay-2026')).single.classroomName, isNull);
+    });
+
+    test('un membre actif passe toujours devant', () async {
+      await student('s1');
+      await enrollment('e1', 's1');
+      await classroom('c1', '1ère A');
+      await classroom('c2', '1ère B');
+      await member('m1', 's1', 'c1', 'ACTIVE', 1);
+      await member('m2', 's1', 'c2', 'INACTIVE', 9);
+
+      expect((await dao.rowsOf('ay-2026')).single.classroomName, '1ère A');
+    });
+  });
+
   test(
     'frais de l’année : par devise, payé borné, autre année ignorée',
     () async {

@@ -69,12 +69,16 @@ class FirstEnrollmentReadDao {
              WHERE sp.student_id = e.student_id
              ORDER BY sp.primary_guardian DESC, p.last_name, p.first_name
              LIMIT 1) AS guardian,
+           -- La classe : le membre actif ; pour un élève désactivé, qui
+           -- n'en a plus, sa dernière classe (avenant 5).
            (SELECT rc.name FROM ref_classroom_members cm
               JOIN ref_classrooms rc ON rc.id = cm.classroom_id
              WHERE cm.student_id = e.student_id
                AND cm.academic_year_id = e.academic_year_id
-               AND cm.status = 'ACTIVE'
-             ORDER BY cm.updated_at DESC LIMIT 1) AS classroom_name
+               AND (cm.status = 'ACTIVE'
+                    OR (es.id IS NOT NULL AND cm.status = 'INACTIVE'))
+             ORDER BY cm.status = 'ACTIVE' DESC, cm.updated_at DESC
+             LIMIT 1) AS classroom_name
       FROM enrollments e
       JOIN students s ON s.id = e.student_id
       LEFT JOIN ref_school_levels sl ON sl.id = e.school_level_id
