@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/components/charts/stacked_bar_line_geometry.dart';
 
 /// Une tranche du graphique : une barre empilée et, le cas échéant, un point
@@ -75,6 +78,20 @@ class StackedBarLineStyle {
     required this.textScaler,
     required this.textDirection,
   });
+
+  /// L'écart entre deux centres de libellés d'abscisse : le plus large des
+  /// [labels] (en relief, donc en gras), plus une marge de part et d'autre,
+  /// jamais sous le plancher du socle.
+  double axisLabelSpacing(List<String> labels) {
+    final widest = labels.fold<double>(
+      0,
+      (m, l) => math.max(m, paintText(l, accentStyle).width),
+    );
+    return math.max(
+      AppDimensions.chartAxisLabelMinSpacing,
+      widest + AppDimensions.stackedChartAxisGap * 2,
+    );
+  }
 
   TextPainter paintText(String text, TextStyle style) => TextPainter(
     text: TextSpan(text: text, style: style),

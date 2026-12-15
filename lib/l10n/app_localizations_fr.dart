@@ -31693,8 +31693,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String insTdbWeekLabel(String date) {
-    return 'sem. $date';
+  String insTdbWeekLabel(int n) {
+    return 'Sem. $n';
+  }
+
+  @override
+  String insTdbWeekTip(int n, String date) {
+    return 'Sem. $n · semaine du $date';
   }
 
   @override

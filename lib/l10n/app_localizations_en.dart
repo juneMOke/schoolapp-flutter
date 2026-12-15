@@ -31480,8 +31480,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String insTdbWeekLabel(String date) {
-    return 'wk $date';
+  String insTdbWeekLabel(int n) {
+    return 'Wk $n';
+  }
+
+  @override
+  String insTdbWeekTip(int n, String date) {
+    return 'Wk $n · week of $date';
   }
 
   @override

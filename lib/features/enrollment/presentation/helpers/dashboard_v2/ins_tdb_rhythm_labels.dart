@@ -70,7 +70,9 @@ abstract final class InsTdbRhythmLabels {
   }
 
   /// Le libellé d'une tranche sous l'axe : « 7h », « lun 31 », « 31 »,
-  /// « sem. 01/09 ». Le jour de la semaine seulement pour une semaine.
+  /// « Sem. 3 » (maquette). Le jour de la semaine seulement pour une semaine ;
+  /// une semaine se numérote depuis le début de la période, sa date passe
+  /// dans l'infobulle (« Sem. 01/08 » sous vingt semaines ne se lisait pas).
   static String slot(
     RhythmBucket b,
     EnrollmentRhythm r,
@@ -87,10 +89,27 @@ abstract final class InsTdbRhythmLabels {
             ? l10n.insTdbDayLabel(weekdayShort(start.weekday, l10n), start.day)
             : '${start.day}';
       case RhythmGranularity.week:
-        if (start == null) return b.key;
-        String two(int v) => v.toString().padLeft(2, '0');
-        return l10n.insTdbWeekLabel('${two(start.day)}/${two(start.month)}');
+        return l10n.insTdbWeekLabel(_weekNumber(b, r));
     }
+  }
+
+  static int _weekNumber(RhythmBucket b, EnrollmentRhythm r) =>
+      r.buckets.indexOf(b) + 1;
+
+  static String _tipHead(
+    RhythmBucket b,
+    EnrollmentRhythm r,
+    AppLocalizations l10n,
+  ) {
+    final start = DateTime.tryParse(b.start);
+    if (r.granularity != RhythmGranularity.week || start == null) {
+      return slot(b, r, l10n);
+    }
+    String two(int v) => v.toString().padLeft(2, '0');
+    return l10n.insTdbWeekTip(
+      _weekNumber(b, r),
+      '${two(start.day)}/${two(start.month)}',
+    );
   }
 
   static List<String> tooltip(
@@ -98,7 +117,7 @@ abstract final class InsTdbRhythmLabels {
     EnrollmentRhythm r,
     AppLocalizations l10n,
   ) => [
-    slot(b, r, l10n),
+    _tipHead(b, r, l10n),
     l10n.insTdbTipNew(formatCount(b.enrolled.newStudents)),
     l10n.insTdbTipFormer(formatCount(b.enrolled.formerStudents)),
     l10n.insTdbTipHeadcount(formatCount(b.headcountAtEnd)),

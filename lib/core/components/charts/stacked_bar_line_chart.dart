@@ -107,16 +107,21 @@ class _StackedBarLineChartState extends State<StackedBarLineChart> {
           final height = ChartHeight.forWidth(width, min: widget.minHeight);
           final layout = _layoutFor(Size(width, height), style, format);
           final pitch = layout.pitch;
+          // L'écart se règle sur le libellé le plus large : « sem. 01/08 »
+          // sous vingt semaines se chevauchait avec un écart fixe.
+          final spacing = style.axisLabelSpacing([
+            for (final s in widget.slots) s.label,
+          ]);
           final visible = visibleBottomLabels(
             count: widget.slots.length,
             step: chartLabelStep(
               count: widget.slots.length,
               width: layout.plot.width,
-              minSpacing: AppDimensions.chartAxisLabelMinSpacing,
+              minSpacing: spacing,
             ),
             current: widget.currentIndex,
             pitch: pitch,
-            minSpacing: AppDimensions.chartAxisLabelMinSpacing,
+            minSpacing: spacing,
           );
           int? slotOf(Offset p) => slotAt(
             p.dx,

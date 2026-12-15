@@ -47204,8 +47204,14 @@ abstract class AppLocalizations {
   /// No description provided for @insTdbWeekLabel.
   ///
   /// In en, this message translates to:
-  /// **'wk {date}'**
-  String insTdbWeekLabel(String date);
+  /// **'Wk {n}'**
+  String insTdbWeekLabel(int n);
+
+  /// No description provided for @insTdbWeekTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Wk {n} · week of {date}'**
+  String insTdbWeekTip(int n, String date);
 
   /// No description provided for @insTdbRhythmFailed.
   ///
