@@ -19,7 +19,12 @@ List<FeChip> firstEnrollmentChips(
   List<SchoolLevelGroupBundle> groups,
   AppLocalizations l10n,
 ) {
-  String chip(String label, String value) => l10n.feChip(label, value);
+  // « Cycle Cycle Primaire » : une valeur qui commence déjà par son libellé
+  // se montre seule (recette 16/12).
+  String chip(String label, String value) =>
+      value.toLowerCase().startsWith('${label.toLowerCase()} ')
+      ? value
+      : l10n.feChip(label, value);
   String? cycleName(String id) =>
       groups.where((g) => g.group.id == id).firstOrNull?.group.name;
   String? levelName(String id) =>
