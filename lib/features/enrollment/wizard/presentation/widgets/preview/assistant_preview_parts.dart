@@ -136,7 +136,9 @@ class AssistantPreviewTiles extends StatelessWidget {
               tile(
                 Icons.qr_code_2_rounded,
                 l10n.asstPreviewMatricule,
-                l10n.asstPreviewMatriculeLater,
+                // R5 : un élève rattaché garde son matricule.
+                texts.state.returning.attached?.matricule ??
+                    l10n.asstPreviewMatriculeLater,
               ),
               tile(
                 Icons.payments_outlined,

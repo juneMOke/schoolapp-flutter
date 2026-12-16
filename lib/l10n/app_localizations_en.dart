@@ -33058,4 +33058,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asstDoneOpenHintToComplete => 'to complete later';
+
+  @override
+  String asstReturningTitle(String name) {
+    return '$name is already a student of the school, deactivated';
+  }
+
+  @override
+  String asstReturningDeactivatedOn(String date) {
+    return 'Deactivated on $date';
+  }
+
+  @override
+  String get asstReturningReactivateHint =>
+      'To avoid creating a second student, attach this enrollment to their file: student number, history, grades and payments are kept, and the student is reactivated on confirmation.';
+
+  @override
+  String get asstReturningReenrollHint =>
+      'To avoid creating a second student, attach this enrollment to their file: student number and history are kept, and the student is re-enrolled this year on confirmation.';
+
+  @override
+  String get asstReturningAttach => 'Attach to their file';
+
+  @override
+  String get asstReturningNotSame => 'This is not the same student';
+
+  @override
+  String get asstReturningNeedsDirection =>
+      'Only the management can reactivate a student: call them to attach this file.';
+
+  @override
+  String asstReturningAttachedReactivate(String name) {
+    return 'Attached to $name’s file: student number and history kept, reactivated on confirmation.';
+  }
+
+  @override
+  String asstReturningAttachedReenroll(String name) {
+    return 'Attached to $name’s file: student number and history kept, re-enrolled on confirmation.';
+  }
+
+  @override
+  String get asstReturningNotOnTablet =>
+      'This year’s file is not on the tablet yet: synchronise, then try again.';
+
+  @override
+  String get asstReturningAttachFailed => 'Attaching failed. Try again.';
+
+  @override
+  String get asstReturningReactivationFailed =>
+      'The reactivation could not be saved: reactivate the student from their file.';
+
+  @override
+  String get asstReviewAttachedReactivate =>
+      'Attached file · reactivated on confirmation';
+
+  @override
+  String get asstReviewAttachedReenroll =>
+      'Attached file · re-enrolled on confirmation';
 }

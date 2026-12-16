@@ -33283,4 +33283,62 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get asstDoneOpenHintToComplete => 'pour compléter plus tard';
+
+  @override
+  String asstReturningTitle(String name) {
+    return '$name est déjà un élève de l’école, désactivé';
+  }
+
+  @override
+  String asstReturningDeactivatedOn(String date) {
+    return 'Désactivé le $date';
+  }
+
+  @override
+  String get asstReturningReactivateHint =>
+      'Pour ne pas créer un deuxième élève, rattachez cette inscription à son dossier : matricule, historique, notes et paiements sont conservés, et l’élève est réactivé à la confirmation.';
+
+  @override
+  String get asstReturningReenrollHint =>
+      'Pour ne pas créer un deuxième élève, rattachez cette inscription à son dossier : matricule et historique sont conservés, et l’élève est réinscrit cette année à la confirmation.';
+
+  @override
+  String get asstReturningAttach => 'Rattacher à son dossier';
+
+  @override
+  String get asstReturningNotSame => 'Ce n’est pas le même élève';
+
+  @override
+  String get asstReturningNeedsDirection =>
+      'Seule la direction peut réactiver un élève : appelez-la pour rattacher ce dossier.';
+
+  @override
+  String asstReturningAttachedReactivate(String name) {
+    return 'Rattaché au dossier de $name : matricule et historique conservés, réactivation à la confirmation.';
+  }
+
+  @override
+  String asstReturningAttachedReenroll(String name) {
+    return 'Rattaché au dossier de $name : matricule et historique conservés, réinscription à la confirmation.';
+  }
+
+  @override
+  String get asstReturningNotOnTablet =>
+      'Son dossier de cette année n’est pas encore sur la tablette : synchronisez, puis réessayez.';
+
+  @override
+  String get asstReturningAttachFailed =>
+      'Le rattachement a échoué. Réessayez.';
+
+  @override
+  String get asstReturningReactivationFailed =>
+      'La réactivation n’a pas pu être enregistrée : réactivez l’élève depuis son dossier.';
+
+  @override
+  String get asstReviewAttachedReactivate =>
+      'Dossier rattaché · réactivé à la confirmation';
+
+  @override
+  String get asstReviewAttachedReenroll =>
+      'Dossier rattaché · réinscrit à la confirmation';
 }

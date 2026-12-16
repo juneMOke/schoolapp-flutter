@@ -133,9 +133,16 @@ class AssistantSuccessView extends StatelessWidget {
                         texts.levelName,
                         state.academicYearName,
                       ].whereType<String>().join(' · '),
-                      status: preview.gaps.isEmpty
-                          ? l10n.asstDoneComplete
-                          : l10n.asstDoneToComplete(texts.gapList()),
+                      status: [
+                        preview.gaps.isEmpty
+                            ? l10n.asstDoneComplete
+                            : l10n.asstDoneToComplete(texts.gapList()),
+                        // R5 : un geste de réactivation qui n'a pas pu
+                        // s'écrire se refait depuis le dossier.
+                        if (state.returning.attached != null &&
+                            state.returning.failure != null)
+                          l10n.asstReturningReactivationFailed,
+                      ].join(' '),
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     WizardFieldsGrid(

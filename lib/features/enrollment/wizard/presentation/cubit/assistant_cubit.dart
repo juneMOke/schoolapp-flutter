@@ -13,17 +13,31 @@ import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/level
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form_mapper.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_detail.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/returning/returning_candidate.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_returning_port.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_returning_state.dart';
+import 'package:school_app_flutter/features/enrollment_suspension/domain/entities/suspension_target.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
+
+part 'assistant_cubit_returning.dart';
 
 /// L'assistant d'inscription v2 : la saisie, les étapes, le brouillon
 /// automatique (R3), la confirmation (R15).
-class AssistantCubit extends Cubit<AssistantState> {
+class AssistantCubit extends Cubit<AssistantState>
+    with _AssistantReturningFlow {
+  @override
   final EnrollmentOfflineRepository _repository;
   final FinanceOfflineRepository _finance;
   final AssistantDraftWriter _writer;
+  @override
   final Future<bool> Function() _isOnline;
+  @override
+  final AssistantReturningPort? _returningPort;
   final Future<int> Function(String currentYearId)? _purgeOldDrafts;
   final DateTime Function() _now;
+  @override
   final Duration _debounce;
   final Duration _ackWait;
   final Duration _ackPoll;
@@ -37,6 +51,7 @@ class AssistantCubit extends Cubit<AssistantState> {
     required FinanceOfflineRepository finance,
     required AssistantDraftWriter writer,
     required Future<bool> Function() isOnline,
+    AssistantReturningPort? returning,
     Future<int> Function(String currentYearId)? purgeOldDrafts,
     DateTime Function()? now,
     Duration debounce = const Duration(milliseconds: 600),
@@ -46,6 +61,7 @@ class AssistantCubit extends Cubit<AssistantState> {
        _finance = finance,
        _writer = writer,
        _isOnline = isOnline,
+       _returningPort = returning,
        _purgeOldDrafts = purgeOldDrafts,
        _now = now ?? DateTime.now,
        _debounce = debounce,
@@ -91,38 +107,44 @@ class AssistantCubit extends Cubit<AssistantState> {
         ),
       );
       // Une recherche qui portait déjà nom et post-nom crée le brouillon.
-      if (state.form.identity.hasNames) _schedule();
+      _probeAllowed = true;
+      if (state.form.identity.hasNames) {
+        _schedule();
+        _identityEdited();
+      }
       return;
     }
     final result = await _repository.getDraftDetail(resumeId);
     if (isClosed) return;
-    result.fold((_) => emit(state.copyWith(phase: AssistantPhase.loadFailed)), (
-      detail,
-    ) {
-      final resumeStep = AssistantStep.resumeAfter(
-        detail.enrollment.draftStage,
-      );
-      final requested = launch.requestedStep;
-      final current = requested != null && requested.index <= resumeStep.index
-          ? requested
-          : resumeStep;
-      emit(
-        state.copyWith(
-          phase: AssistantPhase.editing,
-          enrollmentId: detail.enrollment.id,
-          studentId: detail.student.id,
-          form: AssistantFormMapper.formOf(detail, fallbackYearId: year.id),
-          guardians: detail.parents,
-          current: current,
-          maxReached: resumeStep.index,
-          passed: {for (var i = 0; i < resumeStep.index; i++) i},
-          draftExists: true,
-          resumed: true,
-          saveState: SaveState.saved,
-          savedAt: _now(),
-        ),
-      );
-    });
+    final detail = result.fold((_) => null, (d) => d);
+    if (detail == null) {
+      emit(state.copyWith(phase: AssistantPhase.loadFailed));
+      return;
+    }
+    final attached = await _attachmentOnResume(detail);
+    if (isClosed) return;
+    final resumeStep = AssistantStep.resumeAfter(detail.enrollment.draftStage);
+    final requested = launch.requestedStep;
+    final current = requested != null && requested.index <= resumeStep.index
+        ? requested
+        : resumeStep;
+    emit(
+      state.copyWith(
+        phase: AssistantPhase.editing,
+        enrollmentId: detail.enrollment.id,
+        studentId: detail.student.id,
+        form: AssistantFormMapper.formOf(detail, fallbackYearId: year.id),
+        guardians: detail.parents,
+        current: current,
+        maxReached: resumeStep.index,
+        passed: {for (var i = 0; i < resumeStep.index; i++) i},
+        draftExists: true,
+        resumed: true,
+        saveState: SaveState.saved,
+        savedAt: _now(),
+        returning: AssistantReturning(attached: attached),
+      ),
+    );
   }
 
   Future<void> _loadTariffs(String yearId) async {
@@ -136,8 +158,10 @@ class AssistantCubit extends Cubit<AssistantState> {
 
   // ─── Saisie ───────────────────────────────────────────────────────────
 
-  void updateIdentity(AssistantIdentity identity) =>
-      _edit(state.form.copyWith(identity: identity));
+  void updateIdentity(AssistantIdentity identity) {
+    _edit(state.form.copyWith(identity: identity));
+    _identityEdited();
+  }
 
   void updateAddress(AssistantAddress address) =>
       _edit(state.form.copyWith(address: address));
@@ -222,6 +246,12 @@ class AssistantCubit extends Cubit<AssistantState> {
 
   // ─── Brouillon automatique (R3) ───────────────────────────────────────
 
+  @override
+  void _cancelSave() {
+    _saveTimer?.cancel();
+    _saveTimer = null;
+  }
+
   void _schedule() {
     if (state.phase != AssistantPhase.editing) return;
     if (!state.form.identity.hasNames) return;
@@ -231,6 +261,7 @@ class AssistantCubit extends Cubit<AssistantState> {
   }
 
   /// Écrit tout de suite ce qui attend (avant une sortie, une confirmation).
+  @override
   Future<void> flush() async {
     _saveTimer?.cancel();
     _saveTimer = null;
@@ -250,12 +281,7 @@ class AssistantCubit extends Cubit<AssistantState> {
     _inFlight = done.future;
     try {
       final result = await _writer.write(
-        target: AssistantDraftTarget(
-          enrollmentId: state.enrollmentId,
-          studentId: state.studentId,
-          academicYearId:
-              state.form.target.academicYearId ?? state.academicYearId ?? '',
-        ),
+        target: _draftTarget(),
         form: state.form,
         passedStage: _lastPassedStage(),
       );
@@ -387,14 +413,22 @@ class AssistantCubit extends Cubit<AssistantState> {
         return false;
       },
       (_) {
+        // Un élève rattaché garde son matricule : rien à attendre.
+        final kept = state.returning.attached?.matricule;
         emit(
           state.copyWith(
             phase: AssistantPhase.confirmed,
             passed: {for (var i = 0; i < AssistantStep.values.length; i++) i},
-            matriculeStatus: MatriculeStatus.waiting,
+            matriculeStatus: kept != null
+                ? MatriculeStatus.assigned
+                : MatriculeStatus.waiting,
+            matricule: kept,
           ),
         );
-        unawaited(_awaitAck());
+        if (kept == null) unawaited(_awaitAck());
+        if (state.returning.attached?.path == ReturnPath.reactivate) {
+          unawaited(_reactivateAfterConfirm());
+        }
         return true;
       },
     );
@@ -440,6 +474,7 @@ class AssistantCubit extends Cubit<AssistantState> {
   @override
   Future<void> close() {
     _saveTimer?.cancel();
+    _probeTimer?.cancel();
     return super.close();
   }
 }

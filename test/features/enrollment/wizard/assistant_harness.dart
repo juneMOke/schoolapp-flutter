@@ -26,6 +26,7 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/repositori
 import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_returning_port.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_view.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_finance_entities.dart';
@@ -109,7 +110,11 @@ class AssistantHarness {
   final probe = MockAssistantProbe();
   late final AssistantCubit cubit;
 
-  AssistantHarness({List<LocalFeeTariff> tariffs = const []}) {
+  AssistantHarness({
+    List<LocalFeeTariff> tariffs = const [],
+    AssistantReturningPort? returning,
+    bool online = false,
+  }) {
     registerFallbackValue(
       const AssistantDraftTarget(
         enrollmentId: '',
@@ -151,7 +156,8 @@ class AssistantHarness {
       repository: repo,
       finance: finance,
       writer: writer,
-      isOnline: () async => false,
+      isOnline: () async => online,
+      returning: returning,
     );
   }
 

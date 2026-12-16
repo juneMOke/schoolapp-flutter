@@ -11,6 +11,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/returning/returning_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_preview.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
@@ -74,6 +75,11 @@ class AssistantReviewStep extends StatelessWidget {
                 id.birthPlace,
                 id.nationality ?? '',
               ),
+              // R5 : le dossier rattaché, et ce que la confirmation en fera.
+              if (state.returning.attached case final a?)
+                a.path == ReturnPath.reactivate
+                    ? l10n.asstReviewAttachedReactivate
+                    : l10n.asstReviewAttachedReenroll,
             ],
             toComplete: gaps.contains(DossierGap.firstName),
             strong: true,

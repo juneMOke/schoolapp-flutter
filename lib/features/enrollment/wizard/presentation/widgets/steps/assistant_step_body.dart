@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/address/assistant_address_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/attachments/assistant_attachments_step.dart';
@@ -22,7 +24,12 @@ class AssistantStepBody extends StatelessWidget {
     AssistantStep.identity => AssistantIdentityStep(hooks: hooks),
     AssistantStep.address => const AssistantAddressStep(),
     AssistantStep.previousYear => const AssistantPreviousStep(),
-    AssistantStep.target => const AssistantTargetStep(),
+    AssistantStep.target => AssistantTargetStep(
+      // R5, REACTIVATE : la classe du dossier repris ne se change pas ici.
+      frozen: context.select<AssistantCubit, bool>(
+        (c) => c.state.returning.attached?.targetFrozen ?? false,
+      ),
+    ),
     AssistantStep.guardians => AssistantGuardiansStep(hooks: hooks),
     AssistantStep.attachments => const AssistantAttachmentsStep(),
     AssistantStep.fees => const AssistantFeesStep(),
