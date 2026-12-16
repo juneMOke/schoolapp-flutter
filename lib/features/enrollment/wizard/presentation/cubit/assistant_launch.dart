@@ -37,6 +37,21 @@ class AssistantLaunch {
         prefillFirstName: query['pre_prenom'] ?? '',
       );
 
+  /// L'adresse de l'assistant pour ce lancement (entrées de la liste).
+  String toLocation(String path) {
+    final query = <String, String>{
+      draftParam: ?resumeEnrollmentId,
+      if (requestedStep != null) stepParam: '${requestedStep!.number}',
+      if (prefillLastName.isNotEmpty) 'pre_nom': prefillLastName,
+      if (prefillSurname.isNotEmpty) 'pre_postnom': prefillSurname,
+      if (prefillFirstName.isNotEmpty) 'pre_prenom': prefillFirstName,
+    };
+    return Uri(
+      path: path,
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+
   static const stepParam = 'etape';
   static const draftParam = 'brouillon';
 
