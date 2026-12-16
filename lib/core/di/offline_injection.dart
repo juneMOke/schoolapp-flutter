@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/di/offline_modules/enrollment_assistant_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/student_documents_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/reenrollment_batch_di.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -393,6 +394,7 @@ void registerOfflineModules(GetIt getIt) {
   registerCotes(getIt); // Saisie des notes — cache de classe et file d'envoi
   registerSchoolCalendar(getIt); // Calendrier scolaire — flux et lot d'envoi
   registerFirstEnrollment(getIt); // Première inscription v2 — liste locale
+  registerEnrollmentAssistant(getIt); // Assistant d'inscription v2
 }
 
 /// Plan de synchronisation par profil (ADR-015 F2).

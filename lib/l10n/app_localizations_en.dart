@@ -32394,4 +32394,546 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get asstModeNew => 'First enrollment · new';
+
+  @override
+  String get asstModeDraft => 'First enrollment · draft';
+
+  @override
+  String get asstModeConfirmed => 'First enrollment · confirmed';
+
+  @override
+  String get asstNewStudent => 'New student';
+
+  @override
+  String get asstStepIdentity => 'Identity';
+
+  @override
+  String get asstStepAddress => 'Address';
+
+  @override
+  String get asstStepPreviousYear => 'Previous year';
+
+  @override
+  String get asstStepTarget => 'Requested class';
+
+  @override
+  String get asstStepGuardians => 'Guardians';
+
+  @override
+  String get asstStepAttachments => 'Documents';
+
+  @override
+  String get asstStepFees => 'Fees';
+
+  @override
+  String get asstStepReview => 'Review';
+
+  @override
+  String get asstOptional => 'optional';
+
+  @override
+  String asstStepEyebrow(int n, String step) {
+    return 'Step $n of 8 · $step';
+  }
+
+  @override
+  String asstStepSemantics(int n, String step, String status) {
+    return 'Step $n, $step, $status';
+  }
+
+  @override
+  String get asstStepStatusDone => 'done';
+
+  @override
+  String get asstStepStatusCurrent => 'current';
+
+  @override
+  String get asstStepStatusLocked => 'not reached yet';
+
+  @override
+  String get asstStepStatusOpen => 'reached';
+
+  @override
+  String get asstTitleIdentity => 'Who are you enrolling?';
+
+  @override
+  String get asstTitleAddress => 'Where does the student live?';
+
+  @override
+  String get asstTitlePreviousYear => 'Where was the student last year?';
+
+  @override
+  String get asstTitleTarget => 'Which class are you enrolling them in?';
+
+  @override
+  String get asstTitleGuardians => 'Who looks after the student?';
+
+  @override
+  String get asstTitleAttachments => 'Which documents did the family bring?';
+
+  @override
+  String get asstTitleFees => 'What the year will cost';
+
+  @override
+  String get asstTitleReview => 'Is everything right?';
+
+  @override
+  String get asstHelpIdentity =>
+      'As on the birth certificate. The first name and the photo can wait.';
+
+  @override
+  String get asstHelpAddress =>
+      'Optional: useful to reach the family and for statistics by municipality.';
+
+  @override
+  String get asstHelpPreviousYear =>
+      'Optional: used to suggest the right class and to follow new students.';
+
+  @override
+  String get asstHelpTarget =>
+      'Required: the class sets the headcount and the fee schedule.';
+
+  @override
+  String get asstHelpGuardians =>
+      'Optional, but without a guardian number: no payment reminders and no parent portal. First look for a parent the school already knows.';
+
+  @override
+  String get asstHelpAttachments =>
+      'Optional: birth certificate, report cards… as a photo or a PDF. They can be added later.';
+
+  @override
+  String get asstHelpFees =>
+      'Based on the requested class. Tell the parent before confirming.';
+
+  @override
+  String get asstHelpReview =>
+      'Read it through with the parent, then confirm. The form is signed after confirmation.';
+
+  @override
+  String get asstCancel => 'Cancel';
+
+  @override
+  String get asstPrevious => 'Previous';
+
+  @override
+  String get asstContinue => 'Continue';
+
+  @override
+  String get asstSkipStep => 'Skip this step';
+
+  @override
+  String get asstSkip => 'Skip';
+
+  @override
+  String get asstConfirm => 'Confirm the enrollment';
+
+  @override
+  String get asstConfirming => 'Confirming…';
+
+  @override
+  String asstMissing(String list) {
+    return 'Missing: $list.';
+  }
+
+  @override
+  String get asstMissingLastName => 'last name';
+
+  @override
+  String get asstMissingSurname => 'middle name';
+
+  @override
+  String get asstMissingDateOfBirth => 'date of birth';
+
+  @override
+  String get asstMissingBirthPlace => 'place of birth';
+
+  @override
+  String get asstMissingNationality => 'nationality';
+
+  @override
+  String get asstMissingGender => 'sex';
+
+  @override
+  String get asstMissingFirstName => 'first name';
+
+  @override
+  String get asstMissingMunicipality => 'municipality';
+
+  @override
+  String get asstMissingNeighborhood => 'neighborhood';
+
+  @override
+  String get asstMissingPreviousYear => 'previous year';
+
+  @override
+  String get asstMissingGuardianPhone => 'guardian number';
+
+  @override
+  String get asstErrorTarget => 'Choose the cycle, then the class.';
+
+  @override
+  String get asstErrorRate => 'The average goes from 0 to 100.';
+
+  @override
+  String get asstErrorGuardians =>
+      'A phone number is incomplete or already used by another parent.';
+
+  @override
+  String get asstErrorBlockedByConfirm =>
+      'Complete this step before confirming.';
+
+  @override
+  String get asstErrorConfirm =>
+      'Confirmation failed: check the connection, then try again. The draft is kept.';
+
+  @override
+  String get asstSaveIdle =>
+      'The draft is saved as soon as the last name and middle name are entered.';
+
+  @override
+  String get asstSaveIdleShort => 'No draft yet';
+
+  @override
+  String get asstSaving => 'Saving the draft…';
+
+  @override
+  String get asstSavingShort => 'Saving…';
+
+  @override
+  String asstSavedAt(String time) {
+    return 'Draft saved at $time';
+  }
+
+  @override
+  String asstSavedAtShort(String time) {
+    return 'Draft · $time';
+  }
+
+  @override
+  String get asstSavedOnOpen => 'Draft saved when opened';
+
+  @override
+  String get asstSaveFailed => 'Draft not saved: retrying automatically.';
+
+  @override
+  String get asstSaveFailedShort => 'Not saved';
+
+  @override
+  String get asstPreviewTitle => 'File preview';
+
+  @override
+  String get asstPreviewMatricule => 'Student ID';
+
+  @override
+  String get asstPreviewMatriculeLater => 'on confirmation';
+
+  @override
+  String get asstPreviewYearFees => 'Fees for the year';
+
+  @override
+  String get asstPreviewGuardian => 'Guardian';
+
+  @override
+  String get asstPreviewGuardianNone => 'none';
+
+  @override
+  String get asstPreviewBorn => 'Born on';
+
+  @override
+  String get asstPreviewComplete => 'complete';
+
+  @override
+  String get asstPreviewNoFirstName => 'no first name';
+
+  @override
+  String get asstPreviewLater => 'to complete later';
+
+  @override
+  String get asstPreviewFirstSchool => 'first schooling';
+
+  @override
+  String get asstPreviewToChoose => 'to choose';
+
+  @override
+  String get asstPreviewClassToChoose => 'class to choose';
+
+  @override
+  String get asstPreviewWithNumber => 'with number';
+
+  @override
+  String get asstPreviewNoNumber => 'no reminders, no parent portal';
+
+  @override
+  String asstPreviewIssues(String list) {
+    return 'missing: $list';
+  }
+
+  @override
+  String asstPreviewRemaining(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n required items left before confirming.',
+      one: '1 required item left before confirming.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String asstPreviewRemainingShort(int n) {
+    return '$n required';
+  }
+
+  @override
+  String get asstPreviewConfirmable =>
+      'Can be confirmed now: the file will be “Enrolled — to complete”, and the student billed normally.';
+
+  @override
+  String get asstPreviewReady => 'Complete file: ready to confirm.';
+
+  @override
+  String get asstPreviewExpand => 'Show the file preview';
+
+  @override
+  String get asstPreviewCollapse => 'Hide the file preview';
+
+  @override
+  String get asstLeaveTitle => 'Leave the enrollment?';
+
+  @override
+  String get asstLeaveKept =>
+      'Nothing is lost: what you entered is kept as a draft.';
+
+  @override
+  String get asstLeaveWhere =>
+      'Resume it later from First enrollment › Drafts to finish.';
+
+  @override
+  String get asstLeaveHeadcount =>
+      'The student does not count in the headcount until the enrollment is confirmed.';
+
+  @override
+  String get asstLeaveKeepAction => 'Leave, resume later';
+
+  @override
+  String get asstLeaveStay => 'Keep entering';
+
+  @override
+  String get asstLeaveSaving => 'Saving in progress…';
+
+  @override
+  String get asstLeaveSavingAction => 'Leave anyway';
+
+  @override
+  String get asstLeaveLostTitle => 'Leave without saving?';
+
+  @override
+  String get asstLeaveLostWill => 'Will be lost:';
+
+  @override
+  String get asstLeaveLostAction => 'Leave and lose everything';
+
+  @override
+  String get asstLeaveLostNoDraft =>
+      'A draft only starts with the last name and middle name.';
+
+  @override
+  String get asstLeaveLostFailed => 'The draft could not be saved.';
+
+  @override
+  String get asstPreviousSchoolElsewhere => 'They were at another school';
+
+  @override
+  String get asstPreviousSchoolElsewhereHint => 'or already with us';
+
+  @override
+  String get asstPreviousFirstSchool => 'This is their first school';
+
+  @override
+  String get asstPreviousFirstSchoolHint => 'no schooling before';
+
+  @override
+  String get asstPreviousFirstSchoolDone =>
+      'Nothing else to fill in: continue to the requested class.';
+
+  @override
+  String get asstPreviousSchoolName => 'School';
+
+  @override
+  String get asstPreviousAcademicYear => 'School year';
+
+  @override
+  String get asstPreviousCycle => 'Cycle';
+
+  @override
+  String get asstPreviousLevel => 'Class';
+
+  @override
+  String get asstPreviousRate => 'Average (%)';
+
+  @override
+  String get asstPreviousRank => 'Rank';
+
+  @override
+  String get asstPreviousPassed => 'Did they pass their year?';
+
+  @override
+  String get asstPreviousPassedYes => 'Yes, passed';
+
+  @override
+  String get asstPreviousPassedNo => 'No, repeating';
+
+  @override
+  String asstTargetProposal(String previous, String proposed) {
+    return 'Last year in $previous: we suggest $proposed.';
+  }
+
+  @override
+  String get asstTargetRestore => 'Use the suggestion again';
+
+  @override
+  String get asstTargetYear => 'School year';
+
+  @override
+  String get asstTargetCycle => 'Cycle';
+
+  @override
+  String get asstTargetLevel => 'Class';
+
+  @override
+  String get asstTargetChooseCycleFirst => 'Choose the cycle first';
+
+  @override
+  String get asstTargetFrozen =>
+      'Reactivation: the student gets this year’s class back.';
+
+  @override
+  String get asstFeesDueAtEnrollment => 'Due at enrollment';
+
+  @override
+  String asstFeesYearTotal(String level) {
+    return 'Total for the year · $level';
+  }
+
+  @override
+  String asstFeesSchedule(String cycle, String year) {
+    return '$cycle $year schedule';
+  }
+
+  @override
+  String get asstFeesNote =>
+      'Amounts set by the school for this cycle: they cannot be changed here. Payment is made at the cash desk after confirmation.';
+
+  @override
+  String get asstFeesEmpty => 'No fee is set for this class.';
+
+  @override
+  String get asstFeesNoTarget => 'Choose the requested class first.';
+
+  @override
+  String get asstFeesReadFailed => 'The fee schedule could not be read.';
+
+  @override
+  String get asstFeesWithheld => 'Your account cannot see the fee schedule.';
+
+  @override
+  String get asstFeesDetail => 'See the detail';
+
+  @override
+  String asstReviewToComplete(String list) {
+    return 'File “to complete”: missing $list. You can confirm now: the student joins the headcount and is billed normally.';
+  }
+
+  @override
+  String get asstReviewEdit => 'Edit';
+
+  @override
+  String get asstReviewComplete => 'Complete';
+
+  @override
+  String asstReviewFees(String due, String total, String cycle) {
+    return '$due due at enrollment · $total for the year ($cycle)';
+  }
+
+  @override
+  String get asstReviewNone => '—';
+
+  @override
+  String asstReviewDocuments(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n documents',
+      one: '1 document',
+      zero: 'no document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String asstReviewReductions(String list) {
+    return 'Reductions: $list';
+  }
+
+  @override
+  String get asstDoneTitle => 'Enrollment confirmed';
+
+  @override
+  String get asstDoneComplete =>
+      'Complete file. The student is in the class headcount and billed according to the schedule.';
+
+  @override
+  String asstDoneToComplete(String list) {
+    return 'File saved “to complete”: missing $list.';
+  }
+
+  @override
+  String get asstDoneMatriculeWaiting => 'Student ID being assigned…';
+
+  @override
+  String get asstDoneMatriculeAtSync => 'Student ID assigned at sync';
+
+  @override
+  String get asstDoneCash => 'Collect the enrollment fees';
+
+  @override
+  String asstDoneCashHint(String amount) {
+    return '$amount · enrollment fees';
+  }
+
+  @override
+  String get asstDoneCashNoFees => 'no enrollment fee';
+
+  @override
+  String get asstDonePrint => 'Print the enrollment form';
+
+  @override
+  String get asstDonePrintHint => 'to be signed by the parent';
+
+  @override
+  String get asstDonePrintWaiting => 'available after sync';
+
+  @override
+  String get asstDoneOpen => 'Open the student’s file';
+
+  @override
+  String get asstDoneOpenHint => 'view or edit';
+
+  @override
+  String get asstDoneNew => 'New enrollment';
+
+  @override
+  String get asstDoneNewHint => 'next student at the desk';
+
+  @override
+  String get asstDoneBack => 'Back to the list';
+
+  @override
+  String get asstLoadFailed => 'The draft could not be read.';
+
+  @override
+  String get asstClose => 'Close';
 }

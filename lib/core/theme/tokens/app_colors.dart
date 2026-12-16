@@ -1274,6 +1274,10 @@ class AppColors {
   /// Le point « brouillon enregistré » sur la barre sombre.
   static const asstSavedOnDark = Color(0xFF9FD9B4);
 
+  /// Assistant v2 : la synthèse « Il reste {n} » sur l'aperçu sombre (rouge
+  /// éclairci pour rester lisible sur le bleu).
+  static const asstVerdictRemaining = Color(0xFFF2A29A);
+
   /// Le trait entre deux étapes non franchies.
   static const asstStepTrack = Color(0xFFE3E7EB);
 }

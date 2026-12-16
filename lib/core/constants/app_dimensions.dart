@@ -2694,6 +2694,26 @@ class AppDimensions {
   static const asstStepHaloAlpha = 0.18;
   static const asstStepIdleBorder = 1.5;
 
+  // ── Assistant d'inscription v2 : disposition (§04.2) ──
+  /// Aperçu du dossier à droite (dès `AppBreakpoints.sideBySideMin`, Q12).
+  static const asstPreviewWidth = 330.0;
+
+  /// Carte d'étape seule (bandeau d'aperçu au-dessus) : 820 dp au plus.
+  static const asstCardMaxWidth = 820.0;
+
+  /// Carte + aperçu : contenu plafonné à 1240 et centré.
+  static const asstContentMaxWidth = 1240.0;
+
+  /// Vignette de l'élève dans l'aperçu (photo ou initiales).
+  static const asstPreviewAvatar = 72.0;
+  static const asstPreviewAvatarCompact = 40.0;
+
+  /// Pastille d'état d'une ligne de l'aperçu.
+  static const asstPreviewLineDot = 22.0;
+
+  /// Liseré du haut de l'aperçu sombre et de la barre.
+  static const asstPreviewAccent = 3.0;
+
   /// Le point de [SaveStateIndicator].
   static const saveStateDot = 8.0;
 }

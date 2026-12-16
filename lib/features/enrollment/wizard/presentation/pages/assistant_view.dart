@@ -1,0 +1,186 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/status/save_state_indicator.dart';
+import 'package:school_app_flutter/core/components/wizard/wizard_icon_stepper.dart';
+import 'package:school_app_flutter/core/components/wizard/wizard_step_progression.dart';
+import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/enrollment_journey_app_bar.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_preview.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/enrollment_fee_summary.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_exit.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_success_view.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_panel.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_footer.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_issue_banner.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_layout.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_save_text.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_step_body.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// L'assistant monté : barre sombre, disposition, sortie gardée (R16).
+class AssistantView extends StatefulWidget {
+  final AssistantLaunch launch;
+
+  const AssistantView({super.key, required this.launch});
+
+  @override
+  State<AssistantView> createState() => _AssistantViewState();
+}
+
+class _AssistantViewState extends State<AssistantView> {
+  late final AssistantExit _exit = AssistantExit(context);
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AssistantCubit>();
+    return RouteExitGuard(
+      isBusy: () => cubit.state.phase == AssistantPhase.confirming,
+      hasUnsavedWork: () => _exit.hasWork(cubit.state),
+      confirmExit: () => _exit.confirm(cubit),
+      child: CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.escape): () =>
+              _exit.request(cubit),
+        },
+        child: Focus(
+          autofocus: true,
+          child: BlocBuilder<AssistantCubit, AssistantState>(
+            builder: (context, state) => state.phase == AssistantPhase.confirmed
+                ? AssistantSuccessView(onExit: () => _exit.leave())
+                : _scaffold(context, state),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _scaffold(BuildContext context, AssistantState state) {
+    final l10n = AppLocalizations.of(context)!;
+    final cubit = context.read<AssistantCubit>();
+    final mode = AssistantLayoutMode.of(MediaQuery.sizeOf(context));
+    final summary = state.form.target.isComplete && state.tariffs != null
+        ? EnrollmentFeeSummary.of(
+            tariffs: state.tariffs!,
+            schoolLevelId: state.form.target.levelId!,
+          )
+        : null;
+    final texts = AssistantPreviewTexts(
+      l10n,
+      state,
+      AssistantPreview.of(
+        form: state.form,
+        guardians: state.guardians,
+        guardiansValid: state.guardiansValid,
+        yearTotal: summary?.yearTotal ?? const [],
+      ),
+    );
+    final long = assistantSaveText(l10n, state, short: false);
+    final short = assistantSaveText(l10n, state, short: true);
+    bool canOpen(AssistantStep s) => s.index <= state.maxReached;
+    final primary = state.current == AssistantStep.review
+        ? AssistantPrimary.confirm
+        : cubit.isSkippable
+        ? AssistantPrimary.skip
+        : AssistantPrimary.next;
+    final issue = state.confirmFailed
+        ? l10n.asstErrorConfirm
+        : state.issues.isEmpty && !state.blockedByConfirm
+        ? null
+        : assistantIssueMessage(
+            l10n,
+            state.issues,
+            blockedByConfirm: state.blockedByConfirm,
+          );
+    return Scaffold(
+      resizeToAvoidBottomInset: true,
+      appBar: EnrollmentJourneyAppBar(
+        modeLabel: state.resumed || state.draftExists && widget.launch.isResume
+            ? l10n.asstModeDraft
+            : l10n.asstModeNew,
+        studentDisplayName: texts.displayName,
+        currentStep: state.current.index,
+        totalSteps: AssistantStep.values.length,
+        showStepIndicator: false,
+        onExitRequested: () => _exit.request(cubit),
+        action: mode.compact
+            ? null
+            : SaveStateIndicator(
+                state: long.state,
+                text: long.text,
+                onDark: true,
+              ),
+      ),
+      body: state.phase == AssistantPhase.loading
+          ? const SizedBox.shrink()
+          : AssistantLayout(
+              mode: mode,
+              step: state.current,
+              stepper: WizardIconStepper(
+                compact: mode.compact || mode.low,
+                progression: WizardStepProgression(
+                  stepCount: AssistantStep.values.length,
+                  currentStep: state.current.index,
+                  maxStep: state.maxReached,
+                  doneSteps: state.passed,
+                ),
+                onStepTap: (i) => cubit.goTo(AssistantStep.values[i]),
+                items: [
+                  for (final s in AssistantStep.values)
+                    WizardIconStepItem(
+                      label: s.label(l10n),
+                      icon: s.icon,
+                      tone: s.tone,
+                      hint: s.optional ? l10n.asstOptional : null,
+                      semanticsLabel: s.label(l10n),
+                    ),
+                ],
+              ),
+              stepBody: AssistantStepBody(step: state.current),
+              issueBanner: issue == null
+                  ? null
+                  : AssistantIssueBanner(
+                      message: issue,
+                      attempt: state.attempt,
+                    ),
+              sidePreview: AssistantPreviewPanel(
+                texts: texts,
+                canOpen: canOpen,
+                onOpen: cubit.goTo,
+                saveState: SaveStateIndicator(
+                  state: long.state,
+                  text: long.text,
+                  onDark: true,
+                  maxLines: 3,
+                ),
+              ),
+              bannerPreview: AssistantPreviewBanner(
+                texts: texts,
+                canOpen: canOpen,
+                onOpen: cubit.goTo,
+              ),
+              footer: AssistantFooter(
+                compact: mode.compact,
+                isFirst: state.current.index == 0,
+                primary: primary,
+                confirming: state.phase == AssistantPhase.confirming,
+                onBack: () => state.current.index == 0
+                    ? _exit.request(cubit)
+                    : cubit.previous(),
+                onPrimary: () => primary == AssistantPrimary.confirm
+                    ? cubit.confirm()
+                    : cubit.next(),
+                saveState: mode.compact
+                    ? SaveStateIndicator(state: short.state, text: short.text)
+                    : null,
+              ),
+            ),
+    );
+  }
+}

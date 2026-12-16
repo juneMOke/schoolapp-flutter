@@ -50,6 +50,11 @@ class AppRoutesNames {
   static const String premiereInscription =
       '/inscriptions/${MenuConstants.premiereInscriptionId}';
 
+  /// L'assistant d'inscription v2, sous la liste : `…/nouvelle`.
+  static const String assistantSegment = 'nouvelle';
+  static const String premiereInscriptionAssistant =
+      '$premiereInscription/$assistantSegment';
+
   static const String financesDashboard =
       '/finances/${MenuConstants.financesDashboardId}';
   static const String facturations =

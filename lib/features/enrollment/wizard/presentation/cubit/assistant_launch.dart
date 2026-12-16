@@ -21,6 +21,27 @@ class AssistantLaunch {
     this.prefillSurname = '',
     this.prefillFirstName = '',
   });
+
+  bool get isResume => resumeEnrollmentId != null;
+
+  /// Paramètres de l'adresse (`?etape=`, `brouillon=`, `pre_*`), pour qu'un
+  /// rechargement rouvre la même saisie (Q2).
+  factory AssistantLaunch.fromQuery(Map<String, String> query) =>
+      AssistantLaunch(
+        resumeEnrollmentId: _blankToNull(query[draftParam]),
+        requestedStep: AssistantStep.fromNumber(
+          int.tryParse(query[stepParam] ?? ''),
+        ),
+        prefillLastName: query['pre_nom'] ?? '',
+        prefillSurname: query['pre_postnom'] ?? '',
+        prefillFirstName: query['pre_prenom'] ?? '',
+      );
+
+  static const stepParam = 'etape';
+  static const draftParam = 'brouillon';
+
+  static String? _blankToNull(String? v) =>
+      v == null || v.trim().isEmpty ? null : v;
 }
 
 /// L'année et sa structure, lues dans `AcademicYearContextBloc`.

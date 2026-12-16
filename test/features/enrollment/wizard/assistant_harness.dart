@@ -1,0 +1,143 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/theme/app_theme.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_offline_repository.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_view.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/local_finance_entities.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+class MockAssistantRepo extends Mock implements EnrollmentOfflineRepository {}
+
+class MockAssistantFinance extends Mock implements FinanceOfflineRepository {}
+
+class MockAssistantWriter extends Mock implements AssistantDraftWriter {}
+
+/// Une école : primaire (1re à 6e) et secondaire (7e, 8e).
+final assistantYear = AssistantYear(
+  id: 'y26',
+  name: '2026-2027',
+  groups: [
+    SchoolLevelGroupBundle(
+      group: const SchoolLevelGroup(id: 'pri', name: 'Primaire', code: 'P'),
+      levels: [
+        for (var i = 1; i <= 6; i++)
+          SchoolLevel(
+            id: 'p$i',
+            name: i == 1 ? '1ère primaire' : '${i}ème primaire',
+            code: 'P$i',
+            displayOrder: i,
+            splitIntoClassrooms: false,
+          ),
+      ],
+    ),
+    const SchoolLevelGroupBundle(
+      group: SchoolLevelGroup(id: 'sec', name: 'Secondaire', code: 'S'),
+      levels: [
+        SchoolLevel(
+          id: 's7',
+          name: '7ème',
+          code: 'S7',
+          displayOrder: 1,
+          splitIntoClassrooms: false,
+        ),
+        SchoolLevel(
+          id: 's8',
+          name: '8ème',
+          code: 'S8',
+          displayOrder: 2,
+          splitIntoClassrooms: false,
+        ),
+      ],
+    ),
+  ],
+);
+
+/// Le banc de l'assistant : un vrai [AssistantCubit] sur des doublures.
+class AssistantHarness {
+  final repo = MockAssistantRepo();
+  final finance = MockAssistantFinance();
+  final writer = MockAssistantWriter();
+  late final AssistantCubit cubit;
+
+  AssistantHarness({List<LocalFeeTariff> tariffs = const []}) {
+    registerFallbackValue(
+      const AssistantDraftTarget(
+        enrollmentId: '',
+        studentId: '',
+        academicYearId: '',
+      ),
+    );
+    registerFallbackValue(const AssistantForm());
+    when(
+      () => repo.startDraft(),
+    ).thenReturn(const DraftIds(enrollmentId: 'e1', studentId: 's1'));
+    when(
+      () => finance.getFeeTariffsForYear(any()),
+    ).thenAnswer((_) async => Right(tariffs));
+    when(
+      () => writer.write(
+        target: any(named: 'target'),
+        form: any(named: 'form'),
+        passedStage: any(named: 'passedStage'),
+      ),
+    ).thenAnswer((_) async => const Right(unit));
+    cubit = AssistantCubit(
+      repository: repo,
+      finance: finance,
+      writer: writer,
+      isOnline: () async => false,
+    );
+  }
+
+  Future<void> pump(
+    WidgetTester tester, {
+    Size window = const Size(1280, 800),
+    double textScale = 1,
+    AssistantLaunch launch = const AssistantLaunch(),
+  }) async {
+    // Les paliers se lisent sur l'écran (MediaQuery), pas sur la surface.
+    tester.view.physicalSize = window * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
+    await cubit.start(launch, assistantYear);
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => BlocProvider.value(
+            value: cubit,
+            child: AssistantView(launch: launch),
+          ),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('fr'),
+        routerConfig: router,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+}

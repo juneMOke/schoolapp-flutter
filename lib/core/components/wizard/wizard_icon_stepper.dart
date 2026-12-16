@@ -66,7 +66,29 @@ class WizardIconStepper extends StatelessWidget {
         for (var i = 0; i < items.length; i++) _column(i, dot, reduceMotion),
       ],
     );
-    return compact ? row : FittedBox(fit: BoxFit.scaleDown, child: row);
+    if (!compact) return FittedBox(fit: BoxFit.scaleDown, child: row);
+    // En compact, seul le libellé courant s'écrit : sous sa pastille, mais
+    // sur toute la largeur — sa colonne (un huitième) le couperait.
+    final current = progression.currentStep.clamp(0, items.length - 1);
+    final x = -1 + 2 * (current + 0.5) / items.length;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        row,
+        Align(
+          alignment: Alignment(x, 0),
+          child: Text(
+            items[current].label,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.caption.copyWith(
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _column(int i, double dot, bool reduceMotion) {
@@ -140,7 +162,7 @@ class _StepCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final duration = reduceMotion ? Duration.zero : AppMotion.fast;
-    final showLabel = !compact || status.isCurrent;
+    final showLabel = !compact;
     return Semantics(
       button: onTap != null,
       selected: status.isCurrent,

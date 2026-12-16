@@ -37,6 +37,8 @@ import 'package:school_app_flutter/features/documents/presentation/pages/documen
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_feature_scope.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_page.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/facturation_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
@@ -417,6 +419,19 @@ class AppRouter {
         GoRoute(
           path: AppRoutesNames.premiereInscription,
           builder: (context, state) => const FirstEnrollmentPage(),
+          routes: [
+            // L'assistant v2 (page 2/3), plein écran au-dessus de la liste.
+            // Une seule adresse pour la saisie neuve et la reprise
+            // (`?brouillon=`) : la page garde son état quand l'adresse suit
+            // l'étape (`?etape=`, Q2).
+            GoRoute(
+              path: AppRoutesNames.assistantSegment,
+              onExit: RouteExitGuard.onExit,
+              builder: (context, state) => AssistantPage(
+                launch: AssistantLaunch.fromQuery(state.uri.queryParameters),
+              ),
+            ),
+          ],
         ),
         GoRoute(
           path: '${EnrollmentConstants.enrollmentDetailRoute}/:enrollmentId',

@@ -48610,6 +48610,954 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 enrollment not yet sent may be missing} other{{count} enrollments not yet sent may be missing}}'**
   String feSelectionUnsentNote(int count);
+
+  /// No description provided for @asstModeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'First enrollment · new'**
+  String get asstModeNew;
+
+  /// No description provided for @asstModeDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'First enrollment · draft'**
+  String get asstModeDraft;
+
+  /// No description provided for @asstModeConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'First enrollment · confirmed'**
+  String get asstModeConfirmed;
+
+  /// No description provided for @asstNewStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'New student'**
+  String get asstNewStudent;
+
+  /// No description provided for @asstStepIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get asstStepIdentity;
+
+  /// No description provided for @asstStepAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get asstStepAddress;
+
+  /// No description provided for @asstStepPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get asstStepPreviousYear;
+
+  /// No description provided for @asstStepTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested class'**
+  String get asstStepTarget;
+
+  /// No description provided for @asstStepGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardians'**
+  String get asstStepGuardians;
+
+  /// No description provided for @asstStepAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get asstStepAttachments;
+
+  /// No description provided for @asstStepFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get asstStepFees;
+
+  /// No description provided for @asstStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get asstStepReview;
+
+  /// No description provided for @asstOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get asstOptional;
+
+  /// No description provided for @asstStepEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 8 · {step}'**
+  String asstStepEyebrow(int n, String step);
+
+  /// No description provided for @asstStepSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n}, {step}, {status}'**
+  String asstStepSemantics(int n, String step, String status);
+
+  /// No description provided for @asstStepStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get asstStepStatusDone;
+
+  /// No description provided for @asstStepStatusCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'current'**
+  String get asstStepStatusCurrent;
+
+  /// No description provided for @asstStepStatusLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'not reached yet'**
+  String get asstStepStatusLocked;
+
+  /// No description provided for @asstStepStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'reached'**
+  String get asstStepStatusOpen;
+
+  /// No description provided for @asstTitleIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you enrolling?'**
+  String get asstTitleIdentity;
+
+  /// No description provided for @asstTitleAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does the student live?'**
+  String get asstTitleAddress;
+
+  /// No description provided for @asstTitlePreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Where was the student last year?'**
+  String get asstTitlePreviousYear;
+
+  /// No description provided for @asstTitleTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Which class are you enrolling them in?'**
+  String get asstTitleTarget;
+
+  /// No description provided for @asstTitleGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'Who looks after the student?'**
+  String get asstTitleGuardians;
+
+  /// No description provided for @asstTitleAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Which documents did the family bring?'**
+  String get asstTitleAttachments;
+
+  /// No description provided for @asstTitleFees.
+  ///
+  /// In en, this message translates to:
+  /// **'What the year will cost'**
+  String get asstTitleFees;
+
+  /// No description provided for @asstTitleReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Is everything right?'**
+  String get asstTitleReview;
+
+  /// No description provided for @asstHelpIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'As on the birth certificate. The first name and the photo can wait.'**
+  String get asstHelpIdentity;
+
+  /// No description provided for @asstHelpAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: useful to reach the family and for statistics by municipality.'**
+  String get asstHelpAddress;
+
+  /// No description provided for @asstHelpPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: used to suggest the right class and to follow new students.'**
+  String get asstHelpPreviousYear;
+
+  /// No description provided for @asstHelpTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Required: the class sets the headcount and the fee schedule.'**
+  String get asstHelpTarget;
+
+  /// No description provided for @asstHelpGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional, but without a guardian number: no payment reminders and no parent portal. First look for a parent the school already knows.'**
+  String get asstHelpGuardians;
+
+  /// No description provided for @asstHelpAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: birth certificate, report cards… as a photo or a PDF. They can be added later.'**
+  String get asstHelpAttachments;
+
+  /// No description provided for @asstHelpFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on the requested class. Tell the parent before confirming.'**
+  String get asstHelpFees;
+
+  /// No description provided for @asstHelpReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it through with the parent, then confirm. The form is signed after confirmation.'**
+  String get asstHelpReview;
+
+  /// No description provided for @asstCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get asstCancel;
+
+  /// No description provided for @asstPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get asstPrevious;
+
+  /// No description provided for @asstContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get asstContinue;
+
+  /// No description provided for @asstSkipStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this step'**
+  String get asstSkipStep;
+
+  /// No description provided for @asstSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get asstSkip;
+
+  /// No description provided for @asstConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the enrollment'**
+  String get asstConfirm;
+
+  /// No description provided for @asstConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming…'**
+  String get asstConfirming;
+
+  /// No description provided for @asstMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {list}.'**
+  String asstMissing(String list);
+
+  /// No description provided for @asstMissingLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'last name'**
+  String get asstMissingLastName;
+
+  /// No description provided for @asstMissingSurname.
+  ///
+  /// In en, this message translates to:
+  /// **'middle name'**
+  String get asstMissingSurname;
+
+  /// No description provided for @asstMissingDateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'date of birth'**
+  String get asstMissingDateOfBirth;
+
+  /// No description provided for @asstMissingBirthPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'place of birth'**
+  String get asstMissingBirthPlace;
+
+  /// No description provided for @asstMissingNationality.
+  ///
+  /// In en, this message translates to:
+  /// **'nationality'**
+  String get asstMissingNationality;
+
+  /// No description provided for @asstMissingGender.
+  ///
+  /// In en, this message translates to:
+  /// **'sex'**
+  String get asstMissingGender;
+
+  /// No description provided for @asstMissingFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'first name'**
+  String get asstMissingFirstName;
+
+  /// No description provided for @asstMissingMunicipality.
+  ///
+  /// In en, this message translates to:
+  /// **'municipality'**
+  String get asstMissingMunicipality;
+
+  /// No description provided for @asstMissingNeighborhood.
+  ///
+  /// In en, this message translates to:
+  /// **'neighborhood'**
+  String get asstMissingNeighborhood;
+
+  /// No description provided for @asstMissingPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'previous year'**
+  String get asstMissingPreviousYear;
+
+  /// No description provided for @asstMissingGuardianPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'guardian number'**
+  String get asstMissingGuardianPhone;
+
+  /// No description provided for @asstErrorTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the cycle, then the class.'**
+  String get asstErrorTarget;
+
+  /// No description provided for @asstErrorRate.
+  ///
+  /// In en, this message translates to:
+  /// **'The average goes from 0 to 100.'**
+  String get asstErrorRate;
+
+  /// No description provided for @asstErrorGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'A phone number is incomplete or already used by another parent.'**
+  String get asstErrorGuardians;
+
+  /// No description provided for @asstErrorBlockedByConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete this step before confirming.'**
+  String get asstErrorBlockedByConfirm;
+
+  /// No description provided for @asstErrorConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation failed: check the connection, then try again. The draft is kept.'**
+  String get asstErrorConfirm;
+
+  /// No description provided for @asstSaveIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is saved as soon as the last name and middle name are entered.'**
+  String get asstSaveIdle;
+
+  /// No description provided for @asstSaveIdleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'No draft yet'**
+  String get asstSaveIdleShort;
+
+  /// No description provided for @asstSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the draft…'**
+  String get asstSaving;
+
+  /// No description provided for @asstSavingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get asstSavingShort;
+
+  /// No description provided for @asstSavedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved at {time}'**
+  String asstSavedAt(String time);
+
+  /// No description provided for @asstSavedAtShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft · {time}'**
+  String asstSavedAtShort(String time);
+
+  /// No description provided for @asstSavedOnOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved when opened'**
+  String get asstSavedOnOpen;
+
+  /// No description provided for @asstSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft not saved: retrying automatically.'**
+  String get asstSaveFailed;
+
+  /// No description provided for @asstSaveFailedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get asstSaveFailedShort;
+
+  /// No description provided for @asstPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'File preview'**
+  String get asstPreviewTitle;
+
+  /// No description provided for @asstPreviewMatricule.
+  ///
+  /// In en, this message translates to:
+  /// **'Student ID'**
+  String get asstPreviewMatricule;
+
+  /// No description provided for @asstPreviewMatriculeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'on confirmation'**
+  String get asstPreviewMatriculeLater;
+
+  /// No description provided for @asstPreviewYearFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees for the year'**
+  String get asstPreviewYearFees;
+
+  /// No description provided for @asstPreviewGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get asstPreviewGuardian;
+
+  /// No description provided for @asstPreviewGuardianNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get asstPreviewGuardianNone;
+
+  /// No description provided for @asstPreviewBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Born on'**
+  String get asstPreviewBorn;
+
+  /// No description provided for @asstPreviewComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'complete'**
+  String get asstPreviewComplete;
+
+  /// No description provided for @asstPreviewNoFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'no first name'**
+  String get asstPreviewNoFirstName;
+
+  /// No description provided for @asstPreviewLater.
+  ///
+  /// In en, this message translates to:
+  /// **'to complete later'**
+  String get asstPreviewLater;
+
+  /// No description provided for @asstPreviewFirstSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'first schooling'**
+  String get asstPreviewFirstSchool;
+
+  /// No description provided for @asstPreviewToChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'to choose'**
+  String get asstPreviewToChoose;
+
+  /// No description provided for @asstPreviewClassToChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'class to choose'**
+  String get asstPreviewClassToChoose;
+
+  /// No description provided for @asstPreviewWithNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'with number'**
+  String get asstPreviewWithNumber;
+
+  /// No description provided for @asstPreviewNoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'no reminders, no parent portal'**
+  String get asstPreviewNoNumber;
+
+  /// No description provided for @asstPreviewIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'missing: {list}'**
+  String asstPreviewIssues(String list);
+
+  /// No description provided for @asstPreviewRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 required item left before confirming.} other{{n} required items left before confirming.}}'**
+  String asstPreviewRemaining(int n);
+
+  /// No description provided for @asstPreviewRemainingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} required'**
+  String asstPreviewRemainingShort(int n);
+
+  /// No description provided for @asstPreviewConfirmable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be confirmed now: the file will be “Enrolled — to complete”, and the student billed normally.'**
+  String get asstPreviewConfirmable;
+
+  /// No description provided for @asstPreviewReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete file: ready to confirm.'**
+  String get asstPreviewReady;
+
+  /// No description provided for @asstPreviewExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the file preview'**
+  String get asstPreviewExpand;
+
+  /// No description provided for @asstPreviewCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the file preview'**
+  String get asstPreviewCollapse;
+
+  /// No description provided for @asstLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the enrollment?'**
+  String get asstLeaveTitle;
+
+  /// No description provided for @asstLeaveKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is lost: what you entered is kept as a draft.'**
+  String get asstLeaveKept;
+
+  /// No description provided for @asstLeaveWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume it later from First enrollment › Drafts to finish.'**
+  String get asstLeaveWhere;
+
+  /// No description provided for @asstLeaveHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'The student does not count in the headcount until the enrollment is confirmed.'**
+  String get asstLeaveHeadcount;
+
+  /// No description provided for @asstLeaveKeepAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave, resume later'**
+  String get asstLeaveKeepAction;
+
+  /// No description provided for @asstLeaveStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep entering'**
+  String get asstLeaveStay;
+
+  /// No description provided for @asstLeaveSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving in progress…'**
+  String get asstLeaveSaving;
+
+  /// No description provided for @asstLeaveSavingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave anyway'**
+  String get asstLeaveSavingAction;
+
+  /// No description provided for @asstLeaveLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get asstLeaveLostTitle;
+
+  /// No description provided for @asstLeaveLostWill.
+  ///
+  /// In en, this message translates to:
+  /// **'Will be lost:'**
+  String get asstLeaveLostWill;
+
+  /// No description provided for @asstLeaveLostAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave and lose everything'**
+  String get asstLeaveLostAction;
+
+  /// No description provided for @asstLeaveLostNoDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'A draft only starts with the last name and middle name.'**
+  String get asstLeaveLostNoDraft;
+
+  /// No description provided for @asstLeaveLostFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft could not be saved.'**
+  String get asstLeaveLostFailed;
+
+  /// No description provided for @asstPreviousSchoolElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'They were at another school'**
+  String get asstPreviousSchoolElsewhere;
+
+  /// No description provided for @asstPreviousSchoolElsewhereHint.
+  ///
+  /// In en, this message translates to:
+  /// **'or already with us'**
+  String get asstPreviousSchoolElsewhereHint;
+
+  /// No description provided for @asstPreviousFirstSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'This is their first school'**
+  String get asstPreviousFirstSchool;
+
+  /// No description provided for @asstPreviousFirstSchoolHint.
+  ///
+  /// In en, this message translates to:
+  /// **'no schooling before'**
+  String get asstPreviousFirstSchoolHint;
+
+  /// No description provided for @asstPreviousFirstSchoolDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing else to fill in: continue to the requested class.'**
+  String get asstPreviousFirstSchoolDone;
+
+  /// No description provided for @asstPreviousSchoolName.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get asstPreviousSchoolName;
+
+  /// No description provided for @asstPreviousAcademicYear.
+  ///
+  /// In en, this message translates to:
+  /// **'School year'**
+  String get asstPreviousAcademicYear;
+
+  /// No description provided for @asstPreviousCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get asstPreviousCycle;
+
+  /// No description provided for @asstPreviousLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get asstPreviousLevel;
+
+  /// No description provided for @asstPreviousRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Average (%)'**
+  String get asstPreviousRate;
+
+  /// No description provided for @asstPreviousRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get asstPreviousRank;
+
+  /// No description provided for @asstPreviousPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Did they pass their year?'**
+  String get asstPreviousPassed;
+
+  /// No description provided for @asstPreviousPassedYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, passed'**
+  String get asstPreviousPassedYes;
+
+  /// No description provided for @asstPreviousPassedNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, repeating'**
+  String get asstPreviousPassedNo;
+
+  /// No description provided for @asstTargetProposal.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year in {previous}: we suggest {proposed}.'**
+  String asstTargetProposal(String previous, String proposed);
+
+  /// No description provided for @asstTargetRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the suggestion again'**
+  String get asstTargetRestore;
+
+  /// No description provided for @asstTargetYear.
+  ///
+  /// In en, this message translates to:
+  /// **'School year'**
+  String get asstTargetYear;
+
+  /// No description provided for @asstTargetCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get asstTargetCycle;
+
+  /// No description provided for @asstTargetLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get asstTargetLevel;
+
+  /// No description provided for @asstTargetChooseCycleFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the cycle first'**
+  String get asstTargetChooseCycleFirst;
+
+  /// No description provided for @asstTargetFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivation: the student gets this year’s class back.'**
+  String get asstTargetFrozen;
+
+  /// No description provided for @asstFeesDueAtEnrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Due at enrollment'**
+  String get asstFeesDueAtEnrollment;
+
+  /// No description provided for @asstFeesYearTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total for the year · {level}'**
+  String asstFeesYearTotal(String level);
+
+  /// No description provided for @asstFeesSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'{cycle} {year} schedule'**
+  String asstFeesSchedule(String cycle, String year);
+
+  /// No description provided for @asstFeesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts set by the school for this cycle: they cannot be changed here. Payment is made at the cash desk after confirmation.'**
+  String get asstFeesNote;
+
+  /// No description provided for @asstFeesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No fee is set for this class.'**
+  String get asstFeesEmpty;
+
+  /// No description provided for @asstFeesNoTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the requested class first.'**
+  String get asstFeesNoTarget;
+
+  /// No description provided for @asstFeesReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The fee schedule could not be read.'**
+  String get asstFeesReadFailed;
+
+  /// No description provided for @asstFeesWithheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot see the fee schedule.'**
+  String get asstFeesWithheld;
+
+  /// No description provided for @asstFeesDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'See the detail'**
+  String get asstFeesDetail;
+
+  /// No description provided for @asstReviewToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'File “to complete”: missing {list}. You can confirm now: the student joins the headcount and is billed normally.'**
+  String asstReviewToComplete(String list);
+
+  /// No description provided for @asstReviewEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get asstReviewEdit;
+
+  /// No description provided for @asstReviewComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get asstReviewComplete;
+
+  /// No description provided for @asstReviewFees.
+  ///
+  /// In en, this message translates to:
+  /// **'{due} due at enrollment · {total} for the year ({cycle})'**
+  String asstReviewFees(String due, String total, String cycle);
+
+  /// No description provided for @asstReviewNone.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get asstReviewNone;
+
+  /// No description provided for @asstReviewDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{no document} =1{1 document} other{{n} documents}}'**
+  String asstReviewDocuments(int n);
+
+  /// No description provided for @asstReviewReductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Reductions: {list}'**
+  String asstReviewReductions(String list);
+
+  /// No description provided for @asstDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment confirmed'**
+  String get asstDoneTitle;
+
+  /// No description provided for @asstDoneComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete file. The student is in the class headcount and billed according to the schedule.'**
+  String get asstDoneComplete;
+
+  /// No description provided for @asstDoneToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved “to complete”: missing {list}.'**
+  String asstDoneToComplete(String list);
+
+  /// No description provided for @asstDoneMatriculeWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Student ID being assigned…'**
+  String get asstDoneMatriculeWaiting;
+
+  /// No description provided for @asstDoneMatriculeAtSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Student ID assigned at sync'**
+  String get asstDoneMatriculeAtSync;
+
+  /// No description provided for @asstDoneCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect the enrollment fees'**
+  String get asstDoneCash;
+
+  /// No description provided for @asstDoneCashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · enrollment fees'**
+  String asstDoneCashHint(String amount);
+
+  /// No description provided for @asstDoneCashNoFees.
+  ///
+  /// In en, this message translates to:
+  /// **'no enrollment fee'**
+  String get asstDoneCashNoFees;
+
+  /// No description provided for @asstDonePrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the enrollment form'**
+  String get asstDonePrint;
+
+  /// No description provided for @asstDonePrintHint.
+  ///
+  /// In en, this message translates to:
+  /// **'to be signed by the parent'**
+  String get asstDonePrintHint;
+
+  /// No description provided for @asstDonePrintWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'available after sync'**
+  String get asstDonePrintWaiting;
+
+  /// No description provided for @asstDoneOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the student’s file'**
+  String get asstDoneOpen;
+
+  /// No description provided for @asstDoneOpenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'view or edit'**
+  String get asstDoneOpenHint;
+
+  /// No description provided for @asstDoneNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New enrollment'**
+  String get asstDoneNew;
+
+  /// No description provided for @asstDoneNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'next student at the desk'**
+  String get asstDoneNewHint;
+
+  /// No description provided for @asstDoneBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the list'**
+  String get asstDoneBack;
+
+  /// No description provided for @asstLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft could not be read.'**
+  String get asstLoadFailed;
+
+  /// No description provided for @asstClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get asstClose;
 }
 
 class _AppLocalizationsDelegate
