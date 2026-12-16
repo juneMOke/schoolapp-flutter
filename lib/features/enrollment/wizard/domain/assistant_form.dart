@@ -93,6 +93,20 @@ class AssistantAddress extends Equatable {
       (neighborhood ?? '').isEmpty &&
       address.trim().isEmpty;
 
+  AssistantAddress copyWith({
+    String? city,
+    String? district,
+    String? municipality,
+    String? neighborhood,
+    String? address,
+  }) => AssistantAddress(
+    city: city ?? this.city,
+    district: district ?? this.district,
+    municipality: municipality ?? this.municipality,
+    neighborhood: neighborhood ?? this.neighborhood,
+    address: address ?? this.address,
+  );
+
   @override
   List<Object?> get props => [
     city,
@@ -163,6 +177,32 @@ class AssistantPreviousYear extends Equatable {
           !completenessValues.any(
             (v) => v != null && (v is! String || v.trim().isNotEmpty),
           ));
+
+  AssistantPreviousYear copyWith({
+    PreviousSchooling? schooling,
+    String? schoolName,
+    String? Function()? academicYear,
+    String? Function()? levelGroupId,
+    String? Function()? levelGroupName,
+    String? Function()? levelId,
+    String? Function()? levelName,
+    double? Function()? rate,
+    int? Function()? rank,
+    bool? Function()? validated,
+  }) => AssistantPreviousYear(
+    schooling: schooling ?? this.schooling,
+    schoolName: schoolName ?? this.schoolName,
+    academicYear: academicYear == null ? this.academicYear : academicYear(),
+    levelGroupId: levelGroupId == null ? this.levelGroupId : levelGroupId(),
+    levelGroupName: levelGroupName == null
+        ? this.levelGroupName
+        : levelGroupName(),
+    levelId: levelId == null ? this.levelId : levelId(),
+    levelName: levelName == null ? this.levelName : levelName(),
+    rate: rate == null ? this.rate : rate(),
+    rank: rank == null ? this.rank : rank(),
+    validated: validated == null ? this.validated : validated(),
+  );
 
   @override
   List<Object?> get props => [

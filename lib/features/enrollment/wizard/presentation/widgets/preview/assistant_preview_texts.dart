@@ -63,7 +63,7 @@ class AssistantPreviewTexts {
       : _dmy(state.form.identity.dateOfBirth!);
 
   String note(PreviewLine line) => switch (line.note) {
-    PreviewNote.complete => l10n.asstPreviewComplete,
+    PreviewNote.complete => _completeNote(line.step),
     PreviewNote.noFirstName => l10n.asstPreviewNoFirstName,
     PreviewNote.identityIssues => l10n.asstPreviewIssues(
       _identityWords(preview.identityIssues),
@@ -75,6 +75,20 @@ class AssistantPreviewTexts {
     PreviewNote.withNumber => l10n.asstPreviewWithNumber,
     PreviewNote.noNumber => l10n.asstPreviewNoNumber,
   };
+
+  /// « Barumbu · Bitshaku-Tshaku », « C.S. La Grâce » : ce qui a été saisi.
+  String _completeNote(AssistantStep step) {
+    final form = state.form;
+    final detail = switch (step) {
+      AssistantStep.address => [
+        form.address.municipality,
+        form.address.neighborhood,
+      ].whereType<String>().where((p) => p.trim().isNotEmpty).join(' · '),
+      AssistantStep.previousYear => form.previousYear.schoolName.trim(),
+      _ => '',
+    };
+    return detail.isEmpty ? l10n.asstPreviewComplete : detail;
+  }
 
   String lineLabel(PreviewLine line) => line.step == AssistantStep.guardians
       ? l10n.asstPreviewGuardian

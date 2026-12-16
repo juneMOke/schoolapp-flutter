@@ -2714,6 +2714,10 @@ class AppDimensions {
   /// Liseré du haut de l'aperçu sombre et de la barre.
   static const asstPreviewAccent = 3.0;
 
+  /// Liseré d'une carte de choix : épais quand elle est choisie.
+  static const asstChoiceBorderOn = 2.0;
+  static const asstChoiceBorderOff = 1.0;
+
   /// Le point de [SaveStateIndicator].
   static const saveStateDot = 8.0;
 }

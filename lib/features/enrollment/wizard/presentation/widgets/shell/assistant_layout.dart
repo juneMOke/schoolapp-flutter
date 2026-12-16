@@ -66,7 +66,9 @@ class AssistantLayout extends StatelessWidget {
       child: StepPageCard(
         key: ValueKey(step),
         uppercaseEyebrow: false,
-        eyebrow: l10n.asstStepEyebrow(step.number, step.label(l10n)),
+        eyebrow: step.optional
+            ? l10n.asstStepEyebrowOptional(step.number, step.label(l10n))
+            : l10n.asstStepEyebrow(step.number, step.label(l10n)),
         title: step.title(l10n),
         subtitle: step.help(l10n),
         accentColor: step.tone,

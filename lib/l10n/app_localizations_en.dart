@@ -32760,7 +32760,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing else to fill in: continue to the requested class.';
 
   @override
-  String get asstPreviousSchoolName => 'School';
+  String get asstPreviousSchoolName => 'School name';
 
   @override
   String get asstPreviousAcademicYear => 'School year';
@@ -32772,10 +32772,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstPreviousLevel => 'Class';
 
   @override
-  String get asstPreviousRate => 'Average (%)';
+  String get asstPreviousRate => 'Average obtained (%)';
 
   @override
-  String get asstPreviousRank => 'Rank';
+  String get asstPreviousRank => 'Rank in class';
 
   @override
   String get asstPreviousPassed => 'Did they pass their year?';
@@ -32936,4 +32936,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asstClose => 'Close';
+
+  @override
+  String get asstSex => 'Sex';
+
+  @override
+  String get asstDateOfBirth => 'Date of birth';
+
+  @override
+  String get asstDateInvalid => 'Date as dd/mm/yyyy, not in the future.';
+
+  @override
+  String get asstOpenCalendar => 'Open the calendar';
+
+  @override
+  String get asstFormerStudentHint => '— already at this school last year';
+
+  @override
+  String get asstRequiredLegend => '* Required fields';
+
+  @override
+  String get asstPhotoOptional => 'Optional';
+
+  @override
+  String get asstOptionalStep => 'optional';
+
+  @override
+  String asstStepEyebrowOptional(int n, String step) {
+    return 'Step $n of 8 · $step · optional';
+  }
+
+  @override
+  String asstTargetRecap(String year, String cycle, String total) {
+    return 'Year $year · $cycle schedule: $total per year';
+  }
+
+  @override
+  String asstTargetRecapNoFees(String year) {
+    return 'Year $year · no fee set for this class';
+  }
 }

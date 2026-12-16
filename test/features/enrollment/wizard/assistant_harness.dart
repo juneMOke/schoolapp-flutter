@@ -18,6 +18,8 @@ import 'package:school_app_flutter/features/finance/offline/domain/entities/loca
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
+import '../../student_photo/student_photo_test_module.dart';
+
 class MockAssistantRepo extends Mock implements EnrollmentOfflineRepository {}
 
 class MockAssistantFinance extends Mock implements FinanceOfflineRepository {}
@@ -110,6 +112,8 @@ class AssistantHarness {
     // Les paliers se lisent sur l'écran (MediaQuery), pas sur la surface.
     tester.view.physicalSize = window * tester.view.devicePixelRatio;
     addTearDown(tester.view.resetPhysicalSize);
+    final unregister = registerInertStudentPhotoModule();
+    addTearDown(unregister);
     await cubit.start(launch, assistantYear);
     final router = GoRouter(
       routes: [

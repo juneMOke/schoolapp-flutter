@@ -49262,7 +49262,7 @@ abstract class AppLocalizations {
   /// No description provided for @asstPreviousSchoolName.
   ///
   /// In en, this message translates to:
-  /// **'School'**
+  /// **'School name'**
   String get asstPreviousSchoolName;
 
   /// No description provided for @asstPreviousAcademicYear.
@@ -49286,13 +49286,13 @@ abstract class AppLocalizations {
   /// No description provided for @asstPreviousRate.
   ///
   /// In en, this message translates to:
-  /// **'Average (%)'**
+  /// **'Average obtained (%)'**
   String get asstPreviousRate;
 
   /// No description provided for @asstPreviousRank.
   ///
   /// In en, this message translates to:
-  /// **'Rank'**
+  /// **'Rank in class'**
   String get asstPreviousRank;
 
   /// No description provided for @asstPreviousPassed.
@@ -49558,6 +49558,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get asstClose;
+
+  /// No description provided for @asstSex.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex'**
+  String get asstSex;
+
+  /// No description provided for @asstDateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get asstDateOfBirth;
+
+  /// No description provided for @asstDateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Date as dd/mm/yyyy, not in the future.'**
+  String get asstDateInvalid;
+
+  /// No description provided for @asstOpenCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the calendar'**
+  String get asstOpenCalendar;
+
+  /// No description provided for @asstFormerStudentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'— already at this school last year'**
+  String get asstFormerStudentHint;
+
+  /// No description provided for @asstRequiredLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'* Required fields'**
+  String get asstRequiredLegend;
+
+  /// No description provided for @asstPhotoOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get asstPhotoOptional;
+
+  /// No description provided for @asstOptionalStep.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get asstOptionalStep;
+
+  /// No description provided for @asstStepEyebrowOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 8 · {step} · optional'**
+  String asstStepEyebrowOptional(int n, String step);
+
+  /// No description provided for @asstTargetRecap.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {year} · {cycle} schedule: {total} per year'**
+  String asstTargetRecap(String year, String cycle, String total);
+
+  /// No description provided for @asstTargetRecapNoFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {year} · no fee set for this class'**
+  String asstTargetRecapNoFees(String year);
 }
 
 class _AppLocalizationsDelegate
