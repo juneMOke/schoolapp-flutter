@@ -49630,6 +49630,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go back to the list and reopen it.'**
   String get asstLoadFailedHint;
+
+  /// No description provided for @asstReturningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is already a student of the school, deactivated'**
+  String asstReturningTitle(String name);
+
+  /// No description provided for @asstReturningDeactivatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated on {date}'**
+  String asstReturningDeactivatedOn(String date);
+
+  /// No description provided for @asstReturningReactivateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To avoid creating a second student, attach this enrollment to their file: student number, history, grades and payments are kept, and the student is reactivated on confirmation.'**
+  String get asstReturningReactivateHint;
+
+  /// No description provided for @asstReturningReenrollHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To avoid creating a second student, attach this enrollment to their file: student number and history are kept, and the student is re-enrolled this year on confirmation.'**
+  String get asstReturningReenrollHint;
+
+  /// No description provided for @asstReturningAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach to their file'**
+  String get asstReturningAttach;
+
+  /// No description provided for @asstReturningNotSame.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not the same student'**
+  String get asstReturningNotSame;
+
+  /// No description provided for @asstReturningNeedsDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the management can reactivate a student: call them to attach this file.'**
+  String get asstReturningNeedsDirection;
+
+  /// No description provided for @asstReturningAttachedReactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached to {name}’s file: student number and history kept, reactivated on confirmation.'**
+  String asstReturningAttachedReactivate(String name);
+
+  /// No description provided for @asstReturningAttachedReenroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached to {name}’s file: student number and history kept, re-enrolled on confirmation.'**
+  String asstReturningAttachedReenroll(String name);
+
+  /// No description provided for @asstReturningNotOnTablet.
+  ///
+  /// In en, this message translates to:
+  /// **'This year’s file is not on the tablet yet: synchronise, then try again.'**
+  String get asstReturningNotOnTablet;
+
+  /// No description provided for @asstReturningAttachFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Attaching failed. Try again.'**
+  String get asstReturningAttachFailed;
+
+  /// No description provided for @asstReturningReactivationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The reactivation could not be saved: reactivate the student from their file.'**
+  String get asstReturningReactivationFailed;
+
+  /// No description provided for @asstReviewAttachedReactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached file · reactivated on confirmation'**
+  String get asstReviewAttachedReactivate;
+
+  /// No description provided for @asstReviewAttachedReenroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached file · re-enrolled on confirmation'**
+  String get asstReviewAttachedReenroll;
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_f
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/level_proposal.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_returning_state.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_finance_entities.dart';
 
 enum AssistantPhase {
@@ -84,6 +85,9 @@ class AssistantState extends Equatable {
   final MatriculeStatus matriculeStatus;
   final String? matricule;
 
+  /// R5 : l'élève désactivé qui revient.
+  final AssistantReturning returning;
+
   const AssistantState({
     this.phase = AssistantPhase.loading,
     this.form = const AssistantForm(),
@@ -112,6 +116,7 @@ class AssistantState extends Equatable {
     this.confirmFailed = false,
     this.matriculeStatus = MatriculeStatus.waiting,
     this.matricule,
+    this.returning = const AssistantReturning(),
   });
 
   /// La classe proposée d'après l'an dernier (R9).
@@ -151,6 +156,7 @@ class AssistantState extends Equatable {
     bool? confirmFailed,
     MatriculeStatus? matriculeStatus,
     String? matricule,
+    AssistantReturning? returning,
   }) => AssistantState(
     phase: phase ?? this.phase,
     form: form ?? this.form,
@@ -179,6 +185,7 @@ class AssistantState extends Equatable {
     confirmFailed: confirmFailed ?? this.confirmFailed,
     matriculeStatus: matriculeStatus ?? this.matriculeStatus,
     matricule: matricule ?? this.matricule,
+    returning: returning ?? this.returning,
   );
 
   @override
@@ -210,5 +217,6 @@ class AssistantState extends Equatable {
     confirmFailed,
     matriculeStatus,
     matricule,
+    returning,
   ];
 }

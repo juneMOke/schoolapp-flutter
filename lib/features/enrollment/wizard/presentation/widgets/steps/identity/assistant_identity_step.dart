@@ -16,6 +16,7 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_step_hooks.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/assistant_returning_box.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
 import 'package:school_app_flutter/features/student_photo/presentation/widgets/photo_slot.dart';
@@ -52,17 +53,22 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
     widget.hooks.register(_beforeNext);
   }
 
-  /// R5 / R19 : un élève qui revient ne devient jamais un deuxième élève. La
-  /// sonde v1 (élèves de l'école, cohorte de l'an dernier) ouvre, s'il le
-  /// faut, son dossier (réactivation) ou sa réinscription ; une identité
-  /// incomplète passe sans sonde — « Continuer » dira ce qui manque.
+  /// R5 / R19 : un élève qui revient ne devient jamais un deuxième élève.
+  /// La sonde en ligne a la main : son encadré attend une réponse. Hors ligne
+  /// ou en échec, la sonde locale v1 (élèves de l'école, cohorte de l'an
+  /// dernier) prend le relais. Rien après un rattachement, ni après « ce
+  /// n'est pas le même élève » ; une identité incomplète passe sans sonde.
   Future<bool> _beforeNext() async {
-    final s = _cubit.state;
     final blocking = AssistantValidation.issuesOf(
       AssistantStep.identity,
-      s.form,
+      _cubit.state.form,
     );
     if (blocking.isNotEmpty) return true;
+    if (_cubit.state.returning.attached != null) return true;
+    if (await _cubit.settleReturning()) return false;
+    if (!mounted) return false;
+    final s = _cubit.state;
+    if (s.returning.dismissed.isNotEmpty) return true;
     final id = s.form.identity;
     return widget.hooks.duplicates.allowIdentity(
       context: context,
@@ -76,6 +82,19 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
       enrollmentId: s.enrollmentId,
       academicYearId: s.academicYearId,
     );
+  }
+
+  /// Un rattachement remplace l'identité saisie : les champs la reprennent.
+  void _resync(AssistantState state) {
+    final id = state.form.identity;
+    for (final (c, v) in [
+      (_lastName, id.lastName),
+      (_surname, id.surname),
+      (_firstName, id.firstName),
+      (_birthPlace, id.birthPlace),
+    ]) {
+      if (c.text != v) c.text = v;
+    }
   }
 
   @override
@@ -101,9 +120,13 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return BlocBuilder<AssistantCubit, AssistantState>(
+    return BlocConsumer<AssistantCubit, AssistantState>(
+      listenWhen: (a, b) => a.returning.attached != b.returning.attached,
+      listener: (_, state) => _resync(state),
       buildWhen: (a, b) =>
-          a.form.identity != b.form.identity || a.issues != b.issues,
+          a.form.identity != b.form.identity ||
+          a.issues != b.issues ||
+          a.studentId != b.studentId,
       builder: (context, state) {
         final id = state.form.identity;
         final issues = state.issues;
@@ -112,9 +135,11 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const AssistantReturningBox(),
             IdentityPhotoLayout(
               photo: PhotoSlot(
-                studentId: _cubit.state.studentId,
+                key: ValueKey(state.studentId),
+                studentId: state.studentId,
                 studentName: [
                   id.lastName,
                   id.surname,
