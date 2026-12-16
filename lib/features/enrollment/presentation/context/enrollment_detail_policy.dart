@@ -41,6 +41,8 @@ extension EnrollmentWizardStepX on EnrollmentWizardStep {
     DraftStage.previousYear => EnrollmentWizardStep.targetAcademic,
     DraftStage.target => EnrollmentWizardStep.guardian,
     DraftStage.guardians => EnrollmentWizardStep.attachments,
+    DraftStage.attachments => EnrollmentWizardStep.studentCharges,
+    DraftStage.fees || DraftStage.review => EnrollmentWizardStep.summary,
   };
 
   static EnrollmentWizardStep fromIndex(int index) {
