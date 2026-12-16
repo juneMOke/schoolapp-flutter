@@ -149,6 +149,15 @@ class EnrollmentDraftDao {
     );
   }
 
+  /// [_markStageIn] hors d'une écriture de section (assistant v2).
+  Future<void> markStage(
+    String enrollmentId,
+    DraftStage stage, {
+    required int nowMs,
+  }) => _db.transaction(
+    (txn) => _markStageIn(txn, stage, nowMs: nowMs, enrollmentId: enrollmentId),
+  );
+
   /// Pose la dernière étape enregistrée d'un brouillon et, la première fois,
   /// l'instant de son début (F1). Gardé sur `DRAFT` comme toute écriture
   /// d'étape : un dossier confirmé n'a plus d'étape.

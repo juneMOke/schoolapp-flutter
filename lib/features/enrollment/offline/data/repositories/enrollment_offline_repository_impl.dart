@@ -286,6 +286,8 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     bool? formerStudent,
     String? transferReason,
     String? reopenEnrollmentId,
+    String? previousSchoolLevelId,
+    bool writePreviousSchoolLevelId = false,
   }) => _guardUnit(() {
     final validated = validatedPreviousYear == null
         ? null
@@ -302,12 +304,21 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
         'validated_previous_year': validated,
         if (formerStudent != null) 'former_student': formerStudent ? 1 : 0,
         'transfer_reason': ?transferReason,
+        if (writePreviousSchoolLevelId)
+          'previous_school_level_id': previousSchoolLevelId,
       },
       nowMs: _now(),
       reopenEnrollmentId: reopenEnrollmentId,
       stage: DraftStage.previousYear,
     );
   });
+
+  @override
+  Future<Either<Failure, Unit>> markDraftStage({
+    required String enrollmentId,
+    required DraftStage stage,
+  }) =>
+      _guardUnit(() => _draftDao.markStage(enrollmentId, stage, nowMs: _now()));
 
   @override
   Future<Either<Failure, Unit>> saveDraftTargetAcademic({
