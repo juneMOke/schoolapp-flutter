@@ -92,4 +92,56 @@ void main() {
     expect(await EnrollmentDraftPurgeDao(db).purgeDraftsOutsideYear('y26'), 0);
     expect(await read.getDetail('old'), isNotNull);
   });
+
+  group('R5 : abandon du brouillon neuf au rattachement', () {
+    test('un brouillon propre part, élève compris', () async {
+      await seed('e1', 's1', 'y26');
+      final dao = EnrollmentDraftPurgeDao(db);
+      expect(
+        await dao.discardAbandonedDraft(enrollmentId: 'e1', studentId: 's1'),
+        isTrue,
+      );
+      expect(await read.getDetail('e1'), isNull);
+      expect(await db.query('students', where: "id = 's1'"), isEmpty);
+    });
+
+    test('REENROLL : l élève provisoire part, l inscription reste', () async {
+      await seed('e1', 's1', 'y26');
+      await db.update('enrollments', {'student_id': 'old'}, where: "id = 'e1'");
+      final dao = EnrollmentDraftPurgeDao(db);
+      expect(await dao.discardAbandonedDraft(studentId: 's1'), isTrue);
+      expect(await db.query('students', where: "id = 's1'"), isEmpty);
+      expect(await db.query('enrollments', where: "id = 'e1'"), hasLength(1));
+    });
+
+    test('un brouillon avec une pièce jointe est gardé', () async {
+      await seed('e1', 's1', 'y26');
+      final columns = await db.rawQuery('PRAGMA table_info(student_documents)');
+      final row = <String, Object?>{};
+      for (final c in columns) {
+        if (c['notnull'] == 1 && c['dflt_value'] == null) {
+          row[c['name']! as String] = c['type'] == 'INTEGER' ? 0 : 'x';
+        }
+      }
+      row['student_id'] = 's1';
+      await db.insert('student_documents', row);
+      final dao = EnrollmentDraftPurgeDao(db);
+      expect(
+        await dao.discardAbandonedDraft(enrollmentId: 'e1', studentId: 's1'),
+        isFalse,
+      );
+      expect(await read.getDetail('e1'), isNotNull);
+    });
+
+    test('un élève déjà synchronisé n est jamais effacé', () async {
+      await seed('e1', 's1', 'y26');
+      await db.update('students', {'synced_at': 1}, where: "id = 's1'");
+      final dao = EnrollmentDraftPurgeDao(db);
+      expect(
+        await dao.discardAbandonedDraft(enrollmentId: 'e1', studentId: 's1'),
+        isFalse,
+      );
+      expect(await db.query('students', where: "id = 's1'"), hasLength(1));
+    });
+  });
 }

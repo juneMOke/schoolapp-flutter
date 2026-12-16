@@ -14,11 +14,24 @@ class AssistantDraftTarget {
   /// qui revient (R5, voie REENROLL).
   final String enrollmentType;
 
+  /// R5, voie REACTIVATE : le dossier rattaché est rouvert (correction) dans
+  /// la transaction de la première écriture, jamais avant (contrat du dépôt).
+  final String? reopenEnrollmentId;
+
+  /// Le matricule d'un élève rattaché (conservé, jamais réattribué).
+  final String? matriculationNumber;
+
+  /// La date d'un dossier rattaché, gardée ; `null` = aujourd'hui.
+  final String? enrollmentDate;
+
   const AssistantDraftTarget({
     required this.enrollmentId,
     required this.studentId,
     required this.academicYearId,
     this.enrollmentType = 'NEW_ENROLLMENT',
+    this.reopenEnrollmentId,
+    this.matriculationNumber,
+    this.enrollmentDate,
   });
 }
 
@@ -61,10 +74,12 @@ class AssistantDraftWriter {
         dateOfBirth: id.dateOfBirth ?? '',
         birthPlace: _blankToNull(id.birthPlace),
         nationality: _blankToNull(id.nationality),
+        matriculationNumber: target.matriculationNumber,
         enrollmentType: target.enrollmentType,
         status: 'IN_PROGRESS',
         academicYearId: target.academicYearId,
-        enrollmentDate: _today(),
+        enrollmentDate: target.enrollmentDate ?? _today(),
+        reopenEnrollmentId: target.reopenEnrollmentId,
       ),
       () => _repository.saveDraftAddress(
         studentId: target.studentId,
@@ -73,6 +88,7 @@ class AssistantDraftWriter {
         municipality: _blankToNull(form.address.municipality),
         neighborhood: _blankToNull(form.address.neighborhood),
         address: _blankToNull(form.address.address),
+        reopenEnrollmentId: target.reopenEnrollmentId,
       ),
       () => _writePrevious(target.enrollmentId, form),
       if (form.target.isComplete)
@@ -80,6 +96,7 @@ class AssistantDraftWriter {
           enrollmentId: target.enrollmentId,
           schoolLevelId: form.target.levelId,
           schoolLevelGroupId: form.target.levelGroupId,
+          reopenEnrollmentId: target.reopenEnrollmentId,
         ),
     ];
     for (final step in steps) {
