@@ -32979,4 +32979,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asstLoadFailedHint => 'Go back to the list and reopen it.';
+
+  @override
+  String asstLeaveSummary(String level, int n, String step) {
+    return '$level · stopped at step $n of 8 · $step';
+  }
+
+  @override
+  String asstLeaveSavedPill(String time) {
+    return 'Saved at $time';
+  }
+
+  @override
+  String get asstLeaveSavingPill => 'Saving…';
+
+  @override
+  String get asstLeaveNotSavedPill => 'Not saved';
+
+  @override
+  String get asstLeaveWhereLead => 'Resume it later from ';
+
+  @override
+  String get asstLeaveWherePath => 'First enrollment › Drafts to finish';
+
+  @override
+  String get asstDocsBirthHint => 'or substitute judgment';
+
+  @override
+  String get asstDocsReportsTitle => 'Report cards of past classes';
+
+  @override
+  String asstDocsReportsHint(String level) {
+    return 'One report card per class, based on the requested class ($level).';
+  }
+
+  @override
+  String get asstDocsReportsNone =>
+      'No past class in this cycle: no report card to ask for.';
+
+  @override
+  String get asstDocsOtherHint =>
+      'attendance certificate, leaving certificate…';
+
+  @override
+  String get asstDocsToBring => 'To bring';
+
+  @override
+  String get asstDocsFile => 'File';
+
+  @override
+  String get asstDocsPickFile => 'Choose a file';
+
+  @override
+  String asstReviewBornGender(
+    String gender,
+    String date,
+    String place,
+    String nationality,
+  ) {
+    return 'Born on $date in $place · $nationality';
+  }
+
+  @override
+  String asstReviewBirthLine(String state) {
+    return 'Birth certificate: $state';
+  }
+
+  @override
+  String get asstReviewBirthProvided => 'provided';
+
+  @override
+  String asstReviewReportsLine(int filled, int total) {
+    return 'Report cards: $filled of $total';
+  }
 }

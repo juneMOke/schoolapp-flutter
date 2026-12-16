@@ -33198,4 +33198,83 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get asstLoadFailedHint => 'Revenez à la liste et rouvrez-le.';
+
+  @override
+  String asstLeaveSummary(String level, int n, String step) {
+    return '$level · arrêté à l’étape $n sur 8 · $step';
+  }
+
+  @override
+  String asstLeaveSavedPill(String time) {
+    return 'Enregistré à $time';
+  }
+
+  @override
+  String get asstLeaveSavingPill => 'Enregistrement…';
+
+  @override
+  String get asstLeaveNotSavedPill => 'Non enregistré';
+
+  @override
+  String get asstLeaveWhereLead => 'Reprenez-le plus tard depuis ';
+
+  @override
+  String get asstLeaveWherePath =>
+      'Première inscription › Brouillons à terminer';
+
+  @override
+  String get asstDocsBirthHint => 'ou jugement supplétif';
+
+  @override
+  String get asstDocsReportsTitle => 'Bulletins des classes passées';
+
+  @override
+  String asstDocsReportsHint(String level) {
+    return 'Un bulletin par classe, d’après la classe demandée ($level).';
+  }
+
+  @override
+  String get asstDocsReportsNone =>
+      'Aucune classe passée dans ce cycle : pas de bulletin à demander.';
+
+  @override
+  String get asstDocsOtherHint =>
+      'certificat de fréquentation, attestation de départ…';
+
+  @override
+  String get asstDocsToBring => 'À apporter';
+
+  @override
+  String get asstDocsFile => 'Fichier';
+
+  @override
+  String get asstDocsPickFile => 'Choisir un fichier';
+
+  @override
+  String asstReviewBornGender(
+    String gender,
+    String date,
+    String place,
+    String nationality,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'MALE': 'Né',
+      'FEMALE': 'Née',
+      'other': 'Né(e)',
+    });
+    return '$_temp0 le $date à $place · $nationality';
+  }
+
+  @override
+  String asstReviewBirthLine(String state) {
+    return 'Acte de naissance : $state';
+  }
+
+  @override
+  String get asstReviewBirthProvided => 'fourni';
+
+  @override
+  String asstReviewReportsLine(int filled, int total) {
+    return 'Bulletins : $filled sur $total';
+  }
 }

@@ -1,5 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_preview.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_save_text.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
 import 'package:school_app_flutter/core/components/status/save_state_indicator.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
@@ -37,9 +41,30 @@ class AssistantExit {
         : s.draftExists && !s.saveFailed
         ? AssistantLeaveTone.kept
         : AssistantLeaveTone.lost;
+    final l10n = AppLocalizations.of(context)!;
+    final texts = AssistantPreviewTexts(
+      l10n,
+      s,
+      AssistantPreview.of(
+        form: s.form,
+        guardians: s.guardians,
+        guardiansValid: s.guardiansValid,
+      ),
+    );
+    final initials = texts.initials;
     final leave = await AssistantLeaveDialog.show(
       context,
       tone: tone,
+      summary: AssistantLeaveSummary(
+        initials: initials,
+        name: texts.displayName,
+        detail: l10n.asstLeaveSummary(
+          texts.levelName ?? l10n.asstPreviewClassToChoose,
+          s.current.number,
+          s.current.label(l10n).toLowerCase(),
+        ),
+        savedAt: assistantHhmm(s.savedAt),
+      ),
       saveFailed: s.saveFailed,
       lost: tone == AssistantLeaveTone.lost
           ? _lost(AppLocalizations.of(context)!, s.form)

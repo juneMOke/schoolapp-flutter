@@ -25,7 +25,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
       if (s.resumed && !short) {
         return (state: SaveState.saved, text: l10n.asstSavedOnOpen);
       }
-      final time = _hhmm(s.savedAt);
+      final time = assistantHhmm(s.savedAt);
       return (
         state: SaveState.saved,
         text: short ? l10n.asstSavedAtShort(time) : l10n.asstSavedAt(time),
@@ -39,7 +39,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 }
 
 /// « 00h35 » : la notation de la spec.
-String _hhmm(DateTime? at) {
+String assistantHhmm(DateTime? at) {
   if (at == null) return '';
   String two(int v) => v.toString().padLeft(2, '0');
   return '${two(at.hour)}h${two(at.minute)}';

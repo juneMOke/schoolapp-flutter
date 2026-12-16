@@ -9,7 +9,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
+import 'package:uuid/uuid.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/student_document.dart';
+import 'package:school_app_flutter/features/enrollment/domain/usecases/student_document_use_cases.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/bloc/student_documents_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/reduction_grant_repository.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/probe_enrollment_duplicates_use_case.dart';
@@ -32,6 +37,14 @@ import '../../student_photo/student_photo_test_module.dart';
 class MockAssistantRepo extends Mock implements EnrollmentOfflineRepository {}
 
 class MockAssistantGrants extends Mock implements ReductionGrantRepository {}
+
+class MockDocsLoad extends Mock implements LoadStudentDocumentsUseCase {}
+
+class MockDocsAdd extends Mock implements AddStudentDocumentUseCase {}
+
+class MockDocsRemove extends Mock implements RemoveStudentDocumentUseCase {}
+
+class MockDocsLevels extends Mock implements LoadReportCardLevelsUseCase {}
 
 class MockAssistantOfflineBloc
     extends MockBloc<EnrollmentOfflineEvent, EnrollmentOfflineState>
@@ -166,6 +179,35 @@ class AssistantHarness {
     ).thenAnswer((_) async => const Right([]));
     getIt.registerFactory(() => ReductionSelectionCubit(grants));
     getIt.registerFactory<ProbeEnrollmentDuplicatesUseCase>(() => probe);
+    // Pièces (étape 6) : aucune pièce, deux bulletins attendus.
+    final docsLoad = MockDocsLoad();
+    when(() => docsLoad(any())).thenAnswer((_) async => const Right([]));
+    final docsLevels = MockDocsLevels();
+    when(() => docsLevels(any())).thenAnswer(
+      (_) async => const [
+        ReportCardLevel(
+          schoolLevelId: 'p4',
+          levelKey: 'P4',
+          levelName: '4ème primaire',
+        ),
+        ReportCardLevel(
+          schoolLevelId: 'p5',
+          levelKey: 'P5',
+          levelName: '5ème primaire',
+        ),
+      ],
+    );
+    getIt.registerFactory(
+      () => StudentDocumentsCubit(
+        load: docsLoad,
+        add: MockDocsAdd(),
+        remove: MockDocsRemove(),
+        levels: docsLevels,
+      ),
+    );
+    addTearDown(() => getIt.unregister<StudentDocumentsCubit>());
+    getIt.registerFactory(() => const IdGenerator(Uuid()));
+    addTearDown(() => getIt.unregister<IdGenerator>());
     addTearDown(() => getIt.unregister<ProbeEnrollmentDuplicatesUseCase>());
     addTearDown(() => getIt.unregister<ReductionSelectionCubit>());
     await cubit.start(launch, assistantYear);

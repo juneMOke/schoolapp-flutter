@@ -2691,6 +2691,12 @@ class AppDimensions {
   static const asstDoneBadgeGlyph = 40.0;
   static const asstDoneActionIcon = 40.0;
 
+  /// Fenêtre de sortie : largeur du texte de la carte récapitulative.
+  static const asstLeaveSummaryTextMax = 240.0;
+
+  /// Vérifier : hauteur visible des pastilles « Modifier » / « Compléter ».
+  static const asstReviewPillHeight = 32.0;
+
   /// Largeur d'une colonne d'étape (pastille + libellé) au poste.
   static const asstStepColumn = 90.0;
 

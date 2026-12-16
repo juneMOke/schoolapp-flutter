@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -73,7 +74,10 @@ class AssistantLayout extends StatelessWidget {
         subtitle: step.help(l10n),
         accentColor: step.tone,
         icon: step.icon,
-        child: stepBody,
+        child: WizardFieldsGridScope(
+          threeColumnMin: AppBreakpoints.asstFormGridThreeColMin,
+          child: stepBody,
+        ),
       ),
     );
     final cardColumn = Column(

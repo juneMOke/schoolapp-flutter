@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money.dart';
@@ -53,11 +55,9 @@ class AssistantFeeCards extends StatelessWidget {
             WizardGridField(
               _Kpi(
                 label: l10n.asstFeesDueAtEnrollment,
-                value: summary.dueAtEnrollment.isEmpty
-                    ? MoneyFormat.format(
-                        Money(0, summary.yearTotal.first.currency),
-                      )
-                    : formatMoneys(summary.dueAtEnrollment),
+                amounts: summary.dueAtEnrollment.isEmpty
+                    ? [Money(0, summary.yearTotal.first.currency)]
+                    : summary.dueAtEnrollment,
                 hint: l10n.asstFeesDueHint,
                 tint: AppColors.orDoux,
               ),
@@ -65,7 +65,7 @@ class AssistantFeeCards extends StatelessWidget {
             WizardGridField(
               _Kpi(
                 label: l10n.asstFeesYearTotal(level?.name ?? ''),
-                value: formatMoneys(summary.yearTotal),
+                amounts: summary.yearTotal,
                 hint: l10n.asstFeesSchedule(
                   (group?.group.name ?? '').toLowerCase(),
                   state.academicYearName ?? '',
@@ -84,18 +84,21 @@ class AssistantFeeCards extends StatelessWidget {
           child: Column(
             children: [
               for (final (i, line) in summary.lines.indexed)
-                _Line(
-                  label: line.label,
-                  amount: MoneyFormat.format(
-                    Money(line.amountInCents, line.currency),
+                EteeloEntrance(
+                  index: i + 2,
+                  child: _Line(
+                    label: line.label,
+                    amount: MoneyFormat.format(
+                      Money(line.amountInCents, line.currency),
+                    ),
+                    share: (maxByCurrency[line.currency] ?? 0) == 0
+                        ? 0
+                        : line.amountInCents / maxByCurrency[line.currency]!,
+                    enrollmentFee: EnrollmentFeeSummary.isEnrollmentFee(
+                      line.feeCode,
+                    ),
+                    last: i == summary.lines.length - 1,
                   ),
-                  share: (maxByCurrency[line.currency] ?? 0) == 0
-                      ? 0
-                      : line.amountInCents / maxByCurrency[line.currency]!,
-                  enrollmentFee: EnrollmentFeeSummary.isEnrollmentFee(
-                    line.feeCode,
-                  ),
-                  last: i == summary.lines.length - 1,
                 ),
             ],
           ),
@@ -107,13 +110,16 @@ class AssistantFeeCards extends StatelessWidget {
 
 class _Kpi extends StatelessWidget {
   final String label;
-  final String value;
+
+  /// Un montant par devise : il monte vers sa valeur quand il est seul ;
+  /// plusieurs devises se lisent posées, jamais additionnées.
+  final List<Money> amounts;
   final String hint;
   final Color tint;
 
   const _Kpi({
     required this.label,
-    required this.value,
+    required this.amounts,
     required this.hint,
     required this.tint,
   });
@@ -135,13 +141,7 @@ class _Kpi extends StatelessWidget {
             color: AppColors.textPrimary,
           ),
         ),
-        Text(
-          value,
-          style: AppTypography.headlineMedium.copyWith(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
+        _KpiValue(amounts: amounts),
         Text(
           hint,
           style: AppTypography.bodySmall.copyWith(
@@ -197,16 +197,13 @@ class _Line extends StatelessWidget {
           if (!compact) ...[
             SizedBox(
               width: AppDimensions.asstFeeBarWidth,
-              child: ClipRRect(
-                borderRadius: AppRadius.brPill,
-                child: LinearProgressIndicator(
-                  value: share,
-                  minHeight: AppDimensions.asstFeeBarHeight,
-                  backgroundColor: AppColors.surfaceAlt,
-                  color: enrollmentFee
-                      ? AppColors.asstStepFees
-                      : AppColors.bleuArdoise,
-                ),
+              child: ResultsGauge(
+                percent: share * 100,
+                height: AppDimensions.asstFeeBarHeight,
+                track: AppColors.surfaceAlt,
+                color: enrollmentFee
+                    ? AppColors.asstStepFees
+                    : AppColors.bleuArdoise,
               ),
             ),
             const SizedBox(width: AppSpacing.lg),
@@ -219,6 +216,27 @@ class _Line extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _KpiValue extends StatelessWidget {
+  final List<Money> amounts;
+
+  const _KpiValue({required this.amounts});
+
+  @override
+  Widget build(BuildContext context) {
+    final style = AppTypography.headlineMedium.copyWith(
+      color: AppColors.textPrimary,
+      fontWeight: FontWeight.w800,
+    );
+    if (amounts.length != 1) return Text(formatMoneys(amounts), style: style);
+    final money = amounts.single;
+    return ResultsCount(
+      value: money.amountInCents.toDouble(),
+      format: (v) => MoneyFormat.format(Money(v.round(), money.currency)),
+      style: style,
     );
   }
 }

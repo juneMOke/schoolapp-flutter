@@ -107,6 +107,7 @@ class _AssistantGuardiansStepState extends State<AssistantGuardiansStep> {
           showInlineSaveButton: false,
           flowStepIndex: AssistantGuardiansStep._flowIndex,
           stepController: _controller,
+          startWithBlankGuardian: true,
         ),
       ),
     );

@@ -214,9 +214,9 @@ class AssistantCubit extends Cubit<AssistantState> {
     );
   }
 
-  void attachmentsCounted(int count) {
-    if (count != state.attachmentCount) {
-      emit(state.copyWith(attachmentCount: count));
+  void attachmentsCounted(int count, {AssistantDocsTally? tally}) {
+    if (count != state.attachmentCount || tally != state.docsTally) {
+      emit(state.copyWith(attachmentCount: count, docsTally: tally));
     }
   }
 

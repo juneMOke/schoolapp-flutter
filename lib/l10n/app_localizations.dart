@@ -49630,6 +49630,119 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go back to the list and reopen it.'**
   String get asstLoadFailedHint;
+
+  /// No description provided for @asstLeaveSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · stopped at step {n} of 8 · {step}'**
+  String asstLeaveSummary(String level, int n, String step);
+
+  /// No description provided for @asstLeaveSavedPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved at {time}'**
+  String asstLeaveSavedPill(String time);
+
+  /// No description provided for @asstLeaveSavingPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get asstLeaveSavingPill;
+
+  /// No description provided for @asstLeaveNotSavedPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get asstLeaveNotSavedPill;
+
+  /// No description provided for @asstLeaveWhereLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume it later from '**
+  String get asstLeaveWhereLead;
+
+  /// No description provided for @asstLeaveWherePath.
+  ///
+  /// In en, this message translates to:
+  /// **'First enrollment › Drafts to finish'**
+  String get asstLeaveWherePath;
+
+  /// No description provided for @asstDocsBirthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'or substitute judgment'**
+  String get asstDocsBirthHint;
+
+  /// No description provided for @asstDocsReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards of past classes'**
+  String get asstDocsReportsTitle;
+
+  /// No description provided for @asstDocsReportsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One report card per class, based on the requested class ({level}).'**
+  String asstDocsReportsHint(String level);
+
+  /// No description provided for @asstDocsReportsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No past class in this cycle: no report card to ask for.'**
+  String get asstDocsReportsNone;
+
+  /// No description provided for @asstDocsOtherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'attendance certificate, leaving certificate…'**
+  String get asstDocsOtherHint;
+
+  /// No description provided for @asstDocsToBring.
+  ///
+  /// In en, this message translates to:
+  /// **'To bring'**
+  String get asstDocsToBring;
+
+  /// No description provided for @asstDocsFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get asstDocsFile;
+
+  /// No description provided for @asstDocsPickFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get asstDocsPickFile;
+
+  /// No description provided for @asstReviewBornGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Born on {date} in {place} · {nationality}'**
+  String asstReviewBornGender(
+    String gender,
+    String date,
+    String place,
+    String nationality,
+  );
+
+  /// No description provided for @asstReviewBirthLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth certificate: {state}'**
+  String asstReviewBirthLine(String state);
+
+  /// No description provided for @asstReviewBirthProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'provided'**
+  String get asstReviewBirthProvided;
+
+  /// No description provided for @asstReviewReportsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards: {filled} of {total}'**
+  String asstReviewReportsLine(int filled, int total);
 }
 
 class _AppLocalizationsDelegate

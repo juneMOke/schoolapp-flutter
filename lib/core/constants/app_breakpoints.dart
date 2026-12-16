@@ -136,6 +136,10 @@ class AppBreakpoints {
   static const double treasuryPeriodSideBySideMin = 1140.0;
   static const double formGridThreeColMin = 880.0;
 
+  /// Assistant d'inscription v2 : trois colonnes dès 640 dp de champs (la
+  /// carte est plus étroite, la maquette aligne nom / post-nom / prénom).
+  static const double asstFormGridThreeColMin = 640.0;
+
   /// En-tête de page à chiffres (Classes) : en deçà, le titre passe au-dessus
   /// des chiffres au lieu de les serrer.
   static const double pageHeroRowMin = 720.0;

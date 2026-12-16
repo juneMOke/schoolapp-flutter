@@ -17,8 +17,11 @@ class AssistantReviewCard extends StatelessWidget {
   final bool toComplete;
   final VoidCallback onEdit;
 
-  /// La première ligne en gras (le nom, la classe).
+  /// La première ligne en gras (le nom).
   final bool strongFirst;
+
+  /// Un début de première ligne en gras (« 6ème primaire » · …).
+  final String? strongLead;
 
   const AssistantReviewCard({
     super.key,
@@ -28,6 +31,7 @@ class AssistantReviewCard extends StatelessWidget {
     required this.toComplete,
     required this.onEdit,
     this.strongFirst = false,
+    this.strongLead,
   });
 
   @override
@@ -75,9 +79,19 @@ class AssistantReviewCard extends StatelessWidget {
                             foregroundColor: step.tone,
                             side: BorderSide(color: step.tone),
                             shape: const StadiumBorder(),
+                            // Pastille compacte de la maquette ; la zone de
+                            // toucher reste à 48 dp (tapTargetSize.padded).
                             minimumSize: const Size(
                               0,
-                              AppDimensions.minTouchTarget,
+                              AppDimensions.asstReviewPillHeight,
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                            ),
+                            visualDensity: VisualDensity.compact,
+                            tapTargetSize: MaterialTapTargetSize.padded,
+                            textStyle: AppTypography.labelMedium.copyWith(
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                           icon: const Icon(
@@ -94,8 +108,19 @@ class AssistantReviewCard extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     for (final (i, line) in lines.indexed)
-                      Text(
-                        line,
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            if (i == 0 && strongLead != null)
+                              TextSpan(
+                                text: strongLead,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            TextSpan(text: line),
+                          ],
+                        ),
                         style: AppTypography.bodyMedium.copyWith(
                           color: AppColors.textPrimary,
                           fontWeight: strongFirst && i == 0

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_preview.dart';
@@ -18,6 +18,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/widge
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/fees/assistant_fee_cards.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/review/assistant_review_card.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/review/assistant_review_grid.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Étape 8 · Vérifier (R14) : le bandeau « à compléter », une carte par
@@ -49,7 +50,9 @@ class AssistantReviewStep extends StatelessWidget {
           bool toComplete = false,
           bool strong = false,
           String? title,
+          String? lead,
         }) => AssistantReviewCard(
+          strongLead: lead,
           step: step,
           title: title ?? step.label(l10n),
           lines: lines.isEmpty ? [l10n.asstPreviewLater] : lines,
@@ -62,7 +65,8 @@ class AssistantReviewStep extends StatelessWidget {
             AssistantStep.identity,
             [
               texts.displayName,
-              l10n.asstReviewBorn(
+              l10n.asstReviewBornGender(
+                id.gender ?? '',
                 id.dateOfBirth == null
                     ? l10n.asstReviewNone
                     : AssistantDateField.display(id.dateOfBirth!),
@@ -101,11 +105,11 @@ class AssistantReviewStep extends StatelessWidget {
           ),
           card(AssistantStep.target, [
             [
-              texts.levelName,
+              '',
               group?.group.name,
               state.academicYearName,
             ].whereType<String>().join(' · '),
-          ], strong: true),
+          ], lead: texts.levelName),
           card(
             AssistantStep.guardians,
             state.guardians.isEmpty
@@ -119,9 +123,18 @@ class AssistantReviewStep extends StatelessWidget {
                   ],
             toComplete: gaps.contains(DossierGap.guardian),
           ),
-          card(AssistantStep.attachments, [
-            l10n.asstReviewDocuments(state.attachmentCount),
-          ], title: l10n.asstReviewAttachmentsTitle),
+          card(AssistantStep.attachments, switch (state.docsTally) {
+            null => [l10n.asstReviewDocuments(state.attachmentCount)],
+            final t => [
+              l10n.asstReviewBirthLine(
+                t.birthCertificate
+                    ? l10n.asstReviewBirthProvided
+                    : l10n.asstDocsToBring.toLowerCase(),
+              ),
+              if (t.reportsTotal > 0)
+                l10n.asstReviewReportsLine(t.reportsFilled, t.reportsTotal),
+            ],
+          }, title: l10n.asstReviewAttachmentsTitle),
         ];
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -130,9 +143,11 @@ class AssistantReviewStep extends StatelessWidget {
               _ToComplete(list: texts.gapList()),
               const SizedBox(height: AppSpacing.md),
             ],
-            WizardFieldsGrid(
-              maxColumns: 2,
-              fields: [for (final c in cards) WizardGridField(c)],
+            AssistantReviewGrid(
+              cards: [
+                for (final (i, c) in cards.indexed)
+                  EteeloEntrance(index: i + 1, child: c),
+              ],
             ),
             const SizedBox(height: AppSpacing.md),
             _FeesStrip(

@@ -24,6 +24,22 @@ enum AssistantPhase {
   loadFailed,
 }
 
+/// Les pièces d'un coup d'œil, pour la carte de Vérifier.
+class AssistantDocsTally extends Equatable {
+  final bool birthCertificate;
+  final int reportsFilled;
+  final int reportsTotal;
+
+  const AssistantDocsTally({
+    required this.birthCertificate,
+    required this.reportsFilled,
+    required this.reportsTotal,
+  });
+
+  @override
+  List<Object?> get props => [birthCertificate, reportsFilled, reportsTotal];
+}
+
 /// Où en est le matricule sur l'écran de fin (R15, contrat §2.1).
 enum MatriculeStatus {
   /// En ligne : on attend l'accusé quelques secondes.
@@ -76,6 +92,9 @@ class AssistantState extends Equatable {
   final List<LocalParent> guardians;
   final int attachmentCount;
 
+  /// Le détail des pièces, connu dès que l'étape Pièces s'est ouverte.
+  final AssistantDocsTally? docsTally;
+
   /// Le barème de l'année, toutes classes ; `null` tant qu'il se lit.
   final List<LocalFeeTariff>? tariffs;
   final bool tariffsFailed;
@@ -107,6 +126,7 @@ class AssistantState extends Equatable {
     this.guardiansDirty = false,
     this.guardians = const [],
     this.attachmentCount = 0,
+    this.docsTally,
     this.tariffs,
     this.tariffsFailed = false,
     this.confirmFailed = false,
@@ -146,6 +166,7 @@ class AssistantState extends Equatable {
     bool? guardiansDirty,
     List<LocalParent>? guardians,
     int? attachmentCount,
+    AssistantDocsTally? docsTally,
     List<LocalFeeTariff>? tariffs,
     bool? tariffsFailed,
     bool? confirmFailed,
@@ -174,6 +195,7 @@ class AssistantState extends Equatable {
     guardiansDirty: guardiansDirty ?? this.guardiansDirty,
     guardians: guardians ?? this.guardians,
     attachmentCount: attachmentCount ?? this.attachmentCount,
+    docsTally: docsTally ?? this.docsTally,
     tariffs: tariffs ?? this.tariffs,
     tariffsFailed: tariffsFailed ?? this.tariffsFailed,
     confirmFailed: confirmFailed ?? this.confirmFailed,
@@ -205,6 +227,7 @@ class AssistantState extends Equatable {
     guardiansDirty,
     guardians,
     attachmentCount,
+    docsTally,
     tariffs,
     tariffsFailed,
     confirmFailed,

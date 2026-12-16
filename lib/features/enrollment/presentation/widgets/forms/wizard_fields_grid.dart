@@ -12,6 +12,27 @@ class WizardGridField {
   const WizardGridField(this.child, {this.fullWidth = false});
 }
 
+/// Seuil de trois colonnes propre à une zone (opt-in) : l'assistant v2 pose
+/// ses champs dans une carte plus étroite que le parcours v1 et passe à trois
+/// colonnes plus tôt. Sans lui, la grille garde son seuil d'origine.
+class WizardFieldsGridScope extends InheritedWidget {
+  final double threeColumnMin;
+
+  const WizardFieldsGridScope({
+    super.key,
+    required this.threeColumnMin,
+    required super.child,
+  });
+
+  static double? threeColumnMinOf(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<WizardFieldsGridScope>()
+      ?.threeColumnMin;
+
+  @override
+  bool updateShouldNotify(WizardFieldsGridScope old) =>
+      old.threeColumnMin != threeColumnMin;
+}
+
 /// Grille de champs responsive des étapes d'inscription.
 ///
 /// Le nombre de colonnes s'adapte à la largeur disponible : 1 sur petit écran,
@@ -36,8 +57,10 @@ class WizardFieldsGrid extends StatelessWidget {
   });
 
   /// Seuils de colonnes (sur la largeur disponible à l'intérieur de la carte).
-  static int columnsForWidth(double width) {
-    if (width >= AppBreakpoints.formGridThreeColMin) return 3;
+  static int columnsForWidth(double width, {double? threeColumnMin}) {
+    if (width >= (threeColumnMin ?? AppBreakpoints.formGridThreeColMin)) {
+      return 3;
+    }
     if (width >= AppBreakpoints.formGridTwoColMin) return 2;
     return 1;
   }
@@ -47,7 +70,10 @@ class WizardFieldsGrid extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        final columns = columnsForWidth(width).clamp(1, maxColumns);
+        final columns = columnsForWidth(
+          width,
+          threeColumnMin: WizardFieldsGridScope.threeColumnMinOf(context),
+        ).clamp(1, maxColumns);
         final itemWidth = (width - (columns - 1) * spacing) / columns;
 
         return Wrap(
