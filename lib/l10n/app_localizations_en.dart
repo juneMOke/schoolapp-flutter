@@ -32560,12 +32560,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstMissingFirstName => 'first name';
 
   @override
-  String get asstMissingMunicipality => 'municipality';
-
-  @override
-  String get asstMissingNeighborhood => 'neighborhood';
-
-  @override
   String get asstMissingPreviousYear => 'previous year';
 
   @override
@@ -32843,11 +32837,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstFeesDetail => 'See the detail';
 
   @override
-  String asstReviewToComplete(String list) {
-    return 'File “to complete”: missing $list. You can confirm now: the student joins the headcount and is billed normally.';
-  }
-
-  @override
   String get asstReviewEdit => 'Edit';
 
   @override
@@ -32871,11 +32860,6 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'no document',
     );
     return '$_temp0';
-  }
-
-  @override
-  String asstReviewReductions(String list) {
-    return 'Reductions: $list';
   }
 
   @override
@@ -32956,12 +32940,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstRequiredLegend => '* Required fields';
 
   @override
-  String get asstPhotoOptional => 'Optional';
-
-  @override
-  String get asstOptionalStep => 'optional';
-
-  @override
   String asstStepEyebrowOptional(int n, String step) {
     return 'Step $n of 8 · $step · optional';
   }
@@ -32998,4 +32976,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String asstReviewToCompleteRest(String list) {
     return 'missing $list. You can confirm now: the student joins the headcount and is billed normally.';
   }
+
+  @override
+  String get asstLoadFailedHint => 'Go back to the list and reopen it.';
 }

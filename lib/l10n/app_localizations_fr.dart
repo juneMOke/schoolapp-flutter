@@ -32776,12 +32776,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstMissingFirstName => 'prénom';
 
   @override
-  String get asstMissingMunicipality => 'commune';
-
-  @override
-  String get asstMissingNeighborhood => 'quartier';
-
-  @override
   String get asstMissingPreviousYear => 'année précédente';
 
   @override
@@ -33061,11 +33055,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstFeesDetail => 'Voir le détail';
 
   @override
-  String asstReviewToComplete(String list) {
-    return 'Dossier « à compléter » : il manque $list. Vous pouvez confirmer maintenant : l’élève entre dans l’effectif et est facturé normalement.';
-  }
-
-  @override
   String get asstReviewEdit => 'Modifier';
 
   @override
@@ -33089,11 +33078,6 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'aucune pièce',
     );
     return '$_temp0';
-  }
-
-  @override
-  String asstReviewReductions(String list) {
-    return 'Réductions : $list';
   }
 
   @override
@@ -33175,12 +33159,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstRequiredLegend => '* Champs obligatoires';
 
   @override
-  String get asstPhotoOptional => 'Facultatif';
-
-  @override
-  String get asstOptionalStep => 'facultative';
-
-  @override
   String asstStepEyebrowOptional(int n, String step) {
     return 'Étape $n sur 8 · $step · facultative';
   }
@@ -33217,4 +33195,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String asstReviewToCompleteRest(String list) {
     return 'il manque $list. Vous pouvez confirmer maintenant : l’élève entre dans l’effectif et est facturé normalement.';
   }
+
+  @override
+  String get asstLoadFailedHint => 'Revenez à la liste et rouvrez-le.';
 }

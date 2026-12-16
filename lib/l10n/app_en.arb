@@ -15134,8 +15134,6 @@
   "asstMissingNationality": "nationality",
   "asstMissingGender": "sex",
   "asstMissingFirstName": "first name",
-  "asstMissingMunicipality": "municipality",
-  "asstMissingNeighborhood": "neighborhood",
   "asstMissingPreviousYear": "previous year",
   "asstMissingGuardianPhone": "guardian number",
   "asstErrorTarget": "Choose the cycle, then the class.",
@@ -15225,8 +15223,6 @@
   "asstFeesReadFailed": "The fee schedule could not be read.",
   "asstFeesWithheld": "Your account cannot see the fee schedule.",
   "asstFeesDetail": "See the detail",
-  "asstReviewToComplete": "File “to complete”: missing {list}. You can confirm now: the student joins the headcount and is billed normally.",
-  "@asstReviewToComplete": {"placeholders": {"list": {"type": "String"}}},
   "asstReviewEdit": "Edit",
   "asstReviewComplete": "Complete",
   "asstReviewFees": "{due} due at enrollment · {total} for the year ({cycle})",
@@ -15234,8 +15230,6 @@
   "asstReviewNone": "—",
   "asstReviewDocuments": "{n, plural, =0{no document} =1{1 document} other{{n} documents}}",
   "@asstReviewDocuments": {"placeholders": {"n": {"type": "int"}}},
-  "asstReviewReductions": "Reductions: {list}",
-  "@asstReviewReductions": {"placeholders": {"list": {"type": "String"}}},
   "asstDoneTitle": "Enrollment confirmed",
   "asstDoneComplete": "Complete file. The student is in the class headcount and billed according to the schedule.",
   "asstDoneToComplete": "File saved “to complete”: missing {list}. The student is in the headcount and billed normally.",
@@ -15262,8 +15256,6 @@
   "asstOpenCalendar": "Open the calendar",
   "asstFormerStudentHint": "— already at this school last year",
   "asstRequiredLegend": "* Required fields",
-  "asstPhotoOptional": "Optional",
-  "asstOptionalStep": "optional",
   "asstStepEyebrowOptional": "Step {n} of 8 · {step} · optional",
   "@asstStepEyebrowOptional": {"placeholders": {"n": {"type": "int"}, "step": {"type": "String"}}},
   "asstTargetRecap": "Year {year} · {cycle} schedule: {total} per year",
@@ -15277,5 +15269,6 @@
   "asstReviewAttachmentsTitle": "Attachments",
   "asstReviewToCompleteLabel": "File “to complete”:",
   "asstReviewToCompleteRest": "missing {list}. You can confirm now: the student joins the headcount and is billed normally.",
-  "@asstReviewToCompleteRest": {"placeholders": {"list": {"type": "String"}}}
+  "@asstReviewToCompleteRest": {"placeholders": {"list": {"type": "String"}}},
+  "asstLoadFailedHint": "Go back to the list and reopen it."
 }

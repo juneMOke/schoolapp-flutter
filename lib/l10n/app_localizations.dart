@@ -48911,18 +48911,6 @@ abstract class AppLocalizations {
   /// **'first name'**
   String get asstMissingFirstName;
 
-  /// No description provided for @asstMissingMunicipality.
-  ///
-  /// In en, this message translates to:
-  /// **'municipality'**
-  String get asstMissingMunicipality;
-
-  /// No description provided for @asstMissingNeighborhood.
-  ///
-  /// In en, this message translates to:
-  /// **'neighborhood'**
-  String get asstMissingNeighborhood;
-
   /// No description provided for @asstMissingPreviousYear.
   ///
   /// In en, this message translates to:
@@ -49409,12 +49397,6 @@ abstract class AppLocalizations {
   /// **'See the detail'**
   String get asstFeesDetail;
 
-  /// No description provided for @asstReviewToComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'File “to complete”: missing {list}. You can confirm now: the student joins the headcount and is billed normally.'**
-  String asstReviewToComplete(String list);
-
   /// No description provided for @asstReviewEdit.
   ///
   /// In en, this message translates to:
@@ -49444,12 +49426,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, plural, =0{no document} =1{1 document} other{{n} documents}}'**
   String asstReviewDocuments(int n);
-
-  /// No description provided for @asstReviewReductions.
-  ///
-  /// In en, this message translates to:
-  /// **'Reductions: {list}'**
-  String asstReviewReductions(String list);
 
   /// No description provided for @asstDoneTitle.
   ///
@@ -49595,18 +49571,6 @@ abstract class AppLocalizations {
   /// **'* Required fields'**
   String get asstRequiredLegend;
 
-  /// No description provided for @asstPhotoOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional'**
-  String get asstPhotoOptional;
-
-  /// No description provided for @asstOptionalStep.
-  ///
-  /// In en, this message translates to:
-  /// **'optional'**
-  String get asstOptionalStep;
-
   /// No description provided for @asstStepEyebrowOptional.
   ///
   /// In en, this message translates to:
@@ -49660,6 +49624,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'missing {list}. You can confirm now: the student joins the headcount and is billed normally.'**
   String asstReviewToCompleteRest(String list);
+
+  /// No description provided for @asstLoadFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to the list and reopen it.'**
+  String get asstLoadFailedHint;
 }
 
 class _AppLocalizationsDelegate

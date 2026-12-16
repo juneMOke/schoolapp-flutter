@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/components/status/save_state_indicator.dart';
 import 'package:school_app_flutter/core/components/wizard/wizard_icon_stepper.dart';
 import 'package:school_app_flutter/core/components/wizard/wizard_step_progression.dart';
@@ -132,6 +134,18 @@ class _AssistantViewState extends State<AssistantView> {
       ),
       body: state.phase == AssistantPhase.loading
           ? const SizedBox.shrink()
+          : state.phase == AssistantPhase.loadFailed
+          ? EteeloErrorResult(
+              type: EteeloErrorType.server,
+              fullWidthCard: false,
+              title: l10n.asstLoadFailed,
+              message: l10n.asstLoadFailedHint,
+              primaryAction: EteeloButton.primary(
+                label: l10n.asstClose,
+                onPressed: () => _exit.leave(),
+                fullWidth: false,
+              ),
+            )
           : AssistantLayout(
               mode: mode,
               step: state.current,
@@ -151,7 +165,17 @@ class _AssistantViewState extends State<AssistantView> {
                       icon: s.icon,
                       tone: s.tone,
                       hint: s.optional ? l10n.asstOptional : null,
-                      semanticsLabel: s.label(l10n),
+                      semanticsLabel: l10n.asstStepSemantics(
+                        s.number,
+                        s.label(l10n),
+                        s == state.current
+                            ? l10n.asstStepStatusCurrent
+                            : state.passed.contains(s.index)
+                            ? l10n.asstStepStatusDone
+                            : s.index <= state.maxReached
+                            ? l10n.asstStepStatusOpen
+                            : l10n.asstStepStatusLocked,
+                      ),
                     ),
                 ],
               ),

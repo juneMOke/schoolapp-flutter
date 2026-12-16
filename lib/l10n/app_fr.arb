@@ -15187,8 +15187,6 @@
   "asstMissingNationality": "nationalité",
   "asstMissingGender": "sexe",
   "asstMissingFirstName": "prénom",
-  "asstMissingMunicipality": "commune",
-  "asstMissingNeighborhood": "quartier",
   "asstMissingPreviousYear": "année précédente",
   "asstMissingGuardianPhone": "numéro de tuteur",
   "asstErrorTarget": "Choisissez le cycle puis la classe.",
@@ -15278,8 +15276,6 @@
   "asstFeesReadFailed": "Le barème n’a pas pu être lu.",
   "asstFeesWithheld": "Votre compte ne voit pas le barème des frais.",
   "asstFeesDetail": "Voir le détail",
-  "asstReviewToComplete": "Dossier « à compléter » : il manque {list}. Vous pouvez confirmer maintenant : l’élève entre dans l’effectif et est facturé normalement.",
-  "@asstReviewToComplete": {"placeholders": {"list": {"type": "String"}}},
   "asstReviewEdit": "Modifier",
   "asstReviewComplete": "Compléter",
   "asstReviewFees": "{due} à payer à l’inscription · {total} pour l’année ({cycle})",
@@ -15287,8 +15283,6 @@
   "asstReviewNone": "—",
   "asstReviewDocuments": "{n, plural, =0{aucune pièce} =1{1 pièce} other{{n} pièces}}",
   "@asstReviewDocuments": {"placeholders": {"n": {"type": "int"}}},
-  "asstReviewReductions": "Réductions : {list}",
-  "@asstReviewReductions": {"placeholders": {"list": {"type": "String"}}},
   "asstDoneTitle": "Inscription confirmée",
   "asstDoneComplete": "Dossier complet. L’élève est dans l’effectif de la classe et facturé selon le barème.",
   "asstDoneToComplete": "Dossier enregistré « à compléter » : il manque {list}. L’élève est dans l’effectif et facturé normalement.",
@@ -15315,8 +15309,6 @@
   "asstOpenCalendar": "Ouvrir le calendrier",
   "asstFormerStudentHint": "— déjà scolarisé ici l’an dernier",
   "asstRequiredLegend": "* Champs obligatoires",
-  "asstPhotoOptional": "Facultatif",
-  "asstOptionalStep": "facultative",
   "asstStepEyebrowOptional": "Étape {n} sur 8 · {step} · facultative",
   "@asstStepEyebrowOptional": {"placeholders": {"n": {"type": "int"}, "step": {"type": "String"}}},
   "asstTargetRecap": "Année {year} · barème {cycle} : {total} par an",
@@ -15330,5 +15322,6 @@
   "asstReviewAttachmentsTitle": "Pièces jointes",
   "asstReviewToCompleteLabel": "Dossier « à compléter » :",
   "asstReviewToCompleteRest": "il manque {list}. Vous pouvez confirmer maintenant : l’élève entre dans l’effectif et est facturé normalement.",
-  "@asstReviewToCompleteRest": {"placeholders": {"list": {"type": "String"}}}
+  "@asstReviewToCompleteRest": {"placeholders": {"list": {"type": "String"}}},
+  "asstLoadFailedHint": "Revenez à la liste et rouvrez-le."
 }
