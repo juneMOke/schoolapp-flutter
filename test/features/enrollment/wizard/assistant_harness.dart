@@ -1,6 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_offline_bloc.dart';
+import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_offline_event.dart';
+import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_offline_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
@@ -21,6 +25,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 import '../../student_photo/student_photo_test_module.dart';
 
 class MockAssistantRepo extends Mock implements EnrollmentOfflineRepository {}
+
+class MockAssistantOfflineBloc
+    extends MockBloc<EnrollmentOfflineEvent, EnrollmentOfflineState>
+    implements EnrollmentOfflineBloc {}
 
 class MockAssistantFinance extends Mock implements FinanceOfflineRepository {}
 
@@ -71,6 +79,7 @@ class AssistantHarness {
   final repo = MockAssistantRepo();
   final finance = MockAssistantFinance();
   final writer = MockAssistantWriter();
+  final offline = MockAssistantOfflineBloc();
   late final AssistantCubit cubit;
 
   AssistantHarness({List<LocalFeeTariff> tariffs = const []}) {
@@ -112,6 +121,11 @@ class AssistantHarness {
     // Les paliers se lisent sur l'écran (MediaQuery), pas sur la surface.
     tester.view.physicalSize = window * tester.view.devicePixelRatio;
     addTearDown(tester.view.resetPhysicalSize);
+    whenListen(
+      offline,
+      const Stream<EnrollmentOfflineState>.empty(),
+      initialState: const EnrollmentOfflineInitial(),
+    );
     final unregister = registerInertStudentPhotoModule();
     addTearDown(unregister);
     await cubit.start(launch, assistantYear);
@@ -119,8 +133,11 @@ class AssistantHarness {
       routes: [
         GoRoute(
           path: '/',
-          builder: (_, _) => BlocProvider.value(
-            value: cubit,
+          builder: (_, _) => MultiBlocProvider(
+            providers: [
+              BlocProvider<EnrollmentOfflineBloc>.value(value: offline),
+              BlocProvider.value(value: cubit),
+            ],
             child: AssistantView(launch: launch),
           ),
         ),

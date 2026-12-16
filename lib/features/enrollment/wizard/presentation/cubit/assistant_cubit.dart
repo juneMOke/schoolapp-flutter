@@ -284,12 +284,14 @@ class AssistantCubit extends Cubit<AssistantState> {
 
   // ─── Navigation (R1, R4, I1-I3) ───────────────────────────────────────
 
-  bool get isSkippable => AssistantValidation.isSkippable(
-    state.current,
-    state.form,
-    guardianCount: state.guardians.length,
-    attachmentCount: state.attachmentCount,
-  );
+  bool get isSkippable =>
+      !(state.current == AssistantStep.guardians && state.guardiansDirty) &&
+      AssistantValidation.isSkippable(
+        state.current,
+        state.form,
+        guardianCount: state.guardians.length,
+        attachmentCount: state.attachmentCount,
+      );
 
   /// « Continuer » / « Passer cette étape » : l'étape valide passe à la
   /// suivante, sinon elle reste et dit ce qui manque (le bandeau tremble).

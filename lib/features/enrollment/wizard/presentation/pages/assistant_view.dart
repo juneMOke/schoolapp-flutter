@@ -22,6 +22,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/widge
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_save_text.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_step_body.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_step_hooks.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// L'assistant monté : barre sombre, disposition, sortie gardée (R16).
@@ -36,6 +37,15 @@ class AssistantView extends StatefulWidget {
 
 class _AssistantViewState extends State<AssistantView> {
   late final AssistantExit _exit = AssistantExit(context);
+  final _hooks = AssistantStepHooks();
+
+  /// « Continuer » / « Passer » : l'étape montée a le premier mot (fiche
+  /// tuteur à enregistrer) ; un refus d'étape invalide montre ses manques.
+  Future<void> _next(AssistantCubit cubit) async {
+    final ok = await _hooks.beforeNext();
+    if (!mounted) return;
+    if (ok || !cubit.state.guardiansValid) cubit.next();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -142,7 +152,7 @@ class _AssistantViewState extends State<AssistantView> {
                     ),
                 ],
               ),
-              stepBody: AssistantStepBody(step: state.current),
+              stepBody: AssistantStepBody(step: state.current, hooks: _hooks),
               issueBanner: issue == null
                   ? null
                   : AssistantIssueBanner(
@@ -175,7 +185,7 @@ class _AssistantViewState extends State<AssistantView> {
                     : cubit.previous(),
                 onPrimary: () => primary == AssistantPrimary.confirm
                     ? cubit.confirm()
-                    : cubit.next(),
+                    : _next(cubit),
                 saveState: mode.compact
                     ? SaveStateIndicator(state: short.state, text: short.text)
                     : null,

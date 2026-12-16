@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/address/assistant_address_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_step_hooks.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/guardians/assistant_guardians_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/assistant_identity_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_previous_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/target/assistant_target_step.dart';
@@ -8,8 +10,9 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/widge
 /// Le contenu de la carte selon l'étape.
 class AssistantStepBody extends StatelessWidget {
   final AssistantStep step;
+  final AssistantStepHooks hooks;
 
-  const AssistantStepBody({super.key, required this.step});
+  const AssistantStepBody({super.key, required this.step, required this.hooks});
 
   @override
   Widget build(BuildContext context) => switch (step) {
@@ -17,6 +20,7 @@ class AssistantStepBody extends StatelessWidget {
     AssistantStep.address => const AssistantAddressStep(),
     AssistantStep.previousYear => const AssistantPreviousStep(),
     AssistantStep.target => const AssistantTargetStep(),
+    AssistantStep.guardians => AssistantGuardiansStep(hooks: hooks),
     _ => const SizedBox.shrink(),
   };
 }
