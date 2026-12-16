@@ -10,7 +10,9 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/reduction_grant_repository.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/probe_enrollment_duplicates_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/reduction_selection_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group.dart';
@@ -39,6 +41,9 @@ class MockAssistantFinance extends Mock implements FinanceOfflineRepository {}
 
 class MockAssistantWriter extends Mock implements AssistantDraftWriter {}
 
+class MockAssistantProbe extends Mock
+    implements ProbeEnrollmentDuplicatesUseCase {}
+
 /// Une école : primaire (1re à 6e) et secondaire (7e, 8e).
 final assistantYear = AssistantYear(
   id: 'y26',
@@ -50,7 +55,10 @@ final assistantYear = AssistantYear(
         for (var i = 1; i <= 6; i++)
           SchoolLevel(
             id: 'p$i',
-            name: i == 1 ? '1ère primaire' : '${i}ème primaire',
+            name: i == 1
+                ? '1ère primaire'
+                : '$i'
+                      'ème primaire',
             code: 'P$i',
             displayOrder: i,
             splitIntoClassrooms: false,
@@ -85,6 +93,7 @@ class AssistantHarness {
   final finance = MockAssistantFinance();
   final writer = MockAssistantWriter();
   final offline = MockAssistantOfflineBloc();
+  final probe = MockAssistantProbe();
   late final AssistantCubit cubit;
 
   AssistantHarness({List<LocalFeeTariff> tariffs = const []}) {
@@ -96,6 +105,14 @@ class AssistantHarness {
       ),
     );
     registerFallbackValue(const AssistantForm());
+    registerFallbackValue(
+      const EnrollmentIdentity(
+        lastName: '',
+        firstName: '',
+        surname: '',
+        dateOfBirth: '',
+      ),
+    );
     when(
       () => repo.startDraft(),
     ).thenReturn(const DraftIds(enrollmentId: 'e1', studentId: 's1'));
@@ -109,6 +126,14 @@ class AssistantHarness {
         passedStage: any(named: 'passedStage'),
       ),
     ).thenAnswer((_) async => const Right(unit));
+    when(
+      () => probe(
+        typed: any(named: 'typed'),
+        studentId: any(named: 'studentId'),
+        enrollmentId: any(named: 'enrollmentId'),
+        academicYearId: any(named: 'academicYearId'),
+      ),
+    ).thenAnswer((_) async => const Right([]));
     cubit = AssistantCubit(
       repository: repo,
       finance: finance,
@@ -140,6 +165,8 @@ class AssistantHarness {
       () => grants.grantedFor(any()),
     ).thenAnswer((_) async => const Right([]));
     getIt.registerFactory(() => ReductionSelectionCubit(grants));
+    getIt.registerFactory<ProbeEnrollmentDuplicatesUseCase>(() => probe);
+    addTearDown(() => getIt.unregister<ProbeEnrollmentDuplicatesUseCase>());
     addTearDown(() => getIt.unregister<ReductionSelectionCubit>());
     await cubit.start(launch, assistantYear);
     final router = GoRouter(

@@ -12,7 +12,10 @@ import 'package:school_app_flutter/features/enrollment/presentation/widgets/pers
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/nationality_dropdown_field.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_step_hooks.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
 import 'package:school_app_flutter/features/student_photo/presentation/widgets/photo_slot.dart';
@@ -22,7 +25,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// « Sexe » (Q10), case « Ancien élève ». Chaque frappe part au cubit, qui
 /// garde le brouillon (R3).
 class AssistantIdentityStep extends StatefulWidget {
-  const AssistantIdentityStep({super.key});
+  final AssistantStepHooks hooks;
+
+  const AssistantIdentityStep({super.key, required this.hooks});
 
   @override
   State<AssistantIdentityStep> createState() => _AssistantIdentityStepState();
@@ -44,10 +49,38 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
     _surname = TextEditingController(text: initial.surname);
     _firstName = TextEditingController(text: initial.firstName);
     _birthPlace = TextEditingController(text: initial.birthPlace);
+    widget.hooks.register(_beforeNext);
+  }
+
+  /// R5 / R19 : un élève qui revient ne devient jamais un deuxième élève. La
+  /// sonde v1 (élèves de l'école, cohorte de l'an dernier) ouvre, s'il le
+  /// faut, son dossier (réactivation) ou sa réinscription ; une identité
+  /// incomplète passe sans sonde — « Continuer » dira ce qui manque.
+  Future<bool> _beforeNext() async {
+    final s = _cubit.state;
+    final blocking = AssistantValidation.issuesOf(
+      AssistantStep.identity,
+      s.form,
+    );
+    if (blocking.isNotEmpty) return true;
+    final id = s.form.identity;
+    return widget.hooks.duplicates.allowIdentity(
+      context: context,
+      typed: EnrollmentIdentity(
+        lastName: id.lastName,
+        firstName: id.firstName,
+        surname: id.surname,
+        dateOfBirth: id.dateOfBirth ?? '',
+      ),
+      studentId: s.studentId,
+      enrollmentId: s.enrollmentId,
+      academicYearId: s.academicYearId,
+    );
   }
 
   @override
   void dispose() {
+    widget.hooks.unregister(_beforeNext);
     for (final c in [_lastName, _surname, _firstName, _birthPlace]) {
       c.dispose();
     }

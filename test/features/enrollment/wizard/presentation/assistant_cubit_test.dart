@@ -1,4 +1,6 @@
 import 'package:dartz/dartz.dart';
+// Livré avec flutter_test (dépendance transitive), pas déclaré au pubspec.
+// ignore: depend_on_referenced_packages
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -30,13 +32,13 @@ class _Finance extends Mock implements FinanceOfflineRepository {}
 
 class _Writer extends Mock implements AssistantDraftWriter {}
 
-final _year = AssistantYear(
+const _year = AssistantYear(
   id: 'y26',
   name: '2026-2027',
   groups: [
     SchoolLevelGroupBundle(
-      group: const SchoolLevelGroup(id: 'pri', name: 'Primaire', code: 'P'),
-      levels: const [
+      group: SchoolLevelGroup(id: 'pri', name: 'Primaire', code: 'P'),
+      levels: [
         SchoolLevel(
           id: 'p5',
           name: '5e',

@@ -19,7 +19,7 @@ class AssistantStepBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (step) {
-    AssistantStep.identity => const AssistantIdentityStep(),
+    AssistantStep.identity => AssistantIdentityStep(hooks: hooks),
     AssistantStep.address => const AssistantAddressStep(),
     AssistantStep.previousYear => const AssistantPreviousStep(),
     AssistantStep.target => const AssistantTargetStep(),
