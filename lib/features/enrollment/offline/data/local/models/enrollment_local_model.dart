@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_entities.dart';
@@ -49,6 +50,10 @@ class EnrollmentLocalModel {
   final int? syncedAt;
   final int updatedAt;
 
+  /// `draft_stage` (palier v202), **lu seulement** : `toMap` ne l'écrit
+  /// jamais, l'étape a ses propres écritures (`_markStageIn`).
+  final String? draftStage;
+
   /// L'instant où le guichet a **confirmé** l'inscription (ISO-8601 UTC),
   /// posé une seule fois, à la première confirmation : une re-confirmation ne
   /// le déplace pas. C'est lui qui place l'inscription dans la tranche horaire
@@ -85,6 +90,7 @@ class EnrollmentLocalModel {
     this.syncedAt,
     this.updatedAt = 0,
     this.recordedAt,
+    this.draftStage,
   });
 
   Map<String, Object?> toMap() => {
@@ -150,6 +156,7 @@ class EnrollmentLocalModel {
         syncedAt: m['synced_at'] as int?,
         updatedAt: (m['updated_at'] as int?) ?? 0,
         recordedAt: m['recorded_at'] as String?,
+        draftStage: m['draft_stage'] as String?,
       );
 
   LocalEnrollment toEntity() => LocalEnrollment(
@@ -177,5 +184,6 @@ class EnrollmentLocalModel {
     emitDocument: emitDocument,
     syncState: SyncState.fromDbValue(syncStatus),
     syncError: syncError,
+    draftStage: DraftStage.fromWire(draftStage),
   );
 }

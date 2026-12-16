@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
@@ -43,6 +44,9 @@ class LocalEnrollment extends Equatable {
   final SyncState syncState;
   final String? syncError;
 
+  /// La dernière étape franchie d'un brouillon (lecture seule).
+  final DraftStage? draftStage;
+
   const LocalEnrollment({
     required this.id,
     required this.studentId,
@@ -68,6 +72,7 @@ class LocalEnrollment extends Equatable {
     this.emitDocument = true,
     this.syncState = SyncState.pendingSync,
     this.syncError,
+    this.draftStage,
   });
 
   @override
@@ -96,5 +101,6 @@ class LocalEnrollment extends Equatable {
     emitDocument,
     syncState,
     syncError,
+    draftStage,
   ];
 }

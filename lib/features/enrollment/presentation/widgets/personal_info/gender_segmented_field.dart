@@ -7,7 +7,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class GenderSegmentedField extends StatelessWidget {
   final double width;
   final String label;
-  final Gender selectedGender;
+
+  /// `null` : rien de choisi encore (assistant v2, « Il manque : sexe »).
+  final Gender? selectedGender;
   final bool requiredField;
   final String helpMessage;
   final ValueChanged<Gender?> onChanged;
@@ -65,7 +67,8 @@ class GenderSegmentedField extends StatelessWidget {
                       icon: const Icon(Icons.female_rounded, size: 16),
                     ),
                   ],
-                  selected: {selectedGender},
+                  selected: {?selectedGender},
+                  emptySelectionAllowed: selectedGender == null,
                   // En lecture seule, handler no-op : conserve l'apparence active
                   // (sélection visible) ; les taps sont neutralisés par
                   // IgnorePointer. `null` ne sert qu'au vrai désactivé (grisé).

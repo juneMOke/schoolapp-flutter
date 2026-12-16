@@ -22,6 +22,10 @@ class StepPageCard extends StatelessWidget {
   /// seule en mode consultation). `null` → aucun bandeau.
   final Widget? banner;
 
+  /// Surtitre en capitales (défaut, parcours v1). L'assistant v2 l'écrit tel
+  /// quel : « Étape 1 sur 8 · Identité ».
+  final bool uppercaseEyebrow;
+
   const StepPageCard({
     super.key,
     required this.eyebrow,
@@ -31,6 +35,7 @@ class StepPageCard extends StatelessWidget {
     required this.icon,
     required this.child,
     this.banner,
+    this.uppercaseEyebrow = true,
   });
 
   static const double _railWidth = 4;
@@ -126,7 +131,7 @@ class StepPageCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  eyebrow.toUpperCase(),
+                  uppercaseEyebrow ? eyebrow.toUpperCase() : eyebrow,
                   style: AppTypography.labelSmall.copyWith(
                     color: accentColor,
                     letterSpacing: 0.7,

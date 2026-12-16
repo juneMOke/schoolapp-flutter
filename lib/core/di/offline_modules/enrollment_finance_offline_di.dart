@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_draft_purge_dao.dart';
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/di/offline_modules/receipt_book_di.dart';
@@ -202,6 +203,9 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
   );
   getIt.registerLazySingleton<EnrollmentDraftDao>(
     () => EnrollmentDraftDao(getIt<Database>()),
+  );
+  getIt.registerLazySingleton<EnrollmentDraftPurgeDao>(
+    () => EnrollmentDraftPurgeDao(getIt<Database>()),
   );
   getIt.registerLazySingleton<EnrollmentAckDao>(
     () => EnrollmentAckDao(getIt<Database>()),

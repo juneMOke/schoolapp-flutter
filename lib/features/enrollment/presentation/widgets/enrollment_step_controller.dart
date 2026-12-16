@@ -14,7 +14,8 @@ class EnrollmentStepSubmitController implements EnrollmentStepController {
   }
 
   void unbind(VoidCallback submitAction) {
-    if (identical(_submitAction, submitAction)) {
+    // `==` : deux lectures d'une méthode sont deux fermetures non identiques.
+    if (_submitAction == submitAction) {
       _submitAction = null;
     }
   }

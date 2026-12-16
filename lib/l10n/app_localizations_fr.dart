@@ -32609,4 +32609,741 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get asstModeNew => 'Première inscription · nouvelle';
+
+  @override
+  String get asstModeDraft => 'Première inscription · brouillon';
+
+  @override
+  String get asstModeConfirmed => 'Première inscription · confirmée';
+
+  @override
+  String get asstNewStudent => 'Nouvel élève';
+
+  @override
+  String get asstStepIdentity => 'Identité';
+
+  @override
+  String get asstStepAddress => 'Adresse';
+
+  @override
+  String get asstStepPreviousYear => 'Année précédente';
+
+  @override
+  String get asstStepTarget => 'Classe demandée';
+
+  @override
+  String get asstStepGuardians => 'Tuteurs';
+
+  @override
+  String get asstStepAttachments => 'Pièces';
+
+  @override
+  String get asstStepFees => 'Frais';
+
+  @override
+  String get asstStepReview => 'Vérifier';
+
+  @override
+  String get asstOptional => 'facultatif';
+
+  @override
+  String asstStepEyebrow(int n, String step) {
+    return 'Étape $n sur 8 · $step';
+  }
+
+  @override
+  String asstStepSemantics(int n, String step, String status) {
+    return 'Étape $n, $step, $status';
+  }
+
+  @override
+  String get asstStepStatusDone => 'terminée';
+
+  @override
+  String get asstStepStatusCurrent => 'en cours';
+
+  @override
+  String get asstStepStatusLocked => 'pas encore atteinte';
+
+  @override
+  String get asstStepStatusOpen => 'atteinte';
+
+  @override
+  String get asstTitleIdentity => 'Qui inscrivez-vous ?';
+
+  @override
+  String get asstTitleAddress => 'Où habite l’élève ?';
+
+  @override
+  String get asstTitlePreviousYear => 'Où était l’élève l’an dernier ?';
+
+  @override
+  String get asstTitleTarget => 'Dans quelle classe l’inscrivez-vous ?';
+
+  @override
+  String get asstTitleGuardians => 'Qui s’occupe de l’élève ?';
+
+  @override
+  String get asstTitleAttachments =>
+      'Quels documents la famille a-t-elle apportés ?';
+
+  @override
+  String get asstTitleFees => 'Ce que l’année va coûter';
+
+  @override
+  String get asstTitleReview => 'Tout est juste ?';
+
+  @override
+  String get asstHelpIdentity =>
+      'Comme sur l’acte de naissance. Le prénom et la photo peuvent attendre.';
+
+  @override
+  String get asstHelpAddress =>
+      'Facultatif : utile pour joindre la famille et pour les statistiques par commune.';
+
+  @override
+  String get asstHelpPreviousYear =>
+      'Facultatif : sert à proposer la bonne classe et à suivre les nouveaux élèves.';
+
+  @override
+  String get asstHelpTarget =>
+      'Obligatoire : la classe fixe l’effectif et le barème des frais.';
+
+  @override
+  String get asstHelpGuardians =>
+      'Facultatif, mais sans numéro de tuteur : ni relance des paiements, ni portail parent. Cherchez d’abord un parent déjà connu de l’école.';
+
+  @override
+  String get asstHelpAttachments =>
+      'Facultatif : acte de naissance, bulletins… en photo ou en PDF. Ils peuvent être ajoutés plus tard.';
+
+  @override
+  String get asstHelpFees =>
+      'D’après la classe demandée. À annoncer au parent avant de confirmer.';
+
+  @override
+  String get asstHelpReview =>
+      'Relisez avec le parent, puis confirmez. La fiche se signe après la confirmation.';
+
+  @override
+  String get asstCancel => 'Annuler';
+
+  @override
+  String get asstPrevious => 'Précédent';
+
+  @override
+  String get asstContinue => 'Continuer';
+
+  @override
+  String get asstSkipStep => 'Passer cette étape';
+
+  @override
+  String get asstSkip => 'Passer';
+
+  @override
+  String get asstConfirm => 'Confirmer l’inscription';
+
+  @override
+  String get asstConfirming => 'Confirmation…';
+
+  @override
+  String asstMissing(String list) {
+    return 'Il manque : $list.';
+  }
+
+  @override
+  String get asstMissingLastName => 'nom';
+
+  @override
+  String get asstMissingSurname => 'post-nom';
+
+  @override
+  String get asstMissingDateOfBirth => 'date de naissance';
+
+  @override
+  String get asstMissingBirthPlace => 'lieu de naissance';
+
+  @override
+  String get asstMissingNationality => 'nationalité';
+
+  @override
+  String get asstMissingGender => 'sexe';
+
+  @override
+  String get asstMissingFirstName => 'prénom';
+
+  @override
+  String get asstMissingPreviousYear => 'année précédente';
+
+  @override
+  String get asstMissingGuardianPhone => 'numéro de tuteur';
+
+  @override
+  String get asstErrorTarget => 'Choisissez le cycle puis la classe.';
+
+  @override
+  String get asstErrorRate => 'La moyenne va de 0 à 100.';
+
+  @override
+  String get asstErrorGuardians =>
+      'Un numéro de téléphone est incomplet ou déjà utilisé par un autre parent.';
+
+  @override
+  String get asstErrorBlockedByConfirm =>
+      'Complétez cette étape avant de confirmer.';
+
+  @override
+  String get asstErrorConfirm =>
+      'La confirmation a échoué : vérifiez la connexion, puis réessayez. Le brouillon est conservé.';
+
+  @override
+  String get asstSaveIdle =>
+      'Le brouillon s’enregistre dès que le nom et le post-nom sont saisis.';
+
+  @override
+  String get asstSaveIdleShort => 'Pas encore de brouillon';
+
+  @override
+  String get asstSaving => 'Enregistrement du brouillon…';
+
+  @override
+  String get asstSavingShort => 'Enregistrement…';
+
+  @override
+  String asstSavedAt(String time) {
+    return 'Brouillon enregistré à $time';
+  }
+
+  @override
+  String asstSavedAtShort(String time) {
+    return 'Brouillon · $time';
+  }
+
+  @override
+  String get asstSavedOnOpen => 'Brouillon enregistré à l’ouverture';
+
+  @override
+  String get asstSaveFailed =>
+      'Brouillon non enregistré : nouvel essai automatique.';
+
+  @override
+  String get asstSaveFailedShort => 'Non enregistré';
+
+  @override
+  String get asstPreviewTitle => 'Aperçu du dossier';
+
+  @override
+  String get asstPreviewMatricule => 'Matricule';
+
+  @override
+  String get asstPreviewMatriculeLater => 'à la confirmation';
+
+  @override
+  String get asstPreviewYearFees => 'Frais de l’année';
+
+  @override
+  String get asstPreviewGuardian => 'Tuteur';
+
+  @override
+  String get asstPreviewGuardianNone => 'aucun';
+
+  @override
+  String get asstPreviewBorn => 'Né(e) le';
+
+  @override
+  String get asstPreviewComplete => 'complète';
+
+  @override
+  String get asstPreviewNoFirstName => 'sans prénom';
+
+  @override
+  String get asstPreviewLater => 'à compléter plus tard';
+
+  @override
+  String get asstPreviewFirstSchool => 'première scolarisation';
+
+  @override
+  String get asstPreviewToChoose => 'à choisir';
+
+  @override
+  String get asstPreviewClassToChoose => 'classe à choisir';
+
+  @override
+  String get asstPreviewWithNumber => 'avec numéro';
+
+  @override
+  String get asstPreviewNoNumber => 'ni relance, ni portail parent';
+
+  @override
+  String asstPreviewIssues(String list) {
+    return 'il manque : $list';
+  }
+
+  @override
+  String asstPreviewRemaining(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Il reste $n informations obligatoires avant de confirmer.',
+      one: 'Il reste 1 information obligatoire avant de confirmer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String asstPreviewRemainingShort(int n) {
+    return '$n requis';
+  }
+
+  @override
+  String get asstPreviewConfirmable =>
+      'Confirmable maintenant : le dossier sera « Inscrit — à compléter », et l’élève facturé normalement.';
+
+  @override
+  String get asstPreviewReady => 'Dossier complet : prêt à confirmer.';
+
+  @override
+  String get asstPreviewExpand => 'Afficher l’aperçu du dossier';
+
+  @override
+  String get asstPreviewCollapse => 'Masquer l’aperçu du dossier';
+
+  @override
+  String get asstLeaveTitle => 'Quitter l’inscription ?';
+
+  @override
+  String get asstLeaveKept =>
+      'Rien n’est perdu : la saisie est gardée en brouillon.';
+
+  @override
+  String get asstLeaveWhere =>
+      'Reprenez-le plus tard depuis Première inscription › Brouillons à terminer.';
+
+  @override
+  String get asstLeaveHeadcount =>
+      'L’élève ne compte pas dans l’effectif tant que l’inscription n’est pas confirmée.';
+
+  @override
+  String get asstLeaveKeepAction => 'Quitter, reprendre plus tard';
+
+  @override
+  String get asstLeaveStay => 'Continuer la saisie';
+
+  @override
+  String get asstLeaveSaving => 'Enregistrement en cours…';
+
+  @override
+  String get asstLeaveSavingAction => 'Quitter quand même';
+
+  @override
+  String get asstLeaveLostTitle => 'Quitter sans enregistrer ?';
+
+  @override
+  String get asstLeaveLostWill => 'Sera perdu :';
+
+  @override
+  String get asstLeaveLostAction => 'Quitter et tout perdre';
+
+  @override
+  String get asstLeaveLostNoDraft =>
+      'Le brouillon ne naît qu’avec le nom et le post-nom.';
+
+  @override
+  String get asstLeaveLostFailed => 'Le brouillon n’a pas pu être enregistré.';
+
+  @override
+  String get asstPreviousSchoolElsewhere => 'Il était dans une autre école';
+
+  @override
+  String get asstPreviousSchoolElsewhereHint => 'ou déjà chez nous';
+
+  @override
+  String get asstPreviousFirstSchool => 'C’est sa première école';
+
+  @override
+  String get asstPreviousFirstSchoolHint => 'aucune scolarité avant';
+
+  @override
+  String get asstPreviousFirstSchoolDone =>
+      'Rien d’autre à remplir : continuez vers la classe demandée.';
+
+  @override
+  String get asstPreviousSchoolName => 'Nom de l’école';
+
+  @override
+  String get asstPreviousAcademicYear => 'Année scolaire';
+
+  @override
+  String get asstPreviousCycle => 'Cycle';
+
+  @override
+  String get asstPreviousLevel => 'Classe';
+
+  @override
+  String get asstPreviousRate => 'Moyenne obtenue (%)';
+
+  @override
+  String get asstPreviousRank => 'Place dans la classe';
+
+  @override
+  String get asstPreviousPassed => 'A-t-il réussi son année ?';
+
+  @override
+  String get asstPreviousPassedYes => 'Oui, réussie';
+
+  @override
+  String get asstPreviousPassedNo => 'Non, il redouble';
+
+  @override
+  String asstTargetProposal(String previous, String proposed) {
+    return 'L’an dernier en $previous : nous proposons $proposed.';
+  }
+
+  @override
+  String get asstTargetRestore => 'Reprendre la proposition';
+
+  @override
+  String get asstTargetYear => 'Année scolaire';
+
+  @override
+  String get asstTargetCycle => 'Cycle';
+
+  @override
+  String get asstTargetLevel => 'Classe';
+
+  @override
+  String get asstTargetChooseCycleFirst => 'Choisissez d’abord le cycle';
+
+  @override
+  String get asstTargetFrozen =>
+      'Réactivation : l’élève reprend sa classe de cette année.';
+
+  @override
+  String get asstFeesDueAtEnrollment => 'À payer à l’inscription';
+
+  @override
+  String asstFeesYearTotal(String level) {
+    return 'Total de l’année · $level';
+  }
+
+  @override
+  String asstFeesSchedule(String cycle, String year) {
+    return 'barème $cycle $year';
+  }
+
+  @override
+  String get asstFeesNote =>
+      'Montants fixés par l’école pour ce cycle : ils ne se modifient pas ici. Le paiement se fait à la caisse après la confirmation.';
+
+  @override
+  String get asstFeesEmpty => 'Aucun frais n’est fixé pour cette classe.';
+
+  @override
+  String get asstFeesNoTarget => 'Choisissez d’abord la classe demandée.';
+
+  @override
+  String get asstFeesReadFailed => 'Le barème n’a pas pu être lu.';
+
+  @override
+  String get asstFeesWithheld =>
+      'Votre compte ne voit pas le barème des frais.';
+
+  @override
+  String get asstFeesDetail => 'Voir le détail';
+
+  @override
+  String get asstReviewEdit => 'Modifier';
+
+  @override
+  String get asstReviewComplete => 'Compléter';
+
+  @override
+  String asstReviewFees(String due, String total, String cycle) {
+    return '$due à payer à l’inscription · $total pour l’année ($cycle)';
+  }
+
+  @override
+  String get asstReviewNone => '—';
+
+  @override
+  String asstReviewDocuments(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pièces',
+      one: '1 pièce',
+      zero: 'aucune pièce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get asstDoneTitle => 'Inscription confirmée';
+
+  @override
+  String get asstDoneComplete =>
+      'Dossier complet. L’élève est dans l’effectif de la classe et facturé selon le barème.';
+
+  @override
+  String asstDoneToComplete(String list) {
+    return 'Dossier enregistré « à compléter » : il manque $list. L’élève est dans l’effectif et facturé normalement.';
+  }
+
+  @override
+  String get asstDoneMatriculeWaiting => 'Matricule en cours d’attribution…';
+
+  @override
+  String get asstDoneMatriculeAtSync =>
+      'Matricule attribué à la synchronisation';
+
+  @override
+  String get asstDoneCash => 'Encaisser les frais d’inscription';
+
+  @override
+  String asstDoneCashHint(String amount) {
+    return '$amount · frais d’inscription';
+  }
+
+  @override
+  String get asstDoneCashNoFees => 'aucun frais d’inscription';
+
+  @override
+  String get asstDonePrint => 'Imprimer la fiche d’inscription';
+
+  @override
+  String get asstDonePrintHint => 'à signer par le parent';
+
+  @override
+  String get asstDonePrintWaiting => 'disponible après la synchronisation';
+
+  @override
+  String get asstDoneOpen => 'Ouvrir le dossier de l’élève';
+
+  @override
+  String get asstDoneOpenHint => 'consulter ou modifier';
+
+  @override
+  String get asstDoneNew => 'Nouvelle inscription';
+
+  @override
+  String get asstDoneNewHint => 'élève suivant au guichet';
+
+  @override
+  String get asstDoneBack => 'Retour à la liste';
+
+  @override
+  String get asstLoadFailed => 'Le brouillon n’a pas pu être lu.';
+
+  @override
+  String get asstClose => 'Fermer';
+
+  @override
+  String get asstSex => 'Sexe';
+
+  @override
+  String get asstDateOfBirth => 'Date de naissance';
+
+  @override
+  String get asstDateInvalid => 'Date au format jj/mm/aaaa, pas dans le futur.';
+
+  @override
+  String get asstOpenCalendar => 'Ouvrir le calendrier';
+
+  @override
+  String get asstFormerStudentHint => '— déjà scolarisé ici l’an dernier';
+
+  @override
+  String get asstRequiredLegend => '* Champs obligatoires';
+
+  @override
+  String asstStepEyebrowOptional(int n, String step) {
+    return 'Étape $n sur 8 · $step · facultative';
+  }
+
+  @override
+  String asstTargetRecap(String year, String cycle, String total) {
+    return 'Année $year · barème $cycle : $total par an';
+  }
+
+  @override
+  String asstTargetRecapNoFees(String year) {
+    return 'Année $year · aucun frais fixé pour cette classe';
+  }
+
+  @override
+  String get asstFeesDueHint => 'frais d’inscription';
+
+  @override
+  String asstReviewBorn(String date, String place, String nationality) {
+    return 'Né(e) le $date à $place · $nationality';
+  }
+
+  @override
+  String get asstReviewNoGuardian =>
+      'Aucun tuteur : ni relance des paiements, ni portail parent.';
+
+  @override
+  String get asstReviewAttachmentsTitle => 'Pièces jointes';
+
+  @override
+  String get asstReviewToCompleteLabel => 'Dossier « à compléter » :';
+
+  @override
+  String asstReviewToCompleteRest(String list) {
+    return 'il manque $list. Vous pouvez confirmer maintenant : l’élève entre dans l’effectif et est facturé normalement.';
+  }
+
+  @override
+  String get asstLoadFailedHint => 'Revenez à la liste et rouvrez-le.';
+
+  @override
+  String asstLeaveSummary(String level, int n, String step) {
+    return '$level · arrêté à l’étape $n sur 8 · $step';
+  }
+
+  @override
+  String asstLeaveSavedPill(String time) {
+    return 'Enregistré à $time';
+  }
+
+  @override
+  String get asstLeaveSavingPill => 'Enregistrement…';
+
+  @override
+  String get asstLeaveNotSavedPill => 'Non enregistré';
+
+  @override
+  String get asstLeaveWhereLead => 'Reprenez-le plus tard depuis ';
+
+  @override
+  String get asstLeaveWherePath =>
+      'Première inscription › Brouillons à terminer';
+
+  @override
+  String get asstDocsBirthHint => 'ou jugement supplétif';
+
+  @override
+  String get asstDocsReportsTitle => 'Bulletins des classes passées';
+
+  @override
+  String asstDocsReportsHint(String level) {
+    return 'Un bulletin par classe, d’après la classe demandée ($level).';
+  }
+
+  @override
+  String get asstDocsReportsNone =>
+      'Aucune classe passée dans ce cycle : pas de bulletin à demander.';
+
+  @override
+  String get asstDocsOtherHint =>
+      'certificat de fréquentation, attestation de départ…';
+
+  @override
+  String get asstDocsToBring => 'À apporter';
+
+  @override
+  String get asstDocsFile => 'Fichier';
+
+  @override
+  String get asstDocsPickFile => 'Choisir un fichier';
+
+  @override
+  String asstReviewBornGender(
+    String gender,
+    String date,
+    String place,
+    String nationality,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'MALE': 'Né',
+      'FEMALE': 'Née',
+      'other': 'Né(e)',
+    });
+    return '$_temp0 le $date à $place · $nationality';
+  }
+
+  @override
+  String asstReviewBirthLine(String state) {
+    return 'Acte de naissance : $state';
+  }
+
+  @override
+  String get asstReviewBirthProvided => 'fourni';
+
+  @override
+  String asstReviewReportsLine(int filled, int total) {
+    return 'Bulletins : $filled sur $total';
+  }
+
+  @override
+  String get asstReviewBirthReceived => 'reçu';
+
+  @override
+  String get asstDoneOpenHintToComplete => 'pour compléter plus tard';
+
+  @override
+  String asstReturningTitle(String name) {
+    return '$name est déjà un élève de l’école, désactivé';
+  }
+
+  @override
+  String asstReturningDeactivatedOn(String date) {
+    return 'Désactivé le $date';
+  }
+
+  @override
+  String get asstReturningReactivateHint =>
+      'Pour ne pas créer un deuxième élève, rattachez cette inscription à son dossier : matricule, historique, notes et paiements sont conservés, et l’élève est réactivé à la confirmation.';
+
+  @override
+  String get asstReturningReenrollHint =>
+      'Pour ne pas créer un deuxième élève, rattachez cette inscription à son dossier : matricule et historique sont conservés, et l’élève est réinscrit cette année à la confirmation.';
+
+  @override
+  String get asstReturningAttach => 'Rattacher à son dossier';
+
+  @override
+  String get asstReturningNotSame => 'Ce n’est pas le même élève';
+
+  @override
+  String get asstReturningNeedsDirection =>
+      'Seule la direction peut réactiver un élève : appelez-la pour rattacher ce dossier.';
+
+  @override
+  String asstReturningAttachedReactivate(String name) {
+    return 'Rattaché au dossier de $name : matricule et historique conservés, réactivation à la confirmation.';
+  }
+
+  @override
+  String asstReturningAttachedReenroll(String name) {
+    return 'Rattaché au dossier de $name : matricule et historique conservés, réinscription à la confirmation.';
+  }
+
+  @override
+  String get asstReturningNotOnTablet =>
+      'Son dossier de cette année n’est pas encore sur la tablette : synchronisez, puis réessayez.';
+
+  @override
+  String get asstReturningAttachFailed =>
+      'Le rattachement a échoué. Réessayez.';
+
+  @override
+  String get asstReturningReactivationFailed =>
+      'La réactivation n’a pas pu être enregistrée : réactivez l’élève depuis son dossier.';
+
+  @override
+  String get asstReviewAttachedReactivate =>
+      'Dossier rattaché · réactivé à la confirmation';
+
+  @override
+  String get asstReviewAttachedReenroll =>
+      'Dossier rattaché · réinscrit à la confirmation';
+
+  @override
+  String asstDoneAnnounce(String name, String matricule) {
+    return 'Inscription confirmée · $name · $matricule';
+  }
 }

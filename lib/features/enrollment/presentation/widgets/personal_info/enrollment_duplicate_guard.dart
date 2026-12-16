@@ -63,15 +63,31 @@ class EnrollmentDuplicateGuard {
     required EnrollmentDetailPolicy detailPolicy,
   }) async {
     if (!appliesTo(detailPolicy)) return true;
+    return allowIdentity(
+      context: context,
+      typed: identityOf(detail),
+      studentId: detail.studentDetail.id,
+      enrollmentId: detail.enrollmentDetail.id,
+      academicYearId: _nonEmptyOrNull(detail.enrollmentDetail.academicYearId),
+    );
+  }
 
-    final typed = identityOf(detail);
+  /// Le même contrôle, sur une identité déjà en main — l'assistant v2 la tient
+  /// dans son formulaire, sans `EnrollmentDetail`.
+  Future<bool> allowIdentity({
+    required BuildContext context,
+    required EnrollmentIdentity typed,
+    required String studentId,
+    required String enrollmentId,
+    String? academicYearId,
+  }) async {
     if (isAcknowledged(typed)) return true;
 
     final result = await (_probe ??= _resolveProbe())(
       typed: typed,
-      studentId: detail.studentDetail.id,
-      enrollmentId: detail.enrollmentDetail.id,
-      academicYearId: _nonEmptyOrNull(detail.enrollmentDetail.academicYearId),
+      studentId: studentId,
+      enrollmentId: enrollmentId,
+      academicYearId: academicYearId,
     );
 
     // Le `Left` se lit comme « rien à dire » : c'est le contrat du usecase, et

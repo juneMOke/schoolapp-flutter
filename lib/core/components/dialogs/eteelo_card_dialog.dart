@@ -30,6 +30,10 @@ class EteeloCardDialog extends StatelessWidget {
   final VoidCallback? onSubmit;
   final double maxWidth;
 
+  /// Pastille devant le titre et sur-titre sans capitales (opt-in).
+  final Widget? leading;
+  final bool uppercaseEyebrow;
+
   const EteeloCardDialog({
     super.key,
     required this.eyebrow,
@@ -39,6 +43,8 @@ class EteeloCardDialog extends StatelessWidget {
     this.onClose,
     this.onSubmit,
     this.maxWidth = AppDimensions.formDialogMaxWidth,
+    this.leading,
+    this.uppercaseEyebrow = true,
   });
 
   /// Ouvre [dialog] ; rend la valeur passée à `Navigator.pop`.
@@ -57,6 +63,8 @@ class EteeloCardDialog extends StatelessWidget {
         header: EteeloDialogDarkHeader(
           eyebrow: eyebrow,
           title: title,
+          leading: leading,
+          uppercaseEyebrow: uppercaseEyebrow,
           onClose: onClose ?? () => Navigator.of(context).pop(),
         ),
         bodyPadding: const EdgeInsets.all(AppSpacing.lg),

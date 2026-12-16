@@ -1,0 +1,252 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter/material.dart';
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_offline_bloc.dart';
+import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_offline_event.dart';
+import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_offline_state.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
+import 'package:school_app_flutter/core/theme/app_theme.dart';
+import 'package:uuid/uuid.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/student_document.dart';
+import 'package:school_app_flutter/features/enrollment/domain/usecases/student_document_use_cases.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/bloc/student_documents_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/reduction_grant_repository.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/probe_enrollment_duplicates_use_case.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/bloc/reduction_selection_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_offline_repository.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_returning_port.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_view.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/local_finance_entities.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+import '../../student_photo/student_photo_test_module.dart';
+
+class MockAssistantRepo extends Mock implements EnrollmentOfflineRepository {}
+
+class MockAssistantGrants extends Mock implements ReductionGrantRepository {}
+
+class MockDocsLoad extends Mock implements LoadStudentDocumentsUseCase {}
+
+class MockDocsAdd extends Mock implements AddStudentDocumentUseCase {}
+
+class MockDocsRemove extends Mock implements RemoveStudentDocumentUseCase {}
+
+class MockDocsLevels extends Mock implements LoadReportCardLevelsUseCase {}
+
+class MockAssistantOfflineBloc
+    extends MockBloc<EnrollmentOfflineEvent, EnrollmentOfflineState>
+    implements EnrollmentOfflineBloc {}
+
+class MockAssistantFinance extends Mock implements FinanceOfflineRepository {}
+
+class MockAssistantWriter extends Mock implements AssistantDraftWriter {}
+
+class MockAssistantProbe extends Mock
+    implements ProbeEnrollmentDuplicatesUseCase {}
+
+/// Une école : primaire (1re à 6e) et secondaire (7e, 8e).
+final assistantYear = AssistantYear(
+  id: 'y26',
+  name: '2026-2027',
+  groups: [
+    SchoolLevelGroupBundle(
+      group: const SchoolLevelGroup(id: 'pri', name: 'Primaire', code: 'P'),
+      levels: [
+        for (var i = 1; i <= 6; i++)
+          SchoolLevel(
+            id: 'p$i',
+            name: i == 1
+                ? '1ère primaire'
+                : '$i'
+                      'ème primaire',
+            code: 'P$i',
+            displayOrder: i,
+            splitIntoClassrooms: false,
+          ),
+      ],
+    ),
+    const SchoolLevelGroupBundle(
+      group: SchoolLevelGroup(id: 'sec', name: 'Secondaire', code: 'S'),
+      levels: [
+        SchoolLevel(
+          id: 's7',
+          name: '7ème',
+          code: 'S7',
+          displayOrder: 1,
+          splitIntoClassrooms: false,
+        ),
+        SchoolLevel(
+          id: 's8',
+          name: '8ème',
+          code: 'S8',
+          displayOrder: 2,
+          splitIntoClassrooms: false,
+        ),
+      ],
+    ),
+  ],
+);
+
+/// Le banc de l'assistant : un vrai [AssistantCubit] sur des doublures.
+class AssistantHarness {
+  final repo = MockAssistantRepo();
+  final finance = MockAssistantFinance();
+  final writer = MockAssistantWriter();
+  final offline = MockAssistantOfflineBloc();
+  final probe = MockAssistantProbe();
+  late final AssistantCubit cubit;
+
+  AssistantHarness({
+    List<LocalFeeTariff> tariffs = const [],
+    AssistantReturningPort? returning,
+    bool online = false,
+  }) {
+    registerFallbackValue(
+      const AssistantDraftTarget(
+        enrollmentId: '',
+        studentId: '',
+        academicYearId: '',
+      ),
+    );
+    registerFallbackValue(const AssistantForm());
+    registerFallbackValue(
+      const EnrollmentIdentity(
+        lastName: '',
+        firstName: '',
+        surname: '',
+        dateOfBirth: '',
+      ),
+    );
+    when(
+      () => repo.startDraft(),
+    ).thenReturn(const DraftIds(enrollmentId: 'e1', studentId: 's1'));
+    when(
+      () => finance.getFeeTariffsForYear(any()),
+    ).thenAnswer((_) async => Right(tariffs));
+    when(
+      () => writer.write(
+        target: any(named: 'target'),
+        form: any(named: 'form'),
+        passedStage: any(named: 'passedStage'),
+      ),
+    ).thenAnswer((_) async => const Right(unit));
+    when(
+      () => probe(
+        typed: any(named: 'typed'),
+        studentId: any(named: 'studentId'),
+        enrollmentId: any(named: 'enrollmentId'),
+        academicYearId: any(named: 'academicYearId'),
+      ),
+    ).thenAnswer((_) async => const Right([]));
+    cubit = AssistantCubit(
+      repository: repo,
+      finance: finance,
+      writer: writer,
+      isOnline: () async => online,
+      returning: returning,
+    );
+  }
+
+  Future<void> pump(
+    WidgetTester tester, {
+    Size window = const Size(1280, 800),
+    double textScale = 1,
+    AssistantLaunch launch = const AssistantLaunch(),
+  }) async {
+    // Les paliers se lisent sur l'écran (MediaQuery), pas sur la surface.
+    tester.view.physicalSize = window * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
+    whenListen(
+      offline,
+      const Stream<EnrollmentOfflineState>.empty(),
+      initialState: const EnrollmentOfflineInitial(),
+    );
+    final unregister = registerInertStudentPhotoModule();
+    addTearDown(unregister);
+    // Les réductions de l'étape Frais (D2) : aucune offerte.
+    final grants = MockAssistantGrants();
+    when(grants.grantable).thenAnswer((_) async => const Right([]));
+    when(
+      () => grants.grantedFor(any()),
+    ).thenAnswer((_) async => const Right([]));
+    getIt.registerFactory(() => ReductionSelectionCubit(grants));
+    getIt.registerFactory<ProbeEnrollmentDuplicatesUseCase>(() => probe);
+    // Pièces (étape 6) : aucune pièce, deux bulletins attendus.
+    final docsLoad = MockDocsLoad();
+    when(() => docsLoad(any())).thenAnswer((_) async => const Right([]));
+    final docsLevels = MockDocsLevels();
+    when(() => docsLevels(any())).thenAnswer(
+      (_) async => const [
+        ReportCardLevel(
+          schoolLevelId: 'p4',
+          levelKey: 'P4',
+          levelName: '4ème primaire',
+        ),
+        ReportCardLevel(
+          schoolLevelId: 'p5',
+          levelKey: 'P5',
+          levelName: '5ème primaire',
+        ),
+      ],
+    );
+    getIt.registerFactory(
+      () => StudentDocumentsCubit(
+        load: docsLoad,
+        add: MockDocsAdd(),
+        remove: MockDocsRemove(),
+        levels: docsLevels,
+      ),
+    );
+    addTearDown(() => getIt.unregister<StudentDocumentsCubit>());
+    getIt.registerFactory(() => const IdGenerator(Uuid()));
+    addTearDown(() => getIt.unregister<IdGenerator>());
+    addTearDown(() => getIt.unregister<ProbeEnrollmentDuplicatesUseCase>());
+    addTearDown(() => getIt.unregister<ReductionSelectionCubit>());
+    await cubit.start(launch, assistantYear);
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => MultiBlocProvider(
+            providers: [
+              BlocProvider<EnrollmentOfflineBloc>.value(value: offline),
+              BlocProvider.value(value: cubit),
+            ],
+            child: AssistantView(launch: launch),
+          ),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('fr'),
+        routerConfig: router,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+}

@@ -112,12 +112,23 @@ class FirstEnrollmentDocuments {
 
   /// La fiche d'un élève : la route unitaire, qui garde la fiche hors ligne.
   Future<void> printOne(FirstEnrollmentRow row, String academicYearId) =>
-      showEditiqueEnrollmentSheetDialog(
-        context,
+      printSheet(
         enrollmentId: row.enrollmentId,
         studentId: row.studentId,
         academicYearId: academicYearId,
       );
+
+  /// La fiche d'un dossier — aussi depuis l'écran de fin de l'assistant.
+  Future<void> printSheet({
+    required String enrollmentId,
+    required String studentId,
+    required String academicYearId,
+  }) => showEditiqueEnrollmentSheetDialog(
+    context,
+    enrollmentId: enrollmentId,
+    studentId: studentId,
+    academicYearId: academicYearId,
+  );
 
   static String _name(FirstEnrollmentRow r) => PersonNameFormat.full(
     lastName: r.lastName,

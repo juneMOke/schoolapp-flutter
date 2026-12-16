@@ -16,6 +16,12 @@ class EteeloDialogDarkHeader extends StatelessWidget {
   final String eyebrow;
   final String title;
   final Widget? trailing;
+
+  /// Pastille devant le titre (opt-in) ; absente par défaut.
+  final Widget? leading;
+
+  /// Le sur-titre tel quel, sans capitales (opt-in) ; capitales par défaut.
+  final bool uppercaseEyebrow;
   final VoidCallback onClose;
 
   /// Le style du titre ; `null` : le titre Lora du socle.
@@ -30,6 +36,8 @@ class EteeloDialogDarkHeader extends StatelessWidget {
     required this.title,
     required this.onClose,
     this.trailing,
+    this.leading,
+    this.uppercaseEyebrow = true,
     this.titleStyle,
     this.titleMaxLines = 1,
   });
@@ -57,13 +65,17 @@ class EteeloDialogDarkHeader extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+                if (leading != null) ...[
+                  leading!,
+                  const SizedBox(width: AppDimensions.spacingM),
+                ],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        eyebrow.toUpperCase(),
+                        uppercaseEyebrow ? eyebrow.toUpperCase() : eyebrow,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTypography.labelSmall.copyWith(

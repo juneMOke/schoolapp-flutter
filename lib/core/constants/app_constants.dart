@@ -89,6 +89,11 @@ class AppConstants {
       '/api/v1/enrollments/first-enrollment/selection.xlsx';
   static const String enrollmentSheetsEndpoint = '/api/v1/enrollments/sheets';
 
+  /// Assistant d'inscription v2, R5 : les élèves désactivés qui reviennent
+  /// (même nom + post-nom, et prénom s'il est saisi), au plus 10.
+  static const String returningCandidatesEndpoint =
+      '/api/v1/students/returning-candidates';
+
   /// Plafonds du contrat : au-delà, le bouton est grisé, rien n'est découpé.
   static const int firstEnrollmentSelectionExportMax = 500;
   static const int enrollmentSheetsMax = 100;

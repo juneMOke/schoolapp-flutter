@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/known_student_identity.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_entities.dart';
 
 /// Draft d'un tuteur saisi.
@@ -238,6 +239,20 @@ abstract class EnrollmentOfflineRepository {
     bool? formerStudent,
     String? transferReason,
     String? reopenEnrollmentId,
+
+    /// Assistant v2 : l'id du niveau choisi dans la liste de l'école (local,
+    /// jamais poussé ; il sert la proposition R9). Écrit seulement si
+    /// [writePreviousSchoolLevelId] : les autres appelants ne l'effacent pas.
+    String? previousSchoolLevelId,
+    bool writePreviousSchoolLevelId = false,
+  });
+
+  /// Assistant v2 : pose la dernière étape franchie d'un brouillon, après
+  /// les écritures de section (qui posent chacune la leur). Sans effet hors
+  /// `DRAFT`.
+  Future<Either<Failure, Unit>> markDraftStage({
+    required String enrollmentId,
+    required DraftStage stage,
   });
 
   /// Étape Affectation : UPDATE partiel de l'inscription DRAFT (niveau visé).

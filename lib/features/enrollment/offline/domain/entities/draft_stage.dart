@@ -8,7 +8,14 @@ enum DraftStage {
   address('ADDRESS'),
   previousYear('PREVIOUS_YEAR'),
   target('TARGET'),
-  guardians('GUARDIANS');
+  guardians('GUARDIANS'),
+
+  // Assistant v2 : trois étapes de plus. Colonne TEXT, pas de palier ; un
+  // poste plus ancien relit une valeur inconnue comme `null` (reprise au
+  // début).
+  attachments('ATTACHMENTS'),
+  fees('FEES'),
+  review('REVIEW');
 
   const DraftStage(this.wire);
 

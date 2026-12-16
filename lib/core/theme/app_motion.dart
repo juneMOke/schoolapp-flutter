@@ -18,6 +18,8 @@ class AppMotion {
   static const Duration stagger = Duration(milliseconds: 60);
   static const Duration stepIn = Duration(milliseconds: 340);
   static const Duration pop = Duration(milliseconds: 420);
+  // Battement d'un point « enregistrement en cours » (aller ou retour).
+  static const Duration savePulse = Duration(milliseconds: 900);
 
   /// Un reflet qui traverse une carte, une seule fois.
   static const Duration shine = Duration(milliseconds: 900);
@@ -67,6 +69,54 @@ class AppMotion {
   static const Duration ceremonyGlow = Duration(milliseconds: 2400);
   // Le bulletin qui glisse vers l’élève suivant ou précédent.
   static const Duration slideIn = Duration(milliseconds: 400);
+
+  // Jetons communs des assistants (spec Assistant d'inscription v2.1 §6.2,
+  // Q19 : « créer les jetons communs », même question que Boutique Q15).
+  /// Une étape qui glisse de 28 px en entrant (M2).
+  static const Duration stepSlide = Duration(milliseconds: 380);
+
+  /// Un bloc qui monte de 14 px en apparaissant (M7, M10).
+  static const Duration blockRise = Duration(milliseconds: 450);
+
+  /// Décalage entre deux cartes d'un récapitulatif (M7).
+  static const Duration reviewStagger = Duration(milliseconds: 50);
+
+  /// La piste d'une frise et le rebond de sa pastille (M3, M10).
+  static const Duration trackFill = Duration(milliseconds: 550);
+
+  /// Un fond or qui s'estompe derrière une valeur recalculée (M4).
+  static const Duration valueFlash = Duration(milliseconds: 1100);
+
+  /// L'anneau qui s'élargit autour d'une icône de confirmation (M10).
+  static const Duration ringPulse = Duration(milliseconds: 1400);
+
+  /// L'anneau autour de l'icône d'une popin d'alerte (M11).
+  static const Duration alertRing = Duration(milliseconds: 1300);
+
+  /// L'entrée d'une popin d'alerte (M11).
+  static const Duration alertIn = Duration(milliseconds: 320);
+
+  /// Décalage entre deux lignes d'explication d'une popin (M11).
+  static const Duration lineStagger = Duration(milliseconds: 70);
+
+  /// Écran de fin (M10, Q18 ≈ 1 s) : matricule, classe, anneau, suites.
+  static const Duration doneMatricule = Duration(milliseconds: 250);
+  static const Duration doneLevel = Duration(milliseconds: 320);
+  static const Duration doneRing = Duration(milliseconds: 350);
+  static const Duration doneActions = Duration(milliseconds: 400);
+
+  /// Popin d'alerte (M11) : l'anneau part à 250 ms, les lignes à 200 ms.
+  static const Duration alertRingDelay = Duration(milliseconds: 250);
+  static const Duration alertLinesDelay = Duration(milliseconds: 200);
+
+  /// Trajet doux, sans dépassement : cubic-bezier(.2, .75, .2, 1).
+  static const Curve glide = Cubic(0.2, 0.75, 0.2, 1);
+
+  /// Rebond qui dépasse un peu : cubic-bezier(.2, .9, .3, 1.3).
+  static const Curve overshoot = Cubic(0.2, 0.9, 0.3, 1.3);
+
+  /// Entrée d'une popin d'alerte : cubic-bezier(.2, .8, .2, 1).
+  static const Curve alertCurve = Cubic(0.2, 0.8, 0.2, 1);
 
   static const Curve inCurve = Curves.easeInCubic;
   static const Curve outCurve = Curves.easeOutCubic;

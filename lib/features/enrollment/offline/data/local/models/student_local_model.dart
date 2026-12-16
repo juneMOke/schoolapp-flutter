@@ -93,6 +93,7 @@ class StudentLocalModel {
     lastName: lastName,
     surname: surname,
     gender: OfflineGender.fromApiValue(gender),
+    genderUnset: gender.trim().isEmpty,
     dateOfBirth: dateOfBirth,
     birthPlace: birthPlace,
     nationality: nationality,

@@ -27,6 +27,10 @@ class LocalStudent extends Equatable {
   final String? matriculationNumber;
   final SyncState syncState;
 
+  /// Brouillon de l'assistant v2 né sans sexe saisi (D1 : `''` en base) :
+  /// [gender] y vaut le repli `male`, qu'il ne faut pas montrer comme choisi.
+  final bool genderUnset;
+
   const LocalStudent({
     required this.id,
     required this.firstName,
@@ -43,6 +47,7 @@ class LocalStudent extends Equatable {
     this.address,
     this.matriculationNumber,
     this.syncState = SyncState.pendingSync,
+    this.genderUnset = false,
   });
 
   bool get hasMatricule =>
@@ -55,6 +60,7 @@ class LocalStudent extends Equatable {
     lastName,
     surname,
     gender,
+    genderUnset,
     dateOfBirth,
     birthPlace,
     nationality,

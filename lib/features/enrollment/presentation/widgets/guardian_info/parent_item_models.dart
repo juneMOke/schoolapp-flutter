@@ -88,6 +88,15 @@ class ParentItemValue extends Equatable {
   /// rattachée par « Rechercher un parent », les champs d'identité sont en
   /// lecture seule, et exiger un format qu'aucun champ ne permet de corriger
   /// figerait l'inscription.
+  /// Rien de saisi : la carte vierge que l'assistant v2 ouvre d'office.
+  bool get isBlank =>
+      firstName.trim().isEmpty &&
+      lastName.trim().isEmpty &&
+      surname.trim().isEmpty &&
+      phoneNumber.trim().isEmpty &&
+      email.trim().isEmpty &&
+      filledSecondaryPhones.isEmpty;
+
   bool isValidAgainst(ParentItemValue? initial) {
     final normalizedEmail = email.trim();
     // Seul le nom est exigé : prénom facultatif (le serveur range NULL).

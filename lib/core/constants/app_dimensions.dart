@@ -2671,4 +2671,86 @@ class AppDimensions {
 
   /// Un panneau qui glisse vers le suivant : part de sa largeur.
   static const rtbSlideShift = 0.04;
+
+  // ─── Assistant d'inscription v2 ──────────────────────────────────────────
+
+  /// Pastille de la frise, au poste et à la tablette.
+  static const asstStepDot = 40.0;
+
+  /// Pastille de la frise sous 760 (cible portée à [minTouchTarget]).
+  static const asstStepDotCompact = 32.0;
+
+  static const asstStepGlyph = 18.0;
+  static const asstStepGlyphCompact = 16.0;
+
+  /// Épaisseur du trait entre deux pastilles.
+  static const asstStepTrack = 3.0;
+
+  /// Écran de fin : médaillon de réussite, pastille d'un geste.
+  static const asstDoneBadge = 76.0;
+  static const asstDoneBadgeGlyph = 40.0;
+
+  /// Écran de fin : épaisseur de l'anneau autour de la coche (M10).
+  static const asstDoneRingWidth = 2.0;
+
+  /// Assistant (spec v2.1 §6.2) : glissement d'une étape (M2), montée d'un
+  /// bloc (M7, M10, M11), anneau de confirmation élargi ×1,9 (M10).
+  static const asstStepSlide = 28.0;
+
+  /// Frise : la pastille rebondit depuis 40 % de sa taille (M3).
+  static const asstStepPopFrom = 0.4;
+
+  /// Contour or doux du focus clavier (Q16).
+  static const asstFocusRing = 3.0;
+  static const asstBlockRise = 14.0;
+  static const asstRingScale = 1.9;
+
+  /// Popin d'alerte : elle entre à 97 % de sa taille (M11).
+  static const asstAlertStartScale = 0.97;
+  static const asstDoneActionIcon = 40.0;
+
+  /// Fenêtre de sortie : largeur du texte de la carte récapitulative.
+  static const asstLeaveSummaryTextMax = 240.0;
+
+  /// Vérifier : hauteur visible des pastilles « Modifier » / « Compléter ».
+  static const asstReviewPillHeight = 32.0;
+
+  /// Largeur d'une colonne d'étape (pastille + libellé) au poste.
+  static const asstStepColumn = 90.0;
+
+  /// Halo de la pastille courante.
+  static const asstStepHalo = 5.0;
+  static const asstStepHaloAlpha = 0.18;
+  static const asstStepIdleBorder = 1.5;
+
+  // ── Assistant d'inscription v2 : disposition (§04.2) ──
+  /// Aperçu du dossier à droite (dès `AppBreakpoints.sideBySideMin`, Q12).
+  static const asstPreviewWidth = 330.0;
+
+  /// Carte d'étape seule (bandeau d'aperçu au-dessus) : 820 dp au plus.
+  static const asstCardMaxWidth = 820.0;
+
+  /// Carte + aperçu : contenu plafonné à 1240 et centré.
+  static const asstContentMaxWidth = 1240.0;
+
+  /// Vignette de l'élève dans l'aperçu (photo ou initiales).
+  static const asstPreviewAvatar = 72.0;
+  static const asstPreviewAvatarCompact = 40.0;
+
+  /// Pastille d'état d'une ligne de l'aperçu.
+  static const asstPreviewLineDot = 22.0;
+
+  /// Liseré du haut de l'aperçu sombre et de la barre.
+  static const asstPreviewAccent = 3.0;
+
+  /// Liseré d'une carte de choix : épais quand elle est choisie.
+  static const asstChoiceBorderOn = 2.0;
+  static const asstChoiceBorderOff = 1.0;
+
+  /// Barre de part d'un frais dans le détail de l'année.
+  static const asstFeeBarWidth = 180.0;
+  static const asstFeeBarHeight = 6.0;
+
+  /// Le point de [SaveStateIndicator].
+  static const saveStateDot = 8.0;
 }

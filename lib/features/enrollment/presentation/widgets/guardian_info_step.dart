@@ -46,6 +46,11 @@ class GuardianInfoStep extends StatefulWidget {
   final ValueChanged<String?>? onEmergencyContactCommitted;
   final EnrollmentStepSubmitController? stepController;
 
+  /// Assistant v2 (opt-in) : sans tuteur, l'étape s'ouvre sur une carte
+  /// vierge plutôt que sur l'état vide. Tant qu'elle reste vierge, elle ne
+  /// compte pas — l'étape reste « sans tuteur », valide et passable.
+  final bool startWithBlankGuardian;
+
   const GuardianInfoStep({
     super.key,
     required this.parentDetails,
@@ -57,6 +62,7 @@ class GuardianInfoStep extends StatefulWidget {
     this.isEditable = true,
     this.onEmergencyContactCommitted,
     this.stepController,
+    this.startWithBlankGuardian = false,
   });
 
   @override
@@ -154,6 +160,9 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     _recomputeFormState(notifyParent: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      if (widget.startWithBlankGuardian && _editableParentDetails.isEmpty) {
+        _onAddGuardian();
+      }
       _emitStepState();
     });
 
@@ -280,6 +289,11 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     }
   }
 
+  bool _isUntouchedBlank(String id) =>
+      widget.startWithBlankGuardian &&
+      _itemStatesByParentId[id]?.dirty != true &&
+      (_currentValuesByParentId[id]?.isBlank ?? false);
+
   void _recomputeFormState({bool notifyParent = true}) {
     if (_isHydratingFromDetail) return;
 
@@ -293,8 +307,10 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
       return;
     }
 
+    // Une carte vierge ouverte d'office ne compte pas (assistant v2).
     final parentIds = _editableParentDetails
         .map((p) => p.id)
+        .where((id) => !_isUntouchedBlank(id))
         .toList(growable: false);
 
     // Zéro tuteur est valide (R2, dossier « à compléter ») ; un tuteur saisi

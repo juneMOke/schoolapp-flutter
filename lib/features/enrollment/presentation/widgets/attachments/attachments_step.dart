@@ -17,6 +17,31 @@ import 'package:school_app_flutter/features/enrollment/presentation/widgets/atta
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/attachments/report_cards_block.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
+/// Les gestes de l'étape, pour une présentation propre ([AttachmentsStep.layout]).
+class AttachmentsActions {
+  final bool canWrite;
+  final void Function(
+    StudentDocumentKind kind, {
+    required bool camera,
+    ReportCardLevel? level,
+  })
+  add;
+  final ValueChanged<StudentDocument> remove;
+
+  const AttachmentsActions({
+    required this.canWrite,
+    required this.add,
+    required this.remove,
+  });
+}
+
+typedef AttachmentsLayout =
+    Widget Function(
+      BuildContext context,
+      StudentDocumentsState state,
+      AttachmentsActions actions,
+    );
+
 /// Étape « Pièces » de l'assistant (R10) : une rubrique par type. Chaque
 /// ajout ou retrait s'écrit aussitôt sur l'appareil et part après le dossier ;
 /// l'étape est facultative et n'a rien à enregistrer.
@@ -31,6 +56,9 @@ class AttachmentsStep extends StatefulWidget {
   /// Pour les tests : le Cubit à utiliser au lieu de celui de l'injection.
   final StudentDocumentsCubit? cubit;
 
+  /// Présentation propre (opt-in, assistant v2) ; sinon les rubriques v1.
+  final AttachmentsLayout? layout;
+
   const AttachmentsStep({
     super.key,
     required this.studentId,
@@ -38,6 +66,7 @@ class AttachmentsStep extends StatefulWidget {
     this.targetLevelId,
     required this.editable,
     this.cubit,
+    this.layout,
   });
 
   @override
@@ -116,6 +145,22 @@ class _AttachmentsStepState extends State<AttachmentsStep> {
         widget.studentId.isNotEmpty &&
         PermissionGate.allowsAccess(context, kStudentDocumentWriteAccess) &&
         !SessionWriteGate.blocksWritesOf(context);
+    final layout = widget.layout;
+    if (layout != null) {
+      return BlocBuilder<StudentDocumentsCubit, StudentDocumentsState>(
+        bloc: _cubit,
+        builder: (context, state) => layout(
+          context,
+          state,
+          AttachmentsActions(
+            canWrite: canWrite,
+            add: (kind, {required camera, level}) =>
+                _add(kind, camera: camera, level: level),
+            remove: (d) => _cubit.remove(d),
+          ),
+        ),
+      );
+    }
     return BlocBuilder<StudentDocumentsCubit, StudentDocumentsState>(
       bloc: _cubit,
       builder: (context, state) => Column(

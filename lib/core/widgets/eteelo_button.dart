@@ -22,6 +22,7 @@ class EteeloButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.iconTrailing = false,
     this.isLoading = false,
     this.loadingLabel,
     this.size = EteeloButtonSize.compact,
@@ -34,6 +35,7 @@ class EteeloButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.iconTrailing = false,
     this.isLoading = false,
     this.loadingLabel,
     this.size = EteeloButtonSize.compact,
@@ -46,6 +48,7 @@ class EteeloButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.iconTrailing = false,
     this.isLoading = false,
     this.loadingLabel,
     this.size = EteeloButtonSize.compact,
@@ -58,6 +61,7 @@ class EteeloButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.iconTrailing = false,
     this.isLoading = false,
     this.loadingLabel,
     this.size = EteeloButtonSize.compact,
@@ -70,6 +74,7 @@ class EteeloButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.iconTrailing = false,
     this.isLoading = false,
     this.loadingLabel,
     this.size = EteeloButtonSize.compact,
@@ -80,6 +85,9 @@ class EteeloButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+
+  /// L'icône après le libellé (« Continuer → ») ; avant par défaut.
+  final bool iconTrailing;
   final bool isLoading;
 
   /// Libellé affiché à côté du spinner pendant le chargement (ex. « Connexion… »).
@@ -277,8 +285,10 @@ class _EteeloButtonState extends State<EteeloButton> {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(widget.icon, size: iconSize),
-          const SizedBox(width: 8),
+          if (!widget.iconTrailing) ...[
+            Icon(widget.icon, size: iconSize),
+            const SizedBox(width: 8),
+          ],
           Flexible(
             child: Text(
               widget.label,
@@ -286,6 +296,10 @@ class _EteeloButtonState extends State<EteeloButton> {
               overflow: TextOverflow.ellipsis,
             ),
           ),
+          if (widget.iconTrailing) ...[
+            const SizedBox(width: 8),
+            Icon(widget.icon, size: iconSize),
+          ],
         ],
       );
     }
