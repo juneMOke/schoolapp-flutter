@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -85,7 +86,9 @@ class AssistantSuccessView extends StatelessWidget {
           AssistantDoneAction(
             icon: Icons.description_outlined,
             title: l10n.asstDoneOpen,
-            hint: l10n.asstDoneOpenHint,
+            hint: preview.gaps.isEmpty
+                ? l10n.asstDoneOpenHint
+                : l10n.asstDoneOpenHintToComplete,
             onTap: () {
               final intent = EnrollmentDetailIntent(
                 origin: EnrollmentDetailOrigin.firstRegistration,
@@ -149,7 +152,13 @@ class AssistantSuccessView extends StatelessWidget {
                             AppDimensions.minTouchTarget,
                           ),
                         ),
-                        child: Text(l10n.asstDoneBack),
+                        child: Text(
+                          l10n.asstDoneBack,
+                          style: AppTypography.labelLarge.copyWith(
+                            color: AppColors.bleuProfond,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ),
                     ),
                   ],

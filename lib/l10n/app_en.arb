@@ -15294,5 +15294,7 @@
   "@asstReviewBirthLine": {"placeholders": {"state": {"type": "String"}}},
   "asstReviewBirthProvided": "provided",
   "asstReviewReportsLine": "Report cards: {filled} of {total}",
-  "@asstReviewReportsLine": {"placeholders": {"filled": {"type": "int"}, "total": {"type": "int"}}}
+  "@asstReviewReportsLine": {"placeholders": {"filled": {"type": "int"}, "total": {"type": "int"}}},
+  "asstReviewBirthReceived": "received",
+  "asstDoneOpenHintToComplete": "to complete later"
 }

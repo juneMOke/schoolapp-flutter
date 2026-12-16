@@ -15347,5 +15347,7 @@
   "@asstReviewBirthLine": {"placeholders": {"state": {"type": "String"}}},
   "asstReviewBirthProvided": "fourni",
   "asstReviewReportsLine": "Bulletins : {filled} sur {total}",
-  "@asstReviewReportsLine": {"placeholders": {"filled": {"type": "int"}, "total": {"type": "int"}}}
+  "@asstReviewReportsLine": {"placeholders": {"filled": {"type": "int"}, "total": {"type": "int"}}},
+  "asstReviewBirthReceived": "reçu",
+  "asstDoneOpenHintToComplete": "pour compléter plus tard"
 }

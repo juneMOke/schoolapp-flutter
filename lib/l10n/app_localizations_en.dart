@@ -33052,4 +33052,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String asstReviewReportsLine(int filled, int total) {
     return 'Report cards: $filled of $total';
   }
+
+  @override
+  String get asstReviewBirthReceived => 'received';
+
+  @override
+  String get asstDoneOpenHintToComplete => 'to complete later';
 }

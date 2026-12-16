@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/relationship_type.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_summary/summary_utils.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -10,14 +12,13 @@ import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_comp
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_preview.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/enrollment_fee_summary.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/fees/assistant_fee_cards.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/review/assistant_review_card.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/review/assistant_review_fees_strip.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/review/assistant_review_grid.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -50,12 +51,12 @@ class AssistantReviewStep extends StatelessWidget {
           bool toComplete = false,
           bool strong = false,
           String? title,
-          String? lead,
+          List<String?> leads = const [],
         }) => AssistantReviewCard(
-          strongLead: lead,
+          leads: leads,
           step: step,
           title: title ?? step.label(l10n),
-          lines: lines.isEmpty ? [l10n.asstPreviewLater] : lines,
+          lines: lines.isEmpty ? [_capitalized(l10n.asstPreviewLater)] : lines,
           toComplete: toComplete,
           strongFirst: strong,
           onEdit: () => cubit.goTo(step),
@@ -103,24 +104,42 @@ class AssistantReviewStep extends StatelessWidget {
             },
             toComplete: gaps.contains(DossierGap.previousYear),
           ),
-          card(AssistantStep.target, [
+          card(
+            AssistantStep.target,
             [
-              '',
-              group?.group.name,
-              state.academicYearName,
-            ].whereType<String>().join(' · '),
-          ], lead: texts.levelName),
+              [
+                '',
+                group?.group.name,
+                state.academicYearName,
+              ].whereType<String>().join(' · '),
+            ],
+            leads: [texts.levelName],
+          ),
           card(
             AssistantStep.guardians,
             state.guardians.isEmpty
                 ? [l10n.asstReviewNoGuardian]
                 : [
                     for (final g in state.guardians)
-                      [g.lastName, g.firstName, g.phoneNumber]
-                          .whereType<String>()
-                          .where((p) => p.isNotEmpty)
-                          .join(' · '),
+                      [
+                        '',
+                        EnrollmentSummaryUtils.relationshipLabel(
+                          RelationshipType.fromString(
+                            g.relationshipType.apiValue,
+                          ),
+                          l10n,
+                        ),
+                        if (g.phoneNumber?.isNotEmpty ?? false) g.phoneNumber!,
+                      ].join(' · '),
                   ],
+            leads: [
+              for (final g in state.guardians)
+                [
+                  g.lastName,
+                  g.surname,
+                  g.firstName,
+                ].whereType<String>().where((p) => p.isNotEmpty).join(' '),
+            ],
             toComplete: gaps.contains(DossierGap.guardian),
           ),
           card(AssistantStep.attachments, switch (state.docsTally) {
@@ -128,7 +147,7 @@ class AssistantReviewStep extends StatelessWidget {
             final t => [
               l10n.asstReviewBirthLine(
                 t.birthCertificate
-                    ? l10n.asstReviewBirthProvided
+                    ? l10n.asstReviewBirthReceived
                     : l10n.asstDocsToBring.toLowerCase(),
               ),
               if (t.reportsTotal > 0)
@@ -150,7 +169,7 @@ class AssistantReviewStep extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.md),
-            _FeesStrip(
+            AssistantReviewFeesStrip(
               state: state,
               onDetail: () => cubit.goTo(AssistantStep.fees),
             ),
@@ -207,64 +226,6 @@ class _ToComplete extends StatelessWidget {
   }
 }
 
-class _FeesStrip extends StatelessWidget {
-  final AssistantState state;
-  final VoidCallback onDetail;
-
-  const _FeesStrip({required this.state, required this.onDetail});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final levelId = state.form.target.levelId;
-    if (levelId == null || state.tariffs == null) {
-      return const SizedBox.shrink();
-    }
-    final summary = EnrollmentFeeSummary.of(
-      tariffs: state.tariffs!,
-      schoolLevelId: levelId,
-    );
-    if (summary.isEmpty) return const SizedBox.shrink();
-    final cycle = state.structure
-        .where((g) => g.group.id == state.form.target.levelGroupId)
-        .firstOrNull
-        ?.group
-        .name;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.orDoux.withValues(alpha: 0.10),
-        borderRadius: AppRadius.brMd,
-        border: Border.all(color: AppColors.orDoux.withValues(alpha: 0.4)),
-      ),
-      child: Row(
-        children: [
-          const Icon(
-            Icons.payments_outlined,
-            size: AppDimensions.asstStepGlyph,
-            color: AppColors.asstStepFees,
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              l10n.asstReviewFees(
-                summary.dueAtEnrollment.isEmpty
-                    ? l10n.asstReviewNone
-                    : formatMoneys(summary.dueAtEnrollment),
-                formatMoneys(summary.yearTotal),
-                (cycle ?? '').toLowerCase(),
-              ),
-              style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ),
-          TextButton(onPressed: onDetail, child: Text(l10n.asstFeesDetail)),
-        ],
-      ),
-    );
-  }
-}
+/// « à compléter plus tard » en tête de carte : « À compléter plus tard ».
+String _capitalized(String s) =>
+    s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);

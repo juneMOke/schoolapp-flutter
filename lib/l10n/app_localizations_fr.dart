@@ -33277,4 +33277,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String asstReviewReportsLine(int filled, int total) {
     return 'Bulletins : $filled sur $total';
   }
+
+  @override
+  String get asstReviewBirthReceived => 'reçu';
+
+  @override
+  String get asstDoneOpenHintToComplete => 'pour compléter plus tard';
 }

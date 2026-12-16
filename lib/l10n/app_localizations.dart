@@ -49743,6 +49743,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report cards: {filled} of {total}'**
   String asstReviewReportsLine(int filled, int total);
+
+  /// No description provided for @asstReviewBirthReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'received'**
+  String get asstReviewBirthReceived;
+
+  /// No description provided for @asstDoneOpenHintToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'to complete later'**
+  String get asstDoneOpenHintToComplete;
 }
 
 class _AppLocalizationsDelegate

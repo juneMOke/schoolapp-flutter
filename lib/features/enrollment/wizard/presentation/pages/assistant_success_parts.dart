@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -126,18 +127,28 @@ class _Chip extends StatelessWidget {
       horizontal: AppSpacing.md,
       vertical: AppSpacing.sm,
     ),
+    // Maquette : le matricule cerclé en chasse fixe, la classe en pastille
+    // pleine sans bord.
     decoration: BoxDecoration(
-      color: AppColors.textOnDark.withValues(alpha: 0.10),
-      borderRadius: AppRadius.brMd,
-      border: Border.all(color: AppColors.textOnDark.withValues(alpha: 0.30)),
+      color: AppColors.textOnDark.withValues(alpha: mono ? 0.06 : 0.12),
+      borderRadius: mono ? AppRadius.brMd : AppRadius.brPill,
+      border: mono
+          ? Border.all(color: AppColors.textOnDark.withValues(alpha: 0.30))
+          : null,
     ),
     child: Text(
       text,
-      style: AppTypography.labelLarge.copyWith(
-        color: AppColors.textOnDark,
-        fontWeight: strong ? FontWeight.w700 : null,
-        letterSpacing: mono ? 1 : null,
-      ),
+      style:
+          (mono
+                  ? AppTextStyles.identifier.copyWith(
+                      fontSize: AppTypography.labelLarge.fontSize,
+                    )
+                  : AppTypography.labelLarge)
+              .copyWith(
+                color: AppColors.textOnDark,
+                fontWeight: strong ? FontWeight.w700 : null,
+                letterSpacing: mono ? 1 : null,
+              ),
     ),
   );
 }

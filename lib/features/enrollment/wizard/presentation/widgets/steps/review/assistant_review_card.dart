@@ -20,8 +20,8 @@ class AssistantReviewCard extends StatelessWidget {
   /// La première ligne en gras (le nom).
   final bool strongFirst;
 
-  /// Un début de première ligne en gras (« 6ème primaire » · …).
-  final String? strongLead;
+  /// Un début en gras par ligne (« 6ème primaire » · …, le nom du tuteur).
+  final List<String?> leads;
 
   const AssistantReviewCard({
     super.key,
@@ -31,7 +31,7 @@ class AssistantReviewCard extends StatelessWidget {
     required this.toComplete,
     required this.onEdit,
     this.strongFirst = false,
-    this.strongLead,
+    this.leads = const [],
   });
 
   @override
@@ -70,6 +70,7 @@ class AssistantReviewCard extends StatelessWidget {
                             title,
                             style: AppTypography.titleSmall.copyWith(
                               color: AppColors.textPrimary,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
@@ -111,9 +112,9 @@ class AssistantReviewCard extends StatelessWidget {
                       Text.rich(
                         TextSpan(
                           children: [
-                            if (i == 0 && strongLead != null)
+                            if (i < leads.length && leads[i] != null)
                               TextSpan(
-                                text: strongLead,
+                                text: leads[i],
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w700,
                                 ),
