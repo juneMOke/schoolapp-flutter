@@ -18,6 +18,8 @@ class AppMotion {
   static const Duration stagger = Duration(milliseconds: 60);
   static const Duration stepIn = Duration(milliseconds: 340);
   static const Duration pop = Duration(milliseconds: 420);
+  // Battement d'un point « enregistrement en cours » (aller ou retour).
+  static const Duration savePulse = Duration(milliseconds: 900);
 
   /// Un reflet qui traverse une carte, une seule fois.
   static const Duration shine = Duration(milliseconds: 900);

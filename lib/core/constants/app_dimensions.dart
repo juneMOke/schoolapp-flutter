@@ -2671,4 +2671,29 @@ class AppDimensions {
 
   /// Un panneau qui glisse vers le suivant : part de sa largeur.
   static const rtbSlideShift = 0.04;
+
+  // ─── Assistant d'inscription v2 ──────────────────────────────────────────
+
+  /// Pastille de la frise, au poste et à la tablette.
+  static const asstStepDot = 40.0;
+
+  /// Pastille de la frise sous 760 (cible portée à [minTouchTarget]).
+  static const asstStepDotCompact = 32.0;
+
+  static const asstStepGlyph = 18.0;
+  static const asstStepGlyphCompact = 16.0;
+
+  /// Épaisseur du trait entre deux pastilles.
+  static const asstStepTrack = 3.0;
+
+  /// Largeur d'une colonne d'étape (pastille + libellé) au poste.
+  static const asstStepColumn = 90.0;
+
+  /// Halo de la pastille courante.
+  static const asstStepHalo = 5.0;
+  static const asstStepHaloAlpha = 0.18;
+  static const asstStepIdleBorder = 1.5;
+
+  /// Le point de [SaveStateIndicator].
+  static const saveStateDot = 8.0;
 }

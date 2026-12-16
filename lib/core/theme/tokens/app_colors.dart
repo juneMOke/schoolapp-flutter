@@ -1249,4 +1249,31 @@ class AppColors {
   /// Le message « cours complet ».
   static const coteCompleteSurface = Color(0xFFEEF5EF);
   static const coteCompleteBorder = Color(0xFFCFE2D4);
+
+  // ─── Assistant d'inscription v2 (spec du 16/12) ───────────────────────────
+  // Une teinte par étape : la pastille courante, l'icône et le filet de la
+  // carte d'étape la prennent. Relevées sur les captures de la maquette.
+
+  static const asstStepIdentity = bleuArdoise;
+  static const asstStepAddress = vertSavane;
+  static const asstStepPreviousYear = info;
+  static const asstStepTarget = Color(0xFFA0712E);
+  static const asstStepGuardians = Color(0xFF8E2350);
+  static const asstStepAttachments = Color(0xFF6E5A4A);
+  static const asstStepFees = Color(0xFFB8892E);
+  static const asstStepReview = terreCuite;
+
+  /// Une étape franchie : pastille pleine et libellé.
+  static const asstStepDone = vertSavane;
+
+  /// Une étape pas encore atteinte : contour, icône et libellé.
+  static const asstStepIdleBorder = Color(0xFFD9DEE3);
+  static const asstStepIdleInk = Color(0xFF9AA5B1);
+  static const asstStepIdleFill = Color(0xFFF4F6F8);
+
+  /// Le point « brouillon enregistré » sur la barre sombre.
+  static const asstSavedOnDark = Color(0xFF9FD9B4);
+
+  /// Le trait entre deux étapes non franchies.
+  static const asstStepTrack = Color(0xFFE3E7EB);
 }
