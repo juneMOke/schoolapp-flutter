@@ -15291,7 +15291,7 @@
   "@asstReviewReductions": {"placeholders": {"list": {"type": "String"}}},
   "asstDoneTitle": "Inscription confirmée",
   "asstDoneComplete": "Dossier complet. L’élève est dans l’effectif de la classe et facturé selon le barème.",
-  "asstDoneToComplete": "Dossier enregistré « à compléter » : il manque {list}.",
+  "asstDoneToComplete": "Dossier enregistré « à compléter » : il manque {list}. L’élève est dans l’effectif et facturé normalement.",
   "@asstDoneToComplete": {"placeholders": {"list": {"type": "String"}}},
   "asstDoneMatriculeWaiting": "Matricule en cours d’attribution…",
   "asstDoneMatriculeAtSync": "Matricule attribué à la synchronisation",

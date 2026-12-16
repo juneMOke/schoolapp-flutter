@@ -15238,7 +15238,7 @@
   "@asstReviewReductions": {"placeholders": {"list": {"type": "String"}}},
   "asstDoneTitle": "Enrollment confirmed",
   "asstDoneComplete": "Complete file. The student is in the class headcount and billed according to the schedule.",
-  "asstDoneToComplete": "File saved “to complete”: missing {list}.",
+  "asstDoneToComplete": "File saved “to complete”: missing {list}. The student is in the headcount and billed normally.",
   "@asstDoneToComplete": {"placeholders": {"list": {"type": "String"}}},
   "asstDoneMatriculeWaiting": "Student ID being assigned…",
   "asstDoneMatriculeAtSync": "Student ID assigned at sync",

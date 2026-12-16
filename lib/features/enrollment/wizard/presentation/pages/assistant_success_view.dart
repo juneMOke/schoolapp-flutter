@@ -1,11 +1,164 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/documents/first_enrollment_documents.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_intent.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_origin.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/enrollment_journey_app_bar.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_preview.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/enrollment_fee_summary.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_success_parts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/fees/assistant_fee_cards.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
 
-/// L'écran de fin (R15, I10).
+/// L'écran de fin (R15, D6) : nom, matricule, classe, phrase de statut, les
+/// quatre gestes et « Retour à la liste ». Quitter n'y pose plus de question.
 class AssistantSuccessView extends StatelessWidget {
   final VoidCallback onExit;
+  final void Function(String location, {Object? extra}) onGo;
 
-  const AssistantSuccessView({super.key, required this.onExit});
+  const AssistantSuccessView({
+    super.key,
+    required this.onExit,
+    required this.onGo,
+  });
 
   @override
-  Widget build(BuildContext context) => const Scaffold();
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return BlocBuilder<AssistantCubit, AssistantState>(
+      builder: (context, state) {
+        final preview = AssistantPreview.of(
+          form: state.form,
+          guardians: state.guardians,
+          guardiansValid: state.guardiansValid,
+        );
+        final texts = AssistantPreviewTexts(l10n, state, preview);
+        final synced = state.matriculeStatus == MatriculeStatus.assigned;
+        final levelId = state.form.target.levelId;
+        final due = state.tariffs == null || levelId == null
+            ? null
+            : EnrollmentFeeSummary.of(
+                tariffs: state.tariffs!,
+                schoolLevelId: levelId,
+              ).dueAtEnrollment;
+        final yearId = state.academicYearId;
+        final actions = [
+          AssistantDoneAction(
+            icon: Icons.payments_outlined,
+            title: l10n.asstDoneCash,
+            hint: due == null || due.isEmpty
+                ? l10n.asstDoneCashNoFees
+                : l10n.asstDoneCashHint(formatMoneys(due)),
+            primary: true,
+            onTap: yearId == null
+                ? null
+                : () => onGo(
+                    AppRoutesNames.facturationDetailPath(
+                      studentId: state.studentId,
+                      academicYearId: yearId,
+                    ),
+                  ),
+          ),
+          AssistantDoneAction(
+            icon: Icons.print_outlined,
+            title: l10n.asstDonePrint,
+            hint: synced ? l10n.asstDonePrintHint : l10n.asstDonePrintWaiting,
+            // La fiche est composée par le serveur : il doit connaître le
+            // dossier (matricule reçu).
+            onTap: !synced || yearId == null
+                ? null
+                : () => FirstEnrollmentDocuments(context).printSheet(
+                    enrollmentId: state.enrollmentId,
+                    studentId: state.studentId,
+                    academicYearId: yearId,
+                  ),
+          ),
+          AssistantDoneAction(
+            icon: Icons.description_outlined,
+            title: l10n.asstDoneOpen,
+            hint: l10n.asstDoneOpenHint,
+            onTap: () {
+              final intent = EnrollmentDetailIntent(
+                origin: EnrollmentDetailOrigin.firstRegistration,
+                enrollmentId: state.enrollmentId,
+                studentId: state.studentId,
+              );
+              onGo(intent.toLocation(), extra: intent);
+            },
+          ),
+          AssistantDoneAction(
+            icon: Icons.person_add_alt_outlined,
+            title: l10n.asstDoneNew,
+            hint: l10n.asstDoneNewHint,
+            onTap: () => onGo(AppRoutesNames.premiereInscriptionAssistant),
+          ),
+        ];
+        return Scaffold(
+          backgroundColor: AppColors.surfaceAlt,
+          appBar: EnrollmentJourneyAppBar(
+            modeLabel: l10n.asstModeConfirmed,
+            studentDisplayName: texts.displayName,
+            currentStep: AssistantStep.review.index,
+            totalSteps: AssistantStep.values.length,
+            showStepIndicator: false,
+            onExitRequested: onExit,
+          ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppDimensions.asstCardMaxWidth,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AssistantDoneHero(
+                      name: texts.displayName,
+                      matricule: state.matricule,
+                      matriculeStatus: state.matriculeStatus,
+                      level: [
+                        texts.levelName,
+                        state.academicYearName,
+                      ].whereType<String>().join(' · '),
+                      status: preview.gaps.isEmpty
+                          ? l10n.asstDoneComplete
+                          : l10n.asstDoneToComplete(texts.gapList()),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    WizardFieldsGrid(
+                      maxColumns: 2,
+                      fields: [for (final a in actions) WizardGridField(a)],
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    Center(
+                      child: TextButton(
+                        onPressed: onExit,
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(
+                            0,
+                            AppDimensions.minTouchTarget,
+                          ),
+                        ),
+                        child: Text(l10n.asstDoneBack),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
 }

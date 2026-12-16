@@ -2686,6 +2686,11 @@ class AppDimensions {
   /// Épaisseur du trait entre deux pastilles.
   static const asstStepTrack = 3.0;
 
+  /// Écran de fin : médaillon de réussite, pastille d'un geste.
+  static const asstDoneBadge = 76.0;
+  static const asstDoneBadgeGlyph = 40.0;
+  static const asstDoneActionIcon = 40.0;
+
   /// Largeur d'une colonne d'étape (pastille + libellé) au poste.
   static const asstStepColumn = 90.0;
 

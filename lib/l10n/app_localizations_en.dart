@@ -32887,7 +32887,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String asstDoneToComplete(String list) {
-    return 'File saved “to complete”: missing $list.';
+    return 'File saved “to complete”: missing $list. The student is in the headcount and billed normally.';
   }
 
   @override

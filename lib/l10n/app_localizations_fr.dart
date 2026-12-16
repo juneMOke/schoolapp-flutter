@@ -33105,7 +33105,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String asstDoneToComplete(String list) {
-    return 'Dossier enregistré « à compléter » : il manque $list.';
+    return 'Dossier enregistré « à compléter » : il manque $list. L’élève est dans l’effectif et facturé normalement.';
   }
 
   @override

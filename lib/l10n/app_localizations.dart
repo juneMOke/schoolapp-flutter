@@ -49466,7 +49466,7 @@ abstract class AppLocalizations {
   /// No description provided for @asstDoneToComplete.
   ///
   /// In en, this message translates to:
-  /// **'File saved “to complete”: missing {list}.'**
+  /// **'File saved “to complete”: missing {list}. The student is in the headcount and billed normally.'**
   String asstDoneToComplete(String list);
 
   /// No description provided for @asstDoneMatriculeWaiting.

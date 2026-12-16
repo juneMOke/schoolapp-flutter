@@ -53,11 +53,14 @@ class AssistantExit {
   }
 
   /// Ferme l'assistant sans question (après confirmation, ou décidé).
-  void leave() {
+  void leave() => goTo(AppRoutesNames.premiereInscription);
+
+  /// Quitte vers [location] (gestes de l'écran de fin), sans question.
+  void goTo(String location, {Object? extra}) {
     if (!context.mounted) return;
     _leaving = true;
     RouteExitGuard.release(context);
-    context.go(AppRoutesNames.premiereInscription);
+    context.go(location, extra: extra);
   }
 
   static List<String> _lost(AppLocalizations l10n, AssistantForm form) {
