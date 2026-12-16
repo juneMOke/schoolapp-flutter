@@ -25,8 +25,10 @@ class AssistantStepHooks {
 
   void register(AssistantBeforeNext hook) => _beforeNext = hook;
 
+  /// `==` et non `identical` : deux lectures de `state._beforeNext` sont deux
+  /// fermetures distinctes, égales seulement au sens de `==`.
   void unregister(AssistantBeforeNext hook) {
-    if (identical(_beforeNext, hook)) _beforeNext = null;
+    if (_beforeNext == hook) _beforeNext = null;
   }
 
   Future<bool> beforeNext() async => await _beforeNext?.call() ?? true;

@@ -234,10 +234,15 @@ class AssistantCubit extends Cubit<AssistantState> {
   Future<void> flush() async {
     _saveTimer?.cancel();
     _saveTimer = null;
+    // Une seule écriture à la fois : on attend aussi celle qu'une écriture
+    // finissante relance aussitôt, puis on réécrit l'état du moment — sinon
+    // une confirmation partirait pendant qu'une écriture tourne encore.
     if (_inFlight != null) {
       _pending = true;
-      await _inFlight;
-      if (!_pending) return;
+      while (_inFlight != null) {
+        await _inFlight;
+      }
+      if (isClosed) return;
     }
     _pending = false;
     if (!state.form.identity.hasNames || isClosed) return;

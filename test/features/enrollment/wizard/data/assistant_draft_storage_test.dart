@@ -85,4 +85,11 @@ void main() {
     expect(await EnrollmentDraftPurgeDao(db).purgeDraftsOutsideYear('y26'), 0);
     expect(await read.getDetail('old'), isNotNull);
   });
+
+  test('V5 : une correction rouverte (déjà synchronisée) est gardée', () async {
+    await seed('old', 'sOld', 'y25');
+    await db.update('enrollments', {'synced_at': 1}, where: "id = 'old'");
+    expect(await EnrollmentDraftPurgeDao(db).purgeDraftsOutsideYear('y26'), 0);
+    expect(await read.getDetail('old'), isNotNull);
+  });
 }

@@ -79,4 +79,33 @@ void main() {
     expect(h.cubit.state.current, AssistantStep.identity);
     expect(find.text('Cet élève existe peut-être déjà'), findsOneWidget);
   });
+
+  testWidgets(
+    'le crochet de l\'Identité part avec elle : Continuer avance sur Adresse',
+    (tester) async {
+      final h = AssistantHarness();
+      await h.pump(tester);
+      h.cubit.updateIdentity(_kd);
+      await tester.pump();
+      await tester.tap(find.text('Continuer'));
+      await tester.pump();
+      await tester.pump();
+      expect(h.cubit.state.current, AssistantStep.address);
+      // Laisse l'étape précédente se démonter (transition de carte).
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.text('Passer cette étape'));
+      await tester.pump();
+      await tester.pump();
+      expect(h.cubit.state.current, AssistantStep.previousYear);
+      verify(
+        () => h.probe(
+          typed: any(named: 'typed'),
+          studentId: any(named: 'studentId'),
+          enrollmentId: any(named: 'enrollmentId'),
+          academicYearId: any(named: 'academicYearId'),
+        ),
+      ).called(1);
+      await tester.pump(const Duration(seconds: 1));
+    },
+  );
 }

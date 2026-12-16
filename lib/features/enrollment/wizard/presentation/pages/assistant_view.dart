@@ -40,13 +40,22 @@ class AssistantView extends StatefulWidget {
 class _AssistantViewState extends State<AssistantView> {
   late final AssistantExit _exit = AssistantExit(context);
   final _hooks = AssistantStepHooks();
+  bool _advancing = false;
 
   /// « Continuer » / « Passer » : l'étape montée a le premier mot (fiche
-  /// tuteur à enregistrer) ; un refus d'étape invalide montre ses manques.
+  /// tuteur à enregistrer, sonde de doublon) ; son refus garde l'étape.
   Future<void> _next(AssistantCubit cubit) async {
-    final ok = await _hooks.beforeNext();
-    if (!mounted) return;
-    if (ok || !cubit.state.guardiansValid) cubit.next();
+    // Un seul passage à la fois : un double tap pendant la sonde de doublon
+    // ouvrirait deux fenêtres et sauterait une étape.
+    if (_advancing) return;
+    _advancing = true;
+    try {
+      final ok = await _hooks.beforeNext();
+      if (!mounted) return;
+      if (ok) cubit.next();
+    } finally {
+      _advancing = false;
+    }
   }
 
   @override

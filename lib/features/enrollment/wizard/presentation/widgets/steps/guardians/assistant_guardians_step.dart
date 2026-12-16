@@ -62,8 +62,9 @@ class _AssistantGuardiansStepState extends State<AssistantGuardiansStep> {
   }
 
   Future<bool> _beforeNext() async {
-    if (!_state.dirty) return _state.valid;
-    if (!_state.valid) return false;
+    // Rien à enregistrer, ou une fiche invalide : le cubit juge et montre
+    // ce qui manque. Seul l'échec d'un enregistrement retient ici.
+    if (!_state.dirty || !_state.valid) return true;
     final done = _saving = Completer<bool>();
     _controller.submitForm();
     return done.future;

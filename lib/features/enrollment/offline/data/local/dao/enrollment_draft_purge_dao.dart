@@ -3,6 +3,10 @@ import 'package:sqflite_common/sqlite_api.dart';
 /// V5 (16/12) : un brouillon d'inscription d'une année qui n'est plus
 /// l'année en cours n'a plus d'objet — on l'efface au démarrage du module.
 ///
+/// Seul un brouillon **jamais synchronisé** est visé : une correction rouverte
+/// (`reopenFinalizedDossier`) repasse en DRAFT mais garde son `synced_at`, et
+/// le serveur la connaît — l'effacer ici, le pull ne la rendrait pas.
+///
 /// Prudence : un brouillon dont l'élève porte déjà une pièce jointe ou une
 /// photo (fichiers et envois à part), ou une créance déjà touchée par un
 /// versement, est **gardé** ; l'élève n'est effacé
@@ -21,7 +25,10 @@ class EnrollmentDraftPurgeDao {
           SELECT e.id AS enrollment_id, e.student_id AS student_id
           FROM enrollments e
           WHERE e.sync_status = 'DRAFT'
+            AND e.synced_at IS NULL
             AND e.academic_year_id <> ?
+            AND NOT EXISTS (SELECT 1 FROM payments pay
+                            WHERE pay.student_id = e.student_id)
             AND NOT EXISTS (SELECT 1 FROM student_documents d
                             WHERE d.student_id = e.student_id)
             AND NOT EXISTS (SELECT 1 FROM student_photos p

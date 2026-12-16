@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_fab.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_fab_location.dart';
@@ -60,6 +62,8 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
   final _controllers = FeSearchControllers();
   final _highlight = FirstEnrollmentHighlight();
   bool _started = false;
+  GoRouter? _router;
+  bool _inAssistant = false;
 
   FirstEnrollmentListCubit get _cubit =>
       context.read<FirstEnrollmentListCubit>();
@@ -82,10 +86,23 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
       );
     }
     _load();
+    _router = GoRouter.maybeOf(context)
+      ?..routerDelegate.addListener(_onRouteChanged);
+  }
+
+  /// L'assistant se pose au-dessus de la liste, qui reste montée : en sortir
+  /// (quel que soit le chemin) relit la liste — un brouillon créé ou une
+  /// inscription confirmée y apparaît aussitôt.
+  void _onRouteChanged() {
+    final path = _router?.routerDelegate.currentConfiguration.uri.path;
+    final inAssistant = path == AppRoutesNames.premiereInscriptionAssistant;
+    if (_inAssistant && !inAssistant && mounted) _cubit.refresh();
+    _inAssistant = inAssistant;
   }
 
   @override
   void dispose() {
+    _router?.routerDelegate.removeListener(_onRouteChanged);
     _controllers.dispose();
     _highlight.dispose();
     super.dispose();
