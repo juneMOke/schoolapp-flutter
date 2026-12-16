@@ -2689,6 +2689,12 @@ class AppDimensions {
   /// Écran de fin : médaillon de réussite, pastille d'un geste.
   static const asstDoneBadge = 76.0;
   static const asstDoneBadgeGlyph = 40.0;
+
+  /// Écran de fin : la carte entre à 96 % de sa taille ; l'anneau autour de
+  /// la coche s'élargit de 45 % avant de s'effacer.
+  static const asstDoneHeroStartScale = 0.96;
+  static const asstDoneRingGrowth = 0.45;
+  static const asstDoneRingWidth = 2.0;
   static const asstDoneActionIcon = 40.0;
 
   /// Fenêtre de sortie : largeur du texte de la carte récapitulative.

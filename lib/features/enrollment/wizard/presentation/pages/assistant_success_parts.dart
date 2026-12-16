@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_success_motion.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -36,77 +38,92 @@ class AssistantDoneHero extends StatelessWidget {
       MatriculeStatus.waiting => l10n.asstDoneMatriculeWaiting,
       MatriculeStatus.atSync => l10n.asstDoneMatriculeAtSync,
     };
-    return ClipRRect(
-      borderRadius: AppRadius.brCard,
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.bleuProfond, AppColors.bleuArdoise],
-          ),
-          border: Border(
-            top: BorderSide(
-              color: AppColors.orDoux,
-              width: AppDimensions.asstPreviewAccent,
+    return AssistantDoneHeroEntrance(
+      child: ClipRRect(
+        borderRadius: AppRadius.brCard,
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [AppColors.bleuProfond, AppColors.bleuArdoise],
+            ),
+            border: Border(
+              top: BorderSide(
+                color: AppColors.orDoux,
+                width: AppDimensions.asstPreviewAccent,
+              ),
             ),
           ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            children: [
-              Container(
-                width: AppDimensions.asstDoneBadge,
-                height: AppDimensions.asstDoneBadge,
-                decoration: const BoxDecoration(
-                  color: AppColors.asstStepDone,
-                  shape: BoxShape.circle,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.xl),
+            child: Column(
+              children: [
+                AssistantDoneBadgeMotion(
+                  ringColor: AppColors.asstStepDone,
+                  child: Container(
+                    width: AppDimensions.asstDoneBadge,
+                    height: AppDimensions.asstDoneBadge,
+                    decoration: const BoxDecoration(
+                      color: AppColors.asstStepDone,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.check_rounded,
+                      size: AppDimensions.asstDoneBadgeGlyph,
+                      color: onDark,
+                      semanticLabel: l10n.asstDoneTitle,
+                    ),
+                  ),
                 ),
-                child: Icon(
-                  Icons.check_rounded,
-                  size: AppDimensions.asstDoneBadgeGlyph,
-                  color: onDark,
-                  semanticLabel: l10n.asstDoneTitle,
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  l10n.asstDoneTitle,
+                  style: AppTypography.labelLarge.copyWith(
+                    color: AppColors.orDoux,
+                  ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                l10n.asstDoneTitle,
-                style: AppTypography.labelLarge.copyWith(
-                  color: AppColors.orDoux,
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  name,
+                  textAlign: TextAlign.center,
+                  style:
+                      (MediaQuery.sizeOf(context).width <
+                                  AppBreakpoints.detailCompactMax
+                              ? AppTypography.headlineLarge
+                              : AppTypography.displayMedium)
+                          .copyWith(color: onDark),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                name,
-                textAlign: TextAlign.center,
-                style:
-                    (MediaQuery.sizeOf(context).width <
-                                AppBreakpoints.detailCompactMax
-                            ? AppTypography.headlineLarge
-                            : AppTypography.displayMedium)
-                        .copyWith(color: onDark),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  _Chip(text: matriculeText, mono: matricule != null),
-                  if (level.isNotEmpty) _Chip(text: level, strong: true),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                status,
-                textAlign: TextAlign.center,
-                style: AppTypography.bodyMedium.copyWith(
-                  color: onDark.withValues(alpha: 0.85),
+                const SizedBox(height: AppSpacing.md),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    EteeloEntrance(
+                      index: 1,
+                      child: _Chip(
+                        text: matriculeText,
+                        mono: matricule != null,
+                      ),
+                    ),
+                    if (level.isNotEmpty)
+                      EteeloEntrance(
+                        index: 2,
+                        child: _Chip(text: level, strong: true),
+                      ),
+                  ],
                 ),
-              ),
-            ],
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  status,
+                  textAlign: TextAlign.center,
+                  style: AppTypography.bodyMedium.copyWith(
+                    color: onDark.withValues(alpha: 0.85),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -130,25 +147,45 @@ class _Chip extends StatelessWidget {
     // Maquette : le matricule cerclé en chasse fixe, la classe en pastille
     // pleine sans bord.
     decoration: BoxDecoration(
-      color: AppColors.textOnDark.withValues(alpha: mono ? 0.06 : 0.12),
-      borderRadius: mono ? AppRadius.brMd : AppRadius.brPill,
-      border: mono
+      color: strong
+          ? AppColors.orDoux.withValues(alpha: 0.22)
+          : AppColors.textOnDark.withValues(alpha: 0.06),
+      borderRadius: strong ? AppRadius.brPill : AppRadius.brMd,
+      border: !strong
           ? Border.all(color: AppColors.textOnDark.withValues(alpha: 0.30))
           : null,
     ),
-    child: Text(
-      text,
-      style:
-          (mono
-                  ? AppTextStyles.identifier.copyWith(
-                      fontSize: AppTypography.labelLarge.fontSize,
-                    )
-                  : AppTypography.labelLarge)
-              .copyWith(
-                color: AppColors.textOnDark,
-                fontWeight: strong ? FontWeight.w700 : null,
-                letterSpacing: mono ? 1 : null,
-              ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (strong) ...[
+          Container(
+            width: AppSpacing.sm,
+            height: AppSpacing.sm,
+            decoration: const BoxDecoration(
+              color: AppColors.orDoux,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+        ],
+        Flexible(
+          child: Text(
+            text,
+            style:
+                (mono
+                        ? AppTextStyles.identifier.copyWith(
+                            fontSize: AppTypography.labelLarge.fontSize,
+                          )
+                        : AppTypography.labelLarge)
+                    .copyWith(
+                      color: AppColors.textOnDark,
+                      fontWeight: strong ? FontWeight.w700 : null,
+                      letterSpacing: mono ? 1 : null,
+                    ),
+          ),
+        ),
+      ],
     ),
   );
 }

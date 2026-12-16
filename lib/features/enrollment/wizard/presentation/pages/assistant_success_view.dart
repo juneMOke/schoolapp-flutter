@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -147,7 +148,12 @@ class AssistantSuccessView extends StatelessWidget {
                     const SizedBox(height: AppSpacing.lg),
                     WizardFieldsGrid(
                       maxColumns: 2,
-                      fields: [for (final a in actions) WizardGridField(a)],
+                      fields: [
+                        for (final (i, a) in actions.indexed)
+                          WizardGridField(
+                            EteeloEntrance(index: i + 3, child: a),
+                          ),
+                      ],
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     Center(
