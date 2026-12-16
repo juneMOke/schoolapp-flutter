@@ -15322,5 +15322,13 @@
   "asstTargetRecap": "Année {year} · barème {cycle} : {total} par an",
   "@asstTargetRecap": {"placeholders": {"year": {"type": "String"}, "cycle": {"type": "String"}, "total": {"type": "String"}}},
   "asstTargetRecapNoFees": "Année {year} · aucun frais fixé pour cette classe",
-  "@asstTargetRecapNoFees": {"placeholders": {"year": {"type": "String"}}}
+  "@asstTargetRecapNoFees": {"placeholders": {"year": {"type": "String"}}},
+  "asstFeesDueHint": "frais d’inscription",
+  "asstReviewBorn": "Né(e) le {date} à {place} · {nationality}",
+  "@asstReviewBorn": {"placeholders": {"date": {"type": "String"}, "place": {"type": "String"}, "nationality": {"type": "String"}}},
+  "asstReviewNoGuardian": "Aucun tuteur : ni relance des paiements, ni portail parent.",
+  "asstReviewAttachmentsTitle": "Pièces jointes",
+  "asstReviewToCompleteLabel": "Dossier « à compléter » :",
+  "asstReviewToCompleteRest": "il manque {list}. Vous pouvez confirmer maintenant : l’élève entre dans l’effectif et est facturé normalement.",
+  "@asstReviewToCompleteRest": {"placeholders": {"list": {"type": "String"}}}
 }

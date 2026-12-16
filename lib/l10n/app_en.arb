@@ -15269,5 +15269,13 @@
   "asstTargetRecap": "Year {year} · {cycle} schedule: {total} per year",
   "@asstTargetRecap": {"placeholders": {"year": {"type": "String"}, "cycle": {"type": "String"}, "total": {"type": "String"}}},
   "asstTargetRecapNoFees": "Year {year} · no fee set for this class",
-  "@asstTargetRecapNoFees": {"placeholders": {"year": {"type": "String"}}}
+  "@asstTargetRecapNoFees": {"placeholders": {"year": {"type": "String"}}},
+  "asstFeesDueHint": "enrollment fees",
+  "asstReviewBorn": "Born on {date} in {place} · {nationality}",
+  "@asstReviewBorn": {"placeholders": {"date": {"type": "String"}, "place": {"type": "String"}, "nationality": {"type": "String"}}},
+  "asstReviewNoGuardian": "No guardian: no payment reminders, no parent portal.",
+  "asstReviewAttachmentsTitle": "Attachments",
+  "asstReviewToCompleteLabel": "File “to complete”:",
+  "asstReviewToCompleteRest": "missing {list}. You can confirm now: the student joins the headcount and is billed normally.",
+  "@asstReviewToCompleteRest": {"placeholders": {"list": {"type": "String"}}}
 }

@@ -49624,6 +49624,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Year {year} · no fee set for this class'**
   String asstTargetRecapNoFees(String year);
+
+  /// No description provided for @asstFeesDueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'enrollment fees'**
+  String get asstFeesDueHint;
+
+  /// No description provided for @asstReviewBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Born on {date} in {place} · {nationality}'**
+  String asstReviewBorn(String date, String place, String nationality);
+
+  /// No description provided for @asstReviewNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian: no payment reminders, no parent portal.'**
+  String get asstReviewNoGuardian;
+
+  /// No description provided for @asstReviewAttachmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get asstReviewAttachmentsTitle;
+
+  /// No description provided for @asstReviewToCompleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'File “to complete”:'**
+  String get asstReviewToCompleteLabel;
+
+  /// No description provided for @asstReviewToCompleteRest.
+  ///
+  /// In en, this message translates to:
+  /// **'missing {list}. You can confirm now: the student joins the headcount and is billed normally.'**
+  String asstReviewToCompleteRest(String list);
 }
 
 class _AppLocalizationsDelegate

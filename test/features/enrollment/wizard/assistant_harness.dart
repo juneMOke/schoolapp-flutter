@@ -8,7 +8,10 @@ import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/reduction_grant_repository.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/bloc/reduction_selection_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
@@ -25,6 +28,8 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 import '../../student_photo/student_photo_test_module.dart';
 
 class MockAssistantRepo extends Mock implements EnrollmentOfflineRepository {}
+
+class MockAssistantGrants extends Mock implements ReductionGrantRepository {}
 
 class MockAssistantOfflineBloc
     extends MockBloc<EnrollmentOfflineEvent, EnrollmentOfflineState>
@@ -128,6 +133,14 @@ class AssistantHarness {
     );
     final unregister = registerInertStudentPhotoModule();
     addTearDown(unregister);
+    // Les réductions de l'étape Frais (D2) : aucune offerte.
+    final grants = MockAssistantGrants();
+    when(grants.grantable).thenAnswer((_) async => const Right([]));
+    when(
+      () => grants.grantedFor(any()),
+    ).thenAnswer((_) async => const Right([]));
+    getIt.registerFactory(() => ReductionSelectionCubit(grants));
+    addTearDown(() => getIt.unregister<ReductionSelectionCubit>());
     await cubit.start(launch, assistantYear);
     final router = GoRouter(
       routes: [

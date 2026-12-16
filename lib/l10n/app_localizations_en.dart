@@ -32975,4 +32975,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String asstTargetRecapNoFees(String year) {
     return 'Year $year · no fee set for this class';
   }
+
+  @override
+  String get asstFeesDueHint => 'enrollment fees';
+
+  @override
+  String asstReviewBorn(String date, String place, String nationality) {
+    return 'Born on $date in $place · $nationality';
+  }
+
+  @override
+  String get asstReviewNoGuardian =>
+      'No guardian: no payment reminders, no parent portal.';
+
+  @override
+  String get asstReviewAttachmentsTitle => 'Attachments';
+
+  @override
+  String get asstReviewToCompleteLabel => 'File “to complete”:';
+
+  @override
+  String asstReviewToCompleteRest(String list) {
+    return 'missing $list. You can confirm now: the student joins the headcount and is billed normally.';
+  }
 }

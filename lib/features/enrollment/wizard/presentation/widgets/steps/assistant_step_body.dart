@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/address/assistant_address_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/attachments/assistant_attachments_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/fees/assistant_fees_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/review/assistant_review_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_step_hooks.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/guardians/assistant_guardians_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/assistant_identity_step.dart';
@@ -21,6 +24,8 @@ class AssistantStepBody extends StatelessWidget {
     AssistantStep.previousYear => const AssistantPreviousStep(),
     AssistantStep.target => const AssistantTargetStep(),
     AssistantStep.guardians => AssistantGuardiansStep(hooks: hooks),
-    _ => const SizedBox.shrink(),
+    AssistantStep.attachments => const AssistantAttachmentsStep(),
+    AssistantStep.fees => const AssistantFeesStep(),
+    AssistantStep.review => const AssistantReviewStep(),
   };
 }

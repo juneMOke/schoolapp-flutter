@@ -2718,6 +2718,10 @@ class AppDimensions {
   static const asstChoiceBorderOn = 2.0;
   static const asstChoiceBorderOff = 1.0;
 
+  /// Barre de part d'un frais dans le détail de l'année.
+  static const asstFeeBarWidth = 180.0;
+  static const asstFeeBarHeight = 6.0;
+
   /// Le point de [SaveStateIndicator].
   static const saveStateDot = 8.0;
 }

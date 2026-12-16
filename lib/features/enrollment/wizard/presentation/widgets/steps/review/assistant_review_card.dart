@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// Une carte de Vérifier : l'étape, ce qui a été saisi, et « Modifier » —
+/// ou « Compléter » quand l'étape laisse un manque au dossier.
+class AssistantReviewCard extends StatelessWidget {
+  final AssistantStep step;
+  final String title;
+  final List<String> lines;
+  final bool toComplete;
+  final VoidCallback onEdit;
+
+  /// La première ligne en gras (le nom, la classe).
+  final bool strongFirst;
+
+  const AssistantReviewCard({
+    super.key,
+    required this.step,
+    required this.title,
+    required this.lines,
+    required this.toComplete,
+    required this.onEdit,
+    this.strongFirst = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Container(
+      decoration: BoxDecoration(
+        color: toComplete
+            ? AppColors.orDoux.withValues(alpha: 0.08)
+            : AppColors.surfaceRaised,
+        borderRadius: AppRadius.brMd,
+        border: Border.all(color: AppColors.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(width: AppDimensions.asstStepTrack, color: step.tone),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          step.icon,
+                          size: AppDimensions.asstStepGlyph,
+                          color: step.tone,
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Text(
+                            title,
+                            style: AppTypography.titleSmall.copyWith(
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: onEdit,
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: step.tone,
+                            side: BorderSide(color: step.tone),
+                            shape: const StadiumBorder(),
+                            minimumSize: const Size(
+                              0,
+                              AppDimensions.minTouchTarget,
+                            ),
+                          ),
+                          icon: const Icon(
+                            Icons.edit_outlined,
+                            size: AppDimensions.asstStepGlyphCompact,
+                          ),
+                          label: Text(
+                            toComplete
+                                ? l10n.asstReviewComplete
+                                : l10n.asstReviewEdit,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    for (final (i, line) in lines.indexed)
+                      Text(
+                        line,
+                        style: AppTypography.bodyMedium.copyWith(
+                          color: AppColors.textPrimary,
+                          fontWeight: strongFirst && i == 0
+                              ? FontWeight.w700
+                              : null,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
