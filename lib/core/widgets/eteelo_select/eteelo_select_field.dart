@@ -135,7 +135,11 @@ class EteeloSelectField extends StatelessWidget {
                                   : FormFieldTypography.value(context))
                               .copyWith(
                                 color: valueColor,
-                                fontWeight: isAlerting ? FontWeight.w600 : null,
+                                // Règle commune (recette 15/12) : la valeur
+                                // choisie en gras, le texte d'attente non.
+                                fontWeight: isAlerting || selectedLabel != null
+                                    ? FontWeight.w600
+                                    : null,
                               ),
                     ),
               ),

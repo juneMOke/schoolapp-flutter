@@ -47,6 +47,11 @@ class AppColors {
   static const surfaceAlt = papier;
   static const surfaceCool = Color(0xFFF1F5F3);
   static const surfaceRaised = Color(0xFFFFFFFF);
+
+  /// Pastille d'un code (matricule) : gris froid de la maquette v2, qui se
+  /// détache sur une ligne claire comme sur une ligne éclairée (pêche).
+  static const codeChipSurface = Color(0xFFEFF3F6);
+  static const codeChipBorder = Color(0xFFD0D9E0);
   static const surfaceDark = bleuProfond;
   static const border = Color(0xFFE3DFD2);
   static const borderStrong = Color(0xFFC9C3B0);
@@ -1130,6 +1135,9 @@ class AppColors {
 
   /// La médaille d'or du podium.
   static const rtbGold = Color(0xFFC8962E);
+
+  /// « Désactiver (n) » sur la barre de sélection (Première inscription v2).
+  static const feSelectionGold = absenceReasonGold;
   static const rtbGoldFrom = Color(0xFFFBF1DC);
   static const rtbGoldTo = Color(0xFFF3DDAE);
 

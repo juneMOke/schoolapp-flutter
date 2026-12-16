@@ -52,6 +52,10 @@ class CashReportViewer extends StatefulWidget {
   /// se monte pas en test widget.
   final Widget Function(CashReportFile file)? pdfPreviewBuilder;
 
+  /// Un seul format existe pour ce document (fiches en série, Excel d'une
+  /// sélection) : la bascule PDF | Excel n'est pas montrée. Faux par défaut.
+  final bool singleFormat;
+
   const CashReportViewer({
     super.key,
     required this.reportId,
@@ -62,6 +66,7 @@ class CashReportViewer extends StatefulWidget {
     this.subtitleBuilder,
     this.errorBuilder,
     this.pdfPreviewBuilder,
+    this.singleFormat = false,
   }) : assert(repository != null || loader != null);
 
   @override
@@ -162,30 +167,31 @@ class _CashReportViewerState extends State<CashReportViewer> {
                     : widget.reportId),
             onClose: () => Navigator.of(context).maybePop(),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: SegmentedTabFilter<CashReportFormat>(
-                style: TreasuryTones.filter,
-                semanticsLabel: l10n.treasuryReportFormat,
-                selected: _format,
-                onSelected: _switch,
-                options: [
-                  SegmentedTabOption(
-                    label: l10n.treasuryReportPdf,
-                    value: CashReportFormat.pdf,
-                    icon: Icons.description_outlined,
-                  ),
-                  SegmentedTabOption(
-                    label: l10n.treasuryReportExcel,
-                    value: CashReportFormat.xlsx,
-                    icon: Icons.grid_on,
-                  ),
-                ],
+          if (!widget.singleFormat)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SegmentedTabFilter<CashReportFormat>(
+                  style: TreasuryTones.filter,
+                  semanticsLabel: l10n.treasuryReportFormat,
+                  selected: _format,
+                  onSelected: _switch,
+                  options: [
+                    SegmentedTabOption(
+                      label: l10n.treasuryReportPdf,
+                      value: CashReportFormat.pdf,
+                      icon: Icons.description_outlined,
+                    ),
+                    SegmentedTabOption(
+                      label: l10n.treasuryReportExcel,
+                      value: CashReportFormat.xlsx,
+                      icon: Icons.grid_on,
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
           if (provisional)
             Container(
               margin: const EdgeInsets.fromLTRB(

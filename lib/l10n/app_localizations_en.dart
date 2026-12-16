@@ -2834,10 +2834,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchStudents => 'Search Students';
 
   @override
-  String get searchFormSubtitleFirstRegistration =>
-      'Filter the enrollments list';
-
-  @override
   String get reRegistrationSearchHint =>
       'Find a student or a class from the previous year to re-enroll';
 
@@ -2888,9 +2884,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get preRegistrationSearchInvitationMessage =>
       'Fill the form above then click Search to display requests.';
-
-  @override
-  String get firstRegistrationSearchLevelPlaceholder => 'Choose a cycle';
 
   @override
   String get firstName => 'First Name';
@@ -3083,9 +3076,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enrollmentUnknownStudent => 'Student not specified';
-
-  @override
-  String get firstRegistrationNewEnrollmentAction => 'New enrollment';
 
   @override
   String get enrollmentDetailLoadingTitle => 'Loading enrollment file';
@@ -15697,34 +15687,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suspensionStartSelection => 'Deactivate students';
 
   @override
-  String suspensionSelectionCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count students selected',
-      one: '1 student selected',
-      zero: 'Select the students to deactivate',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get suspensionSelectionHint =>
-      'Only completed files can be deactivated.';
-
-  @override
-  String get suspensionSelectAllPage => 'Select all (page)';
-
-  @override
-  String get suspensionUnselectAllPage => 'Unselect all (page)';
-
-  @override
   String get suspensionCancel => 'Cancel';
-
-  @override
-  String suspensionConfirmSelection(int count) {
-    return 'Deactivate ($count)';
-  }
 
   @override
   String suspensionSelectStudent(String name) {
@@ -15755,7 +15718,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suspensionDialogInfoBody =>
-      'The student leaves the roll calls, grade entry, billing and debt recovery. Their file, grades and payments are kept, and they can be reactivated at any time.';
+      'The student leaves the roll calls, grade entry and future billing. The file, grades and payments already recorded are kept — reactivation is possible at any time.';
 
   @override
   String get suspensionReasonLabel => 'Reason (optional)';
@@ -15899,7 +15862,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suspensionBannerEffects =>
-      'Hidden from roll calls, grade entry, billing and debt recovery.';
+      'Hidden from roll calls, grade entry and future billing.';
 
   @override
   String get suspensionBannerRefused =>
@@ -26198,25 +26161,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'To complete — no guardian provided';
 
   @override
-  String get listIncompleteShortcut => 'Incomplete records';
-
-  @override
-  String get listDeactivatedOnly => 'Deactivated only';
-
-  @override
-  String get listByClassroom => 'By class';
-
-  @override
-  String get listAllClassrooms => 'All';
-
-  @override
-  String get listUnassignedClassroom => 'Not assigned';
-
-  @override
-  String get listIncompleteBilledNote =>
-      'These students are enrolled and billed as usual.';
-
-  @override
   String get listColumnClassroom => 'Class';
 
   @override
@@ -31231,9 +31175,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'One file can miss several pieces of information: the numbers do not add up.';
 
   @override
-  String get listDraftsShortcut => 'Drafts to finish';
-
-  @override
   String get insTdbClassesTitle => 'Headcount by class';
 
   @override
@@ -31940,4 +31881,517 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get insTdbRePendingExportRef => 'Students to follow up';
+
+  @override
+  String get feTitle => 'First enrollment';
+
+  @override
+  String feSchoolYear(String year) {
+    return 'School year $year';
+  }
+
+  @override
+  String get feNewEnrollment => 'New enrollment';
+
+  @override
+  String get feSearchTitle => 'Find a student';
+
+  @override
+  String get feSearchSubtitle =>
+      'By cycle and level, then last name, middle name and first name. Press Enter to search.';
+
+  @override
+  String get feCycle => 'Cycle';
+
+  @override
+  String get feAllCycles => 'All cycles';
+
+  @override
+  String get feLevel => 'Level';
+
+  @override
+  String get feAllLevels => 'All levels';
+
+  @override
+  String get feDossier => 'File';
+
+  @override
+  String get feAllDossiers => 'All files';
+
+  @override
+  String get feDossierDraft => 'Draft';
+
+  @override
+  String get feDossierComplete => 'Complete';
+
+  @override
+  String get feDossierIncomplete => 'To complete';
+
+  @override
+  String get feDossierWithoutGuardian => 'No guardian';
+
+  @override
+  String get feDossierDeactivated => 'Deactivated';
+
+  @override
+  String get feLastName => 'Last name';
+
+  @override
+  String get feSurname => 'Middle name';
+
+  @override
+  String get feFirstName => 'First name';
+
+  @override
+  String get feSearchAction => 'Search';
+
+  @override
+  String get feMoreCriteria => 'Student ID, enrollment period';
+
+  @override
+  String get feLessCriteria => 'Fewer criteria';
+
+  @override
+  String get feMatricule => 'Student ID';
+
+  @override
+  String get feEnrolled => 'Enrolled';
+
+  @override
+  String get fePeriodYear => 'Whole year';
+
+  @override
+  String get fePeriodWeek => 'This week';
+
+  @override
+  String get fePeriodDay => 'Today';
+
+  @override
+  String get feCriteria => 'Criteria:';
+
+  @override
+  String get feClearAll => 'Clear all';
+
+  @override
+  String feChip(String label, String value) {
+    return '$label $value';
+  }
+
+  @override
+  String feChipRemove(String label) {
+    return 'Remove the $label criterion';
+  }
+
+  @override
+  String get feLists => 'Lists';
+
+  @override
+  String get feList => 'List';
+
+  @override
+  String get feListAll => 'All students';
+
+  @override
+  String get feListDrafts => 'Drafts to finish';
+
+  @override
+  String get feListComplete => 'Complete files';
+
+  @override
+  String get feListIncomplete => 'Files to complete';
+
+  @override
+  String get feListWithoutGuardian => 'No guardian';
+
+  @override
+  String get feListDeactivated => 'Deactivated';
+
+  @override
+  String get feGapGuardian => 'Guardian';
+
+  @override
+  String get feGapAddress => 'Address';
+
+  @override
+  String get feGapPreviousYear => 'Previous year';
+
+  @override
+  String get feGapFirstName => 'First name';
+
+  @override
+  String get feListsFooter =>
+      'Files to complete are enrolled and billed as usual.';
+
+  @override
+  String feListWithCount(String label, String count) {
+    return '$label · $count';
+  }
+
+  @override
+  String feStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+      zero: '0 students',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feMatchCount(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students of $total',
+      one: '1 student of $total',
+      zero: '0 students of $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feSearching => 'Searching…';
+
+  @override
+  String get feListDraftsHint => 'enrollments started, not yet confirmed';
+
+  @override
+  String get feListIncompleteHint => 'enrolled and billed as usual';
+
+  @override
+  String get feNewestFirst => 'Most recent first';
+
+  @override
+  String get feViewList => 'List';
+
+  @override
+  String get feViewByLevel => 'By class';
+
+  @override
+  String get feSortBy => 'Sort by';
+
+  @override
+  String get feSortNewest => 'Most recent';
+
+  @override
+  String get feSortMatricule => 'Student ID';
+
+  @override
+  String get feSortName => 'Name';
+
+  @override
+  String get feSortClassroom => 'Class';
+
+  @override
+  String get feSearchExpand => 'Expand the search';
+
+  @override
+  String get feSearchCollapse => 'Collapse the search';
+
+  @override
+  String get feColMatricule => 'Student ID';
+
+  @override
+  String get feColStudentClass => 'Student · class';
+
+  @override
+  String get feColStudentFull => 'Student · ID · class';
+
+  @override
+  String get feColStudent => 'Student';
+
+  @override
+  String get feColClassroom => 'Class';
+
+  @override
+  String get feColGuardian => 'Guardian';
+
+  @override
+  String get feColDossier => 'File';
+
+  @override
+  String get feColFees => 'Fees for the year';
+
+  @override
+  String get feColActions => 'Actions';
+
+  @override
+  String get feGirl => 'Girl';
+
+  @override
+  String get feBoy => 'Boy';
+
+  @override
+  String feAge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feFirstNameMissing => 'first name to complete';
+
+  @override
+  String get feNoClassroom => 'No level chosen';
+
+  @override
+  String feDraftStep(int step, int total) {
+    return 'Draft · step $step/$total';
+  }
+
+  @override
+  String get feStartedToday => 'started today';
+
+  @override
+  String get feStartedYesterday => 'started yesterday';
+
+  @override
+  String feStartedDaysAgo(int count) {
+    return 'started $count days ago';
+  }
+
+  @override
+  String get feResume => 'Resume';
+
+  @override
+  String get fePrintSheet => 'Print the enrollment form';
+
+  @override
+  String get feDeactivate => 'Deactivate the student';
+
+  @override
+  String get feSeeFile => 'Open the file';
+
+  @override
+  String get feAlreadyDeactivated => 'Student deactivated';
+
+  @override
+  String feSelectRow(String name) {
+    return 'Select $name';
+  }
+
+  @override
+  String get feSelectPage => 'Select all on this page';
+
+  @override
+  String fePageRange(String from, String to, String total) {
+    return '$from–$to of $total';
+  }
+
+  @override
+  String get feEmptyTitle => 'No student enrolled yet';
+
+  @override
+  String get feEmptyBody =>
+      'Start with a first enrollment: the wizard guides you step by step.';
+
+  @override
+  String get feNoMatchTitle => 'No student matches';
+
+  @override
+  String get feNoMatchBodyIdentity =>
+      'Check the student ID or the spelling. If the student is not registered yet, enroll them.';
+
+  @override
+  String get feNoMatchBodyOther => 'Remove a criterion or choose another list.';
+
+  @override
+  String get feEnrollThis => 'Enroll this student';
+
+  @override
+  String get feClearCriteria => 'Clear the criteria';
+
+  @override
+  String feGroupDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count drafts',
+      one: '1 draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feGroupIncomplete(int count) {
+    return '$count to complete';
+  }
+
+  @override
+  String feGroupWithoutGuardian(int count) {
+    return '$count without guardian';
+  }
+
+  @override
+  String feGroupToggle(String level, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$level: $_temp0';
+  }
+
+  @override
+  String feSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students selected',
+      one: '1 student selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feSelectionPrint => 'Print the forms';
+
+  @override
+  String feSelectionDeactivate(int count) {
+    return 'Deactivate ($count)';
+  }
+
+  @override
+  String get feSelectionCancel => 'Cancel';
+
+  @override
+  String get feSheetsTooMany => '100 forms at most per print';
+
+  @override
+  String get feSelectionExportTooMany => '500 students at most per export';
+
+  @override
+  String get feNeedsNetwork => 'Available online only';
+
+  @override
+  String feSheetsWaitingSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count forms are waiting for their enrollment to be sent',
+      one: '1 form is waiting for its enrollment to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feSheetsNotCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files still in progress cannot be printed',
+      one: '1 file still in progress cannot be printed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feSheetsTitle => 'Enrollment forms';
+
+  @override
+  String feSheetsReference(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count forms',
+      one: '1 form',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feExportTitle(String list) {
+    return 'First enrollment — $list';
+  }
+
+  @override
+  String get feExportSelectionTitle => 'First enrollment — selection';
+
+  @override
+  String get feExportReference => 'Student list';
+
+  @override
+  String feExportReferenceNumber(String number) {
+    return 'Document no. $number';
+  }
+
+  @override
+  String feExportNotIncluded(int count) {
+    return 'Drafts and enrollments not yet sent ($count) are not included';
+  }
+
+  @override
+  String get feDocRefusedTitle => 'No form was printed';
+
+  @override
+  String feDocRefusedBody(String names) {
+    return 'These files cannot be printed yet: $names. Remove them from the selection, then print again.';
+  }
+
+  @override
+  String get feDocBusyTitle => 'A document is already being prepared';
+
+  @override
+  String get feDocBusy => 'Wait a few seconds, then try again.';
+
+  @override
+  String get feDocNetworkTitle => 'No connection';
+
+  @override
+  String get feDocNetwork =>
+      'The document is prepared on the server: reconnect the tablet, then try again.';
+
+  @override
+  String get feDocUnauthorizedTitle => 'Session expired';
+
+  @override
+  String get feDocUnauthorized => 'Sign in again to prepare this document.';
+
+  @override
+  String get feDocForbiddenTitle => 'Access denied';
+
+  @override
+  String get feDocForbidden =>
+      'Your account is not allowed to produce this document.';
+
+  @override
+  String get feDocServerTitle => 'The document could not be prepared';
+
+  @override
+  String get feDocServer =>
+      'The server did not respond as expected. Try again in a moment.';
+
+  @override
+  String feDocIncident(String code) {
+    return 'Reference: $code';
+  }
+
+  @override
+  String get feDeactivateInProgress =>
+      'File still in progress: it can be deactivated once completed';
+
+  @override
+  String get feReadFailedTitle => 'The list could not be read';
+
+  @override
+  String get feReadFailed =>
+      'The tablet could not read its enrollments. Try again; if it persists, restart the app.';
+
+  @override
+  String feSelectionUnsentNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enrollments not yet sent may be missing',
+      one: '1 enrollment not yet sent may be missing',
+    );
+    return '$_temp0';
+  }
 }

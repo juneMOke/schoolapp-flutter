@@ -27,7 +27,7 @@ import 'package:school_app_flutter/features/documents/presentation/pages/documen
 import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_feature_scope.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/dashboard_v2/ins_tdb_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/dashboard_v2/ins_tdb_scope.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/first_registration_page.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/re_registrations_page.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_dashboard_page.dart';
@@ -107,7 +107,7 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.premiereInscriptionId:
         return const EnrollmentFeatureScope(
           key: ValueKey(MenuConstants.premiereInscriptionId),
-          child: FirstRegistrationPage(),
+          child: FirstEnrollmentPage(),
         );
       // Key distinct par sous-menu : sans elle, Flutter réutilise le même
       // Element quand DEUX cas de ce switch rendent le même type de scope au

@@ -382,6 +382,73 @@ class AppDimensions {
   static const enrollmentBannerGaugeLabel = 13.0;
 
   // Tableau de bord Inscriptions v2 · « À traiter » (spec §4.5 B).
+  // ── Première inscription v2 ──
+  static const feBannerTitle = 30.0;
+  static const feBannerTitleCompact = 24.0;
+  static const feBannerIcon = 48.0;
+  static const feBannerGlyph = 22.0;
+  static const feBannerIconRadius = 14.0;
+  static const feAvatar = 36.0;
+  static const feDimmed = 0.55;
+  static const feColCheck = minTouchTarget;
+
+  /// Carte téléphone : largeur gardée au dossier avant que ses gestes ne
+  /// passent dessous.
+  static const feCardDossierMin = 160.0;
+
+  /// Première inscription v2 : carré visible d'une action de ligne
+  /// (maquette), dans une cible tactile de 48 dp.
+  static const feRowActionSquare = 36.0;
+
+  /// La barre de sélection flotte au-dessus de la liste qui défile.
+  static const feSelectionBarElevation = 6.0;
+  static const feSelectionBarRadius = 12.0;
+
+  /// Ce qu'un élément collé en haut laisse à la barre de sélection (sa
+  /// marge, ses 64 dp sur une ligne, un écart).
+  static const feSelectionBarClearance = 88.0;
+
+  /// Liseré d'une ligne de tableau marquée (élève coché).
+  static const tableRowAccentWidth = 3.0;
+
+  /// Un matricule entier (« ETL-P5-00021 ») dans sa pastille.
+  static const feColMatricule = 136.0;
+  // Classe et Frais étroites, comme la maquette : leurs colonnes tiennent
+  // dès un tableau de 1060 (recette 15/12).
+  static const feColClassroom = 116.0;
+  static const feColGuardian = 144.0;
+  static const feColDossier = 156.0;
+
+  /// Ce que la colonne Élève garde avant que Classe, Tuteur et Dossier ne
+  /// s'élargissent, et la croissance maximale de chacune (recette 15/12 :
+  /// la place se répartit au lieu de rester au seul nom).
+  static const feColStudentIdeal = 340.0;
+  static const feColGrowMax = 160.0;
+
+  /// Trois cibles de 48 (carrés de 36 accolés) et la marge de la cellule.
+  static const feColActions = 160.0;
+  static const feTableMinWidth = 720.0;
+  static const feTableCompactMinWidth = 520.0;
+
+  // ── Liste de filtres verticale (FilterListNav, Première inscription v2) ──
+  /// Voile clair d'un bouton secondaire sur bandeau kuba.
+  static const kubaBannerActionVeil = 0.08;
+
+  /// Encre d'un bouton de bandeau grisé.
+  static const kubaBannerActionDisabled = 0.45;
+  static const kubaBannerActionIcon = 18.0;
+
+  static const filterNavWidth = 264.0;
+  static const filterNavRowMin = minTouchTarget;
+  static const filterNavIcon = 32.0;
+  static const filterNavGlyph = 16.0;
+  static const filterNavAccent = 3.0;
+  static const filterNavRowRadius = 12.0;
+  static const filterNavSubIndent = 44.0;
+  static const filterNavCountMin = 30.0;
+  static const filterNavCountPadV = 2.0;
+  static const filterNavPastilleAlpha = 0.12;
+  static const filterNavCountAlpha = 0.1;
   static const insTdbPointMinWidth = 340.0;
   static const insTdbPointIcon = 40.0;
   static const insTdbPointGlyph = 20.0;

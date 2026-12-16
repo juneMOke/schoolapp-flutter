@@ -4376,12 +4376,6 @@ abstract class AppLocalizations {
   /// **'Search Students'**
   String get searchStudents;
 
-  /// No description provided for @searchFormSubtitleFirstRegistration.
-  ///
-  /// In en, this message translates to:
-  /// **'Filter the enrollments list'**
-  String get searchFormSubtitleFirstRegistration;
-
   /// No description provided for @reRegistrationSearchHint.
   ///
   /// In en, this message translates to:
@@ -4465,12 +4459,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fill the form above then click Search to display requests.'**
   String get preRegistrationSearchInvitationMessage;
-
-  /// No description provided for @firstRegistrationSearchLevelPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a cycle'**
-  String get firstRegistrationSearchLevelPlaceholder;
 
   /// No description provided for @firstName.
   ///
@@ -4783,12 +4771,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Student not specified'**
   String get enrollmentUnknownStudent;
-
-  /// No description provided for @firstRegistrationNewEnrollmentAction.
-  ///
-  /// In en, this message translates to:
-  /// **'New enrollment'**
-  String get firstRegistrationNewEnrollmentAction;
 
   /// No description provided for @enrollmentDetailLoadingTitle.
   ///
@@ -24746,41 +24728,11 @@ abstract class AppLocalizations {
   /// **'Deactivate students'**
   String get suspensionStartSelection;
 
-  /// No description provided for @suspensionSelectionCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{Select the students to deactivate} =1{1 student selected} other{{count} students selected}}'**
-  String suspensionSelectionCount(int count);
-
-  /// No description provided for @suspensionSelectionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Only completed files can be deactivated.'**
-  String get suspensionSelectionHint;
-
-  /// No description provided for @suspensionSelectAllPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Select all (page)'**
-  String get suspensionSelectAllPage;
-
-  /// No description provided for @suspensionUnselectAllPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Unselect all (page)'**
-  String get suspensionUnselectAllPage;
-
   /// No description provided for @suspensionCancel.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get suspensionCancel;
-
-  /// No description provided for @suspensionConfirmSelection.
-  ///
-  /// In en, this message translates to:
-  /// **'Deactivate ({count})'**
-  String suspensionConfirmSelection(int count);
 
   /// No description provided for @suspensionSelectStudent.
   ///
@@ -24809,7 +24761,7 @@ abstract class AppLocalizations {
   /// No description provided for @suspensionDialogInfoBody.
   ///
   /// In en, this message translates to:
-  /// **'The student leaves the roll calls, grade entry, billing and debt recovery. Their file, grades and payments are kept, and they can be reactivated at any time.'**
+  /// **'The student leaves the roll calls, grade entry and future billing. The file, grades and payments already recorded are kept — reactivation is possible at any time.'**
   String get suspensionDialogInfoBody;
 
   /// No description provided for @suspensionReasonLabel.
@@ -24969,7 +24921,7 @@ abstract class AppLocalizations {
   /// No description provided for @suspensionBannerEffects.
   ///
   /// In en, this message translates to:
-  /// **'Hidden from roll calls, grade entry, billing and debt recovery.'**
+  /// **'Hidden from roll calls, grade entry and future billing.'**
   String get suspensionBannerEffects;
 
   /// No description provided for @suspensionBannerRefused.
@@ -39802,42 +39754,6 @@ abstract class AppLocalizations {
   /// **'To complete — no guardian provided'**
   String get summaryToCompleteNoGuardian;
 
-  /// No description provided for @listIncompleteShortcut.
-  ///
-  /// In en, this message translates to:
-  /// **'Incomplete records'**
-  String get listIncompleteShortcut;
-
-  /// No description provided for @listDeactivatedOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Deactivated only'**
-  String get listDeactivatedOnly;
-
-  /// No description provided for @listByClassroom.
-  ///
-  /// In en, this message translates to:
-  /// **'By class'**
-  String get listByClassroom;
-
-  /// No description provided for @listAllClassrooms.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get listAllClassrooms;
-
-  /// No description provided for @listUnassignedClassroom.
-  ///
-  /// In en, this message translates to:
-  /// **'Not assigned'**
-  String get listUnassignedClassroom;
-
-  /// No description provided for @listIncompleteBilledNote.
-  ///
-  /// In en, this message translates to:
-  /// **'These students are enrolled and billed as usual.'**
-  String get listIncompleteBilledNote;
-
   /// No description provided for @listColumnClassroom.
   ///
   /// In en, this message translates to:
@@ -46829,12 +46745,6 @@ abstract class AppLocalizations {
   /// **'One file can miss several pieces of information: the numbers do not add up.'**
   String get insTdbMissingNote;
 
-  /// No description provided for @listDraftsShortcut.
-  ///
-  /// In en, this message translates to:
-  /// **'Drafts to finish'**
-  String get listDraftsShortcut;
-
   /// No description provided for @insTdbClassesTitle.
   ///
   /// In en, this message translates to:
@@ -47920,6 +47830,786 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Students to follow up'**
   String get insTdbRePendingExportRef;
+
+  /// No description provided for @feTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First enrollment'**
+  String get feTitle;
+
+  /// No description provided for @feSchoolYear.
+  ///
+  /// In en, this message translates to:
+  /// **'School year {year}'**
+  String feSchoolYear(String year);
+
+  /// No description provided for @feNewEnrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'New enrollment'**
+  String get feNewEnrollment;
+
+  /// No description provided for @feSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a student'**
+  String get feSearchTitle;
+
+  /// No description provided for @feSearchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By cycle and level, then last name, middle name and first name. Press Enter to search.'**
+  String get feSearchSubtitle;
+
+  /// No description provided for @feCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get feCycle;
+
+  /// No description provided for @feAllCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'All cycles'**
+  String get feAllCycles;
+
+  /// No description provided for @feLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get feLevel;
+
+  /// No description provided for @feAllLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'All levels'**
+  String get feAllLevels;
+
+  /// No description provided for @feDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get feDossier;
+
+  /// No description provided for @feAllDossiers.
+  ///
+  /// In en, this message translates to:
+  /// **'All files'**
+  String get feAllDossiers;
+
+  /// No description provided for @feDossierDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get feDossierDraft;
+
+  /// No description provided for @feDossierComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get feDossierComplete;
+
+  /// No description provided for @feDossierIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get feDossierIncomplete;
+
+  /// No description provided for @feDossierWithoutGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian'**
+  String get feDossierWithoutGuardian;
+
+  /// No description provided for @feDossierDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get feDossierDeactivated;
+
+  /// No description provided for @feLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get feLastName;
+
+  /// No description provided for @feSurname.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle name'**
+  String get feSurname;
+
+  /// No description provided for @feFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get feFirstName;
+
+  /// No description provided for @feSearchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get feSearchAction;
+
+  /// No description provided for @feMoreCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'Student ID, enrollment period'**
+  String get feMoreCriteria;
+
+  /// No description provided for @feLessCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer criteria'**
+  String get feLessCriteria;
+
+  /// No description provided for @feMatricule.
+  ///
+  /// In en, this message translates to:
+  /// **'Student ID'**
+  String get feMatricule;
+
+  /// No description provided for @feEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get feEnrolled;
+
+  /// No description provided for @fePeriodYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole year'**
+  String get fePeriodYear;
+
+  /// No description provided for @fePeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get fePeriodWeek;
+
+  /// No description provided for @fePeriodDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get fePeriodDay;
+
+  /// No description provided for @feCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'Criteria:'**
+  String get feCriteria;
+
+  /// No description provided for @feClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get feClearAll;
+
+  /// No description provided for @feChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {value}'**
+  String feChip(String label, String value);
+
+  /// No description provided for @feChipRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the {label} criterion'**
+  String feChipRemove(String label);
+
+  /// No description provided for @feLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists'**
+  String get feLists;
+
+  /// No description provided for @feList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get feList;
+
+  /// No description provided for @feListAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All students'**
+  String get feListAll;
+
+  /// No description provided for @feListDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts to finish'**
+  String get feListDrafts;
+
+  /// No description provided for @feListComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete files'**
+  String get feListComplete;
+
+  /// No description provided for @feListIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Files to complete'**
+  String get feListIncomplete;
+
+  /// No description provided for @feListWithoutGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian'**
+  String get feListWithoutGuardian;
+
+  /// No description provided for @feListDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get feListDeactivated;
+
+  /// No description provided for @feGapGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get feGapGuardian;
+
+  /// No description provided for @feGapAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get feGapAddress;
+
+  /// No description provided for @feGapPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get feGapPreviousYear;
+
+  /// No description provided for @feGapFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get feGapFirstName;
+
+  /// No description provided for @feListsFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Files to complete are enrolled and billed as usual.'**
+  String get feListsFooter;
+
+  /// No description provided for @feListWithCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · {count}'**
+  String feListWithCount(String label, String count);
+
+  /// No description provided for @feStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 students} =1{1 student} other{{count} students}}'**
+  String feStudents(int count);
+
+  /// No description provided for @feMatchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 students of {total}} =1{1 student of {total}} other{{count} students of {total}}}'**
+  String feMatchCount(int count, String total);
+
+  /// No description provided for @feSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching…'**
+  String get feSearching;
+
+  /// No description provided for @feListDraftsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'enrollments started, not yet confirmed'**
+  String get feListDraftsHint;
+
+  /// No description provided for @feListIncompleteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'enrolled and billed as usual'**
+  String get feListIncompleteHint;
+
+  /// No description provided for @feNewestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Most recent first'**
+  String get feNewestFirst;
+
+  /// No description provided for @feViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get feViewList;
+
+  /// No description provided for @feViewByLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get feViewByLevel;
+
+  /// No description provided for @feSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get feSortBy;
+
+  /// No description provided for @feSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Most recent'**
+  String get feSortNewest;
+
+  /// No description provided for @feSortMatricule.
+  ///
+  /// In en, this message translates to:
+  /// **'Student ID'**
+  String get feSortMatricule;
+
+  /// No description provided for @feSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get feSortName;
+
+  /// No description provided for @feSortClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get feSortClassroom;
+
+  /// No description provided for @feSearchExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand the search'**
+  String get feSearchExpand;
+
+  /// No description provided for @feSearchCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse the search'**
+  String get feSearchCollapse;
+
+  /// No description provided for @feColMatricule.
+  ///
+  /// In en, this message translates to:
+  /// **'Student ID'**
+  String get feColMatricule;
+
+  /// No description provided for @feColStudentClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Student · class'**
+  String get feColStudentClass;
+
+  /// No description provided for @feColStudentFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Student · ID · class'**
+  String get feColStudentFull;
+
+  /// No description provided for @feColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get feColStudent;
+
+  /// No description provided for @feColClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get feColClassroom;
+
+  /// No description provided for @feColGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get feColGuardian;
+
+  /// No description provided for @feColDossier.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get feColDossier;
+
+  /// No description provided for @feColFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees for the year'**
+  String get feColFees;
+
+  /// No description provided for @feColActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get feColActions;
+
+  /// No description provided for @feGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get feGirl;
+
+  /// No description provided for @feBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get feBoy;
+
+  /// No description provided for @feAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String feAge(int count);
+
+  /// No description provided for @feFirstNameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'first name to complete'**
+  String get feFirstNameMissing;
+
+  /// No description provided for @feNoClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'No level chosen'**
+  String get feNoClassroom;
+
+  /// No description provided for @feDraftStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft · step {step}/{total}'**
+  String feDraftStep(int step, int total);
+
+  /// No description provided for @feStartedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'started today'**
+  String get feStartedToday;
+
+  /// No description provided for @feStartedYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'started yesterday'**
+  String get feStartedYesterday;
+
+  /// No description provided for @feStartedDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'started {count} days ago'**
+  String feStartedDaysAgo(int count);
+
+  /// No description provided for @feResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get feResume;
+
+  /// No description provided for @fePrintSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the enrollment form'**
+  String get fePrintSheet;
+
+  /// No description provided for @feDeactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate the student'**
+  String get feDeactivate;
+
+  /// No description provided for @feSeeFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the file'**
+  String get feSeeFile;
+
+  /// No description provided for @feAlreadyDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Student deactivated'**
+  String get feAlreadyDeactivated;
+
+  /// No description provided for @feSelectRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {name}'**
+  String feSelectRow(String name);
+
+  /// No description provided for @feSelectPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all on this page'**
+  String get feSelectPage;
+
+  /// No description provided for @fePageRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total}'**
+  String fePageRange(String from, String to, String total);
+
+  /// No description provided for @feEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No student enrolled yet'**
+  String get feEmptyTitle;
+
+  /// No description provided for @feEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a first enrollment: the wizard guides you step by step.'**
+  String get feEmptyBody;
+
+  /// No description provided for @feNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches'**
+  String get feNoMatchTitle;
+
+  /// No description provided for @feNoMatchBodyIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the student ID or the spelling. If the student is not registered yet, enroll them.'**
+  String get feNoMatchBodyIdentity;
+
+  /// No description provided for @feNoMatchBodyOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a criterion or choose another list.'**
+  String get feNoMatchBodyOther;
+
+  /// No description provided for @feEnrollThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Enroll this student'**
+  String get feEnrollThis;
+
+  /// No description provided for @feClearCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the criteria'**
+  String get feClearCriteria;
+
+  /// No description provided for @feGroupDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 draft} other{{count} drafts}}'**
+  String feGroupDrafts(int count);
+
+  /// No description provided for @feGroupIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to complete'**
+  String feGroupIncomplete(int count);
+
+  /// No description provided for @feGroupWithoutGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without guardian'**
+  String feGroupWithoutGuardian(int count);
+
+  /// No description provided for @feGroupToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'{level}: {count, plural, =1{1 student} other{{count} students}}'**
+  String feGroupToggle(String level, int count);
+
+  /// No description provided for @feSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student selected} other{{count} students selected}}'**
+  String feSelectedCount(int count);
+
+  /// No description provided for @feSelectionPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the forms'**
+  String get feSelectionPrint;
+
+  /// No description provided for @feSelectionDeactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate ({count})'**
+  String feSelectionDeactivate(int count);
+
+  /// No description provided for @feSelectionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get feSelectionCancel;
+
+  /// No description provided for @feSheetsTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'100 forms at most per print'**
+  String get feSheetsTooMany;
+
+  /// No description provided for @feSelectionExportTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'500 students at most per export'**
+  String get feSelectionExportTooMany;
+
+  /// No description provided for @feNeedsNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Available online only'**
+  String get feNeedsNetwork;
+
+  /// No description provided for @feSheetsWaitingSync.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 form is waiting for its enrollment to be sent} other{{count} forms are waiting for their enrollment to be sent}}'**
+  String feSheetsWaitingSync(int count);
+
+  /// No description provided for @feSheetsNotCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file still in progress cannot be printed} other{{count} files still in progress cannot be printed}}'**
+  String feSheetsNotCompleted(int count);
+
+  /// No description provided for @feSheetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment forms'**
+  String get feSheetsTitle;
+
+  /// No description provided for @feSheetsReference.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 form} other{{count} forms}}'**
+  String feSheetsReference(int count);
+
+  /// No description provided for @feExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First enrollment — {list}'**
+  String feExportTitle(String list);
+
+  /// No description provided for @feExportSelectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First enrollment — selection'**
+  String get feExportSelectionTitle;
+
+  /// No description provided for @feExportReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Student list'**
+  String get feExportReference;
+
+  /// No description provided for @feExportReferenceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Document no. {number}'**
+  String feExportReferenceNumber(String number);
+
+  /// No description provided for @feExportNotIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts and enrollments not yet sent ({count}) are not included'**
+  String feExportNotIncluded(int count);
+
+  /// No description provided for @feDocRefusedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No form was printed'**
+  String get feDocRefusedTitle;
+
+  /// No description provided for @feDocRefusedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These files cannot be printed yet: {names}. Remove them from the selection, then print again.'**
+  String feDocRefusedBody(String names);
+
+  /// No description provided for @feDocBusyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A document is already being prepared'**
+  String get feDocBusyTitle;
+
+  /// No description provided for @feDocBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a few seconds, then try again.'**
+  String get feDocBusy;
+
+  /// No description provided for @feDocNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get feDocNetworkTitle;
+
+  /// No description provided for @feDocNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'The document is prepared on the server: reconnect the tablet, then try again.'**
+  String get feDocNetwork;
+
+  /// No description provided for @feDocUnauthorizedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get feDocUnauthorizedTitle;
+
+  /// No description provided for @feDocUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to prepare this document.'**
+  String get feDocUnauthorized;
+
+  /// No description provided for @feDocForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied'**
+  String get feDocForbiddenTitle;
+
+  /// No description provided for @feDocForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not allowed to produce this document.'**
+  String get feDocForbidden;
+
+  /// No description provided for @feDocServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be prepared'**
+  String get feDocServerTitle;
+
+  /// No description provided for @feDocServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not respond as expected. Try again in a moment.'**
+  String get feDocServer;
+
+  /// No description provided for @feDocIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference: {code}'**
+  String feDocIncident(String code);
+
+  /// No description provided for @feDeactivateInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'File still in progress: it can be deactivated once completed'**
+  String get feDeactivateInProgress;
+
+  /// No description provided for @feReadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be read'**
+  String get feReadFailedTitle;
+
+  /// No description provided for @feReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The tablet could not read its enrollments. Try again; if it persists, restart the app.'**
+  String get feReadFailed;
+
+  /// No description provided for @feSelectionUnsentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 enrollment not yet sent may be missing} other{{count} enrollments not yet sent may be missing}}'**
+  String feSelectionUnsentNote(int count);
 }
 
 class _AppLocalizationsDelegate

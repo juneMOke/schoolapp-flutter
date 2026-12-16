@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
@@ -79,56 +80,96 @@ class EnrollmentDraftDao {
   Future<void> insertDraftEnrollment(
     EnrollmentLocalModel enrollment, {
     String? reopenEnrollmentId,
+    DraftStage? stage,
   }) async {
     await _db.transaction((txn) async {
-      if (reopenEnrollmentId != null) {
-        await reopenFinalizedDossier(
+      await _writeEnrollmentIn(txn, enrollment, reopenEnrollmentId);
+      if (stage != null) {
+        await _markStageIn(
           txn,
-          reopenEnrollmentId,
+          stage,
           nowMs: enrollment.updatedAt,
+          enrollmentId: enrollment.id,
         );
       }
-      final existing = await txn.query(
-        'enrollments',
-        columns: ['sync_status'],
-        where: 'id = ?',
-        whereArgs: [enrollment.id],
-        limit: 1,
-      );
-      if (existing.isEmpty) {
-        final map = enrollment.toMap()
-          ..['sync_status'] = SyncState.draft.dbValue
-          ..['medical_notes'] = _blankToNull(enrollment.medicalNotes);
-        await txn.insert('enrollments', map);
-        return;
-      }
-      await txn.update(
-        'enrollments',
-        {
-          'student_id': enrollment.studentId,
-          'enrollment_type': enrollment.enrollmentType,
-          'status': enrollment.status,
-          'academic_year_id': enrollment.academicYearId,
-          'enrollment_date': enrollment.enrollmentDate,
-          if (enrollment.schoolLevelId != null)
-            'school_level_id': enrollment.schoolLevelId,
-          if (enrollment.schoolLevelGroupId != null)
-            'school_level_group_id': enrollment.schoolLevelGroupId,
-          // **Omis = conservé, chaîne vide = vidé** — exactement la sémantique
-          // du serveur sur ce champ, et pour la même raison : la fiche santé
-          // peut avoir été seedée depuis le dossier N-1, et un appelant qui ne
-          // la saisit pas (le seed lui-même, une correction d'identité venue
-          // d'un chemin qui l'ignore) ne doit pas effacer des allergies sans
-          // que personne ne l'ait demandé. La vider reste possible, mais il
-          // faut le DIRE.
-          if (enrollment.medicalNotes != null)
-            'medical_notes': _blankToNull(enrollment.medicalNotes),
-          'updated_at': enrollment.updatedAt,
-        },
-        where: 'id = ? AND sync_status = ?',
-        whereArgs: [enrollment.id, SyncState.draft.dbValue],
-      );
     });
+  }
+
+  Future<void> _writeEnrollmentIn(
+    DatabaseExecutor txn,
+    EnrollmentLocalModel enrollment,
+    String? reopenEnrollmentId,
+  ) async {
+    if (reopenEnrollmentId != null) {
+      await reopenFinalizedDossier(
+        txn,
+        reopenEnrollmentId,
+        nowMs: enrollment.updatedAt,
+      );
+    }
+    final existing = await txn.query(
+      'enrollments',
+      columns: ['sync_status'],
+      where: 'id = ?',
+      whereArgs: [enrollment.id],
+      limit: 1,
+    );
+    if (existing.isEmpty) {
+      final map = enrollment.toMap()
+        ..['sync_status'] = SyncState.draft.dbValue
+        ..['medical_notes'] = _blankToNull(enrollment.medicalNotes);
+      await txn.insert('enrollments', map);
+      return;
+    }
+    await txn.update(
+      'enrollments',
+      {
+        'student_id': enrollment.studentId,
+        'enrollment_type': enrollment.enrollmentType,
+        'status': enrollment.status,
+        'academic_year_id': enrollment.academicYearId,
+        'enrollment_date': enrollment.enrollmentDate,
+        if (enrollment.schoolLevelId != null)
+          'school_level_id': enrollment.schoolLevelId,
+        if (enrollment.schoolLevelGroupId != null)
+          'school_level_group_id': enrollment.schoolLevelGroupId,
+        // **Omis = conservé, chaîne vide = vidé** — exactement la sémantique
+        // du serveur sur ce champ, et pour la même raison : la fiche santé
+        // peut avoir été seedée depuis le dossier N-1, et un appelant qui ne
+        // la saisit pas (le seed lui-même, une correction d'identité venue
+        // d'un chemin qui l'ignore) ne doit pas effacer des allergies sans
+        // que personne ne l'ait demandé. La vider reste possible, mais il
+        // faut le DIRE.
+        if (enrollment.medicalNotes != null)
+          'medical_notes': _blankToNull(enrollment.medicalNotes),
+        'updated_at': enrollment.updatedAt,
+      },
+      where: 'id = ? AND sync_status = ?',
+      whereArgs: [enrollment.id, SyncState.draft.dbValue],
+    );
+  }
+
+  /// Pose la dernière étape enregistrée d'un brouillon et, la première fois,
+  /// l'instant de son début (F1). Gardé sur `DRAFT` comme toute écriture
+  /// d'étape : un dossier confirmé n'a plus d'étape.
+  ///
+  /// [studentId] sert les étapes qui n'écrivent que l'élève (Adresse,
+  /// Tuteurs) : elles visent le brouillon de cet élève.
+  Future<void> _markStageIn(
+    DatabaseExecutor txn,
+    DraftStage stage, {
+    required int nowMs,
+    String? enrollmentId,
+    String? studentId,
+  }) async {
+    assert((enrollmentId == null) != (studentId == null));
+    await txn.rawUpdate(
+      'UPDATE enrollments SET draft_stage = ?, '
+      'draft_started_at = COALESCE(draft_started_at, ?) '
+      'WHERE ${enrollmentId != null ? 'id' : 'student_id'} = ? '
+      'AND sync_status = ?',
+      [stage.wire, nowMs, enrollmentId ?? studentId, SyncState.draft.dbValue],
+    );
   }
 
   /// Amorce un brouillon **complet** en une transaction (parcours RE/PRE : le
@@ -177,9 +218,23 @@ class EnrollmentDraftDao {
         student.toMap()..['sync_status'] = studentStatus,
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
+      // `INSERT OR REPLACE` réécrit la ligne entière : un re-seed (reprise
+      // d'un brouillon RE/PRE) garderait sinon une étape et un début effacés.
+      final previousDraft = existingEnrollment.isEmpty
+          ? null
+          : (await txn.query(
+              'enrollments',
+              columns: ['draft_stage', 'draft_started_at'],
+              where: 'id = ?',
+              whereArgs: [enrollment.id],
+              limit: 1,
+            )).first;
       await txn.insert(
         'enrollments',
-        enrollment.toMap()..['sync_status'] = SyncState.draft.dbValue,
+        enrollment.toMap()
+          ..['sync_status'] = SyncState.draft.dbValue
+          ..['draft_stage'] = previousDraft?['draft_stage']
+          ..['draft_started_at'] = previousDraft?['draft_started_at'] ?? nowMs,
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
       // RE/PRE : dédup fratrie silencieuse par téléphone (chemin historique,
@@ -253,6 +308,9 @@ class EnrollmentDraftDao {
         'sync_status': SyncState.draft.dbValue,
         'status': OfflineEnrollmentStatus.inProgress.apiValue,
         'updated_at': nowMs,
+        // Une correction est un nouveau brouillon : elle commence maintenant.
+        'draft_stage': null,
+        'draft_started_at': nowMs,
       },
       where: 'id = ?',
       whereArgs: [enrollmentId],
@@ -283,6 +341,7 @@ class EnrollmentDraftDao {
     Map<String, Object?> columns, {
     required int nowMs,
     String? reopenEnrollmentId,
+    DraftStage? stage,
   }) async {
     if (columns.isEmpty) return;
     await _db.transaction((txn) async {
@@ -295,6 +354,9 @@ class EnrollmentDraftDao {
         where: 'id = ? AND sync_status = ?',
         whereArgs: [studentId, SyncState.draft.dbValue],
       );
+      if (stage != null) {
+        await _markStageIn(txn, stage, nowMs: nowMs, studentId: studentId);
+      }
     });
   }
 
@@ -305,6 +367,7 @@ class EnrollmentDraftDao {
     Map<String, Object?> columns, {
     required int nowMs,
     String? reopenEnrollmentId,
+    DraftStage? stage,
   }) async {
     if (columns.isEmpty) return;
     await _db.transaction((txn) async {
@@ -317,6 +380,14 @@ class EnrollmentDraftDao {
         where: 'id = ? AND sync_status = ?',
         whereArgs: [enrollmentId, SyncState.draft.dbValue],
       );
+      if (stage != null) {
+        await _markStageIn(
+          txn,
+          stage,
+          nowMs: nowMs,
+          enrollmentId: enrollmentId,
+        );
+      }
     });
   }
 
@@ -337,17 +408,21 @@ class EnrollmentDraftDao {
     required int nowMs,
     bool enforcePhoneUniqueness = false,
     String? reopenEnrollmentId,
+    DraftStage? stage,
   }) async {
     await _db.transaction((txn) async {
       if (reopenEnrollmentId != null) {
         await reopenFinalizedDossier(txn, reopenEnrollmentId, nowMs: nowMs);
       }
-      return _replaceParentsIn(
+      await _replaceParentsIn(
         txn,
         studentId,
         parents,
         enforcePhoneUniqueness: enforcePhoneUniqueness,
       );
+      if (stage != null) {
+        await _markStageIn(txn, stage, nowMs: nowMs, studentId: studentId);
+      }
     });
   }
 

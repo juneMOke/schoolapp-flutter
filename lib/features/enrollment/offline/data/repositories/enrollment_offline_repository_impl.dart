@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/core/formatters/text_capitalization_formatters.dart';
 import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_line.dart';
@@ -228,6 +229,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
         updatedAt: now,
       ),
       reopenEnrollmentId: reopenEnrollmentId,
+      stage: DraftStage.identity,
     );
   });
 
@@ -252,6 +254,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       },
       nowMs: _now(),
       reopenEnrollmentId: reopenEnrollmentId,
+      stage: DraftStage.address,
     ),
   );
 
@@ -302,6 +305,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       },
       nowMs: _now(),
       reopenEnrollmentId: reopenEnrollmentId,
+      stage: DraftStage.previousYear,
     );
   });
 
@@ -320,6 +324,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       },
       nowMs: _now(),
       reopenEnrollmentId: reopenEnrollmentId,
+      stage: DraftStage.target,
     ),
   );
 
@@ -368,6 +373,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
         nowMs: now,
         enforcePhoneUniqueness: true,
         reopenEnrollmentId: reopenEnrollmentId,
+        stage: DraftStage.guardians,
       );
       return const Right(unit);
     } on ParentPhoneConflictException catch (e) {

@@ -35,6 +35,11 @@ class AppBreakpoints {
   /// l'ancien seuil de 1 024 les en privait.
   static const double sideBySideMin = 976.0;
 
+  /// Largeur de page dès laquelle une recherche de liste se montre dépliée ;
+  /// en deçà, repliée en une ligne et un bouton flottant « Nouveau »
+  /// apparaît (Première inscription v2, §4.1).
+  static const double searchUnfoldMin = 820.0;
+
   /// Le mois du calendrier scolaire passe en compact (traits sans texte,
   /// initiales des jours) sous cette largeur **reçue** (spec Calendrier §4.1).
   static const double calendarMonthCompactMax = dataTableCardsMax;
@@ -429,4 +434,13 @@ class AppBreakpoints {
 
   /// Palmarès : la colonne Mention de la grille n'apparaît qu'au-delà.
   static const double palmaresMentionColumnMin = 1240.0;
+
+  // Première inscription v2 : seuils de largeur du panneau de résultats.
+  /// Tête de résultats : sous cette largeur de panneau, Excel et PDF passent
+  /// sous le titre (img04).
+  static const feHeadOneRowMin = 480.0;
+
+  /// Largeur du tableau dès laquelle Classe et Frais ont leur colonne : la
+  /// maquette les sépare dès ~1060 (avant : 1240, recette du 15/12).
+  static const feTableSplitMin = 1060.0;
 }

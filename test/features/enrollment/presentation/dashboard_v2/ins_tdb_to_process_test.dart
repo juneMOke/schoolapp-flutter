@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/data/dashboard_v2/enrollment_overview_wire.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_overview.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
@@ -125,9 +126,12 @@ void main() {
     await tester.tap(find.text('Voir la réinscription'));
     await tester.tap(find.text('Voir les brouillons'));
     expect(opened, hasLength(3));
-    expect(opened[0], isA<InsTdbStudentsTarget>());
+    expect(
+      opened[0],
+      const InsTdbListTarget(FirstEnrollmentList.withoutGuardian),
+    );
     expect(opened[1], isA<InsTdbReenrollmentTarget>());
-    expect(opened[2], isA<InsTdbDraftsTarget>());
+    expect(opened[2], const InsTdbListTarget(FirstEnrollmentList.drafts));
   });
 
   testWidgets('un motif ouvre la liste filtrée sur lui (I3)', (tester) async {
@@ -142,8 +146,13 @@ void main() {
     );
     await tester.ensureVisible(find.text('Adresse'));
     await tester.tap(find.text('Adresse'));
-    final target = opened.single as InsTdbStudentsTarget;
-    expect(target.filter.missing, DossierGap.address);
+    expect(
+      opened.single,
+      const InsTdbListTarget(
+        FirstEnrollmentList.incomplete,
+        missing: DossierGap.address,
+      ),
+    );
   });
 
   testWidgets('rien à traiter : le panneau vert', (tester) async {

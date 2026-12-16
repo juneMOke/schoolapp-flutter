@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/banners/kuba_banner_action.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
@@ -11,7 +12,17 @@ import 'package:school_app_flutter/features/student_photo/presentation/widgets/p
 /// « Séance photo », dans la barre de résultats des listes d'inscription.
 /// Absent — pas désactivé — sans `student.photo.write`.
 class PhotoSessionButton extends StatelessWidget {
-  const PhotoSessionButton({super.key});
+  /// Posé sur un bandeau kuba (contour clair) ; faux par défaut.
+  final bool onBanner;
+
+  /// Pleine largeur (sous le titre d'un bandeau étroit).
+  final bool expand;
+
+  const PhotoSessionButton({
+    super.key,
+    this.onBanner = false,
+    this.expand = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,12 +31,19 @@ class PhotoSessionButton extends StatelessWidget {
     return PermissionGate.access(
       kStudentPhotoWriteAccess,
       child: SessionWriteGate(
-        child: EteeloButton.secondary(
-          label: l10n.photoSessionButton,
-          icon: Icons.photo_camera_outlined,
-          fullWidth: false,
-          onPressed: () => context.pushNamed(AppRoutesNames.photoSession),
-        ),
+        child: onBanner
+            ? KubaBannerAction(
+                label: l10n.photoSessionButton,
+                icon: Icons.photo_camera_outlined,
+                expand: expand,
+                onPressed: () => context.pushNamed(AppRoutesNames.photoSession),
+              )
+            : EteeloButton.secondary(
+                label: l10n.photoSessionButton,
+                icon: Icons.photo_camera_outlined,
+                fullWidth: expand,
+                onPressed: () => context.pushNamed(AppRoutesNames.photoSession),
+              ),
       ),
     );
   }

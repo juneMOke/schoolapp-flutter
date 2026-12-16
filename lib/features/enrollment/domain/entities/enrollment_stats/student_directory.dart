@@ -65,19 +65,13 @@ class StudentDirectoryQuery extends Equatable {
     if (type != null)
       'type': type == DirectoryType.newStudent ? 'NEW' : 'FORMER',
     'gender': ?gender,
-    if (dossier != null)
-      'dossier': switch (dossier!) {
-        DirectoryDossier.complete => 'COMPLETE',
-        DirectoryDossier.incomplete => 'INCOMPLETE',
-        DirectoryDossier.deactivated => 'DEACTIVATED',
-        DirectoryDossier.noGuardian => 'NO_GUARDIAN',
-      },
+    'list': ?_list,
     if (arrears != null)
       'arrears': arrears == DirectoryArrears.withArrears
           ? 'WITH'
           : 'UP_TO_DATE',
     'missing': ?missing?.wire,
-    if (guardian != null)
+    if (guardian != null && !_guardianInList)
       'guardian': guardian == DirectoryGuardian.withGuardian
           ? 'WITH'
           : 'WITHOUT',
@@ -85,6 +79,27 @@ class StudentDirectoryQuery extends Equatable {
     if (arrearsAuto) 'arrearsColumn': 'AUTO',
     if (paged) ...{'page': page, 'size': size},
   };
+
+  /// L'état exclusif de Première inscription (R2, avenant U8) : le filtre
+  /// Dossier, un motif (qui ne vaut que sur « à compléter ») ou « sans
+  /// tuteur » seul y deviennent `list=`, pour annoncer le même nombre que
+  /// les points « À traiter » et le tableau par classe (désactivés exclus).
+  String? get _list {
+    if (missing != null) return 'INCOMPLETE';
+    return switch (dossier) {
+      DirectoryDossier.complete => 'COMPLETE',
+      DirectoryDossier.incomplete => 'INCOMPLETE',
+      DirectoryDossier.deactivated => 'DEACTIVATED',
+      DirectoryDossier.noGuardian => 'WITHOUT_GUARDIAN',
+      null => _guardianInList ? 'WITHOUT_GUARDIAN' : null,
+    };
+  }
+
+  /// « Sans tuteur » sans autre état : c'est la liste `WITHOUT_GUARDIAN`.
+  bool get _guardianInList =>
+      guardian == DirectoryGuardian.withoutGuardian &&
+      dossier == null &&
+      missing == null;
 
   StudentDirectoryQuery copyWith({
     Map<String, String>? window,

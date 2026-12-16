@@ -6,7 +6,6 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/formatters/long_date_format.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_overview.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/banner/ins_tdb_banner_parts.dart';
@@ -237,28 +236,7 @@ class InsTdbBanner extends StatelessWidget {
         h.newPercent,
         h.completePercent,
       ),
-      child: Stack(
-        children: [
-          KubaBanner(stripe: false, child: body),
-          Positioned(
-            top: 0,
-            left: AppRadius.card.x,
-            right: AppRadius.card.x,
-            height: AppDimensions.insBannerFiletHeight,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.orDoux,
-                    AppColors.orDoux.withValues(alpha: 0),
-                  ],
-                  stops: const [0, AppDimensions.insSectionFiletFadeStop],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: KubaBanner(stripe: false, goldFilet: true, child: body),
     );
   }
 }

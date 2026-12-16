@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/repositories/first_enrollment_repository.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/features/enrollment/data/dashboard_v2/enrollment_dashboard_api.dart';
@@ -21,6 +22,7 @@ void registerEnrollmentDashboardV2(GetIt getIt) {
       cache: EnrollmentDashboardCacheDao(getIt<Database>()),
       currentUser: getIt<CurrentUserContext>(),
       connectivity: getIt<ConnectivityService>(),
+      firstEnrollment: getIt<FirstEnrollmentRepository>(),
     ),
   );
   getIt.registerFactory<EnrollmentOverviewCubit>(

@@ -36,7 +36,7 @@ import 'package:school_app_flutter/features/enrollment/presentation/pages/enroll
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_feature_scope.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_feature_scope.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/first_registration_page.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/facturation_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
@@ -416,7 +416,7 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutesNames.premiereInscription,
-          builder: (context, state) => const FirstRegistrationPage(),
+          builder: (context, state) => const FirstEnrollmentPage(),
         ),
         GoRoute(
           path: '${EnrollmentConstants.enrollmentDetailRoute}/:enrollmentId',

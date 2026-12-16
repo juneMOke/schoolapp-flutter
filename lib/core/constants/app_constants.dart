@@ -78,6 +78,21 @@ class AppConstants {
   static const String enrollmentClassesXlsxEndpoint =
       '/api/v1/enrollment-stats/classes.xlsx';
 
+  /// Première inscription v2 (contrat `INSCRIPTION_PREMIERE_V2_CONTRAT_BACK`,
+  /// §3-§4) : la liste entière sur les critères de l'écran, l'Excel de la
+  /// sélection (avenant 2, un POST), et les fiches en série (un seul PDF).
+  static const String firstEnrollmentXlsxEndpoint =
+      '/api/v1/enrollments/first-enrollment.xlsx';
+  static const String firstEnrollmentPdfEndpoint =
+      '/api/v1/enrollments/first-enrollment.pdf';
+  static const String firstEnrollmentSelectionXlsxEndpoint =
+      '/api/v1/enrollments/first-enrollment/selection.xlsx';
+  static const String enrollmentSheetsEndpoint = '/api/v1/enrollments/sheets';
+
+  /// Plafonds du contrat : au-delà, le bouton est grisé, rien n'est découpé.
+  static const int firstEnrollmentSelectionExportMax = 500;
+  static const int enrollmentSheetsMax = 100;
+
   /// Date du passage en « Non réinscrit » d'une année (R25, Q4).
   static String academicYearReenrollmentDeadlineEndpoint(String yearId) =>
       '/api/v1/academic-years/$yearId/reenrollment-deadline';
@@ -358,6 +373,10 @@ class AppConstants {
   /// tant que les paquets arrivent. C'est le rendu qu'on borne, pas le
   /// transfert.
   static const Duration recouvrementRelanceListTimeout = Duration(seconds: 30);
+
+  /// Fiches d'inscription en série : ~0,4 s par fiche neuve au serveur, soit
+  /// ~40 s pour 100 (mesure du 15/12) ; marge comprise.
+  static const Duration enrollmentSheetsTimeout = Duration(seconds: 90);
 
   /// Le PDF de classe des bulletins : le serveur compose jusqu'à ~30 s
   /// (contrat Bulletins v1 §3.2) avant de passer en tâche de fond.
@@ -1145,7 +1164,10 @@ class AppConstants {
   // nullable, aucune reprise. Palier d'école.
   // v201 (2026-12-14) : TDB Inscriptions v2 — `enrollment_dashboard_cache`,
   // la photo hors ligne de la vue d'ensemble. Création pure. Palier d'école.
-  static const int offlineDbSchemaVersion = 201;
+  // v202 (2026-12-15) : Première inscription v2 — `enrollments.draft_stage`
+  // et `draft_started_at`, l'étape et le début d'un brouillon. Locales,
+  // nullables, aucune reprise. Palier d'école.
+  static const int offlineDbSchemaVersion = 202;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

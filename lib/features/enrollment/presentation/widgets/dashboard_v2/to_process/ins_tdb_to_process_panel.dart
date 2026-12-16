@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
@@ -6,7 +7,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_overview.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_points.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_student_filter.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/to_process/ins_tdb_missing_detail.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/to_process/ins_tdb_point_card.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/to_process/ins_tdb_point_look.dart';
@@ -165,8 +165,9 @@ class _InsTdbToProcessPanelState extends State<InsTdbToProcessPanel> {
     );
   }
 
-  void _openGap(DossierGap gap) =>
-      widget.onOpen(InsTdbStudentsTarget(InsTdbStudentFilter(missing: gap)));
+  void _openGap(DossierGap gap) => widget.onOpen(
+    InsTdbListTarget(FirstEnrollmentList.incomplete, missing: gap),
+  );
 
   /// Rien à traiter (R4) : le panneau passe au vert.
   Widget _nothing(AppLocalizations l10n) {
