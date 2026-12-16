@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_hover_card.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/relationship_type.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_summary/summary_utils.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -170,8 +172,12 @@ class AssistantReviewStep extends StatelessWidget {
             ],
             AssistantReviewGrid(
               cards: [
+                // M7 : les cartes montent en cascade (0, 50, 100 … ms).
                 for (final (i, c) in cards.indexed)
-                  EteeloEntrance(index: i + 1, child: c),
+                  AssistantRise(
+                    delay: AppMotion.reviewStagger * i,
+                    child: AssistantHoverCard(child: c),
+                  ),
               ],
             ),
             const SizedBox(height: AppSpacing.md),

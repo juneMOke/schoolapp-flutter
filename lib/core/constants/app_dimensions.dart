@@ -2690,11 +2690,23 @@ class AppDimensions {
   static const asstDoneBadge = 76.0;
   static const asstDoneBadgeGlyph = 40.0;
 
-  /// Écran de fin : la carte entre à 96 % de sa taille ; l'anneau autour de
-  /// la coche s'élargit de 45 % avant de s'effacer.
-  static const asstDoneHeroStartScale = 0.96;
-  static const asstDoneRingGrowth = 0.45;
+  /// Écran de fin : épaisseur de l'anneau autour de la coche (M10).
   static const asstDoneRingWidth = 2.0;
+
+  /// Assistant (spec v2.1 §6.2) : glissement d'une étape (M2), montée d'un
+  /// bloc (M7, M10, M11), anneau de confirmation élargi ×1,9 (M10).
+  static const asstStepSlide = 28.0;
+
+  /// Frise : la pastille rebondit depuis 40 % de sa taille (M3).
+  static const asstStepPopFrom = 0.4;
+
+  /// Contour or doux du focus clavier (Q16).
+  static const asstFocusRing = 3.0;
+  static const asstBlockRise = 14.0;
+  static const asstRingScale = 1.9;
+
+  /// Popin d'alerte : elle entre à 97 % de sa taille (M11).
+  static const asstAlertStartScale = 0.97;
   static const asstDoneActionIcon = 40.0;
 
   /// Fenêtre de sortie : largeur du texte de la carte récapitulative.

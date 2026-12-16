@@ -1,41 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_effects.dart';
-import 'package:school_app_flutter/core/components/results/results_motion.dart';
+import 'package:flutter/semantics.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 
-/// Le mouvement de l'écran de fin (maquette, vidéo de recette du 16/12) :
-/// la carte entre en fondu en grandissant un peu, la coche saute puis un
-/// anneau pulse autour d'elle tant que l'écran est ouvert. Rien en « réduire
-/// les animations ».
-class AssistantDoneHeroEntrance extends StatelessWidget {
-  final Widget child;
-
-  const AssistantDoneHeroEntrance({super.key, required this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    if (!resultsMotion(context)) return child;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: AppMotion.stepIn,
-      curve: AppMotion.outCurve,
-      child: child,
-      builder: (context, t, child) => Opacity(
-        opacity: t,
-        child: Transform.scale(
-          scale:
-              AppDimensions.asstDoneHeroStartScale +
-              (1 - AppDimensions.asstDoneHeroStartScale) * t,
-          child: child,
-        ),
-      ),
-    );
-  }
-}
-
-/// La coche qui saute, entourée d'un anneau qui s'élargit et s'efface, en
-/// boucle.
+/// Le cercle vert rebondit (0,4 → 1,12 → 1, 550 ms) ; un anneau vert
+/// s'élargit (×1,9) et s'efface, deux fois, à partir de 350 ms. En
+/// mouvement réduit : cercle en place, pas d'anneau.
 class AssistantDoneBadgeMotion extends StatefulWidget {
   final Color ringColor;
   final Widget child;
@@ -52,57 +25,118 @@ class AssistantDoneBadgeMotion extends StatefulWidget {
 }
 
 class _AssistantDoneBadgeMotionState extends State<AssistantDoneBadgeMotion>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
+  late final AnimationController _pop = AnimationController(
+    vsync: this,
+    duration: AppMotion.trackFill,
+  );
   late final AnimationController _ring = AnimationController(
     vsync: this,
-    duration: AppMotion.pulse,
+    duration: AppMotion.ringPulse,
   );
+  Timer? _timer;
+  int _rings = 0;
+  bool _started = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (resultsMotion(context)) {
-      if (!_ring.isAnimating) _ring.repeat();
-    } else {
-      _ring.stop();
+    if (_started) return;
+    _started = true;
+    if (!assistantMotion(context)) {
+      _pop.value = 1;
+      return;
     }
+    _pop.forward();
+    _ring.addStatusListener((s) {
+      if (s == AnimationStatus.completed && ++_rings < 2) {
+        _ring.forward(from: 0);
+      }
+    });
+    _timer = Timer(AppMotion.doneRing, () {
+      if (mounted) _ring.forward(from: 0);
+    });
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
+    _pop.dispose();
     _ring.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    if (!resultsMotion(context)) return widget.child;
-    return Stack(
-      alignment: Alignment.center,
-      clipBehavior: Clip.none,
-      children: [
-        AnimatedBuilder(
-          animation: _ring,
-          builder: (context, _) {
-            final t = AppMotion.outCurve.transform(_ring.value);
-            return Transform.scale(
-              scale: 1 + AppDimensions.asstDoneRingGrowth * t,
-              child: Container(
-                width: AppDimensions.asstDoneBadge,
-                height: AppDimensions.asstDoneBadge,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: widget.ringColor.withValues(alpha: 1 - t),
-                    width: AppDimensions.asstDoneRingWidth,
-                  ),
+  Widget build(BuildContext context) => Stack(
+    alignment: Alignment.center,
+    clipBehavior: Clip.none,
+    children: [
+      AnimatedBuilder(
+        animation: _ring,
+        builder: (context, _) {
+          if (!_ring.isAnimating) return const SizedBox.shrink();
+          final t = AppMotion.outCurve.transform(_ring.value);
+          return Transform.scale(
+            scale: 1 + (AppDimensions.asstRingScale - 1) * t,
+            child: Container(
+              width: AppDimensions.asstDoneBadge,
+              height: AppDimensions.asstDoneBadge,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: widget.ringColor.withValues(alpha: 1 - t),
+                  width: AppDimensions.asstDoneRingWidth,
                 ),
               ),
-            );
-          },
+            ),
+          );
+        },
+      ),
+      AnimatedBuilder(
+        animation: _pop,
+        child: widget.child,
+        builder: (context, child) => Transform.scale(
+          scale:
+              AppDimensions.asstStepPopFrom +
+              (1 - AppDimensions.asstStepPopFrom) *
+                  AppMotion.overshoot.transform(_pop.value),
+          child: child,
         ),
-        ResultsPop(child: widget.child),
-      ],
-    );
+      ),
+    ],
+  );
+}
+
+/// Q18 : « Inscription confirmée · nom · matricule » est annoncé aux
+/// lecteurs d'écran à l'arrivée sur l'écran de fin.
+class AssistantDoneAnnouncer extends StatefulWidget {
+  final String message;
+  final Widget child;
+
+  const AssistantDoneAnnouncer({
+    super.key,
+    required this.message,
+    required this.child,
+  });
+
+  @override
+  State<AssistantDoneAnnouncer> createState() => _AssistantDoneAnnouncerState();
+}
+
+class _AssistantDoneAnnouncerState extends State<AssistantDoneAnnouncer> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        widget.message,
+        Directionality.of(context),
+      );
+    });
   }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

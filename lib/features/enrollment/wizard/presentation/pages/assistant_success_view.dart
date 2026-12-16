@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_success_motion.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -116,65 +118,76 @@ class AssistantSuccessView extends StatelessWidget {
             showStepIndicator: false,
             onExitRequested: onExit,
           ),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppDimensions.asstCardMaxWidth,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    AssistantDoneHero(
-                      name: texts.displayName,
-                      matricule: state.matricule,
-                      matriculeStatus: state.matriculeStatus,
-                      level: [
-                        texts.levelName,
-                        state.academicYearName,
-                      ].whereType<String>().join(' · '),
-                      status: [
-                        preview.gaps.isEmpty
-                            ? l10n.asstDoneComplete
-                            : l10n.asstDoneToComplete(texts.gapList()),
-                        // R5 : un geste de réactivation qui n'a pas pu
-                        // s'écrire se refait depuis le dossier.
-                        if (state.returning.attached != null &&
-                            state.returning.failure != null)
-                          l10n.asstReturningReactivationFailed,
-                      ].join(' '),
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    WizardFieldsGrid(
-                      maxColumns: 2,
-                      fields: [
-                        for (final (i, a) in actions.indexed)
-                          WizardGridField(
-                            EteeloEntrance(index: i + 3, child: a),
+          body: AssistantDoneAnnouncer(
+            message: l10n.asstDoneAnnounce(
+              texts.displayName,
+              state.matricule ?? l10n.asstDoneMatriculeAtSync,
+            ),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: AppDimensions.asstCardMaxWidth,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AssistantDoneHero(
+                        name: texts.displayName,
+                        matricule: state.matricule,
+                        matriculeStatus: state.matriculeStatus,
+                        level: [
+                          texts.levelName,
+                          state.academicYearName,
+                        ].whereType<String>().join(' · '),
+                        status: [
+                          preview.gaps.isEmpty
+                              ? l10n.asstDoneComplete
+                              : l10n.asstDoneToComplete(texts.gapList()),
+                          // R5 : un geste de réactivation qui n'a pas pu
+                          // s'écrire se refait depuis le dossier.
+                          if (state.returning.attached != null &&
+                              state.returning.failure != null)
+                            l10n.asstReturningReactivationFailed,
+                        ].join(' '),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      WizardFieldsGrid(
+                        maxColumns: 2,
+                        fields: [
+                          for (final (i, a) in actions.indexed)
+                            WizardGridField(
+                              AssistantRise(
+                                delay:
+                                    AppMotion.doneActions +
+                                    AppMotion.stagger * i,
+                                child: a,
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      Center(
+                        child: TextButton(
+                          onPressed: onExit,
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(
+                              0,
+                              AppDimensions.minTouchTarget,
+                            ),
                           ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    Center(
-                      child: TextButton(
-                        onPressed: onExit,
-                        style: TextButton.styleFrom(
-                          minimumSize: const Size(
-                            0,
-                            AppDimensions.minTouchTarget,
-                          ),
-                        ),
-                        child: Text(
-                          l10n.asstDoneBack,
-                          style: AppTypography.labelLarge.copyWith(
-                            color: AppColors.bleuProfond,
-                            fontWeight: FontWeight.w700,
+                          child: Text(
+                            l10n.asstDoneBack,
+                            style: AppTypography.labelLarge.copyWith(
+                              color: AppColors.bleuProfond,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

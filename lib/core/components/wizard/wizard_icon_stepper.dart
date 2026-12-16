@@ -124,7 +124,7 @@ class WizardIconStepper extends StatelessWidget {
   Color _toneOf(int i) => items[i].tone;
 }
 
-class _StepCell extends StatelessWidget {
+class _StepCell extends StatefulWidget {
   final WizardIconStepItem item;
   final WizardStepStatus status;
   final double dot;
@@ -153,6 +153,47 @@ class _StepCell extends StatelessWidget {
     required this.onTap,
   });
 
+  @override
+  State<_StepCell> createState() => _StepCellState();
+}
+
+/// M3 (spec Assistant d'inscription v2.1) : la pastille qui devient courante
+/// ou faite rebondit (0,4 → 1,12 → 1, 550 ms) ; le trait se remplit dans le
+/// même temps. Rien en mouvement réduit.
+class _StepCellState extends State<_StepCell>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pop = AnimationController(
+    vsync: this,
+    duration: AppMotion.trackFill,
+    value: 1,
+  );
+
+  /// Q16 : la pastille focalisée au clavier s'entoure de l'or doux.
+  bool _focused = false;
+
+  WizardStepStatus get status => widget.status;
+  WizardIconStepItem get item => widget.item;
+  double get dot => widget.dot;
+  bool get compact => widget.compact;
+  bool get reduceMotion => widget.reduceMotion;
+  VoidCallback? get onTap => widget.onTap;
+
+  @override
+  void didUpdateWidget(covariant _StepCell old) {
+    super.didUpdateWidget(old);
+    final becameCurrent = status.isCurrent && !old.status.isCurrent;
+    final becameDone = status.isDone && !status.isCurrent && !old.status.isDone;
+    if ((becameCurrent || becameDone) && !reduceMotion) {
+      _pop.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _pop.dispose();
+    super.dispose();
+  }
+
   Color get _ink => status.isCurrent
       ? item.tone
       : status.isDone
@@ -170,6 +211,7 @@ class _StepCell extends StatelessWidget {
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
+        onFocusChange: (f) => setState(() => _focused = f),
         customBorder: const StadiumBorder(),
         child: ConstrainedBox(
           constraints: const BoxConstraints(
@@ -182,25 +224,49 @@ class _StepCell extends StatelessWidget {
                 height: AppDimensions.minTouchTarget,
                 child: Row(
                   children: [
-                    Expanded(child: _track(!isFirst, leftActive, leftTone)),
-                    AnimatedContainer(
-                      duration: duration,
-                      width: dot,
-                      height: dot,
-                      decoration: _decoration(),
-                      child: Icon(
-                        status.isDone && !status.isCurrent
-                            ? Icons.check_rounded
-                            : item.icon,
-                        size: compact
-                            ? AppDimensions.asstStepGlyphCompact
-                            : AppDimensions.asstStepGlyph,
-                        color: status.isCurrent || status.isDone
-                            ? AppColors.blancCasse
-                            : AppColors.asstStepIdleInk,
+                    Expanded(
+                      child: _track(
+                        !widget.isFirst,
+                        widget.leftActive,
+                        widget.leftTone,
+                        fromStart: true,
                       ),
                     ),
-                    Expanded(child: _track(!isLast, rightActive, rightTone)),
+                    AnimatedBuilder(
+                      animation: _pop,
+                      builder: (context, child) => Transform.scale(
+                        scale:
+                            AppDimensions.asstStepPopFrom +
+                            (1 - AppDimensions.asstStepPopFrom) *
+                                AppMotion.overshoot.transform(_pop.value),
+                        child: child,
+                      ),
+                      child: AnimatedContainer(
+                        duration: duration,
+                        width: dot,
+                        height: dot,
+                        decoration: _withFocus(_decoration()),
+                        child: Icon(
+                          status.isDone && !status.isCurrent
+                              ? Icons.check_rounded
+                              : item.icon,
+                          size: compact
+                              ? AppDimensions.asstStepGlyphCompact
+                              : AppDimensions.asstStepGlyph,
+                          color: status.isCurrent || status.isDone
+                              ? AppColors.blancCasse
+                              : AppColors.asstStepIdleInk,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: _track(
+                        !widget.isLast,
+                        widget.rightActive,
+                        widget.rightTone,
+                        fromStart: true,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -235,15 +301,40 @@ class _StepCell extends StatelessWidget {
     );
   }
 
-  Widget _track(bool visible, bool active, Color? tone) {
+  /// Le trait : une piste grise, et la couleur qui s'allonge (ou se
+  /// raccourcit) de gauche à droite.
+  Widget _track(
+    bool visible,
+    bool active,
+    Color? tone, {
+    required bool fromStart,
+  }) {
     if (!visible) return const SizedBox.shrink();
     return Container(
       height: AppDimensions.asstStepTrack,
-      color: active
-          ? (tone ?? AppColors.asstStepDone)
-          : AppColors.asstStepTrack,
+      color: AppColors.asstStepTrack,
+      alignment: Alignment.centerLeft,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: active ? 1 : 0),
+        duration: reduceMotion ? Duration.zero : AppMotion.trackFill,
+        curve: AppMotion.glide,
+        builder: (context, f, _) => FractionallySizedBox(
+          widthFactor: f,
+          heightFactor: 1,
+          child: ColoredBox(color: tone ?? AppColors.asstStepDone),
+        ),
+      ),
     );
   }
+
+  BoxDecoration _withFocus(BoxDecoration d) => _focused
+      ? d.copyWith(
+          border: Border.all(
+            color: AppColors.orDoux,
+            width: AppDimensions.asstFocusRing,
+          ),
+        )
+      : d;
 
   BoxDecoration _decoration() {
     if (status.isCurrent) {

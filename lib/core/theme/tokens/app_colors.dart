@@ -1259,6 +1259,9 @@ class AppColors {
   static const asstStepPreviousYear = info;
   static const asstStepTarget = Color(0xFFA0712E);
   static const asstStepGuardians = Color(0xFF8E2350);
+
+  /// Assistant (M8) : ombre d'une carte du récapitulatif soulevée au survol.
+  static const asstCardHoverShadow = Color(0x24152A3A);
   static const asstStepAttachments = Color(0xFF6E5A4A);
   static const asstStepFees = Color(0xFFB8892E);
   static const asstStepReview = terreCuite;

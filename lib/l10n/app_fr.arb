@@ -15367,5 +15367,7 @@
   "asstReturningAttachFailed": "Le rattachement a échoué. Réessayez.",
   "asstReturningReactivationFailed": "La réactivation n’a pas pu être enregistrée : réactivez l’élève depuis son dossier.",
   "asstReviewAttachedReactivate": "Dossier rattaché · réactivé à la confirmation",
-  "asstReviewAttachedReenroll": "Dossier rattaché · réinscrit à la confirmation"
+  "asstReviewAttachedReenroll": "Dossier rattaché · réinscrit à la confirmation",
+  "asstDoneAnnounce": "Inscription confirmée · {name} · {matricule}",
+  "@asstDoneAnnounce": {"placeholders": {"name": {"type": "String"}, "matricule": {"type": "String"}}}
 }

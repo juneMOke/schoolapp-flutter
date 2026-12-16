@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_success_motion.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -38,7 +39,8 @@ class AssistantDoneHero extends StatelessWidget {
       MatriculeStatus.waiting => l10n.asstDoneMatriculeWaiting,
       MatriculeStatus.atSync => l10n.asstDoneMatriculeAtSync,
     };
-    return AssistantDoneHeroEntrance(
+    // M10 : le bandeau monte de 14 px en apparaissant.
+    return AssistantRise(
       child: ClipRRect(
         borderRadius: AppRadius.brCard,
         child: DecoratedBox(
@@ -100,16 +102,16 @@ class AssistantDoneHero extends StatelessWidget {
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.sm,
                   children: [
-                    EteeloEntrance(
-                      index: 1,
+                    AssistantRise(
+                      delay: AppMotion.doneMatricule,
                       child: _Chip(
                         text: matriculeText,
                         mono: matricule != null,
                       ),
                     ),
                     if (level.isNotEmpty)
-                      EteeloEntrance(
-                        index: 2,
+                      AssistantRise(
+                        delay: AppMotion.doneLevel,
                         child: _Chip(text: level, strong: true),
                       ),
                   ],

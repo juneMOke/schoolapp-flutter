@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_value_flash.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -86,7 +87,12 @@ class AssistantPreviewTiles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = texts.l10n;
-    Widget tile(IconData icon, String label, String value) => Expanded(
+    Widget tile(
+      IconData icon,
+      String label,
+      String value, {
+      bool flash = false,
+    }) => Expanded(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.sm),
         child: Column(
@@ -112,12 +118,15 @@ class AssistantPreviewTiles extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.xs / 2),
-            Text(
-              value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.labelLarge.copyWith(
-                color: AppColors.textOnDark,
+            AssistantValueFlash(
+              value: flash ? value : '',
+              child: Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.labelLarge.copyWith(
+                  color: AppColors.textOnDark,
+                ),
               ),
             ),
           ],
@@ -144,6 +153,7 @@ class AssistantPreviewTiles extends StatelessWidget {
                 Icons.payments_outlined,
                 l10n.asstPreviewYearFees,
                 texts.yearFees,
+                flash: true,
               ),
             ],
           ),

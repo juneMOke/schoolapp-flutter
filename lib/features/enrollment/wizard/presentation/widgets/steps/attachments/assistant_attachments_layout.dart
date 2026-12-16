@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -141,12 +142,18 @@ class AssistantAttachmentsLayout extends StatelessWidget {
     );
   }
 
-  Widget _tile(StudentDocument d) => AttachmentTile(
-    document: d,
-    alreadyOnFile:
-        d.state == StudentDocumentState.synced &&
-        d.academicYearId != null &&
-        d.academicYearId != academicYearId,
-    onRemove: actions.canWrite && !state.busy ? () => actions.remove(d) : null,
+  // M7 : une pièce ajoutée monte en apparaissant.
+  Widget _tile(StudentDocument d) => AssistantRise(
+    key: ValueKey(d.id),
+    child: AttachmentTile(
+      document: d,
+      alreadyOnFile:
+          d.state == StudentDocumentState.synced &&
+          d.academicYearId != null &&
+          d.academicYearId != academicYearId,
+      onRemove: actions.canWrite && !state.busy
+          ? () => actions.remove(d)
+          : null,
+    ),
   );
 }

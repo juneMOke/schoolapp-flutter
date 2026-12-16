@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_card_dialog.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -94,84 +97,112 @@ class AssistantLeaveDialog extends StatelessWidget {
     final text = AppTypography.bodyMedium.copyWith(
       color: AppColors.textPrimary,
     );
-    return EteeloCardDialog(
-      eyebrow: l10n.asstModeNew,
-      uppercaseEyebrow: false,
-      title: tone == AssistantLeaveTone.lost
-          ? l10n.asstLeaveLostTitle
-          : l10n.asstLeaveTitle,
-      leading: AssistantLeaveBadge(icon: glyph, ink: ink),
-      onClose: () => close(false),
-      onSubmit: () => close(false),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(lead, style: text),
-          const SizedBox(height: AppSpacing.md),
-          AssistantLeaveSummaryCard(summary: summary, pill: pill, ink: ink),
-          const SizedBox(height: AppSpacing.md),
-          if (tone == AssistantLeaveTone.lost) ...[
-            if (lost.isNotEmpty)
-              AssistantLeaveLine(
-                icon: Icons.delete_outline_rounded,
-                tint: AppColors.error,
-                child: Text(
-                  '${l10n.asstLeaveLostWill} ${lost.join(', ')}',
-                  style: text,
+    var line = 0;
+    // M11 : les lignes d'explication arrivent en cascade (200 + 70 ms).
+    Widget cascade(Widget w) => AssistantRise(
+      delay:
+          AppMotion.entrance -
+          AppMotion.lineStagger +
+          AppMotion.lineStagger * ++line,
+      child: w,
+    );
+    return AssistantAlertEntrance(
+      child: EteeloCardDialog(
+        eyebrow: l10n.asstModeNew,
+        uppercaseEyebrow: false,
+        title: tone == AssistantLeaveTone.lost
+            ? l10n.asstLeaveLostTitle
+            : l10n.asstLeaveTitle,
+        leading: AssistantPulseRing(
+          color: ink,
+          delay: AppMotion.alertRingDelay,
+          borderRadius: AppRadius.brMd,
+          child: AssistantLeaveBadge(
+            icon: glyph,
+            ink: ink,
+            spinning: tone == AssistantLeaveTone.saving,
+          ),
+        ),
+        onClose: () => close(false),
+        onSubmit: () => close(false),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            cascade(Text(lead, style: text)),
+            const SizedBox(height: AppSpacing.md),
+            cascade(
+              AssistantLeaveSummaryCard(summary: summary, pill: pill, ink: ink),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            if (tone == AssistantLeaveTone.lost) ...[
+              if (lost.isNotEmpty)
+                cascade(
+                  AssistantLeaveLine(
+                    icon: Icons.delete_outline_rounded,
+                    tint: AppColors.error,
+                    child: Text(
+                      '${l10n.asstLeaveLostWill} ${lost.join(', ')}',
+                      style: text,
+                    ),
+                  ),
+                ),
+            ] else
+              cascade(
+                AssistantLeaveLine(
+                  icon: Icons.edit_outlined,
+                  tint: AppColors.bleuArdoise,
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: l10n.asstLeaveWhereLead),
+                        TextSpan(
+                          text: l10n.asstLeaveWherePath,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        const TextSpan(text: '.'),
+                      ],
+                    ),
+                    style: text,
+                  ),
                 ),
               ),
-          ] else
-            AssistantLeaveLine(
-              icon: Icons.edit_outlined,
-              tint: AppColors.bleuArdoise,
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(text: l10n.asstLeaveWhereLead),
-                    TextSpan(
-                      text: l10n.asstLeaveWherePath,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    const TextSpan(text: '.'),
-                  ],
-                ),
-                style: text,
+            cascade(
+              AssistantLeaveLine(
+                icon: Icons.people_outline_rounded,
+                tint: AppColors.asstStepTarget,
+                child: Text(l10n.asstLeaveHeadcount, style: text),
               ),
             ),
-          AssistantLeaveLine(
-            icon: Icons.people_outline_rounded,
-            tint: AppColors.asstStepTarget,
-            child: Text(l10n.asstLeaveHeadcount, style: text),
+          ],
+        ),
+        actions: [
+          switch (tone) {
+            AssistantLeaveTone.lost => EteeloButton.danger(
+              label: l10n.asstLeaveLostAction,
+              icon: Icons.delete_outline_rounded,
+              onPressed: () => close(true),
+              fullWidth: false,
+            ),
+            AssistantLeaveTone.saving => EteeloButton.secondary(
+              label: l10n.asstLeaveSavingAction,
+              onPressed: () => close(true),
+              fullWidth: false,
+            ),
+            AssistantLeaveTone.kept => EteeloButton.secondary(
+              label: l10n.asstLeaveKeepAction,
+              onPressed: () => close(true),
+              fullWidth: false,
+            ),
+          },
+          EteeloButton.primary(
+            label: l10n.asstLeaveStay,
+            icon: Icons.edit_outlined,
+            onPressed: () => close(false),
+            fullWidth: false,
           ),
         ],
       ),
-      actions: [
-        switch (tone) {
-          AssistantLeaveTone.lost => EteeloButton.danger(
-            label: l10n.asstLeaveLostAction,
-            icon: Icons.delete_outline_rounded,
-            onPressed: () => close(true),
-            fullWidth: false,
-          ),
-          AssistantLeaveTone.saving => EteeloButton.secondary(
-            label: l10n.asstLeaveSavingAction,
-            onPressed: () => close(true),
-            fullWidth: false,
-          ),
-          AssistantLeaveTone.kept => EteeloButton.secondary(
-            label: l10n.asstLeaveKeepAction,
-            onPressed: () => close(true),
-            fullWidth: false,
-          ),
-        },
-        EteeloButton.primary(
-          label: l10n.asstLeaveStay,
-          icon: Icons.edit_outlined,
-          onPressed: () => close(false),
-          fullWidth: false,
-        ),
-      ],
     );
   }
 }

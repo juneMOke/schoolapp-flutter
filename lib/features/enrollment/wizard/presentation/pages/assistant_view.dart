@@ -166,7 +166,11 @@ class _AssistantViewState extends State<AssistantView> {
                   maxStep: state.maxReached,
                   doneSteps: state.passed,
                 ),
-                onStepTap: (i) => cubit.goTo(AssistantStep.values[i]),
+                // Q17 : pendant « Confirmation… », la frise ne mène nulle
+                // part (× et Précédent sont déjà retenus).
+                onStepTap: (i) => state.phase == AssistantPhase.confirming
+                    ? null
+                    : cubit.goTo(AssistantStep.values[i]),
                 items: [
                   for (final s in AssistantStep.values)
                     WizardIconStepItem(

@@ -15314,5 +15314,7 @@
   "asstReturningAttachFailed": "Attaching failed. Try again.",
   "asstReturningReactivationFailed": "The reactivation could not be saved: reactivate the student from their file.",
   "asstReviewAttachedReactivate": "Attached file · reactivated on confirmation",
-  "asstReviewAttachedReenroll": "Attached file · re-enrolled on confirmation"
+  "asstReviewAttachedReenroll": "Attached file · re-enrolled on confirmation",
+  "asstDoneAnnounce": "Enrolment confirmed · {name} · {matricule}",
+  "@asstDoneAnnounce": {"placeholders": {"name": {"type": "String"}, "matricule": {"type": "String"}}}
 }

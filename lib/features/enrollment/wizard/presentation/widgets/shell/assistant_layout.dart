@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/step_page_card.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_transition.dart';
 
 /// Les paliers de l'assistant (§04.2), mesurés sur l'écran entier.
 class AssistantLayoutMode {
@@ -62,8 +62,9 @@ class AssistantLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final pad = mode.compact ? AppSpacing.md : AppSpacing.xl;
-    final card = _AnimatedCard(
+    final card = AssistantStepTransition(
       step: step,
+      announcement: l10n.asstStepEyebrow(step.number, step.label(l10n)),
       child: StepPageCard(
         key: ValueKey(step),
         uppercaseEyebrow: false,
@@ -162,38 +163,6 @@ class AssistantLayout extends StatelessWidget {
         ),
         footer,
       ],
-    );
-  }
-}
-
-/// L'entrée de la carte d'une étape : fondu + glissement (etStepIn), coupé
-/// quand le système réduit les animations.
-class _AnimatedCard extends StatelessWidget {
-  final AssistantStep step;
-  final Widget child;
-
-  const _AnimatedCard({required this.step, required this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    return AnimatedSwitcher(
-      duration: reduce ? Duration.zero : AppMotion.stepIn,
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
-      transitionBuilder: (child, animation) => reduce
-          ? child
-          : FadeTransition(
-              opacity: animation,
-              child: SlideTransition(
-                position: Tween(
-                  begin: const Offset(0, 0.02),
-                  end: Offset.zero,
-                ).animate(animation),
-                child: child,
-              ),
-            ),
-      child: child,
     );
   }
 }

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/constants/enrollment_constants.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_feature_scope.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
@@ -427,8 +429,17 @@ class AppRouter {
             GoRoute(
               path: AppRoutesNames.assistantSegment,
               onExit: RouteExitGuard.onExit,
-              builder: (context, state) => AssistantPage(
-                launch: AssistantLaunch.fromQuery(state.uri.queryParameters),
+              // M1 (spec v2.1) : l'assistant apparaît en fondu au-dessus de
+              // la liste en montant de 14 px (0,97 → 1) ; l'inverse à la
+              // fermeture. En mouvement réduit : d'un coup.
+              pageBuilder: (context, state) => CustomTransitionPage<void>(
+                key: state.pageKey,
+                transitionDuration: AppMotion.layout,
+                reverseTransitionDuration: AppMotion.standard,
+                transitionsBuilder: _assistantTransition,
+                child: AssistantPage(
+                  launch: AssistantLaunch.fromQuery(state.uri.queryParameters),
+                ),
               ),
             ),
           ],
@@ -680,5 +691,35 @@ class AppRouter {
   static Page<void> _shellPage(String? subMenuId) => MaterialPage<void>(
     key: _shellPageKey,
     child: HomePage(subMenuId: subMenuId),
+  );
+}
+
+Widget _assistantTransition(
+  BuildContext context,
+  Animation<double> animation,
+  Animation<double> secondaryAnimation,
+  Widget child,
+) {
+  if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) return child;
+  final curved = CurvedAnimation(
+    parent: animation,
+    curve: AppMotion.outCurve,
+    reverseCurve: AppMotion.inCurve,
+  );
+  return FadeTransition(
+    opacity: curved,
+    child: AnimatedBuilder(
+      animation: curved,
+      child: child,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(0, AppDimensions.asstBlockRise * (1 - curved.value)),
+        child: Transform.scale(
+          scale:
+              AppDimensions.asstAlertStartScale +
+              (1 - AppDimensions.asstAlertStartScale) * curved.value,
+          child: child,
+        ),
+      ),
+    ),
   );
 }

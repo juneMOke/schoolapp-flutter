@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
@@ -33,7 +34,8 @@ class AssistantTargetStep extends StatelessWidget {
           a.form.target != b.form.target ||
           a.form.previousYear != b.form.previousYear ||
           a.tariffs != b.tariffs ||
-          a.issues != b.issues,
+          a.issues != b.issues ||
+          a.attempt != b.attempt,
       builder: (context, state) {
         final t = state.form.target;
         final proposal = state.proposal;
@@ -66,81 +68,89 @@ class AssistantTargetStep extends StatelessWidget {
             ],
             if (frozen || proposal != null)
               const SizedBox(height: AppSpacing.lg),
-            WizardFieldsGrid(
-              fields: [
-                WizardGridField(
-                  EteeloSelectInput<String>(
-                    label: l10n.asstTargetYear,
-                    value: state.academicYearId,
-                    enabled: false,
-                    items: [
-                      if (state.academicYearId != null)
-                        EteeloSelectItem(
-                          value: state.academicYearId!,
-                          label: yearName,
-                        ),
-                    ],
-                    onChanged: (_) {},
+            // M6 : la carte de la classe tremble avec le bandeau.
+            AssistantShake(
+              trigger: missing ? state.attempt : null,
+              child: WizardFieldsGrid(
+                fields: [
+                  WizardGridField(
+                    EteeloSelectInput<String>(
+                      label: l10n.asstTargetYear,
+                      value: state.academicYearId,
+                      enabled: false,
+                      items: [
+                        if (state.academicYearId != null)
+                          EteeloSelectItem(
+                            value: state.academicYearId!,
+                            label: yearName,
+                          ),
+                      ],
+                      onChanged: (_) {},
+                    ),
                   ),
-                ),
-                WizardGridField(
-                  EteeloSelectInput<String>(
-                    label: l10n.asstTargetCycle,
-                    required: true,
-                    enabled: !frozen,
-                    value: group?.group.id,
-                    errorText: missing && group == null
-                        ? l10n.asstErrorTarget
-                        : null,
-                    items: [
-                      for (final g in state.structure)
-                        EteeloSelectItem(
-                          value: g.group.id,
-                          label: g.group.name,
+                  WizardGridField(
+                    EteeloSelectInput<String>(
+                      label: l10n.asstTargetCycle,
+                      required: true,
+                      enabled: !frozen,
+                      value: group?.group.id,
+                      errorText: missing && group == null
+                          ? l10n.asstErrorTarget
+                          : null,
+                      items: [
+                        for (final g in state.structure)
+                          EteeloSelectItem(
+                            value: g.group.id,
+                            label: g.group.name,
+                          ),
+                      ],
+                      onChanged: (id) => set(
+                        AssistantTarget(
+                          academicYearId: t.academicYearId,
+                          levelGroupId: id,
+                          manual: true,
                         ),
-                    ],
-                    onChanged: (id) => set(
-                      AssistantTarget(
-                        academicYearId: t.academicYearId,
-                        levelGroupId: id,
-                        manual: true,
                       ),
                     ),
                   ),
-                ),
-                WizardGridField(
-                  EteeloSelectInput<String>(
-                    label: l10n.asstTargetLevel,
-                    required: true,
-                    enabled: !frozen && group != null,
-                    placeholder: group == null
-                        ? l10n.asstTargetChooseCycleFirst
-                        : null,
-                    value: level?.id,
-                    errorText: missing && group != null && level == null
-                        ? l10n.asstErrorTarget
-                        : null,
-                    items: [
-                      for (final l in group?.levels ?? const [])
-                        EteeloSelectItem(value: l.id, label: l.name),
-                    ],
-                    onChanged: (id) => set(
-                      AssistantTarget(
-                        academicYearId: t.academicYearId,
-                        levelGroupId: t.levelGroupId,
-                        levelId: id,
-                        manual: true,
+                  WizardGridField(
+                    EteeloSelectInput<String>(
+                      label: l10n.asstTargetLevel,
+                      required: true,
+                      enabled: !frozen && group != null,
+                      placeholder: group == null
+                          ? l10n.asstTargetChooseCycleFirst
+                          : null,
+                      value: level?.id,
+                      errorText: missing && group != null && level == null
+                          ? l10n.asstErrorTarget
+                          : null,
+                      items: [
+                        for (final l in group?.levels ?? const [])
+                          EteeloSelectItem(value: l.id, label: l.name),
+                      ],
+                      onChanged: (id) => set(
+                        AssistantTarget(
+                          academicYearId: t.academicYearId,
+                          levelGroupId: t.levelGroupId,
+                          levelId: id,
+                          manual: true,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             if (group != null && level != null) ...[
               const SizedBox(height: AppSpacing.lg),
-              _Recap(
-                title: '${level.name} · ${group.group.name}',
-                subtitle: _recapLine(l10n, state, yearName, group.group.name),
+              // M7 : le résumé remonte à chaque changement de classe.
+              AssistantRise(
+                key: ValueKey(level.id),
+                child: _Recap(
+                  title: '${level.name} · ${group.group.name}',
+                  subtitle: _recapLine(l10n, state, yearName, group.group.name),
+                ),
               ),
             ],
           ],

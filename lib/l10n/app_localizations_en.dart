@@ -33115,4 +33115,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get asstReviewAttachedReenroll =>
       'Attached file · re-enrolled on confirmation';
+
+  @override
+  String asstDoneAnnounce(String name, String matricule) {
+    return 'Enrolment confirmed · $name · $matricule';
+  }
 }

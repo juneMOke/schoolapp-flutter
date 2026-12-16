@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -11,7 +12,15 @@ class AssistantLeaveBadge extends StatelessWidget {
   final IconData icon;
   final Color ink;
 
-  const AssistantLeaveBadge({super.key, required this.icon, required this.ink});
+  /// L'icône tourne pendant l'enregistrement (M11).
+  final bool spinning;
+
+  const AssistantLeaveBadge({
+    super.key,
+    required this.icon,
+    required this.ink,
+    this.spinning = false,
+  });
 
   @override
   Widget build(BuildContext context) => Container(
@@ -22,11 +31,13 @@ class AssistantLeaveBadge extends StatelessWidget {
       borderRadius: AppRadius.brMd,
       border: Border.all(color: ink.withValues(alpha: 0.55)),
     ),
-    child: Icon(
-      icon,
-      size: AppDimensions.asstStepGlyph,
-      color: AppColors.textOnDark,
-    ),
+    child: spinning ? AssistantSpin(child: _glyph()) : _glyph(),
+  );
+
+  Widget _glyph() => Icon(
+    icon,
+    size: AppDimensions.asstStepGlyph,
+    color: AppColors.textOnDark,
   );
 }
 

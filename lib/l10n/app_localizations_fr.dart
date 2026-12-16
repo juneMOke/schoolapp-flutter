@@ -33341,4 +33341,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get asstReviewAttachedReenroll =>
       'Dossier rattaché · réinscrit à la confirmation';
+
+  @override
+  String asstDoneAnnounce(String name, String matricule) {
+    return 'Inscription confirmée · $name · $matricule';
+  }
 }

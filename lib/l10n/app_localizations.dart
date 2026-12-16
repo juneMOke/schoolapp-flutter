@@ -49839,6 +49839,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Attached file · re-enrolled on confirmation'**
   String get asstReviewAttachedReenroll;
+
+  /// No description provided for @asstDoneAnnounce.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolment confirmed · {name} · {matricule}'**
+  String asstDoneAnnounce(String name, String matricule);
 }
 
 class _AppLocalizationsDelegate
