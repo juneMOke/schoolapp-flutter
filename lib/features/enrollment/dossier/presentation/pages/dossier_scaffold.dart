@@ -47,6 +47,10 @@ class DossierScaffold extends StatelessWidget {
   final DossierFormBuilder? formFor;
   final DossierRights? rights;
 
+  /// La barre de la modification (lot « modification ») : elle remplace la
+  /// barre basse des actions tant qu'une section est ouverte.
+  final Widget? editBar;
+
   const DossierScaffold({
     super.key,
     required this.state,
@@ -60,6 +64,7 @@ class DossierScaffold extends StatelessWidget {
     required this.onGap,
     this.formFor,
     this.rights,
+    this.editBar,
   });
 
   @override
@@ -111,11 +116,12 @@ class DossierScaffold extends StatelessWidget {
             : null,
       ),
       bottomNavigationBar:
-          facts == null ||
-              layout.side ||
-              !DossierActionsPanel.offersAny(actions)
-          ? null
-          : DossierBottomBar(actions: actions, phone: layout.phone),
+          editBar ??
+          (facts == null ||
+                  layout.side ||
+                  !DossierActionsPanel.offersAny(actions)
+              ? null
+              : DossierBottomBar(actions: actions, phone: layout.phone)),
       body: DecoratedBox(
         decoration: const BoxDecoration(
           gradient: LinearGradient(

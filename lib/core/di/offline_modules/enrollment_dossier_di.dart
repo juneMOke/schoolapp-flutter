@@ -19,6 +19,8 @@ import 'package:school_app_flutter/features/enrollment/dossier/data/repositories
 import 'package:school_app_flutter/features/enrollment/dossier/data/sync/dossier_event_api.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/data/sync/dossier_event_pull_handler.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/domain/repositories/dossier_repository.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/get_previous_arrears_use_case.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/data/enrollment_suspension_change_bus.dart';
@@ -64,6 +66,14 @@ void registerEnrollmentDossier(GetIt getIt) {
       now: () => DateTime.now().millisecondsSinceEpoch,
       flush: () => getIt<SyncEngine>().flush(),
     ),
+  );
+
+  // L'écran : lecture et modification, un cubit neuf par ouverture.
+  getIt.registerFactory<DossierCubit>(
+    () => DossierCubit(getIt<DossierRepository>()),
+  );
+  getIt.registerFactory<DossierEditCubit>(
+    () => DossierEditCubit(getIt<DossierRepository>()),
   );
 
   getIt<PullCoordinator>().registerHandler(

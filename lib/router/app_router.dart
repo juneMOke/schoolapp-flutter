@@ -460,7 +460,12 @@ class AppRouter {
                 transitionDuration: AppMotion.medium,
                 reverseTransitionDuration: AppMotion.standard,
                 transitionsBuilder: _dossierTransition,
-                child: DossierPage(enrollmentId: enrollmentId),
+                child: DossierPage(
+                  enrollmentId: enrollmentId,
+                  initialSection: DossierRoute.sectionOf(
+                    state.uri.queryParameters,
+                  ),
+                ),
               );
             }
             final intent = EnrollmentDetailIntent.fromRouteContext(
