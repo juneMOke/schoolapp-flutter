@@ -62,7 +62,9 @@
    "videos": [
     "videos/02-pdv-encaisser.mp4",
     "videos/15-finances-annuler-versement.mp4",
-    "videos/17-encaissement-encaisser.mp4"
+    "videos/17-encaissement-encaisser.mp4",
+    "videos/21-boutique-annuler-vente.mp4",
+    "videos/22-stock-reception.mp4"
    ],
    "pistes": [
     {
@@ -982,7 +984,7 @@
     "EtRiseIn",
     "etCascade / EtRiseIn"
    ],
-   "video": null
+   "video": "videos/25-inscriptions-tdb-arrivee.mp4"
   },
   {
    "spec": "Inscriptions ▸ Tableau de bord",
@@ -1300,7 +1302,7 @@
     "EtRiseIn",
     "etCascade / EtRiseIn"
    ],
-   "video": null
+   "video": "videos/26-finances-tdb-arrivee.mp4"
   },
   {
    "spec": "Finances ▸ Tableau de bord",
@@ -2097,6 +2099,484 @@
    "reduit": "sans grossissement",
    "ecart_a_trancher": true,
    "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Tableau de bord",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Boutique-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-dash",
+   "moment": "Arrivée · changement de période",
+   "de_a": "fantômes, puis bandeau, tuiles et panneaux qui montent de 16 px en cascade ; chiffres qui défilent ; barres du rythme qui poussent depuis la base (35 ms d’écart) ; jauges des familles et des articles qui se remplissent de gauche à droite",
+   "duree_courbe": "panneaux 600 · chiffres 900 · barres 600 · jauges 700 ms cubic-bezier(.2,.75,.2,1) → emphasis / highlight",
+   "durees_ms": [
+    600,
+    700,
+    900
+   ],
+   "jetons": {
+    "600": "emphasis (maquette 600)",
+    "700": "travel/highlight (maquette 700)",
+    "900": "highlight"
+   },
+   "enchainement": "l’ensemble se pose en ≈ 1,6 s",
+   "reduit": "tout en place aussitôt",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtCountUp",
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": "videos/27-boutique-tdb-arrivee.mp4"
+  },
+  {
+   "spec": "Boutique ▸ Tableau de bord",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Boutique-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-dash",
+   "moment": "Tuile · point « à traiter » · survol · appui",
+   "de_a": "tuile : monte de 3 px, ombre ; point à traiter : monte de 2 px, ombre, la flèche passe au bleu",
+   "duree_courbe": "200 ms → standard",
+   "durees_ms": [
+    200
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "au doigt, rien ne bouge à l’appui ❓ Q12",
+   "reduit": "sans déplacement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtPressable",
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Tableau de bord",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Boutique-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-dash",
+   "moment": "Toucher une tuile ou un point « à traiter »",
+   "de_a": "l’onglet Journal s’ouvre avec le filtre posé ; la page remonte en défilant doucement jusqu’au bandeau",
+   "duree_courbe": "défilement natif",
+   "durees_ms": [],
+   "jetons": {},
+   "enchainement": "—",
+   "reduit": "saut direct",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Tableau de bord",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Boutique-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-dash",
+   "moment": "Onglets Tableau de bord · Journal des ventes",
+   "de_a": "le curseur clair glisse sous l’onglet choisi ; la couleur du libellé change ; le contenu est remplacé d’un coup ❓ Q13",
+   "duree_courbe": "libellé 250 ms",
+   "durees_ms": [
+    250
+   ],
+   "jetons": {
+    "250": "≈ entrance"
+   },
+   "enchainement": "—",
+   "reduit": "idem",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtStepSwitcher"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Tableau de bord",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Boutique-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-dash",
+   "moment": "Ligne du journal · survol · focus",
+   "de_a": "fond #FBF3EE ; l’œil passe au bleu plein et grossit à 1,06 ; focus : contour or doux 3 px",
+   "duree_courbe": "180–200 ms → medium",
+   "durees_ms": [
+    180,
+    200
+   ],
+   "jetons": {
+    "180": "medium",
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "—",
+   "reduit": "sans grossissement",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Tableau de bord",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Boutique-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-dash",
+   "moment": "Ouvrir une vente (ligne, œil)",
+   "de_a": "popin : monte de 14 px et passe de 0,97 à 1 ; téléphone : feuille qui monte de 40 px ; à la fermeture, la ligne reçoit un éclat bleu",
+   "duree_courbe": "entrée 300 · sortie 220 ms → layout / standard ✅ · éclat 1 100 ms après 260 ✅",
+   "durees_ms": [
+    220,
+    260,
+    300,
+    1100
+   ],
+   "jetons": {
+    "220": "standard",
+    "260": "entrance",
+    "300": "layout (popin, maquette 300)",
+    "1100": "confirm"
+   },
+   "enchainement": "—",
+   "reduit": "apparaît d’un coup",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtFlash",
+    "EtPopinRoute (étroit)",
+    "EtPopinRoute / etShowPopin",
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Tableau de bord",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Boutique-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-dash",
+   "moment": "Annuler la vente → motif → confirmer",
+   "de_a": "zone des motifs qui descend ; confirmation dans la fiche (voile, tampon rouge, croix, « Vente annulée ») ; tenue 1 000 ms ; la fiche se ferme ; la ligne du journal reçoit un éclat rouge",
+   "duree_courbe": "tampon 450 · croix 350 après 200 · tenue 1 000 ms ❓ Q14 · éclat 1 100 ms après 260",
+   "durees_ms": [
+    200,
+    260,
+    350,
+    450,
+    1000,
+    1100
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)",
+    "260": "entrance",
+    "350": "valeur propre (garder la valeur)",
+    "450": "emphasis (maquette 450)",
+    "1000": "valeur propre (garder la valeur)",
+    "1100": "confirm"
+   },
+   "enchainement": "la ligne reste dans le journal, marquée « Annulée »",
+   "reduit": "confirmation sans mouvement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtConfirmOverlay",
+    "EtFlash",
+    "EtRiseIn (offset négatif)"
+   ],
+   "video": "videos/21-boutique-annuler-vente.mp4"
+  },
+  {
+   "spec": "Boutique ▸ Tableau de bord",
+   "id": "M8",
+   "fichier_spec": "ui_kits/app/Boutique-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-dash",
+   "moment": "« Remettre » un article",
+   "de_a": "confirmation verte « Article remis » dans la fiche, tenue 850 ms, puis la fiche reste ouverte et la ligne passe à « remis »",
+   "duree_courbe": "tenue 850 ms ❓ Q14",
+   "durees_ms": [
+    850
+   ],
+   "jetons": {
+    "850": "valeur propre (garder la valeur)"
+   },
+   "enchainement": "—",
+   "reduit": "confirmation sans mouvement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Tableau de bord",
+   "id": "M9",
+   "fichier_spec": "ui_kits/app/Boutique-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-dash",
+   "moment": "Aperçu ticket · reçu A4",
+   "de_a": "l’aperçu entre en montant de 6 px et passe de 0,97 à 1",
+   "duree_courbe": "200 ms cubic-bezier(.2,.8,.2,1) → spring",
+   "durees_ms": [
+    200
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "—",
+   "reduit": "en place",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "Arrivée · changement de famille, de filtre, Cartes / Liste",
+   "de_a": "cartes et lignes qui montent de 16 px en cascade ; jauges de stock qui se remplissent de gauche à droite",
+   "duree_courbe": "cartes 600 · jauges 700 ms → emphasis",
+   "durees_ms": [
+    600,
+    700
+   ],
+   "jetons": {
+    "600": "emphasis (maquette 600)",
+    "700": "travel/highlight (maquette 700)"
+   },
+   "enchainement": "—",
+   "reduit": "en place",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "Carte article · survol · appui · focus",
+   "de_a": "survol : se soulève, ombre plus marquée ; l’icône pivote de −6° et grossit à 1,06 ; appui : aucun retour ❓ Q11 ; focus : contour or doux 3 px",
+   "duree_courbe": "carte 220 · icône 250 ms cubic-bezier(.2,.8,.2,1) → spring",
+   "durees_ms": [
+    220,
+    250
+   ],
+   "jetons": {
+    "220": "standard",
+    "250": "≈ entrance"
+   },
+   "enchainement": "—",
+   "reduit": "sans déplacement ni pivot",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtPressable"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "Taille (pastille) · survol",
+   "de_a": "monte de 2 px, ombre",
+   "duree_courbe": "150 ms → fast",
+   "durees_ms": [
+    150
+   ],
+   "jetons": {
+    "150": "≈ fast"
+   },
+   "enchainement": "—",
+   "reduit": "sans déplacement",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "Ouvrir une fiche article, « Réception de stock », « Inventaire », « Nouvel article »",
+   "de_a": "popin : monte de 14 px et passe de 0,97 à 1 ; téléphone : feuille qui monte de 40 px ; les blocs qui dépendent du choix de l’article apparaissent en descendant de 6 px",
+   "duree_courbe": "entrée 300 · sortie 220 ms → layout / standard ✅ · blocs 250 ms",
+   "durees_ms": [
+    220,
+    250,
+    300
+   ],
+   "jetons": {
+    "220": "standard",
+    "250": "≈ entrance",
+    "300": "layout (popin, maquette 300)"
+   },
+   "enchainement": "—",
+   "reduit": "apparaît d’un coup",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtPopinRoute (étroit)",
+    "EtPopinRoute / etShowPopin",
+    "EtRiseIn",
+    "EtRiseIn (offset négatif)"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "Saisie d’une quantité",
+   "de_a": "le total du bouton « Enregistrer +n » change aussitôt",
+   "duree_courbe": "—",
+   "durees_ms": [],
+   "jetons": {},
+   "enchainement": "—",
+   "reduit": "idem",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "Enregistrer une réception",
+   "de_a": "confirmation dans la fenêtre (voile, tampon vert, coche, « Réception enregistrée ») ; tenue 1 000 ms ; la fenêtre se ferme ; la carte de l’article devrait recevoir un éclat vert : dans la maquette il ne se voit pas ❓ Q15",
+   "duree_courbe": "tampon 450 · coche 350 après 200 · tenue 1 000 ms ❓ Q12 · éclat 1 100 ms après 260",
+   "durees_ms": [
+    200,
+    260,
+    350,
+    450,
+    1000,
+    1100
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)",
+    "260": "entrance",
+    "350": "valeur propre (garder la valeur)",
+    "450": "emphasis (maquette 450)",
+    "1000": "valeur propre (garder la valeur)",
+    "1100": "confirm"
+   },
+   "enchainement": "le stock de la carte est déjà à jour (et a fini de défiler) derrière la confirmation",
+   "reduit": "confirmation sans mouvement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtConfirmOverlay",
+    "EtFlash"
+   ],
+   "video": "videos/22-stock-reception.mp4"
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "Valider le comptage (inventaire)",
+   "de_a": "même confirmation ; tampon orange « avec écart » s’il y a un écart ; tenue 1 200 ms",
+   "duree_courbe": "tenue 1 200 ms ❓ Q12",
+   "durees_ms": [
+    1200
+   ],
+   "jetons": {
+    "1200": "valeur propre (garder la valeur)"
+   },
+   "enchainement": "éclat vert (ou orange) sur la carte",
+   "reduit": "idem",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtConfirmOverlay"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M8",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "Créer · modifier · retirer un article",
+   "de_a": "confirmation « Article créé / mis à jour / retiré » ; tenue 1 100 ms ; fermeture ; éclat vert",
+   "duree_courbe": "tenue 1 100 ms ✅ confirm",
+   "durees_ms": [
+    1100
+   ],
+   "jetons": {
+    "1100": "confirm"
+   },
+   "enchainement": "—",
+   "reduit": "idem",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtFlash"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M9",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "« Modifier les prix » (grille)",
+   "de_a": "chaque case devient un champ ; la barre sombre « {n} prix modifiés · Annuler · Vérifier » monte de 16 px en bas de l’écran ; le focus va sur la première case",
+   "duree_courbe": "barre 280 ms → layout ✅",
+   "durees_ms": [
+    280
+   ],
+   "jetons": {
+    "280": "layout"
+   },
+   "enchainement": "le compteur de la barre rebondit à chaque prix changé (EtBump, 420 ms)",
+   "reduit": "barre en place",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": "videos/23-stock-grille-edition.mp4"
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M10",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "Grille · survol d’une colonne · enregistrer les prix",
+   "de_a": "survol : la colonne de l’article se teinte, un crayon apparaît dans la case ; enregistrer : fenêtre de vérification, confirmation tenue 1 000 ms, puis chaque case modifiée s’éclaire en vert qui s’estompe",
+   "duree_courbe": "crayon 150 ms · éclat des cases 1 800 ms ❓ Q13",
+   "durees_ms": [
+    150,
+    1800
+   ],
+   "jetons": {
+    "150": "≈ fast",
+    "1800": "valeur propre (garder la valeur)"
+   },
+   "enchainement": "au doigt, ni teinte ni crayon ❓ Q11",
+   "reduit": "cases à jour sans éclat",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": "videos/24-stock-grille-enregistrer.mp4"
+  },
+  {
+   "spec": "Boutique ▸ Articles et stock",
+   "id": "M11",
+   "fichier_spec": "ui_kits/app/Boutique-Articles-Stock-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-stock",
+   "moment": "Mouvements (onglet)",
+   "de_a": "lignes qui montent en cascade ; survol : bord et ombre",
+   "duree_courbe": "200 ms",
+   "durees_ms": [
+    200
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "—",
+   "reduit": "en place",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
    "video": null
   }
  ]

@@ -687,7 +687,7 @@ l'app) : aucune hauteur fixe sur un bloc qui contient du texte, une hauteur
 
 Le kit de mouvement ETEELO est intégré au socle : jetons dans `AppMotion`,
 `AppDimensions` (`motion*`) et `AppColors` (`gesture*`), motifs `Et*` dans
-`lib/core/components/motion/`, registre des 83 moments des specs v2 dans
+`lib/core/components/motion/`, registre des 103 moments des specs v2 dans
 `docs/motion/motion_moments.json`. Mode d'emploi, règles communes et table
 des motifs : `docs/motion/README.md`. Le mouvement d'une spec fait partie du
 livrable ; le mouvement réduit (`MediaQuery.disableAnimations`) rend tout

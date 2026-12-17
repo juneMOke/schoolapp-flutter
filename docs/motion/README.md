@@ -10,9 +10,9 @@ front v2 (§6.2 « Mouvement et retours ») et la maquette du Design System.
 | `lib/core/theme/tokens/app_colors.dart` | couleurs de geste (`gesture*`), voiles (`motionScrim`, `motionConfirmVeil`) |
 | `lib/core/components/motion/et_*.dart` | les 12 motifs du kit (tableau ci-dessous) |
 | `test/core/components/motion/et_motion_patterns_test.dart` | leurs durées, courbes et états aux instants des pellicules |
-| `docs/motion/motion_moments.json` | les 83 moments des 9 specs v2, et les pistes chiffrées des gestes clés (`tracks`) |
+| `docs/motion/motion_moments.json` | les 103 moments des 11 specs v2, et les pistes chiffrées des gestes clés (`tracks`) |
 
-Les vidéos du kit (20 gestes, vitesse réelle puis ralenti ×4 avec compteur en
+Les vidéos du kit (27 gestes, vitesse réelle puis ralenti ×4 avec compteur en
 ms) ne sont pas versionnées : elles restent dans le dossier du kit livré par
 Claude Design.
 
