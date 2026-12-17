@@ -14,6 +14,7 @@ import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/d
 import 'package:school_app_flutter/features/enrollment/dossier/domain/repositories/dossier_repository.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_dao_support.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_parent.dart';
 
 /// Lecture et enregistrement du dossier v2, 100 % locaux.
 class DossierRepositoryImpl implements DossierRepository {
@@ -116,7 +117,12 @@ class DossierRepositoryImpl implements DossierRepository {
         !edit.identity.hasNames) {
       return const Left(ValidationFailure('Nom et post-nom requis'));
     }
-    final invalid = DossierEditColumns.guardianPhoneIssue(edit);
+    // Un numéro hérité inchangé reste accepté, comme dans le formulaire (V117).
+    final stored = edit.sections.contains(DossierSection.guardians)
+        ? (await _readDao.getDetail(edit.enrollmentId))?.parents ??
+              const <LocalParent>[]
+        : const <LocalParent>[];
+    final invalid = DossierEditColumns.guardianPhoneIssue(edit, stored: stored);
     if (invalid != null) return Left(ValidationFailure(invalid));
     final now = _now();
     try {

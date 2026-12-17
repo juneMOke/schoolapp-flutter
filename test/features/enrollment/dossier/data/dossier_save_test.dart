@@ -234,6 +234,27 @@ void main() {
     expect(await outbox(), isEmpty);
   });
 
+  test('numéro hérité incomplet et inchangé : accepté (V117)', () async {
+    await db.update('parents', {'phone_number': '+24381'}, where: "id = 'p1'");
+    final result = await repository.save(
+      _edit(
+        sections: {DossierSection.guardians},
+        guardians: const [
+          ConfirmParentDraft(
+            id: 'p1',
+            firstName: 'Sarah',
+            lastName: 'Moke',
+            phoneNumber: '+24381',
+            relationshipType: 'MOTHER',
+            primaryGuardian: true,
+          ),
+        ],
+      ),
+    );
+    expect(result.isRight(), isTrue);
+    expect(await outbox(), hasLength(1));
+  });
+
   test('brouillon : non modifiable sur place', () async {
     await db.update('enrollments', {
       'sync_status': SyncState.draft.dbValue,
