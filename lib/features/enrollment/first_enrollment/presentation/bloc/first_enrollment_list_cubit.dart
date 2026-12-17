@@ -20,27 +20,46 @@ class FirstEnrollmentListCubit extends Cubit<FirstEnrollmentListState> {
        super(const FirstEnrollmentListState());
 
   /// Lit (ou relit, I15) l'année [academicYearId] en gardant la requête.
-  Future<void> load(String academicYearId) async {
+  /// [beforeSwap] reçoit la page à venir avant qu'elle ne remplace celle
+  /// affichée : les lignes qui en sortent glissent d'abord (§6.2, Q12).
+  Future<void> load(
+    String academicYearId, {
+    Future<void> Function(FirstEnrollmentViewData next)? beforeSwap,
+  }) async {
     if (isClosed) return;
     _yearId = academicYearId;
     emit(state.copyWith(status: FirstEnrollmentLoadStatus.loading));
     final result = await _load(academicYearId);
     if (isClosed || _yearId != academicYearId) return;
-    result.fold(
-      (_) => emit(state.copyWith(status: FirstEnrollmentLoadStatus.failure)),
-      (snapshot) => emit(
-        state.copyWith(
-          status: FirstEnrollmentLoadStatus.ready,
-          snapshot: snapshot,
-          view: _project(snapshot.rows, snapshot.formerSource, state.query),
-        ),
+    final snapshot = result.fold((_) => null, (s) => s);
+    if (snapshot == null) {
+      emit(state.copyWith(status: FirstEnrollmentLoadStatus.failure));
+      return;
+    }
+    final query = state.query;
+    var view = _project(snapshot.rows, snapshot.formerSource, query);
+    if (beforeSwap != null && state.view != null) {
+      await beforeSwap(view);
+      if (isClosed || _yearId != academicYearId) return;
+      // Une autre question a pu être posée pendant la sortie des lignes.
+      if (state.query != query) {
+        view = _project(snapshot.rows, snapshot.formerSource, state.query);
+      }
+    }
+    emit(
+      state.copyWith(
+        status: FirstEnrollmentLoadStatus.ready,
+        snapshot: snapshot,
+        view: view,
       ),
     );
   }
 
-  Future<void> refresh() async {
+  Future<void> refresh({
+    Future<void> Function(FirstEnrollmentViewData next)? beforeSwap,
+  }) async {
     final year = _yearId;
-    if (year != null) await load(year);
+    if (year != null) await load(year, beforeSwap: beforeSwap);
   }
 
   /// Applique une requête (adresse, liste, critère, tri, vue, page) sans

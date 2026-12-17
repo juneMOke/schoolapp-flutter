@@ -29,6 +29,7 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/bloc/first_enrollment_list_state.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_address.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_rights.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_announcer.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_body.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_navigation.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/search/first_enrollment_search_fields.dart';
@@ -211,6 +212,7 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
               .read<FirstEnrollmentSelectionCubit>()
               .retain(state.snapshot?.rows ?? const []),
         ),
+        firstEnrollmentResultsAnnouncer(),
       ],
       child:
           BlocSelector<

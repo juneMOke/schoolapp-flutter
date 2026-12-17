@@ -211,6 +211,13 @@ class ResultsCascade extends StatefulWidget {
   final Object? replayKey;
   final Widget child;
 
+  /// La durée, la montée et la courbe d'une ligne. Les défauts sont ceux de
+  /// la famille Résultats ; une liste de travail prend les siens
+  /// ([ResultsCascade.list]).
+  final Duration duration;
+  final double rise;
+  final Curve curve;
+
   static const cap = 15;
 
   const ResultsCascade({
@@ -219,7 +226,23 @@ class ResultsCascade extends StatefulWidget {
     required this.child,
     this.stagger = AppMotion.cascadeStagger,
     this.replayKey,
+    this.duration = AppMotion.cascade,
+    this.rise = AppDimensions.rtbCascadeRise,
+    this.curve = AppMotion.outCurve,
   });
+
+  /// Une ligne d'une liste de travail (Première inscription v2.1, M1) :
+  /// 16 px, 600 ms, 30 ms de décalage, trajet doux. [stagger] : 45 ms pour
+  /// les groupes de la vue Par classe (M2).
+  const ResultsCascade.list({
+    super.key,
+    required this.index,
+    required this.child,
+    this.stagger = AppMotion.listStagger,
+    this.replayKey,
+  }) : duration = AppMotion.listCascade,
+       rise = AppDimensions.listCascadeRise,
+       curve = AppMotion.glide;
 
   @override
   State<ResultsCascade> createState() => _ResultsCascadeState();
@@ -229,11 +252,11 @@ class _ResultsCascadeState extends State<ResultsCascade>
     with SingleTickerProviderStateMixin {
   late final AnimationController _in = AnimationController(
     vsync: this,
-    duration: AppMotion.cascade,
+    duration: widget.duration,
   );
   late final Animation<double> _curve = CurvedAnimation(
     parent: _in,
-    curve: AppMotion.outCurve,
+    curve: widget.curve,
   );
   Timer? _timer;
   bool _started = false;
@@ -281,7 +304,7 @@ class _ResultsCascadeState extends State<ResultsCascade>
       return Opacity(
         opacity: t,
         child: Transform.translate(
-          offset: Offset(0, AppDimensions.rtbCascadeRise * (1 - t)),
+          offset: Offset(0, widget.rise * (1 - t)),
           child: child,
         ),
       );

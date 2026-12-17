@@ -314,6 +314,11 @@ class EteeloColumnTableRow extends StatefulWidget {
   /// seul voile de l'`InkWell`, comme avant.
   final Color? hoverBackground;
 
+  /// Le contour de la ligne qui a le focus du clavier (or doux, 3 px à
+  /// l'intérieur, Première inscription v2.1 M3). `null` — le défaut — : le
+  /// voile de focus de l'`InkWell`, comme avant.
+  final Color? focusOutline;
+
   const EteeloColumnTableRow({
     super.key,
     required this.widths,
@@ -323,6 +328,7 @@ class EteeloColumnTableRow extends StatefulWidget {
     this.labelInk,
     this.accent,
     this.hoverBackground,
+    this.focusOutline,
   });
 
   /// Le style des chiffres d'une cellule : tabulaires, pour qu'ils
@@ -339,6 +345,7 @@ class EteeloColumnTableRow extends StatefulWidget {
 
 class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
   bool _hovered = false;
+  bool _focused = false;
 
   // Le fond est porté par le `Material` et non par le `Container` : l'encre
   // de l'`InkWell` (survol, focus, appui) se peint SOUS l'enfant, et un fond
@@ -354,17 +361,25 @@ class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
         ? widget.hoverBackground
         : base;
     final accent = widget.accent;
-    final row = Material(
-      type: background == null && !hover
+    final outline = widget.focusOutline;
+    final motion = !MediaQuery.disableAnimationsOf(context);
+    final ring =
+        outline != null &&
+        _focused &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+    Widget material(Color? color) => Material(
+      type: color == null && !hover
           ? MaterialType.transparency
           : MaterialType.canvas,
-      color: background ?? (hover ? Colors.transparent : null),
-      animationDuration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : AppMotion.micro,
+      color: color ?? (hover ? Colors.transparent : null),
+      animationDuration: motion ? AppMotion.micro : Duration.zero,
       child: InkWell(
         onTap: widget.onTap,
         hoverColor: hover ? Colors.transparent : null,
+        focusColor: outline != null ? Colors.transparent : null,
+        onFocusChange: outline == null
+            ? null
+            : (focused) => setState(() => _focused = focused),
         child: EteeloColumnRule.under(
           context,
           child: Container(
@@ -372,7 +387,14 @@ class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
             decoration: const BoxDecoration(
               border: Border(bottom: BorderSide(color: AppColors.border)),
             ),
-            foregroundDecoration: accent == null
+            foregroundDecoration: ring
+                ? BoxDecoration(
+                    border: Border.all(
+                      color: outline,
+                      width: AppDimensions.rowFocusRing,
+                    ),
+                  )
+                : accent == null
                 ? null
                 : BoxDecoration(
                     border: Border(
@@ -385,12 +407,21 @@ class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
             child: EteeloColumns(
               widths: widget.widths,
               cells: widget.cells,
-              frozenBackground: background ?? AppColors.surfaceRaised,
+              frozenBackground: color ?? AppColors.surfaceRaised,
             ),
           ),
         ),
       ),
     );
+    // Une ligne à survol : son fond s'installe en douceur (M3, 180 ms).
+    final row = hover && motion
+        ? TweenAnimationBuilder<Color?>(
+            tween: ColorTween(end: background ?? Colors.transparent),
+            duration: AppMotion.medium,
+            curve: AppMotion.outCurve,
+            builder: (context, color, _) => material(color),
+          )
+        : material(background);
     if (!hover) return row;
     return MouseRegion(
       cursor: widget.onTap != null

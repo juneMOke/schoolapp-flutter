@@ -126,7 +126,7 @@ class FirstEnrollmentBody extends StatelessWidget {
                       today: today,
                       check: (page) => _check(context, page),
                       callbacks: callbacks,
-                      lit: highlight.ids,
+                      highlight: highlight,
                       onQuery: onQuery,
                       onNewEnrollment: onNewEnrollment,
                       onEnrollThis: onEnrollThis,

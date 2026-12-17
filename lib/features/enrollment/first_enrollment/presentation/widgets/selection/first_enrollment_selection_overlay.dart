@@ -12,8 +12,8 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 
 /// La barre de la sélection, collée en haut de la page tant qu'un élève est
 /// coché : elle flotte au-dessus de la liste qui défile, aux marges de la
-/// page (img36), et monte en glissant (§6, coupé si le système réduit les
-/// animations).
+/// page (img36), monte en apparaissant et sort en s'effaçant (M5, Q11 ;
+/// coupé si le système réduit les animations).
 class FirstEnrollmentSelectionOverlay extends StatelessWidget {
   final Widget child;
   final FirstEnrollmentSelectionBar Function(List<FirstEnrollmentRow> rows) bar;
@@ -47,14 +47,33 @@ class FirstEnrollmentSelectionOverlay extends StatelessWidget {
                   List<FirstEnrollmentRow>
                 >(
                   selector: (s) => s.values.toList(),
+                  // Elle monte de 14 px en apparaissant (300 ms) et sort en
+                  // s'effaçant quand on décoche tout (220 ms, Q11).
                   builder: (context, rows) => AnimatedSwitcher(
-                    duration: motion ? AppMotion.standard : Duration.zero,
-                    transitionBuilder: (child, animation) => SlideTransition(
-                      position: Tween(
-                        begin: const Offset(0, -1),
-                        end: Offset.zero,
-                      ).animate(animation),
-                      child: FadeTransition(opacity: animation, child: child),
+                    duration: motion ? AppMotion.selectionBar : Duration.zero,
+                    reverseDuration: motion
+                        ? AppMotion.standard
+                        : Duration.zero,
+                    switchInCurve: AppMotion.glide,
+                    switchOutCurve: AppMotion.inCurve,
+                    layoutBuilder: (current, previous) => Stack(
+                      alignment: Alignment.topCenter,
+                      children: [...previous, ?current],
+                    ),
+                    transitionBuilder: (child, animation) => AnimatedBuilder(
+                      animation: animation,
+                      child: child,
+                      builder: (context, child) => Opacity(
+                        opacity: animation.value.clamp(0.0, 1.0),
+                        child: Transform.translate(
+                          offset: Offset(
+                            0,
+                            AppDimensions.selectionBarRise *
+                                (1 - animation.value),
+                          ),
+                          child: child,
+                        ),
+                      ),
                     ),
                     child: rows.isEmpty
                         ? const SizedBox.shrink()

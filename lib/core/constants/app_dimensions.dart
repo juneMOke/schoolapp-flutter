@@ -2753,4 +2753,28 @@ class AppDimensions {
 
   /// Le point de [SaveStateIndicator].
   static const saveStateDot = 8.0;
+
+  // Listes de travail (spec Première inscription v2.1 §6.2).
+  /// Une ligne ou un groupe monte de 16 px en arrivant (M1, M2).
+  static const listCascadeRise = 16.0;
+
+  /// La barre de la sélection monte de 14 px (M5).
+  static const selectionBarRise = 14.0;
+
+  /// Une ligne qui quitte la liste glisse de 28 px vers la droite (Q12).
+  static const rowLeaveSlide = 28.0;
+
+  /// Opacité de départ de l'éclat d'une ligne (M6, M7) : la teinte du geste
+  /// posée sur la ligne, qui s'estompe jusqu'à zéro.
+  static const rowFlashOpacity = 0.12;
+
+  /// Contour or doux du focus clavier d'une ligne ou d'un bouton (M3, M4).
+  static const rowFocusRing = 3.0;
+
+  /// Bouton d'action d'une ligne : survol (monte de 1 px), appui (0,94),
+  /// l'œil d'une ligne survolée (1,06) (M3, M4).
+  static const rowActionHoverLift = 1.0;
+  static const rowActionPressScale = 0.94;
+  static const rowEyeHoverScale = 1.06;
+  static const rowActionShadowY = 2.0;
 }

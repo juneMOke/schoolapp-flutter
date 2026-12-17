@@ -38,6 +38,12 @@ class AppColors {
   static const error = Color(0xFFC0392B);
   static const info = Color(0xFF2E6E8E);
 
+  /// Couleurs de geste (règle commune du mouvement, spec v2.1 §6.2) : encre
+  /// et fond doux. ok = [success], info = [info], danger = [error].
+  static const gestureInfoSoft = Color(0xFFE6F1F7);
+  static const gestureDangerSoft = Color(0xFFFBEAE7);
+  static const gestureShadow = Color(0x1F0F2233);
+
   // Groupe 3 - couleurs fonctionnelles
   static const textPrimary = noirChaud;
   static const textSecondary = Color(0xFF5C5852);

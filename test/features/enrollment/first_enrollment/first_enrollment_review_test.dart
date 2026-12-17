@@ -112,7 +112,6 @@ void main() {
           today: DateTime(2026, 9, 5),
           check: null,
           callbacks: FeRowCallbacks(onOpen: (_) {}),
-          lit: const {},
           onQuery: (_) {},
           onNewEnrollment: null,
           onEnrollThis: null,

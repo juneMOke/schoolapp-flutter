@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -18,10 +19,15 @@ class FirstEnrollmentLevelGroups extends StatefulWidget {
   final List<LevelGroup> groups;
   final Widget Function(LevelGroup group) body;
 
+  /// Les groupes arrivent en cascade, 45 ms l'un après l'autre (M2) ; une
+  /// autre question la rejoue.
+  final Object? replayKey;
+
   const FirstEnrollmentLevelGroups({
     super.key,
     required this.groups,
     required this.body,
+    this.replayKey,
   });
 
   @override
@@ -41,7 +47,12 @@ class _FirstEnrollmentLevelGroupsState
     children: [
       for (final (i, group) in widget.groups.indexed) ...[
         if (i > 0) const SizedBox(height: AppSpacing.sm),
-        _group(context, group),
+        ResultsCascade.list(
+          index: i,
+          stagger: AppMotion.groupStagger,
+          replayKey: widget.replayKey,
+          child: _group(context, group),
+        ),
       ],
     ],
   );

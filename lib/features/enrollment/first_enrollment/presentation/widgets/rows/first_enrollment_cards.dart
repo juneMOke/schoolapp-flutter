@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
@@ -10,6 +9,8 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_row_text.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_cells.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_dossier_cell.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_highlight.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/fe_row_motion.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_row_actions.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_table.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -22,7 +23,7 @@ class FirstEnrollmentCards extends StatelessWidget {
   final DateTime today;
   final FeCheck? check;
   final FeRowCallbacks callbacks;
-  final Set<String> lit;
+  final FirstEnrollmentHighlight? highlight;
 
   /// Les lignes arrivent en cascade (§6) ; une autre question (page, liste,
   /// tri, critère) la rejoue, une relecture non.
@@ -34,7 +35,7 @@ class FirstEnrollmentCards extends StatelessWidget {
     required this.today,
     required this.check,
     required this.callbacks,
-    this.lit = const {},
+    this.highlight,
     this.replayKey,
   });
 
@@ -44,8 +45,10 @@ class FirstEnrollmentCards extends StatelessWidget {
     children: [
       for (final (i, row) in rows.indexed) ...[
         if (i > 0) const SizedBox(height: AppSpacing.sm),
-        ResultsCascade(
+        FeRowMotion(
           index: i,
+          enrollmentId: row.enrollmentId,
+          highlight: highlight,
           replayKey: replayKey,
           child: _card(context, row),
         ),
@@ -56,11 +59,8 @@ class FirstEnrollmentCards extends StatelessWidget {
   Widget _card(BuildContext context, FirstEnrollmentRow row) {
     final l10n = AppLocalizations.of(context)!;
     final check = this.check;
-    final lit = this.lit.contains(row.enrollmentId);
     return Material(
-      color: lit
-          ? DashboardTones.teinte(AppColors.insOcre, feSoftPercent)
-          : check != null && check.isSelected(row)
+      color: check != null && check.isSelected(row)
           ? DashboardTones.teinte(AppColors.bleuArdoise, feSoftPercent ~/ 2)
           : AppColors.surfaceRaised,
       shape: const RoundedRectangleBorder(

@@ -109,6 +109,30 @@ class AppMotion {
   static const Duration alertRingDelay = Duration(milliseconds: 250);
   static const Duration alertLinesDelay = Duration(milliseconds: 200);
 
+  // Jetons communs des listes de travail (spec Première inscription v2.1
+  // §6.2, Q14 : « créer les jetons communs »).
+  /// Une ligne qui monte de 16 px en apparaissant, en cascade (M1, M2).
+  static const Duration listCascade = Duration(milliseconds: 600);
+
+  /// Décalage entre deux lignes d'une liste qui arrive (M1).
+  static const Duration listStagger = Duration(milliseconds: 30);
+
+  /// Décalage entre deux groupes de la vue Par classe (M2).
+  static const Duration groupStagger = Duration(milliseconds: 45);
+
+  /// La barre d'une sélection qui monte au-dessus de la liste (M5).
+  static const Duration selectionBar = Duration(milliseconds: 300);
+
+  /// L'éclat d'une ligne touchée par un geste, qui s'estompe (M6, M7) ; il
+  /// part après [entrance], le temps que la popin ou le dossier s'efface.
+  static const Duration rowFlash = Duration(milliseconds: 1100);
+
+  /// Une ligne qui quitte la liste : elle glisse et s'efface (M7, Q12).
+  static const Duration rowLeave = Duration(milliseconds: 500);
+
+  /// Le message d'un geste reste affiché, puis sort (M7, Q11).
+  static const Duration noticeHold = Duration(milliseconds: 2600);
+
   /// Trajet doux, sans dépassement : cubic-bezier(.2, .75, .2, 1).
   static const Curve glide = Cubic(0.2, 0.75, 0.2, 1);
 
