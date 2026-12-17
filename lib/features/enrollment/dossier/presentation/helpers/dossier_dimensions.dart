@@ -80,6 +80,12 @@ abstract final class PdDim {
   /// M2 : le bord d'une section ouverte, à la teinte du bloc.
   static const double editBorder = 1.5;
 
+  /// La part de la fenêtre que le badge « En modification » peut prendre.
+  static const double editBadgeShare = 0.4;
+
+  /// La fenêtre « Quitter sans enregistrer ? » (img14).
+  static const double leaveDialogMaxWidth = 500;
+
   /// M3 : le message rouge tremble (−5, +5, −3).
   static const List<double> shakeOffsets = [0, -5, 5, -3, 0];
 

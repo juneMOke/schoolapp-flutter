@@ -57,7 +57,7 @@ class DossierFormFooter extends StatelessWidget {
               );
         final showButtons = buttons && !state.all;
         return ColoredBox(
-          color: AppColors.surfaceAlt,
+          color: PdTones.faint(AppColors.bleuProfond),
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.xl,

@@ -45,7 +45,6 @@ class DossierEditBar extends StatelessWidget {
       saveLabel: saveLabel,
       onCancel: onCancel,
       onSave: onSave,
-      expand: compact,
     );
     return EtRiseIn(
       duration: reduce ? Duration.zero : AppMotion.layout,
@@ -57,32 +56,40 @@ class DossierEditBar extends StatelessWidget {
           top: false,
           child: Padding(
             padding: const EdgeInsets.all(PdDim.bottomBarPadding),
-            child: compact
-                ? buttons
-                : Row(
-                    children: [
-                      const Icon(
-                        Icons.edit_outlined,
-                        size: PdDim.editBarIcon,
-                        color: AppColors.warning,
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.edit_outlined,
+                  size: PdDim.editBarIcon,
+                  color: AppColors.warning,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                if (compact || label == null)
+                  // Téléphone (img28) : les boutons à droite, réduits plutôt
+                  // que de déborder sous un texte agrandi.
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: buttons,
+                    ),
+                  )
+                else ...[
+                  Expanded(
+                    child: Text(
+                      label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.bodyMedium.copyWith(
+                        color: AppColors.textOnDark,
                       ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                        child: label == null
-                            ? const SizedBox.shrink()
-                            : Text(
-                                label,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTypography.bodyMedium.copyWith(
-                                  color: AppColors.textOnDark,
-                                ),
-                              ),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      buttons,
-                    ],
+                    ),
                   ),
+                  const SizedBox(width: AppSpacing.sm),
+                  buttons,
+                ],
+              ],
+            ),
           ),
         ),
       ),

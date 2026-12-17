@@ -48,49 +48,58 @@ class DossierLeaveSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // L'élève à gauche, « Non enregistré » à droite (img14) ; la
+          // pastille passe dessous quand la fenêtre est étroite.
           Wrap(
+            alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.sm,
             children: [
-              Container(
-                width: AppDimensions.asstPreviewAvatarCompact,
-                height: AppDimensions.asstPreviewAvatarCompact,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: AppColors.warningInk,
-                  borderRadius: AppRadius.brMd,
-                ),
-                child: Text(
-                  student.initials,
-                  style: AppTypography.labelLarge.copyWith(
-                    color: AppColors.textOnDark,
-                  ),
-                ),
-              ),
-              ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppDimensions.asstLeaveSummaryTextMax,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      student.name,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: AppDimensions.asstPreviewAvatarCompact,
+                    height: AppDimensions.asstPreviewAvatarCompact,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: AppColors.warningInk,
+                      borderRadius: AppRadius.brMd,
+                    ),
+                    child: Text(
+                      student.initials,
                       style: AppTypography.labelLarge.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w700,
+                        color: AppColors.textOnDark,
                       ),
                     ),
-                    Text(
-                      student.detail,
-                      style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppDimensions.asstLeaveSummaryTextMax,
                     ),
-                  ],
-                ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          student.name,
+                          style: AppTypography.labelLarge.copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          student.detail,
+                          style: AppTypography.bodySmall.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
               _Pill(
                 text: l10n.asstLeaveNotSavedPill,

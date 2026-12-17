@@ -109,6 +109,7 @@ class DossierEditHarness {
     DossierRights rights = DossierRights.all,
     DossierSection? initialSection,
     Widget Function(Widget page)? host,
+    double textScale = 1,
   }) async {
     addTearDown(registerInertStudentPhotoModule());
     addTearDown(registerInertSuspensionModule());
@@ -133,7 +134,10 @@ class DossierEditHarness {
             supportedLocales: AppLocalizations.supportedLocales,
             locale: const Locale('fr'),
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context).copyWith(disableAnimations: true),
+              data: MediaQuery.of(context).copyWith(
+                disableAnimations: true,
+                textScaler: TextScaler.linear(textScale),
+              ),
               child: child!,
             ),
             home: content,

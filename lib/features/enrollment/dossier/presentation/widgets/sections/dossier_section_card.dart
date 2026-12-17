@@ -239,7 +239,13 @@ class _Header extends StatelessWidget {
             Expanded(child: _title(l10n)),
             if (editing) ...[
               const SizedBox(width: AppSpacing.sm),
-              Flexible(
+              // Le badge garde sa largeur (le titre passe à la ligne), sans
+              // jamais dépasser sa part de l'en-tête (texte ×1,3).
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth:
+                      MediaQuery.sizeOf(context).width * PdDim.editBadgeShare,
+                ),
                 child: _EditingBadge(tone: tone, label: l10n.pdEditing),
               ),
             ],

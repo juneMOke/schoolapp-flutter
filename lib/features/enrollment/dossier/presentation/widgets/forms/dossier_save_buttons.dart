@@ -29,12 +29,7 @@ class DossierSaveButtons extends StatelessWidget {
     required this.onSave,
     this.onDark = false,
     this.saveLabel,
-    this.expand = false,
   });
-
-  /// Sur la barre basse d'un téléphone : les deux boutons se partagent la
-  /// largeur (img28) et le libellé passe en ellipse plutôt que de déborder.
-  final bool expand;
 
   /// « Enregistrer les modifications » (barre de « Modifier le dossier »).
   final String? saveLabel;
@@ -79,11 +74,11 @@ class DossierSaveButtons extends StatelessWidget {
       ),
     );
     return Row(
-      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        if (expand) Expanded(child: cancel) else cancel,
+        cancel,
         const SizedBox(width: AppSpacing.sm),
-        if (expand) Expanded(flex: 2, child: save) else save,
+        save,
       ],
     );
   }

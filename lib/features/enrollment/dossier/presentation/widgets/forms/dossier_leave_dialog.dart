@@ -8,6 +8,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/dossier_view.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_dimensions.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/forms/dossier_leave_summary.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_leave_parts.dart';
@@ -64,6 +65,7 @@ class DossierLeaveDialog extends StatelessWidget {
       child: EteeloCardDialog(
         eyebrow: l10n.pdLeaveEyebrow,
         uppercaseEyebrow: false,
+        maxWidth: PdDim.leaveDialogMaxWidth,
         title: switch (kind) {
           DossierLeaveKind.leave => l10n.pdLeaveTitle,
           DossierLeaveKind.cancelOne => l10n.pdLeaveCancelOneTitle,
