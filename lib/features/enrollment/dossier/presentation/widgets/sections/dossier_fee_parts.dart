@@ -8,7 +8,10 @@ import 'package:school_app_flutter/features/enrollment/dossier/presentation/help
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_look.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_texts.dart';
 import 'package:school_app_flutter/features/finance/presentation/helpers/student_charge_designation.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_fee_pill.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+export 'dossier_fee_pill.dart';
 
 /// Une barre de progression arrondie (frais payés).
 class DossierBar extends StatelessWidget {
@@ -230,30 +233,4 @@ class DossierFeeLineRow extends StatelessWidget {
             ),
     );
   }
-}
-
-/// Pastille Payé / Partiel / À payer.
-class DossierFeePill extends StatelessWidget {
-  final DossierFeeState state;
-
-  const DossierFeePill({super.key, required this.state});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: AppSpacing.sm,
-      vertical: AppSpacing.xs / 2,
-    ),
-    decoration: BoxDecoration(
-      color: state.fill,
-      borderRadius: AppRadius.brPill,
-    ),
-    child: Text(
-      state.label(AppLocalizations.of(context)!),
-      style: AppTypography.labelSmall.copyWith(
-        color: state.ink,
-        fontWeight: FontWeight.w700,
-      ),
-    ),
-  );
 }

@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/offline/id_change_bus.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/features/enrollment/data/student_documents/report_card_levels_dao.dart';
 import 'package:school_app_flutter/features/enrollment/data/student_documents/student_document_dao.dart';
@@ -128,6 +129,55 @@ void main() {
     expect(fees.totals.last.paidCents, 5000);
   });
 
+  // D8 : rien d'attendu ⇒ payé ; Payé = Σ des payés tels quels ; Dû = Σ
+  // des restes par ligne ; taux plafonné, jamais 100 % avec un reste dû.
+  test('frais aux bornes : 0 attendu, trop-perçu, mélange', () async {
+    await build();
+    when(() => finance.getCharges('s1')).thenAnswer(
+      (_) async => Right([
+        _charge('free', currency: 'USD', expected: 0, paid: 0),
+        _charge('over', currency: 'USD', expected: 1000, paid: 2500),
+        _charge('due', currency: 'USD', expected: 1000, paid: 0),
+        _charge('cdf', currency: 'CDF', expected: 5000, paid: 6000),
+      ]),
+    );
+
+    final fees = (await load()).fees;
+
+    expect(fees.lines.map((l) => l.state), [
+      DossierFeeState.paid,
+      DossierFeeState.paid,
+      DossierFeeState.unpaid,
+      DossierFeeState.paid,
+    ]);
+    final usd = fees.totals.first;
+    expect(usd.currency, 'USD');
+    expect(usd.expectedCents, 2000);
+    expect(usd.paidCents, 2500);
+    expect(usd.remainingCents, 1000, reason: 'le trop-perçu ne paie pas');
+    expect(usd.percent, 99);
+    final cdf = fees.totals.last;
+    expect(cdf.currency, 'CDF');
+    expect(cdf.paidCents, 6000);
+    expect(cdf.remainingCents, 0);
+    expect(cdf.percent, 100);
+  });
+
+  test('frais : un total sans rien d’attendu vaut 100 %', () {
+    const t = DossierFeeTotal(currency: 'USD', expectedCents: 0, paidCents: 0);
+    expect(t.remainingCents, 0);
+    expect(t.percent, 100);
+    const line = DossierFeeLine(
+      chargeId: 'x',
+      label: 'x',
+      currency: 'USD',
+      expectedCents: 0,
+      paidCents: 0,
+    );
+    expect(line.state, DossierFeeState.paid);
+    expect(line.remainingCents, 0);
+  });
+
   test('aucune créance : frais indisponibles', () async {
     await build();
     expect((await load()).fees.available, isFalse);
@@ -215,6 +265,8 @@ void main() {
     expect(fee.amountCents, 1500, reason: 'seuls les frais d’inscription');
     expect(fee.currency, 'USD');
     expect(fee.author?.name, 'MUKENDI Paul');
+    // Le jour seul (img11).
+    expect(fee.dateOnly, isTrue);
     expect(view.history[4].missing, [DossierGap.previousYear]);
   });
 
@@ -241,5 +293,113 @@ void main() {
     expect(pending.kind, DossierHistoryKind.edited);
     expect(pending.sections, [DossierSection.schooling]);
     expect(pending.at, DateTime.utc(2026, 10, 3, 10));
+    expect(pending.mine, isTrue);
   });
+
+  // D5 : un refus déplace `updated_at` ; l'entrée garde l'instant de
+  // l'enregistrement.
+  test('l’entrée en attente reste datée de l’enregistrement après un '
+      'refus', () async {
+    await build();
+    await repository.save(_schooling);
+    await db.update('enrollments', {
+      'sync_status': 'SYNC_ERROR',
+      'sync_error': 'refus',
+      'updated_at': DateTime.utc(2026, 10, 4, 7).millisecondsSinceEpoch,
+    }, where: "id = 'e1'");
+
+    final pending = (await load()).history.firstWhere((h) => h.pending);
+    expect(pending.at, DateTime.utc(2026, 10, 3, 10));
+  });
+
+  // D5 : jamais accusée, l'inscription n'aura au serveur que CONFIRMED.
+  test(
+    'inscription jamais accusée : pas d’entrée « Dossier modifié »',
+    () async {
+      await build();
+      await db.update('enrollments', {'synced_at': null}, where: "id = 'e1'");
+      await repository.save(_schooling);
+
+      final row = (await db.query('enrollments')).single;
+      expect(row['dossier_pending_sections'], isNull);
+      expect(row['dossier_saved_at'], isNull);
+      final view = await load();
+      expect(
+        view.history.where((h) => h.kind == DossierHistoryKind.edited),
+        isEmpty,
+      );
+    },
+  );
+
+  // D11 : « Rattacher » change l'élève de l'inscription ; les signaux de
+  // l'élève suivent le nouveau.
+  test(
+    'changes : relie les signaux au nouvel élève après un rattachement',
+    () async {
+      await seedSyncedDossier(db);
+      final enrollmentBus = IdChangeBus();
+      final studentBus = IdChangeBus();
+      final repo = DossierRepositoryImpl(
+        loader: DossierViewLoader(
+          detailDao: EnrollmentReadDao(db),
+          readDao: DossierReadDao(db),
+          eventDao: DossierEventDao(db),
+          documentDao: StudentDocumentDao(db),
+          levelsDao: ReportCardLevelsDao(db),
+          finance: finance,
+        ),
+        saveDao: DossierSaveDao(db),
+        readDao: EnrollmentReadDao(db),
+        bus: DossierChangeBus(),
+        signals: DossierChangeSignals(
+          enrollmentBuses: [enrollmentBus],
+          studentBuses: [studentBus],
+        ),
+        idGenerator: const IdGenerator(Uuid()),
+        now: () => 0,
+      );
+      var pings = 0;
+      final sub = repo.changes('e1').listen((_) => pings++);
+      addTearDown(sub.cancel);
+      Future<void> settle() =>
+          Future<void>.delayed(const Duration(milliseconds: 20));
+      await settle();
+      await settle();
+
+      studentBus.emit({'s1'});
+      await settle();
+      expect(pings, 1);
+
+      await db.insert('students', {
+        'id': 's2',
+        'first_name': 'Amina',
+        'last_name': 'MOKE',
+        'gender': 'FEMALE',
+        'date_of_birth': '2015-04-02',
+        'sync_status': 'SYNCED',
+        'updated_at': 100,
+      });
+      await db.update('enrollments', {'student_id': 's2'}, where: "id = 'e1'");
+      enrollmentBus.emit({'e1'});
+      for (var i = 0; i < 5; i++) {
+        await settle();
+      }
+      expect(pings, 2);
+
+      studentBus.emit({'s1'});
+      await settle();
+      expect(pings, 2, reason: 'l’ancien élève ne concerne plus le dossier');
+      studentBus.emit({'s2'});
+      await settle();
+      expect(pings, 3);
+    },
+  );
 }
+
+const _schooling = DossierEdit(
+  enrollmentId: 'e1',
+  sections: {DossierSection.schooling},
+  identity: AssistantIdentity(),
+  address: AssistantAddress(),
+  previousYear: AssistantPreviousYear(schooling: PreviousSchooling.firstSchool),
+);

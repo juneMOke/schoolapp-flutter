@@ -66,13 +66,7 @@ class DossierFeesRead extends StatelessWidget {
                     borderRadius: AppRadius.brSm,
                   ),
                   child: Text(
-                    l10n.pdArrears(
-                      arrear.label,
-                      DossierTexts.money(
-                        arrear.remainingCents,
-                        arrear.currency,
-                      ),
-                    ),
+                    DossierTexts(l10n).arrear(arrear),
                     style: AppTypography.bodyMedium.copyWith(
                       color: AppColors.error,
                       fontWeight: FontWeight.w600,

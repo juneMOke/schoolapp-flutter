@@ -23,14 +23,15 @@ import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubi
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/get_previous_arrears_use_case.dart';
+import 'package:school_app_flutter/features/enrollment_level_correction/data/level_correction_change_bus.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/data/enrollment_suspension_change_bus.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
 import 'package:school_app_flutter/features/student_photo/data/student_photo_change_bus.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Le dossier d'un élève v2 : lecture locale, enregistrement sur place,
-/// descente du journal. Enregistré après les pièces jointes, la photo et la
-/// désactivation, dont il écoute les bus.
+/// descente du journal. Enregistré après les pièces jointes, la photo, la
+/// désactivation et la correction de niveau, dont il écoute les bus.
 void registerEnrollmentDossier(GetIt getIt) {
   getIt.registerLazySingleton<DossierChangeBus>(DossierChangeBus.new);
   getIt.registerLazySingleton<DossierEventDao>(
@@ -56,6 +57,8 @@ void registerEnrollmentDossier(GetIt getIt) {
         enrollmentBuses: [
           getIt<DossierChangeBus>(),
           getIt<EnrollmentSuspensionChangeBus>(),
+          // Ids d'inscriptions : la classe demandée change (Changer de classe).
+          getIt<LevelCorrectionChangeBus>(),
         ],
         studentBuses: [getIt<StudentPhotoChangeBus>()],
         pullBus: getIt<PullCompletionBus>(),

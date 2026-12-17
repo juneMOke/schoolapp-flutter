@@ -37,7 +37,8 @@ class DossierSaveDao {
   /// [studentColumns] / [enrollmentColumns] : les colonnes des sections
   /// ouvertes, déjà normalisées. [guardians] `null` = tuteurs non touchés.
   /// [sections] : les codes du journal (`IDENTITY`…) gardés dans
-  /// `dossier_pending_sections` jusqu'à l'accusé.
+  /// `dossier_pending_sections` jusqu'à l'accusé — seulement si
+  /// l'inscription a déjà été accusée une fois (`synced_at`).
   ///
   /// Lève [DossierNotEditableException], et, sur les tuteurs,
   /// `ParentPhoneConflictException`, `GuardianInputContradictionException`,
@@ -61,6 +62,10 @@ class DossierSaveDao {
     }
     final studentId = before['student_id']! as String;
     final pending = SyncState.pendingSync.dbValue;
+    final stamp = await _stampIn(txn, enrollmentId, nowMs);
+    // Jamais accusé (confirmation encore en file) : le serveur n'écrira que
+    // CONFIRMED, aucune ligne « Dossier modifié » ne viendra la remplacer.
+    final acknowledged = before['synced_at'] != null;
 
     await txn.update(
       'students',
@@ -76,10 +81,14 @@ class DossierSaveDao {
         // Un nouvel enregistrement corrige ce qu'un refus reprochait.
         'sync_error': null,
         'updated_at': nowMs,
-        'dossier_pending_sections': _union(
-          before['dossier_pending_sections'] as String?,
-          sections,
-        ),
+        if (acknowledged) ...{
+          'dossier_pending_sections': _union(
+            before['dossier_pending_sections'] as String?,
+            sections,
+          ),
+          // Date l'entrée en attente ; un refus déplace `updated_at`, pas elle.
+          'dossier_saved_at': stamp,
+        },
       },
       where: 'id = ?',
       whereArgs: [enrollmentId],
@@ -110,7 +119,7 @@ class DossierSaveDao {
       parents: parents,
       emitDocument: enrollment.emitDocument,
       outboxEntryId: outboxEntryId(enrollmentId),
-      nowMs: await _stampIn(txn, enrollmentId, nowMs),
+      nowMs: stamp,
       schoolId: schoolId,
       authorId: authorId,
     );

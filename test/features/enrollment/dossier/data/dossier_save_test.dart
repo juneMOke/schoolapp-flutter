@@ -277,6 +277,7 @@ void main() {
         final e = await enrollment();
         expect(e['sync_status'], SyncState.synced.dbValue);
         expect(e['dossier_pending_sections'], isNull);
+        expect(e['dossier_saved_at'], isNull);
       },
     );
 
@@ -308,6 +309,48 @@ void main() {
       expect(students['matriculation_number'], 'MAT-1');
       final entry = (await outbox()).single;
       expect(entry.createdAt, greaterThan(pushed.createdAt));
+    });
+
+    // D4 : même garde de course que le refus simple.
+    test(
+      'refus DUPLICATE_STUDENT d’un envoi remplacé : rien n’est marqué',
+      () async {
+        await repository.save(_edit(sections: {DossierSection.identity}));
+        final pushed = (await outbox()).single;
+        when(() => api.submit(any(), any())).thenAnswer((_) async {
+          now += 1000;
+          await repository.save(_edit(sections: {DossierSection.schooling}));
+          throw DioException(
+            requestOptions: RequestOptions(path: '/x'),
+            response: Response(
+              requestOptions: RequestOptions(path: '/x'),
+              statusCode: 422,
+              data: {
+                'detailCode': 'DUPLICATE_STUDENT',
+                'message': 'Élève déjà connu',
+                'details': {
+                  'matches': [
+                    {'studentId': 's-other', 'matriculationNumber': 'M-9'},
+                  ],
+                },
+              },
+            ),
+          );
+        });
+
+        await handler.dispatch(pushed);
+
+        final e = await enrollment();
+        expect(e['sync_status'], SyncState.pendingSync.dbValue);
+        expect(e['sync_error'], isNull);
+        expect(e['review_note'], isNull);
+      },
+    );
+
+    test('enregistrement : l’instant est gardé pour dater l’entrée en '
+        'attente', () async {
+      await repository.save(_edit());
+      expect((await enrollment())['dossier_saved_at'], 50000);
     });
 
     test('422 FIRST_SCHOOLING_WITH_PREVIOUS_YEAR : refus gardé par son '

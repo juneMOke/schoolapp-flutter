@@ -111,6 +111,10 @@ class DossierHistoryEntry extends Equatable {
   /// Un enregistrement de cette tablette pas encore accusé par le serveur.
   final bool pending;
 
+  /// Un geste de cette tablette (R7) : l'auteur se dit « Vous », et la
+  /// date « aujourd'hui à 15h45 » le jour même.
+  final bool mine;
+
   const DossierHistoryEntry({
     required this.kind,
     required this.at,
@@ -123,6 +127,7 @@ class DossierHistoryEntry extends Equatable {
     this.documentKind,
     this.reason,
     this.pending = false,
+    this.mine = false,
   });
 
   @override
@@ -138,6 +143,7 @@ class DossierHistoryEntry extends Equatable {
     documentKind,
     reason,
     pending,
+    mine,
   ];
 }
 
@@ -167,14 +173,14 @@ class DossierFeeLine extends Equatable {
     required this.paidCents,
   });
 
+  /// max(0, attendu − payé).
   int get remainingCents =>
-      (expectedCents - paidCents).clamp(0, expectedCents).toInt();
+      expectedCents - paidCents > 0 ? expectedCents - paidCents : 0;
 
-  DossierFeeState get state => paidCents <= 0
-      ? DossierFeeState.unpaid
-      : (paidCents >= expectedCents
-            ? DossierFeeState.paid
-            : DossierFeeState.partial);
+  /// Rien d'attendu (frais offert) ou attendu couvert : payé, même à 0.
+  DossierFeeState get state => expectedCents <= 0 || paidCents >= expectedCents
+      ? DossierFeeState.paid
+      : (paidCents <= 0 ? DossierFeeState.unpaid : DossierFeeState.partial);
 
   @override
   List<Object?> get props => [
@@ -189,26 +195,43 @@ class DossierFeeLine extends Equatable {
 }
 
 /// Le total d'une devise : jamais additionné à une autre (multi-devise).
+///
+/// Même règle que les lignes : « Payé » = Σ des payés tels quels ; « Reste
+/// dû » = Σ des restes de chaque ligne (un trop-perçu sur un frais ne paie
+/// pas le suivant) ; le taux est plafonné à 100, et n'atteint 100 que sans
+/// reste dû.
 class DossierFeeTotal extends Equatable {
   final String currency;
   final int expectedCents;
   final int paidCents;
+  final int remainingCents;
 
+  /// [remainingCents] : Σ des restes par ligne ; omis, l'écart des totaux.
   const DossierFeeTotal({
     required this.currency,
     required this.expectedCents,
     required this.paidCents,
-  });
+    int? remainingCents,
+  }) : remainingCents =
+           remainingCents ??
+           (expectedCents - paidCents > 0 ? expectedCents - paidCents : 0);
 
-  int get remainingCents =>
-      (expectedCents - paidCents).clamp(0, expectedCents).toInt();
-
-  /// Taux payé, 0 à 100 (arrondi inférieur).
-  int get percent =>
-      expectedCents <= 0 ? 100 : (paidCents * 100 ~/ expectedCents);
+  /// Taux payé, 0 à 100 (arrondi inférieur) ; 99 au plus tant qu'il reste
+  /// un dû.
+  int get percent {
+    if (expectedCents <= 0) return remainingCents > 0 ? 0 : 100;
+    final raw = paidCents * 100 ~/ expectedCents;
+    final capped = raw > 100 ? 100 : (raw < 0 ? 0 : raw);
+    return remainingCents > 0 && capped >= 100 ? 99 : capped;
+  }
 
   @override
-  List<Object?> get props => [currency, expectedCents, paidCents];
+  List<Object?> get props => [
+    currency,
+    expectedCents,
+    paidCents,
+    remainingCents,
+  ];
 }
 
 /// Arriéré d'une année passée (I4, gardé de la v1) : une ligne rouge.

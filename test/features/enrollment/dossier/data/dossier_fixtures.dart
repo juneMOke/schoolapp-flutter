@@ -27,6 +27,7 @@ Future<void> seedSyncedDossier(Database db, {int firstSchooling = 0}) async {
     'enrollment_date': '2026-09-02',
     'first_schooling': firstSchooling,
     'sync_status': synced,
+    'synced_at': 100,
     'updated_at': 100,
   });
   await db.insert('parents', {

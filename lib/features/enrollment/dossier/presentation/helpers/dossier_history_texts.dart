@@ -11,10 +11,16 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// Les deux lignes d'un évènement de l'historique (R14, §7) : le titre, puis
 /// « 5 septembre 2026 à 15h45 · Bofunda Alain » (le nom tel que le serveur
 /// le rend, contrat §2.8 ; absent, « · … » se tait).
+///
+/// Un geste de cette tablette (`mine`, R7) se dit « aujourd'hui à 15h45 ·
+/// Vous ».
 class DossierHistoryTexts {
   final AppLocalizations l10n;
 
-  const DossierHistoryTexts(this.l10n);
+  /// L'horloge, pour « aujourd'hui » ; `DateTime.now` par défaut.
+  final DateTime Function()? _now;
+
+  const DossierHistoryTexts(this.l10n, {DateTime Function()? now}) : _now = now;
 
   String title(DossierHistoryEntry e) => switch (e.kind) {
     DossierHistoryKind.confirmed => l10n.pdHistConfirmed,
@@ -45,15 +51,25 @@ class DossierHistoryTexts {
           e.missing.isNotEmpty)
         l10n.pdHistMissing(e.missing.map((g) => g.word(l10n)).join(', '))
       else
-        texts.when(e.at, dateOnly: e.dateOnly),
+        _when(e, texts),
       if (e.kind == DossierHistoryKind.deactivated) ?_reason(e.reason),
       if (e.kind == DossierHistoryKind.feeReceived)
         l10n.pdHistCashier
+      else if (e.mine)
+        l10n.pdHistYou
       else if (author != null && author.hasName)
         author.name!.trim(),
       if (e.pending) l10n.pdHistPending,
     ];
     return parts.join(' · ');
+  }
+
+  String _when(DossierHistoryEntry e, DossierTexts texts) {
+    final now = _now?.call() ?? DateTime.now();
+    if (e.mine && !e.dateOnly && DossierTexts.sameLocalDay(e.at, now)) {
+      return l10n.pdHistTodayAt(texts.time(e.at));
+    }
+    return texts.when(e.at, dateOnly: e.dateOnly);
   }
 
   String? _reason(String? raw) {

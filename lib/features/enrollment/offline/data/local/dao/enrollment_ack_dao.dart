@@ -168,6 +168,7 @@ class EnrollmentAckDao {
           'sync_error': null,
           // Les sections enregistrées sont au serveur : le journal les dira.
           'dossier_pending_sections': null,
+          'dossier_saved_at': null,
         },
         'synced_at': nowMs,
         if (response.enrollment.enrollmentCode != null)
@@ -317,20 +318,27 @@ class EnrollmentAckDao {
   /// reconnu un élève existant. Le dossier passe en erreur et garde, dans sa
   /// note, les élèves reconnus — l'écran propose de le rattacher à l'un
   /// d'eux (rien n'existe au serveur de l'élève refusé).
+  ///
+  /// [entryId] / [entryCreatedAt] : même garde que [markEnrollmentSyncError]
+  /// — un refus de l'ancien envoi ne marque ni ne note un dossier qu'un
+  /// enregistrement plus récent, encore en file, a déjà corrigé.
   Future<void> markDuplicateStudent(
     String enrollmentId,
     String message,
     List<ReviewNoteItem> matches, {
     required int nowMs,
-  }) async {
-    await markEnrollmentSyncError(enrollmentId, message, nowMs: nowMs);
-    await _db.update(
+    String? entryId,
+    int? entryCreatedAt,
+  }) => _db.transaction((txn) async {
+    if (await supersededIn(txn, entryId, entryCreatedAt)) return;
+    await _markSyncErrorIn(txn, enrollmentId, message, nowMs);
+    await txn.update(
       'enrollments',
       {'review_note': ReviewNote.encode(matches)},
       where: 'id = ?',
       whereArgs: [enrollmentId],
     );
-  }
+  });
 
   /// L'entrée [entryId] poussée à [entryCreatedAt] a-t-elle été remplacée
   /// pendant l'envoi par un enregistrement plus récent, encore en file ?
@@ -363,34 +371,41 @@ class EnrollmentAckDao {
     required int nowMs,
     String? entryId,
     int? entryCreatedAt,
-  }) async {
-    await _db.transaction((txn) async {
-      if (await supersededIn(txn, entryId, entryCreatedAt)) return;
+  }) => _db.transaction((txn) async {
+    if (await supersededIn(txn, entryId, entryCreatedAt)) return;
+    await _markSyncErrorIn(txn, enrollmentId, message, nowMs);
+  });
+
+  static Future<void> _markSyncErrorIn(
+    DatabaseExecutor txn,
+    String enrollmentId,
+    String message,
+    int nowMs,
+  ) async {
+    await txn.update(
+      'enrollments',
+      {
+        'sync_status': SyncState.syncError.dbValue,
+        'sync_error': message,
+        'updated_at': nowMs,
+      },
+      where: 'id = ?',
+      whereArgs: [enrollmentId],
+    );
+    final rows = await txn.query(
+      'enrollments',
+      columns: ['student_id'],
+      where: 'id = ?',
+      whereArgs: [enrollmentId],
+      limit: 1,
+    );
+    if (rows.isNotEmpty) {
       await txn.update(
-        'enrollments',
-        {
-          'sync_status': SyncState.syncError.dbValue,
-          'sync_error': message,
-          'updated_at': nowMs,
-        },
+        'students',
+        {'sync_status': SyncState.syncError.dbValue},
         where: 'id = ?',
-        whereArgs: [enrollmentId],
+        whereArgs: [rows.first['student_id']],
       );
-      final rows = await txn.query(
-        'enrollments',
-        columns: ['student_id'],
-        where: 'id = ?',
-        whereArgs: [enrollmentId],
-        limit: 1,
-      );
-      if (rows.isNotEmpty) {
-        await txn.update(
-          'students',
-          {'sync_status': SyncState.syncError.dbValue},
-          where: 'id = ?',
-          whereArgs: [rows.first['student_id']],
-        );
-      }
-    });
+    }
   }
 }

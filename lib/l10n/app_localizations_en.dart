@@ -33520,6 +33520,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pdArrearsNoLabel(String amount) {
+    return 'Arrears: $amount due';
+  }
+
+  @override
   String get pdHistoryTitle => 'History';
 
   @override
@@ -33565,6 +33570,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdHistPending => 'awaiting sync';
+
+  @override
+  String pdHistTodayAt(String time) {
+    return 'today at $time';
+  }
+
+  @override
+  String get pdHistYou => 'You';
 
   @override
   String get pdSecWordIdentity => 'identity';

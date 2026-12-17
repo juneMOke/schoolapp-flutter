@@ -161,7 +161,7 @@ class DossierTargetBox extends StatelessWidget {
     final gender = DossierTexts.genderKey(view.detail.student.gender);
     final date = at == null
         ? texts.orDash(e.enrollmentDate)
-        : l10n.pdLongDate(at);
+        : texts.longDate(at);
     final agent = view.confirmedBy;
     final enrolled = agent != null && agent.hasName
         ? l10n.pdEnrolledOnBy(gender, date, agent.name!.trim())

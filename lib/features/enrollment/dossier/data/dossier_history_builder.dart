@@ -26,9 +26,15 @@ abstract final class DossierHistoryBuilder {
       if (pending && pendingSections.isNotEmpty)
         DossierHistoryEntry(
           kind: DossierHistoryKind.edited,
-          at: _epoch(enrollment['updated_at']) ?? DateTime.now(),
+          // L'instant de l'enregistrement ; `updated_at`, qu'un refus
+          // déplace, seulement en repli (ligne d'avant la colonne).
+          at:
+              _epoch(enrollment['dossier_saved_at']) ??
+              _epoch(enrollment['updated_at']) ??
+              DateTime.now(),
           sections: sectionsOf(pendingSections),
           pending: true,
+          mine: true,
         ),
     ];
     // Plus récent d'abord ; à égalité, l'ordre de composition (stable).
@@ -168,6 +174,8 @@ abstract final class DossierHistoryBuilder {
     return DossierHistoryEntry(
       kind: DossierHistoryKind.feeReceived,
       at: at,
+      // Le jour seul (img11) : l'heure d'un versement n'aide pas ici.
+      dateOnly: true,
       author: author(p['author_id'], p['author_name']),
       amountCents: amount,
       currency: (p['currency'] as String?)?.trim().toUpperCase(),

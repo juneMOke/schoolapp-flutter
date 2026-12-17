@@ -31,9 +31,11 @@ class DossierDeactivatedBanner extends StatelessWidget {
       if ((suspension.precision ?? '').trim().isNotEmpty)
         suspension.precision!.trim(),
     ].join(' — ');
+    // Le jour de la tablette : `since` est un instant UTC.
+    final since = suspension.since.toLocal();
     final text = reason.isEmpty
-        ? l10n.pdDeactivatedSince(suspension.since)
-        : l10n.pdDeactivatedSinceReason(suspension.since, reason);
+        ? l10n.pdDeactivatedSince(since)
+        : l10n.pdDeactivatedSinceReason(since, reason);
     final reactivate = onReactivate;
     return _Banner(
       icon: Icons.person_remove_outlined,

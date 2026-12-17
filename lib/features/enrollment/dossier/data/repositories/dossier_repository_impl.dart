@@ -61,11 +61,53 @@ class DossierRepositoryImpl implements DossierRepository {
     }
   }
 
+  /// L'élève d'abord : la photo s'annonce par élève. Il peut changer en
+  /// cours de route (« Rattacher » un doublon remappe `student_id`) : après
+  /// chaque signal, l'élève est relu et l'abonnement se relie au nouveau.
   @override
-  Stream<void> changes(String enrollmentId) async* {
-    // L'élève d'abord : la photo s'annonce par élève.
-    final detail = await _readDao.getDetail(enrollmentId);
-    yield* _signals.of(enrollmentId, studentId: detail?.student.id);
+  Stream<void> changes(String enrollmentId) {
+    late final StreamController<void> controller;
+    StreamSubscription<void>? inner;
+    String? bound;
+    var closed = false;
+    var recheck = Future<void>.value();
+
+    // Une lecture en échec garde l'élève déjà relié.
+    Future<String?> studentOf() async {
+      try {
+        return (await _readDao.getDetail(enrollmentId))?.student.id ?? bound;
+      } catch (_) {
+        return bound;
+      }
+    }
+
+    void bind(String? studentId) {
+      bound = studentId;
+      inner = _signals.of(enrollmentId, studentId: studentId).listen((_) {
+        if (closed) return;
+        controller.add(null);
+        recheck = recheck.then((_) async {
+          if (closed) return;
+          final now = await studentOf();
+          if (closed || now == bound) return;
+          final old = inner;
+          bind(now);
+          await old?.cancel();
+        });
+      });
+    }
+
+    controller = StreamController<void>(
+      onListen: () async {
+        final studentId = await studentOf();
+        if (!closed) bind(studentId);
+      },
+      onCancel: () async {
+        closed = true;
+        await inner?.cancel();
+      },
+    );
+    return controller.stream;
   }
 
   @override

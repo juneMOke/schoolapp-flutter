@@ -24,6 +24,7 @@ class DossierReadDao {
         'recorded_at',
         'enrollment_date',
         'dossier_pending_sections',
+        'dossier_saved_at',
         'sync_status',
         'sync_error',
         'updated_at',

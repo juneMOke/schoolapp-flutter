@@ -113,6 +113,8 @@ class EnrollmentOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
             message,
             matches,
             nowMs: _now(),
+            entryId: entry.id,
+            entryCreatedAt: entry.createdAt,
           );
         } else {
           await _dao.markEnrollmentSyncError(

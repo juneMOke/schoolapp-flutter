@@ -28,16 +28,16 @@ abstract final class DossierFeesBuilder {
                 : c.optimisticPaidInCents,
           ),
     ];
+    // Par devise, jamais d'une devise à l'autre. Même règle que les lignes :
+    // le payé tel quel, le dû = Σ des restes par ligne (un trop-perçu sur un
+    // frais ne paie pas le suivant).
     final expected = <String, int>{};
     final paid = <String, int>{};
+    final remaining = <String, int>{};
     for (final l in lines) {
       expected[l.currency] = (expected[l.currency] ?? 0) + l.expectedCents;
-      // Le payé d'une ligne est borné à son attendu : un trop-perçu sur un
-      // frais ne paie pas le suivant.
-      final bounded = l.paidCents > l.expectedCents
-          ? l.expectedCents
-          : l.paidCents;
-      paid[l.currency] = (paid[l.currency] ?? 0) + bounded;
+      paid[l.currency] = (paid[l.currency] ?? 0) + l.paidCents;
+      remaining[l.currency] = (remaining[l.currency] ?? 0) + l.remainingCents;
     }
     final currencies = expected.keys.toList()..sort(_byCurrency);
     return DossierFees(
@@ -49,6 +49,7 @@ abstract final class DossierFeesBuilder {
             currency: c,
             expectedCents: expected[c]!,
             paidCents: paid[c] ?? 0,
+            remainingCents: remaining[c] ?? 0,
           ),
       ],
       arrears: _arrears(arrears),

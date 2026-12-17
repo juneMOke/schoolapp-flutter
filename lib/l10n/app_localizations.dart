@@ -50494,6 +50494,12 @@ abstract class AppLocalizations {
   /// **'Arrears {label}: {amount} due'**
   String pdArrears(String label, String amount);
 
+  /// No description provided for @pdArrearsNoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears: {amount} due'**
+  String pdArrearsNoLabel(String amount);
+
   /// No description provided for @pdHistoryTitle.
   ///
   /// In en, this message translates to:
@@ -50571,6 +50577,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'awaiting sync'**
   String get pdHistPending;
+
+  /// No description provided for @pdHistTodayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'today at {time}'**
+  String pdHistTodayAt(String time);
+
+  /// No description provided for @pdHistYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get pdHistYou;
 
   /// No description provided for @pdSecWordIdentity.
   ///
