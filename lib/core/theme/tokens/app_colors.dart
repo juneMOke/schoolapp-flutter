@@ -44,6 +44,19 @@ class AppColors {
   static const gestureDangerSoft = Color(0xFFFBEAE7);
   static const gestureShadow = Color(0x1F0F2233);
 
+  /// Couleurs de geste du kit de mouvement (`EtTone`) : encre et fond doux.
+  static const gestureOk = Color(0xFF2F7A4A);
+  static const gestureOkSoft = Color(0xFFE7F4EC);
+  static const gestureWarn = Color(0xFFA66A00);
+  static const gestureWarnSoft = Color(0xFFFBF1DF);
+  static const gestureNeutral = Color(0xFF5E6E7A);
+  static const gestureNeutralSoft = Color(0xFFEEF2F5);
+
+  /// Voile d'une popin (bleu profond à 55 %) ; voile d'une confirmation
+  /// tenue (gris très clair à 88 %).
+  static const motionScrim = Color(0x8C0E2D42);
+  static const motionConfirmVeil = Color(0xE0F6F8FA);
+
   /// Le fond d'une ligne survolée d'un tableau de bord (M4) et sa forme
   /// transparente, pour un fondu sans saut de teinte.
   static const rowHoverWash = Color(0xFFF4F7FA);

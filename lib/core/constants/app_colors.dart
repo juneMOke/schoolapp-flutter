@@ -20,6 +20,14 @@ class AppColors {
   static const gestureInfoSoft = tokens.AppColors.gestureInfoSoft;
   static const gestureDangerSoft = tokens.AppColors.gestureDangerSoft;
   static const gestureShadow = tokens.AppColors.gestureShadow;
+  static const gestureOk = tokens.AppColors.gestureOk;
+  static const gestureOkSoft = tokens.AppColors.gestureOkSoft;
+  static const gestureWarn = tokens.AppColors.gestureWarn;
+  static const gestureWarnSoft = tokens.AppColors.gestureWarnSoft;
+  static const gestureNeutral = tokens.AppColors.gestureNeutral;
+  static const gestureNeutralSoft = tokens.AppColors.gestureNeutralSoft;
+  static const motionScrim = tokens.AppColors.motionScrim;
+  static const motionConfirmVeil = tokens.AppColors.motionConfirmVeil;
   static const rowHoverWarm = tokens.AppColors.rowHoverWarm;
   static const rowHoverWash = tokens.AppColors.rowHoverWash;
   static const rowHoverWashNone = tokens.AppColors.rowHoverWashNone;

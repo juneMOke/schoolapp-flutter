@@ -2791,4 +2791,64 @@ class AppDimensions {
 
   /// Les autres barres d'un graphique pâlissent au survol (M5).
   static const chartDimOpacity = 0.4;
+
+  // ---- Kit de mouvement (Claude Design, 17/12/2026) ----
+  /// Bloc ou ligne qui monte en apparaissant (= [listCascadeRise]).
+  static const motionRiseBlock = 16.0;
+
+  /// Champ, motif, suggestion qui descend en apparaissant.
+  static const motionRiseSmall = 6.0;
+
+  /// Carte de popin qui monte ; feuille montante (sous
+  /// [AppBreakpoints.detailCompactMax]).
+  static const motionPopinRise = 14.0;
+  static const motionSheetRise = 40.0;
+
+  /// La carte d'une popin part de cette échelle.
+  static const motionPopinFromScale = 0.97;
+
+  /// Étape ou page qui glisse (= [rowLeaveSlide]).
+  static const motionStepSlide = 28.0;
+
+  /// Appui sur une carte (un petit bouton : [rowActionPressScale]).
+  static const motionCardPressScale = 0.98;
+
+  /// Rebond d'un compteur : 0,5 → 1,3 (à 55 %) → 1.
+  static const motionBumpFrom = 0.5;
+  static const motionBumpPeak = 1.3;
+  static const motionBumpPeakAt = 0.55;
+
+  /// Pulsation d'une cible : 1 → 1,08 → 0,98 → 1.
+  static const motionPulsePeak = 1.08;
+  static const motionPulseDip = 0.98;
+
+  /// Tremblement d'une erreur (dp, aller-retour).
+  static const motionShakeOffsets = <double>[0, -6, 6, -4, 3, 0];
+
+  /// Halo : l'anneau s'élargit jusqu'à [motionHaloSpread], opacité de départ
+  /// [motionHaloOpacity].
+  static const motionHaloSpread = 16.0;
+  static const motionHaloOpacity = 0.55;
+  static const motionHaloRadius = 16.0;
+
+  /// Confirmation tenue : tampon, trait, espacements ; le tampon part de
+  /// 0,4 et −12°, dépasse à 1,12 et +3°.
+  static const motionStampSize = 64.0;
+  static const motionStampStroke = 4.0;
+  static const motionStampFrom = 0.4;
+  static const motionStampPeak = 1.12;
+  static const motionStampTurnFrom = -12.0;
+  static const motionStampTurnPeak = 3.0;
+  static const motionStampGap = 14.0;
+  static const motionStampSubGap = 4.0;
+
+  /// Vol vers le panier : pastille, élan, hauteur de l'arc, arrivée.
+  static const motionFlyChip = 44.0;
+  static const motionFlyLift = 18.0;
+  static const motionFlyArc = 120.0;
+  static const motionFlyTargetInset = 28.0;
+
+  /// Contour du focus clavier d'un élément pressable (= [rowFocusRing]).
+  static const motionFocusRing = 3.0;
+  static const motionPressableRadius = 14.0;
 }

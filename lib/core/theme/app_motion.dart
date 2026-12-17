@@ -174,4 +174,57 @@ class AppMotion {
   static const Curve inCurve = Curves.easeInCubic;
   static const Curve outCurve = Curves.easeOutCubic;
   static const Curve gentleOut = Curves.easeOut;
+
+  // ---- Kit de mouvement (Claude Design, décision du 17/12/2026) ----
+  // Cinq jetons créés par le kit, et les pas qu'il nomme. Les motifs `Et*`
+  // (lib/core/components/motion/et_*.dart) s'en servent ; le registre des
+  // moments est `docs/motion/motion_moments.json`.
+
+  /// 420 ms — rebond, tremblement d'erreur, étape ou page qui glisse
+  /// (= [pop]).
+  static const Duration emphasis = Duration(milliseconds: 420);
+
+  /// 720 ms — trajet (pastille qui vole vers le panier).
+  static const Duration travel = Duration(milliseconds: 720);
+
+  /// 900 ms — surlignage, halo, chiffre qui défile, pulsation (= [halo]).
+  static const Duration highlight = Duration(milliseconds: 900);
+
+  /// 1 100 ms — confirmation tenue dans une popin, éclat d'une ligne après
+  /// un geste (= [rowFlash]).
+  static const Duration confirm = Duration(milliseconds: 1100);
+
+  /// Fondu de sortie d'une confirmation tenue.
+  static const Duration confirmFade = Duration(milliseconds: 200);
+
+  /// Pulsation d'une cible qui reçoit (le panier) : 1 → 1,08 → 0,98 → 1.
+  static const Duration targetPulse = Duration(milliseconds: 380);
+
+  /// L'éclat d'une ligne démarre après la sortie de la popin (= [entrance]).
+  static const Duration flashDelay = Duration(milliseconds: 260);
+
+  /// Pas d'une cascade de lignes (= [listStagger]), au plus
+  /// [cascadeMaxSteps] lignes décalées.
+  static const Duration cascadeStep = Duration(milliseconds: 30);
+  static const int cascadeMaxSteps = 14;
+
+  /// Pas d'une cascade de panneaux ou de sections (= [stagger]).
+  static const Duration panelStep = Duration(milliseconds: 60);
+
+  /// easeOutCubic du kit (= [outCurve]).
+  static const Curve easeOut = Cubic(0.215, 0.61, 0.355, 1);
+
+  /// easeInCubic du kit (= [inCurve]) : les sorties.
+  static const Curve easeIn = Cubic(0.55, 0.055, 0.675, 0.19);
+
+  /// « Ressort doux » : départ vif, arrivée très douce, sans dépassement
+  /// (cubic-bezier(.2, .8, .2, 1) ; les variantes (.2, .75, .2, 1) de la
+  /// maquette s'y rangent, voir [glide]).
+  static const Curve spring = Cubic(0.2, 0.8, 0.2, 1);
+
+  /// Trajet : cubic-bezier(.45, .05, .35, 1).
+  static const Curve travelCurve = Cubic(0.45, 0.05, 0.35, 1);
+
+  /// Aller-retour doux (tremblement, pulsation).
+  static const Curve inOut = Curves.easeInOut;
 }

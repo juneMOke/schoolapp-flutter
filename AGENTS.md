@@ -683,6 +683,16 @@ l'app) : aucune hauteur fixe sur un bloc qui contient du texte, une hauteur
   la demande (workflow `Phone surface probe`) ; un rouge y est un test qui
   suppose 800×600, ou un vrai défaut téléphone (#109).
 
+## Mouvement et retours visuels
+
+Le kit de mouvement ETEELO est intégré au socle : jetons dans `AppMotion`,
+`AppDimensions` (`motion*`) et `AppColors` (`gesture*`), motifs `Et*` dans
+`lib/core/components/motion/`, registre des 83 moments des specs v2 dans
+`docs/motion/motion_moments.json`. Mode d'emploi, règles communes et table
+des motifs : `docs/motion/README.md`. Le mouvement d'une spec fait partie du
+livrable ; le mouvement réduit (`MediaQuery.disableAnimations`) rend tout
+instantané sans rien retirer d'autre.
+
 ## Common Workflows
 
 ### Creating a New Feature

@@ -1,0 +1,2103 @@
+{
+ "version": "2026-12-17",
+ "source": "Specs front v2, §6.2 « Mouvement et retours » — Design System ETEELO CONNECT (ui_kits/app)",
+ "legende": {
+  "ordre_de_verite": "maquette rendue > ce fichier ; en cas d’écart, la question ❓ de la spec tranche",
+  "durees_ms": "valeurs relevées dans la maquette ; jetons = nom dans AppMotion (lib/core/theme/app_motion.dart)",
+  "reduit": "comportement avec le mouvement réduit du système (MediaQuery.disableAnimations)"
+ },
+ "tracks": {
+  "pdv-ajouter-au-panier": {
+   "video": "videos/01-pdv-ajouter-au-panier.mp4",
+   "pistes": [
+    {
+     "element": "popin d’ajout",
+     "propriete": "opacité 1→0, y 0→12, échelle 1→.97",
+     "debut": 0,
+     "duree": 220,
+     "courbe": "easeIn"
+    },
+    {
+     "element": "pastille « +n »",
+     "propriete": "trajet en arc, échelle .6→1.1→.9→.35, opacité 0→1→.5",
+     "debut": 0,
+     "duree": 720,
+     "courbe": "travelCurve",
+     "motif": "etFlyToCart"
+    },
+    {
+     "element": "panier cible",
+     "propriete": "échelle 1→1.08→.98→1",
+     "debut": 720,
+     "duree": 380,
+     "courbe": "easeOut",
+     "motif": "EtPulse"
+    },
+    {
+     "element": "ligne neuve du panier",
+     "propriete": "opacité 0→1, y 6→0",
+     "debut": 0,
+     "duree": 250,
+     "courbe": "spring",
+     "motif": "EtRiseIn"
+    },
+    {
+     "element": "ligne neuve du panier",
+     "propriete": "fond #FBF1DF→blanc",
+     "debut": 0,
+     "duree": 900,
+     "courbe": "easeOut"
+    },
+    {
+     "element": "compteurs (bandeau, carte)",
+     "propriete": "échelle .5→1.3→1",
+     "debut": 0,
+     "duree": 420,
+     "courbe": "spring",
+     "motif": "EtBump"
+    }
+   ]
+  },
+  "confirmation-dans-une-popin": {
+   "videos": [
+    "videos/02-pdv-encaisser.mp4",
+    "videos/15-finances-annuler-versement.mp4",
+    "videos/17-encaissement-encaisser.mp4"
+   ],
+   "pistes": [
+    {
+     "element": "voile clair",
+     "propriete": "opacité 0→1",
+     "debut": 0,
+     "duree": 200,
+     "courbe": "easeOut"
+    },
+    {
+     "element": "tampon",
+     "propriete": "échelle .4→1.12→1, rotation −12°→+3°→0",
+     "debut": 0,
+     "duree": 450,
+     "courbe": "spring"
+    },
+    {
+     "element": "coche / croix",
+     "propriete": "trait 0→100 %",
+     "debut": 200,
+     "duree": 350,
+     "courbe": "easeOut"
+    },
+    {
+     "element": "confirmation",
+     "propriete": "tenue",
+     "debut": 0,
+     "duree": 1100
+    },
+    {
+     "element": "confirmation",
+     "propriete": "opacité 1→0 (proposé, Q13/Q14)",
+     "debut": 1100,
+     "duree": 200
+    },
+    {
+     "element": "popin",
+     "propriete": "sortie",
+     "debut": 1300,
+     "duree": 220,
+     "courbe": "easeIn"
+    },
+    {
+     "element": "ligne concernée",
+     "propriete": "éclat (fond pâle du ton→transparent)",
+     "debut": 1780,
+     "duree": 1100,
+     "motif": "EtFlash"
+    }
+   ],
+   "motif": "EtConfirmOverlay"
+  },
+  "assistant-etape-suivante": {
+   "video": "videos/06-assistant-etape-suivante.mp4",
+   "pistes": [
+    {
+     "element": "étape quittée",
+     "propriete": "opacité 1→0, x 0→−28·sens (proposé Q14 ; maquette : disparaît d’un coup)",
+     "debut": 0,
+     "duree": 220,
+     "courbe": "easeIn"
+    },
+    {
+     "element": "nouvelle étape",
+     "propriete": "opacité 0→1, x +28·sens→0",
+     "debut": 0,
+     "duree": 420,
+     "courbe": "spring",
+     "motif": "EtStepSwitcher"
+    },
+    {
+     "element": "piste de la frise",
+     "propriete": "largeur jusqu’à l’étape courante",
+     "debut": 0,
+     "duree": 550,
+     "courbe": "spring"
+    },
+    {
+     "element": "pastille courante",
+     "propriete": "échelle .4→1.12→1",
+     "debut": 0,
+     "duree": 550,
+     "courbe": "Cubic(.2,.9,.3,1.3) (dépasse)",
+     "motif": "EtBump(from:.4, peak:1.12, peakAt:.6)"
+    }
+   ]
+  },
+  "liste-cascade": {
+   "video": "videos/10-liste-changer-de-liste.mp4",
+   "pistes": [
+    {
+     "element": "fantômes",
+     "propriete": "reflet en boucle",
+     "debut": 0,
+     "duree": 380
+    },
+    {
+     "element": "ligne i",
+     "propriete": "opacité 0→1, y 16→0",
+     "debut": "380 + 30·min(i,14)",
+     "duree": 420,
+     "courbe": "spring",
+     "motif": "etCascade"
+    }
+   ]
+  }
+ },
+ "moments": [
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Carte article · survol (pointeur seulement)",
+   "de_a": "monte de 2 px ; ombre 0 8 20 ; bord #B9CBD7",
+   "duree_courbe": "180 ms · défaut → --motion-medium ✅",
+   "durees_ms": [
+    180
+   ],
+   "jetons": {
+    "180": "medium"
+   },
+   "enchainement": "revient à la sortie du pointeur",
+   "reduit": "aucun déplacement ; bord seul",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Carte article · appui (doigt, clic)",
+   "de_a": "rétrécit à 0,98 tant que le doigt est posé",
+   "duree_courbe": "180 ms → --motion-medium ✅",
+   "durees_ms": [
+    180
+   ],
+   "jetons": {
+    "180": "medium"
+   },
+   "enchainement": "au relâché : la popin d’ajout entre (M4)",
+   "reduit": "aucun",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtPressable"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Focus clavier (carte, taille, bouton)",
+   "de_a": "contour or doux 3 px, décalé de 2 px",
+   "duree_courbe": "instantané",
+   "durees_ms": [],
+   "jetons": {},
+   "enchainement": "—",
+   "reduit": "idem",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Popin (ajout, élève, vente encaissée) · ouverture / fermeture",
+   "de_a": "voir règles communes ; téléphone : feuille montante",
+   "duree_courbe": "entrée 300 ms ressort doux · sortie 220 ms → --motion-layout / --motion-standard",
+   "durees_ms": [
+    220,
+    300
+   ],
+   "jetons": {
+    "220": "standard",
+    "300": "layout (popin, maquette 300)"
+   },
+   "enchainement": "le focus va au premier champ à la fin de l’entrée ❓ Q12",
+   "reduit": "apparaît / disparaît d’un coup",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtPopinRoute (étroit)"
+   ],
+   "video": "videos/04-pdv-feuille-panier-360.mp4"
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Compteur − / + (popin et ligne du panier) · chaque appui",
+   "de_a": "le chiffre passe de 0,5 à 1,3 puis à 1",
+   "duree_courbe": "420 ms · ressort doux ❓",
+   "durees_ms": [
+    420
+   ],
+   "jetons": {
+    "420": "emphasis"
+   },
+   "enchainement": "rejoué à chaque appui, même rapide (le dernier gagne)",
+   "reduit": "chiffre changé sans rebond",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtBump",
+    "EtPopinRoute / etShowPopin",
+    "EtPressable"
+   ],
+   "video": "videos/03-pdv-compteur.mp4"
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "« Ajouter {n} au panier »",
+   "de_a": "1. la popin sort ; 2. une pastille ronde 44 px de la couleur de la famille, « +n », part du bouton, monte de 18 px, fait un arc (sommet 120 px au-dessus) et arrive réduite à 0,35 sur le panier visible (flottant, barre, bandeau ou tête du panier) ; 3. la ligne neuve entre (fondu + 6 px) sur fond or pâle #FBF1DF qui revient au blanc ; 4. les compteurs (bandeau, carte) rebondissent (M5)",
+   "duree_courbe": "sortie 220 · vol 720 ms cubic-bezier(.45,.05,.35,1) ❓ · ligne 250 + fond 900 ms ❓",
+   "durees_ms": [
+    220,
+    250,
+    720,
+    900
+   ],
+   "jetons": {
+    "220": "standard",
+    "250": "≈ entrance",
+    "720": "travel",
+    "900": "highlight"
+   },
+   "enchainement": "vol et ligne démarrent ensemble au clic ; à l’arrivée du vol : M7",
+   "reduit": "pas de vol ni de surlignage ; ligne et compteur à jour aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtBump",
+    "EtPopinRoute / etShowPopin",
+    "EtRiseIn",
+    "etFlyToCart"
+   ],
+   "video": "videos/01-pdv-ajouter-au-panier.mp4"
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Arrivée dans le panier",
+   "de_a": "la cible grossit à 1,08 puis 0,98 puis 1",
+   "duree_courbe": "380 ms · sortie douce ❓",
+   "durees_ms": [
+    380
+   ],
+   "jetons": {
+    "380": "emphasis (maquette 380)"
+   },
+   "enchainement": "suit M6 (à 720 ms)",
+   "reduit": "aucun",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtPulse"
+   ],
+   "video": "videos/01-pdv-ajouter-au-panier.mp4"
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M8",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Bouton panier (≥ 900) · clic",
+   "de_a": "la page défile en douceur jusqu’au panier ; halo or 6 px (rgba 217,162,78,.45) qui monte et retombe autour du panier",
+   "duree_courbe": "défilement natif doux · halo 900 ms, après 250 ms",
+   "durees_ms": [
+    250,
+    900
+   ],
+   "jetons": {
+    "250": "≈ entrance",
+    "900": "highlight"
+   },
+   "enchainement": "halo après le début du défilement",
+   "reduit": "saut direct, pas de halo",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtHalo",
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M9",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Panier flottant (téléphone) · le panier du bandeau sort de l’écran (60 %)",
+   "de_a": "apparaît : fondu, descend de 10 px, passe de 0,9 à 1 ; disparaît à l’inverse quand le bandeau revient",
+   "duree_courbe": "250 ms ❓ (proche --motion-entrance)",
+   "durees_ms": [
+    250
+   ],
+   "jetons": {
+    "250": "≈ entrance"
+   },
+   "enchainement": "ne reçoit aucun appui tant qu’il est invisible",
+   "reduit": "apparaît / disparaît d’un coup",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn (offset négatif)"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M10",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Retirer une ligne (× ou − à 1) · Vider",
+   "de_a": "aujourd’hui : la ligne disparaît d’un coup ; attendu (règle commune) : la ligne glisse et s’efface, puis le panier se resserre",
+   "duree_courbe": "proposé 500 ms (geste sur une ligne, ton neutre) ❓ Q11",
+   "durees_ms": [
+    500
+   ],
+   "jetons": {
+    "500": "emphasis (maquette 500)"
+   },
+   "enchainement": "le total change à la fin de la sortie",
+   "reduit": "disparaît d’un coup",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtStepSwitcher"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M11",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Devise · moyen · opérateur",
+   "de_a": "puce choisie : fond et texte changent ; montants recalculés",
+   "duree_courbe": "couleur 160 ms → --motion-fast ✅ · chiffres sans animation",
+   "durees_ms": [
+    160
+   ],
+   "jetons": {
+    "160": "fast"
+   },
+   "enchainement": "—",
+   "reduit": "idem sans fondu",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M12",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "« Encaisser »",
+   "de_a": "1. (téléphone) la feuille panier sort ; 2. la popin « Vente encaissée » entre ; 3. voile clair (fondu) avec tampon vert qui arrive tourné de −12° à 0,4, dépasse à 1,12 (+3°) et se pose ; 4. la coche se trace ; 5. la confirmation reste puis laisse voir le ticket",
+   "duree_courbe": "voile 200 · tampon 450 ressort doux · coche 350 après 200 · tenue 1 100 ms",
+   "durees_ms": [
+    200,
+    350,
+    450,
+    1100
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)",
+    "350": "valeur propre (garder la valeur)",
+    "450": "emphasis (maquette 450)",
+    "1100": "confirm"
+   },
+   "enchainement": "panier vidé derrière la popin ; à 1 100 ms la confirmation disparaît d’un coup ❓ Q13",
+   "reduit": "confirmation affichée 1 100 ms sans mouvement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtConfirmOverlay",
+    "EtPopinRoute (étroit)",
+    "EtPopinRoute / etShowPopin"
+   ],
+   "video": "videos/02-pdv-encaisser.mp4"
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M13",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "« Nouvelle vente »",
+   "de_a": "la popin sort ; le catalogue est en haut, panier vide",
+   "duree_courbe": "sortie 220 ms ✅",
+   "durees_ms": [
+    220
+   ],
+   "jetons": {
+    "220": "standard"
+   },
+   "enchainement": "aucun éclat (rien à montrer)",
+   "reduit": "idem",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtPopinRoute / etShowPopin"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M14",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Famille · recherche",
+   "de_a": "aujourd’hui : les cartes changent d’un coup ; proposé : les cartes restantes se replacent, les nouvelles entrent en fondu",
+   "duree_courbe": "proposé 180 ms ❓ Q11",
+   "durees_ms": [
+    180
+   ],
+   "jetons": {
+    "180": "medium"
+   },
+   "enchainement": "filtrage à chaque frappe, sans attente",
+   "reduit": "d’un coup",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Boutique ▸ Point de vente",
+   "id": "M15",
+   "fichier_spec": "ui_kits/app/Boutique-Point-De-Vente-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#bq-caisse",
+   "moment": "Chargement",
+   "de_a": "cartes fantômes dont le reflet passe de droite à gauche en boucle",
+   "duree_courbe": "1 250 ms, aller-retour doux, infini",
+   "durees_ms": [
+    1250
+   ],
+   "jetons": {
+    "1250": "valeur propre (garder la valeur)"
+   },
+   "enchainement": "remplacées par les cartes en fondu ❓",
+   "reduit": "fantômes fixes",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "Ouverture de l’assistant (« Nouvelle inscription », « Reprendre ») · fermeture",
+   "de_a": "plein écran : fondu de l’assistant sur la page, la carte monte de 14 px et passe de 0,97 à 1 ; à la fermeture, l’inverse (descend de 12 px, s’efface)",
+   "duree_courbe": "entrée 200 + 280 ms · sortie 220 ms → --motion-layout / --motion-standard ✅",
+   "durees_ms": [
+    200,
+    220,
+    280
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)",
+    "220": "standard",
+    "280": "layout"
+   },
+   "enchainement": "le défilement de l’assistant repart en haut ; focus ❓ Q15",
+   "reduit": "apparaît / disparaît d’un coup",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "EtRiseIn (offset négatif)"
+   ],
+   "video": "videos/05-assistant-ouverture.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "Changer d’étape : « Continuer », « Passer », « Précédent », pastille de la frise, « Modifier » du récapitulatif",
+   "de_a": "l’étape quittée disparaît d’un coup ; la nouvelle glisse de 28 px depuis la droite (en avant) ou depuis la gauche (en arrière) en apparaissant ; le défilement revient en haut instantanément",
+   "duree_courbe": "380 ms · cubic-bezier(.2,.75,.2,1) ❓",
+   "durees_ms": [
+    380
+   ],
+   "jetons": {
+    "380": "emphasis (maquette 380)"
+   },
+   "enchainement": "en même temps que M3 ; zone vide ≈ 60 ms entre les deux étapes ❓ Q14",
+   "reduit": "nouvelle étape en place aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtStepSwitcher"
+   ],
+   "video": "videos/06-assistant-etape-suivante.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "Frise des étapes (même geste que M2)",
+   "de_a": "la piste colorée s’allonge ou se raccourcit jusqu’à l’étape courante ; la pastille courante rebondit (0,4 → 1,12 → 1) ; une étape terminée devient verte avec le même rebond",
+   "duree_courbe": "piste 550 ms cubic-bezier(.2,.75,.2,1) ❓ · pastille 550 ms cubic-bezier(.2,.9,.3,1.3) (dépasse) ❓",
+   "durees_ms": [
+    550
+   ],
+   "jetons": {
+    "550": "emphasis (maquette 550)"
+   },
+   "enchainement": "démarre avec M2",
+   "reduit": "piste et pastille à jour sans mouvement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtBump"
+   ],
+   "video": "videos/06-assistant-etape-suivante.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "Aperçu du dossier · une valeur calculée change (barème de la classe)",
+   "de_a": "fond or (rgba 217,162,78,.35) qui s’estompe derrière la valeur",
+   "duree_courbe": "1 100 ms · sortie douce ❓",
+   "durees_ms": [
+    1100
+   ],
+   "jetons": {
+    "1100": "confirm"
+   },
+   "enchainement": "rejoué seulement si la valeur change (même cycle = même barème, pas d’éclat)",
+   "reduit": "aucun éclat",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "Brouillon · toute saisie, dès nom + post-nom",
+   "de_a": "pastille « Enregistrement du brouillon… » dont le point pulse (opacité 0,35 ↔ 1) puis « Brouillon enregistré à HH:MM »",
+   "duree_courbe": "pulsation 900 ms en boucle · délai d’enregistrement ≈ 900 ms",
+   "durees_ms": [
+    900
+   ],
+   "jetons": {
+    "900": "highlight"
+   },
+   "enchainement": "annoncé (role=\"status\") ✅",
+   "reduit": "point fixe",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "« Continuer » refusé (champ obligatoire manquant) · chaque nouvel essai",
+   "de_a": "bandeau rouge sous l’étape : apparaît puis tremble (−6, +6, −4, +3 px) ; étape 4 : la carte de la classe tremble aussi et passe en rouge",
+   "duree_courbe": "420 ms · aller-retour doux ❓",
+   "durees_ms": [
+    420
+   ],
+   "jetons": {
+    "420": "emphasis"
+   },
+   "enchainement": "rejoué à chaque essai ; annoncé (role=\"alert\") ✅",
+   "reduit": "pas de tremblement ; bandeau affiché",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtShake"
+   ],
+   "video": "videos/07-assistant-erreur.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "Blocs qui apparaissent dans une étape (résumé de la classe, pièce ajoutée, cartes du récapitulatif)",
+   "de_a": "montent de 14 px en apparaissant ; dans le récapitulatif, en cascade (0, 50, 100, 150 … 300 ms)",
+   "duree_courbe": "450 ms · cubic-bezier(.2,.75,.2,1) ❓",
+   "durees_ms": [
+    450
+   ],
+   "jetons": {
+    "450": "emphasis (maquette 450)"
+   },
+   "enchainement": "résumé de la classe rejoué à chaque changement de classe",
+   "reduit": "en place aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M8",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "Carte du récapitulatif · survol · focus clavier",
+   "de_a": "survol : ombre 0 10 24 et bord plus marqué ; focus : aucun contour visible ❓ Q16",
+   "duree_courbe": "200 ms ❓ (proche --motion-standard)",
+   "durees_ms": [
+    200
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "—",
+   "reduit": "idem sans fondu",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M9",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "« Confirmer l’inscription »",
+   "de_a": "le bouton passe à « Confirmation… » avec une icône qui tourne ; puis l’écran de fin",
+   "duree_courbe": "rotation 900 ms linéaire, en boucle · attente serveur (≈ 900 ms dans la maquette)",
+   "durees_ms": [
+    900
+   ],
+   "jetons": {
+    "900": "highlight"
+   },
+   "enchainement": "les autres boutons restent actifs pendant l’attente ❓ Q17",
+   "reduit": "icône fixe, texte « Confirmation… »",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": "videos/08-assistant-confirmer.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M10",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "Écran de fin « Inscription confirmée »",
+   "de_a": "le bandeau monte de 14 px ; le cercle vert rebondit (0,4 → 1,12 → 1) ; un anneau vert s’élargit (×1,9) et s’efface, deux fois ; matricule puis classe montent (après 250 et 320 ms) ; les quatre suites (« Encaisser… », « Imprimer… », « Ouvrir le dossier… », « Nouvelle inscription ») montent ensuite",
+   "duree_courbe": "bandeau 450 · cercle 550 (dépasse) · anneau 1 400 ms après 350, ×2 · puces 450 ❓",
+   "durees_ms": [
+    450,
+    550,
+    1400
+   ],
+   "jetons": {
+    "450": "emphasis (maquette 450)",
+    "550": "emphasis (maquette 550)",
+    "1400": "valeur propre (garder la valeur)"
+   },
+   "enchainement": "l’ensemble se pose en ≈ 1,8 s ; rien n’est annoncé aux lecteurs d’écran ❓ Q18",
+   "reduit": "tout en place, pas d’anneau",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtBump",
+    "EtRiseIn"
+   ],
+   "video": "videos/08-assistant-confirmer.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Assistant d’inscription",
+   "id": "M11",
+   "fichier_spec": "ui_kits/app/Assistant-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (« Nouvelle inscription »)",
+   "moment": "Quitter avec une saisie (×, « Annuler », Échap)",
+   "de_a": "popin d’alerte : monte de 14 px et passe de 0,97 à 1 (téléphone : feuille qui monte de 40 px) ; anneau autour de l’icône, deux fois ; lignes d’explication en cascade (200 + 70 ms par ligne) ; icône qui tourne si l’enregistrement est en cours",
+   "duree_courbe": "popin 320 ms cubic-bezier(.2,.8,.2,1) ❓ · anneau 1 300 ms après 250, ×2",
+   "durees_ms": [
+    320,
+    1300
+   ],
+   "jetons": {
+    "320": "layout (maquette 320)",
+    "1300": "valeur propre (garder la valeur)"
+   },
+   "enchainement": "focus sur « Continuer la saisie » (rester) ✅ ; Échap = rester",
+   "reduit": "apparaît d’un coup",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtPopinRoute (étroit)",
+    "EtPopinRoute / etShowPopin",
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": "videos/09-assistant-quitter.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Première inscription (liste)",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Premiere-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first",
+   "moment": "Choisir une liste, un critère, une recherche · tirer vers le bas",
+   "de_a": "fantômes pendant la lecture, puis les lignes montent de 16 px en apparaissant, en cascade (30 ms par ligne, au plus 14 lignes décalées)",
+   "duree_courbe": "lecture ≈ 380–520 ms · ligne 600 ms cubic-bezier(.2,.75,.2,1) ❓",
+   "durees_ms": [
+    380,
+    520,
+    600
+   ],
+   "jetons": {
+    "380": "emphasis (maquette 380)",
+    "520": "valeur propre (garder la valeur)",
+    "600": "emphasis (maquette 600)"
+   },
+   "enchainement": "la cascade repart à chaque nouvelle recherche ; ≈ 1 s pour la page entière",
+   "reduit": "fantômes fixes ; lignes en place aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": "videos/10-liste-changer-de-liste.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Première inscription (liste)",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Premiere-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first",
+   "moment": "Vue « Par classe »",
+   "de_a": "chaque classe monte de 16 px en apparaissant, en cascade (45 ms par classe)",
+   "duree_courbe": "600 ms ❓",
+   "durees_ms": [
+    600
+   ],
+   "jetons": {
+    "600": "emphasis (maquette 600)"
+   },
+   "enchainement": "—",
+   "reduit": "en place aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Première inscription (liste)",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Premiere-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first",
+   "moment": "Ligne · survol · focus clavier",
+   "de_a": "survol : fond #FBF3EE ; l’œil devient bleu plein, grossit à 1,06, ombre. Focus : contour or doux 3 px à l’intérieur",
+   "duree_courbe": "fond 180 ms · œil 200 ms ❓ (proches --motion-medium / --motion-standard)",
+   "durees_ms": [
+    180,
+    200
+   ],
+   "jetons": {
+    "180": "medium",
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "au doigt, l’œil reste visible au repos (règle « on ne cache jamais l’accès au détail ») ✅",
+   "reduit": "œil sans grossissement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Première inscription (liste)",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Premiere-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first",
+   "moment": "Bouton d’action (imprimer, désactiver) · survol · appui · focus",
+   "de_a": "survol : monte de 1 px, ombre, couleur du geste (bleu, rouge pour Désactiver) ; appui : 0,94 ; focus : contour or doux 3 px",
+   "duree_courbe": "150–180 ms ❓",
+   "durees_ms": [
+    150,
+    180
+   ],
+   "jetons": {
+    "150": "≈ fast",
+    "180": "medium"
+   },
+   "enchainement": "—",
+   "reduit": "sans déplacement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtPressable",
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Première inscription (liste)",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Premiere-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first",
+   "moment": "Case à cocher · barre de sélection",
+   "de_a": "la case se remplit de bleu ardoise ; à la première case, la barre « {n} élève(s) sélectionné(s) » monte de 14 px en apparaissant au-dessus de la liste (collée en haut au défilement) ; elle disparaît d’un coup quand on décoche tout ❓ Q11",
+   "duree_courbe": "case 150 ms ✅ --motion-fast · barre 300 ms ❓",
+   "durees_ms": [
+    150,
+    300
+   ],
+   "jetons": {
+    "150": "≈ fast",
+    "300": "layout (popin, maquette 300)"
+   },
+   "enchainement": "le nombre est annoncé (aria-live) ✅",
+   "reduit": "barre en place aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": "videos/11-liste-selection.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Première inscription (liste)",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Premiere-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first",
+   "moment": "Ouvrir un dossier (ligne, œil, Entrée) · le fermer",
+   "de_a": "le dossier entre plein écran (voir spec Dossier) ; à la fermeture il s’efface, puis la ligne de l’élève reçoit un éclat bleu (info)",
+   "duree_courbe": "sortie 220 ms · éclat 1 100 ms après 260 ms ✅ (règle commune)",
+   "durees_ms": [
+    220,
+    260,
+    1100
+   ],
+   "jetons": {
+    "220": "standard",
+    "260": "entrance",
+    "1100": "confirm"
+   },
+   "enchainement": "l’éclat aide à retrouver où l’on était",
+   "reduit": "pas d’éclat",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtFlash"
+   ],
+   "video": "videos/14-dossier-fermer-eclat.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Première inscription (liste)",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Premiere-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first",
+   "moment": "Désactiver (ligne ou sélection) → confirmer",
+   "de_a": "la popin se ferme ; la sélection se vide ; message en bas « {n} élève(s) désactivé(s) » qui monte (200 ms) ; les lignes reçoivent un éclat rouge ; le message disparaît d’un coup après 2,6 s ❓ Q11",
+   "duree_courbe": "message 200 ms --ease-out ✅ · éclat 1 100 ms",
+   "durees_ms": [
+    200,
+    1100
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)",
+    "1100": "confirm"
+   },
+   "enchainement": "les lignes restent dans la liste (une ligne qui en sort devrait glisser, règle commune) ❓ Q12",
+   "reduit": "message sans montée",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtFlash",
+    "EtPopinRoute / etShowPopin",
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Première inscription (liste)",
+   "id": "M8",
+   "fichier_spec": "ui_kits/app/Premiere-Inscription-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first",
+   "moment": "Imprimer",
+   "de_a": "ouvre l’aperçu d’impression du navigateur après 300 ms",
+   "duree_courbe": "—",
+   "durees_ms": [],
+   "jetons": {},
+   "enchainement": "—",
+   "reduit": "idem",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Tableau de bord",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Inscriptions-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-dash",
+   "moment": "Arrivée sur le tableau de bord · « Actualiser »",
+   "de_a": "fantômes, puis : panneaux qui montent de 16 px en cascade (140 ms + 60 ms par panneau) ; chiffres qui défilent de 0 à leur valeur ; jauges et barres qui se remplissent ; anneau du taux qui se trace ; courbe du rythme qui se dessine",
+   "duree_courbe": "lecture ≈ 450 ms · panneaux 600 · chiffres 900 · jauges 900 · barres 600–700 · anneau et courbe 1 200 ms ❓",
+   "durees_ms": [
+    450,
+    600,
+    700,
+    900,
+    1200
+   ],
+   "jetons": {
+    "450": "emphasis (maquette 450)",
+    "600": "emphasis (maquette 600)",
+    "700": "travel/highlight (maquette 700)",
+    "900": "highlight",
+    "1200": "valeur propre (garder la valeur)"
+   },
+   "enchainement": "l’ensemble se pose en ≈ 2 s",
+   "reduit": "chiffres, jauges et courbe à leur valeur aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtCountUp",
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Tableau de bord",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Inscriptions-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-dash",
+   "moment": "Changer d’onglet",
+   "de_a": "le curseur clair glisse sous l’onglet choisi (position et largeur) ; le contenu monte de 12 px en apparaissant",
+   "duree_courbe": "curseur 380 · contenu 450 ms cubic-bezier(.2,.75,.2,1) ❓",
+   "durees_ms": [
+    380,
+    450
+   ],
+   "jetons": {
+    "380": "emphasis (maquette 380)",
+    "450": "emphasis (maquette 450)"
+   },
+   "enchainement": "curseur et contenu partent ensemble",
+   "reduit": "curseur et contenu en place",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "EtStepSwitcher"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Tableau de bord",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Inscriptions-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-dash",
+   "moment": "« Ce qui manque, en détail » · déplier un cycle · « Tout déplier »",
+   "de_a": "le panneau s’ouvre en hauteur ; le chevron tourne ; les lignes (motifs, classes) descendent de 6 px en apparaissant, en cascade",
+   "duree_courbe": "ouverture 400 · chevron 300 · lignes 400 ms ❓",
+   "durees_ms": [
+    300,
+    400
+   ],
+   "jetons": {
+    "300": "layout (popin, maquette 300)",
+    "400": "emphasis (maquette 400)"
+   },
+   "enchainement": "le replier referme en 400 ms",
+   "reduit": "ouvert / fermé aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn (offset négatif)",
+    "etCascade / EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Tableau de bord",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Inscriptions-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-dash",
+   "moment": "Ligne d’un cycle, d’une classe, d’un élève · survol",
+   "de_a": "fond #F4F7FA ; la flèche « → » apparaît en glissant de 4 px",
+   "duree_courbe": "150 ms ❓ (proche --motion-fast)",
+   "durees_ms": [
+    150
+   ],
+   "jetons": {
+    "150": "≈ fast"
+   },
+   "enchainement": "au doigt, la flèche n’apparaît pas : l’action n’est pas signalée ❓ Q10",
+   "reduit": "sans glissement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Tableau de bord",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Inscriptions-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-dash",
+   "moment": "Barre du rythme · survol (pointeur)",
+   "de_a": "les autres barres pâlissent, infobulle",
+   "duree_courbe": "150 ms",
+   "durees_ms": [
+    150
+   ],
+   "jetons": {
+    "150": "≈ fast"
+   },
+   "enchainement": "au doigt : appui = infobulle ❓ Q10",
+   "reduit": "idem",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Tableau de bord",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Inscriptions-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-dash",
+   "moment": "Ouvrir un élève → fermer son dossier",
+   "de_a": "le dossier entre ; au retour la ligne reçoit un éclat bleu",
+   "duree_courbe": "éclat 1 100 ms après 260 ms ✅",
+   "durees_ms": [
+    260,
+    1100
+   ],
+   "jetons": {
+    "260": "entrance",
+    "1100": "confirm"
+   },
+   "enchainement": "—",
+   "reduit": "pas d’éclat",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtFlash"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Tableau de bord",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Inscriptions-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-dash",
+   "moment": "Remonter en haut",
+   "de_a": "défilement doux jusqu’au bandeau",
+   "duree_courbe": "natif",
+   "durees_ms": [],
+   "jetons": {},
+   "enchainement": "—",
+   "reduit": "saut direct",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Dossier d’un élève",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Dossier-Eleve-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (œil d’une ligne)",
+   "moment": "Ouvrir le dossier (liste, tableau de bord, fin d’assistant)",
+   "de_a": "plein écran en fondu ; les sections montent de 18 px et passent de 0,99 à 1, en cascade ; la photo arrive tournée de −4° à 0,85 et se pose",
+   "duree_courbe": "fondu 200 · sections 500 ms cubic-bezier(.2,.75,.2,1) ❓ · photo 600 ms après 150, courbe qui dépasse ❓",
+   "durees_ms": [
+    200,
+    500,
+    600
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)",
+    "500": "emphasis (maquette 500)",
+    "600": "emphasis (maquette 600)"
+   },
+   "enchainement": "l’ensemble se pose en ≈ 900 ms",
+   "reduit": "en place aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": "videos/12-dossier-ouverture.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Dossier d’un élève",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Dossier-Eleve-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (œil d’une ligne)",
+   "moment": "« Modifier » une section · « Modifier le dossier »",
+   "de_a": "la lecture disparaît d’un coup ; les champs descendent de 6 px en apparaissant ; la section prend un bord de la couleur du bloc ; la barre « Annuler · Enregistrer » monte du bas",
+   "duree_courbe": "champs 300 · barre 300 ms ❓",
+   "durees_ms": [
+    300
+   ],
+   "jetons": {
+    "300": "layout (popin, maquette 300)"
+   },
+   "enchainement": "zone vide un instant entre lecture et champs ❓ Q13",
+   "reduit": "en place aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "EtRiseIn (offset négatif)"
+   ],
+   "video": "videos/13-dossier-modifier.mp4"
+  },
+  {
+   "spec": "Inscriptions ▸ Dossier d’un élève",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Dossier-Eleve-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (œil d’une ligne)",
+   "moment": "« Enregistrer » refusé",
+   "de_a": "message rouge dans la section, qui tremble (−5, +5, −3 px)",
+   "duree_courbe": "380 ms ❓",
+   "durees_ms": [
+    380
+   ],
+   "jetons": {
+    "380": "emphasis (maquette 380)"
+   },
+   "enchainement": "rejoué à chaque essai ; annoncé (role=\"alert\") ✅",
+   "reduit": "pas de tremblement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtShake"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Dossier d’un élève",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Dossier-Eleve-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (œil d’une ligne)",
+   "moment": "« Enregistrer »",
+   "de_a": "« Enregistrement… » avec icône qui tourne ; la section se referme en lecture ; un halo vert part du bord et s’efface ; la page défile doucement jusqu’à la section",
+   "duree_courbe": "icône 900 ms en boucle · halo 900 ms ❓ · défilement natif",
+   "durees_ms": [
+    900
+   ],
+   "jetons": {
+    "900": "highlight"
+   },
+   "enchainement": "défilement 60 ms après la fermeture ; rien n’est annoncé ❓ Q14",
+   "reduit": "pas de halo ni de défilement doux",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtHalo"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Dossier d’un élève",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Dossier-Eleve-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (œil d’une ligne)",
+   "moment": "Section · survol",
+   "de_a": "ombre 0 12 28 ; le bouton « Modifier » passe de 0,8 à 1 d’opacité",
+   "duree_courbe": "200 / 150 ms ❓",
+   "durees_ms": [
+    150,
+    200
+   ],
+   "jetons": {
+    "150": "≈ fast",
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "au doigt, « Modifier » reste à 0,8 : lisible ✅",
+   "reduit": "sans fondu",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Dossier d’un élève",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Dossier-Eleve-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (œil d’une ligne)",
+   "moment": "Ligne « À compléter » (ajouter un tuteur, une pièce…) · survol · toucher",
+   "de_a": "survol : glisse de 3 px vers la droite, fond or pâle, ombre ; toucher : la page défile doucement jusqu’à la section, qui s’ouvre en modification",
+   "duree_courbe": "150 ms · défilement natif",
+   "durees_ms": [
+    150
+   ],
+   "jetons": {
+    "150": "≈ fast"
+   },
+   "enchainement": "—",
+   "reduit": "sans glissement ; saut direct",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtStepSwitcher"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Inscriptions ▸ Dossier d’un élève",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Dossier-Eleve-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#insc-first (œil d’une ligne)",
+   "moment": "Fermer le dossier",
+   "de_a": "le dossier s’efface ; la ligne de l’élève s’éclaire en bleu dans la liste",
+   "duree_courbe": "sortie 220 · éclat 1 100 ms ✅",
+   "durees_ms": [
+    220,
+    1100
+   ],
+   "jetons": {
+    "220": "standard",
+    "1100": "confirm"
+   },
+   "enchainement": "voir spec Page 1 · M6",
+   "reduit": "pas d’éclat",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": "videos/14-dossier-fermer-eclat.mp4"
+  },
+  {
+   "spec": "Finances ▸ Tableau de bord",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Finances-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-dash",
+   "moment": "Arrivée · changement de période",
+   "de_a": "fantômes (≈ 420 ms), puis bandeau, tuiles et panneaux qui montent de 16 px en cascade (60 ms d’écart) ; chiffres qui défilent ; barres du rythme qui poussent depuis la base, une par une (25 ms d’écart)",
+   "duree_courbe": "panneaux 600 · chiffres 900 · barres 600 ms cubic-bezier(.2,.75,.2,1) ❓",
+   "durees_ms": [
+    600,
+    900
+   ],
+   "jetons": {
+    "600": "emphasis (maquette 600)",
+    "900": "highlight"
+   },
+   "enchainement": "l’ensemble se pose en ≈ 1,6 s",
+   "reduit": "tout en place aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtCountUp",
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Tableau de bord",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Finances-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-dash",
+   "moment": "Tuile (caisse, mobile money) · survol · focus",
+   "de_a": "monte de 3 px, s’éclaircit, ombre ; la flèche « → » apparaît en glissant de 4 px",
+   "duree_courbe": "200 ms ❓ (proche --motion-standard)",
+   "durees_ms": [
+    200
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "au doigt, la flèche n’apparaît pas ❓ Q11",
+   "reduit": "sans déplacement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Tableau de bord",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Finances-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-dash",
+   "moment": "Changer d’onglet (Vue d’ensemble, Journal de caisse)",
+   "de_a": "le curseur clair glisse sous l’onglet ; le contenu monte de 16 px en cascade",
+   "duree_courbe": "curseur 380 · contenu 600 ms ❓",
+   "durees_ms": [
+    380,
+    600
+   ],
+   "jetons": {
+    "380": "emphasis (maquette 380)",
+    "600": "emphasis (maquette 600)"
+   },
+   "enchainement": "—",
+   "reduit": "en place",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "EtStepSwitcher",
+    "etCascade / EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Tableau de bord",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Finances-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-dash",
+   "moment": "Filtrer le journal (statut, devise, classe, rubrique, page)",
+   "de_a": "la liste repart de 35 % d’opacité vers 100 % ; changer de page fait défiler doucement jusqu’au haut de la liste",
+   "duree_courbe": "300 ms sortie douce ❓",
+   "durees_ms": [
+    300
+   ],
+   "jetons": {
+    "300": "layout (popin, maquette 300)"
+   },
+   "enchainement": "chaque filtre rejoue le fondu",
+   "reduit": "liste changée aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Tableau de bord",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Finances-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-dash",
+   "moment": "PDF · Excel (bouton à retour d’état)",
+   "de_a": "le libellé change en glissant de 5 px : « PDF… » avec icône qui tourne → « PDF prêt » sur fond vert → retour au repos",
+   "duree_courbe": "changement 240 ms · tourne 800 ms en boucle · « en cours » 650 ms · « fait » jusqu’à 2,4 s",
+   "durees_ms": [
+    240,
+    650,
+    800
+   ],
+   "jetons": {
+    "240": "≈ standard",
+    "650": "valeur propre (garder la valeur)",
+    "800": "valeur propre (garder la valeur)"
+   },
+   "enchainement": "annoncé (aria-live) ✅ ; bouton inactif pendant « en cours »",
+   "reduit": "libellés sans glissement",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Tableau de bord",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Finances-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-dash",
+   "moment": "Ouvrir un reçu (ligne, œil)",
+   "de_a": "popin : monte de 14 px et passe de 0,97 à 1 ; téléphone : feuille qui monte de 40 px",
+   "duree_courbe": "entrée 300 · sortie 220 ms → --motion-layout / --motion-standard ✅",
+   "durees_ms": [
+    220,
+    300
+   ],
+   "jetons": {
+    "220": "standard",
+    "300": "layout (popin, maquette 300)"
+   },
+   "enchainement": "à la fermeture, la ligne reçoit un éclat (rouge si le reçu vient d’être annulé)",
+   "reduit": "apparaît d’un coup",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtPopinRoute (étroit)",
+    "EtPopinRoute / etShowPopin",
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Tableau de bord",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Finances-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-dash",
+   "moment": "« Annuler le versement » · « Corriger »",
+   "de_a": "la zone des motifs descend de 6 px en apparaissant sous les boutons",
+   "duree_courbe": "280 ms ❓",
+   "durees_ms": [
+    280
+   ],
+   "jetons": {
+    "280": "layout"
+   },
+   "enchainement": "le motif choisi active « Annuler le versement » (bouton rouge)",
+   "reduit": "en place",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn (offset négatif)"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Tableau de bord",
+   "id": "M8",
+   "fichier_spec": "ui_kits/app/Finances-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-dash",
+   "moment": "Confirmer l’annulation",
+   "de_a": "« Enregistrement… » (icône qui tourne, 500 ms) ; confirmation dans la fiche : voile, tampon rouge qui rebondit, croix qui se trace, « Versement annulé » ; tenue 1 100 ms ; la confirmation s’efface d’un coup et la fiche reste ouverte sur le reçu annulé (montants barrés, bandeau « Versement annulé le … par … ») ; à la fermeture, la ligne du journal reçoit un éclat rouge",
+   "duree_courbe": "tampon 450 · coche 350 après 200 · éclat 1 100 ms ✅ (règle commune)",
+   "durees_ms": [
+    200,
+    350,
+    450,
+    1100
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)",
+    "350": "valeur propre (garder la valeur)",
+    "450": "emphasis (maquette 450)",
+    "1100": "confirm"
+   },
+   "enchainement": "« Corriger » enchaîne sur l’Encaissement de l’élève",
+   "reduit": "confirmation sans mouvement, tenue 1 100 ms",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtBump",
+    "EtConfirmOverlay",
+    "EtFlash"
+   ],
+   "video": "videos/15-finances-annuler-versement.mp4"
+  },
+  {
+   "spec": "Finances ▸ Tableau de bord",
+   "id": "M9",
+   "fichier_spec": "ui_kits/app/Finances-Tableau-Bord-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-dash",
+   "moment": "Ligne du journal · survol · focus",
+   "de_a": "fond #FBF3EE ; l’œil passe au bleu plein et grossit à 1,06 ; focus : contour or doux",
+   "duree_courbe": "180–200 ms ❓",
+   "durees_ms": [
+    180,
+    200
+   ],
+   "jetons": {
+    "180": "medium",
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "—",
+   "reduit": "sans grossissement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "Saisie du nom · suggestions",
+   "de_a": "la liste des suggestions tombe de 6 px sous le champ et passe de 0,98 à 1 ; les lettres trouvées sont surlignées (#F6DCC9)",
+   "duree_courbe": "200 ms cubic-bezier(.2,.8,.2,1) ❓",
+   "durees_ms": [
+    200
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "se met à jour à chaque lettre ; ↑ ↓ déplacent le fond de la suggestion (150 ms)",
+   "reduit": "apparaît d’un coup",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "Cycle · classe",
+   "de_a": "cartes de cycle : survol = montent de 3 px, ombre ; puces de classe : survol = monte de 1 px ; la liste des élèves arrive en montant de 10 px",
+   "duree_courbe": "cartes 200 · puces 150–200 · liste 400 ms ❓",
+   "durees_ms": [
+    150,
+    200,
+    400
+   ],
+   "jetons": {
+    "150": "≈ fast",
+    "200": "≈ fast/medium (voile)",
+    "400": "emphasis (maquette 400)"
+   },
+   "enchainement": "au doigt : aucun retour à l’appui ❓ Q11",
+   "reduit": "sans déplacement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "Ouvrir le compte (≥ 760)",
+   "de_a": "la liste laisse place au compte, qui glisse de 28 px depuis la droite en apparaissant ; les montants du bandeau (coût, déjà payé, reste) défilent jusqu’à leur valeur",
+   "duree_courbe": "340 ms cubic-bezier(.2,.8,.2,1) ❓",
+   "durees_ms": [
+    340
+   ],
+   "jetons": {
+    "340": "emphasis (maquette 340)"
+   },
+   "enchainement": "la position de la liste est mémorisée",
+   "reduit": "en place aussitôt",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtCountUp",
+    "EtStepSwitcher"
+   ],
+   "video": "videos/16-encaissement-ouvrir-compte.mp4"
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "Ouvrir le compte (< 760)",
+   "de_a": "voile en fondu ; volet plein écran qui monte de 40 px (téléphone) ou glisse de 40 px depuis la droite (tablette portrait)",
+   "duree_courbe": "voile 220 · volet 300 ms ❓",
+   "durees_ms": [
+    220,
+    300
+   ],
+   "jetons": {
+    "220": "standard",
+    "300": "layout (popin, maquette 300)"
+   },
+   "enchainement": "—",
+   "reduit": "apparaît d’un coup",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtPopinRoute (étroit)",
+    "EtRiseIn",
+    "EtStepSwitcher"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "Revenir à la liste (fil d’Ariane, ×)",
+   "de_a": "la liste revient depuis la gauche (28 px) à la même position de défilement ; la ligne de l’élève reçoit un éclat bleu",
+   "duree_courbe": "340 ms ❓ · éclat 1 100 ms après 260 ✅",
+   "durees_ms": [
+    260,
+    340,
+    1100
+   ],
+   "jetons": {
+    "260": "entrance",
+    "340": "emphasis (maquette 340)",
+    "1100": "confirm"
+   },
+   "enchainement": "—",
+   "reduit": "pas d’éclat",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtFlash"
+   ],
+   "video": "videos/18-encaissement-retour-liste.mp4"
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "État du compte à l’ouverture",
+   "de_a": "pastille « en retard » qui pulse ; compte soldé : badge vert qui rebondit (0,4 → 1,15 → 1, après 150 ms)",
+   "duree_courbe": "rebond 450 ms ❓",
+   "durees_ms": [
+    450
+   ],
+   "jetons": {
+    "450": "emphasis (maquette 450)"
+   },
+   "enchainement": "—",
+   "reduit": "fixe",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtBump"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "« Encaisser ces retards » · « Encaisser un paiement »",
+   "de_a": "le compte laisse place à l’encaissement, qui glisse depuis la droite (28 px)",
+   "duree_courbe": "340 ms ❓",
+   "durees_ms": [
+    340
+   ],
+   "jetons": {
+    "340": "emphasis (maquette 340)"
+   },
+   "enchainement": "le récapitulatif suit les cases cochées",
+   "reduit": "en place",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtStepSwitcher"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M8",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "Cocher une tranche",
+   "de_a": "la case rebondit (0,6 → 1,2 → 1) ; la bande de couleur du frais s’élargit de 4 à 6 px ; la ligne cochée prend une ombre",
+   "duree_courbe": "case 300 · bande 250 ms ❓",
+   "durees_ms": [
+    250,
+    300
+   ],
+   "jetons": {
+    "250": "≈ entrance",
+    "300": "layout (popin, maquette 300)"
+   },
+   "enchainement": "récapitulatif et « À recevoir » recalculés aussitôt",
+   "reduit": "sans rebond",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtBump"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M9",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "$ / FC (devise d’un frais)",
+   "de_a": "le curseur coloré glisse sous la devise choisie ; la ligne de conversion apparaît",
+   "duree_courbe": "≈ 200 ms ❓",
+   "durees_ms": [
+    200
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "—",
+   "reduit": "curseur en place",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtStepSwitcher"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M10",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "« Encaisser » → vérification → « Encaisser {montant} »",
+   "de_a": "fenêtre de vérification (popin) ; puis « Enregistrement… » ; confirmation dans la fenêtre (tampon, coche, « Paiement encaissé ») tenue 1 100 ms ; la fenêtre se ferme ; la page « Paiement encaissé » glisse depuis la droite avec un grand badge vert qui rebondit ; 520 ms après, l’aperçu du ticket s’ouvre",
+   "duree_courbe": "entrée 300 · sortie 220 ms → --motion-layout / --motion-standard ✅ · confirmation 1 100 ms · ticket après 520 ms",
+   "durees_ms": [
+    220,
+    300,
+    520,
+    1100
+   ],
+   "jetons": {
+    "220": "standard",
+    "300": "layout (popin, maquette 300)",
+    "520": "valeur propre (garder la valeur)",
+    "1100": "confirm"
+   },
+   "enchainement": "au retour au compte : les lignes réglées reçoivent un éclat vert (après 420 ms)",
+   "reduit": "tout en place, confirmation tenue 1 100 ms",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtBump",
+    "EtConfirmOverlay",
+    "EtPopinRoute / etShowPopin",
+    "EtStepSwitcher"
+   ],
+   "video": "videos/17-encaissement-encaisser.mp4"
+  },
+  {
+   "spec": "Finances ▸ Encaissement",
+   "id": "M11",
+   "fichier_spec": "ui_kits/app/Finances-Encaissement-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bill",
+   "moment": "Quitter un encaissement commencé",
+   "de_a": "popin « Abandonner cet encaissement ? »",
+   "duree_courbe": "entrée 300 · sortie 220 ms → --motion-layout / --motion-standard ✅",
+   "durees_ms": [
+    220,
+    300
+   ],
+   "jetons": {
+    "220": "standard",
+    "300": "layout (popin, maquette 300)"
+   },
+   "enchainement": "—",
+   "reduit": "apparaît d’un coup",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtPopinRoute / etShowPopin"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Frais et échéances",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Finances-Frais-Echeances-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bareme",
+   "moment": "Par classe / Grille de l’école · changer de cycle ou de classe",
+   "de_a": "le curseur clair glisse sous la vue choisie ; le contenu monte de 10 px en apparaissant",
+   "duree_courbe": "curseur 380 · contenu 400 ms ❓",
+   "durees_ms": [
+    380,
+    400
+   ],
+   "jetons": {
+    "380": "emphasis (maquette 380)",
+    "400": "emphasis (maquette 400)"
+   },
+   "enchainement": "—",
+   "reduit": "en place",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "EtStepSwitcher"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Frais et échéances",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Finances-Frais-Echeances-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bareme",
+   "moment": "Carte d’un frais · survol",
+   "de_a": "la carte se soulève (ombre) ; dans l’échéancier, les échéances des autres frais pâlissent",
+   "duree_courbe": "200–250 ms ❓",
+   "durees_ms": [
+    200,
+    250
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)",
+    "250": "≈ entrance"
+   },
+   "enchainement": "au doigt, rien ne relie le frais à ses échéances ❓ Q9",
+   "reduit": "sans fondu",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Frais et échéances",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Finances-Frais-Echeances-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bareme",
+   "moment": "Toucher une échéance (carte, échéancier, tuile de repère)",
+   "de_a": "défilement doux jusqu’à l’élément lié (frais ou échéance), qui reçoit un halo terre cuite deux fois",
+   "duree_courbe": "halo 900 ms × 2",
+   "durees_ms": [
+    900
+   ],
+   "jetons": {
+    "900": "highlight"
+   },
+   "enchainement": "le halo dure ≈ 2 s",
+   "reduit": "saut direct, pas de halo",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtHalo"
+   ],
+   "video": "videos/19-frais-retrouver-echeance.mp4"
+  },
+  {
+   "spec": "Finances ▸ Frais et échéances",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Finances-Frais-Echeances-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bareme",
+   "moment": "Ouvrir la fenêtre de frais (crayon, case de la grille, « Nouveau frais »)",
+   "de_a": "aujourd’hui : fondu seul (180 ms), sans montée, contrairement aux autres popins ❓ Q10",
+   "duree_courbe": "180 ms --ease-out",
+   "durees_ms": [
+    180
+   ],
+   "jetons": {
+    "180": "medium"
+   },
+   "enchainement": "—",
+   "reduit": "apparaît d’un coup",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtPopinRoute / etShowPopin"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Frais et échéances",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Finances-Frais-Echeances-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bareme",
+   "moment": "Enregistrer refusé",
+   "de_a": "bandeau rouge qui tremble (−6, +6, −4, +3 px)",
+   "duree_courbe": "420 ms ❓",
+   "durees_ms": [
+    420
+   ],
+   "jetons": {
+    "420": "emphasis"
+   },
+   "enchainement": "rejoué à chaque essai ; role=\"alert\" ✅",
+   "reduit": "pas de tremblement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtShake"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Frais et échéances",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Finances-Frais-Echeances-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bareme",
+   "moment": "Enregistrer · « Créer le frais » · « Supprimer »",
+   "de_a": "la fenêtre se ferme ; message vert en haut de la page qui monte de 10 px ; les quatre repères du bandeau recomptent depuis zéro même s’ils ne changent pas ❓ Q11 ; le frais concerné s’ouvre, la page y défile et il reçoit le halo (M3) ; le message disparaît d’un coup après 2,6 s ❓ Q11",
+   "duree_courbe": "message 400 · halo 900 × 2",
+   "durees_ms": [
+    400,
+    900
+   ],
+   "jetons": {
+    "400": "emphasis (maquette 400)",
+    "900": "highlight"
+   },
+   "enchainement": "annoncé (role=\"status\") ✅",
+   "reduit": "message fixe, pas de halo",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtHalo",
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Frais et échéances",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Finances-Frais-Echeances-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bareme",
+   "moment": "Cellule de la grille · survol",
+   "de_a": "la colonne et la ligne survolées se teintent de la couleur du cycle ; la cellule se soulève",
+   "duree_courbe": "150 ms ❓",
+   "durees_ms": [
+    150
+   ],
+   "jetons": {
+    "150": "≈ fast"
+   },
+   "enchainement": "au doigt, aucune teinte ❓ Q9",
+   "reduit": "teinte sans fondu",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Frais et échéances",
+   "id": "M8",
+   "fichier_spec": "ui_kits/app/Finances-Frais-Echeances-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-bareme",
+   "moment": "Replier / déplier (calendrier des échéances, cycle)",
+   "de_a": "le chevron tourne d’un demi-tour ; le contenu apparaît d’un coup ❓ Q11",
+   "duree_courbe": "chevron 200–250 ms",
+   "durees_ms": [
+    200,
+    250
+   ],
+   "jetons": {
+    "200": "≈ fast/medium (voile)",
+    "250": "≈ entrance"
+   },
+   "enchainement": "—",
+   "reduit": "idem",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Paiements en ligne",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Finances-Paiements-En-Ligne-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-mobile",
+   "moment": "Arrivée · changement de période",
+   "de_a": "fantômes (≈ 380 ms) ; bandeau, repères et panneaux qui montent en cascade ; barre des canaux qui se remplit",
+   "duree_courbe": "panneaux 600 · barre 900 ms ❓",
+   "durees_ms": [
+    600,
+    900
+   ],
+   "jetons": {
+    "600": "emphasis (maquette 600)",
+    "900": "highlight"
+   },
+   "enchainement": "—",
+   "reduit": "en place",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Paiements en ligne",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Finances-Paiements-En-Ligne-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-mobile",
+   "moment": "Paiement entrant (confirmation de l’opérateur)",
+   "de_a": "la ligne arrive en tête du flux sur fond vert avec un liseré vert à gauche, qui s’estompe jusqu’au blanc",
+   "duree_courbe": "3 000 ms sortie douce ❓",
+   "durees_ms": [
+    3000
+   ],
+   "jetons": {
+    "3000": "valeur propre (garder la valeur)"
+   },
+   "enchainement": "les filtres repartent sur « Tous » ; rien n’est annoncé ❓ Q10",
+   "reduit": "fond vert fixe quelques secondes ❓",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": "videos/20-paiements-entrant.mp4"
+  },
+  {
+   "spec": "Finances ▸ Paiements en ligne",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Finances-Paiements-En-Ligne-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-mobile",
+   "moment": "En attente",
+   "de_a": "le point « en attente » clignote (opacité 1 ↔ 0,35)",
+   "duree_courbe": "1 400 ms en boucle",
+   "durees_ms": [
+    1400
+   ],
+   "jetons": {
+    "1400": "valeur propre (garder la valeur)"
+   },
+   "enchainement": "—",
+   "reduit": "point fixe",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Paiements en ligne",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Finances-Paiements-En-Ligne-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-mobile",
+   "moment": "Carte « À traiter » · toucher",
+   "de_a": "filtre ou onglet appliqué ; la liste monte en cascade (60 ms d’écart)",
+   "duree_courbe": "600 ms ❓",
+   "durees_ms": [
+    600
+   ],
+   "jetons": {
+    "600": "emphasis (maquette 600)"
+   },
+   "enchainement": "—",
+   "reduit": "en place",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "etCascade / EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Paiements en ligne",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Finances-Paiements-En-Ligne-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-mobile",
+   "moment": "Onglets Flux · Rapprochement · Échoués",
+   "de_a": "le curseur glisse ; le contenu monte",
+   "duree_courbe": "380 · 600 ms ❓",
+   "durees_ms": [
+    380,
+    600
+   ],
+   "jetons": {
+    "380": "emphasis (maquette 380)",
+    "600": "emphasis (maquette 600)"
+   },
+   "enchainement": "—",
+   "reduit": "en place",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "EtStepSwitcher"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Paiements en ligne",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Finances-Paiements-En-Ligne-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-mobile",
+   "moment": "Ouvrir un paiement",
+   "de_a": "confirmé : fiche du reçu (voir Tableau de bord M6) ; en attente ou échoué : fiche qui monte de 14 px",
+   "duree_courbe": "entrée 300 · sortie 220 ms → --motion-layout / --motion-standard ✅",
+   "durees_ms": [
+    220,
+    300
+   ],
+   "jetons": {
+    "220": "standard",
+    "300": "layout (popin, maquette 300)"
+   },
+   "enchainement": "à la fermeture, éclat sur la ligne",
+   "reduit": "apparaît d’un coup",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "Finances ▸ Paiements en ligne",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Finances-Paiements-En-Ligne-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#fin-mobile",
+   "moment": "Ligne · survol · focus",
+   "de_a": "fond, œil bleu plein qui grossit à 1,06 ; contour or doux au focus",
+   "duree_courbe": "180–200 ms ❓",
+   "durees_ms": [
+    180,
+    200
+   ],
+   "jetons": {
+    "180": "medium",
+    "200": "≈ fast/medium (voile)"
+   },
+   "enchainement": "—",
+   "reduit": "sans grossissement",
+   "ecart_a_trancher": true,
+   "motifs_flutter": [],
+   "video": null
+  }
+ ]
+}
