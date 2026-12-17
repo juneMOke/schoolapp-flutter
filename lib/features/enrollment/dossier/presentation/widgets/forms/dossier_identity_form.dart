@@ -34,6 +34,15 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
   late final _birthPlace = TextEditingController(text: _initial.birthPlace);
 
   @override
+  void initState() {
+    super.initState();
+    // Les champs naissent avec la section : la fermer ne relit plus rien.
+    for (final c in [_lastName, _surname, _firstName, _birthPlace]) {
+      c.text;
+    }
+  }
+
+  @override
   void dispose() {
     for (final c in [_lastName, _surname, _firstName, _birthPlace]) {
       c.dispose();

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/dossier_view.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_state.dart';
@@ -52,10 +53,14 @@ abstract final class DossierEditRules {
     DossierEditState state,
     AssistantForm base,
   ) => switch (s) {
-    DossierSection.identity =>
-      _identityKey(state.identity) != _identityKey(base.identity),
-    DossierSection.address =>
-      _addressKey(state.address) != _addressKey(base.address),
+    DossierSection.identity => !_same(
+      _identityKey(state.identity),
+      _identityKey(base.identity),
+    ),
+    DossierSection.address => !_same(
+      _addressKey(state.address),
+      _addressKey(base.address),
+    ),
     DossierSection.schooling => state.previousYear != base.previousYear,
     DossierSection.guardians =>
       state.guardians.dirty || state.guardians.drafts != null,
@@ -147,6 +152,8 @@ abstract final class DossierEditRules {
       failure: failure,
     );
   }
+
+  static bool _same(List<Object?> a, List<Object?> b) => listEquals(a, b);
 
   static List<Object?> _identityKey(AssistantIdentity i) => [
     i.lastName.trim(),

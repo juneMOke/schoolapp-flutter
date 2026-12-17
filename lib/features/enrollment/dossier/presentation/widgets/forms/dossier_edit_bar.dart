@@ -37,6 +37,16 @@ class DossierEditBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final label = this.label;
     final reduce = etReduceMotion(context);
+    final buttons = DossierSaveButtons(
+      tone: AppColors.terreCuite,
+      saving: saving,
+      retry: retry,
+      onDark: true,
+      saveLabel: saveLabel,
+      onCancel: onCancel,
+      onSave: onSave,
+      expand: compact,
+    );
     return EtRiseIn(
       duration: reduce ? Duration.zero : AppMotion.layout,
       curve: AppMotion.outCurve,
@@ -47,38 +57,32 @@ class DossierEditBar extends StatelessWidget {
           top: false,
           child: Padding(
             padding: const EdgeInsets.all(PdDim.bottomBarPadding),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.edit_outlined,
-                  size: PdDim.editBarIcon,
-                  color: AppColors.warning,
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: compact || label == null
-                      ? const SizedBox.shrink()
-                      : Text(
-                          label,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.bodyMedium.copyWith(
-                            color: AppColors.textOnDark,
-                          ),
-                        ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                DossierSaveButtons(
-                  tone: AppColors.terreCuite,
-                  saving: saving,
-                  retry: retry,
-                  onDark: true,
-                  saveLabel: saveLabel,
-                  onCancel: onCancel,
-                  onSave: onSave,
-                ),
-              ],
-            ),
+            child: compact
+                ? buttons
+                : Row(
+                    children: [
+                      const Icon(
+                        Icons.edit_outlined,
+                        size: PdDim.editBarIcon,
+                        color: AppColors.warning,
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: label == null
+                            ? const SizedBox.shrink()
+                            : Text(
+                                label,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.bodyMedium.copyWith(
+                                  color: AppColors.textOnDark,
+                                ),
+                              ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      buttons,
+                    ],
+                  ),
           ),
         ),
       ),

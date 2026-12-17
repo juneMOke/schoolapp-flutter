@@ -239,7 +239,9 @@ class _Header extends StatelessWidget {
             Expanded(child: _title(l10n)),
             if (editing) ...[
               const SizedBox(width: AppSpacing.sm),
-              _EditingBadge(tone: tone, label: l10n.pdEditing),
+              Flexible(
+                child: _EditingBadge(tone: tone, label: l10n.pdEditing),
+              ),
             ],
             if (action != null) ...[
               const SizedBox(width: AppSpacing.sm),

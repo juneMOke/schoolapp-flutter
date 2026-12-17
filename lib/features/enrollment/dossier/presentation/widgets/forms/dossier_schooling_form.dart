@@ -42,6 +42,15 @@ class _DossierSchoolingFormState extends State<DossierSchoolingForm> {
       : (r == r.roundToDouble() ? r.toInt().toString() : r.toString());
 
   @override
+  void initState() {
+    super.initState();
+    // Les champs naissent avec la section : la fermer ne relit plus rien.
+    for (final c in [_school, _rate, _rank]) {
+      c.text;
+    }
+  }
+
+  @override
   void dispose() {
     for (final c in [_school, _rate, _rank]) {
       c.dispose();

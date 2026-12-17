@@ -29,7 +29,12 @@ class DossierSaveButtons extends StatelessWidget {
     required this.onSave,
     this.onDark = false,
     this.saveLabel,
+    this.expand = false,
   });
+
+  /// Sur la barre basse d'un téléphone : les deux boutons se partagent la
+  /// largeur (img28) et le libellé passe en ellipse plutôt que de déborder.
+  final bool expand;
 
   /// « Enregistrer les modifications » (barre de « Modifier le dossier »).
   final String? saveLabel;
@@ -45,40 +50,40 @@ class DossierSaveButtons extends StatelessWidget {
       saving ? Icons.sync_rounded : Icons.check_rounded,
       size: PdDim.editBarIcon,
     );
+    final cancel = OutlinedButton(
+      onPressed: saving ? null : onCancel,
+      style: OutlinedButton.styleFrom(
+        minimumSize: size,
+        foregroundColor: onDark ? AppColors.textOnDark : AppColors.bleuProfond,
+        backgroundColor: onDark ? null : AppColors.surfaceRaised,
+        side: BorderSide(
+          color: onDark ? AppColors.textOnDark : AppColors.borderStrong,
+        ),
+        textStyle: AppTypography.labelLarge,
+        shape: const StadiumBorder(),
+      ),
+      child: Text(l10n.cancel),
+    );
+    final save = FilledButton.icon(
+      onPressed: saving ? null : onSave,
+      icon: saving ? AssistantSpin(child: glyph) : glyph,
+      label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      style: FilledButton.styleFrom(
+        minimumSize: size,
+        backgroundColor: onDark ? AppColors.terreCuite : tone,
+        disabledBackgroundColor: onDark ? AppColors.terreCuite : tone,
+        foregroundColor: AppColors.textOnDark,
+        disabledForegroundColor: AppColors.textOnDark,
+        textStyle: AppTypography.labelLarge,
+        shape: const StadiumBorder(),
+      ),
+    );
     return Row(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       children: [
-        OutlinedButton(
-          onPressed: saving ? null : onCancel,
-          style: OutlinedButton.styleFrom(
-            minimumSize: size,
-            foregroundColor: onDark
-                ? AppColors.textOnDark
-                : AppColors.bleuProfond,
-            backgroundColor: onDark ? null : AppColors.surfaceRaised,
-            side: BorderSide(
-              color: onDark ? AppColors.textOnDark : AppColors.borderStrong,
-            ),
-            textStyle: AppTypography.labelLarge,
-            shape: const StadiumBorder(),
-          ),
-          child: Text(l10n.cancel),
-        ),
+        if (expand) Expanded(child: cancel) else cancel,
         const SizedBox(width: AppSpacing.sm),
-        FilledButton.icon(
-          onPressed: saving ? null : onSave,
-          icon: saving ? AssistantSpin(child: glyph) : glyph,
-          label: Text(label, maxLines: 1),
-          style: FilledButton.styleFrom(
-            minimumSize: size,
-            backgroundColor: onDark ? AppColors.terreCuite : tone,
-            disabledBackgroundColor: onDark ? AppColors.terreCuite : tone,
-            foregroundColor: AppColors.textOnDark,
-            disabledForegroundColor: AppColors.textOnDark,
-            textStyle: AppTypography.labelLarge,
-            shape: const StadiumBorder(),
-          ),
-        ),
+        if (expand) Expanded(flex: 2, child: save) else save,
       ],
     );
   }
