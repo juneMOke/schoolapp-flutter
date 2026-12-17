@@ -100,6 +100,7 @@ const List<String> _kDeclaredPlanKeys = [
   SyncPlanKeys.studentPhotos,
   SyncPlanKeys.studentDocuments,
   SyncPlanKeys.enrollmentSuspensions,
+  SyncPlanKeys.enrollmentDossierEvents,
   SyncPlanKeys.treasuryClosures,
   SyncPlanKeys.scheduleTimeGrids,
   SyncPlanKeys.scheduleProgrammes,
@@ -156,6 +157,7 @@ const Set<String> _kSuffixedCursorResources = {
   'student_photos',
   'student_documents',
   'enrollment_suspensions',
+  'enrollment_dossier_events',
   'treasury_closures',
   'schedule_time_grids',
   'schedule_programmes',
@@ -308,14 +310,15 @@ void main() {
     // avec les trois flux du calendrier scolaire, quarante-cinq avec les
     // grilles horaires, quarante-huit avec le programme, les en-têtes et les
     // cases de l'emploi du temps par classe, cinquante et une avec les
-    // marques « à renvoyer » et les promesses de paiement (Recouvrement v3).
-    expect(kSyncPlanAliases.length, 51);
-    expect(registeredResources.length, 52);
+    // marques « à renvoyer » et les promesses de paiement (Recouvrement v3),
+    // cinquante-deux avec le journal du dossier (Dossier v2).
+    expect(kSyncPlanAliases.length, 52);
+    expect(registeredResources.length, 53);
 
     final aliased = [
       for (final resources in kSyncPlanAliases.values) ...resources,
     ];
-    expect(aliased.length, 52);
+    expect(aliased.length, 53);
     // Vingt et une ressources aliasées ET autant de handlers : les deux
     // ensembles coïncident donc exactement (F-I1a + F-I1b + ce compte).
     expect(aliased.toSet(), registeredResources.toSet());
@@ -333,12 +336,12 @@ void main() {
   });
 
   test(
-    'les cinquante et une constantes déclarées sont exactement les clés de la table',
+    'les cinquante-deux constantes déclarées sont exactement les clés de la table',
     () {
-      expect(_kDeclaredPlanKeys.length, 51);
+      expect(_kDeclaredPlanKeys.length, 52);
       expect(
         _kDeclaredPlanKeys.toSet().length,
-        51,
+        52,
         reason: 'deux constantes de SyncPlanKeys portent la même chaîne',
       );
       expect(_kDeclaredPlanKeys.toSet(), kSyncPlanAliases.keys.toSet());

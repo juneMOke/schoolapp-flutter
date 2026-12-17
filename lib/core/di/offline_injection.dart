@@ -60,6 +60,7 @@ import 'package:school_app_flutter/core/di/offline_modules/academics_offline_di.
 import 'package:school_app_flutter/core/di/offline_modules/boutique_offline_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/staff_offline_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_level_correction_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/enrollment_dossier_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_suspension_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/student_identity_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/student_photo_di.dart';
@@ -395,6 +396,7 @@ void registerOfflineModules(GetIt getIt) {
   registerSchoolCalendar(getIt); // Calendrier scolaire — flux et lot d'envoi
   registerFirstEnrollment(getIt); // Première inscription v2 — liste locale
   registerEnrollmentAssistant(getIt); // Assistant d'inscription v2
+  registerEnrollmentDossier(getIt); // Dossier v2 — après pièces et photo
 }
 
 /// Plan de synchronisation par profil (ADR-015 F2).

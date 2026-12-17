@@ -220,6 +220,10 @@ abstract final class SyncPlanKeys {
   /// par `enrollment.read`.
   static const String enrollmentSuspensions = 'enrollment.suspensions';
 
+  /// Le journal du dossier d'un élève (Dossier v2, contrat §2.4), accordé
+  /// par `enrollment.read`. Clé à confirmer au catalogue du back.
+  static const String enrollmentDossierEvents = 'enrollment.dossier-events';
+
   /// Les clôtures de caisse de l'école, réouvertures comprises, accordées par
   /// `treasury.read` : une devise close aujourd'hui n'encaisse plus en espèces.
   static const String treasuryClosures = 'treasury.closures';
@@ -297,6 +301,7 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.studentPhotos: ['student_photos'],
   SyncPlanKeys.studentDocuments: ['student_documents'],
   SyncPlanKeys.enrollmentSuspensions: ['enrollment_suspensions'],
+  SyncPlanKeys.enrollmentDossierEvents: ['enrollment_dossier_events'],
   SyncPlanKeys.treasuryClosures: ['treasury_closures'],
   SyncPlanKeys.calendarFramework: ['calendar_framework'],
   SyncPlanKeys.calendarCalendars: ['calendar_calendars'],
@@ -424,6 +429,7 @@ const Set<String> _kCursorKeyPrefixes = {
   'student_photos',
   'student_documents',
   'enrollment_suspensions',
+  'enrollment_dossier_events',
   // Les clôtures de caisse, cadrées par l'école du jeton.
   'treasury_closures',
   // Les grilles horaires, cadrées par l'école du jeton.
