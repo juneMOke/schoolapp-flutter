@@ -218,6 +218,7 @@ class _DossierPageState extends State<DossierPage> {
       onRetry: _cubit.reload,
       onEdit: _openSection,
       onEditAll: widget.onEditAll ?? _flow.openAll,
+      editing: edit.open.isNotEmpty,
       onGap: _openGap,
       rights: widget.rights,
       formFor:

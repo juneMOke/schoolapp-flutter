@@ -43,6 +43,9 @@ class DossierScaffold extends StatelessWidget {
   final VoidCallback onRetry;
   final ValueChanged<DossierSection> onEdit;
   final VoidCallback onEditAll;
+
+  /// Une section (ou tout le dossier) est en modification.
+  final bool editing;
   final ValueChanged<DossierGap> onGap;
   final DossierFormBuilder? formFor;
   final DossierRights? rights;
@@ -61,6 +64,7 @@ class DossierScaffold extends StatelessWidget {
     required this.onRetry,
     required this.onEdit,
     required this.onEditAll,
+    this.editing = false,
     required this.onGap,
     this.formFor,
     this.rights,
@@ -153,6 +157,7 @@ class DossierScaffold extends StatelessWidget {
     final gestures = DossierGestures(context, facts, onDone: onRetry);
     final suspended = facts.view.isSuspended;
     return DossierActions(
+      editing: editing,
       onEdit: rights.canEdit ? onEdit : null,
       onEditAll: rights.canEdit ? onEditAll : null,
       onGap: rights.canEdit ? onGap : null,

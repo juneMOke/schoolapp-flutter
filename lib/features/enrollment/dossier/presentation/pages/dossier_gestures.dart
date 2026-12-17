@@ -9,7 +9,9 @@ import 'package:school_app_flutter/features/enrollment/dossier/presentation/widg
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sheet/dossier_sheet_launcher.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/level_correction/consultation_level_correction.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/student_file/student_file_document_opener.dart';
+import 'package:school_app_flutter/features/enrollment_suspension/domain/entities/student_suspension.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/domain/entities/suspension_candidate.dart';
+import 'package:school_app_flutter/features/enrollment_suspension/domain/entities/suspension_reason.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/domain/entities/suspension_target.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/presentation/suspension_flow.dart';
 import 'package:school_app_flutter/features/student_photo/presentation/edit/student_photo_launcher.dart';
@@ -84,8 +86,27 @@ class DossierGestures {
   }
 
   Future<void> reactivate() async {
-    final done = await SuspensionFlow.reactivate(context, [_candidate]);
+    // Le rappel « depuis quand, pourquoi » de la fenêtre (comme la v1).
+    final done = await SuspensionFlow.reactivate(context, [
+      _candidate,
+    ], suspension: _openSuspension);
     if (done > 0 && context.mounted) onDone();
+  }
+
+  StudentSuspension? get _openSuspension {
+    final open = _view.suspension;
+    if (open == null) return null;
+    final e = _view.detail.enrollment;
+    return StudentSuspension(
+      id: open.periodId,
+      enrollmentId: e.id,
+      studentId: e.studentId,
+      academicYearId: e.academicYearId,
+      suspendedAt: open.since,
+      suspendedBy: open.by?.name,
+      reason: SuspensionReason.fromWire(open.reason),
+      precision: open.precision,
+    );
   }
 
   SuspensionCandidate get _candidate {

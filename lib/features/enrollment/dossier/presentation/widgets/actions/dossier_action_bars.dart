@@ -30,7 +30,7 @@ class DossierActionsPanel extends StatelessWidget {
           label: l10n.pdEditAll,
           icon: Icons.edit_outlined,
           size: EteeloButtonSize.regular,
-          onPressed: editAll,
+          onPressed: actions.editing ? null : editAll,
         ),
       if (print != null)
         DossierOutlineButton(
@@ -125,7 +125,7 @@ class DossierBottomBar extends StatelessWidget {
                     tooltip: l10n.pdEditAll,
                     icon: Icons.edit_outlined,
                     size: EteeloButtonSize.regular,
-                    onPressed: editAll,
+                    onPressed: actions.editing ? null : editAll,
                   ),
                 ),
             ],

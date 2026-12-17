@@ -41,6 +41,10 @@ class DossierActions {
   /// sans le droit ou sans classe au dossier.
   final DossierClassChange? classChange;
 
+  /// Une modification est ouverte : « Modifier le dossier » reste visible
+  /// mais pâli et inactif (maquette 16).
+  final bool editing;
+
   const DossierActions({
     this.onEdit,
     this.onEditAll,
@@ -51,6 +55,7 @@ class DossierActions {
     this.onOpenAttachment,
     this.onRetryFees,
     this.classChange,
+    this.editing = false,
   });
 }
 
