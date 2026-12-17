@@ -336,6 +336,7 @@ void main() {
           'formerStudent',
           'medicalNotes',
           'sourceRef',
+          'firstSchooling',
         ]),
       );
 

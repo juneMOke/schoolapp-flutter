@@ -14,6 +14,7 @@ import 'package:school_app_flutter/core/database/schema/boutique_dashboard_cache
 import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/enrollment_dossier_event_schema.dart';
 import 'package:school_app_flutter/core/database/schema/results_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_journal_schema.dart';
 import 'package:school_app_flutter/core/database/schema/cote_saisie_schema.dart';
@@ -354,6 +355,42 @@ Future<void> migrateTenantDatabase(
       type: 'INTEGER',
     );
   }
+  if (upTo(203)) {
+    await _dossierV2(db);
+  }
+}
+
+/// v203 — Dossier d'un élève v2 (contrat `INSCRIPTION_DOSSIER_V2`) : la
+/// première scolarisation et l'auteur de la confirmation sur l'inscription,
+/// les sections d'un enregistrement local pas encore accusé, le journal du
+/// dossier, et l'auteur des désactivations, des pièces et de la photo.
+///
+/// Additif, aucune reprise : `first_schooling` vaut faux pour un ancien
+/// dossier (la règle d'avant s'applique, H5), les auteurs se remplissent à la
+/// prochaine descente.
+Future<void> _dossierV2(DatabaseExecutor db) async {
+  await _addColumnIfTable(
+    db,
+    'enrollments',
+    'first_schooling',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(db, 'enrollments', 'confirmed_by_id');
+  await _addColumnIfTable(db, 'enrollments', 'confirmed_by_name');
+  await _addColumnIfTable(db, 'enrollments', 'dossier_pending_sections');
+  await _createTables(db, enrollmentDossierEventTables);
+  for (final column in const [
+    'suspended_by_user_id',
+    'suspended_by_user_name',
+    'reactivated_by_user_id',
+    'reactivated_by_user_name',
+  ]) {
+    await _addColumnIfTable(db, 'enrollment_suspensions', column);
+  }
+  await _addColumnIfTable(db, 'student_documents', 'created_by_id');
+  await _addColumnIfTable(db, 'student_documents', 'created_by_name');
+  await _addColumnIfTable(db, 'student_photos', 'updated_by_id');
+  await _addColumnIfTable(db, 'student_photos', 'updated_by_name');
 }
 
 /// v96 — le doublon possible d'un versement (audit FAC-11,

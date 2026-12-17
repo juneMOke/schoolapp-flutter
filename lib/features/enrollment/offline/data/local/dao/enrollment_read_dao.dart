@@ -59,6 +59,7 @@ class EnrollmentReadDao {
            e.previous_rate AS previous_rate,
            e.previous_rank AS previous_rank,
            e.validated_previous_year AS validated_previous_year,
+           e.first_schooling AS first_schooling,
            (SELECT GROUP_CONCAT(
                      COALESCE(p.phone_number, '') || COALESCE(
                        (SELECT char(30) || GROUP_CONCAT(x.e164, char(30))
@@ -143,6 +144,9 @@ class EnrollmentReadDao {
         r['previous_rank'],
         r['validated_previous_year'],
       ],
+      // Q9 (vecteurs v4) : une première scolarisation n'a pas d'année
+      // précédente à fournir.
+      firstSchooling: (r['first_schooling'] as int? ?? 0) == 1,
       // Un tuteur par segment (séparateur 31), ses numéros séparés par 30 :
       // principal puis secondaires (R11) — tous comptent pour R3.
       guardianPhones: [

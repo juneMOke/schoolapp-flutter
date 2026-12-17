@@ -27,6 +27,7 @@ extension EnrollmentDetailCompleteness on EnrollmentDetail {
         ],
         // R11 : principal et secondaires comptent tous pour R3.
         guardianPhones: [for (final parent in parentDetails) parent.allPhones],
+        firstSchooling: school.firstSchooling,
       ),
     );
   }

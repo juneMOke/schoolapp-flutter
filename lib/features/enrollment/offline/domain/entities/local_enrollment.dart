@@ -47,6 +47,9 @@ class LocalEnrollment extends Equatable {
   /// La dernière étape franchie d'un brouillon (lecture seule).
   final DraftStage? draftStage;
 
+  /// « Première scolarisation » (Q9) : l'année précédente n'est pas un manque.
+  final bool firstSchooling;
+
   const LocalEnrollment({
     required this.id,
     required this.studentId,
@@ -73,6 +76,7 @@ class LocalEnrollment extends Equatable {
     this.syncState = SyncState.pendingSync,
     this.syncError,
     this.draftStage,
+    this.firstSchooling = false,
   });
 
   @override
@@ -102,5 +106,6 @@ class LocalEnrollment extends Equatable {
     syncState,
     syncError,
     draftStage,
+    firstSchooling,
   ];
 }

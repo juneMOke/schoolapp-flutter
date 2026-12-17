@@ -49845,6 +49845,846 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enrolment confirmed · {name} · {matricule}'**
   String asstDoneAnnounce(String name, String matricule);
+
+  /// No description provided for @pdModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'First enrollment · student file'**
+  String get pdModeLabel;
+
+  /// No description provided for @pdSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment form'**
+  String get pdSheet;
+
+  /// No description provided for @pdSheetShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get pdSheetShort;
+
+  /// No description provided for @pdStatusComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled · file complete'**
+  String get pdStatusComplete;
+
+  /// No description provided for @pdStatusIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled — to complete'**
+  String get pdStatusIncomplete;
+
+  /// No description provided for @pdStatusDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get pdStatusDeactivated;
+
+  /// No description provided for @pdNewStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'New student'**
+  String get pdNewStudent;
+
+  /// No description provided for @pdFormerStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning student'**
+  String get pdFormerStudent;
+
+  /// No description provided for @pdYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {year}'**
+  String pdYear(String year);
+
+  /// No description provided for @pdNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'no photo'**
+  String get pdNoPhoto;
+
+  /// No description provided for @pdPhotoOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {name}'**
+  String pdPhotoOf(String name);
+
+  /// No description provided for @pdLandmarkAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get pdLandmarkAge;
+
+  /// No description provided for @pdAgeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{under a year} =1{1 year} other{{count} years}}'**
+  String pdAgeYears(int count);
+
+  /// No description provided for @pdBornOn.
+  ///
+  /// In en, this message translates to:
+  /// **'born {date}'**
+  String pdBornOn(String gender, DateTime date);
+
+  /// No description provided for @pdLandmarkGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Main guardian'**
+  String get pdLandmarkGuardian;
+
+  /// No description provided for @pdGuardianNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get pdGuardianNone;
+
+  /// No description provided for @pdGuardianNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'no reminders, no parent portal'**
+  String get pdGuardianNoneHint;
+
+  /// No description provided for @pdLandmarkFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees for the year'**
+  String get pdLandmarkFees;
+
+  /// No description provided for @pdFeesDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} due'**
+  String pdFeesDue(String amount);
+
+  /// No description provided for @pdFeesUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get pdFeesUpToDate;
+
+  /// No description provided for @pdFeesPaidOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid of {total}'**
+  String pdFeesPaidOf(String paid, String total);
+
+  /// No description provided for @pdLandmarkAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get pdLandmarkAttachments;
+
+  /// No description provided for @pdAttachBirthReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate: received'**
+  String get pdAttachBirthReceived;
+
+  /// No description provided for @pdAttachBirthMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate: to bring'**
+  String get pdAttachBirthMissing;
+
+  /// No description provided for @pdAttachReportCardsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards: {count} of {expected}'**
+  String pdAttachReportCardsOf(int count, int expected);
+
+  /// No description provided for @pdAttachReportCardsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards: {count}'**
+  String pdAttachReportCardsCount(int count);
+
+  /// No description provided for @pdCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get pdCall;
+
+  /// No description provided for @pdCallName.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String pdCallName(String name);
+
+  /// No description provided for @pdTodoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get pdTodoTitle;
+
+  /// No description provided for @pdTodoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The student is enrolled and billed as usual.'**
+  String get pdTodoBody;
+
+  /// No description provided for @pdTodoNoGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'No guardian: no payment reminders, no parent portal.'**
+  String get pdTodoNoGuardian;
+
+  /// No description provided for @pdTodoAddGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a guardian'**
+  String get pdTodoAddGuardian;
+
+  /// No description provided for @pdTodoComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete: {gap}'**
+  String pdTodoComplete(String gap);
+
+  /// No description provided for @pdGapFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'first name'**
+  String get pdGapFirstName;
+
+  /// No description provided for @pdGapAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'address'**
+  String get pdGapAddress;
+
+  /// No description provided for @pdGapPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'previous year'**
+  String get pdGapPreviousYear;
+
+  /// No description provided for @pdGapGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'guardian'**
+  String get pdGapGuardian;
+
+  /// No description provided for @pdTodoHintFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'Student’s first name'**
+  String get pdTodoHintFirstName;
+
+  /// No description provided for @pdTodoHintAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Municipality and neighbourhood'**
+  String get pdTodoHintAddress;
+
+  /// No description provided for @pdTodoHintPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year’s school and class'**
+  String get pdTodoHintPreviousYear;
+
+  /// No description provided for @pdTodoHintGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'A guardian with a valid number'**
+  String get pdTodoHintGuardian;
+
+  /// No description provided for @pdSectionIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Student identity'**
+  String get pdSectionIdentity;
+
+  /// No description provided for @pdSectionAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get pdSectionAddress;
+
+  /// No description provided for @pdSectionSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Schooling'**
+  String get pdSectionSchooling;
+
+  /// No description provided for @pdSectionGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents and guardians'**
+  String get pdSectionGuardians;
+
+  /// No description provided for @pdSectionAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get pdSectionAttachments;
+
+  /// No description provided for @pdSectionAttachmentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional; photo or PDF file'**
+  String get pdSectionAttachmentsHint;
+
+  /// No description provided for @pdSectionFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees for the year'**
+  String get pdSectionFees;
+
+  /// No description provided for @pdSectionFeesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{cycle} fee schedule · payments and receipts are in the student account (Finance)'**
+  String pdSectionFeesHint(String cycle);
+
+  /// No description provided for @pdSectionFeesHintNoCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments and receipts are in the student account (Finance)'**
+  String get pdSectionFeesHintNoCycle;
+
+  /// No description provided for @pdSectionIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete section'**
+  String get pdSectionIncomplete;
+
+  /// No description provided for @pdEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get pdEdit;
+
+  /// No description provided for @pdAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get pdAdd;
+
+  /// No description provided for @pdEditSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit: {section}'**
+  String pdEditSection(String section);
+
+  /// No description provided for @pdFieldLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get pdFieldLastName;
+
+  /// No description provided for @pdFieldSurname.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle name'**
+  String get pdFieldSurname;
+
+  /// No description provided for @pdFieldFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get pdFieldFirstName;
+
+  /// No description provided for @pdFieldBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get pdFieldBirthDate;
+
+  /// No description provided for @pdFieldBirthPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of birth'**
+  String get pdFieldBirthPlace;
+
+  /// No description provided for @pdFieldSex.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex'**
+  String get pdFieldSex;
+
+  /// No description provided for @pdFieldNationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationality'**
+  String get pdFieldNationality;
+
+  /// No description provided for @pdFieldMatricule.
+  ///
+  /// In en, this message translates to:
+  /// **'Student number'**
+  String get pdFieldMatricule;
+
+  /// No description provided for @pdBirthDateAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {age}'**
+  String pdBirthDateAge(String date, String age);
+
+  /// No description provided for @pdLongDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String pdLongDate(DateTime date);
+
+  /// No description provided for @pdSexBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get pdSexBoy;
+
+  /// No description provided for @pdSexGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get pdSexGirl;
+
+  /// No description provided for @pdEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get pdEmpty;
+
+  /// No description provided for @pdToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get pdToComplete;
+
+  /// No description provided for @pdFieldCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get pdFieldCity;
+
+  /// No description provided for @pdFieldDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get pdFieldDistrict;
+
+  /// No description provided for @pdFieldMunicipality.
+  ///
+  /// In en, this message translates to:
+  /// **'Municipality'**
+  String get pdFieldMunicipality;
+
+  /// No description provided for @pdFieldNeighborhood.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbourhood'**
+  String get pdFieldNeighborhood;
+
+  /// No description provided for @pdFieldAddressLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Address line'**
+  String get pdFieldAddressLine;
+
+  /// No description provided for @pdEmptyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the municipality and neighbourhood'**
+  String get pdEmptyAddress;
+
+  /// No description provided for @pdEmptyAddressCity.
+  ///
+  /// In en, this message translates to:
+  /// **'city: {city}'**
+  String pdEmptyAddressCity(String city);
+
+  /// No description provided for @pdFirstSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'First schooling'**
+  String get pdFirstSchooling;
+
+  /// No description provided for @pdEmptyPreviousYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the previous year'**
+  String get pdEmptyPreviousYear;
+
+  /// No description provided for @pdEmptyGuardianHint.
+  ///
+  /// In en, this message translates to:
+  /// **'no number: no payment reminders, no parent portal'**
+  String get pdEmptyGuardianHint;
+
+  /// No description provided for @pdNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'not provided'**
+  String get pdNotProvided;
+
+  /// No description provided for @pdPreviousYearEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year · {year}'**
+  String pdPreviousYearEyebrow(String year);
+
+  /// No description provided for @pdPreviousYearEyebrowNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get pdPreviousYearEyebrowNoYear;
+
+  /// No description provided for @pdAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get pdAverage;
+
+  /// No description provided for @pdRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get pdRank;
+
+  /// No description provided for @pdRankValue.
+  ///
+  /// In en, this message translates to:
+  /// **'#{rank}'**
+  String pdRankValue(int rank);
+
+  /// No description provided for @pdYearResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get pdYearResult;
+
+  /// No description provided for @pdValidated.
+  ///
+  /// In en, this message translates to:
+  /// **'passed'**
+  String get pdValidated;
+
+  /// No description provided for @pdNotValidated.
+  ///
+  /// In en, this message translates to:
+  /// **'not passed'**
+  String get pdNotValidated;
+
+  /// No description provided for @pdPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String pdPercent(String value);
+
+  /// No description provided for @pdTargetEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested class · {year}'**
+  String pdTargetEyebrow(String year);
+
+  /// No description provided for @pdEnrolledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled on {date}'**
+  String pdEnrolledOn(String gender, String date);
+
+  /// No description provided for @pdEnrolledOnBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled on {date} by {agent}'**
+  String pdEnrolledOnBy(String gender, String date, String agent);
+
+  /// No description provided for @pdGuardianRolePrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'{relation} · main'**
+  String pdGuardianRolePrimary(String relation);
+
+  /// No description provided for @pdAttachBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth certificate'**
+  String get pdAttachBirth;
+
+  /// No description provided for @pdAttachReportCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards'**
+  String get pdAttachReportCards;
+
+  /// No description provided for @pdAttachOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other document'**
+  String get pdAttachOther;
+
+  /// No description provided for @pdAttachFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file} other{{count} files}}'**
+  String pdAttachFiles(int count);
+
+  /// No description provided for @pdAttachRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'refused by the server'**
+  String get pdAttachRefused;
+
+  /// No description provided for @pdFeesPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get pdFeesPaid;
+
+  /// No description provided for @pdFeesRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due'**
+  String get pdFeesRemaining;
+
+  /// No description provided for @pdFeesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'of {total}'**
+  String pdFeesOn(String total);
+
+  /// No description provided for @pdFeeLinePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid'**
+  String pdFeeLinePaid(String amount);
+
+  /// No description provided for @pdFeeStatePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get pdFeeStatePaid;
+
+  /// No description provided for @pdFeeStatePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get pdFeeStatePartial;
+
+  /// No description provided for @pdFeeStateUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get pdFeeStateUnpaid;
+
+  /// No description provided for @pdFeesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule unavailable'**
+  String get pdFeesUnavailable;
+
+  /// No description provided for @pdFeesUnavailableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest of the file remains readable.'**
+  String get pdFeesUnavailableHint;
+
+  /// No description provided for @pdRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get pdRetry;
+
+  /// No description provided for @pdArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears {label}: {amount} due'**
+  String pdArrears(String label, String amount);
+
+  /// No description provided for @pdHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get pdHistoryTitle;
+
+  /// No description provided for @pdHistConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment confirmed'**
+  String get pdHistConfirmed;
+
+  /// No description provided for @pdHistRecordedIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded as to complete'**
+  String get pdHistRecordedIncomplete;
+
+  /// No description provided for @pdHistMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'missing: {gaps}'**
+  String pdHistMissing(String gaps);
+
+  /// No description provided for @pdHistEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'File edited: {sections}'**
+  String pdHistEdited(String sections);
+
+  /// No description provided for @pdHistClassChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Class changed'**
+  String get pdHistClassChanged;
+
+  /// No description provided for @pdHistDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Student deactivated'**
+  String get pdHistDeactivated;
+
+  /// No description provided for @pdHistReactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Student reactivated'**
+  String get pdHistReactivated;
+
+  /// No description provided for @pdHistPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'ID photo added'**
+  String get pdHistPhoto;
+
+  /// No description provided for @pdHistDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Document added: {kind}'**
+  String pdHistDocument(String kind);
+
+  /// No description provided for @pdHistFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment fee: {amount} received'**
+  String pdHistFee(String amount);
+
+  /// No description provided for @pdHistCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash desk'**
+  String get pdHistCashier;
+
+  /// No description provided for @pdHistPending.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting to be sent'**
+  String get pdHistPending;
+
+  /// No description provided for @pdSecWordIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'identity'**
+  String get pdSecWordIdentity;
+
+  /// No description provided for @pdSecWordAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'address'**
+  String get pdSecWordAddress;
+
+  /// No description provided for @pdSecWordSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'schooling'**
+  String get pdSecWordSchooling;
+
+  /// No description provided for @pdSecWordGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'guardians'**
+  String get pdSecWordGuardians;
+
+  /// No description provided for @pdSecWordAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'attachments'**
+  String get pdSecWordAttachments;
+
+  /// No description provided for @pdSecWordFees.
+  ///
+  /// In en, this message translates to:
+  /// **'fees'**
+  String get pdSecWordFees;
+
+  /// No description provided for @pdDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} at {time}'**
+  String pdDateTime(DateTime date, String time);
+
+  /// No description provided for @pdTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}:{minutes}'**
+  String pdTime(String hours, String minutes);
+
+  /// No description provided for @pdEditAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the file'**
+  String get pdEditAll;
+
+  /// No description provided for @pdDeactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate the student'**
+  String get pdDeactivate;
+
+  /// No description provided for @pdDeactivateShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate'**
+  String get pdDeactivateShort;
+
+  /// No description provided for @pdReactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate'**
+  String get pdReactivate;
+
+  /// No description provided for @pdDeactivatedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated since {date}'**
+  String pdDeactivatedSince(DateTime date);
+
+  /// No description provided for @pdDeactivatedSinceReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated since {date} · {reason}'**
+  String pdDeactivatedSinceReason(DateTime date, String reason);
+
+  /// No description provided for @pdPendingSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for sync'**
+  String get pdPendingSync;
+
+  /// No description provided for @pdSyncError.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by the server — to correct'**
+  String get pdSyncError;
+
+  /// No description provided for @pdLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the file…'**
+  String get pdLoading;
+
+  /// No description provided for @pdLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file cannot be opened'**
+  String get pdLoadFailed;
+
+  /// No description provided for @pdLoadFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again; if it still does not open, contact the administrator.'**
+  String get pdLoadFailedHint;
 }
 
 class _AppLocalizationsDelegate

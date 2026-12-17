@@ -24,17 +24,22 @@ void main() {
     final enrollments = buildOfflineSchema().firstWhere(
       (t) => t.name == 'enrollments',
     );
-    // La table telle qu'au palier 201 : sans les deux colonnes.
+    // La table telle qu'au palier 201 : sans les deux colonnes, ni celles
+    // des paliers suivants (v203).
     await db.execute(
       enrollments.createTableSql
           .replaceFirst(',\n      draft_stage TEXT', '')
-          .replaceFirst(',\n      draft_started_at INTEGER', ''),
+          .replaceFirst(',\n      draft_started_at INTEGER', '')
+          .replaceFirst(
+            RegExp(r',\s*first_schooling[\s\S]*dossier_pending_sections TEXT'),
+            '',
+          ),
     );
     return db;
   }
 
-  test('le palier courant est 202', () {
-    expect(AppConstants.offlineDbSchemaVersion, 202);
+  test('le palier courant est au moins 202', () {
+    expect(AppConstants.offlineDbSchemaVersion, greaterThanOrEqualTo(202));
   });
 
   test('une base v201 reçoit les deux colonnes ; rejouable', () async {

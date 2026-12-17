@@ -44,6 +44,7 @@ class FirstEnrollmentReadDao {
            e.previous_rate AS previous_rate,
            e.previous_rank AS previous_rank,
            e.validated_previous_year AS validated_previous_year,
+           e.first_schooling AS first_schooling,
            (es.enrollment_id IS NOT NULL) AS suspended,
            CASE WHEN ? = 1
                 THEN EXISTS (SELECT 1 FROM ref_previous_year_students py

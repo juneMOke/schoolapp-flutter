@@ -44,6 +44,9 @@ class EnrollmentSchoolDetail extends Equatable {
   final String? transferReason;
   final String? cancellationReason;
 
+  /// « Première scolarisation » (Q9) : l'année précédente n'est pas un manque.
+  final bool firstSchooling;
+
   const EnrollmentSchoolDetail({
     required this.id,
     required this.status,
@@ -63,6 +66,7 @@ class EnrollmentSchoolDetail extends Equatable {
     required this.schoolLevelId,
     this.transferReason,
     this.cancellationReason,
+    this.firstSchooling = false,
   });
 
   @override
@@ -85,5 +89,6 @@ class EnrollmentSchoolDetail extends Equatable {
     schoolLevelId,
     transferReason,
     cancellationReason,
+    firstSchooling,
   ];
 }

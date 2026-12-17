@@ -14,6 +14,10 @@ void main() {
           )
           as Map<String, dynamic>;
 
+  test('les vecteurs sont en version 4', () {
+    expect(doc['version'], 4);
+  });
+
   for (final vector in (doc['vectors'] as List).cast<Map<String, dynamic>>()) {
     test(vector['name'], () {
       final input = vector['input'] as Map<String, dynamic>;
@@ -31,6 +35,8 @@ void main() {
           neighborhood: address['neighborhood'] as String?,
           previousYearValues: previous.values.toList(),
           guardianPhones: guardians,
+          // v4 : clé facultative, absente = faux.
+          firstSchooling: (input['firstSchooling'] as bool?) ?? false,
         ),
       );
 

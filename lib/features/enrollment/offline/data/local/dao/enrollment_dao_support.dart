@@ -518,6 +518,7 @@ EnrollmentPayload enrollmentPayloadOf(
   cancellationReason: e.cancellationReason,
   reductionCodes: reductionCodes,
   recordedAt: e.recordedAt,
+  firstSchooling: e.firstSchooling,
 );
 
 /// Enfile **une** entrée outbox = l'agrégat inscription figé (student +
@@ -556,6 +557,11 @@ Future<void> enqueueEnrollmentAggregate(
     parents: parents,
     emitDocument: emitDocument,
     authorId: authorId,
+    // L'instant de cet enregistrement local : celui de l'entrée d'outbox.
+    clientUpdatedAt: DateTime.fromMillisecondsSinceEpoch(
+      nowMs,
+      isUtc: true,
+    ).toIso8601String(),
   );
   final entry = OutboxEntry(
     id: outboxEntryId,

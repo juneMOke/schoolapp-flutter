@@ -1,6 +1,6 @@
 {
-  "description": "Règle R3 « Inscrit — à compléter » (spec Inscriptions v1). Définition commune front/back : même fichier des deux côtés. missing = manques dans l'ordre FIRST_NAME, ADDRESS, PREVIOUS_YEAR, GUARDIAN. Une chaîne vide ou faite d'espaces vaut absente. Adresse : la valeur UNKNOWN (« Inconnu(e) », après trim et sans tenir compte de la casse) vaut absente. previousYear : une seule valeur renseignée suffit (false compte comme renseigné). Un tuteur compte s'il porte au moins un numéro complet : longueur nationale exacte pour CD, CG, AO, RW, UG, ZM, BE, FR (9 chiffres) ; sinon 8 à 15 chiffres ; Lecture d'un numéro : espaces, tirets et parenthèses ignorés ; « 00 » vaut « + » ; un numéro sans + ni 00 commençant par 0 est lu en +243 sans ce 0 ; sans + et de 9 chiffres au plus, il est lu en +243 ; sans + et plus long, il est lu comme international (243816939060 = +243816939060).",
-  "version": 3,
+  "description": "Règle R3 « Inscrit — à compléter » (spec Inscriptions v1). Définition commune front/back : même fichier des deux côtés. missing = manques dans l'ordre FIRST_NAME, ADDRESS, PREVIOUS_YEAR, GUARDIAN. Une chaîne vide ou faite d'espaces vaut absente. Adresse : la valeur UNKNOWN (« Inconnu(e) », après trim et sans tenir compte de la casse) vaut absente. previousYear : une seule valeur renseignée suffit (false compte comme renseigné). Un tuteur compte s'il porte au moins un numéro complet : longueur nationale exacte pour CD, CG, AO, RW, UG, ZM, BE, FR (9 chiffres) ; sinon 8 à 15 chiffres ; Lecture d'un numéro : espaces, tirets et parenthèses ignorés ; « 00 » vaut « + » ; un numéro sans + ni 00 commençant par 0 est lu en +243 sans ce 0 ; sans + et de 9 chiffres au plus, il est lu en +243 ; sans + et plus long, il est lu comme international (243816939060 = +243816939060). firstSchooling vrai : l'année précédente n'est jamais un manque, même vide ; absent ou faux : la règle d'avant.",
+  "version": 4,
   "vectors": [
     {
       "name": "complet",
@@ -547,6 +547,109 @@
       "missing": [
         "ADDRESS"
       ]
+    },
+    {
+      "name": "première scolarisation, rien d'autre ne manque",
+      "input": {
+        "firstName": "Benoît",
+        "address": {
+          "municipality": "Gombe",
+          "neighborhood": "Batetela"
+        },
+        "firstSchooling": true,
+        "previousYear": {},
+        "guardians": [
+          {
+            "phones": [
+              "+243823594368"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "première scolarisation, autres manques gardés dans l'ordre",
+      "input": {
+        "firstName": null,
+        "address": {
+          "municipality": null,
+          "neighborhood": null
+        },
+        "firstSchooling": true,
+        "previousYear": {},
+        "guardians": []
+      },
+      "missing": [
+        "FIRST_NAME",
+        "ADDRESS",
+        "GUARDIAN"
+      ]
+    },
+    {
+      "name": "première scolarisation à faux, année vide : manque",
+      "input": {
+        "firstName": "Benoît",
+        "address": {
+          "municipality": "Gombe",
+          "neighborhood": "Batetela"
+        },
+        "firstSchooling": false,
+        "previousYear": {},
+        "guardians": [
+          {
+            "phones": [
+              "+243823594368"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "PREVIOUS_YEAR"
+      ]
+    },
+    {
+      "name": "drapeau absent (ancien dossier), année vide : manque",
+      "input": {
+        "firstName": "Benoît",
+        "address": {
+          "municipality": "Gombe",
+          "neighborhood": "Batetela"
+        },
+        "previousYear": {},
+        "guardians": [
+          {
+            "phones": [
+              "+243823594368"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "PREVIOUS_YEAR"
+      ]
+    },
+    {
+      "name": "première scolarisation et année remplie (refusée à l'écriture) : pas de manque",
+      "input": {
+        "firstName": "Benoît",
+        "address": {
+          "municipality": "Gombe",
+          "neighborhood": "Batetela"
+        },
+        "firstSchooling": true,
+        "previousYear": {
+          "schoolName": "C.S. La Grâce"
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243823594368"
+            ]
+          }
+        ]
+      },
+      "missing": []
     }
   ]
 }

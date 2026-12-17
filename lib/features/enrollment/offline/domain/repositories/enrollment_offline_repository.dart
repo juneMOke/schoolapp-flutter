@@ -245,6 +245,12 @@ abstract class EnrollmentOfflineRepository {
     /// [writePreviousSchoolLevelId] : les autres appelants ne l'effacent pas.
     String? previousSchoolLevelId,
     bool writePreviousSchoolLevelId = false,
+
+    /// Q9 : « Première école » (`first_schooling`). `null` = l'appelant n'en
+    /// dit rien (v1) : la valeur rangée est gardée, sauf si un champ de
+    /// l'année précédente est fourni — elle repasse alors à faux, comme au
+    /// serveur (contrat §3.1).
+    bool? firstSchooling,
   });
 
   /// Assistant v2 : pose la dernière étape franchie d'un brouillon, après

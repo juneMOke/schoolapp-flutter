@@ -33120,4 +33120,524 @@ class AppLocalizationsEn extends AppLocalizations {
   String asstDoneAnnounce(String name, String matricule) {
     return 'Enrolment confirmed · $name · $matricule';
   }
+
+  @override
+  String get pdModeLabel => 'First enrollment · student file';
+
+  @override
+  String get pdSheet => 'Enrollment form';
+
+  @override
+  String get pdSheetShort => 'Form';
+
+  @override
+  String get pdStatusComplete => 'Enrolled · file complete';
+
+  @override
+  String get pdStatusIncomplete => 'Enrolled — to complete';
+
+  @override
+  String get pdStatusDeactivated => 'Deactivated';
+
+  @override
+  String get pdNewStudent => 'New student';
+
+  @override
+  String get pdFormerStudent => 'Returning student';
+
+  @override
+  String pdYear(String year) {
+    return 'Year $year';
+  }
+
+  @override
+  String get pdNoPhoto => 'no photo';
+
+  @override
+  String pdPhotoOf(String name) {
+    return 'Photo of $name';
+  }
+
+  @override
+  String get pdLandmarkAge => 'Age';
+
+  @override
+  String pdAgeYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+      zero: 'under a year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdBornOn(String gender, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'born $dateString';
+  }
+
+  @override
+  String get pdLandmarkGuardian => 'Main guardian';
+
+  @override
+  String get pdGuardianNone => 'None';
+
+  @override
+  String get pdGuardianNoneHint => 'no reminders, no parent portal';
+
+  @override
+  String get pdLandmarkFees => 'Fees for the year';
+
+  @override
+  String pdFeesDue(String amount) {
+    return '$amount due';
+  }
+
+  @override
+  String get pdFeesUpToDate => 'Up to date';
+
+  @override
+  String pdFeesPaidOf(String paid, String total) {
+    return '$paid paid of $total';
+  }
+
+  @override
+  String get pdLandmarkAttachments => 'Attachments';
+
+  @override
+  String get pdAttachBirthReceived => 'Certificate: received';
+
+  @override
+  String get pdAttachBirthMissing => 'Certificate: to bring';
+
+  @override
+  String pdAttachReportCardsOf(int count, int expected) {
+    return 'Report cards: $count of $expected';
+  }
+
+  @override
+  String pdAttachReportCardsCount(int count) {
+    return 'Report cards: $count';
+  }
+
+  @override
+  String get pdCall => 'Call';
+
+  @override
+  String pdCallName(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get pdTodoTitle => 'To complete';
+
+  @override
+  String get pdTodoBody => 'The student is enrolled and billed as usual.';
+
+  @override
+  String get pdTodoNoGuardian =>
+      'No guardian: no payment reminders, no parent portal.';
+
+  @override
+  String get pdTodoAddGuardian => 'Add a guardian';
+
+  @override
+  String pdTodoComplete(String gap) {
+    return 'Complete: $gap';
+  }
+
+  @override
+  String get pdGapFirstName => 'first name';
+
+  @override
+  String get pdGapAddress => 'address';
+
+  @override
+  String get pdGapPreviousYear => 'previous year';
+
+  @override
+  String get pdGapGuardian => 'guardian';
+
+  @override
+  String get pdTodoHintFirstName => 'Student’s first name';
+
+  @override
+  String get pdTodoHintAddress => 'Municipality and neighbourhood';
+
+  @override
+  String get pdTodoHintPreviousYear => 'Last year’s school and class';
+
+  @override
+  String get pdTodoHintGuardian => 'A guardian with a valid number';
+
+  @override
+  String get pdSectionIdentity => 'Student identity';
+
+  @override
+  String get pdSectionAddress => 'Address';
+
+  @override
+  String get pdSectionSchooling => 'Schooling';
+
+  @override
+  String get pdSectionGuardians => 'Parents and guardians';
+
+  @override
+  String get pdSectionAttachments => 'Attachments';
+
+  @override
+  String get pdSectionAttachmentsHint => 'Optional; photo or PDF file';
+
+  @override
+  String get pdSectionFees => 'Fees for the year';
+
+  @override
+  String pdSectionFeesHint(String cycle) {
+    return '$cycle fee schedule · payments and receipts are in the student account (Finance)';
+  }
+
+  @override
+  String get pdSectionFeesHintNoCycle =>
+      'Payments and receipts are in the student account (Finance)';
+
+  @override
+  String get pdSectionIncomplete => 'Incomplete section';
+
+  @override
+  String get pdEdit => 'Edit';
+
+  @override
+  String get pdAdd => 'Add';
+
+  @override
+  String pdEditSection(String section) {
+    return 'Edit: $section';
+  }
+
+  @override
+  String get pdFieldLastName => 'Last name';
+
+  @override
+  String get pdFieldSurname => 'Middle name';
+
+  @override
+  String get pdFieldFirstName => 'First name';
+
+  @override
+  String get pdFieldBirthDate => 'Date of birth';
+
+  @override
+  String get pdFieldBirthPlace => 'Place of birth';
+
+  @override
+  String get pdFieldSex => 'Sex';
+
+  @override
+  String get pdFieldNationality => 'Nationality';
+
+  @override
+  String get pdFieldMatricule => 'Student number';
+
+  @override
+  String pdBirthDateAge(String date, String age) {
+    return '$date · $age';
+  }
+
+  @override
+  String pdLongDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get pdSexBoy => 'Boy';
+
+  @override
+  String get pdSexGirl => 'Girl';
+
+  @override
+  String get pdEmpty => '—';
+
+  @override
+  String get pdToComplete => 'To complete';
+
+  @override
+  String get pdFieldCity => 'City';
+
+  @override
+  String get pdFieldDistrict => 'District';
+
+  @override
+  String get pdFieldMunicipality => 'Municipality';
+
+  @override
+  String get pdFieldNeighborhood => 'Neighbourhood';
+
+  @override
+  String get pdFieldAddressLine => 'Address line';
+
+  @override
+  String get pdEmptyAddress => 'Add the municipality and neighbourhood';
+
+  @override
+  String pdEmptyAddressCity(String city) {
+    return 'city: $city';
+  }
+
+  @override
+  String get pdFirstSchooling => 'First schooling';
+
+  @override
+  String get pdEmptyPreviousYear => 'Add the previous year';
+
+  @override
+  String get pdEmptyGuardianHint =>
+      'no number: no payment reminders, no parent portal';
+
+  @override
+  String get pdNotProvided => 'not provided';
+
+  @override
+  String pdPreviousYearEyebrow(String year) {
+    return 'Previous year · $year';
+  }
+
+  @override
+  String get pdPreviousYearEyebrowNoYear => 'Previous year';
+
+  @override
+  String get pdAverage => 'Average';
+
+  @override
+  String get pdRank => 'Rank';
+
+  @override
+  String pdRankValue(int rank) {
+    return '#$rank';
+  }
+
+  @override
+  String get pdYearResult => 'Year';
+
+  @override
+  String get pdValidated => 'passed';
+
+  @override
+  String get pdNotValidated => 'not passed';
+
+  @override
+  String pdPercent(String value) {
+    return '$value%';
+  }
+
+  @override
+  String pdTargetEyebrow(String year) {
+    return 'Requested class · $year';
+  }
+
+  @override
+  String pdEnrolledOn(String gender, String date) {
+    return 'Enrolled on $date';
+  }
+
+  @override
+  String pdEnrolledOnBy(String gender, String date, String agent) {
+    return 'Enrolled on $date by $agent';
+  }
+
+  @override
+  String pdGuardianRolePrimary(String relation) {
+    return '$relation · main';
+  }
+
+  @override
+  String get pdAttachBirth => 'Birth certificate';
+
+  @override
+  String get pdAttachReportCards => 'Report cards';
+
+  @override
+  String get pdAttachOther => 'Other document';
+
+  @override
+  String pdAttachFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdAttachRefused => 'refused by the server';
+
+  @override
+  String get pdFeesPaid => 'Paid';
+
+  @override
+  String get pdFeesRemaining => 'Balance due';
+
+  @override
+  String pdFeesOn(String total) {
+    return 'of $total';
+  }
+
+  @override
+  String pdFeeLinePaid(String amount) {
+    return '$amount paid';
+  }
+
+  @override
+  String get pdFeeStatePaid => 'Paid';
+
+  @override
+  String get pdFeeStatePartial => 'Partial';
+
+  @override
+  String get pdFeeStateUnpaid => 'To pay';
+
+  @override
+  String get pdFeesUnavailable => 'Fee schedule unavailable';
+
+  @override
+  String get pdFeesUnavailableHint => 'The rest of the file remains readable.';
+
+  @override
+  String get pdRetry => 'Retry';
+
+  @override
+  String pdArrears(String label, String amount) {
+    return 'Arrears $label: $amount due';
+  }
+
+  @override
+  String get pdHistoryTitle => 'History';
+
+  @override
+  String get pdHistConfirmed => 'Enrollment confirmed';
+
+  @override
+  String get pdHistRecordedIncomplete => 'Recorded as to complete';
+
+  @override
+  String pdHistMissing(String gaps) {
+    return 'missing: $gaps';
+  }
+
+  @override
+  String pdHistEdited(String sections) {
+    return 'File edited: $sections';
+  }
+
+  @override
+  String get pdHistClassChanged => 'Class changed';
+
+  @override
+  String get pdHistDeactivated => 'Student deactivated';
+
+  @override
+  String get pdHistReactivated => 'Student reactivated';
+
+  @override
+  String get pdHistPhoto => 'ID photo added';
+
+  @override
+  String pdHistDocument(String kind) {
+    return 'Document added: $kind';
+  }
+
+  @override
+  String pdHistFee(String amount) {
+    return 'Enrollment fee: $amount received';
+  }
+
+  @override
+  String get pdHistCashier => 'Cash desk';
+
+  @override
+  String get pdHistPending => 'waiting to be sent';
+
+  @override
+  String get pdSecWordIdentity => 'identity';
+
+  @override
+  String get pdSecWordAddress => 'address';
+
+  @override
+  String get pdSecWordSchooling => 'schooling';
+
+  @override
+  String get pdSecWordGuardians => 'guardians';
+
+  @override
+  String get pdSecWordAttachments => 'attachments';
+
+  @override
+  String get pdSecWordFees => 'fees';
+
+  @override
+  String pdDateTime(DateTime date, String time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString at $time';
+  }
+
+  @override
+  String pdTime(String hours, String minutes) {
+    return '$hours:$minutes';
+  }
+
+  @override
+  String get pdEditAll => 'Edit the file';
+
+  @override
+  String get pdDeactivate => 'Deactivate the student';
+
+  @override
+  String get pdDeactivateShort => 'Deactivate';
+
+  @override
+  String get pdReactivate => 'Reactivate';
+
+  @override
+  String pdDeactivatedSince(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Deactivated since $dateString';
+  }
+
+  @override
+  String pdDeactivatedSinceReason(DateTime date, String reason) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Deactivated since $dateString · $reason';
+  }
+
+  @override
+  String get pdPendingSync => 'Waiting for sync';
+
+  @override
+  String get pdSyncError => 'Refused by the server — to correct';
+
+  @override
+  String get pdLoading => 'Opening the file…';
+
+  @override
+  String get pdLoadFailed => 'The file cannot be opened';
+
+  @override
+  String get pdLoadFailedHint =>
+      'Try again; if it still does not open, contact the administrator.';
 }

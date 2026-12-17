@@ -191,6 +191,13 @@ class EnrollmentPayload {
   /// palier v200 : l'heure de ces inscriptions reste inconnue.
   final String? recordedAt;
 
+  /// « Première scolarisation » (Q9, contrat §3.1) : **toujours** envoyé,
+  /// jamais nul (O3) — un `null` garderait au serveur la valeur rangée. Les
+  /// sept champs de l'année précédente sont alors vides (422
+  /// `FIRST_SCHOOLING_WITH_PREVIOUS_YEAR` sinon). Absent d'un payload écrit
+  /// avant le palier v203 : faux, la règle d'avant.
+  final bool firstSchooling;
+
   const EnrollmentPayload({
     required this.id,
     required this.enrollmentType,
@@ -213,6 +220,7 @@ class EnrollmentPayload {
     this.cancellationReason,
     this.reductionCodes = const [],
     this.recordedAt,
+    this.firstSchooling = false,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -241,6 +249,7 @@ class EnrollmentPayload {
     // aujourd'hui, ne connaît pas encore le champ.
     if (reductionCodes.isNotEmpty) 'reductionCodes': reductionCodes,
     'recordedAt': ?recordedAt,
+    'firstSchooling': firstSchooling,
   };
 
   factory EnrollmentPayload.fromJson(Map<String, dynamic> j) =>
@@ -282,6 +291,7 @@ class EnrollmentPayload {
             if (code is String) code,
         ],
         recordedAt: j['recordedAt'] as String?,
+        firstSchooling: (j['firstSchooling'] as bool?) ?? false,
       );
 }
 
@@ -297,16 +307,24 @@ class EnrollmentCommand {
   /// ([EnrollmentAggregateRequest]). `null` = session héritée sans uid.
   final String? authorId;
 
+  /// L'instant de l'enregistrement local que ce push transporte (ISO-8601
+  /// UTC) — la date de l'entrée d'outbox (Dossier v2, contrat §2.3). Le
+  /// serveur ne s'en sert que pour dater la ligne du journal. Absent d'un
+  /// payload d'avant le palier v203 : le serveur prend alors la réception.
+  final String? clientUpdatedAt;
+
   const EnrollmentCommand({
     required this.enrollment,
     required this.student,
     required this.parents,
     this.emitDocument = true,
     this.authorId,
+    this.clientUpdatedAt,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     if (authorId != null) 'authorId': authorId,
+    'clientUpdatedAt': ?clientUpdatedAt,
     'enrollment': enrollment.toJson(),
     'student': student.toJson(),
     'parents': parents.map((p) => p.toJson()).toList(),
@@ -324,5 +342,6 @@ class EnrollmentCommand {
             .toList(),
         emitDocument: (j['emitDocument'] as bool?) ?? true,
         authorId: j['authorId'] as String?,
+        clientUpdatedAt: j['clientUpdatedAt'] as String?,
       );
 }

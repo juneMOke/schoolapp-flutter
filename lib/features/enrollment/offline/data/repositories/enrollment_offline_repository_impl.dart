@@ -288,10 +288,23 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     String? reopenEnrollmentId,
     String? previousSchoolLevelId,
     bool writePreviousSchoolLevelId = false,
+    bool? firstSchooling,
   }) => _guardUnit(() {
     final validated = validatedPreviousYear == null
         ? null
         : (validatedPreviousYear ? 1 : 0);
+    final anyPrevious = [
+      previousSchoolName,
+      previousAcademicYear,
+      previousSchoolLevelGroup,
+      previousSchoolLevel,
+      previousRate,
+      previousRank,
+      validatedPreviousYear,
+    ].any((v) => v != null);
+    // Q9 : un drapeau vrai ne coexiste jamais avec une année précédente
+    // (refus 422 sinon) ; un appelant muet qui en saisit une le fait tomber.
+    final firstSchoolingValue = firstSchooling ?? (anyPrevious ? false : null);
     return _draftDao.updateDraftEnrollmentColumns(
       enrollmentId,
       <String, Object?>{
@@ -306,6 +319,8 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
         'transfer_reason': ?transferReason,
         if (writePreviousSchoolLevelId)
           'previous_school_level_id': previousSchoolLevelId,
+        if (firstSchoolingValue != null)
+          'first_schooling': firstSchoolingValue ? 1 : 0,
       },
       nowMs: _now(),
       reopenEnrollmentId: reopenEnrollmentId,
