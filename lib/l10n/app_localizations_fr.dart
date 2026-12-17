@@ -33897,6 +33897,17 @@ class AppLocalizationsFr extends AppLocalizations {
       '« Première scolarisation » est cochée alors que l’année précédente est remplie : choisissez l’un ou l’autre, puis enregistrez.';
 
   @override
+  String get dossierRefusalDuplicateGuardian =>
+      'Deux tuteurs portent exactement le même nom : complétez le nom ou le prénom de l’un d’eux, puis enregistrez.';
+
+  @override
+  String get dossierRefusalSharedPhone =>
+      'Le même numéro figure sur deux tuteurs : retirez-le de l’un d’eux, puis enregistrez.';
+
+  @override
+  String get pdFixGuardians => 'Corriger les tuteurs';
+
+  @override
   String get pdTargetEyebrowNoYear => 'Classe demandée';
 
   @override

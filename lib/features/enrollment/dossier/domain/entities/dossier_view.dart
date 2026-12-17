@@ -13,7 +13,22 @@ abstract final class DossierRefusal {
 
   /// Les codes que l'écran sait dire ; un autre refus garde le message du
   /// serveur.
-  static const Set<String> known = {firstSchoolingWithPreviousYear};
+  /// 422 : le même tuteur (même nom, post-nom, prénom) deux fois au dossier
+  /// — souvent des tuteurs hérités d'un import ; se corrige dans « Parents
+  /// et tuteurs ».
+  static const String duplicateGuardian = 'DUPLICATE_GUARDIAN_IN_DOSSIER';
+
+  /// 422 : un même numéro sur deux tuteurs du dossier.
+  static const String sharedPhone = 'PHONE_SHARED_BETWEEN_GUARDIANS';
+
+  /// Les refus qui se corrigent dans la section « Parents et tuteurs ».
+  static const Set<String> guardians = {duplicateGuardian, sharedPhone};
+
+  static const Set<String> known = {
+    firstSchoolingWithPreviousYear,
+    duplicateGuardian,
+    sharedPhone,
+  };
 }
 
 /// Les six sections du dossier, dans l'ordre de l'écran (R4). [wire] est le

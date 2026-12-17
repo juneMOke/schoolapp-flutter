@@ -223,6 +223,10 @@ class DossierScaffold extends StatelessWidget {
               DossierSyncBanner(
                 pending: view.pendingSync,
                 error: view.syncError,
+                // Le chemin d'« À compléter » : défile, puis ouvre.
+                onFixGuardians: actions.onGap == null
+                    ? null
+                    : () => actions.onGap!(DossierGap.guardian),
               ),
           ],
         ),

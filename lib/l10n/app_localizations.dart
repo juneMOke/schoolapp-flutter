@@ -50710,6 +50710,24 @@ abstract class AppLocalizations {
   /// **'“First schooling” is ticked while the previous year is filled in: choose one or the other, then save.'**
   String get dossierRefusalFirstSchooling;
 
+  /// No description provided for @dossierRefusalDuplicateGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Two guardians have exactly the same name: complete the name or first name of one of them, then save.'**
+  String get dossierRefusalDuplicateGuardian;
+
+  /// No description provided for @dossierRefusalSharedPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'The same number is on two guardians: remove it from one of them, then save.'**
+  String get dossierRefusalSharedPhone;
+
+  /// No description provided for @pdFixGuardians.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the guardians'**
+  String get pdFixGuardians;
+
   /// No description provided for @pdTargetEyebrowNoYear.
   ///
   /// In en, this message translates to:

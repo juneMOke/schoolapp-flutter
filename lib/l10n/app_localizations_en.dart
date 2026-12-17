@@ -33659,6 +33659,17 @@ class AppLocalizationsEn extends AppLocalizations {
       '“First schooling” is ticked while the previous year is filled in: choose one or the other, then save.';
 
   @override
+  String get dossierRefusalDuplicateGuardian =>
+      'Two guardians have exactly the same name: complete the name or first name of one of them, then save.';
+
+  @override
+  String get dossierRefusalSharedPhone =>
+      'The same number is on two guardians: remove it from one of them, then save.';
+
+  @override
+  String get pdFixGuardians => 'Fix the guardians';
+
+  @override
   String get pdTargetEyebrowNoYear => 'Requested class';
 
   @override

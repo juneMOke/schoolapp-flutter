@@ -61,21 +61,45 @@ class DossierSyncBanner extends StatelessWidget {
   final bool pending;
   final String? error;
 
-  const DossierSyncBanner({super.key, required this.pending, this.error});
+  /// Ouvre « Parents et tuteurs » quand le refus s'y corrige ; `null` sans
+  /// le droit de modifier.
+  final VoidCallback? onFixGuardians;
+
+  const DossierSyncBanner({
+    super.key,
+    required this.pending,
+    this.error,
+    this.onFixGuardians,
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final error = this.error;
     if (error != null && error.trim().isNotEmpty) {
+      final fix = onFixGuardians;
       return _Banner(
         icon: Icons.sync_problem_outlined,
         ink: AppColors.error,
         fill: AppColors.gestureDangerSoft,
         // Le refus connu dit quoi corriger ; un autre, le texte générique.
-        text: error == DossierRefusal.firstSchoolingWithPreviousYear
-            ? l10n.dossierRefusalFirstSchooling
-            : l10n.pdSyncError,
+        text: switch (error) {
+          DossierRefusal.firstSchoolingWithPreviousYear =>
+            l10n.dossierRefusalFirstSchooling,
+          DossierRefusal.duplicateGuardian =>
+            l10n.dossierRefusalDuplicateGuardian,
+          DossierRefusal.sharedPhone => l10n.dossierRefusalSharedPhone,
+          _ => l10n.pdSyncError,
+        },
+        action: fix == null || !DossierRefusal.guardians.contains(error)
+            ? null
+            : EteeloButton.secondary(
+                label: l10n.pdFixGuardians,
+                icon: Icons.edit_outlined,
+                size: EteeloButtonSize.regular,
+                fullWidth: false,
+                onPressed: fix,
+              ),
       );
     }
     if (!pending) return const SizedBox.shrink();
