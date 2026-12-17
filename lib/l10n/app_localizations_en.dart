@@ -33731,4 +33731,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdTargetLocked => 'The class is changed from “Change class”.';
+
+  @override
+  String pdSheetEyebrow(String number) {
+    return 'Enrollment form · $number';
+  }
+
+  @override
+  String get pdSheetNoPhotoLead => 'No photo for this student.';
+
+  @override
+  String get pdSheetNoPhotoBody =>
+      'The form will be printed with an empty “ID photo” frame — add it now to include it.';
+
+  @override
+  String get pdSheetAddPhoto => 'Add a photo';
+
+  @override
+  String get pdSheetNetworkMessage =>
+      'You seem to be offline. Check your internet connection, then try again.';
+
+  @override
+  String get pdSheetForbiddenMessage =>
+      'Your account cannot view enrollments. Ask your school administrator for access.';
+
+  @override
+  String get pdContactAdmin => 'Contact the administrator';
+
+  @override
+  String get pdChangeClass => 'Change class';
 }

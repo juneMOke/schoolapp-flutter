@@ -15516,5 +15516,14 @@
   "pdLeaveDiscard": "Leave without saving",
   "pdSaveFailed": "Saving did not go through; your input is kept.",
   "pdGuardiansError": "A number is incomplete or already used by another parent.",
-  "pdTargetLocked": "The class is changed from “Change class”."
+  "pdTargetLocked": "The class is changed from “Change class”.",
+  "pdSheetEyebrow": "Enrollment form · {number}",
+  "@pdSheetEyebrow": {"placeholders": {"number": {"type": "String"}}},
+  "pdSheetNoPhotoLead": "No photo for this student.",
+  "pdSheetNoPhotoBody": "The form will be printed with an empty “ID photo” frame — add it now to include it.",
+  "pdSheetAddPhoto": "Add a photo",
+  "pdSheetNetworkMessage": "You seem to be offline. Check your internet connection, then try again.",
+  "pdSheetForbiddenMessage": "Your account cannot view enrollments. Ask your school administrator for access.",
+  "pdContactAdmin": "Contact the administrator",
+  "pdChangeClass": "Change class"
 }

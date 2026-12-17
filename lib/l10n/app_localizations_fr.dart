@@ -33973,4 +33973,33 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get pdTargetLocked =>
       'La classe se change depuis « Changer de classe ».';
+
+  @override
+  String pdSheetEyebrow(String number) {
+    return 'Fiche d’inscription · $number';
+  }
+
+  @override
+  String get pdSheetNoPhotoLead => 'Aucune photo pour cet élève.';
+
+  @override
+  String get pdSheetNoPhotoBody =>
+      'La fiche sera imprimée avec un cadre « Photo d’identité » vide — ajoutez-la maintenant pour l’inclure.';
+
+  @override
+  String get pdSheetAddPhoto => 'Ajouter une photo';
+
+  @override
+  String get pdSheetNetworkMessage =>
+      'Vous semblez hors-ligne. Vérifiez votre connexion internet, puis réessayez.';
+
+  @override
+  String get pdSheetForbiddenMessage =>
+      'Votre compte n’a pas les droits pour consulter les inscriptions. Demandez l’accès à l’administrateur de votre école.';
+
+  @override
+  String get pdContactAdmin => 'Contacter l’administrateur';
+
+  @override
+  String get pdChangeClass => 'Changer de classe';
 }

@@ -50823,6 +50823,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The class is changed from “Change class”.'**
   String get pdTargetLocked;
+
+  /// No description provided for @pdSheetEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment form · {number}'**
+  String pdSheetEyebrow(String number);
+
+  /// No description provided for @pdSheetNoPhotoLead.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo for this student.'**
+  String get pdSheetNoPhotoLead;
+
+  /// No description provided for @pdSheetNoPhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The form will be printed with an empty “ID photo” frame — add it now to include it.'**
+  String get pdSheetNoPhotoBody;
+
+  /// No description provided for @pdSheetAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get pdSheetAddPhoto;
+
+  /// No description provided for @pdSheetNetworkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be offline. Check your internet connection, then try again.'**
+  String get pdSheetNetworkMessage;
+
+  /// No description provided for @pdSheetForbiddenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot view enrollments. Ask your school administrator for access.'**
+  String get pdSheetForbiddenMessage;
+
+  /// No description provided for @pdContactAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the administrator'**
+  String get pdContactAdmin;
+
+  /// No description provided for @pdChangeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Change class'**
+  String get pdChangeClass;
 }
 
 class _AppLocalizationsDelegate
