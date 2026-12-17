@@ -57,7 +57,8 @@ void main() {
     for (final resource in [
       'editique_documents@A',
       'editique_cache_school',
-      'enrollments',
+      // Un flux qu'aucun palier n'oublie (v203 re-tire `enrollments`).
+      'students',
     ]) {
       await db.insert('sync_meta', {'resource': resource, 'cursor': 'c'});
     }
@@ -90,7 +91,7 @@ void main() {
     final resources = (await db.query(
       'sync_meta',
     )).map((r) => r['resource']).toList();
-    expect(resources, ['enrollments']);
+    expect(resources, ['students']);
   });
 
   test('l outbox reste : ce sont les écritures de cette école', () async {
