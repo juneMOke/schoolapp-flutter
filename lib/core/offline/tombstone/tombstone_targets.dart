@@ -114,8 +114,17 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
   'enrollments': TombstoneTarget(
     table: 'enrollments',
     syncStatusColumn: 'sync_status',
-    // Les périodes de désactivation partent avec l'inscription.
-    children: {'enrollment_suspensions': 'enrollment_id'},
+    // Les périodes de désactivation et le journal du dossier partent avec
+    // l'inscription (contrat Dossier v2 : une ligne du journal ne disparaît
+    // qu'avec son inscription purgée).
+    children: {
+      'enrollment_suspensions': 'enrollment_id',
+      'enrollment_dossier_events': 'enrollment_id',
+    },
+  ),
+  // Journal du dossier (Dossier v2, §2.4) : lu seulement, jamais écrit ici.
+  'enrollment_dossier_events': TombstoneTarget(
+    table: 'enrollment_dossier_events',
   ),
   'enrollment_suspensions': TombstoneTarget(
     table: 'enrollment_suspensions',
