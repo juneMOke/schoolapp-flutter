@@ -15520,7 +15520,7 @@
   "pdHistFee": "Frais d’inscription : {amount} reçus",
   "@pdHistFee": {"placeholders": {"amount": {"type": "String"}}},
   "pdHistCashier": "Caisse",
-  "pdHistPending": "en attente d’envoi",
+  "pdHistPending": "en attente de synchronisation",
   "pdSecWordIdentity": "identité",
   "pdSecWordAddress": "adresse",
   "pdSecWordSchooling": "scolarité",

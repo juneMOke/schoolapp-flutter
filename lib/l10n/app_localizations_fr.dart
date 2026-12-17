@@ -33802,7 +33802,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pdHistCashier => 'Caisse';
 
   @override
-  String get pdHistPending => 'en attente d’envoi';
+  String get pdHistPending => 'en attente de synchronisation';
 
   @override
   String get pdSecWordIdentity => 'identité';

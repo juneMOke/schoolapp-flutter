@@ -15467,7 +15467,7 @@
   "pdHistFee": "Enrollment fee: {amount} received",
   "@pdHistFee": {"placeholders": {"amount": {"type": "String"}}},
   "pdHistCashier": "Cash desk",
-  "pdHistPending": "waiting to be sent",
+  "pdHistPending": "awaiting sync",
   "pdSecWordIdentity": "identity",
   "pdSecWordAddress": "address",
   "pdSecWordSchooling": "schooling",

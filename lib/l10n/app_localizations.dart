@@ -50569,7 +50569,7 @@ abstract class AppLocalizations {
   /// No description provided for @pdHistPending.
   ///
   /// In en, this message translates to:
-  /// **'waiting to be sent'**
+  /// **'awaiting sync'**
   String get pdHistPending;
 
   /// No description provided for @pdSecWordIdentity.

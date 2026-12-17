@@ -33564,7 +33564,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdHistCashier => 'Cash desk';
 
   @override
-  String get pdHistPending => 'waiting to be sent';
+  String get pdHistPending => 'awaiting sync';
 
   @override
   String get pdSecWordIdentity => 'identity';
