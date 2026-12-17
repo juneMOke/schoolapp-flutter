@@ -12,9 +12,15 @@ import 'package:school_app_flutter/features/enrollment/dossier/presentation/widg
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_section_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Le formulaire d'une section ouverte (lot « modification ») ; `null` =
-/// la section reste en lecture.
-typedef DossierFormBuilder = Widget? Function(DossierSection section);
+/// Ce que le lot « modification » pose sur les sections : le formulaire
+/// d'une section ouverte et le halo d'une section enregistrée.
+abstract interface class DossierFormBuilder {
+  /// Le formulaire de [section] ; `null` = la section reste en lecture.
+  DossierSectionEdit? editOf(DossierSection section, DossierFacts facts);
+
+  /// Change à chaque enregistrement de [section] (M4) ; `null` = rien.
+  Object? haloOf(DossierSection section);
+}
 
 /// Les six sections (bloc C), dans l'ordre de l'écran. Chaque carte porte la
 /// clé de [keys] : « À compléter » y fait défiler (I4, M6).
@@ -84,7 +90,8 @@ List<Widget> dossierSectionCards(
         key: keys[s],
         section: s,
         body: body(s),
-        form: formFor?.call(s),
+        edit: formFor?.editOf(s, facts),
+        haloId: formFor?.haloOf(s),
         subtitle: subtitle(s),
         incomplete: gapIn(s),
         action: action(s),

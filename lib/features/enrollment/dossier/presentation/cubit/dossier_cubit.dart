@@ -32,6 +32,9 @@ class DossierCubit extends Cubit<DossierState> {
     this.changesDebounce = AppMotion.fast,
   }) : super(const DossierState());
 
+  /// Le dépôt lu : la modification enregistre par le même.
+  DossierRepository get repository => _repository;
+
   /// Ouvre le dossier [enrollmentId] et s'abonne à ses changements.
   Future<void> open(String enrollmentId) async {
     _enrollmentId = enrollmentId;
