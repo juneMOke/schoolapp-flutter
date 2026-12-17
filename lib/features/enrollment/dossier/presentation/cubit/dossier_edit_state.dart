@@ -56,9 +56,23 @@ class DossierGuardiansReport extends Equatable {
     this.drafts,
   });
 
+  DossierGuardiansReport copyWith({
+    bool? valid,
+    bool? dirty,
+    List<ConfirmParentDraft>? drafts,
+  }) => DossierGuardiansReport(
+    valid: valid ?? this.valid,
+    dirty: dirty ?? this.dirty,
+    drafts: drafts ?? this.drafts,
+  );
+
   @override
   List<Object?> get props => [valid, dirty, drafts];
 }
+
+/// L'étape Tuteurs, lue à l'instant de l'enregistrement : `drafts` à
+/// `null` tant qu'elle n'a pas été touchée.
+typedef DossierGuardiansPull = DossierGuardiansReport Function();
 
 /// La modification du dossier : sections ouvertes, saisie gardée par
 /// section, sections touchées, enregistrement.
@@ -110,6 +124,20 @@ class DossierEditState extends Equatable {
 
   /// La section ouverte seule (mode « une section »), sinon `null`.
   DossierSection? get single => !all && open.length == 1 ? open.single : null;
+
+  /// La saisie des trois sections de l'assistant.
+  AssistantForm get form => AssistantForm(
+    identity: identity,
+    address: address,
+    previousYear: previousYear,
+  );
+
+  /// Montre la saisie [f] (les trois sections de l'assistant).
+  DossierEditState showing(AssistantForm f) => copyWith(
+    identity: f.identity,
+    address: f.address,
+    previousYear: f.previousYear,
+  );
 
   DossierEditState copyWith({
     List<DossierSection>? open,

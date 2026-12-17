@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_step_drafts.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/probe_guardian_use_case.dart';
@@ -57,8 +57,9 @@ class GuardianInfoStep extends StatefulWidget {
   /// (rattachement d'un parent trouvé). L'hôte porte aussi le droit d'écrire.
   final ValueChanged<List<ConfirmParentDraft>>? onDraftsSubmitted;
 
-  /// Faux (dossier v2) : aucun tuteur ne se retire — le serveur ne détache
-  /// pas un tuteur d'un dossier confirmé.
+  /// Faux (dossier v2) : aucun tuteur ENREGISTRÉ ne se retire — le serveur
+  /// ne détache pas un tuteur d'un dossier confirmé. Une carte commencée
+  /// dans cette saisie, jamais enregistrée, garde sa corbeille.
   final bool allowRemoval;
 
   const GuardianInfoStep({
@@ -163,6 +164,34 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
       StepFormState(dirty: _isDirty, valid: _isValid, saving: _isSaving);
 
   void submitForm() => _onSave();
+
+  /// Dossier v2 : la saisie telle qu'à l'écran, lue à l'instant où l'hôte
+  /// enregistre — jamais une copie remise plus tôt (un rattachement, puis
+  /// une retouche). [revealIssues] : une saisie touchée mais invalide montre
+  /// ce qui manque, comme « Enregistrer ».
+  GuardianStepSnapshot snapshot({bool revealIssues = false}) {
+    final touched = _isDirty || _compositionChanged;
+    if (revealIssues && touched && !_isValid) _onSave();
+    return GuardianStepSnapshot(
+      valid: _isValid,
+      touched: touched,
+      drafts: _buildConfirmParentDrafts(),
+    );
+  }
+
+  /// Une carte ajoutée, rattachée ou retirée depuis l'ouverture (une carte
+  /// vierge ouverte d'office ne compte pas).
+  bool get _compositionChanged {
+    final now = {
+      for (final p in _editableParentDetails)
+        if (!_isUntouchedBlank(p.id)) p.id,
+    };
+    return !setEquals(now, {for (final p in widget.parentDetails) p.id});
+  }
+
+  /// Une carte commencée dans cette saisie, jamais enregistrée.
+  bool _isUnsavedCard(String parentId) =>
+      !widget.parentDetails.any((p) => p.id == parentId);
 
   @override
   void initState() {
@@ -936,7 +965,8 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
       onItemValueChanged: _onParentItemValueChanged,
       onAddParent: _onAddGuardian,
       onLinkExistingParent: _onLinkExistingParent,
-      onRemoveParent: widget.allowRemoval ? _onRemoveGuardianRequested : null,
+      onRemoveParent: _onRemoveGuardianRequested,
+      canRemoveParent: widget.allowRemoval ? null : _isUnsavedCard,
       onOpenParent: _onOpenParent,
       onPrimaryParentChanged: _onPrimaryParentChanged,
       expandedParentId: _expandedParentId,

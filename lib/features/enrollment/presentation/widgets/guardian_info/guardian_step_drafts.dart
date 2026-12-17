@@ -4,6 +4,23 @@ import 'package:school_app_flutter/features/enrollment/presentation/widgets/guar
 import 'package:school_app_flutter/features/student/domain/entities/parent_summary.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
+/// La saisie de l'étape Tuteurs à l'instant où l'hôte enregistre (dossier
+/// v2) : valide ou non, touchée ou non, et ses tuteurs.
+class GuardianStepSnapshot {
+  final bool valid;
+
+  /// Un champ, la désignation, le tuteur principal ou la composition (carte
+  /// ajoutée, rattachée, retirée) a changé depuis l'ouverture.
+  final bool touched;
+  final List<ConfirmParentDraft> drafts;
+
+  const GuardianStepSnapshot({
+    required this.valid,
+    required this.touched,
+    required this.drafts,
+  });
+}
+
 /// Ce que l'étape Tuteurs reproche à sa saisie quand « Enregistrer » est
 /// pressé sur une étape invalide. Sorti de l'étape : pur, sans état.
 List<String> guardianValidationErrors(

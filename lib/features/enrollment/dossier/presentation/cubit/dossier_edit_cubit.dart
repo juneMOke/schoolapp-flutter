@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/dossier_view.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/domain/repositories/dossier_repository.dart';
@@ -23,8 +22,9 @@ class DossierEditCubit extends Cubit<DossierEditState> {
   /// ouverte).
   AssistantForm _base = const AssistantForm();
 
-  /// L'étape Tuteurs remet ses tuteurs à la demande (« Enregistrer »).
-  VoidCallback? _flushGuardians;
+  /// L'étape Tuteurs telle qu'à l'écran, lue à chaque « Enregistrer » :
+  /// jamais une copie remise plus tôt (rattachement, puis retouche).
+  DossierGuardiansPull? _pullGuardians;
 
   DossierEditCubit(this._repository) : super(const DossierEditState());
 
@@ -34,22 +34,8 @@ class DossierEditCubit extends Cubit<DossierEditState> {
     _view = view;
     final fresh = DossierEditRules.formOf(view);
     bool closed(DossierSection s) => !state.isOpen(s);
-    _base = _base.copyWith(
-      identity: closed(DossierSection.identity) ? fresh.identity : null,
-      address: closed(DossierSection.address) ? fresh.address : null,
-      previousYear: closed(DossierSection.schooling)
-          ? fresh.previousYear
-          : null,
-    );
-    _emit(
-      state.copyWith(
-        identity: closed(DossierSection.identity) ? fresh.identity : null,
-        address: closed(DossierSection.address) ? fresh.address : null,
-        previousYear: closed(DossierSection.schooling)
-            ? fresh.previousYear
-            : null,
-      ),
-    );
+    _base = DossierEditRules.merge(_base, fresh, closed);
+    _emit(state.showing(DossierEditRules.merge(state.form, fresh, closed)));
   }
 
   /// « Modifier » d'une section (I1, I4). En mode « une section », une autre
@@ -78,6 +64,7 @@ class DossierEditCubit extends Cubit<DossierEditState> {
 
   /// « Annuler » d'une section : elle revient à la lecture, saisie perdue.
   void cancel(DossierSection s) {
+    if (state.saving) return;
     final open = [...state.open]..remove(s);
     _emit(
       _reset(state, [s]).copyWith(open: open, all: open.isEmpty ? false : null),
@@ -85,8 +72,10 @@ class DossierEditCubit extends Cubit<DossierEditState> {
   }
 
   /// « Annuler » de la barre sombre, ou sortie confirmée : tout se referme.
-  void cancelAll() =>
-      _emit(_reset(state, state.open).copyWith(open: const [], all: false));
+  void cancelAll() {
+    if (state.saving) return;
+    _emit(_reset(state, state.open).copyWith(open: const [], all: false));
+  }
 
   void updateIdentity(AssistantIdentity v) =>
       _emit(state.copyWith(identity: v));
@@ -94,27 +83,23 @@ class DossierEditCubit extends Cubit<DossierEditState> {
   void updatePreviousYear(AssistantPreviousYear v) =>
       _emit(state.copyWith(previousYear: v));
 
-  /// L'étape Tuteurs se branche : [flush] lui fait remettre ses tuteurs.
-  void bindGuardians(VoidCallback? flush) => _flushGuardians = flush;
+  /// L'étape Tuteurs se branche : [pull] rend sa saisie à l'instant.
+  void bindGuardians(DossierGuardiansPull pull) => _pullGuardians = pull;
+
+  /// Débranche [pull] seulement : une étape remontée a pu se brancher avant
+  /// que l'ancienne ne parte.
+  void unbindGuardians(DossierGuardiansPull pull) {
+    if (_pullGuardians == pull) _pullGuardians = null;
+  }
 
   void guardiansReported({required bool valid, required bool dirty}) => _emit(
     state.copyWith(
-      guardians: DossierGuardiansReport(
-        valid: valid,
-        dirty: dirty,
-        drafts: state.guardians.drafts,
-      ),
+      guardians: state.guardians.copyWith(valid: valid, dirty: dirty),
     ),
   );
 
   void guardiansSubmitted(List<ConfirmParentDraft> drafts) => _emit(
-    state.copyWith(
-      guardians: DossierGuardiansReport(
-        valid: state.guardians.valid,
-        dirty: state.guardians.dirty,
-        drafts: drafts,
-      ),
-    ),
+    state.copyWith(guardians: state.guardians.copyWith(drafts: drafts)),
   );
 
   /// « Enregistrer » d'une section (I2).
@@ -126,11 +111,18 @@ class DossierEditCubit extends Cubit<DossierEditState> {
   Future<void> _save(List<DossierSection> sections) async {
     final view = _view;
     if (view == null || state.saving || sections.isEmpty) return;
-    if (sections.contains(DossierSection.guardians) && state.guardians.dirty) {
-      // L'étape remet ses tuteurs (ou montre ce qui manque) avant le contrôle.
-      _flushGuardians?.call();
+    final pull = _pullGuardians;
+    if (sections.contains(DossierSection.guardians) && pull != null) {
+      // La saisie à l'écran (ou ce qui y manque), pas la dernière remise.
+      _emit(state.copyWith(guardians: pull()));
     }
-    final issue = DossierEditRules.firstIssue(sections, state);
+    // Seules les sections touchées se contrôlent et partent : une section
+    // ouverte par « Modifier le dossier » sans y toucher ne bloque rien.
+    final touched = [
+      for (final s in sections)
+        if (state.dirty.contains(s)) s,
+    ];
+    final issue = DossierEditRules.firstIssue(touched, state);
     if (issue != null) {
       _emit(
         state.copyWith(
@@ -141,22 +133,28 @@ class DossierEditCubit extends Cubit<DossierEditState> {
       );
       return;
     }
+    final drafts = state.guardians.drafts;
     final sent = [
-      for (final s in sections)
-        if (DossierEditRules.saved.contains(s) && state.dirty.contains(s)) s,
+      for (final s in touched)
+        // Des tuteurs jamais remis ne partent pas : une liste vide
+        // détacherait tous ceux du dossier.
+        if (DossierEditRules.saved.contains(s) &&
+            (s != DossierSection.guardians || drafts != null))
+          s,
     ];
-    if (sent.isEmpty) return _closed(sections, saved: sections);
-    _emit(state.copyWith(status: DossierSaveStatus.saving, error: () => null));
-    final result = await _repository.save(
-      DossierEdit(
-        enrollmentId: view.detail.enrollment.id,
-        sections: sent.toSet(),
-        identity: state.identity,
-        address: state.address,
-        previousYear: state.previousYear,
-        guardians: state.guardians.drafts ?? const [],
-      ),
+    // Rien de changé : la section se referme en silence (ni message, ni
+    // halo).
+    if (sent.isEmpty) return _closeQuietly(sections);
+    final edit = DossierEdit(
+      enrollmentId: view.detail.enrollment.id,
+      sections: sent.toSet(),
+      identity: state.identity,
+      address: state.address,
+      previousYear: state.previousYear,
+      guardians: drafts ?? const [],
     );
+    _emit(state.copyWith(status: DossierSaveStatus.saving, error: () => null));
+    final result = await _repository.save(edit);
     if (isClosed) return;
     result.fold(
       (failure) => _emit(
@@ -167,17 +165,17 @@ class DossierEditCubit extends Cubit<DossierEditState> {
         ),
       ),
       (_) {
-        // La saisie enregistrée devient le dossier : la relecture suivra.
-        _base = _base.copyWith(
-          identity: sent.contains(DossierSection.identity)
-              ? state.identity
-              : null,
-          address: sent.contains(DossierSection.address) ? state.address : null,
-          previousYear: sent.contains(DossierSection.schooling)
-              ? state.previousYear
-              : null,
+        // La saisie ENVOYÉE devient le dossier : la relecture suivra.
+        _base = DossierEditRules.merge(
+          _base,
+          AssistantForm(
+            identity: edit.identity,
+            address: edit.address,
+            previousYear: edit.previousYear,
+          ),
+          sent.contains,
         );
-        _closed(sections, saved: sections);
+        _closed(sections, saved: sent);
       },
     );
   }
@@ -202,24 +200,29 @@ class DossierEditCubit extends Cubit<DossierEditState> {
     );
   }
 
+  void _closeQuietly(List<DossierSection> sections) {
+    final open = [...state.open]..removeWhere(sections.contains);
+    _emit(
+      _reset(
+        state,
+        sections,
+      ).copyWith(open: open, all: open.isEmpty ? false : null),
+    );
+  }
+
   /// Les sections [sections] reprennent la saisie de départ.
   DossierEditState _reset(DossierEditState s, List<DossierSection> sections) {
     final error = s.error;
-    return s.copyWith(
-      identity: sections.contains(DossierSection.identity)
-          ? _base.identity
-          : null,
-      address: sections.contains(DossierSection.address) ? _base.address : null,
-      previousYear: sections.contains(DossierSection.schooling)
-          ? _base.previousYear
-          : null,
-      guardians: sections.contains(DossierSection.guardians)
-          ? const DossierGuardiansReport()
-          : null,
-      status: DossierSaveStatus.idle,
-      error: () =>
-          error != null && sections.contains(error.section) ? null : error,
-    );
+    return s
+        .showing(DossierEditRules.merge(s.form, _base, sections.contains))
+        .copyWith(
+          guardians: sections.contains(DossierSection.guardians)
+              ? const DossierGuardiansReport()
+              : null,
+          status: DossierSaveStatus.idle,
+          error: () =>
+              error != null && sections.contains(error.section) ? null : error,
+        );
   }
 
   /// Recalcule les sections touchées à chaque émission.

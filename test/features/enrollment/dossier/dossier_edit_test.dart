@@ -177,8 +177,10 @@ void main() {
     await h.pump(tester);
     await h.tapEdit(tester, 'Parents et tuteurs');
     expect(find.byType(DossierGuardiansForm), findsOneWidget);
-    h.edit.guardiansReported(valid: true, dirty: true);
-    h.edit.guardiansSubmitted(const []);
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Joseph').first,
+      'Josèphe',
+    );
     await tester.pump();
     await _tapText(tester, 'Enregistrer');
 

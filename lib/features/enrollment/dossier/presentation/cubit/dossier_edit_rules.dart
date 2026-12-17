@@ -46,6 +46,17 @@ abstract final class DossierEditRules {
         : form;
   }
 
+  /// [base], dont les sections que [take] retient viennent de [from].
+  static AssistantForm merge(
+    AssistantForm base,
+    AssistantForm from,
+    bool Function(DossierSection) take,
+  ) => base.copyWith(
+    identity: take(DossierSection.identity) ? from.identity : null,
+    address: take(DossierSection.address) ? from.address : null,
+    previousYear: take(DossierSection.schooling) ? from.previousYear : null,
+  );
+
   /// La section [s] diffère-t-elle de [base] ? Un champ vide vaut `null` :
   /// la cascade d'adresse écrit `''` là où le dossier relu a `null`.
   static bool differs(
@@ -91,10 +102,12 @@ abstract final class DossierEditRules {
             );
           }
         case DossierSection.schooling:
-          if (AssistantValidation.issuesOf(
-            AssistantStep.previousYear,
-            form,
-          ).isNotEmpty) {
+          // « Première école » vide les champs : la moyenne n'y compte plus.
+          if (state.previousYear.schooling == PreviousSchooling.elsewhere &&
+              AssistantValidation.issuesOf(
+                AssistantStep.previousYear,
+                form,
+              ).isNotEmpty) {
             return DossierEditError(
               section: s,
               kind: DossierEditErrorKind.rate,
@@ -145,6 +158,16 @@ abstract final class DossierEditRules {
           failure: failure,
         );
       }
+    }
+    // Le numéro d'un tuteur refusé par le dépôt (R-D3) : à corriger dans la
+    // section, rien à « Réessayer ».
+    if (failure is ValidationFailure &&
+        sent.contains(DossierSection.guardians)) {
+      return DossierEditError(
+        section: DossierSection.guardians,
+        kind: DossierEditErrorKind.guardians,
+        failure: failure,
+      );
     }
     return DossierEditError(
       section: sent.first,

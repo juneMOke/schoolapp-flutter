@@ -4,6 +4,7 @@ import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/d
 import 'package:school_app_flutter/features/enrollment/dossier/domain/repositories/dossier_repository.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_dao_support.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/models/enrollment_local_models.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_parent.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 
 /// Traduit un [DossierEdit] en colonnes, avec la **même normalisation** que
@@ -98,11 +99,26 @@ abstract final class DossierEditColumns {
   }
 
   /// R-D3 : un numéro de tuteur saisi mais incomplet. `null` si tout va.
-  static String? guardianPhoneIssue(DossierEdit edit) {
+  ///
+  /// Même règle que le formulaire (`ParentItemValue.isPhoneAcceptable`) : un
+  /// numéro HÉRITÉ inchangé de la fiche [stored] passe, même incomplet — sans
+  /// quoi un ancien numéro bloquerait tout enregistrement des tuteurs.
+  static String? guardianPhoneIssue(
+    DossierEdit edit, {
+    Iterable<LocalParent> stored = const [],
+  }) {
     if (!edit.sections.contains(DossierSection.guardians)) return null;
+    final inherited = {
+      for (final s in stored)
+        s.id: {
+          for (final phone in [?s.phoneNumber, ...s.secondaryPhones])
+            phone.trim(),
+        },
+    };
     for (final p in edit.guardians) {
       for (final phone in [?p.phoneNumber, ...p.secondaryPhones]) {
         if (phone.trim().isEmpty) continue;
+        if (inherited[p.id]?.contains(phone.trim()) ?? false) continue;
         if (!PhoneNumberFormat.isCompleteE164(phone)) {
           return 'Numéro de tuteur incomplet : $phone';
         }

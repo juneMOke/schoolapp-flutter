@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/relationship_type.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_detail.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_parent.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_stepper_flow_bloc.dart';
@@ -14,8 +15,9 @@ import 'package:school_app_flutter/features/student/domain/entities/parent_summa
 /// Section 4 en modification : l'étape Tuteurs v1, comme dans l'assistant
 /// (recherche d'un parent connu, nouveau tuteur, numéros R-D2 / R-D3,
 /// tuteur principal). Elle n'écrit rien elle-même : ses tuteurs sont remis
-/// au cubit du dossier, qui les enregistre avec la section. Aucun tuteur ne
-/// se retire (le serveur ne détache pas, contrat F3). Sans tuteur, une
+/// au cubit du dossier, qui les relit à l'écran à chaque « Enregistrer ».
+/// Aucun tuteur enregistré ne se retire (le serveur ne détache pas, contrat
+/// F3) ; une carte commencée ici, oui. Sans tuteur, une
 /// carte vierge s'ouvre avec « Rattacher un parent existant » · « Saisir un
 /// nouveau tuteur ».
 class DossierGuardiansForm extends StatefulWidget {
@@ -35,6 +37,7 @@ class _DossierGuardiansFormState extends State<DossierGuardiansForm> {
       .map(_summaryOf)
       .toList(growable: false);
   final _controller = EnrollmentStepSubmitController();
+  final _step = GlobalKey<GuardianInfoStepState>();
   final _flow = EnrollmentStepperFlowBloc(
     totalSteps: 1,
     initialStepStates: const {
@@ -45,14 +48,26 @@ class _DossierGuardiansFormState extends State<DossierGuardiansForm> {
   @override
   void initState() {
     super.initState();
-    _cubit.bindGuardians(_controller.submitForm);
+    _cubit.bindGuardians(_pull);
   }
 
   @override
   void dispose() {
-    _cubit.bindGuardians(null);
+    _cubit.unbindGuardians(_pull);
     _flow.close();
     super.dispose();
+  }
+
+  /// La saisie à l'écran ; non touchée, aucun tuteur à réécrire.
+  DossierGuardiansReport _pull() {
+    final step = _step.currentState;
+    if (step == null) return _cubit.state.guardians;
+    final snapshot = step.snapshot(revealIssues: true);
+    return DossierGuardiansReport(
+      valid: snapshot.valid,
+      dirty: snapshot.touched,
+      drafts: snapshot.touched ? snapshot.drafts : null,
+    );
   }
 
   void _onFlow(EnrollmentStepperFlowState flow) {
@@ -66,6 +81,7 @@ class _DossierGuardiansFormState extends State<DossierGuardiansForm> {
     child: BlocListener<EnrollmentStepperFlowBloc, EnrollmentStepperFlowState>(
       listener: (_, flow) => _onFlow(flow),
       child: GuardianInfoStep(
+        key: _step,
         parentDetails: _initial,
         studentId: widget.detail.student.id,
         enrollmentId: widget.detail.enrollment.id,
