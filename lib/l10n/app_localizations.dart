@@ -50697,6 +50697,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Requested class'**
   String get pdTargetEyebrowNoYear;
+
+  /// No description provided for @pdEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing'**
+  String get pdEditing;
+
+  /// No description provided for @pdEditOthersReadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The other sections stay readable.'**
+  String get pdEditOthersReadable;
+
+  /// No description provided for @pdEditAllTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'All sections are saved together, at the bottom of the screen.'**
+  String get pdEditAllTogether;
+
+  /// No description provided for @pdSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get pdSave;
+
+  /// No description provided for @pdSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get pdSaving;
+
+  /// No description provided for @pdEditBarCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing the file: {count, plural, =1{1 section open} other{{count} sections open}}'**
+  String pdEditBarCount(int count);
+
+  /// No description provided for @pdSaveAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get pdSaveAll;
+
+  /// No description provided for @pdSectionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Section “{section}” saved.'**
+  String pdSectionSaved(String section);
+
+  /// No description provided for @pdAllSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved.'**
+  String get pdAllSaved;
+
+  /// No description provided for @pdLeaveEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Student file · editing'**
+  String get pdLeaveEyebrow;
+
+  /// No description provided for @pdLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get pdLeaveTitle;
+
+  /// No description provided for @pdLeaveCancelOneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this change?'**
+  String get pdLeaveCancelOneTitle;
+
+  /// No description provided for @pdLeaveCancelAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the changes?'**
+  String get pdLeaveCancelAllTitle;
+
+  /// No description provided for @pdLeaveLead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A section was changed without being saved.} other{{count} sections were changed without being saved.}}'**
+  String pdLeaveLead(int count);
+
+  /// No description provided for @pdLeaveLost.
+  ///
+  /// In en, this message translates to:
+  /// **'If you leave, these changes are lost and the file stays as it was.'**
+  String get pdLeaveLost;
+
+  /// No description provided for @pdLeaveKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'To keep them, go back and click “Save”.'**
+  String get pdLeaveKeep;
+
+  /// No description provided for @pdLeaveStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get pdLeaveStay;
+
+  /// No description provided for @pdLeaveDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving'**
+  String get pdLeaveDiscard;
+
+  /// No description provided for @pdSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving did not go through; your input is kept.'**
+  String get pdSaveFailed;
+
+  /// No description provided for @pdGuardiansError.
+  ///
+  /// In en, this message translates to:
+  /// **'A number is incomplete or already used by another parent.'**
+  String get pdGuardiansError;
+
+  /// No description provided for @pdTargetLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The class is changed from “Change class”.'**
+  String get pdTargetLocked;
 }
 
 class _AppLocalizationsDelegate

@@ -33647,4 +33647,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdTargetEyebrowNoYear => 'Requested class';
+
+  @override
+  String get pdEditing => 'Editing';
+
+  @override
+  String get pdEditOthersReadable => 'The other sections stay readable.';
+
+  @override
+  String get pdEditAllTogether =>
+      'All sections are saved together, at the bottom of the screen.';
+
+  @override
+  String get pdSave => 'Save';
+
+  @override
+  String get pdSaving => 'Saving…';
+
+  @override
+  String pdEditBarCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections open',
+      one: '1 section open',
+    );
+    return 'Editing the file: $_temp0';
+  }
+
+  @override
+  String get pdSaveAll => 'Save changes';
+
+  @override
+  String pdSectionSaved(String section) {
+    return 'Section “$section” saved.';
+  }
+
+  @override
+  String get pdAllSaved => 'Changes saved.';
+
+  @override
+  String get pdLeaveEyebrow => 'Student file · editing';
+
+  @override
+  String get pdLeaveTitle => 'Leave without saving?';
+
+  @override
+  String get pdLeaveCancelOneTitle => 'Cancel this change?';
+
+  @override
+  String get pdLeaveCancelAllTitle => 'Cancel the changes?';
+
+  @override
+  String pdLeaveLead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections were changed without being saved.',
+      one: 'A section was changed without being saved.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdLeaveLost =>
+      'If you leave, these changes are lost and the file stays as it was.';
+
+  @override
+  String get pdLeaveKeep => 'To keep them, go back and click “Save”.';
+
+  @override
+  String get pdLeaveStay => 'Keep editing';
+
+  @override
+  String get pdLeaveDiscard => 'Leave without saving';
+
+  @override
+  String get pdSaveFailed => 'Saving did not go through; your input is kept.';
+
+  @override
+  String get pdGuardiansError =>
+      'A number is incomplete or already used by another parent.';
+
+  @override
+  String get pdTargetLocked => 'The class is changed from “Change class”.';
 }

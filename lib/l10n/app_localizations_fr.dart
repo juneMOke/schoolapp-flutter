@@ -33885,4 +33885,92 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pdTargetEyebrowNoYear => 'Classe demandée';
+
+  @override
+  String get pdEditing => 'En modification';
+
+  @override
+  String get pdEditOthersReadable =>
+      'Les autres sections restent consultables.';
+
+  @override
+  String get pdEditAllTogether =>
+      'Toutes les sections s’enregistrent ensemble, en bas de l’écran.';
+
+  @override
+  String get pdSave => 'Enregistrer';
+
+  @override
+  String get pdSaving => 'Enregistrement…';
+
+  @override
+  String pdEditBarCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections ouvertes',
+      one: '1 section ouverte',
+    );
+    return 'Modification du dossier : $_temp0';
+  }
+
+  @override
+  String get pdSaveAll => 'Enregistrer les modifications';
+
+  @override
+  String pdSectionSaved(String section) {
+    return 'Section « $section » enregistrée.';
+  }
+
+  @override
+  String get pdAllSaved => 'Modifications enregistrées.';
+
+  @override
+  String get pdLeaveEyebrow => 'Dossier de l’élève · modification';
+
+  @override
+  String get pdLeaveTitle => 'Quitter sans enregistrer ?';
+
+  @override
+  String get pdLeaveCancelOneTitle => 'Annuler cette modification ?';
+
+  @override
+  String get pdLeaveCancelAllTitle => 'Annuler les modifications ?';
+
+  @override
+  String pdLeaveLead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections ont été modifiées sans être enregistrées.',
+      one: 'Une section a été modifiée sans être enregistrée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdLeaveLost =>
+      'Si vous quittez, ces changements sont perdus et le dossier reste tel qu’il était.';
+
+  @override
+  String get pdLeaveKeep =>
+      'Pour les garder, revenez et cliquez sur « Enregistrer ».';
+
+  @override
+  String get pdLeaveStay => 'Continuer la modification';
+
+  @override
+  String get pdLeaveDiscard => 'Quitter sans enregistrer';
+
+  @override
+  String get pdSaveFailed =>
+      'L’enregistrement n’a pas abouti ; votre saisie est gardée.';
+
+  @override
+  String get pdGuardiansError =>
+      'Un numéro est incomplet ou déjà utilisé par un autre parent.';
+
+  @override
+  String get pdTargetLocked =>
+      'La classe se change depuis « Changer de classe ».';
 }
