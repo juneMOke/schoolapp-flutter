@@ -3,6 +3,19 @@ import 'package:school_app_flutter/features/enrollment/domain/entities/student_d
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_detail.dart';
 
+/// Refus serveur connus d'un enregistrement du dossier, rangés tels quels
+/// dans `DossierView.syncError` (l'écran les traduit).
+abstract final class DossierRefusal {
+  /// 422 : « Première scolarisation » cochée avec une année précédente
+  /// remplie (contrat §3.3) — refus définitif, « à corriger ».
+  static const String firstSchoolingWithPreviousYear =
+      'FIRST_SCHOOLING_WITH_PREVIOUS_YEAR';
+
+  /// Les codes que l'écran sait dire ; un autre refus garde le message du
+  /// serveur.
+  static const Set<String> known = {firstSchoolingWithPreviousYear};
+}
+
 /// Les six sections du dossier, dans l'ordre de l'écran (R4). [wire] est le
 /// code du journal serveur (`enrollment_dossier_events.sections`, contrat
 /// §2.3) ; pièces et frais n'y entrent pas.
@@ -135,6 +148,11 @@ enum DossierFeeState { paid, partial, unpaid }
 class DossierFeeLine extends Equatable {
   final String chargeId;
   final String label;
+
+  /// La nature et le code de tarif : de quoi nommer la ligne comme partout
+  /// ailleurs (`feeDesignation`, nommage des créances).
+  final String feeCode;
+  final String? feeTariffCode;
   final String currency;
   final int expectedCents;
   final int paidCents;
@@ -142,6 +160,8 @@ class DossierFeeLine extends Equatable {
   const DossierFeeLine({
     required this.chargeId,
     required this.label,
+    this.feeCode = '',
+    this.feeTariffCode,
     required this.currency,
     required this.expectedCents,
     required this.paidCents,
@@ -160,6 +180,8 @@ class DossierFeeLine extends Equatable {
   List<Object?> get props => [
     chargeId,
     label,
+    feeCode,
+    feeTariffCode,
     currency,
     expectedCents,
     paidCents,
@@ -288,6 +310,9 @@ class DossierView extends Equatable {
   /// Bulletins attendus (Q8 : « Bulletins : n sur N »).
   final int reportCardsExpected;
 
+  /// Bulletins reçus parmi les attendus (classes couvertes, par `levelKey`).
+  final int reportCardsFilled;
+
   final bool hasPhoto;
   final DossierSuspension? suspension;
   final List<DossierHistoryEntry> history;
@@ -307,6 +332,7 @@ class DossierView extends Equatable {
     this.fees = const DossierFees(),
     this.attachments = const [],
     this.reportCardsExpected = 0,
+    this.reportCardsFilled = 0,
     this.hasPhoto = false,
     this.suspension,
     this.history = const [],
@@ -327,6 +353,7 @@ class DossierView extends Equatable {
     fees,
     attachments,
     reportCardsExpected,
+    reportCardsFilled,
     hasPhoto,
     suspension,
     history,

@@ -15490,5 +15490,7 @@
   "pdSyncError": "Refused by the server — to correct",
   "pdLoading": "Opening the file…",
   "pdLoadFailed": "The file cannot be opened",
-  "pdLoadFailedHint": "Try again; if it still does not open, contact the administrator."
+  "pdLoadFailedHint": "Try again; if it still does not open, contact the administrator.",
+  "dossierRefusalFirstSchooling": "“First schooling” is ticked while the previous year is filled in: choose one or the other, then save.",
+  "pdTargetEyebrowNoYear": "Requested class"
 }

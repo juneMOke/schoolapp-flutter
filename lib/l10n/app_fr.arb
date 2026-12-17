@@ -15543,5 +15543,7 @@
   "pdSyncError": "Refusé par le serveur — à corriger",
   "pdLoading": "Ouverture du dossier…",
   "pdLoadFailed": "Le dossier ne s’ouvre pas",
-  "pdLoadFailedHint": "Réessayez ; s’il ne s’ouvre toujours pas, contactez l’administrateur."
+  "pdLoadFailedHint": "Réessayez ; s’il ne s’ouvre toujours pas, contactez l’administrateur.",
+  "dossierRefusalFirstSchooling": "« Première scolarisation » est cochée alors que l’année précédente est remplie : choisissez l’un ou l’autre, puis enregistrez.",
+  "pdTargetEyebrowNoYear": "Classe demandée"
 }

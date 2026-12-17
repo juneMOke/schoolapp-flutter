@@ -33640,4 +33640,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pdLoadFailedHint =>
       'Try again; if it still does not open, contact the administrator.';
+
+  @override
+  String get dossierRefusalFirstSchooling =>
+      '“First schooling” is ticked while the previous year is filled in: choose one or the other, then save.';
+
+  @override
+  String get pdTargetEyebrowNoYear => 'Requested class';
 }

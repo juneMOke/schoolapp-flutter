@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/features/enrollment/domain/entities/review_note.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/dossier_view.dart';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -68,6 +69,10 @@ class EnrollmentOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
         response,
         enrollmentId: entry.aggregateId,
         nowMs: _now(),
+        // Garde de course (Dossier v2) : un enregistrement plus récent a pu
+        // remplacer l'entrée pendant l'envoi.
+        entryId: entry.id,
+        entryCreatedAt: entry.createdAt,
       );
       return const OutboxDispatchResult.acked();
     } on DioException catch (e) {
@@ -114,6 +119,8 @@ class EnrollmentOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
             entry.aggregateId,
             message,
             nowMs: _now(),
+            entryId: entry.id,
+            entryCreatedAt: entry.createdAt,
           );
         }
         return OutboxDispatchResult.failed(message);
@@ -153,6 +160,11 @@ class EnrollmentOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
   /// portent un) : un refus définitif doit toujours dire pourquoi.
   String? _validationMessage(DioException e) {
     final data = e.response?.data;
+    // Un refus que l'écran sait traduire garde son code, jamais la phrase
+    // du serveur (Dossier v2 : `FIRST_SCHOOLING_WITH_PREVIOUS_YEAR`).
+    if (data is Map && DossierRefusal.known.contains(data['detailCode'])) {
+      return data['detailCode'] as String;
+    }
     if (data is Map && data['message'] is String) {
       return data['message'] as String;
     }

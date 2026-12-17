@@ -50685,6 +50685,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again; if it still does not open, contact the administrator.'**
   String get pdLoadFailedHint;
+
+  /// No description provided for @dossierRefusalFirstSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'“First schooling” is ticked while the previous year is filled in: choose one or the other, then save.'**
+  String get dossierRefusalFirstSchooling;
+
+  /// No description provided for @pdTargetEyebrowNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested class'**
+  String get pdTargetEyebrowNoYear;
 }
 
 class _AppLocalizationsDelegate

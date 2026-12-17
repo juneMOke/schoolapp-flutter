@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/review_note.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_dao_support.dart';
@@ -17,14 +18,23 @@ class EnrollmentAckDao {
   /// matricule, parent provisoire→canonique dans `parents` ET
   /// `student_parent`, document PROV→DEFINITIVE, sync_status=SYNCED.
   /// [enrollmentId] = id client poussé (corrélation ; absent du corps de réponse).
+  ///
+  /// [entryId] / [entryCreatedAt] : l'entrée d'outbox qui vient de partir.
+  /// Si un enregistrement plus récent l'a remplacée pendant l'envoi (même id,
+  /// autre `created_at`, Dossier v2), le dossier **reste** `PENDING_SYNC` :
+  /// la saisie qu'il porte n'est pas encore au serveur. Le reste de l'accusé
+  /// (matricule, remap des tuteurs, créances) s'applique.
   Future<void> applyEnrollmentAck(
     EnrollmentAggregateResponse response, {
     required String enrollmentId,
     required int nowMs,
+    String? entryId,
+    int? entryCreatedAt,
   }) async {
     await _db.transaction((txn) async {
+      final superseded = await supersededIn(txn, entryId, entryCreatedAt);
       // Élève : matricule + SYNCED.
-      await _studentAck(txn, enrollmentId, response, nowMs);
+      await _studentAck(txn, enrollmentId, response, nowMs, superseded);
 
       // Parents : remap provisoire → canonique dans parents ET student_parent.
       await _parentAck(response, txn, nowMs);
@@ -33,7 +43,7 @@ class EnrollmentAckDao {
       await _documentAck(response, txn, enrollmentId);
 
       // Inscription : SYNCED (+ code / statut serveur).
-      await _enrollmentAck(txn, nowMs, response, enrollmentId);
+      await _enrollmentAck(txn, nowMs, response, enrollmentId, superseded);
 
       // Réductions réellement gravées (ADR-021 V1).
       await _reductionAck(txn, nowMs, response, enrollmentId);
@@ -148,13 +158,18 @@ class EnrollmentAckDao {
     int nowMs,
     EnrollmentAggregateResponse response,
     String enrollmentId,
+    bool superseded,
   ) async {
     await txn.update(
       'enrollments',
       {
-        'sync_status': SyncState.synced.dbValue,
+        if (!superseded) ...{
+          'sync_status': SyncState.synced.dbValue,
+          'sync_error': null,
+          // Les sections enregistrées sont au serveur : le journal les dira.
+          'dossier_pending_sections': null,
+        },
         'synced_at': nowMs,
-        'sync_error': null,
         if (response.enrollment.enrollmentCode != null)
           'enrollment_code': response.enrollment.enrollmentCode,
         if (response.enrollment.status != null)
@@ -269,6 +284,7 @@ class EnrollmentAckDao {
     String enrollmentId,
     EnrollmentAggregateResponse response,
     int nowMs,
+    bool superseded,
   ) async {
     final rows = await txn.query(
       'enrollments',
@@ -289,7 +305,7 @@ class EnrollmentAckDao {
         // personne ne le relisait — contrairement au matricule juste au-dessus,
         // qui remonte jusqu'au ticket imprimé. Une colonne restée NULL, c'est
         // exactement l'état voulu.
-        'sync_status': SyncState.synced.dbValue,
+        if (!superseded) 'sync_status': SyncState.synced.dbValue,
         'synced_at': nowMs,
       },
       where: 'id = ?',
@@ -316,14 +332,40 @@ class EnrollmentAckDao {
     );
   }
 
+  /// L'entrée [entryId] poussée à [entryCreatedAt] a-t-elle été remplacée
+  /// pendant l'envoi par un enregistrement plus récent, encore en file ?
+  /// Sans [entryId] (appelants historiques), jamais.
+  static Future<bool> supersededIn(
+    DatabaseExecutor txn,
+    String? entryId,
+    int? entryCreatedAt,
+  ) async {
+    if (entryId == null || entryCreatedAt == null) return false;
+    final rows = await txn.query(
+      OutboxDao.table,
+      columns: ['created_at'],
+      where: 'id = ? AND status = ?',
+      whereArgs: [entryId, OutboxStatus.pending.dbValue],
+      limit: 1,
+    );
+    return rows.isNotEmpty && rows.single['created_at'] != entryCreatedAt;
+  }
+
   /// Rejet de validation (HTTP 422) : passe l'inscription et son élève en
   /// SYNC_ERROR (terminal, non rejoué jusqu'à correction + re-push).
+  ///
+  /// [entryId] / [entryCreatedAt] : même garde que [applyEnrollmentAck] — un
+  /// refus de l'ancien envoi ne marque pas un dossier qu'un enregistrement
+  /// plus récent, encore en file, a déjà corrigé.
   Future<void> markEnrollmentSyncError(
     String enrollmentId,
     String message, {
     required int nowMs,
+    String? entryId,
+    int? entryCreatedAt,
   }) async {
     await _db.transaction((txn) async {
+      if (await supersededIn(txn, entryId, entryCreatedAt)) return;
       await txn.update(
         'enrollments',
         {

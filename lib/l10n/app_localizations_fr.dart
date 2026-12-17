@@ -33878,4 +33878,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get pdLoadFailedHint =>
       'Réessayez ; s’il ne s’ouvre toujours pas, contactez l’administrateur.';
+
+  @override
+  String get dossierRefusalFirstSchooling =>
+      '« Première scolarisation » est cochée alors que l’année précédente est remplie : choisissez l’un ou l’autre, puis enregistrez.';
+
+  @override
+  String get pdTargetEyebrowNoYear => 'Classe demandée';
 }
