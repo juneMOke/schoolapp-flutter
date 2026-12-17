@@ -255,16 +255,30 @@ class DossierAttachment extends Equatable {
   /// Bulletin : la classe qu'il couvre.
   final String? levelName;
 
+  /// Pour l'ouvrir (G6) : la nature et la taille du fichier gardé.
+  final String mimeType;
+  final int sizeBytes;
+
   const DossierAttachment({
     required this.id,
     required this.kind,
     required this.fileName,
     required this.state,
     this.levelName,
+    this.mimeType = '',
+    this.sizeBytes = 0,
   });
 
   @override
-  List<Object?> get props => [id, kind, fileName, state, levelName];
+  List<Object?> get props => [
+    id,
+    kind,
+    fileName,
+    state,
+    levelName,
+    mimeType,
+    sizeBytes,
+  ];
 }
 
 /// La désactivation en cours (Q5, B2) : depuis quand, pourquoi, par qui.

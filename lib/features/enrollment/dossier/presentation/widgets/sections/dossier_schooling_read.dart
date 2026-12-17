@@ -17,13 +17,21 @@ class DossierSchoolingRead extends StatelessWidget {
   final DossierFacts facts;
   final VoidCallback? onEdit;
 
-  const DossierSchoolingRead({super.key, required this.facts, this.onEdit});
+  /// « Changer de classe » (G3), posé dans l'encadré « Classe demandée ».
+  final Widget? targetAction;
+
+  const DossierSchoolingRead({
+    super.key,
+    required this.facts,
+    this.onEdit,
+    this.targetAction,
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final previous = _previous(l10n);
-    final target = DossierTargetBox(facts: facts);
+    final target = DossierTargetBox(facts: facts, action: targetAction);
     return LayoutBuilder(
       builder: (context, box) {
         if (!dossierWideCard(box.maxWidth)) {

@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/session_write_gate.dart';
@@ -17,16 +18,27 @@ class DossierRights {
   /// Fiche d'inscription (`editique.write` + `enrollment.read`).
   final bool canPrint;
 
+  /// Changer la classe (G3, `enrollment.level.correct`, hors session gelée).
+  final bool canChangeClass;
+
+  /// Prendre la photo (G5, `student.photo.write`, hors session gelée) : le
+  /// bandeau « Ajouter une photo » de la fiche.
+  final bool canPhoto;
+
   const DossierRights({
     required this.canEdit,
     required this.canSuspend,
     required this.canPrint,
+    this.canChangeClass = false,
+    this.canPhoto = false,
   });
 
   static const DossierRights all = DossierRights(
     canEdit: true,
     canSuspend: true,
     canPrint: true,
+    canChangeClass: true,
+    canPhoto: true,
   );
 
   static const DossierRights readOnly = DossierRights(
@@ -48,6 +60,12 @@ class DossierRights {
         Perm.editiqueWrite,
         Perm.enrollmentRead,
       ], requiresAll: true),
+      canChangeClass:
+          !frozen &&
+          PermissionGate.allowsAccess(context, kEnrollmentLevelCorrectAccess),
+      canPhoto:
+          !frozen &&
+          PermissionGate.allowsAccess(context, kStudentPhotoWriteAccess),
     );
   }
 }

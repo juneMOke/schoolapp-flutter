@@ -95,6 +95,8 @@ class DossierViewLoader {
             fileName: d.fileName ?? '',
             state: d.state,
             levelName: d.level?.levelName,
+            mimeType: d.mimeType,
+            sizeBytes: d.sizeBytes,
           ),
       ],
       reportCardsExpected: levels.length,

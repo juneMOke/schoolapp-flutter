@@ -35,11 +35,13 @@ class DossierLayout {
       DossierLayout.of(MediaQuery.sizeOf(context));
 }
 
-/// Colonnes d'une grille de champs selon la largeur de la carte (Q10) :
-/// 3 dès 640, sinon 2 — les maquettes 360 (texte ×1,3 compris) gardent deux
-/// colonnes : elles priment sur Q10 (« une sous 560 »).
+/// Colonnes d'une grille de champs selon la largeur de la carte (Q10,
+/// décision du 17/12) : une sous 560, deux jusqu'au seuil de trois de
+/// l'assistant (640), trois au-delà — en lecture comme en modification.
 int dossierFieldColumns(double cardWidth) =>
-    cardWidth >= AppBreakpoints.asstFormGridThreeColMin ? 3 : 2;
+    cardWidth >= AppBreakpoints.asstFormGridThreeColMin
+    ? 3
+    : (cardWidth >= AppBreakpoints.formGridTwoColMin ? 2 : 1);
 
 /// Carte assez large pour poser côte à côte (scolarité, pièces, frais).
 bool dossierWideCard(double cardWidth) =>

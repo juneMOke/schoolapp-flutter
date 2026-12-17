@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/components/avatars/person_photo_avatar.dart';
+import 'package:school_app_flutter/core/components/avatars/person_photo_source.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -55,20 +56,44 @@ class DossierPhoto extends StatelessWidget {
     return _PhotoArrival(child: photo);
   }
 
+  /// G5 : sans photo, la prendre ; avec, la recadrer (comme en v1). La
+  /// présence se lit sur la clé de la photo, qui suit l'arrivée d'une prise.
   Widget _tappable(BuildContext context, Widget frame) {
+    final key = PersonPhotoScope.maybeOf(context)?.photoKeyOf(studentId);
+    if (key == null) return _tap(context, frame, hasPhoto: false);
+    return ValueListenableBuilder<String?>(
+      valueListenable: key,
+      builder: (context, value, _) =>
+          _tap(context, frame, hasPhoto: value != null),
+    );
+  }
+
+  Widget _tap(BuildContext context, Widget frame, {required bool hasPhoto}) {
     final l10n = AppLocalizations.of(context)!;
+    final label = hasPhoto
+        ? l10n.studentFilePhotoChange
+        : l10n.studentFilePhotoAdd;
     return Semantics(
       button: true,
-      label: l10n.studentFilePhotoAdd,
+      label: label,
       excludeSemantics: true,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(PdDim.photoRadius),
-        onTap: () => StudentPhotoLauncher.capture(
-          context,
-          studentId: studentId,
-          studentName: studentName,
+      child: Tooltip(
+        message: label,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(PdDim.photoRadius),
+          onTap: () => hasPhoto
+              ? StudentPhotoLauncher.recrop(
+                  context,
+                  studentId: studentId,
+                  studentName: studentName,
+                )
+              : StudentPhotoLauncher.capture(
+                  context,
+                  studentId: studentId,
+                  studentName: studentName,
+                ),
+          child: frame,
         ),
-        child: frame,
       ),
     );
   }

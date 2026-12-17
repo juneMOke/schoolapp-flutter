@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/dossier_view.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_dimensions.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/actions/dossier_class_change.dart';
 
 /// Les gestes du dossier, déjà filtrés par les droits : un geste `null` n'est
 /// pas offert (bouton absent). Le lot « modification » branche [onEdit] et
@@ -36,6 +37,10 @@ class DossierActions {
   /// « Réessayer » sous « Barème non disponible ».
   final VoidCallback? onRetryFees;
 
+  /// « Changer de classe » (G3, Q7) — `enrollment.level.correct` ; `null`
+  /// sans le droit ou sans classe au dossier.
+  final DossierClassChange? classChange;
+
   const DossierActions({
     this.onEdit,
     this.onEditAll,
@@ -45,6 +50,7 @@ class DossierActions {
     this.onReactivate,
     this.onOpenAttachment,
     this.onRetryFees,
+    this.classChange,
   });
 }
 
@@ -54,7 +60,9 @@ class DossierOutlineButton extends StatelessWidget {
   final String? label;
   final String semanticLabel;
   final IconData icon;
-  final VoidCallback onTap;
+
+  /// `null` : bouton éteint (une correction de classe en cours).
+  final VoidCallback? onTap;
 
   const DossierOutlineButton({
     super.key,
@@ -83,6 +91,7 @@ class DossierOutlineButton extends StatelessWidget {
     );
     return Semantics(
       button: true,
+      enabled: onTap != null,
       label: semanticLabel,
       excludeSemantics: true,
       child: label == null

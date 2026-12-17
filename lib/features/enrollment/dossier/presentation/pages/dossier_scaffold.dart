@@ -78,7 +78,7 @@ class DossierScaffold extends StatelessWidget {
           );
     final actions = facts == null
         ? const DossierActions()
-        : _actions(context, facts);
+        : _actions(context, facts, year);
     final print = actions.onPrint;
     final Widget body = switch (state.phase) {
       DossierPhase.loading =>
@@ -138,7 +138,11 @@ class DossierScaffold extends StatelessWidget {
     );
   }
 
-  DossierActions _actions(BuildContext context, DossierFacts facts) {
+  DossierActions _actions(
+    BuildContext context,
+    DossierFacts facts,
+    AcademicYearContext? year,
+  ) {
     final rights = this.rights ?? DossierRights.of(context);
     final gestures = DossierGestures(context, facts, onDone: onRetry);
     final suspended = facts.view.isSuspended;
@@ -146,7 +150,11 @@ class DossierScaffold extends StatelessWidget {
       onEdit: rights.canEdit ? onEdit : null,
       onEditAll: rights.canEdit ? onEditAll : null,
       onGap: rights.canEdit ? onGap : null,
-      onPrint: rights.canPrint ? gestures.printSheet : null,
+      onPrint: rights.canPrint
+          ? () => gestures.printSheet(canPhoto: rights.canPhoto)
+          : null,
+      onOpenAttachment: gestures.openAttachment,
+      classChange: rights.canChangeClass ? gestures.classChange(year) : null,
       onDeactivate: rights.canSuspend && !suspended
           ? gestures.deactivate
           : null,

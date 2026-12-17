@@ -3,6 +3,7 @@ import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/d
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_facts.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_look.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/actions/dossier_actions.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/actions/dossier_class_change.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_attachments_read.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_fees_read.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_guardians_read.dart';
@@ -37,6 +38,10 @@ List<Widget> dossierSectionCards(
     DossierSection.schooling => DossierSchoolingRead(
       facts: facts,
       onEdit: edit(s),
+      targetAction: switch (actions.classChange) {
+        final change? => DossierClassChangeButton(change: change),
+        null => null,
+      },
     ),
     DossierSection.guardians => DossierGuardiansRead(
       facts: facts,

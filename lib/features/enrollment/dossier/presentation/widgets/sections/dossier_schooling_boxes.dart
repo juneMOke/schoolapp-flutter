@@ -146,7 +146,10 @@ final _title = AppTypography.titleMedium.copyWith(
 class DossierTargetBox extends StatelessWidget {
   final DossierFacts facts;
 
-  const DossierTargetBox({super.key, required this.facts});
+  /// « Changer de classe » (G3), sous « Inscrit le … ».
+  final Widget? action;
+
+  const DossierTargetBox({super.key, required this.facts, this.action});
 
   @override
   Widget build(BuildContext context) {
@@ -183,6 +186,10 @@ class DossierTargetBox extends StatelessWidget {
           enrolled,
           style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
         ),
+        if (action case final action?) ...[
+          const SizedBox(height: AppSpacing.md),
+          Align(alignment: AlignmentDirectional.centerStart, child: action),
+        ],
       ],
     );
   }

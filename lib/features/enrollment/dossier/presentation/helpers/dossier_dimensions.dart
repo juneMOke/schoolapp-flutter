@@ -76,6 +76,19 @@ abstract final class PdDim {
   static const double hoverShadowBlur = 28;
   static const double editRestOpacity = 0.8;
 
+  // ── Modification (M2 à M4) ─────────────────────────────────────────────
+  /// M2 : le bord d'une section ouverte, à la teinte du bloc.
+  static const double editBorder = 1.5;
+
+  /// M3 : le message rouge tremble (−5, +5, −3).
+  static const List<double> shakeOffsets = [0, -5, 5, -3, 0];
+
+  /// M2 : la barre d'enregistrement monte du bas.
+  static const double barRise = 24;
+
+  /// Barre sombre « Modifier le dossier » : hauteur de la zone d'actions.
+  static const double editBarIcon = 18;
+
   /// Ombre au repos d'une carte.
   static const double restShadowY = 2;
   static const double restShadowBlur = 8;
