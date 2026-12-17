@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_row_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_overflow_text.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
@@ -319,6 +320,12 @@ class EteeloColumnTableRow extends StatefulWidget {
   /// voile de focus de l'`InkWell`, comme avant.
   final Color? focusOutline;
 
+  /// L'éclat de la ligne touchée par un geste ([EteeloRowFlash]) : la
+  /// couleur du geste, rejoué à chaque [flashTrigger]. `null` — le défaut —
+  /// : aucun.
+  final Color? flash;
+  final Object? flashTrigger;
+
   const EteeloColumnTableRow({
     super.key,
     required this.widths,
@@ -329,6 +336,8 @@ class EteeloColumnTableRow extends StatefulWidget {
     this.accent,
     this.hoverBackground,
     this.focusOutline,
+    this.flash,
+    this.flashTrigger,
   });
 
   /// Le style des chiffres d'une cellule : tabulaires, pour qu'ils
@@ -422,14 +431,21 @@ class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
             builder: (context, color, _) => material(color),
           )
         : material(background);
-    if (!hover) return row;
+    final flashed = widget.flash == null
+        ? row
+        : EteeloRowFlash(
+            color: widget.flash,
+            trigger: widget.flashTrigger,
+            child: row,
+          );
+    if (!hover) return flashed;
     return MouseRegion(
       cursor: widget.onTap != null
           ? SystemMouseCursors.click
           : MouseCursor.defer,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: EteeloColumnRowHover(hovered: lifted, child: row),
+      child: EteeloColumnRowHover(hovered: lifted, child: flashed),
     );
   }
 }

@@ -44,6 +44,11 @@ class AppColors {
   static const gestureDangerSoft = Color(0xFFFBEAE7);
   static const gestureShadow = Color(0x1F0F2233);
 
+  /// Le fond d'une ligne survolée d'un tableau de bord (M4) et sa forme
+  /// transparente, pour un fondu sans saut de teinte.
+  static const rowHoverWash = Color(0xFFF4F7FA);
+  static const rowHoverWashNone = Color(0x00F4F7FA);
+
   // Groupe 3 - couleurs fonctionnelles
   static const textPrimary = noirChaud;
   static const textSecondary = Color(0xFF5C5852);

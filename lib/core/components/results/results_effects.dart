@@ -244,6 +244,18 @@ class ResultsCascade extends StatefulWidget {
        rise = AppDimensions.listCascadeRise,
        curve = AppMotion.glide;
 
+  /// Une ligne d'un panneau qu'on déplie (Tableau de bord v2.1, M3) : elle
+  /// descend de 6 px en apparaissant, en 400 ms.
+  const ResultsCascade.drop({
+    super.key,
+    required this.index,
+    required this.child,
+    this.replayKey,
+  }) : stagger = AppMotion.listStagger,
+       duration = AppMotion.disclose,
+       rise = -AppDimensions.discloseRowDrop,
+       curve = AppMotion.glide;
+
   @override
   State<ResultsCascade> createState() => _ResultsCascadeState();
 }

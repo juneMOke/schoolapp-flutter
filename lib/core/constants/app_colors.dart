@@ -20,6 +20,8 @@ class AppColors {
   static const gestureInfoSoft = tokens.AppColors.gestureInfoSoft;
   static const gestureDangerSoft = tokens.AppColors.gestureDangerSoft;
   static const gestureShadow = tokens.AppColors.gestureShadow;
+  static const rowHoverWash = tokens.AppColors.rowHoverWash;
+  static const rowHoverWashNone = tokens.AppColors.rowHoverWashNone;
   static const textMuted = tokens.AppColors.textMuted;
   static const textOnDark = tokens.AppColors.textOnDark;
   static const surface = tokens.AppColors.surface;

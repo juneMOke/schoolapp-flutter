@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_session.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats/enrollment_dashboard_v1.dart';
@@ -35,6 +40,12 @@ class InsTdbPage extends StatefulWidget {
 
 class _InsTdbPageState extends State<InsTdbPage> {
   InsTdbAddress? _address;
+
+  /// Le tempo de la page : les chiffres défilent au premier affichage de la
+  /// session seulement (Q12).
+  final DashboardMotion _motion = DashboardMotion.v21.copyWith(
+    figuresMove: InsTdbSession.firstShow(),
+  );
 
   /// La dernière écriture de l'adresse vient d'une correction de l'écran :
   /// elle remplace l'entrée d'historique (Précédent ne ramène pas le filtre
@@ -143,50 +154,63 @@ class _InsTdbPageState extends State<InsTdbPage> {
         onLocation: (values) => _apply(InsTdbAddress.fromParams(values)),
         child: PageRefreshScope(
           onRefresh: () => _load(force: true),
-          child: AppPageBackground(
-            width: PageContentWidth.wide,
-            scrollable: true,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final layout = InsTdbBannerLayout.of(
-                  receivedWidth: constraints.maxWidth,
-                  windowHeight: MediaQuery.sizeOf(context).height,
-                );
-                final narrow =
-                    constraints.maxWidth < AppBreakpoints.detailCompactMax;
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    InsTdbHead(
-                      layout: layout,
-                      narrow: narrow,
-                      view: address.view,
-                      onView: _showView,
-                      onRetry: () => _load(force: true),
-                    ),
-                    const SizedBox(height: AppSpacing.sectionGap),
-                    InsTdbTabBody(
-                      address: address,
-                      narrow: narrow,
-                      onOpen: _open,
-                      onPeriod: (period) =>
-                          _apply(address.copyWith(period: period)),
-                      onRetryRhythm: () => context
-                          .read<EnrollmentRhythmCubit>()
-                          .select(address.period, force: true),
-                      onFilter: (filter) {
-                        _correcting = false;
-                        _apply(address.copyWith(students: filter));
-                      },
-                      onCorrect: (filter) {
-                        _correcting = true;
-                        _apply(address.copyWith(students: filter));
-                      },
-                      onReClass: (id) => _apply(address.copyWith(reClass: id)),
-                    ),
-                  ],
-                );
-              },
+          child: DashboardMotionScope(
+            motion: _motion,
+            child: AppPageBackground(
+              width: PageContentWidth.wide,
+              scrollable: true,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final layout = InsTdbBannerLayout.of(
+                    receivedWidth: constraints.maxWidth,
+                    windowHeight: MediaQuery.sizeOf(context).height,
+                  );
+                  final narrow =
+                      constraints.maxWidth < AppBreakpoints.detailCompactMax;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      InsTdbHead(
+                        layout: layout,
+                        narrow: narrow,
+                        view: address.view,
+                        onView: _showView,
+                        onRetry: () => _load(force: true),
+                      ),
+                      const SizedBox(height: AppSpacing.sectionGap),
+                      // Le contenu d'un onglet monte de 12 px en apparaissant,
+                      // pendant que le curseur glisse (M2).
+                      EteeloEntrance(
+                        key: ValueKey(address.view),
+                        index: 0,
+                        duration: AppMotion.tabContent,
+                        offsetY: AppDimensions.tabContentRise,
+                        curve: AppMotion.glide,
+                        child: InsTdbTabBody(
+                          address: address,
+                          narrow: narrow,
+                          onOpen: _open,
+                          onPeriod: (period) =>
+                              _apply(address.copyWith(period: period)),
+                          onRetryRhythm: () => context
+                              .read<EnrollmentRhythmCubit>()
+                              .select(address.period, force: true),
+                          onFilter: (filter) {
+                            _correcting = false;
+                            _apply(address.copyWith(students: filter));
+                          },
+                          onCorrect: (filter) {
+                            _correcting = true;
+                            _apply(address.copyWith(students: filter));
+                          },
+                          onReClass: (id) =>
+                              _apply(address.copyWith(reClass: id)),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),

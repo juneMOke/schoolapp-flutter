@@ -14,7 +14,8 @@ import 'package:school_app_flutter/features/enrollment/domain/entities/enrollmen
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/students/ins_tdb_students_cells.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-const int _litPercent = 10;
+/// La teinte du bouton œil.
+const int _eyePercent = 10;
 
 /// Le tableau de la liste nominative (E) : en-tête terre cuite clair,
 /// Élève · Classe · Type · Tuteur · Dossier · œil ; une carte par élève
@@ -25,11 +26,15 @@ class InsTdbStudentsTable extends StatelessWidget {
   final ValueChanged<StudentDirectoryRow> onOpen;
   final String? lit;
 
+  /// Change à chaque retour : l'éclat repart.
+  final Object? litTrigger;
+
   const InsTdbStudentsTable({
     super.key,
     required this.rows,
     required this.onOpen,
     this.lit,
+    this.litTrigger,
   });
 
   static const List<double?> _widths = [
@@ -92,9 +97,11 @@ class InsTdbStudentsTable extends StatelessWidget {
     );
     return EteeloColumnTableRow(
       onTap: openable ? () => onOpen(row) : null,
-      background: row.studentId == lit
-          ? DashboardTones.teinte(AppColors.insOcre, _litPercent)
-          : null,
+      // Survol : fond bleuté (M4) ; au retour de son dossier, la ligne
+      // s'éclaire en bleu puis s'estompe (M6).
+      hoverBackground: AppColors.rowHoverWash,
+      flash: row.studentId == lit ? AppColors.info : null,
+      flashTrigger: litTrigger,
       widths: _widths,
       cells: [
         Row(
@@ -157,7 +164,7 @@ class InsTdbStudentsTable extends StatelessWidget {
               style: IconButton.styleFrom(
                 backgroundColor: DashboardTones.teinte(
                   AppColors.bleuArdoise,
-                  _litPercent,
+                  _eyePercent,
                 ),
                 foregroundColor: AppColors.bleuArdoise,
               ),

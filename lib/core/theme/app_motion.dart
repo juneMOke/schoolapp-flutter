@@ -133,6 +133,30 @@ class AppMotion {
   /// Le message d'un geste reste affiché, puis sort (M7, Q11).
   static const Duration noticeHold = Duration(milliseconds: 2600);
 
+  // Tableaux de bord v2.1 (spec Inscriptions ▸ Tableau de bord §6.2, Q13 :
+  // « créer les jetons communs »).
+  /// Un chiffre qui défile, une jauge qui se remplit (M1).
+  static const Duration dashFigure = Duration(milliseconds: 900);
+
+  /// Les barres d'un tableau qui poussent (M1, 600-700 ms).
+  static const Duration dashBars = Duration(milliseconds: 650);
+
+  /// Un anneau, une courbe qui se tracent (M1).
+  static const Duration dashTrace = Duration(milliseconds: 1200);
+
+  /// Le premier panneau part après les fantômes (M1 : 140 ms + 60 ms par
+  /// panneau).
+  static const Duration dashPanelLead = Duration(milliseconds: 140);
+
+  /// Le curseur d'un onglet qui glisse, le contenu qui monte (M2).
+  static const Duration tabCursor = Duration(milliseconds: 380);
+  static const Duration tabContent = Duration(milliseconds: 450);
+
+  /// Un panneau qui s'ouvre ou se referme en hauteur, ses lignes qui
+  /// descendent ; le chevron qui tourne (M3).
+  static const Duration disclose = Duration(milliseconds: 400);
+  static const Duration chevronTurn = Duration(milliseconds: 300);
+
   /// Trajet doux, sans dépassement : cubic-bezier(.2, .75, .2, 1).
   static const Curve glide = Cubic(0.2, 0.75, 0.2, 1);
 

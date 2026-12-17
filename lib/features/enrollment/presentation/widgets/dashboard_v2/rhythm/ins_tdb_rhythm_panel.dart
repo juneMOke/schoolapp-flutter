@@ -166,6 +166,8 @@ class InsTdbRhythmPanel extends StatelessWidget {
             ),
           ),
         StackedBarLineChart(
+          // Survol ou toucher d'une barre : les autres pâlissent (M5).
+          dimOthersOnHover: true,
           slots: [
             for (final b in r.buckets)
               StackedBarLineSlot(

@@ -2777,4 +2777,18 @@ class AppDimensions {
   static const rowActionPressScale = 0.94;
   static const rowEyeHoverScale = 1.06;
   static const rowActionShadowY = 2.0;
+
+  // Tableaux de bord v2.1 (spec Inscriptions ▸ Tableau de bord §6.2).
+  /// Le contenu d'un onglet monte de 12 px (M2).
+  static const tabContentRise = 12.0;
+
+  /// Les lignes d'un panneau déplié descendent de 6 px (M3).
+  static const discloseRowDrop = 6.0;
+
+  /// La flèche d'une ligne survolée glisse de 4 px (M4).
+  static const rowArrowSlide = 4.0;
+  static const rowArrowIcon = 16.0;
+
+  /// Les autres barres d'un graphique pâlissent au survol (M5).
+  static const chartDimOpacity = 0.4;
 }
