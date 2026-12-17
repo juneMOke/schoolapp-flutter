@@ -19,9 +19,6 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// La teinte du bouton œil.
 const int _eyePercent = 10;
 
-/// La teinte de la ligne survolée.
-const int _hoverPercent = 8;
-
 /// Le tableau de la liste nominative (E) : en-tête terre cuite clair,
 /// Élève · Classe · Type · Tuteur · Dossier · œil ; une carte par élève
 /// sous 760 (Q6). Toucher un élève ouvre son dossier (I8) ; la ligne
@@ -102,13 +99,10 @@ class InsTdbStudentsTable extends StatelessWidget {
     );
     return EteeloColumnTableRow(
       onTap: openable ? () => onOpen(row) : null,
-      // Survol : fond terre cuite très pâle, comme la maquette animée (M4) ;
+      // Survol : fond chaud #FBF3EE, comme la maquette animée (M4) ;
       // au retour de son dossier, la ligne s'éclaire en bleu puis s'estompe
       // (M6).
-      hoverBackground: DashboardTones.teinte(
-        AppColors.terreCuite,
-        _hoverPercent,
-      ),
+      hoverBackground: AppColors.rowHoverWarm,
       flash: row.studentId == lit ? AppColors.info : null,
       flashTrigger: litTrigger,
       widths: _widths,

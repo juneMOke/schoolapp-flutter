@@ -47,6 +47,10 @@ class AppColors {
   /// Le fond d'une ligne survolée d'un tableau de bord (M4) et sa forme
   /// transparente, pour un fondu sans saut de teinte.
   static const rowHoverWash = Color(0xFFF4F7FA);
+
+  /// Fond chaud d'une ligne d'élève survolée (kit de mouvement, Première
+  /// inscription M3 : #FBF3EE).
+  static const rowHoverWarm = Color(0xFFFBF3EE);
   static const rowHoverWashNone = Color(0x00F4F7FA);
 
   // Groupe 3 - couleurs fonctionnelles

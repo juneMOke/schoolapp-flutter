@@ -18,9 +18,6 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_row_actions.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Le fond pêche d'une ligne survolée (M3).
-const int _hoverPercent = 10;
-
 /// La sélection vue du tableau : qui est coché, et les deux gestes.
 class FeCheck {
   final bool Function(FirstEnrollmentRow row) isSelected;
@@ -149,7 +146,7 @@ class FirstEnrollmentTable extends StatelessWidget {
     return EteeloColumnTableRow(
       // Survol de la maquette : la ligne prend la teinte pêche, l'œil se
       // remplit (FeRowActions).
-      hoverBackground: DashboardTones.teinte(AppColors.insOcre, _hoverPercent),
+      hoverBackground: AppColors.rowHoverWarm,
       // Un brouillon ne se reprend qu'avec le droit d'inscrire (U7).
       onTap: row.isDraft && !callbacks.canResume
           ? null
