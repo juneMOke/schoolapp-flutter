@@ -148,6 +148,11 @@ class AppMotion {
   /// panneau).
   static const Duration dashPanelLead = Duration(milliseconds: 140);
 
+  /// À l'arrivée sur la page, les panneaux attendent que le bandeau ait
+  /// presque fini de compter (maquette animée v2.1 : « À traiter » paraît
+  /// ≈ 600 ms après le bandeau).
+  static const Duration dashArrivalLead = Duration(milliseconds: 560);
+
   /// Le curseur d'un onglet qui glisse, le contenu qui monte (M2).
   static const Duration tabCursor = Duration(milliseconds: 380);
   static const Duration tabContent = Duration(milliseconds: 450);

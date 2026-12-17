@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
@@ -40,6 +41,9 @@ class InsTdbToProcessPanel extends StatefulWidget {
 class _InsTdbToProcessPanelState extends State<InsTdbToProcessPanel> {
   bool _missingOpen = false;
 
+  /// Les cartes sont arrivées : un pli qui les déplace ne les rejoue pas.
+  bool _arrived = false;
+
   static const _maxColumns = 3;
 
   @override
@@ -47,6 +51,7 @@ class _InsTdbToProcessPanelState extends State<InsTdbToProcessPanel> {
     final l10n = AppLocalizations.of(context)!;
     final points = insTdbPoints(widget.toProcess, drafts: widget.drafts);
     if (points.isEmpty) return _nothing(l10n);
+    _rank = {for (final (i, p) in points.indexed) p.kind: i};
     final red = points.any((p) => p.urgency == InsTdbUrgency.red);
     final tone = red ? DashboardSense.manquant : DashboardSense.attente;
     return ResultsPanel(
@@ -138,11 +143,22 @@ class _InsTdbToProcessPanelState extends State<InsTdbToProcessPanel> {
   }
 
   Widget _card(InsTdbPoint point, double width, AppLocalizations l10n) {
+    // À l'arrivée (M1), les cartes entrent l'une après l'autre.
+    return DashboardArrival(
+      key: ValueKey(point.kind),
+      index: _rank[point.kind] ?? 0,
+      enabled: !_arrived,
+      child: _pointCard(point, width, l10n),
+    );
+  }
+
+  Map<InsTdbPointKind, int> _rank = const {};
+
+  Widget _pointCard(InsTdbPoint point, double width, AppLocalizations l10n) {
     final look = InsTdbPointLook.of(point, widget.toProcess, l10n);
     final incomplete = point.kind == InsTdbPointKind.incomplete;
     final hasGaps = widget.toProcess.missing.any((m) => m.count > 0);
     return InsTdbPointCard(
-      key: ValueKey(point.kind),
       tone: insTdbTone(point.urgency),
       toneSoft: insTdbToneSoft(point.urgency),
       icon: look.icon,
@@ -158,7 +174,10 @@ class _InsTdbToProcessPanelState extends State<InsTdbToProcessPanel> {
               open: _missingOpen,
               missing: widget.toProcess.missing,
               incomplete: widget.toProcess.incompleteDossiers,
-              onToggle: (open) => setState(() => _missingOpen = open),
+              onToggle: (open) => setState(() {
+                _missingOpen = open;
+                _arrived = true;
+              }),
               onGap: _openGap,
             )
           : null,

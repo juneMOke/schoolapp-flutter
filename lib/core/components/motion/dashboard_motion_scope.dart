@@ -68,18 +68,19 @@ class DashboardMotion {
     panelLead: AppMotion.dashPanelLead,
   );
 
-  DashboardMotion copyWith({bool? figuresMove}) => DashboardMotion(
-    count: count,
-    gauge: gauge,
-    bars: bars,
-    ring: ring,
-    chart: chart,
-    panel: panel,
-    panelRise: panelRise,
-    panelCurve: panelCurve,
-    panelLead: panelLead,
-    figuresMove: figuresMove ?? this.figuresMove,
-  );
+  DashboardMotion copyWith({bool? figuresMove, Duration? panelLead}) =>
+      DashboardMotion(
+        count: count,
+        gauge: gauge,
+        bars: bars,
+        ring: ring,
+        chart: chart,
+        panel: panel,
+        panelRise: panelRise,
+        panelCurve: panelCurve,
+        panelLead: panelLead ?? this.panelLead,
+        figuresMove: figuresMove ?? this.figuresMove,
+      );
 
   static DashboardMotion of(BuildContext context) =>
       context

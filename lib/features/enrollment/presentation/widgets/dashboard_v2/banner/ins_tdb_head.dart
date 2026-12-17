@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
@@ -80,10 +82,16 @@ class InsTdbHead extends StatelessWidget {
               DashboardOfflineNote(message: _offline(context, overview)),
               const SizedBox(height: AppSpacing.md),
             ],
-            InsTdbBanner(
-              overview: overview,
-              layout: layout,
-              tabs: _tabs(context, overview),
+            // À l'arrivée (M1), le bandeau monte en fondu pendant que ses
+            // chiffres défilent.
+            DashboardArrival(
+              index: 0,
+              enabled: DashboardMotion.of(context).figuresMove,
+              child: InsTdbBanner(
+                overview: overview,
+                layout: layout,
+                tabs: _tabs(context, overview),
+              ),
             ),
           ],
         );

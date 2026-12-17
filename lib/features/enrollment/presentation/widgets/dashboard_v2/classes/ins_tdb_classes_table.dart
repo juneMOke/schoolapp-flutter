@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -56,45 +57,55 @@ class InsTdbClassesTable extends StatelessWidget {
       children: [
         _Header(layout: layout),
         const Divider(height: AppSpacing.md),
-        for (final cycle in table.cycles) ...[
-          InsTdbCycleBlock(
+        // À l'arrivée (M1), les lignes entrent l'une après l'autre.
+        for (final (rank, cycle) in table.cycles.indexed) ...[
+          DashboardArrival(
             key: ValueKey(cycle.cycleId),
-            layout: layout,
-            tone: cycleColorForCode(cycle.code ?? ''),
-            label: cycle.label,
-            meta: layout.compact
-                ? l10n.insTdbCycleClasses(cycle.classCount)
-                : l10n.insTdbCycleMeta(
-                    l10n.insTdbCycleClasses(cycle.classCount),
-                    cycle.percentOfSchool,
-                  ),
-            totals: cycle.totals,
-            classes: cycle.classes,
-            open: openCycles.contains(cycle.cycleId),
-            cycleScale: cycleScale,
-            classScale: classScale,
-            onToggle: () => onToggle(cycle.cycleId),
-            onClass: onClass,
+            index: rank,
+            child: InsTdbCycleBlock(
+              layout: layout,
+              tone: cycleColorForCode(cycle.code ?? ''),
+              label: cycle.label,
+              meta: layout.compact
+                  ? l10n.insTdbCycleClasses(cycle.classCount)
+                  : l10n.insTdbCycleMeta(
+                      l10n.insTdbCycleClasses(cycle.classCount),
+                      cycle.percentOfSchool,
+                    ),
+              totals: cycle.totals,
+              classes: cycle.classes,
+              open: openCycles.contains(cycle.cycleId),
+              cycleScale: cycleScale,
+              classScale: classScale,
+              onToggle: () => onToggle(cycle.cycleId),
+              onClass: onClass,
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
         ],
         if (unassigned != null) ...[
-          InsTdbCycleBlock(
-            layout: layout,
-            tone: AppColors.textMuted,
-            label: l10n.insTdbUnassigned,
-            meta: l10n.insTdbUnassignedHint,
-            totals: unassigned,
-            classes: const [],
-            open: false,
-            cycleScale: cycleScale,
-            classScale: classScale,
-            onToggle: null,
-            onClass: onClass,
+          DashboardArrival(
+            index: table.cycles.length,
+            child: InsTdbCycleBlock(
+              layout: layout,
+              tone: AppColors.textMuted,
+              label: l10n.insTdbUnassigned,
+              meta: l10n.insTdbUnassignedHint,
+              totals: unassigned,
+              classes: const [],
+              open: false,
+              cycleScale: cycleScale,
+              classScale: classScale,
+              onToggle: null,
+              onClass: onClass,
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        _SchoolTotal(layout: layout, counts: table.school),
+        DashboardArrival(
+          index: table.cycles.length + (unassigned == null ? 0 : 1),
+          child: _SchoolTotal(layout: layout, counts: table.school),
+        ),
       ],
     );
     return LayoutBuilder(
