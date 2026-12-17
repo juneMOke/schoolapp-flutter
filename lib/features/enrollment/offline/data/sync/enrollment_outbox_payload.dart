@@ -191,12 +191,13 @@ class EnrollmentPayload {
   /// palier v200 : l'heure de ces inscriptions reste inconnue.
   final String? recordedAt;
 
-  /// « Première scolarisation » (Q9, contrat §3.1) : **toujours** envoyé,
-  /// jamais nul (O3) — un `null` garderait au serveur la valeur rangée. Les
-  /// sept champs de l'année précédente sont alors vides (422
-  /// `FIRST_SCHOOLING_WITH_PREVIOUS_YEAR` sinon). Absent d'un payload écrit
-  /// avant le palier v203 : faux, la règle d'avant.
-  final bool firstSchooling;
+  /// « Première scolarisation » (Q9, contrat §3.1) : un payload neuf le
+  /// porte **toujours**, jamais nul (O3). Les sept champs de l'année
+  /// précédente sont alors vides (422 `FIRST_SCHOOLING_WITH_PREVIOUS_YEAR`
+  /// sinon). `null` = payload écrit avant le palier v203 : la clé est omise
+  /// de la requête, et le serveur garde la valeur rangée (§3.1) — y écrire
+  /// `false` effacerait un drapeau posé ailleurs.
+  final bool? firstSchooling;
 
   const EnrollmentPayload({
     required this.id,
@@ -220,7 +221,7 @@ class EnrollmentPayload {
     this.cancellationReason,
     this.reductionCodes = const [],
     this.recordedAt,
-    this.firstSchooling = false,
+    this.firstSchooling,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -249,7 +250,7 @@ class EnrollmentPayload {
     // aujourd'hui, ne connaît pas encore le champ.
     if (reductionCodes.isNotEmpty) 'reductionCodes': reductionCodes,
     'recordedAt': ?recordedAt,
-    'firstSchooling': firstSchooling,
+    'firstSchooling': ?firstSchooling,
   };
 
   factory EnrollmentPayload.fromJson(Map<String, dynamic> j) =>
@@ -291,7 +292,7 @@ class EnrollmentPayload {
             if (code is String) code,
         ],
         recordedAt: j['recordedAt'] as String?,
-        firstSchooling: (j['firstSchooling'] as bool?) ?? false,
+        firstSchooling: j['firstSchooling'] as bool?,
       );
 }
 

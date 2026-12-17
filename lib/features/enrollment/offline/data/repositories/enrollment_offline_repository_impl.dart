@@ -293,11 +293,18 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     final validated = validatedPreviousYear == null
         ? null
         : (validatedPreviousYear ? 1 : 0);
-    final anyPrevious = [
-      previousSchoolName,
-      previousAcademicYear,
-      previousSchoolLevelGroup,
-      previousSchoolLevel,
+    // Un champ vide (« » ou blancs) vaut absence : écrit `null`, il ne compte
+    // pas comme une année précédente saisie (sinon la réédition v1 d'un
+    // dossier « Première scolarisation » ferait tomber le drapeau).
+    final schoolName = _blankToNull(previousSchoolName);
+    final academicYear = _blankToNull(previousAcademicYear);
+    final levelGroup = _blankToNull(previousSchoolLevelGroup);
+    final level = _blankToNull(previousSchoolLevel);
+    final anyPrevious = <Object?>[
+      schoolName,
+      academicYear,
+      levelGroup,
+      level,
       previousRate,
       previousRank,
       validatedPreviousYear,
@@ -308,10 +315,10 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     return _draftDao.updateDraftEnrollmentColumns(
       enrollmentId,
       <String, Object?>{
-        'previous_school_name': previousSchoolName,
-        'previous_academic_year': previousAcademicYear,
-        'previous_school_level_group': previousSchoolLevelGroup,
-        'previous_school_level': previousSchoolLevel,
+        'previous_school_name': schoolName,
+        'previous_academic_year': academicYear,
+        'previous_school_level_group': levelGroup,
+        'previous_school_level': level,
         'previous_rate': previousRate,
         'previous_rank': previousRank,
         'validated_previous_year': validated,
@@ -703,4 +710,8 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       return Left(StorageFailure('Lecture locale impossible : $e'));
     }
   }
+
+  /// `null` pour une chaîne vide ou faite de blancs.
+  static String? _blankToNull(String? value) =>
+      value == null || value.trim().isEmpty ? null : value;
 }

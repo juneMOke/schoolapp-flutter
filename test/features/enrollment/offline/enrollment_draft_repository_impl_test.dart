@@ -601,6 +601,30 @@ void main() {
         );
         expect(columns.containsKey('first_schooling'), isFalse);
       });
+
+      // Réédition v1 d'un dossier « Première scolarisation » : l'étape renvoie
+      // des champs vides (« », blancs) — ce n'est pas une année saisie.
+      test('des champs vides ne font pas tomber le drapeau et s\'écrivent '
+          'à null', () async {
+        final columns = await columnsOf(
+          () => repo.saveDraftPreviousAcademic(
+            enrollmentId: 'e1',
+            previousSchoolName: '',
+            previousAcademicYear: '   ',
+            previousSchoolLevelGroup: '',
+            previousSchoolLevel: ' ',
+          ),
+        );
+        expect(columns.containsKey('first_schooling'), isFalse);
+        for (final column in const [
+          'previous_school_name',
+          'previous_academic_year',
+          'previous_school_level_group',
+          'previous_school_level',
+        ]) {
+          expect(columns[column], isNull, reason: column);
+        }
+      });
     });
 
     test('« ancien élève » s\'écrit en 0/1 quand il est déclaré', () async {

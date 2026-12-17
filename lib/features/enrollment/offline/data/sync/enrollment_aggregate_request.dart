@@ -55,8 +55,9 @@ class EnrollmentAggregateRequest {
         // L'instant du guichet (TDB v2, contrat §1) : omis quand inconnu, le
         // serveur range alors l'inscription en « heure inconnue ».
         'recordedAt': ?e.recordedAt,
-        // Q9 : toujours envoyé, jamais nul (O3).
-        'firstSchooling': e.firstSchooling,
+        // Q9 : toujours porté par un payload neuf (O3) ; omis pour un payload
+        // d'avant v203, et le serveur garde alors la valeur rangée (§3.1).
+        'firstSchooling': ?e.firstSchooling,
       },
       'student': <String, dynamic>{
         'id': s.id,
