@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/dossier_view.dart';
@@ -38,9 +39,11 @@ class DossierEditFlow {
   /// « Modifier » d'une section, ligne « À compléter » (I1, I4). Une autre
   /// section ouverte seule et modifiée demande d'abord.
   Future<void> open(DossierSection section) async {
+    if (_s.saving) return;
     final other = _s.single;
     if (other != null && other != section && _s.dirty.contains(other)) {
       if (!await ask(DossierLeaveKind.cancelOne, [other])) return;
+      if (_s.saving) return;
       cubit.cancel(other);
     }
     cubit.open(section);
@@ -49,12 +52,14 @@ class DossierEditFlow {
 
   /// « Modifier le dossier » (I3).
   void openAll() {
+    if (_s.saving) return;
     cubit.openAll();
     _syncAddress();
   }
 
   /// « Annuler » d'une section (I2, R8).
   Future<void> cancel(DossierSection section) async {
+    if (_s.saving) return;
     if (_s.dirty.contains(section) &&
         !await ask(DossierLeaveKind.cancelOne, [section])) {
       return;
@@ -65,6 +70,7 @@ class DossierEditFlow {
 
   /// « Annuler » de la barre sombre (R6, R8).
   Future<void> cancelAll() async {
+    if (_s.saving) return;
     if (_s.hasChanges && !await ask(DossierLeaveKind.cancelAll, _s.dirty)) {
       return;
     }
@@ -113,16 +119,32 @@ class DossierEditFlow {
     );
   }
 
+  /// La dernière adresse écrite dans le navigateur.
+  String? _shown;
+
   /// Q2 : la section ouverte seule tient dans l'adresse (`?section=`) ; un
-  /// rafraîchissement la rouvre. L'adresse est remplacée, jamais empilée.
+  /// rafraîchissement la rouvre. Seule l'adresse du navigateur change,
+  /// remplacée, jamais empilée : un `replace` du routeur abandonnerait
+  /// l'attente du `push` qui a ouvert le dossier (go_router 17 lui donne une
+  /// nouvelle complétion) — la liste ne se relirait plus au retour.
   void _syncAddress() {
     final context = _context();
     if (!context.mounted) return;
     final router = GoRouter.maybeOf(context);
     if (router == null) return;
+    final shown = router.routeInformationProvider.value;
     final location = DossierRoute.location(enrollmentId, section: _s.single);
-    final current = router.routeInformationProvider.value.uri.toString();
-    if (current == location) return;
-    unawaited(router.replace<void>(location));
+    if ((_shown ?? shown.uri.toString()) == location) return;
+    _shown = location;
+    // L'état du routeur reste celui de l'entrée (Précédent / Suivant la
+    // restaurent telle qu'ouverte) ; un état non encodé ne part pas.
+    final state = shown.state;
+    unawaited(
+      SystemNavigator.routeInformationUpdated(
+        uri: Uri.parse(location),
+        state: state is Map ? state : null,
+        replace: true,
+      ),
+    );
   }
 }

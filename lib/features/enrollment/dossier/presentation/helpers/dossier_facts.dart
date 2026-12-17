@@ -75,12 +75,13 @@ class DossierFacts {
     );
   }
 
-  /// Le tuteur principal (R2) : le premier marqué principal qui a un numéro,
-  /// sinon le premier qui en a un ; `null` = « Aucun ».
+  /// Le tuteur principal (R2) : le premier marqué principal qui a un numéro
+  /// complet, sinon le premier qui en a un ; `null` = « Aucun » — la même
+  /// règle que la complétude (`DossierCompleteness`).
   LocalParent? get primaryGuardian {
     final reachable = [
       for (final p in view.detail.parents)
-        if (phonesOf(p).isNotEmpty) p,
+        if (callablePhonesOf(p).isNotEmpty) p,
     ];
     if (reachable.isEmpty) return null;
     return reachable.firstWhere(
@@ -93,6 +94,14 @@ class DossierFacts {
     if ((p.phoneNumber ?? '').trim().isNotEmpty) p.phoneNumber!.trim(),
     for (final s in p.secondaryPhones)
       if (s.trim().isNotEmpty) s.trim(),
+  ];
+
+  /// Les numéros qu'on peut appeler : complets (E.164 du pays, ou 8 à 15
+  /// chiffres à l'étranger) ; un ancien numéro tronqué se lit sans
+  /// « Appeler ».
+  static List<String> callablePhonesOf(LocalParent p) => [
+    for (final phone in phonesOf(p))
+      if (PhoneNumberFormat.isCompleteE164(phone)) phone,
   ];
 
   static String displayPhone(String raw) => PhoneNumberFormat.display(raw);

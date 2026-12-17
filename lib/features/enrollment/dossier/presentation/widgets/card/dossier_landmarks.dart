@@ -102,7 +102,7 @@ class DossierLandmarks extends StatelessWidget {
         sub: l10n.pdGuardianNoneHint,
       );
     }
-    final phone = DossierFacts.phonesOf(p).first;
+    final phone = DossierFacts.callablePhonesOf(p).first;
     final name = DossierTexts.parentName(p);
     return DossierLandmark(
       icon: Icons.call_outlined,

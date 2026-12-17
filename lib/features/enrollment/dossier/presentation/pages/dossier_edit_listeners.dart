@@ -16,7 +16,8 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les retours de la modification, hors rendu :
 /// - le dossier relu nourrit la saisie des sections fermées ;
-/// - à la première lecture, `?section=` rouvre sa section (Q2) ;
+/// - à la première lecture, `?section=` défile jusqu'à sa section puis la
+///   rouvre (Q2) ;
 /// - un enregistrement réussi (M4) : message, annonce aux lecteurs d'écran
 ///   (Q14), puis défilement doux jusqu'à la section 60 ms après sa
 ///   fermeture ;
@@ -58,7 +59,10 @@ class _DossierEditListenersState extends State<DossierEditListeners> {
     final section = widget.initialSection;
     if (_reopened || section == null) return;
     _reopened = true;
-    widget.onReopen(section);
+    // Après le rendu du dossier : la section existe, on peut y défiler.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onReopen(section);
+    });
   }
 
   void _onSaved(BuildContext context, DossierEditState state) {

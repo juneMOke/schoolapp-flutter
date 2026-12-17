@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/enrollment/dossier/presentation/help
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_texts.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_body.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_gestures.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_offers.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/actions/dossier_action_bars.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/actions/dossier_actions.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/banners/dossier_banners.dart';
@@ -155,21 +156,26 @@ class DossierScaffold extends StatelessWidget {
   ) {
     final rights = this.rights ?? DossierRights.of(context);
     final gestures = DossierGestures(context, facts, onDone: onRetry);
-    final suspended = facts.view.isSuspended;
+    final view = facts.view;
+    final canEdit = rights.canEdit && DossierOffers.edit(view);
     return DossierActions(
       editing: editing,
-      onEdit: rights.canEdit ? onEdit : null,
-      onEditAll: rights.canEdit ? onEditAll : null,
-      onGap: rights.canEdit ? onGap : null,
-      onPrint: rights.canPrint
+      onEdit: canEdit ? onEdit : null,
+      onEditAll: canEdit ? onEditAll : null,
+      onGap: canEdit ? onGap : null,
+      onPrint: rights.canPrint && DossierOffers.sheet(view)
           ? () => gestures.printSheet(canPhoto: rights.canPhoto)
           : null,
       onOpenAttachment: gestures.openAttachment,
-      classChange: rights.canChangeClass ? gestures.classChange(year) : null,
-      onDeactivate: rights.canSuspend && !suspended
+      classChange: rights.canChangeClass && DossierOffers.classChange(view)
+          ? gestures.classChange(year)
+          : null,
+      onDeactivate: rights.canSuspend && DossierOffers.deactivate(view)
           ? gestures.deactivate
           : null,
-      onReactivate: rights.canSuspend && suspended ? gestures.reactivate : null,
+      onReactivate: rights.canSuspend && DossierOffers.reactivate(view)
+          ? gestures.reactivate
+          : null,
       onRetryFees: onRetry,
     );
   }
@@ -198,6 +204,8 @@ class DossierScaffold extends StatelessWidget {
           formFor: formFor,
           banners: [
             DuplicateStudentRemapBanner(
+              // Un nouveau refus serveur relit la sonde (B1).
+              key: ValueKey(view.syncError),
               enrollmentId: enrollmentId,
               onRemapped: onRetry,
             ),

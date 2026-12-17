@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
-import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/dossier_view.dart';
@@ -17,14 +16,14 @@ import 'package:school_app_flutter/features/enrollment/dossier/presentation/help
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_look.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_rights.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_edit_flow.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/navigation/dossier_draft_redirect.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_edit_listeners.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_offers.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_page_parts.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_scaffold.dart';
-import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/forms/dossier_edit_bar.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/forms/dossier_edit_forms.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/dossier_sections.dart';
-import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_navigation_helper.dart';
-import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Inscriptions ▸ Dossier d'un élève v2 (page 3/3), plein écran.
 ///
@@ -95,6 +94,7 @@ class _DossierPageState extends State<DossierPage> {
     enrollmentId: widget.enrollmentId,
   );
   final _scroll = ScrollController();
+  bool _redirected = false;
   final _sectionKeys = {
     for (final s in DossierSection.values) s: GlobalKey(debugLabel: s.name),
   };
@@ -129,9 +129,11 @@ class _DossierPageState extends State<DossierPage> {
     ).levelName;
   }
 
-  bool get _canEdit =>
-      (widget.rights ?? DossierRights.of(context)).canEdit &&
-      _cubit.state.view?.isSuspended != true;
+  bool get _canEdit {
+    final view = _cubit.state.view;
+    return (widget.rights ?? DossierRights.of(context)).canEdit &&
+        (view == null || DossierOffers.edit(view));
+  }
 
   /// ←, ×, Échap (I8) : la fenêtre de sortie si une section est touchée.
   Future<void> _close() async {
@@ -146,9 +148,8 @@ class _DossierPageState extends State<DossierPage> {
     if (_canEdit) _flow.open(section);
   }
 
-  /// I4, M6 : défile jusqu'à la section, puis l'ouvre.
-  Future<void> _openGap(DossierGap gap) async {
-    final section = gap.section;
+  /// I4, M6, Q2 : défile jusqu'à la section, puis l'ouvre.
+  Future<void> _scrollThenOpen(DossierSection section) async {
     final target = _sectionKeys[section]?.currentContext;
     if (target != null) {
       await Scrollable.ensureVisible(
@@ -161,45 +162,48 @@ class _DossierPageState extends State<DossierPage> {
     _openSection(section);
   }
 
+  /// Un brouillon se reprend dans l'assistant, pas ici.
+  void _onView(BuildContext context, DossierState state) {
+    final view = state.view;
+    if (_redirected || view == null || !DossierOffers.isDraft(view)) return;
+    _redirected = true;
+    DossierDraftRedirect.resume(context, view.detail.enrollment);
+  }
+
   @override
-  Widget build(BuildContext context) => MultiBlocProvider(
-    providers: [
-      BlocProvider.value(value: _cubit),
-      BlocProvider.value(value: _edit),
-    ],
-    child: RouteExitGuard(
-      isBusy: () => _edit.state.saving,
-      hasUnsavedWork: () => _edit.state.hasChanges,
-      confirmExit: _flow.mayLeave,
-      child: DossierEditListeners(
-        sectionKeys: _sectionKeys,
-        initialSection: widget.initialSection,
-        onReopen: _openSection,
-        child: CallbackShortcuts(
-          bindings: {const SingleActivator(LogicalKeyboardKey.escape): _close},
-          child: Focus(
-            autofocus: true,
-            child: BlocBuilder<DossierCubit, DossierState>(
-              builder: (context, state) =>
-                  BlocBuilder<DossierEditCubit, DossierEditState>(
-                    buildWhen: _rebuildsPage,
-                    builder: (context, edit) => _scaffold(context, state, edit),
-                  ),
-            ),
+  Widget build(BuildContext context) {
+    final page = DossierEditListeners(
+      sectionKeys: _sectionKeys,
+      initialSection: widget.initialSection,
+      onReopen: _scrollThenOpen,
+      child: CallbackShortcuts(
+        bindings: {const SingleActivator(LogicalKeyboardKey.escape): _close},
+        child: Focus(
+          autofocus: true,
+          child: BlocConsumer<DossierCubit, DossierState>(
+            listenWhen: (a, b) => a.view != b.view,
+            listener: _onView,
+            builder: (context, state) =>
+                BlocBuilder<DossierEditCubit, DossierEditState>(
+                  buildWhen: dossierPageRebuilds,
+                  builder: (context, edit) => _scaffold(context, state, edit),
+                ),
           ),
         ),
       ),
-    ),
-  );
-
-  /// La frappe ne reconstruit pas la page : seuls l'ouverture, le
-  /// « modifié », l'enregistrement et ses refus la touchent.
-  static bool _rebuildsPage(DossierEditState a, DossierEditState b) =>
-      a.open != b.open ||
-      a.all != b.all ||
-      a.status != b.status ||
-      a.error != b.error ||
-      a.savedTick != b.savedTick;
+    );
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: _cubit),
+        BlocProvider.value(value: _edit),
+      ],
+      child: DossierExitGuard(
+        edit: _edit,
+        confirmExit: _flow.mayLeave,
+        child: page,
+      ),
+    );
+  }
 
   Widget _scaffold(
     BuildContext context,
@@ -219,7 +223,7 @@ class _DossierPageState extends State<DossierPage> {
       onEdit: _openSection,
       onEditAll: widget.onEditAll ?? _flow.openAll,
       editing: edit.open.isNotEmpty,
-      onGap: _openGap,
+      onGap: (gap) => _scrollThenOpen(gap.section),
       rights: widget.rights,
       formFor:
           widget.formFor ??
@@ -229,31 +233,14 @@ class _DossierPageState extends State<DossierPage> {
             onCancel: _flow.cancel,
             onSave: _flow.save,
           ),
-      editBar: edit.all
-          ? _bar(context, edit, layout, all: true)
-          : (barButtons ? _bar(context, edit, layout, all: false) : null),
-    );
-  }
-
-  Widget _bar(
-    BuildContext context,
-    DossierEditState edit,
-    DossierLayout layout, {
-    required bool all,
-  }) {
-    final l10n = AppLocalizations.of(context)!;
-    final single = edit.single;
-    return DossierEditBar(
-      key: ValueKey(all),
-      label: all ? l10n.pdEditBarCount(edit.open.length) : null,
-      saveLabel: all && !layout.phone ? l10n.pdSaveAll : null,
-      compact: layout.phone || !all,
-      saving: edit.saving,
-      retry: edit.error?.kind == DossierEditErrorKind.failed,
-      onCancel: all || single == null
-          ? _flow.cancelAll
-          : () => _flow.cancel(single),
-      onSave: all || single == null ? _flow.saveAll : () => _flow.save(single),
+      editBar: edit.all || barButtons
+          ? DossierPageEditBar(
+              edit: edit,
+              layout: layout,
+              flow: _flow,
+              all: edit.all,
+            )
+          : null,
     );
   }
 }

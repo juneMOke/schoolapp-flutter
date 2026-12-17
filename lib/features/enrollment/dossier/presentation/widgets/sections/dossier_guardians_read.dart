@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -141,7 +142,9 @@ class _GuardianCard extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        DossierCallButton(phone: phone, name: name),
+                        // Un ancien numéro tronqué se lit, sans « Appeler ».
+                        if (PhoneNumberFormat.isCompleteE164(phone))
+                          DossierCallButton(phone: phone, name: name),
                       ],
                     ),
                   ),
