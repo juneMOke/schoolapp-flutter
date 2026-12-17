@@ -155,8 +155,8 @@ class GuardianInfoStepBody extends StatelessWidget {
                     onValueChanged: onItemValueChanged,
                     // Le dernier tuteur se retire aussi : un dossier sans
                     // tuteur est permis (R2), il sera « à compléter ».
-                    onRemoveRequested: isEditable
-                        ? () => onRemoveParent?.call(parent.id)
+                    onRemoveRequested: isEditable && onRemoveParent != null
+                        ? () => onRemoveParent!.call(parent.id)
                         : null,
                     onLinkExistingRequested:
                         isEditable && !isLoading && onLinkExistingParent != null

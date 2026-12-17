@@ -51,6 +51,16 @@ class GuardianInfoStep extends StatefulWidget {
   /// compte pas — l'étape reste « sans tuteur », valide et passable.
   final bool startWithBlankGuardian;
 
+  /// Dossier v2 (opt-in) : fourni, l'étape n'écrit plus le brouillon — elle
+  /// remet ses tuteurs à l'hôte, qui les enregistre avec le reste de sa
+  /// saisie. Vaut pour « Enregistrer » comme pour les écritures immédiates
+  /// (rattachement d'un parent trouvé). L'hôte porte aussi le droit d'écrire.
+  final ValueChanged<List<ConfirmParentDraft>>? onDraftsSubmitted;
+
+  /// Faux (dossier v2) : aucun tuteur ne se retire — le serveur ne détache
+  /// pas un tuteur d'un dossier confirmé.
+  final bool allowRemoval;
+
   const GuardianInfoStep({
     super.key,
     required this.parentDetails,
@@ -63,6 +73,8 @@ class GuardianInfoStep extends StatefulWidget {
     this.onEmergencyContactCommitted,
     this.stepController,
     this.startWithBlankGuardian = false,
+    this.onDraftsSubmitted,
+    this.allowRemoval = true,
   });
 
   @override
@@ -391,6 +403,20 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
   /// Écrit tous les tuteurs saisis dans le brouillon local (sémantique
   /// « remplace l'ensemble » — pas de create/update/unlink individuel).
   void _dispatchDraftGuardians() {
+    // Dossier v2 : l'hôte reçoit les tuteurs et les enregistre lui-même ;
+    // aucun aller-retour par le bloc, rien à attendre.
+    final submit = widget.onDraftsSubmitted;
+    if (submit != null) {
+      submit(_buildConfirmParentDrafts());
+      if (_awaitingDraftSave || _isBatchSaving) {
+        setState(() {
+          _awaitingDraftSave = false;
+          _isBatchSaving = false;
+        });
+      }
+      _onSavingChanged(false);
+      return;
+    }
     // Ceinture : seul point de passage des trois chemins d'écriture (save,
     // rattachement, suppression). Un CTA futur qui rappellerait cette méthode
     // reste fermé sans avoir à y penser.
@@ -812,11 +838,13 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
   /// mutait quand même la composition des tuteurs ; la mutation partait ensuite
   /// dans l'agrégat finalisé par quelqu'un d'autre, donc acceptée par le
   /// serveur et attribuée au mauvais auteur.
-  bool _canWrite(BuildContext context) => PermissionGate.allows(
-    context,
-    kEnrollmentSubmitAccess.requires,
-    requiresAll: kEnrollmentSubmitAccess.requiresAll,
-  );
+  bool _canWrite(BuildContext context) =>
+      widget.onDraftsSubmitted != null ||
+      PermissionGate.allows(
+        context,
+        kEnrollmentSubmitAccess.requires,
+        requiresAll: kEnrollmentSubmitAccess.requiresAll,
+      );
 
   /// Rend compte de la désignation partie en ligne.
   ///
@@ -862,7 +890,8 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
   @override
   Widget build(BuildContext context) {
     return EnrollmentDraftStepSaveListener(
-      enabled: true,
+      // Remis à l'hôte : aucune écriture du bloc à écouter.
+      enabled: widget.onDraftsSubmitted == null,
       isAwaiting: () => _awaitingDraftSave,
       onSaved: _onDraftSaved,
       onError: _onDraftError,
@@ -907,7 +936,7 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
       onItemValueChanged: _onParentItemValueChanged,
       onAddParent: _onAddGuardian,
       onLinkExistingParent: _onLinkExistingParent,
-      onRemoveParent: _onRemoveGuardianRequested,
+      onRemoveParent: widget.allowRemoval ? _onRemoveGuardianRequested : null,
       onOpenParent: _onOpenParent,
       onPrimaryParentChanged: _onPrimaryParentChanged,
       expandedParentId: _expandedParentId,
