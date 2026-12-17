@@ -81,6 +81,13 @@ class EnrollmentReconciliationDao {
       'ELSE COALESCE((SELECT level_group_id FROM ref_school_levels '
       'WHERE id = ?), school_level_group_id) END, '
       'academic_year_id = COALESCE(?, academic_year_id), '
+      // Dossier v2 : un `null` descendu (inconnu, ou serveur d'avant le
+      // champ) n'efface jamais une valeur connue.
+      'recorded_at = COALESCE(?, recorded_at), '
+      // L'auteur va par paire : un id sans nom (nom vide côté serveur)
+      // remplace aussi le nom.
+      'confirmed_by_id = CASE WHEN ? = 1 THEN ? ELSE confirmed_by_id END, '
+      'confirmed_by_name = CASE WHEN ? = 1 THEN ? ELSE confirmed_by_name END, '
       'updated_at = ?, '
       'synced_at = ? '
       'WHERE id = ? AND sync_status = ? AND updated_at <= ?',
@@ -93,6 +100,11 @@ class EnrollmentReconciliationDao {
         d.schoolLevelId,
         d.schoolLevelId,
         d.academicYearId,
+        d.recordedAt,
+        d.confirmedBy == null ? 0 : 1,
+        d.confirmedBy?.id,
+        d.confirmedBy == null ? 0 : 1,
+        d.confirmedBy?.name,
         updatedMs,
         syncedAt,
         d.id,
@@ -261,6 +273,14 @@ class EnrollmentReconciliationDao {
       // inscription d'avant le champ) n'efface pas l'instant que ce poste a
       // posé à sa confirmation.
       if (e.recordedAt != null) 'recorded_at': e.recordedAt,
+      // Q9 : toujours écrit, comme `former_student` (jamais nul au contrat).
+      'first_schooling': e.firstSchooling ? 1 : 0,
+      // Même garde que `recorded_at` : un `null` n'efface pas un auteur connu.
+      // L'auteur va par paire.
+      if (e.confirmedBy case final by?) ...{
+        'confirmed_by_id': by.id,
+        'confirmed_by_name': by.name,
+      },
     };
     final wroteEnrollment = await _upsertSnapshotRow(
       txn,

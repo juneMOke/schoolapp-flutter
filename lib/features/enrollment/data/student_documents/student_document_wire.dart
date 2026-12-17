@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/offline/author_ref_dto.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/student_document.dart';
 
 /// La classe d'un bulletin lue sur le fil ou en base ; `null` sans niveau.
@@ -17,7 +18,14 @@ class PulledStudentDocument {
   /// Retirée au serveur (pierre tombale) : la copie locale s'efface.
   final bool removed;
 
-  const PulledStudentDocument({required this.document, required this.removed});
+  /// Le compte qui a déposé la pièce (Dossier v2, contrat §2.6).
+  final AuthorRefDto? createdBy;
+
+  const PulledStudentDocument({
+    required this.document,
+    required this.removed,
+    this.createdBy,
+  });
 
   static PulledStudentDocument? tryParse(Object? raw) {
     if (raw is! Map<String, dynamic>) return null;
@@ -27,6 +35,7 @@ class PulledStudentDocument {
     if (id is! String || studentId is! String || mime is! String) return null;
     return PulledStudentDocument(
       removed: raw['removedAt'] != null,
+      createdBy: AuthorRefDto.tryParse(raw['createdBy']),
       document: StudentDocument(
         id: id,
         studentId: studentId,

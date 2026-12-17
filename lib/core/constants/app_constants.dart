@@ -1841,6 +1841,11 @@ class AppConstants {
   ///    422 = refus terminal ;
   ///  - **GET** = pull KEYSET des périodes de l'année, ouvertes et fermées
   ///    (`enrollment.read`).
+  /// Journal du dossier d'un élève (Dossier v2, contrat §2.4) : pull KEYSET
+  /// sous `enrollment.read`, même portée par année que `/sync/enrollments`.
+  static const String syncEnrollmentDossierEventsEndpoint =
+      '/api/v1/sync/enrollment-dossier-events';
+
   /// Réinscription d'une classe en lot (refonte Inscriptions v1, R23).
   static const String syncReenrollmentsEndpoint = '/api/v1/sync/reenrollments';
 
