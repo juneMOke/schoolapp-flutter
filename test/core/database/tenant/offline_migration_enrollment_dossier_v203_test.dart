@@ -6,7 +6,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 /// Palier v203 — Dossier d'un élève v2 : première scolarisation, auteur de la
 /// confirmation, journal du dossier, auteurs des désactivations, des pièces et
-/// de la photo.
+/// de la photo ; re-tirage des flux qui portent ces champs.
 Future<Database> _openDb() => databaseFactoryFfi.openDatabase(
   inMemoryDatabasePath,
   options: OpenDatabaseOptions(singleInstance: false),
@@ -19,6 +19,7 @@ const _added = <String, List<String>>{
     'confirmed_by_id',
     'confirmed_by_name',
     'dossier_pending_sections',
+    'dossier_saved_at',
   ],
   'enrollment_suspensions': [
     'suspended_by_user_id',
@@ -111,5 +112,43 @@ void main() {
     await migrateTenantDatabase(db, 202);
     final row = (await db.query('enrollments')).single;
     expect(row['first_schooling'], 0);
+  });
+
+  test('les flux porteurs des nouveaux champs oublient leur curseur ; les '
+      'autres le gardent', () async {
+    final db = await v202Base();
+    addTearDown(db.close);
+    await db.execute(
+      'CREATE TABLE sync_meta (resource TEXT PRIMARY KEY, cursor TEXT)',
+    );
+    const forgotten = [
+      'enrollment_snapshots',
+      'enrollments',
+      'enrollment_suspensions@school-1',
+      'student_documents@school-1',
+      'student_photos@school-1',
+    ];
+    const kept = [
+      'enrollment_referential@school-1',
+      'pre_enrollments@school-1',
+      'enrollment_dossier_events@school-1',
+    ];
+    for (final resource in [...forgotten, ...kept]) {
+      await db.insert('sync_meta', {'resource': resource, 'cursor': 'c'});
+    }
+
+    await migrateTenantDatabase(db, 202);
+
+    final left = [
+      for (final r in await db.query('sync_meta')) r['resource']! as String,
+    ];
+    expect(left, unorderedEquals(kept));
+  });
+
+  test('sans table sync_meta : le palier passe', () async {
+    final db = await v202Base();
+    addTearDown(db.close);
+    await migrateTenantDatabase(db, 202);
+    expect(await columnsOf(db, 'enrollments'), contains('dossier_saved_at'));
   });
 }

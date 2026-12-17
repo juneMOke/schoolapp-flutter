@@ -362,12 +362,16 @@ Future<void> migrateTenantDatabase(
 
 /// v203 — Dossier d'un élève v2 (contrat `INSCRIPTION_DOSSIER_V2`) : la
 /// première scolarisation et l'auteur de la confirmation sur l'inscription,
-/// les sections d'un enregistrement local pas encore accusé, le journal du
-/// dossier, et l'auteur des désactivations, des pièces et de la photo.
+/// les sections et l'instant d'un enregistrement local pas encore accusé
+/// (locales, jamais poussées), le journal du dossier, et l'auteur des
+/// désactivations, des pièces et de la photo.
 ///
-/// Additif, aucune reprise : `first_schooling` vaut faux pour un ancien
-/// dossier (la règle d'avant s'applique, H5), les auteurs se remplissent à la
-/// prochaine descente.
+/// `first_schooling` vaut faux pour une ligne déjà là, jusqu'à sa nouvelle
+/// descente. Les flux qui portent les nouveaux champs (inscriptions —
+/// hydratant et delta —, désactivations, pièces, photos) oublient leur
+/// curseur : ils se re-tirent en entier, et le drapeau comme les auteurs
+/// arrivent sur les lignes déjà connues. Les lignes en attente ne sont pas
+/// touchées par le re-tirage.
 Future<void> _dossierV2(DatabaseExecutor db) async {
   await _addColumnIfTable(
     db,
@@ -378,6 +382,12 @@ Future<void> _dossierV2(DatabaseExecutor db) async {
   await _addColumnIfTable(db, 'enrollments', 'confirmed_by_id');
   await _addColumnIfTable(db, 'enrollments', 'confirmed_by_name');
   await _addColumnIfTable(db, 'enrollments', 'dossier_pending_sections');
+  await _addColumnIfTable(
+    db,
+    'enrollments',
+    'dossier_saved_at',
+    type: 'INTEGER',
+  );
   await _createTables(db, enrollmentDossierEventTables);
   for (final column in const [
     'suspended_by_user_id',
@@ -391,6 +401,20 @@ Future<void> _dossierV2(DatabaseExecutor db) async {
   await _addColumnIfTable(db, 'student_documents', 'created_by_name');
   await _addColumnIfTable(db, 'student_photos', 'updated_by_id');
   await _addColumnIfTable(db, 'student_photos', 'updated_by_name');
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isNotEmpty) {
+    // Clés exactes des curseurs : `enrollment_snapshots` (hydratant) et
+    // `enrollments` (delta), non scopés ; les trois autres `…@école`.
+    await db.execute(
+      'DELETE FROM sync_meta '
+      "WHERE resource IN ('enrollment_snapshots', 'enrollments') "
+      "OR resource LIKE 'enrollment_suspensions@%' "
+      "OR resource LIKE 'student_documents@%' "
+      "OR resource LIKE 'student_photos@%'",
+    );
+  }
 }
 
 /// v96 — le doublon possible d'un versement (audit FAC-11,
