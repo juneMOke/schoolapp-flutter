@@ -22,7 +22,9 @@ void main() {
     test(vector['name'], () {
       final input = vector['input'] as Map<String, dynamic>;
       final address = input['address'] as Map<String, dynamic>;
-      final previous = input['previousYear'] as Map<String, dynamic>;
+      // Année absente (`null`) : une année vide, qui porte le drapeau (v4).
+      final previous =
+          input['previousYear'] as Map<String, dynamic>? ?? const {};
       final guardians = (input['guardians'] as List)
           .cast<Map<String, dynamic>>()
           .map((g) => (g['phones'] as List).cast<String>())
@@ -46,6 +48,24 @@ void main() {
       );
     });
   }
+
+  // Hors du fichier partagé (aucun vecteur ne le couvre) : sans année du
+  // tout, une première scolarisation n'a pas de manque non plus.
+  test('première scolarisation sans année du tout : aucun manque', () {
+    final missing = DossierCompleteness.missing(
+      const DossierCompletenessInput(
+        firstName: 'Benoît',
+        municipality: 'Gombe',
+        neighborhood: 'Batetela',
+        previousYearValues: [],
+        guardianPhones: [
+          ['+243823594368'],
+        ],
+        firstSchooling: true,
+      ),
+    );
+    expect(missing, isEmpty);
+  });
 
   test('fromWire relit chaque code et ignore l\'inconnu', () {
     for (final gap in DossierGap.values) {
