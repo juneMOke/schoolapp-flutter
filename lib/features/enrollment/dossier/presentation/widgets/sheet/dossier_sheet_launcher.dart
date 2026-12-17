@@ -21,6 +21,11 @@ abstract final class DossierSheetLauncher {
   @visibleForTesting
   static bool isOpening(String enrollmentId) => _opening.contains(enrollmentId);
 
+  /// Oublie les ouvertures en cours (un test démonte la page fenêtre
+  /// ouverte).
+  @visibleForTesting
+  static void reset() => _opening.clear();
+
   static Future<void> open(
     BuildContext context, {
     required String enrollmentId,

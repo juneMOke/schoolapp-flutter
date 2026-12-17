@@ -92,6 +92,7 @@ class DossierSheetPhotoBanner extends StatelessWidget {
             EteeloButton.secondary(
               label: l10n.pdSheetAddPhoto,
               icon: Icons.photo_camera_outlined,
+              size: EteeloButtonSize.regular,
               fullWidth: false,
               onPressed: add,
             ),

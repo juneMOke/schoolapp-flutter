@@ -45,6 +45,7 @@ class DossierDeactivatedBanner extends StatelessWidget {
           : EteeloButton.success(
               label: l10n.pdReactivate,
               icon: Icons.person_add_alt_outlined,
+              size: EteeloButtonSize.regular,
               fullWidth: false,
               onPressed: reactivate,
             ),
