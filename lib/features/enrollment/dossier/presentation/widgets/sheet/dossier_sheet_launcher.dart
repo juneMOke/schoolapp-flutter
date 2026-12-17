@@ -26,6 +26,10 @@ abstract final class DossierSheetLauncher {
   @visibleForTesting
   static void reset() => _opening.clear();
 
+  /// L'aperçu imposé (bancs de test) quand l'appelant n'en donne pas.
+  @visibleForTesting
+  static DossierSheetPreview? debugPreview;
+
   static Future<void> open(
     BuildContext context, {
     required String enrollmentId,
@@ -57,7 +61,7 @@ abstract final class DossierSheetLauncher {
         studentName: studentName,
         hasPhoto: hasPhoto,
         onAddPhoto: onAddPhoto,
-        preview: preview,
+        preview: preview ?? debugPreview,
       );
     } finally {
       _opening.remove(enrollmentId);

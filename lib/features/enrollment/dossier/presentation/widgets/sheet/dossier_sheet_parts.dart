@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/helpers/support_contact.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -54,6 +55,34 @@ class DossierSheetPhotoBanner extends StatelessWidget {
       ),
       style: AppTypography.bodySmall.copyWith(color: AppColors.textSecondary),
     );
+    final lead = Row(
+      children: [
+        Container(
+          width: PdSheetDim.bannerIcon,
+          height: PdSheetDim.bannerIcon,
+          decoration: const BoxDecoration(
+            color: AppColors.surfaceRaised,
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(
+            Icons.photo_camera_outlined,
+            size: PdSheetDim.bannerGlyph,
+            color: AppColors.gestureWarn,
+          ),
+        ),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(child: text),
+      ],
+    );
+    final button = add == null
+        ? null
+        : EteeloButton.secondary(
+            label: l10n.pdSheetAddPhoto,
+            icon: Icons.photo_camera_outlined,
+            size: EteeloButtonSize.regular,
+            fullWidth: false,
+            onPressed: add,
+          );
     return Container(
       key: const ValueKey('dossier-sheet-photo-banner'),
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -62,41 +91,27 @@ class DossierSheetPhotoBanner extends StatelessWidget {
         borderRadius: AppRadius.brMd,
         border: Border.all(color: AppColors.border),
       ),
-      child: Wrap(
-        spacing: AppSpacing.md,
-        runSpacing: AppSpacing.sm,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        alignment: WrapAlignment.spaceBetween,
-        children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          if (button == null) return lead;
+          if (box.maxWidth >= AppBreakpoints.formGridTwoColMin) {
+            return Row(
+              children: [
+                Expanded(child: lead),
+                const SizedBox(width: AppSpacing.md),
+                button,
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: PdSheetDim.bannerIcon,
-                height: PdSheetDim.bannerIcon,
-                decoration: const BoxDecoration(
-                  color: AppColors.surfaceRaised,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.photo_camera_outlined,
-                  size: PdSheetDim.bannerGlyph,
-                  color: AppColors.gestureWarn,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Flexible(child: text),
+              lead,
+              const SizedBox(height: AppSpacing.sm),
+              button,
             ],
-          ),
-          if (add != null)
-            EteeloButton.secondary(
-              label: l10n.pdSheetAddPhoto,
-              icon: Icons.photo_camera_outlined,
-              size: EteeloButtonSize.regular,
-              fullWidth: false,
-              onPressed: add,
-            ),
-        ],
+          );
+        },
       ),
     );
   }
