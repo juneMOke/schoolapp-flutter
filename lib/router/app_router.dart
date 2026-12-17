@@ -35,6 +35,8 @@ import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_s
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_intent.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_detail_page.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/navigation/dossier_route.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_page.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_feature_scope.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_feature_scope.dart';
@@ -448,15 +450,29 @@ class AppRouter {
           path: '${EnrollmentConstants.enrollmentDetailRoute}/:enrollmentId',
           // Précédent du navigateur : même question que le retour système.
           onExit: RouteExitGuard.onExit,
-          builder: (context, state) {
+          pageBuilder: (context, state) {
             final enrollmentId = state.pathParameters['enrollmentId']!;
+            // Le dossier v2 d'un élève inscrit (`?vue=dossier`, Q2) : plein
+            // écran en fondu (M1) ; la sortie s'efface (M7).
+            if (DossierRoute.matches(state.uri.queryParameters)) {
+              return CustomTransitionPage<void>(
+                key: state.pageKey,
+                transitionDuration: AppMotion.medium,
+                reverseTransitionDuration: AppMotion.standard,
+                transitionsBuilder: _dossierTransition,
+                child: DossierPage(enrollmentId: enrollmentId),
+              );
+            }
             final intent = EnrollmentDetailIntent.fromRouteContext(
               enrollmentId: enrollmentId,
               queryParameters: state.uri.queryParameters,
               extra: state.extra,
             );
 
-            return EnrollmentDetailPage(intent: intent);
+            return MaterialPage<void>(
+              key: state.pageKey,
+              child: EnrollmentDetailPage(intent: intent),
+            );
           },
         ),
       ],
@@ -691,6 +707,24 @@ class AppRouter {
   static Page<void> _shellPage(String? subMenuId) => MaterialPage<void>(
     key: _shellPageKey,
     child: HomePage(subMenuId: subMenuId),
+  );
+}
+
+/// M1 du dossier : le plein écran en fondu ; mouvement réduit, d'un coup.
+Widget _dossierTransition(
+  BuildContext context,
+  Animation<double> animation,
+  Animation<double> secondaryAnimation,
+  Widget child,
+) {
+  if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) return child;
+  return FadeTransition(
+    opacity: CurvedAnimation(
+      parent: animation,
+      curve: AppMotion.outCurve,
+      reverseCurve: AppMotion.inCurve,
+    ),
+    child: child,
   );
 }
 

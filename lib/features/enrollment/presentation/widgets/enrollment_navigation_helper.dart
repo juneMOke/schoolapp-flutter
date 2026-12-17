@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:school_app_flutter/core/constants/enrollment_constants.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_intent.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_origin.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/navigation/dossier_route.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
@@ -37,28 +35,16 @@ class EnrollmentNavigationHelper {
     redirectToFirstRegistrationFromHome(context);
   }
 
-  /// Ouvre la vue dossier d'un élève inscrit (spec Détail de l'élève, Q3) :
-  /// depuis le tableau de bord (registre, liste nominative) comme depuis un
-  /// listing. L'intent part en `extra`, et ses paramètres dans l'adresse pour
-  /// survivre à l'aller-retour GoRouter ; le dossier se lit en local.
+  /// Ouvre le dossier v2 d'un élève inscrit (Inscriptions ▸ Dossier d'un
+  /// élève, Q2) : depuis la liste de première inscription comme depuis le
+  /// tableau de bord. Tout part dans l'adresse (`?vue=dossier`) pour survivre
+  /// à un rafraîchissement ; le dossier se lit en local. [studentId] reste
+  /// pour les appelants : le dossier le relit de l'inscription.
   static Future<void> openStudentFile(
     BuildContext context, {
     required String enrollmentId,
     required String studentId,
-  }) {
-    final intent = EnrollmentDetailIntent(
-      origin: EnrollmentDetailOrigin.firstRegistration,
-      enrollmentId: enrollmentId,
-      studentId: studentId,
-    );
-    return context.push(
-      Uri(
-        path: '${EnrollmentConstants.enrollmentDetailRoute}/$enrollmentId',
-        queryParameters: intent.toQueryParameters(),
-      ).toString(),
-      extra: intent,
-    );
-  }
+  }) => context.push(DossierRoute.location(enrollmentId));
 
   static void redirectToFirstRegistrationFromHome(BuildContext context) {
     context.goNamed(
