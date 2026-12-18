@@ -16,9 +16,11 @@ class AccountActions {
   final VoidCallback back;
   final VoidCallback retry;
   final ValueChanged<String> call;
-  final VoidCallback collect;
-  final VoidCallback collectLate;
-  final VoidCallback statement;
+
+  /// `null` : le geste s'éteint (droit, session en lecture seule, hors ligne).
+  final VoidCallback? collect;
+  final VoidCallback? collectLate;
+  final VoidCallback? statement;
   final ValueChanged<AccountFee> openFee;
   final ValueChanged<AccountPayment> openPayment;
 
@@ -26,9 +28,9 @@ class AccountActions {
     required this.back,
     required this.retry,
     required this.call,
-    required this.collect,
-    required this.collectLate,
-    required this.statement,
+    this.collect,
+    this.collectLate,
+    this.statement,
     required this.openFee,
     required this.openPayment,
   });

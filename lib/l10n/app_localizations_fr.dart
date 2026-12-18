@@ -4899,6 +4899,30 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get finBillFeeSheetNone =>
+      'Aucun versement sur ce frais pour l’instant.';
+
+  @override
+  String get finBillFeeSheetCollect => 'Encaisser ce frais';
+
+  @override
+  String get finBillFeeSheetClose => 'Fermer';
+
+  @override
+  String get finBillStatementConfirmTitle => 'Émettre le relevé de compte ?';
+
+  @override
+  String get finBillStatementConfirmBody =>
+      'Chaque relevé reçoit un numéro : n’en émettez qu’un par demande du parent.';
+
+  @override
+  String get finBillStatementConfirmAction => 'Émettre le relevé';
+
+  @override
+  String get finBillStatementOffline =>
+      'Le relevé s’émet en ligne : reconnectez la tablette.';
+
+  @override
   String get facturationSearchTitle => 'Rechercher les élèves';
 
   @override

@@ -125,7 +125,11 @@ CashierAccount josue({bool settled = false}) {
         collectedByName: 'Bofunda Alain',
         cancelled: false,
         allocations: const [
-          AccountAllocation(feeName: 'Activités parascolaires', settled: true),
+          AccountAllocation(
+            feeKey: 'act',
+            feeName: 'Activités parascolaires',
+            settled: true,
+          ),
         ],
       ),
       AccountPayment(
@@ -137,7 +141,11 @@ CashierAccount josue({bool settled = false}) {
         collectedByName: 'Moke Junior',
         cancelled: false,
         allocations: const [
-          AccountAllocation(feeName: 'Frais d’inscription', settled: true),
+          AccountAllocation(
+            feeKey: 'insc',
+            feeName: 'Frais d’inscription',
+            settled: true,
+          ),
         ],
       ),
     ],

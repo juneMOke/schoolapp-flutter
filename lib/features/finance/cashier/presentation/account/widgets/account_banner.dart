@@ -31,8 +31,8 @@ class AccountBanner extends StatelessWidget {
   final ExchangeRate? usdToCdf;
   final VoidCallback? onBack;
   final ValueChanged<String> onCall;
-  final VoidCallback onCollect;
-  final VoidCallback onStatement;
+  final VoidCallback? onCollect;
+  final VoidCallback? onStatement;
 
   const AccountBanner({
     super.key,

@@ -4872,6 +4872,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get finBillFeeSheetNone => 'No payment on this fee yet.';
+
+  @override
+  String get finBillFeeSheetCollect => 'Collect this fee';
+
+  @override
+  String get finBillFeeSheetClose => 'Close';
+
+  @override
+  String get finBillStatementConfirmTitle => 'Issue the account statement?';
+
+  @override
+  String get finBillStatementConfirmBody =>
+      'Each statement gets a number: issue only one per request from the parent.';
+
+  @override
+  String get finBillStatementConfirmAction => 'Issue the statement';
+
+  @override
+  String get finBillStatementOffline =>
+      'The statement is issued online: reconnect the tablet.';
+
+  @override
   String get facturationSearchTitle => 'Search Students';
 
   @override

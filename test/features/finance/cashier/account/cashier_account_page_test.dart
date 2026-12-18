@@ -80,6 +80,48 @@ void main() {
     );
   });
 
+  testWidgets('I7 : l’œil d’un frais ouvre ses versements', (t) async {
+    final h = AccountHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: const Size(1280, 1600));
+    final eyes = find.byTooltip('Voir les versements de ce frais');
+    expect(eyes, findsWidgets);
+    await t.tap(eyes.first);
+    await t.pumpAndSettle();
+    expect(find.text('Reçu FA-2026-0146'), findsWidgets);
+    expect(find.text('Fermer'), findsOneWidget);
+    await t.tap(find.text('Fermer'));
+    await t.pumpAndSettle();
+    expect(find.text('Fermer'), findsNothing);
+  });
+
+  testWidgets('un frais sans versement le dit', (t) async {
+    final h = AccountHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: const Size(1280, 1600));
+    final eyes = find.byTooltip('Voir les versements de ce frais');
+    await t.tap(eyes.at(2));
+    await t.pumpAndSettle();
+    expect(
+      find.text('Aucun versement sur ce frais pour l’instant.'),
+      findsOneWidget,
+    );
+    expect(find.text('Encaisser ce frais'), findsOneWidget);
+  });
+
+  testWidgets('volet d’un frais : téléphone 360, texte ×1,3', (t) async {
+    final h = AccountHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: const Size(360, 740), textScale: 1.3);
+    final eyes = find.byTooltip('Voir les versements de ce frais');
+    await t.ensureVisible(eyes.first);
+    await t.pumpAndSettle();
+    await t.tap(eyes.first);
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    expect(find.text('Reçu FA-2026-0146'), findsWidgets);
+  });
+
   for (final scale in [1.0, 1.3]) {
     testWidgets('téléphone 360, texte ×$scale : sans débordement', (t) async {
       final h = AccountHarness();

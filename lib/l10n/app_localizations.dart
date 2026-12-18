@@ -7801,6 +7801,48 @@ abstract class AppLocalizations {
   /// **'{amount} short'**
   String finCollectGivenShort(String amount);
 
+  /// No description provided for @finBillFeeSheetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment on this fee yet.'**
+  String get finBillFeeSheetNone;
+
+  /// No description provided for @finBillFeeSheetCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect this fee'**
+  String get finBillFeeSheetCollect;
+
+  /// No description provided for @finBillFeeSheetClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get finBillFeeSheetClose;
+
+  /// No description provided for @finBillStatementConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue the account statement?'**
+  String get finBillStatementConfirmTitle;
+
+  /// No description provided for @finBillStatementConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each statement gets a number: issue only one per request from the parent.'**
+  String get finBillStatementConfirmBody;
+
+  /// No description provided for @finBillStatementConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue the statement'**
+  String get finBillStatementConfirmAction;
+
+  /// No description provided for @finBillStatementOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The statement is issued online: reconnect the tablet.'**
+  String get finBillStatementOffline;
+
   /// No description provided for @facturationSearchTitle.
   ///
   /// In en, this message translates to:

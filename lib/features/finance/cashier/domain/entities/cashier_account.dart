@@ -85,12 +85,15 @@ class AccountFee extends Equatable {
 /// Une ligne d'un reçu : le frais réglé, s'il l'est en entier, ce que ce
 /// versement y a mis et le coût du frais (devise du frais).
 class AccountAllocation extends Equatable {
+  /// La clé du frais ([AccountFee.key]) ; `null` hors du compte lu.
+  final String? feeKey;
   final String feeName;
   final bool settled;
   final Money? amount;
   final Money? total;
 
   const AccountAllocation({
+    this.feeKey,
     required this.feeName,
     required this.settled,
     this.amount,
@@ -98,7 +101,7 @@ class AccountAllocation extends Equatable {
   });
 
   @override
-  List<Object?> get props => [feeName, settled, amount, total];
+  List<Object?> get props => [feeKey, feeName, settled, amount, total];
 }
 
 /// Un versement de l'élève (D6).

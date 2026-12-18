@@ -101,6 +101,7 @@ class CashierAccountRepositoryImpl implements CashierAccountRepository {
     return [
       for (final (fee, cents, currency) in byFee.values)
         AccountAllocation(
+          feeKey: fee.key,
           feeName: fee.name,
           settled: fee.settled,
           amount: Money(cents, currency),

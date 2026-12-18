@@ -24,7 +24,7 @@ class AccountStatusPanel extends StatelessWidget {
 
   /// Couleur de la bande d'un frais (`AccountTones.fee`, par clé de frais).
   final Color Function(String feeKey) feeColor;
-  final VoidCallback onCollectLate;
+  final VoidCallback? onCollectLate;
 
   const AccountStatusPanel({
     super.key,
