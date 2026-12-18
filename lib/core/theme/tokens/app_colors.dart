@@ -1311,4 +1311,68 @@ class AppColors {
 
   /// Le trait entre deux étapes non franchies.
   static const asstStepTrack = Color(0xFFE3E7EB);
+
+  // ── Finances v2 · tableau de bord ──────────────────────────────────────────
+
+  /// Une caisse = une couleur, du bandeau au journal : dollars en ardoise,
+  /// francs en savane ; le mobile money (compte séparé) en violet.
+  static const finDashUsd = bleuArdoise;
+  static const finDashCdf = vertSavane;
+  static const finDashMm = Color(0xFF7B5EA7);
+  static const finDashMmSoft = Color(0xFFF1ECF8);
+
+  /// Les annulations, sous l'axe du rythme et dans le journal.
+  static const finDashCancel = error;
+  static const finDashCancelSoft = Color(0xFFFBECEA);
+
+  /// La barre d'aujourd'hui (« Aujourd'hui » : en relief).
+  static const finDashToday = terreCuite;
+
+  /// Les filets des tuiles sur le bandeau sombre, éclaircis pour se lire.
+  static const finDashTileUsd = Color(0xFF9CC3DE);
+  static const finDashTileCdf = Color(0xFFA8D5B5);
+  static const finDashTileMm = Color(0xFFB9A6E0);
+  static const finDashTileEquivalent = orDoux;
+
+  /// Les étiquettes d'une tuile (« compte séparé », « indicatif »).
+  static const finDashTagMmFill = Color(0x337B5EA7);
+  static const finDashTagMmInk = Color(0xFFD9CCF5);
+  static const finDashTagGoldFill = Color(0x2ED9A24E);
+
+  /// La tendance d'une caisse sur le bandeau.
+  static const finDashTrendUpFill = Color(0x2E9FD9B4);
+  static const finDashTrendUpInk = Color(0xFF9FD9B4);
+  static const finDashTrendDownFill = Color(0x2EF2A29A);
+  static const finDashTrendDownInk = Color(0xFFF2A29A);
+
+  /// Le voile du graphique d'une caisse et des cartes « Frais réglés ».
+  static const finDashUsdWash = Color(0xFFEEF4F9);
+  static const finDashUsdWashBorder = Color(0xFFD5E3EE);
+  static const finDashCdfWash = Color(0xFFEEF6EF);
+  static const finDashCdfWashBorder = Color(0xFFD6E7D9);
+
+  /// « À traiter » : rouge (sans motif), ocre (annulés, tardives, à rendre).
+  static const finDashPointRed = error;
+  static const finDashPointRedSoft = Color(0xFFFBECEA);
+  static const finDashPointOcre = Color(0xFFC98A1B);
+  static const finDashPointOcreSoft = Color(0xFFFBF1E1);
+  static const finDashToProcessWash = Color(0xFFFDF3F1);
+
+  /// Les rubriques d'une caisse, dans l'ordre de leur poids.
+  static const finDashFeeItemPalette = [
+    bleuArdoise,
+    orDoux,
+    vertSavane,
+    Color(0xFF2E7DA6),
+    terreCuite,
+    finDashMm,
+    Color(0xFF6E5A4A),
+    Color(0xFF8E2350),
+  ];
+
+  /// Les étiquettes « soldé » / « acompte » d'une ligne.
+  static const finDashPaidInk = vertSavane;
+  static const finDashPaidFill = Color(0xFFEAF3EC);
+  static const finDashPartialInk = Color(0xFFA66A00);
+  static const finDashPartialFill = Color(0xFFFBF1E1);
 }
