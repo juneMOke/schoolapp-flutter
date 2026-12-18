@@ -21803,6 +21803,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'Collection on hold: this student\'s level correction is waiting to sync. It will resume as soon as the new amount due is received.';
 
   @override
+  String get counterRefusalTenderSumMismatch =>
+      'This payment does not add up: the amount received, converted at today\'s rate, minus the change given, does not exactly settle the selected fees. Nothing was collected.';
+
+  @override
+  String get counterRefusalRoundingOutOfRange =>
+      'The rounding of this payment exceeds 250 FC, or applies to a payment without a conversion into francs. Nothing was collected.';
+
+  @override
+  String get counterRefusalChangeGivenNotAllowed =>
+      'Change is only given in francs, for franc fees paid in dollars. Nothing was collected.';
+
+  @override
+  String get counterRefusalMobileMoneyConversion =>
+      'A mobile money payment is made in the currency of the fees, with no conversion, rounding or change. Nothing was collected.';
+
+  @override
+  String get counterRefusalMobileMoneyReference =>
+      'Enter the mobile money transaction reference before collecting.';
+
+  @override
+  String get counterRefusalUnknownTenderPivot =>
+      'An amount received matches none of the selected fees. Nothing was collected.';
+
+  @override
+  String get counterRefusalInvalidRate =>
+      'Today\'s rate on this payment is not valid. Nothing was collected.';
+
+  @override
   String cashRegisterClosedHeld(String currency) {
     return 'The $currency register is closed for today: no more cash collection in this currency until tomorrow, unless the promoter reopens it.';
   }

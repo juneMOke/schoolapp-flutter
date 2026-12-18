@@ -21946,6 +21946,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Encaissement suspendu : la correction de niveau de cet élève attend sa synchronisation. Il reprendra dès que le nouveau dû sera reçu.';
 
   @override
+  String get counterRefusalTenderSumMismatch =>
+      'Ce versement ne tombe pas juste : le montant perçu, converti au taux du jour, moins la monnaie rendue, ne règle pas exactement les frais cochés. Rien n\'a été encaissé.';
+
+  @override
+  String get counterRefusalRoundingOutOfRange =>
+      'L\'arrondi de ce versement dépasse 250 FC, ou porte sur un règlement sans conversion en francs. Rien n\'a été encaissé.';
+
+  @override
+  String get counterRefusalChangeGivenNotAllowed =>
+      'La monnaie se rend seulement en francs, pour des frais en francs réglés en dollars. Rien n\'a été encaissé.';
+
+  @override
+  String get counterRefusalMobileMoneyConversion =>
+      'Un versement mobile money se fait dans la devise des frais, sans conversion, arrondi ni monnaie rendue. Rien n\'a été encaissé.';
+
+  @override
+  String get counterRefusalMobileMoneyReference =>
+      'Saisissez la référence de la transaction mobile money avant d\'encaisser.';
+
+  @override
+  String get counterRefusalUnknownTenderPivot =>
+      'Une somme perçue ne correspond à aucun des frais cochés. Rien n\'a été encaissé.';
+
+  @override
+  String get counterRefusalInvalidRate =>
+      'Le taux du jour de ce versement n\'est pas valable. Rien n\'a été encaissé.';
+
+  @override
   String cashRegisterClosedHeld(String currency) {
     return 'La caisse $currency est clôturée pour aujourd\'hui : plus aucun encaissement en espèces dans cette devise avant demain, sauf réouverture par le promoteur.';
   }

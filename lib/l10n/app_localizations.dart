@@ -33528,6 +33528,48 @@ abstract class AppLocalizations {
   /// **'Collection on hold: this student\'s level correction is waiting to sync. It will resume as soon as the new amount due is received.'**
   String get levelCorrectionCollectionHeld;
 
+  /// No description provided for @counterRefusalTenderSumMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment does not add up: the amount received, converted at today\'s rate, minus the change given, does not exactly settle the selected fees. Nothing was collected.'**
+  String get counterRefusalTenderSumMismatch;
+
+  /// No description provided for @counterRefusalRoundingOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The rounding of this payment exceeds 250 FC, or applies to a payment without a conversion into francs. Nothing was collected.'**
+  String get counterRefusalRoundingOutOfRange;
+
+  /// No description provided for @counterRefusalChangeGivenNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Change is only given in francs, for franc fees paid in dollars. Nothing was collected.'**
+  String get counterRefusalChangeGivenNotAllowed;
+
+  /// No description provided for @counterRefusalMobileMoneyConversion.
+  ///
+  /// In en, this message translates to:
+  /// **'A mobile money payment is made in the currency of the fees, with no conversion, rounding or change. Nothing was collected.'**
+  String get counterRefusalMobileMoneyConversion;
+
+  /// No description provided for @counterRefusalMobileMoneyReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the mobile money transaction reference before collecting.'**
+  String get counterRefusalMobileMoneyReference;
+
+  /// No description provided for @counterRefusalUnknownTenderPivot.
+  ///
+  /// In en, this message translates to:
+  /// **'An amount received matches none of the selected fees. Nothing was collected.'**
+  String get counterRefusalUnknownTenderPivot;
+
+  /// No description provided for @counterRefusalInvalidRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s rate on this payment is not valid. Nothing was collected.'**
+  String get counterRefusalInvalidRate;
+
   /// No description provided for @cashRegisterClosedHeld.
   ///
   /// In en, this message translates to:
