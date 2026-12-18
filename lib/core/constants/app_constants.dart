@@ -2309,4 +2309,39 @@ class AppConstants {
   static const Duration desktopUpdateProgressPollInterval = Duration(
     milliseconds: 500,
   );
+
+  // ── Finances v2 · tableau de bord ──────────────────────────────────────────
+  // Contrat `eteelo-backend-v2/FINANCES_V2_CONTRAT_BACK.md` §3 : routes neuves
+  // sous `/finance-stats/fees/v2`, les routes v1 restent jusqu'à la bascule.
+
+  /// Caisses, mobile money, équivalent, « À traiter », rythme, rubriques,
+  /// frais réglés, repères, derniers reçus — sous `finance.stats.read`.
+  static const String finDashDashboardEndpoint =
+      '/api/v1/finance-stats/fees/v2/dashboard';
+
+  /// Le journal de caisse ; ⚠️ `finance.stats.read` **et**
+  /// `finance.payment.read` (ses lignes portent des noms).
+  static const String finDashPaymentsEndpoint =
+      '/api/v1/finance-stats/fees/v2/payments';
+
+  /// Pièce RP sur les mêmes filtres ; 429 `Retry-After`, `REPORT_LINE_CAP`.
+  static const String finDashPaymentsPdfEndpoint =
+      '/api/v1/finance-stats/fees/v2/payments.pdf';
+
+  /// Classeur du journal, sans plafond de lignes.
+  static const String finDashPaymentsXlsxEndpoint =
+      '/api/v1/finance-stats/fees/v2/payments.xlsx';
+
+  /// « 10 par page » (R9).
+  static const int finDashJournalPageSize = 10;
+
+  /// Les « 5 derniers encaissements » (bloc D).
+  static const int finDashLatestCount = 5;
+
+  /// Un rendu PDF d'une grosse fenêtre prend plusieurs secondes.
+  static const Duration finDashExportTimeout = Duration(seconds: 60);
+
+  /// Pause après la dernière frappe de la recherche du journal (100 %
+  /// serveur) avant de relire.
+  static const Duration finDashSearchDebounce = Duration(milliseconds: 400);
 }

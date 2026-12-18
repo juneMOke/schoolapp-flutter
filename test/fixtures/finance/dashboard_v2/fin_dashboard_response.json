@@ -1,0 +1,885 @@
+{
+  "context": {
+    "schoolYear": "2026-2027",
+    "period": "schoolYear",
+    "periodStart": "2026-08-03",
+    "periodEnd": "2026-09-05",
+    "generatedAt": "2026-09-05T15:50:00Z"
+  },
+  "zone": "Africa/Kinshasa",
+  "tills": [
+    {
+      "currency": "USD",
+      "amountInCents": 3158800,
+      "receiptCount": 227,
+      "trend": {
+        "percent": 19,
+        "unavailableReason": null,
+        "previousAmountInCents": 2653400
+      }
+    },
+    {
+      "currency": "CDF",
+      "amountInCents": 4237450000,
+      "receiptCount": 192,
+      "trend": {
+        "percent": 30,
+        "unavailableReason": null,
+        "previousAmountInCents": 3262836500
+      }
+    }
+  ],
+  "mobileMoney": {
+    "count": 110,
+    "amounts": [
+      {
+        "currency": "USD",
+        "amountInCents": 831700
+      },
+      {
+        "currency": "CDF",
+        "amountInCents": 1250850000
+      }
+    ]
+  },
+  "equivalent": {
+    "amountInCents": 5916200,
+    "currency": "USD",
+    "rate": 2850,
+    "rateEffectiveFrom": "2026-09-04T08:00:00Z",
+    "indicative": true
+  },
+  "comparison": {
+    "label": "SAME_DATE_LAST_YEAR",
+    "from": "2025-08-04",
+    "to": "2025-09-06"
+  },
+  "toProcess": {
+    "cancelledWithoutReason": {
+      "count": 2,
+      "authors": [
+        "Ilunga Céline"
+      ]
+    },
+    "cancelledInPeriod": {
+      "count": 7,
+      "amounts": [
+        {
+          "currency": "USD",
+          "amountInCents": 78300
+        },
+        {
+          "currency": "CDF",
+          "amountInCents": 32650000
+        }
+      ]
+    },
+    "lateCancellations": {
+      "count": 1
+    },
+    "refundsDue": {
+      "count": 0,
+      "amounts": []
+    }
+  },
+  "rhythm": {
+    "step": "DAY",
+    "series": [
+      {
+        "currency": "USD",
+        "points": [
+          {
+            "date": "2026-08-03",
+            "amountInCents": 20000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-04",
+            "amountInCents": 160000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-05",
+            "amountInCents": 80000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-06",
+            "amountInCents": 220000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-07",
+            "amountInCents": 140000,
+            "cancelledInCents": 40000,
+            "current": false
+          },
+          {
+            "date": "2026-08-08",
+            "amountInCents": 60000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-09",
+            "amountInCents": 0,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-10",
+            "amountInCents": 120000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-11",
+            "amountInCents": 40000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-12",
+            "amountInCents": 180000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-13",
+            "amountInCents": 100000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-14",
+            "amountInCents": 20000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-15",
+            "amountInCents": 160000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-16",
+            "amountInCents": 0,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-17",
+            "amountInCents": 220000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-18",
+            "amountInCents": 140000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-19",
+            "amountInCents": 60000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-20",
+            "amountInCents": 200000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-21",
+            "amountInCents": 120000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-22",
+            "amountInCents": 40000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-23",
+            "amountInCents": 0,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-24",
+            "amountInCents": 100000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-25",
+            "amountInCents": 20000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-26",
+            "amountInCents": 160000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-27",
+            "amountInCents": 80000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-28",
+            "amountInCents": 220000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-29",
+            "amountInCents": 140000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-30",
+            "amountInCents": 0,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-31",
+            "amountInCents": 200000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-09-01",
+            "amountInCents": 120000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-09-02",
+            "amountInCents": 40000,
+            "cancelledInCents": 40000,
+            "current": false
+          },
+          {
+            "date": "2026-09-03",
+            "amountInCents": 180000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-09-04",
+            "amountInCents": 100000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-09-05",
+            "amountInCents": 20000,
+            "cancelledInCents": 0,
+            "current": true
+          }
+        ]
+      },
+      {
+        "currency": "CDF",
+        "points": [
+          {
+            "date": "2026-08-03",
+            "amountInCents": 30000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-04",
+            "amountInCents": 240000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-05",
+            "amountInCents": 120000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-06",
+            "amountInCents": 330000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-07",
+            "amountInCents": 210000000,
+            "cancelledInCents": 60000000,
+            "current": false
+          },
+          {
+            "date": "2026-08-08",
+            "amountInCents": 90000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-09",
+            "amountInCents": 0,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-10",
+            "amountInCents": 180000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-11",
+            "amountInCents": 60000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-12",
+            "amountInCents": 270000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-13",
+            "amountInCents": 150000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-14",
+            "amountInCents": 30000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-15",
+            "amountInCents": 240000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-16",
+            "amountInCents": 0,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-17",
+            "amountInCents": 330000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-18",
+            "amountInCents": 210000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-19",
+            "amountInCents": 90000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-20",
+            "amountInCents": 300000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-21",
+            "amountInCents": 180000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-22",
+            "amountInCents": 60000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-23",
+            "amountInCents": 0,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-24",
+            "amountInCents": 150000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-25",
+            "amountInCents": 30000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-26",
+            "amountInCents": 240000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-27",
+            "amountInCents": 120000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-28",
+            "amountInCents": 330000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-29",
+            "amountInCents": 210000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-30",
+            "amountInCents": 0,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-08-31",
+            "amountInCents": 300000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-09-01",
+            "amountInCents": 180000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-09-02",
+            "amountInCents": 60000000,
+            "cancelledInCents": 60000000,
+            "current": false
+          },
+          {
+            "date": "2026-09-03",
+            "amountInCents": 270000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-09-04",
+            "amountInCents": 150000000,
+            "cancelledInCents": 0,
+            "current": false
+          },
+          {
+            "date": "2026-09-05",
+            "amountInCents": 30000000,
+            "cancelledInCents": 0,
+            "current": true
+          }
+        ]
+      }
+    ]
+  },
+  "byFeeItem": [
+    {
+      "currency": "USD",
+      "items": [
+        {
+          "feeItemId": "fi-sco",
+          "feeCode": "TUITION",
+          "name": "Frais de scolarité",
+          "amountInCents": 2567900,
+          "sharePercent": 64,
+          "receiptCount": 114,
+          "studentCount": 114
+        },
+        {
+          "feeItemId": "fi-fou",
+          "feeCode": "SUPPLIES",
+          "name": "Fournitures scolaires",
+          "amountInCents": 777100,
+          "sharePercent": 19,
+          "receiptCount": 223,
+          "studentCount": 217
+        },
+        {
+          "feeItemId": "fi-ins",
+          "feeCode": "REGISTRATION",
+          "name": "Frais d'inscription",
+          "amountInCents": 567400,
+          "sharePercent": 14,
+          "receiptCount": 203,
+          "studentCount": 197
+        },
+        {
+          "feeItemId": "fi-act",
+          "feeCode": "ACTIVITIES",
+          "name": "Activités parascolaires",
+          "amountInCents": 78100,
+          "sharePercent": 2,
+          "receiptCount": 44,
+          "studentCount": 43
+        }
+      ]
+    },
+    {
+      "currency": "CDF",
+      "items": [
+        {
+          "feeItemId": "fi-sco-cdf",
+          "feeCode": "TUITION",
+          "name": "Frais de scolarité",
+          "amountInCents": 2822806900,
+          "sharePercent": 51,
+          "receiptCount": 47,
+          "studentCount": 46
+        },
+        {
+          "feeItemId": "fi-ins-cdf",
+          "feeCode": "REGISTRATION",
+          "name": "Frais d'inscription",
+          "amountInCents": 1725802500,
+          "sharePercent": 31,
+          "receiptCount": 229,
+          "studentCount": 218
+        },
+        {
+          "feeItemId": "fi-fou-cdf",
+          "feeCode": "SUPPLIES",
+          "name": "Fournitures scolaires",
+          "amountInCents": 835355800,
+          "sharePercent": 15,
+          "receiptCount": 90,
+          "studentCount": 88
+        },
+        {
+          "feeItemId": "fi-act-cdf",
+          "feeCode": "ACTIVITIES",
+          "name": "Activités parascolaires",
+          "amountInCents": 104334800,
+          "sharePercent": 2,
+          "receiptCount": 20,
+          "studentCount": 20
+        }
+      ]
+    }
+  ],
+  "feesSettled": [
+    {
+      "currency": "USD",
+      "collectedInCents": 3158800,
+      "leftForOtherInCents": 0,
+      "settledWithOtherInCents": 1320000,
+      "settledInCents": 4743100
+    },
+    {
+      "currency": "CDF",
+      "collectedInCents": 4237450000,
+      "leftForOtherInCents": 2511850000,
+      "settledWithOtherInCents": 1619550000,
+      "settledInCents": 3345150000
+    }
+  ],
+  "highlights": {
+    "bestDays": [
+      {
+        "currency": "USD",
+        "date": "2026-09-05",
+        "amountInCents": 422600
+      },
+      {
+        "currency": "CDF",
+        "date": "2026-09-05",
+        "amountInCents": 867500000
+      }
+    ],
+    "averageReceipt": [
+      {
+        "currency": "USD",
+        "amountInCents": 13900
+      },
+      {
+        "currency": "CDF",
+        "amountInCents": 22070100
+      }
+    ],
+    "currencyShare": {
+      "usdPercent": 53,
+      "cdfPercent": 47
+    },
+    "methodShare": {
+      "cashPercent": 79,
+      "mobileMoneyPercent": 21,
+      "mobileMoneyCount": 110
+    }
+  },
+  "latest": [
+    {
+      "paymentId": "p139",
+      "tenderId": "p139-t1",
+      "paidAt": "2026-09-05T15:45:00Z",
+      "receiptNumber": "FA-2026-0139",
+      "studentId": "stu-p139",
+      "academicYearId": "year-2026",
+      "studentName": "MBUYI Mwamba Éric",
+      "firstName": "Éric",
+      "lastName": "MBUYI",
+      "surname": "Mwamba",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "2ème primaire",
+      "levelGroup": "Primaire",
+      "collectedBy": "Moke Junior",
+      "amount": 7000,
+      "currency": "USD",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": "MBUYI Nsimba Emmanuel",
+        "phone": "+243830003103",
+        "relationship": "FATHER"
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins",
+          "name": "Inscription",
+          "amount": 4000,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        },
+        {
+          "feeItemId": "fi-fou",
+          "name": "Fournitures",
+          "amount": 3000,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        }
+      ]
+    },
+    {
+      "paymentId": "p379",
+      "tenderId": "p379-t1",
+      "paidAt": "2026-09-05T15:17:00Z",
+      "receiptNumber": "FA-2026-0379",
+      "studentId": "stu-p379",
+      "academicYearId": "year-2026",
+      "studentName": "KAPINGA Kasongo Merveille",
+      "firstName": "Merveille",
+      "lastName": "KAPINGA",
+      "surname": "Kasongo",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "7ème EB",
+      "levelGroup": "Primaire",
+      "collectedBy": "Moke Junior",
+      "amount": 7500,
+      "currency": "USD",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": null,
+        "phone": null,
+        "relationship": null
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins",
+          "name": "Inscription",
+          "amount": 5000,
+          "statusAfter": "PARTIAL",
+          "chargeTotal": {
+            "currency": "USD",
+            "amountInCents": 10000
+          }
+        },
+        {
+          "feeItemId": "fi-fou",
+          "name": "Fournitures",
+          "amount": 2500,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        }
+      ]
+    },
+    {
+      "paymentId": "p303",
+      "tenderId": "p303-t1",
+      "paidAt": "2026-09-05T14:21:00Z",
+      "receiptNumber": "FA-2026-0303",
+      "studentId": "stu-p303",
+      "academicYearId": "year-2026",
+      "studentName": "ILUNGA Mwamba Esther",
+      "firstName": "Esther",
+      "lastName": "ILUNGA",
+      "surname": "Mwamba",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "6ème primaire",
+      "levelGroup": "Primaire",
+      "collectedBy": "Ilunga Céline",
+      "amount": 1000,
+      "currency": "USD",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": null,
+        "phone": null,
+        "relationship": null
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins",
+          "name": "Inscription",
+          "amount": 1000,
+          "statusAfter": "PARTIAL",
+          "chargeTotal": {
+            "currency": "USD",
+            "amountInCents": 10000
+          }
+        }
+      ]
+    },
+    {
+      "paymentId": "p305",
+      "tenderId": "p305-t1",
+      "paidAt": "2026-09-05T14:11:00Z",
+      "receiptNumber": "FA-2026-0305",
+      "studentId": "stu-p305",
+      "academicYearId": "year-2026",
+      "studentName": "NGOY Wembo Merveille",
+      "firstName": "Merveille",
+      "lastName": "NGOY",
+      "surname": "Wembo",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "6ème primaire",
+      "levelGroup": "Primaire",
+      "collectedBy": "Bofunda Alain",
+      "amount": 8500000,
+      "currency": "CDF",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": "NGOY Mwamba Grâce",
+        "phone": null,
+        "relationship": "MOTHER"
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins-cdf",
+          "name": "Frais d'inscription",
+          "amount": 8500000,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        }
+      ]
+    },
+    {
+      "paymentId": "p425",
+      "tenderId": "p425-t1",
+      "paidAt": "2026-09-05T14:01:00Z",
+      "receiptNumber": "FA-2026-0425",
+      "studentId": "stu-p425",
+      "academicYearId": "year-2026",
+      "studentName": "KASENDA Ntumba Esther",
+      "firstName": "Esther",
+      "lastName": "KASENDA",
+      "surname": "Ntumba",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "8ème EB",
+      "levelGroup": "Primaire",
+      "collectedBy": "Bofunda Alain",
+      "amount": 5300,
+      "currency": "USD",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": null,
+        "phone": null,
+        "relationship": null
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-fou",
+          "name": "Fournitures",
+          "amount": 3000,
+          "statusAfter": "PARTIAL",
+          "chargeTotal": {
+            "currency": "USD",
+            "amountInCents": 6000
+          }
+        },
+        {
+          "feeItemId": "fi-act",
+          "name": "Activités",
+          "amount": 2300,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        }
+      ]
+    }
+  ],
+  "journalCount": 426,
+  "generatedAt": "2026-09-05T15:50:00Z"
+}

@@ -53,6 +53,14 @@ class PaymentCorrectionReasonSection extends StatelessWidget {
     this.excluded = const {},
   });
 
+  /// Les motifs du geste, plus le motif déjà retenu s'il n'en est pas (un
+  /// motif de la liste unique v2, choisi dans la fiche du reçu).
+  List<PaymentCorrectionReason> get _offered {
+    final list = PaymentCorrectionReason.forGesture(gesture);
+    final chosen = selected;
+    return chosen == null || list.contains(chosen) ? list : [...list, chosen];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -71,7 +79,7 @@ class PaymentCorrectionReasonSection extends StatelessWidget {
           spacing: AppDimensions.spacingS,
           runSpacing: AppDimensions.spacingS,
           children: [
-            for (final reason in PaymentCorrectionReason.forGesture(gesture))
+            for (final reason in _offered)
               if (!excluded.contains(reason))
                 ChoiceChip(
                   key: ValueKey('payment-correction-reason-${reason.code}'),

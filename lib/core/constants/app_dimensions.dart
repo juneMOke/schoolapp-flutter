@@ -3004,4 +3004,57 @@ class AppDimensions {
   static const finFeesEditorMinPinned = 420.0;
   static const finFeesEditorLabelOffset = 26.0;
   static const finFeesChipDot = 8.0;
+
+  // ── Finances v2 · tableau de bord ──────────────────────────────────────────
+
+  /// `CycleBarChart(showBelowAxis)` : la zone sous l'axe garde au moins cette
+  /// part de la hauteur au-dessus, pour qu'une petite annulation se voie.
+  static const double chartBelowAxisMinShare = 0.12;
+
+  /// Une tuile du bandeau : hauteur plancher (jamais fixe), filet de couleur.
+  static const double finDashTileMinHeight = 112.0;
+  static const double finDashTileAccent = 3.0;
+
+  /// Le survol d'une tuile la soulève, sa flèche glisse (M2).
+  static const double finDashTileHoverRise = 3.0;
+  static const double finDashTileArrowSlide = 4.0;
+
+  /// Le graphique d'une caisse (C).
+  static const double finDashRhythmHeight = 180.0;
+
+  /// La barre d'une rubrique (D).
+  static const double finDashShareBarHeight = 8.0;
+
+  /// Les pastilles de couleur devant une rubrique ou une légende.
+  static const double finDashDot = 8.0;
+
+  /// L'avatar d'un élève dans « Derniers encaissements ».
+  static const double finDashAvatar = 40.0;
+
+  /// Le journal (table) : largeur minimale et colonnes (élève, perçu le,
+  /// reçu, réglé, perçu, œil).
+  static const double finDashJournalMinWidth = 880.0;
+
+  /// Largeurs en dp ; l'élève prend le reste (`null`).
+  static const List<double?> finDashJournalWidths = [
+    null,
+    110.0,
+    150.0,
+    220.0,
+    140.0,
+    56.0,
+  ];
+
+  /// Les champs du journal.
+  static const double finDashSearchMinWidth = 240.0;
+  static const double finDashFilterMinWidth = 150.0;
+
+  /// La fiche du reçu en popin.
+  static const double finDashReceiptMaxWidth = 560.0;
+
+  /// Le liseré gauche d'un point « À traiter ».
+  static const double finDashPointAccent = 3.0;
+
+  /// La liste montre son ancienne page à 35 % pendant la relecture (M4).
+  static const double finDashJournalFadedOpacity = 0.35;
 }

@@ -431,13 +431,15 @@ void main() {
   });
 
   group('refus', () {
+    // La liste unique v2 vaut pour les deux gestes ; un motif hérité
+    // d'annulation (« argent rendu ») ne décrit toujours pas un remplacement.
     test('un motif sans rapport avec le geste', () async {
       final origin = await collect(15000);
 
       final result = await corrections.correctPayment(
         PaymentCorrectionDraft(
           paymentId: origin,
-          reason: PaymentCorrectionReason.duplicate,
+          reason: PaymentCorrectionReason.refunded,
           replacement: draftOf(5000),
         ),
       );

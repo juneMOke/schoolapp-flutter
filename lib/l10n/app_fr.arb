@@ -12311,6 +12311,788 @@
   "menuTreasury": "Trésorerie",
   "subMenuTreasuryConfig": "Configuration",
   "accueilModuleTreasuryDescription": "Les caisses en espèces de l'école, une par devise : ce qu'elles détiennent et leur clôture du soir.",
+  "finDashOvertitle": "Finances · année scolaire {year}",
+  "@finDashOvertitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashTitle": "Argent encaissé",
+  "finDashRatePrefix": "Taux du jour",
+  "finDashRateValue": "1 $ = {rate} FC",
+  "@finDashRateValue": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRateMissing": "Taux du jour non saisi",
+  "finDashPeriodToday": "Aujourd'hui",
+  "finDashPeriodWeek": "Cette semaine",
+  "finDashPeriodMonth": "Ce mois",
+  "finDashPeriodSchoolYear": "Année scolaire",
+  "finDashPeriodCustom": "Période",
+  "finDashPeriodA11y": "Période comptée",
+  "finDashWindowWeek": "du {from} au {to}",
+  "@finDashWindowWeek": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWindowSchoolYear": "depuis l'ouverture de la caisse, le {day}",
+  "@finDashWindowSchoolYear": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWindowCustom": "du {from} au {to}",
+  "@finDashWindowCustom": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashComparedTo": "comparé à {what}",
+  "@finDashComparedTo": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNothingToCompare": "rien à comparer",
+  "finDashLastWeekday": "{day} dernier",
+  "@finDashLastWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashPreviousWeek": "la semaine dernière",
+  "finDashPreviousMonthSpan": "{month}, 1er → {day}",
+  "@finDashPreviousMonthSpan": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "finDashSameDateYear": "{year} à la même date",
+  "@finDashSameDateYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSpan": "du {from} au {to}",
+  "@finDashSpan": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWeekday": "{weekday, select, 1{lundi} 2{mardi} 3{mercredi} 4{jeudi} 5{vendredi} 6{samedi} other{dimanche}}",
+  "@finDashWeekday": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWeekdayShort": "{weekday, select, 1{lun} 2{mar} 3{mer} 4{jeu} 5{ven} 6{sam} other{dim}}",
+  "@finDashWeekdayShort": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashMonthName": "{month, select, 1{janvier} 2{février} 3{mars} 4{avril} 5{mai} 6{juin} 7{juillet} 8{août} 9{septembre} 10{octobre} 11{novembre} other{décembre}}",
+  "@finDashMonthName": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashTrendPercent": "{value} %",
+  "@finDashTrendPercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashPercent": "{value} %",
+  "@finDashPercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashTillUsd": "Caisse dollars",
+  "finDashTillCdf": "Caisse francs",
+  "finDashTillOther": "Caisse {currency}",
+  "@finDashTillOther": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCurrencyUsd": "dollars",
+  "finDashCurrencyCdf": "francs",
+  "finDashAmountsAnd": "{first} et {last}",
+  "@finDashAmountsAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCashReceipts": "{count, plural, =0{aucun reçu en espèces} =1{1 reçu en espèces} other{{n} reçus en espèces}}",
+  "@finDashCashReceipts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashMobileMoney": "Mobile money",
+  "finDashSeparateAccount": "compte séparé",
+  "finDashConfirmedPayments": "{count, plural, =0{aucun paiement confirmé} =1{1 paiement confirmé} other{{n} paiements confirmés}}",
+  "@finDashConfirmedPayments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashEquivalent": "Équivalent total",
+  "finDashIndicative": "indicatif",
+  "finDashEquivalentDetail": "caisses + mobile money, au taux du jour",
+  "finDashEquivalentNoRate": "sans taux du jour, rien à convertir",
+  "finDashTileA11y": "{label} : {value}. {detail}",
+  "@finDashTileA11y": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashViewOverview": "Vue d'ensemble",
+  "finDashViewOverviewShort": "Ensemble",
+  "finDashViewJournal": "Journal de caisse",
+  "finDashViewJournalShort": "Journal",
+  "finDashViewsA11y": "Vues du tableau de bord des finances",
+  "finDashToProcessTitle": "À traiter",
+  "finDashToProcessSubtitle": "Annulations à vérifier et remboursements à faire.",
+  "finDashNoReasonTitle": "{count, plural, =1{1 reçu annulé sans motif} other{{n} reçus annulés sans motif}}",
+  "@finDashNoReasonTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoReasonBody": "Une annulation doit être justifiée : demandez le motif à {names}.",
+  "@finDashNoReasonBody": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoReasonBodyAnon": "Une annulation doit être justifiée : demandez le motif à la caisse.",
+  "finDashCancelledTitle": "{count, plural, =1{1 reçu annulé sur la période} other{{n} reçus annulés sur la période}}",
+  "@finDashCancelledTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledBody": "Retiré de la caisse : {amounts}. Ces montants ne sont plus comptés.",
+  "@finDashCancelledBody": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashLateTitle": "{count, plural, =1{1 annulation tardive} other{{n} annulations tardives}}",
+  "@finDashLateTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashLateBody": "Faite plus d'un jour après la perception de l'argent : à vérifier.",
+  "finDashRefundsTitle": "{count, plural, =1{1 remboursement à faire} other{{n} remboursements à faire}}",
+  "@finDashRefundsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRefundsBody": "À rendre aux parents : {amounts}.",
+  "@finDashRefundsBody": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSee": "Voir",
+  "finDashSeeDetail": "Voir le détail",
+  "finDashNothingToProcess": "Aucun reçu annulé ni remboursement à faire sur la période.",
+  "finDashRhythmTitle": "Rythme des encaissements",
+  "finDashRhythmSubtitleDay": "{window} · une barre par jour · en rouge sous l'axe : les annulations",
+  "@finDashRhythmSubtitleDay": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmSubtitleWeek": "{window} · une barre par semaine · en rouge sous l'axe : les annulations",
+  "@finDashRhythmSubtitleWeek": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmHint": "Cliquer pour voir les reçus",
+  "finDashVersus": "vs {against} : {amount}",
+  "@finDashVersus": {
+    "placeholders": {
+      "against": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmBarA11y": "{day} : {amount} encaissés, {cancelled} annulés",
+  "@finDashRhythmBarA11y": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmEmpty": "Aucun encaissement dans cette caisse sur la période.",
+  "finDashByFeeItemTitle": "Par rubrique · caisse {currency}",
+  "@finDashByFeeItemTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashByFeeItemSubtitle": "Ce qui est entré en {currency}, réparti entre les frais réglés",
+  "@finDashByFeeItemSubtitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeeItemCaption": "{percent} % · {receipts} reçus · {students} élèves",
+  "@finDashFeeItemCaption": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "receipts": {
+        "type": "String"
+      },
+      "students": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeeItemUnnamed": "Rubrique sans nom",
+  "finDashFeeItemEmpty": "Rien n'est entré dans cette caisse sur la période.",
+  "finDashSettledTitle": "Frais réglés",
+  "finDashSettledSubtitle": "Un parent peut régler en francs un frais fixé en dollars, et l'inverse. Voici ce que chaque caisse a réellement soldé.",
+  "finDashSettledFixedIn": "Frais fixés en {currency}",
+  "@finDashSettledFixedIn": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledCollected": "Encaissé en {currency}",
+  "@finDashSettledCollected": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledLeft": "parti régler des frais en {currency}",
+  "@finDashSettledLeft": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledWith": "réglés avec des {currency}",
+  "@finDashSettledWith": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledTotal": "Frais en {currency} réglés",
+  "@finDashSettledTotal": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashHighlightsTitle": "Repères",
+  "finDashHighlightsSubtitle": "Pour situer la période en un coup d'œil",
+  "finDashBestDay": "Meilleur jour en {currency}",
+  "@finDashBestDay": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashAverageReceipt": "Reçu moyen",
+  "finDashUsdShare": "Part des dollars",
+  "finDashCdfShare": "Part des francs",
+  "finDashShareNote": "en équivalent dollars, au taux du jour",
+  "finDashCash": "Espèces",
+  "finDashMobileMoneyCount": "{count, plural, =1{Mobile money · 1 paiement} other{Mobile money · {n} paiements}}",
+  "@finDashMobileMoneyCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashLatestTitle": "Derniers encaissements",
+  "finDashLatestSubtitle": "Les 5 plus récents ; tout le détail est dans le journal de caisse.",
+  "finDashOpenJournal": "Ouvrir le journal",
+  "finDashDayAt": "{day} à {time}",
+  "@finDashDayAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeePaid": "{name} · soldé",
+  "@finDashFeePaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeePartial": "{name} · acompte",
+  "@finDashFeePartial": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoReceiptNumber": "sans numéro",
+  "finDashOpenReceipt": "Voir le reçu {number}",
+  "@finDashOpenReceipt": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashEmptyTitle": "Aucun encaissement · {period}",
+  "@finDashEmptyTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashEmptyBody": "Aucun reçu n'a été émis sur cette période, ni en dollars ni en francs.",
+  "finDashSeeSchoolYear": "Voir l'année scolaire",
+  "finDashErrorNetworkTitle": "Pas de connexion",
+  "finDashErrorNetworkMessage": "Les finances se lisent sur le serveur. Vérifiez la connexion puis réessayez.",
+  "finDashErrorSessionTitle": "Session expirée",
+  "finDashErrorSessionMessage": "Votre session a expiré. Reconnectez-vous pour voir les finances.",
+  "finDashErrorForbiddenTitle": "Accès refusé",
+  "finDashErrorForbiddenMessage": "Votre compte n'a pas les droits pour consulter les finances. Demandez l'accès à l'administrateur de votre école.",
+  "finDashErrorServerTitle": "Erreur du serveur",
+  "finDashErrorServerMessage": "Le serveur n'a pas pu répondre. Réessayez dans un instant.",
+  "finDashErrorRetry": "Réessayer",
+  "finDashErrorReconnect": "Se reconnecter",
+  "finDashErrorContactAdmin": "Contacter l'administrateur",
+  "finDashErrorIncident": "Code incident : {code}",
+  "@finDashErrorIncident": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashOfflineNote": "Hors ligne · chiffres lus le {at}",
+  "@finDashOfflineNote": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRefreshFailed": "Actualisation impossible : les chiffres affichés restent ceux d'avant.",
+  "finDashStatusAll": "Tous",
+  "finDashStatusValid": "Valides",
+  "finDashStatusCancelled": "Annulés",
+  "finDashStatusNoReason": "Sans motif",
+  "finDashStatusA11y": "Statut des reçus",
+  "finDashJournalNote": "Chaque reçu compte au jour où l'argent est perçu, même si le reçu est émis plus tard.",
+  "finDashJournalCancelledNote": "Annulations faites pendant la période, quel que soit le jour où l'argent avait été perçu.",
+  "finDashMethodFilterMm": "Mobile money seulement",
+  "finDashSearchLabel": "Rechercher",
+  "finDashSearchHint": "Élève ou n° de reçu",
+  "finDashFilterCurrency": "Devise",
+  "finDashFilterClassroom": "Classe",
+  "finDashFilterFeeItem": "Rubrique",
+  "finDashFilterAll": "Toutes",
+  "finDashUnassigned": "Non affectés",
+  "finDashUnknownValue": "Valeur de l'adresse",
+  "finDashClearFilters": "Effacer les filtres",
+  "finDashDayFilter": "Jour : {day}",
+  "@finDashDayFilter": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashColStudent": "Élève",
+  "finDashColPaidAt": "Perçu le",
+  "finDashColReceipt": "Reçu",
+  "finDashColSettled": "Réglé",
+  "finDashColAmount": "Perçu",
+  "finDashCollectedBy": "encaissé par {name}",
+  "@finDashCollectedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashJournalEmpty": "Aucun reçu ne correspond à ces filtres sur la période.",
+  "finDashJournalEmptyCancelled": "Aucune annulation sur la période : tous les reçus sont valides.",
+  "finDashJournalEmptyAll": "Aucun reçu sur la période.",
+  "finDashJournalLoading": "Chargement du journal de caisse",
+  "finDashJournalOffline": "Hors ligne · page lue le {at}",
+  "@finDashJournalOffline": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledTag": "Annulé",
+  "finDashExportPdf": "PDF",
+  "finDashExportExcel": "Excel",
+  "finDashExportTitle": "Journal de caisse",
+  "finDashExportReference": "Rapport des encaissements",
+  "finDashExportReferenceNumber": "Rapport des encaissements n° {number}",
+  "@finDashExportReferenceNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashExportFailed": "Export impossible",
+  "finDashExportTooLarge": "{lines} lignes : le PDF s'arrête à {cap}. Resserrez la période ou les filtres, ou prenez l'Excel, qui n'a pas de plafond.",
+  "@finDashExportTooLarge": {
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "finDashExportBusy": "{seconds, plural, =0{Un rapport est déjà en préparation. Réessayez dans un instant.} =1{Un rapport est déjà en préparation. Réessayez dans 1 seconde.} other{Un rapport est déjà en préparation. Réessayez dans {seconds} secondes.}}",
+  "@finDashExportBusy": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "finDashReceiptTitle": "Détail du paiement · caisse {currency}",
+  "@finDashReceiptTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashReceiptTitleMm": "Détail du paiement · compte mobile money",
+  "finDashReceiptValid": "Valide",
+  "finDashReceiptCancelled": "Annulé",
+  "finDashReceiptNumber": "Reçu {number}",
+  "@finDashReceiptNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashPaidBy": "Payé par {name}",
+  "@finDashPaidBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoPayer": "Sans payeur nommé",
+  "finDashStudentAccount": "Compte de l'élève",
+  "finDashAmountPaid": "Montant versé",
+  "finDashPaidAt": "Perçu le",
+  "finDashMethod": "Moyen de paiement",
+  "finDashMethodCash": "Espèces",
+  "finDashMethodMm": "Mobile money",
+  "finDashMethodOther": "Autre moyen",
+  "finDashCollectedByLabel": "Encaissé par",
+  "finDashOperator": "Canal · opérateur",
+  "finDashOperatorName": "{operator, select, MPESA{M-Pesa} ORANGE_MONEY{Orange Money} AIRTEL_MONEY{Airtel Money} other{Mobile money}}",
+  "@finDashOperatorName": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashReference": "Référence",
+  "finDashPayerPhone": "Numéro du payeur",
+  "finDashConversion": "Conversion",
+  "finDashConversionValue": "frais en {currency}, au taux 1 $ = {rate} FC",
+  "@finDashConversionValue": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashAllocations": "Répartition par frais",
+  "finDashAllocationsIn": "Répartition par frais · {currency}",
+  "@finDashAllocationsIn": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashChangeGiven": "Rendu de monnaie",
+  "finDashPartialOn": "acompte · sur {total}",
+  "@finDashPartialOn": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettled": "soldé",
+  "finDashPartial": "acompte",
+  "finDashErrorQuestion": "Une erreur sur ce versement ?",
+  "finDashErrorExplain": "Un versement n'est jamais modifié ni supprimé : il est annulé, et un nouveau prend sa place. Fonctionne hors ligne.",
+  "finDashCancelPayment": "Annuler le versement",
+  "finDashCorrect": "Corriger",
+  "finDashSyncToCorrect": "Synchronisez la tablette pour corriger ce reçu.",
+  "finDashPrintA4": "Reçu A4",
+  "finDashPrintTicket": "Imprimer le ticket",
+  "finDashTicketCancelled": "Ticket (annulé)",
+  "finDashWhyCancel": "Pourquoi annuler ce versement ?",
+  "finDashWhatIsWrong": "Qu'est-ce qui est faux ?",
+  "finDashReasonDetail": "Précisez le motif",
+  "finDashReasonDetailHint": "Ex. le parent a payé pour un autre enfant",
+  "finDashReasonDetailRequired": "Précisez le motif pour continuer.",
+  "finDashCancelEffect": "Le montant sort de la caisse et le compte de l'élève est recrédité. L'annulation apparaît dans le tableau de bord (Reçus annulés).",
+  "finDashCancelEffectMm": "Le compte de l'élève est recrédité ; la caisse n'est pas touchée, l'argent est sur le compte mobile money.",
+  "finDashCorrectEffect": "Ce versement est annulé, puis l'écran d'encaissement s'ouvre pour saisir le bon versement.",
+  "finDashBack": "Retour",
+  "finDashCancelAndRetype": "Annuler et ressaisir",
+  "finDashSaving": "Enregistrement…",
+  "finDashCancelledDone": "Versement annulé",
+  "finDashCancelledOn": "Versement annulé le {date} à {time}",
+  "@finDashCancelledOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledBy": "Par {name}",
+  "@finDashCancelledBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledReason": "motif : « {reason} »",
+  "@finDashCancelledReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledWithoutReason": "sans motif",
+  "finDashNoLongerCounted": "Il n'est plus compté dans la caisse ni dans le compte de l'élève.",
+  "finDashDelaySameDay": "le jour même",
+  "finDashDelayDays": "{count, plural, =1{1 jour après} other{{count} jours après}}",
+  "@finDashDelayDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finDashCancelQueued": "Annulation enregistrée sur la tablette : elle partira à la prochaine synchronisation.",
+  "finDashCancelFailed": "L'annulation n'a pas pu être enregistrée : {message}",
+  "@finDashCancelFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashClose": "Fermer",
+  "finDashReasonWrongAmount": "Erreur de montant",
+  "finDashReasonWrongStudent": "Mauvais élève sélectionné",
+  "finDashReasonWrongAllocation": "Mauvaise rubrique",
+  "finDashReasonWrongCurrency": "Erreur de devise",
+  "finDashReasonDuplicate": "Saisi deux fois",
+  "finDashReasonOther": "Autre",
+  "finDashReasonsA11y": "Motifs",
+  "finDashJournalSubtitle": "{count, plural, =1{1 reçu · valides : {amounts}} other{{n} reçus · valides : {amounts}}}",
+  "@finDashJournalSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashJournalRange": "{from}–{to} sur {total} reçus",
+  "@finDashJournalRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashConverted": "converti · taux {rate}",
+  "@finDashConverted": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "treasuryConfigTitle": "Configuration des caisses",
   "treasuryConfigSubtitle": "Les caisses de l'école et le montant que chacune détient. Une caisse = une seule devise.",
   "treasuryNewRegister": "Nouvelle caisse",

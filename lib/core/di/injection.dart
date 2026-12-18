@@ -260,6 +260,8 @@ import 'package:school_app_flutter/core/device/desktop_platform.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:school_app_flutter/features/desktop_update/desktop_update_di.dart';
 import 'package:school_app_flutter/core/di/fees_dashboard_di.dart';
+// Finances v2 · tableau de bord
+import 'package:school_app_flutter/core/di/offline_modules/finance_dashboard_v2_di.dart';
 import 'package:school_app_flutter/features/desktop_update/domain/entities/app_version.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -959,6 +961,10 @@ Future<void> configureDependencies({
 
   // Frais scolaires ▸ Tableau de bord : ce qui a été PERÇU, en devise reçue.
   registerFeesDashboard(getIt);
+
+  // Finances v2 · tableau de bord — dépôt serveur, photo hors ligne, cubits
+  // de la page et présence d'un versement pour la fiche du reçu.
+  registerFinanceDashboardV2(getIt);
 
   getIt.registerFactory<StudentChargesBloc>(
     () => StudentChargesBloc(

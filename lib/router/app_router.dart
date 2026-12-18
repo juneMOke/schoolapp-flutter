@@ -52,7 +52,8 @@ import 'package:school_app_flutter/features/finance/fees_v2/presentation/pages/f
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/recouvrement_dashboard_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/finance_feature_scope.dart';
-import 'package:school_app_flutter/features/fees_dashboard/presentation/pages/fees_dashboard_page.dart';
+// Finances v2 · tableau de bord
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/pages/fin_dash_screen.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/tickets_to_print_page.dart';
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_page.dart';
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_settings_page.dart';
@@ -491,7 +492,9 @@ class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutesNames.financesDashboard,
-          builder: (context, state) => const FeesDashboardPage(),
+          // Finances v2 · tableau de bord — remplace l'écran v1 (retiré plus
+          // tard avec le module `fees_dashboard`).
+          builder: (context, state) => const FinDashScreen(),
         ),
         // Finances v2 · frais et échéances
         GoRoute(
