@@ -107,7 +107,9 @@ class PaymentComposer {
       // Gardé seulement pour un mobile money, comme le serveur (avenant A4).
       mobileMoneyOperator: mobileMoney ? draft.mobileMoneyOperator?.wire : null,
       payerRelationship: draft.payerRelationship?.wire,
-      changeGiven: draft.changeGiven,
+      changeLines: [
+        for (final money in draft.changeGiven) PaymentChangeGiven(money),
+      ],
     );
 
     final allocations = draft.allocations

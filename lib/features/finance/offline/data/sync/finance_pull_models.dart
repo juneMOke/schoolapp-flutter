@@ -164,6 +164,14 @@ class PaymentDto {
   final String? possibleDuplicateOf;
   final bool duplicateSignalKnown;
 
+  /// Guichet v2 : le lien du payeur (§2.3), l'opérateur et la référence d'un
+  /// mobile money (§2.5), le rendu avec sa journée de caisse (§2.2 B). Absents
+  /// ou vides, ils n'effacent rien (`PaymentLocalModel.toPullPatch`).
+  final String? payerRelationship;
+  final String? mobileMoneyOperator;
+  final String? externalReference;
+  final List<PaymentChangeGiven> changeGiven;
+
   const PaymentDto({
     required this.id,
     required this.studentId,
@@ -186,7 +194,25 @@ class PaymentDto {
     this.cancellationCashMoved,
     this.possibleDuplicateOf,
     this.duplicateSignalKnown = false,
+    this.payerRelationship,
+    this.mobileMoneyOperator,
+    this.externalReference,
+    this.changeGiven = const [],
   });
+
+  /// Une chaîne non vide, `null` sinon : une valeur blanche ne doit pas
+  /// recouvrir ce que le poste a saisi.
+  static String? _text(Object? value) =>
+      value is String && value.trim().isNotEmpty ? value : null;
+
+  /// Le rendu, **sans jamais faire échouer le versement** : une entrée
+  /// illisible est écartée, l'argent du versement reste.
+  static List<PaymentChangeGiven> _changeGivenOf(Object? raw) => [
+    if (raw is List)
+      for (final entry in raw)
+        if (entry is Map<String, dynamic>)
+          ?PaymentChangeGiven.tryFromJson(entry),
+  ];
 
   factory PaymentDto.fromJson(Map<String, dynamic> j) => PaymentDto(
     id: j['id'] as String,
@@ -216,6 +242,10 @@ class PaymentDto {
     cancellationCashMoved: j['cancellationCashMoved'] as bool?,
     possibleDuplicateOf: j['possibleDuplicateOf'] as String?,
     duplicateSignalKnown: j.containsKey('possibleDuplicateOf'),
+    payerRelationship: _text(j['payerRelationship']),
+    mobileMoneyOperator: _text(j['mobileMoneyOperator']),
+    externalReference: _text(j['externalReference']),
+    changeGiven: _changeGivenOf(j['changeGiven']),
   );
 
   PaymentLocalModel toLocalModel(int now) => PaymentLocalModel(
@@ -244,6 +274,10 @@ class PaymentDto {
     cancellationCashMoved: cancellationCashMoved,
     possibleDuplicateOf: possibleDuplicateOf,
     duplicateSignalKnown: duplicateSignalKnown,
+    payerRelationship: payerRelationship,
+    mobileMoneyOperator: mobileMoneyOperator,
+    externalReference: externalReference,
+    changeLines: changeGiven,
   );
 }
 
