@@ -5,7 +5,7 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 
 /// Le champ de recherche arrondi de la page (spec §4.9) : loupe, texte,
 /// croix pour effacer. Hauteur ≥ 48 dp.
-class ClassResultsSearchField extends StatelessWidget {
+class EteeloSearchField extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode? focusNode;
   final String hint;
@@ -17,7 +17,11 @@ class ClassResultsSearchField extends StatelessWidget {
   /// Le fond sable de « Chercher dans la classe » ; blanc sinon.
   final bool filled;
 
-  const ClassResultsSearchField({
+  /// Les coins du champ ; `null` — le défaut — : la pilule des Résultats.
+  /// L'Encaissement l'aligne sur ses sélecteurs (`AppRadius.brSm`).
+  final BorderRadius? radius;
+
+  const EteeloSearchField({
     super.key,
     required this.controller,
     required this.hint,
@@ -27,11 +31,13 @@ class ClassResultsSearchField extends StatelessWidget {
     this.onSubmitted,
     this.enabled = true,
     this.filled = false,
+    this.radius,
   });
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(AppDimensions.rtbChipRadius);
+    final radius =
+        this.radius ?? BorderRadius.circular(AppDimensions.rtbChipRadius);
     OutlineInputBorder border(Color color) => OutlineInputBorder(
       borderRadius: radius,
       borderSide: BorderSide(color: color),

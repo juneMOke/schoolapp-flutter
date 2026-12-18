@@ -5,9 +5,9 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
-/// La tête des blocs B et E (img18) : une pastille teintée et son glyphe,
+/// La tête d’un panneau (Première inscription img18, Encaissement) : une pastille teintée et son glyphe,
 /// un titre, une phrase dessous, et à droite ce que le bloc y pose.
-class FeSectionHead extends StatelessWidget {
+class EteeloSectionHead extends StatelessWidget {
   final IconData icon;
   final Color tone;
   final Color soft;
@@ -18,7 +18,7 @@ class FeSectionHead extends StatelessWidget {
   /// Le titre en Lora (la recherche, img18) plutôt qu'en Inter.
   final bool serif;
 
-  const FeSectionHead({
+  const EteeloSectionHead({
     super.key,
     required this.icon,
     required this.title,

@@ -10,7 +10,7 @@ import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_view_data.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_look.dart';
-import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/common/fe_section_head.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_section_head.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Bloc D : pastille et titre de la liste active, « {n} élèves sur
@@ -49,7 +49,7 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
         : null;
     // Le menu « Liste » porte le titre de la liste ; la tête dit le compte
     // (img12, img04).
-    final head = FeSectionHead(
+    final head = EteeloSectionHead(
       icon: look.icon,
       tone: look.tone,
       soft: look.soft,

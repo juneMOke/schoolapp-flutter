@@ -3,7 +3,7 @@ import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
-import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/common/fe_section_head.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_section_head.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_view_data.dart';
@@ -106,7 +106,7 @@ class _FirstEnrollmentSearchCardState extends State<FirstEnrollmentSearchCard> {
       query: widget.query,
       onQuery: widget.onQuery,
     );
-    final head = FeSectionHead(
+    final head = EteeloSectionHead(
       icon: Icons.search,
       serif: true,
       title: l10n.feSearchTitle,
