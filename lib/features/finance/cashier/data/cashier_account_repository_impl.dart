@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
@@ -87,14 +88,24 @@ class CashierAccountRepositoryImpl implements CashierAccountRepository {
   }
 
   static List<AccountAllocation> _allocations(
-    List<String>? chargeIds,
+    List<PaidLine>? lines,
     Map<String, AccountFee> feeOfCharge,
   ) {
-    final seen = <String>{};
+    final byFee = <String, (AccountFee, int, String)>{};
+    for (final l in lines ?? const <PaidLine>[]) {
+      final fee = feeOfCharge[l.chargeId];
+      if (fee == null) continue;
+      final prev = byFee[fee.key];
+      byFee[fee.key] = (fee, (prev?.$2 ?? 0) + l.cents, l.currency);
+    }
     return [
-      for (final id in chargeIds ?? const <String>[])
-        if (feeOfCharge[id] case final fee? when seen.add(fee.key))
-          AccountAllocation(feeName: fee.name, settled: fee.settled),
+      for (final (fee, cents, currency) in byFee.values)
+        AccountAllocation(
+          feeName: fee.name,
+          settled: fee.settled,
+          amount: Money(cents, currency),
+          total: Money(fee.costCents, fee.currency),
+        ),
     ];
   }
 

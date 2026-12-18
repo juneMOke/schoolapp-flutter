@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/installment_standing.dart';
 
@@ -81,15 +82,23 @@ class AccountFee extends Equatable {
   List<Object?> get props => [key, name, feeCode, currency, installments];
 }
 
-/// Une ligne d'un reçu : le frais réglé et s'il l'est en entier.
+/// Une ligne d'un reçu : le frais réglé, s'il l'est en entier, ce que ce
+/// versement y a mis et le coût du frais (devise du frais).
 class AccountAllocation extends Equatable {
   final String feeName;
   final bool settled;
+  final Money? amount;
+  final Money? total;
 
-  const AccountAllocation({required this.feeName, required this.settled});
+  const AccountAllocation({
+    required this.feeName,
+    required this.settled,
+    this.amount,
+    this.total,
+  });
 
   @override
-  List<Object?> get props => [feeName, settled];
+  List<Object?> get props => [feeName, settled, amount, total];
 }
 
 /// Un versement de l'élève (D6).

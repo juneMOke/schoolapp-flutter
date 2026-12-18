@@ -2,6 +2,9 @@ import 'package:school_app_flutter/features/finance/cashier/domain/entities/cash
 import 'package:school_app_flutter/features/finance/offline/data/local/payment_in_force_sql.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
+/// Une part d'un versement : la créance, le montant, sa devise.
+typedef PaidLine = ({String chargeId, int cents, String currency});
+
 /// Une créance du compte, telle que la tablette la connaît.
 typedef AccountChargeRow = ({
   String id,
@@ -127,23 +130,26 @@ class CashierAccountDao {
   /// Les créances réglées par chaque versement, sans les transferts d'une
   /// correction de niveau ni les reports d'une révision du barème : ce n'est
   /// pas de l'argent reçu au guichet.
-  Future<Map<String, List<String>>> chargesPaidBy(
+  Future<Map<String, List<PaidLine>>> chargesPaidBy(
     List<String> paymentIds,
   ) async {
     if (paymentIds.isEmpty) return const {};
     final rows = await _db.rawQuery(
-      'SELECT payment_id, student_charge_id FROM payment_allocations '
+      'SELECT payment_id, student_charge_id, amount_in_cents, currency '
+      'FROM payment_allocations '
       'WHERE payment_id IN (${List.filled(paymentIds.length, '?').join(',')}) '
       'AND level_correction_id IS NULL AND revision_id IS NULL '
       'AND student_charge_id IS NOT NULL '
       'ORDER BY rowid',
       paymentIds,
     );
-    final out = <String, List<String>>{};
+    final out = <String, List<PaidLine>>{};
     for (final r in rows) {
-      (out[r['payment_id'] as String] ??= []).add(
-        r['student_charge_id'] as String,
-      );
+      (out[r['payment_id'] as String] ??= []).add((
+        chargeId: r['student_charge_id'] as String,
+        cents: (r['amount_in_cents'] as num?)?.toInt() ?? 0,
+        currency: r['currency'] as String? ?? '',
+      ));
     }
     return out;
   }

@@ -239,9 +239,10 @@ void main() {
         expect([for (final r in rows) r.id], ['c1']);
         expect(rows.single.paidCents, 3000);
         expect(rows.single.rank, 1);
-        expect(await dao.chargesPaidBy(['p1']), {
-          'p1': ['c1'],
-        });
+        expect(
+          (await dao.chargesPaidBy(['p1']))['p1']!.map((l) => l.chargeId),
+          ['c1'],
+        );
         expect(await dao.receiptNumbers(['p1']), {'p1': 'FA-2026-0147'});
       },
     );
