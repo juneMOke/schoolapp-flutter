@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_unknown_box.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
@@ -108,6 +109,13 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
 
   AssistantIdentity get _id => _cubit.state.form.identity;
 
+  void _birthPlaceUnknown(bool unknown) {
+    if (unknown) _birthPlace.clear();
+    _cubit.updateIdentity(
+      _id.copyWith(birthPlaceUnknown: unknown, birthPlace: unknown ? '' : null),
+    );
+  }
+
   void _texts() => _cubit.updateIdentity(
     _id.copyWith(
       lastName: _lastName.text,
@@ -203,15 +211,32 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
                     ),
                   ),
                   WizardGridField(
-                    EteeloTextInput(
-                      label: l10n.birthPlace,
-                      controller: _birthPlace,
-                      required: true,
-                      errorText: err(
-                        AssistantIssue.birthPlace,
-                        l10n.asstMissingBirthPlace,
-                      ),
-                      onChanged: (_) => _texts(),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        EteeloTextInput(
+                          label: l10n.birthPlace,
+                          controller: _birthPlace,
+                          required: !id.birthPlaceUnknown,
+                          readOnly: id.birthPlaceUnknown,
+                          placeholder: id.birthPlaceUnknown
+                              ? l10n.asstBirthDateToComplete
+                              : null,
+                          errorText: id.birthPlaceUnknown
+                              ? null
+                              : err(
+                                  AssistantIssue.birthPlace,
+                                  l10n.asstMissingBirthPlace,
+                                ),
+                          onChanged: (_) => _texts(),
+                        ),
+                        AssistantUnknownBox(
+                          label: l10n.asstBirthPlaceUnknown,
+                          value: id.birthPlaceUnknown,
+                          onChanged: _birthPlaceUnknown,
+                        ),
+                      ],
                     ),
                   ),
                   WizardGridField(

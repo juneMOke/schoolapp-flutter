@@ -17,6 +17,7 @@ abstract final class FirstEnrollmentProjector {
     DossierGap.firstName,
     // Avenant du 18/12 : en dernier, comme au serveur.
     DossierGap.birthDate,
+    DossierGap.birthPlace,
   ];
 
   static FirstEnrollmentViewData project(

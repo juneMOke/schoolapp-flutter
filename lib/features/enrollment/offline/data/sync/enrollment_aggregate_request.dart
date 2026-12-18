@@ -68,7 +68,8 @@ class EnrollmentAggregateRequest {
         'surname': s.surname,
         'gender': s.gender,
         'dateOfBirth': _nullIfBlank(s.dateOfBirth),
-        'birthPlace': s.birthPlace,
+        // Lieu inconnu (avenant du 18/12) : `null`, jamais `''`.
+        'birthPlace': _nullIfBlank(s.birthPlace),
         'nationality': s.nationality,
         'city': s.city,
         'district': s.district,

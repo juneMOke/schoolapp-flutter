@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_pickers.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_unknown_box.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La date de naissance, tapée « jj/mm/aaaa » ou choisie au calendrier
@@ -121,26 +120,10 @@ class _AssistantDateFieldState extends State<AssistantDateField> {
       mainAxisSize: MainAxisSize.min,
       children: [
         _input(context),
-        InkWell(
-          onTap: widget.readOnly ? null : () => onUnknown(!widget.unknown),
-          child: Row(
-            children: [
-              Checkbox(
-                value: widget.unknown,
-                onChanged: widget.readOnly
-                    ? null
-                    : (v) => onUnknown(v ?? false),
-              ),
-              Flexible(
-                child: Text(
-                  l10n.asstBirthDateUnknown,
-                  style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-              ),
-            ],
-          ),
+        AssistantUnknownBox(
+          label: l10n.asstBirthDateUnknown,
+          value: widget.unknown,
+          onChanged: widget.readOnly ? null : onUnknown,
         ),
       ],
     );

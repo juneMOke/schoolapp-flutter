@@ -9,7 +9,10 @@ import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assis
 /// l'inscription, monte en `null` (jamais `''` ni une fausse date) et fait du
 /// dossier un « à compléter » (BIRTH_DATE).
 void main() {
-  EnrollmentCommand commandBornOn(String dateOfBirth) => EnrollmentCommand(
+  EnrollmentCommand commandBornOn(
+    String dateOfBirth, {
+    String birthPlace = 'Kinshasa',
+  }) => EnrollmentCommand(
     enrollment: const EnrollmentPayload(
       id: 'e1',
       enrollmentType: 'NEW_ENROLLMENT',
@@ -26,7 +29,7 @@ void main() {
       surname: 'Junior',
       gender: 'FEMALE',
       dateOfBirth: dateOfBirth,
-      birthPlace: 'Kinshasa',
+      birthPlace: birthPlace,
       nationality: 'CD',
     ),
     parents: const [],
@@ -50,6 +53,13 @@ void main() {
         (json['student'] as Map<String, dynamic>)['dateOfBirth'],
         '2015-04-02',
       );
+    });
+
+    test('un lieu inconnu part en null', () {
+      final json = EnrollmentAggregateRequest(
+        commandBornOn('2015-04-02', birthPlace: ''),
+      ).toJson();
+      expect((json['student'] as Map<String, dynamic>)['birthPlace'], isNull);
     });
 
     test('la commande figée garde une date inconnue au rejeu', () {
@@ -85,6 +95,29 @@ void main() {
         isNot(contains(AssistantIssue.dateOfBirth)),
       );
     });
+
+    test('« lieu inconnu » coché, le lieu ne manque plus', () {
+      final noPlace = named.copyWith(birthPlace: '', birthDateUnknown: true);
+      expect(issuesOf(noPlace), contains(AssistantIssue.birthPlace));
+      expect(issuesOf(noPlace.copyWith(birthPlaceUnknown: true)), isEmpty);
+    });
+  });
+
+  test('un lieu vide rangé sur la tablette est un manque BIRTH_PLACE', () {
+    final gaps = DossierCompleteness.missing(
+      const DossierCompletenessInput(
+        firstName: 'Amina',
+        dateOfBirth: '2015-04-02',
+        birthPlace: '',
+        municipality: 'Lemba',
+        neighborhood: 'Mont-Amba',
+        previousYearValues: ['C.S. La Grâce'],
+        guardianPhones: [
+          ['+243816939060'],
+        ],
+      ),
+    );
+    expect(gaps, [DossierGap.birthPlace]);
   });
 
   test('une date vide rangée sur la tablette est un manque BIRTH_DATE', () {
@@ -92,6 +125,7 @@ void main() {
       const DossierCompletenessInput(
         firstName: 'Amina',
         dateOfBirth: '',
+        birthPlace: 'Kinshasa',
         municipality: 'Lemba',
         neighborhood: 'Mont-Amba',
         previousYearValues: ['C.S. La Grâce'],
