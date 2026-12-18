@@ -2851,4 +2851,8 @@ class AppDimensions {
   /// Contour du focus clavier d'un élément pressable (= [rowFocusRing]).
   static const motionFocusRing = 3.0;
   static const motionPressableRadius = 14.0;
+
+  /// `CycleBarChart(showBelowAxis)` : la zone sous l'axe garde au moins cette
+  /// part de la hauteur au-dessus, pour qu'une petite annulation se voie.
+  static const double chartBelowAxisMinShare = 0.12;
 }

@@ -97,6 +97,11 @@ class CycleBarChart extends StatelessWidget {
   /// ne peut pas porter le relief : ses parts ont déjà chacune la leur.
   final Color? highlightBorderColor;
 
+  /// Dessine sous l'axe ce que chaque barre retire (`BarChartItem.below`),
+  /// dans sa teinte (`belowColor`). Désactivé — le défaut — : les valeurs
+  /// négatives restent ramenées à zéro et le rendu des appelants ne bouge pas.
+  final bool showBelowAxis;
+
   const CycleBarChart({
     super.key,
     required this.items,
@@ -113,6 +118,7 @@ class CycleBarChart extends StatelessWidget {
     this.labelHighlightedBars = false,
     this.onBarTap,
     this.highlightBorderColor,
+    this.showBelowAxis = false,
   });
 
   /// La bulle d'une barre empilée : son libellé, puis chaque part non nulle.
@@ -164,6 +170,29 @@ class CycleBarChart extends StatelessWidget {
         backDrawRodData: _tapColumn(),
       );
     }
+    final below = showBelowAxis && item.below > 0
+        ? -(item.below < minToY ? minToY : item.below)
+        : 0.0;
+    if (below < 0) {
+      // La part retirée descend sous l'axe, la part comptée monte au-dessus :
+      // une seule barre, deux teintes, l'axe entre les deux.
+      final up = item.value <= 0
+          ? 0.0
+          : (item.value < minToY ? minToY : item.value);
+      return BarChartRodData(
+        fromY: lerp(below),
+        toY: lerp(up),
+        color: item.color,
+        rodStackItems: [
+          BarChartRodStackItem(lerp(below), 0, item.belowColor ?? item.color),
+          BarChartRodStackItem(0, lerp(up), item.color),
+        ],
+        width: barWidth,
+        borderRadius: BorderRadius.circular(barRadius),
+        borderSide: border,
+        backDrawRodData: _tapColumn(),
+      );
+    }
     return BarChartRodData(
       // Zéro reste zéro : le plancher ne s'applique qu'à une valeur réellement
       // encaissée.
@@ -185,6 +214,18 @@ class CycleBarChart extends StatelessWidget {
   double get _topY {
     final maxVal = items.map((e) => e.value).reduce((a, b) => a > b ? a : b);
     return (maxVal * 1.25).ceilToDouble().clamp(minTop, double.infinity);
+  }
+
+  /// Le bas de l'axe : 0, sauf quand les retraits se dessinent dessous — on
+  /// leur réserve alors la plus forte, avec la même marge, et au moins un
+  /// huitième du haut pour qu'une petite annulation reste lisible.
+  double get _bottomY {
+    if (!showBelowAxis) return 0;
+    final maxBelow = items.fold<double>(0, (m, e) => e.below > m ? e.below : m);
+    if (maxBelow <= 0) return 0;
+    final floor = _topY * AppDimensions.chartBelowAxisMinShare;
+    final wanted = (maxBelow * 1.25).ceilToDouble();
+    return -(wanted > floor ? wanted : floor);
   }
 
   /// Le fond invisible d'une barre qui s'ouvre : il porte le toucher sur
@@ -277,6 +318,7 @@ class CycleBarChart extends StatelessWidget {
                 builder: (context, motion) => BarChart(
                   BarChartData(
                     maxY: topY,
+                    minY: showBelowAxis ? _bottomY : null,
                     barTouchData: BarTouchData(
                       enabled: !showValueLabels || onBarTap != null,
                       handleBuiltInTouches: !showValueLabels,

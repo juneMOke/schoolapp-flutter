@@ -14,11 +14,21 @@ class BarChartItem {
   /// cette somme (c'est elle que l'échelle et l'étiquette lisent).
   final List<BarChartSegment> segments;
 
+  /// Ce que la barre retire, dessiné **sous l'axe** (annulations d'un jour de
+  /// caisse) — positif, en unité des données. N'est lu que par un graphique
+  /// qui l'autorise (`CycleBarChart.showBelowAxis`) ; 0 par défaut.
+  final double below;
+
+  /// La teinte de la part sous l'axe ; `null` : celle de la barre.
+  final Color? belowColor;
+
   const BarChartItem({
     required this.label,
     required this.value,
     required this.color,
     this.segments = const [],
+    this.below = 0,
+    this.belowColor,
   });
 
   /// Une barre empilée : sa valeur est la somme de ses parts.
