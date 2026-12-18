@@ -4,7 +4,13 @@
 /// Diffère de `computeExigibilite` (v1) : une tranche à venir déjà réglée est
 /// **Payée**, et une tranche réglée en partie est un **Acompte**, échue ou non.
 /// Le retard, lui, ne dépend que de l'échéance et du reste.
+///
+/// Échue **le jour même** de son échéance, comme l'exigible du Recouvrement v3
+/// (`due_day <= today`, vecteurs partagés avec le back) : les deux écrans
+/// doivent dire la même chose d'une même tranche.
 library;
+
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 
 /// L'état affiché d'une tranche.
 enum InstallmentStatus {
@@ -38,8 +44,9 @@ class InstallmentFacts {
   final int expectedCents;
   final int paidCents;
 
-  /// L'échéance telle qu'elle circule (fin de journée UTC du jour choisi).
-  final DateTime? dueAt;
+  /// L'échéance telle qu'elle est rangée (`due_at`, fin de journée UTC du
+  /// jour choisi, ou `yyyy-MM-dd`).
+  final String? dueAt;
 
   const InstallmentFacts({
     required this.expectedCents,
@@ -54,27 +61,25 @@ class InstallmentFacts {
 }
 
 abstract final class InstallmentStanding {
-  /// Le jour calendaire d'une échéance : celui de sa date UTC, car le serveur
-  /// la range en fin de journée UTC — la lire en heure locale la décalerait
-  /// d'un jour à Kinshasa.
-  static DateTime? dueDay(DateTime? dueAt) {
-    if (dueAt == null) return null;
-    final utc = dueAt.toUtc();
-    return DateTime(utc.year, utc.month, utc.day);
+  /// Échue au jour [today] (jour de l'école, cf. `SchoolTime.today`) : son
+  /// échéance est au plus ce jour. Sans échéance, jamais échue.
+  static bool isDue(InstallmentFacts facts, DateTime today) {
+    final due = SchoolTime.dueDay(facts.dueAt);
+    return due != null && !due.isAfter(_day(today));
   }
 
-  /// Nombre de jours de retard au jour [today] (date locale) : 0 si la tranche
-  /// n'est pas échue ou rien n'en reste. Échue le lendemain de son échéance.
-  static int daysLate(InstallmentFacts facts, DateTime today) {
-    final due = dueDay(facts.dueAt);
-    if (due == null || facts.remainingCents == 0) return 0;
-    final day = DateTime(today.year, today.month, today.day);
-    final days = day.difference(due).inDays;
-    return days > 0 ? days : 0;
-  }
-
+  /// En retard : échue et pas soldée.
   static bool isLate(InstallmentFacts facts, DateTime today) =>
-      daysLate(facts, today) > 0;
+      facts.remainingCents > 0 && isDue(facts, today);
+
+  /// Jours écoulés depuis l'échéance d'une tranche en retard (0 le jour même,
+  /// et pour une tranche qui n'est pas en retard).
+  static int daysLate(InstallmentFacts facts, DateTime today) {
+    if (!isLate(facts, today)) return 0;
+    return _day(today).difference(SchoolTime.dueDay(facts.dueAt)!).inDays;
+  }
+
+  static DateTime _day(DateTime day) => DateTime(day.year, day.month, day.day);
 
   static InstallmentStatus statusOf(InstallmentFacts facts, DateTime today) {
     if (facts.remainingCents == 0) return InstallmentStatus.paid;

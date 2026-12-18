@@ -2,12 +2,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/installment_standing.dart';
 
 // Échéance comme le serveur l'envoie : fin de journée UTC.
-// Année scolaire 2026-2027 : janvier à juillet tombent en 2027.
-DateTime due(int month, int day) =>
-    DateTime.utc(month < 8 ? 2027 : 2026, month, day, 23, 59, 59);
-final today = DateTime(2026, 9, 5, 10);
+// Échéance comme le serveur la range : fin de journée UTC. Année scolaire
+// 2026-2027 : janvier à juillet tombent en 2027.
+String due(int month, int day) {
+  final year = month < 8 ? 2027 : 2026;
+  final mm = month.toString().padLeft(2, '0');
+  final dd = day.toString().padLeft(2, '0');
+  return '$year-$mm-${dd}T23:59:59Z';
+}
 
-InstallmentFacts t(int expected, int paid, DateTime? dueAt) =>
+// Le jour de l'école, tel que `SchoolTime.today` le rend.
+final today = DateTime(2026, 9, 5);
+
+InstallmentFacts t(int expected, int paid, String? dueAt) =>
     InstallmentFacts(expectedCents: expected, paidCents: paid, dueAt: dueAt);
 
 void main() {
@@ -20,13 +27,25 @@ void main() {
       );
       expect(InstallmentStanding.daysLate(f, today), 4);
     });
-    test('échéance du jour : pas encore en retard', () {
-      final f = t(8000, 0, due(9, 5));
+    test(
+      'échéance du jour : déjà À régler (comme le Recouvrement), 0 jour',
+      () {
+        final f = t(8000, 0, due(9, 5));
+        expect(
+          InstallmentStanding.statusOf(f, today),
+          InstallmentStatus.toSettle,
+        );
+        expect(InstallmentStanding.daysLate(f, today), 0);
+      },
+    );
+    test('échéance du lendemain : À venir', () {
       expect(
-        InstallmentStanding.statusOf(f, today),
+        InstallmentStanding.statusOf(t(8000, 0, due(9, 6)), today),
         InstallmentStatus.upcoming,
       );
-      expect(InstallmentStanding.daysLate(f, today), 0);
+    });
+    test('échéance écrite yyyy-MM-dd : lue telle quelle', () {
+      expect(InstallmentStanding.daysLate(t(8000, 0, '2026-09-01'), today), 4);
     });
     test('à venir mais déjà réglée : Payée', () {
       expect(
