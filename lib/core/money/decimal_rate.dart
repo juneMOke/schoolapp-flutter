@@ -76,6 +76,26 @@ final class DecimalRate {
     return -_halfUp(-value, units).toInt();
   }
 
+  /// Des centimes du **pivot** exprimés en devise reçue : `pivot × taux`, au
+  /// centime le plus proche, l'égalité au-dessus (symétrique pour un montant
+  /// négatif) — la règle d'`ExchangeRates.convertCents`, au taux exact.
+  int fromPivot(int pivotCents) {
+    final value = BigInt.from(pivotCents.abs()) * units;
+    final cents = _halfUp(value, _denominator).toInt();
+    return pivotCents < 0 ? -cents : cents;
+  }
+
+  /// Le taux est-il inférieur à 1 ? C'est le cas du taux **inverse** d'un
+  /// frais en francs réglé en dollars (`0.000350877193`), illisible tel quel.
+  bool get isBelowOne => units < _denominator;
+
+  /// L'inverse du taux en micro-unités, au plus proche, l'égalité au-dessus :
+  /// `1 / 0.000350877193` → `2 850 000 000` (2 850 FC pour 1 \$). `0` pour un
+  /// taux nul.
+  int get inverseMicros => isPositive
+      ? _halfUp(_denominator * BigInt.from(ExchangeRate.scale), units).toInt()
+      : 0;
+
   /// La forme décimale, sans zéro inutile : `« 2850 »`, `« 2850.5 »`,
   /// `« 0.000350877193 »`.
   String toDecimalString() {

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
@@ -21,6 +22,8 @@ abstract final class TicketMoneySections {
     required String amountReceivedLabel,
     required String rateLabel,
     required List<TicketTenderLine> tenders,
+    String changeGivenLabel = '',
+    List<Money> changeGiven = const [],
   }) {
     final width = sheet.width;
     final received = MoneyBag.sumBy(
@@ -36,6 +39,18 @@ abstract final class TicketMoneySections {
         sheet.lines,
         rateLabel,
         formatRate(tender, width),
+        width,
+      );
+    }
+    // La monnaie rendue au parent (guichet v2, avenant A8), sous le taux qui
+    // l'explique. Libellé vide : la ligne se tait.
+    if (changeGivenLabel.trim().isEmpty) return;
+    for (final change in changeGiven) {
+      if (change.amountInCents <= 0) continue;
+      TicketTextPrimitives.addPair(
+        sheet.lines,
+        changeGivenLabel,
+        formatAmount(change.amountInCents, change.currency),
         width,
       );
     }
@@ -79,11 +94,25 @@ abstract final class TicketMoneySections {
   /// Deux décimales, celles-là mêmes qui sont stockées. Sur un ticket étroit,
   /// la forme « FC / $ » cède à la seule devise reçue : c'est le nombre qui
   /// compte.
+  ///
+  /// Lu sur le taux **exact** (`rateText`) quand il existe. Un taux inférieur
+  /// à 1 — le taux inverse d'un frais en francs réglé en dollars, `0.000350…`
+  /// — s'imprime **retourné** : « 2 850,00 FC / \$ », le chiffre que le
+  /// caissier a annoncé, et non « 0,00 \$ / FC ».
   static String formatRate(TicketTenderLine tender, int width) {
-    final value = tender.rate.formatted(space: MoneyFormat.thermalSpace);
-    final quote = MoneyFormat.symbolOf(tender.currency);
+    final exact = tender.exactRate;
+    final inverse = exact.isBelowOne && exact.isPositive;
+    final value = ExchangeRate.formatMicros(
+      inverse ? exact.inverseMicros : exact.roundedMicros,
+      space: MoneyFormat.thermalSpace,
+    );
+    final quote = MoneyFormat.symbolOf(
+      inverse ? tender.pivotCurrency : tender.currency,
+    );
     if (width < 40) return '$value $quote';
-    final base = MoneyFormat.symbolOf(tender.pivotCurrency);
+    final base = MoneyFormat.symbolOf(
+      inverse ? tender.currency : tender.pivotCurrency,
+    );
     return '$value $quote / $base';
   }
 }

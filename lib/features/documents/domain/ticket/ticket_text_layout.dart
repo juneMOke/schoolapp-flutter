@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/documents/domain/ticket/ticket_allocation_blocks.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_charset.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_line.dart';
 import 'package:school_app_flutter/core/money/money.dart';
@@ -157,6 +158,7 @@ abstract final class TicketTextLayout {
       phoneLabel: model.labels.phoneLabel,
       fullName: model.payerFullName,
       phoneNumber: model.payerPhoneNumber,
+      relationship: model.payerRelationshipName,
     );
 
     // ── Z5 — l'argent. Montant reçu et répartition sont des FAITS : ils
@@ -169,64 +171,38 @@ abstract final class TicketTextLayout {
       amountReceivedLabel: model.labels.amountReceivedLabel,
       rateLabel: model.labels.rateLabel,
       tenders: model.tenders,
+      // La monnaie rendue au parent (avenant A8), sous le taux qui l'explique.
+      changeGivenLabel: model.labels.changeGivenLabel,
+      changeGiven: model.changeGiven,
     );
 
-    // Part du montant reçu qu'aucune créance n'absorbe. Elle EXISTE : un
-    // versement peut dépasser le dû (`isOptimisticallyOverpaid`), le paiement
-    // est alors accepté et le ticket reste valide.
-    //
-    // Elle s'imprime comme une ligne de répartition, et pas à part, pour une
-    // raison de lecture : la ventilation somme alors exactement au montant
-    // reçu. Sans elle, un parent qui additionne trouve un écart que rien
-    // n'explique — le pire des trois cas, puisque le silence se lit comme une
-    // erreur de caisse. Ce qu'elle ne fait PAS, c'est arbitrer le trop-perçu :
-    // l'imputation définitive appartient au reçu scellé.
-    // ⚠️ Uniquement quand une ventilation est IMPRIMÉE : c'est un écart visible
-    // qu'on ferme, pas une comptabilité qu'on tient. Sans bloc « Répartition »,
-    // le lecteur n'a aucune soustraction à faire, et une ligne d'avance seule
-    // ne ferait que dupliquer le montant reçu deux lignes plus haut.
-    if (model.allocations.isNotEmpty) {
-      lines.add('');
-      emphasised(
-        () => lines.add(TicketCharset.printable(model.labels.allocationsLabel)),
+    // Le moyen d'un mobile money, son opérateur et sa référence (§2.5) : un
+    // reçu de mobile money se rapproche du relevé de l'opérateur par elle.
+    final mmMethod = model.mobileMoneyMethodName?.trim() ?? '';
+    if (mmMethod.isNotEmpty && model.labels.methodLabel.trim().isNotEmpty) {
+      _addOptional(lines, model.labels.methodLabel, mmMethod, width);
+      _addOptional(
+        lines,
+        model.labels.operatorLabel,
+        model.mobileMoneyOperatorName,
+        width,
       );
-      // Un filet sous le titre : sans lui, la première ligne de répartition se
-      // lit comme un prolongement du mot « Répartition » plutôt que comme la
-      // première d'une liste.
-      lines.add(_rule(width));
-      for (final allocation in model.allocations) {
-        _addPair(
-          lines,
-          '  ${allocation.label}',
-          formatAmount(allocation.amountInCents, allocation.currency),
-          width,
-        );
-        // Ce que ce poste vaut dans la monnaie posée sur le comptoir. Sur une
-        // ligne à part, jamais dans une troisième colonne : le gabarit fait 48
-        // caractères en 80 mm et **32 en 58 mm**, où « libellé + montant » prend
-        // déjà toute la largeur.
-        final derived = model.derivedAmountOf(allocation);
-        if (derived == null) continue;
-        _addPair(
-          lines,
-          '    ${model.labels.derivedAmountPrefix}',
-          formatAmount(derived.amountInCents, derived.currency),
-          width,
-        );
-      }
-      // Un écart NÉGATIF (ventilation supérieure au reçu) est une saisie
-      // incohérente, pas une avance : `advance` l'écarte devise par devise, et
-      // on ne l'habille pas d'un libellé qui la ferait passer pour normale.
-      for (final advance in model.advance.entries) {
-        if (advance.amountInCents <= 0) continue;
-        _addPair(
-          lines,
-          '  ${model.labels.advanceLabel}',
-          formatAmount(advance.amountInCents, advance.currency),
-          width,
-        );
-      }
+      _addOptional(
+        lines,
+        model.labels.operatorReferenceLabel,
+        model.externalReference,
+        width,
+      );
     }
+
+    // La répartition, un bloc par devise de frais réglée (avenant A7), puis
+    // l'avance éventuelle (`TicketAllocationBlocks`).
+    //
+    // L'avance s'imprime comme une ligne de répartition, et pas à part : la
+    // ventilation somme alors exactement au montant reçu. Ce qu'elle ne fait
+    // PAS, c'est arbitrer le trop-perçu : l'imputation définitive appartient
+    // au reçu scellé.
+    TicketAllocationBlocks.render(sheet, model);
 
     final balance = model.remainingBalance;
     if (balance != null && balance.isNotEmpty) {

@@ -1,4 +1,7 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/core/money/mobile_money_operator.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payer_relationship.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/finance_offline_enums.dart';
@@ -292,6 +295,14 @@ class LocalPayment extends Equatable {
 
   final SyncState syncState;
 
+  /// Guichet v2 : l'opérateur et la référence d'un mobile money (§2.5), le
+  /// lien du payeur avec l'élève (§2.3), la monnaie rendue en francs (§2.2 B,
+  /// vide sans rendu). Tous absents d'un versement d'avant la v2.
+  final MobileMoneyOperator? mobileMoneyOperator;
+  final String? externalReference;
+  final PayerRelationship? payerRelationship;
+  final List<Money> changeGiven;
+
   const LocalPayment({
     this.cancelledAt,
     this.replacesPaymentId,
@@ -320,6 +331,10 @@ class LocalPayment extends Equatable {
     this.deviceId,
     this.receiptId,
     this.syncState = SyncState.pendingSync,
+    this.mobileMoneyOperator,
+    this.externalReference,
+    this.payerRelationship,
+    this.changeGiven = const [],
   });
 
   @override
@@ -351,6 +366,10 @@ class LocalPayment extends Equatable {
     cancelledByName,
     cancellationReason,
     cancellationReasonCode,
+    mobileMoneyOperator,
+    externalReference,
+    payerRelationship,
+    changeGiven,
   ];
 
   LocalPayment withCorrection(LocalPaymentCorrection? correction) =>
@@ -382,6 +401,10 @@ class LocalPayment extends Equatable {
         deviceId: deviceId,
         receiptId: receiptId,
         syncState: syncState,
+        mobileMoneyOperator: mobileMoneyOperator,
+        externalReference: externalReference,
+        payerRelationship: payerRelationship,
+        changeGiven: changeGiven,
       );
 }
 
