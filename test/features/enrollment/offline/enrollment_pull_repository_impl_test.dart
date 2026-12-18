@@ -16,6 +16,7 @@ import 'package:school_app_flutter/features/enrollment/offline/data/repositories
 import 'package:school_app_flutter/features/enrollment/offline/data/sync/enrollment_pull_api.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/sync/enrollment_pull_models.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_local_models.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/data/local/fee_item_local_model.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/finance_local_models.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/models/reduction_catalog_local_models.dart';
 
@@ -45,6 +46,8 @@ void main() {
   /// que le tirage est **appelé** — un lot entier peut être vert et inerte.
   late List<({String? thermal, String? display})> syncedLogoRefs;
   late EnrollmentPullRepositoryImpl repo;
+  late List<FeeItemLocalModel> capturedFeeItems;
+  late List<String>? capturedFeeItemYears;
 
   const auth = <String, dynamic>{'requiresAuth': true};
   const limit = EnrollmentPullRepositoryImpl.pageLimit;
@@ -68,6 +71,8 @@ void main() {
     capturedStaffDocumentTypes = [];
     capturedStaffDocumentTypeSchoolIds = [];
     syncedLogoRefs = [];
+    capturedFeeItems = [];
+    capturedFeeItemYears = null;
     clock = 10000;
     repo = EnrollmentPullRepositoryImpl(
       api: api,
@@ -77,6 +82,10 @@ void main() {
       replaceTariffs: (tariffs, academicYearIds) async {
         capturedTariffs.addAll(tariffs);
         capturedYears = academicYearIds;
+      },
+      replaceFeeItems: (items, academicYearIds) async {
+        capturedFeeItems.addAll(items);
+        capturedFeeItemYears = academicYearIds;
       },
       replaceBoutiqueArticles: (articles, academicYearIds) async {
         capturedBoutiqueArticles.addAll(articles);
@@ -161,6 +170,7 @@ void main() {
     List<RefFeeCodeSectionDto>? feeCodeSections,
     List<RefExpenseTypeDto>? expenseTypes,
     List<RefStaffDocumentTypeDto>? staffDocumentTypes,
+    List<RefFeeItemDto>? feeItems,
   }) => ReferentialBundleDto(
     school: const RefSchoolDto(id: 'sch-1', name: 'Ecole Etoile'),
     logoRefs: logoRefs,
@@ -189,6 +199,7 @@ void main() {
       boutiqueArticles: withheldBoutique
           ? null
           : (boutiqueArticles ?? const []),
+      feeItems: feeItems,
     ),
     previous: previous,
     // Défaut `null` = section absente : c'est ce que répond un serveur qui
@@ -305,6 +316,101 @@ void main() {
   // référentiel du module dans ce cas, et cela lui retire le filet des autres :
   // ailleurs, un pull qui range mal fait apparaître un référentiel VIDE (le
   // filtre d'année ne trouve rien) ; ici, il l'EFFACE.
+  // Finances v2 · frais et échéances (contrat §1.4) : le bloc `feeItems[]`
+  // et les champs de rang de chaque échéance descendent jusqu'au local.
+  group('syncReferential — frais et échéances v2', () {
+    test('bloc absent → le seam des frais n\'est pas appelé', () async {
+      when(
+        () => api.pullReferential(any()),
+      ).thenAnswer((_) async => httpOk(bundle()));
+
+      await repo.syncReferential();
+
+      expect(capturedFeeItemYears, isNull);
+    });
+
+    test('frais et rangs descendent jusqu\'aux modèles locaux', () async {
+      when(() => api.pullReferential(any())).thenAnswer(
+        (_) async => httpOk(
+          bundle(
+            feeItems: const [
+              RefFeeItemDto(
+                id: 'fi-1',
+                academicYearId: 'ay-1',
+                name: 'Frais de scolarité',
+                feeCode: 'TUITION',
+                currency: 'USD',
+                sortOrder: 2,
+              ),
+            ],
+            tariffs: const [
+              RefFeeTariffDto(
+                id: 'tar-2',
+                feeCode: 'TUITION',
+                schoolLevelGroupId: 'grp-1',
+                schoolLevelId: 'lvl-1',
+                amountInCents: 8000,
+                currency: 'USD',
+                academicYearId: 'ay-1',
+                feeItemId: 'fi-1',
+                installmentRank: 2,
+                installmentCount: 3,
+                archived: true,
+              ),
+            ],
+          ),
+        ),
+      );
+
+      await repo.syncReferential();
+
+      expect(capturedFeeItemYears, ['ay-1']);
+      expect(capturedFeeItems.single.name, 'Frais de scolarité');
+      expect(capturedFeeItems.single.sortOrder, 2);
+      final tariff = capturedTariffs.single;
+      expect(tariff.feeItemId, 'fi-1');
+      expect(tariff.installmentRank, 2);
+      expect(tariff.installmentCount, 3);
+      expect(tariff.archived, isTrue);
+    });
+
+    test('le JSON du bundle se lit (bloc `feeItems`, champs de rang)', () {
+      final dto = ReferentialYearBundleDto.fromJson({
+        'academicYear': {'id': 'ay-1', 'name': '2026', 'isCurrent': true},
+        'schoolLevelGroups': const [],
+        'schoolLevels': const [],
+        'feeTariffs': [
+          {
+            'id': 't',
+            'feeCode': 'TUITION',
+            'schoolLevelGroupId': 'g',
+            'schoolLevelId': 'l',
+            'amountInCents': 100,
+            'currency': 'USD',
+            'academicYearId': 'ay-1',
+            'feeItemId': 'fi-1',
+            'installmentRank': 1,
+            'installmentCount': 1,
+            'archived': false,
+          },
+        ],
+        'feeItems': [
+          {
+            'id': 'fi-1',
+            'academicYearId': 'ay-1',
+            'name': 'Activités',
+            'feeCode': 'OTHER',
+            'currency': 'USD',
+            'sortOrder': 4,
+            'archived': false,
+          },
+        ],
+      });
+      expect(dto.feeItems!.single.sortOrder, 4);
+      expect(dto.feeTariffs!.single.installmentCount, 1);
+    });
+  });
+
   group('syncReferential — barème de réductions', () {
     test('section absente → le seam n\'est pas appelé du tout', () async {
       when(

@@ -469,12 +469,18 @@ class ReferentialYearBundleDto {
   /// qu'il peut vendre.
   final List<RefBoutiqueArticleDto>? boutiqueArticles;
 
+  /// Les frais de l'année (Finances v2, contrat §1.4) — nullable pour la même
+  /// raison que [feeTariffs] : `null` = non communiqués (droit absent ou
+  /// serveur d'avant le lot B1), `[]` = aucun frais.
+  final List<RefFeeItemDto>? feeItems;
+
   const ReferentialYearBundleDto({
     required this.academicYear,
     required this.schoolLevelGroups,
     required this.schoolLevels,
     required this.feeTariffs,
     this.boutiqueArticles,
+    this.feeItems,
   });
 
   factory ReferentialYearBundleDto.fromJson(Map<String, dynamic> j) =>
@@ -495,6 +501,9 @@ class ReferentialYearBundleDto {
         boutiqueArticles: j['boutiqueArticles'] == null
             ? null
             : pullList(j['boutiqueArticles'], RefBoutiqueArticleDto.fromJson),
+        feeItems: j['feeItems'] == null
+            ? null
+            : pullList(j['feeItems'], RefFeeItemDto.fromJson),
       );
 }
 
@@ -686,6 +695,17 @@ class RefFeeTariffDto {
   final String academicYearId;
   final String? dueAt; // ISO-8601
 
+  /// Finances v2 (contrat §1.4) : le frais qui regroupe cette échéance, son
+  /// rang (1..n) et le nombre d'échéances vivantes de (frais, niveau).
+  /// `null` sur un serveur d'avant le lot B1 : la ligne reste lisible.
+  final String? feeItemId;
+  final int? installmentRank;
+  final int? installmentCount;
+
+  /// Le couple (frais, niveau) est archivé (§1.5) : l'écran barème le cache,
+  /// l'encaissement continue de lire les créances qui en sont issues.
+  final bool archived;
+
   const RefFeeTariffDto({
     required this.id,
     required this.feeCode,
@@ -697,6 +717,10 @@ class RefFeeTariffDto {
     required this.currency,
     required this.academicYearId,
     this.dueAt,
+    this.feeItemId,
+    this.installmentRank,
+    this.installmentCount,
+    this.archived = false,
   });
 
   factory RefFeeTariffDto.fromJson(Map<String, dynamic> j) => RefFeeTariffDto(
@@ -710,5 +734,42 @@ class RefFeeTariffDto {
     currency: j['currency'] as String,
     academicYearId: j['academicYearId'] as String,
     dueAt: j['dueAt'] as String?,
+    feeItemId: j['feeItemId'] as String?,
+    installmentRank: (j['installmentRank'] as num?)?.toInt(),
+    installmentCount: (j['installmentCount'] as num?)?.toInt(),
+    archived: j['archived'] == true,
+  );
+}
+
+/// Un **frais** de l'année (contrat Finances v2 §1.4, bloc `feeItems[]` du
+/// bundle) : nom, nature, devise unique. Ses échéances sont les lignes de
+/// `feeTariffs[]` qui portent son id.
+class RefFeeItemDto {
+  final String id;
+  final String academicYearId;
+  final String name;
+  final String feeCode;
+  final String currency;
+  final int sortOrder;
+  final bool archived;
+
+  const RefFeeItemDto({
+    required this.id,
+    required this.academicYearId,
+    required this.name,
+    required this.feeCode,
+    required this.currency,
+    this.sortOrder = 0,
+    this.archived = false,
+  });
+
+  factory RefFeeItemDto.fromJson(Map<String, dynamic> j) => RefFeeItemDto(
+    id: j['id'] as String,
+    academicYearId: j['academicYearId'] as String,
+    name: j['name'] as String,
+    feeCode: j['feeCode'] as String,
+    currency: j['currency'] as String,
+    sortOrder: (j['sortOrder'] as num?)?.toInt() ?? 0,
+    archived: j['archived'] == true,
   );
 }

@@ -24,6 +24,10 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 /// ```
 class EteeloDateInput extends StatefulWidget {
   final String label;
+
+  /// Le libellé n'est pas dessiné (il reste lu par les lecteurs d'écran) :
+  /// une colonne de champs sous un en-tête commun. Faux par défaut.
+  final bool hideLabel;
   final String? placeholder;
   final DateTime? value;
   final ValueChanged<DateTime?>? onChanged;
@@ -48,6 +52,7 @@ class EteeloDateInput extends StatefulWidget {
   const EteeloDateInput({
     super.key,
     required this.label,
+    this.hideLabel = false,
     this.placeholder,
     this.value,
     this.onChanged,
@@ -184,8 +189,10 @@ class _EteeloDateInputState extends State<EteeloDateInput> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ExcludeSemantics(child: _buildLabel()),
-            const SizedBox(height: _labelGap),
+            if (!widget.hideLabel) ...[
+              ExcludeSemantics(child: _buildLabel()),
+              const SizedBox(height: _labelGap),
+            ],
             _buildField(state, resolvedErrorText, displayText),
             if (resolvedErrorText != null && resolvedErrorText.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.xs),

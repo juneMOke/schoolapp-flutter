@@ -87,6 +87,7 @@ const Map<String, String> _constants = {
   'financesDashboardId': 'finances-dashboard',
   'facturationsId': 'facturations',
   'ticketPrinterId': 'imprimante-tickets',
+  'finFeesId': 'fin-frais',
   'recouvrementDashboardId': 'recouvrement-dashboard',
   'recouvrementControlId': 'recouvrement-controle',
   'boutiqueDashboardId': 'boutique-tableau-de-bord',

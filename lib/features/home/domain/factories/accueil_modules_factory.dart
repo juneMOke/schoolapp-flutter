@@ -157,6 +157,12 @@ class AccueilModulesFactory {
           subMenuId: MenuConstants.ticketPrinterId,
           title: l10n.subMenuTicketPrinter,
         ),
+        // Finances v2 · frais et échéances : même arborescence que le menu.
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.finFeesId,
+          title: l10n.finFeesSubMenu,
+        ),
       ],
     );
   }

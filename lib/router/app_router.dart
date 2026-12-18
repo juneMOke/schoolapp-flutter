@@ -48,6 +48,7 @@ import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_re
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/navigation/cashier_account_transition.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/pages/cashier_account_page.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/pages/cashier_collect_page.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/pages/fin_fees_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/recouvrement_dashboard_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/finance_feature_scope.dart';
@@ -491,6 +492,11 @@ class AppRouter {
         GoRoute(
           path: AppRoutesNames.financesDashboard,
           builder: (context, state) => const FeesDashboardPage(),
+        ),
+        // Finances v2 · frais et échéances
+        GoRoute(
+          path: AppRoutesNames.finFees,
+          builder: (context, state) => const FinFeesPage(),
         ),
         GoRoute(
           path: AppRoutesNames.facturations,

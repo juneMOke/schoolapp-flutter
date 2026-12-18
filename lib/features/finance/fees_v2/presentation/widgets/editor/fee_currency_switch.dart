@@ -1,0 +1,75 @@
+import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+
+/// « $ · dollars » / « FC · francs » : deux boutons, le choix en bleu
+/// profond plein (une seule devise par frais, A6).
+class FeeCurrencySwitch extends StatelessWidget {
+  final String label;
+  final String value;
+  final List<(String, String)> options;
+  final ValueChanged<String> onChanged;
+
+  const FeeCurrencySwitch({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.options,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: AppTypography.labelFormMedium.copyWith(
+            color: AppColors.textPrimary,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Semantics(
+          container: true,
+          label: label,
+          child: Row(
+            children: [
+              for (final (i, (code, text)) in options.indexed) ...[
+                if (i > 0) const SizedBox(width: AppSpacing.sm),
+                Expanded(child: _choice(code, text)),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _choice(String code, String text) {
+    final on = code == value;
+    return Semantics(
+      selected: on,
+      inMutuallyExclusiveGroup: true,
+      child: OutlinedButton(
+        onPressed: on ? () {} : () => onChanged(code),
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, AppDimensions.minTouchTarget),
+          backgroundColor: on ? AppColors.bleuProfond : AppColors.surfaceRaised,
+          foregroundColor: on ? AppColors.kubaBannerOn : AppColors.textPrimary,
+          side: BorderSide(
+            color: on ? AppColors.bleuProfond : AppColors.border,
+          ),
+          shape: const RoundedRectangleBorder(borderRadius: AppRadius.brMd),
+          textStyle: AppTypography.labelLarge.copyWith(
+            fontWeight: on ? FontWeight.w700 : FontWeight.w500,
+          ),
+        ),
+        child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
+    );
+  }
+}

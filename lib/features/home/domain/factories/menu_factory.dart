@@ -161,6 +161,12 @@ class MenuFactory {
           title: l10n.subMenuTicketPrinter,
           route: AppRoutesNames.ticketPrinter,
         ),
+        // Finances v2 · frais et échéances
+        SubMenuItem(
+          id: MenuConstants.finFeesId,
+          title: l10n.finFeesSubMenu,
+          route: AppRoutesNames.finFees,
+        ),
       ],
     );
   }
