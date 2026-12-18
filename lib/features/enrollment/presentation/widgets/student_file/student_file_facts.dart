@@ -76,6 +76,7 @@ abstract final class StudentFileFacts {
   /// L'étape de l'assistant où se comble un manque (V9).
   static EnrollmentWizardStep stepForGap(DossierGap gap) => switch (gap) {
     DossierGap.firstName => EnrollmentWizardStep.personalInfo,
+    DossierGap.birthDate => EnrollmentWizardStep.personalInfo,
     DossierGap.address => EnrollmentWizardStep.address,
     DossierGap.previousYear => EnrollmentWizardStep.previousAcademic,
     DossierGap.guardian => EnrollmentWizardStep.guardian,

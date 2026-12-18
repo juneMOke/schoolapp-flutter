@@ -137,6 +137,7 @@ class InsTdbPointLook {
         DossierGap.address => l10n.insTdbGapAddressInline,
         DossierGap.previousYear => l10n.insTdbGapPreviousYearInline,
         DossierGap.firstName => l10n.insTdbGapFirstNameInline,
+        DossierGap.birthDate => l10n.insTdbGapBirthDateInline,
       };
 }
 
@@ -164,5 +165,10 @@ class InsTdbPointLook {
     label: l10n.insTdbGapFirstName,
     hint: l10n.insTdbGapFirstNameHint,
     icon: Icons.person_outline,
+  ),
+  DossierGap.birthDate => (
+    label: l10n.insTdbGapBirthDate,
+    hint: l10n.insTdbGapBirthDateHint,
+    icon: Icons.cake_outlined,
   ),
 };

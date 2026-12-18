@@ -104,6 +104,13 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
                   onChanged: (iso) => _cubit.updateIdentity(
                     _id.copyWith(dateOfBirth: () => iso),
                   ),
+                  unknown: id.birthDateUnknown,
+                  onUnknownChanged: (v) => _cubit.updateIdentity(
+                    _id.copyWith(
+                      birthDateUnknown: v,
+                      dateOfBirth: v ? () => null : null,
+                    ),
+                  ),
                 ),
               ),
               WizardGridField(

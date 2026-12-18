@@ -9,7 +9,8 @@ class StudentPayload {
   final String lastName;
   final String surname;
   final String gender; // MALE|FEMALE|OTHER
-  final String dateOfBirth; // yyyy-MM-dd
+  /// yyyy-MM-dd ; `''` = date inconnue (montée en `null`).
+  final String dateOfBirth;
   final String birthPlace;
   final String nationality;
   final String? city;
@@ -40,7 +41,7 @@ class StudentPayload {
     'lastName': lastName,
     'surname': surname,
     'gender': gender,
-    'dateOfBirth': dateOfBirth,
+    'dateOfBirth': dateOfBirth.trim().isEmpty ? null : dateOfBirth,
     'birthPlace': birthPlace,
     'nationality': nationality,
     'city': city,
@@ -56,7 +57,7 @@ class StudentPayload {
     lastName: j['lastName'] as String,
     surname: (j['surname'] as String?) ?? '',
     gender: j['gender'] as String,
-    dateOfBirth: j['dateOfBirth'] as String,
+    dateOfBirth: j['dateOfBirth'] as String? ?? '',
     birthPlace: (j['birthPlace'] as String?) ?? '',
     nationality: (j['nationality'] as String?) ?? '',
     city: j['city'] as String?,

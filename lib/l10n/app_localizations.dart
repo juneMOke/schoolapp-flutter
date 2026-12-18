@@ -39724,6 +39724,12 @@ abstract class AppLocalizations {
   /// **'Student\'s first name'**
   String get dossierGapFirstName;
 
+  /// No description provided for @dossierGapBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Student\'s date of birth'**
+  String get dossierGapBirthDate;
+
   /// No description provided for @dossierGapAddress.
   ///
   /// In en, this message translates to:
@@ -46613,6 +46619,12 @@ abstract class AppLocalizations {
   /// **'first name'**
   String get insTdbGapFirstNameInline;
 
+  /// No description provided for @insTdbGapBirthDateInline.
+  ///
+  /// In en, this message translates to:
+  /// **'date of birth'**
+  String get insTdbGapBirthDateInline;
+
   /// No description provided for @insTdbGapGuardian.
   ///
   /// In en, this message translates to:
@@ -46660,6 +46672,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the student’s first name'**
   String get insTdbGapFirstNameHint;
+
+  /// No description provided for @insTdbGapBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get insTdbGapBirthDate;
+
+  /// No description provided for @insTdbGapBirthDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'the student’s date of birth'**
+  String get insTdbGapBirthDateHint;
 
   /// No description provided for @insTdbPointDrafts.
   ///
@@ -48089,6 +48113,12 @@ abstract class AppLocalizations {
   /// **'First name'**
   String get feGapFirstName;
 
+  /// No description provided for @feGapBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get feGapBirthDate;
+
   /// No description provided for @feListsFooter.
   ///
   /// In en, this message translates to:
@@ -48886,6 +48916,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'date of birth'**
   String get asstMissingDateOfBirth;
+
+  /// No description provided for @asstBirthDateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth unknown'**
+  String get asstBirthDateUnknown;
+
+  /// No description provided for @asstBirthDateToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'To be completed'**
+  String get asstBirthDateToComplete;
 
   /// No description provided for @asstMissingBirthPlace.
   ///
@@ -50050,6 +50092,12 @@ abstract class AppLocalizations {
   /// **'first name'**
   String get pdGapFirstName;
 
+  /// No description provided for @pdGapBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'date of birth'**
+  String get pdGapBirthDate;
+
   /// No description provided for @pdGapAddress.
   ///
   /// In en, this message translates to:
@@ -50073,6 +50121,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Student’s first name'**
   String get pdTodoHintFirstName;
+
+  /// No description provided for @pdTodoHintBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Student’s date of birth'**
+  String get pdTodoHintBirthDate;
 
   /// No description provided for @pdTodoHintAddress.
   ///

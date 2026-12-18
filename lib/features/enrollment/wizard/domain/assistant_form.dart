@@ -9,6 +9,12 @@ class AssistantIdentity extends Equatable {
 
   /// `yyyy-MM-dd`, ou `null` tant qu'elle n'est pas saisie.
   final String? dateOfBirth;
+
+  /// L'agent a coché « date inconnue » (avenant du 18/12) : la date reste
+  /// `null`, l'inscription passe et le dossier est « à compléter »
+  /// (BIRTH_DATE). Jamais stocké : relu d'une date vide sur un brouillon qui
+  /// a dépassé l'identité.
+  final bool birthDateUnknown;
   final String birthPlace;
   final String? nationality;
 
@@ -21,6 +27,7 @@ class AssistantIdentity extends Equatable {
     this.surname = '',
     this.firstName = '',
     this.dateOfBirth,
+    this.birthDateUnknown = false,
     this.birthPlace = '',
     this.nationality,
     this.gender,
@@ -35,6 +42,7 @@ class AssistantIdentity extends Equatable {
       surname.trim().isEmpty &&
       firstName.trim().isEmpty &&
       dateOfBirth == null &&
+      !birthDateUnknown &&
       birthPlace.trim().isEmpty &&
       gender == null;
 
@@ -43,6 +51,7 @@ class AssistantIdentity extends Equatable {
     String? surname,
     String? firstName,
     String? Function()? dateOfBirth,
+    bool? birthDateUnknown,
     String? birthPlace,
     String? Function()? nationality,
     String? Function()? gender,
@@ -52,6 +61,7 @@ class AssistantIdentity extends Equatable {
     surname: surname ?? this.surname,
     firstName: firstName ?? this.firstName,
     dateOfBirth: dateOfBirth != null ? dateOfBirth() : this.dateOfBirth,
+    birthDateUnknown: birthDateUnknown ?? this.birthDateUnknown,
     birthPlace: birthPlace ?? this.birthPlace,
     nationality: nationality != null ? nationality() : this.nationality,
     gender: gender != null ? gender() : this.gender,
@@ -64,6 +74,7 @@ class AssistantIdentity extends Equatable {
     surname,
     firstName,
     dateOfBirth,
+    birthDateUnknown,
     birthPlace,
     nationality,
     gender,

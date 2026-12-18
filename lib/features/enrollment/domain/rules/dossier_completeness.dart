@@ -17,6 +17,7 @@ abstract final class AddressUnknown {
 /// [wire] est le code partagé avec le serveur (`dossierMissing`).
 enum DossierGap {
   firstName('FIRST_NAME'),
+  birthDate('BIRTH_DATE'),
   address('ADDRESS'),
   previousYear('PREVIOUS_YEAR'),
   guardian('GUARDIAN');
@@ -40,6 +41,10 @@ enum DossierGap {
 /// « rien de saisi » est le seul manque (R3).
 class DossierCompletenessInput {
   final String? firstName;
+
+  /// Date de naissance (AAAA-MM-JJ). Absente ou vide : l'élève a été inscrit
+  /// sans la connaître (vecteurs v5) — un manque, jamais une fausse date.
+  final String? dateOfBirth;
   final String? municipality;
   final String? neighborhood;
   final List<Object?> previousYearValues;
@@ -54,6 +59,7 @@ class DossierCompletenessInput {
 
   const DossierCompletenessInput({
     required this.firstName,
+    required this.dateOfBirth,
     required this.municipality,
     required this.neighborhood,
     required this.previousYearValues,
@@ -71,6 +77,7 @@ class DossierCompletenessInput {
 abstract final class DossierCompleteness {
   static List<DossierGap> missing(DossierCompletenessInput input) => [
     if (_blank(input.firstName)) DossierGap.firstName,
+    if (_blank(input.dateOfBirth)) DossierGap.birthDate,
     if (_blankAddress(input.municipality) || _blankAddress(input.neighborhood))
       DossierGap.address,
     if (!input.firstSchooling && !input.previousYearValues.any(_filled))

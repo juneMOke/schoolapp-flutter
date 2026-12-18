@@ -33,7 +33,9 @@ class EnrollmentAggregateRequest {
         'firstName': _nullIfBlank(s.firstName),
         'lastName': s.lastName,
         'surname': s.surname,
-        'dateOfBirth': s.dateOfBirth,
+        // Date inconnue (avenant du 18/12) : `null`, jamais `''` ni une
+        // fausse date — le serveur en fait un manque BIRTH_DATE.
+        'dateOfBirth': _nullIfBlank(s.dateOfBirth),
         'gender': s.gender,
         'previousSchoolName': e.previousSchoolName,
         'previousAcademicYear': e.previousAcademicYear,
@@ -65,7 +67,7 @@ class EnrollmentAggregateRequest {
         'lastName': s.lastName,
         'surname': s.surname,
         'gender': s.gender,
-        'dateOfBirth': s.dateOfBirth,
+        'dateOfBirth': _nullIfBlank(s.dateOfBirth),
         'birthPlace': s.birthPlace,
         'nationality': s.nationality,
         'city': s.city,

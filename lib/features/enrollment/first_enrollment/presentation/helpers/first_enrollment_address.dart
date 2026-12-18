@@ -48,6 +48,7 @@ abstract final class FirstEnrollmentAddress {
     DossierGap.address: 'adresse',
     DossierGap.previousYear: 'annee-precedente',
     DossierGap.firstName: 'prenom',
+    DossierGap.birthDate: 'date-de-naissance',
   };
 
   static const _periodWords = {

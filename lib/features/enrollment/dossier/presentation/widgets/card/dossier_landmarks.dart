@@ -85,7 +85,7 @@ class DossierLandmarks extends StatelessWidget {
         DossierLandmarkValue(age == null ? l10n.pdEmpty : l10n.pdAgeYears(age)),
       ],
       sub: born == null
-          ? null
+          ? (s.dateOfBirth.trim().isEmpty ? l10n.pdToComplete : null)
           : l10n.pdBornOn(DossierTexts.genderKey(s.gender), born),
     );
   }
