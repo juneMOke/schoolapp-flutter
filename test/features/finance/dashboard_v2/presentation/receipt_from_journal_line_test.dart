@@ -57,4 +57,47 @@ void main() {
       Money(50000, 'CDF'),
     ]);
   });
+
+  group('rendu de monnaie porté par la première ligne (C12)', () {
+    final paidAt = DateTime.utc(2026, 11, 18, 9);
+    final first = FinJournalLine(
+      paymentId: 'pay-1',
+      tenderId: 't-1',
+      paidAt: paidAt,
+      amount: const Money(3000, 'USD'),
+      changeGiven: const [Money(50000, 'CDF')],
+    );
+    final second = FinJournalLine(
+      paymentId: 'pay-1',
+      tenderId: 't-2',
+      paidAt: paidAt,
+      amount: const Money(2850000, 'CDF'),
+    );
+    final other = FinJournalLine(
+      paymentId: 'pay-2',
+      tenderId: 't-3',
+      paidAt: paidAt,
+      amount: const Money(1000, 'USD'),
+      changeGiven: const [Money(100000, 'CDF')],
+    );
+
+    test('la fiche d une autre ligne reprend le rendu du versement', () {
+      final model = receiptFromJournalLine(
+        second,
+        siblings: [other, first, second],
+      );
+      expect(model.changeGiven, const [Money(50000, 'CDF')]);
+    });
+
+    test('jamais additionné, jamais pris d un autre versement', () {
+      expect(
+        receiptFromJournalLine(first, siblings: [first, second]).changeGiven,
+        const [Money(50000, 'CDF')],
+      );
+      expect(
+        receiptFromJournalLine(second, siblings: [other]).changeGiven,
+        isEmpty,
+      );
+    });
+  });
 }
