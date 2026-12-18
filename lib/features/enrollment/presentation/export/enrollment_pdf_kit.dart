@@ -1,5 +1,6 @@
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:school_app_flutter/core/export/app_pdf_fonts.dart';
 
 /// Le **gabarit commun** des exports PDF du module Inscriptions.
 ///
@@ -8,12 +9,14 @@ import 'package:pdf/widgets.dart' as pw;
 /// ils doivent se reconnaître comme deux pages de la même école. Dupliquer le
 /// chrome, c'était garantir qu'ils divergent à la première retouche.
 ///
-/// ## La police est `times`, pas Lora
+/// ## Les polices sont EMBARQUÉES : Inter, et Lora pour le titre
 ///
-/// La spec demande un titre serif. Lora est un asset Flutter, pas une police
-/// PDF : l'embarquer coûterait ~250 Ko à chaque export pour un tableau que
-/// personne ne lit typographiquement. `times` est intégrée au format, couvre
-/// les accents français, et ne demande aucun chargement.
+/// Tout document qui pose ce gabarit prend le thème d'[AppPdfFonts] : le texte
+/// courant en hérite (Inter), le gras passe par `fontWeight`, le titre serif
+/// reçoit Lora. Jamais `helvetica` ni `times` : intégrées au format, elles ne
+/// sont pas dans le fichier, et un poste mis à jour a cessé d'en peindre une
+/// (cf. [AppPdfFonts]). Le paquet n'embarque que les glyphes utilisés : quelques
+/// Ko par export, pas les ~250 Ko d'une police entière.
 abstract final class EnrollmentPdfKit {
   /// Bleu ardoise du design system, en espace PDF.
   static const PdfColor accent = PdfColor.fromInt(0xFF1B4D6B);
@@ -37,14 +40,14 @@ abstract final class EnrollmentPdfKit {
     required String overtitle,
     required String title,
     required String subtitle,
+    required AppPdfFonts fonts,
   }) {
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
         pw.Text(
           overtitle.toUpperCase(),
-          style: pw.TextStyle(
-            font: pw.Font.helvetica(),
+          style: const pw.TextStyle(
             fontSize: overtitleSize,
             letterSpacing: 1,
             color: accent,
@@ -54,7 +57,7 @@ abstract final class EnrollmentPdfKit {
         pw.Text(
           title,
           style: pw.TextStyle(
-            font: pw.Font.timesBold(),
+            font: fonts.title,
             fontSize: titleSize,
             color: accent,
           ),
@@ -62,11 +65,7 @@ abstract final class EnrollmentPdfKit {
         pw.SizedBox(height: 2),
         pw.Text(
           subtitle,
-          style: pw.TextStyle(
-            font: pw.Font.helvetica(),
-            fontSize: bodySize,
-            color: muted,
-          ),
+          style: const pw.TextStyle(fontSize: bodySize, color: muted),
         ),
         pw.SizedBox(height: 10),
       ],
@@ -81,11 +80,7 @@ abstract final class EnrollmentPdfKit {
       padding: const pw.EdgeInsets.only(top: 8),
       child: pw.Text(
         text,
-        style: pw.TextStyle(
-          font: pw.Font.helvetica(),
-          fontSize: 8,
-          color: muted,
-        ),
+        style: const pw.TextStyle(fontSize: 8, color: muted),
       ),
     );
   }
@@ -104,7 +99,7 @@ abstract final class EnrollmentPdfKit {
         text,
         textAlign: alignRight ? pw.TextAlign.right : pw.TextAlign.left,
         style: pw.TextStyle(
-          font: pw.Font.helveticaBold(),
+          fontWeight: pw.FontWeight.bold,
           fontSize: bodySize,
           color: accent,
         ),
@@ -118,7 +113,7 @@ abstract final class EnrollmentPdfKit {
       child: pw.Text(
         text,
         textAlign: alignRight ? pw.TextAlign.right : pw.TextAlign.left,
-        style: pw.TextStyle(font: pw.Font.helvetica(), fontSize: bodySize),
+        style: const pw.TextStyle(fontSize: bodySize),
       ),
     );
   }

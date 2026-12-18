@@ -16,6 +16,8 @@ import 'package:school_app_flutter/features/recouvrement/presentation/widgets/re
 import 'package:school_app_flutter/features/student/domain/entities/student_summary.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
+import '../../../../../helpers/pdf_embedded_fonts.dart';
+
 FeeControlRow _row(String id, String lastName) => FeeControlRow(
   summary: EnrollmentSummary(
     enrollmentId: 'enr-$id',
@@ -117,6 +119,9 @@ void main() {
         );
         expect(name, 'Relance des parents.pdf');
         expect(String.fromCharCodes(bytes!.take(4)), '%PDF');
+        // L'en-tête du gabarit imposait encore Helvetica et Times sous le
+        // thème Inter : tout le document porte désormais ses polices.
+        expect(standardFontsCited(bytes!), isEmpty);
       },
     );
   });
