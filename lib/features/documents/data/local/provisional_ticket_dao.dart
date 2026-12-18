@@ -160,9 +160,12 @@ class ProvisionalTicketDao {
   /// L'école est résolue par sous-requête sur `ref_school` — cache mono-ligne,
   /// même lecture que partout ailleurs dans ce DAO.
   ///
-  /// **Sans les lignes de transfert** d'une correction de niveau : le ticket
-  /// imprime ce que le guichet a reçu, et une réimpression après la correction
-  /// doit ressortir le même papier.
+  /// **Sans les lignes de transfert** d'une correction de niveau, **ni les
+  /// lignes de report** (`revision_id`) **ou de remboursement**
+  /// (`refund_due_id`) d'une révision de frais (Finances v2) : le ticket
+  /// imprime ce que le guichet a reçu, et une réimpression après une
+  /// correction ou une révision doit ressortir le même papier. Ces lignes
+  /// comptent dans les soldes, pas sur le reçu.
   Future<List<TicketAllocationRow>> findAllocations(String paymentId) async {
     final rows = await _db.rawQuery(
       '''
@@ -180,6 +183,8 @@ class ProvisionalTicketDao {
        AND s.school_id = (SELECT id FROM ref_school LIMIT 1)
       WHERE pa.payment_id = ?
         AND pa.level_correction_id IS NULL
+        AND pa.revision_id IS NULL
+        AND pa.refund_due_id IS NULL
       ORDER BY pa.rowid, pa.id
       ''',
       [paymentId],
