@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/finance_offline_enums.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
@@ -78,6 +79,10 @@ class CashierAccountRepositoryImpl implements CashierAccountRepository {
                     name(p.cashierLastName, null, p.cashierFirstName),
                 cancelled: p.cancelledAt != null || p.status == 'CANCELLED',
                 allocations: _allocations(lines[p.id], feeOfCharge),
+                mobileMoney: p.method == PaymentMethod.mobileMoney,
+                operator: p.mobileMoneyOperator,
+                externalReference: p.externalReference,
+                changeGiven: p.changeGiven,
               ),
           ],
         ),

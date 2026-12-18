@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/core/money/mobile_money_operator.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/installment_standing.dart';
@@ -115,6 +116,14 @@ class AccountPayment extends Equatable {
   final bool cancelled;
   final List<AccountAllocation> allocations;
 
+  /// Mobile money au guichet (§2.5) : vrai, avec l'opérateur et la référence.
+  final bool mobileMoney;
+  final MobileMoneyOperator? operator;
+  final String? externalReference;
+
+  /// Le rendu de monnaie (§2.2 B), en francs.
+  final List<Money> changeGiven;
+
   const AccountPayment({
     required this.id,
     required this.receiptNumber,
@@ -124,10 +133,18 @@ class AccountPayment extends Equatable {
     required this.collectedByName,
     required this.cancelled,
     required this.allocations,
+    this.mobileMoney = false,
+    this.operator,
+    this.externalReference,
+    this.changeGiven = const [],
   });
 
   @override
   List<Object?> get props => [
+    mobileMoney,
+    operator,
+    externalReference,
+    changeGiven,
     id,
     receiptNumber,
     paidAt,

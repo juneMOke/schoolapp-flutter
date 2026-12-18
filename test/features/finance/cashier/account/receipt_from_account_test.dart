@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/money/mobile_money_operator.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
@@ -48,5 +49,27 @@ void main() {
     ]);
     expect(m.allocations.first.settled, isFalse);
     expect(m.allocations.first.total, const Money(24000, 'USD'));
+  });
+
+  test('mobile money et rendu de monnaie passent sur la fiche', () {
+    final payment = AccountPayment(
+      id: 'p10',
+      receiptNumber: 'FA-2026-0856',
+      paidAt: DateTime(2026, 9, 5, 18, 20),
+      amounts: MoneyBag.of(const [Money(3000, 'USD')]),
+      payerName: null,
+      collectedByName: null,
+      cancelled: false,
+      allocations: const [],
+      mobileMoney: true,
+      operator: MobileMoneyOperator.mpesa,
+      externalReference: 'MP2609AB12',
+      changeGiven: const [Money(150000, 'CDF')],
+    );
+    final m = receiptFromAccountPayment(josue(), payment, 'ay');
+    expect(m.method, ReceiptMethod.mobileMoney);
+    expect(m.operator, ReceiptOperator.mpesa);
+    expect(m.externalReference, 'MP2609AB12');
+    expect(m.changeGiven, const [Money(150000, 'CDF')]);
   });
 }

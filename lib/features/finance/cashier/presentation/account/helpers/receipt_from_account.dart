@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/money/mobile_money_operator.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/domain/receipt_sheet_model.dart';
@@ -17,7 +18,17 @@ ReceiptSheetModel receiptFromAccountPayment(
     receiptNumber: payment.receiptNumber,
     amount: payment.amounts.entries.first,
     paidAt: payment.paidAt,
-    method: ReceiptMethod.cash,
+    method: payment.mobileMoney
+        ? ReceiptMethod.mobileMoney
+        : ReceiptMethod.cash,
+    operator: switch (payment.operator) {
+      MobileMoneyOperator.mpesa => ReceiptOperator.mpesa,
+      MobileMoneyOperator.orangeMoney => ReceiptOperator.orangeMoney,
+      MobileMoneyOperator.airtelMoney => ReceiptOperator.airtelMoney,
+      null => null,
+    },
+    externalReference: payment.externalReference,
+    changeGiven: payment.changeGiven,
     collectedBy: payment.collectedByName,
     payerName: payment.payerName,
     studentName: PersonNameFormat.full(
