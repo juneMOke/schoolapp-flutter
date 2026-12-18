@@ -2672,6 +2672,9 @@ class AppDimensions {
   /// Un panneau qui glisse vers le suivant : part de sa largeur.
   static const rtbSlideShift = 0.04;
 
+  /// Bande de couleur d'une tuile de bandeau Kuba (option `edge`).
+  static const kubaBannerTileEdge = 3.0;
+
   // ─── Finances v2 · encaissement ──────────────────────────────────────────
   /// Le champ « 1 · Cycle » du bandeau, sur une ligne (§04.1 : 200 · 220).
   static const finBillCycleField = 200.0;
@@ -2699,6 +2702,38 @@ class AppDimensions {
   /// Carte d'élève (< 760) : les montants s'alignent sous le nom, après la
   /// pastille (40) et son écart (8).
   static const finBillCardIndent = 48.0;
+
+  /// Compte de l'élève : l'avatar du bandeau.
+  static const finBillAccountAvatar = 52.0;
+
+  /// Bande de couleur d'une ligne de retard, d'une échéance, d'une carte de
+  /// frais (§04, 4 px).
+  static const finBillAccountEdge = 4.0;
+
+  /// Carte « prochaine échéance » : largeur au plus.
+  static const finBillAccountUpcomingMax = 268.0;
+
+  /// Frise des derniers paiements : point du jour et pastille d'heure.
+  static const finBillAccountDayDot = 10.0;
+  static const finBillAccountTimeBadge = 40.0;
+
+  /// Pastille d'état d'une tranche (coche, horloge…).
+  static const finBillAccountStateIcon = 24.0;
+
+  /// Largeur de carte de frais (à texte ×1) sous laquelle la pastille d'une
+  /// tranche passe sous son libellé.
+  static const finBillAccountFeeCardInlineMin = 360.0;
+
+  /// Largeur sous laquelle le montant d'un reçu passe sous ses frais.
+  static const finBillAccountTileInlineMin = 480.0;
+
+  /// Barre de progression d'une carte de frais.
+  static const finBillAccountProgress = 6.0;
+
+  /// Glissement d'ouverture du compte (M3 : 28 px depuis la droite ; M4 :
+  /// 40 px depuis le bas, sous 760).
+  static const finBillAccountSlideWide = 28.0;
+  static const finBillAccountSlideNarrow = 40.0;
 
   // ─── Assistant d'inscription v2 ──────────────────────────────────────────
 

@@ -1283,6 +1283,14 @@ class AppColors {
   /// maquette.
   static const finBillMatchWash = Color(0xFFF6DDCB);
 
+  /// Compte de l'élève : « Reste à payer » sur le bandeau sombre (terre cuite
+  /// éclaircie, ≥ 4,5:1 sur `bleuProfond`).
+  static const finBillAccountRemainingOnDark = Color(0xFFF2A57E);
+
+  /// « Où en est… » en retard : le voile rosé du bloc et son bord.
+  static const finBillAccountLateWash = Color(0xFFFDF3F1);
+  static const finBillAccountLateBorder = Color(0xFFF3D3CD);
+
   // ─── Assistant d'inscription v2 (spec du 16/12) ───────────────────────────
   // Une teinte par étape : la pastille courante, l'icône et le filet de la
   // carte d'étape la prennent. Relevées sur les captures de la maquette.
