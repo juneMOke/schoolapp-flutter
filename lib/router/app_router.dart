@@ -44,6 +44,7 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/pages/fin_fees_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/facturation_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/recouvrement_dashboard_page.dart';
@@ -488,6 +489,11 @@ class AppRouter {
         GoRoute(
           path: AppRoutesNames.financesDashboard,
           builder: (context, state) => const FeesDashboardPage(),
+        ),
+        // Finances v2 · frais et échéances
+        GoRoute(
+          path: AppRoutesNames.finFees,
+          builder: (context, state) => const FinFeesPage(),
         ),
         GoRoute(
           path: AppRoutesNames.facturations,

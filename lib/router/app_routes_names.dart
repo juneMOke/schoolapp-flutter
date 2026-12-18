@@ -59,6 +59,9 @@ class AppRoutesNames {
       '/finances/${MenuConstants.financesDashboardId}';
   static const String facturations =
       '/finances/${MenuConstants.facturationsId}';
+
+  // Finances v2 · frais et échéances
+  static const String finFees = '/finances/${MenuConstants.finFeesId}';
   static const String facturationDetail =
       '/finances/${MenuConstants.facturationsId}/detail/:studentId/:academicYearId';
 

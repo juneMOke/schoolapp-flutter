@@ -3567,6 +3567,527 @@
       }
     }
   },
+  "finFeesSubMenu": "Fees and schedules",
+  "finFeesOvertitle": "Finances · school year {year}",
+  "@finFeesOvertitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesTitle": "Fees and schedules",
+  "finFeesSubtitle": "What a class costs over the year, and when each instalment is due.",
+  "finFeesViewByClass": "By class",
+  "finFeesViewGrid": "School grid",
+  "finFeesViewsA11y": "Fee schedule view",
+  "finFeesGridIntro": "Every class of the school and its fees. Tap an amount to edit it, an empty cell to add the fee to the class.",
+  "finFeesPrintClass": "Print for parents",
+  "finFeesPrintGrid": "Print the fee grid",
+  "finFeesNewFee": "New fee",
+  "finFeesCycle": "Cycle",
+  "finFeesClass": "Class",
+  "finFeesNeedsNetwork": "Network required: the fee schedule is saved online.",
+  "finFeesPrintNeedsNetwork": "Network required: the document is composed by the server.",
+  "finFeesOfflineNote": "Offline: last known fee schedule. Editing and printing need the network.",
+  "finFeesMarkerTotal": "Year total",
+  "finFeesMarkerTotalDetail": "{fees, plural, =1{1 fee} other{{fees} fees}} · {installments, plural, =0{no instalment} =1{1 instalment} other{{installments} instalments}}",
+  "@finFeesMarkerTotalDetail": {
+    "placeholders": {
+      "fees": {
+        "type": "int"
+      },
+      "installments": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesMarkerEnrollment": "Due at enrolment",
+  "finFeesMarkerEnrollmentDetail": "before the first day of class",
+  "finFeesMarkerDue": "Already due on {date}",
+  "@finFeesMarkerDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesMarkerDueDetail": "what an up-to-date pupil has already paid",
+  "finFeesMarkerNext": "Next instalment",
+  "finFeesMarkerNextDetail": "{fee} · instalment {rank} · {amount}",
+  "@finFeesMarkerNextDetail": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesYearOver": "year over",
+  "finFeesMarkerA11y": "{label}: {value}. {detail}. Tap to find the fee.",
+  "@finFeesMarkerA11y": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPanelTitle": "Fees · {level}",
+  "@finFeesPanelTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPanelSubtitle": "Each fee and how it splits into instalments",
+  "finFeesCurrencyUsd": "dollars",
+  "finFeesCurrencyCdf": "francs",
+  "finFeesOnce": "in one payment",
+  "finFeesInstallmentCount": "{count, plural, =1{1 instalment} other{{count} instalments}}",
+  "@finFeesInstallmentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesDuePill": "due",
+  "finFeesYearTotal": "Year total",
+  "finFeesEmptyTitle": "No fee for this class",
+  "finFeesEmptyMessage": "Create the first fee and its schedule.",
+  "finFeesEditFeeA11y": "Edit {fee}",
+  "@finFeesEditFeeA11y": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesFoldA11y": "Collapse or expand {fee}",
+  "@finFeesFoldA11y": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPercent": "{percent}%",
+  "@finFeesPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesScheduleTitle": "Schedule of the year",
+  "finFeesScheduleSubtitle": "Tap an instalment to find its fee",
+  "finFeesFilterAll": "All",
+  "finFeesFilterDue": "Due",
+  "finFeesFilterUpcoming": "Upcoming",
+  "finFeesCumulative": "running total: {amount}",
+  "@finFeesCumulative": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesNextPill": "next instalment",
+  "finFeesInstallmentOf": "Instalment {index} of {count}",
+  "@finFeesInstallmentOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesSinglePayment": "Single payment",
+  "finFeesPayable": "payable",
+  "finFeesScheduleEmpty": "No instalment for this filter",
+  "finFeesCompareTitle": "Compare classes · {cycle}",
+  "@finFeesCompareTitle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesCompareSubtitle": "Total of each fee per class; tap a class to show it",
+  "finFeesCompareFee": "Fee",
+  "finFeesCompareTotal": "Total",
+  "finFeesGridCycleMeta": "{classes, plural, =1{1 class} other{{classes} classes}} · {fees, plural, =1{1 fee} other{{fees} fees}}",
+  "@finFeesGridCycleMeta": {
+    "placeholders": {
+      "classes": {
+        "type": "int"
+      },
+      "fees": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesGridForCycle": "Fee for this cycle",
+  "finFeesGridCalendar": "Instalment calendar · {count, plural, =1{1 instalment} other{{count} instalments}}",
+  "@finFeesGridCalendar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesGridClass": "Class",
+  "finFeesGridInCurrency": "in {currency}",
+  "@finFeesGridInCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridAdd": "Add {fee} to {level}",
+  "@finFeesGridAdd": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridEmpty": "No fee in this cycle",
+  "finFeesEditorNewEyebrow": "New fee · year {year}",
+  "@finFeesEditorNewEyebrow": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorEditEyebrow": "Edit the fee · {level}",
+  "@finFeesEditorEditEyebrow": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorAddEyebrow": "Add the fee · {level}",
+  "@finFeesEditorAddEyebrow": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorName": "Fee name",
+  "finFeesEditorNameHint": "E.g. State exam fee",
+  "finFeesEditorTotal": "Total amount ({symbol})",
+  "@finFeesEditorTotal": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorNature": "Fee category",
+  "finFeesEditorCurrency": "Fee currency",
+  "finFeesEditorUsd": "$ · dollars",
+  "finFeesEditorCdf": "FC · francs",
+  "finFeesEditorInstallments": "Instalments · {count, plural, =1{1 instalment} other{{count} instalments}}",
+  "@finFeesEditorInstallments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorSplit": "Split equally",
+  "finFeesEditorDueDate": "Due date",
+  "finFeesEditorAmount": "Amount ({symbol})",
+  "@finFeesEditorAmount": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorAddInstallment": "Add an instalment",
+  "finFeesEditorRemoveInstallment": "Remove instalment {index}",
+  "@finFeesEditorRemoveInstallment": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorTotalFirst": "Enter the total first",
+  "finFeesEditorRemaining": "{amount} left",
+  "@finFeesEditorRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorExceeded": "Over by {amount}",
+  "@finFeesEditorExceeded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorBalanced": "✓ Instalments = total ({amount})",
+  "@finFeesEditorBalanced": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorLevels": "For which levels?",
+  "finFeesEditorLevelCount": "{count, plural, =0{no level} =1{1 level} other{{count} levels}}",
+  "@finFeesEditorLevelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorClasses": "Classes",
+  "finFeesEditorClassesHint": "Choose one or more classes",
+  "finFeesEditorCycleHint": "Switch cycle to add classes from another cycle: the selection is kept.",
+  "finFeesEditorRemoveLevel": "Remove {level}",
+  "@finFeesEditorRemoveLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorScope": "Apply the change to",
+  "finFeesEditorScopeIdentity": "The name, category and currency apply to every class with this fee; this choice only sets the schedule.",
+  "finFeesEditorScopeLevel": "{level} only",
+  "@finFeesEditorScopeLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorScopeCycle": "All classes of {cycle} ({count})",
+  "@finFeesEditorScopeCycle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorRetro": "The change also applies to pupils already enrolled: their amounts change.",
+  "finFeesEditorRetroNew": "Pupils already enrolled in the chosen levels will be billed this fee as soon as it is saved.",
+  "finFeesEditorRetroLower": "An amount goes down: any overpayment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.",
+  "finFeesEditorDelete": "Delete this fee",
+  "finFeesEditorDeleteTitle": "Delete “{fee}” from {level}?",
+  "@finFeesEditorDeleteTitle": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorDeleteMessage": "Payments already received for this fee stay in the till.",
+  "finFeesEditorDeleteRetro": "Unpaid instalments are removed from pupils; a part payment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.",
+  "finFeesEditorKeep": "Keep the fee",
+  "finFeesEditorConfirmDelete": "Delete",
+  "finFeesEditorCancel": "Cancel",
+  "finFeesEditorSave": "Save",
+  "finFeesEditorCreate": "Create the fee",
+  "finFeesEditorAdd": "Add the fee",
+  "finFeesEditorClose": "Close",
+  "finFeesErrName": "Give the fee a name.",
+  "finFeesErrTotal": "Enter the total amount.",
+  "finFeesErrDate": "Each instalment needs a date.",
+  "finFeesErrOutOfYear": "Dates must fall within the year {year}.",
+  "@finFeesErrOutOfYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesErrOrder": "Instalments must follow one another in time.",
+  "finFeesErrAmount": "Each instalment needs an amount.",
+  "finFeesErrSum": "The sum of instalments ({sum}) must equal the total ({total}).",
+  "@finFeesErrSum": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesErrLevels": "Choose at least one level.",
+  "finFeesErrCurrencyLocked": "This fee has already been billed: its currency can no longer change.",
+  "finFeesErrCodeLocked": "This fee has already been billed: its category can no longer change.",
+  "finFeesErrRanks": "Installments must be numbered from 1 to the last one, with no gap or duplicate.",
+  "finFeesErrYearRequired": "The fee's school year is missing. Close the window, then try again.",
+  "finFeesErrUnknownLevel": "One of the chosen classes no longer exists on the server. Sync, then try again.",
+  "finFeesErrDuplicateLevel": "A class is chosen twice. Remove the duplicate.",
+  "finFeesErrNetwork": "No network: your entry is kept. Try again once connected.",
+  "finFeesErrForbidden": "Your account cannot change the fee schedule.",
+  "finFeesErrSession": "Your session has expired: sign in again. Your entry is kept.",
+  "finFeesErrNotFound": "This fee no longer exists on the server. Close the window to reload the schedule.",
+  "finFeesErrServer": "The server could not save. Your entry is kept.",
+  "finFeesErrIncident": "Incident code: {code}",
+  "@finFeesErrIncident": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesSaved": "“{fee}” is saved.",
+  "@finFeesSaved": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesCreated": "“{fee}” is created.",
+  "@finFeesCreated": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesDeleted": "“{fee}” is removed from {level}.",
+  "@finFeesDeleted": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesArchived": "Already billed: it is archived and its unpaid instalments are removed from pupils.",
+  "finFeesTouched": "{count, plural, =1{1 pupil charge updated} other{{count} pupil charges updated}}",
+  "@finFeesTouched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesIssued": "{count, plural, =1{1 charge issued to a pupil already enrolled} other{{count} charges issued to pupils already enrolled}}",
+  "@finFeesIssued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesCarried": "Carried to the next instalment: {amount}",
+  "@finFeesCarried": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesRefunds": "Refunds to make: {amount}",
+  "@finFeesRefunds": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesLoading": "Loading the fee schedule",
+  "finFeesLoadErrorTitle": "Fee schedule unreadable",
+  "finFeesLoadErrorMessage": "The fee schedule stored on the tablet could not be read.",
+  "finFeesNetworkTitle": "Fee schedule unavailable offline",
+  "finFeesNetworkMessage": "Connect the tablet once to download the fee schedule.",
+  "finFeesForbiddenTitle": "Access denied",
+  "finFeesForbiddenMessage": "Your account cannot view the fee schedule. Contact the administrator.",
+  "finFeesSessionTitle": "Session expired",
+  "finFeesSessionMessage": "Sign in again to continue.",
+  "finFeesRetry": "Retry",
+  "finFeesReconnect": "Sign in again",
+  "finFeesClassSheetTitle": "Fee schedule · {level}",
+  "@finFeesClassSheetTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridSheetTitle": "School fee grid",
+  "finFeesDocEyebrow": "School year {year}",
+  "@finFeesDocEyebrow": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPrintFailed": "The server could not compose the document.",
+  "finFeesPrintForbidden": "Your account cannot print this document.",
+  "finFeesPrintBusy": "The server is already rendering a long document: try again in a moment.",
+  "finFeesLongDay": "{day}",
+  "@finFeesLongDay": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMMEEEEd"
+      }
+    }
+  },
+  "finFeesMonthYear": "{day}",
+  "@finFeesMonthYear": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMM"
+      }
+    }
+  },
+  "finFeesMonthShort": "{day}",
+  "@finFeesMonthShort": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMM"
+      }
+    }
+  },
   "boutiqueTenderCurrency": "Customer pays {due} in",
   "@boutiqueTenderCurrency": {
     "placeholders": {

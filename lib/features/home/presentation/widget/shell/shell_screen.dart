@@ -37,6 +37,7 @@ import 'package:school_app_flutter/features/expense/presentation/pages/expense_r
 import 'package:school_app_flutter/features/treasury/presentation/pages/cash_closing_page.dart';
 import 'package:school_app_flutter/features/treasury/presentation/pages/cash_registers_page.dart';
 import 'package:school_app_flutter/features/treasury/presentation/pages/treasury_dashboard_page.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/pages/fin_fees_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/facturation_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/finance_feature_scope.dart';
 import 'package:school_app_flutter/features/fees_dashboard/presentation/pages/fees_dashboard_page.dart';
@@ -221,6 +222,9 @@ class ShellScreen extends StatelessWidget {
         return const FeesDashboardPage(
           key: ValueKey(MenuConstants.financesDashboardId),
         );
+      // Finances v2 · frais et échéances
+      case MenuConstants.finFeesId:
+        return const FinFeesPage(key: ValueKey(MenuConstants.finFeesId));
       // Key distinct par sous-menu : même raison que pour EnrollmentFeatureScope
       // ci-dessus — les 4 cas partagent ClassesFeatureScope (voire ClassesListPage,
       // même type, seul l'intent diffère) au même emplacement du switch ; sans Key,

@@ -5377,6 +5377,653 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get finFeesSubMenu => 'Frais et échéances';
+
+  @override
+  String finFeesOvertitle(String year) {
+    return 'Finances · année scolaire $year';
+  }
+
+  @override
+  String get finFeesTitle => 'Frais et échéances';
+
+  @override
+  String get finFeesSubtitle =>
+      'Ce que coûte une classe sur l\'année, et quand chaque tranche doit être payée.';
+
+  @override
+  String get finFeesViewByClass => 'Par classe';
+
+  @override
+  String get finFeesViewGrid => 'Grille de l\'école';
+
+  @override
+  String get finFeesViewsA11y => 'Vue du barème';
+
+  @override
+  String get finFeesGridIntro =>
+      'Toutes les classes de l\'école et leurs frais. Touchez un montant pour le modifier, une case vide pour ajouter le frais à la classe.';
+
+  @override
+  String get finFeesPrintClass => 'Imprimer pour les parents';
+
+  @override
+  String get finFeesPrintGrid => 'Imprimer la grille tarifaire';
+
+  @override
+  String get finFeesNewFee => 'Nouveau frais';
+
+  @override
+  String get finFeesCycle => 'Cycle';
+
+  @override
+  String get finFeesClass => 'Classe';
+
+  @override
+  String get finFeesNeedsNetwork =>
+      'Réseau requis : le barème s\'enregistre en ligne.';
+
+  @override
+  String get finFeesPrintNeedsNetwork =>
+      'Réseau requis : la pièce est composée par le serveur.';
+
+  @override
+  String get finFeesOfflineNote =>
+      'Hors ligne : dernier barème connu. Le modifier et l\'imprimer demandent le réseau.';
+
+  @override
+  String get finFeesMarkerTotal => 'Total de l\'année';
+
+  @override
+  String finFeesMarkerTotalDetail(int fees, int installments) {
+    String _temp0 = intl.Intl.pluralLogic(
+      installments,
+      locale: localeName,
+      other: '$installments échéances',
+      one: '1 échéance',
+      zero: 'aucune échéance',
+    );
+    return '$fees frais · $_temp0';
+  }
+
+  @override
+  String get finFeesMarkerEnrollment => 'À payer à l\'inscription';
+
+  @override
+  String get finFeesMarkerEnrollmentDetail => 'avant l\'entrée en classe';
+
+  @override
+  String finFeesMarkerDue(String date) {
+    return 'Déjà échu au $date';
+  }
+
+  @override
+  String get finFeesMarkerDueDetail => 'ce qu\'un élève à jour a déjà payé';
+
+  @override
+  String get finFeesMarkerNext => 'Prochaine échéance';
+
+  @override
+  String finFeesMarkerNextDetail(String fee, int rank, String amount) {
+    return '$fee · tranche $rank · $amount';
+  }
+
+  @override
+  String get finFeesYearOver => 'année terminée';
+
+  @override
+  String finFeesMarkerA11y(String label, String value, String detail) {
+    return '$label : $value. $detail. Toucher pour retrouver le frais.';
+  }
+
+  @override
+  String finFeesPanelTitle(String level) {
+    return 'Frais · $level';
+  }
+
+  @override
+  String get finFeesPanelSubtitle =>
+      'Chaque frais et son découpage en échéances';
+
+  @override
+  String get finFeesCurrencyUsd => 'dollars';
+
+  @override
+  String get finFeesCurrencyCdf => 'francs';
+
+  @override
+  String get finFeesOnce => 'en une fois';
+
+  @override
+  String finFeesInstallmentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count échéances',
+      one: '1 échéance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finFeesDuePill => 'échu';
+
+  @override
+  String get finFeesYearTotal => 'Total de l\'année';
+
+  @override
+  String get finFeesEmptyTitle => 'Aucun frais pour cette classe';
+
+  @override
+  String get finFeesEmptyMessage => 'Créez le premier frais et son échéancier.';
+
+  @override
+  String finFeesEditFeeA11y(String fee) {
+    return 'Modifier $fee';
+  }
+
+  @override
+  String finFeesFoldA11y(String fee) {
+    return 'Replier ou déplier $fee';
+  }
+
+  @override
+  String finFeesPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get finFeesScheduleTitle => 'Échéancier de l\'année';
+
+  @override
+  String get finFeesScheduleSubtitle =>
+      'Touchez une échéance pour retrouver son frais';
+
+  @override
+  String get finFeesFilterAll => 'Toutes';
+
+  @override
+  String get finFeesFilterDue => 'Échues';
+
+  @override
+  String get finFeesFilterUpcoming => 'À venir';
+
+  @override
+  String finFeesCumulative(String amount) {
+    return 'cumul : $amount';
+  }
+
+  @override
+  String get finFeesNextPill => 'prochaine échéance';
+
+  @override
+  String finFeesInstallmentOf(int index, int count) {
+    return 'Échéance $index sur $count';
+  }
+
+  @override
+  String get finFeesSinglePayment => 'Paiement unique';
+
+  @override
+  String get finFeesPayable => 'exigible';
+
+  @override
+  String get finFeesScheduleEmpty => 'Aucune échéance pour ce filtre';
+
+  @override
+  String finFeesCompareTitle(String cycle) {
+    return 'Comparer les classes · $cycle';
+  }
+
+  @override
+  String get finFeesCompareSubtitle =>
+      'Total de chaque frais par classe ; touchez une classe pour l\'afficher';
+
+  @override
+  String get finFeesCompareFee => 'Frais';
+
+  @override
+  String get finFeesCompareTotal => 'Total';
+
+  @override
+  String finFeesGridCycleMeta(int classes, int fees) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    return '$_temp0 · $fees frais';
+  }
+
+  @override
+  String get finFeesGridForCycle => 'Frais pour ce cycle';
+
+  @override
+  String finFeesGridCalendar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count échéances',
+      one: '1 échéance',
+    );
+    return 'Calendrier des échéances · $_temp0';
+  }
+
+  @override
+  String get finFeesGridClass => 'Classe';
+
+  @override
+  String finFeesGridInCurrency(String currency) {
+    return 'en $currency';
+  }
+
+  @override
+  String finFeesGridAdd(String fee, String level) {
+    return 'Ajouter $fee en $level';
+  }
+
+  @override
+  String get finFeesGridEmpty => 'Aucun frais dans ce cycle';
+
+  @override
+  String finFeesEditorNewEyebrow(String year) {
+    return 'Nouveau frais · année $year';
+  }
+
+  @override
+  String finFeesEditorEditEyebrow(String level) {
+    return 'Modifier le frais · $level';
+  }
+
+  @override
+  String finFeesEditorAddEyebrow(String level) {
+    return 'Ajouter le frais · $level';
+  }
+
+  @override
+  String get finFeesEditorName => 'Nom du frais';
+
+  @override
+  String get finFeesEditorNameHint => 'Ex. Frais d\'examen d\'État';
+
+  @override
+  String finFeesEditorTotal(String symbol) {
+    return 'Montant total ($symbol)';
+  }
+
+  @override
+  String get finFeesEditorNature => 'Nature du frais';
+
+  @override
+  String get finFeesEditorCurrency => 'Devise du frais';
+
+  @override
+  String get finFeesEditorUsd => '\$ · dollars';
+
+  @override
+  String get finFeesEditorCdf => 'FC · francs';
+
+  @override
+  String finFeesEditorInstallments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tranches',
+      one: '1 tranche',
+    );
+    return 'Échéances · $_temp0';
+  }
+
+  @override
+  String get finFeesEditorSplit => 'Répartir à parts égales';
+
+  @override
+  String get finFeesEditorDueDate => 'Date d\'échéance';
+
+  @override
+  String finFeesEditorAmount(String symbol) {
+    return 'Montant ($symbol)';
+  }
+
+  @override
+  String get finFeesEditorAddInstallment => 'Ajouter une échéance';
+
+  @override
+  String finFeesEditorRemoveInstallment(int index) {
+    return 'Retirer l\'échéance $index';
+  }
+
+  @override
+  String get finFeesEditorTotalFirst => 'Saisissez d\'abord le total';
+
+  @override
+  String finFeesEditorRemaining(String amount) {
+    return 'Il reste $amount';
+  }
+
+  @override
+  String finFeesEditorExceeded(String amount) {
+    return 'Dépassement de $amount';
+  }
+
+  @override
+  String finFeesEditorBalanced(String amount) {
+    return '✓ Échéances = total ($amount)';
+  }
+
+  @override
+  String get finFeesEditorLevels => 'Pour quels niveaux ?';
+
+  @override
+  String finFeesEditorLevelCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count niveaux',
+      one: '1 niveau',
+      zero: 'aucun niveau',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finFeesEditorClasses => 'Classes';
+
+  @override
+  String get finFeesEditorClassesHint => 'Choisir une ou plusieurs classes';
+
+  @override
+  String get finFeesEditorCycleHint =>
+      'Changez de cycle pour ajouter des classes d\'un autre cycle : la sélection est conservée.';
+
+  @override
+  String finFeesEditorRemoveLevel(String level) {
+    return 'Retirer $level';
+  }
+
+  @override
+  String get finFeesEditorScope => 'Appliquer la modification à';
+
+  @override
+  String get finFeesEditorScopeIdentity =>
+      'Le nom, la nature et la devise valent pour toutes les classes de ce frais ; ce choix ne règle que l\'échéancier.';
+
+  @override
+  String finFeesEditorScopeLevel(String level) {
+    return '$level seulement';
+  }
+
+  @override
+  String finFeesEditorScopeCycle(String cycle, int count) {
+    return 'Toutes les classes du $cycle ($count)';
+  }
+
+  @override
+  String get finFeesEditorRetro =>
+      'La modification vaut aussi pour les élèves déjà inscrits : leurs montants changent.';
+
+  @override
+  String get finFeesEditorRetroNew =>
+      'Les élèves déjà inscrits sur les niveaux choisis seront facturés de ce frais dès l\'enregistrement.';
+
+  @override
+  String get finFeesEditorRetroLower =>
+      'Un montant baisse : ce qui a déjà été payé en trop passe sur la prochaine tranche ouverte de la même devise, sinon il devient un remboursement à faire.';
+
+  @override
+  String get finFeesEditorDelete => 'Supprimer ce frais';
+
+  @override
+  String finFeesEditorDeleteTitle(String fee, String level) {
+    return 'Supprimer « $fee » de $level ?';
+  }
+
+  @override
+  String get finFeesEditorDeleteMessage =>
+      'Les paiements déjà reçus pour ce frais restent dans la caisse.';
+
+  @override
+  String get finFeesEditorDeleteRetro =>
+      'Les tranches pas encore payées sont retirées des élèves ; un acompte déjà versé passe sur la prochaine tranche ouverte de la même devise, sinon il devient un remboursement à faire.';
+
+  @override
+  String get finFeesEditorKeep => 'Garder le frais';
+
+  @override
+  String get finFeesEditorConfirmDelete => 'Supprimer';
+
+  @override
+  String get finFeesEditorCancel => 'Annuler';
+
+  @override
+  String get finFeesEditorSave => 'Enregistrer';
+
+  @override
+  String get finFeesEditorCreate => 'Créer le frais';
+
+  @override
+  String get finFeesEditorAdd => 'Ajouter le frais';
+
+  @override
+  String get finFeesEditorClose => 'Fermer';
+
+  @override
+  String get finFeesErrName => 'Donnez un nom au frais.';
+
+  @override
+  String get finFeesErrTotal => 'Indiquez le montant total.';
+
+  @override
+  String get finFeesErrDate => 'Chaque échéance doit avoir une date.';
+
+  @override
+  String finFeesErrOutOfYear(String year) {
+    return 'Les dates doivent tomber dans l\'année $year.';
+  }
+
+  @override
+  String get finFeesErrOrder =>
+      'Les échéances doivent se suivre dans le temps.';
+
+  @override
+  String get finFeesErrAmount => 'Chaque échéance doit avoir un montant.';
+
+  @override
+  String finFeesErrSum(String sum, String total) {
+    return 'La somme des échéances ($sum) doit égaler le total ($total).';
+  }
+
+  @override
+  String get finFeesErrLevels => 'Choisissez au moins un niveau.';
+
+  @override
+  String get finFeesErrCurrencyLocked =>
+      'Ce frais a déjà été facturé : sa devise ne peut plus changer.';
+
+  @override
+  String get finFeesErrCodeLocked =>
+      'Ce frais a déjà été facturé : sa nature ne peut plus changer.';
+
+  @override
+  String get finFeesErrRanks =>
+      'Les échéances doivent être numérotées de 1 à la dernière, sans trou ni doublon.';
+
+  @override
+  String get finFeesErrYearRequired =>
+      'L\'année scolaire du frais manque. Fermez la fenêtre, puis recommencez.';
+
+  @override
+  String get finFeesErrUnknownLevel =>
+      'Une des classes choisies n\'existe plus sur le serveur. Synchronisez, puis recommencez.';
+
+  @override
+  String get finFeesErrDuplicateLevel =>
+      'Une classe est choisie deux fois. Retirez le doublon.';
+
+  @override
+  String get finFeesErrNetwork =>
+      'Pas de réseau : la saisie est conservée. Réessayez une fois connecté.';
+
+  @override
+  String get finFeesErrForbidden =>
+      'Votre compte ne permet pas de modifier le barème.';
+
+  @override
+  String get finFeesErrSession =>
+      'Votre session a expiré : reconnectez-vous. La saisie est conservée.';
+
+  @override
+  String get finFeesErrNotFound =>
+      'Ce frais n\'existe plus sur le serveur. Fermez la fenêtre pour relire le barème.';
+
+  @override
+  String get finFeesErrServer =>
+      'Le serveur n\'a pas pu enregistrer. La saisie est conservée.';
+
+  @override
+  String finFeesErrIncident(String code) {
+    return 'Code incident : $code';
+  }
+
+  @override
+  String finFeesSaved(String fee) {
+    return '« $fee » est enregistré.';
+  }
+
+  @override
+  String finFeesCreated(String fee) {
+    return '« $fee » est créé.';
+  }
+
+  @override
+  String finFeesDeleted(String fee, String level) {
+    return '« $fee » est retiré de $level.';
+  }
+
+  @override
+  String get finFeesArchived =>
+      'Déjà facturé : il est archivé et ses tranches non payées sont retirées des élèves.';
+
+  @override
+  String finFeesTouched(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count créances d\'élèves mises à jour',
+      one: '1 créance d\'élève mise à jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finFeesIssued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count créances émises pour des élèves déjà inscrits',
+      one: '1 créance émise pour un élève déjà inscrit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finFeesCarried(String amount) {
+    return 'Reporté sur la tranche suivante : $amount';
+  }
+
+  @override
+  String finFeesRefunds(String amount) {
+    return 'Remboursements à faire : $amount';
+  }
+
+  @override
+  String get finFeesLoading => 'Chargement du barème';
+
+  @override
+  String get finFeesLoadErrorTitle => 'Barème illisible';
+
+  @override
+  String get finFeesLoadErrorMessage =>
+      'Le barème enregistré sur la tablette n\'a pas pu être lu.';
+
+  @override
+  String get finFeesNetworkTitle => 'Barème indisponible hors ligne';
+
+  @override
+  String get finFeesNetworkMessage =>
+      'Connectez la tablette une première fois pour télécharger le barème.';
+
+  @override
+  String get finFeesForbiddenTitle => 'Accès refusé';
+
+  @override
+  String get finFeesForbiddenMessage =>
+      'Votre compte ne permet pas de consulter le barème. Contactez l\'administrateur.';
+
+  @override
+  String get finFeesSessionTitle => 'Session expirée';
+
+  @override
+  String get finFeesSessionMessage => 'Reconnectez-vous pour continuer.';
+
+  @override
+  String get finFeesRetry => 'Réessayer';
+
+  @override
+  String get finFeesReconnect => 'Se reconnecter';
+
+  @override
+  String finFeesClassSheetTitle(String level) {
+    return 'Barème · $level';
+  }
+
+  @override
+  String get finFeesGridSheetTitle => 'Grille tarifaire de l\'école';
+
+  @override
+  String finFeesDocEyebrow(String year) {
+    return 'Année scolaire $year';
+  }
+
+  @override
+  String get finFeesPrintFailed => 'Le serveur n\'a pas pu composer la pièce.';
+
+  @override
+  String get finFeesPrintForbidden =>
+      'Votre compte ne permet pas d\'imprimer cette pièce.';
+
+  @override
+  String get finFeesPrintBusy =>
+      'Le serveur compose déjà un long document : réessayez dans un instant.';
+
+  @override
+  String finFeesLongDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String finFeesMonthYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String finFeesMonthShort(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMM(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
   String boutiqueTenderCurrency(String due) {
     return 'Le client règle $due en';
   }

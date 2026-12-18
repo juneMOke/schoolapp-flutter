@@ -3516,6 +3516,527 @@
       }
     }
   },
+  "finFeesSubMenu": "Frais et échéances",
+  "finFeesOvertitle": "Finances · année scolaire {year}",
+  "@finFeesOvertitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesTitle": "Frais et échéances",
+  "finFeesSubtitle": "Ce que coûte une classe sur l'année, et quand chaque tranche doit être payée.",
+  "finFeesViewByClass": "Par classe",
+  "finFeesViewGrid": "Grille de l'école",
+  "finFeesViewsA11y": "Vue du barème",
+  "finFeesGridIntro": "Toutes les classes de l'école et leurs frais. Touchez un montant pour le modifier, une case vide pour ajouter le frais à la classe.",
+  "finFeesPrintClass": "Imprimer pour les parents",
+  "finFeesPrintGrid": "Imprimer la grille tarifaire",
+  "finFeesNewFee": "Nouveau frais",
+  "finFeesCycle": "Cycle",
+  "finFeesClass": "Classe",
+  "finFeesNeedsNetwork": "Réseau requis : le barème s'enregistre en ligne.",
+  "finFeesPrintNeedsNetwork": "Réseau requis : la pièce est composée par le serveur.",
+  "finFeesOfflineNote": "Hors ligne : dernier barème connu. Le modifier et l'imprimer demandent le réseau.",
+  "finFeesMarkerTotal": "Total de l'année",
+  "finFeesMarkerTotalDetail": "{fees} frais · {installments, plural, =0{aucune échéance} =1{1 échéance} other{{installments} échéances}}",
+  "@finFeesMarkerTotalDetail": {
+    "placeholders": {
+      "fees": {
+        "type": "int"
+      },
+      "installments": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesMarkerEnrollment": "À payer à l'inscription",
+  "finFeesMarkerEnrollmentDetail": "avant l'entrée en classe",
+  "finFeesMarkerDue": "Déjà échu au {date}",
+  "@finFeesMarkerDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesMarkerDueDetail": "ce qu'un élève à jour a déjà payé",
+  "finFeesMarkerNext": "Prochaine échéance",
+  "finFeesMarkerNextDetail": "{fee} · tranche {rank} · {amount}",
+  "@finFeesMarkerNextDetail": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesYearOver": "année terminée",
+  "finFeesMarkerA11y": "{label} : {value}. {detail}. Toucher pour retrouver le frais.",
+  "@finFeesMarkerA11y": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPanelTitle": "Frais · {level}",
+  "@finFeesPanelTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPanelSubtitle": "Chaque frais et son découpage en échéances",
+  "finFeesCurrencyUsd": "dollars",
+  "finFeesCurrencyCdf": "francs",
+  "finFeesOnce": "en une fois",
+  "finFeesInstallmentCount": "{count, plural, =1{1 échéance} other{{count} échéances}}",
+  "@finFeesInstallmentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesDuePill": "échu",
+  "finFeesYearTotal": "Total de l'année",
+  "finFeesEmptyTitle": "Aucun frais pour cette classe",
+  "finFeesEmptyMessage": "Créez le premier frais et son échéancier.",
+  "finFeesEditFeeA11y": "Modifier {fee}",
+  "@finFeesEditFeeA11y": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesFoldA11y": "Replier ou déplier {fee}",
+  "@finFeesFoldA11y": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPercent": "{percent} %",
+  "@finFeesPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesScheduleTitle": "Échéancier de l'année",
+  "finFeesScheduleSubtitle": "Touchez une échéance pour retrouver son frais",
+  "finFeesFilterAll": "Toutes",
+  "finFeesFilterDue": "Échues",
+  "finFeesFilterUpcoming": "À venir",
+  "finFeesCumulative": "cumul : {amount}",
+  "@finFeesCumulative": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesNextPill": "prochaine échéance",
+  "finFeesInstallmentOf": "Échéance {index} sur {count}",
+  "@finFeesInstallmentOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesSinglePayment": "Paiement unique",
+  "finFeesPayable": "exigible",
+  "finFeesScheduleEmpty": "Aucune échéance pour ce filtre",
+  "finFeesCompareTitle": "Comparer les classes · {cycle}",
+  "@finFeesCompareTitle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesCompareSubtitle": "Total de chaque frais par classe ; touchez une classe pour l'afficher",
+  "finFeesCompareFee": "Frais",
+  "finFeesCompareTotal": "Total",
+  "finFeesGridCycleMeta": "{classes, plural, =1{1 classe} other{{classes} classes}} · {fees} frais",
+  "@finFeesGridCycleMeta": {
+    "placeholders": {
+      "classes": {
+        "type": "int"
+      },
+      "fees": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesGridForCycle": "Frais pour ce cycle",
+  "finFeesGridCalendar": "Calendrier des échéances · {count, plural, =1{1 échéance} other{{count} échéances}}",
+  "@finFeesGridCalendar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesGridClass": "Classe",
+  "finFeesGridInCurrency": "en {currency}",
+  "@finFeesGridInCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridAdd": "Ajouter {fee} en {level}",
+  "@finFeesGridAdd": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridEmpty": "Aucun frais dans ce cycle",
+  "finFeesEditorNewEyebrow": "Nouveau frais · année {year}",
+  "@finFeesEditorNewEyebrow": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorEditEyebrow": "Modifier le frais · {level}",
+  "@finFeesEditorEditEyebrow": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorAddEyebrow": "Ajouter le frais · {level}",
+  "@finFeesEditorAddEyebrow": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorName": "Nom du frais",
+  "finFeesEditorNameHint": "Ex. Frais d'examen d'État",
+  "finFeesEditorTotal": "Montant total ({symbol})",
+  "@finFeesEditorTotal": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorNature": "Nature du frais",
+  "finFeesEditorCurrency": "Devise du frais",
+  "finFeesEditorUsd": "$ · dollars",
+  "finFeesEditorCdf": "FC · francs",
+  "finFeesEditorInstallments": "Échéances · {count, plural, =1{1 tranche} other{{count} tranches}}",
+  "@finFeesEditorInstallments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorSplit": "Répartir à parts égales",
+  "finFeesEditorDueDate": "Date d'échéance",
+  "finFeesEditorAmount": "Montant ({symbol})",
+  "@finFeesEditorAmount": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorAddInstallment": "Ajouter une échéance",
+  "finFeesEditorRemoveInstallment": "Retirer l'échéance {index}",
+  "@finFeesEditorRemoveInstallment": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorTotalFirst": "Saisissez d'abord le total",
+  "finFeesEditorRemaining": "Il reste {amount}",
+  "@finFeesEditorRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorExceeded": "Dépassement de {amount}",
+  "@finFeesEditorExceeded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorBalanced": "✓ Échéances = total ({amount})",
+  "@finFeesEditorBalanced": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorLevels": "Pour quels niveaux ?",
+  "finFeesEditorLevelCount": "{count, plural, =0{aucun niveau} =1{1 niveau} other{{count} niveaux}}",
+  "@finFeesEditorLevelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorClasses": "Classes",
+  "finFeesEditorClassesHint": "Choisir une ou plusieurs classes",
+  "finFeesEditorCycleHint": "Changez de cycle pour ajouter des classes d'un autre cycle : la sélection est conservée.",
+  "finFeesEditorRemoveLevel": "Retirer {level}",
+  "@finFeesEditorRemoveLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorScope": "Appliquer la modification à",
+  "finFeesEditorScopeIdentity": "Le nom, la nature et la devise valent pour toutes les classes de ce frais ; ce choix ne règle que l'échéancier.",
+  "finFeesEditorScopeLevel": "{level} seulement",
+  "@finFeesEditorScopeLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorScopeCycle": "Toutes les classes du {cycle} ({count})",
+  "@finFeesEditorScopeCycle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorRetro": "La modification vaut aussi pour les élèves déjà inscrits : leurs montants changent.",
+  "finFeesEditorRetroNew": "Les élèves déjà inscrits sur les niveaux choisis seront facturés de ce frais dès l'enregistrement.",
+  "finFeesEditorRetroLower": "Un montant baisse : ce qui a déjà été payé en trop passe sur la prochaine tranche ouverte de la même devise, sinon il devient un remboursement à faire.",
+  "finFeesEditorDelete": "Supprimer ce frais",
+  "finFeesEditorDeleteTitle": "Supprimer « {fee} » de {level} ?",
+  "@finFeesEditorDeleteTitle": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorDeleteMessage": "Les paiements déjà reçus pour ce frais restent dans la caisse.",
+  "finFeesEditorDeleteRetro": "Les tranches pas encore payées sont retirées des élèves ; un acompte déjà versé passe sur la prochaine tranche ouverte de la même devise, sinon il devient un remboursement à faire.",
+  "finFeesEditorKeep": "Garder le frais",
+  "finFeesEditorConfirmDelete": "Supprimer",
+  "finFeesEditorCancel": "Annuler",
+  "finFeesEditorSave": "Enregistrer",
+  "finFeesEditorCreate": "Créer le frais",
+  "finFeesEditorAdd": "Ajouter le frais",
+  "finFeesEditorClose": "Fermer",
+  "finFeesErrName": "Donnez un nom au frais.",
+  "finFeesErrTotal": "Indiquez le montant total.",
+  "finFeesErrDate": "Chaque échéance doit avoir une date.",
+  "finFeesErrOutOfYear": "Les dates doivent tomber dans l'année {year}.",
+  "@finFeesErrOutOfYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesErrOrder": "Les échéances doivent se suivre dans le temps.",
+  "finFeesErrAmount": "Chaque échéance doit avoir un montant.",
+  "finFeesErrSum": "La somme des échéances ({sum}) doit égaler le total ({total}).",
+  "@finFeesErrSum": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesErrLevels": "Choisissez au moins un niveau.",
+  "finFeesErrCurrencyLocked": "Ce frais a déjà été facturé : sa devise ne peut plus changer.",
+  "finFeesErrCodeLocked": "Ce frais a déjà été facturé : sa nature ne peut plus changer.",
+  "finFeesErrRanks": "Les échéances doivent être numérotées de 1 à la dernière, sans trou ni doublon.",
+  "finFeesErrYearRequired": "L'année scolaire du frais manque. Fermez la fenêtre, puis recommencez.",
+  "finFeesErrUnknownLevel": "Une des classes choisies n'existe plus sur le serveur. Synchronisez, puis recommencez.",
+  "finFeesErrDuplicateLevel": "Une classe est choisie deux fois. Retirez le doublon.",
+  "finFeesErrNetwork": "Pas de réseau : la saisie est conservée. Réessayez une fois connecté.",
+  "finFeesErrForbidden": "Votre compte ne permet pas de modifier le barème.",
+  "finFeesErrSession": "Votre session a expiré : reconnectez-vous. La saisie est conservée.",
+  "finFeesErrNotFound": "Ce frais n'existe plus sur le serveur. Fermez la fenêtre pour relire le barème.",
+  "finFeesErrServer": "Le serveur n'a pas pu enregistrer. La saisie est conservée.",
+  "finFeesErrIncident": "Code incident : {code}",
+  "@finFeesErrIncident": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesSaved": "« {fee} » est enregistré.",
+  "@finFeesSaved": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesCreated": "« {fee} » est créé.",
+  "@finFeesCreated": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesDeleted": "« {fee} » est retiré de {level}.",
+  "@finFeesDeleted": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesArchived": "Déjà facturé : il est archivé et ses tranches non payées sont retirées des élèves.",
+  "finFeesTouched": "{count, plural, =1{1 créance d'élève mise à jour} other{{count} créances d'élèves mises à jour}}",
+  "@finFeesTouched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesIssued": "{count, plural, =1{1 créance émise pour un élève déjà inscrit} other{{count} créances émises pour des élèves déjà inscrits}}",
+  "@finFeesIssued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesCarried": "Reporté sur la tranche suivante : {amount}",
+  "@finFeesCarried": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesRefunds": "Remboursements à faire : {amount}",
+  "@finFeesRefunds": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesLoading": "Chargement du barème",
+  "finFeesLoadErrorTitle": "Barème illisible",
+  "finFeesLoadErrorMessage": "Le barème enregistré sur la tablette n'a pas pu être lu.",
+  "finFeesNetworkTitle": "Barème indisponible hors ligne",
+  "finFeesNetworkMessage": "Connectez la tablette une première fois pour télécharger le barème.",
+  "finFeesForbiddenTitle": "Accès refusé",
+  "finFeesForbiddenMessage": "Votre compte ne permet pas de consulter le barème. Contactez l'administrateur.",
+  "finFeesSessionTitle": "Session expirée",
+  "finFeesSessionMessage": "Reconnectez-vous pour continuer.",
+  "finFeesRetry": "Réessayer",
+  "finFeesReconnect": "Se reconnecter",
+  "finFeesClassSheetTitle": "Barème · {level}",
+  "@finFeesClassSheetTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridSheetTitle": "Grille tarifaire de l'école",
+  "finFeesDocEyebrow": "Année scolaire {year}",
+  "@finFeesDocEyebrow": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPrintFailed": "Le serveur n'a pas pu composer la pièce.",
+  "finFeesPrintForbidden": "Votre compte ne permet pas d'imprimer cette pièce.",
+  "finFeesPrintBusy": "Le serveur compose déjà un long document : réessayez dans un instant.",
+  "finFeesLongDay": "{day}",
+  "@finFeesLongDay": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMMEEEEd"
+      }
+    }
+  },
+  "finFeesMonthYear": "{day}",
+  "@finFeesMonthYear": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMM"
+      }
+    }
+  },
+  "finFeesMonthShort": "{day}",
+  "@finFeesMonthShort": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMM"
+      }
+    }
+  },
   "boutiqueTenderCurrency": "Le client règle {due} en",
   "@boutiqueTenderCurrency": {
     "description": "La question se pose par devise du panier : c'est le sous-total dû dans cette unité qui sert de point de départ.",

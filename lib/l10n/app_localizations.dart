@@ -8601,6 +8601,924 @@ abstract class AppLocalizations {
   /// **'Remaining {amount}'**
   String facturationCreatePaymentChargeRemaining(String amount);
 
+  /// No description provided for @finFeesSubMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees and schedules'**
+  String get finFeesSubMenu;
+
+  /// No description provided for @finFeesOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finances · school year {year}'**
+  String finFeesOvertitle(String year);
+
+  /// No description provided for @finFeesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees and schedules'**
+  String get finFeesTitle;
+
+  /// No description provided for @finFeesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What a class costs over the year, and when each instalment is due.'**
+  String get finFeesSubtitle;
+
+  /// No description provided for @finFeesViewByClass.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get finFeesViewByClass;
+
+  /// No description provided for @finFeesViewGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'School grid'**
+  String get finFeesViewGrid;
+
+  /// No description provided for @finFeesViewsA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule view'**
+  String get finFeesViewsA11y;
+
+  /// No description provided for @finFeesGridIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class of the school and its fees. Tap an amount to edit it, an empty cell to add the fee to the class.'**
+  String get finFeesGridIntro;
+
+  /// No description provided for @finFeesPrintClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Print for parents'**
+  String get finFeesPrintClass;
+
+  /// No description provided for @finFeesPrintGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the fee grid'**
+  String get finFeesPrintGrid;
+
+  /// No description provided for @finFeesNewFee.
+  ///
+  /// In en, this message translates to:
+  /// **'New fee'**
+  String get finFeesNewFee;
+
+  /// No description provided for @finFeesCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get finFeesCycle;
+
+  /// No description provided for @finFeesClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get finFeesClass;
+
+  /// No description provided for @finFeesNeedsNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network required: the fee schedule is saved online.'**
+  String get finFeesNeedsNetwork;
+
+  /// No description provided for @finFeesPrintNeedsNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network required: the document is composed by the server.'**
+  String get finFeesPrintNeedsNetwork;
+
+  /// No description provided for @finFeesOfflineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: last known fee schedule. Editing and printing need the network.'**
+  String get finFeesOfflineNote;
+
+  /// No description provided for @finFeesMarkerTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Year total'**
+  String get finFeesMarkerTotal;
+
+  /// No description provided for @finFeesMarkerTotalDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{fees, plural, =1{1 fee} other{{fees} fees}} · {installments, plural, =0{no instalment} =1{1 instalment} other{{installments} instalments}}'**
+  String finFeesMarkerTotalDetail(int fees, int installments);
+
+  /// No description provided for @finFeesMarkerEnrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Due at enrolment'**
+  String get finFeesMarkerEnrollment;
+
+  /// No description provided for @finFeesMarkerEnrollmentDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'before the first day of class'**
+  String get finFeesMarkerEnrollmentDetail;
+
+  /// No description provided for @finFeesMarkerDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Already due on {date}'**
+  String finFeesMarkerDue(String date);
+
+  /// No description provided for @finFeesMarkerDueDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'what an up-to-date pupil has already paid'**
+  String get finFeesMarkerDueDetail;
+
+  /// No description provided for @finFeesMarkerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next instalment'**
+  String get finFeesMarkerNext;
+
+  /// No description provided for @finFeesMarkerNextDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} · instalment {rank} · {amount}'**
+  String finFeesMarkerNextDetail(String fee, int rank, String amount);
+
+  /// No description provided for @finFeesYearOver.
+  ///
+  /// In en, this message translates to:
+  /// **'year over'**
+  String get finFeesYearOver;
+
+  /// No description provided for @finFeesMarkerA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}. {detail}. Tap to find the fee.'**
+  String finFeesMarkerA11y(String label, String value, String detail);
+
+  /// No description provided for @finFeesPanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees · {level}'**
+  String finFeesPanelTitle(String level);
+
+  /// No description provided for @finFeesPanelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Each fee and how it splits into instalments'**
+  String get finFeesPanelSubtitle;
+
+  /// No description provided for @finFeesCurrencyUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'dollars'**
+  String get finFeesCurrencyUsd;
+
+  /// No description provided for @finFeesCurrencyCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'francs'**
+  String get finFeesCurrencyCdf;
+
+  /// No description provided for @finFeesOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'in one payment'**
+  String get finFeesOnce;
+
+  /// No description provided for @finFeesInstallmentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 instalment} other{{count} instalments}}'**
+  String finFeesInstallmentCount(int count);
+
+  /// No description provided for @finFeesDuePill.
+  ///
+  /// In en, this message translates to:
+  /// **'due'**
+  String get finFeesDuePill;
+
+  /// No description provided for @finFeesYearTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Year total'**
+  String get finFeesYearTotal;
+
+  /// No description provided for @finFeesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No fee for this class'**
+  String get finFeesEmptyTitle;
+
+  /// No description provided for @finFeesEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the first fee and its schedule.'**
+  String get finFeesEmptyMessage;
+
+  /// No description provided for @finFeesEditFeeA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {fee}'**
+  String finFeesEditFeeA11y(String fee);
+
+  /// No description provided for @finFeesFoldA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse or expand {fee}'**
+  String finFeesFoldA11y(String fee);
+
+  /// No description provided for @finFeesPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String finFeesPercent(int percent);
+
+  /// No description provided for @finFeesScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule of the year'**
+  String get finFeesScheduleTitle;
+
+  /// No description provided for @finFeesScheduleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an instalment to find its fee'**
+  String get finFeesScheduleSubtitle;
+
+  /// No description provided for @finFeesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get finFeesFilterAll;
+
+  /// No description provided for @finFeesFilterDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get finFeesFilterDue;
+
+  /// No description provided for @finFeesFilterUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get finFeesFilterUpcoming;
+
+  /// No description provided for @finFeesCumulative.
+  ///
+  /// In en, this message translates to:
+  /// **'running total: {amount}'**
+  String finFeesCumulative(String amount);
+
+  /// No description provided for @finFeesNextPill.
+  ///
+  /// In en, this message translates to:
+  /// **'next instalment'**
+  String get finFeesNextPill;
+
+  /// No description provided for @finFeesInstallmentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment {index} of {count}'**
+  String finFeesInstallmentOf(int index, int count);
+
+  /// No description provided for @finFeesSinglePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Single payment'**
+  String get finFeesSinglePayment;
+
+  /// No description provided for @finFeesPayable.
+  ///
+  /// In en, this message translates to:
+  /// **'payable'**
+  String get finFeesPayable;
+
+  /// No description provided for @finFeesScheduleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No instalment for this filter'**
+  String get finFeesScheduleEmpty;
+
+  /// No description provided for @finFeesCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare classes · {cycle}'**
+  String finFeesCompareTitle(String cycle);
+
+  /// No description provided for @finFeesCompareSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Total of each fee per class; tap a class to show it'**
+  String get finFeesCompareSubtitle;
+
+  /// No description provided for @finFeesCompareFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get finFeesCompareFee;
+
+  /// No description provided for @finFeesCompareTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get finFeesCompareTotal;
+
+  /// No description provided for @finFeesGridCycleMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {fees, plural, =1{1 fee} other{{fees} fees}}'**
+  String finFeesGridCycleMeta(int classes, int fees);
+
+  /// No description provided for @finFeesGridForCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee for this cycle'**
+  String get finFeesGridForCycle;
+
+  /// No description provided for @finFeesGridCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment calendar · {count, plural, =1{1 instalment} other{{count} instalments}}'**
+  String finFeesGridCalendar(int count);
+
+  /// No description provided for @finFeesGridClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get finFeesGridClass;
+
+  /// No description provided for @finFeesGridInCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'in {currency}'**
+  String finFeesGridInCurrency(String currency);
+
+  /// No description provided for @finFeesGridAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {fee} to {level}'**
+  String finFeesGridAdd(String fee, String level);
+
+  /// No description provided for @finFeesGridEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No fee in this cycle'**
+  String get finFeesGridEmpty;
+
+  /// No description provided for @finFeesEditorNewEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'New fee · year {year}'**
+  String finFeesEditorNewEyebrow(String year);
+
+  /// No description provided for @finFeesEditorEditEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the fee · {level}'**
+  String finFeesEditorEditEyebrow(String level);
+
+  /// No description provided for @finFeesEditorAddEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the fee · {level}'**
+  String finFeesEditorAddEyebrow(String level);
+
+  /// No description provided for @finFeesEditorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee name'**
+  String get finFeesEditorName;
+
+  /// No description provided for @finFeesEditorNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. State exam fee'**
+  String get finFeesEditorNameHint;
+
+  /// No description provided for @finFeesEditorTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount ({symbol})'**
+  String finFeesEditorTotal(String symbol);
+
+  /// No description provided for @finFeesEditorNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee category'**
+  String get finFeesEditorNature;
+
+  /// No description provided for @finFeesEditorCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee currency'**
+  String get finFeesEditorCurrency;
+
+  /// No description provided for @finFeesEditorUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'\$ · dollars'**
+  String get finFeesEditorUsd;
+
+  /// No description provided for @finFeesEditorCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'FC · francs'**
+  String get finFeesEditorCdf;
+
+  /// No description provided for @finFeesEditorInstallments.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalments · {count, plural, =1{1 instalment} other{{count} instalments}}'**
+  String finFeesEditorInstallments(int count);
+
+  /// No description provided for @finFeesEditorSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split equally'**
+  String get finFeesEditorSplit;
+
+  /// No description provided for @finFeesEditorDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get finFeesEditorDueDate;
+
+  /// No description provided for @finFeesEditorAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({symbol})'**
+  String finFeesEditorAmount(String symbol);
+
+  /// No description provided for @finFeesEditorAddInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an instalment'**
+  String get finFeesEditorAddInstallment;
+
+  /// No description provided for @finFeesEditorRemoveInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove instalment {index}'**
+  String finFeesEditorRemoveInstallment(int index);
+
+  /// No description provided for @finFeesEditorTotalFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the total first'**
+  String get finFeesEditorTotalFirst;
+
+  /// No description provided for @finFeesEditorRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String finFeesEditorRemaining(String amount);
+
+  /// No description provided for @finFeesEditorExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount}'**
+  String finFeesEditorExceeded(String amount);
+
+  /// No description provided for @finFeesEditorBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ Instalments = total ({amount})'**
+  String finFeesEditorBalanced(String amount);
+
+  /// No description provided for @finFeesEditorLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'For which levels?'**
+  String get finFeesEditorLevels;
+
+  /// No description provided for @finFeesEditorLevelCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no level} =1{1 level} other{{count} levels}}'**
+  String finFeesEditorLevelCount(int count);
+
+  /// No description provided for @finFeesEditorClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get finFeesEditorClasses;
+
+  /// No description provided for @finFeesEditorClassesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one or more classes'**
+  String get finFeesEditorClassesHint;
+
+  /// No description provided for @finFeesEditorCycleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch cycle to add classes from another cycle: the selection is kept.'**
+  String get finFeesEditorCycleHint;
+
+  /// No description provided for @finFeesEditorRemoveLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {level}'**
+  String finFeesEditorRemoveLevel(String level);
+
+  /// No description provided for @finFeesEditorScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the change to'**
+  String get finFeesEditorScope;
+
+  /// No description provided for @finFeesEditorScopeIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'The name, category and currency apply to every class with this fee; this choice only sets the schedule.'**
+  String get finFeesEditorScopeIdentity;
+
+  /// No description provided for @finFeesEditorScopeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} only'**
+  String finFeesEditorScopeLevel(String level);
+
+  /// No description provided for @finFeesEditorScopeCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'All classes of {cycle} ({count})'**
+  String finFeesEditorScopeCycle(String cycle, int count);
+
+  /// No description provided for @finFeesEditorRetro.
+  ///
+  /// In en, this message translates to:
+  /// **'The change also applies to pupils already enrolled: their amounts change.'**
+  String get finFeesEditorRetro;
+
+  /// No description provided for @finFeesEditorRetroNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Pupils already enrolled in the chosen levels will be billed this fee as soon as it is saved.'**
+  String get finFeesEditorRetroNew;
+
+  /// No description provided for @finFeesEditorRetroLower.
+  ///
+  /// In en, this message translates to:
+  /// **'An amount goes down: any overpayment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.'**
+  String get finFeesEditorRetroLower;
+
+  /// No description provided for @finFeesEditorDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this fee'**
+  String get finFeesEditorDelete;
+
+  /// No description provided for @finFeesEditorDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{fee}” from {level}?'**
+  String finFeesEditorDeleteTitle(String fee, String level);
+
+  /// No description provided for @finFeesEditorDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments already received for this fee stay in the till.'**
+  String get finFeesEditorDeleteMessage;
+
+  /// No description provided for @finFeesEditorDeleteRetro.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid instalments are removed from pupils; a part payment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.'**
+  String get finFeesEditorDeleteRetro;
+
+  /// No description provided for @finFeesEditorKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the fee'**
+  String get finFeesEditorKeep;
+
+  /// No description provided for @finFeesEditorConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get finFeesEditorConfirmDelete;
+
+  /// No description provided for @finFeesEditorCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get finFeesEditorCancel;
+
+  /// No description provided for @finFeesEditorSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get finFeesEditorSave;
+
+  /// No description provided for @finFeesEditorCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the fee'**
+  String get finFeesEditorCreate;
+
+  /// No description provided for @finFeesEditorAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the fee'**
+  String get finFeesEditorAdd;
+
+  /// No description provided for @finFeesEditorClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get finFeesEditorClose;
+
+  /// No description provided for @finFeesErrName.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the fee a name.'**
+  String get finFeesErrName;
+
+  /// No description provided for @finFeesErrTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the total amount.'**
+  String get finFeesErrTotal;
+
+  /// No description provided for @finFeesErrDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Each instalment needs a date.'**
+  String get finFeesErrDate;
+
+  /// No description provided for @finFeesErrOutOfYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates must fall within the year {year}.'**
+  String finFeesErrOutOfYear(String year);
+
+  /// No description provided for @finFeesErrOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalments must follow one another in time.'**
+  String get finFeesErrOrder;
+
+  /// No description provided for @finFeesErrAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Each instalment needs an amount.'**
+  String get finFeesErrAmount;
+
+  /// No description provided for @finFeesErrSum.
+  ///
+  /// In en, this message translates to:
+  /// **'The sum of instalments ({sum}) must equal the total ({total}).'**
+  String finFeesErrSum(String sum, String total);
+
+  /// No description provided for @finFeesErrLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one level.'**
+  String get finFeesErrLevels;
+
+  /// No description provided for @finFeesErrCurrencyLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This fee has already been billed: its currency can no longer change.'**
+  String get finFeesErrCurrencyLocked;
+
+  /// No description provided for @finFeesErrCodeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This fee has already been billed: its category can no longer change.'**
+  String get finFeesErrCodeLocked;
+
+  /// No description provided for @finFeesErrRanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Installments must be numbered from 1 to the last one, with no gap or duplicate.'**
+  String get finFeesErrRanks;
+
+  /// No description provided for @finFeesErrYearRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'The fee\'s school year is missing. Close the window, then try again.'**
+  String get finFeesErrYearRequired;
+
+  /// No description provided for @finFeesErrUnknownLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the chosen classes no longer exists on the server. Sync, then try again.'**
+  String get finFeesErrUnknownLevel;
+
+  /// No description provided for @finFeesErrDuplicateLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'A class is chosen twice. Remove the duplicate.'**
+  String get finFeesErrDuplicateLevel;
+
+  /// No description provided for @finFeesErrNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No network: your entry is kept. Try again once connected.'**
+  String get finFeesErrNetwork;
+
+  /// No description provided for @finFeesErrForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot change the fee schedule.'**
+  String get finFeesErrForbidden;
+
+  /// No description provided for @finFeesErrSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired: sign in again. Your entry is kept.'**
+  String get finFeesErrSession;
+
+  /// No description provided for @finFeesErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This fee no longer exists on the server. Close the window to reload the schedule.'**
+  String get finFeesErrNotFound;
+
+  /// No description provided for @finFeesErrServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not save. Your entry is kept.'**
+  String get finFeesErrServer;
+
+  /// No description provided for @finFeesErrIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident code: {code}'**
+  String finFeesErrIncident(String code);
+
+  /// No description provided for @finFeesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'“{fee}” is saved.'**
+  String finFeesSaved(String fee);
+
+  /// No description provided for @finFeesCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'“{fee}” is created.'**
+  String finFeesCreated(String fee);
+
+  /// No description provided for @finFeesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'“{fee}” is removed from {level}.'**
+  String finFeesDeleted(String fee, String level);
+
+  /// No description provided for @finFeesArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Already billed: it is archived and its unpaid instalments are removed from pupils.'**
+  String get finFeesArchived;
+
+  /// No description provided for @finFeesTouched.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pupil charge updated} other{{count} pupil charges updated}}'**
+  String finFeesTouched(int count);
+
+  /// No description provided for @finFeesIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 charge issued to a pupil already enrolled} other{{count} charges issued to pupils already enrolled}}'**
+  String finFeesIssued(int count);
+
+  /// No description provided for @finFeesCarried.
+  ///
+  /// In en, this message translates to:
+  /// **'Carried to the next instalment: {amount}'**
+  String finFeesCarried(String amount);
+
+  /// No description provided for @finFeesRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds to make: {amount}'**
+  String finFeesRefunds(String amount);
+
+  /// No description provided for @finFeesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the fee schedule'**
+  String get finFeesLoading;
+
+  /// No description provided for @finFeesLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule unreadable'**
+  String get finFeesLoadErrorTitle;
+
+  /// No description provided for @finFeesLoadErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The fee schedule stored on the tablet could not be read.'**
+  String get finFeesLoadErrorMessage;
+
+  /// No description provided for @finFeesNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule unavailable offline'**
+  String get finFeesNetworkTitle;
+
+  /// No description provided for @finFeesNetworkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the tablet once to download the fee schedule.'**
+  String get finFeesNetworkMessage;
+
+  /// No description provided for @finFeesForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied'**
+  String get finFeesForbiddenTitle;
+
+  /// No description provided for @finFeesForbiddenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot view the fee schedule. Contact the administrator.'**
+  String get finFeesForbiddenMessage;
+
+  /// No description provided for @finFeesSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get finFeesSessionTitle;
+
+  /// No description provided for @finFeesSessionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to continue.'**
+  String get finFeesSessionMessage;
+
+  /// No description provided for @finFeesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get finFeesRetry;
+
+  /// No description provided for @finFeesReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get finFeesReconnect;
+
+  /// No description provided for @finFeesClassSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule · {level}'**
+  String finFeesClassSheetTitle(String level);
+
+  /// No description provided for @finFeesGridSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School fee grid'**
+  String get finFeesGridSheetTitle;
+
+  /// No description provided for @finFeesDocEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'School year {year}'**
+  String finFeesDocEyebrow(String year);
+
+  /// No description provided for @finFeesPrintFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not compose the document.'**
+  String get finFeesPrintFailed;
+
+  /// No description provided for @finFeesPrintForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot print this document.'**
+  String get finFeesPrintForbidden;
+
+  /// No description provided for @finFeesPrintBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is already rendering a long document: try again in a moment.'**
+  String get finFeesPrintBusy;
+
+  /// No description provided for @finFeesLongDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String finFeesLongDay(DateTime day);
+
+  /// No description provided for @finFeesMonthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String finFeesMonthYear(DateTime day);
+
+  /// No description provided for @finFeesMonthShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String finFeesMonthShort(DateTime day);
+
   /// No description provided for @boutiqueTenderCurrency.
   ///
   /// In en, this message translates to:

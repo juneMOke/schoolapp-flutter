@@ -2,6 +2,7 @@ import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/en
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/di/offline_modules/receipt_book_di.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/data/local/fee_item_sync_dao.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_qr_signer.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment_repository.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_pull_handler.dart';
@@ -485,6 +486,10 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
       reconciliationDao: getIt<EnrollmentReconciliationDao>(),
       replaceTariffs: (tariffs, academicYearIds) => getIt<FinanceLocalDao>()
           .replaceTariffsForYears(tariffs, academicYearIds: academicYearIds),
+      // Finances v2 · frais et échéances : le bloc `feeItems[]` du bundle.
+      replaceFeeItems: (items, academicYearIds) => FeeItemSyncDao(
+        getIt<Database>(),
+      ).replaceForYears(items, academicYearIds: academicYearIds),
       // Même seam, même raison : le bundle porte le catalogue de la caisse, et
       // `enrollment` n'a rien à savoir de la boutique. Le `schoolId` est résolu
       // à l'appel et non à l'enregistrement — la DI offline est montée AVANT
