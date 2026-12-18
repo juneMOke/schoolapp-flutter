@@ -15,24 +15,40 @@ Future<void> openStudentDocument(
   BuildContext context,
   StudentDocument document, {
   required String title,
+}) => openStudentDocumentFile(
+  context,
+  documentId: document.id,
+  fileName: document.fileName,
+  mimeType: document.mimeType,
+  sizeBytes: document.sizeBytes,
+  title: title,
+);
+
+/// Le même geste, à partir de ce que l'écran connaît de la pièce (dossier
+/// v2, G6).
+Future<void> openStudentDocumentFile(
+  BuildContext context, {
+  required String documentId,
+  required String? fileName,
+  required String mimeType,
+  required int sizeBytes,
+  required String title,
 }) async {
   final l10n = AppLocalizations.of(context)!;
   if (!getIt.isRegistered<ReadStudentDocumentBytesUseCase>()) return;
-  final bytes = await getIt<ReadStudentDocumentBytesUseCase>()(document.id);
+  final bytes = await getIt<ReadStudentDocumentBytesUseCase>()(documentId);
   if (!context.mounted) return;
   if (bytes == null) {
     AppSnackBar.showError(context, l10n.studentFileAttachmentUnavailable);
     return;
   }
-  final name = document.fileName?.trim().isNotEmpty ?? false
-      ? document.fileName!
-      : title;
+  final name = fileName?.trim().isNotEmpty ?? false ? fileName! : title;
   final printable = await AttachmentDocument.compose([
     (
       ref: AttachmentRef(
         name: name,
-        mimeType: document.mimeType,
-        sizeBytes: document.sizeBytes,
+        mimeType: mimeType,
+        sizeBytes: sizeBytes,
         sha256: '',
       ),
       bytes: bytes,

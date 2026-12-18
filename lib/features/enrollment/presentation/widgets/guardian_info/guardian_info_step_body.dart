@@ -23,6 +23,9 @@ class GuardianInfoStepBody extends StatelessWidget {
   /// plus d'une loupe d'en-tête qui n'aurait désigné personne.
   final ValueChanged<String>? onLinkExistingParent;
   final ValueChanged<String>? onRemoveParent;
+
+  /// Les cartes qui offrent la corbeille ; `null` = toutes.
+  final bool Function(String parentId)? canRemoveParent;
   final ValueChanged<String>? onOpenParent;
   final ValueChanged<String>? onPrimaryParentChanged;
   final String? expandedParentId;
@@ -64,6 +67,7 @@ class GuardianInfoStepBody extends StatelessWidget {
     this.onAddParent,
     this.onLinkExistingParent,
     this.onRemoveParent,
+    this.canRemoveParent,
     this.onOpenParent,
     this.onPrimaryParentChanged,
     this.expandedParentId,
@@ -155,8 +159,11 @@ class GuardianInfoStepBody extends StatelessWidget {
                     onValueChanged: onItemValueChanged,
                     // Le dernier tuteur se retire aussi : un dossier sans
                     // tuteur est permis (R2), il sera « à compléter ».
-                    onRemoveRequested: isEditable
-                        ? () => onRemoveParent?.call(parent.id)
+                    onRemoveRequested:
+                        isEditable &&
+                            onRemoveParent != null &&
+                            (canRemoveParent?.call(parent.id) ?? true)
+                        ? () => onRemoveParent!.call(parent.id)
                         : null,
                     onLinkExistingRequested:
                         isEditable && !isLoading && onLinkExistingParent != null

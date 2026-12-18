@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_row_arrow.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/components/charts/mirror_bar.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -29,52 +32,71 @@ class InsTdbClassLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final c = row.counts;
-    return Semantics(
-      button: true,
-      label: l10n.insTdbClassA11y(row.name, formatCount(c.total)),
-      excludeSemantics: true,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: AppDimensions.minTouchTarget,
-          ),
-          child: layout.row(
-            barMirror: true,
-            label: Padding(
-              padding: const EdgeInsetsDirectional.only(
-                start: InsTdbRowLayout.classIndent,
+    final motion = resultsMotion(context);
+    // Survol (M4) : fond bleuté, la flèche glisse à côté du nom.
+    return ResultsHover(
+      builder: (context, hovered) => Semantics(
+        button: true,
+        label: l10n.insTdbClassA11y(row.name, formatCount(c.total)),
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: onTap,
+          hoverColor: Colors.transparent,
+          child: AnimatedContainer(
+            duration: motion ? AppMotion.fast : Duration.zero,
+            color: hovered
+                ? AppColors.rowHoverWash
+                : AppColors.rowHoverWashNone,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: AppDimensions.minTouchTarget,
               ),
-              child: Text(
-                row.name,
-                style: AppTextStyles.body.copyWith(
-                  fontSize: AppDimensions.insTdbCellNumber,
-                  color: AppColors.textPrimary,
+              child: layout.row(
+                barMirror: true,
+                label: Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    start: InsTdbRowLayout.classIndent,
+                  ),
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          row.name,
+                          style: AppTextStyles.body.copyWith(
+                            fontSize: AppDimensions.insTdbCellNumber,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      EteeloRowArrow(hovered: hovered),
+                    ],
+                  ),
                 ),
+                mirror: MirrorBar(
+                  left: c.girls,
+                  right: c.boys,
+                  scaleMax: scale,
+                  leftColor: insTdbGirlsColor,
+                  rightColor: insTdbBoysColor,
+                  compact: layout.compact,
+                  semanticsLabel: l10n.insTdbMirrorA11y(
+                    formatCount(c.girls),
+                    formatCount(c.boys),
+                  ),
+                ),
+                counts: [
+                  for (final col in layout.shown)
+                    InsTdbCountCell(
+                      value: col.valueOf(c),
+                      ink: col == InsTdbCountColumn.total
+                          ? AppColors.bleuProfond
+                          : col.ink(),
+                      strong: col == InsTdbCountColumn.total,
+                    ),
+                ],
               ),
             ),
-            mirror: MirrorBar(
-              left: c.girls,
-              right: c.boys,
-              scaleMax: scale,
-              leftColor: insTdbGirlsColor,
-              rightColor: insTdbBoysColor,
-              compact: layout.compact,
-              semanticsLabel: l10n.insTdbMirrorA11y(
-                formatCount(c.girls),
-                formatCount(c.boys),
-              ),
-            ),
-            counts: [
-              for (final col in layout.shown)
-                InsTdbCountCell(
-                  value: col.valueOf(c),
-                  ink: col == InsTdbCountColumn.total
-                      ? AppColors.bleuProfond
-                      : col.ink(),
-                  strong: col == InsTdbCountColumn.total,
-                ),
-            ],
           ),
         ),
       ),
@@ -103,7 +125,9 @@ class InsTdbChevron extends StatelessWidget {
       ),
       child: AnimatedRotation(
         turns: open ? 0.25 : 0,
-        duration: AppMotion.fast,
+        duration: resultsMotion(context)
+            ? AppMotion.chevronTurn
+            : Duration.zero,
         child: const Icon(
           Icons.chevron_right,
           size: AppDimensions.insTdbPointGlyph - 2,

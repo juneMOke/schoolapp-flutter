@@ -50,7 +50,13 @@ abstract final class AssistantFormMapper {
               rank: e.previousRank,
               validated: e.validatedPreviousYear,
             )
-          : const AssistantPreviousYear(),
+          // Q9 : « Première école » est rangée (`first_schooling`) ; sans
+          // elle, un brouillon relu revenait à « pas encore répondu ».
+          : (e.firstSchooling
+                ? const AssistantPreviousYear(
+                    schooling: PreviousSchooling.firstSchool,
+                  )
+                : const AssistantPreviousYear()),
       target: AssistantTarget(
         academicYearId: e.academicYearId.isEmpty
             ? fallbackYearId

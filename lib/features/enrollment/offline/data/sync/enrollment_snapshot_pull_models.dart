@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/offline/author_ref_dto.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/sync/pull_json_support.dart';
 
@@ -126,6 +127,14 @@ class EnrollmentSnapshotDto {
   /// `null` pour une inscription confirmée avant le champ.
   final String? recordedAt;
 
+  /// « Première scolarisation » (Q9, contrat §3.1), jamais nul au contrat ;
+  /// absent (serveur d'avant le champ) : faux.
+  final bool firstSchooling;
+
+  /// L'auteur de la confirmation (contrat §2.1) ; `null` = compte inconnu
+  /// (`SYSTEM`) ou serveur d'avant le champ.
+  final AuthorRefDto? confirmedBy;
+
   const EnrollmentSnapshotDto({
     required this.id,
     required this.studentId,
@@ -155,6 +164,8 @@ class EnrollmentSnapshotDto {
     this.cancellationReason,
     this.updatedAt,
     this.recordedAt,
+    this.firstSchooling = false,
+    this.confirmedBy,
   });
 
   factory EnrollmentSnapshotDto.fromJson(Map<String, dynamic> j) =>
@@ -195,6 +206,8 @@ class EnrollmentSnapshotDto {
         // aussi c'est la distinction qui décide d'écrire ou de se taire.
         updatedAt: j['updatedAt'] as String?,
         recordedAt: j['recordedAt'] as String?,
+        firstSchooling: (j['firstSchooling'] as bool?) ?? false,
+        confirmedBy: AuthorRefDto.tryParse(j['confirmedBy']),
       );
 }
 

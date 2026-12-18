@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -109,43 +111,54 @@ class InsTdbBanner extends StatelessWidget {
       ),
     );
 
-    final gauges = [
-      InsTdbGauge(
-        label: l10n.insTdbGaugeGirls,
-        percent: h.girlsPercent,
-        percentText: (v) => l10n.insTdbPercent('$v'),
-        detail: l10n.insTdbGaugeGirlsDetail(
-          h.girls,
-          h.boys,
-          formatCount(h.girls),
-          formatCount(h.boys),
-        ),
-        color: AppColors.enrollmentBannerGaugeGirls,
-        dense: dense,
-      ),
-      InsTdbGauge(
-        label: l10n.insTdbGaugeNew,
-        percent: h.newPercent,
-        percentText: (v) => l10n.insTdbPercent('$v'),
-        detail: l10n.insTdbGaugeNewDetail(
-          formatCount(h.newStudents),
-          formatCount(h.formerStudents),
-        ),
-        color: AppColors.enrollmentBannerGaugeNew,
-        dense: dense,
-      ),
-      InsTdbGauge(
-        label: l10n.insTdbGaugeComplete,
-        percent: h.completePercent,
-        percentText: (v) => l10n.insTdbPercent('$v'),
-        detail: l10n.insTdbGaugeCompleteDetail(
-          h.incompleteDossiers,
-          formatCount(h.incompleteDossiers),
-        ),
-        color: AppColors.enrollmentBannerGaugeComplete,
-        dense: dense,
-      ),
-    ];
+    // À l'arrivée (M1), les jauges entrent l'une après l'autre.
+    final arriving = DashboardMotion.of(context).figuresMove;
+    final gauges =
+        [
+              InsTdbGauge(
+                label: l10n.insTdbGaugeGirls,
+                percent: h.girlsPercent,
+                percentText: (v) => l10n.insTdbPercent('$v'),
+                detail: l10n.insTdbGaugeGirlsDetail(
+                  h.girls,
+                  h.boys,
+                  formatCount(h.girls),
+                  formatCount(h.boys),
+                ),
+                color: AppColors.enrollmentBannerGaugeGirls,
+                dense: dense,
+              ),
+              InsTdbGauge(
+                label: l10n.insTdbGaugeNew,
+                percent: h.newPercent,
+                percentText: (v) => l10n.insTdbPercent('$v'),
+                detail: l10n.insTdbGaugeNewDetail(
+                  formatCount(h.newStudents),
+                  formatCount(h.formerStudents),
+                ),
+                color: AppColors.enrollmentBannerGaugeNew,
+                dense: dense,
+              ),
+              InsTdbGauge(
+                label: l10n.insTdbGaugeComplete,
+                percent: h.completePercent,
+                percentText: (v) => l10n.insTdbPercent('$v'),
+                detail: l10n.insTdbGaugeCompleteDetail(
+                  h.incompleteDossiers,
+                  formatCount(h.incompleteDossiers),
+                ),
+                color: AppColors.enrollmentBannerGaugeComplete,
+                dense: dense,
+              ),
+            ].indexed
+            .map(
+              (e) => DashboardArrival(
+                index: e.$1 + 1,
+                enabled: arriving,
+                child: e.$2,
+              ),
+            )
+            .toList();
 
     // Pas d'`IntrinsicHeight` : il mesurait les tuiles sans leur largeur
     // bornée, et un libellé passé à la ligne débordait en bas.

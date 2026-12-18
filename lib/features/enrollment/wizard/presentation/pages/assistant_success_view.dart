@@ -8,8 +8,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/documents/first_enrollment_documents.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_intent.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_origin.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/navigation/dossier_route.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/enrollment_journey_app_bar.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
@@ -92,14 +91,7 @@ class AssistantSuccessView extends StatelessWidget {
             hint: preview.gaps.isEmpty
                 ? l10n.asstDoneOpenHint
                 : l10n.asstDoneOpenHintToComplete,
-            onTap: () {
-              final intent = EnrollmentDetailIntent(
-                origin: EnrollmentDetailOrigin.firstRegistration,
-                enrollmentId: state.enrollmentId,
-                studentId: state.studentId,
-              );
-              onGo(intent.toLocation(), extra: intent);
-            },
+            onTap: () => onGo(DossierRoute.location(state.enrollmentId)),
           ),
           AssistantDoneAction(
             icon: Icons.person_add_alt_outlined,

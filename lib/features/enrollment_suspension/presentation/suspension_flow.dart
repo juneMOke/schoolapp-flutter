@@ -16,11 +16,13 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 abstract final class SuspensionFlow {
   /// Désactive [candidates] après confirmation. [doneMessage] remplace le
   /// toast par défaut (« Élève désactivé · retiré de l'effectif » des
-  /// classes).
+  /// classes) ; [doneDuration], le temps qu'il reste affiché (défaut du
+  /// toast).
   static Future<int> suspend(
     BuildContext context,
     List<SuspensionCandidate> candidates, {
     String Function(AppLocalizations l10n, int count)? doneMessage,
+    Duration? doneDuration,
   }) async {
     final count = await _open(
       context,
@@ -28,10 +30,13 @@ abstract final class SuspensionFlow {
     );
     if (count > 0 && context.mounted) {
       final l10n = AppLocalizations.of(context)!;
-      AppSnackBar.showSuccess(
-        context,
-        doneMessage?.call(l10n, count) ?? l10n.suspensionDone(count),
-      );
+      final message =
+          doneMessage?.call(l10n, count) ?? l10n.suspensionDone(count);
+      if (doneDuration == null) {
+        AppSnackBar.showSuccess(context, message);
+      } else {
+        AppSnackBar.showSuccess(context, message, duration: doneDuration);
+      }
     }
     return count;
   }

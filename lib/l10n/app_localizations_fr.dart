@@ -33346,4 +33346,684 @@ class AppLocalizationsFr extends AppLocalizations {
   String asstDoneAnnounce(String name, String matricule) {
     return 'Inscription confirmée · $name · $matricule';
   }
+
+  @override
+  String get pdModeLabel => 'Première inscription · dossier de l’élève';
+
+  @override
+  String get pdSheet => 'Fiche d’inscription';
+
+  @override
+  String get pdSheetShort => 'Fiche';
+
+  @override
+  String get pdStatusComplete => 'Inscrit · dossier complet';
+
+  @override
+  String get pdStatusIncomplete => 'Inscrit — à compléter';
+
+  @override
+  String get pdStatusDeactivated => 'Désactivé';
+
+  @override
+  String get pdNewStudent => 'Nouvel élève';
+
+  @override
+  String get pdFormerStudent => 'Ancien élève';
+
+  @override
+  String pdYear(String year) {
+    return 'Année $year';
+  }
+
+  @override
+  String get pdNoPhoto => 'sans photo';
+
+  @override
+  String pdPhotoOf(String name) {
+    return 'Photo de $name';
+  }
+
+  @override
+  String get pdLandmarkAge => 'Âge';
+
+  @override
+  String pdAgeYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: '1 an',
+      zero: 'moins d’un an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdBornOn(String gender, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'née le $dateString',
+      'other': 'né le $dateString',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pdLandmarkGuardian => 'Tuteur principal';
+
+  @override
+  String get pdGuardianNone => 'Aucun';
+
+  @override
+  String get pdGuardianNoneHint => 'ni relance, ni portail parent';
+
+  @override
+  String get pdLandmarkFees => 'Frais de l’année';
+
+  @override
+  String pdFeesDue(String amount) {
+    return '$amount dus';
+  }
+
+  @override
+  String get pdFeesUpToDate => 'À jour';
+
+  @override
+  String pdFeesPaidOf(String paid, String total) {
+    return '$paid payés sur $total';
+  }
+
+  @override
+  String get pdLandmarkAttachments => 'Pièces jointes';
+
+  @override
+  String get pdAttachBirthReceived => 'Acte : reçu';
+
+  @override
+  String get pdAttachBirthMissing => 'Acte : à apporter';
+
+  @override
+  String pdAttachReportCardsOf(int count, int expected) {
+    return 'Bulletins : $count sur $expected';
+  }
+
+  @override
+  String pdAttachReportCardsCount(int count) {
+    return 'Bulletins : $count';
+  }
+
+  @override
+  String get pdCall => 'Appeler';
+
+  @override
+  String pdCallName(String name) {
+    return 'Appeler $name';
+  }
+
+  @override
+  String get pdTodoTitle => 'À compléter';
+
+  @override
+  String get pdTodoBody => 'L’élève est inscrit et facturé normalement.';
+
+  @override
+  String get pdTodoNoGuardian =>
+      'Sans tuteur : ni relance des paiements, ni portail parent.';
+
+  @override
+  String get pdTodoAddGuardian => 'Ajouter un tuteur';
+
+  @override
+  String pdTodoComplete(String gap) {
+    return 'Compléter : $gap';
+  }
+
+  @override
+  String get pdGapFirstName => 'prénom';
+
+  @override
+  String get pdGapAddress => 'adresse';
+
+  @override
+  String get pdGapPreviousYear => 'année précédente';
+
+  @override
+  String get pdGapGuardian => 'tuteur';
+
+  @override
+  String get pdTodoHintFirstName => 'Prénom de l’élève';
+
+  @override
+  String get pdTodoHintAddress => 'Commune et quartier';
+
+  @override
+  String get pdTodoHintPreviousYear => 'École et classe de l’an dernier';
+
+  @override
+  String get pdTodoHintGuardian => 'Un tuteur avec un numéro valide';
+
+  @override
+  String get pdSectionIdentity => 'Identité de l’élève';
+
+  @override
+  String get pdSectionAddress => 'Adresse';
+
+  @override
+  String get pdSectionSchooling => 'Scolarité';
+
+  @override
+  String get pdSectionGuardians => 'Parents et tuteurs';
+
+  @override
+  String get pdSectionAttachments => 'Pièces jointes';
+
+  @override
+  String get pdSectionAttachmentsHint => 'Facultatives ; photo ou fichier PDF';
+
+  @override
+  String get pdSectionFees => 'Frais de l’année';
+
+  @override
+  String pdSectionFeesHint(String cycle) {
+    return 'Barème $cycle · les paiements et reçus sont dans le compte de l’élève (Finances)';
+  }
+
+  @override
+  String get pdSectionFeesHintNoCycle =>
+      'Les paiements et reçus sont dans le compte de l’élève (Finances)';
+
+  @override
+  String get pdSectionIncomplete => 'Section incomplète';
+
+  @override
+  String get pdEdit => 'Modifier';
+
+  @override
+  String get pdAdd => 'Ajouter';
+
+  @override
+  String pdEditSection(String section) {
+    return 'Modifier : $section';
+  }
+
+  @override
+  String get pdFieldLastName => 'Nom';
+
+  @override
+  String get pdFieldSurname => 'Post-nom';
+
+  @override
+  String get pdFieldFirstName => 'Prénom';
+
+  @override
+  String get pdFieldBirthDate => 'Date de naissance';
+
+  @override
+  String get pdFieldBirthPlace => 'Lieu de naissance';
+
+  @override
+  String get pdFieldSex => 'Sexe';
+
+  @override
+  String get pdFieldNationality => 'Nationalité';
+
+  @override
+  String get pdFieldMatricule => 'Matricule';
+
+  @override
+  String pdBirthDateAge(String date, String age) {
+    return '$date · $age';
+  }
+
+  @override
+  String pdLongDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get pdSexBoy => 'Garçon';
+
+  @override
+  String get pdSexGirl => 'Fille';
+
+  @override
+  String get pdEmpty => '—';
+
+  @override
+  String get pdToComplete => 'À compléter';
+
+  @override
+  String get pdFieldCity => 'Ville';
+
+  @override
+  String get pdFieldDistrict => 'District';
+
+  @override
+  String get pdFieldMunicipality => 'Commune';
+
+  @override
+  String get pdFieldNeighborhood => 'Quartier';
+
+  @override
+  String get pdFieldAddressLine => 'Complément';
+
+  @override
+  String get pdEmptyAddress => 'Ajouter la commune et le quartier';
+
+  @override
+  String pdEmptyAddressCity(String city) {
+    return 'ville : $city';
+  }
+
+  @override
+  String get pdFirstSchooling => 'Première scolarisation';
+
+  @override
+  String get pdEmptyPreviousYear => 'Ajouter l’année précédente';
+
+  @override
+  String get pdEmptyGuardianHint =>
+      'sans numéro : ni relance des paiements, ni portail parent';
+
+  @override
+  String get pdNotProvided => 'non fournie';
+
+  @override
+  String pdPreviousYearEyebrow(String year) {
+    return 'Année précédente · $year';
+  }
+
+  @override
+  String get pdPreviousYearEyebrowNoYear => 'Année précédente';
+
+  @override
+  String get pdAverage => 'Moyenne';
+
+  @override
+  String get pdRank => 'Place';
+
+  @override
+  String pdRankValue(int rank) {
+    return '${rank}e';
+  }
+
+  @override
+  String get pdYearResult => 'Année';
+
+  @override
+  String get pdValidated => 'validée';
+
+  @override
+  String get pdNotValidated => 'non validée';
+
+  @override
+  String pdPercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String pdTargetEyebrow(String year) {
+    return 'Classe demandée · $year';
+  }
+
+  @override
+  String pdEnrolledOn(String gender, String date) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Inscrite le $date',
+      'other': 'Inscrit le $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String pdEnrolledOnBy(String gender, String date, String agent) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Inscrite le $date par $agent',
+      'other': 'Inscrit le $date par $agent',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String pdGuardianRolePrimary(String relation) {
+    return '$relation · principal';
+  }
+
+  @override
+  String get pdAttachBirth => 'Acte de naissance';
+
+  @override
+  String get pdAttachReportCards => 'Bulletins';
+
+  @override
+  String get pdAttachOther => 'Autre pièce';
+
+  @override
+  String pdAttachFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichiers',
+      one: '1 fichier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdAttachRefused => 'refusée par le serveur';
+
+  @override
+  String get pdFeesPaid => 'Payé';
+
+  @override
+  String get pdFeesRemaining => 'Reste dû';
+
+  @override
+  String pdFeesOn(String total) {
+    return 'sur $total';
+  }
+
+  @override
+  String pdFeeLinePaid(String amount) {
+    return '$amount payés';
+  }
+
+  @override
+  String get pdFeeStatePaid => 'Payé';
+
+  @override
+  String get pdFeeStatePartial => 'Partiel';
+
+  @override
+  String get pdFeeStateUnpaid => 'À payer';
+
+  @override
+  String get pdFeesUnavailable => 'Barème non disponible';
+
+  @override
+  String get pdFeesUnavailableHint => 'Le reste du dossier reste lisible.';
+
+  @override
+  String get pdRetry => 'Réessayer';
+
+  @override
+  String pdArrears(String label, String amount) {
+    return 'Arriérés $label : $amount dus';
+  }
+
+  @override
+  String pdArrearsNoLabel(String amount) {
+    return 'Arriérés : $amount dus';
+  }
+
+  @override
+  String get pdHistoryTitle => 'Historique';
+
+  @override
+  String get pdHistConfirmed => 'Inscription confirmée';
+
+  @override
+  String get pdHistRecordedIncomplete => 'Enregistré à compléter';
+
+  @override
+  String pdHistMissing(String gaps) {
+    return 'manque : $gaps';
+  }
+
+  @override
+  String pdHistEdited(String sections) {
+    return 'Dossier modifié : $sections';
+  }
+
+  @override
+  String get pdHistClassChanged => 'Classe changée';
+
+  @override
+  String get pdHistDeactivated => 'Élève désactivé';
+
+  @override
+  String get pdHistReactivated => 'Élève réactivé';
+
+  @override
+  String get pdHistPhoto => 'Photo d’identité ajoutée';
+
+  @override
+  String pdHistDocument(String kind) {
+    return 'Pièce ajoutée : $kind';
+  }
+
+  @override
+  String pdHistFee(String amount) {
+    return 'Frais d’inscription : $amount reçus';
+  }
+
+  @override
+  String get pdHistCashier => 'Caisse';
+
+  @override
+  String get pdHistPending => 'en attente de synchronisation';
+
+  @override
+  String pdHistTodayAt(String time) {
+    return 'aujourd’hui à $time';
+  }
+
+  @override
+  String get pdHistYou => 'Vous';
+
+  @override
+  String get pdSecWordIdentity => 'identité';
+
+  @override
+  String get pdSecWordAddress => 'adresse';
+
+  @override
+  String get pdSecWordSchooling => 'scolarité';
+
+  @override
+  String get pdSecWordGuardians => 'tuteurs';
+
+  @override
+  String get pdSecWordAttachments => 'pièces jointes';
+
+  @override
+  String get pdSecWordFees => 'frais';
+
+  @override
+  String pdDateTime(DateTime date, String time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString à $time';
+  }
+
+  @override
+  String pdTime(String hours, String minutes) {
+    return '${hours}h$minutes';
+  }
+
+  @override
+  String get pdEditAll => 'Modifier le dossier';
+
+  @override
+  String get pdDeactivate => 'Désactiver l’élève';
+
+  @override
+  String get pdDeactivateShort => 'Désactiver';
+
+  @override
+  String get pdReactivate => 'Réactiver';
+
+  @override
+  String pdDeactivatedSince(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Désactivé depuis le $dateString';
+  }
+
+  @override
+  String pdDeactivatedSinceReason(DateTime date, String reason) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Désactivé depuis le $dateString · $reason';
+  }
+
+  @override
+  String get pdPendingSync => 'En attente de synchronisation';
+
+  @override
+  String get pdSyncError => 'Refusé par le serveur — à corriger';
+
+  @override
+  String get pdLoading => 'Ouverture du dossier…';
+
+  @override
+  String get pdLoadFailed => 'Le dossier ne s’ouvre pas';
+
+  @override
+  String get pdLoadFailedHint =>
+      'Réessayez ; s’il ne s’ouvre toujours pas, contactez l’administrateur.';
+
+  @override
+  String get dossierRefusalFirstSchooling =>
+      '« Première scolarisation » est cochée alors que l’année précédente est remplie : choisissez l’un ou l’autre, puis enregistrez.';
+
+  @override
+  String get dossierRefusalDuplicateGuardian =>
+      'Deux tuteurs portent exactement le même nom : complétez le nom ou le prénom de l’un d’eux, puis enregistrez.';
+
+  @override
+  String get dossierRefusalSharedPhone =>
+      'Le même numéro figure sur deux tuteurs : retirez-le de l’un d’eux, puis enregistrez.';
+
+  @override
+  String get pdFixGuardians => 'Corriger les tuteurs';
+
+  @override
+  String get pdTargetEyebrowNoYear => 'Classe demandée';
+
+  @override
+  String get pdEditing => 'En modification';
+
+  @override
+  String get pdEditOthersReadable =>
+      'Les autres sections restent consultables.';
+
+  @override
+  String get pdEditAllTogether =>
+      'Toutes les sections s’enregistrent ensemble, en bas de l’écran.';
+
+  @override
+  String get pdSave => 'Enregistrer';
+
+  @override
+  String get pdSaving => 'Enregistrement…';
+
+  @override
+  String pdEditBarCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections ouvertes',
+      one: '1 section ouverte',
+    );
+    return 'Modification du dossier : $_temp0';
+  }
+
+  @override
+  String get pdSaveAll => 'Enregistrer les modifications';
+
+  @override
+  String pdSectionSaved(String section) {
+    return 'Section « $section » enregistrée.';
+  }
+
+  @override
+  String get pdAllSaved => 'Modifications enregistrées.';
+
+  @override
+  String get pdLeaveEyebrow => 'Dossier de l’élève · modification';
+
+  @override
+  String get pdLeaveTitle => 'Quitter sans enregistrer ?';
+
+  @override
+  String get pdLeaveCancelOneTitle => 'Annuler cette modification ?';
+
+  @override
+  String get pdLeaveCancelAllTitle => 'Annuler les modifications ?';
+
+  @override
+  String pdLeaveLead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections ont été modifiées sans être enregistrées.',
+      one: 'Une section a été modifiée sans être enregistrée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdLeaveLost =>
+      'Si vous quittez, ces changements sont perdus et le dossier reste tel qu’il était.';
+
+  @override
+  String get pdLeaveKeep =>
+      'Pour les garder, revenez et cliquez sur « Enregistrer ».';
+
+  @override
+  String get pdLeaveStay => 'Continuer la modification';
+
+  @override
+  String get pdLeaveDiscard => 'Quitter sans enregistrer';
+
+  @override
+  String get pdSaveFailed =>
+      'L’enregistrement n’a pas abouti ; votre saisie est gardée.';
+
+  @override
+  String get pdGuardiansError =>
+      'Un numéro est incomplet ou déjà utilisé par un autre parent.';
+
+  @override
+  String get pdTargetLocked =>
+      'La classe se change depuis « Changer de classe ».';
+
+  @override
+  String pdSheetEyebrow(String number) {
+    return 'Fiche d’inscription · $number';
+  }
+
+  @override
+  String get pdSheetNoPhotoLead => 'Aucune photo pour cet élève.';
+
+  @override
+  String get pdSheetNoPhotoBody =>
+      'La fiche sera imprimée avec un cadre « Photo d’identité » vide — ajoutez-la maintenant pour l’inclure.';
+
+  @override
+  String get pdSheetAddPhoto => 'Ajouter une photo';
+
+  @override
+  String get pdSheetNetworkMessage =>
+      'Vous semblez hors-ligne. Vérifiez votre connexion internet, puis réessayez.';
+
+  @override
+  String get pdSheetForbiddenMessage =>
+      'Votre compte n’a pas les droits pour consulter les inscriptions. Demandez l’accès à l’administrateur de votre école.';
+
+  @override
+  String get pdContactAdmin => 'Contacter l’administrateur';
+
+  @override
+  String get pdChangeClass => 'Changer de classe';
 }

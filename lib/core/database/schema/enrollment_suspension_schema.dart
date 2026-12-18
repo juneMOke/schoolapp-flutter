@@ -15,6 +15,10 @@ import 'package:school_app_flutter/core/database/table_schema.dart';
 /// (`SUSPEND` | `REACTIVATE`, le dernier posé) et `sync_status` disent ce que
 /// la tablette attend du serveur. Un refus garde sa raison dans `sync_error`.
 ///
+/// `*_by_user_id` / `*_by_user_name` (palier v203, Dossier v2) : l'auteur
+/// résolu par le serveur (`suspendedByUser`, `reactivatedByUser`) ; le texte
+/// brut `suspended_by` / `reactivated_by` reste celui de la v1.
+///
 /// Index unique partiel : une seule période ouverte par inscription, comme au
 /// serveur.
 const TableSchema enrollmentSuspensionsTable = TableSchema(
@@ -38,7 +42,11 @@ const TableSchema enrollmentSuspensionsTable = TableSchema(
       sync_status TEXT NOT NULL DEFAULT 'SYNCED',
       sync_error TEXT,
       sync_error_code TEXT,
-      updated_at INTEGER NOT NULL
+      updated_at INTEGER NOT NULL,
+      suspended_by_user_id TEXT,
+      suspended_by_user_name TEXT,
+      reactivated_by_user_id TEXT,
+      reactivated_by_user_name TEXT
     )
   ''',
   createIndexSql: [

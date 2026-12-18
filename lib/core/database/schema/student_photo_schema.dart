@@ -16,6 +16,9 @@ import 'package:school_app_flutter/core/database/table_schema.dart';
 /// `size=96` — le serveur ré-encode chaque taille, la vignette n'a donc pas
 /// l'empreinte de la grande photo.
 ///
+/// `updated_by_id` / `updated_by_name` (palier v203) : le compte du dernier
+/// geste sur la photo (`StudentPhotoDelta.updatedBy`).
+///
 /// `cached_96_sha` / `cached_512_sha` : l'empreinte de la photo dont les octets
 /// sont déjà dans le magasin chiffré, par taille. Différente de `sha256`, la
 /// copie est périmée et se retélécharge.
@@ -37,7 +40,9 @@ const TableSchema studentPhotosTable = TableSchema(
       sync_error_code TEXT,
       cached_96_sha TEXT,
       cached_512_sha TEXT,
-      updated_at INTEGER NOT NULL
+      updated_at INTEGER NOT NULL,
+      updated_by_id TEXT,
+      updated_by_name TEXT
     )
   ''',
   createIndexSql: [

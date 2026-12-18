@@ -1172,7 +1172,11 @@ class AppConstants {
   // v202 (2026-12-15) : Première inscription v2 — `enrollments.draft_stage`
   // et `draft_started_at`, l'étape et le début d'un brouillon. Locales,
   // nullables, aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 202;
+  // v203 (2026-12-17) : Dossier d'un élève v2 — `enrollments.first_schooling`,
+  // `confirmed_by_*`, `dossier_pending_sections`, table
+  // `enrollment_dossier_events`, auteurs des désactivations, pièces et photo.
+  // Additif, aucune reprise. Palier d'école.
+  static const int offlineDbSchemaVersion = 203;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1837,6 +1841,11 @@ class AppConstants {
   ///    422 = refus terminal ;
   ///  - **GET** = pull KEYSET des périodes de l'année, ouvertes et fermées
   ///    (`enrollment.read`).
+  /// Journal du dossier d'un élève (Dossier v2, contrat §2.4) : pull KEYSET
+  /// sous `enrollment.read`, même portée par année que `/sync/enrollments`.
+  static const String syncEnrollmentDossierEventsEndpoint =
+      '/api/v1/sync/enrollment-dossier-events';
+
   /// Réinscription d'une classe en lot (refonte Inscriptions v1, R23).
   static const String syncReenrollmentsEndpoint = '/api/v1/sync/reenrollments';
 

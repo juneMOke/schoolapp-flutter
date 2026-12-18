@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 
@@ -71,7 +72,10 @@ class _EteeloScrollRevealState extends State<EteeloScrollReveal> {
     if (!mounted || _revealed || _timer != null || !_inView()) return;
     _position?.removeListener(_check);
     _position = null;
-    final delay = first ? AppMotion.stagger * widget.index : Duration.zero;
+    final tempo = DashboardMotion.of(context);
+    final delay = first
+        ? tempo.panelLead + AppMotion.stagger * widget.index
+        : Duration.zero;
     _timer = Timer(delay, () {
       if (mounted) setState(() => _revealed = true);
     });
@@ -90,9 +94,13 @@ class _EteeloScrollRevealState extends State<EteeloScrollReveal> {
     if (!_revealed) {
       return Opacity(opacity: 0, child: IgnorePointer(child: widget.child));
     }
+    final tempo = DashboardMotion.of(context);
     return EteeloEntrance(
       key: const ValueKey('revealed'),
       index: 0,
+      duration: tempo.panel,
+      offsetY: tempo.panelRise,
+      curve: tempo.panelCurve,
       child: widget.child,
     );
   }

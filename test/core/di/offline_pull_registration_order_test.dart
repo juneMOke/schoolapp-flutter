@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/recouvrement/data/follow_up/follow_up_sync_support.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/data/sync/dossier_event_pull_handler.dart';
 import 'package:school_app_flutter/features/enrollment/data/student_documents/student_document_puller.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
@@ -283,14 +284,17 @@ void main() {
   group('le registre lui-même', () {
     // Le compte fige la surface : un flux ajouté sans arête déclarée fait
     // rougir ici, ce qui force à trancher sa place plutôt qu'à la subir.
-    test('cinquante-deux handlers, aucune ressource enregistrée deux fois', () {
-      expect(coordinator.registered, hasLength(52));
-      expect(
-        order().toSet(),
-        hasLength(52),
-        reason: 'Doublon de ressource : ${order()}',
-      );
-    });
+    test(
+      'cinquante-trois handlers, aucune ressource enregistrée deux fois',
+      () {
+        expect(coordinator.registered, hasLength(53));
+        expect(
+          order().toSet(),
+          hasLength(53),
+          reason: 'Doublon de ressource : ${order()}',
+        );
+      },
+    );
 
     // CORRECTIF A — le socle est une exception au filtre de permission, donc
     // une porte ouverte. Un second porteur du drapeau doit être une décision,
@@ -321,7 +325,7 @@ void main() {
     // assertion, le test ci-dessus passerait aussi si le drapeau avait disparu
     // du contrat et rendait `false` partout.
     test(
-      'les cinquante autres flux déclarent tous une exigence de lecture',
+      'les cinquante et un autres flux déclarent tous une exigence de lecture',
       () {
         final sansExigence = coordinator.registered
             .where((h) => !h.isBaseline && h.requiredPermissions.isEmpty)
@@ -333,7 +337,7 @@ void main() {
         expect(sansExigence, isEmpty);
         expect(
           coordinator.registered.where((h) => !h.isBaseline),
-          hasLength(50),
+          hasLength(51),
         );
       },
     );
@@ -416,6 +420,7 @@ void main() {
       kCalendarEventsResource,
       kRecoveryMarksResource,
       kPaymentPromisesResource,
+      kEnrollmentDossierEventsResource,
     });
   });
 

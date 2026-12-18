@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -74,7 +75,8 @@ class ResultsRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final complete = fraction >= 1;
-    final motion = resultsMotion(context);
+    final motion =
+        resultsMotion(context) && DashboardMotion.of(context).figuresMove;
     final target = complete ? completeColor : color;
     Widget paint(double f, Color c) => SizedBox.square(
       dimension: size,
@@ -86,7 +88,7 @@ class ResultsRing extends StatelessWidget {
         ? TweenAnimationBuilder<double>(
             key: ValueKey(replayKey),
             tween: Tween(begin: 0, end: fraction),
-            duration: AppMotion.entranceSlow,
+            duration: DashboardMotion.of(context).ring,
             curve: AppMotion.outCurve,
             builder: (context, f, _) => TweenAnimationBuilder<Color?>(
               tween: ColorTween(end: target),

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
+import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/bloc/first_enrollment_list_cubit.dart';
@@ -94,7 +97,9 @@ class FirstEnrollmentGestures {
   }
 
   /// Désactive ceux qui ne le sont pas déjà (A7), à la date de la tablette ;
-  /// puis la liste se relit, la sélection se vide et les lignes s'éclairent.
+  /// puis la sélection se vide, la liste se relit : les lignes qui en
+  /// sortent glissent d'abord hors d'elle, les autres s'éclairent en rouge
+  /// (M7, Q12).
   Future<void> deactivate(List<FirstEnrollmentRow> rows) async {
     final year = _yearId;
     final l10n = AppLocalizations.of(context)!;
@@ -118,12 +123,21 @@ class FirstEnrollmentGestures {
           firstName: r.firstName,
           classLabel: FirstEnrollmentRowText.classroom(r, l10n),
         ),
-    ]);
+    ], doneDuration: AppMotion.noticeHold);
     // La page a pu se fermer pendant la boîte ou la relecture.
     if (done == 0 || !context.mounted) return;
     selection.clear();
-    await list.refresh();
+    final ids = {for (final r in targets) r.enrollmentId};
+    final animate = resultsMotion(context);
+    var left = <String>{};
+    await list.refresh(
+      beforeSwap: (next) {
+        final shown = list.state.view?.shownIds ?? const <String>{};
+        left = ids.intersection(shown).difference(next.shownIds);
+        return highlight.leave(left, animate: animate);
+      },
+    );
     if (!context.mounted) return;
-    highlight.light([for (final r in targets) r.enrollmentId]);
+    highlight.light(ids.difference(left), color: AppColors.error);
   }
 }

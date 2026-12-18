@@ -205,6 +205,16 @@ const TableSchema parentSecondaryPhonesTable = TableSchema(
 /// l'élève : côté serveur `saveStudent` est un get-or-return, une note posée
 /// sur `students` serait figée à vie dès la première saisie. Donnée de santé :
 /// jamais journalisée, jamais imprimée.
+///
+/// Palier v203 (Dossier v2) : `first_schooling` (Q9, « Première
+/// scolarisation », jamais nul), `confirmed_by_id` / `confirmed_by_name`
+/// (l'auteur de la confirmation, descendu par le serveur) et
+/// `dossier_pending_sections` — locale, jamais poussée : les sections
+/// (tableau JSON de codes du journal) des enregistrements du dossier pas
+/// encore accusés, effacée à l'accusé, gardée sur un refus ;
+/// `dossier_saved_at` — locale aussi : l'instant (epoch ms) du dernier de ces
+/// enregistrements, qui date l'entrée « Dossier modifié » en attente (un
+/// refus déplace `updated_at`, pas elle).
 const TableSchema enrollmentsTable = TableSchema(
   name: 'enrollments',
   createTableSql: '''
@@ -240,7 +250,12 @@ const TableSchema enrollmentsTable = TableSchema(
       updated_at INTEGER NOT NULL DEFAULT 0,
       recorded_at TEXT,
       draft_stage TEXT,
-      draft_started_at INTEGER
+      draft_started_at INTEGER,
+      first_schooling INTEGER NOT NULL DEFAULT 0,
+      confirmed_by_id TEXT,
+      confirmed_by_name TEXT,
+      dossier_pending_sections TEXT,
+      dossier_saved_at INTEGER
     )
   ''',
   createIndexSql: [

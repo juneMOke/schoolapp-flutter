@@ -30,7 +30,11 @@ class EteeloEntrance extends StatefulWidget {
     required this.child,
     this.duration = AppMotion.entrance,
     this.offsetY = defaultOffsetY,
+    this.curve = AppMotion.outCurve,
   });
+
+  /// La courbe du fondu-montée (défaut : [AppMotion.outCurve]).
+  final Curve curve;
 
   /// Montée par défaut, en dp.
   static const double defaultOffsetY = 12;
@@ -75,7 +79,7 @@ class _EteeloEntranceState extends State<EteeloEntrance> {
       // jouerait quand même, décalage en moins.
       tween: Tween<double>(begin: _reduceMotion ? 1 : 0, end: _visible ? 1 : 0),
       duration: widget.duration,
-      curve: AppMotion.outCurve,
+      curve: widget.curve,
       builder: (context, progress, child) => Opacity(
         opacity: progress,
         child: Transform.translate(

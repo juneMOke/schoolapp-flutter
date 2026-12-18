@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_row_arrow.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_disclosure.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/components/charts/mirror_bar.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -54,7 +58,8 @@ class InsTdbCycleBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final head = Container(
+    // Survol (M4) : la flèche glisse à côté du nom du cycle.
+    Widget head(bool hovered) => Container(
       constraints: const BoxConstraints(
         minHeight: AppDimensions.insTdbCycleRowMin,
       ),
@@ -95,6 +100,10 @@ class InsTdbCycleBlock extends StatelessWidget {
                 ],
               ),
             ),
+            if (onToggle != null) ...[
+              const SizedBox(width: AppSpacing.sm),
+              EteeloRowArrow(hovered: hovered),
+            ],
           ],
         ),
         mirror: _mirror(totals, cycleScale, l10n),
@@ -134,18 +143,32 @@ class InsTdbCycleBlock extends StatelessWidget {
                   formatCount(totals.total),
                 ),
                 excludeSemantics: true,
-                child: InkWell(onTap: onToggle, child: head),
+                child: ResultsHover(
+                  builder: (context, hovered) =>
+                      InkWell(onTap: onToggle, child: head(hovered)),
+                ),
               ),
-              if (open)
-                for (final c in classes) ...[
-                  const Divider(height: AppDimensions.rtbDivider),
-                  InsTdbClassLine(
-                    layout: layout,
-                    row: c,
-                    scale: classScale,
-                    onTap: () => onClass(c),
-                  ),
-                ],
+              // Les classes descendent sous leur cycle, en cascade (M3).
+              EteeloDisclosure(
+                open: open,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (i, c) in classes.indexed) ...[
+                      const Divider(height: AppDimensions.rtbDivider),
+                      ResultsCascade.drop(
+                        index: i,
+                        child: InsTdbClassLine(
+                          layout: layout,
+                          row: c,
+                          scale: classScale,
+                          onTap: () => onClass(c),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
             ],
           ),
           PositionedDirectional(

@@ -78,6 +78,8 @@ class AssistantPreview {
         neighborhood: form.address.neighborhood,
         previousYearValues: form.previousYear.completenessValues,
         guardianPhones: phones,
+        firstSchooling:
+            form.previousYear.schooling == PreviousSchooling.firstSchool,
       ),
     );
     final remaining = AssistantStep.values

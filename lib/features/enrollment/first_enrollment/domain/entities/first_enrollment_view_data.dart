@@ -87,6 +87,13 @@ class FirstEnrollmentViewData extends Equatable {
     this.unsentMatches = 0,
   });
 
+  /// Les inscriptions à l'écran : la page, ou les élèves des groupes.
+  Set<String> get shownIds => {
+    for (final r in pageRows) r.enrollmentId,
+    for (final g in levelGroups)
+      for (final r in g.rows) r.enrollmentId,
+  };
+
   @override
   List<Object?> get props => [
     pageRows,

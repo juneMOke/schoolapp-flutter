@@ -20,6 +20,11 @@ class StackedBarLinePainter extends CustomPainter {
   /// trace de gauche à droite.
   final double progress;
 
+  /// Les barres autres que [dimIndex] pâlissent de [dim] (0 à 1) : la tranche
+  /// survolée ressort (Tableau de bord v2.1, M5). 0 — le défaut — : aucune.
+  final double dim;
+  final int? dimIndex;
+
   StackedBarLinePainter({
     required this.slots,
     required this.layout,
@@ -29,6 +34,8 @@ class StackedBarLinePainter extends CustomPainter {
     required this.visibleLabels,
     required this.format,
     required this.progress,
+    this.dim = 0,
+    this.dimIndex,
   });
 
   @override
@@ -120,7 +127,14 @@ class StackedBarLinePainter extends CustomPainter {
                   topRight: radius,
                 )
               : RRect.fromRectAndCorners(rect),
-          Paint()..color = colors[s % colors.length],
+          Paint()
+            ..color = i == dimIndex || dim == 0
+                ? colors[s % colors.length]
+                : colors[s % colors.length].withValues(
+                    alpha:
+                        colors[s % colors.length].a *
+                        (1 - dim * (1 - AppDimensions.chartDimOpacity)),
+                  ),
         );
         base += value;
       }
@@ -292,6 +306,8 @@ class StackedBarLinePainter extends CustomPainter {
       old.slots != slots ||
       old.progress != progress ||
       old.hoveredIndex != hoveredIndex ||
+      old.dim != dim ||
+      old.dimIndex != dimIndex ||
       old.currentIndex != currentIndex ||
       old.layout.plot != layout.plot;
 }

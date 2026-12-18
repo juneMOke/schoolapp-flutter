@@ -47,12 +47,18 @@ class DossierCompletenessInput {
   /// Numéros de chaque tuteur, un tableau par tuteur.
   final List<List<String>> guardianPhones;
 
+  /// « Première scolarisation » (Q9, vecteurs v4) : l'année précédente n'est
+  /// alors jamais un manque, même vide. Faux par défaut : un ancien dossier
+  /// garde la règle d'avant.
+  final bool firstSchooling;
+
   const DossierCompletenessInput({
     required this.firstName,
     required this.municipality,
     required this.neighborhood,
     required this.previousYearValues,
     required this.guardianPhones,
+    this.firstSchooling = false,
   });
 }
 
@@ -67,7 +73,8 @@ abstract final class DossierCompleteness {
     if (_blank(input.firstName)) DossierGap.firstName,
     if (_blankAddress(input.municipality) || _blankAddress(input.neighborhood))
       DossierGap.address,
-    if (!input.previousYearValues.any(_filled)) DossierGap.previousYear,
+    if (!input.firstSchooling && !input.previousYearValues.any(_filled))
+      DossierGap.previousYear,
     if (!input.guardianPhones.any(
       (phones) => phones.any(PhoneNumberFormat.isCompleteE164),
     ))

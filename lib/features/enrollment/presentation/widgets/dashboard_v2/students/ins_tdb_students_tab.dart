@@ -71,6 +71,7 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
   late final _search = TextEditingController(text: widget.filter.q);
   Timer? _debounce;
   String? _lit;
+  int _litTrigger = 0;
 
   /// Sans arriérés à servir, le filtre Arriérés est refusé (422) : il ne
   /// part pas, et quitte l'adresse.
@@ -155,7 +156,10 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
       studentId: row.studentId,
     );
     if (!mounted) return;
-    setState(() => _lit = row.studentId);
+    setState(() {
+      _lit = row.studentId;
+      _litTrigger++;
+    });
   }
 
   void _export(CashReportFormat format) {
@@ -240,6 +244,7 @@ class _InsTdbStudentsTabState extends State<InsTdbStudentsTab> {
           InsTdbStudentsResults(
             state: state,
             lit: _lit,
+            litTrigger: _litTrigger,
             onOpen: _open,
             onPage: cubit.goToPage,
             onRetry: cubit.retry,

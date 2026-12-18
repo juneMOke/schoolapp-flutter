@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/helpers/json_fields.dart';
+import 'package:school_app_flutter/core/offline/author_ref_dto.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 
 /// L'état d'une photo côté serveur — une ligne du flux `student.photos`, et ce
@@ -14,13 +15,26 @@ class StudentPhotoStateDto {
   final String? takenAt;
   final String? serverUpdatedAt;
 
+  /// Le compte du dernier geste sur la photo (Dossier v2, contrat §2.6).
+  final AuthorRefDto? updatedBy;
+
   const StudentPhotoStateDto({
     required this.studentId,
     this.sha256,
     this.thumbnailSha256,
     this.takenAt,
     this.serverUpdatedAt,
+    this.updatedBy,
   });
+
+  /// Les colonnes d'auteur, seulement quand le serveur le dit : un silence
+  /// (serveur d'avant le champ) n'efface pas l'auteur connu.
+  Map<String, Object?> get authorColumns => {
+    if (updatedBy case final by?) ...{
+      'updated_by_id': by.id,
+      'updated_by_name': by.name,
+    },
+  };
 
   static StudentPhotoStateDto? tryParse(Object? raw) {
     if (raw is! Map) return null;
@@ -33,6 +47,7 @@ class StudentPhotoStateDto {
       thumbnailSha256: raw.text('thumbnailSha256')?.toLowerCase(),
       takenAt: raw.instant('takenAt'),
       serverUpdatedAt: raw.instant('serverUpdatedAt'),
+      updatedBy: AuthorRefDto.tryParse(raw['updatedBy']),
     );
   }
 

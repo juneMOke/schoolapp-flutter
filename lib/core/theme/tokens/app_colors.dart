@@ -38,6 +38,34 @@ class AppColors {
   static const error = Color(0xFFC0392B);
   static const info = Color(0xFF2E6E8E);
 
+  /// Couleurs de geste (règle commune du mouvement, spec v2.1 §6.2) : encre
+  /// et fond doux. ok = [success], info = [info], danger = [error].
+  static const gestureInfoSoft = Color(0xFFE6F1F7);
+  static const gestureDangerSoft = Color(0xFFFBEAE7);
+  static const gestureShadow = Color(0x1F0F2233);
+
+  /// Couleurs de geste du kit de mouvement (`EtTone`) : encre et fond doux.
+  static const gestureOk = Color(0xFF2F7A4A);
+  static const gestureOkSoft = Color(0xFFE7F4EC);
+  static const gestureWarn = Color(0xFFA66A00);
+  static const gestureWarnSoft = Color(0xFFFBF1DF);
+  static const gestureNeutral = Color(0xFF5E6E7A);
+  static const gestureNeutralSoft = Color(0xFFEEF2F5);
+
+  /// Voile d'une popin (bleu profond à 55 %) ; voile d'une confirmation
+  /// tenue (gris très clair à 88 %).
+  static const motionScrim = Color(0x8C0E2D42);
+  static const motionConfirmVeil = Color(0xE0F6F8FA);
+
+  /// Le fond d'une ligne survolée d'un tableau de bord (M4) et sa forme
+  /// transparente, pour un fondu sans saut de teinte.
+  static const rowHoverWash = Color(0xFFF4F7FA);
+
+  /// Fond chaud d'une ligne d'élève survolée (kit de mouvement, Première
+  /// inscription M3 : #FBF3EE).
+  static const rowHoverWarm = Color(0xFFFBF3EE);
+  static const rowHoverWashNone = Color(0x00F4F7FA);
+
   // Groupe 3 - couleurs fonctionnelles
   static const textPrimary = noirChaud;
   static const textSecondary = Color(0xFF5C5852);

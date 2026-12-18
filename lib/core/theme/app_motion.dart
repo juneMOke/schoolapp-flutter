@@ -109,6 +109,59 @@ class AppMotion {
   static const Duration alertRingDelay = Duration(milliseconds: 250);
   static const Duration alertLinesDelay = Duration(milliseconds: 200);
 
+  // Jetons communs des listes de travail (spec Première inscription v2.1
+  // §6.2, Q14 : « créer les jetons communs »).
+  /// Une ligne qui monte de 16 px en apparaissant, en cascade (M1, M2).
+  static const Duration listCascade = Duration(milliseconds: 600);
+
+  /// Décalage entre deux lignes d'une liste qui arrive (M1).
+  static const Duration listStagger = Duration(milliseconds: 30);
+
+  /// Décalage entre deux groupes de la vue Par classe (M2).
+  static const Duration groupStagger = Duration(milliseconds: 45);
+
+  /// La barre d'une sélection qui monte au-dessus de la liste (M5).
+  static const Duration selectionBar = Duration(milliseconds: 300);
+
+  /// L'éclat d'une ligne touchée par un geste, qui s'estompe (M6, M7) ; il
+  /// part après [entrance], le temps que la popin ou le dossier s'efface.
+  static const Duration rowFlash = Duration(milliseconds: 1100);
+
+  /// Une ligne qui quitte la liste : elle glisse et s'efface (M7, Q12).
+  static const Duration rowLeave = Duration(milliseconds: 500);
+
+  /// Le message d'un geste reste affiché, puis sort (M7, Q11).
+  static const Duration noticeHold = Duration(milliseconds: 2600);
+
+  // Tableaux de bord v2.1 (spec Inscriptions ▸ Tableau de bord §6.2, Q13 :
+  // « créer les jetons communs »).
+  /// Un chiffre qui défile, une jauge qui se remplit (M1).
+  static const Duration dashFigure = Duration(milliseconds: 900);
+
+  /// Les barres d'un tableau qui poussent (M1, 600-700 ms).
+  static const Duration dashBars = Duration(milliseconds: 650);
+
+  /// Un anneau, une courbe qui se tracent (M1).
+  static const Duration dashTrace = Duration(milliseconds: 1200);
+
+  /// Le premier panneau part après les fantômes (M1 : 140 ms + 60 ms par
+  /// panneau).
+  static const Duration dashPanelLead = Duration(milliseconds: 140);
+
+  /// À l'arrivée sur la page, les panneaux attendent que le bandeau ait
+  /// presque fini de compter (maquette animée v2.1 : « À traiter » paraît
+  /// ≈ 600 ms après le bandeau).
+  static const Duration dashArrivalLead = Duration(milliseconds: 560);
+
+  /// Le curseur d'un onglet qui glisse, le contenu qui monte (M2).
+  static const Duration tabCursor = Duration(milliseconds: 380);
+  static const Duration tabContent = Duration(milliseconds: 450);
+
+  /// Un panneau qui s'ouvre ou se referme en hauteur, ses lignes qui
+  /// descendent ; le chevron qui tourne (M3).
+  static const Duration disclose = Duration(milliseconds: 400);
+  static const Duration chevronTurn = Duration(milliseconds: 300);
+
   /// Trajet doux, sans dépassement : cubic-bezier(.2, .75, .2, 1).
   static const Curve glide = Cubic(0.2, 0.75, 0.2, 1);
 
@@ -121,4 +174,57 @@ class AppMotion {
   static const Curve inCurve = Curves.easeInCubic;
   static const Curve outCurve = Curves.easeOutCubic;
   static const Curve gentleOut = Curves.easeOut;
+
+  // ---- Kit de mouvement (Claude Design, décision du 17/12/2026) ----
+  // Cinq jetons créés par le kit, et les pas qu'il nomme. Les motifs `Et*`
+  // (lib/core/components/motion/et_*.dart) s'en servent ; le registre des
+  // moments est `docs/motion/motion_moments.json`.
+
+  /// 420 ms — rebond, tremblement d'erreur, étape ou page qui glisse
+  /// (= [pop]).
+  static const Duration emphasis = Duration(milliseconds: 420);
+
+  /// 720 ms — trajet (pastille qui vole vers le panier).
+  static const Duration travel = Duration(milliseconds: 720);
+
+  /// 900 ms — surlignage, halo, chiffre qui défile, pulsation (= [halo]).
+  static const Duration highlight = Duration(milliseconds: 900);
+
+  /// 1 100 ms — confirmation tenue dans une popin, éclat d'une ligne après
+  /// un geste (= [rowFlash]).
+  static const Duration confirm = Duration(milliseconds: 1100);
+
+  /// Fondu de sortie d'une confirmation tenue.
+  static const Duration confirmFade = Duration(milliseconds: 200);
+
+  /// Pulsation d'une cible qui reçoit (le panier) : 1 → 1,08 → 0,98 → 1.
+  static const Duration targetPulse = Duration(milliseconds: 380);
+
+  /// L'éclat d'une ligne démarre après la sortie de la popin (= [entrance]).
+  static const Duration flashDelay = Duration(milliseconds: 260);
+
+  /// Pas d'une cascade de lignes (= [listStagger]), au plus
+  /// [cascadeMaxSteps] lignes décalées.
+  static const Duration cascadeStep = Duration(milliseconds: 30);
+  static const int cascadeMaxSteps = 14;
+
+  /// Pas d'une cascade de panneaux ou de sections (= [stagger]).
+  static const Duration panelStep = Duration(milliseconds: 60);
+
+  /// easeOutCubic du kit (= [outCurve]).
+  static const Curve easeOut = Cubic(0.215, 0.61, 0.355, 1);
+
+  /// easeInCubic du kit (= [inCurve]) : les sorties.
+  static const Curve easeIn = Cubic(0.55, 0.055, 0.675, 0.19);
+
+  /// « Ressort doux » : départ vif, arrivée très douce, sans dépassement
+  /// (cubic-bezier(.2, .8, .2, 1) ; les variantes (.2, .75, .2, 1) de la
+  /// maquette s'y rangent, voir [glide]).
+  static const Curve spring = Cubic(0.2, 0.8, 0.2, 1);
+
+  /// Trajet : cubic-bezier(.45, .05, .35, 1).
+  static const Curve travelCurve = Cubic(0.45, 0.05, 0.35, 1);
+
+  /// Aller-retour doux (tremblement, pulsation).
+  static const Curve inOut = Curves.easeInOut;
 }

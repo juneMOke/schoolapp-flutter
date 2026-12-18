@@ -61,6 +61,10 @@ class EnrollmentLocalModel {
   /// confirmée avant le palier v200 (« heure inconnue »).
   final String? recordedAt;
 
+  /// « Première scolarisation » (Q9, palier v203) : l'année précédente n'est
+  /// pas un manque. Toujours poussé (`true`/`false`, jamais nul, O3).
+  final bool firstSchooling;
+
   const EnrollmentLocalModel({
     required this.id,
     required this.studentId,
@@ -91,6 +95,7 @@ class EnrollmentLocalModel {
     this.updatedAt = 0,
     this.recordedAt,
     this.draftStage,
+    this.firstSchooling = false,
   });
 
   Map<String, Object?> toMap() => {
@@ -122,6 +127,7 @@ class EnrollmentLocalModel {
     'synced_at': syncedAt,
     'updated_at': updatedAt,
     'recorded_at': recordedAt,
+    'first_schooling': _boolToDb(firstSchooling),
   };
 
   factory EnrollmentLocalModel.fromMap(Map<String, Object?> m) =>
@@ -157,6 +163,7 @@ class EnrollmentLocalModel {
         updatedAt: (m['updated_at'] as int?) ?? 0,
         recordedAt: m['recorded_at'] as String?,
         draftStage: m['draft_stage'] as String?,
+        firstSchooling: _boolFromDb(m['first_schooling']) ?? false,
       );
 
   LocalEnrollment toEntity() => LocalEnrollment(
@@ -185,5 +192,6 @@ class EnrollmentLocalModel {
     syncState: SyncState.fromDbValue(syncStatus),
     syncError: syncError,
     draftStage: DraftStage.fromWire(draftStage),
+    firstSchooling: firstSchooling,
   );
 }

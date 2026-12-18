@@ -61,6 +61,11 @@ class StudentDocumentPullDao {
         'captured_at': d.capturedAt.toUtc().toIso8601String(),
         'sync_status': StudentDocumentDao.synced,
         'updated_at': nowMs,
+        // L'auteur ne s'efface pas sur un silence (serveur d'avant le champ).
+        if (item.createdBy case final by?) ...{
+          'created_by_id': by.id,
+          'created_by_name': by.name,
+        },
       };
       if (local == null) {
         await txn.insert(StudentDocumentDao.table, values);

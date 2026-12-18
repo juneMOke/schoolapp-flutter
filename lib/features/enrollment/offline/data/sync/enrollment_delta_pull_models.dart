@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/offline/author_ref_dto.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/sync/pull_json_support.dart';
 
@@ -47,6 +48,11 @@ class EnrollmentDeltaDto {
   final String updatedAt; // ISO-8601 (LWW)
   final String serverUpdatedAt; // ISO-8601 (curseur)
 
+  /// L'instant du guichet (TDB v2) et l'auteur de la confirmation (Dossier
+  /// v2, contrat §2.1) ; nuls = inconnus, jamais un ordre d'effacer.
+  final String? recordedAt;
+  final AuthorRefDto? confirmedBy;
+
   const EnrollmentDeltaDto({
     required this.id,
     required this.studentId,
@@ -57,6 +63,8 @@ class EnrollmentDeltaDto {
     required this.status,
     required this.updatedAt,
     required this.serverUpdatedAt,
+    this.recordedAt,
+    this.confirmedBy,
   });
 
   factory EnrollmentDeltaDto.fromJson(Map<String, dynamic> j) =>
@@ -70,5 +78,7 @@ class EnrollmentDeltaDto {
         status: j['status'] as String,
         updatedAt: j['updatedAt'] as String,
         serverUpdatedAt: j['serverUpdatedAt'] as String,
+        recordedAt: j['recordedAt'] as String?,
+        confirmedBy: AuthorRefDto.tryParse(j['confirmedBy']),
       );
 }

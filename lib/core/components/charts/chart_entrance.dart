@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 
@@ -84,8 +85,11 @@ class _ChartEntranceState extends State<ChartEntrance> {
     super.dispose();
   }
 
+  /// Mouvement réduit, ou retour sur un tableau de bord déjà vu (Q12) :
+  /// la courbe est posée d'emblée.
   bool get _reduceMotion =>
-      MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+      (MediaQuery.maybeOf(context)?.disableAnimations ?? false) ||
+      !DashboardMotion.of(context).figuresMove;
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +99,9 @@ class _ChartEntranceState extends State<ChartEntrance> {
       // en durée nulle, donc en un seul coup — et [onEnd] tomberait au milieu
       // du premier build.
       tween: Tween<double>(begin: reduceMotion ? 1 : 0, end: _started ? 1 : 0),
-      duration: reduceMotion ? Duration.zero : AppMotion.entrance,
+      duration: reduceMotion
+          ? Duration.zero
+          : DashboardMotion.of(context).chart,
       curve: AppMotion.outCurve,
       onEnd: () {
         if (mounted && !_settled) setState(() => _settled = true);

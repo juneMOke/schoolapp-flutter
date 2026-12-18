@@ -15,6 +15,9 @@ class EnrollmentAggregateRequest {
     return <String, dynamic>{
       // authorId au top-level (ADR-010 D-05) : recopié depuis la commande figée.
       if (command.authorId != null) 'authorId': command.authorId,
+      // L'instant de l'enregistrement local (Dossier v2, contrat §2.3) :
+      // date la ligne du journal, ne change pas la règle d'écriture.
+      'clientUpdatedAt': ?command.clientUpdatedAt,
       'enrollment': <String, dynamic>{
         'id': e.id,
         'studentId': s.id,
@@ -52,6 +55,9 @@ class EnrollmentAggregateRequest {
         // L'instant du guichet (TDB v2, contrat §1) : omis quand inconnu, le
         // serveur range alors l'inscription en « heure inconnue ».
         'recordedAt': ?e.recordedAt,
+        // Q9 : toujours porté par un payload neuf (O3) ; omis pour un payload
+        // d'avant v203, et le serveur garde alors la valeur rangée (§3.1).
+        'firstSchooling': ?e.firstSchooling,
       },
       'student': <String, dynamic>{
         'id': s.id,

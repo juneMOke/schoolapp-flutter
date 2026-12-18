@@ -70,6 +70,7 @@ class FirstEnrollmentHarness {
     List<FirstEnrollmentRow>? rows,
     FirstEnrollmentQuery query = const FirstEnrollmentQuery(),
     FirstEnrollmentRights rights = FirstEnrollmentRights.all,
+    bool motion = false,
   }) async {
     when(() => load('ay')).thenAnswer(
       (_) async => Right(FirstEnrollmentSnapshot(rows: rows ?? demoRows())),
@@ -88,7 +89,7 @@ class FirstEnrollmentHarness {
         home: MediaQuery(
           data: MediaQueryData(
             size: window,
-            disableAnimations: true,
+            disableAnimations: !motion,
             textScaler: TextScaler.linear(textScale),
           ),
           child: Scaffold(

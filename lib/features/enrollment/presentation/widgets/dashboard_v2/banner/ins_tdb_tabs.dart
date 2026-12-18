@@ -75,8 +75,9 @@ class InsTdbTabs<T> extends StatelessWidget {
           children: [
             Positioned.fill(
               child: AnimatedAlign(
-                duration: still ? Duration.zero : AppMotion.layout,
-                curve: AppMotion.outCurve,
+                // Le curseur clair glisse sous l'onglet choisi (M2).
+                duration: still ? Duration.zero : AppMotion.tabCursor,
+                curve: AppMotion.glide,
                 alignment: Alignment(n == 1 ? 0 : -1 + 2 * index / (n - 1), 0),
                 child: FractionallySizedBox(
                   widthFactor: 1 / n,

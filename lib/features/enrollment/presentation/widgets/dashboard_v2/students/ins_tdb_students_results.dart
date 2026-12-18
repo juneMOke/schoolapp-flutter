@@ -15,6 +15,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class InsTdbStudentsResults extends StatelessWidget {
   final StudentDirectoryState state;
   final String? lit;
+  final Object? litTrigger;
   final ValueChanged<StudentDirectoryRow> onOpen;
   final ValueChanged<int> onPage;
   final VoidCallback onRetry;
@@ -28,6 +29,7 @@ class InsTdbStudentsResults extends StatelessWidget {
     required this.onRetry,
     this.onClear,
     this.lit,
+    this.litTrigger,
   });
 
   @override
@@ -61,7 +63,12 @@ class InsTdbStudentsResults extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        InsTdbStudentsTable(rows: page.rows, onOpen: onOpen, lit: lit),
+        InsTdbStudentsTable(
+          rows: page.rows,
+          onOpen: onOpen,
+          lit: lit,
+          litTrigger: litTrigger,
+        ),
         const SizedBox(height: AppSpacing.md),
         EteeloTableFooter(
           range: l10n.insTdbStudentsRange(from, to, page.totalElements),

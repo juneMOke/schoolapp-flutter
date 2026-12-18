@@ -547,6 +547,86 @@ void main() {
       expect(columns.containsKey('former_student'), isFalse);
     });
 
+    group('Q9 — première scolarisation', () {
+      Future<Map<String, Object?>> columnsOf(
+        Future<void> Function() save,
+      ) async {
+        when(
+          () => draftDao.updateDraftEnrollmentColumns(
+            any(),
+            any(),
+            nowMs: any(named: 'nowMs'),
+            stage: any(named: 'stage'),
+          ),
+        ).thenAnswer((_) async {});
+        await save();
+        return verify(
+              () => draftDao.updateDraftEnrollmentColumns(
+                'e1',
+                captureAny(),
+                nowMs: clock,
+                stage: DraftStage.previousYear,
+              ),
+            ).captured.single
+            as Map<String, Object?>;
+      }
+
+      test('« Première école » s\'écrit à 1', () async {
+        final columns = await columnsOf(
+          () => repo.saveDraftPreviousAcademic(
+            enrollmentId: 'e1',
+            firstSchooling: true,
+          ),
+        );
+        expect(columns['first_schooling'], 1);
+        expect(columns['previous_school_name'], isNull);
+      });
+
+      test(
+        'un appelant muet qui saisit une année fait tomber le drapeau',
+        () async {
+          final columns = await columnsOf(
+            () => repo.saveDraftPreviousAcademic(
+              enrollmentId: 'e1',
+              previousSchoolName: 'C.S. La Grâce',
+            ),
+          );
+          expect(columns['first_schooling'], 0);
+        },
+      );
+
+      test('un appelant muet sans année ne touche pas au drapeau', () async {
+        final columns = await columnsOf(
+          () => repo.saveDraftPreviousAcademic(enrollmentId: 'e1'),
+        );
+        expect(columns.containsKey('first_schooling'), isFalse);
+      });
+
+      // Réédition v1 d'un dossier « Première scolarisation » : l'étape renvoie
+      // des champs vides (« », blancs) — ce n'est pas une année saisie.
+      test('des champs vides ne font pas tomber le drapeau et s\'écrivent '
+          'à null', () async {
+        final columns = await columnsOf(
+          () => repo.saveDraftPreviousAcademic(
+            enrollmentId: 'e1',
+            previousSchoolName: '',
+            previousAcademicYear: '   ',
+            previousSchoolLevelGroup: '',
+            previousSchoolLevel: ' ',
+          ),
+        );
+        expect(columns.containsKey('first_schooling'), isFalse);
+        for (final column in const [
+          'previous_school_name',
+          'previous_academic_year',
+          'previous_school_level_group',
+          'previous_school_level',
+        ]) {
+          expect(columns[column], isNull, reason: column);
+        }
+      });
+    });
+
     test('« ancien élève » s\'écrit en 0/1 quand il est déclaré', () async {
       when(
         () => draftDao.updateDraftEnrollmentColumns(

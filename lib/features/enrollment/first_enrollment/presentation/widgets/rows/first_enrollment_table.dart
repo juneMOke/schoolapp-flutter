@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
-import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -14,10 +13,10 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/e
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_row_text.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_cells.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_dossier_cell.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_highlight.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/fe_row_motion.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_row_actions.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
-
-const int _litPercent = 10;
 
 /// La sélection vue du tableau : qui est coché, et les deux gestes.
 class FeCheck {
@@ -44,15 +43,15 @@ class FeCheck {
 /// Bloc E en colonnes. Large : case · Matricule · Élève · classe · Tuteur ·
 /// Dossier · Actions, la Classe séparée dès [AppBreakpoints.feTableSplitMin].
 /// Resserré (600-975 de page) : élève, dossier, actions. Aucun frais : la
-/// liste n'en parle plus (avenant 6). Toute la ligne ouvre le dossier (I7) ; la
-/// ligne [lit] s'éclaire au retour.
+/// liste n'en parle plus (avenant 6). Toute la ligne ouvre le dossier (I7) ;
+/// les lignes de [highlight] s'éclairent ou sortent (§6.2).
 class FirstEnrollmentTable extends StatelessWidget {
   final List<FirstEnrollmentRow> rows;
   final bool compact;
   final DateTime today;
   final FeCheck? check;
   final FeRowCallbacks callbacks;
-  final Set<String> lit;
+  final FirstEnrollmentHighlight? highlight;
 
   /// Les lignes arrivent en cascade (§6) ; une autre question (page, liste,
   /// tri, critère) la rejoue, une relecture non.
@@ -65,7 +64,7 @@ class FirstEnrollmentTable extends StatelessWidget {
     required this.today,
     required this.check,
     required this.callbacks,
-    this.lit = const {},
+    this.highlight,
     this.replayKey,
   });
 
@@ -116,8 +115,10 @@ class FirstEnrollmentTable extends StatelessWidget {
               ),
           },
           rowCount: rows.length,
-          row: (context, i) => ResultsCascade(
+          row: (context, i) => FeRowMotion(
             index: i,
+            enrollmentId: rows[i].enrollmentId,
+            highlight: highlight,
             replayKey: replayKey,
             child: _row(context, rows[i], split: split, widths: widths),
           ),
@@ -145,14 +146,14 @@ class FirstEnrollmentTable extends StatelessWidget {
     return EteeloColumnTableRow(
       // Survol de la maquette : la ligne prend la teinte pêche, l'œil se
       // remplit (FeRowActions).
-      hoverBackground: DashboardTones.teinte(AppColors.insOcre, _litPercent),
+      hoverBackground: AppColors.rowHoverWarm,
       // Un brouillon ne se reprend qu'avec le droit d'inscrire (U7).
       onTap: row.isDraft && !callbacks.canResume
           ? null
           : () => callbacks.onOpen(row),
-      background: lit.contains(row.enrollmentId)
-          ? DashboardTones.teinte(AppColors.insOcre, _litPercent)
-          : check != null && check.isSelected(row)
+      // Focus du clavier : contour or doux (M3).
+      focusOutline: AppColors.orDoux,
+      background: check != null && check.isSelected(row)
           ? DashboardTones.teinte(AppColors.bleuArdoise, feSoftPercent ~/ 2)
           : null,
       accent: check != null && check.isSelected(row)

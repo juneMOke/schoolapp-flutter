@@ -2753,4 +2753,102 @@ class AppDimensions {
 
   /// Le point de [SaveStateIndicator].
   static const saveStateDot = 8.0;
+
+  // Listes de travail (spec Première inscription v2.1 §6.2).
+  /// Une ligne ou un groupe monte de 16 px en arrivant (M1, M2).
+  static const listCascadeRise = 16.0;
+
+  /// La barre de la sélection monte de 14 px (M5).
+  static const selectionBarRise = 14.0;
+
+  /// Une ligne qui quitte la liste glisse de 28 px vers la droite (Q12).
+  static const rowLeaveSlide = 28.0;
+
+  /// Opacité de départ de l'éclat d'une ligne (M6, M7) : la teinte du geste
+  /// posée sur la ligne, qui s'estompe jusqu'à zéro.
+  static const rowFlashOpacity = 0.12;
+
+  /// Contour or doux du focus clavier d'une ligne ou d'un bouton (M3, M4).
+  static const rowFocusRing = 3.0;
+
+  /// Bouton d'action d'une ligne : survol (monte de 1 px), appui (0,94),
+  /// l'œil d'une ligne survolée (1,06) (M3, M4).
+  static const rowActionHoverLift = 1.0;
+  static const rowActionPressScale = 0.94;
+  static const rowEyeHoverScale = 1.06;
+  static const rowActionShadowY = 2.0;
+
+  // Tableaux de bord v2.1 (spec Inscriptions ▸ Tableau de bord §6.2).
+  /// Le contenu d'un onglet monte de 12 px (M2).
+  static const tabContentRise = 12.0;
+
+  /// Les lignes d'un panneau déplié descendent de 6 px (M3).
+  static const discloseRowDrop = 6.0;
+
+  /// La flèche d'une ligne survolée glisse de 4 px (M4).
+  static const rowArrowSlide = 4.0;
+  static const rowArrowIcon = 16.0;
+
+  /// Les autres barres d'un graphique pâlissent au survol (M5).
+  static const chartDimOpacity = 0.4;
+
+  // ---- Kit de mouvement (Claude Design, 17/12/2026) ----
+  /// Bloc ou ligne qui monte en apparaissant (= [listCascadeRise]).
+  static const motionRiseBlock = 16.0;
+
+  /// Champ, motif, suggestion qui descend en apparaissant.
+  static const motionRiseSmall = 6.0;
+
+  /// Carte de popin qui monte ; feuille montante (sous
+  /// [AppBreakpoints.detailCompactMax]).
+  static const motionPopinRise = 14.0;
+  static const motionSheetRise = 40.0;
+
+  /// La carte d'une popin part de cette échelle.
+  static const motionPopinFromScale = 0.97;
+
+  /// Étape ou page qui glisse (= [rowLeaveSlide]).
+  static const motionStepSlide = 28.0;
+
+  /// Appui sur une carte (un petit bouton : [rowActionPressScale]).
+  static const motionCardPressScale = 0.98;
+
+  /// Rebond d'un compteur : 0,5 → 1,3 (à 55 %) → 1.
+  static const motionBumpFrom = 0.5;
+  static const motionBumpPeak = 1.3;
+  static const motionBumpPeakAt = 0.55;
+
+  /// Pulsation d'une cible : 1 → 1,08 → 0,98 → 1.
+  static const motionPulsePeak = 1.08;
+  static const motionPulseDip = 0.98;
+
+  /// Tremblement d'une erreur (dp, aller-retour).
+  static const motionShakeOffsets = <double>[0, -6, 6, -4, 3, 0];
+
+  /// Halo : l'anneau s'élargit jusqu'à [motionHaloSpread], opacité de départ
+  /// [motionHaloOpacity].
+  static const motionHaloSpread = 16.0;
+  static const motionHaloOpacity = 0.55;
+  static const motionHaloRadius = 16.0;
+
+  /// Confirmation tenue : tampon, trait, espacements ; le tampon part de
+  /// 0,4 et −12°, dépasse à 1,12 et +3°.
+  static const motionStampSize = 64.0;
+  static const motionStampStroke = 4.0;
+  static const motionStampFrom = 0.4;
+  static const motionStampPeak = 1.12;
+  static const motionStampTurnFrom = -12.0;
+  static const motionStampTurnPeak = 3.0;
+  static const motionStampGap = 14.0;
+  static const motionStampSubGap = 4.0;
+
+  /// Vol vers le panier : pastille, élan, hauteur de l'arc, arrivée.
+  static const motionFlyChip = 44.0;
+  static const motionFlyLift = 18.0;
+  static const motionFlyArc = 120.0;
+  static const motionFlyTargetInset = 28.0;
+
+  /// Contour du focus clavier d'un élément pressable (= [rowFocusRing]).
+  static const motionFocusRing = 3.0;
+  static const motionPressableRadius = 14.0;
 }

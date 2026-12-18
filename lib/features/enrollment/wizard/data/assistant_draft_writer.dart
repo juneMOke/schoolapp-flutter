@@ -130,6 +130,8 @@ class AssistantDraftWriter {
       formerStudent: form.identity.formerStudent,
       previousSchoolLevelId: elsewhere ? p.levelId : null,
       writePreviousSchoolLevelId: true,
+      // Q9 : « Première école » est rangée, les sept champs restent vides.
+      firstSchooling: p.schooling == PreviousSchooling.firstSchool,
     );
   }
 

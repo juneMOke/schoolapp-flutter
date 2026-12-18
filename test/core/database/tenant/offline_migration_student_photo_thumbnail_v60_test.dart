@@ -73,7 +73,13 @@ void main() {
     await migrateTenantDatabase(db, 59, newVersion: 60);
     final fresh = await _openDb();
     await fresh.execute(studentPhotosTable.createTableSql);
-    expect((await columnsOf(db))..sort(), (await columnsOf(fresh))..sort());
+    // Les colonnes d'auteur (palier v203) naissent après ce palier.
+    const later = {'updated_by_id', 'updated_by_name'};
+    expect(
+      (await columnsOf(db))..sort(),
+      (await columnsOf(fresh)).where((c) => !later.contains(c)).toList()
+        ..sort(),
+    );
     await fresh.close();
   });
 }

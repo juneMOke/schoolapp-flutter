@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
@@ -46,7 +47,9 @@ class MirrorBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textScaler = MediaQuery.textScalerOf(context);
-    final animate = !MediaQuery.disableAnimationsOf(context);
+    final tempo = DashboardMotion.of(context);
+    final animate =
+        !MediaQuery.disableAnimationsOf(context) && tempo.figuresMove;
     // Mesurer avec le style effectivement peint : le Text hérite de la police
     // du thème (DefaultTextStyle) avant d'appliquer le nôtre.
     final ambient = DefaultTextStyle.of(context).style;
@@ -98,6 +101,7 @@ class MirrorBar extends StatelessWidget {
                   Text(formatCount(left), style: numberStyle(leftColor)),
                   const SizedBox(width: AppDimensions.mirrorBarLabelGap),
                   _bar(
+                    duration: tempo.bars,
                     lengthOf(left),
                     leftColor,
                     towardsAxis: Alignment.centerRight,
@@ -112,6 +116,7 @@ class MirrorBar extends StatelessWidget {
                 children: [
                   const SizedBox(width: AppDimensions.mirrorBarAxisGap / 2),
                   _bar(
+                    duration: tempo.bars,
                     lengthOf(right),
                     rightColor,
                     towardsAxis: Alignment.centerLeft,
@@ -152,11 +157,12 @@ class MirrorBar extends StatelessWidget {
     Color color, {
     required Alignment towardsAxis,
     required bool animate,
+    required Duration duration,
   }) {
     if (!animate) return _barOf(length, color, towardsAxis);
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: length),
-      duration: AppMotion.entranceSlow,
+      duration: duration,
       curve: AppMotion.outCurve,
       builder: (context, l, _) => _barOf(l, color, towardsAxis),
     );

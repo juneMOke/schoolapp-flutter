@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/components/charts/chart_entrance.dart';
 import 'package:school_app_flutter/core/components/charts/chart_height.dart';
 import 'package:school_app_flutter/core/components/charts/chart_label_density.dart';
@@ -46,6 +47,10 @@ class StackedBarLineChart extends StatefulWidget {
   final String semanticsLabel;
   final double minHeight;
 
+  /// Au survol ou au toucher, les autres barres pâlissent
+  /// ([AppMotion.fast]). Faux — le défaut — : seule la bande de survol.
+  final bool dimOthersOnHover;
+
   const StackedBarLineChart({
     super.key,
     required this.slots,
@@ -57,6 +62,7 @@ class StackedBarLineChart extends StatefulWidget {
     this.tooltipLines,
     required this.semanticsLabel,
     this.minHeight = AppDimensions.stackedChartMinHeight,
+    this.dimOthersOnHover = false,
   });
 
   @override
@@ -65,6 +71,7 @@ class StackedBarLineChart extends StatefulWidget {
 
 class _StackedBarLineChartState extends State<StackedBarLineChart> {
   int? _hovered;
+  int? _lastHovered;
 
   @override
   Widget build(BuildContext context) {
@@ -145,19 +152,33 @@ class _StackedBarLineChartState extends State<StackedBarLineChart> {
                   clipBehavior: Clip.none,
                   children: [
                     ChartEntrance(
-                      builder: (context, motion) => CustomPaint(
-                        size: Size(width, height),
-                        painter: StackedBarLinePainter(
-                          slots: widget.slots,
-                          layout: layout,
-                          style: style,
-                          currentIndex: widget.currentIndex,
-                          hoveredIndex: _hovered,
-                          visibleLabels: visible,
-                          format: format,
-                          progress: motion.progress,
-                        ),
-                      ),
+                      builder: (context, motion) =>
+                          TweenAnimationBuilder<double>(
+                            tween: Tween(
+                              end: widget.dimOthersOnHover && _hovered != null
+                                  ? 1
+                                  : 0,
+                            ),
+                            duration: MediaQuery.disableAnimationsOf(context)
+                                ? Duration.zero
+                                : AppMotion.fast,
+                            curve: AppMotion.outCurve,
+                            builder: (context, dim, _) => CustomPaint(
+                              size: Size(width, height),
+                              painter: StackedBarLinePainter(
+                                slots: widget.slots,
+                                layout: layout,
+                                style: style,
+                                currentIndex: widget.currentIndex,
+                                hoveredIndex: _hovered,
+                                visibleLabels: visible,
+                                format: format,
+                                progress: motion.progress,
+                                dim: dim,
+                                dimIndex: _hovered ?? _lastHovered,
+                              ),
+                            ),
+                          ),
                     ),
                     if (_hovered != null && widget.tooltipLines != null)
                       _tooltip(layout, _hovered!, width),
@@ -173,7 +194,12 @@ class _StackedBarLineChartState extends State<StackedBarLineChart> {
 
   void _hover(int? index) {
     if (index == _hovered) return;
-    setState(() => _hovered = index);
+    setState(() {
+      // La tranche quittée reste nette le temps que les autres reprennent
+      // leur teinte.
+      if (_hovered != null) _lastHovered = _hovered;
+      _hovered = index;
+    });
   }
 
   StackedBarLineLayout _layoutFor(

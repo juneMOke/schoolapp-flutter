@@ -11,6 +11,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/bloc/first_enrollment_list_state.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_highlight.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/by_level/first_enrollment_level_groups.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/results/first_enrollment_results_states.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_cards.dart';
@@ -28,7 +29,7 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
   final DateTime today;
   final FeCheck? Function(List<FirstEnrollmentRow> page)? check;
   final FeRowCallbacks callbacks;
-  final Set<String> lit;
+  final FirstEnrollmentHighlight? highlight;
   final ValueChanged<FirstEnrollmentQuery> onQuery;
   final VoidCallback? onNewEnrollment;
   final VoidCallback? onEnrollThis;
@@ -40,7 +41,7 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
     required this.today,
     required this.check,
     required this.callbacks,
-    required this.lit,
+    this.highlight,
     required this.onQuery,
     required this.onNewEnrollment,
     required this.onEnrollThis,
@@ -82,6 +83,7 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
     if (query.view == FirstEnrollmentView.byLevel) {
       return FirstEnrollmentLevelGroups(
         key: ValueKey(query),
+        replayKey: query,
         groups: view.levelGroups,
         body: (group) => _rows(group.rows),
       );
@@ -127,7 +129,7 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
         today: today,
         check: check,
         callbacks: callbacks,
-        lit: lit,
+        highlight: highlight,
         replayKey: state.query,
       );
     }
@@ -137,7 +139,7 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
       today: today,
       check: check,
       callbacks: callbacks,
-      lit: lit,
+      highlight: highlight,
       replayKey: state.query,
     );
   }
