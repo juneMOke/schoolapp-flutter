@@ -16,9 +16,9 @@ import 'package:url_launcher/url_launcher.dart';
 /// L'élève vit dans l'adresse (Q2) ; F5, la page tirée ou la fin d'une
 /// synchro relisent le compte.
 ///
-/// En attendant l'encaissement v2 (F2) et la fiche du reçu du tableau de
-/// bord (F3), « Encaisser… », « Relevé de compte » et les yeux ouvrent le
-/// compte v1 de l'élève, qui sait encore le faire.
+/// En attendant la fiche du reçu du tableau de bord (F3), « Relevé de
+/// compte » et les yeux ouvrent le compte v1 de l'élève, qui sait encore le
+/// faire.
 class CashierAccountPage extends StatelessWidget {
   final String studentId;
 
@@ -82,6 +82,15 @@ class _AccountViewState extends State<_AccountView> {
     }
   }
 
+  /// L'encaissement v2 (R5) ; au retour, le compte se relit (R10).
+  Future<void> _collect({bool late = false}) async {
+    await context.push<String>(
+      AppRoutesNames.cashierCollectPath(widget.studentId, late: late),
+    );
+    if (!mounted) return;
+    await _cubit.refresh();
+  }
+
   /// Le compte v1 de l'élève, provisoirement (voir la classe).
   Future<void> _legacy() async {
     final year = _yearId;
@@ -118,8 +127,8 @@ class _AccountViewState extends State<_AccountView> {
                   call: (phone) => launchUrl(
                     Uri(scheme: 'tel', path: phone.replaceAll(' ', '')),
                   ),
-                  collect: _legacy,
-                  collectLate: _legacy,
+                  collect: _collect,
+                  collectLate: () => _collect(late: true),
                   statement: _legacy,
                   openFee: (_) => _legacy(),
                   openPayment: (_) => _legacy(),
