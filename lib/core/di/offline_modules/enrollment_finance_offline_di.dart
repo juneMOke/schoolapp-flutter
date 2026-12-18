@@ -126,6 +126,7 @@ import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/has_fee_grid_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/initialize_charges_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_payer_suggestions_use_case.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/record_counter_payment_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/record_payment_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/search_payers_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/presentation/bloc/finance_offline_bloc.dart';
@@ -779,6 +780,11 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
       getIt<FinanceOfflineRepository>(),
       lock: _cashRegisterLock(),
     ),
+  );
+  // Guichet v2 (Finances v2 §2) : compose le versement depuis les frais cochés,
+  // puis l'écrit par le chemin v1 (mêmes gardes, même reçu, même outbox).
+  getIt.registerFactory<RecordCounterPaymentUseCase>(
+    () => RecordCounterPaymentUseCase(getIt<RecordPaymentUseCase>()),
   );
   getIt.registerFactory<CorrectPaymentUseCase>(
     () => CorrectPaymentUseCase(
