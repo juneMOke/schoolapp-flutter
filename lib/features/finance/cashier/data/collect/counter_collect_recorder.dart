@@ -22,17 +22,8 @@ class CounterCollectRecorder implements CollectRecorder {
     required String studentId,
     required String academicYearId,
     required CollectPlan plan,
-    bool mobileMoney = false,
   }) => _counter
-      .plan(
-        _request(
-          studentId,
-          academicYearId,
-          plan,
-          null,
-          mobileMoney ? const CollectMobileMoney(reference: '') : null,
-        ),
-      )
+      .plan(_request(studentId, academicYearId, plan, null))
       .map(
         (p) => CollectCash(
           collected: MoneyBag.of(p.collected),
@@ -46,24 +37,19 @@ class CounterCollectRecorder implements CollectRecorder {
     required String academicYearId,
     required CollectPlan plan,
     CollectPayerInput? payer,
-    CollectMobileMoney? mobileMoney,
-  }) => _counter(_request(studentId, academicYearId, plan, payer, mobileMoney));
+  }) => _counter(_request(studentId, academicYearId, plan, payer));
 
   CounterPaymentRequest _request(
     String studentId,
     String academicYearId,
     CollectPlan plan,
     CollectPayerInput? payer,
-    CollectMobileMoney? mobileMoney,
   ) => CounterPaymentRequest(
     studentId: studentId,
     academicYearId: academicYearId,
     paidAt: _now().toUtc().toIso8601String(),
-    method: mobileMoney == null
-        ? PaymentMethod.cash
-        : PaymentMethod.mobileMoney,
-    mobileMoneyOperator: mobileMoney?.operator,
-    externalReference: mobileMoney?.reference,
+    // Le guichet est en espèces seulement (arbitrage du 18/12).
+    method: PaymentMethod.cash,
     payerLastName: payer?.lastName,
     payerMiddleName: payer?.middleName,
     payerFirstName: payer?.firstName,
@@ -74,7 +60,7 @@ class CounterCollectRecorder implements CollectRecorder {
 
   CounterFeeLine _line(CollectOutcome o, int? rateMicros) {
     final l = o.line;
-    // A bis : ce que le parent donne en francs, imputé par le planificateur.
+    // A bis / B bis : ce que le parent donne, imputé par le planificateur.
     final tendered =
         l.converted && l.driver == CollectDriver.given && l.typedCents != null;
     return CounterFeeLine(

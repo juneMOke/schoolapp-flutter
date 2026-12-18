@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:school_app_flutter/core/money/mobile_money_operator.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
@@ -44,10 +43,7 @@ class CollectPayer extends Equatable {
 }
 
 /// Les deux raisons de R7.
-enum CollectBlock { nothingChecked, badAmount, refused, needReference }
-
-/// Le moyen au guichet (R12 tranché par Q5 : espèces ou mobile money).
-enum CollectMethod { cash, mobileMoney }
+enum CollectBlock { nothingChecked, badAmount, refused }
 
 /// Ce que les cases cochées à l'ouverture reprennent (I4).
 sealed class CollectPreset {
@@ -85,14 +81,9 @@ class CashierCollectState extends Equatable {
   final Failure? failure;
   final CollectSubmit submit;
 
-  final CollectMethod method;
-
-  /// Mobile money : l'opérateur et la référence (obligatoire, §2.5).
-  final MobileMoneyOperator? operator;
-  final String reference;
-
-  /// Espèces : l'argent posé sur le comptoir, par devise. Purement local
-  /// (§2.5, Q5) : il ne sert qu'à dire la monnaie à rendre.
+  /// L'argent posé sur le comptoir, par devise. Purement local (Q5) : il ne
+  /// sert qu'à dire la monnaie à rendre. Le guichet est en espèces seulement
+  /// (arbitrage du 18/12 : pas de mobile money au guichet).
   final Map<String, int> given;
 
   /// Ce que le tiroir verra (aperçu du guichet) ; `null` sans coche.
@@ -112,9 +103,6 @@ class CashierCollectState extends Equatable {
     this.knownPayers = const [],
     this.failure,
     this.submit = CollectSubmit.idle,
-    this.method = CollectMethod.cash,
-    this.operator,
-    this.reference = '',
     this.given = const {},
     this.cash,
     this.cashFailure,
@@ -137,9 +125,6 @@ class CashierCollectState extends Equatable {
     final checked = lines.where((l) => l.checked).length;
     if (p.outcomes.length != checked) return CollectBlock.badAmount;
     if (cashFailure != null) return CollectBlock.refused;
-    if (method == CollectMethod.mobileMoney && reference.trim().isEmpty) {
-      return CollectBlock.needReference;
-    }
     for (final l in lines.where((l) => l.checked)) {
       if ((l.typedCents ?? 0) > l.remainingCents && !l.converted) {
         return CollectBlock.badAmount;
@@ -167,9 +152,6 @@ class CashierCollectState extends Equatable {
     List<CollectPayer>? knownPayers,
     Failure? failure,
     CollectSubmit? submit,
-    CollectMethod? method,
-    MobileMoneyOperator? operator,
-    String? reference,
     Map<String, int>? given,
     CollectCash? cash,
     bool clearCash = false,
@@ -185,9 +167,6 @@ class CashierCollectState extends Equatable {
     knownPayers: knownPayers ?? this.knownPayers,
     failure: failure ?? this.failure,
     submit: submit ?? this.submit,
-    method: method ?? this.method,
-    operator: operator ?? this.operator,
-    reference: reference ?? this.reference,
     given: given ?? this.given,
     cash: clearCash ? null : cash ?? this.cash,
     cashFailure: clearCash ? cashFailure : cashFailure ?? this.cashFailure,
@@ -205,9 +184,6 @@ class CashierCollectState extends Equatable {
     knownPayers,
     failure,
     submit,
-    method,
-    operator,
-    reference,
     given,
     cash,
     cashFailure,

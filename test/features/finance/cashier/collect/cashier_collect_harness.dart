@@ -32,14 +32,12 @@ class _MockPayers extends Mock implements GetPayerSuggestionsUseCase {}
 class FakeRecorder implements CollectRecorder {
   final records = <CollectPlan>[];
   Either<Failure, String> answer = const Right('pay-1');
-  CollectMobileMoney? lastMobileMoney;
 
   @override
   Either<Failure, CollectCash> preview({
     required String studentId,
     required String academicYearId,
     required CollectPlan plan,
-    bool mobileMoney = false,
   }) => Right(CollectCash(collected: plan.toReceive));
 
   @override
@@ -48,10 +46,8 @@ class FakeRecorder implements CollectRecorder {
     required String academicYearId,
     required CollectPlan plan,
     CollectPayerInput? payer,
-    CollectMobileMoney? mobileMoney,
   }) async {
     records.add(plan);
-    lastMobileMoney = mobileMoney;
     return answer;
   }
 }

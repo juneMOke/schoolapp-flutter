@@ -26,10 +26,7 @@ class CollectSummary extends StatelessWidget {
   final CollectCash? cash;
   final Color Function(String feeKey) edgeOf;
 
-  /// Le moyen (espèces / mobile money), posé en tête.
-  final Widget? method;
-
-  /// Espèces : l'argent posé par devise, pour la monnaie à rendre (local).
+  /// L'argent posé par devise, pour la monnaie à rendre (local).
   final Map<String, int>? given;
   final void Function(String currency, int? cents)? onGiven;
 
@@ -42,7 +39,6 @@ class CollectSummary extends StatelessWidget {
     required this.studentName,
     required this.plan,
     this.cash,
-    this.method,
     this.given,
     this.onGiven,
     required this.edgeOf,
@@ -96,10 +92,6 @@ class CollectSummary extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (method case final m?) ...[
-                    m,
-                    const SizedBox(height: AppSpacing.md),
-                  ],
                   for (final o in plan.outcomes) _line(o),
                   if (!plan.isEmpty) const SizedBox(height: AppSpacing.md),
                   Text(

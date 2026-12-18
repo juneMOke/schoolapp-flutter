@@ -102,32 +102,18 @@ void main() {
     );
   });
 
-  testWidgets('Q5 : mobile money, référence exigée puis écrite', (t) async {
+  testWidgets('pas de mobile money au guichet (arbitrage 18/12)', (t) async {
     final h = CollectHarness();
     addTearDown(h.dispose);
     await h.pump(t, window: wide);
-    await t.tap(find.text('Mobile money'));
-    await t.pumpAndSettle();
-    expect(find.text('Encaisser un paiement · mobile money'), findsOneWidget);
-    expect(
-      find.text('Indiquez la référence de la transaction'),
-      findsOneWidget,
-    );
-    await t.tap(find.text('M-Pesa'));
-    await t.enterText(find.byType(TextField).last, 'MP2609AB12');
-    await t.pumpAndSettle();
-    await t.tap(collectButton);
-    await t.pumpAndSettle();
-    await t.tap(spaced('Encaisser 120 \$'));
-    await t.pump(const Duration(seconds: 2));
-    expect(h.recorder.lastMobileMoney?.reference, 'MP2609AB12');
+    expect(find.text('Mobile money'), findsNothing);
   });
 
   testWidgets('Q5 : argent donné, la monnaie à rendre', (t) async {
     final h = CollectHarness();
     addTearDown(h.dispose);
     await h.pump(t, window: wide);
-    await t.enterText(find.byType(TextField).at(2), '150');
+    await t.enterText(find.byType(TextField).last, '150');
     await t.pumpAndSettle();
     expect(spaced('Monnaie à rendre · 30 \$'), findsOneWidget);
     expect(h.recorder.records, isEmpty);

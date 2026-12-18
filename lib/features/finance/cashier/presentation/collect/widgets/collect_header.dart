@@ -18,7 +18,6 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class CollectHeader extends StatelessWidget {
   final AccountStudent student;
   final int? rateMicros;
-  final bool mobileMoney;
   final bool narrow;
   final VoidCallback onClose;
 
@@ -26,7 +25,6 @@ class CollectHeader extends StatelessWidget {
     super.key,
     required this.student,
     required this.rateMicros,
-    this.mobileMoney = false,
     required this.narrow,
     required this.onClose,
   });
@@ -73,12 +71,7 @@ class CollectHeader extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  KubaBannerOvertitle(
-                    mobileMoney
-                        ? l10n.finCollectOvertitleMobile
-                        : l10n.finCollectOvertitle,
-                    caps: false,
-                  ),
+                  KubaBannerOvertitle(l10n.finCollectOvertitle, caps: false),
                   Text(
                     PersonNameFormat.full(
                       lastName: student.lastName,

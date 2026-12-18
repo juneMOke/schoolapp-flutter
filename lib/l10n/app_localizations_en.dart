@@ -4827,40 +4827,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The collection was not saved. Nothing was collected.';
 
   @override
-  String get finCollectOvertitleMobile => 'Collect a payment · mobile money';
-
-  @override
-  String get finCollectMethod => 'Payment method';
-
-  @override
-  String get finCollectCash => 'Cash';
-
-  @override
-  String get finCollectMobile => 'Mobile money';
-
-  @override
-  String get finCollectOperator => 'Operator';
-
-  @override
-  String get finCollectOpMpesa => 'M-Pesa';
-
-  @override
-  String get finCollectOpOrange => 'Orange Money';
-
-  @override
-  String get finCollectOpAirtel => 'Airtel Money';
-
-  @override
-  String get finCollectReference => 'Transaction reference';
-
-  @override
-  String get finCollectNeedReference => 'Enter the transaction reference';
-
-  @override
-  String get finCollectMobileHint =>
-      'With mobile money, each fee is paid in its own currency, without conversion.';
-
-  @override
   String get finCollectGiven => 'Money handed over';
 
   @override

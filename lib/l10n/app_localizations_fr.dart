@@ -4852,42 +4852,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'L’encaissement n’a pas été enregistré. Rien n’a été encaissé.';
 
   @override
-  String get finCollectOvertitleMobile =>
-      'Encaisser un paiement · mobile money';
-
-  @override
-  String get finCollectMethod => 'Moyen de paiement';
-
-  @override
-  String get finCollectCash => 'Espèces';
-
-  @override
-  String get finCollectMobile => 'Mobile money';
-
-  @override
-  String get finCollectOperator => 'Opérateur';
-
-  @override
-  String get finCollectOpMpesa => 'M-Pesa';
-
-  @override
-  String get finCollectOpOrange => 'Orange Money';
-
-  @override
-  String get finCollectOpAirtel => 'Airtel Money';
-
-  @override
-  String get finCollectReference => 'Référence de la transaction';
-
-  @override
-  String get finCollectNeedReference =>
-      'Indiquez la référence de la transaction';
-
-  @override
-  String get finCollectMobileHint =>
-      'En mobile money, chaque frais se paie dans sa devise, sans conversion.';
-
-  @override
   String get finCollectGiven => 'Argent donné';
 
   @override
