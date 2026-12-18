@@ -3,7 +3,7 @@ import 'package:school_app_flutter/core/components/documents/eteelo_document_vie
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/copie_diffusion.dart';
-import 'package:school_app_flutter/features/academics/presentation/export/sujet_copie_fonts.dart';
+import 'package:school_app_flutter/core/export/app_pdf_fonts.dart';
 import 'package:school_app_flutter/features/academics/presentation/export/sujet_copie_pdf.dart';
 import 'package:school_app_flutter/features/academics/presentation/helpers/copie_options.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -25,7 +25,7 @@ Future<void> openCopieViewer(
       content: content,
       options: options,
       l10n: l10n,
-      fonts: await SujetCopieFonts.load(),
+      fonts: await AppPdfFonts.load(),
     );
     document = PrintableDocument(
       bytes: bytes,

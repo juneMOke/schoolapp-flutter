@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:school_app_flutter/core/export/app_pdf_fonts.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
@@ -44,12 +45,14 @@ abstract final class FeeControlCallSheetPdf {
     ExchangeRate? rate,
     required AppLocalizations l10n,
   }) async {
-    final document = pw.Document();
+    final fonts = await AppPdfFonts.obtain();
+    final document = pw.Document(theme: fonts.theme);
 
     document.addPage(
       pw.MultiPage(
         pageFormat: EnrollmentPdfKit.pageFormat,
         header: (_) => _header(
+          fonts: fonts,
           context: context,
           academicYearLabel: academicYearLabel,
           issuedOn: issuedOn,
@@ -68,6 +71,7 @@ abstract final class FeeControlCallSheetPdf {
   }
 
   static pw.Widget _header({
+    required AppPdfFonts fonts,
     required String context,
     required String academicYearLabel,
     required DateTime issuedOn,
@@ -96,7 +100,7 @@ abstract final class FeeControlCallSheetPdf {
                   pw.Text(
                     l10n.feeControlCallSheetTitle,
                     style: pw.TextStyle(
-                      font: pw.Font.timesBold(),
+                      font: fonts.title,
                       fontSize: 16,
                       color: EnrollmentPdfKit.accent,
                     ),
@@ -104,8 +108,7 @@ abstract final class FeeControlCallSheetPdf {
                   pw.SizedBox(height: 2),
                   pw.Text(
                     context,
-                    style: pw.TextStyle(
-                      font: pw.Font.helvetica(),
+                    style: const pw.TextStyle(
                       fontSize: EnrollmentPdfKit.bodySize,
                       color: EnrollmentPdfKit.muted,
                     ),
@@ -119,8 +122,7 @@ abstract final class FeeControlCallSheetPdf {
                 for (final mention in mentions)
                   pw.Text(
                     mention,
-                    style: pw.TextStyle(
-                      font: pw.Font.helvetica(),
+                    style: const pw.TextStyle(
                       fontSize: 8,
                       color: EnrollmentPdfKit.muted,
                     ),
@@ -196,15 +198,14 @@ abstract final class FeeControlCallSheetPdf {
           pw.Text(
             '${student.lastName} ${student.firstName}',
             style: pw.TextStyle(
-              font: pw.Font.helveticaBold(),
+              fontWeight: pw.FontWeight.bold,
               fontSize: EnrollmentPdfKit.bodySize,
             ),
           ),
           if (code.isNotEmpty)
             pw.Text(
               code,
-              style: pw.TextStyle(
-                font: pw.Font.helvetica(),
+              style: const pw.TextStyle(
                 fontSize: 8,
                 color: EnrollmentPdfKit.muted,
               ),
@@ -221,7 +222,7 @@ abstract final class FeeControlCallSheetPdf {
         moneyCell(remaining),
         textAlign: pw.TextAlign.right,
         style: pw.TextStyle(
-          font: pw.Font.helveticaBold(),
+          fontWeight: pw.FontWeight.bold,
           fontSize: EnrollmentPdfKit.bodySize,
           color: remaining.isAllZero
               ? PdfColors.black
@@ -255,8 +256,7 @@ abstract final class FeeControlCallSheetPdf {
     children: [
       pw.Text(
         label,
-        style: pw.TextStyle(
-          font: pw.Font.helvetica(),
+        style: const pw.TextStyle(
           fontSize: EnrollmentPdfKit.bodySize,
           color: EnrollmentPdfKit.muted,
         ),

@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:pdf/widgets.dart' as pw;
+import 'package:school_app_flutter/core/export/app_pdf_fonts.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/export/enrollment_pdf_kit.dart';
 
@@ -40,7 +41,8 @@ abstract final class EnrollmentLevelsPdf {
     required String generatedOn,
     required PdfLevelsLabels labels,
   }) async {
-    final document = pw.Document();
+    final fonts = await AppPdfFonts.obtain();
+    final document = pw.Document(theme: fonts.theme);
 
     document.addPage(
       pw.MultiPage(
@@ -50,6 +52,7 @@ abstract final class EnrollmentLevelsPdf {
                 overtitle: labels.overtitle,
                 title: labels.title,
                 subtitle: labels.subtitle(schoolYear, generatedOn),
+                fonts: fonts,
               )
             : pw.SizedBox(),
         footer: (context) => EnrollmentPdfKit.footer(
