@@ -95,4 +95,44 @@ class CashierReadDao {
         ),
     ];
   }
+
+  /// « Encaissé aujourd'hui » à ce guichet (spec D1, contrat §2.4) : les
+  /// versements **en espèces** de cette tablette ([deviceId]) dont la
+  /// perception tombe dans [from, to[ (bornes UTC de la journée de Kinshasa),
+  /// en vigueur ; montants perçus (tenders) par devise.
+  Future<({int receipts, MoneyBag amounts})> collectedOn({
+    required String deviceId,
+    required DateTime from,
+    required DateTime to,
+  }) async {
+    final bounds = [
+      deviceId,
+      from.toUtc().toIso8601String(),
+      to.toUtc().toIso8601String(),
+    ];
+    final where =
+        "p.device_id = ? AND p.method = 'CASH' "
+        'AND p.paid_at >= ? AND p.paid_at < ? '
+        'AND ${PaymentInForceSql.inForce('p')}';
+    final count = await _db.rawQuery(
+      'SELECT COUNT(*) AS n FROM payments p WHERE $where',
+      bounds,
+    );
+    final sums = await _db.rawQuery(
+      'SELECT t.currency AS currency, SUM(t.amount_in_cents) AS amount '
+      'FROM payment_tenders t JOIN payments p ON p.id = t.payment_id '
+      'WHERE $where GROUP BY t.currency',
+      bounds,
+    );
+    return (
+      receipts: (count.first['n'] as int?) ?? 0,
+      amounts: MoneyBag.of([
+        for (final r in sums)
+          Money.parse(
+            (r['amount'] as int?) ?? 0,
+            CurrencyCode.normalize((r['currency'] as String?) ?? ''),
+          ),
+      ]),
+    );
+  }
 }

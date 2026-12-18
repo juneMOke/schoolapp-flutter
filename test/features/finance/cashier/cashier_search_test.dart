@@ -1,35 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_query.dart';
-import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_student.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/rules/cashier_search.dart';
 
-CashierStudent s(
-  String id,
-  String last,
-  String first, {
-  String surname = '',
-  String level = 'l1',
-  String cycle = 'primaire',
-  int levelOrder = 1,
-  String? matricule,
-}) => CashierStudent(
-  studentId: id,
-  enrollmentId: 'e-$id',
-  lastName: last,
-  surname: surname,
-  firstName: first,
-  matricule: matricule,
-  levelId: level,
-  levelName: level == 'l1' ? '1ère primaire' : '2ème primaire',
-  levelOrder: levelOrder,
-  cycleId: cycle,
-  cycleName: cycle == 'primaire' ? 'Primaire' : 'Maternelle',
-  cycleOrder: cycle == 'primaire' ? 2 : 1,
-  suspended: false,
-  paid: MoneyBag.empty,
-  remaining: MoneyBag.empty,
-);
+import 'cashier_fixtures.dart';
 
 void main() {
   final students = [

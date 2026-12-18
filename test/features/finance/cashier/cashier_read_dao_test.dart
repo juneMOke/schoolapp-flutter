@@ -160,4 +160,59 @@ void main() {
     final [row] = await dao.studentsOf('ay-2026');
     expect(row.suspended, isTrue);
   });
+
+  group('encaissé aujourd’hui à ce guichet', () {
+    Future<void> paid(
+      String id, {
+      String device = 'dev-1',
+      String method = 'CASH',
+      String paidAt = '2026-09-05T09:00:00.000Z',
+      int? cancelledAt,
+      List<(int, String)> tenders = const [(5000, 'USD')],
+    }) async {
+      await db.insert('payments', {
+        'id': id,
+        'client_uuid': id,
+        'student_id': 's1',
+        'paid_at': paidAt,
+        'method': method,
+        'device_id': device,
+        'cancelled_at': cancelledAt,
+        'sync_status': 'SYNCED',
+      });
+      var i = 0;
+      for (final (cents, currency) in tenders) {
+        await db.insert('payment_tenders', {
+          'id': '$id-t${i++}',
+          'client_uuid': '$id-t$i',
+          'payment_id': id,
+          'amount_in_cents': cents,
+          'currency': currency,
+          'pivot_currency': currency,
+        });
+      }
+    }
+
+    // Journée du 5/9 à Kinshasa : [4/9 23:00 UTC, 5/9 23:00 UTC[.
+    final from = DateTime.utc(2026, 9, 4, 23);
+    final to = DateTime.utc(2026, 9, 5, 23);
+
+    test('compte les reçus en espèces de la tablette, par devise', () async {
+      await paid('p1', tenders: const [(5000, 'USD'), (2850000, 'CDF')]);
+      await paid('p2', paidAt: '2026-09-04T23:30:00.000Z');
+      await paid('other-device', device: 'dev-2');
+      await paid('mm', method: 'MOBILE_MONEY');
+      await paid('yesterday', paidAt: '2026-09-04T22:59:00.000Z');
+      await paid('cancelled', cancelledAt: 1);
+
+      final today = await dao.collectedOn(
+        deviceId: 'dev-1',
+        from: from,
+        to: to,
+      );
+      expect(today.receipts, 2);
+      expect(today.amounts.amountIn('USD'), Money.parse(10000, 'USD'));
+      expect(today.amounts.amountIn('CDF'), Money.parse(2850000, 'CDF'));
+    });
+  });
 }
