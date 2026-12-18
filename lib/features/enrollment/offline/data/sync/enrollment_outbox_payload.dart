@@ -42,7 +42,7 @@ class StudentPayload {
     'surname': surname,
     'gender': gender,
     'dateOfBirth': dateOfBirth.trim().isEmpty ? null : dateOfBirth,
-    'birthPlace': birthPlace,
+    'birthPlace': birthPlace.trim().isEmpty ? null : birthPlace,
     'nationality': nationality,
     'city': city,
     'district': district,

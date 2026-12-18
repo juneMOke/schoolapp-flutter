@@ -34,6 +34,10 @@ abstract final class AssistantFormMapper {
             (e.draftStage != null ||
                 e.status != OfflineEnrollmentStatus.inProgress),
         birthPlace: s.birthPlace ?? '',
+        birthPlaceUnknown:
+            (s.birthPlace ?? '').trim().isEmpty &&
+            (e.draftStage != null ||
+                e.status != OfflineEnrollmentStatus.inProgress),
         nationality: s.nationality,
         gender: s.genderUnset ? null : s.gender.apiValue,
         formerStudent: e.formerStudent,

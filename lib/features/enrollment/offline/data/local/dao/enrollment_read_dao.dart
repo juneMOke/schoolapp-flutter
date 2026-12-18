@@ -133,6 +133,7 @@ class EnrollmentReadDao {
     return DossierCompletenessInput(
       firstName: r['first_name'] as String?,
       dateOfBirth: r['date_of_birth'] as String?,
+      birthPlace: r['birth_place'] as String?,
       municipality: r['municipality'] as String?,
       neighborhood: r['neighborhood'] as String?,
       previousYearValues: [

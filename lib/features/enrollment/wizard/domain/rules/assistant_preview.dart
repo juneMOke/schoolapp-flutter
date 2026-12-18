@@ -75,6 +75,7 @@ class AssistantPreview {
       DossierCompletenessInput(
         firstName: form.identity.firstName,
         dateOfBirth: form.identity.dateOfBirth,
+        birthPlace: form.identity.birthPlace,
         municipality: form.address.municipality,
         neighborhood: form.address.neighborhood,
         previousYearValues: form.previousYear.completenessValues,

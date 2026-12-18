@@ -77,6 +77,7 @@ abstract final class StudentFileFacts {
   static EnrollmentWizardStep stepForGap(DossierGap gap) => switch (gap) {
     DossierGap.firstName => EnrollmentWizardStep.personalInfo,
     DossierGap.birthDate => EnrollmentWizardStep.personalInfo,
+    DossierGap.birthPlace => EnrollmentWizardStep.personalInfo,
     DossierGap.address => EnrollmentWizardStep.address,
     DossierGap.previousYear => EnrollmentWizardStep.previousAcademic,
     DossierGap.guardian => EnrollmentWizardStep.guardian,

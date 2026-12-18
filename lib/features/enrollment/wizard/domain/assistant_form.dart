@@ -16,6 +16,10 @@ class AssistantIdentity extends Equatable {
   /// a dépassé l'identité.
   final bool birthDateUnknown;
   final String birthPlace;
+
+  /// « Lieu de naissance inconnu » coché : même patron que
+  /// [birthDateUnknown] (manque BIRTH_PLACE).
+  final bool birthPlaceUnknown;
   final String? nationality;
 
   /// `MALE` / `FEMALE`, ou `null` (D1 : un brouillon peut naître sans).
@@ -29,6 +33,7 @@ class AssistantIdentity extends Equatable {
     this.dateOfBirth,
     this.birthDateUnknown = false,
     this.birthPlace = '',
+    this.birthPlaceUnknown = false,
     this.nationality,
     this.gender,
     this.formerStudent = false,
@@ -44,6 +49,7 @@ class AssistantIdentity extends Equatable {
       dateOfBirth == null &&
       !birthDateUnknown &&
       birthPlace.trim().isEmpty &&
+      !birthPlaceUnknown &&
       gender == null;
 
   AssistantIdentity copyWith({
@@ -53,6 +59,7 @@ class AssistantIdentity extends Equatable {
     String? Function()? dateOfBirth,
     bool? birthDateUnknown,
     String? birthPlace,
+    bool? birthPlaceUnknown,
     String? Function()? nationality,
     String? Function()? gender,
     bool? formerStudent,
@@ -63,6 +70,7 @@ class AssistantIdentity extends Equatable {
     dateOfBirth: dateOfBirth != null ? dateOfBirth() : this.dateOfBirth,
     birthDateUnknown: birthDateUnknown ?? this.birthDateUnknown,
     birthPlace: birthPlace ?? this.birthPlace,
+    birthPlaceUnknown: birthPlaceUnknown ?? this.birthPlaceUnknown,
     nationality: nationality != null ? nationality() : this.nationality,
     gender: gender != null ? gender() : this.gender,
     formerStudent: formerStudent ?? this.formerStudent,
@@ -76,6 +84,7 @@ class AssistantIdentity extends Equatable {
     dateOfBirth,
     birthDateUnknown,
     birthPlace,
+    birthPlaceUnknown,
     nationality,
     gender,
     formerStudent,

@@ -37,6 +37,10 @@ void main() {
           dateOfBirth: input.containsKey('dateOfBirth')
               ? input['dateOfBirth'] as String?
               : '2015-01-01',
+          // v6 : même règle pour le lieu.
+          birthPlace: input.containsKey('birthPlace')
+              ? input['birthPlace'] as String?
+              : 'Kinshasa',
           municipality: address['municipality'] as String?,
           neighborhood: address['neighborhood'] as String?,
           previousYearValues: previous.values.toList(),
@@ -60,6 +64,7 @@ void main() {
       const DossierCompletenessInput(
         firstName: 'Benoît',
         dateOfBirth: '2016-05-02',
+        birthPlace: 'Kinshasa',
         municipality: 'Gombe',
         neighborhood: 'Batetela',
         previousYearValues: [],

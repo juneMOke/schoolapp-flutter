@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/enrollment/presentation/widgets/pers
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/nationality_dropdown_field.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_unknown_box.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Section 1 en modification : les champs de l'étape Identité de
@@ -114,11 +115,34 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
                 ),
               ),
               WizardGridField(
-                EteeloTextInput(
-                  label: l10n.birthPlace,
-                  controller: _birthPlace,
-                  required: true,
-                  onChanged: (_) => _texts(),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    EteeloTextInput(
+                      label: l10n.birthPlace,
+                      controller: _birthPlace,
+                      required: !id.birthPlaceUnknown,
+                      readOnly: id.birthPlaceUnknown,
+                      placeholder: id.birthPlaceUnknown
+                          ? l10n.asstBirthDateToComplete
+                          : null,
+                      onChanged: (_) => _texts(),
+                    ),
+                    AssistantUnknownBox(
+                      label: l10n.asstBirthPlaceUnknown,
+                      value: id.birthPlaceUnknown,
+                      onChanged: (v) {
+                        if (v) _birthPlace.clear();
+                        _cubit.updateIdentity(
+                          _id.copyWith(
+                            birthPlaceUnknown: v,
+                            birthPlace: v ? '' : null,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ),
               WizardGridField(

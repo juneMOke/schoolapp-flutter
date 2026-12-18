@@ -140,6 +140,7 @@ class DossierViewLoader {
     return DossierCompletenessInput(
       firstName: d.student.firstName,
       dateOfBirth: d.student.dateOfBirth,
+      birthPlace: d.student.birthPlace,
       municipality: d.student.municipality,
       neighborhood: d.student.neighborhood,
       previousYearValues: [
