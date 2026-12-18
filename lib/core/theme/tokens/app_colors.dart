@@ -1311,4 +1311,48 @@ class AppColors {
 
   /// Le trait entre deux étapes non franchies.
   static const asstStepTrack = Color(0xFFE3E7EB);
+
+  // ─── Finances v2 · frais et échéances (spec fin-bareme) ──────────────────
+  /// Liserés des quatre repères du bandeau (R7) : total, inscription, échu,
+  /// prochaine échéance.
+  static const finFeesMarkerTotal = Color(0xFF9DB9D6);
+  static const finFeesMarkerEnrollment = Color(0xFF9FD9B4);
+  static const finFeesMarkerDue = Color(0xFFF2A29A);
+  static const finFeesMarkerNext = orDoux;
+
+  /// Pastilles de devise : dollars en bleu, francs en vert.
+  static const finFeesUsdSoft = Color(0xFFE3ECF5);
+  static const finFeesCdfSoft = Color(0xFFE2F0E5);
+
+  /// Une échéance échue : encre rouge, fond rosé de la ligne et de la date.
+  static const finFeesDueInk = Color(0xFFB3261E);
+  static const finFeesDueSoft = Color(0xFFFCE9E6);
+  static const finFeesDueRow = Color(0xFFFDF5F3);
+  static const finFeesDueBorder = Color(0xFFF4CFC8);
+
+  /// La prochaine échéance : terre cuite, pastille et carte.
+  static const finFeesNextSoft = Color(0xFFFBE7DA);
+  static const finFeesNextBorder = Color(0xFFF0C9AE);
+
+  /// Une ligne d'échéance à venir, et le filet de l'échéancier.
+  static const finFeesRow = Color(0xFFF5F7FA);
+  static const finFeesTrack = Color(0xFFD5DCE3);
+
+  /// La bande « Total de l'année » et la colonne de total de la grille.
+  static const finFeesTotalBand = Color(0xFFFAF4E6);
+  static const finFeesTotalBorder = Color(0xFFEADFC4);
+
+  /// L'en-tête crème des tableaux (comparaison, grille).
+  static const finFeesTableHead = Color(0xFFFBF6EA);
+
+  /// Teintes des frais (liseré de la carte, puce de l'échéancier, filet de
+  /// colonne de la grille), par rang du frais dans l'année.
+  static const finFeesFeeTones = <Color>[
+    vertSavane,
+    bleuProfond,
+    orDoux,
+    bleuArdoise,
+    terreCuite,
+    Color(0xFF6B4E9B),
+  ];
 }

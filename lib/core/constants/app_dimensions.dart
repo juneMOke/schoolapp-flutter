@@ -2851,4 +2851,73 @@ class AppDimensions {
   /// Contour du focus clavier d'un élément pressable (= [rowFocusRing]).
   static const motionFocusRing = 3.0;
   static const motionPressableRadius = 14.0;
+
+  // ─── Finances v2 · frais et échéances (spec fin-bareme) ──────────────────
+  /// Titre du bandeau (Lora), poste puis téléphone.
+  static const finFeesBannerTitle = 30.0;
+  static const finFeesBannerTitleCompact = 24.0;
+
+  /// La carte blanche Cycle / Classe du bandeau.
+  static const finFeesSelectorsMaxWidth = 470.0;
+
+  /// Repères du bandeau : liseré gauche, icône, valeur, flèche, hauteur.
+  static const finFeesMarkerFilet = 3.0;
+  static const finFeesMarkerIcon = 16.0;
+  static const finFeesMarkerValue = 20.0;
+  static const finFeesMarkerArrow = 14.0;
+  static const finFeesMarkerMinHeight = 86.0;
+
+  /// Carte d'un frais : liseré, soulèvement au survol (M2) et son ombre.
+  static const finFeesCardFilet = 3.0;
+  static const finFeesCardLift = 2.0;
+  static const finFeesCardShadowBlur = 16.0;
+  static const finFeesCardShadowY = 6.0;
+  static const finFeesEditIcon = 18.0;
+  static const finFeesPillPadV = 2.0;
+
+  /// Demi-tour du chevron (M8), en tours.
+  static const finFeesChevronHalfTurn = 0.5;
+
+  /// Ligne d'échéance : pastille de rang, hauteur, colonne de la part ; sous
+  /// [finFeesInstallmentStackMax] la date passe sur sa propre ligne (Q6).
+  static const finFeesRankBadge = 28.0;
+  static const finFeesInstallmentMinHeight = 44.0;
+  static const finFeesInstallmentStackMax = 340.0;
+  static const finFeesPercentColumn = 48.0;
+
+  /// L'état vide du panneau des frais.
+  static const finFeesEmptyMinHeight = 260.0;
+
+  /// Échéancier : frise (largeur, filet, points), pavé de date, puce du
+  /// frais, opacité des échéances des autres frais au survol (M2).
+  static const finFeesRailWidth = 20.0;
+  static const finFeesTrackWidth = 2.0;
+  static const finFeesDot = 12.0;
+  static const finFeesDotNext = 18.0;
+  static const finFeesDotNextRing = 4.0;
+  static const finFeesDotTop = 4.0;
+  static const finFeesDateTile = 48.0;
+  static const finFeesFeeDot = 8.0;
+  static const finFeesFadedOpacity = 0.35;
+
+  /// Où la page amène un élément retrouvé (M3) : un peu sous le haut.
+  static const finFeesFindAlignment = 0.2;
+
+  /// Tableaux (comparaison, grille) : texte, hauteur d'une ligne, voile de
+  /// la teinte du cycle (survol M7, colonne de la classe affichée).
+  static const finFeesTableText = 13.0;
+  static const finFeesGridRowHeight = 52.0;
+  static const finFeesCycleWashAlpha = 0.08;
+  static const finFeesCycleDot = 12.0;
+
+  /// Le message vert monte de 10 px (M6) ; le contenu d'une vue aussi (M1).
+  static const finFeesNoticeRise = 10.0;
+
+  /// Fenêtre d'un frais : largeur, pastille d'en-tête, hauteur où le pied
+  /// reste épinglé, décalage d'une ligne sous les libellés, puce de classe.
+  static const finFeesEditorMaxWidth = 640.0;
+  static const finFeesEditorLeading = 40.0;
+  static const finFeesEditorMinPinned = 420.0;
+  static const finFeesEditorLabelOffset = 26.0;
+  static const finFeesChipDot = 8.0;
 }

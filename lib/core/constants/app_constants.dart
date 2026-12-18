@@ -145,6 +145,20 @@ class AppConstants {
       '/api/v1/bootstrap/previous-year';
   static const String feeTariffsEndpoint = '/api/v1/finance/tariffs';
 
+  // ─── Finances v2 · frais et échéances (contrat §1.3) ─────────────────────
+  /// Frais de l'année : écriture EN LIGNE seulement (U3), sous
+  /// `finance.grid.write`. La lecture de l'écran est locale (référentiel).
+  static const String feeItemsEndpoint = '/api/v1/finance/fee-items';
+  static const String feeItemEndpoint = '/api/v1/finance/fee-items/{id}';
+
+  /// Pièce BC « Barème de la classe » (`?academicYearId=&schoolLevelId=`).
+  static const String feeItemsClassSheetEndpoint =
+      '/api/v1/finance/fee-items/print';
+
+  /// Pièce BG « Grille tarifaire » de l'école (`?academicYearId=`).
+  static const String feeItemsGridPdfEndpoint =
+      '/api/v1/finance/fee-items/grid.pdf';
+
   // ─── Configuration — mise en service de l'école ──────────────────────────
   /// Catalogue du système éducatif. Référentiel figé, identique pour toutes les
   /// écoles : sans paramètre, et gardé par une simple lecture.
