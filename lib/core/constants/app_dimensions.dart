@@ -211,6 +211,10 @@ class AppDimensions {
   /// (la cible tactile reste de 48) et rayon.
   static const exportButtonHeight = 36.0;
   static const exportButtonRadius = 10.0;
+
+  /// Le libellé d'un export qui change d'état glisse de 5 px (Finances ▸
+  /// Tableau de bord M5).
+  static const exportLabelSlide = 5.0;
   static const exportButtonSpinnerStroke = 2.0;
 
   /// Chevron qui plie ou déplie un cycle (tableau de bord des inscriptions).
@@ -2860,6 +2864,11 @@ class AppDimensions {
   static const rowActionHoverLift = 1.0;
   static const rowActionPressScale = 0.94;
   static const rowEyeHoverScale = 1.06;
+
+  /// L'œil d'une ligne ([EteeloRowEyeButton]) : un carré arrondi de 36 dp
+  /// dans une cible de 48, son glyphe.
+  static const rowEyeSquare = 36.0;
+  static const rowEyeIcon = 18.0;
   static const rowActionShadowY = 2.0;
 
   // Tableaux de bord v2.1 (spec Inscriptions ▸ Tableau de bord §6.2).
@@ -3036,18 +3045,43 @@ class AppDimensions {
   static const double finDashJournalMinWidth = 880.0;
 
   /// Largeurs en dp ; l'élève prend le reste (`null`).
+  /// L'élève et « Réglé » se partagent le reste (`null`) : les étiquettes
+  /// s'y rangent côte à côte, comme la maquette.
   static const List<double?> finDashJournalWidths = [
     null,
-    110.0,
+    104.0,
     150.0,
-    220.0,
-    140.0,
-    56.0,
+    null,
+    130.0,
+    64.0,
   ];
 
-  /// Les champs du journal.
-  static const double finDashSearchMinWidth = 240.0;
-  static const double finDashFilterMinWidth = 150.0;
+  /// L'avatar d'un élève dans une ligne du journal ou des derniers
+  /// encaissements.
+  static const double finDashRowAvatar = 34.0;
+
+  /// La pastille carrée d'une rubrique sur une étiquette « Réglé ».
+  static const double finDashPillDot = 6.0;
+  static const double finDashPillDotRadius = 1.5;
+
+  /// Le téléphone devant « Airtel Money », l'horloge devant l'heure.
+  static const double finDashMethodIcon = 12.0;
+
+  /// L'interlettrage d'un numéro de reçu (« FA-2026-0139 »).
+  static const double finDashReceiptTracking = 0.6;
+
+  /// La colonne du montant des derniers encaissements, alignée à droite.
+  static const double finDashLatestAmountWidth = 120.0;
+
+  /// Les champs du journal sur une ligne : la recherche, plus large, puis
+  /// Devise, Classe et Rubrique jusqu'au bord (maquette : 400 / 222).
+  static const int finDashSearchFlex = 9;
+  static const int finDashFilterFlex = 5;
+
+  /// Une fiche du journal sous 760 : l'élève, puis au plus 2/5 pour le
+  /// montant (« converti · taux 2 850 » se replie au lieu de déborder).
+  static const int finDashCardInfoFlex = 3;
+  static const int finDashCardAmountFlex = 2;
 
   /// La fiche du reçu en popin.
   static const double finDashReceiptMaxWidth = 560.0;

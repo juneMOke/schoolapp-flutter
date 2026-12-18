@@ -102,6 +102,10 @@ class CycleBarChart extends StatelessWidget {
   /// négatives restent ramenées à zéro et le rendu des appelants ne bouge pas.
   final bool showBelowAxis;
 
+  /// Les barres poussent l'une après l'autre, de ce pas chacune (Finances ▸
+  /// Tableau de bord M1 : 25 ms). `null` — le défaut — : toutes ensemble.
+  final Duration? barStagger;
+
   const CycleBarChart({
     super.key,
     required this.items,
@@ -119,6 +123,7 @@ class CycleBarChart extends StatelessWidget {
     this.onBarTap,
     this.highlightBorderColor,
     this.showBelowAxis = false,
+    this.barStagger,
   });
 
   /// La bulle d'une barre empilée : son libellé, puis chaque part non nulle.
@@ -315,6 +320,8 @@ class CycleBarChart extends StatelessWidget {
                   ? 0.0
                   : topY * (minimumBarHeight / plotHeight);
               return ChartEntrance(
+                stagger: barStagger,
+                count: items.length,
                 builder: (context, motion) => BarChart(
                   BarChartData(
                     maxY: topY,
@@ -482,7 +489,7 @@ class CycleBarChart extends StatelessWidget {
                               i,
                               barWidth: barWidth,
                               minToY: minToY,
-                              lerp: motion.lerpValue,
+                              lerp: (v) => motion.lerpValueAt(i, v),
                             ),
                           ],
                         ),

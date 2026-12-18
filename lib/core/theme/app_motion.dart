@@ -141,6 +141,15 @@ class AppMotion {
   /// Les barres d'un tableau qui poussent (M1, 600-700 ms).
   static const Duration dashBars = Duration(milliseconds: 650);
 
+  /// Un export à retour d'état (Finances ▸ Tableau de bord M5) : « en
+  /// cours » tenu au moins 650 ms, « fait » jusqu'à ≈ 2,4 s après l'appui.
+  static const Duration exportBusyMin = Duration(milliseconds: 650);
+  static const Duration exportDoneHold = Duration(milliseconds: 1750);
+
+  /// Les barres d'un rythme qui poussent l'une après l'autre (Finances ▸
+  /// Tableau de bord M1 : 25 ms d'écart).
+  static const Duration dashBarStagger = Duration(milliseconds: 25);
+
   /// Un anneau, une courbe qui se tracent (M1).
   static const Duration dashTrace = Duration(milliseconds: 1200);
 

@@ -655,6 +655,10 @@ class AppColors {
   static const kubaBannerOnFaint = presenceMarkOnBannerFaint;
   // Le fond d'une tuile chiffrée du bandeau.
   static const kubaBannerTile = Color(0x1AFFFFFF);
+
+  /// Une tuile du bandeau survolée : elle s'éclaircit (Finances ▸ Tableau
+  /// de bord M2).
+  static const kubaBannerTileHover = Color(0x29FFFFFF);
   // Le liseré sous le bandeau : terre cuite, or, savane.
   static const kubaBannerStripeStart = terreCuite;
   static const kubaBannerStripeMid = orDoux;
