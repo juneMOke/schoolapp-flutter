@@ -29276,6 +29276,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketExigibleNoneLabel => 'Instalments up to date';
 
   @override
+  String get ticketChangeGivenLabel => 'Change given';
+
+  @override
+  String get ticketMethodLabel => 'Method:';
+
+  @override
+  String get ticketMobileMoneyMethod => 'Mobile money';
+
+  @override
+  String get ticketOperatorLabel => 'Operator:';
+
+  @override
+  String get ticketOperatorReferenceLabel => 'Transaction ref.:';
+
+  @override
+  String ticketAllocationsInLabel(String currency) {
+    return 'Breakdown · $currency';
+  }
+
+  @override
   String get tabletEnrollmentTitle => 'Receipt book';
 
   @override

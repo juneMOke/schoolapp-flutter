@@ -1,4 +1,6 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/core/money/currency_code.dart';
+import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
@@ -23,12 +25,41 @@ class TicketTenderLine extends Equatable {
   /// La devise de la créance contre laquelle ce taux s'applique.
   final String pivotCurrency;
 
+  /// Le taux exact (v205) quand six décimales ne le tiennent pas : le taux
+  /// **inverse** d'un frais en francs réglé en dollars (avenant A2), que
+  /// [rateMicros] arrondit à `0.000351`. `null` sinon.
+  final String? rateText;
+
+  /// L'arrondi déclaré au guichet v2, **en centimes de francs** (avenant A1) :
+  /// la devise reçue d'un frais en dollars réglé en francs, le pivot d'un
+  /// frais en francs réglé en dollars. 0 sans arrondi.
+  final int roundingInCents;
+
   const TicketTenderLine({
     required this.amountInCents,
     required this.currency,
     this.rateMicros = ExchangeRate.scale,
     required this.pivotCurrency,
+    this.rateText,
+    this.roundingInCents = 0,
   });
+
+  /// Le taux qui fait foi : [rateText] s'il est lisible, [rateMicros] sinon.
+  DecimalRate get exactRate =>
+      DecimalRate.tryParse(rateText) ?? DecimalRate.fromMicros(rateMicros);
+
+  /// L'arrondi, quand il est dans la devise **reçue** (frais en dollars réglé
+  /// en francs) ; 0 sinon.
+  int get roundingInReceived =>
+      _isFranc(currency) && !_isFranc(pivotCurrency) ? roundingInCents : 0;
+
+  /// L'arrondi, quand il est dans la devise du **pivot** (frais en francs
+  /// réglé en dollars) ; 0 sinon.
+  int get roundingInPivot =>
+      _isFranc(pivotCurrency) && !_isFranc(currency) ? roundingInCents : 0;
+
+  static bool _isFranc(String code) =>
+      CurrencyCode.normalize(code) == CurrencyCode.cdf;
 
   /// Les lignes de perçu d'un versement réglé **dans la devise de la créance** :
   /// une par devise, taux 1.
@@ -66,6 +97,8 @@ class TicketTenderLine extends Equatable {
     currency,
     rateMicros,
     pivotCurrency,
+    rateText,
+    roundingInCents,
   ];
 }
 

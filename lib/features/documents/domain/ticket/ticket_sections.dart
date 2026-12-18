@@ -167,15 +167,21 @@ abstract final class TicketSections {
     required String phoneLabel,
     String? fullName,
     String? phoneNumber,
+    String? relationship,
   }) {
     final name = fullName?.trim() ?? '';
     final phone = phoneNumber?.trim() ?? '';
     if (name.isEmpty && phone.isEmpty) return;
     final width = sheet.width;
     if (name.isNotEmpty) {
+      // Le lien avec l'élève (guichet v2, §2.3) à côté du nom, entre
+      // parenthèses : il qualifie la personne, il n'est pas un second nom.
+      final link = relationship?.trim() ?? '';
       sheet.lines.addAll(
         TicketTextPrimitives.wrapped(
-          '$payerLabel ${name.toUpperCase()}',
+          link.isEmpty
+              ? '$payerLabel ${name.toUpperCase()}'
+              : '$payerLabel ${name.toUpperCase()} ($link)',
           width,
         ),
       );

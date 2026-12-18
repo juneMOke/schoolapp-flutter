@@ -44281,6 +44281,42 @@ abstract class AppLocalizations {
   /// **'Instalments up to date'**
   String get ticketExigibleNoneLabel;
 
+  /// No description provided for @ticketChangeGivenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change given'**
+  String get ticketChangeGivenLabel;
+
+  /// No description provided for @ticketMethodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Method:'**
+  String get ticketMethodLabel;
+
+  /// No description provided for @ticketMobileMoneyMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile money'**
+  String get ticketMobileMoneyMethod;
+
+  /// No description provided for @ticketOperatorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator:'**
+  String get ticketOperatorLabel;
+
+  /// No description provided for @ticketOperatorReferenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction ref.:'**
+  String get ticketOperatorReferenceLabel;
+
+  /// No description provided for @ticketAllocationsInLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown · {currency}'**
+  String ticketAllocationsInLabel(String currency);
+
   /// No description provided for @tabletEnrollmentTitle.
   ///
   /// In en, this message translates to:

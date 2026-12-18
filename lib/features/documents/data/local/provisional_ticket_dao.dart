@@ -1,5 +1,8 @@
 import 'package:school_app_flutter/core/database/projections/enrollment_suspension_sql.dart';
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/features/finance/offline/data/local/models/payment_local_model.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/finance_offline_enums.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_sections.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_status.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/payment_in_force_sql.dart';
@@ -30,12 +33,18 @@ class ProvisionalTicketDao {
   ///
   /// Regroupé par (devise reçue, pivot, taux) : deux lignes d'une même pile de
   /// billets s'impriment comme une seule, ce qu'elles étaient sur le comptoir.
+  ///
+  /// Le taux exact (`rate_text`, v205) suit le taux en micro-unités : un frais
+  /// en francs réglé en dollars porte le taux inverse, que six décimales
+  /// arrondissent (`1 / 2 850` → `0.000351`). L'arrondi déclaré du guichet v2
+  /// (`rounding_in_cents`, en centimes de francs) s'additionne avec le perçu.
   Future<List<TicketTenderRow>> findTenders(String paymentId) async {
     final rows = await _db.rawQuery(
-      'SELECT currency, pivot_currency, rate_micros, '
-      'SUM(amount_in_cents) AS total '
+      'SELECT currency, pivot_currency, rate_micros, rate_text, '
+      'SUM(amount_in_cents) AS total, '
+      'SUM(COALESCE(rounding_in_cents, 0)) AS rounding '
       'FROM payment_tenders WHERE payment_id = ? '
-      'GROUP BY currency, pivot_currency, rate_micros '
+      'GROUP BY currency, pivot_currency, rate_micros, rate_text '
       'ORDER BY currency, pivot_currency',
       [paymentId],
     );
@@ -49,6 +58,8 @@ class ProvisionalTicketDao {
               (r['pivot_currency'] as String?) ??
               (r['currency'] as String?) ??
               '',
+          rateText: r['rate_text'] as String?,
+          roundingInCents: (r['rounding'] as int?) ?? 0,
         ),
     ];
   }
@@ -79,6 +90,13 @@ class ProvisionalTicketDao {
         'receipt_id',
         'device_id',
         'sync_status',
+        // Guichet v2 (v204) : le moyen et, pour un mobile money, l'opérateur
+        // et la référence ; le lien du payeur ; la monnaie rendue.
+        'method',
+        'mobile_money_operator',
+        'external_reference',
+        'payer_relationship',
+        'change_given',
       ],
       where: 'id = ?',
       whereArgs: [paymentId],
@@ -102,6 +120,16 @@ class ProvisionalTicketDao {
       receiptId: r['receipt_id'] as String?,
       deviceId: r['device_id'] as String?,
       syncStatus: (r['sync_status'] as String?) ?? 'PENDING_SYNC',
+      method: r['method'] as String?,
+      mobileMoneyOperator: r['mobile_money_operator'] as String?,
+      externalReference: r['external_reference'] as String?,
+      payerRelationship: r['payer_relationship'] as String?,
+      changeGiven: [
+        for (final line in PaymentLocalModel.decodeChangeGiven(
+          r['change_given'],
+        ))
+          line.money,
+      ],
     );
   }
 
@@ -584,6 +612,14 @@ class TicketPaymentRow {
   final String? deviceId;
   final String syncStatus;
 
+  /// Guichet v2 : le moyen (`MOBILE_MONEY`…), l'opérateur et la référence d'un
+  /// mobile money, le lien du payeur (valeurs de fil), la monnaie rendue.
+  final String? method;
+  final String? mobileMoneyOperator;
+  final String? externalReference;
+  final String? payerRelationship;
+  final List<Money> changeGiven;
+
   const TicketPaymentRow({
     required this.id,
     required this.studentId,
@@ -599,6 +635,11 @@ class TicketPaymentRow {
     this.receiptId,
     this.deviceId,
     required this.syncStatus,
+    this.method,
+    this.mobileMoneyOperator,
+    this.externalReference,
+    this.payerRelationship,
+    this.changeGiven = const [],
   });
 
   /// Nom affichable du caissier — les `cashier_*` stampés ICI d'abord, **puis
@@ -638,6 +679,11 @@ class TicketPaymentRow {
     return parts.isEmpty ? null : parts.join(' ');
   }
 
+  /// Un versement mobile money (§2.5) : il imprime son opérateur et sa
+  /// référence.
+  bool get isMobileMoney =>
+      PaymentMethod.fromApiValue(method?.trim()) == PaymentMethod.mobileMoney;
+
   /// Ce versement a-t-il quelqu'un à nommer comme payeur ?
   ///
   /// **Un téléphone seul suffit** : il a été tapé, donc il désigne quelqu'un.
@@ -654,11 +700,19 @@ class TicketTenderRow {
   final int rateMicros;
   final String pivotCurrency;
 
+  /// Le taux exact quand six décimales ne le tiennent pas (v205), sinon `null`.
+  final String? rateText;
+
+  /// L'arrondi déclaré au guichet v2, en centimes de francs ; 0 sans arrondi.
+  final int roundingInCents;
+
   const TicketTenderRow({
     required this.amountInCents,
     required this.currency,
     required this.rateMicros,
     required this.pivotCurrency,
+    this.rateText,
+    this.roundingInCents = 0,
   });
 }
 

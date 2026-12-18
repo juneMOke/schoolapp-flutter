@@ -36,4 +36,15 @@ const ticketTestLabels = TicketLabels(
   duplicateMention: 'DUPLICATA',
   exigibleLabel: 'Exigible restant',
   exigibleNoneLabel: 'Échéances à jour',
+  changeGivenLabel: 'Rendu de monnaie',
+  methodLabel: 'Moyen :',
+  mobileMoneyMethodName: 'Mobile money',
+  operatorLabel: 'Opérateur :',
+  operatorReferenceLabel: 'Réf. opération :',
+  mobileMoneyOperatorNames: {'MPESA': 'M-Pesa'},
+  payerRelationshipNames: {'UNCLE': 'Oncle / tante'},
+  allocationsByCurrencyLabels: {
+    'USD': r'Répartition · $',
+    'CDF': 'Répartition · FC',
+  },
 );
