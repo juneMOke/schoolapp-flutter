@@ -15,7 +15,7 @@ import 'package:equatable/equatable.dart';
 /// Il ne coûte **aucune colonne**, sur aucune des deux sorties :
 ///
 /// - en ESC/POS, `ESC E` est une double frappe dans la **même** cellule ;
-/// - en PDF, `Courier-Bold` a exactement la chasse de `Courier` (600/1000),
+/// - en PDF, Roboto Mono gras a exactement la chasse du maigre (1229/2048),
 ///   donc le corps dérivé par `TicketBlockGeometry` reste juste.
 ///
 /// C'est ce qui le sépare de la double largeur (`GS ! n`), interdite dans ce

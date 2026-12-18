@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_stats.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/export/enrollment_levels_pdf.dart';
 
+import '../../../../helpers/pdf_embedded_fonts.dart';
+
 LevelStat _level(String label, int value, {String cycle = 'PRIMARY'}) =>
     LevelStat(
       id: 'id-$label',
@@ -16,6 +18,8 @@ LevelStat _level(String label, int value, {String cycle = 'PRIMARY'}) =>
 /// La liste nominative, elle, s'imprime depuis le serveur — ses tests vivent
 /// avec le registre (`enrollment_entries_report_*_test.dart`).
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('PDF du classement par niveau', () {
     const pdfLabels = PdfLevelsLabels(
       overtitle: 'ETEELO CONNECT · Inscriptions',
@@ -39,6 +43,20 @@ void main() {
       // En-tête de fichier PDF — le document est réellement composé, pas un
       // tableau d'octets quelconque.
       expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+    });
+
+    // Une police standard est fournie par la machine : un poste mis à jour
+    // a cessé d'en peindre une. Le document porte les siennes.
+    test('embarque ses polices et ne cite aucune police standard', () async {
+      final bytes = await EnrollmentLevelsPdf.render(
+        levels: [_level('6e', 84)],
+        schoolYear: '2026-2027',
+        generatedOn: '5 septembre 2026',
+        labels: pdfLabels,
+      );
+
+      expect(standardFontsCited(bytes), isEmpty);
+      expect(embeddedFontFiles(bytes), greaterThan(0));
     });
 
     test('une liste vide ne fait pas échouer la composition', () async {

@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:school_app_flutter/features/academics/presentation/export/sujet_copie_fonts.dart';
+import 'package:school_app_flutter/core/export/app_pdf_fonts.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/days_between.dart';
@@ -56,7 +56,7 @@ class SchoolCalendarPdf {
     required List<CalendarElement> elements,
     required SchoolCalendarPdfLabels labels,
   }) async {
-    final fonts = await SujetCopieFonts.load();
+    final fonts = await AppPdfFonts.load();
     final theme = pw.ThemeData.withFont(base: fonts.body, bold: fonts.bodyBold);
     final months = [
       for (

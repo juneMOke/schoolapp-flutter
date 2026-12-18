@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
-import 'package:school_app_flutter/features/academics/presentation/export/sujet_copie_fonts.dart';
+import 'package:school_app_flutter/core/export/app_pdf_fonts.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/export/enrollment_pdf_kit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/relance/fee_control_notify_content.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -69,10 +69,8 @@ abstract final class FeeControlNotifyPdf {
     // Le message est du texte libre, saisi au clavier : apostrophe
     // typographique, tiret long, « œ »… Les polices intégrées au format
     // s'arrêtent au Latin-1 et les perdraient — Inter les porte.
-    final fonts = await SujetCopieFonts.load();
-    final document = pw.Document(
-      theme: pw.ThemeData.withFont(base: fonts.body, bold: fonts.bodyBold),
-    );
+    final fonts = await AppPdfFonts.obtain();
+    final document = pw.Document(theme: fonts.theme);
     final subtitle = [
       context,
       l10n.feeControlCallSheetIssuedOn(formatNotifyDate(issuedOn)),
@@ -85,6 +83,7 @@ abstract final class FeeControlNotifyPdf {
           overtitle: schoolName,
           title: l10n.feeControlNotifyPdfTitle,
           subtitle: subtitle,
+          fonts: fonts,
         ),
         build: (_) => [
           pw.Container(
