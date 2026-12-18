@@ -17,6 +17,7 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/collect
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_group_bar.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_header.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_line_card.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_method_panel.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_payer_step.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_step_card.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_summary.dart';
@@ -86,11 +87,22 @@ class CashierCollectBody extends StatelessWidget {
       ),
       plan: plan,
       cash: state.cash,
+      method: CollectMethodPanel(
+        method: state.method,
+        operator: state.operator,
+        reference: state.reference,
+        onMethod: cubit.setMethod,
+        onOperator: cubit.setOperator,
+        onReference: cubit.setReference,
+      ),
+      given: state.method == CollectMethod.cash ? state.given : null,
+      onGiven: cubit.setGiven,
       edgeOf: edgeOf,
       blocked: switch (state.block) {
         CollectBlock.nothingChecked => l10n.finCollectNeedOne,
         CollectBlock.badAmount => l10n.finCollectBadAmount,
         CollectBlock.refused => collectFailureText(l10n, state.cashFailure),
+        CollectBlock.needReference => l10n.finCollectNeedReference,
         null => null,
       },
       onSubmit: onSubmit,
@@ -128,6 +140,7 @@ class CashierCollectBody extends StatelessWidget {
         CollectHeader(
           student: account.student,
           rateMicros: state.rateMicros,
+          mobileMoney: state.method == CollectMethod.mobileMoney,
           narrow: narrow,
           onClose: onClose,
         ),
@@ -171,7 +184,9 @@ class CashierCollectBody extends StatelessWidget {
           outcome: CollectPlan.outcomeOf(l, state.rateMicros),
           edge: edgeOf(l.fee.key),
           today: today,
-          rateMicros: state.rateMicros,
+          rateMicros: state.method == CollectMethod.mobileMoney
+              ? null
+              : state.rateMicros,
           stacked: stacked,
           onToggle: () => cubit.toggle(l.installment.chargeId),
           onPayIn: (cur) => cubit.payIn(l.installment.chargeId, cur),

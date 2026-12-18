@@ -1,4 +1,6 @@
+import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
 
@@ -80,6 +82,8 @@ void main() {
     await t.pump(const Duration(seconds: 2));
     await t.pumpAndSettle();
     expect(h.recorder.records, hasLength(1));
+    // R10 : encaissé, la page rend la main au compte.
+    expect(find.text('compte'), findsOneWidget);
     expect(
       h.recorder.records.single.settled.amountIn('USD')?.amountInCents,
       12000,
@@ -96,6 +100,81 @@ void main() {
       find.text('Un montant est vide ou dépasse ce qui reste'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('Q5 : mobile money, référence exigée puis écrite', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    await t.tap(find.text('Mobile money'));
+    await t.pumpAndSettle();
+    expect(find.text('Encaisser un paiement · mobile money'), findsOneWidget);
+    expect(
+      find.text('Indiquez la référence de la transaction'),
+      findsOneWidget,
+    );
+    await t.tap(find.text('M-Pesa'));
+    await t.enterText(find.byType(TextField).last, 'MP2609AB12');
+    await t.pumpAndSettle();
+    await t.tap(collectButton);
+    await t.pumpAndSettle();
+    await t.tap(spaced('Encaisser 120 \$'));
+    await t.pump(const Duration(seconds: 2));
+    expect(h.recorder.lastMobileMoney?.reference, 'MP2609AB12');
+  });
+
+  testWidgets('Q5 : argent donné, la monnaie à rendre', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    await t.enterText(find.byType(TextField).at(2), '150');
+    await t.pumpAndSettle();
+    expect(spaced('Monnaie à rendre · 30 \$'), findsOneWidget);
+    expect(h.recorder.records, isEmpty);
+  });
+
+  testWidgets('un refus d’écriture se dit, rien n’est encaissé', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    h.recorder.answer = const Left(StorageFailure('disque plein'));
+    await h.pump(t, window: wide);
+    await t.tap(collectButton);
+    await t.pumpAndSettle();
+    await t.tap(spaced('Encaisser 120 \$'));
+    await t.pumpAndSettle();
+    expect(
+      find.text(
+        'L’encaissement n’a pas été enregistré. Rien n’a été encaissé.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('R11 : quitter un encaissement commencé demande', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    await t.tap(find.byTooltip('Fermer l’encaissement'));
+    await t.pumpAndSettle();
+    expect(find.text('Abandonner cet encaissement ?'), findsOneWidget);
+    await t.tap(find.text('Continuer l’encaissement'));
+    await t.pumpAndSettle();
+    expect(find.text('compte'), findsNothing);
+    await t.tap(find.byTooltip('Fermer l’encaissement'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Abandonner'));
+    await t.pumpAndSettle();
+    expect(find.text('compte'), findsOneWidget);
+    expect(h.recorder.records, isEmpty);
+  });
+
+  testWidgets('rien de coché : on sort sans question', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide, preset: const CollectNothing());
+    await t.tap(find.byTooltip('Fermer l’encaissement'));
+    await t.pumpAndSettle();
+    expect(find.text('compte'), findsOneWidget);
   });
 
   for (final scale in [1.0, 1.3]) {

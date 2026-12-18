@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/finance_offline_enums.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/payer_relationship.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/record_counter_payment_use_case.dart';
 
@@ -21,8 +22,17 @@ class CounterCollectRecorder implements CollectRecorder {
     required String studentId,
     required String academicYearId,
     required CollectPlan plan,
+    bool mobileMoney = false,
   }) => _counter
-      .plan(_request(studentId, academicYearId, plan, null))
+      .plan(
+        _request(
+          studentId,
+          academicYearId,
+          plan,
+          null,
+          mobileMoney ? const CollectMobileMoney(reference: '') : null,
+        ),
+      )
       .map(
         (p) => CollectCash(
           collected: MoneyBag.of(p.collected),
@@ -36,17 +46,24 @@ class CounterCollectRecorder implements CollectRecorder {
     required String academicYearId,
     required CollectPlan plan,
     CollectPayerInput? payer,
-  }) => _counter(_request(studentId, academicYearId, plan, payer));
+    CollectMobileMoney? mobileMoney,
+  }) => _counter(_request(studentId, academicYearId, plan, payer, mobileMoney));
 
   CounterPaymentRequest _request(
     String studentId,
     String academicYearId,
     CollectPlan plan,
     CollectPayerInput? payer,
+    CollectMobileMoney? mobileMoney,
   ) => CounterPaymentRequest(
     studentId: studentId,
     academicYearId: academicYearId,
     paidAt: _now().toUtc().toIso8601String(),
+    method: mobileMoney == null
+        ? PaymentMethod.cash
+        : PaymentMethod.mobileMoney,
+    mobileMoneyOperator: mobileMoney?.operator,
+    externalReference: mobileMoney?.reference,
     payerLastName: payer?.lastName,
     payerMiddleName: payer?.middleName,
     payerFirstName: payer?.firstName,

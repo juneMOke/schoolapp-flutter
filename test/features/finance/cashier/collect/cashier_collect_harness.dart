@@ -3,7 +3,9 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
@@ -30,12 +32,14 @@ class _MockPayers extends Mock implements GetPayerSuggestionsUseCase {}
 class FakeRecorder implements CollectRecorder {
   final records = <CollectPlan>[];
   Either<Failure, String> answer = const Right('pay-1');
+  CollectMobileMoney? lastMobileMoney;
 
   @override
   Either<Failure, CollectCash> preview({
     required String studentId,
     required String academicYearId,
     required CollectPlan plan,
+    bool mobileMoney = false,
   }) => Right(CollectCash(collected: plan.toReceive));
 
   @override
@@ -44,8 +48,10 @@ class FakeRecorder implements CollectRecorder {
     required String academicYearId,
     required CollectPlan plan,
     CollectPayerInput? payer,
+    CollectMobileMoney? mobileMoney,
   }) async {
     records.add(plan);
+    lastMobileMoney = mobileMoney;
     return answer;
   }
 }
@@ -107,25 +113,45 @@ class CollectHarness {
   }) async {
     await tester.binding.setSurfaceSize(window);
     addTearDown(() => tester.binding.setSurfaceSize(null));
+    Widget wrap(Widget child) => MediaQuery(
+      data: MediaQueryData(
+        size: window,
+        disableAnimations: true,
+        textScaler: TextScaler.linear(textScale),
+      ),
+      child: Scaffold(
+        body: BlocProvider<AcademicYearContextBloc>.value(
+          value: year,
+          child: child,
+        ),
+      ),
+    );
+    // Le compte dessous, l'encaissement poussé dessus : il rend l'id écrit.
+    final router = GoRouter(
+      initialLocation: '/compte/encaisser',
+      routes: [
+        GoRoute(
+          path: '/compte',
+          builder: (_, _) => wrap(const Text('compte')),
+          routes: [
+            GoRoute(
+              path: 'encaisser',
+              onExit: RouteExitGuard.onExit,
+              builder: (_, _) =>
+                  wrap(CashierCollectPage(studentId: 's1', preset: preset)),
+            ),
+          ],
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
     await tester.pumpWidget(
-      MaterialApp(
+      MaterialApp.router(
         theme: AppTheme.light,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('fr'),
-        home: MediaQuery(
-          data: MediaQueryData(
-            size: window,
-            disableAnimations: true,
-            textScaler: TextScaler.linear(textScale),
-          ),
-          child: Scaffold(
-            body: BlocProvider<AcademicYearContextBloc>.value(
-              value: year,
-              child: CashierCollectPage(studentId: 's1', preset: preset),
-            ),
-          ),
-        ),
+        routerConfig: router,
       ),
     );
     await tester.pumpAndSettle();

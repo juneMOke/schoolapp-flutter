@@ -11,6 +11,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_amount_field.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le récapitulatif (R7) : une ligne par tranche cochée, « À recevoir » par
@@ -25,6 +26,13 @@ class CollectSummary extends StatelessWidget {
   final CollectCash? cash;
   final Color Function(String feeKey) edgeOf;
 
+  /// Le moyen (espèces / mobile money), posé en tête.
+  final Widget? method;
+
+  /// Espèces : l'argent posé par devise, pour la monnaie à rendre (local).
+  final Map<String, int>? given;
+  final void Function(String currency, int? cents)? onGiven;
+
   /// La raison qui retient « Encaisser » ; `null` = actif.
   final String? blocked;
   final VoidCallback onSubmit;
@@ -34,6 +42,9 @@ class CollectSummary extends StatelessWidget {
     required this.studentName,
     required this.plan,
     this.cash,
+    this.method,
+    this.given,
+    this.onGiven,
     required this.edgeOf,
     required this.blocked,
     required this.onSubmit,
@@ -85,6 +96,10 @@ class CollectSummary extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (method case final m?) ...[
+                    m,
+                    const SizedBox(height: AppSpacing.md),
+                  ],
                   for (final o in plan.outcomes) _line(o),
                   if (!plan.isEmpty) const SizedBox(height: AppSpacing.md),
                   Text(
@@ -102,6 +117,13 @@ class CollectSummary extends StatelessWidget {
                           ? AppColors.vertSavane
                           : AppColors.bleuArdoise,
                     ),
+                  if (given != null && onGiven != null)
+                    for (final m in receive.entries)
+                      _GivenField(
+                        due: m,
+                        given: given![m.currency],
+                        onChanged: (c) => onGiven!(m.currency, c),
+                      ),
                   if (change > 0) ...[
                     const SizedBox(height: AppSpacing.sm),
                     Text(
@@ -194,4 +216,55 @@ class CollectSummary extends StatelessWidget {
       fontWeight: FontWeight.w800,
     ),
   );
+}
+
+/// « Argent donné » dans une devise et ce qu'il donne : la monnaie à rendre,
+/// ou ce qui manque. Rien ne part au serveur (§2.5).
+class _GivenField extends StatelessWidget {
+  final Money due;
+  final int? given;
+  final ValueChanged<int?> onChanged;
+
+  const _GivenField({
+    required this.due,
+    required this.given,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final g = given;
+    final diff = g == null ? null : g - due.amountInCents;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          CollectAmountField(
+            label: l10n.finCollectGiven,
+            currency: due.currency,
+            cents: g,
+            onChanged: onChanged,
+          ),
+          if (diff != null && diff != 0)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.xs),
+              child: Text(
+                diff > 0
+                    ? '${l10n.finCollectChangeDue} · '
+                          '${MoneyFormat.compact(Money(diff, due.currency))}'
+                    : l10n.finCollectGivenShort(
+                        MoneyFormat.compact(Money(-diff, due.currency)),
+                      ),
+                style: AppTypography.labelLarge.copyWith(
+                  color: diff > 0 ? AppColors.terreCuite : AppColors.error,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

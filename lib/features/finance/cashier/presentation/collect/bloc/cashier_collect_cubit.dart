@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/money/mobile_money_operator.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
@@ -113,7 +114,10 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
   /// Chaque changement de coche ou de montant relit l'aperçu du guichet :
   /// le récapitulatif montre ce que le tiroir verra vraiment (R7).
   void _emitLines(List<CollectLine> lines) {
-    final next = state.copyWith(lines: lines);
+    _emitPreview(state.copyWith(lines: lines));
+  }
+
+  void _emitPreview(CashierCollectState next) {
     final s = _studentId;
     final y = _yearId;
     if (s == null || y == null || next.plan.isEmpty) {
@@ -122,7 +126,12 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
     }
     emit(
       _recorder
-          .preview(studentId: s, academicYearId: y, plan: next.plan)
+          .preview(
+            studentId: s,
+            academicYearId: y,
+            plan: next.plan,
+            mobileMoney: next.method == CollectMethod.mobileMoney,
+          )
           .fold(
             (f) => next.copyWith(clearCash: true, cashFailure: f),
             (cash) => next.copyWith(clearCash: true, cash: cash),
@@ -189,6 +198,12 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
       studentId: studentId,
       academicYearId: yearId,
       plan: state.plan,
+      mobileMoney: state.method == CollectMethod.mobileMoney
+          ? CollectMobileMoney(
+              operator: state.operator,
+              reference: state.reference.trim(),
+            )
+          : null,
       payer: p == null
           ? null
           : CollectPayerInput(
@@ -207,4 +222,40 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
       (id) => emit(state.copyWith(submit: CollectSubmit.done, paymentId: id)),
     );
   }
+
+  /// Espèces ou mobile money. En mobile money, chaque frais repart dans sa
+  /// devise : pas de conversion (§2.5).
+  void setMethod(CollectMethod method) => _emitPreview(
+    state.copyWith(
+      method: method,
+      given: const {},
+      lines: [
+        for (final l in state.lines)
+          method == CollectMethod.mobileMoney && l.converted
+              ? l.copyWith(
+                  payIn: l.feeCurrency,
+                  clearTyped: true,
+                  driver: CollectDriver.value,
+                )
+              : l,
+      ],
+    ),
+  );
+
+  void setOperator(MobileMoneyOperator operator) =>
+      emit(state.copyWith(operator: operator));
+
+  void setReference(String reference) =>
+      emit(state.copyWith(reference: reference));
+
+  /// L'argent posé sur le comptoir dans [currency] ; `null` l'efface.
+  void setGiven(String currency, int? cents) => emit(
+    state.copyWith(
+      given: {
+        for (final e in state.given.entries)
+          if (e.key != currency) e.key: e.value,
+        if (cents != null && cents > 0) currency: cents,
+      },
+    ),
+  );
 }

@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/mobile_money_operator.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 
@@ -22,6 +23,14 @@ class CollectPayerInput {
     this.phone,
     this.relationship,
   });
+}
+
+/// Un versement mobile money au guichet (§2.5) : jamais en caisse.
+class CollectMobileMoney {
+  final MobileMoneyOperator? operator;
+  final String reference;
+
+  const CollectMobileMoney({this.operator, required this.reference});
 }
 
 /// Ce que le tiroir verra vraiment : le perçu par devise et la monnaie
@@ -45,6 +54,7 @@ abstract interface class CollectRecorder {
     required String studentId,
     required String academicYearId,
     required CollectPlan plan,
+    bool mobileMoney = false,
   });
 
   /// Écrit ; rend l'id du versement.
@@ -53,5 +63,6 @@ abstract interface class CollectRecorder {
     required String academicYearId,
     required CollectPlan plan,
     CollectPayerInput? payer,
+    CollectMobileMoney? mobileMoney,
   });
 }
