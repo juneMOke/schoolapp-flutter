@@ -22,6 +22,9 @@ class CashierStudent extends Equatable {
   final int levelOrder;
   final String? cycleId;
   final String? cycleName;
+
+  /// Le code du cycle : sa teinte (`cycleColorForCode`).
+  final String? cycleCode;
   final int cycleOrder;
 
   /// Désactivé sur l'année : listé, mais on n'encaisse plus.
@@ -47,6 +50,7 @@ class CashierStudent extends Equatable {
     required this.levelOrder,
     required this.cycleId,
     required this.cycleName,
+    this.cycleCode,
     required this.cycleOrder,
     required this.suspended,
     required this.paid,
@@ -69,6 +73,7 @@ class CashierStudent extends Equatable {
     levelOrder,
     cycleId,
     cycleName,
+    cycleCode,
     cycleOrder,
     suspended,
     paid,

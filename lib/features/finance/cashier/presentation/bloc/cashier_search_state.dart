@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_query.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_student.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/repositories/cashier_repository.dart';
@@ -18,12 +19,16 @@ class CashierSearchState extends Equatable {
   /// est une tranche (`CashierSearch.pageOf`).
   final List<CashierStudent> matches;
 
+  /// L'échec de la dernière lecture (zone d'erreur, règle n° 10).
+  final Failure? failure;
+
   const CashierSearchState({
     this.status = CashierLoadStatus.initial,
     this.snapshot,
     this.query = const CashierQuery(),
     this.cycles = const [],
     this.matches = const [],
+    this.failure,
   });
 
   List<CashierStudent> get page => CashierSearch.pageOf(matches, query);
@@ -54,14 +59,23 @@ class CashierSearchState extends Equatable {
     CashierQuery? query,
     List<CashierCycle>? cycles,
     List<CashierStudent>? matches,
+    Failure? failure,
   }) => CashierSearchState(
     status: status ?? this.status,
     snapshot: snapshot ?? this.snapshot,
     query: query ?? this.query,
     cycles: cycles ?? this.cycles,
     matches: matches ?? this.matches,
+    failure: status == null ? this.failure : failure,
   );
 
   @override
-  List<Object?> get props => [status, snapshot, query, cycles, matches];
+  List<Object?> get props => [
+    status,
+    snapshot,
+    query,
+    cycles,
+    matches,
+    failure,
+  ];
 }

@@ -2672,6 +2672,34 @@ class AppDimensions {
   /// Un panneau qui glisse vers le suivant : part de sa largeur.
   static const rtbSlideShift = 0.04;
 
+  // ─── Finances v2 · encaissement ──────────────────────────────────────────
+  /// Le champ « 1 · Cycle » du bandeau, sur une ligne (§04.1 : 200 · 220).
+  static const finBillCycleField = 200.0;
+
+  /// Le champ « 2 · Classe ».
+  static const finBillLevelField = 220.0;
+
+  /// Le panneau de la saisie assistée : hauteur au plus.
+  static const finBillSuggestMaxHeight = 400.0;
+
+  /// Pastille icône d'un en-tête de panneau (« Quel élève… »).
+  static const finBillPanelIcon = 40.0;
+
+  /// Liseré gauche d'une carte de cycle.
+  static const finBillCycleEdge = 4.0;
+
+  /// Tableau de la liste : largeur au-dessous de laquelle il défile.
+  static const finBillTableMinWidth = 720.0;
+
+  /// Colonnes « Classe », « Déjà payé », « Reste à payer » et l'œil.
+  static const finBillColLevel = 220.0;
+  static const finBillColMoney = 150.0;
+  static const finBillColAction = 64.0;
+
+  /// Carte d'élève (< 760) : les montants s'alignent sous le nom, après la
+  /// pastille (40) et son écart (8).
+  static const finBillCardIndent = 48.0;
+
   // ─── Assistant d'inscription v2 ──────────────────────────────────────────
 
   /// Pastille de la frise, au poste et à la tablette.

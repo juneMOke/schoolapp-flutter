@@ -24,6 +24,7 @@ class CashierReadDao {
            e.school_level_id AS level_id, sl.name AS level_name,
            COALESCE(sl.display_order, 0) AS level_order,
            e.school_level_group_id AS cycle_id, slg.name AS cycle_name,
+           slg.code AS cycle_code,
            COALESCE(slg.display_order, 0) AS cycle_order,
            (es.enrollment_id IS NOT NULL) AS suspended
       FROM enrollments e
@@ -88,6 +89,7 @@ class CashierReadDao {
           levelOrder: (r['level_order'] as int?) ?? 0,
           cycleId: r['cycle_id'] as String?,
           cycleName: r['cycle_name'] as String?,
+          cycleCode: r['cycle_code'] as String?,
           cycleOrder: (r['cycle_order'] as int?) ?? 0,
           suspended: ((r['suspended'] as int?) ?? 0) == 1,
           paid: MoneyBag.of(paid[r['student_id']] ?? const []),

@@ -6716,6 +6716,258 @@ abstract class AppLocalizations {
   /// **'School fee'**
   String get studentChargeFeeCodeFallback;
 
+  /// No description provided for @finBillSubMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash desk'**
+  String get finBillSubMenu;
+
+  /// No description provided for @finBillOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finances · cash desk · {year}'**
+  String finBillOvertitle(String year);
+
+  /// No description provided for @finBillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect from a parent'**
+  String get finBillTitle;
+
+  /// No description provided for @finBillSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the cycle then the class, or type the student’s name directly.'**
+  String get finBillSubtitle;
+
+  /// No description provided for @finBillToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected today · {count, plural, =0{0 receipts} =1{1 receipt} other{{count} receipts}}'**
+  String finBillToday(int count);
+
+  /// No description provided for @finBillCycleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'1 · Cycle'**
+  String get finBillCycleLabel;
+
+  /// No description provided for @finBillAllCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'All cycles'**
+  String get finBillAllCycles;
+
+  /// No description provided for @finBillLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'2 · Class'**
+  String get finBillLevelLabel;
+
+  /// No description provided for @finBillLevelNeedsCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a cycle'**
+  String get finBillLevelNeedsCycle;
+
+  /// No description provided for @finBillWholeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole class…'**
+  String get finBillWholeLevel;
+
+  /// No description provided for @finBillStudentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'3 · Student'**
+  String get finBillStudentLabel;
+
+  /// No description provided for @finBillAssistedSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'assisted search'**
+  String get finBillAssistedSchool;
+
+  /// No description provided for @finBillAssistedCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'assisted search in the cycle'**
+  String get finBillAssistedCycle;
+
+  /// No description provided for @finBillAssistedLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'assisted search in the class'**
+  String get finBillAssistedLevel;
+
+  /// No description provided for @finBillStudentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Student’s last name, middle name or first name'**
+  String get finBillStudentHint;
+
+  /// No description provided for @finBillSuggestHead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student found} other{{count} students found}} · ↑ ↓ to pick, Enter to open'**
+  String finBillSuggestHead(int count);
+
+  /// No description provided for @finBillSuggestOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get finBillSuggestOpen;
+
+  /// No description provided for @finBillClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get finBillClearSearch;
+
+  /// No description provided for @finBillStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which student are you collecting for?'**
+  String get finBillStartTitle;
+
+  /// No description provided for @finBillStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with the cycle, or type the student’s name directly.'**
+  String get finBillStartHint;
+
+  /// No description provided for @finBillClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class} other{{count} classes}}'**
+  String finBillClasses(int count);
+
+  /// No description provided for @finBillStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No students} =1{1 student} other{{count} students}}'**
+  String finBillStudents(int count);
+
+  /// No description provided for @finBillLevelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which class in {cycle}?'**
+  String finBillLevelsTitle(String cycle);
+
+  /// No description provided for @finBillLevelsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the student’s class, or type their name.'**
+  String get finBillLevelsHint;
+
+  /// No description provided for @finBillBackToCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles'**
+  String get finBillBackToCycles;
+
+  /// No description provided for @finBillListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{students} · {scope}'**
+  String finBillListTitle(String students, String scope);
+
+  /// No description provided for @finBillColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get finBillColStudent;
+
+  /// No description provided for @finBillColLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get finBillColLevel;
+
+  /// No description provided for @finBillColPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get finBillColPaid;
+
+  /// No description provided for @finBillColRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get finBillColRemaining;
+
+  /// No description provided for @finBillNothingToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay'**
+  String get finBillNothingToPay;
+
+  /// No description provided for @finBillOpenAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}’s account'**
+  String finBillOpenAccount(String name);
+
+  /// No description provided for @finBillRemoveFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the {label} filter'**
+  String finBillRemoveFilter(String label);
+
+  /// No description provided for @finBillRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} students'**
+  String finBillRange(String from, String to, String total);
+
+  /// No description provided for @finBillEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches'**
+  String get finBillEmptyTitle;
+
+  /// No description provided for @finBillEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the spelling: last name, middle name or first name.'**
+  String get finBillEmptyHint;
+
+  /// No description provided for @finBillEmptyInScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody by that name here. Search the whole school?'**
+  String get finBillEmptyInScope;
+
+  /// No description provided for @finBillSearchWholeSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the whole school'**
+  String get finBillSearchWholeSchool;
+
+  /// No description provided for @finBillLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading students'**
+  String get finBillLoading;
+
+  /// No description provided for @finBillErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The students could not be read'**
+  String get finBillErrorTitle;
+
+  /// No description provided for @finBillErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the students stored on this tablet failed. Try again; if it happens again, report the code below.'**
+  String get finBillErrorBody;
+
+  /// No description provided for @finBillRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get finBillRetry;
+
   /// No description provided for @facturationSearchTitle.
   ///
   /// In en, this message translates to:

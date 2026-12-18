@@ -153,7 +153,7 @@ class MenuFactory {
         ),
         SubMenuItem(
           id: MenuConstants.facturationsId,
-          title: l10n.subMenuBilling,
+          title: l10n.finBillSubMenu,
           route: AppRoutesNames.facturations,
         ),
         SubMenuItem(

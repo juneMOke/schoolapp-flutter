@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/pages/cashier_page.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/constants/enrollment_constants.dart';
@@ -491,8 +492,10 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutesNames.facturations,
-          // Hors de la coquille, l'écran porte sa propre barre, avec le retour.
-          builder: (context, state) => const FacturationPage.fromRoute(),
+          // Finances v2 · encaissement : la recherche v2 remplace la liste de
+          // la Facturation ; le compte v1 (detail) reste servi en attendant
+          // le compte v2.
+          builder: (context, state) => const CashierPage(),
           routes: [
             StudentRecordRoutes.facturationDetail(),
             GoRoute(

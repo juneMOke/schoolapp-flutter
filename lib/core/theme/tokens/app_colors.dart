@@ -1278,6 +1278,11 @@ class AppColors {
   static const coteCompleteSurface = Color(0xFFEEF5EF);
   static const coteCompleteBorder = Color(0xFFCFE2D4);
 
+  // ─── Finances v2 · encaissement ──────────────────────────────────────────
+  /// La frappe surlignée dans un nom (saisie assistée, liste) : pêche de la
+  /// maquette.
+  static const finBillMatchWash = Color(0xFFF6DDCB);
+
   // ─── Assistant d'inscription v2 (spec du 16/12) ───────────────────────────
   // Une teinte par étape : la pastille courante, l'icône et le filet de la
   // carte d'étape la prennent. Relevées sur les captures de la maquette.

@@ -29,7 +29,9 @@ class CashierSearchCubit extends Cubit<CashierSearchState> {
     );
     if (isClosed || _yearId != academicYearId) return;
     result.fold(
-      (_) => emit(state.copyWith(status: CashierLoadStatus.failure)),
+      (failure) => emit(
+        state.copyWith(status: CashierLoadStatus.failure, failure: failure),
+      ),
       (snapshot) => emit(
         state.copyWith(
           status: CashierLoadStatus.ready,

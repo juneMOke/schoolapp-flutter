@@ -4171,6 +4171,184 @@ class AppLocalizationsFr extends AppLocalizations {
   String get studentChargeFeeCodeFallback => 'Frais scolaire';
 
   @override
+  String get finBillSubMenu => 'Encaissement';
+
+  @override
+  String finBillOvertitle(String year) {
+    return 'Finances · encaissement · $year';
+  }
+
+  @override
+  String get finBillTitle => 'Encaisser un parent';
+
+  @override
+  String get finBillSubtitle =>
+      'Choisissez le cycle puis la classe, ou tapez directement le nom de l’élève.';
+
+  @override
+  String finBillToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reçus',
+      one: '1 reçu',
+      zero: '0 reçu',
+    );
+    return 'Encaissé aujourd’hui · $_temp0';
+  }
+
+  @override
+  String get finBillCycleLabel => '1 · Cycle';
+
+  @override
+  String get finBillAllCycles => 'Tous les cycles';
+
+  @override
+  String get finBillLevelLabel => '2 · Classe';
+
+  @override
+  String get finBillLevelNeedsCycle => 'Choisissez un cycle';
+
+  @override
+  String get finBillWholeLevel => 'Toute la classe…';
+
+  @override
+  String get finBillStudentLabel => '3 · Élève';
+
+  @override
+  String get finBillAssistedSchool => 'saisie assistée';
+
+  @override
+  String get finBillAssistedCycle => 'saisie assistée dans le cycle';
+
+  @override
+  String get finBillAssistedLevel => 'saisie assistée dans la classe';
+
+  @override
+  String get finBillStudentHint => 'Nom, post-nom ou prénom de l’élève';
+
+  @override
+  String finBillSuggestHead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves trouvés',
+      one: '1 élève trouvé',
+    );
+    return '$_temp0 · ↑ ↓ pour choisir, Entrée pour ouvrir';
+  }
+
+  @override
+  String get finBillSuggestOpen => 'Ouvrir';
+
+  @override
+  String get finBillClearSearch => 'Effacer la recherche';
+
+  @override
+  String get finBillStartTitle => 'Quel élève encaissez-vous ?';
+
+  @override
+  String get finBillStartHint =>
+      'Commencez par le cycle, ou tapez directement le nom de l’élève.';
+
+  @override
+  String finBillClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes',
+      one: '1 classe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finBillStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: 'Aucun élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finBillLevelsTitle(String cycle) {
+    return 'Quelle classe en $cycle ?';
+  }
+
+  @override
+  String get finBillLevelsHint =>
+      'Ouvrez la classe de l’élève, ou tapez son nom.';
+
+  @override
+  String get finBillBackToCycles => 'Cycles';
+
+  @override
+  String finBillListTitle(String students, String scope) {
+    return '$students · $scope';
+  }
+
+  @override
+  String get finBillColStudent => 'Élève';
+
+  @override
+  String get finBillColLevel => 'Classe';
+
+  @override
+  String get finBillColPaid => 'Déjà payé';
+
+  @override
+  String get finBillColRemaining => 'Reste à payer';
+
+  @override
+  String get finBillNothingToPay => 'Rien à payer';
+
+  @override
+  String finBillOpenAccount(String name) {
+    return 'Ouvrir le compte de $name';
+  }
+
+  @override
+  String finBillRemoveFilter(String label) {
+    return 'Retirer le filtre $label';
+  }
+
+  @override
+  String finBillRange(String from, String to, String total) {
+    return '$from–$to sur $total élèves';
+  }
+
+  @override
+  String get finBillEmptyTitle => 'Aucun élève ne correspond';
+
+  @override
+  String get finBillEmptyHint =>
+      'Vérifiez l’orthographe : nom, post-nom ou prénom.';
+
+  @override
+  String get finBillEmptyInScope =>
+      'Personne de ce nom ici. Cherchez dans toute l’école ?';
+
+  @override
+  String get finBillSearchWholeSchool => 'Chercher dans toute l’école';
+
+  @override
+  String get finBillLoading => 'Chargement des élèves';
+
+  @override
+  String get finBillErrorTitle => 'Les élèves n’ont pas pu être lus';
+
+  @override
+  String get finBillErrorBody =>
+      'La lecture des élèves de la tablette a échoué. Réessayez ; si cela se reproduit, signalez le code ci-dessous.';
+
+  @override
+  String get finBillRetry => 'Réessayer';
+
+  @override
   String get facturationSearchTitle => 'Rechercher les élèves';
 
   @override

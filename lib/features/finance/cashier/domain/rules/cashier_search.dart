@@ -6,12 +6,14 @@ import 'package:school_app_flutter/features/finance/cashier/domain/entities/cash
 class CashierCycle {
   final String id;
   final String name;
+  final String code;
   final int order;
   final List<CashierLevel> levels;
 
   const CashierCycle({
     required this.id,
     required this.name,
+    this.code = '',
     required this.order,
     required this.levels,
   });
@@ -40,13 +42,17 @@ abstract final class CashierSearch {
   /// Les cycles et leurs classes, dans l'ordre de l'école ; un élève sans
   /// niveau ou sans cycle n'y figure pas (il se trouve par son nom).
   static List<CashierCycle> cyclesOf(Iterable<CashierStudent> students) {
-    final cycles = <String, ({String name, int order})>{};
+    final cycles = <String, ({String name, String code, int order})>{};
     final levels = <String, Map<String, ({String name, int order, int n})>>{};
     for (final s in students) {
       final cycleId = s.cycleId;
       final levelId = s.levelId;
       if (cycleId == null || levelId == null) continue;
-      cycles[cycleId] ??= (name: s.cycleName ?? '', order: s.cycleOrder);
+      cycles[cycleId] ??= (
+        name: s.cycleName ?? '',
+        code: s.cycleCode ?? '',
+        order: s.cycleOrder,
+      );
       final byLevel = levels[cycleId] ??= {};
       final known = byLevel[levelId];
       byLevel[levelId] = (
@@ -60,6 +66,7 @@ abstract final class CashierSearch {
         CashierCycle(
           id: entry.key,
           name: entry.value.name,
+          code: entry.value.code,
           order: entry.value.order,
           levels: [
             for (final level in levels[entry.key]!.entries)
