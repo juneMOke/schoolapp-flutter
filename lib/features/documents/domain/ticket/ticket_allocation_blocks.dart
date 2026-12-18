@@ -11,8 +11,8 @@ import 'package:school_app_flutter/features/documents/domain/ticket/ticket_text_
 /// passage au guichet qui règle des frais en dollars et des frais en francs
 /// reste une seule pièce, mais la répartition s'y imprime **en un bloc par
 /// devise de frais réglée** (avenant A7), titré « Répartition · \$ » puis
-/// « Répartition · FC ». Un versement d'une seule devise garde son bloc
-/// unique, sans suffixe : il n'y a rien à distinguer.
+/// « Répartition · FC ». Le suffixe est posé sur chaque bloc, même seul
+/// (arbitrage du 18/12) : le lecteur sait toujours en quelle devise il lit.
 abstract final class TicketAllocationBlocks {
   static void render(TicketSheet sheet, TicketReceiptModel model) {
     // ⚠️ Uniquement quand une ventilation est IMPRIMÉE : sans bloc
@@ -30,13 +30,10 @@ abstract final class TicketAllocationBlocks {
       final code = CurrencyCode.normalize(allocation.currency);
       if (!currencies.contains(code)) currencies.add(code);
     }
-    final split = currencies.length > 1;
-
     for (final currency in currencies) {
-      final title = split
-          ? labels.allocationsByCurrencyLabels[currency] ??
-                labels.allocationsLabel
-          : labels.allocationsLabel;
+      final title =
+          labels.allocationsByCurrencyLabels[currency] ??
+          labels.allocationsLabel;
       lines.add('');
       sheet.emphasised(() => lines.add(TicketCharset.printable(title)));
       // Un filet sous le titre : sans lui, la première ligne se lit comme un

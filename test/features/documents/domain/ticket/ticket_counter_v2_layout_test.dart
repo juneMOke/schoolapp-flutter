@@ -75,7 +75,7 @@ void main() {
       expect(out.indexOf('Frais divers'), greaterThan(francs));
     });
 
-    test('une seule devise garde son bloc sans suffixe', () {
+    test('une seule devise porte aussi son suffixe (arbitrage 18/12)', () {
       final out = paper(
         model(
           tenders: const [
@@ -94,8 +94,8 @@ void main() {
           ],
         ),
       );
-      expect(out, contains('Répartition'));
-      expect(out, isNot(contains('Répartition ·')));
+      expect(out, contains('Répartition · \$'));
+      expect(out, isNot(contains('Répartition · FC')));
     });
   });
 
