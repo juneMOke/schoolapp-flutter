@@ -23,7 +23,7 @@ void main() {
 
   setUp(() async {
     db = await openFullOfflineDb();
-    dao = FinanceLocalDao(db, IdGenerator(const Uuid()));
+    dao = FinanceLocalDao(db, const IdGenerator(Uuid()));
   });
 
   tearDown(() async => db.close());
