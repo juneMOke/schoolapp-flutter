@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/money/currency_code.dart';
+import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 
@@ -41,6 +42,15 @@ class PaymentTenderLocalModel {
   /// descendue d'un serveur plus ancien, n'en sait rien (audit FAC-05).
   final bool cashDayKnown;
 
+  /// L'arrondi déclaré du guichet v2, en centimes de **francs** (avenant A1) ;
+  /// `0` sans conversion et pour tout règlement d'avant la v2 (v204).
+  final int roundingInCents;
+
+  /// Le taux exact en décimal quand six décimales ne le tiennent pas — le
+  /// taux inverse d'un frais en francs réglé en dollars (A2, v205). Il fait
+  /// foi ; [rateMicros] n'en est alors que l'arrondi.
+  final String? rateText;
+
   const PaymentTenderLocalModel({
     required this.id,
     required this.clientUuid,
@@ -52,6 +62,8 @@ class PaymentTenderLocalModel {
     this.cashDay,
     this.afterClosure,
     this.cashDayKnown = false,
+    this.roundingInCents = 0,
+    this.rateText,
   });
 
   /// La ligne d'identité : perçu = imputé, taux 1.
@@ -77,7 +89,13 @@ class PaymentTenderLocalModel {
 
   /// Vrai quand cette ligne ne fait que redire l'imputation.
   bool get isIdentity =>
-      rateMicros == ExchangeRate.scale && currency == pivotCurrency;
+      rateMicros == ExchangeRate.scale &&
+      rateText == null &&
+      currency == pivotCurrency;
+
+  /// Le taux exact : [rateText] s'il est lisible, sinon [rateMicros].
+  DecimalRate get exactRate =>
+      DecimalRate.tryParse(rateText) ?? DecimalRate.fromMicros(rateMicros);
 
   /// Le montant reçu, comme argent.
   Money get amount => Money(amountInCents, currency);
@@ -104,6 +122,8 @@ class PaymentTenderLocalModel {
     'cash_day': cashDay,
     'after_closure': afterClosure == null ? null : (afterClosure! ? 1 : 0),
     'cash_day_known': cashDayKnown ? 1 : 0,
+    'rounding_in_cents': roundingInCents,
+    'rate_text': rateText,
   };
 
   /// Colonnes dont le PULL est autoritaire.
@@ -120,6 +140,10 @@ class PaymentTenderLocalModel {
     'cash_day': cashDay,
     'after_closure': afterClosure == null ? null : (afterClosure! ? 1 : 0),
     'cash_day_known': cashDayKnown ? 1 : 0,
+    'rounding_in_cents': roundingInCents,
+    // Ajouté, jamais effacé : un delta qui le tait (serveur plus ancien, taux
+    // qui tient en micro-unités) ne doit pas perdre le taux exact du poste.
+    if (rateText != null) 'rate_text': rateText,
   };
 
   /// Relit une ligne, y compris écrite par une version antérieure.
@@ -149,6 +173,8 @@ class PaymentTenderLocalModel {
         _ => null,
       },
       cashDayKnown: (m['cash_day_known'] as num?) == 1,
+      roundingInCents: (m['rounding_in_cents'] as num?)?.toInt() ?? 0,
+      rateText: DecimalRate.tryParse(m['rate_text'] as String?)?.toString(),
     );
   }
 }

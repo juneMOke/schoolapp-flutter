@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/finance_offline_enums.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_finance_entities.dart';
@@ -84,6 +87,15 @@ class PaymentLocalModel {
   /// pull ne l'écrit jamais.
   final String? receiptNumberSent;
 
+  /// Guichet v2 (v204) — faits du poste qui a encaissé, envoyés au serveur et
+  /// jamais réécrits par le pull : la référence et l'opérateur d'un mobile
+  /// money (§2.5), le lien du payeur (§2.3), la monnaie rendue en francs
+  /// (§2.2 B, au plus une entrée ; vide sans rendu).
+  final String? externalReference;
+  final String? mobileMoneyOperator;
+  final String? payerRelationship;
+  final List<Money> changeGiven;
+
   const PaymentLocalModel({
     required this.id,
     required this.clientUuid,
@@ -116,7 +128,42 @@ class PaymentLocalModel {
     this.possibleDuplicateOf,
     this.duplicateSignalKnown = false,
     this.receiptNumberSent,
+    this.externalReference,
+    this.mobileMoneyOperator,
+    this.payerRelationship,
+    this.changeGiven = const [],
   });
+
+  /// `change_given` : la forme du fil (`[{amountInCents, currency}]`), `null`
+  /// sans rendu.
+  static String? encodeChangeGiven(List<Money> change) => change.isEmpty
+      ? null
+      : jsonEncode([
+          for (final money in change)
+            {'amountInCents': money.amountInCents, 'currency': money.currency},
+        ]);
+
+  /// Relit `change_given` **sans jamais échouer** : une colonne illisible vaut
+  /// « pas de rendu » plutôt qu'un versement qui disparaît d'une lecture.
+  static List<Money> decodeChangeGiven(Object? raw) {
+    if (raw is! String || raw.isEmpty) return const [];
+    try {
+      final list = jsonDecode(raw);
+      if (list is! List) return const [];
+      return [
+        for (final entry in list)
+          if (entry is Map &&
+              entry['amountInCents'] is num &&
+              entry['currency'] is String)
+            Money.parse(
+              (entry['amountInCents'] as num).toInt(),
+              entry['currency'] as String,
+            ),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
 
   Map<String, Object?> toMap() => {
     'id': id,
@@ -153,6 +200,10 @@ class PaymentLocalModel {
     },
     'possible_duplicate_of': possibleDuplicateOf,
     'receipt_number_sent': receiptNumberSent,
+    'external_reference': externalReference,
+    'mobile_money_operator': mobileMoneyOperator,
+    'payer_relationship': payerRelationship,
+    'change_given': encodeChangeGiven(changeGiven),
   };
 
   /// Colonnes dont le PULL est autoritaire (`openapi_billing_sync`
@@ -259,6 +310,10 @@ class PaymentLocalModel {
         },
         possibleDuplicateOf: m['possible_duplicate_of'] as String?,
         receiptNumberSent: m['receipt_number_sent'] as String?,
+        externalReference: m['external_reference'] as String?,
+        mobileMoneyOperator: m['mobile_money_operator'] as String?,
+        payerRelationship: m['payer_relationship'] as String?,
+        changeGiven: decodeChangeGiven(m['change_given']),
       );
 
   /// [amounts] est **dérivé des imputations**, pas relu d'une colonne : le
