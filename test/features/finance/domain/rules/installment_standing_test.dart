@@ -44,6 +44,13 @@ void main() {
         InstallmentStatus.upcoming,
       );
     });
+    test('seule une tranche du jour : le compte est à jour, pas en retard', () {
+      expect(
+        InstallmentStanding.accountOf([t(8000, 0, due(9, 5))], today),
+        AccountStanding.upToDate,
+      );
+      expect(InstallmentStanding.isDue(t(8000, 0, due(9, 5)), today), isTrue);
+    });
     test('échéance écrite yyyy-MM-dd : lue telle quelle', () {
       expect(InstallmentStanding.daysLate(t(8000, 0, '2026-09-01'), today), 4);
     });
