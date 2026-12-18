@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
@@ -148,29 +149,34 @@ class _FinDashPageState extends State<FinDashPage> {
                               .watch<FinJournalCubit>()
                               .state
                               .page;
-                          return FinDashBanner(
-                            dashboard: state.dashboard,
-                            schoolYear: years?.academicYear.name ?? '',
-                            yearStart: years?.academicYear.startDate,
-                            window: address.window,
-                            view: address.view,
-                            width: width,
-                            showJournal: canJournal,
-                            journalCount:
-                                state.dashboard?.journalCount ??
-                                journal?.countOf(FinJournalStatus.all),
-                            onWindow: (FinDashWindow w) => _apply(
-                              address.copyWith(window: w, pageIndex: 0),
+                          // À l'arrivée (M1), le bandeau monte en fondu
+                          // pendant que ses chiffres défilent.
+                          return DashboardArrival(
+                            index: 0,
+                            child: FinDashBanner(
+                              dashboard: state.dashboard,
+                              schoolYear: years?.academicYear.name ?? '',
+                              yearStart: years?.academicYear.startDate,
+                              window: address.window,
+                              view: address.view,
+                              width: width,
+                              showJournal: canJournal,
+                              journalCount:
+                                  state.dashboard?.journalCount ??
+                                  journal?.countOf(FinJournalStatus.all),
+                              onWindow: (FinDashWindow w) => _apply(
+                                address.copyWith(window: w, pageIndex: 0),
+                              ),
+                              onView: (v) => _apply(address.copyWith(view: v)),
+                              onTill: (currency) {
+                                if (!canJournal) return;
+                                _apply(FinDashTargets.till(address, currency));
+                              },
+                              onMobileMoney: () {
+                                if (!canJournal) return;
+                                _apply(FinDashTargets.mobileMoney(address));
+                              },
                             ),
-                            onView: (v) => _apply(address.copyWith(view: v)),
-                            onTill: (currency) {
-                              if (!canJournal) return;
-                              _apply(FinDashTargets.till(address, currency));
-                            },
-                            onMobileMoney: () {
-                              if (!canJournal) return;
-                              _apply(FinDashTargets.mobileMoney(address));
-                            },
                           );
                         },
                       ),

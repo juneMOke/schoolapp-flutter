@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/charts/bar_chart_item.dart';
 import 'package:school_app_flutter/core/components/charts/cycle_bar_chart.dart';
 import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -134,6 +135,7 @@ class FinDashRhythmCard extends StatelessWidget {
                   valueLabelFormatter: (v) =>
                       MoneyFormat.compact(Money((v * 100).round(), currency)),
                   onBarTap: (i) => onBar(points[i]),
+                  barStagger: AppMotion.dashBarStagger,
                 ),
               ),
           ],

@@ -10,6 +10,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dashboard.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_labels.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/banner/fin_dash_tile.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/banner/fin_dash_tile_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les quatre tuiles du bandeau (R1) : caisse dollars, caisse francs, mobile
@@ -91,6 +92,7 @@ class FinDashTiles extends StatelessWidget {
       ],
       detail: mmDetail,
       onTap: d == null ? null : onMobileMoney,
+      restArrow: true,
       semanticsLabel: l10n.finDashTileA11y(
         l10n.finDashMobileMoney,
         FinDashLabels.amounts(mmAmounts, l10n),

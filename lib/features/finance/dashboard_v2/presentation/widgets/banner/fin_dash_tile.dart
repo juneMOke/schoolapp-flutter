@@ -4,9 +4,11 @@ import 'package:school_app_flutter/core/components/motion/et_count_up.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/banner/fin_dash_tile_parts.dart';
 
 /// Une ligne chiffrée d'une tuile : la valeur, comptée depuis 0 (M1).
 class FinDashTileValue {
@@ -39,6 +41,10 @@ class FinDashTile extends StatefulWidget {
   final VoidCallback? onTap;
   final String semanticsLabel;
 
+  /// La flèche se voit au repos (mobile money, qui mène à une autre page) ;
+  /// sinon elle n'apparaît qu'au survol, et jamais au doigt (M2).
+  final bool restArrow;
+
   const FinDashTile({
     super.key,
     required this.icon,
@@ -50,6 +56,7 @@ class FinDashTile extends StatefulWidget {
     this.trend,
     this.tag,
     this.onTap,
+    this.restArrow = false,
   });
 
   @override
@@ -63,7 +70,9 @@ class _FinDashTileState extends State<FinDashTile> {
   Widget build(BuildContext context) {
     final motion = DashboardMotion.of(context);
     final still = MediaQuery.disableAnimationsOf(context);
-    final lift = _hover && widget.onTap != null && !still;
+    final hovered = _hover && widget.onTap != null;
+    final lift = hovered && !still;
+    final arrow = widget.restArrow || hovered;
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.kubaBannerOnMuted,
     );
@@ -95,7 +104,7 @@ class _FinDashTileState extends State<FinDashTile> {
                   style: muted,
                 ),
               ),
-              if (widget.tag case final tag?) _Tag(tag: tag),
+              if (widget.tag case final tag?) FinDashTileTagPill(tag: tag),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -132,16 +141,24 @@ class _FinDashTileState extends State<FinDashTile> {
                 ),
               ),
               if (widget.onTap != null)
-                AnimatedSlide(
-                  offset: Offset(
-                    lift ? AppDimensions.finDashTileArrowSlide / 16 : 0,
-                    0,
-                  ),
-                  duration: AppMotion.standard,
-                  child: const Icon(
-                    Icons.arrow_forward_rounded,
-                    size: AppDimensions.detailMiniIconSize,
-                    color: AppColors.kubaBannerOnMuted,
+                AnimatedOpacity(
+                  opacity: arrow ? 1 : 0,
+                  duration: still ? Duration.zero : AppMotion.medium,
+                  child: AnimatedSlide(
+                    offset: Offset(
+                      lift || widget.restArrow
+                          ? 0
+                          : -AppDimensions.finDashTileArrowSlide /
+                                AppDimensions.detailMiniIconSize,
+                      0,
+                    ),
+                    duration: still ? Duration.zero : AppMotion.medium,
+                    curve: AppMotion.easeOut,
+                    child: const Icon(
+                      Icons.arrow_forward_rounded,
+                      size: AppDimensions.detailMiniIconSize,
+                      color: AppColors.kubaBannerOnMuted,
+                    ),
                   ),
                 ),
             ],
@@ -162,9 +179,12 @@ class _FinDashTileState extends State<FinDashTile> {
         minHeight: AppDimensions.finDashTileMinHeight,
       ),
       decoration: BoxDecoration(
-        color: AppColors.kubaBannerTile,
+        color: hovered
+            ? AppColors.kubaBannerTileHover
+            : AppColors.kubaBannerTile,
         borderRadius: AppRadius.brMd,
         border: Border.all(color: AppColors.calendarBannerTileBorder),
+        boxShadow: hovered ? AppElevation.shadowRaised : null,
       ),
       child: Stack(
         children: [
@@ -199,79 +219,6 @@ class _FinDashTileState extends State<FinDashTile> {
           behavior: HitTestBehavior.opaque,
           onTap: widget.onTap,
           child: tile,
-        ),
-      ),
-    );
-  }
-}
-
-class _Tag extends StatelessWidget {
-  final FinDashTileTag tag;
-
-  const _Tag({required this.tag});
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(color: tag.fill, borderRadius: AppRadius.brPill),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs / 2,
-      ),
-      child: Text(
-        tag.text,
-        style: AppTypography.labelSmall.copyWith(color: tag.ink),
-      ),
-    ),
-  );
-}
-
-/// La tendance d'une caisse (« ↗ +19 % ») sur le bandeau.
-class FinDashTrendPill extends StatelessWidget {
-  final int percent;
-  final String text;
-
-  const FinDashTrendPill({
-    super.key,
-    required this.percent,
-    required this.text,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final up = percent >= 0;
-    final ink = up
-        ? AppColors.finDashTrendUpInk
-        : AppColors.finDashTrendDownInk;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: up
-            ? AppColors.finDashTrendUpFill
-            : AppColors.finDashTrendDownFill,
-        borderRadius: AppRadius.brPill,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: AppSpacing.xs / 2,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              up ? Icons.trending_up_rounded : Icons.trending_down_rounded,
-              size: AppDimensions.detailMiniIconSize,
-              color: ink,
-            ),
-            const SizedBox(width: AppSpacing.xs),
-            Text(
-              text,
-              style: AppTypography.labelSmall.copyWith(
-                color: ink,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
         ),
       ),
     );
