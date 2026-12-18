@@ -17,26 +17,23 @@ class FinDashFeeItemsPanel extends StatelessWidget {
   final List<FinFeeItemShare> items;
   final ValueChanged<FinFeeItemShare> onItem;
 
+  /// La couleur de chaque rubrique, commune aux deux caisses
+  /// ([FinDashLook.feeItemColors]).
+  final Map<String, Color> colors;
+
   const FinDashFeeItemsPanel({
     super.key,
     required this.currency,
     required this.items,
     required this.onItem,
+    this.colors = const {},
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final word = FinDashLabels.currencyWord(currency, l10n);
-    // Par montant décroissant, la part non ventilée toujours en dernier
-    // (avenant C6) : c'est un reste, pas une rubrique.
-    final sorted = [...items]
-      ..sort((a, b) {
-        if (a.isUnallocated != b.isUnallocated) {
-          return a.isUnallocated ? 1 : -1;
-        }
-        return b.amount.amountInCents.compareTo(a.amount.amountInCents);
-      });
+    final sorted = FinDashLook.sortedShares(items);
     return ResultsPanel(
       icon: Icons.layers_outlined,
       tone: FinDashLook.ink(currency),
@@ -67,7 +64,7 @@ class FinDashFeeItemsPanel extends StatelessWidget {
                       formatCount(item.studentCount),
                     ),
                     fraction: item.sharePercent / 100,
-                    color: FinDashLook.feeItem(i),
+                    color: colors[item.feeItemId] ?? FinDashLook.feeItem(i),
                     onTap: item.isUnallocated ? null : () => onItem(item),
                   ),
               ],

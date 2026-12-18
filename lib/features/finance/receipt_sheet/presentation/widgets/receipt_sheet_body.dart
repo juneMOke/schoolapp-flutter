@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
@@ -208,15 +209,15 @@ class _Student extends StatelessWidget {
     final muted = AppTypography.bodySmall.copyWith(color: AppColors.textMuted);
     final info = Row(
       children: [
-        CircleAvatar(
-          radius: AppDimensions.finDashAvatar / 2 + AppSpacing.xs,
-          backgroundColor: FinDashLook.avatar(m.studentName),
-          child: Text(
-            FinDashLook.initials(m.studentName),
-            style: AppTypography.titleSmall.copyWith(
-              color: AppColors.blancCasse,
-            ),
-          ),
+        // La même teinte d'identité que sa ligne du journal.
+        PersonAvatar(
+          firstName: m.firstName ?? '',
+          lastName: (m.firstName ?? m.lastName) == null
+              ? m.studentName
+              : m.lastName ?? '',
+          personId: m.studentId ?? m.studentName,
+          studentPhotoOf: m.studentId,
+          size: AppDimensions.finDashAvatar + 2 * AppSpacing.xs,
         ),
         const SizedBox(width: AppSpacing.md),
         Expanded(

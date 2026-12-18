@@ -23537,6 +23537,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String finDashCollectedByShort(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String finDashCardPaidAt(String day, String time) {
+    return 'paid $day $time';
+  }
+
+  @override
+  String get finDashExportPdfBusy => 'PDF…';
+
+  @override
+  String get finDashExportPdfDone => 'PDF ready';
+
+  @override
+  String get finDashExportExcelBusy => 'Excel…';
+
+  @override
+  String get finDashExportExcelDone => 'Excel ready';
+
+  @override
   String get finDashJournalEmpty =>
       'No receipt matches these filters in the period.';
 

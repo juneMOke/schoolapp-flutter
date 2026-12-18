@@ -12871,6 +12871,29 @@
       }
     }
   },
+  "finDashCollectedByShort": "par {name}",
+  "@finDashCollectedByShort": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCardPaidAt": "perçu {day} {time}",
+  "@finDashCardPaidAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashExportPdfBusy": "PDF…",
+  "finDashExportPdfDone": "PDF prêt",
+  "finDashExportExcelBusy": "Excel…",
+  "finDashExportExcelDone": "Excel prêt",
   "finDashJournalEmpty": "Aucun reçu ne correspond à ces filtres sur la période.",
   "finDashJournalEmptyCancelled": "Aucune annulation sur la période : tous les reçus sont valides.",
   "finDashJournalEmptyAll": "Aucun reçu sur la période.",

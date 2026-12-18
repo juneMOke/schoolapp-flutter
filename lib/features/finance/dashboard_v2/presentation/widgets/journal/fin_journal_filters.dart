@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
@@ -34,66 +35,87 @@ class FinJournalFilters extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final classroom = filter.classroomId;
     final feeItem = filter.feeItemId ?? filter.feeCode;
-    return Wrap(
-      spacing: AppSpacing.md,
-      runSpacing: AppSpacing.sm,
-      crossAxisAlignment: WrapCrossAlignment.end,
-      children: [
-        ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: AppDimensions.finDashSearchMinWidth,
-            maxWidth: AppDimensions.finDashSearchMinWidth * 1.5,
-          ),
-          child: FinJournalSearch(
-            query: filter.query,
-            onChanged: (q) => onChanged(filter.copyWith(query: q)),
-          ),
-        ),
-        _select(
-          label: l10n.finDashFilterCurrency,
-          value: filter.currency ?? _all,
-          items: [
-            EteeloSelectItem(value: _all, label: l10n.finDashFilterAll),
-            for (final c in const ['USD', 'CDF'])
-              EteeloSelectItem(value: c, label: FinDashLabels.till(c, l10n)),
-          ],
-          onSelected: (v) => onChanged(filter.copyWith(currency: v)),
-        ),
-        _select(
-          label: l10n.finDashFilterClassroom,
-          value: classroom ?? _all,
-          items: [
-            EteeloSelectItem(value: _all, label: l10n.finDashFilterAll),
-            for (final c in classrooms)
-              EteeloSelectItem(value: c.value, label: c.label),
-            if (classroom != null &&
-                classroom != FinJournalFilter.unassignedClassroom &&
-                !classrooms.any((c) => c.value == classroom))
-              EteeloSelectItem(
-                value: classroom,
-                label: l10n.finDashUnknownValue,
-              ),
-            EteeloSelectItem(
-              value: FinJournalFilter.unassignedClassroom,
-              label: l10n.finDashUnassigned,
-            ),
-          ],
-          onSelected: (v) => onChanged(filter.copyWith(classroomId: v)),
-        ),
-        _select(
-          label: l10n.finDashFilterFeeItem,
-          value: feeItem ?? _all,
-          items: [
-            EteeloSelectItem(value: _all, label: l10n.finDashFilterAll),
-            for (final f in feeItems)
-              EteeloSelectItem(value: f.value, label: f.label),
-            if (feeItem != null && !feeItems.any((f) => f.value == feeItem))
-              EteeloSelectItem(value: feeItem, label: feeItem),
-          ],
-          onSelected: (v) =>
-              onChanged(filter.copyWith(feeItemId: v, feeCode: null)),
+    final search = FinJournalSearch(
+      query: filter.query,
+      onChanged: (q) => onChanged(filter.copyWith(query: q)),
+    );
+    final currency = _select(
+      label: l10n.finDashFilterCurrency,
+      value: filter.currency ?? _all,
+      items: [
+        EteeloSelectItem(value: _all, label: l10n.finDashFilterAll),
+        for (final c in const ['USD', 'CDF'])
+          EteeloSelectItem(value: c, label: FinDashLabels.till(c, l10n)),
+      ],
+      onSelected: (v) => onChanged(filter.copyWith(currency: v)),
+    );
+    final room = _select(
+      label: l10n.finDashFilterClassroom,
+      value: classroom ?? _all,
+      items: [
+        EteeloSelectItem(value: _all, label: l10n.finDashFilterAll),
+        for (final c in classrooms)
+          EteeloSelectItem(value: c.value, label: c.label),
+        if (classroom != null &&
+            classroom != FinJournalFilter.unassignedClassroom &&
+            !classrooms.any((c) => c.value == classroom))
+          EteeloSelectItem(value: classroom, label: l10n.finDashUnknownValue),
+        EteeloSelectItem(
+          value: FinJournalFilter.unassignedClassroom,
+          label: l10n.finDashUnassigned,
         ),
       ],
+      onSelected: (v) => onChanged(filter.copyWith(classroomId: v)),
+    );
+    final fee = _select(
+      label: l10n.finDashFilterFeeItem,
+      value: feeItem ?? _all,
+      items: [
+        EteeloSelectItem(value: _all, label: l10n.finDashFilterAll),
+        for (final f in feeItems)
+          EteeloSelectItem(value: f.value, label: f.label),
+        if (feeItem != null && !feeItems.any((f) => f.value == feeItem))
+          EteeloSelectItem(value: feeItem, label: feeItem),
+      ],
+      onSelected: (v) =>
+          onChanged(filter.copyWith(feeItemId: v, feeCode: null)),
+    );
+    const gap = SizedBox(width: AppSpacing.md, height: AppSpacing.sm);
+    // Une ligne pleine dès 760 (maquette 14) : la recherche plus large, puis
+    // Devise, Classe et Rubrique jusqu'au bord. Dessous (maquette 22) : la
+    // recherche, Devise et Classe côte à côte, Rubrique.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth >= AppBreakpoints.detailCompactMax) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(flex: AppDimensions.finDashSearchFlex, child: search),
+              for (final field in [currency, room, fee]) ...[
+                gap,
+                Expanded(flex: AppDimensions.finDashFilterFlex, child: field),
+              ],
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            search,
+            gap,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(child: currency),
+                gap,
+                Expanded(child: room),
+              ],
+            ),
+            gap,
+            fee,
+          ],
+        );
+      },
     );
   }
 
@@ -102,16 +124,10 @@ class FinJournalFilters extends StatelessWidget {
     required String value,
     required List<EteeloSelectItem<String>> items,
     required ValueChanged<String?> onSelected,
-  }) => ConstrainedBox(
-    constraints: const BoxConstraints(
-      minWidth: AppDimensions.finDashFilterMinWidth,
-      maxWidth: AppDimensions.finDashFilterMinWidth * 1.4,
-    ),
-    child: EteeloSelectInput<String>(
-      label: label,
-      value: value,
-      items: items,
-      onChanged: (v) => onSelected(v == null || v == _all ? null : v),
-    ),
+  }) => EteeloSelectInput<String>(
+    label: label,
+    value: value,
+    items: items,
+    onChanged: (v) => onSelected(v == null || v == _all ? null : v),
   );
 }

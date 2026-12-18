@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -6,14 +7,35 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_journal_line.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_labels.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_look.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// « Inscription · soldé » / « Fournitures · acompte » (D4).
+/// L'éclat d'une ligne à la fermeture de son reçu (M6) : bleu, ou rouge si
+/// le versement vient d'y être annulé (M8). Chaque éclat est un nouvel
+/// objet : il sert lui-même de déclencheur.
+class FinLineFlash {
+  final String paymentId;
+  final bool cancelled;
+
+  FinLineFlash({required this.paymentId, required this.cancelled});
+
+  Color get color => cancelled ? AppColors.finDashCancel : AppColors.info;
+
+  /// La couleur pour [line], `null` si l'éclat n'est pas le sien.
+  Color? colorFor(FinJournalLine line) =>
+      line.paymentId == paymentId ? color : null;
+}
+
+/// « Inscription · soldé » / « Fournitures · acompte » (D4) : le fond et
+/// l'encre disent le statut, la pastille carrée la rubrique.
 class FinFeePill extends StatelessWidget {
   final FinJournalFeeItem item;
 
-  const FinFeePill({super.key, required this.item});
+  /// La couleur de la rubrique ; `null` : l'encre du statut.
+  final Color? dot;
+
+  const FinFeePill({super.key, required this.item, this.dot});
 
   @override
   Widget build(BuildContext context) {
@@ -47,19 +69,24 @@ class FinFeePill extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: AppSpacing.tight,
-              height: AppSpacing.tight,
+              width: AppDimensions.finDashPillDot,
+              height: AppDimensions.finDashPillDot,
               decoration: BoxDecoration(
-                color: ink,
-                borderRadius: AppRadius.brSm,
+                color: dot ?? ink,
+                borderRadius: BorderRadius.circular(
+                  AppDimensions.finDashPillDotRadius,
+                ),
               ),
             ),
-            const SizedBox(width: AppSpacing.xs),
+            const SizedBox(width: AppSpacing.tight),
             Flexible(
               child: Text(
                 text,
                 overflow: TextOverflow.ellipsis,
-                style: AppTypography.labelSmall.copyWith(color: ink),
+                style: AppTypography.labelSmall.copyWith(
+                  color: ink,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],
@@ -69,45 +96,62 @@ class FinFeePill extends StatelessWidget {
   }
 }
 
-/// Les étiquettes « Réglé » d'une ligne.
+/// Les étiquettes « Réglé » d'une ligne, côte à côte tant qu'elles tiennent.
 class FinFeePills extends StatelessWidget {
   final FinJournalLine line;
   final WrapAlignment alignment;
+
+  /// La couleur de chaque rubrique ([FinDashLook.feeItemColors]).
+  final Map<String, Color> colors;
 
   const FinFeePills({
     super.key,
     required this.line,
     this.alignment = WrapAlignment.start,
+    this.colors = const {},
   });
 
   @override
   Widget build(BuildContext context) => Wrap(
     alignment: alignment,
-    spacing: AppSpacing.xs,
+    spacing: AppSpacing.tight,
     runSpacing: AppSpacing.xs,
-    children: [for (final f in line.feeItems) FinFeePill(item: f)],
+    children: [
+      for (final f in line.feeItems)
+        FinFeePill(item: f, dot: colors[f.feeItemId]),
+    ],
   );
 }
 
-/// L'initiale ronde d'un élève.
-class FinAvatar extends StatelessWidget {
-  final String name;
+/// L'avatar d'un élève : sa teinte d'identité, comme partout (PersonAvatar).
+class FinLineAvatar extends StatelessWidget {
+  final FinJournalLine line;
+  final double size;
 
-  const FinAvatar({super.key, required this.name});
+  const FinLineAvatar({
+    super.key,
+    required this.line,
+    this.size = AppDimensions.finDashRowAvatar,
+  });
 
   @override
-  Widget build(BuildContext context) => CircleAvatar(
-    radius: AppDimensions.finDashAvatar / 2,
-    backgroundColor: FinDashLook.avatar(name),
-    child: Text(
-      FinDashLook.initials(name),
-      style: AppTypography.labelLarge.copyWith(color: AppColors.blancCasse),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final first = line.firstName;
+    final last = line.lastName;
+    final named = (first?.isNotEmpty ?? false) || (last?.isNotEmpty ?? false);
+    return PersonAvatar(
+      firstName: named ? first ?? '' : '',
+      lastName: named ? last ?? '' : line.displayName,
+      personId: line.studentId ?? line.displayName,
+      studentPhotoOf: line.studentId,
+      size: size,
+    );
+  }
 }
 
-/// Le montant perçu, barré si le reçu est annulé ; le moyen dessous quand ce
-/// n'est pas des espèces.
+/// Le montant perçu, barré si le reçu est annulé ; dessous, le moyen quand
+/// ce n'est pas des espèces (téléphone, violet), la conversion (ocre) ou
+/// « Annulé ».
 class FinLineAmount extends StatelessWidget {
   final FinJournalLine line;
   final CrossAxisAlignment alignment;
@@ -123,58 +167,59 @@ class FinLineAmount extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final cancelled = line.isCancelled;
     final op = line.mobileMoneyOperator;
+    final small = AppTypography.labelSmall.copyWith(
+      fontWeight: FontWeight.w600,
+    );
     return Column(
       crossAxisAlignment: alignment,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          MoneyFormat.compact(line.amount),
-          style: AppTypography.titleSmall.copyWith(
-            color: cancelled
-                ? AppColors.textMuted
-                : FinDashLook.ink(line.amount.currency),
-            decoration: cancelled ? TextDecoration.lineThrough : null,
-            fontFeatures: const [FontFeature.tabularFigures()],
+        // Un montant ne se coupe jamais : serré, il rapetisse.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            MoneyFormat.compact(line.amount),
+            style: AppTypography.titleSmall.copyWith(
+              color: cancelled
+                  ? AppColors.textMuted
+                  : FinDashLook.ink(line.amount.currency),
+              fontWeight: FontWeight.w700,
+              decoration: cancelled ? TextDecoration.lineThrough : null,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
           ),
         ),
         if (line.method == FinPaymentMethod.mobileMoney)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.phone_android_rounded,
+                size: AppDimensions.finDashMethodIcon,
+                color: AppColors.finDashMm,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Flexible(
+                child: Text(
+                  l10n.finDashOperatorName(op?.wire ?? ''),
+                  overflow: TextOverflow.ellipsis,
+                  style: small.copyWith(color: AppColors.finDashMm),
+                ),
+              ),
+            ],
+          ),
+        if (line.isConverted && line.rate != null)
           Text(
-            l10n.finDashOperatorName(op?.wire ?? ''),
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.finDashMm,
-            ),
+            l10n.finDashConverted(FinDashLabels.rate(line.rate!)),
+            textAlign: TextAlign.end,
+            style: small.copyWith(color: AppColors.finDashPartialInk),
           ),
         if (cancelled)
           Text(
             l10n.finDashCancelledTag,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.finDashCancel,
-            ),
+            style: small.copyWith(color: AppColors.finDashCancel),
           ),
       ],
     );
   }
-}
-
-/// L'œil qui ouvre la fiche (I6) ; il s'emplit de bleu au survol (M9).
-class FinEyeButton extends StatelessWidget {
-  final String tooltip;
-  final VoidCallback? onPressed;
-
-  const FinEyeButton({super.key, required this.tooltip, this.onPressed});
-
-  @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: tooltip,
-    onPressed: onPressed,
-    style: IconButton.styleFrom(
-      backgroundColor: AppColors.finDashUsdWash,
-      foregroundColor: AppColors.bleuArdoise,
-      hoverColor: AppColors.bleuArdoise.withValues(alpha: 0.9),
-      highlightColor: AppColors.bleuArdoise,
-      shape: const RoundedRectangleBorder(borderRadius: AppRadius.brMd),
-      minimumSize: const Size.square(AppDimensions.minTouchTarget),
-    ),
-    icon: const Icon(Icons.visibility_outlined),
-  );
 }

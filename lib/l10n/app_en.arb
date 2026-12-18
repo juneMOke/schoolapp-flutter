@@ -12787,6 +12787,29 @@
       }
     }
   },
+  "finDashCollectedByShort": "by {name}",
+  "@finDashCollectedByShort": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCardPaidAt": "paid {day} {time}",
+  "@finDashCardPaidAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashExportPdfBusy": "PDF…",
+  "finDashExportPdfDone": "PDF ready",
+  "finDashExportExcelBusy": "Excel…",
+  "finDashExportExcelDone": "Excel ready",
   "finDashJournalEmpty": "No receipt matches these filters in the period.",
   "finDashJournalEmptyCancelled": "No cancellation in the period: all receipts are valid.",
   "finDashJournalEmptyAll": "No receipt in the period.",

@@ -9,7 +9,9 @@ import 'package:school_app_flutter/features/finance/dashboard_v2/domain/reposito
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/bloc/fin_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/bloc/fin_journal_cubit.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_address.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_look.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_v1_correction.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/journal/fin_journal_bits.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/receipt_from_journal_line.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/pages/fin_dash_targets.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/journal/fin_journal_export.dart';
@@ -44,9 +46,9 @@ class FinDashBody extends StatefulWidget {
 }
 
 class _FinDashBodyState extends State<FinDashBody> {
-  /// M8 : la ligne annulée clignote en rouge à la fermeture de la fiche.
-  String? _flashId;
-  Object? _flashTrigger;
+  /// M6 : à la fermeture de la fiche, la ligne reçoit un éclat, rouge si
+  /// le versement vient d'y être annulé (M8).
+  FinLineFlash? _flash;
 
   FinDashAddress get _a => widget.address;
 
@@ -68,11 +70,14 @@ class _FinDashBodyState extends State<FinDashBody> {
       model: model,
       onCorrect: finDashV1Correction(context, model),
     );
-    if (!mounted || !result.cancelled) return;
-    setState(() {
-      _flashId = line.paymentId;
-      _flashTrigger = Object();
-    });
+    if (!mounted) return;
+    setState(
+      () => _flash = FinLineFlash(
+        paymentId: line.paymentId,
+        cancelled: result.cancelled,
+      ),
+    );
+    if (!result.cancelled) return;
     // La photo du serveur ne sait l'annulation qu'après la synchronisation :
     // on relit quand même, la ligne passera « Annulé » dès qu'il l'aura.
     await widget.onReload();
@@ -92,6 +97,11 @@ class _FinDashBodyState extends State<FinDashBody> {
 
   @override
   Widget build(BuildContext context) {
+    final feeColors = FinDashLook.feeItemColors(
+      context.select<FinDashboardCubit, Map<String, List<FinFeeItemShare>>>(
+        (c) => c.state.dashboard?.byFeeItem ?? const {},
+      ),
+    );
     if (_a.view == FinDashView.journal && widget.canJournal) {
       final classrooms = context
           .select<RecoveryCatalogCubit, List<FinFilterOption>>(
@@ -106,8 +116,8 @@ class _FinDashBodyState extends State<FinDashBody> {
         filter: _a.filter,
         classrooms: classrooms,
         feeItems: feeItems,
-        flashPaymentId: _flashId,
-        flashTrigger: _flashTrigger,
+        feeColors: feeColors,
+        flash: _flash,
         actions: FinJournalActions(
           onFilter: (f) => _go(_a.copyWith(filter: f, pageIndex: 0)),
           onPage: (p) => _go(_a.copyWith(pageIndex: p)),
@@ -125,6 +135,7 @@ class _FinDashBodyState extends State<FinDashBody> {
     }
     return FinDashOverviewTab(
       width: widget.width,
+      flash: _flash,
       actions: FinDashOverviewActions(
         onRetry: widget.onReload,
         onSchoolYear: () => _go(_a.copyWith(window: FinDashWindow.schoolYear)),

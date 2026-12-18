@@ -36057,6 +36057,42 @@ abstract class AppLocalizations {
   /// **'collected by {name}'**
   String finDashCollectedBy(String name);
 
+  /// No description provided for @finDashCollectedByShort.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String finDashCollectedByShort(String name);
+
+  /// No description provided for @finDashCardPaidAt.
+  ///
+  /// In en, this message translates to:
+  /// **'paid {day} {time}'**
+  String finDashCardPaidAt(String day, String time);
+
+  /// No description provided for @finDashExportPdfBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF…'**
+  String get finDashExportPdfBusy;
+
+  /// No description provided for @finDashExportPdfDone.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF ready'**
+  String get finDashExportPdfDone;
+
+  /// No description provided for @finDashExportExcelBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel…'**
+  String get finDashExportExcelBusy;
+
+  /// No description provided for @finDashExportExcelDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel ready'**
+  String get finDashExportExcelDone;
+
   /// No description provided for @finDashJournalEmpty.
   ///
   /// In en, this message translates to:

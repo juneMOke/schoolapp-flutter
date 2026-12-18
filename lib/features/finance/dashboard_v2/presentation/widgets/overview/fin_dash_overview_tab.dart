@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_scroll_reveal.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/core/components/states/dashboard_offline_note.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -13,6 +15,8 @@ import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_journal_line.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/bloc/fin_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_labels.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_look.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/journal/fin_journal_bits.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_fee_items_panel.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_highlights_panel.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_latest_panel.dart';
@@ -48,15 +52,31 @@ class FinDashOverviewActions {
 }
 
 /// Blocs B à D, sous le bandeau.
-class FinDashOverviewTab extends StatelessWidget {
+class FinDashOverviewTab extends StatefulWidget {
   final double width;
   final FinDashOverviewActions actions;
+
+  /// L'éclat de la ligne dont on vient de fermer le reçu (M6).
+  final FinLineFlash? flash;
 
   const FinDashOverviewTab({
     super.key,
     required this.width,
     required this.actions,
+    this.flash,
   });
+
+  @override
+  State<FinDashOverviewTab> createState() => _FinDashOverviewTabState();
+}
+
+class _FinDashOverviewTabState extends State<FinDashOverviewTab> {
+  /// Les fantômes ont été vus : les panneaux qui les remplacent attendent
+  /// que le bandeau ait presque fini de compter (M1).
+  bool _sawLoading = false;
+
+  double get width => widget.width;
+  FinDashOverviewActions get actions => widget.actions;
 
   @override
   Widget build(BuildContext context) {
@@ -65,6 +85,7 @@ class FinDashOverviewTab extends StatelessWidget {
       builder: (context, state) {
         final d = state.dashboard;
         if (d == null) {
+          _sawLoading = true;
           final failure = state.failure;
           if (failure != null) {
             return FinDashResultsErrorState(
@@ -83,6 +104,7 @@ class FinDashOverviewTab extends StatelessWidget {
           );
         }
         final wide = width >= AppBreakpoints.sideBySideMin;
+        final feeColors = FinDashLook.feeItemColors(d.byFeeItem);
         final panels = <Widget>[
           FinDashToProcessPanel(
             toProcess: d.toProcess,
@@ -103,6 +125,7 @@ class FinDashOverviewTab extends StatelessWidget {
                   currency: c,
                   items: d.byFeeItem[c] ?? const [],
                   onItem: (item) => actions.onFeeItem(c, item),
+                  colors: feeColors,
                 ),
             ],
           ),
@@ -121,11 +144,13 @@ class FinDashOverviewTab extends StatelessWidget {
             FinDashLatestPanel(
               lines: d.latest,
               width: width,
+              feeColors: feeColors,
+              flash: widget.flash,
               onJournal: actions.onJournal,
               onLine: actions.onLine,
             ),
         ];
-        return Column(
+        final column = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (d.fromCache) ...[
@@ -138,9 +163,18 @@ class FinDashOverviewTab extends StatelessWidget {
             ],
             for (final (i, p) in panels.indexed) ...[
               if (i > 0) const SizedBox(height: AppSpacing.sectionGap),
-              DashboardArrival(index: i, child: p),
+              // Un panneau atteint en défilant entre sous les yeux : ses
+              // chiffres et ses barres partent de zéro à ce moment-là.
+              EteeloScrollReveal(index: i, child: p),
             ],
           ],
+        );
+        if (!_sawLoading) return column;
+        return DashboardMotionScope(
+          motion: DashboardMotion.of(
+            context,
+          ).copyWith(panelLead: AppMotion.dashArrivalLead),
+          child: column,
         );
       },
     );
