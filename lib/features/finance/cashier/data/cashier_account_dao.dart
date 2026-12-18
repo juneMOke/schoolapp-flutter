@@ -1,0 +1,130 @@
+import 'package:school_app_flutter/features/finance/offline/data/local/payment_in_force_sql.dart';
+import 'package:sqflite_common/sqlite_api.dart';
+
+/// Une créance du compte, telle que la tablette la connaît.
+typedef AccountChargeRow = ({
+  String id,
+  String? feeItemId,
+  String? feeItemName,
+  String feeCode,
+  String label,
+  String currency,
+  int expectedCents,
+  int paidCents,
+  String? dueAt,
+  int? rank,
+  int sortOrder,
+});
+
+/// Le compte d'un élève, lu sur la tablette : ses créances de l'année avec
+/// le payé en cours, son tuteur, les lignes et les numéros de ses reçus.
+class CashierAccountDao {
+  final Database _db;
+
+  const CashierAccountDao(this._db);
+
+  Future<List<AccountChargeRow>> chargesOf(
+    String studentId,
+    String yearId,
+  ) async {
+    final rows = await _db.rawQuery(
+      '''
+      SELECT sc.id, sc.fee_item_id, fi.name AS fee_item_name,
+             COALESCE(fi.sort_order, 0) AS sort_order,
+             sc.fee_code, sc.label, sc.currency, sc.due_at,
+             sc.installment_rank,
+             sc.expected_amount_in_cents AS expected,
+             sc.amount_paid_in_cents
+               + ${PaymentInForceSql.pendingPaidForCharge('sc')} AS paid
+        FROM student_charges sc
+        LEFT JOIN ref_fee_items fi ON fi.id = sc.fee_item_id
+       WHERE sc.student_id = ?
+         AND (sc.academic_year_id = ? OR sc.academic_year_id IS NULL)
+         AND sc.status <> 'CANCELLED'
+       ORDER BY sort_order, sc.fee_code, (sc.due_at IS NULL), sc.due_at,
+                sc.installment_rank, sc.id
+      ''',
+      [studentId, yearId],
+    );
+    return [
+      for (final r in rows)
+        (
+          id: r['id'] as String,
+          feeItemId: r['fee_item_id'] as String?,
+          feeItemName: r['fee_item_name'] as String?,
+          feeCode: r['fee_code'] as String,
+          label: r['label'] as String,
+          currency: r['currency'] as String,
+          expectedCents: (r['expected'] as int?) ?? 0,
+          paidCents: (r['paid'] as int?) ?? 0,
+          dueAt: r['due_at'] as String?,
+          rank: r['installment_rank'] as int?,
+          sortOrder: (r['sort_order'] as int?) ?? 0,
+        ),
+    ];
+  }
+
+  /// Le tuteur principal : nom composé à part, téléphone.
+  Future<
+    ({String? lastName, String? surname, String? firstName, String? phone})?
+  >
+  guardianOf(String studentId) async {
+    final rows = await _db.rawQuery(
+      '''
+      SELECT p.last_name, p.surname, p.first_name, p.phone_number
+        FROM student_parent sp JOIN parents p ON p.id = sp.parent_id
+       WHERE sp.student_id = ?
+       ORDER BY sp.primary_guardian DESC, p.last_name, p.first_name
+       LIMIT 1
+      ''',
+      [studentId],
+    );
+    if (rows.isEmpty) return null;
+    final r = rows.first;
+    return (
+      lastName: r['last_name'] as String?,
+      surname: r['surname'] as String?,
+      firstName: r['first_name'] as String?,
+      phone: r['phone_number'] as String?,
+    );
+  }
+
+  /// Les créances réglées par chaque versement, sans les transferts d'une
+  /// correction de niveau ni les reports d'une révision du barème : ce n'est
+  /// pas de l'argent reçu au guichet.
+  Future<Map<String, List<String>>> chargesPaidBy(
+    List<String> paymentIds,
+  ) async {
+    if (paymentIds.isEmpty) return const {};
+    final rows = await _db.rawQuery(
+      'SELECT payment_id, student_charge_id FROM payment_allocations '
+      'WHERE payment_id IN (${List.filled(paymentIds.length, '?').join(',')}) '
+      'AND level_correction_id IS NULL AND revision_id IS NULL '
+      'AND student_charge_id IS NOT NULL '
+      'ORDER BY rowid',
+      paymentIds,
+    );
+    final out = <String, List<String>>{};
+    for (final r in rows) {
+      (out[r['payment_id'] as String] ??= []).add(
+        r['student_charge_id'] as String,
+      );
+    }
+    return out;
+  }
+
+  /// Le dernier numéro de reçu (RC) de chaque versement.
+  Future<Map<String, String>> receiptNumbers(List<String> paymentIds) async {
+    if (paymentIds.isEmpty) return const {};
+    final rows = await _db.rawQuery(
+      'SELECT payment_id, number FROM generated_documents '
+      'WHERE doc_domain = ? AND doc_type = ? '
+      'AND payment_id IN (${List.filled(paymentIds.length, '?').join(',')}) '
+      'ORDER BY created_at ASC',
+      ['PAYMENT', 'RC', ...paymentIds],
+    );
+    return {
+      for (final r in rows) r['payment_id'] as String: r['number'] as String,
+    };
+  }
+}

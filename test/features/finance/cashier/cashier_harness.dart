@@ -108,9 +108,9 @@ List<CashierStudent> demoStudents() {
 CashierSnapshot demoSnapshot() => CashierSnapshot(
   students: demoStudents(),
   receiptsToday: 61,
-  collectedToday: MoneyBag.of([
-    const Money(422600, 'USD'),
-    const Money(867500000, 'CDF'),
+  collectedToday: MoneyBag.of(const [
+    Money(422600, 'USD'),
+    Money(867500000, 'CDF'),
   ]),
 );
 
