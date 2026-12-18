@@ -12696,6 +12696,8 @@
     }
   },
   "finDashFeeItemUnnamed": "Rubrique sans nom",
+  "finDashFeeItemUnallocated": "Non ventilé",
+  "finDashNoValue": "—",
   "finDashFeeItemEmpty": "Rien n'est entré dans cette caisse sur la période.",
   "finDashSettledTitle": "Frais réglés",
   "finDashSettledSubtitle": "Un parent peut régler en francs un frais fixé en dollars, et l'inverse. Voici ce que chaque caisse a réellement soldé.",
@@ -13079,13 +13081,25 @@
   "finDashReasonDuplicate": "Saisi deux fois",
   "finDashReasonOther": "Autre",
   "finDashReasonsA11y": "Motifs",
-  "finDashJournalSubtitle": "{count, plural, =1{1 reçu · valides : {amounts}} other{{n} reçus · valides : {amounts}}}",
+  "finDashJournalSubtitle": "{count, plural, =1{1 reçu · {amounts}} other{{n} reçus · {amounts}}}",
   "@finDashJournalSubtitle": {
     "placeholders": {
       "count": {
         "type": "int"
       },
       "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashJournalTotals": "{status, select, valid{valides : {amounts}} cancelled{annulés : {amounts}} other{total, annulés compris : {amounts}}}",
+  "@finDashJournalTotals": {
+    "description": "Total des lignes retenues par le filtre (avenant C11) : en « tous », annulées comprises.",
+    "placeholders": {
+      "status": {
         "type": "String"
       },
       "amounts": {

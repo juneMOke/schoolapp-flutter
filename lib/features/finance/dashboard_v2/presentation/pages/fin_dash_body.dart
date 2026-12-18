@@ -7,6 +7,7 @@ import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_journal_page.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/repositories/fin_dashboard_repository.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/bloc/fin_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/bloc/fin_journal_cubit.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_address.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_v1_correction.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/receipt_from_journal_line.dart';
@@ -55,7 +56,13 @@ class _FinDashBodyState extends State<FinDashBody> {
   }
 
   Future<void> _openLine(FinJournalLine line) async {
-    final model = receiptFromJournalLine(line);
+    final model = receiptFromJournalLine(
+      line,
+      siblings: [
+        ...?context.read<FinJournalCubit>().state.page?.lines,
+        ...?context.read<FinDashboardCubit>().state.dashboard?.latest,
+      ],
+    );
     final result = await showReceiptSheet(
       context,
       model: model,
@@ -125,8 +132,19 @@ class _FinDashBodyState extends State<FinDashBody> {
             _go(FinDashTargets.status(_a, FinJournalStatus.noReason)),
         onCancelled: () =>
             _go(FinDashTargets.status(_a, FinJournalStatus.cancelled)),
-        onDay: (currency, day, step) =>
-            _go(FinDashTargets.day(_a, currency, day, step)),
+        onDay: (currency, day, step) => _go(
+          FinDashTargets.day(
+            _a,
+            currency,
+            day,
+            step,
+            periodEnd: context
+                .read<FinDashboardCubit>()
+                .state
+                .dashboard
+                ?.periodEnd,
+          ),
+        ),
         onFeeItem: (currency, item) =>
             _go(FinDashTargets.feeItem(_a, currency, item)),
         onJournal: () => _go(_a.copyWith(view: FinDashView.journal)),

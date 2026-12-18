@@ -28,9 +28,15 @@ class FinDashFeeItemsPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final word = FinDashLabels.currencyWord(currency, l10n);
-    final sorted = [
-      ...items,
-    ]..sort((a, b) => b.amount.amountInCents.compareTo(a.amount.amountInCents));
+    // Par montant décroissant, la part non ventilée toujours en dernier
+    // (avenant C6) : c'est un reste, pas une rubrique.
+    final sorted = [...items]
+      ..sort((a, b) {
+        if (a.isUnallocated != b.isUnallocated) {
+          return a.isUnallocated ? 1 : -1;
+        }
+        return b.amount.amountInCents.compareTo(a.amount.amountInCents);
+      });
     return ResultsPanel(
       icon: Icons.layers_outlined,
       tone: FinDashLook.ink(currency),
@@ -49,8 +55,11 @@ class FinDashFeeItemsPanel extends StatelessWidget {
               children: [
                 for (final (i, item) in sorted.indexed)
                   FinDashShareRow(
-                    label:
-                        item.name ?? item.feeCode ?? l10n.finDashFeeItemUnnamed,
+                    label: item.isUnallocated
+                        ? l10n.finDashFeeItemUnallocated
+                        : item.name ??
+                              item.feeCode ??
+                              l10n.finDashFeeItemUnnamed,
                     value: MoneyFormat.compact(item.amount),
                     caption: l10n.finDashFeeItemCaption(
                       formatCount(item.sharePercent),
@@ -59,9 +68,7 @@ class FinDashFeeItemsPanel extends StatelessWidget {
                     ),
                     fraction: item.sharePercent / 100,
                     color: FinDashLook.feeItem(i),
-                    onTap: item.feeItemId == null && item.feeCode == null
-                        ? null
-                        : () => onItem(item),
+                    onTap: item.isUnallocated ? null : () => onItem(item),
                   ),
               ],
             ),

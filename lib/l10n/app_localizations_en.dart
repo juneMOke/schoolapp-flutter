@@ -23318,6 +23318,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashFeeItemUnnamed => 'Unnamed fee';
 
   @override
+  String get finDashFeeItemUnallocated => 'Not allocated';
+
+  @override
+  String get finDashNoValue => '—';
+
+  @override
   String get finDashFeeItemEmpty =>
       'Nothing came into this till in the period.';
 
@@ -23864,9 +23870,19 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$n receipts · valid: $amounts',
-      one: '1 receipt · valid: $amounts',
+      other: '$n receipts · $amounts',
+      one: '1 receipt · $amounts',
     );
+    return '$_temp0';
+  }
+
+  @override
+  String finDashJournalTotals(String status, String amounts) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'valid': 'valid: $amounts',
+      'cancelled': 'cancelled: $amounts',
+      'other': 'total, cancelled included: $amounts',
+    });
     return '$_temp0';
   }
 

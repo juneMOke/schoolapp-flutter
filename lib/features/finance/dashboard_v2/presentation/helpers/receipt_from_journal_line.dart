@@ -3,8 +3,25 @@ import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities
 import 'package:school_app_flutter/features/finance/receipt_sheet/domain/receipt_sheet_model.dart';
 
 /// La fiche d'un reçu composée depuis une ligne du journal (photo serveur).
-ReceiptSheetModel receiptFromJournalLine(FinJournalLine line) {
+///
+/// Le rendu de monnaie est celui du **versement**, et le serveur ne le porte
+/// que sur sa première ligne (avenant C12) : ouverte depuis une autre ligne,
+/// la fiche le reprend d'une ligne sœur déjà lue ([siblings], même
+/// `paymentId`). Rien n'est additionné : un seul rendu par versement.
+ReceiptSheetModel receiptFromJournalLine(
+  FinJournalLine line, {
+  Iterable<FinJournalLine> siblings = const [],
+}) {
   final c = line.cancellation;
+  var change = line.changeGiven;
+  if (change.isEmpty) {
+    for (final s in siblings) {
+      if (s.paymentId == line.paymentId && s.changeGiven.isNotEmpty) {
+        change = s.changeGiven;
+        break;
+      }
+    }
+  }
   return ReceiptSheetModel(
     paymentId: line.paymentId,
     receiptNumber: line.receiptNumber,
@@ -36,7 +53,7 @@ ReceiptSheetModel receiptFromJournalLine(FinJournalLine line) {
     convertedFrom: line.isConverted ? line.settledCurrency : null,
     rate: line.isConverted ? line.rate : null,
     changeGiven: [
-      for (final m in line.changeGiven)
+      for (final m in change)
         if (m.amountInCents > 0) m,
     ],
     // Le serveur ne sert au journal que les parts du guichet : ni report ni

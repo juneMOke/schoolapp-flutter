@@ -100,9 +100,15 @@ class FinDashTiles extends StatelessWidget {
 
     final eq = d?.equivalent;
     final eqAmount = eq?.amount ?? const Money(0, 'USD');
-    final eqDetail = d != null && eq == null
+    // Sans taux USD→CDF, le serveur ne somme rien (avenant C4) : « — », pas
+    // un « ≈ 0 $ » qui se lirait comme une caisse vide.
+    final noRate = d != null && eq == null;
+    final eqDetail = noRate
         ? l10n.finDashEquivalentNoRate
         : l10n.finDashEquivalentDetail;
+    final eqText = noRate
+        ? l10n.finDashNoValue
+        : '≈ ${MoneyFormat.compact(eqAmount)}';
     final eqTile = FinDashTile(
       icon: Icons.swap_horiz_rounded,
       label: l10n.finDashEquivalent,
@@ -115,13 +121,15 @@ class FinDashTiles extends StatelessWidget {
       values: [
         FinDashTileValue(
           eqAmount.amountInCents,
-          _money(eqAmount.currency, prefix: '≈ '),
+          noRate
+              ? (_) => l10n.finDashNoValue
+              : _money(eqAmount.currency, prefix: '≈ '),
         ),
       ],
       detail: eqDetail,
       semanticsLabel: l10n.finDashTileA11y(
         l10n.finDashEquivalent,
-        '≈ ${MoneyFormat.compact(eqAmount)}',
+        eqText,
         '${l10n.finDashIndicative}, $eqDetail',
       ),
     );

@@ -186,6 +186,11 @@ class FinFeeItemShare extends Equatable {
     required this.studentCount,
   });
 
+  /// La part non ventilée des reçus (avenant C6) : ni frais ni nature. Elle
+  /// tient sa ligne pour que la somme des lignes égale la tuile (A2), et se
+  /// range toujours en dernier.
+  bool get isUnallocated => feeItemId == null && feeCode == null;
+
   @override
   List<Object?> get props => [
     feeItemId,

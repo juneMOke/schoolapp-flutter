@@ -103,10 +103,10 @@ FinHighlightsModel _$FinHighlightsModelFromJson(Map<String, dynamic> json) =>
           ?.map((e) => MoneyModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       currencyShare: (json['currencyShare'] as Map<String, dynamic>?)?.map(
-        (k, e) => MapEntry(k, e as num),
+        (k, e) => MapEntry(k, e as num?),
       ),
       methodShare: (json['methodShare'] as Map<String, dynamic>?)?.map(
-        (k, e) => MapEntry(k, e as num),
+        (k, e) => MapEntry(k, e as num?),
       ),
     );
 
