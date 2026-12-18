@@ -127,8 +127,46 @@ class AccountPayment extends Equatable {
   ];
 }
 
-/// Le compte d'un élève pour l'année : son tuteur, ses frais, ses versements.
+/// Qui est l'élève du compte (bandeau D3).
+class AccountStudent extends Equatable {
+  final String studentId;
+  final String lastName;
+  final String surname;
+  final String firstName;
+  final String? matricule;
+
+  /// Le niveau, que la spec appelle « classe » (« 1ère primaire »).
+  final String? levelName;
+
+  /// Le code du cycle : sa teinte (`cycleColorForCode`).
+  final String? cycleCode;
+
+  const AccountStudent({
+    required this.studentId,
+    required this.lastName,
+    required this.surname,
+    required this.firstName,
+    required this.matricule,
+    required this.levelName,
+    required this.cycleCode,
+  });
+
+  @override
+  List<Object?> get props => [
+    studentId,
+    lastName,
+    surname,
+    firstName,
+    matricule,
+    levelName,
+    cycleCode,
+  ];
+}
+
+/// Le compte d'un élève pour l'année : qui il est, son tuteur, ses frais,
+/// ses versements.
 class CashierAccount extends Equatable {
+  final AccountStudent student;
   final String? guardianName;
   final String? guardianPhone;
   final List<AccountFee> fees;
@@ -137,6 +175,7 @@ class CashierAccount extends Equatable {
   final List<AccountPayment> payments;
 
   const CashierAccount({
+    required this.student,
     required this.guardianName,
     required this.guardianPhone,
     required this.fees,
@@ -144,5 +183,11 @@ class CashierAccount extends Equatable {
   });
 
   @override
-  List<Object?> get props => [guardianName, guardianPhone, fees, payments];
+  List<Object?> get props => [
+    student,
+    guardianName,
+    guardianPhone,
+    fees,
+    payments,
+  ];
 }

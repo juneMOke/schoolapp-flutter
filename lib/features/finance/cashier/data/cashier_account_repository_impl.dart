@@ -22,6 +22,10 @@ class CashierAccountRepositoryImpl implements CashierAccountRepository {
     String academicYearId,
   ) async {
     try {
+      final student = await _dao.studentOf(studentId, academicYearId);
+      if (student == null) {
+        return const Left(NotFoundFailure('Élève non inscrit sur l’année'));
+      }
       final fees = CashierAccountAssembler.feesOf(
         await _dao.chargesOf(studentId, academicYearId),
       );
@@ -50,6 +54,7 @@ class CashierAccountRepositoryImpl implements CashierAccountRepository {
 
       return Right(
         CashierAccount(
+          student: student,
           guardianName: guardian == null
               ? null
               : name(guardian.lastName, guardian.surname, guardian.firstName),

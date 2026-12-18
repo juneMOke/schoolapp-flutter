@@ -4325,6 +4325,268 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillRetry => 'Try again';
 
   @override
+  String finBillAccountOvertitle(String level) {
+    return 'Pupil account · $level';
+  }
+
+  @override
+  String get finBillAccountCall => 'Call';
+
+  @override
+  String get finBillAccountCost => 'Cost of the year';
+
+  @override
+  String get finBillAccountCostDetail => 'all the pupil\'s fees';
+
+  @override
+  String get finBillAccountPaid => 'Already paid';
+
+  @override
+  String finBillAccountPaidPercent(int percent) {
+    return '$percent% of the total';
+  }
+
+  @override
+  String get finBillAccountRemaining => 'Left to pay';
+
+  @override
+  String get finBillAccountRemainingDetail => 'until the end of the year';
+
+  @override
+  String get finBillAccountCollect => 'Collect a payment';
+
+  @override
+  String get finBillAccountStatement => 'Account statement';
+
+  @override
+  String get finBillAccountBack => 'Back to the list';
+
+  @override
+  String finBillAccountWhere(String name) {
+    return 'Where does $name stand?';
+  }
+
+  @override
+  String finBillAccountLateCount(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count late payments',
+      one: '1 late payment',
+    );
+    return '$name has $_temp0.';
+  }
+
+  @override
+  String get finBillAccountDueNowLabel => 'To settle now: ';
+
+  @override
+  String get finBillAccountDueNowTail =>
+      '. Here is what was expected and is not paid yet.';
+
+  @override
+  String finBillAccountLateSince(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days ago',
+      one: '1 day ago',
+      zero: 'today',
+    );
+    return 'Due on $date · $_temp0';
+  }
+
+  @override
+  String get finBillAccountCollectLate => 'Collect these late payments';
+
+  @override
+  String get finBillAccountUpcoming => 'Next, the upcoming due dates';
+
+  @override
+  String finBillAccountUpcomingWhen(String date, String when) {
+    return 'On $date · $when';
+  }
+
+  @override
+  String get finBillAccountNoLate => 'Every past due date is settled.';
+
+  @override
+  String get finBillAccountSettled =>
+      'Nothing left to collect for this pupil: every fee of the year is settled. Thank the parent!';
+
+  @override
+  String get finBillAccountNoFees =>
+      'No fee is billed to this pupil for the year yet.';
+
+  @override
+  String get finBillAccountFees => 'Pupil\'s fees';
+
+  @override
+  String finBillAccountFeesHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fees',
+      one: '1 fee',
+    );
+    return 'What each fee costs, what is paid, what is left · $_temp0';
+  }
+
+  @override
+  String get finBillAccountFeeCost => 'Cost';
+
+  @override
+  String get finBillAccountFeePaid => 'Paid';
+
+  @override
+  String get finBillAccountFeeLeft => 'Left';
+
+  @override
+  String get finBillAccountSingleDue => 'Due date';
+
+  @override
+  String finBillAccountInstallment(int rank) {
+    return 'Installment $rank';
+  }
+
+  @override
+  String get finBillAccountStatePaid => 'Paid';
+
+  @override
+  String get finBillAccountStatePartial => 'Part paid';
+
+  @override
+  String get finBillAccountStateToSettle => 'To settle';
+
+  @override
+  String get finBillAccountStateUpcoming => 'Upcoming';
+
+  @override
+  String get finBillAccountFeeSettled => 'Settled';
+
+  @override
+  String get finBillAccountFeeOpen => 'See the payments of this fee';
+
+  @override
+  String get finBillAccountPayments => 'Latest payments';
+
+  @override
+  String finBillAccountPaymentsHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count receipts',
+      one: '1 receipt',
+    );
+    return '$_temp0 · newest first';
+  }
+
+  @override
+  String get finBillAccountNoPayments =>
+      'No payment recorded for this pupil. The first receipt will show here.';
+
+  @override
+  String get finBillAccountToday => 'Today';
+
+  @override
+  String finBillAccountReceipt(String number) {
+    return 'Receipt $number';
+  }
+
+  @override
+  String get finBillAccountReceiptPending => 'Receipt awaiting its number';
+
+  @override
+  String finBillAccountPaidBy(String name) {
+    return 'paid by $name';
+  }
+
+  @override
+  String finBillAccountCollectedBy(String name) {
+    return 'collected by $name';
+  }
+
+  @override
+  String finBillAccountLineSettled(String fee) {
+    return '$fee · settled';
+  }
+
+  @override
+  String finBillAccountLinePartial(String fee) {
+    return '$fee · part paid';
+  }
+
+  @override
+  String get finBillAccountCancelled => 'Cancelled';
+
+  @override
+  String get finBillAccountOpenReceipt => 'Open the receipt';
+
+  @override
+  String get finBillAccountErrorTitle => 'The account does not open';
+
+  @override
+  String get finBillAccountNotEnrolled =>
+      'This pupil is not enrolled in the year shown.';
+
+  @override
+  String finBillAccountInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finBillAccountInMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'in $months months',
+      one: 'in 1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finBillAccountNoDueDate => 'no due date';
+
+  @override
+  String finBillAccountPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String finBillAccountMonthAbbr(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String finBillAccountWeekdayLong(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String finBillAccountClock(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.Hm(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
   String get facturationSearchTitle => 'Search Students';
 
   @override

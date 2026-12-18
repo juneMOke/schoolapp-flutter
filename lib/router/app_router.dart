@@ -45,7 +45,8 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
-import 'package:school_app_flutter/features/finance/presentation/pages/facturation_page.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/navigation/cashier_account_transition.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/pages/cashier_account_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/recouvrement_dashboard_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/finance_feature_scope.dart';
@@ -492,11 +493,25 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutesNames.facturations,
-          // Finances v2 · encaissement : la recherche v2 remplace la liste de
-          // la Facturation ; le compte v1 (detail) reste servi en attendant
-          // le compte v2.
+          // Finances v2 · encaissement : la recherche et le compte v2
+          // remplacent la Facturation ; le compte v1 (detail) reste servi
+          // pour les gestes que la v2 n'a pas encore (encaisser, relevé).
           builder: (context, state) => const CashierPage(),
           routes: [
+            GoRoute(
+              path: AppRoutesNames.cashierAccountSegment,
+              // M3 (≥ 760) : glisse de la droite ; M4 (< 760) : monte en
+              // plein écran. Mouvement réduit : en place.
+              pageBuilder: (context, state) => CustomTransitionPage<void>(
+                key: state.pageKey,
+                transitionDuration: AppMotion.stepIn,
+                reverseTransitionDuration: AppMotion.standard,
+                transitionsBuilder: cashierAccountTransition,
+                child: CashierAccountPage(
+                  studentId: state.pathParameters['studentId']!,
+                ),
+              ),
+            ),
             StudentRecordRoutes.facturationDetail(),
             GoRoute(
               path: MenuConstants.ticketsToPrintSegment,

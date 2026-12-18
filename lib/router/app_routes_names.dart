@@ -68,6 +68,13 @@ class AppRoutesNames {
   }) =>
       '/finances/${MenuConstants.facturationsId}/detail/$studentId/$academicYearId';
 
+  /// Encaissement v2 ▸ compte d'un élève (R4) : l'élève vit dans l'adresse
+  /// (Q2), l'année est celle du contexte.
+  static const String cashierAccountSegment = 'compte/:studentId';
+
+  static String cashierAccountPath(String studentId) =>
+      '/finances/${MenuConstants.facturationsId}/compte/$studentId';
+
   /// Encaissement d'un paiement — écran plein poussé au-dessus de la fiche.
   ///
   /// Sous-route de la fiche : l'élève et l'année sont dans le chemin, et le

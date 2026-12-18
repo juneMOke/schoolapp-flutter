@@ -104,19 +104,7 @@ class _CashierViewState extends State<_CashierView> {
   /// Le compte de l'élève ; au retour, la liste se relit et sa ligne
   /// clignote (R10).
   Future<void> _open(CashierStudent student) async {
-    final year = context
-        .read<AcademicYearContextBloc>()
-        .state
-        .context
-        ?.academicYear
-        .id;
-    if (year == null) return;
-    await context.push(
-      AppRoutesNames.facturationDetailPath(
-        studentId: student.studentId,
-        academicYearId: year,
-      ),
-    );
+    await context.push(AppRoutesNames.cashierAccountPath(student.studentId));
     if (!mounted) return;
     await _cubit.refresh();
     if (!mounted) return;

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/payment_in_force_sql.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
@@ -62,6 +63,40 @@ class CashierAccountDao {
           sortOrder: (r['sort_order'] as int?) ?? 0,
         ),
     ];
+  }
+
+  /// L'élève inscrit sur l'année ; `null` s'il ne l'est pas (inscription
+  /// annulée, brouillon, autre année).
+  Future<AccountStudent?> studentOf(String studentId, String yearId) async {
+    final rows = await _db.rawQuery(
+      '''
+      SELECT s.id, s.last_name, s.surname, s.first_name,
+             COALESCE(NULLIF(e.annual_matriculation_number, ''),
+                      NULLIF(s.matriculation_number, '')) AS matricule,
+             sl.name AS level_name, slg.code AS cycle_code
+        FROM enrollments e
+        JOIN students s ON s.id = e.student_id
+        LEFT JOIN ref_school_levels sl ON sl.id = e.school_level_id
+        LEFT JOIN ref_school_level_groups slg
+          ON slg.id = e.school_level_group_id
+       WHERE e.student_id = ? AND e.academic_year_id = ?
+         AND e.status NOT IN ('CANCELLED', 'PRE_REGISTERED')
+         AND e.sync_status <> 'DRAFT'
+       LIMIT 1
+      ''',
+      [studentId, yearId],
+    );
+    if (rows.isEmpty) return null;
+    final r = rows.first;
+    return AccountStudent(
+      studentId: r['id'] as String,
+      lastName: (r['last_name'] as String?) ?? '',
+      surname: (r['surname'] as String?) ?? '',
+      firstName: (r['first_name'] as String?) ?? '',
+      matricule: r['matricule'] as String?,
+      levelName: r['level_name'] as String?,
+      cycleCode: r['cycle_code'] as String?,
+    );
   }
 
   /// Le tuteur principal : nom composé à part, téléphone.

@@ -6968,6 +6968,342 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get finBillRetry;
 
+  /// No description provided for @finBillAccountOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pupil account · {level}'**
+  String finBillAccountOvertitle(String level);
+
+  /// No description provided for @finBillAccountCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get finBillAccountCall;
+
+  /// No description provided for @finBillAccountCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of the year'**
+  String get finBillAccountCost;
+
+  /// No description provided for @finBillAccountCostDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'all the pupil\'s fees'**
+  String get finBillAccountCostDetail;
+
+  /// No description provided for @finBillAccountPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get finBillAccountPaid;
+
+  /// No description provided for @finBillAccountPaidPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the total'**
+  String finBillAccountPaidPercent(int percent);
+
+  /// No description provided for @finBillAccountRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get finBillAccountRemaining;
+
+  /// No description provided for @finBillAccountRemainingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'until the end of the year'**
+  String get finBillAccountRemainingDetail;
+
+  /// No description provided for @finBillAccountCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect a payment'**
+  String get finBillAccountCollect;
+
+  /// No description provided for @finBillAccountStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Account statement'**
+  String get finBillAccountStatement;
+
+  /// No description provided for @finBillAccountBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the list'**
+  String get finBillAccountBack;
+
+  /// No description provided for @finBillAccountWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does {name} stand?'**
+  String finBillAccountWhere(String name);
+
+  /// No description provided for @finBillAccountLateCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has {count, plural, =1{1 late payment} other{{count} late payments}}.'**
+  String finBillAccountLateCount(String name, int count);
+
+  /// No description provided for @finBillAccountDueNowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To settle now: '**
+  String get finBillAccountDueNowLabel;
+
+  /// No description provided for @finBillAccountDueNowTail.
+  ///
+  /// In en, this message translates to:
+  /// **'. Here is what was expected and is not paid yet.'**
+  String get finBillAccountDueNowTail;
+
+  /// No description provided for @finBillAccountLateSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Due on {date} · {days, plural, =0{today} =1{1 day ago} other{{days} days ago}}'**
+  String finBillAccountLateSince(String date, int days);
+
+  /// No description provided for @finBillAccountCollectLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect these late payments'**
+  String get finBillAccountCollectLate;
+
+  /// No description provided for @finBillAccountUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Next, the upcoming due dates'**
+  String get finBillAccountUpcoming;
+
+  /// No description provided for @finBillAccountUpcomingWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date} · {when}'**
+  String finBillAccountUpcomingWhen(String date, String when);
+
+  /// No description provided for @finBillAccountNoLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Every past due date is settled.'**
+  String get finBillAccountNoLate;
+
+  /// No description provided for @finBillAccountSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to collect for this pupil: every fee of the year is settled. Thank the parent!'**
+  String get finBillAccountSettled;
+
+  /// No description provided for @finBillAccountNoFees.
+  ///
+  /// In en, this message translates to:
+  /// **'No fee is billed to this pupil for the year yet.'**
+  String get finBillAccountNoFees;
+
+  /// No description provided for @finBillAccountFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Pupil\'s fees'**
+  String get finBillAccountFees;
+
+  /// No description provided for @finBillAccountFeesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What each fee costs, what is paid, what is left · {count, plural, =1{1 fee} other{{count} fees}}'**
+  String finBillAccountFeesHint(int count);
+
+  /// No description provided for @finBillAccountFeeCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get finBillAccountFeeCost;
+
+  /// No description provided for @finBillAccountFeePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get finBillAccountFeePaid;
+
+  /// No description provided for @finBillAccountFeeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get finBillAccountFeeLeft;
+
+  /// No description provided for @finBillAccountSingleDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get finBillAccountSingleDue;
+
+  /// No description provided for @finBillAccountInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment {rank}'**
+  String finBillAccountInstallment(int rank);
+
+  /// No description provided for @finBillAccountStatePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get finBillAccountStatePaid;
+
+  /// No description provided for @finBillAccountStatePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Part paid'**
+  String get finBillAccountStatePartial;
+
+  /// No description provided for @finBillAccountStateToSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'To settle'**
+  String get finBillAccountStateToSettle;
+
+  /// No description provided for @finBillAccountStateUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get finBillAccountStateUpcoming;
+
+  /// No description provided for @finBillAccountFeeSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get finBillAccountFeeSettled;
+
+  /// No description provided for @finBillAccountFeeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See the payments of this fee'**
+  String get finBillAccountFeeOpen;
+
+  /// No description provided for @finBillAccountPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest payments'**
+  String get finBillAccountPayments;
+
+  /// No description provided for @finBillAccountPaymentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 receipt} other{{count} receipts}} · newest first'**
+  String finBillAccountPaymentsHint(int count);
+
+  /// No description provided for @finBillAccountNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment recorded for this pupil. The first receipt will show here.'**
+  String get finBillAccountNoPayments;
+
+  /// No description provided for @finBillAccountToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get finBillAccountToday;
+
+  /// No description provided for @finBillAccountReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}'**
+  String finBillAccountReceipt(String number);
+
+  /// No description provided for @finBillAccountReceiptPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt awaiting its number'**
+  String get finBillAccountReceiptPending;
+
+  /// No description provided for @finBillAccountPaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'paid by {name}'**
+  String finBillAccountPaidBy(String name);
+
+  /// No description provided for @finBillAccountCollectedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'collected by {name}'**
+  String finBillAccountCollectedBy(String name);
+
+  /// No description provided for @finBillAccountLineSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} · settled'**
+  String finBillAccountLineSettled(String fee);
+
+  /// No description provided for @finBillAccountLinePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} · part paid'**
+  String finBillAccountLinePartial(String fee);
+
+  /// No description provided for @finBillAccountCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get finBillAccountCancelled;
+
+  /// No description provided for @finBillAccountOpenReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the receipt'**
+  String get finBillAccountOpenReceipt;
+
+  /// No description provided for @finBillAccountErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The account does not open'**
+  String get finBillAccountErrorTitle;
+
+  /// No description provided for @finBillAccountNotEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'This pupil is not enrolled in the year shown.'**
+  String get finBillAccountNotEnrolled;
+
+  /// No description provided for @finBillAccountInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{today} =1{tomorrow} other{in {days} days}}'**
+  String finBillAccountInDays(int days);
+
+  /// No description provided for @finBillAccountInMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, =1{in 1 month} other{in {months} months}}'**
+  String finBillAccountInMonths(int months);
+
+  /// No description provided for @finBillAccountNoDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'no due date'**
+  String get finBillAccountNoDueDate;
+
+  /// No description provided for @finBillAccountPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String finBillAccountPercent(int percent);
+
+  /// No description provided for @finBillAccountMonthAbbr.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String finBillAccountMonthAbbr(DateTime date);
+
+  /// No description provided for @finBillAccountWeekdayLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String finBillAccountWeekdayLong(DateTime date);
+
+  /// No description provided for @finBillAccountClock.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String finBillAccountClock(DateTime date);
+
   /// No description provided for @facturationSearchTitle.
   ///
   /// In en, this message translates to:

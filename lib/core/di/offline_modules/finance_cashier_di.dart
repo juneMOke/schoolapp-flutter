@@ -1,19 +1,38 @@
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
+import 'package:school_app_flutter/features/finance/cashier/data/cashier_account_dao.dart';
+import 'package:school_app_flutter/features/finance/cashier/data/cashier_account_repository_impl.dart';
 import 'package:school_app_flutter/features/finance/cashier/data/cashier_read_dao.dart';
 import 'package:school_app_flutter/features/finance/cashier/data/cashier_repository_impl.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/repositories/cashier_account_repository.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/repositories/cashier_repository.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/bloc/cashier_account_cubit.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/bloc/cashier_search_cubit.dart';
+import 'package:school_app_flutter/features/finance/offline/data/local/dao/finance_ledger_read_dao.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_exchange_rates_use_case.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
-/// Finances v2 · encaissement : la recherche et « Encaissé aujourd'hui »,
-/// lus sur la tablette.
+/// Finances v2 · encaissement : la recherche, « Encaissé aujourd'hui » et le
+/// compte de l'élève, lus sur la tablette.
 void registerFinanceCashier(GetIt getIt) {
   getIt.registerLazySingleton<CashierRepository>(
     () => CashierRepositoryImpl(
       CashierReadDao(getIt<Database>()),
       getIt<DeviceIdentityService>(),
+    ),
+  );
+  getIt.registerLazySingleton<CashierAccountRepository>(
+    () => CashierAccountRepositoryImpl(
+      CashierAccountDao(getIt<Database>()),
+      FinanceLedgerReadDao(getIt<Database>()),
+      getIt<GetExchangeRatesUseCase>(),
+    ),
+  );
+  getIt.registerFactory<CashierAccountCubit>(
+    () => CashierAccountCubit(
+      getIt<CashierAccountRepository>(),
+      schoolToday: () => SchoolTime.today(DateTime.now()),
     ),
   );
   getIt.registerFactory<CashierSearchCubit>(
