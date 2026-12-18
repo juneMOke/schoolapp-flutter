@@ -68,7 +68,9 @@ class FinJournalTab extends StatelessWidget {
     return BlocBuilder<FinJournalCubit, FinJournalState>(
       builder: (context, state) {
         final page = state.page;
-        final all = page?.countOf(FinJournalStatus.all) ?? 0;
+        // Le compte et le total sont ceux des lignes retenues par le filtre,
+        // toutes pages (avenant C11) : en « tous », annulées comprises.
+        final listed = page?.totalElements ?? 0;
         final exportable = state.fresh && (page?.totalElements ?? 0) > 0;
         return ResultsPanel(
           icon: Icons.receipt_long_outlined,
@@ -78,9 +80,14 @@ class FinJournalTab extends StatelessWidget {
           subtitle: page == null
               ? null
               : l10n.finDashJournalSubtitle(
-                  all,
-                  formatCount(all),
-                  FinDashLabels.amounts(page.totals, l10n),
+                  listed,
+                  formatCount(listed),
+                  l10n.finDashJournalTotals(switch (filter.status) {
+                    FinJournalStatus.valid => 'valid',
+                    FinJournalStatus.cancelled ||
+                    FinJournalStatus.noReason => 'cancelled',
+                    FinJournalStatus.all => 'all',
+                  }, FinDashLabels.amounts(page.totals, l10n)),
                 ),
           action: Wrap(
             spacing: AppSpacing.sm,
