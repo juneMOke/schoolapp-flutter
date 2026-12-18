@@ -362,6 +362,13 @@ Future<void> migrateTenantDatabase(
   if (upTo(204)) {
     await _financesV2(db);
   }
+  if (upTo(205)) {
+    // Encaissement v2 (avenant A2 du contrat Finances v2) : le taux exact
+    // d'une ligne de perçu, que six décimales ne tiennent pas — le taux
+    // inverse d'un frais en francs réglé en dollars (0.000350877193).
+    // Nullable, aucune reprise : toute ligne antérieure tient en micro-unités.
+    await _addColumnIfTable(db, 'payment_tenders', 'rate_text');
+  }
 }
 
 /// v204 — Finances v2 (contrat `FINANCES_V2_CONTRAT_BACK`) : les frais et le
