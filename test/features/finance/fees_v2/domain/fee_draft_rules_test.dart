@@ -61,7 +61,10 @@ void main() {
 
     test('nom, total, niveaux', () {
       expect(check(name: '  '), FeeDraftProblem.nameRequired);
-      expect(check(total: null), FeeDraftProblem.totalRequired);
+      // Total absent : la somme fait foi (V5) ; aucune échéance : refusé.
+      expect(check(total: null), isNull);
+      expect(check(total: 0), FeeDraftProblem.totalRequired);
+      expect(check(installments: const []), FeeDraftProblem.totalRequired);
       expect(check(levels: 0), FeeDraftProblem.levelsRequired);
     });
 

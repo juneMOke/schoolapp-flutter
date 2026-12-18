@@ -17,6 +17,7 @@ abstract final class FeeEditorMessages {
   }) => switch (p) {
     FeeDraftProblem.nameRequired => l10n.finFeesErrName,
     FeeDraftProblem.totalRequired => l10n.finFeesErrTotal,
+    FeeDraftProblem.ranksInvalid => l10n.finFeesErrRanks,
     FeeDraftProblem.dateRequired => l10n.finFeesErrDate,
     FeeDraftProblem.dateOutOfYear => l10n.finFeesErrOutOfYear(yearName),
     FeeDraftProblem.notOrdered => l10n.finFeesErrOrder,

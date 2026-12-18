@@ -74,19 +74,23 @@ abstract final class FeeScheduleRules {
   }
 
   /// « À payer à l'inscription » : les échéances dues au plus tard le jour
-  /// de la rentrée (`dueDate ≤ début de l'année`, contrat §1.4).
-  static MoneyBag atEnrollment(List<ClassFee> fees, DateTime? yearStart) {
-    if (yearStart == null) return MoneyBag.empty;
+  /// de la rentrée (`dueDate ≤ début de l'année`, contrat §1.4, V5).
+  static List<ScheduleEntry> atEnrollmentEntries(
+    List<ClassFee> fees,
+    DateTime? yearStart,
+  ) {
+    if (yearStart == null) return const [];
     final start = _day(yearStart);
-    return MoneyBag.sumBy(
-      _entries(fees).where(
-        (e) =>
-            e.installment.dueDay != null &&
-            !e.installment.dueDay!.isAfter(start),
-      ),
-      (e) => e.amount,
-    );
+    return [
+      for (final e in _entries(fees))
+        if (e.installment.dueDay != null &&
+            !_day(e.installment.dueDay!).isAfter(start))
+          e,
+    ];
   }
+
+  static MoneyBag atEnrollment(List<ClassFee> fees, DateTime? yearStart) =>
+      MoneyBag.sumBy(atEnrollmentEntries(fees, yearStart), (e) => e.amount);
 
   /// Échue au jour [today] (jour de l'école) : le jour même compris — la règle
   /// d'exigibilité partagée (`InstallmentStanding.isDue`).
@@ -102,21 +106,34 @@ abstract final class FeeScheduleRules {
         today,
       );
 
+  /// Les échéances échues au jour [today] (`dueDate ≤ J`, V5).
+  static List<ScheduleEntry> dueEntries(List<ClassFee> fees, DateTime today) =>
+      [
+        for (final e in _entries(fees))
+          if (isDue(e.installment, today)) e,
+      ];
+
   /// « Déjà échu au {date} » : ce qu'un élève à jour a déjà dû payer (A4).
-  static MoneyBag dueBy(List<ClassFee> fees, DateTime today) => MoneyBag.sumBy(
-    _entries(fees).where((e) => isDue(e.installment, today)),
-    (e) => e.amount,
-  );
+  static MoneyBag dueBy(List<ClassFee> fees, DateTime today) =>
+      MoneyBag.sumBy(dueEntries(fees, today), (e) => e.amount);
 
   /// La prochaine échéance : la plus petite date strictement après
-  /// aujourd'hui ; `null` = « année terminée ».
+  /// aujourd'hui ; à date égale, le plus petit rang, puis l'ordre des frais
+  /// (V5) ; `null` = « année terminée ».
   static ScheduleEntry? next(List<ClassFee> fees, DateTime today) {
     ScheduleEntry? best;
     final day = _day(today);
-    for (final e in _ordered(fees)) {
+    for (final e in _entries(fees)) {
       final due = e.installment.dueDay;
-      if (due == null || !due.isAfter(day)) continue;
-      best ??= e;
+      if (due == null || !_day(due).isAfter(day)) continue;
+      if (best == null) {
+        best = e;
+        continue;
+      }
+      final c = _day(due).compareTo(_day(best.installment.dueDay!));
+      if (c < 0 || (c == 0 && e.installment.rank < best.installment.rank)) {
+        best = e;
+      }
     }
     return best;
   }

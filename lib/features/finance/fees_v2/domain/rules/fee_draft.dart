@@ -6,7 +6,11 @@ class DraftInstallment extends Equatable {
   final DateTime? day;
   final int? cents;
 
-  const DraftInstallment({this.day, this.cents});
+  /// Le rang envoyé ; `null` = sa place dans la liste (1..n), ce que fait
+  /// toujours la fenêtre. Posé seulement pour rejouer les vecteurs V5.
+  final int? rank;
+
+  const DraftInstallment({this.day, this.cents, this.rank});
 
   DraftInstallment copyWith({
     DateTime? day,
@@ -15,22 +19,29 @@ class DraftInstallment extends Equatable {
   }) => DraftInstallment(
     day: day ?? this.day,
     cents: clearCents ? null : (cents ?? this.cents),
+    rank: rank,
   );
 
   @override
-  List<Object?> get props => [day, cents];
+  List<Object?> get props => [day, cents, rank];
 }
 
-/// Ce qu'un contrôle R3 refuse, dans l'ordre des messages de la spec.
+/// Ce qu'un contrôle R3 refuse, dans l'ordre du serveur (contrat §1.2,
+/// vecteurs V5 `checks`) : le premier qui échoue gagne. [serverCode] est le
+/// `detailCode` du 422 correspondant.
 enum FeeDraftProblem {
-  nameRequired,
-  totalRequired,
-  dateRequired,
-  dateOutOfYear,
-  notOrdered,
-  amountRequired,
-  sumMismatch,
-  levelsRequired,
+  nameRequired('FEE_NAME_REQUIRED'),
+  totalRequired('FEE_TOTAL_REQUIRED'),
+  ranksInvalid('INSTALLMENT_RANKS_INVALID'),
+  dateRequired('INSTALLMENT_DATE_REQUIRED'),
+  dateOutOfYear('INSTALLMENT_OUT_OF_YEAR'),
+  notOrdered('INSTALLMENTS_NOT_ORDERED'),
+  amountRequired('INSTALLMENT_AMOUNT_REQUIRED'),
+  sumMismatch('INSTALLMENTS_SUM_MISMATCH'),
+  levelsRequired('LEVELS_REQUIRED');
+
+  final String serverCode;
+  const FeeDraftProblem(this.serverCode);
 }
 
 /// Où en est la somme des échéances face au total (indicateur sous la liste).
@@ -88,9 +99,11 @@ abstract final class FeeDraftRules {
     return BalanceEqual(totalCents);
   }
 
-  /// Le premier refus (R3), dans l'ordre de la spec ; `null` si le frais
-  /// peut partir. [yearStart] / [yearEnd] : bornes de l'année scolaire, au
-  /// jour ; une borne absente ne contrôle rien.
+  /// Le premier refus (R3), dans l'ordre du serveur (vecteurs V5) ; `null`
+  /// si le frais peut partir. [totalCents] absent : la somme des échéances
+  /// fait foi. [yearStart] / [yearEnd] : bornes de l'année scolaire, au jour,
+  /// incluses ; une borne absente ne contrôle rien. Les échéances sont
+  /// contrôlées dans l'ordre de leurs rangs.
   static FeeDraftProblem? firstProblem({
     required String name,
     required int? totalCents,
@@ -100,30 +113,39 @@ abstract final class FeeDraftRules {
     DateTime? yearEnd,
   }) {
     if (name.trim().isEmpty) return FeeDraftProblem.nameRequired;
-    if (totalCents == null || totalCents <= 0) {
+    final sum = sumOf(installments);
+    final total = totalCents ?? sum;
+    if (installments.isEmpty || total <= 0) {
       return FeeDraftProblem.totalRequired;
     }
-    if (installments.any((i) => i.day == null)) {
+    final ranked = [
+      for (final (k, i) in installments.indexed) (i.rank ?? k + 1, i),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    for (final (k, r) in ranked.indexed) {
+      if (r.$1 != k + 1) return FeeDraftProblem.ranksInvalid;
+    }
+    final byRank = [for (final r in ranked) r.$2];
+    if (byRank.any((i) => i.day == null)) {
       return FeeDraftProblem.dateRequired;
     }
     final start = yearStart == null ? null : _day(yearStart);
     final end = yearEnd == null ? null : _day(yearEnd);
-    for (final i in installments) {
+    for (final i in byRank) {
       final d = _day(i.day!);
       if ((start != null && d.isBefore(start)) ||
           (end != null && d.isAfter(end))) {
         return FeeDraftProblem.dateOutOfYear;
       }
     }
-    for (var k = 1; k < installments.length; k++) {
-      if (!installments[k].day!.isAfter(installments[k - 1].day!)) {
+    for (var k = 1; k < byRank.length; k++) {
+      if (!_day(byRank[k].day!).isAfter(_day(byRank[k - 1].day!))) {
         return FeeDraftProblem.notOrdered;
       }
     }
-    if (installments.any((i) => (i.cents ?? 0) <= 0)) {
+    if (byRank.any((i) => (i.cents ?? 0) <= 0)) {
       return FeeDraftProblem.amountRequired;
     }
-    if (sumOf(installments) != totalCents) return FeeDraftProblem.sumMismatch;
+    if (sum != total) return FeeDraftProblem.sumMismatch;
     if (levelCount == 0) return FeeDraftProblem.levelsRequired;
     return null;
   }
