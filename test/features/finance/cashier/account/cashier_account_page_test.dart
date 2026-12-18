@@ -1,0 +1,106 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
+
+import 'cashier_account_harness.dart';
+
+void main() {
+  const desk = Size(1280, 2600);
+  const phone = Size(360, 4200);
+  const nb = '\u00A0';
+
+  testWidgets('bandeau D3 : élève, tuteur, trois totaux par devise', (t) async {
+    final h = AccountHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: desk);
+    verify(() => h.year.add(const AcademicYearContextRequested())).called(1);
+    expect(find.text('Compte élève · 1ère primaire'), findsOneWidget);
+    expect(find.text('BANZA KASONGO Josué'), findsWidgets);
+    expect(find.text('GO-26-0114'), findsOneWidget);
+    expect(find.text('Banza Wembo Sarah · +243 84 598 3765'), findsOneWidget);
+    expect(find.text('Appeler'), findsOneWidget);
+    expect(find.text('300$nb\$'), findsOneWidget);
+    expect(find.text('280$nb\$'), findsOneWidget);
+    expect(find.text('15 % du total'), findsOneWidget);
+  });
+
+  testWidgets('D4 : deux retards, 120 \$ à régler, prochaines échéances', (
+    t,
+  ) async {
+    final h = AccountHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: desk);
+    expect(find.text('Où en est Josué ?'), findsOneWidget);
+    expect(find.text('Josué a 2 paiements en retard.'), findsOneWidget);
+    expect(
+      find.text('Attendue le 1er sept. · depuis 4 jours'),
+      findsNWidgets(2),
+    );
+    expect(find.text('Encaisser ces retards'), findsOneWidget);
+    expect(find.text('Le 15 janv. · dans 4 mois'), findsOneWidget);
+    expect(find.text('Le 15 avr. · dans 7 mois'), findsOneWidget);
+  });
+
+  testWidgets('D5 et D6 : frais, tranches, frise des reçus', (t) async {
+    final h = AccountHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: desk);
+    expect(find.text('Frais de l’élève'), findsOneWidget);
+    expect(find.text('Soldé'), findsNWidgets(2));
+    expect(find.text('À régler'), findsNWidgets(2));
+    expect(find.text('À venir'), findsNWidgets(2));
+    expect(find.text('Payée'), findsNWidgets(3));
+    expect(find.text('Reçu FA-2026-0125'), findsOneWidget);
+    expect(find.text('jeudi 3 septembre 2026'), findsOneWidget);
+    expect(find.text('Inscription · soldé'), findsNothing);
+    expect(find.text('Frais d’inscription · soldé'), findsOneWidget);
+  });
+
+  testWidgets('soldé : le merci au parent', (t) async {
+    final h = AccountHarness(answer: Right(josue(settled: true)));
+    addTearDown(h.dispose);
+    await h.pump(t, window: desk);
+    expect(
+      find.textContaining('Plus rien à encaisser pour cet élève'),
+      findsOneWidget,
+    );
+    expect(find.text('Encaisser ces retards'), findsNothing);
+  });
+
+  testWidgets('élève absent de l’année : le dire, revenir', (t) async {
+    final h = AccountHarness(answer: const Left(NotFoundFailure()));
+    addTearDown(h.dispose);
+    await h.pump(t, window: desk);
+    expect(
+      find.text('Cet élève n’est pas inscrit sur l’année affichée.'),
+      findsOneWidget,
+    );
+  });
+
+  for (final scale in [1.0, 1.3]) {
+    testWidgets('téléphone 360, texte ×$scale : sans débordement', (t) async {
+      final h = AccountHarness();
+      addTearDown(h.dispose);
+      await h.pump(t, window: phone, textScale: scale);
+      expect(t.takeException(), isNull);
+      expect(find.text('Encaisser ces retards'), findsOneWidget);
+    });
+  }
+
+  for (final size in [
+    const Size(600, 3200),
+    const Size(800, 3000),
+    const Size(1024, 2800),
+    const Size(1920, 2400),
+  ]) {
+    testWidgets('format ${size.width.toInt()} : sans débordement', (t) async {
+      final h = AccountHarness();
+      addTearDown(h.dispose);
+      await h.pump(t, window: size, textScale: 1.3);
+      expect(t.takeException(), isNull);
+    });
+  }
+}
