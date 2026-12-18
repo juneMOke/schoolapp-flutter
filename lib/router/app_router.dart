@@ -503,9 +503,9 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutesNames.facturations,
-          // Finances v2 · encaissement : la recherche et le compte v2
-          // remplacent la Facturation ; le compte v1 (detail) reste servi
-          // pour les gestes que la v2 n'a pas encore (encaisser, relevé).
+          // Finances v2 · encaissement : la recherche, le compte et
+          // l'encaissement v2 remplacent la Facturation ; le compte v1
+          // (detail) ne sert plus que les liens des autres modules.
           builder: (context, state) => const CashierPage(),
           routes: [
             GoRoute(

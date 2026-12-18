@@ -38,7 +38,6 @@ import 'package:school_app_flutter/features/treasury/presentation/pages/cash_clo
 import 'package:school_app_flutter/features/treasury/presentation/pages/cash_registers_page.dart';
 import 'package:school_app_flutter/features/treasury/presentation/pages/treasury_dashboard_page.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/pages/fin_fees_page.dart';
-import 'package:school_app_flutter/features/finance/presentation/pages/facturation_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/finance_feature_scope.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/pages/fin_dash_screen.dart';
 import 'package:school_app_flutter/features/home/presentation/pages/accueil_page.dart';
@@ -66,6 +65,7 @@ import 'package:school_app_flutter/features/cotes/presentation/pages/cotes_featu
 import 'package:school_app_flutter/features/schedule/presentation/pages/schedule_coordinator_page.dart';
 import 'package:school_app_flutter/features/schedule/presentation/pages/schedule_feature_scope.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_under_construction.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/pages/cashier_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/ticket_printer_settings_page.dart';
 
 /// L'écran que la coquille affiche pour un sous-menu.
@@ -121,9 +121,10 @@ class ShellScreen extends StatelessWidget {
       // clé reste, pour que le piège ne se rouvre pas au prochain écran ajouté
       // sous ce scope.
       case MenuConstants.facturationsId:
+        // Finances v2 · encaissement (recherche, compte, encaisser).
         return const FinanceFeatureScope(
           key: ValueKey(MenuConstants.facturationsId),
-          child: FacturationPage(),
+          child: CashierPage(),
         );
       // Même page que la route hors coquille `/finances/boutique`. Elle peint
       // son propre `AppPageBackground`, comme les réglages de Configuration, et
