@@ -39,7 +39,7 @@ import 'package:school_app_flutter/features/treasury/presentation/pages/cash_reg
 import 'package:school_app_flutter/features/treasury/presentation/pages/treasury_dashboard_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/facturation_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/finance_feature_scope.dart';
-import 'package:school_app_flutter/features/fees_dashboard/presentation/pages/fees_dashboard_page.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/pages/fin_dash_screen.dart';
 import 'package:school_app_flutter/features/home/presentation/pages/accueil_page.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/pages/hr_dashboard_page.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/pages/hr_personnel_file_page.dart';
@@ -218,7 +218,8 @@ class ShellScreen extends StatelessWidget {
           child: DocumentsPage(),
         );
       case MenuConstants.financesDashboardId:
-        return const FeesDashboardPage(
+        // Finances v2 · tableau de bord.
+        return const FinDashScreen(
           key: ValueKey(MenuConstants.financesDashboardId),
         );
       // Key distinct par sous-menu : même raison que pour EnrollmentFeatureScope
