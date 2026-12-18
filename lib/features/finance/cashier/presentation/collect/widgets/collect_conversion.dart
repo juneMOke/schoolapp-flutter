@@ -51,7 +51,6 @@ class CollectConversion extends StatelessWidget {
       label: usdFee ? l10n.finCollectGivesCdf : l10n.finCollectGivesUsd,
       currency: line.payIn,
       cents: outcome?.receivedCents ?? 0,
-      readOnly: !usdFee,
       onChanged: (c) => onTyped(c, CollectDriver.given),
     );
     const swap = Padding(

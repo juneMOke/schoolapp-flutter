@@ -111,8 +111,29 @@ class CollectPlan {
         rateMicros: rateMicros,
       );
     }
+    // B bis : les dollars tendus, acompte au centime de franc.
+    if (l.driver == CollectDriver.given && l.typedCents != null) {
+      if (l.typedCents! <= 0) return null;
+      final d = CounterConversion.dollarDeposit(
+        l.typedCents!,
+        remaining,
+        rateMicros,
+      );
+      if (!d.settles) {
+        return d.allocationCdfCents <= 0
+            ? null
+            : CollectOutcome(
+                line: l,
+                allocationCents: d.allocationCdfCents,
+                receivedCents: d.givenUsdCents,
+                rateText: d.tenderRate,
+              );
+      }
+    }
     // B : un frais en francs, payé en dollars ; le surplus se rend en francs.
-    final v = (l.typedCents ?? remaining).clamp(0, remaining);
+    final v = l.driver == CollectDriver.given && l.typedCents != null
+        ? remaining
+        : (l.typedCents ?? remaining).clamp(0, remaining);
     if (v == 0) return null;
     final r = CounterConversion.dollarsForFrancs(v, rateMicros);
     return CollectOutcome(

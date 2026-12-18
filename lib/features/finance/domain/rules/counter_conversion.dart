@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/counter_cash_rounding.dart';
 
@@ -42,6 +43,30 @@ class DollarsForFrancs {
     required this.changeCdfCents,
     required this.roundingCdfCents,
     required this.tenderRate,
+  });
+}
+
+/// B bis : un acompte en dollars sur un frais en francs (arbitrage du
+/// 18/12). Les dollars tendus sont imputés au centime de franc, bornés au
+/// reste ; sans rendu ni arrondi.
+class DollarDeposit {
+  /// Ce que le versement impute au frais, en centimes de francs.
+  final int allocationCdfCents;
+
+  /// Le perçu en dollars : la ligne du tender.
+  final int givenUsdCents;
+
+  /// Le taux du tender : dollars pour un franc, 12 décimales (A2).
+  final String tenderRate;
+
+  /// Les dollars couvrent tout le reste : c'est le cas B, avec son rendu.
+  final bool settles;
+
+  const DollarDeposit({
+    required this.allocationCdfCents,
+    required this.givenUsdCents,
+    required this.tenderRate,
+    required this.settles,
   });
 }
 
@@ -94,6 +119,36 @@ abstract final class CounterConversion {
       collectedCdfCents: francsCents,
       roundingCdfCents: francsCents - valued,
       settles: allocation >= remainingUsdCents,
+    );
+  }
+
+  /// B bis : [givenUsdCents] tendus sur [remainingCdfCents] dus. S'ils
+  /// couvrent le dollar entier de B pour tout le reste, c'est B (rendu en
+  /// francs, l'excédent de dollars se rend sur place) ; sinon l'imputation
+  /// est la valeur exacte des dollars au taux du tender, bornée au reste —
+  /// la conversion que le serveur refait (`versPivot`).
+  static DollarDeposit dollarDeposit(
+    int givenUsdCents,
+    int remainingCdfCents,
+    int rateMicros,
+  ) {
+    final whole = dollarsForFrancs(remainingCdfCents, rateMicros);
+    final rate = inverseRate(rateMicros);
+    if (givenUsdCents >= whole.givenUsdCents) {
+      return DollarDeposit(
+        allocationCdfCents: remainingCdfCents,
+        givenUsdCents: whole.givenUsdCents,
+        tenderRate: rate,
+        settles: true,
+      );
+    }
+    var allocation = DecimalRate.tryParse(rate)!.toPivot(givenUsdCents);
+    if (allocation > remainingCdfCents) allocation = remainingCdfCents;
+    return DollarDeposit(
+      allocationCdfCents: allocation,
+      givenUsdCents: givenUsdCents,
+      tenderRate: rate,
+      settles: allocation >= remainingCdfCents,
     );
   }
 

@@ -100,4 +100,41 @@ void main() {
     // 66 \$ × 2 850 = 188 100 → 188 000 (et non 2 × 94 000 = 188 000 ici).
     expect(cash.collected.amountIn('CDF')?.amountInCents, 18800000);
   });
+
+  test('B bis : 20 \$ donnés sur 85 000 FC, acompte de 57 000 FC', () {
+    final lines = [
+      line(
+        'c1',
+        8500000,
+        'CDF',
+        payIn: 'USD',
+        typed: 2000,
+        driver: CollectDriver.given,
+      ),
+    ];
+    final cash = preview(lines);
+    expect(cash.collected.amountIn('USD')?.amountInCents, 2000);
+    expect(cash.changeGiven, isNull);
+    // 20 \$ au taux 2 850 : 57 000 FC imputés, la tranche reste ouverte.
+    final o = CollectPlan.of(lines, rate).outcomes.single;
+    expect(o.allocationCents, 5700000);
+    expect(o.settles, isFalse);
+  });
+
+  test('B bis : des dollars qui couvrent tout le reste, c’est B', () {
+    final cash = preview([
+      line(
+        'c1',
+        8500000,
+        'CDF',
+        payIn: 'USD',
+        typed: 5000,
+        driver: CollectDriver.given,
+      ),
+    ]);
+    // Le dollar entier de B (30 \$), 500 FC rendus ; les 20 \$ de trop
+    // repartent sur place, hors du versement.
+    expect(cash.collected.amountIn('USD')?.amountInCents, 3000);
+    expect(cash.changeGiven?.amountInCents, 50000);
+  });
 }

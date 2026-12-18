@@ -73,11 +73,36 @@ abstract final class CounterPaymentPlanner {
         }
         if (francFee) {
           if (line.amountKind == CounterAmountKind.tendered) {
-            return const Left(
-              ValidationFailure('Acompte en dollars sur un frais en francs.'),
+            // B bis : un acompte en dollars (arbitrage du 18/12).
+            final deposit = CounterConversion.dollarDeposit(
+              line.amountInCents,
+              line.remainingInCents,
+              line.rateMicros,
             );
+            allocated = deposit.allocationCdfCents;
+            if (allocated <= 0) {
+              return const Left(
+                ValidationFailure('Montant versé trop faible.'),
+              );
+            }
+            if (deposit.settles) {
+              francsInDollars += allocated;
+            } else {
+              deposits.add(
+                TenderDraft(
+                  amountInCents: deposit.givenUsdCents,
+                  currency: CurrencyCode.usd,
+                  pivotCurrency: CurrencyCode.cdf,
+                  rateMicros: DecimalRate.tryParse(
+                    deposit.tenderRate,
+                  )!.roundedMicros,
+                  rateText: deposit.tenderRate,
+                ),
+              );
+            }
+          } else {
+            francsInDollars += allocated;
           }
-          francsInDollars += allocated;
         } else if (line.amountKind == CounterAmountKind.allocated) {
           dollarsInFrancs += allocated;
         } else {
