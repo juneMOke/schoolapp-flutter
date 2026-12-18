@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/money/currency_code.dart';
+import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
@@ -30,12 +31,36 @@ class TenderDraft {
   /// La devise de la créance que ce règlement éteint.
   final String pivotCurrency;
 
+  /// L'arrondi **déclaré** du guichet v2 (contrat Finances v2 §2.2, avenant
+  /// A1), signé, **toujours en centimes de francs** : `perçu − exact` pour un
+  /// frais en dollars réglé en francs (devise reçue), `rendu exact − rendu`
+  /// pour un frais en francs réglé en dollars (devise du pivot). `0` ailleurs,
+  /// et pour tout règlement d'avant la v2.
+  final int roundingInCents;
+
+  /// Le taux exact en décimal, quand six décimales ne le tiennent pas : le
+  /// taux **inverse** d'un frais en francs réglé en dollars
+  /// (`« 0.000350877193 »`, avenant A2). `null` : le taux est [rateMicros].
+  ///
+  /// Quand il est posé, c'est lui qui fait foi — sur le fil comme au
+  /// rapprochement — et [rateMicros] n'en est que l'arrondi.
+  final String? rateText;
+
   const TenderDraft({
     required this.amountInCents,
     required this.currency,
     this.rateMicros = ExchangeRate.scale,
     required this.pivotCurrency,
+    this.roundingInCents = 0,
+    this.rateText,
   });
+
+  /// Le taux exact : [rateText] s'il est lisible, sinon [rateMicros].
+  DecimalRate get exactRate =>
+      DecimalRate.tryParse(rateText) ?? DecimalRate.fromMicros(rateMicros);
+
+  /// Vrai quand la ligne porte quelque chose que seul le guichet v2 sait dire.
+  bool get isCounterV2 => roundingInCents != 0 || rateText != null;
 
   /// Le taux gelé de ce règlement, prêt à convertir une imputation.
   ExchangeRate get rate => ExchangeRate.parse(

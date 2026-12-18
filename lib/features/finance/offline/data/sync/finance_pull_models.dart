@@ -1,6 +1,7 @@
 // DTOs de pull delta (FF-Lot 2). Grille tarifaire + grand-livre autoritaire.
 // Réponses serveur (fromJson) → converties en modèles locaux au upsert.
 
+import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
@@ -401,6 +402,13 @@ class PaymentPullTenderDto {
   final bool? afterClosure;
   final bool cashDayKnown;
 
+  /// L'arrondi déclaré du guichet v2, en centimes de francs ; `0` absent.
+  final int roundingInCents;
+
+  /// Le taux exact, quand six décimales ne le tiennent pas (taux inverse du
+  /// guichet v2, avenant A2) ; `null` sinon.
+  final String? rateText;
+
   const PaymentPullTenderDto({
     required this.id,
     required this.amountInCents,
@@ -410,7 +418,16 @@ class PaymentPullTenderDto {
     this.cashDay,
     this.afterClosure,
     this.cashDayKnown = false,
+    this.roundingInCents = 0,
+    this.rateText,
   });
+
+  static String? _exactRateOf(Object? value) {
+    final rate = DecimalRate.fromWire(value);
+    return rate == null || !rate.isPositive || rate.fitsMicros
+        ? null
+        : rate.toDecimalString();
+  }
 
   /// Lecture **tolérante** : refuser une ligne mal formée ferait perdre le
   /// versement entier au pull, alors qu'il est déjà encaissé et déjà imprimé.
@@ -419,8 +436,14 @@ class PaymentPullTenderDto {
         id: (j['id'] as String?) ?? '',
         amountInCents: (j['amountInCents'] as num?)?.toInt() ?? 0,
         currency: (j['currency'] as String?) ?? '',
-        rate: (j['rate'] as num?)?.toDouble(),
+        rate: switch (j['rate']) {
+          final num value => value.toDouble(),
+          final String text => double.tryParse(text),
+          _ => null,
+        },
         pivotCurrency: j['pivotCurrency'] as String?,
+        roundingInCents: (j['roundingInCents'] as num?)?.toInt() ?? 0,
+        rateText: _exactRateOf(j['rate']),
         // Le serveur écrit la clé même nulle (ligne hors caisse) : sa
         // présence seule dit que la journée est connue.
         cashDay: j['cashDay'] as String?,
@@ -447,6 +470,8 @@ class PaymentPullTenderDto {
       cashDay: cashDay,
       afterClosure: afterClosure,
       cashDayKnown: cashDayKnown,
+      roundingInCents: roundingInCents,
+      rateText: rateText,
     );
   }
 }

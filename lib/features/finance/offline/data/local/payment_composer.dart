@@ -1,15 +1,13 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/money/money.dart';
-import 'package:school_app_flutter/core/money/money_bag.dart';
-import 'package:school_app_flutter/core/money/tender_composition.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/outbox_author_directory.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/models/enrollment_local_models.dart'
     show GeneratedDocumentLocalModel;
 import 'package:school_app_flutter/features/finance/offline/data/local/finance_local_models.dart';
+import 'package:school_app_flutter/features/finance/offline/data/local/payment_draft_guards.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
 
 /// Un versement prêt à écrire : ses lignes, et son reçu provisoire.
@@ -64,60 +62,12 @@ class PaymentComposer {
     required int nowMs,
     String? replacesPaymentId,
   }) async {
-    // Invariant FRONT §6 step7 / §8 : le total du paiement = Σ des
-    // allocations — **devise par devise**.
-    //
-    // Le serveur a resserré `ALLOCATION_SUM_MISMATCH` : un total juste
-    // globalement mais mal réparti est désormais refusé. La comparaison
-    // scalaire d'avant laissait passer 1 000 $ + 2 000 FC déclarés contre
-    // 2 000 $ + 1 000 FC imputés — le total « collait », la répartition non.
-    // Le 422 tombait alors sur de l'argent physiquement reçu, reçu déjà
-    // imprimé, et l'immobilisait en SYNC_ERROR. Ce fail-fast LOCAL est ce qui
-    // l'empêche d'arriver.
-    final allocationsBag = MoneyBag.sumBy(
-      draft.allocations,
-      (a) => Money.parse(a.amountInCents, a.currency),
-    );
-    final declaredBag = draft.amounts ?? allocationsBag;
-
-    if (declaredBag != allocationsBag) {
-      return Left(
-        ValidationFailure(
-          'Total du paiement ($declaredBag) ≠ somme des allocations '
-          '($allocationsBag), devise par devise.',
-        ),
-      );
-    }
-
-    // Un versement à deux devises est un cas NOMINAL : c'est un acte de
-    // guichet, donc un versement, un reçu, une notification — pas deux.
-    //
-    // Reste le refus du versement vide : rien à encaisser n'est pas un
-    // encaissement.
-    if (allocationsBag.isEmpty || allocationsBag.isAllZero) {
-      return const Left(ValidationFailure('Aucun montant à encaisser.'));
-    }
-
-    // SECONDE garde, et elle porte sur autre chose que la première.
-    //
-    // Celle du dessus compare de l'imputé à de l'imputé — `amounts` est en
-    // devise de créance — et reste juste quoi qu'il arrive. Celle-ci confronte
-    // ce qui est entré dans le TIROIR à ce qui a été imputé, via le taux :
-    // sans elle, encaisser 100 000 FC pour une créance de 50 $ quand le taux
-    // du jour en vaut 145 000 laisse la créance éteinte, la caisse cohérente,
-    // et 45 000 FC partis — invisible à tout contrôle existant.
-    //
-    // `null` = le parent a réglé dans la devise de la créance : l'identité,
-    // c'est-à-dire le cas courant, qui ne coûte aucune arithmétique.
-    final tenderDrafts =
-        draft.tenders ?? TenderComposition.identityFor(allocationsBag.entries);
-    final violation = TenderComposition.check(
-      allocations: allocationsBag.entries,
-      tenders: tenderDrafts,
-    );
-    if (violation != null) {
-      return Left(ValidationFailure(violation.message));
-    }
+    final guarded = PaymentDraftGuards.check(draft);
+    final refused = guarded.fold<Failure?>((f) => f, (_) => null);
+    if (refused != null) return Left(refused);
+    final tenderDrafts = guarded.getOrElse(() => const []);
+    final mobileMoney = (draft.method ?? '').toUpperCase() == 'MOBILE_MONEY';
+    final reference = draft.externalReference?.trim();
 
     // Caissier et appareil sont résolus AVANT la transaction et STAMPÉS sur
     // la ligne : le ticket provisoire est une projection de `payments`, et il
@@ -151,6 +101,13 @@ class PaymentComposer {
       deviceId: await _enrolled() ?? _schoolDeviceId(deviceId),
       replacesPaymentId: replacesPaymentId,
       updatedAt: nowMs,
+      externalReference: reference == null || reference.isEmpty
+          ? null
+          : reference,
+      // Gardé seulement pour un mobile money, comme le serveur (avenant A4).
+      mobileMoneyOperator: mobileMoney ? draft.mobileMoneyOperator?.wire : null,
+      payerRelationship: draft.payerRelationship?.wire,
+      changeGiven: draft.changeGiven,
     );
 
     final allocations = draft.allocations
@@ -179,6 +136,8 @@ class PaymentComposer {
           currency: tender.currency,
           rateMicros: tender.rateMicros,
           pivotCurrency: tender.pivotCurrency,
+          roundingInCents: tender.roundingInCents,
+          rateText: tender.rateText,
         ),
     ];
 

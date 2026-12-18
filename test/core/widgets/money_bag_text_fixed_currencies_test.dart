@@ -38,7 +38,7 @@ void main() {
   testWidgets('devise absente du sac : tiret aussi', (tester) async {
     await pump(
       tester,
-      MoneyBagText(bag: MoneyBag.empty, currencies: const ['USD', 'CDF']),
+      const MoneyBagText(bag: MoneyBag.empty, currencies: ['USD', 'CDF']),
     );
     expect(find.text('— \$'), findsOneWidget);
     expect(find.text('— FC'), findsOneWidget);

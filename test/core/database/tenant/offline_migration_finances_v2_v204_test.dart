@@ -31,7 +31,9 @@ const _added = <String, List<String>>{
     'change_given',
   ],
   'payment_allocations': ['revision_id', 'refund_due_id'],
-  'payment_tenders': ['rounding_in_cents'],
+  // `rate_text` (v205) est retiré aussi : la base de départ est celle d'avant
+  // le v204, et la montée la rejoue jusqu'au palier courant.
+  'payment_tenders': ['rounding_in_cents', 'rate_text'],
 };
 
 void main() {

@@ -1180,7 +1180,10 @@ class AppConstants {
   // `finance_dashboard_cache` ; frais et rang sur `ref_fee_tariffs` et
   // `student_charges`, révision, mobile money, lien du payeur, rendu et
   // arrondi sur les versements. Additif, aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 204;
+  // v205 (2026-12-18) : Encaissement v2 — `payment_tenders.rate_text`, le taux
+  // exact d'une ligne de perçu (taux inverse à 12 décimales, avenant A2).
+  // Nullable, aucune reprise. Palier d'école.
+  static const int offlineDbSchemaVersion = 205;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
