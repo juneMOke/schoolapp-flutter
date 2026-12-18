@@ -13,6 +13,7 @@ extension EnrollmentDetailCompleteness on EnrollmentDetail {
     return DossierCompleteness.missing(
       DossierCompletenessInput(
         firstName: studentDetail.firstName,
+        dateOfBirth: studentDetail.dateOfBirth,
         municipality: studentDetail.municipality,
         neighborhood: studentDetail.neighborhood,
         previousYearValues: [
@@ -37,6 +38,7 @@ extension EnrollmentDetailCompleteness on EnrollmentDetail {
 abstract final class DossierGapLabels {
   static String of(AppLocalizations l10n, DossierGap gap) => switch (gap) {
     DossierGap.firstName => l10n.dossierGapFirstName,
+    DossierGap.birthDate => l10n.dossierGapBirthDate,
     DossierGap.address => l10n.dossierGapAddress,
     DossierGap.previousYear => l10n.dossierGapPreviousYear,
     DossierGap.guardian => l10n.dossierGapGuardian,

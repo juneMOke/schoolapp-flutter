@@ -132,6 +132,7 @@ class EnrollmentReadDao {
     final count = r['guardian_count'] as int? ?? 0;
     return DossierCompletenessInput(
       firstName: r['first_name'] as String?,
+      dateOfBirth: r['date_of_birth'] as String?,
       municipality: r['municipality'] as String?,
       neighborhood: r['neighborhood'] as String?,
       previousYearValues: [

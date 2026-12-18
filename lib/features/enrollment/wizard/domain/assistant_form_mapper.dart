@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_detail.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 
@@ -26,6 +27,12 @@ abstract final class AssistantFormMapper {
         surname: s.surname ?? '',
         firstName: s.firstName,
         dateOfBirth: s.dateOfBirth.trim().isEmpty ? null : s.dateOfBirth,
+        // Une date vide sur un brouillon qui a passé l'identité, ou sur un
+        // dossier confirmé : l'agent l'avait dite inconnue.
+        birthDateUnknown:
+            s.dateOfBirth.trim().isEmpty &&
+            (e.draftStage != null ||
+                e.status != OfflineEnrollmentStatus.inProgress),
         birthPlace: s.birthPlace ?? '',
         nationality: s.nationality,
         gender: s.genderUnset ? null : s.gender.apiValue,

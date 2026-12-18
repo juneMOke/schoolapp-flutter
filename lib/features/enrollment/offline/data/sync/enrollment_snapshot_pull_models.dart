@@ -183,7 +183,8 @@ class EnrollmentSnapshotDto {
         firstName: j['firstName'] as String? ?? '',
         lastName: j['lastName'] as String,
         surname: (j['surname'] as String?) ?? '',
-        dateOfBirth: j['dateOfBirth'] as String,
+        // Date inconnue (avenant du 18/12) : `null` descend, rangé `''`.
+        dateOfBirth: j['dateOfBirth'] as String? ?? '',
         gender: j['gender'] as String,
         previousSchoolName: j['previousSchoolName'] as String?,
         previousAcademicYear: j['previousAcademicYear'] as String?,
@@ -267,7 +268,8 @@ class StudentSnapshotDto {
         lastName: j['lastName'] as String,
         surname: (j['surname'] as String?) ?? '',
         gender: j['gender'] as String,
-        dateOfBirth: j['dateOfBirth'] as String,
+        // Date inconnue (avenant du 18/12) : `null` descend, rangé `''`.
+        dateOfBirth: j['dateOfBirth'] as String? ?? '',
         birthPlace: j['birthPlace'] as String?,
         nationality: j['nationality'] as String?,
         city: j['city'] as String?,

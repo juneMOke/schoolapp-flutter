@@ -14,18 +14,18 @@ void main() {
           )
           as Map<String, dynamic>;
 
-  test('les vecteurs sont en version 4', () {
-    expect(doc['version'], 4);
+  test('les vecteurs sont en version 5', () {
+    expect(doc['version'], 5);
   });
 
   for (final vector in (doc['vectors'] as List).cast<Map<String, dynamic>>()) {
     test(vector['name'], () {
       final input = vector['input'] as Map<String, dynamic>;
-      final address = input['address'] as Map<String, dynamic>;
+      final address = input['address'] as Map<String, dynamic>? ?? const {};
       // Année absente (`null`) : une année vide, qui porte le drapeau (v4).
       final previous =
           input['previousYear'] as Map<String, dynamic>? ?? const {};
-      final guardians = (input['guardians'] as List)
+      final guardians = (input['guardians'] as List? ?? const [])
           .cast<Map<String, dynamic>>()
           .map((g) => (g['phones'] as List).cast<String>())
           .toList();
@@ -33,6 +33,10 @@ void main() {
       final missing = DossierCompleteness.missing(
         DossierCompletenessInput(
           firstName: input['firstName'] as String?,
+          // v5 : clé absente = date connue ; `null` explicite = manque.
+          dateOfBirth: input.containsKey('dateOfBirth')
+              ? input['dateOfBirth'] as String?
+              : '2015-01-01',
           municipality: address['municipality'] as String?,
           neighborhood: address['neighborhood'] as String?,
           previousYearValues: previous.values.toList(),
@@ -55,6 +59,7 @@ void main() {
     final missing = DossierCompleteness.missing(
       const DossierCompletenessInput(
         firstName: 'Benoît',
+        dateOfBirth: '2016-05-02',
         municipality: 'Gombe',
         neighborhood: 'Batetela',
         previousYearValues: [],

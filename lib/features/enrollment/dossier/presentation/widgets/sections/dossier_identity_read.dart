@@ -22,9 +22,12 @@ class DossierIdentityRead extends StatelessWidget {
     final texts = DossierTexts(l10n);
     final student = facts.view.detail.student;
     final firstNameMissing = facts.view.gaps.contains(DossierGap.firstName);
+    final birthMissing = facts.view.gaps.contains(DossierGap.birthDate);
     final born = DateTime.tryParse(student.dateOfBirth.trim());
     final age = DossierTexts.ageOn(student.dateOfBirth, facts.today);
-    final birth = born == null
+    final birth = birthMissing
+        ? l10n.pdToComplete
+        : born == null
         ? texts.orDash(student.dateOfBirth)
         : age == null
         ? l10n.pdLongDate(born)
@@ -40,7 +43,7 @@ class DossierIdentityRead extends StatelessWidget {
               : texts.orDash(student.firstName),
           missing: firstNameMissing,
         ),
-        DossierCell(l10n.pdFieldBirthDate, birth),
+        DossierCell(l10n.pdFieldBirthDate, birth, missing: birthMissing),
         DossierCell(l10n.pdFieldBirthPlace, texts.orDash(student.birthPlace)),
         DossierCell(l10n.pdFieldSex, _sex(l10n, student)),
         DossierCell(l10n.pdFieldNationality, texts.orDash(student.nationality)),

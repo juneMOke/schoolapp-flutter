@@ -79,7 +79,8 @@ abstract final class AssistantValidation {
   static List<AssistantIssue> _identity(AssistantIdentity id) => [
     if (id.lastName.trim().isEmpty) AssistantIssue.lastName,
     if (id.surname.trim().isEmpty) AssistantIssue.surname,
-    if (id.dateOfBirth == null) AssistantIssue.dateOfBirth,
+    if (id.dateOfBirth == null && !id.birthDateUnknown)
+      AssistantIssue.dateOfBirth,
     if (id.birthPlace.trim().isEmpty) AssistantIssue.birthPlace,
     if ((id.nationality ?? '').trim().isEmpty) AssistantIssue.nationality,
     if (id.gender == null) AssistantIssue.gender,

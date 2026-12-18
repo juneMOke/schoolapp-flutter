@@ -74,6 +74,7 @@ class AssistantPreview {
     final gaps = DossierCompleteness.missing(
       DossierCompletenessInput(
         firstName: form.identity.firstName,
+        dateOfBirth: form.identity.dateOfBirth,
         municipality: form.address.municipality,
         neighborhood: form.address.neighborhood,
         previousYearValues: form.previousYear.completenessValues,

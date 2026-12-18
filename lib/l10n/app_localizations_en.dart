@@ -26145,6 +26145,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dossierGapFirstName => 'Student\'s first name';
 
   @override
+  String get dossierGapBirthDate => 'Student\'s date of birth';
+
+  @override
   String get dossierGapAddress => 'Address';
 
   @override
@@ -31080,6 +31083,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbGapFirstNameInline => 'first name';
 
   @override
+  String get insTdbGapBirthDateInline => 'date of birth';
+
+  @override
   String get insTdbGapGuardian => 'Guardian';
 
   @override
@@ -31102,6 +31108,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get insTdbGapFirstNameHint => 'the student’s first name';
+
+  @override
+  String get insTdbGapBirthDate => 'Date of birth';
+
+  @override
+  String get insTdbGapBirthDateHint => 'the student’s date of birth';
 
   @override
   String insTdbPointDrafts(int count, String shown) {
@@ -32019,6 +32031,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feGapFirstName => 'First name';
 
   @override
+  String get feGapBirthDate => 'Date of birth';
+
+  @override
   String get feListsFooter =>
       'Files to complete are enrolled and billed as usual.';
 
@@ -32546,6 +32561,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asstMissingDateOfBirth => 'date of birth';
+
+  @override
+  String get asstBirthDateUnknown => 'Date of birth unknown';
+
+  @override
+  String get asstBirthDateToComplete => 'To be completed';
 
   @override
   String get asstMissingBirthPlace => 'place of birth';
@@ -33255,6 +33276,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdGapFirstName => 'first name';
 
   @override
+  String get pdGapBirthDate => 'date of birth';
+
+  @override
   String get pdGapAddress => 'address';
 
   @override
@@ -33265,6 +33289,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdTodoHintFirstName => 'Student’s first name';
+
+  @override
+  String get pdTodoHintBirthDate => 'Student’s date of birth';
 
   @override
   String get pdTodoHintAddress => 'Municipality and neighbourhood';
