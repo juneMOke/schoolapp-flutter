@@ -21,6 +21,13 @@ class FeeTariffLocalModel {
   final int? syncedAt;
   final int updatedAt;
 
+  /// Finances v2 (palier v204) : le frais, le rang de l'échéance, le nombre
+  /// d'échéances de (frais, niveau), et l'archivage du couple (contrat §1.4).
+  final String? feeItemId;
+  final int? installmentRank;
+  final int? installmentCount;
+  final bool archived;
+
   const FeeTariffLocalModel({
     required this.id,
     this.academicYearId,
@@ -35,6 +42,10 @@ class FeeTariffLocalModel {
     this.version = 0,
     this.syncedAt,
     this.updatedAt = 0,
+    this.feeItemId,
+    this.installmentRank,
+    this.installmentCount,
+    this.archived = false,
   });
 
   Map<String, Object?> toMap() => {
@@ -51,6 +62,10 @@ class FeeTariffLocalModel {
     'version': version,
     'synced_at': syncedAt,
     'updated_at': updatedAt,
+    'fee_item_id': feeItemId,
+    'installment_rank': installmentRank,
+    'installment_count': installmentCount,
+    'archived': archived ? 1 : 0,
   };
 
   factory FeeTariffLocalModel.fromMap(Map<String, Object?> m) =>
@@ -68,6 +83,10 @@ class FeeTariffLocalModel {
         version: (m['version'] as int?) ?? 0,
         syncedAt: m['synced_at'] as int?,
         updatedAt: (m['updated_at'] as int?) ?? 0,
+        feeItemId: m['fee_item_id'] as String?,
+        installmentRank: m['installment_rank'] as int?,
+        installmentCount: m['installment_count'] as int?,
+        archived: (m['archived'] as int?) == 1,
       );
 
   LocalFeeTariff toEntity() => LocalFeeTariff(
