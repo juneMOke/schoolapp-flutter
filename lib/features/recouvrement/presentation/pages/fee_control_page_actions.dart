@@ -8,10 +8,8 @@ import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/communication/presentation/widgets/deliveries/student_deliveries_section.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_level_labels.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_payer_suggestions_use_case.dart';
-import 'package:school_app_flutter/features/finance/presentation/context/facturation_detail_intent.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_bloc.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_selection_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/follow_up/recovery_follow_up_cubit.dart';
@@ -214,37 +212,8 @@ void openFinancialRecord(
     return;
   }
 
-  final levelId = row.line.schoolLevelId;
-  final academicYearContext = context
-      .read<AcademicYearContextBloc>()
-      .state
-      .context;
-
-  // Troisième porte sur la MÊME fiche que Facturation et son sur-titre : les
-  // frais contrôlés imposent déjà une classe, mais la ligne reste la source la
-  // plus sûre quand le référentiel n'est pas encore descendu.
-  final labels = resolveEnrollmentLevelLabels(
-    row.summary,
-    bundles: academicYearContext?.schoolLevelGroups ?? const [],
-    searchedLevelId: levelId ?? '',
-  );
-
-  final student = row.summary.student;
-  context.push(
-    AppRoutesNames.facturationDetailPath(
-      studentId: student.id,
-      academicYearId: academicYearId,
-    ),
-    extra: FacturationDetailIntent(
-      studentId: student.id,
-      academicYearId: academicYearId,
-      firstName: student.firstName,
-      lastName: student.lastName,
-      surname: student.surname,
-      levelName: labels.levelName,
-      levelGroupName: labels.levelGroupName,
-    ),
-  );
+  // Le compte v2 de l'élève (Finances v2) : l'année est celle du contexte.
+  context.push(AppRoutesNames.cashierAccountPath(row.summary.student.id));
 }
 
 /// Ouvre **Recouvrement ▸ Contrôle des frais** dans la coquille, sur la

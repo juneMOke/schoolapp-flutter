@@ -64,12 +64,8 @@ class AssistantSuccessView extends StatelessWidget {
             primary: true,
             onTap: yearId == null
                 ? null
-                : () => onGo(
-                    AppRoutesNames.facturationDetailPath(
-                      studentId: state.studentId,
-                      academicYearId: yearId,
-                    ),
-                  ),
+                : () =>
+                      onGo(AppRoutesNames.cashierAccountPath(state.studentId)),
           ),
           AssistantDoneAction(
             icon: Icons.print_outlined,
