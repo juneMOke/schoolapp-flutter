@@ -1,6 +1,6 @@
 {
-  "description": "Règle R3 « Inscrit — à compléter » (spec Inscriptions v1). Définition commune front/back : même fichier des deux côtés. missing = manques dans l'ordre FIRST_NAME, BIRTH_DATE, ADDRESS, PREVIOUS_YEAR, GUARDIAN. Une chaîne vide ou faite d'espaces vaut absente. Adresse : la valeur UNKNOWN (« Inconnu(e) », après trim et sans tenir compte de la casse) vaut absente. previousYear : une seule valeur renseignée suffit (false compte comme renseigné). Un tuteur compte s'il porte au moins un numéro complet : longueur nationale exacte pour CD, CG, AO, RW, UG, ZM, BE, FR (9 chiffres) ; sinon 8 à 15 chiffres ; Lecture d'un numéro : espaces, tirets et parenthèses ignorés ; « 00 » vaut « + » ; un numéro sans + ni 00 commençant par 0 est lu en +243 sans ce 0 ; sans + et de 9 chiffres au plus, il est lu en +243 ; sans + et plus long, il est lu comme international (243816939060 = +243816939060). firstSchooling (v4, facultatif, absent = false) : vrai, l'année précédente n'est jamais un manque, même vide et même avec des champs remplis (entrée refusée à l'écriture, jugée quand même) ; absent ou faux : la règle d'avant. dateOfBirth (v5, AAAA-MM-JJ) : clé absente = date connue (vecteurs d'avant la v5) ; null explicite = date inconnue, manque BIRTH_DATE.",
-  "version": 5,
+  "description": "Règle R3 « Inscrit — à compléter » (spec Inscriptions v1). Définition commune front/back : même fichier des deux côtés. missing = manques dans l'ordre FIRST_NAME, BIRTH_DATE, BIRTH_PLACE, ADDRESS, PREVIOUS_YEAR, GUARDIAN. Une chaîne vide ou faite d'espaces vaut absente. Adresse : la valeur UNKNOWN (« Inconnu(e) », après trim et sans tenir compte de la casse) vaut absente. previousYear : une seule valeur renseignée suffit (false compte comme renseigné). Un tuteur compte s'il porte au moins un numéro complet : longueur nationale exacte pour CD, CG, AO, RW, UG, ZM, BE, FR (9 chiffres) ; sinon 8 à 15 chiffres ; Lecture d'un numéro : espaces, tirets et parenthèses ignorés ; « 00 » vaut « + » ; un numéro sans + ni 00 commençant par 0 est lu en +243 sans ce 0 ; sans + et de 9 chiffres au plus, il est lu en +243 ; sans + et plus long, il est lu comme international (243816939060 = +243816939060). firstSchooling (v4, facultatif, absent = false) : vrai, l'année précédente n'est jamais un manque, même vide et même avec des champs remplis (entrée refusée à l'écriture, jugée quand même) ; absent ou faux : la règle d'avant. dateOfBirth (v5, AAAA-MM-JJ) : clé absente = date connue (vecteurs d'avant la v5) ; null explicite = date inconnue, manque BIRTH_DATE. birthPlace (v6) : clé absente = lieu connu ; null ou chaîne blanche = lieu inconnu, manque BIRTH_PLACE.",
+  "version": 6,
   "vectors": [
     {
       "name": "complet",
@@ -698,13 +698,85 @@
       "missing": []
     },
     {
-      "name": "tout manque, date comprise : ordre FIRST_NAME, BIRTH_DATE, ADDRESS, PREVIOUS_YEAR, GUARDIAN",
+      "name": "lieu de naissance inconnu : BIRTH_PLACE seul",
       "input": {
-        "dateOfBirth": null
+        "firstName": "Daniel",
+        "birthPlace": null,
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "schoolName": "C.S. La Grâce"
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "BIRTH_PLACE"
+      ]
+    },
+    {
+      "name": "lieu de naissance blanc : BIRTH_PLACE seul",
+      "input": {
+        "firstName": "Daniel",
+        "birthPlace": "  ",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "schoolName": "C.S. La Grâce"
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": [
+        "BIRTH_PLACE"
+      ]
+    },
+    {
+      "name": "lieu de naissance renseigné : pas de manque",
+      "input": {
+        "firstName": "Daniel",
+        "birthPlace": "Kinshasa",
+        "address": {
+          "municipality": "Lemba",
+          "neighborhood": "Mont-Amba"
+        },
+        "previousYear": {
+          "schoolName": "C.S. La Grâce"
+        },
+        "guardians": [
+          {
+            "phones": [
+              "+243816939060"
+            ]
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "tout manque, date et lieu compris : ordre FIRST_NAME, BIRTH_DATE, BIRTH_PLACE, ADDRESS, PREVIOUS_YEAR, GUARDIAN",
+      "input": {
+        "dateOfBirth": null,
+        "birthPlace": null
       },
       "missing": [
         "FIRST_NAME",
         "BIRTH_DATE",
+        "BIRTH_PLACE",
         "ADDRESS",
         "PREVIOUS_YEAR",
         "GUARDIAN"

@@ -46,6 +46,7 @@ class EnrollmentReadDao {
            slg.name AS school_level_group_name,
            s.first_name AS first_name, s.last_name AS last_name,
            s.surname AS surname, s.date_of_birth AS date_of_birth,
+           s.birth_place AS birth_place,
            s.gender AS gender, s.matriculation_number AS matriculation_number,
            e.academic_year_id AS academic_year_id,
            e.review_note AS review_note,

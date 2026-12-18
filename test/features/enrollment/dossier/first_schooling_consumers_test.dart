@@ -22,6 +22,7 @@ void main() {
       'last_name': 'ILUNGA',
       'gender': 'MALE',
       'date_of_birth': '2020-03-01',
+      'birth_place': 'Kinshasa',
       'municipality': 'Gombe',
       'neighborhood': 'Batetela',
     });

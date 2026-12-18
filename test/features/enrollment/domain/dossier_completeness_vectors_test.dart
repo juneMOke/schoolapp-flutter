@@ -14,8 +14,8 @@ void main() {
           )
           as Map<String, dynamic>;
 
-  test('les vecteurs sont en version 5', () {
-    expect(doc['version'], 5);
+  test('les vecteurs sont en version 6', () {
+    expect(doc['version'], 6);
   });
 
   for (final vector in (doc['vectors'] as List).cast<Map<String, dynamic>>()) {
