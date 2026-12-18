@@ -9,7 +9,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 
 /// Un onglet du bandeau.
-class InsTdbTab<T> {
+class KubaBannerTab<T> {
   final T value;
   final String label;
   final IconData? icon;
@@ -17,7 +17,7 @@ class InsTdbTab<T> {
   /// Le compteur à droite du libellé (« Élèves 468 »).
   final int? count;
 
-  const InsTdbTab({
+  const KubaBannerTab({
     required this.value,
     required this.label,
     this.icon,
@@ -31,14 +31,14 @@ class InsTdbTab<T> {
 ///
 /// Les onglets ont tous la largeur du plus large : le curseur garde sa taille
 /// en glissant. [expand] : la barre prend toute la largeur (étroit).
-class InsTdbTabs<T> extends StatelessWidget {
-  final List<InsTdbTab<T>> tabs;
+class KubaBannerTabs<T> extends StatelessWidget {
+  final List<KubaBannerTab<T>> tabs;
   final T selected;
   final ValueChanged<T> onSelected;
   final bool expand;
   final String semanticsLabel;
 
-  const InsTdbTabs({
+  const KubaBannerTabs({
     super.key,
     required this.tabs,
     required this.selected,
@@ -109,7 +109,7 @@ class InsTdbTabs<T> extends StatelessWidget {
 
   Widget _tab(
     BuildContext context,
-    InsTdbTab<T> tab, {
+    KubaBannerTab<T> tab, {
     required bool selected,
   }) {
     final color = selected ? AppColors.bleuProfond : AppColors.kubaBannerOn;
