@@ -44,10 +44,10 @@ void main() {
         InstallmentStatus.upcoming,
       );
     });
-    test('seule une tranche du jour : le compte est à jour, pas en retard', () {
+    test('une tranche du jour suffit : le compte est en retard (R3)', () {
       expect(
         InstallmentStanding.accountOf([t(8000, 0, due(9, 5))], today),
-        AccountStanding.upToDate,
+        AccountStanding.late,
       );
       expect(InstallmentStanding.isDue(t(8000, 0, due(9, 5)), today), isTrue);
     });

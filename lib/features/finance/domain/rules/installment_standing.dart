@@ -29,7 +29,8 @@ enum InstallmentStatus {
 
 /// L'état d'un compte d'élève.
 enum AccountStanding {
-  /// Au moins une tranche a une échéance passée et un reste.
+  /// Au moins une tranche est échue (le jour même compris) avec un reste :
+  /// lecture littérale de R3, et ce que coche « Encaisser ces retards ».
   late,
 
   /// Rien d'échu ne reste dû, mais l'année n'est pas soldée.
@@ -97,7 +98,7 @@ abstract final class InstallmentStanding {
   ) {
     var anyRemaining = false;
     for (final facts in installments) {
-      if (isLate(facts, today)) return AccountStanding.late;
+      if (isDue(facts, today)) return AccountStanding.late;
       if (facts.remainingCents > 0) anyRemaining = true;
     }
     return anyRemaining ? AccountStanding.upToDate : AccountStanding.settled;
