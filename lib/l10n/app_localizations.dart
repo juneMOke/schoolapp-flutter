@@ -35673,6 +35673,18 @@ abstract class AppLocalizations {
   /// **'Unnamed fee'**
   String get finDashFeeItemUnnamed;
 
+  /// No description provided for @finDashFeeItemUnallocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allocated'**
+  String get finDashFeeItemUnallocated;
+
+  /// No description provided for @finDashNoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get finDashNoValue;
+
   /// No description provided for @finDashFeeItemEmpty.
   ///
   /// In en, this message translates to:
@@ -36540,8 +36552,14 @@ abstract class AppLocalizations {
   /// No description provided for @finDashJournalSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 receipt · valid: {amounts}} other{{n} receipts · valid: {amounts}}}'**
+  /// **'{count, plural, =1{1 receipt · {amounts}} other{{n} receipts · {amounts}}}'**
   String finDashJournalSubtitle(int count, String n, String amounts);
+
+  /// Total des lignes retenues par le filtre (avenant C11) : en « tous », annulées comprises.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, valid{valid: {amounts}} cancelled{cancelled: {amounts}} other{total, cancelled included: {amounts}}}'**
+  String finDashJournalTotals(String status, String amounts);
 
   /// No description provided for @finDashJournalRange.
   ///

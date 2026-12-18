@@ -181,8 +181,11 @@ class FinFeesSettledModel {
 class FinHighlightsModel {
   final List<FinBestDayModel>? bestDays;
   final List<MoneyModel>? averageReceipt;
-  final Map<String, num>? currencyShare;
-  final Map<String, num>? methodShare;
+
+  /// `{usdPercent}` et `{cashPercent, mobileMoneyCount}` : les parts sont
+  /// `null` sans taux USD→CDF ou sans perception (avenant C4).
+  final Map<String, num?>? currencyShare;
+  final Map<String, num?>? methodShare;
 
   const FinHighlightsModel({
     this.bestDays,

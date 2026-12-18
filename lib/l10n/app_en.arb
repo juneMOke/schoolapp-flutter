@@ -12605,6 +12605,8 @@
     }
   },
   "finDashFeeItemUnnamed": "Unnamed fee",
+  "finDashFeeItemUnallocated": "Not allocated",
+  "finDashNoValue": "—",
   "finDashFeeItemEmpty": "Nothing came into this till in the period.",
   "finDashSettledTitle": "Fees paid",
   "finDashSettledSubtitle": "A parent can pay in francs a fee set in dollars, and the other way round. Here is what each till actually settled.",
@@ -12988,13 +12990,25 @@
   "finDashReasonDuplicate": "Entered twice",
   "finDashReasonOther": "Other",
   "finDashReasonsA11y": "Reasons",
-  "finDashJournalSubtitle": "{count, plural, =1{1 receipt · valid: {amounts}} other{{n} receipts · valid: {amounts}}}",
+  "finDashJournalSubtitle": "{count, plural, =1{1 receipt · {amounts}} other{{n} receipts · {amounts}}}",
   "@finDashJournalSubtitle": {
     "placeholders": {
       "count": {
         "type": "int"
       },
       "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashJournalTotals": "{status, select, valid{valid: {amounts}} cancelled{cancelled: {amounts}} other{total, cancelled included: {amounts}}}",
+  "@finDashJournalTotals": {
+    "description": "Total des lignes retenues par le filtre (avenant C11) : en « tous », annulées comprises.",
+    "placeholders": {
+      "status": {
         "type": "String"
       },
       "amounts": {
