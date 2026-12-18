@@ -55,8 +55,8 @@ void main() {
     return db;
   }
 
-  test('le palier courant est 203', () {
-    expect(AppConstants.offlineDbSchemaVersion, 203);
+  test('le palier courant est au moins 203', () {
+    expect(AppConstants.offlineDbSchemaVersion, greaterThanOrEqualTo(203));
   });
 
   test('une base v202 reçoit colonnes et journal ; rejouable', () async {

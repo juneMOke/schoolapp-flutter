@@ -1176,7 +1176,11 @@ class AppConstants {
   // `confirmed_by_*`, `dossier_pending_sections`, table
   // `enrollment_dossier_events`, auteurs des désactivations, pièces et photo.
   // Additif, aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 203;
+  // v204 (2026-12-18) : Finances v2 — `ref_fee_items`, `refund_dues`,
+  // `finance_dashboard_cache` ; frais et rang sur `ref_fee_tariffs` et
+  // `student_charges`, révision, mobile money, lien du payeur, rendu et
+  // arrondi sur les versements. Additif, aucune reprise. Palier d'école.
+  static const int offlineDbSchemaVersion = 204;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

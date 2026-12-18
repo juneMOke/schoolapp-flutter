@@ -15,6 +15,7 @@ import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.d
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_dossier_event_schema.dart';
+import 'package:school_app_flutter/core/database/schema/finance_v2_schema.dart';
 import 'package:school_app_flutter/core/database/schema/results_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_journal_schema.dart';
 import 'package:school_app_flutter/core/database/schema/cote_saisie_schema.dart';
@@ -358,6 +359,49 @@ Future<void> migrateTenantDatabase(
   if (upTo(203)) {
     await _dossierV2(db);
   }
+  if (upTo(204)) {
+    await _financesV2(db);
+  }
+}
+
+/// v204 — Finances v2 (contrat `FINANCES_V2_CONTRAT_BACK`) : les frais et le
+/// rang de chaque échéance (§1.1, §1.4), la révision rétroactive d'une créance
+/// et les remboursements à faire (§1.6), le mobile money au guichet, le lien du
+/// payeur et la monnaie rendue (§2.2, §2.3, §2.5), l'arrondi d'un tender, et
+/// la photo du tableau de bord (§3.1). Additif, aucune reprise.
+Future<void> _financesV2(DatabaseExecutor db) async {
+  await _createTables(db, financeV2Tables);
+  for (final column in const ['fee_item_id']) {
+    await _addColumnIfTable(db, 'ref_fee_tariffs', column);
+    await _addColumnIfTable(db, 'student_charges', column);
+  }
+  for (final table in const ['ref_fee_tariffs', 'student_charges']) {
+    await _addColumnIfTable(db, table, 'installment_rank', type: 'INTEGER');
+    await _addColumnIfTable(db, table, 'installment_count', type: 'INTEGER');
+  }
+  await _addColumnIfTable(
+    db,
+    'ref_fee_tariffs',
+    'archived',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(db, 'student_charges', 'revised_at');
+  for (final column in const [
+    'external_reference',
+    'mobile_money_operator',
+    'payer_relationship',
+    'change_given',
+  ]) {
+    await _addColumnIfTable(db, 'payments', column);
+  }
+  await _addColumnIfTable(db, 'payment_allocations', 'revision_id');
+  await _addColumnIfTable(db, 'payment_allocations', 'refund_due_id');
+  await _addColumnIfTable(
+    db,
+    'payment_tenders',
+    'rounding_in_cents',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
 }
 
 /// v203 — Dossier d'un élève v2 (contrat `INSCRIPTION_DOSSIER_V2`) : la
