@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/academic_year/presentation/bloc/acad
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_tones.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_cubit.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_failure_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/pages/cashier_collect_body.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_abandon_dialog.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_confirm_dialog.dart';
@@ -106,6 +107,7 @@ class _CollectViewState extends State<_CollectView> {
         firstName: account.student.firstName,
       ),
       plan: state.plan,
+      cash: state.cash,
       edgeOf: (key) => AccountTones.fee(
         account.fees.indexWhere((f) => f.key == key).clamp(0, 99),
       ),
@@ -124,7 +126,10 @@ class _CollectViewState extends State<_CollectView> {
     final l10n = AppLocalizations.of(context)!;
     switch (state.submit) {
       case CollectSubmit.failed:
-        AppSnackBar.showError(context, l10n.finCollectFailed);
+        AppSnackBar.showError(
+          context,
+          collectFailureText(l10n, state.submitFailure),
+        );
       case CollectSubmit.idle || CollectSubmit.writing || CollectSubmit.done:
         break;
     }

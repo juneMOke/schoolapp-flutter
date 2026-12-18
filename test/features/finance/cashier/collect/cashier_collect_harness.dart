@@ -32,6 +32,13 @@ class FakeRecorder implements CollectRecorder {
   Either<Failure, String> answer = const Right('pay-1');
 
   @override
+  Either<Failure, CollectCash> preview({
+    required String studentId,
+    required String academicYearId,
+    required CollectPlan plan,
+  }) => Right(CollectCash(collected: plan.toReceive));
+
+  @override
   Future<Either<Failure, String>> record({
     required String studentId,
     required String academicYearId,

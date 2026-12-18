@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/account
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_states.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_cubit.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_failure_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_group_bar.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_header.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_line_card.dart';
@@ -84,10 +85,12 @@ class CashierCollectBody extends StatelessWidget {
         firstName: account.student.firstName,
       ),
       plan: plan,
+      cash: state.cash,
       edgeOf: edgeOf,
       blocked: switch (state.block) {
         CollectBlock.nothingChecked => l10n.finCollectNeedOne,
         CollectBlock.badAmount => l10n.finCollectBadAmount,
+        CollectBlock.refused => collectFailureText(l10n, state.cashFailure),
         null => null,
       },
       onSubmit: onSubmit,

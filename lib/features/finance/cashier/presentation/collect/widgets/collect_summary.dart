@@ -10,6 +10,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le récapitulatif (R7) : une ligne par tranche cochée, « À recevoir » par
@@ -18,6 +19,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class CollectSummary extends StatelessWidget {
   final String studentName;
   final CollectPlan plan;
+
+  /// Ce que le tiroir verra (aperçu du guichet) ; à défaut, la somme des
+  /// lignes.
+  final CollectCash? cash;
   final Color Function(String feeKey) edgeOf;
 
   /// La raison qui retient « Encaisser » ; `null` = actif.
@@ -28,6 +33,7 @@ class CollectSummary extends StatelessWidget {
     super.key,
     required this.studentName,
     required this.plan,
+    this.cash,
     required this.edgeOf,
     required this.blocked,
     required this.onSubmit,
@@ -36,7 +42,10 @@ class CollectSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final receive = plan.toReceive;
+    final receive = cash?.collected ?? plan.toReceive;
+    final change = cash == null
+        ? plan.changeCdfCents
+        : cash!.changeGiven?.amountInCents ?? 0;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -93,7 +102,7 @@ class CollectSummary extends StatelessWidget {
                           ? AppColors.vertSavane
                           : AppColors.bleuArdoise,
                     ),
-                  if (plan.changeCdfCents > 0) ...[
+                  if (change > 0) ...[
                     const SizedBox(height: AppSpacing.sm),
                     Text(
                       l10n.finCollectToGiveBack,
@@ -101,10 +110,7 @@ class CollectSummary extends StatelessWidget {
                         color: AppColors.textSecondary,
                       ),
                     ),
-                    _big(
-                      Money(plan.changeCdfCents, CurrencyCode.cdf),
-                      AppColors.terreCuite,
-                    ),
+                    _big(Money(change, CurrencyCode.cdf), AppColors.terreCuite),
                   ],
                   const SizedBox(height: AppSpacing.md),
                   EteeloButton.primary(

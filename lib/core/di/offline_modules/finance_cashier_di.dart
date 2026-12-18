@@ -1,3 +1,8 @@
+import 'package:school_app_flutter/features/finance/cashier/data/collect/counter_collect_recorder.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_cubit.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_payer_suggestions_use_case.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/record_counter_payment_use_case.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
@@ -32,6 +37,17 @@ void registerFinanceCashier(GetIt getIt) {
   getIt.registerFactory<CashierAccountCubit>(
     () => CashierAccountCubit(
       getIt<CashierAccountRepository>(),
+      schoolToday: () => SchoolTime.today(DateTime.now()),
+    ),
+  );
+  getIt.registerLazySingleton<CollectRecorder>(
+    () => CounterCollectRecorder(getIt<RecordCounterPaymentUseCase>()),
+  );
+  getIt.registerFactory<CashierCollectCubit>(
+    () => CashierCollectCubit(
+      getIt<CashierAccountRepository>(),
+      getIt<GetPayerSuggestionsUseCase>(),
+      getIt<CollectRecorder>(),
       schoolToday: () => SchoolTime.today(DateTime.now()),
     ),
   );

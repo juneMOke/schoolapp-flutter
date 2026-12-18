@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 
 enum CashierCollectStatus { loading, ready, failure }
@@ -42,7 +43,7 @@ class CollectPayer extends Equatable {
 }
 
 /// Les deux raisons de R7.
-enum CollectBlock { nothingChecked, badAmount }
+enum CollectBlock { nothingChecked, badAmount, refused }
 
 /// Ce que les cases cochées à l'ouverture reprennent (I4).
 sealed class CollectPreset {
@@ -79,6 +80,12 @@ class CashierCollectState extends Equatable {
   final List<CollectPayer> knownPayers;
   final Failure? failure;
   final CollectSubmit submit;
+
+  /// Ce que le tiroir verra (aperçu du guichet) ; `null` sans coche.
+  final CollectCash? cash;
+
+  /// Le refus de l'aperçu (règle du guichet), s'il y en a un.
+  final Failure? cashFailure;
   final String? paymentId;
   final Failure? submitFailure;
 
@@ -91,6 +98,8 @@ class CashierCollectState extends Equatable {
     this.knownPayers = const [],
     this.failure,
     this.submit = CollectSubmit.idle,
+    this.cash,
+    this.cashFailure,
     this.paymentId,
     this.submitFailure,
   });
@@ -109,6 +118,7 @@ class CashierCollectState extends Equatable {
     final p = plan;
     final checked = lines.where((l) => l.checked).length;
     if (p.outcomes.length != checked) return CollectBlock.badAmount;
+    if (cashFailure != null) return CollectBlock.refused;
     for (final l in lines.where((l) => l.checked)) {
       if ((l.typedCents ?? 0) > l.remainingCents && !l.converted) {
         return CollectBlock.badAmount;
@@ -136,6 +146,9 @@ class CashierCollectState extends Equatable {
     List<CollectPayer>? knownPayers,
     Failure? failure,
     CollectSubmit? submit,
+    CollectCash? cash,
+    bool clearCash = false,
+    Failure? cashFailure,
     String? paymentId,
     Failure? submitFailure,
   }) => CashierCollectState(
@@ -147,6 +160,8 @@ class CashierCollectState extends Equatable {
     knownPayers: knownPayers ?? this.knownPayers,
     failure: failure ?? this.failure,
     submit: submit ?? this.submit,
+    cash: clearCash ? null : cash ?? this.cash,
+    cashFailure: clearCash ? cashFailure : cashFailure ?? this.cashFailure,
     paymentId: paymentId ?? this.paymentId,
     submitFailure: submitFailure,
   );

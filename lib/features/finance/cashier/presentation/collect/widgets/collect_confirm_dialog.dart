@@ -10,7 +10,9 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Vérifiez avant d'encaisser » (R9, maquette 20) : frais réglés, espèces à
@@ -22,6 +24,7 @@ Future<bool> showCollectConfirmDialog(
   BuildContext context, {
   required String studentName,
   required CollectPlan plan,
+  CollectCash? cash,
   required Color Function(String feeKey) edgeOf,
   required Future<bool> Function() onCollect,
 }) async =>
@@ -30,6 +33,7 @@ Future<bool> showCollectConfirmDialog(
       _ConfirmDialog(
         studentName: studentName,
         plan: plan,
+        cash: cash,
         edgeOf: edgeOf,
         onCollect: onCollect,
       ),
@@ -39,12 +43,14 @@ Future<bool> showCollectConfirmDialog(
 class _ConfirmDialog extends StatefulWidget {
   final String studentName;
   final CollectPlan plan;
+  final CollectCash? cash;
   final Color Function(String feeKey) edgeOf;
   final Future<bool> Function() onCollect;
 
   const _ConfirmDialog({
     required this.studentName,
     required this.plan,
+    this.cash,
     required this.edgeOf,
     required this.onCollect,
   });
@@ -59,6 +65,10 @@ class _ConfirmDialogState extends State<_ConfirmDialog> {
 
   String get studentName => widget.studentName;
   CollectPlan get plan => widget.plan;
+  MoneyBag get receive => widget.cash?.collected ?? plan.toReceive;
+  int get change => widget.cash == null
+      ? plan.changeCdfCents
+      : widget.cash!.changeGiven?.amountInCents ?? 0;
   Color Function(String feeKey) get edgeOf => widget.edgeOf;
 
   Future<void> _collect() async {
@@ -77,7 +87,7 @@ class _ConfirmDialogState extends State<_ConfirmDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final total = [
-      for (final m in plan.toReceive.entries) MoneyFormat.compact(m),
+      for (final m in receive.entries) MoneyFormat.compact(m),
     ].join(' · ');
     final busy = _writing || _done;
     return EteeloCardDialog(
@@ -167,19 +177,17 @@ class _ConfirmDialogState extends State<_ConfirmDialog> {
         icon: Icons.payments_outlined,
         title: l10n.finCollectCashToReceive,
         children: [
-          for (final m in plan.toReceive.entries)
+          for (final m in receive.entries)
             _Row(
               label: m.currency == CurrencyCode.usd
                   ? l10n.finCollectInDollars
                   : l10n.finCollectInFrancs,
               amount: MoneyFormat.compact(m),
             ),
-          if (plan.changeCdfCents > 0)
+          if (change > 0)
             _Row(
               label: l10n.finCollectToGiveBack,
-              amount: MoneyFormat.compact(
-                Money(plan.changeCdfCents, CurrencyCode.cdf),
-              ),
+              amount: MoneyFormat.compact(Money(change, CurrencyCode.cdf)),
               amountInk: AppColors.terreCuite,
             ),
         ],

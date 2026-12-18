@@ -105,32 +105,45 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
             ],
           ),
         );
+        _emitLines(state.lines);
       },
     );
   }
 
+  /// Chaque changement de coche ou de montant relit l'aperçu du guichet :
+  /// le récapitulatif montre ce que le tiroir verra vraiment (R7).
+  void _emitLines(List<CollectLine> lines) {
+    final next = state.copyWith(lines: lines);
+    final s = _studentId;
+    final y = _yearId;
+    if (s == null || y == null || next.plan.isEmpty) {
+      emit(next.copyWith(clearCash: true));
+      return;
+    }
+    emit(
+      _recorder
+          .preview(studentId: s, academicYearId: y, plan: next.plan)
+          .fold(
+            (f) => next.copyWith(clearCash: true, cashFailure: f),
+            (cash) => next.copyWith(clearCash: true, cash: cash),
+          ),
+    );
+  }
+
   void _update(String chargeId, CollectLine Function(CollectLine) change) =>
-      emit(
-        state.copyWith(
-          lines: [
-            for (final l in state.lines)
-              l.installment.chargeId == chargeId ? change(l) : l,
-          ],
-        ),
-      );
+      _emitLines([
+        for (final l in state.lines)
+          l.installment.chargeId == chargeId ? change(l) : l,
+      ]);
 
   void toggle(String chargeId) =>
       _update(chargeId, (l) => l.copyWith(checked: !l.checked));
 
   /// « Tout cocher » / « Tout décocher » d'un groupe (échues ou à venir).
-  void setGroup({required bool due, required bool checked}) => emit(
-    state.copyWith(
-      lines: [
-        for (final l in state.lines)
-          l.due == due ? l.copyWith(checked: checked) : l,
-      ],
-    ),
-  );
+  void setGroup({required bool due, required bool checked}) => _emitLines([
+    for (final l in state.lines)
+      l.due == due ? l.copyWith(checked: checked) : l,
+  ]);
 
   /// $ / FC : la saisie repart de « Tout » dans la nouvelle devise (M9).
   void payIn(String chargeId, String currency) => _update(
