@@ -125,8 +125,19 @@ class _FinDashBodyState extends State<FinDashBody> {
             _go(FinDashTargets.status(_a, FinJournalStatus.noReason)),
         onCancelled: () =>
             _go(FinDashTargets.status(_a, FinJournalStatus.cancelled)),
-        onDay: (currency, day, step) =>
-            _go(FinDashTargets.day(_a, currency, day, step)),
+        onDay: (currency, day, step) => _go(
+          FinDashTargets.day(
+            _a,
+            currency,
+            day,
+            step,
+            periodEnd: context
+                .read<FinDashboardCubit>()
+                .state
+                .dashboard
+                ?.periodEnd,
+          ),
+        ),
         onFeeItem: (currency, item) =>
             _go(FinDashTargets.feeItem(_a, currency, item)),
         onJournal: () => _go(_a.copyWith(view: FinDashView.journal)),

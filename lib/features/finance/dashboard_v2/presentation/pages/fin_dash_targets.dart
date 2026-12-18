@@ -28,16 +28,29 @@ abstract final class FinDashTargets {
     FinDashAddress a,
     String currency,
     DateTime day,
-    FinRhythmStep step,
-  ) {
-    final from = DateTime(day.year, day.month, day.day);
-    final to = step == FinRhythmStep.week
-        ? from.add(const Duration(days: 6))
-        : from;
-    return a.openJournal(
-      FinJournalFilter(status: FinJournalStatus.valid, currency: currency),
-      window: FinDashWindow.custom(from, to),
-    );
+    FinRhythmStep step, {
+    DateTime? periodEnd,
+  }) => a.openJournal(
+    FinJournalFilter(status: FinJournalStatus.valid, currency: currency),
+    window: barWindow(day, step, periodEnd: periodEnd),
+  );
+
+  /// Les jours d'une barre (avenant C5, vecteurs V4) : `date` est son premier
+  /// jour ; une barre hebdomadaire couvre sept jours, **la dernière peut être
+  /// courte** : elle s'arrête au dernier jour de la période ([periodEnd]).
+  static FinDashWindow barWindow(
+    DateTime start,
+    FinRhythmStep step, {
+    DateTime? periodEnd,
+  }) {
+    final from = DateTime(start.year, start.month, start.day);
+    if (step == FinRhythmStep.day) return FinDashWindow.day(from);
+    var to = DateTime(from.year, from.month, from.day + 6);
+    if (periodEnd != null) {
+      final end = DateTime(periodEnd.year, periodEnd.month, periodEnd.day);
+      if (end.isBefore(to) && !end.isBefore(from)) to = end;
+    }
+    return FinDashWindow.custom(from, to);
   }
 
   /// Une rubrique (I5) : les reçus valides de ce frais dans cette caisse.
