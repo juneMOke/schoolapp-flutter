@@ -70,29 +70,44 @@ class CashPendingProbeSql implements CashPendingProbe {
       "WHERE o.aggregate_type = '$type' AND o.aggregate_id = $idExpr "
       "AND o.status = '$_pendingOutbox')";
 
-  /// (a) Versements de frais encore à envoyer, dont une ligne de perçu est
+  /// Un versement **en espèces** : le mobile money, la carte, n'entrent
+  /// jamais en caisse (contrat Finances v2 §2.5 ; `FeeCashLedger` du serveur).
+  static String _cash(String alias) =>
+      "COALESCE($alias.method, 'CASH') = 'CASH'";
+
+  /// Le versement [alias] touche la caisse de la devise `?1` : une ligne de
+  /// perçu dans cette devise, ou la monnaie rendue dans cette devise (guichet
+  /// v2, §2.2 B — une SORTIE de la caisse francs, sous le même versement).
+  static String _touches(String alias) =>
+      '(EXISTS (SELECT 1 FROM payment_tenders t WHERE t.payment_id = $alias.id '
+      'AND t.currency = ?1 AND t.amount_in_cents > 0) '
+      """OR $alias.change_given LIKE '%"currency":"' || ?1 || '"%')""";
+
+  /// (a) Versements de frais en espèces encore à envoyer, perçus ou rendus
   /// dans la devise.
   static String get _payments =>
       '''
-      SELECT COUNT(DISTINCT p.id) AS c
+      SELECT COUNT(*) AS c
       FROM payments p
-      JOIN payment_tenders t ON t.payment_id = p.id
       WHERE p.sync_status <> '$_synced'
         AND ${PaymentInForceSql.inForce('p')}
-        AND t.currency = ? AND t.amount_in_cents > 0
+        AND ${_cash('p')}
+        AND ${_touches('p')}
         AND ${_outboxPending('PAYMENT', 'p.id')}
       ''';
 
-  /// (b) Corrections et annulations encore à envoyer, sur un versement (ou
-  /// un remplaçant) perçu dans la devise.
+  /// (b) Corrections et annulations encore à envoyer, sur un versement en
+  /// espèces (ou son remplaçant) perçu ou rendu dans la devise. Celle d'un
+  /// mobile money n'a aucun effet de caisse (U10).
   static String get _corrections =>
       '''
       SELECT COUNT(DISTINCT pc.id) AS c
       FROM payment_corrections pc
-      JOIN payment_tenders t
-        ON t.payment_id = pc.payment_id OR t.payment_id = pc.replacement_payment_id
+      JOIN payments p
+        ON p.id = pc.payment_id OR p.id = pc.replacement_payment_id
       WHERE pc.status = 'PENDING'
-        AND t.currency = ? AND t.amount_in_cents > 0
+        AND ${_cash('p')}
+        AND ${_touches('p')}
         AND ${_outboxPending('PAYMENT_CORRECTION', 'pc.id')}
       ''';
 
