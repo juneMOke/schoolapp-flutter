@@ -1,0 +1,127 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
+
+import 'cashier_collect_harness.dart';
+
+/// Un texte, espaces insécables ramenés à des espaces ordinaires.
+Finder spaced(String text, {bool contains = false}) =>
+    find.byWidgetPredicate((w) {
+      final data = w is Text ? (w.data ?? w.textSpan?.toPlainText()) : null;
+      if (data == null) return false;
+      final plain = data.replaceAll('\u00A0', ' ');
+      return contains ? plain.contains(text) : plain == text;
+    });
+
+Finder get collectButton => find.byIcon(Icons.check_circle_outline);
+
+void main() {
+  const wide = Size(1280, 1600);
+  const phone = Size(360, 3600);
+
+  testWidgets('maquette 16 : retards cochés, 120 \$ à recevoir', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    expect(find.text('Encaisser un paiement · espèces'), findsOneWidget);
+    expect(
+      spaced('taux du jour 1 \$ = 2 850 FC', contains: true),
+      findsOneWidget,
+    );
+    expect(find.text('À régler maintenant'), findsNothing);
+    expect(find.textContaining('À régler maintenant'), findsOneWidget);
+    expect(find.text('Tout décocher'), findsOneWidget);
+    expect(find.text('réglé en entier'), findsNWidgets(2));
+    expect(spaced('120 \$'), findsWidgets);
+    expect(collectButton, findsOneWidget);
+  });
+
+  testWidgets('maquette 18 : rien de coché, « Encaisser » retenu', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide, preset: const CollectNothing());
+    expect(find.text('Cochez au moins un frais'), findsOneWidget);
+    await t.tap(
+      find.text('Tout décocher').evaluate().isEmpty
+          ? find.text('Tout cocher').first
+          : find.text('Tout décocher'),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('Cochez au moins un frais'), findsNothing);
+  });
+
+  testWidgets('maquette 17 : la scolarité en francs, 228 000 FC', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    await t.tap(find.textContaining('FC · Francs').first);
+    await t.pumpAndSettle();
+    expect(find.text('Le parent donne en francs'), findsOneWidget);
+    expect(
+      spaced('80 \$ × 2 850 = 228 000 FC', contains: true),
+      findsOneWidget,
+    );
+    expect(spaced('228 000 FC'), findsWidgets);
+    expect(spaced('40 \$'), findsWidgets);
+  });
+
+  testWidgets('maquette 20 : vérifier, encaisser, une seule écriture', (
+    t,
+  ) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    await t.tap(collectButton);
+    await t.pumpAndSettle();
+    expect(find.text('Confirmer l’encaissement'), findsOneWidget);
+    expect(find.text('Frais réglés'), findsOneWidget);
+    expect(find.text('En dollars'), findsOneWidget);
+    await t.tap(spaced('Encaisser 120 \$'));
+    await t.pump(const Duration(seconds: 2));
+    await t.pumpAndSettle();
+    expect(h.recorder.records, hasLength(1));
+    expect(
+      h.recorder.records.single.settled.amountIn('USD')?.amountInCents,
+      12000,
+    );
+  });
+
+  testWidgets('un montant au-delà du reste retient « Encaisser »', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    await t.enterText(find.byType(TextField).first, '95');
+    await t.pumpAndSettle();
+    expect(
+      find.text('Un montant est vide ou dépasse ce qui reste'),
+      findsOneWidget,
+    );
+  });
+
+  for (final scale in [1.0, 1.3]) {
+    testWidgets('téléphone 360, texte ×$scale : sans débordement', (t) async {
+      final h = CollectHarness();
+      addTearDown(h.dispose);
+      await h.pump(t, window: phone, textScale: scale);
+      await t.tap(find.textContaining('FC · Francs').first);
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+    });
+  }
+
+  for (final size in [
+    const Size(600, 3200),
+    const Size(800, 3000),
+    const Size(1024, 2800),
+    const Size(1920, 2400),
+  ]) {
+    testWidgets('format ${size.width.toInt()} : sans débordement', (t) async {
+      final h = CollectHarness();
+      addTearDown(h.dispose);
+      await h.pump(t, window: size, textScale: 1.3);
+      await t.tap(find.textContaining('FC · Francs').first);
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+    });
+  }
+}

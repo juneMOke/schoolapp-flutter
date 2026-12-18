@@ -14,11 +14,18 @@ class AccountBreadcrumb extends StatelessWidget {
   final AccountStudent? student;
   final VoidCallback onBack;
 
+  /// Un dernier maillon après l'élève (« Encaisser ») ; l'élève redevient
+  /// alors un lien vers son compte.
+  final String? tail;
+  final VoidCallback? onStudent;
+
   const AccountBreadcrumb({
     super.key,
     required this.levelName,
     required this.student,
     required this.onBack,
+    this.tail,
+    this.onStudent,
   });
 
   @override
@@ -56,21 +63,33 @@ class AccountBreadcrumb extends StatelessWidget {
           chevron,
           Text(level, style: style),
         ],
-        if (s != null) ...[
-          chevron,
-          Text(
-            PersonNameFormat.full(
-              lastName: s.lastName,
-              surname: s.surname,
-              firstName: s.firstName,
-            ),
-            style: style.copyWith(
-              color: AppColors.textPrimary,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
+        if (s != null) ...[chevron, _student(s, style)],
+        if (tail case final t?) ...[chevron, Text(t, style: _strong(style))],
       ],
+    );
+  }
+
+  TextStyle _strong(TextStyle style) =>
+      style.copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w700);
+
+  Widget _student(AccountStudent s, TextStyle style) {
+    final name = PersonNameFormat.full(
+      lastName: s.lastName,
+      surname: s.surname,
+      firstName: s.firstName,
+    );
+    final open = onStudent;
+    if (tail == null || open == null) {
+      return Text(name, style: _strong(style));
+    }
+    return TextButton(
+      onPressed: open,
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.bleuArdoise,
+        minimumSize: const Size(0, AppDimensions.minTouchTarget),
+        textStyle: style.copyWith(fontWeight: FontWeight.w600),
+      ),
+      child: Text(name),
     );
   }
 }

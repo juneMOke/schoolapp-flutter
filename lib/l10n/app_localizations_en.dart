@@ -4587,6 +4587,246 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get finCollectOvertitle => 'Collect a payment · cash';
+
+  @override
+  String finCollectRate(String level, String rate) {
+    return '$level · today\'s rate \$1 = $rate FC';
+  }
+
+  @override
+  String finCollectNoRate(String level) {
+    return '$level · no rate today: each fee is paid in its own currency';
+  }
+
+  @override
+  String get finCollectClose => 'Close the collection';
+
+  @override
+  String get finCollectCrumb => 'Collect';
+
+  @override
+  String get finCollectStep1Title => 'What is the parent paying?';
+
+  @override
+  String get finCollectStep1Hint =>
+      'Tick the fees, then say for each one whether it is paid in dollars or francs.';
+
+  @override
+  String get finCollectDueGroup => 'Due now';
+
+  @override
+  String get finCollectUpcomingGroup => 'Upcoming instalments';
+
+  @override
+  String get finCollectCheckAll => 'Tick all';
+
+  @override
+  String get finCollectUncheckAll => 'Untick all';
+
+  @override
+  String finCollectDueOn(String date) {
+    return 'Due since $date';
+  }
+
+  @override
+  String finCollectDueAt(String date, String until) {
+    return 'Due $date · $until';
+  }
+
+  @override
+  String get finCollectSettledWhole => 'paid in full';
+
+  @override
+  String get finCollectDeposit => 'part payment';
+
+  @override
+  String get finCollectRemaining => 'left to pay';
+
+  @override
+  String get finCollectPaysIn => 'Paid in';
+
+  @override
+  String get finCollectDollars => '\$ · Dollars';
+
+  @override
+  String get finCollectFrancs => 'FC · Francs';
+
+  @override
+  String get finCollectConverted => 'converted';
+
+  @override
+  String get finCollectAmountPaid => 'Amount paid';
+
+  @override
+  String finCollectAll(String amount) {
+    return 'All: $amount';
+  }
+
+  @override
+  String get finCollectAllShort => 'All';
+
+  @override
+  String get finCollectValueUsd => 'Value to settle in dollars';
+
+  @override
+  String get finCollectValueCdf => 'Value to settle in francs';
+
+  @override
+  String get finCollectGivesCdf => 'The parent gives in francs';
+
+  @override
+  String get finCollectGivesUsd => 'The parent gives in dollars';
+
+  @override
+  String finCollectFormula(String from, String rate, String to) {
+    return '$from × $rate = $to';
+  }
+
+  @override
+  String finCollectFormulaChange(
+    String due,
+    String rate,
+    String given,
+    String change,
+  ) {
+    return '$due ÷ $rate → $given · change $change';
+  }
+
+  @override
+  String get finCollectSwap => 'Type the other amount';
+
+  @override
+  String get finCollectStep2Title => 'Who is paying?';
+
+  @override
+  String get finCollectStep2Hint =>
+      'Optional: the name printed on the receipt.';
+
+  @override
+  String get finCollectNoPayer => 'No payer · optional';
+
+  @override
+  String get finCollectNewPayer => 'New payer';
+
+  @override
+  String finCollectPaidBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments',
+      one: '1 payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finCollectPayerLastName => 'Last name';
+
+  @override
+  String get finCollectPayerMiddleName => 'Middle name';
+
+  @override
+  String get finCollectPayerFirstName => 'First name';
+
+  @override
+  String get finCollectPayerPhone => 'Phone';
+
+  @override
+  String get finCollectPayerLink => 'Relationship to the pupil';
+
+  @override
+  String get finCollectLinkUncle => 'Uncle / aunt';
+
+  @override
+  String get finCollectLinkSibling => 'Brother / sister';
+
+  @override
+  String get finCollectPayerSave => 'Use this payer';
+
+  @override
+  String get finCollectPayerRequired =>
+      'Last name, first name and phone are required.';
+
+  @override
+  String get finCollectSummary => 'Summary';
+
+  @override
+  String get finCollectToReceive => 'To receive';
+
+  @override
+  String get finCollectToGiveBack => 'Change for the parent';
+
+  @override
+  String get finCollectSubmit => 'Collect';
+
+  @override
+  String finCollectSubmitAmount(String amount) {
+    return 'Collect $amount';
+  }
+
+  @override
+  String get finCollectNeedOne => 'Tick at least one fee';
+
+  @override
+  String get finCollectBadAmount => 'An amount is empty or above what is left';
+
+  @override
+  String get finCollectConfirmOvertitle => 'Check before collecting';
+
+  @override
+  String get finCollectConfirmTitle => 'Confirm the collection';
+
+  @override
+  String get finCollectSettledFees => 'Fees paid';
+
+  @override
+  String get finCollectSettled => 'settled';
+
+  @override
+  String finCollectPartLeft(String amount) {
+    return 'part payment · $amount left';
+  }
+
+  @override
+  String get finCollectCashToReceive => 'Cash to receive';
+
+  @override
+  String get finCollectInDollars => 'In dollars';
+
+  @override
+  String get finCollectInFrancs => 'In francs';
+
+  @override
+  String get finCollectEdit => 'Edit';
+
+  @override
+  String get finCollectDone => 'Payment collected';
+
+  @override
+  String get finCollectInProgress => 'Collection in progress';
+
+  @override
+  String get finCollectAbandonTitle => 'Abandon this collection?';
+
+  @override
+  String get finCollectAbandonBody =>
+      'The ticked fees and typed amounts will be lost. Nothing has been collected.';
+
+  @override
+  String get finCollectAbandonStay => 'Keep collecting';
+
+  @override
+  String get finCollectAbandonLeave => 'Abandon';
+
+  @override
+  String get finCollectNothing => 'Nothing to collect: every fee is settled.';
+
+  @override
+  String get finCollectFailed =>
+      'The collection was not saved. Nothing was collected.';
+
+  @override
   String get facturationSearchTitle => 'Search Students';
 
   @override

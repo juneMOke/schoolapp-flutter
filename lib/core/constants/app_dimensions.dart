@@ -2735,6 +2735,27 @@ class AppDimensions {
   static const finBillAccountSlideWide = 28.0;
   static const finBillAccountSlideNarrow = 40.0;
 
+  // Finances v2 ▸ encaisser (R5-R9).
+  /// Avatar d'un payeur dans « Qui paie ? ».
+  static const finCollectPayerAvatar = 36.0;
+
+  /// M8 : la bande d'une tranche cochée.
+  static const finCollectEdgeChecked = 6.0;
+
+  /// La pastille numérotée d'une étape.
+  static const finCollectStepBadge = 28.0;
+
+  /// Largeur minimale du menu des payeurs.
+  static const finCollectPayerMenuMin = 280.0;
+
+  /// Le récapitulatif collé à droite, dès [finCollectSideMin] (spec §4).
+  static const finCollectSummaryWidth = 330.0;
+  static const finCollectSideMin = 1080.0;
+
+  /// Sous cette largeur de carte (÷ échelle du texte), les champs d'une
+  /// tranche s'empilent.
+  static const finCollectCardInlineMin = 520.0;
+
   // ─── Assistant d'inscription v2 ──────────────────────────────────────────
 
   /// Pastille de la frise, au poste et à la tablette.

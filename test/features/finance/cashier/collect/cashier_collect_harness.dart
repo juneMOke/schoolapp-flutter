@@ -1,0 +1,132 @@
+import 'package:bloc_test/bloc_test.dart';
+import 'package:dartz/dartz.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/theme/app_theme.dart';
+import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
+import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
+import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_cubit.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/pages/cashier_collect_page.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/local_payer_identity.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_payer_suggestions_use_case.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+import '../account/cashier_account_harness.dart';
+
+class _MockYear
+    extends MockBloc<AcademicYearContextEvent, AcademicYearContextState>
+    implements AcademicYearContextBloc {}
+
+class _MockPayers extends Mock implements GetPayerSuggestionsUseCase {}
+
+class FakeRecorder implements CollectRecorder {
+  final records = <CollectPlan>[];
+  Either<Failure, String> answer = const Right('pay-1');
+
+  @override
+  Future<Either<Failure, String>> record({
+    required String studentId,
+    required String academicYearId,
+    required CollectPlan plan,
+    CollectPayerInput? payer,
+  }) async {
+    records.add(plan);
+    return answer;
+  }
+}
+
+/// La page « Encaisser », sans routeur, sur le compte de la maquette.
+class CollectHarness {
+  final year = _MockYear();
+  final payers = _MockPayers();
+  final recorder = FakeRecorder();
+  final FakeAccountRepository repository = FakeAccountRepository(
+    Right(josue()),
+  );
+
+  CollectHarness() {
+    whenListen(
+      year,
+      const Stream<AcademicYearContextState>.empty(),
+      initialState: const AcademicYearContextState(
+        status: AcademicYearContextLoadStatus.success,
+        context: AcademicYearContext(
+          academicYear: AcademicYear(
+            id: 'ay',
+            name: '2026–2027',
+            current: true,
+          ),
+          schoolLevelGroups: [],
+        ),
+      ),
+    );
+    when(() => payers(any(), limit: any(named: 'limit'))).thenAnswer(
+      (_) async => const Right([
+        LocalPayerIdentity(
+          lastName: 'Banza',
+          middleName: 'Wembo',
+          firstName: 'Sarah',
+          phoneNumber: '+243845983765',
+          origin: PayerOrigin.guardian,
+          paymentCount: 0,
+        ),
+      ]),
+    );
+    dispose();
+    getIt.registerFactory<CashierCollectCubit>(
+      () => CashierCollectCubit(
+        repository,
+        payers,
+        recorder,
+        schoolToday: () => DateTime(2026, 9, 5),
+        now: () => DateTime(2026, 9, 5, 10),
+      ),
+    );
+  }
+
+  Future<void> pump(
+    WidgetTester tester, {
+    required Size window,
+    double textScale = 1,
+    CollectPreset preset = const CollectLate(),
+  }) async {
+    await tester.binding.setSurfaceSize(window);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('fr'),
+        home: MediaQuery(
+          data: MediaQueryData(
+            size: window,
+            disableAnimations: true,
+            textScaler: TextScaler.linear(textScale),
+          ),
+          child: Scaffold(
+            body: BlocProvider<AcademicYearContextBloc>.value(
+              value: year,
+              child: CashierCollectPage(studentId: 's1', preset: preset),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  void dispose() {
+    if (getIt.isRegistered<CashierCollectCubit>()) {
+      getIt.unregister<CashierCollectCubit>();
+    }
+  }
+}

@@ -75,6 +75,20 @@ class AppRoutesNames {
   static String cashierAccountPath(String studentId) =>
       '/finances/${MenuConstants.facturationsId}/compte/$studentId';
 
+  /// Finances v2 ▸ encaisser (R5) : sous-route du compte. Ce qui est coché à
+  /// l'ouverture vit dans l'adresse (I4) : `cocher=retards`, `frais={clé}`,
+  /// rien pour « Encaisser un paiement ».
+  static const String cashierCollectSegment = 'encaisser';
+
+  static String cashierCollectPath(
+    String studentId, {
+    bool late = false,
+    String? feeKey,
+  }) => Uri(
+    path: '${cashierAccountPath(studentId)}/$cashierCollectSegment',
+    queryParameters: {if (late) 'cocher': 'retards', 'frais': ?feeKey},
+  ).toString();
+
   /// Encaissement d'un paiement — écran plein poussé au-dessus de la fiche.
   ///
   /// Sous-route de la fiche : l'élève et l'année sont dans le chemin, et le

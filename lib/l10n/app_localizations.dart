@@ -7304,6 +7304,419 @@ abstract class AppLocalizations {
   /// **'{date}'**
   String finBillAccountClock(DateTime date);
 
+  /// No description provided for @finCollectOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect a payment · cash'**
+  String get finCollectOvertitle;
+
+  /// No description provided for @finCollectRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · today\'s rate \$1 = {rate} FC'**
+  String finCollectRate(String level, String rate);
+
+  /// No description provided for @finCollectNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · no rate today: each fee is paid in its own currency'**
+  String finCollectNoRate(String level);
+
+  /// No description provided for @finCollectClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the collection'**
+  String get finCollectClose;
+
+  /// No description provided for @finCollectCrumb.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get finCollectCrumb;
+
+  /// No description provided for @finCollectStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the parent paying?'**
+  String get finCollectStep1Title;
+
+  /// No description provided for @finCollectStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the fees, then say for each one whether it is paid in dollars or francs.'**
+  String get finCollectStep1Hint;
+
+  /// No description provided for @finCollectDueGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now'**
+  String get finCollectDueGroup;
+
+  /// No description provided for @finCollectUpcomingGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming instalments'**
+  String get finCollectUpcomingGroup;
+
+  /// No description provided for @finCollectCheckAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick all'**
+  String get finCollectCheckAll;
+
+  /// No description provided for @finCollectUncheckAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick all'**
+  String get finCollectUncheckAll;
+
+  /// No description provided for @finCollectDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due since {date}'**
+  String finCollectDueOn(String date);
+
+  /// No description provided for @finCollectDueAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date} · {until}'**
+  String finCollectDueAt(String date, String until);
+
+  /// No description provided for @finCollectSettledWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'paid in full'**
+  String get finCollectSettledWhole;
+
+  /// No description provided for @finCollectDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'part payment'**
+  String get finCollectDeposit;
+
+  /// No description provided for @finCollectRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'left to pay'**
+  String get finCollectRemaining;
+
+  /// No description provided for @finCollectPaysIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in'**
+  String get finCollectPaysIn;
+
+  /// No description provided for @finCollectDollars.
+  ///
+  /// In en, this message translates to:
+  /// **'\$ · Dollars'**
+  String get finCollectDollars;
+
+  /// No description provided for @finCollectFrancs.
+  ///
+  /// In en, this message translates to:
+  /// **'FC · Francs'**
+  String get finCollectFrancs;
+
+  /// No description provided for @finCollectConverted.
+  ///
+  /// In en, this message translates to:
+  /// **'converted'**
+  String get finCollectConverted;
+
+  /// No description provided for @finCollectAmountPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get finCollectAmountPaid;
+
+  /// No description provided for @finCollectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All: {amount}'**
+  String finCollectAll(String amount);
+
+  /// No description provided for @finCollectAllShort.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get finCollectAllShort;
+
+  /// No description provided for @finCollectValueUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'Value to settle in dollars'**
+  String get finCollectValueUsd;
+
+  /// No description provided for @finCollectValueCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Value to settle in francs'**
+  String get finCollectValueCdf;
+
+  /// No description provided for @finCollectGivesCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'The parent gives in francs'**
+  String get finCollectGivesCdf;
+
+  /// No description provided for @finCollectGivesUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'The parent gives in dollars'**
+  String get finCollectGivesUsd;
+
+  /// No description provided for @finCollectFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} × {rate} = {to}'**
+  String finCollectFormula(String from, String rate, String to);
+
+  /// No description provided for @finCollectFormulaChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{due} ÷ {rate} → {given} · change {change}'**
+  String finCollectFormulaChange(
+    String due,
+    String rate,
+    String given,
+    String change,
+  );
+
+  /// No description provided for @finCollectSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the other amount'**
+  String get finCollectSwap;
+
+  /// No description provided for @finCollectStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is paying?'**
+  String get finCollectStep2Title;
+
+  /// No description provided for @finCollectStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: the name printed on the receipt.'**
+  String get finCollectStep2Hint;
+
+  /// No description provided for @finCollectNoPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'No payer · optional'**
+  String get finCollectNoPayer;
+
+  /// No description provided for @finCollectNewPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'New payer'**
+  String get finCollectNewPayer;
+
+  /// No description provided for @finCollectPaidBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment} other{{count} payments}}'**
+  String finCollectPaidBefore(int count);
+
+  /// No description provided for @finCollectPayerLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get finCollectPayerLastName;
+
+  /// No description provided for @finCollectPayerMiddleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle name'**
+  String get finCollectPayerMiddleName;
+
+  /// No description provided for @finCollectPayerFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get finCollectPayerFirstName;
+
+  /// No description provided for @finCollectPayerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get finCollectPayerPhone;
+
+  /// No description provided for @finCollectPayerLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship to the pupil'**
+  String get finCollectPayerLink;
+
+  /// No description provided for @finCollectLinkUncle.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncle / aunt'**
+  String get finCollectLinkUncle;
+
+  /// No description provided for @finCollectLinkSibling.
+  ///
+  /// In en, this message translates to:
+  /// **'Brother / sister'**
+  String get finCollectLinkSibling;
+
+  /// No description provided for @finCollectPayerSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this payer'**
+  String get finCollectPayerSave;
+
+  /// No description provided for @finCollectPayerRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name, first name and phone are required.'**
+  String get finCollectPayerRequired;
+
+  /// No description provided for @finCollectSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get finCollectSummary;
+
+  /// No description provided for @finCollectToReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'To receive'**
+  String get finCollectToReceive;
+
+  /// No description provided for @finCollectToGiveBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Change for the parent'**
+  String get finCollectToGiveBack;
+
+  /// No description provided for @finCollectSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get finCollectSubmit;
+
+  /// No description provided for @finCollectSubmitAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect {amount}'**
+  String finCollectSubmitAmount(String amount);
+
+  /// No description provided for @finCollectNeedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick at least one fee'**
+  String get finCollectNeedOne;
+
+  /// No description provided for @finCollectBadAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'An amount is empty or above what is left'**
+  String get finCollectBadAmount;
+
+  /// No description provided for @finCollectConfirmOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before collecting'**
+  String get finCollectConfirmOvertitle;
+
+  /// No description provided for @finCollectConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the collection'**
+  String get finCollectConfirmTitle;
+
+  /// No description provided for @finCollectSettledFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees paid'**
+  String get finCollectSettledFees;
+
+  /// No description provided for @finCollectSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'settled'**
+  String get finCollectSettled;
+
+  /// No description provided for @finCollectPartLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'part payment · {amount} left'**
+  String finCollectPartLeft(String amount);
+
+  /// No description provided for @finCollectCashToReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash to receive'**
+  String get finCollectCashToReceive;
+
+  /// No description provided for @finCollectInDollars.
+  ///
+  /// In en, this message translates to:
+  /// **'In dollars'**
+  String get finCollectInDollars;
+
+  /// No description provided for @finCollectInFrancs.
+  ///
+  /// In en, this message translates to:
+  /// **'In francs'**
+  String get finCollectInFrancs;
+
+  /// No description provided for @finCollectEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get finCollectEdit;
+
+  /// No description provided for @finCollectDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment collected'**
+  String get finCollectDone;
+
+  /// No description provided for @finCollectInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection in progress'**
+  String get finCollectInProgress;
+
+  /// No description provided for @finCollectAbandonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon this collection?'**
+  String get finCollectAbandonTitle;
+
+  /// No description provided for @finCollectAbandonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticked fees and typed amounts will be lost. Nothing has been collected.'**
+  String get finCollectAbandonBody;
+
+  /// No description provided for @finCollectAbandonStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep collecting'**
+  String get finCollectAbandonStay;
+
+  /// No description provided for @finCollectAbandonLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon'**
+  String get finCollectAbandonLeave;
+
+  /// No description provided for @finCollectNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to collect: every fee is settled.'**
+  String get finCollectNothing;
+
+  /// No description provided for @finCollectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The collection was not saved. Nothing was collected.'**
+  String get finCollectFailed;
+
   /// No description provided for @facturationSearchTitle.
   ///
   /// In en, this message translates to:

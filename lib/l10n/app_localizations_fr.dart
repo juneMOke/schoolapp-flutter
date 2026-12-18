@@ -4612,6 +4612,246 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get finCollectOvertitle => 'Encaisser un paiement · espèces';
+
+  @override
+  String finCollectRate(String level, String rate) {
+    return '$level · taux du jour 1 \$ = $rate FC';
+  }
+
+  @override
+  String finCollectNoRate(String level) {
+    return '$level · pas de taux du jour : chaque frais se paie dans sa devise';
+  }
+
+  @override
+  String get finCollectClose => 'Fermer l’encaissement';
+
+  @override
+  String get finCollectCrumb => 'Encaisser';
+
+  @override
+  String get finCollectStep1Title => 'Que paie le parent ?';
+
+  @override
+  String get finCollectStep1Hint =>
+      'Cochez les frais, puis dites pour chacun s’il paie en dollars ou en francs.';
+
+  @override
+  String get finCollectDueGroup => 'À régler maintenant';
+
+  @override
+  String get finCollectUpcomingGroup => 'Prochaines échéances';
+
+  @override
+  String get finCollectCheckAll => 'Tout cocher';
+
+  @override
+  String get finCollectUncheckAll => 'Tout décocher';
+
+  @override
+  String finCollectDueOn(String date) {
+    return 'Échue le $date';
+  }
+
+  @override
+  String finCollectDueAt(String date, String until) {
+    return 'Échéance $date · $until';
+  }
+
+  @override
+  String get finCollectSettledWhole => 'réglé en entier';
+
+  @override
+  String get finCollectDeposit => 'acompte';
+
+  @override
+  String get finCollectRemaining => 'reste à payer';
+
+  @override
+  String get finCollectPaysIn => 'Il paie en';
+
+  @override
+  String get finCollectDollars => '\$ · Dollars';
+
+  @override
+  String get finCollectFrancs => 'FC · Francs';
+
+  @override
+  String get finCollectConverted => 'converti';
+
+  @override
+  String get finCollectAmountPaid => 'Montant versé';
+
+  @override
+  String finCollectAll(String amount) {
+    return 'Tout : $amount';
+  }
+
+  @override
+  String get finCollectAllShort => 'Tout';
+
+  @override
+  String get finCollectValueUsd => 'Valeur à régler en dollars';
+
+  @override
+  String get finCollectValueCdf => 'Valeur à régler en francs';
+
+  @override
+  String get finCollectGivesCdf => 'Le parent donne en francs';
+
+  @override
+  String get finCollectGivesUsd => 'Le parent donne en dollars';
+
+  @override
+  String finCollectFormula(String from, String rate, String to) {
+    return '$from × $rate = $to';
+  }
+
+  @override
+  String finCollectFormulaChange(
+    String due,
+    String rate,
+    String given,
+    String change,
+  ) {
+    return '$due ÷ $rate → $given · à rendre $change';
+  }
+
+  @override
+  String get finCollectSwap => 'Saisir l’autre montant';
+
+  @override
+  String get finCollectStep2Title => 'Qui paie ?';
+
+  @override
+  String get finCollectStep2Hint => 'Facultatif : le nom imprimé sur le reçu.';
+
+  @override
+  String get finCollectNoPayer => 'Aucun payeur · facultatif';
+
+  @override
+  String get finCollectNewPayer => 'Nouveau payeur';
+
+  @override
+  String finCollectPaidBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versements',
+      one: '1 versement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finCollectPayerLastName => 'Nom';
+
+  @override
+  String get finCollectPayerMiddleName => 'Post-nom';
+
+  @override
+  String get finCollectPayerFirstName => 'Prénom';
+
+  @override
+  String get finCollectPayerPhone => 'Téléphone';
+
+  @override
+  String get finCollectPayerLink => 'Lien avec l’élève';
+
+  @override
+  String get finCollectLinkUncle => 'Oncle / tante';
+
+  @override
+  String get finCollectLinkSibling => 'Frère / sœur';
+
+  @override
+  String get finCollectPayerSave => 'Choisir ce payeur';
+
+  @override
+  String get finCollectPayerRequired => 'Nom, prénom et téléphone sont requis.';
+
+  @override
+  String get finCollectSummary => 'Récapitulatif';
+
+  @override
+  String get finCollectToReceive => 'À recevoir';
+
+  @override
+  String get finCollectToGiveBack => 'À rendre au parent';
+
+  @override
+  String get finCollectSubmit => 'Encaisser';
+
+  @override
+  String finCollectSubmitAmount(String amount) {
+    return 'Encaisser $amount';
+  }
+
+  @override
+  String get finCollectNeedOne => 'Cochez au moins un frais';
+
+  @override
+  String get finCollectBadAmount =>
+      'Un montant est vide ou dépasse ce qui reste';
+
+  @override
+  String get finCollectConfirmOvertitle => 'Vérifiez avant d’encaisser';
+
+  @override
+  String get finCollectConfirmTitle => 'Confirmer l’encaissement';
+
+  @override
+  String get finCollectSettledFees => 'Frais réglés';
+
+  @override
+  String get finCollectSettled => 'soldée';
+
+  @override
+  String finCollectPartLeft(String amount) {
+    return 'acompte · reste $amount';
+  }
+
+  @override
+  String get finCollectCashToReceive => 'Espèces à recevoir';
+
+  @override
+  String get finCollectInDollars => 'En dollars';
+
+  @override
+  String get finCollectInFrancs => 'En francs';
+
+  @override
+  String get finCollectEdit => 'Modifier';
+
+  @override
+  String get finCollectDone => 'Paiement encaissé';
+
+  @override
+  String get finCollectInProgress => 'Encaissement en cours';
+
+  @override
+  String get finCollectAbandonTitle => 'Abandonner cet encaissement ?';
+
+  @override
+  String get finCollectAbandonBody =>
+      'Les frais cochés et les montants saisis seront perdus. Rien n’a été encaissé.';
+
+  @override
+  String get finCollectAbandonStay => 'Continuer l’encaissement';
+
+  @override
+  String get finCollectAbandonLeave => 'Abandonner';
+
+  @override
+  String get finCollectNothing =>
+      'Rien à encaisser : tous les frais sont soldés.';
+
+  @override
+  String get finCollectFailed =>
+      'L’encaissement n’a pas été enregistré. Rien n’a été encaissé.';
+
+  @override
   String get facturationSearchTitle => 'Rechercher les élèves';
 
   @override
