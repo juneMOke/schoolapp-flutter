@@ -59,14 +59,25 @@ class DollarDeposit {
   /// Le taux du tender : dollars pour un franc, 12 décimales (A2).
   final String tenderRate;
 
-  /// Les dollars couvrent tout le reste : c'est le cas B, avec son rendu.
+  /// La tranche est soldée.
   final bool settles;
+
+  /// Les dollars couvrent le dollar entier de B : c'est B, avec son rendu
+  /// (et non un acompte qui solde à un centime près).
+  final bool asB;
+
+  /// Faux entre le reste exact et le dollar entier de B (29,83 \$ < x <
+  /// 30 \$ pour 85 000 FC) : ni acompte ni B, le serveur refuserait
+  /// (`TENDER_SUM_MISMATCH`). La saisie est retenue.
+  final bool fits;
 
   const DollarDeposit({
     required this.allocationCdfCents,
     required this.givenUsdCents,
     required this.tenderRate,
     required this.settles,
+    this.asB = false,
+    this.fits = true,
   });
 }
 
@@ -140,15 +151,20 @@ abstract final class CounterConversion {
         givenUsdCents: whole.givenUsdCents,
         tenderRate: rate,
         settles: true,
+        asB: true,
       );
     }
-    var allocation = DecimalRate.tryParse(rate)!.toPivot(givenUsdCents);
-    if (allocation > remainingCdfCents) allocation = remainingCdfCents;
+    // Un acompte n'existe que si la valeur des dollars tient dans le reste ;
+    // l'écart d'un centime de dollar (la tolérance du serveur) est borné.
+    final valued = DecimalRate.tryParse(rate)!.toPivot(givenUsdCents);
+    final tolerance = DecimalRate.tryParse(rate)!.toPivot(1);
+    final allocation = valued > remainingCdfCents ? remainingCdfCents : valued;
     return DollarDeposit(
       allocationCdfCents: allocation,
       givenUsdCents: givenUsdCents,
       tenderRate: rate,
       settles: allocation >= remainingCdfCents,
+      fits: valued - remainingCdfCents <= tolerance,
     );
   }
 

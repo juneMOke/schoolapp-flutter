@@ -137,4 +137,50 @@ void main() {
     expect(cash.collected.amountIn('USD')?.amountInCents, 3000);
     expect(cash.changeGiven?.amountInCents, 50000);
   });
+
+  test(
+    'B bis : entre le reste exact et le dollar entier, ni l’un ni l’autre',
+    () {
+      // 29,85 \$ valent 85 052,5 FC : plus que les 85 000 FC dus, moins que les
+      // 30 \$ de B. Le serveur refuserait ; la ligne ne compte pas.
+      final lines = [
+        line(
+          'c1',
+          8500000,
+          'CDF',
+          payIn: 'USD',
+          typed: 2985,
+          driver: CollectDriver.given,
+        ),
+      ];
+      expect(CollectPlan.of(lines, rate).outcomes, isEmpty);
+      // 29,83 \$ : l'écart tient dans la tolérance, l'acompte solde la tranche.
+      final ok = CollectPlan.of([
+        line(
+          'c1',
+          8500000,
+          'CDF',
+          payIn: 'USD',
+          typed: 2983,
+          driver: CollectDriver.given,
+        ),
+      ], rate);
+      expect(ok.outcomes.single.allocationCents, 8500000);
+      expect(ok.outcomes.single.receivedCents, 2983);
+      expect(ok.outcomes.single.changeCdfCents, 0);
+      // Le planificateur et le rapprochement du serveur l'acceptent aussi.
+      final cash = preview([
+        line(
+          'c1',
+          8500000,
+          'CDF',
+          payIn: 'USD',
+          typed: 2983,
+          driver: CollectDriver.given,
+        ),
+      ]);
+      expect(cash.collected.amountIn('USD')?.amountInCents, 2983);
+      expect(cash.changeGiven, isNull);
+    },
+  );
 }

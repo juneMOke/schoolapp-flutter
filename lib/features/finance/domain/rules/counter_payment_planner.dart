@@ -80,12 +80,17 @@ abstract final class CounterPaymentPlanner {
               line.rateMicros,
             );
             allocated = deposit.allocationCdfCents;
+            if (!deposit.fits) {
+              return const Left(
+                ValidationFailure('Ni acompte ni dollar entier.'),
+              );
+            }
             if (allocated <= 0) {
               return const Left(
                 ValidationFailure('Montant versé trop faible.'),
               );
             }
-            if (deposit.settles) {
+            if (deposit.asB) {
               francsInDollars += allocated;
             } else {
               deposits.add(

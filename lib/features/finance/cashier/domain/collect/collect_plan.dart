@@ -119,7 +119,9 @@ class CollectPlan {
         remaining,
         rateMicros,
       );
-      if (!d.settles) {
+      // Ni acompte ni B : la ligne ne compte pas, « Encaisser » est retenu.
+      if (!d.fits) return null;
+      if (!d.asB) {
         return d.allocationCdfCents <= 0
             ? null
             : CollectOutcome(
