@@ -1,8 +1,16 @@
 import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_policy.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// « KABONGO LWANGA Esther » : le nom de l'élève par la règle commune.
+String feStudentName(FirstEnrollmentRow row) => PersonNameFormat.full(
+  lastName: row.lastName,
+  surname: row.surname,
+  firstName: row.firstName,
+);
 
 /// Les textes d'une ligne (D4, D7) qui se calculent : âge, méta, étape d'un
 /// brouillon, ancienneté.

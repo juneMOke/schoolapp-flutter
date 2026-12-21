@@ -434,8 +434,9 @@ class AppDimensions {
   static const feColStudentIdeal = 340.0;
   static const feColGrowMax = 160.0;
 
-  /// Trois cibles de 48 (carrés de 36 accolés) et la marge de la cellule.
-  static const feColActions = 160.0;
+  /// Trois cibles de 48 (carrés de 36 accolés) et la marge de la cellule ;
+  /// v2.2 (Q17) : la corbeille et « Reprendre » d'un brouillon y tiennent.
+  static const feColActions = 192.0;
   static const feTableMinWidth = 720.0;
   static const feTableCompactMinWidth = 520.0;
 

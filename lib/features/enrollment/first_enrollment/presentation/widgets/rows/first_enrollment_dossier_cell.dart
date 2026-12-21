@@ -40,6 +40,9 @@ class FeDossierCell extends StatelessWidget {
               Icons.edit_outlined,
               l10n.feDraftStep(step, total),
               AppColors.bleuArdoise,
+              // Q17 (v2.2) : la corbeille serre la colonne à 1280 ; le
+              // badge passe sur deux lignes plutôt que d'être coupé.
+              maxLines: 2,
             ),
           )
           ..add(

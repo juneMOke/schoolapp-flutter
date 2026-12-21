@@ -14,11 +14,17 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une pastille teintée de la liste (Complet, Sans tuteur, 75 $ dus…).
-EteeloTonePill fePill(IconData icon, String label, Color ink) => EteeloTonePill(
+EteeloTonePill fePill(
+  IconData icon,
+  String label,
+  Color ink, {
+  int maxLines = 1,
+}) => EteeloTonePill(
   icon: icon,
   label: label,
   ink: ink,
   soft: DashboardTones.teinte(ink, feSoftPercent),
+  maxLines: maxLines,
 );
 
 /// Le matricule à chasse fixe dans sa pastille grise, toujours en entier

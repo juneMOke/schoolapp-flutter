@@ -61,6 +61,10 @@ class FirstEnrollmentRow extends Equatable {
   /// (avenant du 15/12, option a).
   final bool isCompleted;
 
+  /// Jamais parti au serveur (`synced_at` nul). Une correction rouverte
+  /// repasse en brouillon mais le serveur la connaît : elle ne s'efface pas.
+  final bool isLocalOnly;
+
   const FirstEnrollmentRow({
     required this.enrollmentId,
     required this.studentId,
@@ -91,6 +95,7 @@ class FirstEnrollmentRow extends Equatable {
     this.isUnsynced = false,
     this.isCompleted = true,
     this.isFormerStudent = false,
+    this.isLocalOnly = false,
   });
 
   DossierState get state {
@@ -113,6 +118,10 @@ class FirstEnrollmentRow extends Equatable {
   /// Se désactive : un dossier terminé (`COMPLETED`), pas encore désactivé ;
   /// le serveur refuse les autres (`ENROLLMENT_NOT_SUSPENDABLE`).
   bool get isSuspendable => !isDraft && !isSuspended && isCompleted;
+
+  /// R15 (v2.2) : un brouillon que l'appareil seul connaît se supprime ;
+  /// un élève inscrit se désactive (R11).
+  bool get isDiscardable => isDraft && isLocalOnly;
 
   /// Sélectionnable (R10) : tout élève confirmé.
   bool get isSelectable => !isDraft;
@@ -148,5 +157,6 @@ class FirstEnrollmentRow extends Equatable {
     isUnsynced,
     isCompleted,
     isFormerStudent,
+    isLocalOnly,
   ];
 }

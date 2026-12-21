@@ -8,6 +8,7 @@ import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_draft_discarder.dart';
 import 'package:school_app_flutter/core/offline/online_only.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/documents/first_enrollment_documents.dart';
@@ -145,6 +146,8 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
       online: online,
       onOpen: _open,
       highlight: _highlight,
+      // Résolu au geste, pas à la construction de la page.
+      discardDraft: (id) => getIt<EnrollmentDraftDiscarder>().discard(id),
     );
     return LayoutBuilder(
       builder: (context, box) {

@@ -7,6 +7,8 @@ import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.da
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_row_text.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_look.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -18,6 +20,9 @@ class FeRowCallbacks {
   final ValueChanged<FirstEnrollmentRow>? onPrint;
   final ValueChanged<FirstEnrollmentRow>? onDeactivate;
 
+  /// Supprimer un brouillon (R15) ; `null` sans le droit d'inscrire.
+  final ValueChanged<FirstEnrollmentRow>? onDiscard;
+
   /// Reprendre un brouillon exige le droit d'inscrire (U7).
   final bool canResume;
 
@@ -28,6 +33,7 @@ class FeRowCallbacks {
     required this.onOpen,
     this.onPrint,
     this.onDeactivate,
+    this.onDiscard,
     this.canResume = true,
     this.online = true,
   });
@@ -53,7 +59,8 @@ class FeRowActions extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     if (row.isDraft) {
       if (!callbacks.canResume) return const SizedBox.shrink();
-      return FilledButton.icon(
+      final discard = callbacks.onDiscard;
+      final resume = FilledButton.icon(
         onPressed: () => callbacks.onOpen(row),
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.bleuProfond,
@@ -65,6 +72,29 @@ class FeRowActions extends StatelessWidget {
           size: AppDimensions.kubaBannerActionIcon,
         ),
         label: Text(l10n.feResume),
+      );
+      if (discard == null || !row.isDiscardable) return resume;
+      // R15 · Q17 : la corbeille en icône seule, à côté de « Reprendre » ;
+      // au-dessus quand le texte agrandi ne les tient plus côte à côte.
+      return Wrap(
+        alignment: WrapAlignment.end,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.xs,
+        runSpacing: AppSpacing.xs,
+        children: [
+          Semantics(
+            label: l10n.feDiscardDraftSemantic(feStudentName(row)),
+            excludeSemantics: true,
+            child: _Square(
+              icon: Icons.delete_outline_rounded,
+              tooltip: l10n.feDiscardDraftTooltip,
+              gesture: AppColors.error,
+              gestureSoft: AppColors.gestureDangerSoft,
+              onPressed: () => discard(row),
+            ),
+          ),
+          resume,
+        ],
       );
     }
     final print = callbacks.onPrint;
