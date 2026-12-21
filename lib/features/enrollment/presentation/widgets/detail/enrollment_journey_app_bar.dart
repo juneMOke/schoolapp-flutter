@@ -44,6 +44,11 @@ class EnrollmentJourneyAppBar extends StatelessWidget
   /// (Q6).
   final bool showStudentName;
 
+  /// La flèche de retour. Faux : la croix seule — une page ouverte en
+  /// fenêtre par-dessus un écran (dossier v2.2, R15), qui n'a pas de
+  /// « retour ».
+  final bool showBackButton;
+
   const EnrollmentJourneyAppBar({
     super.key,
     required this.modeLabel,
@@ -56,6 +61,7 @@ class EnrollmentJourneyAppBar extends StatelessWidget
     this.showStepIndicator = true,
     this.onBackRequested,
     this.showStudentName = true,
+    this.showBackButton = true,
   });
 
   @override
@@ -96,17 +102,19 @@ class EnrollmentJourneyAppBar extends StatelessWidget
                     ),
                     child: Row(
                       children: [
-                        _JourneyIconButton(
-                          icon: Icons.arrow_back_rounded,
-                          tooltip: onBackRequested == null
-                              ? l10n.previous
-                              : l10n.studentFileBackToFile,
-                          onPressed:
-                              onBackRequested ??
-                              onExitRequested ??
-                              () => _defaultExit(context),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
+                        if (showBackButton) ...[
+                          _JourneyIconButton(
+                            icon: Icons.arrow_back_rounded,
+                            tooltip: onBackRequested == null
+                                ? l10n.previous
+                                : l10n.studentFileBackToFile,
+                            onPressed:
+                                onBackRequested ??
+                                onExitRequested ??
+                                () => _defaultExit(context),
+                          ),
+                          const SizedBox(width: AppSpacing.md),
+                        ],
                         if (avatar != null) ...[
                           avatar!,
                           const SizedBox(width: AppSpacing.md),

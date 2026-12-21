@@ -55,6 +55,9 @@ class DossierScaffold extends StatelessWidget {
   /// barre basse des actions tant qu'une section est ouverte.
   final Widget? editBar;
 
+  /// Ouvert en fenêtre (R15) : la croix seule, sans flèche de retour.
+  final bool inWindow;
+
   const DossierScaffold({
     super.key,
     required this.state,
@@ -70,6 +73,7 @@ class DossierScaffold extends StatelessWidget {
     this.formFor,
     this.rights,
     this.editBar,
+    this.inWindow = false,
   });
 
   @override
@@ -111,6 +115,7 @@ class DossierScaffold extends StatelessWidget {
         currentStep: 0,
         totalSteps: 1,
         showStepIndicator: false,
+        showBackButton: !inWindow,
         onExitRequested: onClose,
         action: layout.sheetInTopBar && print != null
             ? EnrollmentJourneyPillButton(

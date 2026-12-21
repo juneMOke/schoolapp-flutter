@@ -58,6 +58,11 @@ class DossierPage extends StatefulWidget {
   /// Les droits imposés (tests) ; sinon lus de la session.
   final DossierRights? rights;
 
+  /// Ouvert en fenêtre par-dessus un écran (R15, `StudentDossierWindow`) :
+  /// sans flèche de retour ; ×, Échap et le retour système referment la
+  /// fenêtre (après la question si une section est modifiée).
+  final bool inWindow;
+
   const DossierPage({
     super.key,
     required this.enrollmentId,
@@ -69,6 +74,7 @@ class DossierPage extends StatefulWidget {
     this.formFor,
     this.today,
     this.rights,
+    this.inWindow = false,
   });
 
   @override
@@ -139,6 +145,10 @@ class _DossierPageState extends State<DossierPage> {
   Future<void> _close() async {
     if (_edit.state.saving || !await _flow.mayLeave()) return;
     if (!mounted) return;
+    if (widget.inWindow) {
+      Navigator.of(context).pop();
+      return;
+    }
     EnrollmentNavigationHelper.leaveWizardToListing(context);
   }
 
@@ -200,7 +210,16 @@ class _DossierPageState extends State<DossierPage> {
       child: DossierExitGuard(
         edit: _edit,
         confirmExit: _flow.mayLeave,
-        child: page,
+        // En fenêtre, le retour système passe par la même sortie que ×.
+        child: widget.inWindow
+            ? PopScope(
+                canPop: false,
+                onPopInvokedWithResult: (didPop, _) {
+                  if (!didPop) _close();
+                },
+                child: page,
+              )
+            : page,
       ),
     );
   }
@@ -223,6 +242,7 @@ class _DossierPageState extends State<DossierPage> {
       onEdit: _openSection,
       onEditAll: widget.onEditAll ?? _flow.openAll,
       editing: edit.open.isNotEmpty,
+      inWindow: widget.inWindow,
       onGap: (gap) => _scrollThenOpen(gap.section),
       rights: widget.rights,
       formFor:
