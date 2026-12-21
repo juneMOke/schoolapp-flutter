@@ -10,6 +10,11 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/entities/e
 /// persiste un brouillon local ; la finalisation bascule DRAFT → PENDING_SYNC et
 /// enfile l'agrégat outbox.
 class EnrollmentDraftDao {
+  /// Id déterministe de l'entrée d'outbox de l'agrégat d'une inscription :
+  /// une seule entrée par inscription, remplacée à chaque confirmation.
+  static String aggregateEntryId(String enrollmentId) =>
+      'outbox-enr-$enrollmentId';
+
   final Database _db;
 
   const EnrollmentDraftDao(this._db);
@@ -543,7 +548,7 @@ class EnrollmentDraftDao {
         student: student,
         parents: parents,
         emitDocument: emitDocument,
-        outboxEntryId: 'outbox-enr-$enrollmentId',
+        outboxEntryId: aggregateEntryId(enrollmentId),
         schoolId: schoolId,
         authorId: authorId,
         nowMs: nowMs,

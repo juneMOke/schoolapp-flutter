@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/features/enrollment/data/student_documents/student_document_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_draft_dao.dart';
 import 'package:school_app_flutter/features/student_photo/data/local/student_photo_write_dao.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
@@ -146,6 +147,17 @@ class EnrollmentDraftPurgeDao {
         if (rows.isEmpty) return DraftDiscardOutcome.none;
         final studentId = rows.single['student_id']! as String;
         await _dropEnrollment(txn, enrollmentId);
+        // Un dossier confirmé, refusé par le serveur puis rouvert (SYNC_ERROR
+        // → DRAFT, jamais synchronisé) garde son entrée d'outbox en erreur et
+        // sa fiche provisoire : elles partent avec lui.
+        await OutboxDao(
+          txn,
+        ).markAcked(EnrollmentDraftDao.aggregateEntryId(enrollmentId));
+        await txn.delete(
+          'generated_documents',
+          where: "enrollment_id = ? AND status = 'PROVISIONAL'",
+          whereArgs: [enrollmentId],
+        );
         final orphan = await txn.query(
           'enrollments',
           columns: const ['id'],

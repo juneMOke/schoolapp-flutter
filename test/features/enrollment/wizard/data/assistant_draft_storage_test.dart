@@ -188,6 +188,35 @@ void main() {
     });
 
     test(
+      'un dossier refusé puis rouvert part avec son envoi et sa fiche',
+      () async {
+        await seed('e1', 's1', 'y26');
+        await OutboxDao(db).enqueue(
+          OutboxEntry(
+            id: EnrollmentDraftDao.aggregateEntryId('e1'),
+            aggregateType: 'ENROLLMENT',
+            aggregateId: 'e1',
+            operation: OutboxOperation.upsert,
+            payload: jsonEncode({'id': 'e1'}),
+            schoolId: 'sch',
+            createdAt: 1,
+          ),
+        );
+        await db.insert('generated_documents', {
+          'id': 'g1',
+          'doc_domain': 'ENROLLMENT',
+          'enrollment_id': 'e1',
+          'doc_type': 'FI',
+          'number': 'P-1',
+        });
+        final outcome = await EnrollmentDraftPurgeDao(db).discardDraft('e1');
+        expect(outcome.discarded, isTrue);
+        expect(await OutboxDao(db).pendingCount(), 0);
+        expect(await db.query('generated_documents'), isEmpty);
+      },
+    );
+
+    test(
       'une correction rouverte (synchronisée) n est jamais effacée',
       () async {
         await seed('e1', 's1', 'y26');
