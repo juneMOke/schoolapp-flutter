@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/success/assistant_same_class_banner.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -210,7 +211,21 @@ class _AssistantViewState extends State<AssistantView> {
                     ),
                 ],
               ),
-              stepBody: AssistantStepBody(screen: state.current, hooks: _hooks),
+              stepBody: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // I12 : « Inscrire un élève dans la même classe ».
+                  if (widget.launch.sameAsName case final name?
+                      when state.current == AssistantScreen.identity)
+                    AssistantSameClassBanner(
+                      text: l10n.asstSameClassBanner(
+                        name,
+                        widget.launch.sameAsLevel ?? '',
+                      ),
+                    ),
+                  AssistantStepBody(screen: state.current, hooks: _hooks),
+                ],
+              ),
               issueBanner: issue == null
                   ? null
                   : AssistantIssueBanner(

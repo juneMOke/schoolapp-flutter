@@ -34316,4 +34316,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get asstDiscardFailed =>
       'La saisie n’a pas pu être supprimée. Réessayez.';
+
+  @override
+  String get asstDoneSeeClass => 'Voir sa classe';
+
+  @override
+  String get asstDoneSeeClassHint => 'effectif, filles et garçons';
+
+  @override
+  String get asstDoneAfter => 'Et après ?';
+
+  @override
+  String get asstDoneSameClass => 'Inscrire un élève dans la même classe';
+
+  @override
+  String get asstDoneSameClassHint => 'le niveau est déjà choisi';
+
+  @override
+  String asstSameClassBanner(String name, String level) {
+    return 'Même classe que $name : $level.';
+  }
+
+  @override
+  String asstClassTitle(String level, String year) {
+    return '$level · $year';
+  }
+
+  @override
+  String asstClassHeadcount(int count, int girls, int boys) {
+    return '$count élèves · $girls filles · $boys garçons';
+  }
+
+  @override
+  String get asstClassNew => 'Nouveau';
+
+  @override
+  String get asstClassSearch => 'Chercher un élève';
+
+  @override
+  String get asstClassNone => 'Aucun élève ne correspond.';
+
+  @override
+  String get asstClassClose => 'Fermer';
 }

@@ -359,6 +359,29 @@ void main() {
     },
   );
 
+  test('I12 : même classe — niveau déjà choisi, adresse aller-retour', () {
+    fakeAsync((async) {
+      const launch = AssistantLaunch(
+        sameLevelGroupId: 'pri',
+        sameLevelId: 'p6',
+        sameAsName: 'KABONGO MWAMBA',
+        sameAsLevel: '6e',
+        session: '1',
+      );
+      final back = AssistantLaunch.fromQuery(
+        Uri.parse(launch.toLocation('/a')).queryParameters,
+      );
+      expect(back.sameLevelId, 'p6');
+      expect(back.sameAsName, 'KABONGO MWAMBA');
+      expect(back.session, '1');
+      final cubit = build();
+      cubit.start(back, _year);
+      async.flushMicrotasks();
+      expect(cubit.state.form.target.levelId, 'p6');
+      expect(cubit.state.form.target.manual, isTrue);
+    });
+  });
+
   test('R18 : supprimer la saisie arrête les écritures puis efface', () {
     fakeAsync((async) {
       final cubit = build();

@@ -15625,5 +15625,20 @@
   "asstDiscardNoBill": "The pupil is not in the headcount yet: nothing is billed.",
   "asstDiscardConfirm": "Delete for good",
   "asstDiscardKeep": "Keep the entry",
-  "asstDiscardFailed": "The entry could not be deleted. Try again."
+  "asstDiscardFailed": "The entry could not be deleted. Try again.",
+  "asstDoneSeeClass": "See their class",
+  "asstDoneSeeClassHint": "headcount, girls and boys",
+  "asstDoneAfter": "What next?",
+  "asstDoneSameClass": "Enrol a pupil in the same class",
+  "asstDoneSameClassHint": "the level is already chosen",
+  "asstSameClassBanner": "Same class as {name}: {level}.",
+  "@asstSameClassBanner": {"placeholders": {"name": {"type": "String"}, "level": {"type": "String"}}},
+  "asstClassTitle": "{level} · {year}",
+  "@asstClassTitle": {"placeholders": {"level": {"type": "String"}, "year": {"type": "String"}}},
+  "asstClassHeadcount": "{count} pupils · {girls} girls · {boys} boys",
+  "@asstClassHeadcount": {"placeholders": {"count": {"type": "int"}, "girls": {"type": "int"}, "boys": {"type": "int"}}},
+  "asstClassNew": "New",
+  "asstClassSearch": "Find a pupil",
+  "asstClassNone": "No pupil matches.",
+  "asstClassClose": "Close"
 }

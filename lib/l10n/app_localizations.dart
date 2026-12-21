@@ -51435,6 +51435,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The entry could not be deleted. Try again.'**
   String get asstDiscardFailed;
+
+  /// No description provided for @asstDoneSeeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'See their class'**
+  String get asstDoneSeeClass;
+
+  /// No description provided for @asstDoneSeeClassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'headcount, girls and boys'**
+  String get asstDoneSeeClassHint;
+
+  /// No description provided for @asstDoneAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'What next?'**
+  String get asstDoneAfter;
+
+  /// No description provided for @asstDoneSameClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrol a pupil in the same class'**
+  String get asstDoneSameClass;
+
+  /// No description provided for @asstDoneSameClassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'the level is already chosen'**
+  String get asstDoneSameClassHint;
+
+  /// No description provided for @asstSameClassBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Same class as {name}: {level}.'**
+  String asstSameClassBanner(String name, String level);
+
+  /// No description provided for @asstClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · {year}'**
+  String asstClassTitle(String level, String year);
+
+  /// No description provided for @asstClassHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pupils · {girls} girls · {boys} boys'**
+  String asstClassHeadcount(int count, int girls, int boys);
+
+  /// No description provided for @asstClassNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get asstClassNew;
+
+  /// No description provided for @asstClassSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a pupil'**
+  String get asstClassSearch;
+
+  /// No description provided for @asstClassNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No pupil matches.'**
+  String get asstClassNone;
+
+  /// No description provided for @asstClassClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get asstClassClose;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:school_app_flutter/features/enrollment/dossier/presentation/navigation/dossier_route.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/navigation/assistant_dossier_entry.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_source.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity_key.dart';
@@ -104,16 +104,10 @@ abstract final class AssistantDuplicateFlow {
           ? AssistantLaunch(
               resumeEnrollmentId: enrollmentId,
             ).toLocation(AppRoutesNames.premiereInscriptionAssistant)
-          : AssistantDuplicateFlow.dossierLocation(enrollmentId),
+          : AssistantDossierEntry.location(enrollmentId),
     );
     return false;
   }
-
-  /// Le point d'entrée unique « ouvrir le dossier » de l'assistant (fenêtre
-  /// des doublons, écran de fin) : la fiche routée pour l'instant, la
-  /// fenêtre du dossier une fois branchée.
-  static String dossierLocation(String enrollmentId) =>
-      DossierRoute.location(enrollmentId);
 
   static String _signatureOf(AssistantIdentity id) => [
     EnrollmentIdentityKey.of(id.lastName),

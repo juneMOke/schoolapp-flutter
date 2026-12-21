@@ -19,6 +19,10 @@ class AssistantLaunch {
   final String? sameLevelGroupId;
   final String? sameLevelId;
 
+  /// Le bandeau « Même classe que … » : l'élève et la classe d'avant.
+  final String? sameAsName;
+  final String? sameAsLevel;
+
   /// Une saisie neuve demandée depuis l'assistant lui-même (écran de fin,
   /// fenêtre des doublons) : l'adresse change, la page repart de zéro.
   final String? session;
@@ -31,6 +35,8 @@ class AssistantLaunch {
     this.prefillFirstName = '',
     this.sameLevelGroupId,
     this.sameLevelId,
+    this.sameAsName,
+    this.sameAsLevel,
     this.session,
   });
 
@@ -49,6 +55,8 @@ class AssistantLaunch {
         prefillFirstName: query['pre_prenom'] ?? '',
         sameLevelGroupId: _blankToNull(query[groupParam]),
         sameLevelId: _blankToNull(query[levelParam]),
+        sameAsName: _blankToNull(query[sameAsParam]),
+        sameAsLevel: _blankToNull(query[sameLevelNameParam]),
         session: _blankToNull(query[sessionParam]),
       );
 
@@ -62,6 +70,8 @@ class AssistantLaunch {
       if (prefillFirstName.isNotEmpty) 'pre_prenom': prefillFirstName,
       groupParam: ?sameLevelGroupId,
       levelParam: ?sameLevelId,
+      sameAsParam: ?sameAsName,
+      sameLevelNameParam: ?sameAsLevel,
       sessionParam: ?session,
     };
     return Uri(
@@ -75,6 +85,8 @@ class AssistantLaunch {
   static const groupParam = 'cycle';
   static const levelParam = 'classe';
   static const sessionParam = 's';
+  static const sameAsParam = 'apres';
+  static const sameLevelNameParam = 'classe_nom';
 
   static String? _blankToNull(String? v) =>
       v == null || v.trim().isEmpty ? null : v;

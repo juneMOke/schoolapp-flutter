@@ -131,4 +131,15 @@ mixin _AssistantCohortFlow on Cubit<AssistantState>, _AssistantReturningFlow {
     await attachReturning();
     return state.returning.attached != null;
   }
+
+  /// I13 « Voir sa classe » : les inscrits de l'année au niveau confirmé.
+  Future<List<LocalEnrollmentListItem>> classmates() async {
+    final levelId = state.form.target.levelId;
+    if (levelId == null) return const [];
+    final result = await _repository.searchCurrentYearEnrolledByAcademicInfo(
+      academicYearId: state.academicYearId,
+      schoolLevelId: levelId,
+    );
+    return result.fold((_) => const [], (list) => list);
+  }
 }

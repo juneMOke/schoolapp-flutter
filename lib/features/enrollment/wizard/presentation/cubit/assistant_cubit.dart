@@ -10,6 +10,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_f
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/reenrollment_candidate.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_list_item.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/cohort_search.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/level_proposal.dart';

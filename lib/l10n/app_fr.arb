@@ -15678,5 +15678,20 @@
   "asstDiscardNoBill": "L’élève n’est pas encore dans l’effectif : rien n’est facturé.",
   "asstDiscardConfirm": "Supprimer définitivement",
   "asstDiscardKeep": "Garder la saisie",
-  "asstDiscardFailed": "La saisie n’a pas pu être supprimée. Réessayez."
+  "asstDiscardFailed": "La saisie n’a pas pu être supprimée. Réessayez.",
+  "asstDoneSeeClass": "Voir sa classe",
+  "asstDoneSeeClassHint": "effectif, filles et garçons",
+  "asstDoneAfter": "Et après ?",
+  "asstDoneSameClass": "Inscrire un élève dans la même classe",
+  "asstDoneSameClassHint": "le niveau est déjà choisi",
+  "asstSameClassBanner": "Même classe que {name} : {level}.",
+  "@asstSameClassBanner": {"placeholders": {"name": {"type": "String"}, "level": {"type": "String"}}},
+  "asstClassTitle": "{level} · {year}",
+  "@asstClassTitle": {"placeholders": {"level": {"type": "String"}, "year": {"type": "String"}}},
+  "asstClassHeadcount": "{count} élèves · {girls} filles · {boys} garçons",
+  "@asstClassHeadcount": {"placeholders": {"count": {"type": "int"}, "girls": {"type": "int"}, "boys": {"type": "int"}}},
+  "asstClassNew": "Nouveau",
+  "asstClassSearch": "Chercher un élève",
+  "asstClassNone": "Aucun élève ne correspond.",
+  "asstClassClose": "Fermer"
 }

@@ -34072,4 +34072,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asstDiscardFailed => 'The entry could not be deleted. Try again.';
+
+  @override
+  String get asstDoneSeeClass => 'See their class';
+
+  @override
+  String get asstDoneSeeClassHint => 'headcount, girls and boys';
+
+  @override
+  String get asstDoneAfter => 'What next?';
+
+  @override
+  String get asstDoneSameClass => 'Enrol a pupil in the same class';
+
+  @override
+  String get asstDoneSameClassHint => 'the level is already chosen';
+
+  @override
+  String asstSameClassBanner(String name, String level) {
+    return 'Same class as $name: $level.';
+  }
+
+  @override
+  String asstClassTitle(String level, String year) {
+    return '$level · $year';
+  }
+
+  @override
+  String asstClassHeadcount(int count, int girls, int boys) {
+    return '$count pupils · $girls girls · $boys boys';
+  }
+
+  @override
+  String get asstClassNew => 'New';
+
+  @override
+  String get asstClassSearch => 'Find a pupil';
+
+  @override
+  String get asstClassNone => 'No pupil matches.';
+
+  @override
+  String get asstClassClose => 'Close';
 }
