@@ -5,8 +5,15 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
-/// primary · secondary · ghost · danger · success
-enum EteeloButtonVariant { primary, secondary, ghost, danger, success }
+/// primary · secondary · ghost · danger · success · dangerOutline
+enum EteeloButtonVariant {
+  primary,
+  secondary,
+  ghost,
+  danger,
+  success,
+  dangerOutline,
+}
 
 /// compact (sm) · regular (md)
 enum EteeloButtonSize { compact, regular }
@@ -68,6 +75,22 @@ class EteeloButton extends StatefulWidget {
     this.fullWidth = true,
     this.tooltip,
   }) : _variant = EteeloButtonVariant.danger;
+
+  /// Le geste destructif qui n'est pas le choix par défaut d'une fenêtre
+  /// (« Supprimer le brouillon » à côté de « Garder le brouillon ») : contour
+  /// et texte rouges, fond de la surface.
+  const EteeloButton.dangerOutline({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.iconTrailing = false,
+    this.isLoading = false,
+    this.loadingLabel,
+    this.size = EteeloButtonSize.compact,
+    this.fullWidth = true,
+    this.tooltip,
+  }) : _variant = EteeloButtonVariant.dangerOutline;
 
   const EteeloButton.success({
     super.key,
@@ -180,6 +203,9 @@ class _EteeloButtonState extends State<EteeloButton> {
     EteeloButtonVariant.danger ||
     EteeloButtonVariant.success => _buildElevatedButton(),
     EteeloButtonVariant.secondary => _buildOutlinedButton(),
+    EteeloButtonVariant.dangerOutline => _buildOutlinedButton(
+      ink: AppColors.error,
+    ),
     EteeloButtonVariant.ghost => _buildTextButton(),
   };
 
@@ -210,30 +236,31 @@ class _EteeloButtonState extends State<EteeloButton> {
     );
   }
 
-  Widget _buildOutlinedButton() => _wrapWidth(
-    OutlinedButton(
-      focusNode: _focusNode,
-      onPressed: _effectiveOnPressed,
-      style:
-          OutlinedButton.styleFrom(
-            foregroundColor: AppColors.bleuArdoise,
-            disabledForegroundColor: AppColors.textMuted,
-            elevation: 0,
-            padding: _padding(),
-            minimumSize: _minimumSize(),
-            shape: _shape(),
-            textStyle: _textStyle(),
-          ).copyWith(
-            overlayColor: _tintOverlay(AppColors.bleuArdoise),
-            side: WidgetStateProperty.resolveWith<BorderSide?>(
-              (states) => states.contains(WidgetState.disabled)
-                  ? const BorderSide(color: AppColors.stateDisabled)
-                  : const BorderSide(color: AppColors.bleuArdoise, width: 1.5),
-            ),
-          ),
-      child: _child(),
-    ),
-  );
+  Widget _buildOutlinedButton({Color ink = AppColors.bleuArdoise}) =>
+      _wrapWidth(
+        OutlinedButton(
+          focusNode: _focusNode,
+          onPressed: _effectiveOnPressed,
+          style:
+              OutlinedButton.styleFrom(
+                foregroundColor: ink,
+                disabledForegroundColor: AppColors.textMuted,
+                elevation: 0,
+                padding: _padding(),
+                minimumSize: _minimumSize(),
+                shape: _shape(),
+                textStyle: _textStyle(),
+              ).copyWith(
+                overlayColor: _tintOverlay(ink),
+                side: WidgetStateProperty.resolveWith<BorderSide?>(
+                  (states) => states.contains(WidgetState.disabled)
+                      ? const BorderSide(color: AppColors.stateDisabled)
+                      : BorderSide(color: ink, width: 1.5),
+                ),
+              ),
+          child: _child(),
+        ),
+      );
 
   Widget _buildTextButton() => _wrapWidth(
     TextButton(
@@ -261,7 +288,11 @@ class _EteeloButtonState extends State<EteeloButton> {
         child: CircularProgressIndicator(
           strokeWidth: 2,
           valueColor: AlwaysStoppedAnimation<Color>(
-            _isFilledVariant ? AppColors.blancCasse : AppColors.bleuArdoise,
+            _isFilledVariant
+                ? AppColors.blancCasse
+                : widget._variant == EteeloButtonVariant.dangerOutline
+                ? AppColors.error
+                : AppColors.bleuArdoise,
           ),
         ),
       );
