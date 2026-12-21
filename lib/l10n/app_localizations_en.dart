@@ -33394,6 +33394,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdGapNationality => 'nationality';
 
   @override
+  String get pdGapCivilStatus => 'civil status';
+
+  @override
   String get pdGapAddress => 'address';
 
   @override

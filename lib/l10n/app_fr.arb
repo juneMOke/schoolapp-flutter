@@ -15460,6 +15460,7 @@
   "pdGapBirthDate": "date de naissance",
   "pdGapBirthPlace": "lieu de naissance",
   "pdGapNationality": "nationalité",
+  "pdGapCivilStatus": "état civil",
   "pdGapAddress": "adresse",
   "pdGapPreviousYear": "année précédente",
   "pdGapGuardian": "tuteur",

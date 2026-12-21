@@ -76,6 +76,13 @@ extension DossierGapLook on DossierGap {
     DossierGap.guardian => l10n.pdGapGuardian,
   };
 
+  /// Date, lieu de naissance et nationalité : une seule carte « Compléter :
+  /// état civil » (v2.2, R16), qui ouvre l'identité.
+  bool get isCivilStatus =>
+      this == DossierGap.birthDate ||
+      this == DossierGap.birthPlace ||
+      this == DossierGap.nationality;
+
   /// « Ajouter un tuteur » ou « Compléter : adresse » (§7).
   String action(AppLocalizations l10n) => this == DossierGap.guardian
       ? l10n.pdTodoAddGuardian

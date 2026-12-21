@@ -50289,6 +50289,12 @@ abstract class AppLocalizations {
   /// **'nationality'**
   String get pdGapNationality;
 
+  /// No description provided for @pdGapCivilStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'civil status'**
+  String get pdGapCivilStatus;
+
   /// No description provided for @pdGapAddress.
   ///
   /// In en, this message translates to:
