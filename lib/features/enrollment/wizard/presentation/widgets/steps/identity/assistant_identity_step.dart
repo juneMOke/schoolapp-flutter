@@ -14,7 +14,7 @@ import 'package:school_app_flutter/features/enrollment/presentation/widgets/pers
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/nationality_dropdown_field.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
-import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/duplicates/assistant_duplicate_flow.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_step_hooks.dart';
@@ -56,9 +56,8 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
   }
 
   /// R5 / R19 : un élève qui revient ne devient jamais un deuxième élève.
-  /// La sonde en ligne a la main : son encadré attend une réponse. Hors ligne
-  /// ou en échec, la sonde locale v1 (élèves de l'école, cohorte de l'an
-  /// dernier) prend le relais. Rien après un rattachement, ni après « ce
+  /// La sonde en ligne a la main : son encadré attend une réponse. Ensuite,
+  /// la fenêtre des doublons v2.2 (sonde locale, règle Q21). Rien après un rattachement, ni après « ce
   /// n'est pas le même élève » ; une identité incomplète passe sans sonde.
   Future<bool> _beforeNext() async {
     final blocking = AssistantValidation.issuesOf(
@@ -71,19 +70,7 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
     if (!mounted) return false;
     final s = _cubit.state;
     if (s.returning.dismissed.isNotEmpty) return true;
-    final id = s.form.identity;
-    return widget.hooks.duplicates.allowIdentity(
-      context: context,
-      typed: EnrollmentIdentity(
-        lastName: id.lastName,
-        firstName: id.firstName,
-        surname: id.surname,
-        dateOfBirth: id.dateOfBirth ?? '',
-      ),
-      studentId: s.studentId,
-      enrollmentId: s.enrollmentId,
-      academicYearId: s.academicYearId,
-    );
+    return AssistantDuplicateFlow.run(context, _cubit, widget.hooks);
   }
 
   /// Un rattachement remplace l'identité saisie : les champs la reprennent.

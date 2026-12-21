@@ -80,4 +80,55 @@ mixin _AssistantCohortFlow on Cubit<AssistantState>, _AssistantReturningFlow {
     if (isClosed || state.saveFailed) return;
     await port.discard(studentId: draftStudent);
   }
+
+  /// R6 « Ce n'est pas le même élève : continuer » (contrat §4c) : retenu
+  /// sur le brouillon, poussé en `student.confirmedNotDuplicate`.
+  Future<void> confirmNotDuplicate() async {
+    await flush();
+    if (isClosed || !state.draftExists) return;
+    await _repository.markNotDuplicate(state.enrollmentId);
+  }
+
+  /// R6 · élève de l'an dernier retrouvé par la fenêtre des doublons : la
+  /// voie de « Déjà chez nous ».
+  Future<bool> attachCohortStudent(String studentId) async {
+    final result = await _repository.getReenrollmentCandidate(studentId);
+    final c = result.fold((_) => null, (c) => c);
+    if (c == null || isClosed) return false;
+    await attachFromCohort(c);
+    return state.returning.attached != null;
+  }
+
+  /// R6 / R7 · élève désactivé retrouvé par la fenêtre des doublons :
+  /// « Rattacher à son dossier » (REACTIVATE), comme l'encadré en ligne.
+  Future<bool> attachSuspendedStudent({
+    required String studentId,
+    required String enrollmentId,
+    required String lastName,
+    required String surname,
+    String? firstName,
+  }) async {
+    final yearId = state.academicYearId;
+    if (yearId == null || state.returning.attached != null) return false;
+    emit(
+      state.copyWith(
+        returning: state.returning.copyWith(
+          candidate: () => ReturningCandidate(
+            studentId: studentId,
+            lastName: lastName,
+            surname: surname,
+            firstName: firstName,
+            path: ReturnPath.reactivate,
+            deactivation: ReturningDeactivation(
+              enrollmentId: enrollmentId,
+              academicYearId: yearId,
+              suspendedAt: '',
+            ),
+          ),
+        ),
+      ),
+    );
+    await attachReturning();
+    return state.returning.attached != null;
+  }
 }

@@ -51183,6 +51183,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Their student number and history are kept. To undo this, delete the entry and start again.'**
   String get asstCohortAttachedHint;
+
+  /// No description provided for @asstDupEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicate · you are entering {name}'**
+  String asstDupEyebrow(String name);
+
+  /// No description provided for @asstDupTitleOne.
+  ///
+  /// In en, this message translates to:
+  /// **'This pupil may already be registered'**
+  String get asstDupTitleOne;
+
+  /// No description provided for @asstDupTitleMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pupils look like this entry'**
+  String asstDupTitleMany(int count);
+
+  /// No description provided for @asstDupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before going on: enrolling the same pupil twice creates two student numbers and two invoices. Open the details to compare, and correct the existing record if needed.'**
+  String get asstDupBody;
+
+  /// No description provided for @asstDupExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing record'**
+  String get asstDupExisting;
+
+  /// No description provided for @asstDupYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entry'**
+  String get asstDupYours;
+
+  /// No description provided for @asstDupFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get asstDupFullName;
+
+  /// No description provided for @asstDupBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Born'**
+  String get asstDupBorn;
+
+  /// No description provided for @asstDupClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get asstDupClass;
+
+  /// No description provided for @asstDupGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get asstDupGuardian;
+
+  /// No description provided for @asstDupEnrolledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled on'**
+  String get asstDupEnrolledOn;
+
+  /// No description provided for @asstDupBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get asstDupBoy;
+
+  /// No description provided for @asstDupGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get asstDupGirl;
+
+  /// No description provided for @asstDupShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get asstDupShow;
+
+  /// No description provided for @asstDupHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get asstDupHide;
+
+  /// No description provided for @asstDupStatusEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get asstDupStatusEnrolled;
+
+  /// No description provided for @asstDupStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get asstDupStatusDraft;
+
+  /// No description provided for @asstDupStatusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get asstDupStatusSuspended;
+
+  /// No description provided for @asstDupStatusLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year’s pupil'**
+  String get asstDupStatusLastYear;
+
+  /// No description provided for @asstDupMatchCertain.
+  ///
+  /// In en, this message translates to:
+  /// **'same name, post-name, first name and date of birth'**
+  String get asstDupMatchCertain;
+
+  /// No description provided for @asstDupMatchProbable.
+  ///
+  /// In en, this message translates to:
+  /// **'same name, post-name and date of birth'**
+  String get asstDupMatchProbable;
+
+  /// No description provided for @asstDupMatchPossible.
+  ///
+  /// In en, this message translates to:
+  /// **'same name, post-name, first name'**
+  String get asstDupMatchPossible;
+
+  /// No description provided for @asstDupCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct this record'**
+  String get asstDupCorrect;
+
+  /// No description provided for @asstDupCorrectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the existing record ({matricule})'**
+  String asstDupCorrectTitle(String matricule);
+
+  /// No description provided for @asstDupSaveCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the correction'**
+  String get asstDupSaveCorrection;
+
+  /// No description provided for @asstDupCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction saved in their record.'**
+  String get asstDupCorrected;
+
+  /// No description provided for @asstDupCorrectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The correction was not saved. Try again.'**
+  String get asstDupCorrectFailed;
+
+  /// No description provided for @asstDupOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s them: open their record'**
+  String get asstDupOpen;
+
+  /// No description provided for @asstDupResume.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s them: resume this draft'**
+  String get asstDupResume;
+
+  /// No description provided for @asstDupAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s them: attach to their record'**
+  String get asstDupAttach;
+
+  /// No description provided for @asstDupBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the entry'**
+  String get asstDupBack;
+
+  /// No description provided for @asstDupNotSameOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the same pupil: continue'**
+  String get asstDupNotSameOne;
+
+  /// No description provided for @asstDupNotSameMany.
+  ///
+  /// In en, this message translates to:
+  /// **'None of these pupils: continue'**
+  String get asstDupNotSameMany;
+
+  /// No description provided for @asstDupAttachFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Attaching failed: their record is not on this tablet.'**
+  String get asstDupAttachFailed;
 }
 
 class _AppLocalizationsDelegate

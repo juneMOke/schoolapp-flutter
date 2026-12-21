@@ -27,6 +27,8 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/repositori
 import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_duplicate_port.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/domain/repositories/dossier_repository.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_returning_port.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_view.dart';
@@ -55,6 +57,8 @@ class MockAssistantOfflineBloc
 class MockAssistantFinance extends Mock implements FinanceOfflineRepository {}
 
 class MockAssistantWriter extends Mock implements AssistantDraftWriter {}
+
+class MockAssistantDossier extends Mock implements DossierRepository {}
 
 class MockAssistantProbe extends Mock
     implements ProbeEnrollmentDuplicatesUseCase {}
@@ -109,6 +113,7 @@ class AssistantHarness {
   final writer = MockAssistantWriter();
   final offline = MockAssistantOfflineBloc();
   final probe = MockAssistantProbe();
+  final dossier = MockAssistantDossier();
   late final AssistantCubit cubit;
 
   AssistantHarness({
@@ -151,6 +156,7 @@ class AssistantHarness {
         studentId: any(named: 'studentId'),
         enrollmentId: any(named: 'enrollmentId'),
         academicYearId: any(named: 'academicYearId'),
+        familyNames: any(named: 'familyNames'),
       ),
     ).thenAnswer((_) async => const Right([]));
     cubit = AssistantCubit(
@@ -186,6 +192,10 @@ class AssistantHarness {
     ).thenAnswer((_) async => const Right([]));
     getIt.registerFactory(() => ReductionSelectionCubit(grants));
     getIt.registerFactory<ProbeEnrollmentDuplicatesUseCase>(() => probe);
+    getIt.registerFactory<AssistantDuplicatePort>(
+      () => AssistantDuplicatePort(probe: probe, dossier: dossier),
+    );
+    addTearDown(() => getIt.unregister<AssistantDuplicatePort>());
     // Pièces (étape 6) : aucune pièce, deux bulletins attendus.
     final docsLoad = MockDocsLoad();
     when(() => docsLoad(any())).thenAnswer((_) async => const Right([]));

@@ -157,6 +157,13 @@ class EnrollmentDraftDao {
     (txn) => _markStageIn(txn, stage, nowMs: nowMs, enrollmentId: enrollmentId),
   );
 
+  /// v2.2 (contrat §4c) : la secrétaire a écarté les élèves proches.
+  Future<void> markNotDuplicate(String enrollmentId) => _db.rawUpdate(
+    'UPDATE enrollments SET confirmed_not_duplicate = 1 '
+    'WHERE id = ? AND sync_status = ?',
+    [enrollmentId, SyncState.draft.dbValue],
+  );
+
   /// Pose la dernière étape enregistrée d'un brouillon et, la première fois,
   /// l'instant de son début (F1). Gardé sur `DRAFT` comme toute écriture
   /// d'étape : un dossier confirmé n'a plus d'étape.

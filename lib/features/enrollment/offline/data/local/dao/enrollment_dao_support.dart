@@ -519,6 +519,7 @@ EnrollmentPayload enrollmentPayloadOf(
   reductionCodes: reductionCodes,
   recordedAt: e.recordedAt,
   firstSchooling: e.firstSchooling,
+  confirmedNotDuplicate: e.confirmedNotDuplicate ? true : null,
 );
 
 /// Enfile **une** entrée outbox = l'agrégat inscription figé (student +

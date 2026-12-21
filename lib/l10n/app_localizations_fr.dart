@@ -34177,4 +34177,116 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get asstCohortAttachedHint =>
       'Son matricule et son historique sont conservés. Pour défaire ce rattachement, supprimez la saisie et recommencez.';
+
+  @override
+  String asstDupEyebrow(String name) {
+    return 'Doublon possible · vous saisissez $name';
+  }
+
+  @override
+  String get asstDupTitleOne => 'Cet élève est peut-être déjà enregistré';
+
+  @override
+  String asstDupTitleMany(int count) {
+    return '$count élèves ressemblent à cette saisie';
+  }
+
+  @override
+  String get asstDupBody =>
+      'Vérifiez avant de continuer : inscrire deux fois le même élève crée deux matricules et deux factures. Ouvrez le détail pour comparer, et corrigez le dossier existant si besoin.';
+
+  @override
+  String get asstDupExisting => 'Dossier existant';
+
+  @override
+  String get asstDupYours => 'Votre saisie';
+
+  @override
+  String get asstDupFullName => 'Nom complet';
+
+  @override
+  String get asstDupBorn => 'Né(e) le';
+
+  @override
+  String get asstDupClass => 'Classe';
+
+  @override
+  String get asstDupGuardian => 'Tuteur';
+
+  @override
+  String get asstDupEnrolledOn => 'Inscrit le';
+
+  @override
+  String get asstDupBoy => 'Garçon';
+
+  @override
+  String get asstDupGirl => 'Fille';
+
+  @override
+  String get asstDupShow => 'Comparer';
+
+  @override
+  String get asstDupHide => 'Masquer';
+
+  @override
+  String get asstDupStatusEnrolled => 'Inscrit';
+
+  @override
+  String get asstDupStatusDraft => 'Brouillon';
+
+  @override
+  String get asstDupStatusSuspended => 'Désactivé';
+
+  @override
+  String get asstDupStatusLastYear => 'Élève de l’an dernier';
+
+  @override
+  String get asstDupMatchCertain =>
+      'même nom, post-nom, prénom et date de naissance';
+
+  @override
+  String get asstDupMatchProbable => 'même nom, post-nom et date de naissance';
+
+  @override
+  String get asstDupMatchPossible => 'même nom, post-nom, prénom';
+
+  @override
+  String get asstDupCorrect => 'Corriger ce dossier';
+
+  @override
+  String asstDupCorrectTitle(String matricule) {
+    return 'Corriger le dossier existant ($matricule)';
+  }
+
+  @override
+  String get asstDupSaveCorrection => 'Enregistrer la correction';
+
+  @override
+  String get asstDupCorrected => 'Correction enregistrée dans son dossier.';
+
+  @override
+  String get asstDupCorrectFailed =>
+      'La correction n’a pas été enregistrée. Réessayez.';
+
+  @override
+  String get asstDupOpen => 'C’est lui : ouvrir son dossier';
+
+  @override
+  String get asstDupResume => 'C’est lui : reprendre ce brouillon';
+
+  @override
+  String get asstDupAttach => 'C’est lui : rattacher à son dossier';
+
+  @override
+  String get asstDupBack => 'Revenir à la saisie';
+
+  @override
+  String get asstDupNotSameOne => 'Ce n’est pas le même élève : continuer';
+
+  @override
+  String get asstDupNotSameMany => 'Aucun de ces élèves : continuer';
+
+  @override
+  String get asstDupAttachFailed =>
+      'Le rattachement a échoué : son dossier n’est pas sur cette tablette.';
 }

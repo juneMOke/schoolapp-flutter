@@ -33935,4 +33935,115 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get asstCohortAttachedHint =>
       'Their student number and history are kept. To undo this, delete the entry and start again.';
+
+  @override
+  String asstDupEyebrow(String name) {
+    return 'Possible duplicate · you are entering $name';
+  }
+
+  @override
+  String get asstDupTitleOne => 'This pupil may already be registered';
+
+  @override
+  String asstDupTitleMany(int count) {
+    return '$count pupils look like this entry';
+  }
+
+  @override
+  String get asstDupBody =>
+      'Check before going on: enrolling the same pupil twice creates two student numbers and two invoices. Open the details to compare, and correct the existing record if needed.';
+
+  @override
+  String get asstDupExisting => 'Existing record';
+
+  @override
+  String get asstDupYours => 'Your entry';
+
+  @override
+  String get asstDupFullName => 'Full name';
+
+  @override
+  String get asstDupBorn => 'Born';
+
+  @override
+  String get asstDupClass => 'Class';
+
+  @override
+  String get asstDupGuardian => 'Guardian';
+
+  @override
+  String get asstDupEnrolledOn => 'Enrolled on';
+
+  @override
+  String get asstDupBoy => 'Boy';
+
+  @override
+  String get asstDupGirl => 'Girl';
+
+  @override
+  String get asstDupShow => 'Compare';
+
+  @override
+  String get asstDupHide => 'Hide';
+
+  @override
+  String get asstDupStatusEnrolled => 'Enrolled';
+
+  @override
+  String get asstDupStatusDraft => 'Draft';
+
+  @override
+  String get asstDupStatusSuspended => 'Deactivated';
+
+  @override
+  String get asstDupStatusLastYear => 'Last year’s pupil';
+
+  @override
+  String get asstDupMatchCertain =>
+      'same name, post-name, first name and date of birth';
+
+  @override
+  String get asstDupMatchProbable => 'same name, post-name and date of birth';
+
+  @override
+  String get asstDupMatchPossible => 'same name, post-name, first name';
+
+  @override
+  String get asstDupCorrect => 'Correct this record';
+
+  @override
+  String asstDupCorrectTitle(String matricule) {
+    return 'Correct the existing record ($matricule)';
+  }
+
+  @override
+  String get asstDupSaveCorrection => 'Save the correction';
+
+  @override
+  String get asstDupCorrected => 'Correction saved in their record.';
+
+  @override
+  String get asstDupCorrectFailed => 'The correction was not saved. Try again.';
+
+  @override
+  String get asstDupOpen => 'That’s them: open their record';
+
+  @override
+  String get asstDupResume => 'That’s them: resume this draft';
+
+  @override
+  String get asstDupAttach => 'That’s them: attach to their record';
+
+  @override
+  String get asstDupBack => 'Back to the entry';
+
+  @override
+  String get asstDupNotSameOne => 'Not the same pupil: continue';
+
+  @override
+  String get asstDupNotSameMany => 'None of these pupils: continue';
+
+  @override
+  String get asstDupAttachFailed =>
+      'Attaching failed: their record is not on this tablet.';
 }

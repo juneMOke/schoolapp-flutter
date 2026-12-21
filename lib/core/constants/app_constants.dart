@@ -1176,7 +1176,11 @@ class AppConstants {
   // `confirmed_by_*`, `dossier_pending_sections`, table
   // `enrollment_dossier_events`, auteurs des désactivations, pièces et photo.
   // Additif, aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 203;
+  // v204 (2026-12-21) : Première inscription v2.2 —
+  // `enrollments.confirmed_not_duplicate`, « Ce n'est pas le même élève »
+  // retenu pour le push (contrat v2.2 §4c). Additif, aucune reprise. Palier
+  // d'école.
+  static const int offlineDbSchemaVersion = 204;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

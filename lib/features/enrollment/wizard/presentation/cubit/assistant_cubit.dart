@@ -128,7 +128,13 @@ class AssistantCubit extends Cubit<AssistantState>
               nationality: AssistantDefaults.nationality,
             ),
             address: const AssistantAddress(city: AssistantDefaults.city),
-            target: AssistantTarget(academicYearId: year.id),
+            // I12 : « Inscrire un élève dans la même classe ».
+            target: AssistantTarget(
+              academicYearId: year.id,
+              levelGroupId: launch.sameLevelGroupId,
+              levelId: launch.sameLevelId,
+              manual: launch.sameLevelId != null,
+            ),
           ),
         ),
       );

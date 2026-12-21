@@ -343,6 +343,10 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       _guardUnit(() => _draftDao.markStage(enrollmentId, stage, nowMs: _now()));
 
   @override
+  Future<Either<Failure, Unit>> markNotDuplicate(String enrollmentId) =>
+      _guardUnit(() => _draftDao.markNotDuplicate(enrollmentId));
+
+  @override
   Future<Either<Failure, Unit>> saveDraftTargetAcademic({
     required String enrollmentId,
     String? schoolLevelId,

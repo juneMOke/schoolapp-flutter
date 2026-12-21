@@ -14,12 +14,24 @@ class AssistantLaunch {
   final String prefillSurname;
   final String prefillFirstName;
 
+  /// v2.2 (I12) : « Inscrire un élève dans la même classe » — le cycle et
+  /// le niveau déjà choisis.
+  final String? sameLevelGroupId;
+  final String? sameLevelId;
+
+  /// Une saisie neuve demandée depuis l'assistant lui-même (écran de fin,
+  /// fenêtre des doublons) : l'adresse change, la page repart de zéro.
+  final String? session;
+
   const AssistantLaunch({
     this.resumeEnrollmentId,
     this.requestedStep,
     this.prefillLastName = '',
     this.prefillSurname = '',
     this.prefillFirstName = '',
+    this.sameLevelGroupId,
+    this.sameLevelId,
+    this.session,
   });
 
   bool get isResume => resumeEnrollmentId != null;
@@ -35,6 +47,9 @@ class AssistantLaunch {
         prefillLastName: query['pre_nom'] ?? '',
         prefillSurname: query['pre_postnom'] ?? '',
         prefillFirstName: query['pre_prenom'] ?? '',
+        sameLevelGroupId: _blankToNull(query[groupParam]),
+        sameLevelId: _blankToNull(query[levelParam]),
+        session: _blankToNull(query[sessionParam]),
       );
 
   /// L'adresse de l'assistant pour ce lancement (entrées de la liste).
@@ -45,6 +60,9 @@ class AssistantLaunch {
       if (prefillLastName.isNotEmpty) 'pre_nom': prefillLastName,
       if (prefillSurname.isNotEmpty) 'pre_postnom': prefillSurname,
       if (prefillFirstName.isNotEmpty) 'pre_prenom': prefillFirstName,
+      groupParam: ?sameLevelGroupId,
+      levelParam: ?sameLevelId,
+      sessionParam: ?session,
     };
     return Uri(
       path: path,
@@ -54,6 +72,9 @@ class AssistantLaunch {
 
   static const stepParam = 'etape';
   static const draftParam = 'brouillon';
+  static const groupParam = 'cycle';
+  static const levelParam = 'classe';
+  static const sessionParam = 's';
 
   static String? _blankToNull(String? v) =>
       v == null || v.trim().isEmpty ? null : v;

@@ -41,6 +41,7 @@ void main() {
         studentId: 's1',
         enrollmentId: 'e1',
         academicYearId: any(named: 'academicYearId'),
+        familyNames: any(named: 'familyNames'),
       ),
     ).called(1);
   });
@@ -50,11 +51,15 @@ void main() {
   ) async {
     final h = AssistantHarness();
     when(
+      () => h.repo.markNotDuplicate(any()),
+    ).thenAnswer((_) async => const Right(unit));
+    when(
       () => h.probe(
         typed: any(named: 'typed'),
         studentId: any(named: 'studentId'),
         enrollmentId: any(named: 'enrollmentId'),
         academicYearId: any(named: 'academicYearId'),
+        familyNames: any(named: 'familyNames'),
       ),
     ).thenAnswer(
       (_) async => const Right([
@@ -77,7 +82,19 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
     expect(h.cubit.state.current, AssistantScreen.identity);
-    expect(find.text('Cet élève existe peut-être déjà'), findsOneWidget);
+    expect(
+      find.text('Cet élève est peut-être déjà enregistré'),
+      findsOneWidget,
+    );
+    // Un seul candidat : déplié d'office, la comparaison est là.
+    expect(find.text('Dossier existant'), findsOneWidget);
+    await tester.tap(find.text('Ce n’est pas le même élève : continuer'));
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    // §4c : retenu sur le brouillon, puis l'écran 2.
+    verify(() => h.repo.markNotDuplicate('e1')).called(1);
+    expect(h.cubit.state.current, AssistantScreen.schooling);
   });
 
   testWidgets(
@@ -105,6 +122,7 @@ void main() {
           studentId: any(named: 'studentId'),
           enrollmentId: any(named: 'enrollmentId'),
           academicYearId: any(named: 'academicYearId'),
+          familyNames: true,
         ),
       ).called(1);
       await tester.pump(const Duration(seconds: 1));
