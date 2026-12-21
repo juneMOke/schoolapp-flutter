@@ -358,6 +358,38 @@ void main() {
       });
     },
   );
+
+  test('R18 : supprimer la saisie arrête les écritures puis efface', () {
+    fakeAsync((async) {
+      final cubit = build();
+      cubit.start(const AssistantLaunch(), _year);
+      async.flushMicrotasks();
+      cubit.updateIdentity(_complete);
+      async.elapse(const Duration(seconds: 1));
+      expect(cubit.state.draftExists, isTrue);
+      final erased = <String>[];
+      var ok = false;
+      cubit
+          .discardWith((id) async {
+            erased.add(id);
+            return true;
+          })
+          .then((v) => ok = v);
+      async.flushMicrotasks();
+      expect(ok, isTrue);
+      expect(erased, ['e1']);
+      clearInteractions(writer);
+      cubit.updateIdentity(_complete.copyWith(birthPlace: 'Matadi'));
+      async.elapse(const Duration(seconds: 2));
+      verifyNever(
+        () => writer.write(
+          target: any(named: 'target'),
+          form: any(named: 'form'),
+          passedStage: any(named: 'passedStage'),
+        ),
+      );
+    });
+  });
 }
 
 LocalEnrollmentDetail _detail({

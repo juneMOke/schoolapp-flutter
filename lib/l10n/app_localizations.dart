@@ -51387,6 +51387,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Attaching failed: their record is not on this tablet.'**
   String get asstDupAttachFailed;
+
+  /// No description provided for @asstDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry'**
+  String get asstDiscard;
+
+  /// No description provided for @asstDiscardLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Not going on with this enrolment?'**
+  String get asstDiscardLead;
+
+  /// No description provided for @asstDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get asstDiscardTitle;
+
+  /// No description provided for @asstDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is removed from the list: identity, address, guardians and attachments. This cannot be undone.'**
+  String get asstDiscardBody;
+
+  /// No description provided for @asstDiscardNoBill.
+  ///
+  /// In en, this message translates to:
+  /// **'The pupil is not in the headcount yet: nothing is billed.'**
+  String get asstDiscardNoBill;
+
+  /// No description provided for @asstDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get asstDiscardConfirm;
+
+  /// No description provided for @asstDiscardKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the entry'**
+  String get asstDiscardKeep;
+
+  /// No description provided for @asstDiscardFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The entry could not be deleted. Try again.'**
+  String get asstDiscardFailed;
 }
 
 class _AppLocalizationsDelegate

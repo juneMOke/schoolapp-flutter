@@ -287,8 +287,29 @@ class AssistantCubit extends Cubit<AssistantState>
     _saveTimer = null;
   }
 
+  /// R18 : la saisie est supprimée ; plus aucune écriture ne repart.
+  bool _discarded = false;
+
+  /// R18 « Supprimer définitivement » : les écritures s'arrêtent, celle qui
+  /// tourne finit, puis [discard] efface le brouillon s'il existe. Rend
+  /// `true` quand il n'en reste rien.
+  Future<bool> discardWith(
+    Future<bool> Function(String enrollmentId) discard,
+  ) async {
+    _cancelSave();
+    _probeTimer?.cancel();
+    _discarded = true;
+    while (_inFlight != null) {
+      await _inFlight;
+    }
+    if (!state.draftExists) return true;
+    final ok = await discard(state.enrollmentId);
+    if (!ok) _discarded = false;
+    return ok;
+  }
+
   void _schedule() {
-    if (state.phase != AssistantPhase.editing) return;
+    if (_discarded || state.phase != AssistantPhase.editing) return;
     if (!state.form.identity.hasNames) return;
     _saveTimer?.cancel();
     emit(state.copyWith(saveState: SaveState.saving));
@@ -311,7 +332,7 @@ class AssistantCubit extends Cubit<AssistantState>
       if (isClosed) return;
     }
     _pending = false;
-    if (!state.form.identity.hasNames || isClosed) return;
+    if (_discarded || !state.form.identity.hasNames || isClosed) return;
     final done = Completer<void>();
     _inFlight = done.future;
     try {

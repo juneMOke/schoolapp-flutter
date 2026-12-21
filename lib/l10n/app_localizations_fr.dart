@@ -34289,4 +34289,31 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get asstDupAttachFailed =>
       'Le rattachement a échoué : son dossier n’est pas sur cette tablette.';
+
+  @override
+  String get asstDiscard => 'Supprimer la saisie';
+
+  @override
+  String get asstDiscardLead => 'Vous ne poursuivrez pas cette inscription ?';
+
+  @override
+  String get asstDiscardTitle => 'Supprimer cette saisie ?';
+
+  @override
+  String get asstDiscardBody =>
+      'Le brouillon est effacé de la liste : identité, adresse, tuteurs et pièces jointes. Ce geste ne peut pas être annulé.';
+
+  @override
+  String get asstDiscardNoBill =>
+      'L’élève n’est pas encore dans l’effectif : rien n’est facturé.';
+
+  @override
+  String get asstDiscardConfirm => 'Supprimer définitivement';
+
+  @override
+  String get asstDiscardKeep => 'Garder la saisie';
+
+  @override
+  String get asstDiscardFailed =>
+      'La saisie n’a pas pu être supprimée. Réessayez.';
 }

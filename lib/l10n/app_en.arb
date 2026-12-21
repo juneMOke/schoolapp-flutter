@@ -15617,5 +15617,13 @@
   "asstDupBack": "Back to the entry",
   "asstDupNotSameOne": "Not the same pupil: continue",
   "asstDupNotSameMany": "None of these pupils: continue",
-  "asstDupAttachFailed": "Attaching failed: their record is not on this tablet."
+  "asstDupAttachFailed": "Attaching failed: their record is not on this tablet.",
+  "asstDiscard": "Delete this entry",
+  "asstDiscardLead": "Not going on with this enrolment?",
+  "asstDiscardTitle": "Delete this entry?",
+  "asstDiscardBody": "The draft is removed from the list: identity, address, guardians and attachments. This cannot be undone.",
+  "asstDiscardNoBill": "The pupil is not in the headcount yet: nothing is billed.",
+  "asstDiscardConfirm": "Delete for good",
+  "asstDiscardKeep": "Keep the entry",
+  "asstDiscardFailed": "The entry could not be deleted. Try again."
 }

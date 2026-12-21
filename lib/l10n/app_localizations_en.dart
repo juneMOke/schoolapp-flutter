@@ -34046,4 +34046,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get asstDupAttachFailed =>
       'Attaching failed: their record is not on this tablet.';
+
+  @override
+  String get asstDiscard => 'Delete this entry';
+
+  @override
+  String get asstDiscardLead => 'Not going on with this enrolment?';
+
+  @override
+  String get asstDiscardTitle => 'Delete this entry?';
+
+  @override
+  String get asstDiscardBody =>
+      'The draft is removed from the list: identity, address, guardians and attachments. This cannot be undone.';
+
+  @override
+  String get asstDiscardNoBill =>
+      'The pupil is not in the headcount yet: nothing is billed.';
+
+  @override
+  String get asstDiscardConfirm => 'Delete for good';
+
+  @override
+  String get asstDiscardKeep => 'Keep the entry';
+
+  @override
+  String get asstDiscardFailed => 'The entry could not be deleted. Try again.';
 }

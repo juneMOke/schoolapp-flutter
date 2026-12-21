@@ -15670,5 +15670,13 @@
   "asstDupBack": "Revenir à la saisie",
   "asstDupNotSameOne": "Ce n’est pas le même élève : continuer",
   "asstDupNotSameMany": "Aucun de ces élèves : continuer",
-  "asstDupAttachFailed": "Le rattachement a échoué : son dossier n’est pas sur cette tablette."
+  "asstDupAttachFailed": "Le rattachement a échoué : son dossier n’est pas sur cette tablette.",
+  "asstDiscard": "Supprimer la saisie",
+  "asstDiscardLead": "Vous ne poursuivrez pas cette inscription ?",
+  "asstDiscardTitle": "Supprimer cette saisie ?",
+  "asstDiscardBody": "Le brouillon est effacé de la liste : identité, adresse, tuteurs et pièces jointes. Ce geste ne peut pas être annulé.",
+  "asstDiscardNoBill": "L’élève n’est pas encore dans l’effectif : rien n’est facturé.",
+  "asstDiscardConfirm": "Supprimer définitivement",
+  "asstDiscardKeep": "Garder la saisie",
+  "asstDiscardFailed": "La saisie n’a pas pu être supprimée. Réessayez."
 }

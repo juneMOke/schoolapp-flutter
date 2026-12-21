@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
@@ -135,13 +136,28 @@ class _AssistantViewState extends State<AssistantView> {
         totalSteps: AssistantScreen.values.length,
         showStepIndicator: false,
         onExitRequested: () => _exit.request(cubit),
-        action: mode.compact
-            ? null
-            : SaveStateIndicator(
+        action: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!mode.compact)
+              SaveStateIndicator(
                 state: long.state,
                 text: long.text,
                 onDark: true,
               ),
+            // I12 (R18) : la corbeille ; inactive pendant la confirmation
+            // (Q17).
+            if (_exit.hasWork(state))
+              IconButton(
+                tooltip: l10n.asstDiscard,
+                color: AppColors.textOnDark,
+                onPressed: state.phase == AssistantPhase.editing
+                    ? () => _exit.discard(cubit)
+                    : null,
+                icon: const Icon(Icons.delete_outline_rounded),
+              ),
+          ],
+        ),
       ),
       body: state.phase == AssistantPhase.loading
           ? const SizedBox.shrink()
