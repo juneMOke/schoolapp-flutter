@@ -10,42 +10,10 @@ import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/reenrollment_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/cohort_search.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
-
-/// « Un nouveau clic sur le choix retenu l'annule. » · « Effacer ce choix ».
-class AssistantClearChoice extends StatelessWidget {
-  final VoidCallback onClear;
-
-  const AssistantClearChoice({super.key, required this.onClear});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: AppSpacing.sm,
-      children: [
-        Text(
-          l10n.asstSchoolingToggleNote,
-          style: AppTypography.bodySmall.copyWith(
-            color: AppColors.textSecondary,
-          ),
-        ),
-        TextButton.icon(
-          onPressed: onClear,
-          icon: const Icon(
-            Icons.restart_alt_rounded,
-            size: AppDimensions.asstStepGlyphCompact,
-          ),
-          label: Text(l10n.asstSchoolingClear),
-        ),
-      ],
-    );
-  }
-}
 
 /// « Déjà chez nous » : la recherche dans la cohorte de l'an dernier, puis
 /// « Rattacher » (R8).
@@ -99,7 +67,7 @@ class _AssistantCohortSearchState extends State<AssistantCohortSearch> {
         : found.isEmpty
         ? l10n.asstCohortNone
         : null;
-    return _Panel(
+    return AssistantCohortPanel(
       children: [
         Text(
           l10n.asstCohortTitle,
@@ -224,94 +192,4 @@ class _CohortRow extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Rattaché : le rappel de son dossier et de son année précédente.
-class AssistantCohortAttached extends StatelessWidget {
-  final AssistantState state;
-
-  const AssistantCohortAttached({super.key, required this.state});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final a = state.returning.attached!;
-    final p = state.form.previousYear;
-    final summary = [
-      p.schoolName,
-      p.levelName,
-      p.academicYear,
-      switch (p.validated) {
-        true => l10n.asstPreviousPassedYes,
-        false => l10n.asstPreviousPassedNo,
-        null => null,
-      },
-    ].whereType<String>().where((s) => s.trim().isNotEmpty).join(' · ');
-    return _Panel(
-      children: [
-        Row(
-          children: [
-            const Icon(
-              Icons.link_rounded,
-              size: AppDimensions.asstStepGlyph,
-              color: AppColors.vertSavane,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Text(
-                l10n.asstCohortAttached,
-                style: AppTypography.labelLarge.copyWith(
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          [a.displayName, ?a.matricule].join(' · '),
-          style: AppTypography.bodyMedium.copyWith(
-            color: AppColors.textPrimary,
-          ),
-        ),
-        if (summary.isNotEmpty)
-          Text(
-            summary,
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-        const SizedBox(height: AppSpacing.sm),
-        Text(
-          [
-            l10n.asstCohortAttachedHint,
-            if (a.filesDropped) l10n.asstAttachFilesDropped,
-          ].join(' '),
-          style: AppTypography.bodySmall.copyWith(
-            color: AppColors.textSecondary,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _Panel extends StatelessWidget {
-  final List<Widget> children;
-
-  const _Panel({required this.children});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(AppSpacing.md),
-    decoration: BoxDecoration(
-      color: AppColors.surfaceAlt,
-      borderRadius: AppRadius.brLg,
-      border: Border.all(color: AppColors.border),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: children,
-    ),
-  );
 }

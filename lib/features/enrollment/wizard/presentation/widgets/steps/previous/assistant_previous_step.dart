@@ -14,6 +14,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_choice_card.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_search.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Écran 2 · Année précédente (facultative, R8) : « Déjà chez nous » (son

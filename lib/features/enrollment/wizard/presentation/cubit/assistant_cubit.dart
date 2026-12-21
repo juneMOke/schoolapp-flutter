@@ -28,11 +28,17 @@ import 'package:school_app_flutter/features/finance/offline/domain/repositories/
 
 part 'assistant_cubit_returning.dart';
 part 'assistant_cubit_cohort.dart';
+part 'assistant_cubit_navigation.dart';
+part 'assistant_cubit_confirm.dart';
 
 /// L'assistant d'inscription v2 : la saisie, les étapes, le brouillon
 /// automatique (R3), la confirmation (R15).
 class AssistantCubit extends Cubit<AssistantState>
-    with _AssistantReturningFlow, _AssistantCohortFlow {
+    with
+        _AssistantReturningFlow,
+        _AssistantCohortFlow,
+        _AssistantNavigationFlow,
+        _AssistantConfirmFlow {
   @override
   final EnrollmentOfflineRepository _repository;
   final FinanceOfflineRepository _finance;
@@ -42,10 +48,13 @@ class AssistantCubit extends Cubit<AssistantState>
   @override
   final AssistantReturningPort? _returningPort;
   final Future<int> Function(String currentYearId)? _purgeOldDrafts;
+  @override
   final DateTime Function() _now;
   @override
   final Duration _debounce;
+  @override
   final Duration _ackWait;
+  @override
   final Duration _ackPoll;
 
   Timer? _saveTimer;
@@ -314,6 +323,7 @@ class AssistantCubit extends Cubit<AssistantState>
     return ok;
   }
 
+  @override
   void _schedule() {
     if (_discarded || state.phase != AssistantPhase.editing) return;
     if (!state.form.identity.hasNames) return;
@@ -373,171 +383,6 @@ class AssistantCubit extends Cubit<AssistantState>
     if (passed.isEmpty) return DraftStage.identity;
     final last = passed.reduce((a, b) => a > b ? a : b);
     return AssistantScreen.values[last].stage;
-  }
-
-  // ─── Navigation (R1, R4, I1-I3) ───────────────────────────────────────
-
-  bool get isSkippable =>
-      !(state.current == AssistantScreen.guardians && state.guardiansDirty) &&
-      AssistantValidation.isSkippable(
-        state.current,
-        guardianCount: state.guardians.length,
-        attachmentCount: state.attachmentCount,
-      );
-
-  /// « Continuer » / « Passer cette étape » : l'étape valide passe à la
-  /// suivante, sinon elle reste et dit ce qui manque (le bandeau tremble).
-  /// Rend `true` quand on a avancé.
-  bool next() {
-    final issues = AssistantValidation.issuesOfScreen(
-      state.current,
-      state.form,
-      guardiansValid: state.guardiansValid,
-    );
-    if (issues.isNotEmpty) {
-      emit(state.copyWith(issues: issues, attempt: state.attempt + 1));
-      return false;
-    }
-    if (state.current == AssistantScreen.review) return false;
-    final next = AssistantScreen.values[state.current.index + 1];
-    emit(
-      state.copyWith(
-        current: next,
-        maxReached: next.index > state.maxReached
-            ? next.index
-            : state.maxReached,
-        passed: {...state.passed, state.current.index},
-        issues: const [],
-        blockedByConfirm: false,
-      ),
-    );
-    _schedule();
-    return true;
-  }
-
-  void previous() {
-    if (state.current.index == 0) return;
-    goTo(AssistantScreen.values[state.current.index - 1]);
-  }
-
-  /// Frise (I3) : seulement vers un écran déjà atteint.
-  void goTo(AssistantScreen screen) {
-    if (state.phase != AssistantPhase.editing) return;
-    if (screen.index > state.maxReached || screen == state.current) return;
-    emit(
-      state.copyWith(
-        current: screen,
-        issues: const [],
-        blockedByConfirm: false,
-      ),
-    );
-  }
-
-  /// « Modifier » / « Compléter », ligne de l'aperçu (I3) : l'écran qui
-  /// porte la section.
-  void goToSection(AssistantStep section) => goTo(AssistantScreen.of(section));
-
-  // ─── Confirmation (R14, R15) ──────────────────────────────────────────
-
-  /// Rend `false` quand une étape obligatoire manque : on y est ramené.
-  Future<bool> confirm() async {
-    if (state.phase != AssistantPhase.editing) return false;
-    final blocking = AssistantValidation.firstBlockingScreen(
-      state.form,
-      guardiansValid: state.guardiansValid,
-    );
-    if (blocking != null) {
-      emit(
-        state.copyWith(
-          current: blocking,
-          issues: AssistantValidation.issuesOfScreen(
-            blocking,
-            state.form,
-            guardiansValid: state.guardiansValid,
-          ),
-          attempt: state.attempt + 1,
-          blockedByConfirm: true,
-        ),
-      );
-      return false;
-    }
-    emit(
-      state.copyWith(phase: AssistantPhase.confirming, confirmFailed: false),
-    );
-    await flush();
-    if (isClosed) return false;
-    if (state.saveFailed) {
-      emit(state.copyWith(phase: AssistantPhase.editing, confirmFailed: true));
-      return false;
-    }
-    final result = await _repository.finalizeDraft(
-      enrollmentId: state.enrollmentId,
-    );
-    if (isClosed) return false;
-    return result.fold(
-      (_) {
-        emit(
-          state.copyWith(phase: AssistantPhase.editing, confirmFailed: true),
-        );
-        return false;
-      },
-      (_) {
-        // Un élève rattaché garde son matricule : rien à attendre.
-        final kept = state.returning.attached?.matricule;
-        emit(
-          state.copyWith(
-            phase: AssistantPhase.confirmed,
-            passed: {for (var i = 0; i < AssistantScreen.values.length; i++) i},
-            matriculeStatus: kept != null
-                ? MatriculeStatus.assigned
-                : MatriculeStatus.waiting,
-            matricule: kept,
-          ),
-        );
-        if (kept == null) unawaited(_awaitAck());
-        if (state.returning.attached?.path == ReturnPath.reactivate) {
-          unawaited(_reactivateAfterConfirm());
-        }
-        return true;
-      },
-    );
-  }
-
-  /// En ligne, l'écran de fin attend l'accusé ~8 s pour le vrai matricule ;
-  /// au-delà ou hors ligne : « attribué à la synchronisation ».
-  Future<void> _awaitAck() async {
-    if (!await _isOnline()) {
-      if (!isClosed) {
-        emit(state.copyWith(matriculeStatus: MatriculeStatus.atSync));
-      }
-      return;
-    }
-    final deadline = _now().add(_ackWait);
-    while (!isClosed && _now().isBefore(deadline)) {
-      await Future<void>.delayed(_ackPoll);
-      if (isClosed) return;
-      final read = await _repository.getDetail(state.enrollmentId);
-      final matricule = read.fold(
-        (_) => null,
-        (d) => d.student.syncState == SyncState.synced && d.student.hasMatricule
-            ? d.student.matriculationNumber
-            : null,
-      );
-      if (matricule != null) {
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              matriculeStatus: MatriculeStatus.assigned,
-              matricule: matricule,
-            ),
-          );
-        }
-        return;
-      }
-    }
-    if (!isClosed) {
-      emit(state.copyWith(matriculeStatus: MatriculeStatus.atSync));
-    }
   }
 
   @override

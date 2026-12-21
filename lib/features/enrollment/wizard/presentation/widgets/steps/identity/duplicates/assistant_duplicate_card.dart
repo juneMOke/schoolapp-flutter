@@ -11,7 +11,7 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_source.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_duplicate_port.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/duplicates/assistant_duplicate_compare.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/duplicates/assistant_duplicate_correction.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/duplicates/assistant_duplicate_decision.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -142,7 +142,11 @@ class _AssistantDuplicateCardState extends State<AssistantDuplicateCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _name(id.lastName, id.surname, id.firstName),
+                    AssistantDuplicateCompare.nameOf(
+                      id.lastName,
+                      id.surname,
+                      id.firstName,
+                    ),
                     style: AppTypography.labelLarge.copyWith(
                       color: AppColors.textPrimary,
                     ),
@@ -150,11 +154,19 @@ class _AssistantDuplicateCardState extends State<AssistantDuplicateCard> {
                   Wrap(
                     spacing: AppSpacing.sm,
                     crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      ?details?.matriculationNumber,
-                      level == null ? status : '$status · $level',
-                      match,
-                    ].map((t) => Text(t, style: _meta)).toList(),
+                    children:
+                        [
+                              ?details?.matriculationNumber,
+                              level == null ? status : '$status · $level',
+                              match,
+                            ]
+                            .map(
+                              (t) => Text(
+                                t,
+                                style: AssistantDuplicateCompare.meta,
+                              ),
+                            )
+                            .toList(),
                   ),
                 ],
               ),
@@ -175,40 +187,8 @@ class _AssistantDuplicateCardState extends State<AssistantDuplicateCard> {
     );
   }
 
-  static final _meta = AppTypography.bodySmall.copyWith(
-    color: AppColors.textSecondary,
-  );
-
-  static String _name(String last, String surname, String first) => [
-    last,
-    surname,
-    first,
-  ].map((p) => p.trim()).where((p) => p.isNotEmpty).join(' ');
-
   Widget _compare(AppLocalizations l10n) {
-    final id = c.identity;
-    final t = widget.typed;
     final d = c.details;
-    String sex(String? g) => switch (g) {
-      'MALE' => l10n.asstDupBoy,
-      'FEMALE' => l10n.asstDupGirl,
-      _ => '—',
-    };
-    String date(String? iso) => iso == null || iso.trim().isEmpty
-        ? '—'
-        : AssistantDateField.display(iso.split('T').first);
-    final rows = [
-      (
-        l10n.asstDupFullName,
-        _name(id.lastName, id.surname, id.firstName),
-        _name(t.lastName, t.surname, t.firstName),
-      ),
-      (l10n.asstDupBorn, date(id.dateOfBirth), date(t.dateOfBirth)),
-      (l10n.asstSex, sex(d?.gender), sex(t.gender)),
-      (l10n.asstDupClass, [?d?.levelName, ?d?.levelGroupName].join(' · '), '—'),
-      (l10n.asstDupGuardian, d?.guardianLine ?? '—', '—'),
-      (l10n.asstDupEnrolledOn, date(d?.enrollmentDate), '—'),
-    ];
     final enrollmentId = c.enrollmentId;
     final enrolled =
         c.source == EnrollmentDuplicateSource.currentYearDossier &&
@@ -216,37 +196,7 @@ class _AssistantDuplicateCardState extends State<AssistantDuplicateCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Table(
-          columnWidths: const {
-            0: FlexColumnWidth(2),
-            1: FlexColumnWidth(3),
-            2: FlexColumnWidth(3),
-          },
-          children: [
-            TableRow(
-              children: [
-                const SizedBox.shrink(),
-                Text(l10n.asstDupExisting, style: _meta),
-                Text(l10n.asstDupYours, style: _meta),
-              ],
-            ),
-            for (final (label, existing, yours) in rows)
-              TableRow(
-                children: [
-                  _cell(Text(label, style: _meta)),
-                  _cell(
-                    Text(
-                      existing.isEmpty ? '—' : existing,
-                      style: AppTypography.labelMedium.copyWith(
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                  ),
-                  _cell(Text(yours, style: _meta)),
-                ],
-              ),
-          ],
-        ),
+        AssistantDuplicateCompare(candidate: c, typed: widget.typed),
         const SizedBox(height: AppSpacing.md),
         Wrap(
           alignment: WrapAlignment.spaceBetween,
@@ -276,9 +226,4 @@ class _AssistantDuplicateCardState extends State<AssistantDuplicateCard> {
       ],
     );
   }
-
-  static Widget _cell(Widget child) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppSpacing.tight),
-    child: child,
-  );
 }
