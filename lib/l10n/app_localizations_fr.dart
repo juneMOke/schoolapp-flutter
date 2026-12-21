@@ -34174,4 +34174,35 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pdChangeClass => 'Changer de classe';
+
+  @override
+  String get fieldTagRequired => 'obligatoire';
+
+  @override
+  String get fieldTagOptional => 'facultatif';
+
+  @override
+  String get pdIdentityOptionalNote =>
+      'Les champs facultatifs peuvent attendre : sans eux, le dossier est marqué « à compléter ».';
+
+  @override
+  String get pdBirthDateToComplete => 'date de naissance à compléter';
+
+  @override
+  String pdFeesDueAtEnrollment(String amount) {
+    return '$amount à payer à l’inscription';
+  }
+
+  @override
+  String pdAttachOfTotal(int count, int total) {
+    return '$count sur $total';
+  }
+
+  @override
+  String pdAttachToBring(int count) {
+    return '$count à apporter';
+  }
+
+  @override
+  String get pdAttachAllProvided => 'toutes fournies';
 }

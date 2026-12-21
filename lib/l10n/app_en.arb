@@ -15582,5 +15582,16 @@
   "pdSheetNetworkMessage": "You seem to be offline. Check your internet connection, then try again.",
   "pdSheetForbiddenMessage": "Your account cannot view enrollments. Ask your school administrator for access.",
   "pdContactAdmin": "Contact the administrator",
-  "pdChangeClass": "Change class"
+  "pdChangeClass": "Change class",
+  "fieldTagRequired": "required",
+  "fieldTagOptional": "optional",
+  "pdIdentityOptionalNote": "Optional fields can wait: without them, the file is marked “to complete”.",
+  "pdBirthDateToComplete": "date of birth to complete",
+  "pdFeesDueAtEnrollment": "{amount} to pay at enrollment",
+  "@pdFeesDueAtEnrollment": {"placeholders": {"amount": {"type": "String"}}},
+  "pdAttachOfTotal": "{count} of {total}",
+  "@pdAttachOfTotal": {"placeholders": {"count": {"type": "int"}, "total": {"type": "int"}}},
+  "pdAttachToBring": "{count} to bring",
+  "@pdAttachToBring": {"placeholders": {"count": {"type": "int"}}},
+  "pdAttachAllProvided": "all provided"
 }

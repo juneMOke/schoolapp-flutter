@@ -19,6 +19,10 @@ class AssistantDateField extends StatefulWidget {
   final bool unknown;
   final ValueChanged<bool>? onUnknownChanged;
 
+  /// Faux : la date est facultative (dossier v2.2, R16) — pas d'astérisque,
+  /// « facultatif » sous `FieldRequirementTags`.
+  final bool requiredField;
+
   const AssistantDateField({
     super.key,
     required this.isoValue,
@@ -27,6 +31,7 @@ class AssistantDateField extends StatefulWidget {
     this.readOnly = false,
     this.unknown = false,
     this.onUnknownChanged,
+    this.requiredField = true,
   });
 
   /// `14/01/2012` → `2012-01-14` ; `null` si incomplète, impossible ou future.
@@ -138,7 +143,7 @@ class _AssistantDateFieldState extends State<AssistantDateField> {
       placeholder: widget.unknown
           ? l10n.asstBirthDateToComplete
           : l10n.dateHint,
-      required: !widget.unknown,
+      required: widget.requiredField && !widget.unknown,
       readOnly: locked,
       keyboardType: EteeloTextInputType.number,
       capitalization: EteeloTextCapitalization.none,

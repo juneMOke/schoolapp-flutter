@@ -15635,5 +15635,16 @@
   "pdSheetNetworkMessage": "Vous semblez hors-ligne. Vérifiez votre connexion internet, puis réessayez.",
   "pdSheetForbiddenMessage": "Votre compte n’a pas les droits pour consulter les inscriptions. Demandez l’accès à l’administrateur de votre école.",
   "pdContactAdmin": "Contacter l’administrateur",
-  "pdChangeClass": "Changer de classe"
+  "pdChangeClass": "Changer de classe",
+  "fieldTagRequired": "obligatoire",
+  "fieldTagOptional": "facultatif",
+  "pdIdentityOptionalNote": "Les champs facultatifs peuvent attendre : sans eux, le dossier est marqué « à compléter ».",
+  "pdBirthDateToComplete": "date de naissance à compléter",
+  "pdFeesDueAtEnrollment": "{amount} à payer à l’inscription",
+  "@pdFeesDueAtEnrollment": {"placeholders": {"amount": {"type": "String"}}},
+  "pdAttachOfTotal": "{count} sur {total}",
+  "@pdAttachOfTotal": {"placeholders": {"count": {"type": "int"}, "total": {"type": "int"}}},
+  "pdAttachToBring": "{count} à apporter",
+  "@pdAttachToBring": {"placeholders": {"count": {"type": "int"}}},
+  "pdAttachAllProvided": "toutes fournies"
 }

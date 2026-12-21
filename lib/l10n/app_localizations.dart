@@ -51164,6 +51164,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change class'**
   String get pdChangeClass;
+
+  /// No description provided for @fieldTagRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'required'**
+  String get fieldTagRequired;
+
+  /// No description provided for @fieldTagOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get fieldTagOptional;
+
+  /// No description provided for @pdIdentityOptionalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional fields can wait: without them, the file is marked “to complete”.'**
+  String get pdIdentityOptionalNote;
+
+  /// No description provided for @pdBirthDateToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'date of birth to complete'**
+  String get pdBirthDateToComplete;
+
+  /// No description provided for @pdFeesDueAtEnrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to pay at enrollment'**
+  String pdFeesDueAtEnrollment(String amount);
+
+  /// No description provided for @pdAttachOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String pdAttachOfTotal(int count, int total);
+
+  /// No description provided for @pdAttachToBring.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to bring'**
+  String pdAttachToBring(int count);
+
+  /// No description provided for @pdAttachAllProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'all provided'**
+  String get pdAttachAllProvided;
 }
 
 class _AppLocalizationsDelegate

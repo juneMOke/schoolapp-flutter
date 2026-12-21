@@ -162,6 +162,12 @@ class AppMotion {
   static const Duration disclose = Duration(milliseconds: 400);
   static const Duration chevronTurn = Duration(milliseconds: 300);
 
+  /// Une page ouverte en fenêtre par-dessus un écran (dossier d'un élève
+  /// après une inscription, spec dossier v2.2 M8) : la fenêtre monte en
+  /// 360 ms, son voile paraît en 200 ms.
+  static const Duration windowRise = Duration(milliseconds: 360);
+  static const Duration windowVeil = Duration(milliseconds: 200);
+
   /// Trajet doux, sans dépassement : cubic-bezier(.2, .75, .2, 1).
   static const Curve glide = Cubic(0.2, 0.75, 0.2, 1);
 

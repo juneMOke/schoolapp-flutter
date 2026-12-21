@@ -90,10 +90,15 @@ abstract final class DossierEditRules {
       );
       switch (s) {
         case DossierSection.identity:
-          final issues = AssistantValidation.issuesOf(
-            AssistantStep.identity,
-            form,
-          );
+          // A14 : seuls nom, post-nom et sexe bloquent ; l'état civil
+          // manquant met le dossier « à compléter », sans refuser.
+          final issues = [
+            for (final issue in AssistantValidation.issuesOf(
+              AssistantStep.identity,
+              form,
+            ))
+              if (_blockingIdentity.contains(issue)) issue,
+          ];
           if (issues.isNotEmpty) {
             return DossierEditError(
               section: s,
@@ -146,10 +151,13 @@ abstract final class DossierEditRules {
     }
     if (failure is ValidationFailure &&
         sent.contains(DossierSection.identity)) {
-      final issues = AssistantValidation.issuesOf(
-        AssistantStep.identity,
-        AssistantForm(identity: state.identity),
-      );
+      final issues = [
+        for (final issue in AssistantValidation.issuesOf(
+          AssistantStep.identity,
+          AssistantForm(identity: state.identity),
+        ))
+          if (_blockingIdentity.contains(issue)) issue,
+      ];
       if (issues.isNotEmpty) {
         return DossierEditError(
           section: DossierSection.identity,
@@ -177,6 +185,13 @@ abstract final class DossierEditRules {
   }
 
   static bool _same(List<Object?> a, List<Object?> b) => listEquals(a, b);
+
+  /// Ce qui refuse l'enregistrement de l'identité (R16, A14).
+  static const _blockingIdentity = {
+    AssistantIssue.lastName,
+    AssistantIssue.surname,
+    AssistantIssue.gender,
+  };
 
   static List<Object?> _identityKey(AssistantIdentity i) => [
     i.lastName.trim(),
