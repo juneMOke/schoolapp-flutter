@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/router/app_routes_names.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_fab.dart';
@@ -34,6 +33,7 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_announcer.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_body.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_navigation.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_return.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/search/first_enrollment_search_fields.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -64,9 +64,12 @@ class _FirstEnrollmentView extends StatefulWidget {
 class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
   final _controllers = FeSearchControllers();
   final _highlight = FirstEnrollmentHighlight();
+  late final _return = FirstEnrollmentReturn(
+    this,
+    cubit: () => _cubit,
+    highlight: _highlight,
+  );
   bool _started = false;
-  GoRouter? _router;
-  bool _inAssistant = false;
 
   FirstEnrollmentListCubit get _cubit =>
       context.read<FirstEnrollmentListCubit>();
@@ -90,24 +93,13 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
         ),
       );
     }
-    _load();
-    _router = GoRouter.maybeOf(context)
-      ?..routerDelegate.addListener(_onRouteChanged);
-  }
-
-  /// L'assistant se pose au-dessus de la liste, qui reste montée : en sortir
-  /// (quel que soit le chemin) relit la liste — un brouillon créé ou une
-  /// inscription confirmée y apparaît aussitôt.
-  void _onRouteChanged() {
-    final path = _router?.routerDelegate.currentConfiguration.uri.path;
-    final inAssistant = path == AppRoutesNames.premiereInscriptionAssistant;
-    if (_inAssistant && !inAssistant && mounted) _cubit.refresh();
-    _inAssistant = inAssistant;
+    _load().then((_) => _return.arrive());
+    _return.attach(GoRouter.maybeOf(context));
   }
 
   @override
   void dispose() {
-    _router?.routerDelegate.removeListener(_onRouteChanged);
+    _return.detach();
     _controllers.dispose();
     _highlight.dispose();
     super.dispose();
