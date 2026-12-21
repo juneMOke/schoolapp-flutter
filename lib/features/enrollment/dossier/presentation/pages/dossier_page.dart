@@ -98,6 +98,7 @@ class _DossierPageState extends State<DossierPage> {
     view: () => _cubit.state.view,
     levelName: _levelName,
     enrollmentId: widget.enrollmentId,
+    writesAddress: !widget.inWindow,
   );
   final _scroll = ScrollController();
   bool _redirected = false;
