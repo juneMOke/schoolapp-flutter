@@ -48752,7 +48752,7 @@ abstract class AppLocalizations {
   /// No description provided for @asstStepEyebrow.
   ///
   /// In en, this message translates to:
-  /// **'Step {n} of 8 · {step}'**
+  /// **'Step {n} of 6 · {step}'**
   String asstStepEyebrow(int n, String step);
 
   /// No description provided for @asstStepSemantics.
@@ -49652,7 +49652,7 @@ abstract class AppLocalizations {
   /// No description provided for @asstStepEyebrowOptional.
   ///
   /// In en, this message translates to:
-  /// **'Step {n} of 8 · {step} · optional'**
+  /// **'Step {n} of 6 · {step} · optional'**
   String asstStepEyebrowOptional(int n, String step);
 
   /// No description provided for @asstTargetRecap.
@@ -51009,6 +51009,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change class'**
   String get pdChangeClass;
+
+  /// No description provided for @asstScreenIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity & address'**
+  String get asstScreenIdentity;
+
+  /// No description provided for @asstScreenSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Schooling'**
+  String get asstScreenSchooling;
+
+  /// No description provided for @asstScreenFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees & discounts'**
+  String get asstScreenFees;
+
+  /// No description provided for @asstScreenTitleIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you enrolling, and where do they live?'**
+  String get asstScreenTitleIdentity;
+
+  /// No description provided for @asstScreenTitleSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does the student come from, and into which class?'**
+  String get asstScreenTitleSchooling;
+
+  /// No description provided for @asstScreenHelpIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'As on the birth certificate. The first name, photo and address can wait.'**
+  String get asstScreenHelpIdentity;
+
+  /// No description provided for @asstScreenHelpSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'The previous year is optional. The requested class is required: it sets the headcount and the fee scale.'**
+  String get asstScreenHelpSchooling;
+
+  /// No description provided for @asstScreenHelpFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on the requested class, minus the discounts granted. Tell the parent before confirming.'**
+  String get asstScreenHelpFees;
+
+  /// No description provided for @asstFieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'required'**
+  String get asstFieldRequired;
+
+  /// No description provided for @asstFieldOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get asstFieldOptional;
+
+  /// No description provided for @asstOptionalFieldsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional fields can wait: without them, the record is marked “to complete”.'**
+  String get asstOptionalFieldsNote;
 }
 
 class _AppLocalizationsDelegate

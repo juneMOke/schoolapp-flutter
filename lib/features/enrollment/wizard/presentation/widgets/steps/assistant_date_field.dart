@@ -19,6 +19,10 @@ class AssistantDateField extends StatefulWidget {
   final bool unknown;
   final ValueChanged<bool>? onUnknownChanged;
 
+  /// Assistant v2.2 (R2) : la date est facultative. Le dossier garde
+  /// l'obligation tant que la case « inconnue » n'est pas cochée.
+  final bool optional;
+
   const AssistantDateField({
     super.key,
     required this.isoValue,
@@ -27,6 +31,7 @@ class AssistantDateField extends StatefulWidget {
     this.readOnly = false,
     this.unknown = false,
     this.onUnknownChanged,
+    this.optional = false,
   });
 
   /// `14/01/2012` → `2012-01-14` ; `null` si incomplète, impossible ou future.
@@ -138,7 +143,7 @@ class _AssistantDateFieldState extends State<AssistantDateField> {
       placeholder: widget.unknown
           ? l10n.asstBirthDateToComplete
           : l10n.dateHint,
-      required: !widget.unknown,
+      required: !widget.optional && !widget.unknown,
       readOnly: locked,
       keyboardType: EteeloTextInputType.number,
       capitalization: EteeloTextCapitalization.none,

@@ -2715,6 +2715,10 @@ class AppDimensions {
   /// Vérifier : hauteur visible des pastilles « Modifier » / « Compléter ».
   static const asstReviewPillHeight = 32.0;
 
+  /// v2.2 : tuile d'icône d'une section dans un écran, et son glyphe.
+  static const asstSectionTile = 36.0;
+  static const asstSectionGlyph = 18.0;
+
   /// Largeur d'une colonne d'étape (pastille + libellé) au poste.
   static const asstStepColumn = 90.0;
 

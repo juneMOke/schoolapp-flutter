@@ -88,6 +88,7 @@ class _AssistantAddressStepState extends State<AssistantAddressStep> {
           isCatalogLoading: _catalogLoading,
           canSave: false,
           onSave: () {},
+          plainLabels: true,
         );
       },
     );

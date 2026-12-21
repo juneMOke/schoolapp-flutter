@@ -1,5 +1,5 @@
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 
 /// Ce que l'assistant reçoit à l'ouverture.
 class AssistantLaunch {
@@ -7,7 +7,7 @@ class AssistantLaunch {
   final String? resumeEnrollmentId;
 
   /// L'étape demandée par l'adresse (`?etape=`, Q2), bornée à l'atteint.
-  final AssistantStep? requestedStep;
+  final AssistantScreen? requestedStep;
 
   /// Les noms lancés dans la recherche de la liste (I9).
   final String prefillLastName;
@@ -29,7 +29,7 @@ class AssistantLaunch {
   factory AssistantLaunch.fromQuery(Map<String, String> query) =>
       AssistantLaunch(
         resumeEnrollmentId: _blankToNull(query[draftParam]),
-        requestedStep: AssistantStep.fromNumber(
+        requestedStep: AssistantScreen.fromNumber(
           int.tryParse(query[stepParam] ?? ''),
         ),
         prefillLastName: query['pre_nom'] ?? '',

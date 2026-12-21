@@ -5,7 +5,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/step_page_card.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_transition.dart';
@@ -38,7 +38,7 @@ class AssistantLayoutMode {
 /// aperçu), pied fixe.
 class AssistantLayout extends StatelessWidget {
   final AssistantLayoutMode mode;
-  final AssistantStep step;
+  final AssistantScreen step;
   final Widget stepper;
   final Widget stepBody;
   final Widget? issueBanner;
@@ -170,7 +170,7 @@ class AssistantLayout extends StatelessWidget {
 /// Chaque étape repart du haut (sinon la suivante s'ouvre à la hauteur où
 /// l'on avait laissé la précédente).
 class _StepScroll extends StatefulWidget {
-  final AssistantStep step;
+  final AssistantScreen step;
   final EdgeInsetsGeometry padding;
   final Widget child;
 

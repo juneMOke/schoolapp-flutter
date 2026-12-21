@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/geo/address_geo_catalog.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:uuid/uuid.dart';
@@ -216,6 +217,9 @@ class AssistantHarness {
     addTearDown(() => getIt.unregister<IdGenerator>());
     addTearDown(() => getIt.unregister<ProbeEnrollmentDuplicatesUseCase>());
     addTearDown(() => getIt.unregister<ReductionSelectionCubit>());
+    // L'adresse est sur le premier écran (v2.2) : le catalogue se lit une
+    // fois, hors horloge simulée.
+    await tester.runAsync(AddressGeoCatalog.load);
     await cubit.start(launch, assistantYear);
     final router = GoRouter(
       routes: [

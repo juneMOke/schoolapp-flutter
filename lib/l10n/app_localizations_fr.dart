@@ -32681,7 +32681,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String asstStepEyebrow(int n, String step) {
-    return 'Étape $n sur 8 · $step';
+    return 'Étape $n sur 6 · $step';
   }
 
   @override
@@ -33199,7 +33199,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String asstStepEyebrowOptional(int n, String step) {
-    return 'Étape $n sur 8 · $step · facultative';
+    return 'Étape $n sur 6 · $step · facultative';
   }
 
   @override
@@ -34077,4 +34077,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pdChangeClass => 'Changer de classe';
+
+  @override
+  String get asstScreenIdentity => 'Identité & adresse';
+
+  @override
+  String get asstScreenSchooling => 'Scolarité';
+
+  @override
+  String get asstScreenFees => 'Frais & réductions';
+
+  @override
+  String get asstScreenTitleIdentity =>
+      'Qui inscrivez-vous, et où habite-t-il ?';
+
+  @override
+  String get asstScreenTitleSchooling =>
+      'D’où vient l’élève, et dans quelle classe ?';
+
+  @override
+  String get asstScreenHelpIdentity =>
+      'Comme sur l’acte de naissance. Le prénom, la photo et l’adresse peuvent attendre.';
+
+  @override
+  String get asstScreenHelpSchooling =>
+      'L’année précédente est facultative. La classe demandée est obligatoire : elle fixe l’effectif et le barème des frais.';
+
+  @override
+  String get asstScreenHelpFees =>
+      'D’après la classe demandée, moins les réductions accordées. À annoncer au parent avant de confirmer.';
+
+  @override
+  String get asstFieldRequired => 'obligatoire';
+
+  @override
+  String get asstFieldOptional => 'facultatif';
+
+  @override
+  String get asstOptionalFieldsNote =>
+      'Les champs facultatifs peuvent attendre : sans eux, le dossier est marqué « à compléter ».';
 }

@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/components/status/save_state_indicator.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_parent.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/level_proposal.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_returning_state.dart';
@@ -56,12 +56,12 @@ enum MatriculeStatus {
 class AssistantState extends Equatable {
   final AssistantPhase phase;
   final AssistantForm form;
-  final AssistantStep current;
+  final AssistantScreen current;
 
   /// Rang le plus avancé jamais atteint (R4 : retour libre jusque-là).
   final int maxReached;
 
-  /// Étapes quittées par « Continuer » ou « Passer » : elles se cochent.
+  /// Écrans quittés par « Continuer » ou « Passer » : ils se cochent.
   final Set<int> passed;
 
   final String enrollmentId;
@@ -110,7 +110,7 @@ class AssistantState extends Equatable {
   const AssistantState({
     this.phase = AssistantPhase.loading,
     this.form = const AssistantForm(),
-    this.current = AssistantStep.identity,
+    this.current = AssistantScreen.identity,
     this.maxReached = 0,
     this.passed = const {},
     this.enrollmentId = '',
@@ -151,7 +151,7 @@ class AssistantState extends Equatable {
   AssistantState copyWith({
     AssistantPhase? phase,
     AssistantForm? form,
-    AssistantStep? current,
+    AssistantScreen? current,
     int? maxReached,
     Set<int>? passed,
     String? enrollmentId,

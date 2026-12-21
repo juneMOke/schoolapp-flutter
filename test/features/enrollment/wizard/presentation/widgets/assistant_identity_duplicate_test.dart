@@ -6,7 +6,7 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_source.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 
 import '../../assistant_harness.dart';
 
@@ -32,7 +32,7 @@ void main() {
     // L'étape Adresse charge son catalogue (vraie E/S) : pas de settle.
     await tester.pump();
     await tester.pump();
-    expect(h.cubit.state.current, AssistantStep.address);
+    expect(h.cubit.state.current, AssistantScreen.schooling);
     // Laisse partir l'enregistrement différé du brouillon.
     await tester.pump(const Duration(seconds: 1));
     verify(
@@ -76,7 +76,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
-    expect(h.cubit.state.current, AssistantStep.identity);
+    expect(h.cubit.state.current, AssistantScreen.identity);
     expect(find.text('Cet élève existe peut-être déjà'), findsOneWidget);
   });
 
@@ -90,13 +90,15 @@ void main() {
       await tester.tap(find.text('Continuer'));
       await tester.pump();
       await tester.pump();
-      expect(h.cubit.state.current, AssistantStep.address);
+      expect(h.cubit.state.current, AssistantScreen.schooling);
       // Laisse l'étape précédente se démonter (transition de carte).
       await tester.pump(const Duration(seconds: 1));
-      await tester.tap(find.text('Passer cette étape'));
+      // Scolarité sans classe : « Continuer » refuse, sans repasser par la
+      // sonde de l'Identité.
+      await tester.tap(find.text('Continuer'));
       await tester.pump();
       await tester.pump();
-      expect(h.cubit.state.current, AssistantStep.previousYear);
+      expect(h.cubit.state.current, AssistantScreen.schooling);
       verify(
         () => h.probe(
           typed: any(named: 'typed'),

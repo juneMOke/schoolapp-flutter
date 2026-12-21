@@ -19,6 +19,7 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/repositori
 import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form_mapper.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
@@ -177,8 +178,6 @@ void main() {
       expect(cubit.state.issues, [
         AssistantIssue.lastName,
         AssistantIssue.surname,
-        AssistantIssue.dateOfBirth,
-        AssistantIssue.birthPlace,
         AssistantIssue.gender,
       ]);
       cubit.next();
@@ -186,7 +185,7 @@ void main() {
       cubit.updateIdentity(_complete);
       expect(cubit.state.issues, isEmpty);
       expect(cubit.next(), isTrue);
-      expect(cubit.state.current, AssistantStep.address);
+      expect(cubit.state.current, AssistantScreen.schooling);
       expect(cubit.state.passed, {0});
     });
   });
@@ -198,12 +197,12 @@ void main() {
       async.flushMicrotasks();
       cubit.updateIdentity(_complete);
       cubit.next();
-      cubit.goTo(AssistantStep.target);
-      expect(cubit.state.current, AssistantStep.address);
-      cubit.goTo(AssistantStep.identity);
-      expect(cubit.state.current, AssistantStep.identity);
-      cubit.goTo(AssistantStep.address);
-      expect(cubit.state.current, AssistantStep.address);
+      cubit.goTo(AssistantScreen.fees);
+      expect(cubit.state.current, AssistantScreen.schooling);
+      cubit.goTo(AssistantScreen.identity);
+      expect(cubit.state.current, AssistantScreen.identity);
+      cubit.goToSection(AssistantStep.target);
+      expect(cubit.state.current, AssistantScreen.schooling);
     });
   });
 
@@ -250,7 +249,7 @@ void main() {
       cubit.updateIdentity(_complete);
       cubit.confirm();
       async.flushMicrotasks();
-      expect(cubit.state.current, AssistantStep.target);
+      expect(cubit.state.current, AssistantScreen.schooling);
       expect(cubit.state.blockedByConfirm, isTrue);
       verifyNever(
         () => repo.finalizeDraft(enrollmentId: any(named: 'enrollmentId')),
@@ -349,8 +348,10 @@ void main() {
         final cubit = build();
         cubit.start(const AssistantLaunch(resumeEnrollmentId: 'e9'), _year);
         async.flushMicrotasks();
-        expect(cubit.state.current, AssistantStep.target);
-        expect(cubit.state.maxReached, AssistantStep.target.index);
+        // Un brouillon d'avant la v2.2 arrêté au milieu d'un écran le
+        // rouvre.
+        expect(cubit.state.current, AssistantScreen.schooling);
+        expect(cubit.state.maxReached, AssistantScreen.schooling.index);
         expect(cubit.state.form.identity.gender, isNull);
         expect(cubit.state.form.identity.dateOfBirth, isNull);
         expect(cubit.state.resumed, isTrue);

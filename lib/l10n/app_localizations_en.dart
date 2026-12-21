@@ -32466,7 +32466,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String asstStepEyebrow(int n, String step) {
-    return 'Step $n of 8 · $step';
+    return 'Step $n of 6 · $step';
   }
 
   @override
@@ -32980,7 +32980,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String asstStepEyebrowOptional(int n, String step) {
-    return 'Step $n of 8 · $step · optional';
+    return 'Step $n of 6 · $step · optional';
   }
 
   @override
@@ -33835,4 +33835,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdChangeClass => 'Change class';
+
+  @override
+  String get asstScreenIdentity => 'Identity & address';
+
+  @override
+  String get asstScreenSchooling => 'Schooling';
+
+  @override
+  String get asstScreenFees => 'Fees & discounts';
+
+  @override
+  String get asstScreenTitleIdentity =>
+      'Who are you enrolling, and where do they live?';
+
+  @override
+  String get asstScreenTitleSchooling =>
+      'Where does the student come from, and into which class?';
+
+  @override
+  String get asstScreenHelpIdentity =>
+      'As on the birth certificate. The first name, photo and address can wait.';
+
+  @override
+  String get asstScreenHelpSchooling =>
+      'The previous year is optional. The requested class is required: it sets the headcount and the fee scale.';
+
+  @override
+  String get asstScreenHelpFees =>
+      'Based on the requested class, minus the discounts granted. Tell the parent before confirming.';
+
+  @override
+  String get asstFieldRequired => 'required';
+
+  @override
+  String get asstFieldOptional => 'optional';
+
+  @override
+  String get asstOptionalFieldsNote =>
+      'Optional fields can wait: without them, the record is marked “to complete”.';
 }

@@ -2,7 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/returning/returning_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_returning_port.dart';
 
@@ -74,7 +74,7 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await tester.pump();
     await tester.pump();
-    expect(h.cubit.state.current, AssistantStep.identity);
+    expect(h.cubit.state.current, AssistantScreen.identity);
 
     await tester.tap(find.text('Rattacher à son dossier'));
     await tester.pump();
@@ -85,7 +85,7 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await tester.pump();
     await tester.pump();
-    expect(h.cubit.state.current, AssistantStep.address);
+    expect(h.cubit.state.current, AssistantScreen.schooling);
     verifyNever(
       () => h.probe(
         typed: any(named: 'typed'),
