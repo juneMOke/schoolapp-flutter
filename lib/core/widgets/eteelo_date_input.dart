@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/labels/field_requirement_badges.dart';
 import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_pickers.dart';
@@ -209,13 +210,7 @@ class _EteeloDateInputState extends State<EteeloDateInput> {
     return Text.rich(
       TextSpan(
         text: widget.label,
-        children: [
-          if (widget.required)
-            const TextSpan(
-              text: ' *',
-              style: TextStyle(color: AppColors.error),
-            ),
-        ],
+        children: [...FieldRequirementBadges.markOf(context, widget.required)],
       ),
       style: FormFieldTypography.label(
         context,

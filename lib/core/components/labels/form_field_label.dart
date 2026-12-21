@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/labels/field_requirement_badges.dart';
 import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -49,11 +50,7 @@ class _FormFieldLabelState extends State<FormFieldLabel> {
                       color: widget.labelColor ?? AppColors.textSecondary,
                     ),
               children: [
-                if (widget.requiredField)
-                  const TextSpan(
-                    text: ' *',
-                    style: TextStyle(color: AppColors.error),
-                  ),
+                ...FieldRequirementBadges.markOf(context, widget.requiredField),
               ],
             ),
           ),
