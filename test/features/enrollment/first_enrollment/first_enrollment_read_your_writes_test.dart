@@ -14,6 +14,7 @@ import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.da
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/repositories/first_enrollment_repository.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/bloc/first_enrollment_list_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_page.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import 'first_enrollment_fixtures.dart';
@@ -104,5 +105,40 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pumpAndSettle();
     verify(() => h.load('ay')).called(1);
+  });
+
+  testWidgets('I19 : arrivée après une inscription ⇒ message une fois', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final launch = EnrollmentListLaunch()
+      ..requestFirstEnrollmentArrival(
+        const FirstEnrollmentArrival(levelName: '1ère maternelle'),
+      );
+    GetIt.I.registerSingleton<EnrollmentListLaunch>(launch);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        locale: const Locale('fr'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MultiBlocProvider(
+          providers: [
+            BlocProvider<AcademicYearContextBloc>.value(value: h.year),
+            BlocProvider<AuthBloc>.value(value: auth),
+          ],
+          child: const FirstEnrollmentPage(),
+        ),
+      ),
+    );
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    expect(
+      find.text('Classe 1ère maternelle affichée, triée par nom.'),
+      findsOneWidget,
+    );
+    expect(launch.takeFirstEnrollmentArrival(), isNull);
   });
 }

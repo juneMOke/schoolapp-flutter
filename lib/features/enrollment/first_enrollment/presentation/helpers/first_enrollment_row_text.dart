@@ -1,8 +1,16 @@
 import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_policy.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// « KABONGO LWANGA Esther » : le nom de l'élève par la règle commune.
+String feStudentName(FirstEnrollmentRow row) => PersonNameFormat.full(
+  lastName: row.lastName,
+  surname: row.surname,
+  firstName: row.firstName,
+);
 
 /// Les textes d'une ligne (D4, D7) qui se calculent : âge, méta, étape d'un
 /// brouillon, ancienneté.
@@ -18,20 +26,22 @@ abstract final class FirstEnrollmentRowText {
     return age < 0 ? null : age;
   }
 
-  /// « Fille · 9 ans · 05/09/2026 » ; [classroom] devant quand la classe n'a
-  /// pas sa propre colonne.
+  /// R14 (v2.2) : « Fille · 9 ans · née le 14/06/2017 » — la date de
+  /// **naissance** ; sans date, ni âge ni « née le ». La classe se pose
+  /// devant, en gras, par [FeIdentity].
   static String meta(
     FirstEnrollmentRow row,
     DateTime today,
-    AppLocalizations l10n, {
-    String? classroom,
-  }) {
-    final age = ageOn(row.dateOfBirth, today);
+    AppLocalizations l10n,
+  ) {
+    final birth = row.dateOfBirth;
+    final age = ageOn(birth, today);
+    final day = birth == null ? null : formatLocalDay(birth);
     return [
-      ?classroom,
       row.isFemale ? l10n.feGirl : l10n.feBoy,
       if (age != null) l10n.feAge(age),
-      formatIsoDay(row.enrollmentDate),
+      if (day != null)
+        row.isFemale ? l10n.feBornFemale(day) : l10n.feBornMale(day),
     ].join(' · ');
   }
 

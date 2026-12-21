@@ -392,6 +392,15 @@ class AppDimensions {
   static const feDimmed = 0.55;
   static const feColCheck = minTouchTarget;
 
+  /// « Masquer les désactivés » (v2.2, R16) : la piste de l'interrupteur et
+  /// son curseur (maquette).
+  static const feToggleTrackWidth = 30.0;
+  static const feToggleTrackHeight = 18.0;
+  static const feToggleThumb = 14.0;
+
+  /// « Afficher {n} par page » (v2.2, R17) : largeur du menu.
+  static const fePageSizeMenu = 84.0;
+
   /// Carte téléphone : largeur gardée au dossier avant que ses gestes ne
   /// passent dessous.
   static const feCardDossierMin = 160.0;
@@ -425,8 +434,9 @@ class AppDimensions {
   static const feColStudentIdeal = 340.0;
   static const feColGrowMax = 160.0;
 
-  /// Trois cibles de 48 (carrés de 36 accolés) et la marge de la cellule.
-  static const feColActions = 160.0;
+  /// Trois cibles de 48 (carrés de 36 accolés) et la marge de la cellule ;
+  /// v2.2 (Q17) : la corbeille et « Reprendre » d'un brouillon y tiennent.
+  static const feColActions = 192.0;
   static const feTableMinWidth = 720.0;
   static const feTableCompactMinWidth = 520.0;
 

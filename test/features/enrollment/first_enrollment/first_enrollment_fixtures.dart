@@ -130,6 +130,8 @@ List<FirstEnrollmentRow> demoRows() {
               ? null
               : '+24382${'${3590000 + i}'}',
           isDraft: draft,
+          // Un brouillon de démonstration n'a jamais quitté la tablette.
+          isLocalOnly: draft,
           draftStage: draft ? DraftStage.target : null,
           draftStartedAt: draft ? at : null,
           isSuspended: kind == _K.deactivated,

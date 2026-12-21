@@ -14,11 +14,17 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une pastille teintée de la liste (Complet, Sans tuteur, 75 $ dus…).
-EteeloTonePill fePill(IconData icon, String label, Color ink) => EteeloTonePill(
+EteeloTonePill fePill(
+  IconData icon,
+  String label,
+  Color ink, {
+  int maxLines = 1,
+}) => EteeloTonePill(
   icon: icon,
   label: label,
   ink: ink,
   soft: DashboardTones.teinte(ink, feSoftPercent),
+  maxLines: maxLines,
 );
 
 /// Le matricule à chasse fixe dans sa pastille grise, toujours en entier
@@ -54,12 +60,20 @@ class FeMatricule extends StatelessWidget {
 
 /// Avatar, « NOM POST-NOM » en gras puis le « Prénom » (règle commune,
 /// [PersonNameFormat]) — ou « prénom à compléter » en ocre italique — et la
-/// ligne [meta]. Estompé si désactivé.
+/// ligne [meta], précédée de la [classroom] en gras quand elle n'a pas sa
+/// colonne (R14). Deux lignes au plus chacun plutôt qu'un nom coupé (Q18).
+/// Estompé si désactivé.
 class FeIdentity extends StatelessWidget {
   final FirstEnrollmentRow row;
   final String meta;
+  final String? classroom;
 
-  const FeIdentity({super.key, required this.row, required this.meta});
+  const FeIdentity({
+    super.key,
+    required this.row,
+    required this.meta,
+    this.classroom,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -95,9 +109,13 @@ class FeIdentity extends StatelessWidget {
                 ),
         ],
       ),
-      maxLines: 1,
+      maxLines: 2,
       overflow: TextOverflow.ellipsis,
     );
+    final muted = AppTypography.bodySmall.copyWith(
+      color: AppColors.textMutedAa,
+    );
+    final classroom = this.classroom;
     return Opacity(
       opacity: row.isSuspended ? AppDimensions.feDimmed : 1,
       child: Row(
@@ -115,12 +133,24 @@ class FeIdentity extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 name,
-                Text(
-                  meta,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textMutedAa,
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      if (classroom != null) ...[
+                        TextSpan(
+                          text: classroom,
+                          style: muted.copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const TextSpan(text: ' · '),
+                      ],
+                      TextSpan(text: meta),
+                    ],
                   ),
-                  maxLines: 1,
+                  style: muted,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
               ],

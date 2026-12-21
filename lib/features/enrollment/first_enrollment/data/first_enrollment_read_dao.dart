@@ -24,6 +24,7 @@ class FirstEnrollmentReadDao {
            e.enrollment_type AS enrollment_type,
            e.enrollment_date AS enrollment_date, e.recorded_at AS recorded_at,
            e.sync_status AS sync_status, e.status AS status,
+           e.synced_at AS synced_at,
            e.annual_matriculation_number AS annual_matricule,
            e.draft_stage AS draft_stage,
            e.draft_started_at AS draft_started_at,
@@ -166,6 +167,7 @@ class FirstEnrollmentReadDao {
       gaps: DossierCompleteness.missing(EnrollmentReadDao.completenessOf(r)),
       isUnsynced: sync == SyncState.pendingSync || sync == SyncState.syncError,
       isFormerStudent: (r['is_former'] as int? ?? 0) == 1,
+      isLocalOnly: r['synced_at'] == null,
     );
   }
 

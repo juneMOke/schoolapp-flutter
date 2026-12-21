@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/router/app_routes_names.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
@@ -52,5 +53,23 @@ void main() {
       ),
     });
     expect(q.missing, isNull);
+  });
+
+  group('I19 — après une inscription confirmée', () {
+    test('Tous les élèves, sur la classe, triés par nom', () {
+      final location = FirstEnrollmentAddress.afterConfirmation(
+        levelId: 'lvl-1',
+        cycleId: 'cyc-1',
+      );
+      final uri = Uri.parse(location);
+      expect(uri.path, AppRoutesNames.premiereInscription);
+      expect(uri.queryParameters, {'cycle': 'cyc-1', 'niveau': 'lvl-1'});
+      final q = FirstEnrollmentAddress.fromParams(uri.queryParameters);
+      expect(q.list, FirstEnrollmentList.all);
+      expect(q.sort, FirstEnrollmentSort.name);
+      expect(q.levelId, 'lvl-1');
+      expect(q.cycleId, 'cyc-1');
+      expect(q.page, 0);
+    });
   });
 }

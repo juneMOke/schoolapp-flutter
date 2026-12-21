@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/router/app_routes_names.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_fab.dart';
@@ -8,6 +7,7 @@ import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_draft_discarder.dart';
 import 'package:school_app_flutter/core/offline/online_only.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/documents/first_enrollment_documents.dart';
@@ -29,9 +29,11 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/bloc/first_enrollment_list_state.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_address.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_rights.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_session.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_announcer.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_body.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_navigation.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_return.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/search/first_enrollment_search_fields.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -62,9 +64,12 @@ class _FirstEnrollmentView extends StatefulWidget {
 class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
   final _controllers = FeSearchControllers();
   final _highlight = FirstEnrollmentHighlight();
+  late final _return = FirstEnrollmentReturn(
+    this,
+    cubit: () => _cubit,
+    highlight: _highlight,
+  );
   bool _started = false;
-  GoRouter? _router;
-  bool _inAssistant = false;
 
   FirstEnrollmentListCubit get _cubit =>
       context.read<FirstEnrollmentListCubit>();
@@ -77,33 +82,24 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
     final launched = EnrollmentListLaunch.maybe?.takeFirstEnrollment();
     final router = LocationQuery.ownedBy(context);
     if (launched != null) {
-      _cubit.apply(launched);
+      _cubit.apply(FirstEnrollmentSession.apply(launched));
     } else if (router != null) {
       _cubit.apply(
-        FirstEnrollmentAddress.fromParams({
-          for (final key in FirstEnrollmentAddress.keys)
-            key: LocationQuery.read(router, key),
-        }),
+        FirstEnrollmentSession.apply(
+          FirstEnrollmentAddress.fromParams({
+            for (final key in FirstEnrollmentAddress.keys)
+              key: LocationQuery.read(router, key),
+          }),
+        ),
       );
     }
-    _load();
-    _router = GoRouter.maybeOf(context)
-      ?..routerDelegate.addListener(_onRouteChanged);
-  }
-
-  /// L'assistant se pose au-dessus de la liste, qui reste montée : en sortir
-  /// (quel que soit le chemin) relit la liste — un brouillon créé ou une
-  /// inscription confirmée y apparaît aussitôt.
-  void _onRouteChanged() {
-    final path = _router?.routerDelegate.currentConfiguration.uri.path;
-    final inAssistant = path == AppRoutesNames.premiereInscriptionAssistant;
-    if (_inAssistant && !inAssistant && mounted) _cubit.refresh();
-    _inAssistant = inAssistant;
+    _load().then((_) => _return.arrive());
+    _return.attach(GoRouter.maybeOf(context));
   }
 
   @override
   void dispose() {
-    _router?.routerDelegate.removeListener(_onRouteChanged);
+    _return.detach();
     _controllers.dispose();
     _highlight.dispose();
     super.dispose();
@@ -142,6 +138,8 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
       online: online,
       onOpen: _open,
       highlight: _highlight,
+      // Résolu au geste, pas à la construction de la page.
+      discardDraft: (id) => getIt<EnrollmentDraftDiscarder>().discard(id),
     );
     return LayoutBuilder(
       builder: (context, box) {
@@ -188,10 +186,13 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
     FirstEnrollmentDocuments(context).exportList(state.query, view, format);
   }
 
-  /// Changer de liste, de critère, de tri ou de vue revient à la page 1 (R8).
+  /// Changer de liste, de critère, de tri, de vue, de taille de page ou de
+  /// « Masquer les désactivés » revient à la page 1 (R8, R16, R17) ; ces
+  /// deux derniers sont gardés pour la session.
   void _apply(FirstEnrollmentQuery next) {
     final current = _cubit.state.query;
     final pageOnly = next.copyWith(page: current.page) == current;
+    FirstEnrollmentSession.remember(next);
     _cubit.apply(pageOnly ? next : next.copyWith(page: 0));
   }
 
@@ -223,8 +224,11 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
             selector: (s) => s.query,
             builder: (context, query) => LocationParamsSync(
               current: FirstEnrollmentAddress.toParams(query),
-              onLocation: (values) =>
-                  _cubit.apply(FirstEnrollmentAddress.fromParams(values)),
+              onLocation: (values) => _cubit.apply(
+                FirstEnrollmentSession.apply(
+                  FirstEnrollmentAddress.fromParams(values),
+                ),
+              ),
               child: PermissionAware(
                 builder: (context) {
                   final rights = FirstEnrollmentRights.of(context);

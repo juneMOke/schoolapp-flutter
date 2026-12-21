@@ -48701,6 +48701,119 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 enrollment not yet sent may be missing} other{{count} enrollments not yet sent may be missing}}'**
   String feSelectionUnsentNote(int count);
 
+  /// No description provided for @feHideDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide deactivated'**
+  String get feHideDeactivated;
+
+  /// No description provided for @feHideDeactivatedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'({count})'**
+  String feHideDeactivatedCount(int count);
+
+  /// No description provided for @fePageSizeShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get fePageSizeShow;
+
+  /// No description provided for @fePageSizePerPage.
+  ///
+  /// In en, this message translates to:
+  /// **'per page'**
+  String get fePageSizePerPage;
+
+  /// No description provided for @fePageSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Students per page'**
+  String get fePageSizeLabel;
+
+  /// No description provided for @feBornFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'born {date}'**
+  String feBornFemale(String date);
+
+  /// No description provided for @feBornMale.
+  ///
+  /// In en, this message translates to:
+  /// **'born {date}'**
+  String feBornMale(String date);
+
+  /// No description provided for @feDiscardDraftTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this draft'**
+  String get feDiscardDraftTooltip;
+
+  /// No description provided for @feDiscardDraftSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the draft of {student}'**
+  String feDiscardDraftSemantic(String student);
+
+  /// No description provided for @feDiscardDraftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this draft?'**
+  String get feDiscardDraftTitle;
+
+  /// No description provided for @feDiscardDraftLead.
+  ///
+  /// In en, this message translates to:
+  /// **'What was entered is erased: identity, address, guardians and attachments. This cannot be undone.'**
+  String get feDiscardDraftLead;
+
+  /// No description provided for @feDiscardDraftStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · stopped at step {step} of {total} · {stepName}'**
+  String feDiscardDraftStopped(
+    String level,
+    int step,
+    int total,
+    String stepName,
+  );
+
+  /// No description provided for @feDiscardDraftNoCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'The student was not yet on the roll: nothing is billed, nothing is to be refunded.'**
+  String get feDiscardDraftNoCharge;
+
+  /// No description provided for @feDiscardDraftKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the draft'**
+  String get feDiscardDraftKeep;
+
+  /// No description provided for @feDiscardDraftAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the draft'**
+  String get feDiscardDraftAction;
+
+  /// No description provided for @feDiscardDraftDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft of {student} deleted.'**
+  String feDiscardDraftDone(String student);
+
+  /// No description provided for @feDiscardDraftFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft could not be deleted. Try again.'**
+  String get feDiscardDraftFailed;
+
+  /// No description provided for @feLevelShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {level} shown, sorted by name.'**
+  String feLevelShown(String level);
+
   /// No description provided for @asstModeNew.
   ///
   /// In en, this message translates to:

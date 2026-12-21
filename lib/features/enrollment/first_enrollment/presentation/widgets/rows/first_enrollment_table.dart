@@ -136,13 +136,11 @@ class FirstEnrollmentTable extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final check = this.check;
     final classroom = FirstEnrollmentRowText.classroom(row, l10n);
-    final meta = FirstEnrollmentRowText.meta(
-      row,
-      today,
-      l10n,
+    final identity = FeIdentity(
+      row: row,
+      meta: FirstEnrollmentRowText.meta(row, today, l10n),
       classroom: split || compact ? null : classroom,
     );
-    final identity = FeIdentity(row: row, meta: meta);
     return EteeloColumnTableRow(
       // Survol de la maquette : la ligne prend la teinte pêche, l'œil se
       // remplit (FeRowActions).
