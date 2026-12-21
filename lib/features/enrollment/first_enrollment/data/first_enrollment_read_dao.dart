@@ -34,6 +34,7 @@ class FirstEnrollmentReadDao {
            s.first_name AS first_name, s.last_name AS last_name,
            s.surname AS surname, s.gender AS gender,
            s.date_of_birth AS date_of_birth, s.birth_place AS birth_place,
+           s.nationality AS nationality,
            s.matriculation_number AS classic_matricule,
            s.municipality AS municipality, s.neighborhood AS neighborhood,
            e.previous_school_name AS previous_school_name,

@@ -15,6 +15,7 @@ extension EnrollmentDetailCompleteness on EnrollmentDetail {
         firstName: studentDetail.firstName,
         dateOfBirth: studentDetail.dateOfBirth,
         birthPlace: studentDetail.birthPlace,
+        nationality: studentDetail.nationality,
         municipality: studentDetail.municipality,
         neighborhood: studentDetail.neighborhood,
         previousYearValues: [
@@ -41,6 +42,7 @@ abstract final class DossierGapLabels {
     DossierGap.firstName => l10n.dossierGapFirstName,
     DossierGap.birthDate => l10n.dossierGapBirthDate,
     DossierGap.birthPlace => l10n.dossierGapBirthPlace,
+    DossierGap.nationality => l10n.dossierGapNationality,
     DossierGap.address => l10n.dossierGapAddress,
     DossierGap.previousYear => l10n.dossierGapPreviousYear,
     DossierGap.guardian => l10n.dossierGapGuardian,

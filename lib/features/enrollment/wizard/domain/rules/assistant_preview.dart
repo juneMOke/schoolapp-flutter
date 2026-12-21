@@ -76,6 +76,7 @@ class AssistantPreview {
         firstName: form.identity.firstName,
         dateOfBirth: form.identity.dateOfBirth,
         birthPlace: form.identity.birthPlace,
+        nationality: form.identity.nationality,
         municipality: form.address.municipality,
         neighborhood: form.address.neighborhood,
         previousYearValues: form.previousYear.completenessValues,

@@ -141,6 +141,7 @@ class DossierViewLoader {
       firstName: d.student.firstName,
       dateOfBirth: d.student.dateOfBirth,
       birthPlace: d.student.birthPlace,
+      nationality: d.student.nationality,
       municipality: d.student.municipality,
       neighborhood: d.student.neighborhood,
       previousYearValues: [

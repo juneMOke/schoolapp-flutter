@@ -107,6 +107,7 @@ class AssistantPreviewTexts {
     DossierGap.firstName => l10n.asstMissingFirstName,
     DossierGap.birthDate => l10n.asstMissingDateOfBirth,
     DossierGap.birthPlace => l10n.asstMissingBirthPlace,
+    DossierGap.nationality => l10n.asstMissingNationality,
     DossierGap.address => l10n.asstStepAddress.toLowerCase(),
     DossierGap.previousYear => l10n.asstMissingPreviousYear,
     DossierGap.guardian => l10n.asstMissingGuardianPhone,

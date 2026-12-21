@@ -26151,6 +26151,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dossierGapBirthPlace => 'Student\'s place of birth';
 
   @override
+  String get dossierGapNationality => 'Student\'s nationality';
+
+  @override
   String get dossierGapAddress => 'Address';
 
   @override
@@ -31092,6 +31095,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbGapBirthPlaceInline => 'place of birth';
 
   @override
+  String get insTdbGapNationalityInline => 'nationality';
+
+  @override
   String get insTdbGapGuardian => 'Guardian';
 
   @override
@@ -31125,7 +31131,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbGapBirthPlace => 'Place of birth';
 
   @override
+  String get insTdbGapNationality => 'Nationality';
+
+  @override
   String get insTdbGapBirthPlaceHint => 'the student’s place of birth';
+
+  @override
+  String get insTdbGapNationalityHint => 'the student’s nationality';
 
   @override
   String insTdbPointDrafts(int count, String shown) {
@@ -32047,6 +32059,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feGapBirthPlace => 'Place of birth';
+
+  @override
+  String get feGapNationality => 'Nationality';
 
   @override
   String get feListsFooter =>
@@ -33300,6 +33315,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdGapBirthPlace => 'place of birth';
 
   @override
+  String get pdGapNationality => 'nationality';
+
+  @override
   String get pdGapAddress => 'address';
 
   @override
@@ -33316,6 +33334,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdTodoHintBirthPlace => 'Student’s place of birth';
+
+  @override
+  String get pdTodoHintNationality => 'Student’s nationality';
 
   @override
   String get pdTodoHintAddress => 'Municipality and neighbourhood';

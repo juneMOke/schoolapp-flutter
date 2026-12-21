@@ -39736,6 +39736,12 @@ abstract class AppLocalizations {
   /// **'Student\'s place of birth'**
   String get dossierGapBirthPlace;
 
+  /// No description provided for @dossierGapNationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Student\'s nationality'**
+  String get dossierGapNationality;
+
   /// No description provided for @dossierGapAddress.
   ///
   /// In en, this message translates to:
@@ -46637,6 +46643,12 @@ abstract class AppLocalizations {
   /// **'place of birth'**
   String get insTdbGapBirthPlaceInline;
 
+  /// No description provided for @insTdbGapNationalityInline.
+  ///
+  /// In en, this message translates to:
+  /// **'nationality'**
+  String get insTdbGapNationalityInline;
+
   /// No description provided for @insTdbGapGuardian.
   ///
   /// In en, this message translates to:
@@ -46703,11 +46715,23 @@ abstract class AppLocalizations {
   /// **'Place of birth'**
   String get insTdbGapBirthPlace;
 
+  /// No description provided for @insTdbGapNationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationality'**
+  String get insTdbGapNationality;
+
   /// No description provided for @insTdbGapBirthPlaceHint.
   ///
   /// In en, this message translates to:
   /// **'the student’s place of birth'**
   String get insTdbGapBirthPlaceHint;
+
+  /// No description provided for @insTdbGapNationalityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'the student’s nationality'**
+  String get insTdbGapNationalityHint;
 
   /// No description provided for @insTdbPointDrafts.
   ///
@@ -48148,6 +48172,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place of birth'**
   String get feGapBirthPlace;
+
+  /// No description provided for @feGapNationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationality'**
+  String get feGapNationality;
 
   /// No description provided for @feListsFooter.
   ///
@@ -50140,6 +50170,12 @@ abstract class AppLocalizations {
   /// **'place of birth'**
   String get pdGapBirthPlace;
 
+  /// No description provided for @pdGapNationality.
+  ///
+  /// In en, this message translates to:
+  /// **'nationality'**
+  String get pdGapNationality;
+
   /// No description provided for @pdGapAddress.
   ///
   /// In en, this message translates to:
@@ -50175,6 +50211,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Student’s place of birth'**
   String get pdTodoHintBirthPlace;
+
+  /// No description provided for @pdTodoHintNationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Student’s nationality'**
+  String get pdTodoHintNationality;
 
   /// No description provided for @pdTodoHintAddress.
   ///

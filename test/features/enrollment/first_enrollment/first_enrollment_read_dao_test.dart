@@ -29,6 +29,7 @@ void main() {
         'gender': 'FEMALE',
         'date_of_birth': '2017-03-01',
         'birth_place': 'Kinshasa',
+        'nationality': 'Congolaise (R.D. Congo)',
         'matriculation_number': matricule,
         'municipality': city,
         'neighborhood': city,

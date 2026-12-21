@@ -70,7 +70,9 @@ class EnrollmentAggregateRequest {
         'dateOfBirth': _nullIfBlank(s.dateOfBirth),
         // Lieu inconnu (avenant du 18/12) : `null`, jamais `''`.
         'birthPlace': _nullIfBlank(s.birthPlace),
-        'nationality': s.nationality,
+        // Avenant A1 (contrat v2.2) : `null` = valeur gardée par le serveur ;
+        // une nationalité vidée part en `''`, seule façon de l'effacer.
+        'nationality': s.nationality?.trim() ?? '',
         'city': s.city,
         'district': s.district,
         'municipality': s.municipality,

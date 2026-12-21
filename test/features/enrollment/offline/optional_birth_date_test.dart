@@ -106,6 +106,7 @@ void main() {
   test('un lieu vide rangé sur la tablette est un manque BIRTH_PLACE', () {
     final gaps = DossierCompleteness.missing(
       const DossierCompletenessInput(
+        nationality: 'Congolaise (R.D. Congo)',
         firstName: 'Amina',
         dateOfBirth: '2015-04-02',
         birthPlace: '',
@@ -123,6 +124,7 @@ void main() {
   test('une date vide rangée sur la tablette est un manque BIRTH_DATE', () {
     final gaps = DossierCompleteness.missing(
       const DossierCompletenessInput(
+        nationality: 'Congolaise (R.D. Congo)',
         firstName: 'Amina',
         dateOfBirth: '',
         birthPlace: 'Kinshasa',

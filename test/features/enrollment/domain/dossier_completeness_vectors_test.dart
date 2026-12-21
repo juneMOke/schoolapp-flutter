@@ -14,8 +14,8 @@ void main() {
           )
           as Map<String, dynamic>;
 
-  test('les vecteurs sont en version 6', () {
-    expect(doc['version'], 6);
+  test('les vecteurs sont en version 7', () {
+    expect(doc['version'], 7);
   });
 
   for (final vector in (doc['vectors'] as List).cast<Map<String, dynamic>>()) {
@@ -41,6 +41,10 @@ void main() {
           birthPlace: input.containsKey('birthPlace')
               ? input['birthPlace'] as String?
               : 'Kinshasa',
+          // v7 : clé absente = nationalité connue (défaut de la tablette).
+          nationality: input.containsKey('nationality')
+              ? input['nationality'] as String?
+              : 'Congolaise (R.D. Congo)',
           municipality: address['municipality'] as String?,
           neighborhood: address['neighborhood'] as String?,
           previousYearValues: previous.values.toList(),
@@ -62,6 +66,7 @@ void main() {
   test('première scolarisation sans année du tout : aucun manque', () {
     final missing = DossierCompleteness.missing(
       const DossierCompletenessInput(
+        nationality: 'Congolaise (R.D. Congo)',
         firstName: 'Benoît',
         dateOfBirth: '2016-05-02',
         birthPlace: 'Kinshasa',

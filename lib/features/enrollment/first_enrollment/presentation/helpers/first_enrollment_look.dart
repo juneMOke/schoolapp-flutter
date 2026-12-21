@@ -75,6 +75,7 @@ class FirstEnrollmentListLook {
         DossierGap.firstName => l10n.feGapFirstName,
         DossierGap.birthDate => l10n.feGapBirthDate,
         DossierGap.birthPlace => l10n.feGapBirthPlace,
+        DossierGap.nationality => l10n.feGapNationality,
       };
 
   static String periodLabel(EnrolledPeriod p, AppLocalizations l10n) =>

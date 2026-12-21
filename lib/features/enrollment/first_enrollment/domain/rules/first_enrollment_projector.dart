@@ -18,6 +18,8 @@ abstract final class FirstEnrollmentProjector {
     // Avenant du 18/12 : en dernier, comme au serveur.
     DossierGap.birthDate,
     DossierGap.birthPlace,
+    // v7 (contrat v2.2, avenant A4) : en dernier, comme au serveur.
+    DossierGap.nationality,
   ];
 
   static FirstEnrollmentViewData project(
