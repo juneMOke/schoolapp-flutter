@@ -78,6 +78,7 @@ class _AssistantClassDialogState extends State<AssistantClassDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     final all = _all ?? const <LocalEnrollmentListItem>[];
     // Le nouvel élève en tête (il peut ne pas encore être relu).
     final others = [
@@ -115,17 +116,28 @@ class _AssistantClassDialogState extends State<AssistantClassDialog> {
           ),
           const SizedBox(height: AppSpacing.sm),
           if (_query.trim().isEmpty)
-            _Row(
-              name: widget.newStudentName,
-              tag: l10n.asstClassNew,
-              highlighted: true,
+            // M12 : le nouvel élève, sur un or qui s'estompe.
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: reduce ? 0 : 1, end: 0),
+              duration: AppMotion.valueFlash,
+              curve: AppMotion.gentleOut,
+              builder: (_, glow, _) => _Row(
+                name: widget.newStudentName,
+                tag: l10n.asstClassNew,
+                highlighted: true,
+                glow: glow,
+              ),
             ),
           if (_all != null && shown.isEmpty && _query.trim().isNotEmpty)
             Text(l10n.asstClassNone, style: meta),
           for (final (i, e) in shown.take(60).indexed)
             AssistantRise(
               key: ValueKey(e.enrollmentId),
-              delay: AppMotion.resultStagger * (i < 10 ? i : 10),
+              delay:
+                  AppMotion.rowStagger *
+                  (i < AppMotion.rowCascadeCap
+                      ? i + 1
+                      : AppMotion.rowCascadeCap),
               child: _Row(name: _name(e), tag: e.matriculationNumber),
             ),
         ],
@@ -146,7 +158,15 @@ class _Row extends StatelessWidget {
   final String? tag;
   final bool highlighted;
 
-  const _Row({required this.name, this.tag, this.highlighted = false});
+  /// 1 = or plein (0,35), 0 = teinte posée.
+  final double glow;
+
+  const _Row({
+    required this.name,
+    this.tag,
+    this.highlighted = false,
+    this.glow = 0,
+  });
 
   @override
   Widget build(BuildContext context) => Container(
@@ -157,7 +177,7 @@ class _Row extends StatelessWidget {
     ),
     decoration: BoxDecoration(
       color: highlighted
-          ? AppColors.orDoux.withValues(alpha: 0.18)
+          ? AppColors.orDoux.withValues(alpha: 0.12 + 0.23 * glow)
           : AppColors.surfaceRaised,
       borderRadius: AppRadius.brMd,
       border: Border.all(

@@ -32,6 +32,16 @@ class _AssistantStepTransitionState extends State<AssistantStepTransition> {
   /// 1 en avant, −1 en arrière.
   double _direction = 1;
 
+  /// Q15 : le focus va au nouvel écran (son conteneur), pas au bouton
+  /// quitté.
+  final _focus = FocusNode(debugLabel: 'assistant-screen', skipTraversal: true);
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
   @override
   void didUpdateWidget(covariant AssistantStepTransition old) {
     super.didUpdateWidget(old);
@@ -40,6 +50,7 @@ class _AssistantStepTransitionState extends State<AssistantStepTransition> {
     final message = widget.announcement;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      _focus.requestFocus();
       SemanticsService.sendAnnouncement(
         View.of(context),
         message,
@@ -50,6 +61,10 @@ class _AssistantStepTransitionState extends State<AssistantStepTransition> {
 
   @override
   Widget build(BuildContext context) {
+    return Focus(focusNode: _focus, child: _switcher(context));
+  }
+
+  Widget _switcher(BuildContext context) {
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     if (reduce) return widget.child;
     final current = widget.child.key;

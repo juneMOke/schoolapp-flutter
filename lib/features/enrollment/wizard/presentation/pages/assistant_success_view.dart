@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/success/assistant_done_leave.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/navigation/assistant_dossier_entry.dart';
@@ -52,6 +53,12 @@ class AssistantSuccessView extends StatelessWidget {
         String fresh(AssistantLaunch l) =>
             l.toLocation(AppRoutesNames.premiereInscriptionAssistant);
         String session() => '${DateTime.now().millisecondsSinceEpoch}';
+        // M13 : l'écran de fin part, puis l'assistant vierge s'ouvre.
+        Future<void> restart(AssistantLaunch launch) async {
+          await AssistantDoneLeave.play(context);
+          if (context.mounted) onGo(fresh(launch));
+        }
+
         // v2.2 : la carte « Encaisser » revient en vague 2 (Finances v2),
         // en tête de cette liste.
         final actions = [
@@ -104,15 +111,13 @@ class AssistantSuccessView extends StatelessWidget {
             hint: l10n.asstDoneSameClassHint,
             onTap: levelId == null
                 ? null
-                : () => onGo(
-                    fresh(
-                      AssistantLaunch(
-                        sameLevelGroupId: levelGroupId,
-                        sameLevelId: levelId,
-                        sameAsName: texts.displayName,
-                        sameAsLevel: texts.levelName,
-                        session: session(),
-                      ),
+                : () => restart(
+                    AssistantLaunch(
+                      sameLevelGroupId: levelGroupId,
+                      sameLevelId: levelId,
+                      sameAsName: texts.displayName,
+                      sameAsLevel: texts.levelName,
+                      session: session(),
                     ),
                   ),
           ),
@@ -120,7 +125,7 @@ class AssistantSuccessView extends StatelessWidget {
             icon: Icons.person_add_alt_outlined,
             title: l10n.asstDoneNew,
             hint: l10n.asstDoneNewHint,
-            onTap: () => onGo(fresh(AssistantLaunch(session: session()))),
+            onTap: () => restart(AssistantLaunch(session: session())),
           ),
         ];
         return Scaffold(
@@ -138,98 +143,100 @@ class AssistantSuccessView extends StatelessWidget {
               texts.displayName,
               state.matricule ?? l10n.asstDoneMatriculeAtSync,
             ),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppDimensions.asstCardMaxWidth,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      AssistantDoneHero(
-                        name: texts.displayName,
-                        matricule: state.matricule,
-                        matriculeStatus: state.matriculeStatus,
-                        level: [
-                          texts.levelName,
-                          state.academicYearName,
-                        ].whereType<String>().join(' · '),
-                        status: [
-                          preview.gaps.isEmpty
-                              ? l10n.asstDoneComplete
-                              : l10n.asstDoneToComplete(texts.gapList()),
-                          // R5 : un geste de réactivation qui n'a pas pu
-                          // s'écrire se refait depuis le dossier.
-                          if (state.returning.attached != null &&
-                              state.returning.failure != null)
-                            l10n.asstReturningReactivationFailed,
-                        ].join(' '),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      WizardFieldsGrid(
-                        maxColumns: 2,
-                        fields: [
-                          for (final (i, a) in actions.indexed)
-                            WizardGridField(
-                              AssistantRise(
-                                delay:
-                                    AppMotion.doneActions +
-                                    AppMotion.stagger * i,
-                                child: a,
-                              ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      AssistantRise(
-                        delay:
-                            AppMotion.doneActions +
-                            AppMotion.stagger * actions.length,
-                        child: Text(
-                          l10n.asstDoneAfter,
-                          style: AppTypography.labelLarge.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
+            child: AssistantDoneLeave(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppDimensions.asstCardMaxWidth,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AssistantDoneHero(
+                          name: texts.displayName,
+                          matricule: state.matricule,
+                          matriculeStatus: state.matriculeStatus,
+                          level: [
+                            texts.levelName,
+                            state.academicYearName,
+                          ].whereType<String>().join(' · '),
+                          status: [
+                            preview.gaps.isEmpty
+                                ? l10n.asstDoneComplete
+                                : l10n.asstDoneToComplete(texts.gapList()),
+                            // R5 : un geste de réactivation qui n'a pas pu
+                            // s'écrire se refait depuis le dossier.
+                            if (state.returning.attached != null &&
+                                state.returning.failure != null)
+                              l10n.asstReturningReactivationFailed,
+                          ].join(' '),
                         ),
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      WizardFieldsGrid(
-                        maxColumns: 2,
-                        fields: [
-                          for (final (i, a) in after.indexed)
-                            WizardGridField(
-                              AssistantRise(
-                                delay:
-                                    AppMotion.doneActions +
-                                    AppMotion.stagger *
-                                        (actions.length + 1 + i),
-                                child: a,
+                        const SizedBox(height: AppSpacing.lg),
+                        WizardFieldsGrid(
+                          maxColumns: 2,
+                          fields: [
+                            for (final (i, a) in actions.indexed)
+                              WizardGridField(
+                                AssistantRise(
+                                  delay:
+                                      AppMotion.doneActions +
+                                      AppMotion.stagger * i,
+                                  child: a,
+                                ),
                               ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      Center(
-                        child: TextButton(
-                          onPressed: onExit,
-                          style: TextButton.styleFrom(
-                            minimumSize: const Size(
-                              0,
-                              AppDimensions.minTouchTarget,
-                            ),
-                          ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        AssistantRise(
+                          delay:
+                              AppMotion.doneActions +
+                              AppMotion.stagger * actions.length,
                           child: Text(
-                            l10n.asstDoneBack,
+                            l10n.asstDoneAfter,
                             style: AppTypography.labelLarge.copyWith(
-                              color: AppColors.bleuProfond,
-                              fontWeight: FontWeight.w700,
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: AppSpacing.sm),
+                        WizardFieldsGrid(
+                          maxColumns: 2,
+                          fields: [
+                            for (final (i, a) in after.indexed)
+                              WizardGridField(
+                                AssistantRise(
+                                  delay:
+                                      AppMotion.doneActions +
+                                      AppMotion.stagger *
+                                          (actions.length + 1 + i),
+                                  child: a,
+                                ),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        Center(
+                          child: TextButton(
+                            onPressed: onExit,
+                            style: TextButton.styleFrom(
+                              minimumSize: const Size(
+                                0,
+                                AppDimensions.minTouchTarget,
+                              ),
+                            ),
+                            child: Text(
+                              l10n.asstDoneBack,
+                              style: AppTypography.labelLarge.copyWith(
+                                color: AppColors.bleuProfond,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
