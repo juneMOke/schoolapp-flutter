@@ -3,6 +3,9 @@ import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_policy.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « KABONGO LWANGA Esther » : le nom de l'élève par la règle commune.
@@ -48,12 +51,17 @@ abstract final class FirstEnrollmentRowText {
   static String classroom(FirstEnrollmentRow row, AppLocalizations l10n) =>
       row.classroomName ?? row.levelName ?? l10n.feNoClassroom;
 
-  /// L'étape où le brouillon reprendra (« étape 5/8 ») et son nom
-  /// (« Tuteurs »).
+  /// L'étape où le brouillon reprendra (« étape 4/6 ») et son nom
+  /// (« Tuteurs »). Une première inscription reprend dans l'assistant v2.2
+  /// (six écrans) ; une réinscription garde le parcours v1.
   static (int, int, String) draftStep(
     FirstEnrollmentRow row,
     AppLocalizations l10n,
   ) {
+    if (row.enrollmentType == EnrollmentType.newEnrollment.apiValue) {
+      final screen = AssistantScreen.resumeAfter(row.draftStage);
+      return (screen.number, AssistantScreen.values.length, screen.label(l10n));
+    }
     final step = EnrollmentWizardStepX.resumeAfter(row.draftStage);
     final label = switch (step) {
       EnrollmentWizardStep.personalInfo => l10n.wizardStepShortPersonal,
