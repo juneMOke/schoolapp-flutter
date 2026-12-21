@@ -1,4 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/core/offline/outbox_entry.dart';
+import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_draft_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_draft_purge_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
@@ -142,6 +147,66 @@ void main() {
         isFalse,
       );
       expect(await db.query('students', where: "id = 's1'"), hasLength(1));
+    });
+  });
+
+  group('R15 / R18 : la secrétaire supprime un brouillon', () {
+    Future<void> addDocument(String id, String student) async {
+      final columns = await db.rawQuery('PRAGMA table_info(student_documents)');
+      final row = <String, Object?>{};
+      for (final c in columns) {
+        if (c['notnull'] == 1 && c['dflt_value'] == null) {
+          row[c['name']! as String] = c['type'] == 'INTEGER' ? 0 : 'x';
+        }
+      }
+      row['id'] = id;
+      row['student_id'] = student;
+      await db.insert('student_documents', row);
+      await OutboxDao(db).enqueue(
+        OutboxEntry(
+          id: 'STUDENT_DOCUMENT:$id',
+          aggregateType: 'STUDENT_DOCUMENT',
+          aggregateId: student,
+          operation: OutboxOperation.upsert,
+          payload: jsonEncode({'id': id}),
+          schoolId: 'sch',
+          createdAt: 1,
+        ),
+      );
+    }
+
+    test('la saisie part avec ses pièces et leurs envois en file', () async {
+      await seed('e1', 's1', 'y26');
+      await addDocument('d1', 's1');
+      final outcome = await EnrollmentDraftPurgeDao(db).discardDraft('e1');
+      expect(outcome.discarded, isTrue);
+      expect(outcome.documentIds, ['d1']);
+      expect(await read.getDetail('e1'), isNull);
+      expect(await db.query('students'), isEmpty);
+      expect(await db.query('student_documents'), isEmpty);
+      expect(await OutboxDao(db).pendingCount(), 0);
+    });
+
+    test(
+      'une correction rouverte (synchronisée) n est jamais effacée',
+      () async {
+        await seed('e1', 's1', 'y26');
+        await db.update('enrollments', {'synced_at': 1}, where: "id = 'e1'");
+        final outcome = await EnrollmentDraftPurgeDao(db).discardDraft('e1');
+        expect(outcome.discarded, isFalse);
+        expect(await read.getDetail('e1'), isNotNull);
+      },
+    );
+
+    test('un élève qui a une autre inscription garde ses pièces', () async {
+      await seed('e1', 's1', 'y26');
+      await seed('e0', 's1', 'y25');
+      await addDocument('d1', 's1');
+      final outcome = await EnrollmentDraftPurgeDao(db).discardDraft('e1');
+      expect(outcome.discarded, isTrue);
+      expect(outcome.documentIds, isEmpty);
+      expect(await db.query('student_documents'), hasLength(1));
+      expect(await read.getDetail('e0'), isNotNull);
     });
   });
 }

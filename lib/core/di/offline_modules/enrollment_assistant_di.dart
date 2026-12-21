@@ -1,6 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
+import 'package:school_app_flutter/core/storage/encrypted_blob/encrypted_blob_store.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/repositories/enrollment_draft_discarder_impl.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_draft_discarder.dart';
+import 'package:school_app_flutter/features/student_photo/data/local/student_photo_blobs.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_draft_purge_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_offline_repository.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
@@ -18,6 +23,15 @@ import 'package:school_app_flutter/features/finance/offline/domain/repositories/
 void registerEnrollmentAssistant(GetIt getIt) {
   getIt.registerLazySingleton<AssistantDraftWriter>(
     () => AssistantDraftWriter(getIt<EnrollmentOfflineRepository>()),
+  );
+  getIt.registerLazySingleton<EnrollmentDraftDiscarder>(
+    () => EnrollmentDraftDiscarderImpl(
+      dao: getIt<EnrollmentDraftPurgeDao>(),
+      documents: getIt<EncryptedBlobStore>(
+        instanceName: AppConstants.studentDocumentsDirectoryName,
+      ),
+      photos: getIt<StudentPhotoBlobs>(),
+    ),
   );
   getIt.registerLazySingleton<ReturningCandidatesRepository>(
     () =>
