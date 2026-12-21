@@ -33835,4 +33835,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdChangeClass => 'Change class';
+
+  @override
+  String get fieldTagRequired => 'required';
+
+  @override
+  String get fieldTagOptional => 'optional';
+
+  @override
+  String get pdIdentityOptionalNote =>
+      'Optional fields can wait: without them, the file is marked “to complete”.';
+
+  @override
+  String get pdBirthDateToComplete => 'date of birth to complete';
+
+  @override
+  String pdFeesDueAtEnrollment(String amount) {
+    return '$amount to pay at enrollment';
+  }
+
+  @override
+  String pdAttachOfTotal(int count, int total) {
+    return '$count of $total';
+  }
+
+  @override
+  String pdAttachToBring(int count) {
+    return '$count to bring';
+  }
+
+  @override
+  String get pdAttachAllProvided => 'all provided';
 }

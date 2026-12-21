@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/labels/field_requirement_tag.dart';
 import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -16,17 +17,9 @@ class EteeloSelectLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text.rich(
-      TextSpan(
-        text: label,
-        children: [
-          if (required)
-            const TextSpan(
-              text: ' *',
-              style: TextStyle(color: AppColors.error),
-            ),
-        ],
-      ),
+    return FieldRequirementLabel(
+      label: label,
+      requiredField: required,
       style: FormFieldTypography.label(
         context,
       ).copyWith(color: AppColors.textPrimary, height: 1.3),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/labels/field_requirement_tag.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -13,7 +14,6 @@ import 'package:school_app_flutter/features/enrollment/presentation/widgets/pers
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/nationality_dropdown_field.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_unknown_box.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Section 1 en modification : les champs de l'étape Identité de
@@ -29,8 +29,15 @@ class DossierIdentityForm extends StatefulWidget {
 class _DossierIdentityFormState extends State<DossierIdentityForm> {
   late final DossierEditCubit _cubit = context.read<DossierEditCubit>();
   late final AssistantIdentity _initial = _cubit.state.identity;
-  late final _lastName = TextEditingController(text: _initial.lastName);
-  late final _surname = TextEditingController(text: _initial.surname);
+  // R17 : nom et post-nom paraissent en capitales dès l'ouverture, comme
+  // la frappe les écrit ; l'état ne change qu'à la première frappe (aucune
+  // modification fantôme à la sortie).
+  late final _lastName = TextEditingController(
+    text: _initial.lastName.toUpperCase(),
+  );
+  late final _surname = TextEditingController(
+    text: _initial.surname.toUpperCase(),
+  );
   late final _firstName = TextEditingController(text: _initial.firstName);
   late final _birthPlace = TextEditingController(text: _initial.birthPlace);
 
@@ -69,126 +76,100 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
       buildWhen: (a, b) => a.identity != b.identity,
       builder: (context, state) {
         final id = state.identity;
-        return WizardFieldsGridScope(
-          threeColumnMin: AppBreakpoints.asstFormGridThreeColMin,
-          child: WizardFieldsGrid(
-            fields: [
-              WizardGridField(
-                EteeloTextInput(
-                  label: l10n.lastName,
-                  capitalization: EteeloTextCapitalization.upper,
-                  controller: _lastName,
-                  required: true,
-                  onChanged: (_) => _texts(),
-                ),
-              ),
-              WizardGridField(
-                EteeloTextInput(
-                  label: l10n.surname,
-                  capitalization: EteeloTextCapitalization.upper,
-                  controller: _surname,
-                  required: true,
-                  onChanged: (_) => _texts(),
-                ),
-              ),
-              WizardGridField(
-                EteeloTextInput(
-                  label: l10n.studentFirstNameOptional,
-                  capitalization: EteeloTextCapitalization.upper,
-                  controller: _firstName,
-                  onChanged: (_) => _texts(),
-                ),
-              ),
-              WizardGridField(
-                AssistantDateField(
-                  isoValue: id.dateOfBirth,
-                  onChanged: (iso) => _cubit.updateIdentity(
-                    _id.copyWith(dateOfBirth: () => iso),
+        return FieldRequirementTags(
+          child: WizardFieldsGridScope(
+            threeColumnMin: AppBreakpoints.asstFormGridThreeColMin,
+            child: WizardFieldsGrid(
+              fields: [
+                WizardGridField(
+                  EteeloTextInput(
+                    label: l10n.lastName,
+                    capitalization: EteeloTextCapitalization.upper,
+                    controller: _lastName,
+                    required: true,
+                    onChanged: (_) => _texts(),
                   ),
-                  unknown: id.birthDateUnknown,
-                  onUnknownChanged: (v) => _cubit.updateIdentity(
-                    _id.copyWith(
-                      birthDateUnknown: v,
-                      dateOfBirth: v ? () => null : null,
+                ),
+                WizardGridField(
+                  EteeloTextInput(
+                    label: l10n.surname,
+                    capitalization: EteeloTextCapitalization.upper,
+                    controller: _surname,
+                    required: true,
+                    onChanged: (_) => _texts(),
+                  ),
+                ),
+                WizardGridField(
+                  EteeloTextInput(
+                    label: l10n.firstName,
+                    capitalization: EteeloTextCapitalization.upper,
+                    controller: _firstName,
+                    onChanged: (_) => _texts(),
+                  ),
+                ),
+                // R16 : l'état civil est facultatif ; un champ vide vaut
+                // « inconnu » (plus de case à cocher), et reste un manque.
+                WizardGridField(
+                  AssistantDateField(
+                    isoValue: id.dateOfBirth,
+                    requiredField: false,
+                    onChanged: (iso) => _cubit.updateIdentity(
+                      _id.copyWith(dateOfBirth: () => iso),
                     ),
                   ),
                 ),
-              ),
-              WizardGridField(
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    EteeloTextInput(
-                      label: l10n.birthPlace,
-                      controller: _birthPlace,
-                      required: !id.birthPlaceUnknown,
-                      readOnly: id.birthPlaceUnknown,
-                      placeholder: id.birthPlaceUnknown
-                          ? l10n.asstBirthDateToComplete
-                          : null,
-                      onChanged: (_) => _texts(),
-                    ),
-                    AssistantUnknownBox(
-                      label: l10n.asstBirthPlaceUnknown,
-                      value: id.birthPlaceUnknown,
-                      onChanged: (v) {
-                        if (v) _birthPlace.clear();
-                        _cubit.updateIdentity(
-                          _id.copyWith(
-                            birthPlaceUnknown: v,
-                            birthPlace: v ? '' : null,
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              WizardGridField(
-                NationalityDropdownField(
-                  label: l10n.nationality,
-                  value: id.nationality,
-                  options: NationalityCatalog.withOptionalSelection(
-                    id.nationality,
+                WizardGridField(
+                  EteeloTextInput(
+                    label: l10n.birthPlace,
+                    controller: _birthPlace,
+                    onChanged: (_) => _texts(),
                   ),
-                  requiredField: true,
-                  onChanged: (v) =>
-                      _cubit.updateIdentity(_id.copyWith(nationality: () => v)),
                 ),
-              ),
-              WizardGridField(
-                GenderSegmentedField(
-                  width: double.infinity,
-                  label: l10n.asstSex,
-                  selectedGender: switch (id.gender) {
-                    'MALE' => Gender.male,
-                    'FEMALE' => Gender.female,
-                    _ => null,
-                  },
-                  requiredField: true,
-                  helpMessage: l10n.genderHelp,
-                  onChanged: (g) => _cubit.updateIdentity(
-                    _id.copyWith(
-                      gender: () => switch (g) {
-                        Gender.male => 'MALE',
-                        Gender.female => 'FEMALE',
-                        null => null,
-                      },
+                WizardGridField(
+                  NationalityDropdownField(
+                    label: l10n.nationality,
+                    value: id.nationality,
+                    options: NationalityCatalog.withOptionalSelection(
+                      id.nationality,
+                    ),
+                    onChanged: (v) => _cubit.updateIdentity(
+                      _id.copyWith(nationality: () => v),
                     ),
                   ),
                 ),
-                fullWidth: true,
-              ),
-              WizardGridField(
-                _FormerStudentBox(
-                  value: id.formerStudent,
-                  onChanged: (v) =>
-                      _cubit.updateIdentity(_id.copyWith(formerStudent: v)),
+                WizardGridField(
+                  GenderSegmentedField(
+                    width: double.infinity,
+                    label: l10n.asstSex,
+                    selectedGender: switch (id.gender) {
+                      'MALE' => Gender.male,
+                      'FEMALE' => Gender.female,
+                      _ => null,
+                    },
+                    requiredField: true,
+                    helpMessage: l10n.genderHelp,
+                    onChanged: (g) => _cubit.updateIdentity(
+                      _id.copyWith(
+                        gender: () => switch (g) {
+                          Gender.male => 'MALE',
+                          Gender.female => 'FEMALE',
+                          null => null,
+                        },
+                      ),
+                    ),
+                  ),
+                  fullWidth: true,
                 ),
-                fullWidth: true,
-              ),
-            ],
+                WizardGridField(
+                  _FormerStudentBox(
+                    value: id.formerStudent,
+                    onChanged: (v) =>
+                        _cubit.updateIdentity(_id.copyWith(formerStudent: v)),
+                  ),
+                  fullWidth: true,
+                ),
+              ],
+            ),
           ),
         );
       },
