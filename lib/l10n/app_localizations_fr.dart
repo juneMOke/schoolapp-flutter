@@ -34410,6 +34410,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstDupBack => 'Revenir à la saisie';
 
   @override
+  String get asstDupTypedDroppedEnrolled =>
+      'Votre saisie est abandonnée : son dossier existant s’ouvre.';
+
+  @override
+  String get asstDupTypedDroppedDraft =>
+      'Votre saisie est abandonnée : son brouillon existant reprend.';
+
+  @override
   String get asstDupNotSameOne => 'Ce n’est pas le même élève : continuer';
 
   @override

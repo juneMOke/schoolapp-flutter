@@ -1,6 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_candidate.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_level.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_source.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/returning/returning_candidate.dart';
@@ -111,4 +115,59 @@ void main() {
     expect(h.cubit.state.returning.dismissed, {'old'});
     await tester.pump(const Duration(seconds: 1));
   });
+
+  testWidgets(
+    'écarté dans l encadré ⇒ la fenêtre ne montre que les autres élèves',
+    (tester) async {
+      final h = AssistantHarness(returning: port, online: true);
+      when(
+        () => h.probe(
+          typed: any(named: 'typed'),
+          studentId: any(named: 'studentId'),
+          enrollmentId: any(named: 'enrollmentId'),
+          academicYearId: any(named: 'academicYearId'),
+          familyNames: any(named: 'familyNames'),
+        ),
+      ).thenAnswer(
+        (_) async => const Right([
+          EnrollmentDuplicateCandidate(
+            studentId: 'old',
+            identity: EnrollmentIdentity(
+              lastName: 'Tshimanga',
+              firstName: 'Espérance',
+              surname: 'Mbombo',
+              dateOfBirth: '2013-09-10',
+            ),
+            source: EnrollmentDuplicateSource.previousYearCohort,
+            level: EnrollmentDuplicateLevel.certain,
+          ),
+          EnrollmentDuplicateCandidate(
+            studentId: 'other',
+            identity: EnrollmentIdentity(
+              lastName: 'Tshimanga',
+              firstName: 'Espérance',
+              surname: 'Mbombo',
+            ),
+            source: EnrollmentDuplicateSource.previousYearCohort,
+            level: EnrollmentDuplicateLevel.possible,
+          ),
+        ]),
+      );
+      await h.pump(tester);
+      h.cubit.updateIdentity(_typed);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump();
+      await tester.tap(find.text('Ce n’est pas le même élève'));
+      await tester.pump();
+      await tester.tap(find.text('Continuer'));
+      await tester.pumpAndSettle();
+      // Un seul élève reste : l'autre, pas celui déjà écarté.
+      expect(
+        find.text('Cet élève est peut-être déjà enregistré'),
+        findsOneWidget,
+      );
+      expect(h.cubit.state.current, AssistantScreen.identity);
+      verify(() => h.repo.markNotDuplicate('e1')).called(1);
+    },
+  );
 }

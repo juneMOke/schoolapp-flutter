@@ -51573,6 +51573,18 @@ abstract class AppLocalizations {
   /// **'Back to the entry'**
   String get asstDupBack;
 
+  /// No description provided for @asstDupTypedDroppedEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entry is dropped: the existing record opens.'**
+  String get asstDupTypedDroppedEnrolled;
+
+  /// No description provided for @asstDupTypedDroppedDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entry is dropped: the existing draft resumes.'**
+  String get asstDupTypedDroppedDraft;
+
   /// No description provided for @asstDupNotSameOne.
   ///
   /// In en, this message translates to:

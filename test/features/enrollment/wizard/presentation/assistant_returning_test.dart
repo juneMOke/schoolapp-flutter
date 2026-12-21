@@ -140,6 +140,9 @@ void main() {
       () => finance.getFeeTariffsForYear(any()),
     ).thenAnswer((_) async => const Right([]));
     when(
+      () => repo.markNotDuplicate(any()),
+    ).thenAnswer((_) async => const Right(unit));
+    when(
       () => writer.write(
         target: any(named: 'target'),
         form: any(named: 'form'),
@@ -230,6 +233,8 @@ void main() {
       async.elapse(const Duration(seconds: 1));
       expect(cubit.state.returning.candidate, isNull);
       expect(cubit.state.returning.dismissed, {'old'});
+      // Le geste est retenu sur le brouillon, comme dans la fenêtre.
+      verify(() => repo.markNotDuplicate('e1')).called(1);
     });
   });
 

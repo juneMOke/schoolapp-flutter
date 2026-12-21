@@ -34167,6 +34167,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstDupBack => 'Back to the entry';
 
   @override
+  String get asstDupTypedDroppedEnrolled =>
+      'Your entry is dropped: the existing record opens.';
+
+  @override
+  String get asstDupTypedDroppedDraft =>
+      'Your entry is dropped: the existing draft resumes.';
+
+  @override
   String get asstDupNotSameOne => 'Not the same pupil: continue';
 
   @override

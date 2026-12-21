@@ -1,4 +1,6 @@
 import 'package:flutter/widgets.dart';
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/navigation/assistant_dossier_entry.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_source.dart';
@@ -31,12 +33,18 @@ abstract final class AssistantDuplicateFlow {
       return true;
     }
     final port = hooks.duplicatePort();
-    final found = await port.find(
+    final dismissed = s.returning.dismissed;
+    final all = await port.find(
       typed: assistantTypedIdentity(id),
       studentId: s.studentId,
       enrollmentId: s.enrollmentId,
       academicYearId: s.academicYearId,
     );
+    // L'élève écarté dans l'encadré en ligne ne revient pas dans la fenêtre.
+    final found = [
+      for (final c in all)
+        if (!dismissed.contains(c.studentId)) c,
+    ];
     if (found.isEmpty) return true;
     if (!context.mounted) return false;
     final decision = await AssistantDuplicateDialog.show(
@@ -96,12 +104,18 @@ abstract final class AssistantDuplicateFlow {
         firstName: c.identity.firstName,
       );
     }
-    // Inscrit ou brouillon : la saisie en cours est le même élève, elle part.
+    // Inscrit ou brouillon : la saisie en cours est le même élève, elle part
+    // — et on le dit, elle ne disparaît pas en silence.
     await cubit.flush();
-    if (cubit.state.draftExists) {
-      await hooks.discarder().discard(cubit.state.enrollmentId);
-    }
+    await hooks.discarder().discard(cubit.state.enrollmentId);
     if (!context.mounted) return false;
+    final l10n = AppLocalizations.of(context)!;
+    AppSnackBar.showInfo(
+      context,
+      (c.details?.isDraft ?? false)
+          ? l10n.asstDupTypedDroppedDraft
+          : l10n.asstDupTypedDroppedEnrolled,
+    );
     final isDraft = c.details?.isDraft ?? false;
     AssistantExit(context).goTo(
       isDraft

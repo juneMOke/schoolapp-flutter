@@ -15658,6 +15658,8 @@
   "asstDupResume": "That’s them: resume this draft",
   "asstDupAttach": "That’s them: attach to their record",
   "asstDupBack": "Back to the entry",
+  "asstDupTypedDroppedEnrolled": "Your entry is dropped: the existing record opens.",
+  "asstDupTypedDroppedDraft": "Your entry is dropped: the existing draft resumes.",
   "asstDupNotSameOne": "Not the same pupil: continue",
   "asstDupNotSameMany": "None of these pupils: continue",
   "asstDupAttachFailed": "Attaching failed: their record is not on this tablet.",

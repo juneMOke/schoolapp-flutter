@@ -1,10 +1,12 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_level.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_source.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_draft_discarder.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 
@@ -128,4 +130,59 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     },
   );
+
+  testWidgets('« C’est lui » : la saisie part, et le message le dit', (
+    tester,
+  ) async {
+    final h = AssistantHarness();
+    final discarder = _Discarder();
+    when(
+      () => discarder.discard(any()),
+    ).thenAnswer((_) async => const Right(true));
+    getIt.registerFactory<EnrollmentDraftDiscarder>(() => discarder);
+    addTearDown(() => getIt.unregister<EnrollmentDraftDiscarder>());
+    when(
+      () => h.probe(
+        typed: any(named: 'typed'),
+        studentId: any(named: 'studentId'),
+        enrollmentId: any(named: 'enrollmentId'),
+        academicYearId: any(named: 'academicYearId'),
+        familyNames: any(named: 'familyNames'),
+      ),
+    ).thenAnswer(
+      (_) async => const Right([
+        EnrollmentDuplicateCandidate(
+          studentId: 'old',
+          enrollmentId: 'eOld',
+          identity: EnrollmentIdentity(
+            lastName: 'Kabongo',
+            firstName: 'Daniel',
+            surname: 'Mwamba',
+            dateOfBirth: '2012-01-14',
+          ),
+          source: EnrollmentDuplicateSource.currentYearDossier,
+          level: EnrollmentDuplicateLevel.certain,
+        ),
+      ]),
+    );
+    await h.pump(tester);
+    h.cubit.updateIdentity(_kd);
+    await tester.pump();
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('C’est lui : ouvrir son dossier'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('C’est lui : ouvrir son dossier'));
+    // La fenêtre se ferme (animation), puis l'écriture et l'effacement.
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    verify(() => discarder.discard('e1')).called(1);
+    expect(
+      find.text('Votre saisie est abandonnée : son dossier existant s’ouvre.'),
+      findsOneWidget,
+    );
+  });
 }
+
+class _Discarder extends Mock implements EnrollmentDraftDiscarder {}

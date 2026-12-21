@@ -144,6 +144,9 @@ class AssistantHarness {
       () => finance.getFeeTariffsForYear(any()),
     ).thenAnswer((_) async => Right(tariffs));
     when(
+      () => repo.markNotDuplicate(any()),
+    ).thenAnswer((_) async => const Right(unit));
+    when(
       () => writer.write(
         target: any(named: 'target'),
         form: any(named: 'form'),

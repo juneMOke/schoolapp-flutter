@@ -22,6 +22,7 @@ mixin _AssistantReturningFlow on Cubit<AssistantState> {
   SuspensionTarget? _reactivationTarget;
 
   Future<void> flush();
+  Future<void> confirmNotDuplicate();
   void _cancelSave();
 
   static String _keyOf(AssistantIdentity id) => [
@@ -99,10 +100,12 @@ mixin _AssistantReturningFlow on Cubit<AssistantState> {
     return state.returning.pending;
   }
 
-  /// I5 : « Ce n'est pas le même élève ».
+  /// I5 : « Ce n'est pas le même élève ». Comme dans la fenêtre des
+  /// doublons, le geste est retenu sur le brouillon (contrat §4c).
   void dismissReturning() {
     final c = state.returning.candidate;
     if (c == null) return;
+    unawaited(confirmNotDuplicate());
     emit(
       state.copyWith(
         returning: state.returning.copyWith(
