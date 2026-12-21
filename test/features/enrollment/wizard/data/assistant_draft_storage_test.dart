@@ -63,6 +63,29 @@ void main() {
     expect(detail.enrollment.draftStage, DraftStage.previousYear);
   });
 
+  test('Q21 : une autre identité efface « pas le même élève »', () async {
+    Future<Object?> flag() async => (await db.query(
+      'enrollments',
+      columns: ['confirmed_not_duplicate'],
+      where: "id = 'e1'",
+    )).single['confirmed_not_duplicate'];
+    StudentLocalModel student(String lastName) => StudentLocalModel(
+      id: 's1',
+      firstName: '',
+      lastName: lastName,
+      surname: 'MWAMBA',
+      gender: 'MALE',
+      dateOfBirth: '',
+      syncStatus: 'DRAFT',
+    );
+    await seed('e1', 's1', 'y26');
+    await draft.markNotDuplicate('e1');
+    await draft.insertDraftStudent(student('KABONGO'));
+    expect(await flag(), 1);
+    await draft.insertDraftStudent(student('KABONGA'));
+    expect(await flag(), 0);
+  });
+
   test('V5 : seul le brouillon d une autre année part', () async {
     await seed('old', 'sOld', 'y25');
     await seed('cur', 'sCur', 'y26');

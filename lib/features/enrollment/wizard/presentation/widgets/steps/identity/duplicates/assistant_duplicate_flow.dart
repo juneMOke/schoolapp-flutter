@@ -25,7 +25,11 @@ abstract final class AssistantDuplicateFlow {
     final s = cubit.state;
     final id = s.form.identity;
     final signature = _signatureOf(id);
-    if (hooks.notDuplicates.contains(signature)) return true;
+    if (hooks.notDuplicates.contains(signature)) {
+      // L'identité a pu changer puis revenir : le drapeau est reposé.
+      await cubit.confirmNotDuplicate();
+      return true;
+    }
     final port = hooks.duplicatePort();
     final found = await port.find(
       typed: assistantTypedIdentity(id),

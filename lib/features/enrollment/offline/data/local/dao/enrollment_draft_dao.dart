@@ -19,6 +19,24 @@ class EnrollmentDraftDao {
 
   const EnrollmentDraftDao(this._db);
 
+  static const _identityColumns = [
+    'sync_status',
+    'first_name',
+    'last_name',
+    'surname',
+    'date_of_birth',
+  ];
+
+  static bool _identityChanged(
+    Map<String, Object?> row,
+    StudentLocalModel next,
+  ) =>
+      row['sync_status'] == SyncState.draft.dbValue &&
+      (row['first_name'] != next.firstName ||
+          row['last_name'] != next.lastName ||
+          row['surname'] != next.surname ||
+          row['date_of_birth'] != next.dateOfBirth);
+
   /// Écrit la ligne élève de l'étape Identité en état **DRAFT** — sémantique
   /// **préservante** : si la ligne DRAFT existe déjà (ré-entrée sur l'étape, ou
   /// brouillon **seedé** RE/PRE), seules les colonnes d'identité sont mises à
@@ -38,7 +56,7 @@ class EnrollmentDraftDao {
       }
       final existing = await txn.query(
         'students',
-        columns: ['sync_status'],
+        columns: _identityColumns,
         where: 'id = ?',
         whereArgs: [student.id],
         limit: 1,
@@ -47,6 +65,16 @@ class EnrollmentDraftDao {
         final map = student.toMap()..['sync_status'] = SyncState.draft.dbValue;
         await txn.insert('students', map);
         return;
+      }
+      // « Ce n'est pas le même élève » valait pour l'identité vue dans la
+      // fenêtre des doublons : une autre identité doit être revue.
+      if (_identityChanged(existing.single, student)) {
+        await txn.update(
+          'enrollments',
+          {'confirmed_not_duplicate': 0},
+          where: 'student_id = ? AND sync_status = ?',
+          whereArgs: [student.id, SyncState.draft.dbValue],
+        );
       }
       await txn.update(
         'students',
