@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_card_dialog.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_leave_dialog.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -15,15 +17,23 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class AssistantDiscardDialog extends StatelessWidget {
   final String eyebrow;
 
-  const AssistantDiscardDialog({super.key, required this.eyebrow});
+  /// Le dossier supprimé, avec la pastille « Brouillon » (capture R18).
+  final AssistantLeaveSummary? summary;
+
+  const AssistantDiscardDialog({
+    super.key,
+    required this.eyebrow,
+    this.summary,
+  });
 
   static Future<bool> show(
     BuildContext context, {
     required String eyebrow,
+    AssistantLeaveSummary? summary,
   }) async =>
       await EteeloCardDialog.show<bool>(
         context,
-        AssistantDiscardDialog(eyebrow: eyebrow),
+        AssistantDiscardDialog(eyebrow: eyebrow, summary: summary),
       ) ??
       false;
 
@@ -46,13 +56,16 @@ class AssistantDiscardDialog extends StatelessWidget {
       child: EteeloCardDialog(
         eyebrow: eyebrow,
         uppercaseEyebrow: false,
+        titleMaxLines: 2,
+        maxWidth: AppDimensions.asstDialogMaxWidth,
+        spreadActions: true,
         title: l10n.asstDiscardTitle,
         leading: const AssistantPulseRing(
           color: AppColors.error,
           delay: AppMotion.alertRingDelay,
           borderRadius: AppRadius.brMd,
           child: AssistantLeaveBadge(
-            icon: Icons.delete_outline_rounded,
+            icon: Icons.error_outline_rounded,
             ink: AppColors.error,
           ),
         ),
@@ -64,6 +77,16 @@ class AssistantDiscardDialog extends StatelessWidget {
           children: [
             cascade(Text(l10n.asstDiscardBody, style: text)),
             const SizedBox(height: AppSpacing.md),
+            if (summary case final s?) ...[
+              cascade(
+                AssistantLeaveSummaryCard(
+                  summary: s,
+                  pill: l10n.feDossierDraft,
+                  ink: AppColors.bleuArdoise,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+            ],
             cascade(
               AssistantLeaveLine(
                 icon: Icons.people_outline_rounded,
@@ -74,7 +97,7 @@ class AssistantDiscardDialog extends StatelessWidget {
           ],
         ),
         actions: [
-          EteeloButton.danger(
+          EteeloButton.dangerOutline(
             label: l10n.asstDiscardConfirm,
             icon: Icons.delete_outline_rounded,
             onPressed: () => close(true),

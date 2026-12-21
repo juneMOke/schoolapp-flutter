@@ -32856,6 +32856,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstLeaveSavingAction => 'Leave anyway';
 
   @override
+  String get asstLeaveLostNoDraftHint =>
+      'Enter at least the last name and middle name to keep a draft.';
+
+  @override
+  String get asstLeaveLostFailedHint =>
+      'Stay on the page: the draft saves again as soon as the connection is back.';
+
+  @override
   String get asstLeaveLostTitle => 'Leave without saving?';
 
   @override
@@ -32866,10 +32874,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asstLeaveLostNoDraft =>
-      'A draft only starts with the last name and middle name.';
+      'No draft exists yet: it is created as soon as the last name and middle name are entered.';
 
   @override
-  String get asstLeaveLostFailed => 'The draft could not be saved.';
+  String get asstLeaveLostFailed =>
+      'The draft could not be saved: the connection is down.';
 
   @override
   String get asstPreviousSchoolElsewhere => 'They were at another school';
@@ -33115,8 +33124,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstLoadFailedHint => 'Go back to the list and reopen it.';
 
   @override
-  String asstLeaveSummary(String level, int n, String step) {
-    return '$level · stopped at step $n of 8 · $step';
+  String asstLeaveSummary(String level, int n, int total, String step) {
+    return '$level · stopped at step $n of $total · $step';
   }
 
   @override
@@ -34236,7 +34245,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String asstSameClassBanner(String name, String level) {
-    return 'Same class as $name: $level.';
+    return 'Same class as $name: $level, already chosen. Enter the new student.';
   }
 
   @override
@@ -34250,10 +34259,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String asstClassEyebrow(String where) {
+    return 'Their class · $where';
+  }
+
+  @override
+  String get asstClassEnrolled => 'Enrolled students';
+
+  @override
+  String get asstClassGirlsBoys => 'Girls · boys';
+
+  @override
+  String get asstClassToComplete => 'to complete';
+
+  @override
+  String get asstClassOpenList => 'Open the class list';
+
+  @override
   String get asstClassNew => 'New';
 
   @override
-  String get asstClassSearch => 'Find a pupil';
+  String get asstClassSearch => 'Search the class';
 
   @override
   String get asstClassNone => 'No pupil matches.';

@@ -49414,6 +49414,18 @@ abstract class AppLocalizations {
   /// **'Leave anyway'**
   String get asstLeaveSavingAction;
 
+  /// No description provided for @asstLeaveLostNoDraftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least the last name and middle name to keep a draft.'**
+  String get asstLeaveLostNoDraftHint;
+
+  /// No description provided for @asstLeaveLostFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay on the page: the draft saves again as soon as the connection is back.'**
+  String get asstLeaveLostFailedHint;
+
   /// No description provided for @asstLeaveLostTitle.
   ///
   /// In en, this message translates to:
@@ -49435,13 +49447,13 @@ abstract class AppLocalizations {
   /// No description provided for @asstLeaveLostNoDraft.
   ///
   /// In en, this message translates to:
-  /// **'A draft only starts with the last name and middle name.'**
+  /// **'No draft exists yet: it is created as soon as the last name and middle name are entered.'**
   String get asstLeaveLostNoDraft;
 
   /// No description provided for @asstLeaveLostFailed.
   ///
   /// In en, this message translates to:
-  /// **'The draft could not be saved.'**
+  /// **'The draft could not be saved: the connection is down.'**
   String get asstLeaveLostFailed;
 
   /// No description provided for @asstPreviousSchoolElsewhere.
@@ -49861,8 +49873,8 @@ abstract class AppLocalizations {
   /// No description provided for @asstLeaveSummary.
   ///
   /// In en, this message translates to:
-  /// **'{level} · stopped at step {n} of 8 · {step}'**
-  String asstLeaveSummary(String level, int n, String step);
+  /// **'{level} · stopped at step {n} of {total} · {step}'**
+  String asstLeaveSummary(String level, int n, int total, String step);
 
   /// No description provided for @asstLeaveSavedPill.
   ///
@@ -51696,7 +51708,7 @@ abstract class AppLocalizations {
   /// No description provided for @asstSameClassBanner.
   ///
   /// In en, this message translates to:
-  /// **'Same class as {name}: {level}.'**
+  /// **'Same class as {name}: {level}, already chosen. Enter the new student.'**
   String asstSameClassBanner(String name, String level);
 
   /// No description provided for @asstClassTitle.
@@ -51711,6 +51723,36 @@ abstract class AppLocalizations {
   /// **'{count} pupils · {girls} girls · {boys} boys'**
   String asstClassHeadcount(int count, int girls, int boys);
 
+  /// No description provided for @asstClassEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Their class · {where}'**
+  String asstClassEyebrow(String where);
+
+  /// No description provided for @asstClassEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled students'**
+  String get asstClassEnrolled;
+
+  /// No description provided for @asstClassGirlsBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls · boys'**
+  String get asstClassGirlsBoys;
+
+  /// No description provided for @asstClassToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'to complete'**
+  String get asstClassToComplete;
+
+  /// No description provided for @asstClassOpenList.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the class list'**
+  String get asstClassOpenList;
+
   /// No description provided for @asstClassNew.
   ///
   /// In en, this message translates to:
@@ -51720,7 +51762,7 @@ abstract class AppLocalizations {
   /// No description provided for @asstClassSearch.
   ///
   /// In en, this message translates to:
-  /// **'Find a pupil'**
+  /// **'Search the class'**
   String get asstClassSearch;
 
   /// No description provided for @asstClassNone.

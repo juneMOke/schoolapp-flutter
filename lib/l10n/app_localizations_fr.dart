@@ -33073,6 +33073,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstLeaveSavingAction => 'Quitter quand même';
 
   @override
+  String get asstLeaveLostNoDraftHint =>
+      'Saisissez au moins le nom et le post-nom pour garder un brouillon.';
+
+  @override
+  String get asstLeaveLostFailedHint =>
+      'Restez sur la page : le brouillon se réenregistre dès le retour de la connexion.';
+
+  @override
   String get asstLeaveLostTitle => 'Quitter sans enregistrer ?';
 
   @override
@@ -33083,10 +33091,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get asstLeaveLostNoDraft =>
-      'Le brouillon ne naît qu’avec le nom et le post-nom.';
+      'Aucun brouillon n’existe encore : il se crée dès que le nom et le post-nom sont saisis.';
 
   @override
-  String get asstLeaveLostFailed => 'Le brouillon n’a pas pu être enregistré.';
+  String get asstLeaveLostFailed =>
+      'Le brouillon n’a pas pu être enregistré : la connexion est coupée.';
 
   @override
   String get asstPreviousSchoolElsewhere => 'Il était dans une autre école';
@@ -33334,8 +33343,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstLoadFailedHint => 'Revenez à la liste et rouvrez-le.';
 
   @override
-  String asstLeaveSummary(String level, int n, String step) {
-    return '$level · arrêté à l’étape $n sur 8 · $step';
+  String asstLeaveSummary(String level, int n, int total, String step) {
+    return '$level · arrêté à l’étape $n sur $total · $step';
   }
 
   @override
@@ -34480,7 +34489,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String asstSameClassBanner(String name, String level) {
-    return 'Même classe que $name : $level.';
+    return 'Même classe que $name : $level, déjà choisie. Saisissez le nouvel élève.';
   }
 
   @override
@@ -34494,10 +34503,27 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String asstClassEyebrow(String where) {
+    return 'Sa classe · $where';
+  }
+
+  @override
+  String get asstClassEnrolled => 'Élèves inscrits';
+
+  @override
+  String get asstClassGirlsBoys => 'Filles · garçons';
+
+  @override
+  String get asstClassToComplete => 'à compléter';
+
+  @override
+  String get asstClassOpenList => 'Ouvrir la liste de la classe';
+
+  @override
   String get asstClassNew => 'Nouveau';
 
   @override
-  String get asstClassSearch => 'Chercher un élève';
+  String get asstClassSearch => 'Chercher dans la classe';
 
   @override
   String get asstClassNone => 'Aucun élève ne correspond.';

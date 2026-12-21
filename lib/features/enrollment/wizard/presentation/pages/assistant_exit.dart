@@ -7,6 +7,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assis
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_save_text.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/core/components/status/save_state_indicator.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
@@ -54,30 +55,10 @@ class AssistantExit {
         : s.draftExists && !s.saveFailed
         ? AssistantLeaveTone.kept
         : AssistantLeaveTone.lost;
-    final l10n = AppLocalizations.of(context)!;
-    final texts = AssistantPreviewTexts(
-      l10n,
-      s,
-      AssistantPreview.of(
-        form: s.form,
-        guardians: s.guardians,
-        guardiansValid: s.guardiansValid,
-      ),
-    );
-    final initials = texts.initials;
     final choice = await AssistantLeaveDialog.show(
       context,
       tone: tone,
-      summary: AssistantLeaveSummary(
-        initials: initials,
-        name: texts.displayName,
-        detail: l10n.asstLeaveSummary(
-          texts.levelName ?? l10n.asstPreviewClassToChoose,
-          s.current.number,
-          s.current.label(l10n).toLowerCase(),
-        ),
-        savedAt: assistantHhmm(s.savedAt),
-      ),
+      summary: _summary(s),
       saveFailed: s.saveFailed,
       lost: tone == AssistantLeaveTone.lost
           ? _lost(AppLocalizations.of(context)!, s.form)
@@ -102,11 +83,38 @@ class AssistantExit {
     if (await _discard(cubit)) leave();
   }
 
+  /// La carte du dossier quitté ou supprimé : initiales, nom, l'écran où
+  /// l'on s'est arrêté (« 1 sur 6 »).
+  AssistantLeaveSummary _summary(AssistantState s) {
+    final l10n = AppLocalizations.of(context)!;
+    final texts = AssistantPreviewTexts(
+      l10n,
+      s,
+      AssistantPreview.of(
+        form: s.form,
+        guardians: s.guardians,
+        guardiansValid: s.guardiansValid,
+      ),
+    );
+    return AssistantLeaveSummary(
+      initials: texts.initials,
+      name: texts.displayName,
+      detail: l10n.asstLeaveSummary(
+        texts.levelName ?? l10n.asstPreviewClassToChoose,
+        s.current.number,
+        AssistantScreen.values.length,
+        s.current.label(l10n).toLowerCase(),
+      ),
+      savedAt: assistantHhmm(s.savedAt),
+    );
+  }
+
   Future<bool> _discard(AssistantCubit cubit) async {
     final l10n = AppLocalizations.of(context)!;
     if (!await AssistantDiscardDialog.show(
       context,
       eyebrow: l10n.asstModeNew,
+      summary: _summary(cubit.state),
     )) {
       return false;
     }

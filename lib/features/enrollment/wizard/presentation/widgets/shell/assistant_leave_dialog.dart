@@ -7,7 +7,9 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_leave_discard_box.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_leave_parts.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les trois tons de la sortie (R16) : brouillon gardé, en cours
@@ -116,6 +118,9 @@ class AssistantLeaveDialog extends StatelessWidget {
       child: EteeloCardDialog(
         eyebrow: l10n.asstModeNew,
         uppercaseEyebrow: false,
+        titleMaxLines: 2,
+        maxWidth: AppDimensions.asstDialogMaxWidth,
+        spreadActions: true,
         title: tone == AssistantLeaveTone.lost
             ? l10n.asstLeaveLostTitle
             : l10n.asstLeaveTitle,
@@ -138,22 +143,30 @@ class AssistantLeaveDialog extends StatelessWidget {
             cascade(Text(lead, style: text)),
             const SizedBox(height: AppSpacing.md),
             cascade(
-              AssistantLeaveSummaryCard(summary: summary, pill: pill, ink: ink),
+              AssistantLeaveSummaryCard(
+                summary: summary,
+                pill: pill,
+                ink: ink,
+                lost: tone == AssistantLeaveTone.lost ? lost : const [],
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
-            if (tone == AssistantLeaveTone.lost) ...[
-              if (lost.isNotEmpty)
-                cascade(
-                  AssistantLeaveLine(
-                    icon: Icons.delete_outline_rounded,
-                    tint: AppColors.error,
-                    child: Text(
-                      '${l10n.asstLeaveLostWill} ${lost.join(', ')}',
-                      style: text,
-                    ),
+            if (tone == AssistantLeaveTone.lost)
+              cascade(
+                AssistantLeaveLine(
+                  icon: saveFailed
+                      ? Icons.sync_rounded
+                      : Icons.person_outline_rounded,
+                  tint: AppColors.bleuArdoise,
+                  child: Text(
+                    saveFailed
+                        ? l10n.asstLeaveLostFailedHint
+                        : l10n.asstLeaveLostNoDraftHint,
+                    style: text,
                   ),
                 ),
-            ] else
+              )
+            else
               cascade(
                 AssistantLeaveLine(
                   icon: Icons.edit_outlined,
@@ -173,42 +186,27 @@ class AssistantLeaveDialog extends StatelessWidget {
                   ),
                 ),
               ),
-            cascade(
-              AssistantLeaveLine(
-                icon: Icons.people_outline_rounded,
-                tint: AppColors.asstStepTarget,
-                child: Text(l10n.asstLeaveHeadcount, style: text),
+            if (tone != AssistantLeaveTone.lost)
+              cascade(
+                AssistantLeaveLine(
+                  icon: Icons.people_outline_rounded,
+                  tint: AppColors.asstStepTarget,
+                  child: Text(l10n.asstLeaveHeadcount, style: text),
+                ),
               ),
-            ),
             // R17 : chaque variante propose aussi de supprimer la saisie.
+            const SizedBox(height: AppSpacing.xs),
             cascade(
-              Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: AppSpacing.xs,
-                children: [
-                  Text(
-                    l10n.asstDiscardLead,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  TextButton.icon(
-                    style: TextButton.styleFrom(
-                      foregroundColor: AppColors.error,
-                    ),
-                    onPressed: () =>
-                        Navigator.of(context).pop(AssistantLeaveChoice.discard),
-                    icon: const Icon(Icons.delete_outline_rounded),
-                    label: Text(l10n.asstDiscard),
-                  ),
-                ],
+              AssistantLeaveDiscardBox(
+                onDiscard: () =>
+                    Navigator.of(context).pop(AssistantLeaveChoice.discard),
               ),
             ),
           ],
         ),
         actions: [
           switch (tone) {
-            AssistantLeaveTone.lost => EteeloButton.danger(
+            AssistantLeaveTone.lost => EteeloButton.dangerOutline(
               label: l10n.asstLeaveLostAction,
               icon: Icons.delete_outline_rounded,
               onPressed: () => close(true),
