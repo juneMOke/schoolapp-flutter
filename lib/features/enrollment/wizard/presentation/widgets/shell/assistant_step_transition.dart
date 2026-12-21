@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 
 /// Changer d'étape (spec v2.1 §6.2 M2, Q14, Q15) : l'étape quittée glisse et
 /// s'efface (220 ms) pendant que la nouvelle glisse de 28 px depuis la droite
@@ -10,7 +10,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_s
 /// aux lecteurs d'écran (« Étape n sur 8 · … »). En mouvement réduit, la
 /// nouvelle étape est en place aussitôt.
 class AssistantStepTransition extends StatefulWidget {
-  final AssistantStep step;
+  final AssistantScreen step;
 
   /// L'annonce du changement d'étape.
   final String announcement;
@@ -32,6 +32,16 @@ class _AssistantStepTransitionState extends State<AssistantStepTransition> {
   /// 1 en avant, −1 en arrière.
   double _direction = 1;
 
+  /// Q15 : le focus va au nouvel écran (son conteneur), pas au bouton
+  /// quitté.
+  final _focus = FocusNode(debugLabel: 'assistant-screen', skipTraversal: true);
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
   @override
   void didUpdateWidget(covariant AssistantStepTransition old) {
     super.didUpdateWidget(old);
@@ -40,6 +50,7 @@ class _AssistantStepTransitionState extends State<AssistantStepTransition> {
     final message = widget.announcement;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      _focus.requestFocus();
       SemanticsService.sendAnnouncement(
         View.of(context),
         message,
@@ -50,6 +61,10 @@ class _AssistantStepTransitionState extends State<AssistantStepTransition> {
 
   @override
   Widget build(BuildContext context) {
+    return Focus(focusNode: _focus, child: _switcher(context));
+  }
+
+  Widget _switcher(BuildContext context) {
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     if (reduce) return widget.child;
     final current = widget.child.key;

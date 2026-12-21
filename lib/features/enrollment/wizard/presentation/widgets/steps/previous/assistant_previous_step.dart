@@ -11,11 +11,14 @@ import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_f
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_choice_card.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_search.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Étape 3 · Année précédente (facultative, R8) : autre école (ou déjà chez
-/// nous) ou première école. Le cycle et la classe se choisissent dans la
+/// Écran 2 · Année précédente (facultative, R8) : « Déjà chez nous » (son
+/// dossier de l'an dernier, rattaché), « Dans une autre école » ou
+/// « Première scolarisation ». Le cycle et la classe se choisissent dans la
 /// liste de l'école : leur id sert la proposition de classe (R9).
 class AssistantPreviousStep extends StatefulWidget {
   const AssistantPreviousStep({super.key});
@@ -70,44 +73,90 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
     final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<AssistantCubit, AssistantState>(
       buildWhen: (a, b) =>
-          a.form.previousYear != b.form.previousYear || a.issues != b.issues,
+          a.form.previousYear != b.form.previousYear ||
+          a.issues != b.issues ||
+          a.returning.attached != b.returning.attached,
       builder: (context, state) {
         final p = state.form.previousYear;
+        // Rattaché depuis la cohorte : le choix ne se défait plus ici.
+        final locked =
+            p.schooling == PreviousSchooling.ourSchool &&
+            state.returning.attached != null;
+        AssistantChoiceCard card(
+          PreviousSchooling value,
+          IconData icon,
+          String title,
+          String hint,
+        ) => AssistantChoiceCard(
+          icon: icon,
+          title: title,
+          hint: hint,
+          selected: p.schooling == value,
+          // I6 : un second clic sur le choix retenu l'annule.
+          onTap: () {
+            if (locked) return;
+            _set(
+              _p.copyWith(
+                schooling: p.schooling == value
+                    ? PreviousSchooling.unknown
+                    : value,
+              ),
+            );
+          },
+        );
         final cards = [
-          AssistantChoiceCard(
-            icon: Icons.menu_book_outlined,
-            title: l10n.asstPreviousSchoolElsewhere,
-            hint: l10n.asstPreviousSchoolElsewhereHint,
-            selected: p.schooling == PreviousSchooling.elsewhere,
-            onTap: () =>
-                _set(_p.copyWith(schooling: PreviousSchooling.elsewhere)),
+          card(
+            PreviousSchooling.ourSchool,
+            Icons.how_to_reg_outlined,
+            l10n.asstSchoolingOurs,
+            l10n.asstSchoolingOursHint,
           ),
-          AssistantChoiceCard(
-            icon: Icons.auto_awesome_outlined,
-            title: l10n.asstPreviousFirstSchool,
-            hint: l10n.asstPreviousFirstSchoolHint,
-            selected: p.schooling == PreviousSchooling.firstSchool,
-            onTap: () =>
-                _set(_p.copyWith(schooling: PreviousSchooling.firstSchool)),
+          card(
+            PreviousSchooling.elsewhere,
+            Icons.menu_book_outlined,
+            l10n.asstSchoolingElsewhere,
+            l10n.asstSchoolingElsewhereHint,
+          ),
+          card(
+            PreviousSchooling.firstSchool,
+            Icons.auto_awesome_outlined,
+            l10n.asstSchoolingFirst,
+            l10n.asstSchoolingFirstHint,
           ),
         ];
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             WizardFieldsGrid(
-              maxColumns: 2,
+              maxColumns: 3,
               fields: [for (final c in cards) WizardGridField(c)],
             ),
-            const SizedBox(height: AppSpacing.lg),
-            if (p.schooling == PreviousSchooling.firstSchool)
-              Text(
-                l10n.asstPreviousFirstSchoolDone,
-                style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textSecondary,
+            if (p.schooling != PreviousSchooling.unknown && !locked)
+              AssistantClearChoice(
+                onClear: () =>
+                    _set(_p.copyWith(schooling: PreviousSchooling.unknown)),
+              ),
+            const SizedBox(height: AppSpacing.md),
+            switch (p.schooling) {
+              PreviousSchooling.firstSchool => AssistantRise(
+                child: Text(
+                  l10n.asstSchoolingFirstDone,
+                  style: AppTypography.bodyMedium.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
-            if (p.schooling == PreviousSchooling.elsewhere)
-              _fields(l10n, state),
+              PreviousSchooling.elsewhere => AssistantRise(
+                child: _fields(l10n, state),
+              ),
+              PreviousSchooling.ourSchool =>
+                locked
+                    ? AssistantRise(
+                        child: AssistantCohortAttached(state: state),
+                      )
+                    : const AssistantRise(child: AssistantCohortSearch()),
+              PreviousSchooling.unknown => const SizedBox.shrink(),
+            },
           ],
         );
       },

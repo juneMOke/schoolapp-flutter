@@ -34,6 +34,10 @@ class AddressFormContent extends StatelessWidget {
   final VoidCallback onSave;
   final bool isEditable;
 
+  /// Section déjà marquée « facultatif » (assistant v2.2) : les intitulés
+  /// perdent leur « (facultatif) ». Désactivé par défaut.
+  final bool plainLabels;
+
   const AddressFormContent({
     super.key,
     required this.cityValue,
@@ -59,11 +63,14 @@ class AddressFormContent extends StatelessWidget {
     required this.canSave,
     required this.onSave,
     this.isEditable = true,
+    this.plainLabels = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    String opt(String label) =>
+        plainLabels ? label : l10n.optionalFieldLabel(label);
     final cityHint = cityOptions.isEmpty ? l10n.addressNoCityAvailable : null;
     final districtHint = districtOptions.isEmpty
         ? (cityValue == null
@@ -91,7 +98,7 @@ class AddressFormContent extends StatelessWidget {
           fields: [
             WizardGridField(
               _AddressSelectField(
-                label: l10n.optionalFieldLabel(l10n.city),
+                label: opt(l10n.city),
                 unknownLabel: l10n.addressUnknownFeminine,
                 options: cityOptions,
                 value: cityValue,
@@ -104,7 +111,7 @@ class AddressFormContent extends StatelessWidget {
             ),
             WizardGridField(
               _AddressSelectField(
-                label: l10n.optionalFieldLabel(l10n.district),
+                label: opt(l10n.district),
                 unknownLabel: l10n.addressUnknownMasculine,
                 options: districtOptions,
                 value: districtValue,
@@ -121,7 +128,7 @@ class AddressFormContent extends StatelessWidget {
             ),
             WizardGridField(
               _AddressSelectField(
-                label: l10n.optionalFieldLabel(l10n.municipality),
+                label: opt(l10n.municipality),
                 unknownLabel: l10n.addressUnknownFeminine,
                 options: municipalityOptions,
                 value: municipalityValue,
@@ -138,7 +145,7 @@ class AddressFormContent extends StatelessWidget {
             ),
             WizardGridField(
               _AddressSelectField(
-                label: l10n.optionalFieldLabel(l10n.neighborhood),
+                label: opt(l10n.neighborhood),
                 unknownLabel: l10n.addressUnknownMasculine,
                 options: neighborhoodOptions,
                 value: neighborhoodValue,
@@ -157,7 +164,7 @@ class AddressFormContent extends StatelessWidget {
               // Champ FACULTATIF : ni étoile, ni erreur possible — rien à
               // signaler sur une ligne qu'on peut légitimement laisser vide.
               EteeloTextInput(
-                label: l10n.optionalFieldLabel(l10n.addressComplementary),
+                label: opt(l10n.addressComplementary),
                 controller: additionalAddressController,
                 placeholder: l10n.addressComplementaryPlaceholder,
                 readOnly: !isEditable,

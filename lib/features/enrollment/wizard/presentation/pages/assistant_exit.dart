@@ -1,4 +1,7 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_draft_discarder.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_discard_dialog.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_preview.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
@@ -20,7 +23,11 @@ class AssistantExit {
   final BuildContext context;
   bool _leaving = false;
 
-  AssistantExit(this.context);
+  /// R18 : l'abandon du brouillon, résolu au premier usage.
+  final EnrollmentDraftDiscarder Function() discarder;
+
+  AssistantExit(this.context, {EnrollmentDraftDiscarder Function()? discarder})
+    : discarder = discarder ?? (() => getIt<EnrollmentDraftDiscarder>());
 
   bool hasWork(AssistantState s) =>
       !_leaving && s.phase != AssistantPhase.confirmed && !s.form.isBlank;
@@ -52,7 +59,7 @@ class AssistantExit {
       ),
     );
     final initials = texts.initials;
-    final leave = await AssistantLeaveDialog.show(
+    final choice = await AssistantLeaveDialog.show(
       context,
       tone: tone,
       summary: AssistantLeaveSummary(
@@ -70,11 +77,43 @@ class AssistantExit {
           ? _lost(AppLocalizations.of(context)!, s.form)
           : const [],
     );
+    if (choice == AssistantLeaveChoice.discard) {
+      if (!context.mounted) return false;
+      return _discard(cubit);
+    }
+    final leave = choice == AssistantLeaveChoice.leave;
     if (leave && tone != AssistantLeaveTone.lost) {
       // Ce qui attendait la pause part maintenant : rien ne se perd.
       await cubit.flush();
     }
     return leave;
+  }
+
+  /// I12 · corbeille, ou « Supprimer la saisie » de la fenêtre de sortie
+  /// (R17, R18) : la confirmation, puis l'effacement et le retour à la liste.
+  Future<void> discard(AssistantCubit cubit) async {
+    if (cubit.state.phase != AssistantPhase.editing) return;
+    if (await _discard(cubit)) leave();
+  }
+
+  Future<bool> _discard(AssistantCubit cubit) async {
+    final l10n = AppLocalizations.of(context)!;
+    if (!await AssistantDiscardDialog.show(
+      context,
+      eyebrow: l10n.asstModeNew,
+    )) {
+      return false;
+    }
+    final ok = await cubit.discardWith(
+      (id) async =>
+          (await discarder().discard(id)).fold((_) => false, (_) => true),
+    );
+    if (!ok && context.mounted) {
+      ScaffoldMessenger.maybeOf(
+        context,
+      )?.showSnackBar(SnackBar(content: Text(l10n.asstDiscardFailed)));
+    }
+    return ok;
   }
 
   /// Ferme l'assistant sans question (après confirmation, ou décidé).

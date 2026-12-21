@@ -200,6 +200,10 @@ class EnrollmentPayload {
   /// `false` effacerait un drapeau posé ailleurs.
   final bool? firstSchooling;
 
+  /// v2.2 (contrat §4c) : vrai quand la secrétaire a écarté les élèves
+  /// proches ; omis sinon. Monte dans `student`.
+  final bool? confirmedNotDuplicate;
+
   const EnrollmentPayload({
     required this.id,
     required this.enrollmentType,
@@ -223,6 +227,7 @@ class EnrollmentPayload {
     this.reductionCodes = const [],
     this.recordedAt,
     this.firstSchooling,
+    this.confirmedNotDuplicate,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -252,6 +257,7 @@ class EnrollmentPayload {
     if (reductionCodes.isNotEmpty) 'reductionCodes': reductionCodes,
     'recordedAt': ?recordedAt,
     'firstSchooling': ?firstSchooling,
+    'confirmedNotDuplicate': ?confirmedNotDuplicate,
   };
 
   factory EnrollmentPayload.fromJson(Map<String, dynamic> j) =>
@@ -294,6 +300,7 @@ class EnrollmentPayload {
         ],
         recordedAt: j['recordedAt'] as String?,
         firstSchooling: j['firstSchooling'] as bool?,
+        confirmedNotDuplicate: j['confirmedNotDuplicate'] as bool?,
       );
 }
 

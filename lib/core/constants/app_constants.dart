@@ -1176,7 +1176,13 @@ class AppConstants {
   // `confirmed_by_*`, `dossier_pending_sections`, table
   // `enrollment_dossier_events`, auteurs des désactivations, pièces et photo.
   // Additif, aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 203;
+  // v204-v205 : RÉSERVÉS au chantier Finances v2 (branche feat/v2-finances,
+  // pas encore dans v2). Le chantier qui fusionne en second renumérote.
+  // v206 (2026-12-21) : Première inscription v2.2 —
+  // `enrollments.confirmed_not_duplicate`, « Ce n'est pas le même élève »
+  // retenu pour le push (contrat v2.2 §4c). Additif, aucune reprise. Palier
+  // d'école.
+  static const int offlineDbSchemaVersion = 206;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

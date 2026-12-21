@@ -48895,7 +48895,7 @@ abstract class AppLocalizations {
   /// No description provided for @asstStepEyebrow.
   ///
   /// In en, this message translates to:
-  /// **'Step {n} of 8 · {step}'**
+  /// **'Step {n} of 6 · {step}'**
   String asstStepEyebrow(int n, String step);
 
   /// No description provided for @asstStepSemantics.
@@ -49795,7 +49795,7 @@ abstract class AppLocalizations {
   /// No description provided for @asstStepEyebrowOptional.
   ///
   /// In en, this message translates to:
-  /// **'Step {n} of 8 · {step} · optional'**
+  /// **'Step {n} of 6 · {step} · optional'**
   String asstStepEyebrowOptional(int n, String step);
 
   /// No description provided for @asstTargetRecap.
@@ -51218,6 +51218,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'all provided'**
   String get pdAttachAllProvided;
+
+  /// No description provided for @asstScreenIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity & address'**
+  String get asstScreenIdentity;
+
+  /// No description provided for @asstScreenSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Schooling'**
+  String get asstScreenSchooling;
+
+  /// No description provided for @asstScreenFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees & discounts'**
+  String get asstScreenFees;
+
+  /// No description provided for @asstScreenTitleIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you enrolling, and where do they live?'**
+  String get asstScreenTitleIdentity;
+
+  /// No description provided for @asstScreenTitleSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does the student come from, and into which class?'**
+  String get asstScreenTitleSchooling;
+
+  /// No description provided for @asstScreenHelpIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'As on the birth certificate. The first name, photo and address can wait.'**
+  String get asstScreenHelpIdentity;
+
+  /// No description provided for @asstScreenHelpSchooling.
+  ///
+  /// In en, this message translates to:
+  /// **'The previous year is optional. The requested class is required: it sets the headcount and the fee scale.'**
+  String get asstScreenHelpSchooling;
+
+  /// No description provided for @asstScreenHelpFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on the requested class, minus the discounts granted. Tell the parent before confirming.'**
+  String get asstScreenHelpFees;
+
+  /// No description provided for @asstOptionalFieldsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional fields can wait: without them, the record is marked “to complete”.'**
+  String get asstOptionalFieldsNote;
+
+  /// No description provided for @asstSchoolingOurs.
+  ///
+  /// In en, this message translates to:
+  /// **'Already with us'**
+  String get asstSchoolingOurs;
+
+  /// No description provided for @asstSchoolingOursHint.
+  ///
+  /// In en, this message translates to:
+  /// **'a former pupil of the school'**
+  String get asstSchoolingOursHint;
+
+  /// No description provided for @asstSchoolingElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'At another school'**
+  String get asstSchoolingElsewhere;
+
+  /// No description provided for @asstSchoolingElsewhereHint.
+  ///
+  /// In en, this message translates to:
+  /// **'transfer, with or without a report card'**
+  String get asstSchoolingElsewhereHint;
+
+  /// No description provided for @asstSchoolingFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First schooling'**
+  String get asstSchoolingFirst;
+
+  /// No description provided for @asstSchoolingFirstHint.
+  ///
+  /// In en, this message translates to:
+  /// **'no school before'**
+  String get asstSchoolingFirstHint;
+
+  /// No description provided for @asstSchoolingFirstDone.
+  ///
+  /// In en, this message translates to:
+  /// **'First schooling: nothing to fill in.'**
+  String get asstSchoolingFirstDone;
+
+  /// No description provided for @asstSchoolingToggleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Clicking the chosen option again cancels it.'**
+  String get asstSchoolingToggleNote;
+
+  /// No description provided for @asstSchoolingClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this choice'**
+  String get asstSchoolingClear;
+
+  /// No description provided for @asstCohortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find last year’s record'**
+  String get asstCohortTitle;
+
+  /// No description provided for @asstCohortHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Once attached, the pupil keeps their student number and history; their details fill in by themselves.'**
+  String get asstCohortHelp;
+
+  /// No description provided for @asstCohortAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach'**
+  String get asstCohortAttach;
+
+  /// No description provided for @asstCohortSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, post-name or student number'**
+  String get asstCohortSearchHint;
+
+  /// No description provided for @asstCohortTypeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least two letters of the name or student number.'**
+  String get asstCohortTypeMore;
+
+  /// No description provided for @asstCohortNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No pupil from last year matches.'**
+  String get asstCohortNone;
+
+  /// No description provided for @asstCohortBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'born {date}'**
+  String asstCohortBorn(String date);
+
+  /// No description provided for @asstCohortAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached to last year’s record'**
+  String get asstCohortAttached;
+
+  /// No description provided for @asstCohortAttachedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Their student number and history are kept. To undo this, delete the entry and start again.'**
+  String get asstCohortAttachedHint;
+
+  /// No description provided for @asstDupEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicate · you are entering {name}'**
+  String asstDupEyebrow(String name);
+
+  /// No description provided for @asstDupTitleOne.
+  ///
+  /// In en, this message translates to:
+  /// **'This pupil may already be registered'**
+  String get asstDupTitleOne;
+
+  /// No description provided for @asstDupTitleMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pupils look like this entry'**
+  String asstDupTitleMany(int count);
+
+  /// No description provided for @asstDupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before going on: enrolling the same pupil twice creates two student numbers and two invoices. Open the details to compare, and correct the existing record if needed.'**
+  String get asstDupBody;
+
+  /// No description provided for @asstDupExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing record'**
+  String get asstDupExisting;
+
+  /// No description provided for @asstDupYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entry'**
+  String get asstDupYours;
+
+  /// No description provided for @asstDupFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get asstDupFullName;
+
+  /// No description provided for @asstDupBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Born'**
+  String get asstDupBorn;
+
+  /// No description provided for @asstDupClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get asstDupClass;
+
+  /// No description provided for @asstDupGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get asstDupGuardian;
+
+  /// No description provided for @asstDupEnrolledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled on'**
+  String get asstDupEnrolledOn;
+
+  /// No description provided for @asstDupBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get asstDupBoy;
+
+  /// No description provided for @asstDupGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get asstDupGirl;
+
+  /// No description provided for @asstDupShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get asstDupShow;
+
+  /// No description provided for @asstDupHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get asstDupHide;
+
+  /// No description provided for @asstDupStatusEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get asstDupStatusEnrolled;
+
+  /// No description provided for @asstDupStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get asstDupStatusDraft;
+
+  /// No description provided for @asstDupStatusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get asstDupStatusSuspended;
+
+  /// No description provided for @asstDupStatusLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year’s pupil'**
+  String get asstDupStatusLastYear;
+
+  /// No description provided for @asstDupMatchCertain.
+  ///
+  /// In en, this message translates to:
+  /// **'same name, post-name, first name and date of birth'**
+  String get asstDupMatchCertain;
+
+  /// No description provided for @asstDupMatchProbable.
+  ///
+  /// In en, this message translates to:
+  /// **'same name, post-name and date of birth'**
+  String get asstDupMatchProbable;
+
+  /// No description provided for @asstDupMatchPossible.
+  ///
+  /// In en, this message translates to:
+  /// **'same name, post-name, first name'**
+  String get asstDupMatchPossible;
+
+  /// No description provided for @asstDupCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct this record'**
+  String get asstDupCorrect;
+
+  /// No description provided for @asstDupCorrectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the existing record ({matricule})'**
+  String asstDupCorrectTitle(String matricule);
+
+  /// No description provided for @asstDupSaveCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the correction'**
+  String get asstDupSaveCorrection;
+
+  /// No description provided for @asstDupCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction saved in their record.'**
+  String get asstDupCorrected;
+
+  /// No description provided for @asstDupCorrectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The correction was not saved. Try again.'**
+  String get asstDupCorrectFailed;
+
+  /// No description provided for @asstDupOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s them: open their record'**
+  String get asstDupOpen;
+
+  /// No description provided for @asstDupResume.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s them: resume this draft'**
+  String get asstDupResume;
+
+  /// No description provided for @asstDupAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s them: attach to their record'**
+  String get asstDupAttach;
+
+  /// No description provided for @asstDupBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the entry'**
+  String get asstDupBack;
+
+  /// No description provided for @asstDupNotSameOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the same pupil: continue'**
+  String get asstDupNotSameOne;
+
+  /// No description provided for @asstDupNotSameMany.
+  ///
+  /// In en, this message translates to:
+  /// **'None of these pupils: continue'**
+  String get asstDupNotSameMany;
+
+  /// No description provided for @asstDupAttachFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Attaching failed: their record is not on this tablet.'**
+  String get asstDupAttachFailed;
+
+  /// No description provided for @asstDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry'**
+  String get asstDiscard;
+
+  /// No description provided for @asstDiscardLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Not going on with this enrolment?'**
+  String get asstDiscardLead;
+
+  /// No description provided for @asstDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get asstDiscardTitle;
+
+  /// No description provided for @asstDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is removed from the list: identity, address, guardians and attachments. This cannot be undone.'**
+  String get asstDiscardBody;
+
+  /// No description provided for @asstDiscardNoBill.
+  ///
+  /// In en, this message translates to:
+  /// **'The pupil is not in the headcount yet: nothing is billed.'**
+  String get asstDiscardNoBill;
+
+  /// No description provided for @asstDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get asstDiscardConfirm;
+
+  /// No description provided for @asstDiscardKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the entry'**
+  String get asstDiscardKeep;
+
+  /// No description provided for @asstDiscardFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The entry could not be deleted. Try again.'**
+  String get asstDiscardFailed;
+
+  /// No description provided for @asstDoneSeeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'See their class'**
+  String get asstDoneSeeClass;
+
+  /// No description provided for @asstDoneSeeClassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'headcount, girls and boys'**
+  String get asstDoneSeeClassHint;
+
+  /// No description provided for @asstDoneAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'What next?'**
+  String get asstDoneAfter;
+
+  /// No description provided for @asstDoneSameClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrol a pupil in the same class'**
+  String get asstDoneSameClass;
+
+  /// No description provided for @asstDoneSameClassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'the level is already chosen'**
+  String get asstDoneSameClassHint;
+
+  /// No description provided for @asstSameClassBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Same class as {name}: {level}.'**
+  String asstSameClassBanner(String name, String level);
+
+  /// No description provided for @asstClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · {year}'**
+  String asstClassTitle(String level, String year);
+
+  /// No description provided for @asstClassHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pupils · {girls} girls · {boys} boys'**
+  String asstClassHeadcount(int count, int girls, int boys);
+
+  /// No description provided for @asstClassNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get asstClassNew;
+
+  /// No description provided for @asstClassSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a pupil'**
+  String get asstClassSearch;
+
+  /// No description provided for @asstClassNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No pupil matches.'**
+  String get asstClassNone;
+
+  /// No description provided for @asstClassClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get asstClassClose;
 }
 
 class _AppLocalizationsDelegate

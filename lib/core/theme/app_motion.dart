@@ -81,6 +81,18 @@ class AppMotion {
   /// Décalage entre deux cartes d'un récapitulatif (M7).
   static const Duration reviewStagger = Duration(milliseconds: 50);
 
+  /// Décalage entre deux résultats d'une recherche dans un assistant (v2.2
+  /// M8, « Déjà chez nous »).
+  static const Duration resultStagger = Duration(milliseconds: 40);
+
+  /// Décalage entre deux lignes d'une liste dans une fenêtre (v2.2 M12,
+  /// « Voir sa classe ») ; la cascade s'arrête à [rowCascadeCap] lignes.
+  static const Duration rowStagger = Duration(milliseconds: 28);
+  static const int rowCascadeCap = 12;
+
+  /// Un écran qui part vers la gauche avant le suivant (v2.2 M13).
+  static const Duration screenLeave = Duration(milliseconds: 320);
+
   /// La piste d'une frise et le rebond de sa pastille (M3, M10).
   static const Duration trackFill = Duration(milliseconds: 550);
 
@@ -178,6 +190,9 @@ class AppMotion {
   static const Curve alertCurve = Cubic(0.2, 0.8, 0.2, 1);
 
   static const Curve inCurve = Curves.easeInCubic;
+
+  /// Sortie d'écran, symétrique (v2.2 M13, cubic-bezier(.4,0,.6,1)).
+  static const Curve leaveCurve = Cubic(0.4, 0, 0.6, 1);
   static const Curve outCurve = Curves.easeOutCubic;
   static const Curve gentleOut = Curves.easeOut;
 

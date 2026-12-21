@@ -80,6 +80,9 @@ class EnrollmentAggregateRequest {
         'address': s.address,
         'schoolLevelId': e.schoolLevelId,
         'schoolLevelGroupId': e.schoolLevelGroupId,
+        // v2.2 (contrat §4c) : lève POSSIBLE_DUPLICATE_STUDENT, jamais
+        // DUPLICATE_STUDENT ; omis tant que rien n'a été écarté.
+        'confirmedNotDuplicate': ?e.confirmedNotDuplicate,
       },
       'parents': command.parents
           .map(

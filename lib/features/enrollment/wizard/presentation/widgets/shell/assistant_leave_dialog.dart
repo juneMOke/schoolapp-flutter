@@ -14,6 +14,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// d'enregistrement, ou rien de gardé.
 enum AssistantLeaveTone { kept, saving, lost }
 
+/// La réponse à la fenêtre de sortie : rester, quitter, ou (v2.2, R17)
+/// supprimer la saisie.
+enum AssistantLeaveChoice { stay, leave, discard }
+
 /// Le dossier tel qu'on le quitte : la carte récapitulative de la fenêtre.
 class AssistantLeaveSummary {
   final String initials;
@@ -52,14 +56,14 @@ class AssistantLeaveDialog extends StatelessWidget {
     this.saveFailed = false,
   });
 
-  static Future<bool> show(
+  static Future<AssistantLeaveChoice> show(
     BuildContext context, {
     required AssistantLeaveTone tone,
     required AssistantLeaveSummary summary,
     List<String> lost = const [],
     bool saveFailed = false,
   }) async =>
-      await EteeloCardDialog.show<bool>(
+      await EteeloCardDialog.show<AssistantLeaveChoice>(
         context,
         AssistantLeaveDialog(
           tone: tone,
@@ -68,12 +72,14 @@ class AssistantLeaveDialog extends StatelessWidget {
           saveFailed: saveFailed,
         ),
       ) ??
-      false;
+      AssistantLeaveChoice.stay;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    void close(bool leave) => Navigator.of(context).pop(leave);
+    void close(bool leave) => Navigator.of(
+      context,
+    ).pop(leave ? AssistantLeaveChoice.leave : AssistantLeaveChoice.stay);
     final (Color ink, IconData glyph) = switch (tone) {
       AssistantLeaveTone.kept => (
         AppColors.success,
@@ -172,6 +178,30 @@ class AssistantLeaveDialog extends StatelessWidget {
                 icon: Icons.people_outline_rounded,
                 tint: AppColors.asstStepTarget,
                 child: Text(l10n.asstLeaveHeadcount, style: text),
+              ),
+            ),
+            // R17 : chaque variante propose aussi de supprimer la saisie.
+            cascade(
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: AppSpacing.xs,
+                children: [
+                  Text(
+                    l10n.asstDiscardLead,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.error,
+                    ),
+                    onPressed: () =>
+                        Navigator.of(context).pop(AssistantLeaveChoice.discard),
+                    icon: const Icon(Icons.delete_outline_rounded),
+                    label: Text(l10n.asstDiscard),
+                  ),
+                ],
               ),
             ),
           ],

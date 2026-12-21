@@ -32557,7 +32557,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String asstStepEyebrow(int n, String step) {
-    return 'Step $n of 8 · $step';
+    return 'Step $n of 6 · $step';
   }
 
   @override
@@ -33071,7 +33071,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String asstStepEyebrowOptional(int n, String step) {
-    return 'Step $n of 8 · $step · optional';
+    return 'Step $n of 6 · $step · optional';
   }
 
   @override
@@ -33966,4 +33966,277 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdAttachAllProvided => 'all provided';
+
+  @override
+  String get asstScreenIdentity => 'Identity & address';
+
+  @override
+  String get asstScreenSchooling => 'Schooling';
+
+  @override
+  String get asstScreenFees => 'Fees & discounts';
+
+  @override
+  String get asstScreenTitleIdentity =>
+      'Who are you enrolling, and where do they live?';
+
+  @override
+  String get asstScreenTitleSchooling =>
+      'Where does the student come from, and into which class?';
+
+  @override
+  String get asstScreenHelpIdentity =>
+      'As on the birth certificate. The first name, photo and address can wait.';
+
+  @override
+  String get asstScreenHelpSchooling =>
+      'The previous year is optional. The requested class is required: it sets the headcount and the fee scale.';
+
+  @override
+  String get asstScreenHelpFees =>
+      'Based on the requested class, minus the discounts granted. Tell the parent before confirming.';
+
+  @override
+  String get asstOptionalFieldsNote =>
+      'Optional fields can wait: without them, the record is marked “to complete”.';
+
+  @override
+  String get asstSchoolingOurs => 'Already with us';
+
+  @override
+  String get asstSchoolingOursHint => 'a former pupil of the school';
+
+  @override
+  String get asstSchoolingElsewhere => 'At another school';
+
+  @override
+  String get asstSchoolingElsewhereHint =>
+      'transfer, with or without a report card';
+
+  @override
+  String get asstSchoolingFirst => 'First schooling';
+
+  @override
+  String get asstSchoolingFirstHint => 'no school before';
+
+  @override
+  String get asstSchoolingFirstDone => 'First schooling: nothing to fill in.';
+
+  @override
+  String get asstSchoolingToggleNote =>
+      'Clicking the chosen option again cancels it.';
+
+  @override
+  String get asstSchoolingClear => 'Clear this choice';
+
+  @override
+  String get asstCohortTitle => 'Find last year’s record';
+
+  @override
+  String get asstCohortHelp =>
+      'Once attached, the pupil keeps their student number and history; their details fill in by themselves.';
+
+  @override
+  String get asstCohortAttach => 'Attach';
+
+  @override
+  String get asstCohortSearchHint => 'Name, post-name or student number';
+
+  @override
+  String get asstCohortTypeMore =>
+      'Type at least two letters of the name or student number.';
+
+  @override
+  String get asstCohortNone => 'No pupil from last year matches.';
+
+  @override
+  String asstCohortBorn(String date) {
+    return 'born $date';
+  }
+
+  @override
+  String get asstCohortAttached => 'Attached to last year’s record';
+
+  @override
+  String get asstCohortAttachedHint =>
+      'Their student number and history are kept. To undo this, delete the entry and start again.';
+
+  @override
+  String asstDupEyebrow(String name) {
+    return 'Possible duplicate · you are entering $name';
+  }
+
+  @override
+  String get asstDupTitleOne => 'This pupil may already be registered';
+
+  @override
+  String asstDupTitleMany(int count) {
+    return '$count pupils look like this entry';
+  }
+
+  @override
+  String get asstDupBody =>
+      'Check before going on: enrolling the same pupil twice creates two student numbers and two invoices. Open the details to compare, and correct the existing record if needed.';
+
+  @override
+  String get asstDupExisting => 'Existing record';
+
+  @override
+  String get asstDupYours => 'Your entry';
+
+  @override
+  String get asstDupFullName => 'Full name';
+
+  @override
+  String get asstDupBorn => 'Born';
+
+  @override
+  String get asstDupClass => 'Class';
+
+  @override
+  String get asstDupGuardian => 'Guardian';
+
+  @override
+  String get asstDupEnrolledOn => 'Enrolled on';
+
+  @override
+  String get asstDupBoy => 'Boy';
+
+  @override
+  String get asstDupGirl => 'Girl';
+
+  @override
+  String get asstDupShow => 'Compare';
+
+  @override
+  String get asstDupHide => 'Hide';
+
+  @override
+  String get asstDupStatusEnrolled => 'Enrolled';
+
+  @override
+  String get asstDupStatusDraft => 'Draft';
+
+  @override
+  String get asstDupStatusSuspended => 'Deactivated';
+
+  @override
+  String get asstDupStatusLastYear => 'Last year’s pupil';
+
+  @override
+  String get asstDupMatchCertain =>
+      'same name, post-name, first name and date of birth';
+
+  @override
+  String get asstDupMatchProbable => 'same name, post-name and date of birth';
+
+  @override
+  String get asstDupMatchPossible => 'same name, post-name, first name';
+
+  @override
+  String get asstDupCorrect => 'Correct this record';
+
+  @override
+  String asstDupCorrectTitle(String matricule) {
+    return 'Correct the existing record ($matricule)';
+  }
+
+  @override
+  String get asstDupSaveCorrection => 'Save the correction';
+
+  @override
+  String get asstDupCorrected => 'Correction saved in their record.';
+
+  @override
+  String get asstDupCorrectFailed => 'The correction was not saved. Try again.';
+
+  @override
+  String get asstDupOpen => 'That’s them: open their record';
+
+  @override
+  String get asstDupResume => 'That’s them: resume this draft';
+
+  @override
+  String get asstDupAttach => 'That’s them: attach to their record';
+
+  @override
+  String get asstDupBack => 'Back to the entry';
+
+  @override
+  String get asstDupNotSameOne => 'Not the same pupil: continue';
+
+  @override
+  String get asstDupNotSameMany => 'None of these pupils: continue';
+
+  @override
+  String get asstDupAttachFailed =>
+      'Attaching failed: their record is not on this tablet.';
+
+  @override
+  String get asstDiscard => 'Delete this entry';
+
+  @override
+  String get asstDiscardLead => 'Not going on with this enrolment?';
+
+  @override
+  String get asstDiscardTitle => 'Delete this entry?';
+
+  @override
+  String get asstDiscardBody =>
+      'The draft is removed from the list: identity, address, guardians and attachments. This cannot be undone.';
+
+  @override
+  String get asstDiscardNoBill =>
+      'The pupil is not in the headcount yet: nothing is billed.';
+
+  @override
+  String get asstDiscardConfirm => 'Delete for good';
+
+  @override
+  String get asstDiscardKeep => 'Keep the entry';
+
+  @override
+  String get asstDiscardFailed => 'The entry could not be deleted. Try again.';
+
+  @override
+  String get asstDoneSeeClass => 'See their class';
+
+  @override
+  String get asstDoneSeeClassHint => 'headcount, girls and boys';
+
+  @override
+  String get asstDoneAfter => 'What next?';
+
+  @override
+  String get asstDoneSameClass => 'Enrol a pupil in the same class';
+
+  @override
+  String get asstDoneSameClassHint => 'the level is already chosen';
+
+  @override
+  String asstSameClassBanner(String name, String level) {
+    return 'Same class as $name: $level.';
+  }
+
+  @override
+  String asstClassTitle(String level, String year) {
+    return '$level · $year';
+  }
+
+  @override
+  String asstClassHeadcount(int count, int girls, int boys) {
+    return '$count pupils · $girls girls · $boys boys';
+  }
+
+  @override
+  String get asstClassNew => 'New';
+
+  @override
+  String get asstClassSearch => 'Find a pupil';
+
+  @override
+  String get asstClassNone => 'No pupil matches.';
+
+  @override
+  String get asstClassClose => 'Close';
 }

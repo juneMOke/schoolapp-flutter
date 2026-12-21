@@ -142,11 +142,24 @@ enum PreviousSchooling {
   /// Pas encore répondu.
   unknown,
 
-  /// « Il était dans une autre école (ou déjà chez nous) ».
+  /// « Dans une autre école » (transfert).
   elsewhere,
+
+  /// v2.2 (R8) : « Déjà chez nous » — son dossier de l'an dernier est
+  /// rattaché ; l'année précédente se remplit depuis la cohorte N-1, et se
+  /// range comme une autre école (`former_student` en plus).
+  ourSchool,
 
   /// « C'est sa première école » : rien d'autre à remplir.
   firstSchool,
+}
+
+extension PreviousSchoolingX on PreviousSchooling {
+  /// Une école l'an dernier, dont les champs se rangent (autre école ou
+  /// chez nous).
+  bool get carriesDetails =>
+      this == PreviousSchooling.elsewhere ||
+      this == PreviousSchooling.ourSchool;
 }
 
 class AssistantPreviousYear extends Equatable {
@@ -178,8 +191,7 @@ class AssistantPreviousYear extends Equatable {
   });
 
   /// Les valeurs que lit la complétude (`DossierCompletenessInput`).
-  List<Object?> get completenessValues =>
-      schooling == PreviousSchooling.elsewhere
+  List<Object?> get completenessValues => schooling.carriesDetails
       ? [
           schoolName,
           academicYear,
@@ -193,7 +205,7 @@ class AssistantPreviousYear extends Equatable {
 
   bool get isBlank =>
       schooling == PreviousSchooling.unknown ||
-      (schooling == PreviousSchooling.elsewhere &&
+      (schooling.carriesDetails &&
           !completenessValues.any(
             (v) => v != null && (v is! String || v.trim().isNotEmpty),
           ));

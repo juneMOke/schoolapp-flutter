@@ -255,7 +255,8 @@ const TableSchema enrollmentsTable = TableSchema(
       confirmed_by_id TEXT,
       confirmed_by_name TEXT,
       dossier_pending_sections TEXT,
-      dossier_saved_at INTEGER
+      dossier_saved_at INTEGER,
+      confirmed_not_duplicate INTEGER NOT NULL DEFAULT 0
     )
   ''',
   createIndexSql: [

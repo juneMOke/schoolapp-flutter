@@ -1,5 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/domain/repositories/dossier_repository.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/probe_enrollment_duplicates_use_case.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_duplicate_port.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/core/storage/encrypted_blob/encrypted_blob_store.dart';
@@ -44,6 +47,12 @@ void registerEnrollmentAssistant(GetIt getIt) {
       reactivate: getIt<ReactivateStudentsUseCase>(),
       suspension: getIt<LoadEnrollmentSuspensionUseCase>(),
       purge: getIt<EnrollmentDraftPurgeDao>(),
+    ),
+  );
+  getIt.registerLazySingleton<AssistantDuplicatePort>(
+    () => AssistantDuplicatePort(
+      probe: getIt<ProbeEnrollmentDuplicatesUseCase>(),
+      dossier: getIt<DossierRepository>(),
     ),
   );
   getIt.registerFactory<AssistantCubit>(

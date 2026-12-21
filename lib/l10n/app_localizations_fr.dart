@@ -32772,7 +32772,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String asstStepEyebrow(int n, String step) {
-    return 'Étape $n sur 8 · $step';
+    return 'Étape $n sur 6 · $step';
   }
 
   @override
@@ -33290,7 +33290,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String asstStepEyebrowOptional(int n, String step) {
-    return 'Étape $n sur 8 · $step · facultative';
+    return 'Étape $n sur 6 · $step · facultative';
   }
 
   @override
@@ -34208,4 +34208,279 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pdAttachAllProvided => 'toutes fournies';
+
+  @override
+  String get asstScreenIdentity => 'Identité & adresse';
+
+  @override
+  String get asstScreenSchooling => 'Scolarité';
+
+  @override
+  String get asstScreenFees => 'Frais & réductions';
+
+  @override
+  String get asstScreenTitleIdentity =>
+      'Qui inscrivez-vous, et où habite-t-il ?';
+
+  @override
+  String get asstScreenTitleSchooling =>
+      'D’où vient l’élève, et dans quelle classe ?';
+
+  @override
+  String get asstScreenHelpIdentity =>
+      'Comme sur l’acte de naissance. Le prénom, la photo et l’adresse peuvent attendre.';
+
+  @override
+  String get asstScreenHelpSchooling =>
+      'L’année précédente est facultative. La classe demandée est obligatoire : elle fixe l’effectif et le barème des frais.';
+
+  @override
+  String get asstScreenHelpFees =>
+      'D’après la classe demandée, moins les réductions accordées. À annoncer au parent avant de confirmer.';
+
+  @override
+  String get asstOptionalFieldsNote =>
+      'Les champs facultatifs peuvent attendre : sans eux, le dossier est marqué « à compléter ».';
+
+  @override
+  String get asstSchoolingOurs => 'Déjà chez nous';
+
+  @override
+  String get asstSchoolingOursHint => 'ancien élève de l’école';
+
+  @override
+  String get asstSchoolingElsewhere => 'Dans une autre école';
+
+  @override
+  String get asstSchoolingElsewhereHint => 'transfert, avec ou sans bulletin';
+
+  @override
+  String get asstSchoolingFirst => 'Première scolarisation';
+
+  @override
+  String get asstSchoolingFirstHint => 'aucune école avant';
+
+  @override
+  String get asstSchoolingFirstDone =>
+      'Première scolarisation : aucune information à saisir.';
+
+  @override
+  String get asstSchoolingToggleNote =>
+      'Un nouveau clic sur le choix retenu l’annule.';
+
+  @override
+  String get asstSchoolingClear => 'Effacer ce choix';
+
+  @override
+  String get asstCohortTitle => 'Retrouvez son dossier de l’an dernier';
+
+  @override
+  String get asstCohortHelp =>
+      'Rattaché, l’élève garde son matricule et son historique ; ses informations se remplissent d’elles-mêmes.';
+
+  @override
+  String get asstCohortAttach => 'Rattacher';
+
+  @override
+  String get asstCohortSearchHint => 'Nom, post-nom ou matricule';
+
+  @override
+  String get asstCohortTypeMore =>
+      'Tapez au moins deux lettres du nom ou du matricule.';
+
+  @override
+  String get asstCohortNone => 'Aucun élève de l’an dernier ne correspond.';
+
+  @override
+  String asstCohortBorn(String date) {
+    return 'né(e) le $date';
+  }
+
+  @override
+  String get asstCohortAttached => 'Rattaché à son dossier de l’an dernier';
+
+  @override
+  String get asstCohortAttachedHint =>
+      'Son matricule et son historique sont conservés. Pour défaire ce rattachement, supprimez la saisie et recommencez.';
+
+  @override
+  String asstDupEyebrow(String name) {
+    return 'Doublon possible · vous saisissez $name';
+  }
+
+  @override
+  String get asstDupTitleOne => 'Cet élève est peut-être déjà enregistré';
+
+  @override
+  String asstDupTitleMany(int count) {
+    return '$count élèves ressemblent à cette saisie';
+  }
+
+  @override
+  String get asstDupBody =>
+      'Vérifiez avant de continuer : inscrire deux fois le même élève crée deux matricules et deux factures. Ouvrez le détail pour comparer, et corrigez le dossier existant si besoin.';
+
+  @override
+  String get asstDupExisting => 'Dossier existant';
+
+  @override
+  String get asstDupYours => 'Votre saisie';
+
+  @override
+  String get asstDupFullName => 'Nom complet';
+
+  @override
+  String get asstDupBorn => 'Né(e) le';
+
+  @override
+  String get asstDupClass => 'Classe';
+
+  @override
+  String get asstDupGuardian => 'Tuteur';
+
+  @override
+  String get asstDupEnrolledOn => 'Inscrit le';
+
+  @override
+  String get asstDupBoy => 'Garçon';
+
+  @override
+  String get asstDupGirl => 'Fille';
+
+  @override
+  String get asstDupShow => 'Comparer';
+
+  @override
+  String get asstDupHide => 'Masquer';
+
+  @override
+  String get asstDupStatusEnrolled => 'Inscrit';
+
+  @override
+  String get asstDupStatusDraft => 'Brouillon';
+
+  @override
+  String get asstDupStatusSuspended => 'Désactivé';
+
+  @override
+  String get asstDupStatusLastYear => 'Élève de l’an dernier';
+
+  @override
+  String get asstDupMatchCertain =>
+      'même nom, post-nom, prénom et date de naissance';
+
+  @override
+  String get asstDupMatchProbable => 'même nom, post-nom et date de naissance';
+
+  @override
+  String get asstDupMatchPossible => 'même nom, post-nom, prénom';
+
+  @override
+  String get asstDupCorrect => 'Corriger ce dossier';
+
+  @override
+  String asstDupCorrectTitle(String matricule) {
+    return 'Corriger le dossier existant ($matricule)';
+  }
+
+  @override
+  String get asstDupSaveCorrection => 'Enregistrer la correction';
+
+  @override
+  String get asstDupCorrected => 'Correction enregistrée dans son dossier.';
+
+  @override
+  String get asstDupCorrectFailed =>
+      'La correction n’a pas été enregistrée. Réessayez.';
+
+  @override
+  String get asstDupOpen => 'C’est lui : ouvrir son dossier';
+
+  @override
+  String get asstDupResume => 'C’est lui : reprendre ce brouillon';
+
+  @override
+  String get asstDupAttach => 'C’est lui : rattacher à son dossier';
+
+  @override
+  String get asstDupBack => 'Revenir à la saisie';
+
+  @override
+  String get asstDupNotSameOne => 'Ce n’est pas le même élève : continuer';
+
+  @override
+  String get asstDupNotSameMany => 'Aucun de ces élèves : continuer';
+
+  @override
+  String get asstDupAttachFailed =>
+      'Le rattachement a échoué : son dossier n’est pas sur cette tablette.';
+
+  @override
+  String get asstDiscard => 'Supprimer la saisie';
+
+  @override
+  String get asstDiscardLead => 'Vous ne poursuivrez pas cette inscription ?';
+
+  @override
+  String get asstDiscardTitle => 'Supprimer cette saisie ?';
+
+  @override
+  String get asstDiscardBody =>
+      'Le brouillon est effacé de la liste : identité, adresse, tuteurs et pièces jointes. Ce geste ne peut pas être annulé.';
+
+  @override
+  String get asstDiscardNoBill =>
+      'L’élève n’est pas encore dans l’effectif : rien n’est facturé.';
+
+  @override
+  String get asstDiscardConfirm => 'Supprimer définitivement';
+
+  @override
+  String get asstDiscardKeep => 'Garder la saisie';
+
+  @override
+  String get asstDiscardFailed =>
+      'La saisie n’a pas pu être supprimée. Réessayez.';
+
+  @override
+  String get asstDoneSeeClass => 'Voir sa classe';
+
+  @override
+  String get asstDoneSeeClassHint => 'effectif, filles et garçons';
+
+  @override
+  String get asstDoneAfter => 'Et après ?';
+
+  @override
+  String get asstDoneSameClass => 'Inscrire un élève dans la même classe';
+
+  @override
+  String get asstDoneSameClassHint => 'le niveau est déjà choisi';
+
+  @override
+  String asstSameClassBanner(String name, String level) {
+    return 'Même classe que $name : $level.';
+  }
+
+  @override
+  String asstClassTitle(String level, String year) {
+    return '$level · $year';
+  }
+
+  @override
+  String asstClassHeadcount(int count, int girls, int boys) {
+    return '$count élèves · $girls filles · $boys garçons';
+  }
+
+  @override
+  String get asstClassNew => 'Nouveau';
+
+  @override
+  String get asstClassSearch => 'Chercher un élève';
+
+  @override
+  String get asstClassNone => 'Aucun élève ne correspond.';
+
+  @override
+  String get asstClassClose => 'Fermer';
 }

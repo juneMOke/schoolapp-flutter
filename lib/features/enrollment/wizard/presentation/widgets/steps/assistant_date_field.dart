@@ -19,8 +19,8 @@ class AssistantDateField extends StatefulWidget {
   final bool unknown;
   final ValueChanged<bool>? onUnknownChanged;
 
-  /// Faux : la date est facultative (dossier v2.2, R16) — pas d'astérisque,
-  /// « facultatif » sous `FieldRequirementTags`.
+  /// Faux : la date est facultative (assistant v2.2 R2, dossier v2.2 R16) —
+  /// pas d'astérisque, « facultatif » sous `FieldRequirementTags`.
   final bool requiredField;
 
   const AssistantDateField({

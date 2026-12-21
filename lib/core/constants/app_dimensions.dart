@@ -2707,6 +2707,9 @@ class AppDimensions {
   /// bloc (M7, M10, M11), anneau de confirmation élargi ×1,9 (M10).
   static const asstStepSlide = 28.0;
 
+  /// Course de l'écran de fin qui part vers la gauche (v2.2 M13).
+  static const asstDoneLeaveShift = 48.0;
+
   /// Frise : la pastille rebondit depuis 40 % de sa taille (M3).
   static const asstStepPopFrom = 0.4;
 
@@ -2724,6 +2727,10 @@ class AppDimensions {
 
   /// Vérifier : hauteur visible des pastilles « Modifier » / « Compléter ».
   static const asstReviewPillHeight = 32.0;
+
+  /// v2.2 : tuile d'icône d'une section dans un écran, et son glyphe.
+  static const asstSectionTile = 36.0;
+  static const asstSectionGlyph = 18.0;
 
   /// Largeur d'une colonne d'étape (pastille + libellé) au poste.
   static const asstStepColumn = 90.0;
