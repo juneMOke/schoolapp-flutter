@@ -15676,6 +15676,8 @@
   "asstDoneSeeClassHint": "headcount, girls and boys",
   "asstDoneAfter": "What next?",
   "asstDoneSameClass": "Enrol a pupil in the same class",
+  "asstDoneSameClassChosen": "{level} already chosen",
+  "@asstDoneSameClassChosen": {"placeholders": {"level": {"type": "String"}}},
   "asstDoneSameClassHint": "the level is already chosen",
   "asstSameClassBanner": "Same class as {name}: {level}.",
   "@asstSameClassBanner": {"placeholders": {"name": {"type": "String"}, "level": {"type": "String"}}},

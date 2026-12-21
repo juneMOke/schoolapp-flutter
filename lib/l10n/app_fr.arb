@@ -15729,6 +15729,8 @@
   "asstDoneSeeClassHint": "effectif, filles et garçons",
   "asstDoneAfter": "Et après ?",
   "asstDoneSameClass": "Inscrire un élève dans la même classe",
+  "asstDoneSameClassChosen": "{level} déjà choisie",
+  "@asstDoneSameClassChosen": {"placeholders": {"level": {"type": "String"}}},
   "asstDoneSameClassHint": "le niveau est déjà choisi",
   "asstSameClassBanner": "Même classe que {name} : {level}.",
   "@asstSameClassBanner": {"placeholders": {"name": {"type": "String"}, "level": {"type": "String"}}},

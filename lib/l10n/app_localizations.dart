@@ -51681,6 +51681,12 @@ abstract class AppLocalizations {
   /// **'Enrol a pupil in the same class'**
   String get asstDoneSameClass;
 
+  /// No description provided for @asstDoneSameClassChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} already chosen'**
+  String asstDoneSameClassChosen(String level);
+
   /// No description provided for @asstDoneSameClassHint.
   ///
   /// In en, this message translates to:

@@ -34471,6 +34471,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstDoneSameClass => 'Inscrire un élève dans la même classe';
 
   @override
+  String asstDoneSameClassChosen(String level) {
+    return '$level déjà choisie';
+  }
+
+  @override
   String get asstDoneSameClassHint => 'le niveau est déjà choisi';
 
   @override

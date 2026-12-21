@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/success/assistant_done_leave.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
@@ -19,6 +20,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assis
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_success_parts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/success/assistant_done_action.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
@@ -69,6 +71,7 @@ class AssistantSuccessView extends StatelessWidget {
                 ? l10n.asstDoneOpenHint
                 : l10n.asstDoneOpenHintToComplete,
             primary: true,
+            window: true,
             onTap: () =>
                 AssistantDossierEntry.openOver(context, state.enrollmentId),
           ),
@@ -76,6 +79,7 @@ class AssistantSuccessView extends StatelessWidget {
             icon: Icons.print_outlined,
             title: l10n.asstDonePrint,
             hint: synced ? l10n.asstDonePrintHint : l10n.asstDonePrintWaiting,
+            window: true,
             // La fiche est composée par le serveur : il doit connaître le
             // dossier (matricule reçu).
             onTap: !synced || yearId == null
@@ -89,7 +93,11 @@ class AssistantSuccessView extends StatelessWidget {
           AssistantDoneAction(
             icon: Icons.groups_outlined,
             title: l10n.asstDoneSeeClass,
-            hint: l10n.asstDoneSeeClassHint,
+            hint: [
+              texts.levelName,
+              state.academicYearName,
+            ].whereType<String>().join(' · '),
+            window: true,
             onTap: levelId == null
                 ? null
                 : () => AssistantClassDialog.show(
@@ -108,7 +116,10 @@ class AssistantSuccessView extends StatelessWidget {
           AssistantDoneAction(
             icon: Icons.group_add_outlined,
             title: l10n.asstDoneSameClass,
-            hint: l10n.asstDoneSameClassHint,
+            hint: texts.levelName == null
+                ? l10n.asstDoneSameClassHint
+                : l10n.asstDoneSameClassChosen(texts.levelName!),
+            onward: true,
             onTap: levelId == null
                 ? null
                 : () => restart(
@@ -125,6 +136,7 @@ class AssistantSuccessView extends StatelessWidget {
             icon: Icons.person_add_alt_outlined,
             title: l10n.asstDoneNew,
             hint: l10n.asstDoneNewHint,
+            onward: true,
             onTap: () => restart(AssistantLaunch(session: session())),
           ),
         ];
@@ -147,95 +159,95 @@ class AssistantSuccessView extends StatelessWidget {
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: AppDimensions.asstCardMaxWidth,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AssistantDoneHero(
-                          name: texts.displayName,
-                          matricule: state.matricule,
-                          matriculeStatus: state.matriculeStatus,
-                          level: [
-                            texts.levelName,
-                            state.academicYearName,
-                          ].whereType<String>().join(' · '),
-                          status: [
-                            preview.gaps.isEmpty
-                                ? l10n.asstDoneComplete
-                                : l10n.asstDoneToComplete(texts.gapList()),
-                            // R5 : un geste de réactivation qui n'a pas pu
-                            // s'écrire se refait depuis le dossier.
-                            if (state.returning.attached != null &&
-                                state.returning.failure != null)
-                              l10n.asstReturningReactivationFailed,
-                          ].join(' '),
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
-                        WizardFieldsGrid(
-                          maxColumns: 2,
-                          fields: [
-                            for (final (i, a) in actions.indexed)
-                              WizardGridField(
-                                AssistantRise(
-                                  delay:
-                                      AppMotion.doneActions +
-                                      AppMotion.stagger * i,
-                                  child: a,
+                  child: WizardFieldsGridScope(
+                    threeColumnMin: AppBreakpoints.asstDoneThreeColMin,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: AppDimensions.asstCardMaxWidth,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          AssistantDoneHero(
+                            name: texts.displayName,
+                            matricule: state.matricule,
+                            matriculeStatus: state.matriculeStatus,
+                            level: [
+                              texts.levelName,
+                              state.academicYearName,
+                            ].whereType<String>().join(' · '),
+                            status: [
+                              preview.gaps.isEmpty
+                                  ? l10n.asstDoneComplete
+                                  : l10n.asstDoneToComplete(texts.gapList()),
+                              // R5 : un geste de réactivation qui n'a pas pu
+                              // s'écrire se refait depuis le dossier.
+                              if (state.returning.attached != null &&
+                                  state.returning.failure != null)
+                                l10n.asstReturningReactivationFailed,
+                            ].join(' '),
+                          ),
+                          const SizedBox(height: AppSpacing.lg),
+                          WizardFieldsGrid(
+                            maxColumns: 3,
+                            fields: [
+                              for (final (i, a) in actions.indexed)
+                                WizardGridField(
+                                  AssistantRise(
+                                    delay:
+                                        AppMotion.doneActions +
+                                        AppMotion.stagger * i,
+                                    child: a,
+                                  ),
                                 ),
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
-                        AssistantRise(
-                          delay:
-                              AppMotion.doneActions +
-                              AppMotion.stagger * actions.length,
-                          child: Text(
-                            l10n.asstDoneAfter,
-                            style: AppTypography.labelLarge.copyWith(
-                              color: AppColors.textSecondary,
+                            ],
+                          ),
+                          const SizedBox(height: AppSpacing.lg),
+                          AssistantRise(
+                            delay:
+                                AppMotion.doneActions +
+                                AppMotion.stagger * actions.length,
+                            child: AssistantDoneAfterHeading(
+                              label: l10n.asstDoneAfter,
                             ),
                           ),
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                        WizardFieldsGrid(
-                          maxColumns: 2,
-                          fields: [
-                            for (final (i, a) in after.indexed)
-                              WizardGridField(
-                                AssistantRise(
-                                  delay:
-                                      AppMotion.doneActions +
-                                      AppMotion.stagger *
-                                          (actions.length + 1 + i),
-                                  child: a,
+                          const SizedBox(height: AppSpacing.sm),
+                          WizardFieldsGrid(
+                            maxColumns: 3,
+                            fields: [
+                              for (final (i, a) in after.indexed)
+                                WizardGridField(
+                                  AssistantRise(
+                                    delay:
+                                        AppMotion.doneActions +
+                                        AppMotion.stagger *
+                                            (actions.length + 1 + i),
+                                    child: a,
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: AppSpacing.lg),
+                          Center(
+                            child: TextButton(
+                              onPressed: onExit,
+                              style: TextButton.styleFrom(
+                                minimumSize: const Size(
+                                  0,
+                                  AppDimensions.minTouchTarget,
                                 ),
                               ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
-                        Center(
-                          child: TextButton(
-                            onPressed: onExit,
-                            style: TextButton.styleFrom(
-                              minimumSize: const Size(
-                                0,
-                                AppDimensions.minTouchTarget,
-                              ),
-                            ),
-                            child: Text(
-                              l10n.asstDoneBack,
-                              style: AppTypography.labelLarge.copyWith(
-                                color: AppColors.bleuProfond,
-                                fontWeight: FontWeight.w700,
+                              child: Text(
+                                l10n.asstDoneBack,
+                                style: AppTypography.labelLarge.copyWith(
+                                  color: AppColors.bleuProfond,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

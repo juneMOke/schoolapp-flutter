@@ -136,6 +136,11 @@ class AppBreakpoints {
   static const double treasuryPeriodSideBySideMin = 1140.0;
   static const double formGridThreeColMin = 880.0;
 
+  /// Écran de fin de l'assistant (v2.2, R16) : les trois actions et les
+  /// trois suites tiennent sur une ligne dès cette largeur de carte (la
+  /// carte plafonne à 820, la grille des champs n'y passerait jamais à 3).
+  static const double asstDoneThreeColMin = 640.0;
+
   /// Assistant d'inscription v2 : trois colonnes dès 640 dp de champs (la
   /// carte est plus étroite, la maquette aligne nom / post-nom / prénom).
   static const double asstFormGridThreeColMin = 640.0;
