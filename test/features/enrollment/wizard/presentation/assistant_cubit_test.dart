@@ -413,6 +413,31 @@ void main() {
       );
     });
   });
+
+  test('R18 : une écriture échouée est quand même effacée', () {
+    fakeAsync((async) {
+      when(
+        () => writer.write(
+          target: any(named: 'target'),
+          form: any(named: 'form'),
+          passedStage: any(named: 'passedStage'),
+        ),
+      ).thenAnswer((_) async => const Left(StorageFailure('disque')));
+      final cubit = build();
+      cubit.start(const AssistantLaunch(), _year);
+      async.flushMicrotasks();
+      cubit.updateIdentity(_complete);
+      async.elapse(const Duration(seconds: 1));
+      expect(cubit.state.draftExists, isFalse);
+      final erased = <String>[];
+      cubit.discardWith((id) async {
+        erased.add(id);
+        return true;
+      });
+      async.flushMicrotasks();
+      expect(erased, ['e1']);
+    });
+  });
 }
 
 LocalEnrollmentDetail _detail({

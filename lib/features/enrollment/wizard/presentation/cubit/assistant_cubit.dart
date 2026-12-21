@@ -292,7 +292,7 @@ class AssistantCubit extends Cubit<AssistantState>
   bool _discarded = false;
 
   /// R18 « Supprimer définitivement » : les écritures s'arrêtent, celle qui
-  /// tourne finit, puis [discard] efface le brouillon s'il existe. Rend
+  /// tourne finit, puis [discard] efface ce qui existe du brouillon. Rend
   /// `true` quand il n'en reste rien.
   Future<bool> discardWith(
     Future<bool> Function(String enrollmentId) discard,
@@ -303,7 +303,10 @@ class AssistantCubit extends Cubit<AssistantState>
     while (_inFlight != null) {
       await _inFlight;
     }
-    if (!state.draftExists) return true;
+    // Même sans écriture réussie, une écriture échouée a pu laisser l'élève
+    // ou ses pièces sur l'appareil : on demande toujours l'effacement, qui ne
+    // fait rien quand il n'y a rien (et rend alors « effacé »).
+    if (state.enrollmentId.isEmpty) return true;
     final ok = await discard(state.enrollmentId);
     if (!ok) _discarded = false;
     return ok;
