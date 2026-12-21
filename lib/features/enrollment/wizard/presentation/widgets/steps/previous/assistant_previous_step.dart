@@ -1,20 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_choice_card.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_search.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_parts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_previous_fields.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Écran 2 · Année précédente (facultative, R8) : « Déjà chez nous » (son
@@ -148,7 +145,12 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
                 ),
               ),
               PreviousSchooling.elsewhere => AssistantRise(
-                child: _fields(l10n, state),
+                child: AssistantPreviousFields(
+                  state: state,
+                  school: _school,
+                  rate: _rate,
+                  rank: _rank,
+                ),
               ),
               PreviousSchooling.ourSchool =>
                 locked
@@ -161,116 +163,6 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
           ],
         );
       },
-    );
-  }
-
-  Widget _fields(AppLocalizations l10n, AssistantState state) {
-    final p = state.form.previousYear;
-    final group = state.structure
-        .where((g) => g.group.id == p.levelGroupId)
-        .firstOrNull;
-    final years = AssistantPreviousStep.pastYears(state.academicYearName);
-    return WizardFieldsGrid(
-      fields: [
-        WizardGridField(
-          EteeloTextInput(
-            label: l10n.asstPreviousSchoolName,
-            controller: _school,
-            onChanged: (v) => _set(_p.copyWith(schoolName: v)),
-          ),
-          fullWidth: false,
-        ),
-        WizardGridField(
-          EteeloSelectInput<String>(
-            label: l10n.asstPreviousAcademicYear,
-            value: years.contains(p.academicYear) ? p.academicYear : null,
-            items: [
-              for (final y in years) EteeloSelectItem(value: y, label: y),
-            ],
-            onChanged: (v) => _set(_p.copyWith(academicYear: () => v)),
-          ),
-        ),
-        WizardGridField(
-          EteeloSelectInput<String>(
-            label: l10n.asstPreviousCycle,
-            value: group?.group.id,
-            items: [
-              for (final g in state.structure)
-                EteeloSelectItem(value: g.group.id, label: g.group.name),
-            ],
-            onChanged: (id) {
-              final g = state.structure
-                  .where((x) => x.group.id == id)
-                  .firstOrNull;
-              _set(
-                _p.copyWith(
-                  levelGroupId: () => id,
-                  levelGroupName: () => g?.group.name,
-                  levelId: () => null,
-                  levelName: () => null,
-                ),
-              );
-            },
-          ),
-        ),
-        WizardGridField(
-          EteeloSelectInput<String>(
-            label: l10n.asstPreviousLevel,
-            value: group?.levels.any((l) => l.id == p.levelId) == true
-                ? p.levelId
-                : null,
-            items: [
-              for (final l in group?.levels ?? const [])
-                EteeloSelectItem(value: l.id, label: l.name),
-            ],
-            onChanged: (id) {
-              final level = group?.levels.where((l) => l.id == id).firstOrNull;
-              _set(
-                _p.copyWith(levelId: () => id, levelName: () => level?.name),
-              );
-            },
-          ),
-        ),
-        WizardGridField(
-          EteeloTextInput(
-            label: l10n.asstPreviousRate,
-            controller: _rate,
-            keyboardType: EteeloTextInputType.number,
-            capitalization: EteeloTextCapitalization.none,
-            errorText: state.issues.contains(AssistantIssue.rateOutOfRange)
-                ? l10n.asstErrorRate
-                : null,
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
-            ],
-            onChanged: (v) => _set(
-              _p.copyWith(
-                rate: () => double.tryParse(v.replaceAll(',', '.').trim()),
-              ),
-            ),
-          ),
-        ),
-        WizardGridField(
-          EteeloTextInput(
-            label: l10n.asstPreviousRank,
-            controller: _rank,
-            keyboardType: EteeloTextInputType.number,
-            capitalization: EteeloTextCapitalization.none,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            onChanged: (v) =>
-                _set(_p.copyWith(rank: () => int.tryParse(v.trim()))),
-          ),
-        ),
-        WizardGridField(
-          AssistantTwoWayChoice(
-            label: l10n.asstPreviousPassed,
-            yes: l10n.asstPreviousPassedYes,
-            no: l10n.asstPreviousPassedNo,
-            value: p.validated,
-            onChanged: (v) => _set(_p.copyWith(validated: () => v)),
-          ),
-        ),
-      ],
     );
   }
 }
