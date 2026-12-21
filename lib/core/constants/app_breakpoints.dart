@@ -444,6 +444,10 @@ class AppBreakpoints {
   /// sous le titre (img04).
   static const feHeadOneRowMin = 480.0;
 
+  /// « Trier par » et « Masquer les désactivés » sur une ligne (v2.2, img20)
+  /// dès cette largeur de panneau ; en deçà, l'interrupteur passe dessous.
+  static const feSortToggleOneRowMin = 780.0;
+
   /// Largeur du tableau dès laquelle Classe et Frais ont leur colonne : la
   /// maquette les sépare dès ~1060 (avant : 1240, recette du 15/12).
   static const feTableSplitMin = 1060.0;

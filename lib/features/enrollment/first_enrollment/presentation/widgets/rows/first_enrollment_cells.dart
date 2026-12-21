@@ -54,12 +54,20 @@ class FeMatricule extends StatelessWidget {
 
 /// Avatar, « NOM POST-NOM » en gras puis le « Prénom » (règle commune,
 /// [PersonNameFormat]) — ou « prénom à compléter » en ocre italique — et la
-/// ligne [meta]. Estompé si désactivé.
+/// ligne [meta], précédée de la [classroom] en gras quand elle n'a pas sa
+/// colonne (R14). Deux lignes au plus chacun plutôt qu'un nom coupé (Q18).
+/// Estompé si désactivé.
 class FeIdentity extends StatelessWidget {
   final FirstEnrollmentRow row;
   final String meta;
+  final String? classroom;
 
-  const FeIdentity({super.key, required this.row, required this.meta});
+  const FeIdentity({
+    super.key,
+    required this.row,
+    required this.meta,
+    this.classroom,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -95,9 +103,13 @@ class FeIdentity extends StatelessWidget {
                 ),
         ],
       ),
-      maxLines: 1,
+      maxLines: 2,
       overflow: TextOverflow.ellipsis,
     );
+    final muted = AppTypography.bodySmall.copyWith(
+      color: AppColors.textMutedAa,
+    );
+    final classroom = this.classroom;
     return Opacity(
       opacity: row.isSuspended ? AppDimensions.feDimmed : 1,
       child: Row(
@@ -115,12 +127,24 @@ class FeIdentity extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 name,
-                Text(
-                  meta,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textMutedAa,
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      if (classroom != null) ...[
+                        TextSpan(
+                          text: classroom,
+                          style: muted.copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const TextSpan(text: ' · '),
+                      ],
+                      TextSpan(text: meta),
+                    ],
                   ),
-                  maxLines: 1,
+                  style: muted,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
               ],

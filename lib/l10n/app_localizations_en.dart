@@ -32426,6 +32426,82 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get feHideDeactivated => 'Hide deactivated';
+
+  @override
+  String feHideDeactivatedCount(int count) {
+    return '($count)';
+  }
+
+  @override
+  String get fePageSizeShow => 'Show';
+
+  @override
+  String get fePageSizePerPage => 'per page';
+
+  @override
+  String get fePageSizeLabel => 'Students per page';
+
+  @override
+  String feBornFemale(String date) {
+    return 'born $date';
+  }
+
+  @override
+  String feBornMale(String date) {
+    return 'born $date';
+  }
+
+  @override
+  String get feDiscardDraftTooltip => 'Delete this draft';
+
+  @override
+  String feDiscardDraftSemantic(String student) {
+    return 'Delete the draft of $student';
+  }
+
+  @override
+  String get feDiscardDraftTitle => 'Delete this draft?';
+
+  @override
+  String get feDiscardDraftLead =>
+      'What was entered is erased: identity, address, guardians and attachments. This cannot be undone.';
+
+  @override
+  String feDiscardDraftStopped(
+    String level,
+    int step,
+    int total,
+    String stepName,
+  ) {
+    return '$level · stopped at step $step of $total · $stepName';
+  }
+
+  @override
+  String get feDiscardDraftNoCharge =>
+      'The student was not yet on the roll: nothing is billed, nothing is to be refunded.';
+
+  @override
+  String get feDiscardDraftKeep => 'Keep the draft';
+
+  @override
+  String get feDiscardDraftAction => 'Delete the draft';
+
+  @override
+  String feDiscardDraftDone(String student) {
+    return 'Draft of $student deleted.';
+  }
+
+  @override
+  String get feDiscardDraftFailed =>
+      'The draft could not be deleted. Try again.';
+
+  @override
+  String feLevelShown(String level) {
+    return 'Class $level shown, sorted by name.';
+  }
+
+  @override
   String get asstModeNew => 'First enrollment · new';
 
   @override

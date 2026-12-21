@@ -392,6 +392,15 @@ class AppDimensions {
   static const feDimmed = 0.55;
   static const feColCheck = minTouchTarget;
 
+  /// « Masquer les désactivés » (v2.2, R16) : la piste de l'interrupteur et
+  /// son curseur (maquette).
+  static const feToggleTrackWidth = 30.0;
+  static const feToggleTrackHeight = 18.0;
+  static const feToggleThumb = 14.0;
+
+  /// « Afficher {n} par page » (v2.2, R17) : largeur du menu.
+  static const fePageSizeMenu = 84.0;
+
   /// Carte téléphone : largeur gardée au dossier avant que ses gestes ne
   /// passent dessous.
   static const feCardDossierMin = 160.0;

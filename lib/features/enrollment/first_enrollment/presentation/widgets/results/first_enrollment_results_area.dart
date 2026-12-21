@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/e
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/bloc/first_enrollment_list_state.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_highlight.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/by_level/first_enrollment_level_groups.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/results/fe_page_size_picker.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/results/first_enrollment_results_states.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_cards.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_row_actions.dart';
@@ -89,7 +90,7 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
       );
     }
     final l10n = AppLocalizations.of(context)!;
-    final from = view.page * FirstEnrollmentQuery.pageSize + 1;
+    final from = view.page * query.pageSize + 1;
     final to = from + view.pageRows.length - 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -101,13 +102,24 @@ class FirstEnrollmentResultsArea extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           runSpacing: AppSpacing.sm,
           children: [
-            Text(
-              l10n.fePageRange(
-                formatCount(from),
-                formatCount(to),
-                l10n.feStudents(view.matchCount),
-              ),
-              style: AppTextStyles.caption,
+            Wrap(
+              spacing: AppSpacing.lg,
+              runSpacing: AppSpacing.xs,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  l10n.fePageRange(
+                    formatCount(from),
+                    formatCount(to),
+                    l10n.feStudents(view.matchCount),
+                  ),
+                  style: AppTextStyles.caption,
+                ),
+                FePageSizePicker(
+                  value: query.pageSize,
+                  onChanged: (n) => onQuery(query.copyWith(pageSize: n)),
+                ),
+              ],
             ),
             if (view.pageCount > 1)
               EteeloPageNumbers(

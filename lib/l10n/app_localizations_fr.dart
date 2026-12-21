@@ -32641,6 +32641,82 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get feHideDeactivated => 'Masquer les désactivés';
+
+  @override
+  String feHideDeactivatedCount(int count) {
+    return '($count)';
+  }
+
+  @override
+  String get fePageSizeShow => 'Afficher';
+
+  @override
+  String get fePageSizePerPage => 'par page';
+
+  @override
+  String get fePageSizeLabel => 'Élèves par page';
+
+  @override
+  String feBornFemale(String date) {
+    return 'née le $date';
+  }
+
+  @override
+  String feBornMale(String date) {
+    return 'né le $date';
+  }
+
+  @override
+  String get feDiscardDraftTooltip => 'Supprimer ce brouillon';
+
+  @override
+  String feDiscardDraftSemantic(String student) {
+    return 'Supprimer le brouillon de $student';
+  }
+
+  @override
+  String get feDiscardDraftTitle => 'Supprimer ce brouillon ?';
+
+  @override
+  String get feDiscardDraftLead =>
+      'La saisie commencée est effacée : identité, adresse, tuteurs et pièces jointes. Ce geste ne peut pas être annulé.';
+
+  @override
+  String feDiscardDraftStopped(
+    String level,
+    int step,
+    int total,
+    String stepName,
+  ) {
+    return '$level · arrêté à l’étape $step sur $total · $stepName';
+  }
+
+  @override
+  String get feDiscardDraftNoCharge =>
+      'L’élève n’était pas encore dans l’effectif : rien n’est facturé, rien n’est à rembourser.';
+
+  @override
+  String get feDiscardDraftKeep => 'Garder le brouillon';
+
+  @override
+  String get feDiscardDraftAction => 'Supprimer le brouillon';
+
+  @override
+  String feDiscardDraftDone(String student) {
+    return 'Brouillon de $student supprimé.';
+  }
+
+  @override
+  String get feDiscardDraftFailed =>
+      'Le brouillon n’a pas pu être supprimé. Réessayez.';
+
+  @override
+  String feLevelShown(String level) {
+    return 'Classe $level affichée, triée par nom.';
+  }
+
+  @override
   String get asstModeNew => 'Première inscription · nouvelle';
 
   @override

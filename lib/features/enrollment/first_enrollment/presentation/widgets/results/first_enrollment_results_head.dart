@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/e
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_view_data.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_look.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/common/fe_section_head.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/results/fe_hide_deactivated_toggle.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Bloc D : pastille et titre de la liste active, « {n} élèves sur
@@ -115,10 +116,14 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
     final view = this.view;
     if (view == null) return l10n.feSearching;
     final all = view.counts.of(FirstEnrollmentList.all);
-    if (query.list == FirstEnrollmentList.all && !query.hasCriteria) {
+    // R16 : « 465 élèves sur 478 » — le total compte les désactivés masqués.
+    final hidden = view.hiddenDeactivated;
+    if (query.list == FirstEnrollmentList.all &&
+        !query.hasCriteria &&
+        hidden == 0) {
       return l10n.feStudents(all);
     }
-    return l10n.feMatchCount(view.matchCount, formatCount(all));
+    return l10n.feMatchCount(view.matchCount, formatCount(all + hidden));
   }
 
   String? _hint(AppLocalizations l10n) => switch (query.list) {
@@ -146,13 +151,32 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
 
   List<FirstEnrollmentSort> get _sorts => FirstEnrollmentSort.values;
 
+  /// R16 : l'interrupteur n'existe que s'il y a des désactivés, et jamais
+  /// sur les listes Désactivés et Brouillons.
+  Widget? _toggle({required bool expand}) {
+    final view = this.view;
+    final deactivated = view?.counts.of(FirstEnrollmentList.deactivated) ?? 0;
+    if (deactivated == 0 ||
+        query.list == FirstEnrollmentList.deactivated ||
+        query.list == FirstEnrollmentList.drafts) {
+      return null;
+    }
+    return FeHideDeactivatedToggle(
+      value: query.hideDeactivated,
+      count: deactivated,
+      expand: expand,
+      onChanged: (v) => onQuery(query.copyWith(hideDeactivated: v)),
+    );
+  }
+
   Widget _sort(AppLocalizations l10n) {
     final label = Text(
       l10n.feSortBy,
       style: AppTextStyles.caption.copyWith(color: AppColors.textMuted),
     );
     if (!wide) {
-      return Row(
+      final toggle = _toggle(expand: true);
+      final sortRow = Row(
         children: [
           label,
           const SizedBox(width: AppSpacing.md),
@@ -178,8 +202,19 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
           ),
         ],
       );
+      if (toggle == null) return sortRow;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          sortRow,
+          const SizedBox(height: AppSpacing.sm),
+          toggle,
+        ],
+      );
     }
-    return Row(
+    final toggle = _toggle(expand: false);
+    final sortRow = Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         label,
         const SizedBox(width: AppSpacing.md),
@@ -198,6 +233,35 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
           ),
         ),
       ],
+    );
+    if (toggle == null) return sortRow;
+    // Le tri à gauche, l'interrupteur à droite (img20) ; il passe dessous,
+    // à droite, quand la ligne ne les tient pas.
+    return LayoutBuilder(
+      builder: (context, box) {
+        if (box.maxWidth >= AppBreakpoints.feSortToggleOneRowMin) {
+          return Row(
+            children: [
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: sortRow,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              toggle,
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(alignment: AlignmentDirectional.centerStart, child: sortRow),
+            const SizedBox(height: AppSpacing.sm),
+            Align(alignment: AlignmentDirectional.centerEnd, child: toggle),
+          ],
+        );
+      },
     );
   }
 }

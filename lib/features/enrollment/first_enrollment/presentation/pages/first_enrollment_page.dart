@@ -29,6 +29,7 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/bloc/first_enrollment_list_state.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_address.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_rights.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_session.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_announcer.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_body.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_navigation.dart';
@@ -77,13 +78,15 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
     final launched = EnrollmentListLaunch.maybe?.takeFirstEnrollment();
     final router = LocationQuery.ownedBy(context);
     if (launched != null) {
-      _cubit.apply(launched);
+      _cubit.apply(FirstEnrollmentSession.apply(launched));
     } else if (router != null) {
       _cubit.apply(
-        FirstEnrollmentAddress.fromParams({
-          for (final key in FirstEnrollmentAddress.keys)
-            key: LocationQuery.read(router, key),
-        }),
+        FirstEnrollmentSession.apply(
+          FirstEnrollmentAddress.fromParams({
+            for (final key in FirstEnrollmentAddress.keys)
+              key: LocationQuery.read(router, key),
+          }),
+        ),
       );
     }
     _load();
@@ -188,10 +191,13 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
     FirstEnrollmentDocuments(context).exportList(state.query, view, format);
   }
 
-  /// Changer de liste, de critère, de tri ou de vue revient à la page 1 (R8).
+  /// Changer de liste, de critère, de tri, de vue, de taille de page ou de
+  /// « Masquer les désactivés » revient à la page 1 (R8, R16, R17) ; ces
+  /// deux derniers sont gardés pour la session.
   void _apply(FirstEnrollmentQuery next) {
     final current = _cubit.state.query;
     final pageOnly = next.copyWith(page: current.page) == current;
+    FirstEnrollmentSession.remember(next);
     _cubit.apply(pageOnly ? next : next.copyWith(page: 0));
   }
 
@@ -223,8 +229,11 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
             selector: (s) => s.query,
             builder: (context, query) => LocationParamsSync(
               current: FirstEnrollmentAddress.toParams(query),
-              onLocation: (values) =>
-                  _cubit.apply(FirstEnrollmentAddress.fromParams(values)),
+              onLocation: (values) => _cubit.apply(
+                FirstEnrollmentSession.apply(
+                  FirstEnrollmentAddress.fromParams(values),
+                ),
+              ),
               child: PermissionAware(
                 builder: (context) {
                   final rights = FirstEnrollmentRights.of(context);
