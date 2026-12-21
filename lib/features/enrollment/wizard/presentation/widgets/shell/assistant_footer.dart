@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
@@ -93,7 +94,12 @@ class AssistantFooter extends StatelessWidget {
               Expanded(
                 child: saveState == null
                     ? const SizedBox.shrink()
-                    : Center(child: saveState),
+                    : LayoutBuilder(
+                        builder: (context, c) =>
+                            c.maxWidth < AppDimensions.asstFooterSaveStateMin
+                            ? const SizedBox.shrink()
+                            : Center(child: saveState),
+                      ),
               ),
               const SizedBox(width: AppSpacing.sm),
               action,
