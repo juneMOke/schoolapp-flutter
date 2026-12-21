@@ -15172,6 +15172,7 @@
   "feDiscardDraftDone": "Brouillon de {student} supprimé.",
   "@feDiscardDraftDone": {"placeholders": {"student": {"type": "String"}}},
   "feDiscardDraftFailed": "Le brouillon n’a pas pu être supprimé. Réessayez.",
+  "feDiscardDraftGone": "Ce brouillon n’est plus à supprimer : il a été confirmé ou supprimé entre-temps. La liste est à jour.",
   "feLevelShown": "Classe {level} affichée, triée par nom.",
   "@feLevelShown": {"placeholders": {"level": {"type": "String"}}},
   "asstModeNew": "Première inscription · nouvelle",

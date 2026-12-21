@@ -68,7 +68,7 @@ class FirstEnrollmentGestures {
       row: row,
       discard: discardDraft,
     );
-    if (!done || !context.mounted) return;
+    if (done == FeDiscardResult.kept || !context.mounted) return;
     final animate = resultsMotion(context);
     await list.refresh(
       beforeSwap: (next) {
@@ -80,6 +80,10 @@ class FirstEnrollmentGestures {
       },
     );
     if (!context.mounted) return;
+    if (done == FeDiscardResult.gone) {
+      AppSnackBar.showInfo(context, l10n.feDiscardDraftGone);
+      return;
+    }
     AppSnackBar.showSuccess(
       context,
       l10n.feDiscardDraftDone(feStudentName(row)),

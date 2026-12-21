@@ -32727,6 +32727,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le brouillon n’a pas pu être supprimé. Réessayez.';
 
   @override
+  String get feDiscardDraftGone =>
+      'Ce brouillon n’est plus à supprimer : il a été confirmé ou supprimé entre-temps. La liste est à jour.';
+
+  @override
   String feLevelShown(String level) {
     return 'Classe $level affichée, triée par nom.';
   }

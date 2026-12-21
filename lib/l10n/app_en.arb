@@ -15119,6 +15119,7 @@
   "feDiscardDraftDone": "Draft of {student} deleted.",
   "@feDiscardDraftDone": {"placeholders": {"student": {"type": "String"}}},
   "feDiscardDraftFailed": "The draft could not be deleted. Try again.",
+  "feDiscardDraftGone": "This draft can no longer be deleted: it was confirmed or deleted in the meantime. The list is up to date.",
   "feLevelShown": "Class {level} shown, sorted by name.",
   "@feLevelShown": {"placeholders": {"level": {"type": "String"}}},
   "asstModeNew": "First enrollment · new",

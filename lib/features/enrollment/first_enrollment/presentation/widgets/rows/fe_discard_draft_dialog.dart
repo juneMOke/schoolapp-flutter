@@ -19,6 +19,19 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// Efface le brouillon ; `Right(false)` : il n'y avait plus rien à effacer.
 typedef FeDiscardDraft = Future<Either<Failure, bool>> Function(String id);
 
+/// Ce que la fenêtre de suppression a fait.
+enum FeDiscardResult {
+  /// La secrétaire a gardé le brouillon.
+  kept,
+
+  /// Le brouillon est effacé.
+  discarded,
+
+  /// Il n'y avait plus rien à effacer (confirmé, synchronisé ou supprimé
+  /// ailleurs entre-temps) : la liste est relue, sans annoncer de suppression.
+  gone,
+}
+
 /// « Supprimer ce brouillon ? » (v2.2, R15, I16, img23). Le geste se fait
 /// dans la fenêtre : réussi, elle se ferme et rend `true` ; échoué, elle
 /// reste, avec le message. « Garder le brouillon » est le bouton par défaut
@@ -37,20 +50,20 @@ class FeDiscardDraftDialog extends StatefulWidget {
     required this.discard,
   });
 
-  static Future<bool> show(
+  static Future<FeDiscardResult> show(
     BuildContext context, {
     required FirstEnrollmentRow row,
     required FeDiscardDraft discard,
   }) async =>
-      await Navigator.of(context, rootNavigator: true).push<bool>(
-        EtPopinRoute<bool>(
+      await Navigator.of(context, rootNavigator: true).push<FeDiscardResult>(
+        EtPopinRoute<FeDiscardResult>(
           barrierLabel: MaterialLocalizations.of(
             context,
           ).modalBarrierDismissLabel,
           builder: (_) => FeDiscardDraftDialog(row: row, discard: discard),
         ),
       ) ??
-      false;
+      FeDiscardResult.kept;
 
   @override
   State<FeDiscardDraftDialog> createState() => _FeDiscardDraftDialogState();
@@ -68,9 +81,12 @@ class _FeDiscardDraftDialogState extends State<FeDiscardDraftDialog> {
     });
     final result = await widget.discard(widget.row.enrollmentId);
     if (!mounted) return;
-    final ok = result.fold((_) => false, (_) => true);
-    if (ok) {
-      Navigator.of(context).pop(true);
+    final outcome = result.fold<FeDiscardResult?>(
+      (_) => null,
+      (erased) => erased ? FeDiscardResult.discarded : FeDiscardResult.gone,
+    );
+    if (outcome != null) {
+      Navigator.of(context).pop(outcome);
       return;
     }
     setState(() {
@@ -80,7 +96,7 @@ class _FeDiscardDraftDialogState extends State<FeDiscardDraftDialog> {
   }
 
   void _keep() {
-    if (!_busy) Navigator.of(context).pop(false);
+    if (!_busy) Navigator.of(context).pop(FeDiscardResult.kept);
   }
 
   @override

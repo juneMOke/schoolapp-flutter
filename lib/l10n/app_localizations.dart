@@ -48808,6 +48808,12 @@ abstract class AppLocalizations {
   /// **'The draft could not be deleted. Try again.'**
   String get feDiscardDraftFailed;
 
+  /// No description provided for @feDiscardDraftGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This draft can no longer be deleted: it was confirmed or deleted in the meantime. The list is up to date.'**
+  String get feDiscardDraftGone;
+
   /// No description provided for @feLevelShown.
   ///
   /// In en, this message translates to:

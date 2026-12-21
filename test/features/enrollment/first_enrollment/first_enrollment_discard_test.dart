@@ -119,6 +119,35 @@ void main() {
       expect(find.text('Supprimer ce brouillon ?'), findsNothing);
     });
 
+    testWidgets('plus rien à effacer ⇒ ferme sans annoncer de suppression', (
+      tester,
+    ) async {
+      FeDiscardResult? got;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('fr'),
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async => got = await FeDiscardDraftDialog.show(
+                context,
+                row: row,
+                discard: (_) async => const Right(false),
+              ),
+              child: const Text('ouvrir'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('ouvrir'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Supprimer le brouillon'));
+      await tester.pumpAndSettle();
+      expect(got, FeDiscardResult.gone);
+    });
+
     testWidgets('un échec garde la fenêtre et le dit', (tester) async {
       await open(tester, (_) async => const Left(StorageFailure('disque')));
       await tester.tap(find.text('Supprimer le brouillon'));

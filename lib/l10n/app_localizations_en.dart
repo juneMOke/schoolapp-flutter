@@ -32512,6 +32512,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The draft could not be deleted. Try again.';
 
   @override
+  String get feDiscardDraftGone =>
+      'This draft can no longer be deleted: it was confirmed or deleted in the meantime. The list is up to date.';
+
+  @override
   String feLevelShown(String level) {
     return 'Class $level shown, sorted by name.';
   }
