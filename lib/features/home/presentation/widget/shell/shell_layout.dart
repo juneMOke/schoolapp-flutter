@@ -24,6 +24,10 @@ import 'package:school_app_flutter/features/home/presentation/widget/top_bar.dar
 /// leurs pulls. Le `Scaffold` a la sienne pour la même raison (et pour que
 /// le retour système referme le tiroir).
 class ShellLayout extends StatefulWidget {
+  /// Le voile du tiroir de navigation, partagé avec le cadre du menu
+  /// latéral des pages hors accueil.
+  static final drawerScrim = AppColors.bleuProfond.withValues(alpha: 0.4);
+
   const ShellLayout({super.key});
 
   @override
@@ -87,7 +91,7 @@ class _ShellLayoutState extends State<ShellLayout> {
   Widget _drawerScaffold(Widget content) {
     return Scaffold(
       key: _scaffoldKey,
-      drawerScrimColor: _drawerScrim,
+      drawerScrimColor: ShellLayout.drawerScrim,
       appBar: const TopBar(isCompact: true),
       drawer: const ShellDrawer(),
       body: content,
@@ -99,7 +103,7 @@ class _ShellLayoutState extends State<ShellLayout> {
   Widget _sidebarScaffold(Widget content, {required bool rail}) {
     return Scaffold(
       key: _scaffoldKey,
-      drawerScrimColor: _drawerScrim,
+      drawerScrimColor: ShellLayout.drawerScrim,
       drawer: rail ? const ShellDrawer() : null,
       body: Row(
         children: [
@@ -143,6 +147,4 @@ class _ShellLayoutState extends State<ShellLayout> {
     if (scaffold == null) return;
     scaffold.isDrawerOpen ? scaffold.closeDrawer() : scaffold.openDrawer();
   }
-
-  static final _drawerScrim = AppColors.bleuProfond.withValues(alpha: 0.4);
 }

@@ -44,6 +44,8 @@ class AppMotion {
   // Saisie des notes : l'envoi part après ce silence, pour regrouper les
   // cellules d'une même rafale de frappes.
   static const Duration autosaveDebounce = Duration(milliseconds: 700);
+  // Assistant d'inscription (R4) : le brouillon s'enregistre après ce silence.
+  static const Duration draftAutosaveDebounce = Duration(milliseconds: 900);
   // Saisie des notes : le temps qu'une cellule remplacée par une écriture plus
   // récente reste surlignée.
   static const Duration changedCellHighlight = Duration(seconds: 2);

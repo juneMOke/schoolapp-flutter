@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_drawer.dart';
+import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_layout.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_navigation_mode.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_navigation_provider.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/sidebar.dart';
@@ -57,7 +57,7 @@ class _ShellSideMenuFrameState extends State<ShellSideMenuFrame> {
           )?.go(AppRoutesNames.homeSubMenuPath(state.selectedSubMenuId)),
           child: Scaffold(
             key: _scaffoldKey,
-            drawerScrimColor: AppColors.bleuProfond.withValues(alpha: 0.4),
+            drawerScrimColor: ShellLayout.drawerScrim,
             drawer: rail ? const ShellDrawer() : null,
             body: Row(
               children: [

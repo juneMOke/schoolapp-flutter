@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/components/status/save_state_indicator.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
@@ -59,7 +60,7 @@ class AssistantCubit extends Cubit<AssistantState>
     AssistantReturningPort? returning,
     Future<int> Function(String currentYearId)? purgeOldDrafts,
     DateTime Function()? now,
-    Duration debounce = const Duration(milliseconds: 900),
+    Duration debounce = AppMotion.draftAutosaveDebounce,
     Duration ackWait = const Duration(seconds: 8),
     Duration ackPoll = const Duration(milliseconds: 500),
   }) : _repository = repository,
