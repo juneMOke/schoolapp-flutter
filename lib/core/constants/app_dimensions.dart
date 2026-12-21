@@ -2747,6 +2747,11 @@ class AppDimensions {
   /// Carte d'étape seule (bandeau d'aperçu au-dessus) : 820 dp au plus.
   static const asstCardMaxWidth = 820.0;
 
+  /// Fenêtres de l'assistant v2.2 : doublons et « Voir sa classe » (la
+  /// comparaison à trois colonnes), puis sortie et suppression.
+  static const asstWideDialogMaxWidth = 640.0;
+  static const asstDialogMaxWidth = 500.0;
+
   /// Pied de l'assistant : sous cette place, l'état du brouillon se tait
   /// (spec 360 « Vérifier » : flèche et « Confirmer l'inscription » seuls),
   /// plutôt que de couper « Brouillon » au milieu du mot.

@@ -13,6 +13,7 @@ enum EteeloButtonVariant {
   danger,
   success,
   dangerOutline,
+  navy,
 }
 
 /// compact (sm) · regular (md)
@@ -91,6 +92,22 @@ class EteeloButton extends StatefulWidget {
     this.fullWidth = true,
     this.tooltip,
   }) : _variant = EteeloButtonVariant.dangerOutline;
+
+  /// Geste fort qui **ouvre** sans engager (« C'est lui : ouvrir son
+  /// dossier », « Ouvrir la liste de la classe ») : fond bleu profond, à
+  /// côté d'un primaire terre cuite qui, lui, fait avancer.
+  const EteeloButton.navy({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.iconTrailing = false,
+    this.isLoading = false,
+    this.loadingLabel,
+    this.size = EteeloButtonSize.compact,
+    this.fullWidth = true,
+    this.tooltip,
+  }) : _variant = EteeloButtonVariant.navy;
 
   const EteeloButton.success({
     super.key,
@@ -200,6 +217,7 @@ class _EteeloButtonState extends State<EteeloButton> {
 
   Widget _buildByVariant() => switch (widget._variant) {
     EteeloButtonVariant.primary ||
+    EteeloButtonVariant.navy ||
     EteeloButtonVariant.danger ||
     EteeloButtonVariant.success => _buildElevatedButton(),
     EteeloButtonVariant.secondary => _buildOutlinedButton(),
@@ -213,6 +231,7 @@ class _EteeloButtonState extends State<EteeloButton> {
     final bg = switch (widget._variant) {
       EteeloButtonVariant.danger => AppColors.error,
       EteeloButtonVariant.success => AppColors.success,
+      EteeloButtonVariant.navy => AppColors.bleuProfond,
       _ => AppColors.terreCuite,
     };
     return _wrapWidth(

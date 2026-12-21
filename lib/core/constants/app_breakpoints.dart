@@ -141,6 +141,10 @@ class AppBreakpoints {
   /// carte plafonne à 820, la grille des champs n'y passerait jamais à 3).
   static const double asstDoneThreeColMin = 640.0;
 
+  /// « Corriger ce dossier » dans la fenêtre des doublons : nom, post-nom et
+  /// prénom sur une ligne dès cette largeur de carte.
+  static const double asstDupFixThreeColMin = 480.0;
+
   /// Assistant d'inscription v2 : trois colonnes dès 640 dp de champs (la
   /// carte est plus étroite, la maquette aligne nom / post-nom / prénom).
   static const double asstFormGridThreeColMin = 640.0;
