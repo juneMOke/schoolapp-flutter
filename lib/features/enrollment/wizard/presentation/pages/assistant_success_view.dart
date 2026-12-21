@@ -100,15 +100,12 @@ class AssistantSuccessView extends StatelessWidget {
             window: true,
             onTap: levelId == null
                 ? null
-                : () => AssistantClassDialog.show(
+                : () => AssistantClassDialog.showFor(
                     context,
-                    title: [
-                      texts.levelName,
-                      state.academicYearName,
-                    ].whereType<String>().join(' · '),
-                    newStudentId: state.studentId,
-                    newStudentName: texts.displayName,
+                    state: state,
+                    levelName: texts.levelName,
                     load: context.read<AssistantCubit>().classmates,
+                    onOpenList: onExit,
                   ),
           ),
         ];

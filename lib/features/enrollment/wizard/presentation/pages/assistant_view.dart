@@ -222,6 +222,7 @@ class _AssistantViewState extends State<AssistantView> {
                         name,
                         widget.launch.sameAsLevel ?? '',
                       ),
+                      bold: [name, widget.launch.sameAsLevel ?? ''],
                     ),
                   AssistantStepBody(screen: state.current, hooks: _hooks),
                 ],
