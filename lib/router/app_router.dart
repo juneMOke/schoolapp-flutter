@@ -52,6 +52,7 @@ import 'package:school_app_flutter/features/fees_dashboard/presentation/pages/fe
 import 'package:school_app_flutter/features/finance/presentation/pages/tickets_to_print_page.dart';
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_page.dart';
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_settings_page.dart';
+import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_side_menu_frame.dart';
 import 'package:school_app_flutter/features/home/presentation/pages/home_page.dart';
 import 'package:school_app_flutter/features/splash/presentation/pages/splash_page.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
@@ -460,10 +461,14 @@ class AppRouter {
                 transitionDuration: AppMotion.medium,
                 reverseTransitionDuration: AppMotion.standard,
                 transitionsBuilder: _dossierTransition,
-                child: DossierPage(
-                  enrollmentId: enrollmentId,
-                  initialSection: DossierRoute.sectionOf(
-                    state.uri.queryParameters,
+                // Spec v2.2 : le menu de l'école reste visible à gauche.
+                child: ShellSideMenuFrame(
+                  subMenuId: MenuConstants.premiereInscriptionId,
+                  child: DossierPage(
+                    enrollmentId: enrollmentId,
+                    initialSection: DossierRoute.sectionOf(
+                      state.uri.queryParameters,
+                    ),
                   ),
                 ),
               );
