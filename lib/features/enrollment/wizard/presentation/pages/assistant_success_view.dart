@@ -70,7 +70,7 @@ class AssistantSuccessView extends StatelessWidget {
                 : l10n.asstDoneOpenHintToComplete,
             primary: true,
             onTap: () =>
-                onGo(AssistantDossierEntry.location(state.enrollmentId)),
+                AssistantDossierEntry.openOver(context, state.enrollmentId),
           ),
           AssistantDoneAction(
             icon: Icons.print_outlined,

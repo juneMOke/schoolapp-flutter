@@ -14,6 +14,8 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_leave_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_address.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
 /// La sortie de l'assistant (R16, I11) : rien saisi ou déjà confirmé →
@@ -36,6 +38,10 @@ class AssistantExit {
   Future<void> request(AssistantCubit cubit) async {
     if (cubit.state.phase == AssistantPhase.confirming) return;
     if (hasWork(cubit.state) && !await confirm(cubit)) return;
+    if (cubit.state.phase == AssistantPhase.confirmed) {
+      leaveConfirmed(cubit.state);
+      return;
+    }
     leave();
   }
 
@@ -118,6 +124,37 @@ class AssistantExit {
 
   /// Ferme l'assistant sans question (après confirmation, ou décidé).
   void leave() => goTo(AppRoutesNames.premiereInscription);
+
+  /// I19 · R17 (liste v2.2, Q19) : après une inscription **confirmée**, la
+  /// liste s'ouvre sur « Tous les élèves », filtrée sur la classe (niveau)
+  /// de l'élève, triée par nom, et le dit une fois. Sans classe connue : la
+  /// liste nue, comme avant.
+  void leaveConfirmed(AssistantState s) {
+    final target = s.form.target;
+    final levelId = target.levelId;
+    String? levelName;
+    for (final group in s.structure) {
+      for (final level in group.levels) {
+        if (level.id == levelId) levelName = level.name;
+      }
+    }
+    if (levelId == null || levelId.isEmpty || levelName == null) {
+      leave();
+      return;
+    }
+    EnrollmentListLaunch.maybe?.requestFirstEnrollmentArrival(
+      FirstEnrollmentArrival(
+        levelName: levelName,
+        enrollmentId: s.enrollmentId.isEmpty ? null : s.enrollmentId,
+      ),
+    );
+    goTo(
+      FirstEnrollmentAddress.afterConfirmation(
+        levelId: levelId,
+        cycleId: target.levelGroupId,
+      ),
+    );
+  }
 
   /// Quitte vers [location] (gestes de l'écran de fin), sans question.
   void goTo(String location, {Object? extra}) {

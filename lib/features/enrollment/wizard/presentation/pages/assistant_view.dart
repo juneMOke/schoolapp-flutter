@@ -78,7 +78,7 @@ class _AssistantViewState extends State<AssistantView> {
           child: BlocBuilder<AssistantCubit, AssistantState>(
             builder: (context, state) => state.phase == AssistantPhase.confirmed
                 ? AssistantSuccessView(
-                    onExit: () => _exit.leave(),
+                    onExit: () => _exit.leaveConfirmed(state),
                     onGo: _exit.goTo,
                   )
                 : _scaffold(context, state),
