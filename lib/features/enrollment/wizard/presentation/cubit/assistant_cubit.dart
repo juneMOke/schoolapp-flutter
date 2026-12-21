@@ -9,7 +9,9 @@ import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_dra
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/reenrollment_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/cohort_search.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/level_proposal.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form_mapper.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
@@ -23,11 +25,12 @@ import 'package:school_app_flutter/features/enrollment_suspension/domain/entitie
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
 
 part 'assistant_cubit_returning.dart';
+part 'assistant_cubit_cohort.dart';
 
 /// L'assistant d'inscription v2 : la saisie, les étapes, le brouillon
 /// automatique (R3), la confirmation (R15).
 class AssistantCubit extends Cubit<AssistantState>
-    with _AssistantReturningFlow {
+    with _AssistantReturningFlow, _AssistantCohortFlow {
   @override
   final EnrollmentOfflineRepository _repository;
   final FinanceOfflineRepository _finance;
@@ -71,6 +74,28 @@ class AssistantCubit extends Cubit<AssistantState>
        super(const AssistantState());
 
   // ─── Ouverture ────────────────────────────────────────────────────────
+
+  /// R8 : un brouillon rattaché depuis la cohorte N-1 (`RE_ENROLLMENT`,
+  /// ancien élève, école de l'an dernier rangée) se relit « Déjà chez
+  /// nous ». Le dossier, lui, garde « autre école ».
+  static AssistantForm _resumedForm(
+    LocalEnrollmentDetail detail,
+    String yearId,
+    AssistantAttachment? attached,
+  ) {
+    final form = AssistantFormMapper.formOf(detail, fallbackYearId: yearId);
+    final ours =
+        attached?.path == ReturnPath.reenroll &&
+        detail.enrollment.formerStudent &&
+        form.previousYear.schooling == PreviousSchooling.elsewhere;
+    return ours
+        ? form.copyWith(
+            previousYear: form.previousYear.copyWith(
+              schooling: PreviousSchooling.ourSchool,
+            ),
+          )
+        : form;
+  }
 
   Future<void> start(AssistantLaunch launch, AssistantYear year) async {
     final structure = [
@@ -136,7 +161,7 @@ class AssistantCubit extends Cubit<AssistantState>
         phase: AssistantPhase.editing,
         enrollmentId: detail.enrollment.id,
         studentId: detail.student.id,
-        form: AssistantFormMapper.formOf(detail, fallbackYearId: year.id),
+        form: _resumedForm(detail, year.id, attached),
         guardians: detail.parents,
         current: current,
         maxReached: resumeStep.index,
@@ -169,6 +194,7 @@ class AssistantCubit extends Cubit<AssistantState>
   void updateAddress(AssistantAddress address) =>
       _edit(state.form.copyWith(address: address));
 
+  @override
   void updatePreviousYear(AssistantPreviousYear previous) {
     var form = state.form.copyWith(previousYear: previous);
     form = _withProposal(form);

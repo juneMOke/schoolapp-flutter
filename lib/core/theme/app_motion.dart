@@ -81,6 +81,10 @@ class AppMotion {
   /// Décalage entre deux cartes d'un récapitulatif (M7).
   static const Duration reviewStagger = Duration(milliseconds: 50);
 
+  /// Décalage entre deux résultats d'une recherche dans un assistant (v2.2
+  /// M8, « Déjà chez nous »).
+  static const Duration resultStagger = Duration(milliseconds: 40);
+
   /// La piste d'une frise et le rebond de sa pastille (M3, M10).
   static const Duration trackFill = Duration(milliseconds: 550);
 

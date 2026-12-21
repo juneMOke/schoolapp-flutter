@@ -33874,4 +33874,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get asstOptionalFieldsNote =>
       'Optional fields can wait: without them, the record is marked “to complete”.';
+
+  @override
+  String get asstSchoolingOurs => 'Already with us';
+
+  @override
+  String get asstSchoolingOursHint => 'a former pupil of the school';
+
+  @override
+  String get asstSchoolingElsewhere => 'At another school';
+
+  @override
+  String get asstSchoolingElsewhereHint =>
+      'transfer, with or without a report card';
+
+  @override
+  String get asstSchoolingFirst => 'First schooling';
+
+  @override
+  String get asstSchoolingFirstHint => 'no school before';
+
+  @override
+  String get asstSchoolingFirstDone => 'First schooling: nothing to fill in.';
+
+  @override
+  String get asstSchoolingToggleNote =>
+      'Clicking the chosen option again cancels it.';
+
+  @override
+  String get asstSchoolingClear => 'Clear this choice';
+
+  @override
+  String get asstCohortTitle => 'Find last year’s record';
+
+  @override
+  String get asstCohortHelp =>
+      'Once attached, the pupil keeps their student number and history; their details fill in by themselves.';
+
+  @override
+  String get asstCohortAttach => 'Attach';
+
+  @override
+  String get asstCohortSearchHint => 'Name, post-name or student number';
+
+  @override
+  String get asstCohortTypeMore =>
+      'Type at least two letters of the name or student number.';
+
+  @override
+  String get asstCohortNone => 'No pupil from last year matches.';
+
+  @override
+  String asstCohortBorn(String date) {
+    return 'born $date';
+  }
+
+  @override
+  String get asstCohortAttached => 'Attached to last year’s record';
+
+  @override
+  String get asstCohortAttachedHint =>
+      'Their student number and history are kept. To undo this, delete the entry and start again.';
 }

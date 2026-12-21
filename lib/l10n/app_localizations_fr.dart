@@ -34116,4 +34116,65 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get asstOptionalFieldsNote =>
       'Les champs facultatifs peuvent attendre : sans eux, le dossier est marqué « à compléter ».';
+
+  @override
+  String get asstSchoolingOurs => 'Déjà chez nous';
+
+  @override
+  String get asstSchoolingOursHint => 'ancien élève de l’école';
+
+  @override
+  String get asstSchoolingElsewhere => 'Dans une autre école';
+
+  @override
+  String get asstSchoolingElsewhereHint => 'transfert, avec ou sans bulletin';
+
+  @override
+  String get asstSchoolingFirst => 'Première scolarisation';
+
+  @override
+  String get asstSchoolingFirstHint => 'aucune école avant';
+
+  @override
+  String get asstSchoolingFirstDone =>
+      'Première scolarisation : aucune information à saisir.';
+
+  @override
+  String get asstSchoolingToggleNote =>
+      'Un nouveau clic sur le choix retenu l’annule.';
+
+  @override
+  String get asstSchoolingClear => 'Effacer ce choix';
+
+  @override
+  String get asstCohortTitle => 'Retrouvez son dossier de l’an dernier';
+
+  @override
+  String get asstCohortHelp =>
+      'Rattaché, l’élève garde son matricule et son historique ; ses informations se remplissent d’elles-mêmes.';
+
+  @override
+  String get asstCohortAttach => 'Rattacher';
+
+  @override
+  String get asstCohortSearchHint => 'Nom, post-nom ou matricule';
+
+  @override
+  String get asstCohortTypeMore =>
+      'Tapez au moins deux lettres du nom ou du matricule.';
+
+  @override
+  String get asstCohortNone => 'Aucun élève de l’an dernier ne correspond.';
+
+  @override
+  String asstCohortBorn(String date) {
+    return 'né(e) le $date';
+  }
+
+  @override
+  String get asstCohortAttached => 'Rattaché à son dossier de l’an dernier';
+
+  @override
+  String get asstCohortAttachedHint =>
+      'Son matricule et son historique sont conservés. Pour défaire ce rattachement, supprimez la saisie et recommencez.';
 }

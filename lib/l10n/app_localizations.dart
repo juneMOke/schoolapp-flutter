@@ -51075,6 +51075,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Optional fields can wait: without them, the record is marked “to complete”.'**
   String get asstOptionalFieldsNote;
+
+  /// No description provided for @asstSchoolingOurs.
+  ///
+  /// In en, this message translates to:
+  /// **'Already with us'**
+  String get asstSchoolingOurs;
+
+  /// No description provided for @asstSchoolingOursHint.
+  ///
+  /// In en, this message translates to:
+  /// **'a former pupil of the school'**
+  String get asstSchoolingOursHint;
+
+  /// No description provided for @asstSchoolingElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'At another school'**
+  String get asstSchoolingElsewhere;
+
+  /// No description provided for @asstSchoolingElsewhereHint.
+  ///
+  /// In en, this message translates to:
+  /// **'transfer, with or without a report card'**
+  String get asstSchoolingElsewhereHint;
+
+  /// No description provided for @asstSchoolingFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First schooling'**
+  String get asstSchoolingFirst;
+
+  /// No description provided for @asstSchoolingFirstHint.
+  ///
+  /// In en, this message translates to:
+  /// **'no school before'**
+  String get asstSchoolingFirstHint;
+
+  /// No description provided for @asstSchoolingFirstDone.
+  ///
+  /// In en, this message translates to:
+  /// **'First schooling: nothing to fill in.'**
+  String get asstSchoolingFirstDone;
+
+  /// No description provided for @asstSchoolingToggleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Clicking the chosen option again cancels it.'**
+  String get asstSchoolingToggleNote;
+
+  /// No description provided for @asstSchoolingClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this choice'**
+  String get asstSchoolingClear;
+
+  /// No description provided for @asstCohortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find last year’s record'**
+  String get asstCohortTitle;
+
+  /// No description provided for @asstCohortHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Once attached, the pupil keeps their student number and history; their details fill in by themselves.'**
+  String get asstCohortHelp;
+
+  /// No description provided for @asstCohortAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach'**
+  String get asstCohortAttach;
+
+  /// No description provided for @asstCohortSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, post-name or student number'**
+  String get asstCohortSearchHint;
+
+  /// No description provided for @asstCohortTypeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least two letters of the name or student number.'**
+  String get asstCohortTypeMore;
+
+  /// No description provided for @asstCohortNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No pupil from last year matches.'**
+  String get asstCohortNone;
+
+  /// No description provided for @asstCohortBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'born {date}'**
+  String asstCohortBorn(String date);
+
+  /// No description provided for @asstCohortAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached to last year’s record'**
+  String get asstCohortAttached;
+
+  /// No description provided for @asstCohortAttachedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Their student number and history are kept. To undo this, delete the entry and start again.'**
+  String get asstCohortAttachedHint;
 }
 
 class _AppLocalizationsDelegate

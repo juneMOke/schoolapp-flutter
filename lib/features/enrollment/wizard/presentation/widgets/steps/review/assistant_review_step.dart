@@ -101,7 +101,7 @@ class AssistantReviewStep extends StatelessWidget {
             AssistantStep.previousYear,
             switch (f.previousYear.schooling) {
               PreviousSchooling.firstSchool => [l10n.asstPreviewFirstSchool],
-              PreviousSchooling.elsewhere => [
+              PreviousSchooling.elsewhere || PreviousSchooling.ourSchool => [
                 [
                   f.previousYear.schoolName,
                   f.previousYear.levelName,

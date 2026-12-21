@@ -142,7 +142,7 @@ class AssistantState extends Equatable {
   /// La classe proposée d'après l'an dernier (R9).
   LevelProposal? get proposal => LevelProposalResolver.propose(
     structure: structure,
-    previousLevelId: form.previousYear.schooling == PreviousSchooling.elsewhere
+    previousLevelId: form.previousYear.schooling.carriesDetails
         ? form.previousYear.levelId
         : null,
     validatedPreviousYear: form.previousYear.validated,

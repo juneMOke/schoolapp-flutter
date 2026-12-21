@@ -115,7 +115,7 @@ class AssistantDraftWriter {
     AssistantForm form,
   ) {
     final p = form.previousYear;
-    final elsewhere = p.schooling == PreviousSchooling.elsewhere;
+    final elsewhere = p.schooling.carriesDetails;
     return _repository.saveDraftPreviousAcademic(
       enrollmentId: enrollmentId,
       previousSchoolName: elsewhere ? _blankToNull(p.schoolName) : null,
@@ -127,7 +127,9 @@ class AssistantDraftWriter {
       previousRate: elsewhere ? p.rate : null,
       previousRank: elsewhere ? p.rank : null,
       validatedPreviousYear: elsewhere ? p.validated : null,
-      formerStudent: form.identity.formerStudent,
+      formerStudent:
+          form.identity.formerStudent ||
+          p.schooling == PreviousSchooling.ourSchool,
       previousSchoolLevelId: elsewhere ? p.levelId : null,
       writePreviousSchoolLevelId: true,
       // Q9 : « Première école » est rangée, les sept champs restent vides.

@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/entities/e
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_detail.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_student.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/reenrollment_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_offline_repository.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
@@ -341,6 +342,50 @@ void main() {
           firstName: any(named: 'firstName'),
         ),
       );
+    });
+  });
+
+  test('R8 « Déjà chez nous » : rattaché depuis la cohorte N-1, année '
+      'précédente remplie, élève provisoire abandonné', () {
+    fakeAsync((async) {
+      online = false;
+      final cubit = build();
+      cubit.start(const AssistantLaunch(), _year);
+      async.flushMicrotasks();
+      cubit.updateIdentity(_typed);
+      async.elapse(const Duration(seconds: 1));
+      cubit.attachFromCohort(
+        const ReenrollmentCandidate(
+          studentId: 'old',
+          matriculationNumber: 'GO-25-0042',
+          firstName: 'Espérance',
+          lastName: 'TSHIMANGA',
+          surname: 'MBOMBO',
+          gender: 'FEMALE',
+          dateOfBirth: '2013-09-10',
+          previousSchoolLevelId: 'p2',
+          previousSchoolLevelName: '2e',
+          previousSchoolLevelGroupName: 'Primaire',
+          previousSchoolName: 'C.S. Eteelo',
+          outcome: 'REPEATING',
+        ),
+      );
+      async.flushMicrotasks();
+      expect(cubit.state.studentId, 'old');
+      final p = cubit.state.form.previousYear;
+      expect(p.schooling, PreviousSchooling.ourSchool);
+      expect(p.schoolName, 'C.S. Eteelo');
+      expect(p.academicYear, '2025-2026');
+      expect(p.levelGroupId, 'pri');
+      expect(p.levelId, 'p2');
+      expect(p.validated, isFalse);
+      // Il redouble : la classe proposée reste la sienne.
+      expect(cubit.state.form.target.levelId, 'p2');
+      final t = lastTarget();
+      expect(t.studentId, 'old');
+      expect(t.enrollmentType, 'RE_ENROLLMENT');
+      expect(t.matriculationNumber, 'GO-25-0042');
+      verify(() => port.discard(studentId: 's1')).called(1);
     });
   });
 }
