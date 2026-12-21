@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -87,45 +88,48 @@ class _AssistantDuplicateCorrectionState
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        WizardFieldsGrid(
-          maxColumns: 3,
-          fields: [
-            WizardGridField(
-              EteeloTextInput(label: l10n.lastName, controller: _last),
-            ),
-            WizardGridField(
-              EteeloTextInput(label: l10n.surname, controller: _surname),
-            ),
-            WizardGridField(
-              EteeloTextInput(label: l10n.firstName, controller: _first),
-            ),
-            WizardGridField(
-              AssistantDateField(
-                isoValue: _date,
-                requiredField: false,
-                onChanged: (iso) => _date = iso,
+        WizardFieldsGridScope(
+          threeColumnMin: AppBreakpoints.asstDupFixThreeColMin,
+          child: WizardFieldsGrid(
+            maxColumns: 3,
+            fields: [
+              WizardGridField(
+                EteeloTextInput(label: l10n.lastName, controller: _last),
               ),
-            ),
-            WizardGridField(
-              GenderSegmentedField(
-                width: double.infinity,
-                label: l10n.asstSex,
-                selectedGender: switch (_gender) {
-                  'MALE' => Gender.male,
-                  'FEMALE' => Gender.female,
-                  _ => null,
-                },
-                onChanged: (g) => setState(
-                  () => _gender = switch (g) {
-                    Gender.male => 'MALE',
-                    Gender.female => 'FEMALE',
-                    null => null,
-                  },
+              WizardGridField(
+                EteeloTextInput(label: l10n.surname, controller: _surname),
+              ),
+              WizardGridField(
+                EteeloTextInput(label: l10n.firstName, controller: _first),
+              ),
+              WizardGridField(
+                AssistantDateField(
+                  isoValue: _date,
+                  requiredField: false,
+                  onChanged: (iso) => _date = iso,
                 ),
               ),
-              fullWidth: true,
-            ),
-          ],
+              WizardGridField(
+                GenderSegmentedField(
+                  width: double.infinity,
+                  label: l10n.asstSex,
+                  selectedGender: switch (_gender) {
+                    'MALE' => Gender.male,
+                    'FEMALE' => Gender.female,
+                    _ => null,
+                  },
+                  onChanged: (g) => setState(
+                    () => _gender = switch (g) {
+                      Gender.male => 'MALE',
+                      Gender.female => 'FEMALE',
+                      null => null,
+                    },
+                  ),
+                ),
+                fullWidth: true,
+              ),
+            ],
+          ),
         ),
         if (_failed)
           Text(
@@ -143,7 +147,7 @@ class _AssistantDuplicateCorrectionState
               fullWidth: false,
               onPressed: _saving ? null : widget.onCancel,
             ),
-            EteeloButton.primary(
+            EteeloButton.navy(
               label: l10n.asstDupSaveCorrection,
               icon: Icons.check_rounded,
               fullWidth: false,

@@ -23,6 +23,12 @@ class AssistantDuplicateCompare extends StatelessWidget {
     color: AppColors.textSecondary,
   );
 
+  /// Le matricule, en chiffres de même chasse.
+  static final matricule = AppTypography.bodySmall.copyWith(
+    color: AppColors.textSecondary,
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
+
   /// « NOM POST-NOM Prénom », sans les parts vides.
   static String nameOf(String last, String surname, String first) => [
     last,
@@ -56,29 +62,54 @@ class AssistantDuplicateCompare extends StatelessWidget {
       (l10n.asstDupGuardian, d?.guardianLine ?? '—', '—'),
       (l10n.asstDupEnrolledOn, date(d?.enrollmentDate), '—'),
     ];
+    // D6 : une valeur saisie identique au dossier existant est cochée.
+    bool same(String a, String b) =>
+        a != '—' && a.trim().toUpperCase() == b.trim().toUpperCase();
+    const line = BoxDecoration(
+      border: Border(top: BorderSide(color: AppColors.border)),
+    );
     return Table(
       columnWidths: const {
         0: FlexColumnWidth(2),
         1: FlexColumnWidth(3),
         2: FlexColumnWidth(3),
       },
+      defaultVerticalAlignment: TableCellVerticalAlignment.top,
       children: [
         TableRow(
           children: [
             const SizedBox.shrink(),
-            Text(l10n.asstDupExisting, style: meta),
-            Text(l10n.asstDupYours, style: meta),
+            _cell(Text(l10n.asstDupExisting, style: meta)),
+            _cell(Text(l10n.asstDupYours, style: meta)),
           ],
         ),
         for (final (label, existing, yours) in rows)
           TableRow(
+            decoration: line,
             children: [
               _cell(Text(label, style: meta)),
               _cell(
-                Text(
-                  existing.isEmpty ? '—' : existing,
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: existing.isEmpty ? '—' : existing),
+                      if (same(existing, yours))
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: AppSpacing.xs),
+                            child: Icon(
+                              Icons.check_circle_outline_rounded,
+                              size: AppTypography.labelMedium.fontSize,
+                              color: AppColors.gestureOk,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                   style: AppTypography.labelMedium.copyWith(
                     color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -90,7 +121,10 @@ class AssistantDuplicateCompare extends StatelessWidget {
   }
 
   static Widget _cell(Widget child) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppSpacing.tight),
+    padding: const EdgeInsets.symmetric(
+      vertical: AppSpacing.sm,
+      horizontal: AppSpacing.xs,
+    ),
     child: child,
   );
 }

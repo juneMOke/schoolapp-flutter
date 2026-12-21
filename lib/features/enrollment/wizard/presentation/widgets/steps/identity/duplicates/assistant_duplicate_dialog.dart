@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_card_dialog.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
@@ -54,6 +55,9 @@ class AssistantDuplicateDialog extends StatelessWidget {
       child: EteeloCardDialog(
         eyebrow: l10n.asstDupEyebrow(typedName),
         uppercaseEyebrow: false,
+        maxWidth: AppDimensions.asstWideDialogMaxWidth,
+        titleMaxLines: 2,
+        spreadActions: true,
         title: one
             ? l10n.asstDupTitleOne
             : l10n.asstDupTitleMany(candidates.length),
@@ -93,6 +97,7 @@ class AssistantDuplicateDialog extends StatelessWidget {
           EteeloButton.primary(
             label: one ? l10n.asstDupNotSameOne : l10n.asstDupNotSameMany,
             icon: Icons.arrow_forward_rounded,
+            iconTrailing: true,
             fullWidth: false,
             onPressed: () => close(const DuplicateDecision.notSame()),
           ),
