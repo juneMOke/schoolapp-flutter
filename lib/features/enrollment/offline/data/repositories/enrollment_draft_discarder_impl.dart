@@ -29,6 +29,31 @@ class EnrollmentDraftDiscarderImpl implements EnrollmentDraftDiscarder {
     } catch (e) {
       return Left(StorageFailure('Suppression du brouillon : $e'));
     }
+    await _free(outcome);
+    return Right(outcome.discarded);
+  }
+
+  @override
+  Future<Either<Failure, bool>> discardAttached({
+    String? enrollmentId,
+    required String draftStudentId,
+    required String attachedStudentId,
+  }) async {
+    final DraftDiscardOutcome outcome;
+    try {
+      outcome = await _dao.discardAttachedDraft(
+        enrollmentId: enrollmentId,
+        draftStudentId: draftStudentId,
+        attachedStudentId: attachedStudentId,
+      );
+    } catch (e) {
+      return Left(StorageFailure('Abandon de la saisie rattachée : $e'));
+    }
+    await _free(outcome);
+    return Right(outcome.droppedFiles);
+  }
+
+  Future<void> _free(DraftDiscardOutcome outcome) async {
     try {
       for (final id in outcome.documentIds) {
         await _documents.delete(id);
@@ -42,6 +67,5 @@ class EnrollmentDraftDiscarderImpl implements EnrollmentDraftDiscarder {
     } catch (_) {
       // Octets orphelins : sans lecteur, sans conséquence.
     }
-    return Right(outcome.discarded);
   }
 }

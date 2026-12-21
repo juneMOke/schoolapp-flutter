@@ -1,34 +1,9 @@
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
-import 'package:school_app_flutter/features/enrollment/data/student_documents/student_document_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/draft_student_files.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_draft_dao.dart';
-import 'package:school_app_flutter/features/student_photo/data/local/student_photo_write_dao.dart';
+
+export 'draft_student_files.dart' show DraftDiscardOutcome;
 import 'package:sqflite_common/sqlite_api.dart';
-
-/// Ce que [EnrollmentDraftPurgeDao.discardDraft] a effacé, et les octets
-/// chiffrés que l'appelant doit libérer après la transaction.
-class DraftDiscardOutcome {
-  /// `false` : rien n'a été effacé (déjà parti, synchronisé, ou un versement
-  /// le retient).
-  final bool discarded;
-
-  /// Ids des pièces jointes effacées (nom de leurs octets).
-  final List<String> documentIds;
-
-  /// Élève dont la photo est à libérer ; `null` si l'élève est gardé.
-  final String? photoStudentId;
-
-  /// Empreinte de la photo en attente, s'il y en avait une.
-  final String? pendingPhotoSha256;
-
-  const DraftDiscardOutcome({
-    required this.discarded,
-    this.documentIds = const [],
-    this.photoStudentId,
-    this.pendingPhotoSha256,
-  });
-
-  static const none = DraftDiscardOutcome(discarded: false);
-}
 
 /// Efface des brouillons d'inscription devenus sans objet :
 /// - V5 (16/12) : ceux d'une année qui n'est plus l'année en cours, au
@@ -86,13 +61,18 @@ class EnrollmentDraftPurgeDao {
         return rows.length;
       });
 
-  /// R5 : abandonne le brouillon neuf ([enrollmentId], s'il est donné) et
-  /// son élève provisoire. Rend `true` quand l'élève est effacé ; `false`
-  /// quand il est gardé (photo, pièce, versement, autre inscription) — il
-  /// reste alors un brouillon ordinaire, que le guichet retrouve en liste.
-  Future<bool> discardAbandonedDraft({
+  /// R5 / R8 : la saisie vient d'être rattachée au dossier de
+  /// [attachedStudentId] ; l'élève provisoire [draftStudentId] (et son
+  /// brouillon [enrollmentId], s'il est donné) part.
+  ///
+  /// Ses tuteurs passent au dossier rattaché quand celui-ci n'en a aucun
+  /// (sinon le dossier garde les siens) ; sa photo et ses pièces partent
+  /// avec leurs envois en file — le dossier garde les siennes. Un élève
+  /// déjà synchronisé, ou qui porte un versement, n'est jamais effacé.
+  Future<DraftDiscardOutcome> discardAttachedDraft({
     String? enrollmentId,
-    required String studentId,
+    required String draftStudentId,
+    required String attachedStudentId,
   }) => _db.transaction((txn) async {
     final student = await txn.rawQuery(
       '''
@@ -100,21 +80,51 @@ class EnrollmentDraftPurgeDao {
       WHERE s.id = ?
         AND s.sync_status = 'DRAFT'
         AND s.synced_at IS NULL
-        AND ${_untouched('s.id')}
+        AND NOT EXISTS (SELECT 1 FROM payments pay
+                        WHERE pay.student_id = s.id)
       ''',
-      [studentId],
+      [draftStudentId],
     );
-    if (student.isEmpty) return false;
+    if (student.isEmpty || draftStudentId == attachedStudentId) {
+      return DraftDiscardOutcome.none;
+    }
     if (enrollmentId != null) {
       final draft = await txn.query(
         'enrollments',
         columns: const ['id'],
-        where: "id = ? AND sync_status = 'DRAFT' AND synced_at IS NULL",
-        whereArgs: [enrollmentId],
+        where:
+            "id = ? AND student_id = ? AND sync_status = 'DRAFT' "
+            'AND synced_at IS NULL',
+        whereArgs: [enrollmentId, draftStudentId],
       );
       if (draft.isNotEmpty) await _dropEnrollment(txn, enrollmentId);
     }
-    return _dropStudentIfOrphan(txn, studentId);
+    final others = await txn.query(
+      'enrollments',
+      columns: const ['id'],
+      where: 'student_id = ?',
+      whereArgs: [draftStudentId],
+      limit: 1,
+    );
+    if (others.isNotEmpty) return DraftDiscardOutcome.none;
+    final kept = await txn.query(
+      'student_parent',
+      columns: const ['parent_id'],
+      where: 'student_id = ?',
+      whereArgs: [attachedStudentId],
+      limit: 1,
+    );
+    if (kept.isEmpty) {
+      await txn.update(
+        'student_parent',
+        {'student_id': attachedStudentId},
+        where: 'student_id = ?',
+        whereArgs: [draftStudentId],
+      );
+    }
+    final files = await DraftStudentFiles.drop(txn, draftStudentId);
+    await _dropStudentIfOrphan(txn, draftStudentId);
+    return files;
   });
 
   /// Liste R15 · assistant R18 : la secrétaire supprime un brouillon.
@@ -174,45 +184,9 @@ class EnrollmentDraftPurgeDao {
         if (orphan.isNotEmpty || draftStudent.isEmpty) {
           return const DraftDiscardOutcome(discarded: true);
         }
-        final outbox = OutboxDao(txn);
-        final documents = await txn.query(
-          StudentDocumentDao.table,
-          columns: const ['id'],
-          where: 'student_id = ?',
-          whereArgs: [studentId],
-        );
-        final documentIds = [for (final d in documents) d['id']! as String];
-        for (final id in documentIds) {
-          await outbox.markAcked(StudentDocumentDao.uploadEntryId(id));
-        }
-        await txn.delete(
-          StudentDocumentDao.table,
-          where: 'student_id = ?',
-          whereArgs: [studentId],
-        );
-        final photo = await txn.query(
-          StudentPhotoWriteDao.table,
-          columns: const ['pending_sha256'],
-          where: 'student_id = ?',
-          whereArgs: [studentId],
-        );
-        if (photo.isNotEmpty) {
-          await outbox.markAcked(StudentPhotoWriteDao.entryId(studentId));
-          await txn.delete(
-            StudentPhotoWriteDao.table,
-            where: 'student_id = ?',
-            whereArgs: [studentId],
-          );
-        }
+        final files = await DraftStudentFiles.drop(txn, studentId);
         await _dropStudentIfOrphan(txn, studentId);
-        return DraftDiscardOutcome(
-          discarded: true,
-          documentIds: documentIds,
-          photoStudentId: photo.isEmpty ? null : studentId,
-          pendingPhotoSha256: photo.isEmpty
-              ? null
-              : photo.single['pending_sha256'] as String?,
-        );
+        return files;
       });
 
   static Future<void> _dropEnrollment(Transaction txn, String id) async {

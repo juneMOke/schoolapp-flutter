@@ -15624,6 +15624,7 @@
   "@asstCohortBorn": {"placeholders": {"date": {"type": "String"}}},
   "asstCohortAttached": "Attached to last year’s record",
   "asstCohortAttachedHint": "Their student number and history are kept. To undo this, delete the entry and start again.",
+  "asstAttachFilesDropped": "The photo and documents added before linking are removed: the record keeps its own.",
   "asstDupEyebrow": "Possible duplicate · you are entering {name}",
   "@asstDupEyebrow": {"placeholders": {"name": {"type": "String"}}},
   "asstDupTitleOne": "This pupil may already be registered",

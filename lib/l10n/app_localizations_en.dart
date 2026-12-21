@@ -34066,6 +34066,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Their student number and history are kept. To undo this, delete the entry and start again.';
 
   @override
+  String get asstAttachFilesDropped =>
+      'The photo and documents added before linking are removed: the record keeps its own.';
+
+  @override
   String asstDupEyebrow(String name) {
     return 'Possible duplicate · you are entering $name';
   }

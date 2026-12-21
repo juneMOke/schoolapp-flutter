@@ -59,8 +59,9 @@ void main() {
       () => port.discard(
         enrollmentId: any(named: 'enrollmentId'),
         studentId: any(named: 'studentId'),
+        attachedStudentId: any(named: 'attachedStudentId'),
       ),
-    ).thenAnswer((_) async => true);
+    ).thenAnswer((_) async => false);
   });
 
   testWidgets('l encadré retient sur Identité, puis rattache', (tester) async {

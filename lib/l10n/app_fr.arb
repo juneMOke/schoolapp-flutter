@@ -15677,6 +15677,7 @@
   "@asstCohortBorn": {"placeholders": {"date": {"type": "String"}}},
   "asstCohortAttached": "Rattaché à son dossier de l’an dernier",
   "asstCohortAttachedHint": "Son matricule et son historique sont conservés. Pour défaire ce rattachement, supprimez la saisie et recommencez.",
+  "asstAttachFilesDropped": "La photo et les pièces prises avant le rattachement sont retirées : son dossier garde les siennes.",
   "asstDupEyebrow": "Doublon possible · vous saisissez {name}",
   "@asstDupEyebrow": {"placeholders": {"name": {"type": "String"}}},
   "asstDupTitleOne": "Cet élève est peut-être déjà enregistré",

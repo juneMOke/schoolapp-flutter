@@ -39,8 +39,12 @@ mixin _AssistantCohortFlow on Cubit<AssistantState>, _AssistantReturningFlow {
             lastName: c.lastName,
             surname: c.surname ?? typed.surname,
             firstName: first.isEmpty ? typed.firstName : first,
-            dateOfBirth: () => c.dateOfBirth,
-            gender: () => c.gender,
+            // Une date ou un sexe absents du dossier N-1 ne vident pas ceux
+            // que la secrétaire a déjà saisis.
+            dateOfBirth: () => c.dateOfBirth.trim().isEmpty
+                ? typed.dateOfBirth
+                : c.dateOfBirth,
+            gender: () => c.gender.trim().isEmpty ? typed.gender : c.gender,
             birthPlace: place.isEmpty ? typed.birthPlace : place,
             formerStudent: true,
           ),
@@ -78,11 +82,12 @@ mixin _AssistantCohortFlow on Cubit<AssistantState>, _AssistantReturningFlow {
     // part : l'inverse laisserait une inscription sans élève.
     await flush();
     if (isClosed || state.saveFailed) return;
-    await port.discard(studentId: draftStudent);
+    await _discardProvisional(port, draftStudent, c.studentId);
   }
 
   /// R6 « Ce n'est pas le même élève : continuer » (contrat §4c) : retenu
   /// sur le brouillon, poussé en `student.confirmedNotDuplicate`.
+  @override
   Future<void> confirmNotDuplicate() async {
     await flush();
     if (isClosed || !state.draftExists) return;
@@ -91,9 +96,13 @@ mixin _AssistantCohortFlow on Cubit<AssistantState>, _AssistantReturningFlow {
 
   /// R6 · élève de l'an dernier retrouvé par la fenêtre des doublons : la
   /// voie de « Déjà chez nous ».
+  ///
+  /// Même filtre que la recherche (`CohortSearch.open`) : un élève déjà
+  /// réinscrit, déjà dans un lot ou dans un dossier de l'année n'est pas
+  /// rattaché une seconde fois.
   Future<bool> attachCohortStudent(String studentId) async {
-    final result = await _repository.getReenrollmentCandidate(studentId);
-    final c = result.fold((_) => null, (c) => c);
+    final open = await cohort();
+    final c = open.where((c) => c.studentId == studentId).firstOrNull;
     if (c == null || isClosed) return false;
     await attachFromCohort(c);
     return state.returning.attached != null;

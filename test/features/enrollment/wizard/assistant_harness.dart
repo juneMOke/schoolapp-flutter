@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/geo/address_geo_catalog.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
@@ -143,6 +144,9 @@ class AssistantHarness {
     when(
       () => finance.getFeeTariffsForYear(any()),
     ).thenAnswer((_) async => Right(tariffs));
+    when(
+      () => repo.getDraftDetail(any()),
+    ).thenAnswer((_) async => const Left(StorageFailure('absent')));
     when(
       () => repo.markNotDuplicate(any()),
     ).thenAnswer((_) async => const Right(unit));

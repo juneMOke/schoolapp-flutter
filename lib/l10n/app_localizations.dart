@@ -51387,6 +51387,12 @@ abstract class AppLocalizations {
   /// **'Their student number and history are kept. To undo this, delete the entry and start again.'**
   String get asstCohortAttachedHint;
 
+  /// No description provided for @asstAttachFilesDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo and documents added before linking are removed: the record keeps its own.'**
+  String get asstAttachFilesDropped;
+
   /// No description provided for @asstDupEyebrow.
   ///
   /// In en, this message translates to:

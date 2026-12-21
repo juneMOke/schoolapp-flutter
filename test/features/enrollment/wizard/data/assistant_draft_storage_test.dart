@@ -121,54 +121,104 @@ void main() {
     expect(await read.getDetail('old'), isNotNull);
   });
 
-  group('R5 : abandon du brouillon neuf au rattachement', () {
-    test('un brouillon propre part, élève compris', () async {
-      await seed('e1', 's1', 'y26');
-      final dao = EnrollmentDraftPurgeDao(db);
-      expect(
-        await dao.discardAbandonedDraft(enrollmentId: 'e1', studentId: 's1'),
-        isTrue,
-      );
-      expect(await read.getDetail('e1'), isNull);
-      expect(await db.query('students', where: "id = 's1'"), isEmpty);
-    });
-
-    test('REENROLL : l élève provisoire part, l inscription reste', () async {
-      await seed('e1', 's1', 'y26');
-      await db.update('enrollments', {'student_id': 'old'}, where: "id = 'e1'");
-      final dao = EnrollmentDraftPurgeDao(db);
-      expect(await dao.discardAbandonedDraft(studentId: 's1'), isTrue);
-      expect(await db.query('students', where: "id = 's1'"), isEmpty);
-      expect(await db.query('enrollments', where: "id = 'e1'"), hasLength(1));
-    });
-
-    test('un brouillon avec une pièce jointe est gardé', () async {
-      await seed('e1', 's1', 'y26');
-      final columns = await db.rawQuery('PRAGMA table_info(student_documents)');
+  group('R5 / R8 : l élève provisoire part après le rattachement', () {
+    Future<void> addFile(String table, Map<String, Object?> fixed) async {
+      final columns = await db.rawQuery('PRAGMA table_info($table)');
       final row = <String, Object?>{};
       for (final c in columns) {
         if (c['notnull'] == 1 && c['dflt_value'] == null) {
           row[c['name']! as String] = c['type'] == 'INTEGER' ? 0 : 'x';
         }
       }
-      row['student_id'] = 's1';
-      await db.insert('student_documents', row);
-      final dao = EnrollmentDraftPurgeDao(db);
-      expect(
-        await dao.discardAbandonedDraft(enrollmentId: 'e1', studentId: 's1'),
-        isFalse,
+      row.addAll(fixed);
+      await db.insert(table, row);
+    }
+
+    Future<void> link(String student, String parent) async {
+      await addFile('parents', {'id': parent});
+      await db.insert('student_parent', {
+        'student_id': student,
+        'parent_id': parent,
+      });
+    }
+
+    test('REACTIVATE : le brouillon neuf et son élève partent', () async {
+      await seed('e1', 's1', 'y26');
+      final outcome = await EnrollmentDraftPurgeDao(db).discardAttachedDraft(
+        enrollmentId: 'e1',
+        draftStudentId: 's1',
+        attachedStudentId: 'old',
       );
-      expect(await read.getDetail('e1'), isNotNull);
+      expect(outcome.discarded, isTrue);
+      expect(outcome.droppedFiles, isFalse);
+      expect(await read.getDetail('e1'), isNull);
+      expect(await db.query('students', where: "id = 's1'"), isEmpty);
+    });
+
+    test('REENROLL : l inscription passée au dossier reste', () async {
+      await seed('e1', 's1', 'y26');
+      await db.update('enrollments', {'student_id': 'old'}, where: "id = 'e1'");
+      await EnrollmentDraftPurgeDao(
+        db,
+      ).discardAttachedDraft(draftStudentId: 's1', attachedStudentId: 'old');
+      expect(await db.query('students', where: "id = 's1'"), isEmpty);
+      expect(await db.query('enrollments', where: "id = 'e1'"), hasLength(1));
+    });
+
+    test(
+      'photo et pièces partent avec leurs envois ; tuteurs suivent',
+      () async {
+        await seed('e1', 's1', 'y26');
+        await db.update('enrollments', {
+          'student_id': 'old',
+        }, where: "id = 'e1'");
+        await addFile('student_documents', {'id': 'd1', 'student_id': 's1'});
+        await OutboxDao(db).enqueue(
+          OutboxEntry(
+            id: 'STUDENT_DOCUMENT:d1',
+            aggregateType: 'STUDENT_DOCUMENT',
+            aggregateId: 's1',
+            operation: OutboxOperation.upsert,
+            payload: jsonEncode({'id': 'd1'}),
+            schoolId: 'sch',
+            createdAt: 1,
+          ),
+        );
+        await link('s1', 'p1');
+        final outcome = await EnrollmentDraftPurgeDao(
+          db,
+        ).discardAttachedDraft(draftStudentId: 's1', attachedStudentId: 'old');
+        expect(outcome.droppedFiles, isTrue);
+        expect(outcome.documentIds, ['d1']);
+        expect(await db.query('student_documents'), isEmpty);
+        expect(await OutboxDao(db).pendingCount(), 0);
+        expect(await db.query('students', where: "id = 's1'"), isEmpty);
+        final links = await db.query('student_parent');
+        expect(links.single['student_id'], 'old');
+      },
+    );
+
+    test('le dossier qui a déjà ses tuteurs les garde', () async {
+      await seed('e1', 's1', 'y26');
+      await db.update('enrollments', {'student_id': 'old'}, where: "id = 'e1'");
+      await link('old', 'pOld');
+      await link('s1', 'p1');
+      await EnrollmentDraftPurgeDao(
+        db,
+      ).discardAttachedDraft(draftStudentId: 's1', attachedStudentId: 'old');
+      final links = await db.query('student_parent');
+      expect(links.single['parent_id'], 'pOld');
     });
 
     test('un élève déjà synchronisé n est jamais effacé', () async {
       await seed('e1', 's1', 'y26');
       await db.update('students', {'synced_at': 1}, where: "id = 's1'");
-      final dao = EnrollmentDraftPurgeDao(db);
-      expect(
-        await dao.discardAbandonedDraft(enrollmentId: 'e1', studentId: 's1'),
-        isFalse,
+      final outcome = await EnrollmentDraftPurgeDao(db).discardAttachedDraft(
+        enrollmentId: 'e1',
+        draftStudentId: 's1',
+        attachedStudentId: 'old',
       );
+      expect(outcome.discarded, isFalse);
       expect(await db.query('students', where: "id = 's1'"), hasLength(1));
     });
   });

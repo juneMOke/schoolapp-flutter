@@ -46,7 +46,7 @@ void registerEnrollmentAssistant(GetIt getIt) {
       resolve: getIt<ResolveSuspensionTargetUseCase>(),
       reactivate: getIt<ReactivateStudentsUseCase>(),
       suspension: getIt<LoadEnrollmentSuspensionUseCase>(),
-      purge: getIt<EnrollmentDraftPurgeDao>(),
+      discarder: getIt<EnrollmentDraftDiscarder>(),
     ),
   );
   getIt.registerLazySingleton<AssistantDuplicatePort>(

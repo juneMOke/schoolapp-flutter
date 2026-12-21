@@ -258,6 +258,7 @@ class AssistantCubit extends Cubit<AssistantState>
   }
 
   /// Une écriture de l'étape Tuteurs a abouti : on relit les fiches.
+  @override
   Future<void> guardiansSaved() async {
     final result = await _repository.getDraftDetail(state.enrollmentId);
     if (isClosed) return;

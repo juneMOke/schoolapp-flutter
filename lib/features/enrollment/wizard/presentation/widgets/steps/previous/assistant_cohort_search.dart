@@ -283,7 +283,10 @@ class AssistantCohortAttached extends StatelessWidget {
           ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          l10n.asstCohortAttachedHint,
+          [
+            l10n.asstCohortAttachedHint,
+            if (a.filesDropped) l10n.asstAttachFilesDropped,
+          ].join(' '),
           style: AppTypography.bodySmall.copyWith(
             color: AppColors.textSecondary,
           ),

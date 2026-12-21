@@ -34308,6 +34308,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Son matricule et son historique sont conservés. Pour défaire ce rattachement, supprimez la saisie et recommencez.';
 
   @override
+  String get asstAttachFilesDropped =>
+      'La photo et les pièces prises avant le rattachement sont retirées : son dossier garde les siennes.';
+
+  @override
   String asstDupEyebrow(String name) {
     return 'Doublon possible · vous saisissez $name';
   }
