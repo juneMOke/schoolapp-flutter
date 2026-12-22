@@ -33,6 +33,7 @@ import 'package:school_app_flutter/features/enrollment/dossier/domain/repositori
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_returning_port.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_view.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/grantable_reduction.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_finance_entities.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -109,6 +110,9 @@ final assistantYear = AssistantYear(
 
 /// Le banc de l'assistant : un vrai [AssistantCubit] sur des doublures.
 class AssistantHarness {
+  /// Les réductions que l'école propose à l'étape Frais (aucune par défaut).
+  final List<GrantableReduction> reductions;
+
   final repo = MockAssistantRepo();
   final finance = MockAssistantFinance();
   final writer = MockAssistantWriter();
@@ -119,6 +123,7 @@ class AssistantHarness {
 
   AssistantHarness({
     List<LocalFeeTariff> tariffs = const [],
+    this.reductions = const [],
     AssistantReturningPort? returning,
     bool online = false,
   }) {
@@ -191,9 +196,9 @@ class AssistantHarness {
     );
     final unregister = registerInertStudentPhotoModule();
     addTearDown(unregister);
-    // Les réductions de l'étape Frais (D2) : aucune offerte.
+    // Les réductions de l'étape Frais (D2).
     final grants = MockAssistantGrants();
-    when(grants.grantable).thenAnswer((_) async => const Right([]));
+    when(grants.grantable).thenAnswer((_) async => Right(reductions));
     when(
       () => grants.grantedFor(any()),
     ).thenAnswer((_) async => const Right([]));

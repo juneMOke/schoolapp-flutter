@@ -12,9 +12,9 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/fees/assistant_fee_cards.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Étape 7 · Frais (R13, V3) : « À payer à l'inscription » (inscription,
-/// dossier, admission), le total de l'année et son détail, lus dans le
-/// barème local ; puis les réductions de l'élève (D2, section v1).
+/// Étape Frais (R13, V3) : les réductions de l'élève (D2, section v1), puis
+/// « À payer à l'inscription » (inscription, dossier, admission), le total de
+/// l'année et son détail, lus dans le barème local.
 class AssistantFeesStep extends StatelessWidget {
   const AssistantFeesStep({super.key});
 
@@ -50,6 +50,9 @@ class AssistantFeesStep extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Les réductions d'abord : on les saisit, puis on lit les frais.
+            // La section s'escamote seule quand l'école n'en propose pas.
+            EnrollmentReductionsSection(enrollmentId: state.enrollmentId),
             body,
             const SizedBox(height: AppSpacing.lg),
             Text(
@@ -58,8 +61,6 @@ class AssistantFeesStep extends StatelessWidget {
                 color: AppColors.textSecondary,
               ),
             ),
-            const SizedBox(height: AppSpacing.xl),
-            EnrollmentReductionsSection(enrollmentId: state.enrollmentId),
           ],
         );
       },
