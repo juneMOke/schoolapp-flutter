@@ -70,7 +70,11 @@ class FinFeesCubit extends Cubit<FinFeesState> {
     final cycle = data.cycles.where((c) => c.group.id == cycleId).firstOrNull;
     if (cycle == null) return;
     emit(
-      state.copyWith(cycleId: cycleId, levelId: cycle.levels.firstOrNull?.id),
+      state.copyWith(
+        cycleId: cycleId,
+        clearLevel: true,
+        levelId: cycle.levels.firstOrNull?.id,
+      ),
     );
   }
 
@@ -134,6 +138,7 @@ class FinFeesCubit extends Cubit<FinFeesState> {
         );
     return s.copyWith(
       cycleId: cycle.group.id,
+      clearLevel: true,
       levelId: cycle.levels.firstOrNull?.id,
     );
   }

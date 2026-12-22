@@ -21,6 +21,7 @@ abstract final class CashierAccountAssembler {
             for (final c in entry.value)
               AccountInstallment(
                 chargeId: c.id,
+                feeTariffId: c.feeTariffId,
                 rank: c.rank,
                 label: c.label,
                 expectedCents: c.expectedCents,

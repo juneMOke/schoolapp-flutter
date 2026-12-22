@@ -26,5 +26,5 @@ class CashierAccountState extends Equatable {
   });
 
   @override
-  List<Object?> get props => [status, account, usdToCdf, failure];
+  List<Object?> get props => [status, account, overview, usdToCdf, failure];
 }

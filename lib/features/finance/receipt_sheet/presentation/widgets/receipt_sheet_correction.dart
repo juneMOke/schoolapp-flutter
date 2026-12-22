@@ -22,6 +22,10 @@ class ReceiptSheetCorrection extends StatefulWidget {
   final bool available;
   final bool canCorrect;
   final bool mobileMoney;
+
+  /// Un versement converti ne se ressaisit pas d'ici : la page de correction
+  /// ne connaît ni l'arrondi ni le rendu, la caisse en serait faussée.
+  final bool converted;
   final bool submitting;
   final String? error;
   final void Function(PaymentCorrectionReason reason, String? detail) onCancel;
@@ -34,6 +38,7 @@ class ReceiptSheetCorrection extends StatefulWidget {
     required this.available,
     required this.canCorrect,
     required this.mobileMoney,
+    this.converted = false,
     required this.submitting,
     required this.onCancel,
     required this.onCorrect,
@@ -98,6 +103,15 @@ class _ReceiptSheetCorrectionState extends State<ReceiptSheetCorrection> {
                 ),
               ],
             ),
+          if (widget.available && !open && widget.converted) ...[
+            Text(
+              l10n.finDashCorrectConverted,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           if (widget.available && !open)
             Wrap(
               spacing: AppSpacing.sm,

@@ -65,6 +65,7 @@ class CounterCollectRecorder implements CollectRecorder {
         l.converted && l.driver == CollectDriver.given && l.typedCents != null;
     return CounterFeeLine(
       studentChargeId: l.installment.chargeId,
+      feeTariffId: l.installment.feeTariffId,
       feeCode: l.fee.feeCode,
       label: l.fee.installments.length > 1
           ? '${l.fee.name} · ${l.installment.label}'

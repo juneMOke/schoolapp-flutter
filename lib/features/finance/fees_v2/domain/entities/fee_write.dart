@@ -79,6 +79,10 @@ class FeeWriteOutcome extends Equatable {
   /// retirer pour de bon (§1.5).
   final bool archived;
 
+  /// Enregistré, mais la tablette n'a pas pu relire le barème : l'écran
+  /// montre encore l'ancien.
+  final bool stale;
+
   const FeeWriteOutcome({
     this.feeItemId,
     this.createdCharges = 0,
@@ -88,7 +92,20 @@ class FeeWriteOutcome extends Equatable {
     this.carriedOver = MoneyBag.empty,
     this.refundsDue = MoneyBag.empty,
     this.archived = false,
+    this.stale = false,
   });
+
+  FeeWriteOutcome notReread() => FeeWriteOutcome(
+    feeItemId: feeItemId,
+    createdCharges: createdCharges,
+    revisedCharges: revisedCharges,
+    reopenedCharges: reopenedCharges,
+    cancelledCharges: cancelledCharges,
+    carriedOver: carriedOver,
+    refundsDue: refundsDue,
+    archived: archived,
+    stale: true,
+  );
 
   /// Créances existantes changées (révisées ou retirées) : les réouvertes
   /// sont déjà comptées parmi les révisées.
@@ -108,5 +125,6 @@ class FeeWriteOutcome extends Equatable {
     carriedOver,
     refundsDue,
     archived,
+    stale,
   ];
 }

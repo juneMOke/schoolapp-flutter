@@ -8,6 +8,10 @@ import 'package:school_app_flutter/features/finance/domain/rules/installment_sta
 class AccountInstallment extends Equatable {
   final String chargeId;
 
+  /// La ligne de grille : c'est elle, jamais la créance, que le serveur lit
+  /// pour savoir quelle tranche un versement règle.
+  final String? feeTariffId;
+
   /// Rang dans le frais (1, 2, 3), `null` avant le palier v207 : l'ordre des
   /// échéances le remplace.
   final int? rank;
@@ -21,6 +25,7 @@ class AccountInstallment extends Equatable {
 
   const AccountInstallment({
     required this.chargeId,
+    this.feeTariffId,
     required this.rank,
     required this.label,
     required this.expectedCents,
@@ -40,6 +45,7 @@ class AccountInstallment extends Equatable {
   @override
   List<Object?> get props => [
     chargeId,
+    feeTariffId,
     rank,
     label,
     expectedCents,
@@ -89,8 +95,13 @@ class AccountAllocation extends Equatable {
   /// La clé du frais ([AccountFee.key]) ; `null` hors du compte lu.
   final String? feeKey;
   final String feeName;
-  final bool settled;
+
+  /// Soldé juste après ce versement (la règle du serveur) ; `null` quand on
+  /// ne peut pas le dire, ou pour un versement annulé.
+  final bool? settled;
   final Money? amount;
+
+  /// L'attendu des tranches que ce versement a touchées.
   final Money? total;
 
   const AccountAllocation({
@@ -110,6 +121,8 @@ class AccountPayment extends Equatable {
   final String id;
   final String? receiptNumber;
   final DateTime paidAt;
+
+  /// Ce que le tiroir a reçu, par devise (le perçu, pas l'imputé).
   final MoneyBag amounts;
   final String? payerName;
   final String? collectedByName;
@@ -120,6 +133,20 @@ class AccountPayment extends Equatable {
   final bool mobileMoney;
   final MobileMoneyOperator? operator;
   final String? externalReference;
+
+  /// Un moyen qui n'est ni les espèces ni le mobile money (carte, virement).
+  final bool otherMethod;
+
+  /// La devise du frais réglé et le taux, quand le versement a été converti.
+  final String? convertedFrom;
+  final num? rate;
+
+  /// Quand, par qui et pourquoi il a été annulé ; l'instant est inconnu tant
+  /// que le serveur ne l'a pas dit.
+  final DateTime? cancelledAt;
+  final String? cancelledByName;
+  final String? cancellationReasonCode;
+  final String? cancellationReason;
 
   /// Le rendu de monnaie (§2.2 B), en francs.
   final List<Money> changeGiven;
@@ -134,6 +161,13 @@ class AccountPayment extends Equatable {
     required this.cancelled,
     required this.allocations,
     this.mobileMoney = false,
+    this.otherMethod = false,
+    this.convertedFrom,
+    this.rate,
+    this.cancelledAt,
+    this.cancelledByName,
+    this.cancellationReasonCode,
+    this.cancellationReason,
     this.operator,
     this.externalReference,
     this.changeGiven = const [],
@@ -142,6 +176,13 @@ class AccountPayment extends Equatable {
   @override
   List<Object?> get props => [
     mobileMoney,
+    otherMethod,
+    convertedFrom,
+    rate,
+    cancelledAt,
+    cancelledByName,
+    cancellationReasonCode,
+    cancellationReason,
     operator,
     externalReference,
     changeGiven,
@@ -203,12 +244,16 @@ class CashierAccount extends Equatable {
   /// Du plus récent au plus ancien.
   final List<AccountPayment> payments;
 
+  /// Le trop-perçu qu'un barème revu a laissé, à rendre au parent (U2).
+  final MoneyBag refundsDue;
+
   const CashierAccount({
     required this.student,
     required this.guardianName,
     required this.guardianPhone,
     required this.fees,
     required this.payments,
+    this.refundsDue = MoneyBag.empty,
   });
 
   @override
@@ -218,5 +263,6 @@ class CashierAccount extends Equatable {
     guardianPhone,
     fees,
     payments,
+    refundsDue,
   ];
 }

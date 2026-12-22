@@ -65,9 +65,13 @@ class FinDashboard extends Equatable {
     orElse: () => FinTill(amount: Money(0, currency), receiptCount: 0),
   );
 
-  /// Aucun reçu sur la période, ni en caisse ni en mobile money.
+  /// Aucun reçu sur la période, ni en caisse ni en mobile money, et rien à
+  /// traiter : un seul reçu, annulé sans motif, doit encore se voir.
   bool get isEmpty =>
-      tills.every((t) => t.receiptCount == 0) && mobileMoney.count == 0;
+      tills.every((t) => t.receiptCount == 0) &&
+      mobileMoney.count == 0 &&
+      toProcess.isEmpty &&
+      (journalCount ?? 0) == 0;
 
   FinRhythmSeries? seriesOf(String currency) {
     for (final s in rhythm) {

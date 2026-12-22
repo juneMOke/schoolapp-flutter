@@ -7711,6 +7711,42 @@ abstract class AppLocalizations {
   /// **'Nothing to collect: every fee is settled.'**
   String get finCollectNothing;
 
+  /// No description provided for @finCollectBalanceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance has just changed: a payment probably came in from another device. Nothing was collected, check the amounts.'**
+  String get finCollectBalanceChanged;
+
+  /// No description provided for @finDashCorrectConverted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in another currency, this payment cannot be re-entered from here: cancel it, then collect again.'**
+  String get finDashCorrectConverted;
+
+  /// No description provided for @finDashKeptFigures.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh: these figures date from {date}.'**
+  String finDashKeptFigures(String date);
+
+  /// No description provided for @finBillAccountRefundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund due: {amount}'**
+  String finBillAccountRefundTitle(String amount);
+
+  /// No description provided for @finBillAccountRefundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A fee went down after it had been paid. This amount is still to be given back to the parent.'**
+  String get finBillAccountRefundBody;
+
+  /// No description provided for @finFeesNotReread.
+  ///
+  /// In en, this message translates to:
+  /// **'The displayed schedule could not be refreshed: it will update at the next sync.'**
+  String get finFeesNotReread;
+
   /// No description provided for @finCollectFailed.
   ///
   /// In en, this message translates to:

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_refund_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
@@ -101,6 +102,8 @@ class CashierAccountBody extends StatelessWidget {
         feeColor: feeColor,
         onCollectLate: actions.collectLate,
       ),
+      if (account.refundsDue.withoutZeros.isNotEmpty)
+        AccountRefundPanel(refundsDue: account.refundsDue),
       AccountFeesPanel(
         fees: account.fees,
         today: today,

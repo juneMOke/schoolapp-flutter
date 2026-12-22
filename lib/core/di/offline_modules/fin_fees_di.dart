@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/features/finance/offline/data/sync/refund_due_pull_handler.dart';
+import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_scope.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_pull_repository.dart';
@@ -26,9 +30,19 @@ void registerFinFees(GetIt getIt) {
       extras: getIt<Map<String, dynamic>>(),
       schoolId: () => getIt<CurrentUserContext>().schoolId,
       refreshReferential: () async {
-        await getIt<TenantScope>().run(
+        final result = await getIt<TenantScope>().run(
           getIt<EnrollmentPullRepository>().syncReferential,
         );
+        // Le barème a changé les créances des élèves : elles redescendent
+        // tout de suite, sans retenir l'écran.
+        unawaited(
+          getIt<PullCoordinator>().pullSubset(const {
+            'finance_student_charges',
+            'finance_payments',
+            kRefundDuesResource,
+          }),
+        );
+        return result.isRight();
       },
     ),
   );

@@ -75,6 +75,7 @@ class CashierSuggestField extends StatelessWidget {
         optionsViewBuilder: (context, onSelected, options) => _Panel(
           width: box.maxWidth,
           options: options.toList(),
+          found: suggest(controller.text).length,
           query: controller.text,
           metaOf: metaOf,
           onSelected: onSelected,
@@ -87,6 +88,9 @@ class CashierSuggestField extends StatelessWidget {
 class _Panel extends StatelessWidget {
   final double width;
   final List<CashierStudent> options;
+
+  /// Tous ceux que la frappe désigne, au-delà des proposés.
+  final int found;
   final String query;
   final String Function(CashierStudent) metaOf;
   final ValueChanged<CashierStudent> onSelected;
@@ -94,6 +98,7 @@ class _Panel extends StatelessWidget {
   const _Panel({
     required this.width,
     required this.options,
+    required this.found,
     required this.query,
     required this.metaOf,
     required this.onSelected,
@@ -129,7 +134,7 @@ class _Panel extends StatelessWidget {
                       AppSpacing.xs,
                     ),
                     child: Text(
-                      l10n.finBillSuggestHead(options.length),
+                      l10n.finBillSuggestHead(found),
                       style: AppTypography.bodySmall.copyWith(
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.w600,

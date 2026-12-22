@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_section_head.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -29,7 +30,7 @@ class AccountPaymentsPanel extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final days = <DateTime, List<AccountPayment>>{};
     for (final p in payments) {
-      final local = p.paidAt.toLocal();
+      final local = SchoolTime.wallClock(p.paidAt);
       (days[DateTime(local.year, local.month, local.day)] ??= []).add(p);
     }
     return CashierPanel(

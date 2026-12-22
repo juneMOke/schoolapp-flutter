@@ -79,9 +79,11 @@ class _FinDashPageState extends State<FinDashPage> {
     final year = _year();
     if (year == null) return;
     final catalog = context.read<RecoveryCatalogCubit>();
+    final journalShown = address.view == FinDashView.journal;
+    if (force && !journalShown) context.read<FinJournalCubit>().invalidate();
     await Future.wait([
       context.read<FinDashboardCubit>().load(year, address.window),
-      if (address.view == FinDashView.journal) _loadJournal(force: force),
+      if (journalShown) _loadJournal(force: force),
       if (force || catalog.state.classrooms.isEmpty) catalog.load(year),
     ]);
   }
@@ -143,7 +145,9 @@ class _FinDashPageState extends State<FinDashPage> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       BlocBuilder<FinDashboardCubit, FinDashboardState>(
-                        buildWhen: (p, c) => p.dashboard != c.dashboard,
+                        buildWhen: (p, c) =>
+                            p.dashboard != c.dashboard ||
+                            p.failure != c.failure,
                         builder: (context, state) {
                           final journal = context
                               .watch<FinJournalCubit>()
@@ -155,6 +159,7 @@ class _FinDashPageState extends State<FinDashPage> {
                             index: 0,
                             child: FinDashBanner(
                               dashboard: state.dashboard,
+                              failed: state.failure != null,
                               schoolYear: years?.academicYear.name ?? '',
                               yearStart: years?.academicYear.startDate,
                               window: address.window,
@@ -168,14 +173,18 @@ class _FinDashPageState extends State<FinDashPage> {
                                 address.copyWith(window: w, pageIndex: 0),
                               ),
                               onView: (v) => _apply(address.copyWith(view: v)),
-                              onTill: (currency) {
-                                if (!canJournal) return;
-                                _apply(FinDashTargets.till(address, currency));
-                              },
-                              onMobileMoney: () {
-                                if (!canJournal) return;
-                                _apply(FinDashTargets.mobileMoney(address));
-                              },
+                              // Sans le journal, les tuiles ne mènent nulle
+                              // part : elles ne se touchent pas.
+                              onTill: !canJournal
+                                  ? null
+                                  : (currency) => _apply(
+                                      FinDashTargets.till(address, currency),
+                                    ),
+                              onMobileMoney: !canJournal
+                                  ? null
+                                  : () => _apply(
+                                      FinDashTargets.mobileMoney(address),
+                                    ),
                             ),
                           );
                         },

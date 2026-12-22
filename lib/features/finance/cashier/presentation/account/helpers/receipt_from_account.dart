@@ -5,21 +5,25 @@ import 'package:school_app_flutter/features/finance/receipt_sheet/domain/receipt
 
 /// La fiche d'un reçu composée depuis un versement du compte (tablette) :
 /// l'œil d'un paiement, et le reçu qui s'ouvre après un encaissement (R10).
-/// Un versement mixte montre sa première devise en tête ; ses parts, chacune
-/// dans la devise de son frais, suivent.
+/// Les devises reçues en tête ; les parts, chacune dans la devise de son
+/// frais, suivent.
 ReceiptSheetModel receiptFromAccountPayment(
   CashierAccount account,
   AccountPayment payment,
   String? academicYearId,
 ) {
   final s = account.student;
+  final received = payment.amounts.entries.toList();
   return ReceiptSheetModel(
     paymentId: payment.id,
     receiptNumber: payment.receiptNumber,
-    amount: payment.amounts.entries.first,
+    amount: received.first,
+    otherAmounts: received.skip(1).toList(),
     paidAt: payment.paidAt,
     method: payment.mobileMoney
         ? ReceiptMethod.mobileMoney
+        : payment.otherMethod
+        ? ReceiptMethod.other
         : ReceiptMethod.cash,
     operator: switch (payment.operator) {
       MobileMoneyOperator.mpesa => ReceiptOperator.mpesa,
@@ -29,6 +33,16 @@ ReceiptSheetModel receiptFromAccountPayment(
     },
     externalReference: payment.externalReference,
     changeGiven: payment.changeGiven,
+    convertedFrom: payment.convertedFrom,
+    rate: payment.rate,
+    cancellation: payment.cancelled
+        ? ReceiptCancellation(
+            at: payment.cancelledAt,
+            by: payment.cancelledByName,
+            reasonCode: payment.cancellationReasonCode,
+            reason: payment.cancellationReason,
+          )
+        : null,
     collectedBy: payment.collectedByName,
     payerName: payment.payerName,
     studentName: PersonNameFormat.full(

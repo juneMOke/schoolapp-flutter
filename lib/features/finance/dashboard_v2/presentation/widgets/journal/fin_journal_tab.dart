@@ -26,7 +26,9 @@ class FinJournalActions {
   final ValueChanged<FinJournalFilter> onFilter;
   final ValueChanged<int> onPage;
   final ValueChanged<FinJournalLine> onLine;
-  final Future<void> Function(CashReportFormat format) onExport;
+
+  /// `true` si un fichier est arrivé.
+  final Future<bool> Function(CashReportFormat format) onExport;
   final VoidCallback onRetry;
 
   const FinJournalActions({

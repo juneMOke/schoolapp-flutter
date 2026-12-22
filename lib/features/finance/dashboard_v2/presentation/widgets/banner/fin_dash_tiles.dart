@@ -18,13 +18,17 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// (chargement), elles restent et comptent depuis 0.
 class FinDashTiles extends StatelessWidget {
   final FinDashboard? dashboard;
+
+  /// La lecture a échoué sans rien laisser à montrer : « — », pas zéro.
+  final bool failed;
   final double width;
-  final ValueChanged<String> onTill;
-  final VoidCallback onMobileMoney;
+  final ValueChanged<String>? onTill;
+  final VoidCallback? onMobileMoney;
 
   const FinDashTiles({
     super.key,
     required this.dashboard,
+    this.failed = false,
     required this.width,
     required this.onTill,
     required this.onMobileMoney,
@@ -37,17 +41,22 @@ class FinDashTiles extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final d = dashboard;
+    final unknown = failed && d == null;
+    String Function(num) shown(String Function(num) format) =>
+        unknown ? (_) => l10n.finDashNoValue : format;
     Widget till(String currency, Color accent) {
       final t = d?.till(currency);
       final amount = t?.amount.amountInCents ?? 0;
       final count = t?.receiptCount ?? 0;
       final percent = t?.trend.percent;
-      final detail = l10n.finDashCashReceipts(count, formatCount(count));
+      final detail = unknown
+          ? l10n.finDashNoValue
+          : l10n.finDashCashReceipts(count, formatCount(count));
       return FinDashTile(
         icon: Icons.account_balance_wallet_outlined,
         label: FinDashLabels.till(currency, l10n),
         accent: accent,
-        values: [FinDashTileValue(amount, _money(currency))],
+        values: [FinDashTileValue(amount, shown(_money(currency)))],
         detail: detail,
         trend: percent == null
             ? null
@@ -55,10 +64,10 @@ class FinDashTiles extends StatelessWidget {
                 percent: percent,
                 text: FinDashLabels.percent(percent, l10n),
               ),
-        onTap: d == null ? null : () => onTill(currency),
+        onTap: d == null || onTill == null ? null : () => onTill!(currency),
         semanticsLabel: l10n.finDashTileA11y(
           FinDashLabels.till(currency, l10n),
-          MoneyFormat.compact(Money(amount, currency)),
+          shown(_money(currency))(amount),
           detail,
         ),
       );
@@ -69,10 +78,12 @@ class FinDashTiles extends StatelessWidget {
       mm?.amounts ?? const <Money>[],
       (m) => m.currency,
     );
-    final mmDetail = l10n.finDashConfirmedPayments(
-      mm?.count ?? 0,
-      formatCount(mm?.count ?? 0),
-    );
+    final mmDetail = unknown
+        ? l10n.finDashNoValue
+        : l10n.finDashConfirmedPayments(
+            mm?.count ?? 0,
+            formatCount(mm?.count ?? 0),
+          );
     final mmTile = FinDashTile(
       icon: Icons.phone_android_rounded,
       label: l10n.finDashMobileMoney,
@@ -83,7 +94,7 @@ class FinDashTiles extends StatelessWidget {
         ink: AppColors.finDashTagMmInk,
       ),
       values: [
-        if (mmAmounts.isEmpty) FinDashTileValue(0, _money('USD')),
+        if (mmAmounts.isEmpty) FinDashTileValue(0, shown(_money('USD'))),
         for (final (i, m) in mmAmounts.indexed)
           FinDashTileValue(
             m.amountInCents,
@@ -95,7 +106,7 @@ class FinDashTiles extends StatelessWidget {
       restArrow: true,
       semanticsLabel: l10n.finDashTileA11y(
         l10n.finDashMobileMoney,
-        FinDashLabels.amounts(mmAmounts, l10n),
+        unknown ? l10n.finDashNoValue : FinDashLabels.amounts(mmAmounts, l10n),
         mmDetail,
       ),
     );
@@ -105,10 +116,12 @@ class FinDashTiles extends StatelessWidget {
     // Sans taux USD→CDF, le serveur ne somme rien (avenant C4) : « — », pas
     // un « ≈ 0 $ » qui se lirait comme une caisse vide.
     final noRate = d != null && eq == null;
-    final eqDetail = noRate
+    final eqDetail = unknown
+        ? l10n.finDashNoValue
+        : noRate
         ? l10n.finDashEquivalentNoRate
         : l10n.finDashEquivalentDetail;
-    final eqText = noRate
+    final eqText = noRate || unknown
         ? l10n.finDashNoValue
         : '≈ ${MoneyFormat.compact(eqAmount)}';
     final eqTile = FinDashTile(
@@ -123,7 +136,7 @@ class FinDashTiles extends StatelessWidget {
       values: [
         FinDashTileValue(
           eqAmount.amountInCents,
-          noRate
+          noRate || unknown
               ? (_) => l10n.finDashNoValue
               : _money(eqAmount.currency, prefix: '≈ '),
         ),

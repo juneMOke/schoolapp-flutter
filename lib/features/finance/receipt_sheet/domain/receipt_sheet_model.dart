@@ -36,17 +36,13 @@ class ReceiptAllocation extends Equatable {
 
 /// L'annulation d'un versement : jour, heure, auteur, motif (R10).
 class ReceiptCancellation extends Equatable {
-  final DateTime at;
+  /// `null` tant que le serveur ne l'a pas dit.
+  final DateTime? at;
   final String? by;
   final String? reasonCode;
   final String? reason;
 
-  const ReceiptCancellation({
-    required this.at,
-    this.by,
-    this.reasonCode,
-    this.reason,
-  });
+  const ReceiptCancellation({this.at, this.by, this.reasonCode, this.reason});
 
   @override
   List<Object?> get props => [at, by, reasonCode, reason];
@@ -60,6 +56,9 @@ class ReceiptSheetModel extends Equatable {
   final String paymentId;
   final String? receiptNumber;
   final Money amount;
+
+  /// Les autres devises reçues par le même versement (dollars et francs).
+  final List<Money> otherAmounts;
   final DateTime paidAt;
   final ReceiptMethod method;
   final ReceiptOperator? operator;
@@ -90,6 +89,7 @@ class ReceiptSheetModel extends Equatable {
     required this.amount,
     required this.paidAt,
     required this.studentName,
+    this.otherAmounts = const [],
     this.receiptNumber,
     this.method = ReceiptMethod.cash,
     this.operator,
@@ -113,10 +113,17 @@ class ReceiptSheetModel extends Equatable {
 
   bool get isCancelled => cancellation != null;
 
+  /// Tout ce que le tiroir a reçu, une entrée par devise.
+  List<Money> get received => [amount, ...otherAmounts];
+
+  /// Reçu dans une autre devise que celle du frais, ou avec un rendu.
+  bool get isConverted => convertedFrom != null || changeGiven.isNotEmpty;
+
   /// La fiche après une annulation posée sur cette tablette.
   ReceiptSheetModel cancelled(ReceiptCancellation c) => ReceiptSheetModel(
     paymentId: paymentId,
     amount: amount,
+    otherAmounts: otherAmounts,
     paidAt: paidAt,
     studentName: studentName,
     receiptNumber: receiptNumber,
@@ -145,6 +152,7 @@ class ReceiptSheetModel extends Equatable {
     paymentId,
     receiptNumber,
     amount,
+    otherAmounts,
     paidAt,
     method,
     operator,

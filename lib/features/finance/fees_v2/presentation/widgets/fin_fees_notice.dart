@@ -38,6 +38,7 @@ class FinFeesNotice extends StatelessWidget {
         l10n.finFeesCarried(FinFeesText.bag(o.carriedOver)),
       if (FeeCurrencyOrder.entries(o.refundsDue).isNotEmpty)
         l10n.finFeesRefunds(FinFeesText.bag(o.refundsDue)),
+      if (o.stale) l10n.finFeesNotReread,
     ];
     return EtRiseIn(
       duration: AppMotion.tabContent,

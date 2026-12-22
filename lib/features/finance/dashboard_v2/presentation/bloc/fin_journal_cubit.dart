@@ -61,6 +61,10 @@ class FinJournalCubit extends Cubit<FinJournalState> {
     this.pageSize = AppConstants.finDashJournalPageSize,
   }) : super(const FinJournalState());
 
+  /// La page gardée ne vaut plus (reçu annulé, tableau de bord relu) : la
+  /// prochaine ouverture du journal la relira.
+  void invalidate() => emit(FinJournalState(page: state.page));
+
   /// Lit [query] ; sans [force], une question déjà servie n'est pas relue.
   Future<void> load(FinJournalQuery query, {bool force = false}) async {
     if (!force && query == state.query && state.page != null) return;

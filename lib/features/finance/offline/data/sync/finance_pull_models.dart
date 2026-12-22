@@ -51,6 +51,13 @@ class StudentChargeDto {
   final String? dueAt;
   final int version;
 
+  /// Finances v2 : le frais, le rang de l'échéance, leur nombre, et l'instant
+  /// de la dernière révision rétroactive du barème.
+  final String? feeItemId;
+  final int? installmentRank;
+  final int? installmentCount;
+  final String? revisedAt;
+
   const StudentChargeDto({
     required this.id,
     required this.studentId,
@@ -66,6 +73,10 @@ class StudentChargeDto {
     required this.status,
     this.dueAt,
     this.version = 0,
+    this.feeItemId,
+    this.installmentRank,
+    this.installmentCount,
+    this.revisedAt,
   });
 
   factory StudentChargeDto.fromJson(Map<String, dynamic> j) => StudentChargeDto(
@@ -83,6 +94,10 @@ class StudentChargeDto {
     status: (j['status'] as String?) ?? 'DUE',
     dueAt: j['dueAt'] as String?,
     version: (j['version'] as num?)?.toInt() ?? 0,
+    feeItemId: j['feeItemId'] as String?,
+    installmentRank: (j['installmentRank'] as num?)?.toInt(),
+    installmentCount: (j['installmentCount'] as num?)?.toInt(),
+    revisedAt: j['revisedAt'] as String?,
   );
 
   /// Autoritaire : `amount_paid` ET `optimistic_paid` alignés sur le serveur.
@@ -105,6 +120,10 @@ class StudentChargeDto {
     status: status == 'UNPAID' ? 'DUE' : status,
     dueAt: dueAt,
     version: version,
+    feeItemId: feeItemId,
+    installmentRank: installmentRank,
+    installmentCount: installmentCount,
+    revisedAt: revisedAt,
     syncStatus: 'SYNCED',
     syncedAt: now,
     updatedAt: now,
@@ -328,6 +347,11 @@ class PaymentPullAllocationDto {
   /// back) ; son montant peut alors être négatif.
   final String? levelCorrectionId;
 
+  /// La révision du barème qui a posé cette ligne de report, et le
+  /// remboursement à faire qui en reçoit la part (Finances v2, §1.6).
+  final String? revisionId;
+  final String? refundDueId;
+
   const PaymentPullAllocationDto({
     required this.id,
     this.studentChargeId,
@@ -336,6 +360,8 @@ class PaymentPullAllocationDto {
     required this.amountInCents,
     required this.currency,
     this.levelCorrectionId,
+    this.revisionId,
+    this.refundDueId,
   });
 
   factory PaymentPullAllocationDto.fromJson(Map<String, dynamic> j) =>
@@ -350,6 +376,8 @@ class PaymentPullAllocationDto {
         amountInCents: (j['amountInCents'] as num).toInt(),
         currency: (j['currency'] as String?) ?? '',
         levelCorrectionId: j['levelCorrectionId'] as String?,
+        revisionId: j['revisionId'] as String?,
+        refundDueId: j['refundDueId'] as String?,
       );
 
   PaymentAllocationLocalModel toLocalModel({required String paymentId}) =>
@@ -363,6 +391,8 @@ class PaymentPullAllocationDto {
         amountInCents: amountInCents,
         currency: currency,
         levelCorrectionId: levelCorrectionId,
+        revisionId: revisionId,
+        refundDueId: refundDueId,
       );
 }
 

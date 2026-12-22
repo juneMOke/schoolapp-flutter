@@ -24,6 +24,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// rester accessible, c'est souvent elle qui fait sortir du vide.
 class FinDashBanner extends StatelessWidget {
   final FinDashboard? dashboard;
+
+  /// La lecture a échoué : sans chiffres gardés, « — », jamais zéro.
+  final bool failed;
   final String schoolYear;
   final DateTime? yearStart;
   final FinDashWindow window;
@@ -35,12 +38,13 @@ class FinDashBanner extends StatelessWidget {
   final double width;
   final ValueChanged<FinDashWindow> onWindow;
   final ValueChanged<FinDashView> onView;
-  final ValueChanged<String> onTill;
-  final VoidCallback onMobileMoney;
+  final ValueChanged<String>? onTill;
+  final VoidCallback? onMobileMoney;
 
   const FinDashBanner({
     super.key,
     required this.dashboard,
+    this.failed = false,
     required this.schoolYear,
     required this.window,
     required this.view,
@@ -105,7 +109,8 @@ class FinDashBanner extends StatelessWidget {
             ),
           ],
         ),
-        ratePill,
+        // « Taux non saisi » se dit d'une réponse, pas d'une attente.
+        if (d != null) ratePill,
       ],
     );
 
@@ -151,6 +156,7 @@ class FinDashBanner extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           FinDashTiles(
             dashboard: d,
+            failed: failed,
             width: width,
             onTill: onTill,
             onMobileMoney: onMobileMoney,

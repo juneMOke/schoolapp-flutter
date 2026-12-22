@@ -1,3 +1,11 @@
+import 'package:dio/dio.dart';
+import 'package:school_app_flutter/features/finance/offline/data/sync/refund_due_pull_handler.dart';
+import 'package:school_app_flutter/features/finance/offline/data/local/dao/refund_due_dao.dart';
+import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
+import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
+import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
+import 'package:school_app_flutter/core/offline/current_user_context.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/refresh_ledger_before_collection_use_case.dart';
 import 'package:school_app_flutter/features/finance/cashier/data/collect/counter_collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_cubit.dart';
@@ -21,6 +29,16 @@ import 'package:sqflite_common/sqlite_api.dart';
 /// Finances v2 · encaissement : la recherche, « Encaissé aujourd'hui » et le
 /// compte de l'élève, lus sur la tablette.
 void registerFinanceCashier(GetIt getIt) {
+  getIt<PullCoordinator>().registerHandler(
+    RefundDuePullHandler(
+      dio: getIt<Dio>(),
+      runner: KeysetPullRunner(getIt<SyncMetaDao>()),
+      dao: RefundDueDao(getIt<Database>()),
+      currentUser: getIt<CurrentUserContext>(),
+      extras: getIt<Map<String, dynamic>>(),
+      now: () => DateTime.now().millisecondsSinceEpoch,
+    ),
+  );
   getIt.registerLazySingleton<CashierRepository>(
     () => CashierRepositoryImpl(
       CashierReadDao(getIt<Database>()),
@@ -32,6 +50,7 @@ void registerFinanceCashier(GetIt getIt) {
       CashierAccountDao(getIt<Database>()),
       FinanceLedgerReadDao(getIt<Database>()),
       getIt<GetExchangeRatesUseCase>(),
+      RefundDueDao(getIt<Database>()),
     ),
   );
   getIt.registerFactory<CashierAccountCubit>(
@@ -49,6 +68,11 @@ void registerFinanceCashier(GetIt getIt) {
       getIt<GetPayerSuggestionsUseCase>(),
       getIt<CollectRecorder>(),
       schoolToday: () => SchoolTime.today(DateTime.now()),
+      refreshLedger: (studentId, academicYearId) =>
+          getIt<RefreshLedgerBeforeCollectionUseCase>()(
+            studentId: studentId,
+            academicYearId: academicYearId,
+          ),
     ),
   );
   getIt.registerFactory<CashierSearchCubit>(

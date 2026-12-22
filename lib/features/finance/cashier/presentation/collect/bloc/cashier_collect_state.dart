@@ -168,7 +168,7 @@ class CashierCollectState extends Equatable {
     failure: failure ?? this.failure,
     submit: submit ?? this.submit,
     given: given ?? this.given,
-    cash: clearCash ? null : cash ?? this.cash,
+    cash: clearCash ? cash : cash ?? this.cash,
     cashFailure: clearCash ? cashFailure : cashFailure ?? this.cashFailure,
     paymentId: paymentId ?? this.paymentId,
     submitFailure: submitFailure,

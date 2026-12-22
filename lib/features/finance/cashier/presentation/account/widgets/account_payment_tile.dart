@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -86,7 +87,7 @@ class AccountPaymentTile extends StatelessWidget {
                   color: AppColors.bleuArdoise,
                 ),
                 Text(
-                  AccountText.time(payment.paidAt.toLocal(), l10n),
+                  AccountText.time(SchoolTime.wallClock(payment.paidAt), l10n),
                   style: AppTypography.labelSmall.copyWith(
                     color: AppColors.bleuArdoise,
                   ),
@@ -121,17 +122,23 @@ class AccountPaymentTile extends StatelessWidget {
                         AppColors.gestureDangerSoft,
                       ),
                     for (final a in payment.allocations)
-                      a.settled
-                          ? _chip(
-                              l10n.finBillAccountLineSettled(a.feeName),
-                              AppColors.feeStatusPaid,
-                              AppColors.feeStatusPaidSoft,
-                            )
-                          : _chip(
-                              l10n.finBillAccountLinePartial(a.feeName),
-                              AppColors.feeStatusPartial,
-                              AppColors.feeStatusPartialSoft,
-                            ),
+                      switch (a.settled) {
+                        true => _chip(
+                          l10n.finBillAccountLineSettled(a.feeName),
+                          AppColors.feeStatusPaid,
+                          AppColors.feeStatusPaidSoft,
+                        ),
+                        false => _chip(
+                          l10n.finBillAccountLinePartial(a.feeName),
+                          AppColors.feeStatusPartial,
+                          AppColors.feeStatusPartialSoft,
+                        ),
+                        null => _chip(
+                          a.feeName,
+                          AppColors.textSecondary,
+                          AppColors.surfaceAlt,
+                        ),
+                      },
                   ],
                 ),
                 if (narrow) ...[

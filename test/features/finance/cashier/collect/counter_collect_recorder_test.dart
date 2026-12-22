@@ -1,3 +1,4 @@
+import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/finance/cashier/data/collect/counter_collect_recorder.dart';
@@ -23,6 +24,7 @@ CollectLine line(
 }) {
   final i = AccountInstallment(
     chargeId: id,
+    feeTariffId: 'tarif-$id',
     rank: 1,
     label: 'T1',
     expectedCents: remaining,
@@ -61,7 +63,70 @@ CollectCash preview(List<CollectLine> lines) {
       .fold((f) => throw StateError('$f'), (c) => c);
 }
 
+class _FakeDraft extends Fake implements RecordPaymentDraft {}
+
 void main() {
+  setUpAll(() => registerFallbackValue(_FakeDraft()));
+
+  test(
+    'deux tranches de même nature partent avec leur ligne de grille',
+    () async {
+      // Sans elle, le serveur ne sait pas laquelle est réglée et refuse tout le
+      // versement (AMBIGUOUS_FEE_CODE).
+      final repo = _Repo();
+      when(
+        () => repo.recordPayment(any()),
+      ).thenAnswer((_) async => const Right('p'));
+      final result =
+          await CounterCollectRecorder(
+            RecordCounterPaymentUseCase(RecordPaymentUseCase(repo)),
+            now: () => DateTime.utc(2026, 9, 5, 10),
+          ).record(
+            studentId: 's1',
+            academicYearId: 'ay',
+            plan: CollectPlan.of([
+              line('t1', 8000, 'USD'),
+              line('t2', 8000, 'USD'),
+            ], rate),
+          );
+      expect(result.isRight(), isTrue);
+      final draft =
+          verify(() => repo.recordPayment(captureAny())).captured.single
+              as RecordPaymentDraft;
+      expect(
+        [for (final a in draft.allocations) a.feeTariffId],
+        ['tarif-t1', 'tarif-t2'],
+      );
+    },
+  );
+
+  test('A bis à la valeur exacte : le tiroir ne compte que le reçu', () {
+    // 31 \$ à 2 850 = 88 350 FC ; la règle A en demanderait 88 500.
+    final cash = preview([
+      line(
+        'a',
+        3100,
+        'USD',
+        payIn: 'CDF',
+        typed: 8835000,
+        driver: CollectDriver.given,
+      ),
+    ]);
+    expect(cash.collected.amountIn('CDF')?.amountInCents, 8835000);
+  });
+
+  test('un reste sous 250 FC ne se règle pas par zéro franc', () {
+    final recorder = CounterCollectRecorder(
+      RecordCounterPaymentUseCase(RecordPaymentUseCase(_Repo())),
+    );
+    final r = recorder.preview(
+      studentId: 's1',
+      academicYearId: 'ay',
+      plan: CollectPlan.of([line('a', 5, 'USD', payIn: 'CDF')], rate),
+    );
+    expect(r.isLeft(), isTrue);
+  });
+
   test('maquette 17 : 228 000 FC et 40 \$, sans rendu', () {
     final cash = preview([
       line('c2', 8000, 'USD', payIn: 'CDF'),

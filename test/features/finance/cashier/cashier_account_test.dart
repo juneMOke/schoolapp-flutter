@@ -22,6 +22,7 @@ AccountChargeRow row(
   int? rank,
 }) => (
   id: id,
+  feeTariffId: null,
   feeItemId: feeItemId,
   feeItemName: feeItemName,
   feeCode: feeCode,

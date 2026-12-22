@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_sheet.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -112,7 +113,10 @@ class AccountFeeSheet extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            AccountText.weekdayLong(p.paidAt.toLocal(), l10n),
+                            AccountText.weekdayLong(
+                              SchoolTime.wallClock(p.paidAt),
+                              l10n,
+                            ),
                             style: muted,
                           ),
                           const SizedBox(height: AppSpacing.xs),

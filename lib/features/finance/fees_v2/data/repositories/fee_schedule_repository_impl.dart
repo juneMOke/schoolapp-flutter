@@ -22,8 +22,9 @@ class FeeScheduleRepositoryImpl implements FeeScheduleRepository {
   final String? Function() _schoolId;
 
   /// Retire le référentiel après une écriture : la lecture locale reflète
-  /// alors le changement. Au mieux : un échec laisse l'ancien barème affiché.
-  final Future<void> Function() _refreshReferential;
+  /// alors le changement. Rend `false` quand la relecture a échoué : l'ancien
+  /// barème reste affiché, et l'écran le dit.
+  final Future<bool> Function() _refreshReferential;
 
   const FeeScheduleRepositoryImpl({
     required FeeScheduleReadDao dao,
@@ -31,7 +32,7 @@ class FeeScheduleRepositoryImpl implements FeeScheduleRepository {
     required FeeDocumentsApi documents,
     required Map<String, dynamic> extras,
     required String? Function() schoolId,
-    required Future<void> Function() refreshReferential,
+    required Future<bool> Function() refreshReferential,
   }) : _dao = dao,
        _api = api,
        _documents = documents,
@@ -71,7 +72,18 @@ class FeeScheduleRepositoryImpl implements FeeScheduleRepository {
   }
 
   @override
-  Future<Either<Failure, FeeWriteOutcome>> create(FeeItemWrite fee) =>
+  Future<Either<Failure, FeeWriteOutcome>> create(FeeItemWrite fee) async {
+    final result = await _create(fee);
+    // L'id est choisi par la fenêtre : s'il existe déjà, c'est notre propre
+    // envoi dont la réponse s'est perdue. La saisie a pu changer depuis : on
+    // l'enregistre sur le frais créé, jamais un second.
+    return result.fold(
+      (f) => f is ConflictFailure ? update(fee) : result,
+      (_) => result,
+    );
+  }
+
+  Future<Either<Failure, FeeWriteOutcome>> _create(FeeItemWrite fee) =>
       _write(() async {
         final result = await _api.create(
           _extras,
@@ -95,22 +107,32 @@ class FeeScheduleRepositoryImpl implements FeeScheduleRepository {
   Future<Either<Failure, FeeWriteOutcome>> delete(
     String feeItemId, {
     String? levelId,
-  }) => _write(() async {
-    final result = await _api.delete(_extras, feeItemId, levelId);
-    return result.toEntity();
-  });
+  }) async {
+    final result = await _write(() async {
+      final deleted = await _api.delete(_extras, feeItemId, levelId);
+      return deleted.toEntity();
+    });
+    // Déjà retiré (réponse perdue, ou un autre poste) : le but est atteint.
+    return result.fold(
+      (f) => f is NotFoundFailure
+          ? _write(() async => const FeeWriteOutcome())
+          : result,
+      (_) => result,
+    );
+  }
 
   Future<Either<Failure, FeeWriteOutcome>> _write(
     Future<FeeWriteOutcome> Function() call,
   ) async {
     final result = await guardOnline(call);
     return result.fold((failure) async => Left(failure), (outcome) async {
+      var fresh = false;
       try {
-        await _refreshReferential();
+        fresh = await _refreshReferential();
       } catch (_) {
         // Au mieux : le geste a abouti, la relecture suivra au prochain tirage.
       }
-      return Right(outcome);
+      return Right(fresh ? outcome : outcome.notReread());
     });
   }
 

@@ -120,9 +120,15 @@ abstract final class CounterPaymentPlanner {
           if (allocated <= 0) {
             return const Left(ValidationFailure('Montant versé trop faible.'));
           }
-          if (deposit.settles) {
-            // Le versé couvre tout le reste : règle A, l'excédent se rend
-            // sur place, hors du versement.
+          final whole = CounterConversion.francsForDollars(
+            line.remainingInCents,
+            line.rateMicros,
+          ).collectedCdfCents;
+          if (deposit.settles && deposit.collectedCdfCents == whole) {
+            // Le versé couvre le perçu de A : règle A, l'excédent se rend sur
+            // place, hors du versement. Un versé qui solde sans l'atteindre
+            // (la valeur exacte, sous l'arrondi) garde sa propre ligne : le
+            // tiroir n'a reçu que lui.
             dollarsInFrancs += allocated;
           } else {
             deposits.add(
@@ -188,6 +194,12 @@ abstract final class CounterPaymentPlanner {
       if (b.changeCdfCents > 0) {
         change = Money(b.changeCdfCents, CurrencyCode.cdf);
       }
+    }
+
+    // Un reste de moins de 250 FC s'arrondit à zéro franc : rien n'entrerait
+    // dans le tiroir, et le serveur n'en verrait aucune ligne.
+    if (tenders.any((t) => t.amountInCents <= 0)) {
+      return const Left(ValidationFailure('Montant versé trop faible.'));
     }
 
     final draft = RecordPaymentDraft(

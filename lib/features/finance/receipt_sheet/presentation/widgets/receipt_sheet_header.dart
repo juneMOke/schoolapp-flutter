@@ -29,11 +29,16 @@ class ReceiptSheetHeader extends StatelessWidget {
     final cancelled = m.isCancelled;
     final title = m.method == ReceiptMethod.mobileMoney
         ? l10n.finDashReceiptTitleMm
-        : l10n.finDashReceiptTitle(switch (m.amount.currency) {
-            'CDF' => l10n.finDashCurrencyCdf,
-            'USD' => l10n.finDashCurrencyUsd,
-            final c => c,
-          });
+        : l10n.finDashReceiptTitle(
+            [
+              for (final money in m.received)
+                switch (money.currency) {
+                  'CDF' => l10n.finDashCurrencyCdf,
+                  'USD' => l10n.finDashCurrencyUsd,
+                  final c => c,
+                },
+            ].join(' · '),
+          );
     final strike = cancelled ? TextDecoration.lineThrough : null;
     return KubaBanner(
       stripe: false,
@@ -58,7 +63,7 @@ class ReceiptSheetHeader extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      MoneyFormat.compact(m.amount),
+                      m.received.map(MoneyFormat.compact).join(' · '),
                       style: AppTypography.headlineLarge.copyWith(
                         color: cancelled
                             ? AppColors.kubaBannerOnMuted

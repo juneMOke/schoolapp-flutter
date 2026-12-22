@@ -15,7 +15,9 @@ enum _Phase { rest, busy, done }
 /// Sous `disableAnimations`, les libellés changent sans glisser.
 class EteeloExportStatusButton extends StatefulWidget {
   final bool pdf;
-  final Future<void> Function()? onPressed;
+
+  /// Rend `true` si le fichier est arrivé : « prêt » ne se dit que là.
+  final Future<bool> Function()? onPressed;
   final String label;
   final String busyLabel;
   final String doneLabel;
@@ -59,12 +61,15 @@ class _EteeloExportStatusButtonState extends State<EteeloExportStatusButton> {
     if (action == null || _phase == _Phase.busy) return;
     _rest?.cancel();
     setState(() => _phase = _Phase.busy);
-    await Future.wait([
-      action(),
-      Future<void>.delayed(AppMotion.exportBusyMin),
-    ]);
-    if (!mounted) return;
-    setState(() => _phase = _Phase.done);
+    final hold = Future<void>.delayed(AppMotion.exportBusyMin);
+    var ready = false;
+    try {
+      ready = await action();
+      await hold;
+    } finally {
+      if (mounted) setState(() => _phase = ready ? _Phase.done : _Phase.rest);
+    }
+    if (!mounted || !ready) return;
     _rest = Timer(AppMotion.exportDoneHold, () {
       if (mounted) setState(() => _phase = _Phase.rest);
     });

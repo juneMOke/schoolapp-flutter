@@ -1888,6 +1888,10 @@ class AppConstants {
   /// (`finance.charge.read`).
   static const String syncRecoveryMarksEndpoint = '/api/v1/sync/recovery-marks';
 
+  /// Remboursements à faire (Finances v2, §1.6), annulés compris : mêmes
+  /// droits que les créances.
+  static const String syncRefundDuesEndpoint = '/api/v1/sync/refund-dues';
+
   /// Promesses de paiement (§ 2.2) : mêmes droits que les marques.
   static const String syncPaymentPromisesEndpoint =
       '/api/v1/sync/payment-promises';

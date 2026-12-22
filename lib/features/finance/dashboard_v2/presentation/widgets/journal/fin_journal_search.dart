@@ -31,7 +31,7 @@ class _FinJournalSearchState extends State<FinJournalSearch> {
   @override
   void didUpdateWidget(FinJournalSearch old) {
     super.didUpdateWidget(old);
-    if (_timer == null && widget.query != _controller.text) {
+    if (_timer == null && widget.query.trim() != _controller.text.trim()) {
       _controller.text = widget.query;
     }
   }

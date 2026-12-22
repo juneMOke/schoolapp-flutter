@@ -101,6 +101,22 @@ void main() {
       await cubit.close();
     });
 
+    test(
+      'une autre année ne garde jamais les chiffres de la première',
+      () async {
+        final cubit = FinDashboardCubit(repo);
+        final a = cubit.load('y1', FinDashWindow.schoolYear);
+        repo.dashboards.last.complete(Right(_dashboard));
+        await a;
+        final b = cubit.load('y2', FinDashWindow.schoolYear);
+        expect(cubit.state.dashboard, isNull);
+        repo.dashboards.last.complete(const Left(NetworkFailure('x')));
+        await b;
+        expect(cubit.state.dashboard, isNull);
+        await cubit.close();
+      },
+    );
+
     test('une autre période ne montre pas les chiffres précédents', () async {
       final cubit = FinDashboardCubit(repo);
       final a = cubit.load('y1', FinDashWindow.schoolYear);

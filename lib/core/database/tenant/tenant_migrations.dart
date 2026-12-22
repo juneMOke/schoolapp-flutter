@@ -387,7 +387,11 @@ Future<void> migrateTenantDatabase(
 /// rang de chaque échéance (§1.1, §1.4), la révision rétroactive d'une créance
 /// et les remboursements à faire (§1.6), le mobile money au guichet, le lien du
 /// payeur et la monnaie rendue (§2.2, §2.3, §2.5), l'arrondi d'un tender, et
-/// la photo du tableau de bord (§3.1). Additif, aucune reprise.
+/// la photo du tableau de bord (§3.1).
+///
+/// Le barème, les créances et les versements oublient leur curseur : ils se
+/// re-tirent en entier, et le frais, le rang et les reports arrivent sur les
+/// lignes déjà connues.
 Future<void> _financesV2(DatabaseExecutor db) async {
   await _createTables(db, financeV2Tables);
   for (final column in const ['fee_item_id']) {
@@ -421,6 +425,16 @@ Future<void> _financesV2(DatabaseExecutor db) async {
     'rounding_in_cents',
     type: 'INTEGER NOT NULL DEFAULT 0',
   );
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      "DELETE FROM sync_meta WHERE resource LIKE 'finance_student_charges%' "
+      "OR resource LIKE 'finance_payments%' "
+      "OR resource LIKE 'enrollment_referential%'",
+    );
+  }
 }
 
 /// v203 — Dossier d'un élève v2 (contrat `INSCRIPTION_DOSSIER_V2`) : la

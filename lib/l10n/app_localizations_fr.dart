@@ -4848,6 +4848,32 @@ class AppLocalizationsFr extends AppLocalizations {
       'Rien à encaisser : tous les frais sont soldés.';
 
   @override
+  String get finCollectBalanceChanged =>
+      'Le reste à payer vient de changer : un versement est sans doute arrivé d’un autre poste. Rien n’a été encaissé, vérifiez les montants.';
+
+  @override
+  String get finDashCorrectConverted =>
+      'Payé dans une autre devise, ce versement ne se ressaisit pas d’ici : annulez-le, puis encaissez de nouveau.';
+
+  @override
+  String finDashKeptFigures(String date) {
+    return 'Relecture impossible : ces chiffres datent du $date.';
+  }
+
+  @override
+  String finBillAccountRefundTitle(String amount) {
+    return 'Remboursement à faire : $amount';
+  }
+
+  @override
+  String get finBillAccountRefundBody =>
+      'Un frais a baissé alors qu’il était déjà payé. Cette somme reste à rendre au parent.';
+
+  @override
+  String get finFeesNotReread =>
+      'Le barème affiché n’a pas pu être relu : il se mettra à jour à la prochaine synchronisation.';
+
+  @override
   String get finCollectFailed =>
       'L’encaissement n’a pas été enregistré. Rien n’a été encaissé.';
 

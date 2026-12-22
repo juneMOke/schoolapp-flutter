@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/amount_input.dart';
 import 'package:school_app_flutter/core/money/money.dart';
@@ -128,9 +129,13 @@ class _CollectAmountFieldState extends State<CollectAmountField> {
               borderSide: BorderSide(color: AppColors.border),
             ),
           ),
-          onChanged: (raw) => widget.onChanged(
-            raw.trim().isEmpty ? 0 : AmountInput.toCentsOrZero(raw),
-          ),
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\s]')),
+          ],
+          // Illisible vaut zéro, donc « montant à corriger » : jamais `null`,
+          // qui voudrait dire « tout le reste » (le bouton « Tout »).
+          onChanged: (raw) =>
+              widget.onChanged(AmountInput.toCentsOrZero(raw) ?? 0),
         ),
       ],
     );

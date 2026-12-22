@@ -141,6 +141,7 @@ class _FinFeesViewState extends State<_FinFeesView> {
           ),
           child: PageRefreshScope(
             onRefresh: cubit.refresh,
+            refreshOnSynced: true,
             child: OnlineOnly(
               builder: (context, online) {
                 final ready = s.status == FinFeesStatus.ready && s.data != null;

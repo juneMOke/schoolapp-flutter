@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
@@ -32,7 +33,6 @@ class ReceiptSheetBody extends StatelessWidget {
     final m = model;
     final struck = m.isCancelled;
     final mm = m.method == ReceiptMethod.mobileMoney;
-    final ink = FinDashLook.ink(m.amount.currency);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -49,13 +49,14 @@ class ReceiptSheetBody extends StatelessWidget {
           ),
           child: Column(
             children: [
-              ReceiptSheetLine(
-                icon: Icons.payments_outlined,
-                label: l10n.finDashAmountPaid,
-                value: MoneyFormat.compact(m.amount),
-                valueColor: ink,
-                struck: struck,
-              ),
+              for (final money in m.received)
+                ReceiptSheetLine(
+                  icon: Icons.payments_outlined,
+                  label: l10n.finDashAmountPaid,
+                  value: MoneyFormat.compact(money),
+                  valueColor: FinDashLook.ink(money.currency),
+                  struck: struck,
+                ),
               ReceiptSheetLine(
                 icon: Icons.calendar_today_outlined,
                 label: l10n.finDashPaidAt,
@@ -167,10 +168,13 @@ class _Cancelled extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  l10n.finDashCancelledOn(
-                    formatLocalDay(c.at.toLocal()),
-                    FinDashLabels.time(c.at),
-                  ),
+                  switch (c.at) {
+                    final at? => l10n.finDashCancelledOn(
+                      formatLocalDay(SchoolTime.wallClock(at)),
+                      FinDashLabels.time(at),
+                    ),
+                    null => l10n.finDashReceiptCancelled,
+                  },
                   style: AppTypography.titleSmall.copyWith(
                     color: AppColors.finDashCancel,
                   ),

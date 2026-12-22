@@ -56,6 +56,9 @@ class FinDashOverviewTab extends StatefulWidget {
   final double width;
   final FinDashOverviewActions actions;
 
+  /// Sans `finance.payment.read` : pas de noms, et rien qui mène au journal.
+  final bool canJournal;
+
   /// L'éclat de la ligne dont on vient de fermer le reçu (M6).
   final FinLineFlash? flash;
 
@@ -63,6 +66,7 @@ class FinDashOverviewTab extends StatefulWidget {
     super.key,
     required this.width,
     required this.actions,
+    this.canJournal = true,
     this.flash,
   });
 
@@ -140,7 +144,7 @@ class _FinDashOverviewTabState extends State<FinDashOverviewTab> {
               ),
             ],
           ),
-          if (d.latest.isNotEmpty)
+          if (widget.canJournal && d.latest.isNotEmpty)
             FinDashLatestPanel(
               lines: d.latest,
               width: width,
@@ -153,7 +157,14 @@ class _FinDashOverviewTabState extends State<FinDashOverviewTab> {
         final column = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (d.fromCache) ...[
+            if (state.failure != null) ...[
+              DashboardOfflineNote(
+                message: l10n.finDashKeptFigures(
+                  formatSchoolDateTime(d.generatedAt),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+            ] else if (d.fromCache) ...[
               DashboardOfflineNote(
                 message: l10n.finDashOfflineNote(
                   formatSchoolDateTime(d.generatedAt),
@@ -165,7 +176,10 @@ class _FinDashOverviewTabState extends State<FinDashOverviewTab> {
               if (i > 0) const SizedBox(height: AppSpacing.sectionGap),
               // Un panneau atteint en défilant entre sous les yeux : ses
               // chiffres et ses barres partent de zéro à ce moment-là.
-              EteeloScrollReveal(index: i, child: p),
+              EteeloScrollReveal(
+                index: i,
+                child: IgnorePointer(ignoring: !widget.canJournal, child: p),
+              ),
             ],
           ],
         );

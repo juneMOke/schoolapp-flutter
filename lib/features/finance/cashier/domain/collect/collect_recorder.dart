@@ -55,3 +55,9 @@ abstract interface class CollectRecorder {
     CollectPayerInput? payer,
   });
 }
+
+/// Le reste d'une tranche cochée a changé depuis l'ouverture de la page (un
+/// versement d'un autre poste vient de descendre) : rien n'est écrit.
+class CollectBalanceChangedFailure extends ValidationFailure {
+  const CollectBalanceChangedFailure() : super('Balance changed');
+}

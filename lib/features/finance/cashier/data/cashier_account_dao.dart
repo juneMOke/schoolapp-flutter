@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/payment_in_force_sql.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -5,9 +6,21 @@ import 'package:sqflite_common/sqlite_api.dart';
 /// Une part d'un versement : la créance, le montant, sa devise.
 typedef PaidLine = ({String chargeId, int cents, String currency});
 
+/// Une ligne de perçu : reçue dans [currency], pour un frais en [pivot].
+typedef ReceivedLine = ({int cents, String currency, String pivot, num rate});
+
+/// Ce qu'un versement en vigueur a mis sur une créance.
+typedef ChargeShare = ({
+  String chargeId,
+  String paymentId,
+  int cents,
+  DateTime paidAt,
+});
+
 /// Une créance du compte, telle que la tablette la connaît.
 typedef AccountChargeRow = ({
   String id,
+  String? feeTariffId,
   String? feeItemId,
   String? feeItemName,
   String feeCode,
@@ -33,7 +46,7 @@ class CashierAccountDao {
   ) async {
     final rows = await _db.rawQuery(
       '''
-      SELECT sc.id, sc.fee_item_id, fi.name AS fee_item_name,
+      SELECT sc.id, sc.fee_tariff_id, sc.fee_item_id, fi.name AS fee_item_name,
              COALESCE(fi.sort_order, 0) AS sort_order,
              sc.fee_code, sc.label, sc.currency, sc.due_at,
              sc.installment_rank,
@@ -54,6 +67,7 @@ class CashierAccountDao {
       for (final r in rows)
         (
           id: r['id'] as String,
+          feeTariffId: r['fee_tariff_id'] as String?,
           feeItemId: r['fee_item_id'] as String?,
           feeItemName: r['fee_item_name'] as String?,
           feeCode: r['fee_code'] as String,
@@ -139,6 +153,7 @@ class CashierAccountDao {
       'FROM payment_allocations '
       'WHERE payment_id IN (${List.filled(paymentIds.length, '?').join(',')}) '
       'AND level_correction_id IS NULL AND revision_id IS NULL '
+      'AND refund_due_id IS NULL '
       'AND student_charge_id IS NOT NULL '
       'ORDER BY rowid',
       paymentIds,
@@ -152,6 +167,63 @@ class CashierAccountDao {
       ));
     }
     return out;
+  }
+
+  /// Ce que le tiroir a reçu pour chaque versement : une ligne par devise
+  /// perçue, sa devise de frais et son taux si elle a été convertie.
+  Future<Map<String, List<ReceivedLine>>> receivedBy(
+    List<String> paymentIds,
+  ) async {
+    if (paymentIds.isEmpty) return const {};
+    final rows = await _db.rawQuery(
+      'SELECT payment_id, amount_in_cents, currency, pivot_currency, '
+      'rate_micros, rate_text FROM payment_tenders '
+      'WHERE payment_id IN (${List.filled(paymentIds.length, '?').join(',')}) '
+      'ORDER BY rowid',
+      paymentIds,
+    );
+    final out = <String, List<ReceivedLine>>{};
+    for (final r in rows) {
+      (out[r['payment_id'] as String] ??= []).add((
+        cents: (r['amount_in_cents'] as num?)?.toInt() ?? 0,
+        currency: r['currency'] as String? ?? '',
+        pivot: r['pivot_currency'] as String? ?? '',
+        rate:
+            num.tryParse(r['rate_text'] as String? ?? '') ??
+            ((r['rate_micros'] as num?) ?? ExchangeRate.scale) /
+                ExchangeRate.scale,
+      ));
+    }
+    return out;
+  }
+
+  /// Les imputations **en vigueur** des créances de l'élève, reports et
+  /// transferts compris, du versement le plus ancien au plus récent.
+  Future<List<ChargeShare>> liveSharesOf(
+    String studentId,
+    String yearId,
+  ) async {
+    final rows = await _db.rawQuery(
+      'SELECT pa.student_charge_id AS charge_id, pa.payment_id, '
+      'pa.amount_in_cents, p.paid_at '
+      'FROM payment_allocations pa '
+      'JOIN payments p ON p.id = pa.payment_id '
+      'JOIN student_charges sc ON sc.id = pa.student_charge_id '
+      'WHERE sc.student_id = ? '
+      'AND (sc.academic_year_id = ? OR sc.academic_year_id IS NULL) '
+      'AND ${PaymentInForceSql.inForce('p')} '
+      'ORDER BY p.rowid',
+      [studentId, yearId],
+    );
+    return [
+      for (final r in rows)
+        (
+          chargeId: r['charge_id'] as String,
+          paymentId: r['payment_id'] as String,
+          cents: (r['amount_in_cents'] as num?)?.toInt() ?? 0,
+          paidAt: DateTime.parse(r['paid_at'] as String),
+        ),
+    ];
   }
 
   /// Le dernier numéro de reçu (RC) de chaque versement.

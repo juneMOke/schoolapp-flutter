@@ -136,6 +136,7 @@ class _FinDashBodyState extends State<FinDashBody> {
     return FinDashOverviewTab(
       width: widget.width,
       flash: _flash,
+      canJournal: widget.canJournal,
       actions: FinDashOverviewActions(
         onRetry: widget.onReload,
         onSchoolYear: () => _go(_a.copyWith(window: FinDashWindow.schoolYear)),

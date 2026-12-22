@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
@@ -17,18 +18,28 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
   final DateTime Function() _schoolToday;
   final DateTime Function() _now;
 
+  /// La revalidation bornée du grand-livre devant l'encaissement (celle de la
+  /// v1) : un versement du poste voisin doit être descendu avant d'afficher
+  /// un reste.
+  final Future<void> Function(String studentId, String academicYearId)?
+  _refreshLedger;
+
   CashierCollectCubit(
     this._repository,
     this._payers,
     this._recorder, {
     required DateTime Function() schoolToday,
     DateTime Function()? now,
+    Future<void> Function(String studentId, String academicYearId)?
+    refreshLedger,
   }) : _schoolToday = schoolToday,
+       _refreshLedger = refreshLedger,
        _now = now ?? DateTime.now,
        super(const CashierCollectState());
 
   String? _studentId;
   String? _yearId;
+  int _ticket = 0;
 
   DateTime get today => _schoolToday();
 
@@ -37,11 +48,18 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
     String academicYearId,
     CollectPreset preset,
   ) async {
+    final ticket = ++_ticket;
     emit(const CashierCollectState());
+    try {
+      await _refreshLedger?.call(studentId, academicYearId);
+    } catch (_) {
+      // Hors ligne ou serveur muet : on encaisse sur le compte local.
+    }
+    if (isClosed || ticket != _ticket) return;
     final result = await _repository.load(studentId, academicYearId);
     final rates = await _repository.rates();
     final payers = await _payers(studentId);
-    if (isClosed) return;
+    if (isClosed || ticket != _ticket) return;
     _studentId = studentId;
     _yearId = academicYearId;
     result.fold(
@@ -120,15 +138,23 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
     final s = _studentId;
     final y = _yearId;
     if (s == null || y == null || next.plan.isEmpty) {
-      emit(next.copyWith(clearCash: true));
+      emit(next.copyWith(clearCash: true, submitFailure: next.submitFailure));
       return;
     }
     emit(
       _recorder
           .preview(studentId: s, academicYearId: y, plan: next.plan)
           .fold(
-            (f) => next.copyWith(clearCash: true, cashFailure: f),
-            (cash) => next.copyWith(clearCash: true, cash: cash),
+            (f) => next.copyWith(
+              clearCash: true,
+              cashFailure: f,
+              submitFailure: next.submitFailure,
+            ),
+            (cash) => next.copyWith(
+              clearCash: true,
+              cash: cash,
+              submitFailure: next.submitFailure,
+            ),
           ),
     );
   }
@@ -187,6 +213,7 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
       return;
     }
     emit(state.copyWith(submit: CollectSubmit.writing));
+    if (await _balanceChanged(studentId, yearId) || isClosed) return;
     final p = state.payer;
     final result = await _recorder.record(
       studentId: studentId,
@@ -209,6 +236,53 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
       ),
       (id) => emit(state.copyWith(submit: CollectSubmit.done, paymentId: id)),
     );
+  }
+
+  /// Relit le compte juste avant d'écrire : si le reste d'une tranche cochée
+  /// a bougé (un versement du poste voisin vient de descendre), rien n'est
+  /// écrit et l'écran montre les nouveaux restes.
+  Future<bool> _balanceChanged(String studentId, String yearId) async {
+    final fresh = (await _repository.load(
+      studentId,
+      yearId,
+    )).fold((_) => null, (a) => a);
+    if (fresh == null || isClosed) return false;
+    final now = <String, (AccountFee, AccountInstallment)>{};
+    for (final fee in fresh.fees) {
+      for (final i in fee.installments) {
+        now[i.chargeId] = (fee, i);
+        // Une créance provisoire change d'id à la synchro, pas de tarif.
+        if (i.feeTariffId case final tariff?) now[tariff] ??= (fee, i);
+      }
+    }
+    (AccountFee, AccountInstallment)? match(CollectLine l) =>
+        now[l.installment.chargeId] ?? now[l.installment.feeTariffId];
+    final changed = state.lines.any(
+      (l) => l.checked && match(l)?.$2.remainingCents != l.remainingCents,
+    );
+    if (!changed) return false;
+    final lines = [
+      for (final l in state.lines)
+        if (match(l) case (final fee, final i)? when i.remainingCents > 0)
+          i.remainingCents == l.remainingCents
+              ? l
+              : CollectLine(
+                  fee: fee,
+                  installment: i,
+                  due: l.due,
+                  checked: l.checked,
+                  payIn: l.payIn,
+                ),
+    ];
+    _emitPreview(
+      state.copyWith(
+        account: fresh,
+        lines: lines,
+        submit: CollectSubmit.failed,
+        submitFailure: const CollectBalanceChangedFailure(),
+      ),
+    );
+    return true;
   }
 
   /// L'argent posé sur le comptoir dans [currency] ; `null` l'efface.

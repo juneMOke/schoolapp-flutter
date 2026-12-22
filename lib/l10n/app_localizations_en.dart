@@ -4823,6 +4823,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finCollectNothing => 'Nothing to collect: every fee is settled.';
 
   @override
+  String get finCollectBalanceChanged =>
+      'The balance has just changed: a payment probably came in from another device. Nothing was collected, check the amounts.';
+
+  @override
+  String get finDashCorrectConverted =>
+      'Paid in another currency, this payment cannot be re-entered from here: cancel it, then collect again.';
+
+  @override
+  String finDashKeptFigures(String date) {
+    return 'Could not refresh: these figures date from $date.';
+  }
+
+  @override
+  String finBillAccountRefundTitle(String amount) {
+    return 'Refund due: $amount';
+  }
+
+  @override
+  String get finBillAccountRefundBody =>
+      'A fee went down after it had been paid. This amount is still to be given back to the parent.';
+
+  @override
+  String get finFeesNotReread =>
+      'The displayed schedule could not be refreshed: it will update at the next sync.';
+
+  @override
   String get finCollectFailed =>
       'The collection was not saved. Nothing was collected.';
 

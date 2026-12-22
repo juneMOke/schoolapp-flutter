@@ -27,7 +27,8 @@ class CashierStudent extends Equatable {
   final String? cycleCode;
   final int cycleOrder;
 
-  /// Désactivé sur l'année : listé, mais on n'encaisse plus.
+  /// Désactivé sur l'année : listé et encaissable, comme en v1 (une dette
+  /// se règle encore après un départ).
   final bool suspended;
 
   /// Versements en vigueur, ceux pas encore envoyés compris.

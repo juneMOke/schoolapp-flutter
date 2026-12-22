@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/finance/cashier/data/cashier_account_assembler.dart';
 import 'package:school_app_flutter/features/finance/cashier/data/cashier_account_dao.dart';
+import 'package:school_app_flutter/features/finance/offline/data/local/dao/finance_ledger_read_dao.dart';
+import 'package:school_app_flutter/features/finance/offline/data/sync/finance_pull_models.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 import '../../offline_full_db.dart';
@@ -31,24 +33,29 @@ void main() {
   setUp(() async => db = await openFullOfflineDb());
   tearDown(() => db.close());
 
+  // Par le DTO du pull, jamais par un `insert` à la main : c'est la lecture
+  // du fil qui avait perdu `revisionId`.
   Future<void> allocation(
     String id,
     String payment,
-    String charge,
+    String? charge,
     int cents,
     String currency, {
     String? revision,
-  }) => db.insert('payment_allocations', {
-    'id': id,
-    'client_uuid': id,
-    'payment_id': payment,
-    'student_charge_id': charge,
-    'fee_code': 'TUITION',
-    'student_charge_label': charge,
-    'amount_in_cents': cents,
-    'currency': currency,
-    'revision_id': revision,
-  });
+    String? refund,
+  }) => db.insert(
+    'payment_allocations',
+    PaymentPullAllocationDto.fromJson({
+      'id': id,
+      'studentChargeId': charge,
+      'feeCode': charge == null ? 'REFUND' : 'TUITION',
+      'studentChargeLabel': charge ?? 'REFUND',
+      'amountInCents': cents,
+      'currency': currency,
+      'revisionId': revision,
+      'refundDueId': refund,
+    }).toLocalModel(paymentId: payment).toMap(),
+  );
 
   for (final plan in list(vectors['plans'])) {
     test(plan['name'], () async {
@@ -60,19 +67,24 @@ void main() {
 
       for (final c in after) {
         final source = before[c['id']]!;
-        await db.insert('student_charges', {
-          'id': c['id'],
-          'student_id': 's1',
-          'academic_year_id': 'ay',
-          'fee_code': 'TUITION',
-          'label': c['id'],
-          'expected_amount_in_cents': c['expectedInCents'],
-          'amount_paid_in_cents': c['paidInCents'],
-          'currency': source['currency'],
-          'status': c['status'],
-          'due_at': source['dueDate'],
-          'installment_rank': source['rank'],
-        });
+        await db.insert(
+          'student_charges',
+          StudentChargeDto.fromJson({
+            'id': c['id'],
+            'studentId': 's1',
+            'academicYearId': 'ay',
+            'feeTariffId': 'tarif-${c['id']}',
+            'feeItemId': 'frais-${source['currency']}',
+            'installmentRank': source['rank'],
+            'feeCode': 'TUITION',
+            'label': c['id'],
+            'expectedAmountInCents': c['expectedInCents'],
+            'amountPaidInCents': c['paidInCents'],
+            'currency': source['currency'],
+            'status': c['status'],
+            'dueAt': source['dueDate'],
+          }).toLocalModel(0).toMap(),
+        );
       }
       for (final c in before.values) {
         for (final s in list(c['shares'])) {
@@ -110,16 +122,16 @@ void main() {
           currency,
           revision: 'r1',
         );
-        if (m['to'] case final String to) {
-          await allocation(
-            'm${n++}',
-            payment,
-            to,
-            cents,
-            currency,
-            revision: 'r1',
-          );
-        }
+        final to = m['to'] as String?;
+        await allocation(
+          'm${n++}',
+          payment,
+          to,
+          cents,
+          currency,
+          revision: 'r1',
+          refund: to == null ? 'rd1' : null,
+        );
       }
 
       final dao = CashierAccountDao(db);
@@ -133,6 +145,7 @@ void main() {
         final i = shown[c['id']]!;
         final expected = c['expectedInCents'] as int;
         final paid = c['paidInCents'] as int;
+        expect(i.feeTariffId, 'tarif-${c['id']}');
         expect(i.expectedCents, expected, reason: '${c['id']} dû');
         expect(i.paidCents, paid, reason: '${c['id']} payé');
         expect(
@@ -155,6 +168,14 @@ void main() {
         for (final e in lines.entries)
           e.key: {for (final l in e.value) l.chargeId: l.cents},
       }, receipt);
+      // Ni sur la photo que relit la correction.
+      final ledger = FinanceLedgerReadDao(db);
+      for (final e in receipt.entries) {
+        final seen = await ledger.getAllocationsByPayment(e.key);
+        expect({
+          for (final a in seen) a.studentChargeId: a.amountInCents,
+        }, e.value);
+      }
     });
   }
 }

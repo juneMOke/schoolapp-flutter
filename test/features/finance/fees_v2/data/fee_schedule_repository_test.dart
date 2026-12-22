@@ -25,6 +25,10 @@ class _Server implements HttpClientAdapter {
   int status = 200;
   Map<String, dynamic> body = const {};
   RequestOptions? request;
+  final methods = <String>[];
+
+  /// Les refus à rendre d'abord, dans l'ordre.
+  final refusals = <int>[];
 
   @override
   Future<ResponseBody> fetch(
@@ -33,9 +37,11 @@ class _Server implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     request = options;
+    methods.add(options.method);
+    final code = refusals.isEmpty ? status : refusals.removeAt(0);
     return ResponseBody.fromString(
       jsonEncode(body),
-      status,
+      code,
       headers: {
         Headers.contentTypeHeader: [Headers.jsonContentType],
       },
@@ -51,11 +57,13 @@ void main() {
   late _Server server;
   late FeeScheduleRepositoryImpl repo;
   var refreshes = 0;
+  var reread = true;
 
   setUp(() async {
     db = await openFullOfflineDb();
     server = _Server();
     refreshes = 0;
+    reread = true;
     final dio = Dio(BaseOptions(baseUrl: 'https://api.test'))
       ..httpClientAdapter = server
       // L'intercepteur de l'app (`injection.dart`) : un 422 porte sa
@@ -63,7 +71,11 @@ void main() {
       ..interceptors.add(
         InterceptorsWrapper(
           onError: (e, handler) => handler.reject(
-            e.response?.statusCode == 422
+            e.response?.statusCode == 409
+                ? e.copyWith(error: const ConflictFailure())
+                : e.response?.statusCode == 404
+                ? e.copyWith(error: const NotFoundFailure())
+                : e.response?.statusCode == 422
                 ? DioException(
                     requestOptions: e.requestOptions,
                     response: e.response,
@@ -80,7 +92,10 @@ void main() {
       documents: FeeDocumentsApi(dio, const {}),
       extras: const {},
       schoolId: () => 'school-1',
-      refreshReferential: () async => refreshes++,
+      refreshReferential: () async {
+        refreshes++;
+        return reread;
+      },
     );
   });
 
@@ -268,6 +283,37 @@ void main() {
     expect(outcome.feeItemId, isNull);
     expect(outcome.archived, isFalse);
     expect(refreshes, 1);
+  });
+
+  test(
+    'réponse perdue à la création : le frais n’est pas créé deux fois',
+    () async {
+      server
+        ..refusals.add(409)
+        ..body = {
+          'feeItem': {'id': 'fi-new'},
+        };
+      final result = await repo.create(write());
+      expect(result.fold((_) => null, (o) => o.feeItemId), 'fi-new');
+      expect(server.methods, ['POST', 'PUT']);
+      expect(refreshes, 1);
+    },
+  );
+
+  test('déjà supprimé : le but est atteint, le barème se relit', () async {
+    server.refusals.add(404);
+    final result = await repo.delete('fi-old');
+    expect(result.isRight(), isTrue);
+    expect(refreshes, 1);
+  });
+
+  test('enregistré sans relecture : le bilan le dit', () async {
+    reread = false;
+    server.body = {
+      'feeItem': {'id': 'fi-sco'},
+    };
+    final result = await repo.update(write(id: 'fi-sco', levels: ['p4']));
+    expect(result.fold((_) => null, (o) => o.stale), isTrue);
   });
 
   test('supprimer vise la classe ; un 422 rend son detailCode', () async {

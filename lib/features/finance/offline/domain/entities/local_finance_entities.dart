@@ -423,6 +423,9 @@ class LocalPaymentCorrection extends Equatable {
   /// `HTTP_403`…).
   final String? errorCode;
 
+  /// Quand elle a été posée sur cette tablette (ms epoch).
+  final int? createdAt;
+
   const LocalPaymentCorrection({
     required this.id,
     required this.status,
@@ -430,6 +433,7 @@ class LocalPaymentCorrection extends Equatable {
     this.reason,
     this.replacementPaymentId,
     this.errorCode,
+    this.createdAt,
   });
 
   @override
@@ -440,6 +444,7 @@ class LocalPaymentCorrection extends Equatable {
     reason,
     replacementPaymentId,
     errorCode,
+    createdAt,
   ];
 }
 

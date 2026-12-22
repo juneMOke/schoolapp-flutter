@@ -54,6 +54,36 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('une lecture en échec ne montre jamais zéro', (tester) async {
+    final h = FinDashHarness();
+    addTearDown(h.dispose);
+    h.repository.dashboardAnswer = () => const Left(NetworkFailure('x'));
+    setTestWindow(tester, const Size(1280, 800));
+    await tester.pumpWidget(h.app());
+    await tester.pump();
+    h.answerYear();
+    await tester.pumpAndSettle();
+    expect(find.text('—'), findsWidgets);
+    expect(find.textContaining(RegExp(r'^0\s')), findsNothing);
+    expect(find.textContaining('non saisi'), findsNothing);
+  });
+
+  testWidgets('une relecture en échec se dit au-dessus des chiffres', (
+    tester,
+  ) async {
+    final h = FinDashHarness();
+    addTearDown(h.dispose);
+    setTestWindow(tester, const Size(1280, 800));
+    await tester.pumpWidget(h.app());
+    await tester.pump();
+    h.answerYear();
+    await tester.pumpAndSettle();
+    h.repository.dashboardAnswer = () => const Left(NetworkFailure('x'));
+    await h.dashboard.load('y1', h.dashboard.state.window!);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Relecture impossible'), findsOneWidget);
+  });
+
   testWidgets('un refus 403 dit l accès refusé sans « Réessayer »', (
     tester,
   ) async {

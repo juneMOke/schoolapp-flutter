@@ -16,15 +16,16 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// PDF ou Excel du journal, **composé par le serveur** sur la question
 /// affichée (règle 14, I10). Un PDF consomme un numéro de pièce : il ne se
 /// rejoue jamais seul ; le 429 et le plafond de lignes se disent (v1).
-Future<void> openFinJournalExport(
+Future<bool> openFinJournalExport(
   BuildContext context, {
   required FinDashboardRepository repository,
   required FinDashWindow window,
   required FinJournalFilter filter,
   required CashReportFormat format,
-}) {
+}) async {
+  var ready = false;
   FocusManager.instance.primaryFocus?.unfocus();
-  return showEteeloAdaptiveDialog<void>(
+  await showEteeloAdaptiveDialog<void>(
     context: context,
     builder: (dialogContext) {
       final l10n = AppLocalizations.of(dialogContext)!;
@@ -42,10 +43,15 @@ Future<void> openFinJournalExport(
         },
         errorBuilder: (failure, retry) =>
             FinJournalExportErrorState(failure: failure, onRetry: retry),
-        loader: (format) => repository.export(window, filter, format),
+        loader: (format) async {
+          final file = await repository.export(window, filter, format);
+          ready = ready || file.isRight();
+          return file;
+        },
       );
     },
   );
+  return ready;
 }
 
 /// Les refus nommés de l'export : trop de lignes pour le PDF (l'Excel n'a

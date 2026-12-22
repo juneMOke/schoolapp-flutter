@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
 
+import '../account/cashier_account_harness.dart';
 import 'cashier_collect_harness.dart';
 
 /// Un texte, espaces insécables ramenés à des espaces ordinaires.
@@ -100,6 +101,36 @@ void main() {
       find.text('Un montant est vide ou dépasse ce qui reste'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('un montant illisible ne vaut jamais « Tout »', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    await t.enterText(find.byType(TextField).first, '50.1234');
+    await t.pumpAndSettle();
+    expect(
+      find.text('Un montant est vide ou dépasse ce qui reste'),
+      findsOneWidget,
+    );
+    // Les lettres et symboles ne s'écrivent pas : « 50\$ » reste 50.
+    await t.enterText(find.byType(TextField).first, '50\$');
+    await t.pumpAndSettle();
+    expect(spaced('90 \$'), findsWidgets);
+  });
+
+  testWidgets('le reste a changé entre-temps : rien ne s’écrit', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    await t.tap(collectButton);
+    await t.pumpAndSettle();
+    // Un versement du poste voisin est descendu pendant la vérification.
+    h.repository.answer = Right(josue(settled: true));
+    await t.tap(spaced('Encaisser 120 \$'));
+    await t.pumpAndSettle();
+    expect(h.recorder.records, isEmpty);
+    expect(find.textContaining('vient de changer'), findsOneWidget);
   });
 
   testWidgets('pas de mobile money au guichet (arbitrage 18/12)', (t) async {
