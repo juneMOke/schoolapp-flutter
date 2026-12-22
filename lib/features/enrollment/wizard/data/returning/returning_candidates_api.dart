@@ -13,6 +13,7 @@ abstract class ReturningCandidatesApi {
 
   @GET(AppConstants.returningCandidatesEndpoint)
   Future<List<ReturningCandidateModel>> find(
+    @Extras() Map<String, dynamic> extras,
     @Query('lastName') String lastName,
     @Query('surname') String surname,
     @Query('firstName') String? firstName,

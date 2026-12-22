@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/core/di/request_options_extra.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/network/online_guard.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/data/returning/returning_candidates_api.dart';
@@ -20,6 +21,8 @@ class ReturningCandidatesRepositoryImpl
     final first = firstName?.trim();
     final result = await guardOnline(
       () => _api.find(
+        // Sans ce marqueur, l'appel part sans jeton : 403 muet.
+        RequestOptionsExtra.auth(),
         lastName.trim(),
         surname.trim(),
         first == null || first.isEmpty ? null : first,

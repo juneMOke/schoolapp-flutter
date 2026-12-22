@@ -389,6 +389,7 @@ class AssistantCubit extends Cubit<AssistantState>
   Future<void> close() {
     _saveTimer?.cancel();
     _probeTimer?.cancel();
+    _ackWatch?.cancel();
     return super.close();
   }
 }

@@ -105,7 +105,8 @@ void main() {
     ).thenAnswer((_) async => const Right(unit));
   });
 
-  AssistantCubit build() => AssistantCubit(
+  AssistantCubit build({DateTime Function()? now}) => AssistantCubit(
+    now: now,
     repository: repo,
     finance: finance,
     writer: writer,
@@ -312,6 +313,53 @@ void main() {
       expect(cubit.state.matricule, 'CODE-2026-000137');
     });
   });
+
+  // Recette v2.2 : envoi plus long que l'attente (ou réseau revenu) — l'écran
+  // restait « à la synchronisation » et « Imprimer la fiche » grisé.
+  for (final connected in [true, false]) {
+    test('accusé tardif (en ligne : $connected) : le matricule arrive', () {
+      fakeAsync((async) {
+        online = connected;
+        when(
+          () => repo.finalizeDraft(enrollmentId: 'e1'),
+        ).thenAnswer((_) async => const Right(unit));
+        when(() => repo.getDetail('e1')).thenAnswer(
+          (_) async =>
+              Right(_detail(syncState: SyncState.pendingSync, matricule: '')),
+        );
+        final start = DateTime(2026, 12, 22);
+        final cubit = build(now: () => start.add(async.elapsed));
+        cubit.start(const AssistantLaunch(), _year);
+        async.flushMicrotasks();
+        cubit.updateIdentity(_complete);
+        cubit.updateTarget(
+          const AssistantTarget(
+            academicYearId: 'y26',
+            levelGroupId: 'pri',
+            levelId: 'p6',
+            manual: true,
+          ),
+        );
+        cubit.confirm();
+        async.elapse(const Duration(seconds: 10));
+        expect(cubit.state.matriculeStatus, MatriculeStatus.atSync);
+
+        when(() => repo.getDetail('e1')).thenAnswer(
+          (_) async => Right(
+            _detail(syncState: SyncState.synced, matricule: 'CODE-2026-000137'),
+          ),
+        );
+        async.elapse(const Duration(seconds: 3));
+        expect(cubit.state.matriculeStatus, MatriculeStatus.assigned);
+        expect(cubit.state.matricule, 'CODE-2026-000137');
+
+        // Matricule connu ou écran quitté : plus aucune relecture.
+        cubit.close();
+        async.flushMicrotasks();
+        expect(async.periodicTimerCount, 0);
+      });
+    });
+  }
 
   test('échec de la finalisation : bandeau, saisie gardée', () {
     fakeAsync((async) {

@@ -70,40 +70,55 @@ mixin _AssistantConfirmFlow on Cubit<AssistantState>, _AssistantReturningFlow {
     );
   }
 
+  Timer? _ackWatch;
+
   /// En ligne, l'écran de fin attend l'accusé ~8 s pour le vrai matricule ;
   /// au-delà ou hors ligne : « attribué à la synchronisation ».
+  ///
+  /// L'attente ne s'arrête pas là : un envoi lent, ou un réseau qui revient,
+  /// apporte le matricule pendant que l'écran est encore ouvert, et
+  /// « Imprimer la fiche » doit alors s'activer sans qu'on le quitte.
   Future<void> _awaitAck() async {
-    if (!await _isOnline()) {
-      if (!isClosed) {
-        emit(state.copyWith(matriculeStatus: MatriculeStatus.atSync));
-      }
-      return;
-    }
-    final deadline = _now().add(_ackWait);
-    while (!isClosed && _now().isBefore(deadline)) {
-      await Future<void>.delayed(_ackPoll);
-      if (isClosed) return;
-      final read = await _repository.getDetail(state.enrollmentId);
-      final matricule = read.fold(
-        (_) => null,
-        (d) => d.student.syncState == SyncState.synced && d.student.hasMatricule
-            ? d.student.matriculationNumber
-            : null,
-      );
-      if (matricule != null) {
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              matriculeStatus: MatriculeStatus.assigned,
-              matricule: matricule,
-            ),
-          );
-        }
-        return;
+    if (await _isOnline()) {
+      final deadline = _now().add(_ackWait);
+      while (!isClosed && _now().isBefore(deadline)) {
+        await Future<void>.delayed(_ackPoll);
+        if (isClosed || await _readMatricule()) return;
       }
     }
-    if (!isClosed) {
-      emit(state.copyWith(matriculeStatus: MatriculeStatus.atSync));
-    }
+    if (isClosed) return;
+    emit(state.copyWith(matriculeStatus: MatriculeStatus.atSync));
+    var reading = false;
+    _ackWatch = Timer.periodic(_ackPoll * 4, (timer) async {
+      if (reading) return;
+      reading = true;
+      try {
+        if (await _readMatricule()) timer.cancel();
+      } finally {
+        // Une lecture en échec n'arrête pas l'attente : la suivante repart.
+        reading = false;
+      }
+    });
+  }
+
+  /// Relit le dossier local ; `true` dès que le serveur l'a accusé avec son
+  /// matricule (l'état le porte alors).
+  Future<bool> _readMatricule() async {
+    final read = await _repository.getDetail(state.enrollmentId);
+    if (isClosed) return true;
+    final matricule = read.fold(
+      (_) => null,
+      (d) => d.student.syncState == SyncState.synced && d.student.hasMatricule
+          ? d.student.matriculationNumber
+          : null,
+    );
+    if (matricule == null) return false;
+    emit(
+      state.copyWith(
+        matriculeStatus: MatriculeStatus.assigned,
+        matricule: matricule,
+      ),
+    );
+    return true;
   }
 }
