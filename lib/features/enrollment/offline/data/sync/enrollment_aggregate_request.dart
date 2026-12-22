@@ -33,7 +33,9 @@ class EnrollmentAggregateRequest {
         'firstName': _nullIfBlank(s.firstName),
         'lastName': s.lastName,
         'surname': s.surname,
-        'dateOfBirth': s.dateOfBirth,
+        // Date inconnue (avenant du 18/12) : `null`, jamais `''` ni une
+        // fausse date — le serveur en fait un manque BIRTH_DATE.
+        'dateOfBirth': _nullIfBlank(s.dateOfBirth),
         'gender': s.gender,
         'previousSchoolName': e.previousSchoolName,
         'previousAcademicYear': e.previousAcademicYear,
@@ -65,9 +67,12 @@ class EnrollmentAggregateRequest {
         'lastName': s.lastName,
         'surname': s.surname,
         'gender': s.gender,
-        'dateOfBirth': s.dateOfBirth,
-        'birthPlace': s.birthPlace,
-        'nationality': s.nationality,
+        'dateOfBirth': _nullIfBlank(s.dateOfBirth),
+        // Lieu inconnu (avenant du 18/12) : `null`, jamais `''`.
+        'birthPlace': _nullIfBlank(s.birthPlace),
+        // Avenant A1 (contrat v2.2) : jamais `null` (valeur gardée par le
+        // serveur) ; une nationalité vidée part en `''`, ce qui l'efface.
+        'nationality': s.nationality.trim(),
         'city': s.city,
         'district': s.district,
         'municipality': s.municipality,
@@ -75,6 +80,9 @@ class EnrollmentAggregateRequest {
         'address': s.address,
         'schoolLevelId': e.schoolLevelId,
         'schoolLevelGroupId': e.schoolLevelGroupId,
+        // v2.2 (contrat §4c) : lève POSSIBLE_DUPLICATE_STUDENT, jamais
+        // DUPLICATE_STUDENT ; omis tant que rien n'a été écarté.
+        'confirmedNotDuplicate': ?e.confirmedNotDuplicate,
       },
       'parents': command.parents
           .map(

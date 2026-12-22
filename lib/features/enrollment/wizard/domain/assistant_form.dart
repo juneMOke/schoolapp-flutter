@@ -9,7 +9,17 @@ class AssistantIdentity extends Equatable {
 
   /// `yyyy-MM-dd`, ou `null` tant qu'elle n'est pas saisie.
   final String? dateOfBirth;
+
+  /// L'agent a coché « date inconnue » (avenant du 18/12) : la date reste
+  /// `null`, l'inscription passe et le dossier est « à compléter »
+  /// (BIRTH_DATE). Jamais stocké : relu d'une date vide sur un brouillon qui
+  /// a dépassé l'identité.
+  final bool birthDateUnknown;
   final String birthPlace;
+
+  /// « Lieu de naissance inconnu » coché : même patron que
+  /// [birthDateUnknown] (manque BIRTH_PLACE).
+  final bool birthPlaceUnknown;
   final String? nationality;
 
   /// `MALE` / `FEMALE`, ou `null` (D1 : un brouillon peut naître sans).
@@ -21,7 +31,9 @@ class AssistantIdentity extends Equatable {
     this.surname = '',
     this.firstName = '',
     this.dateOfBirth,
+    this.birthDateUnknown = false,
     this.birthPlace = '',
+    this.birthPlaceUnknown = false,
     this.nationality,
     this.gender,
     this.formerStudent = false,
@@ -35,7 +47,9 @@ class AssistantIdentity extends Equatable {
       surname.trim().isEmpty &&
       firstName.trim().isEmpty &&
       dateOfBirth == null &&
+      !birthDateUnknown &&
       birthPlace.trim().isEmpty &&
+      !birthPlaceUnknown &&
       gender == null;
 
   AssistantIdentity copyWith({
@@ -43,7 +57,9 @@ class AssistantIdentity extends Equatable {
     String? surname,
     String? firstName,
     String? Function()? dateOfBirth,
+    bool? birthDateUnknown,
     String? birthPlace,
+    bool? birthPlaceUnknown,
     String? Function()? nationality,
     String? Function()? gender,
     bool? formerStudent,
@@ -52,7 +68,9 @@ class AssistantIdentity extends Equatable {
     surname: surname ?? this.surname,
     firstName: firstName ?? this.firstName,
     dateOfBirth: dateOfBirth != null ? dateOfBirth() : this.dateOfBirth,
+    birthDateUnknown: birthDateUnknown ?? this.birthDateUnknown,
     birthPlace: birthPlace ?? this.birthPlace,
+    birthPlaceUnknown: birthPlaceUnknown ?? this.birthPlaceUnknown,
     nationality: nationality != null ? nationality() : this.nationality,
     gender: gender != null ? gender() : this.gender,
     formerStudent: formerStudent ?? this.formerStudent,
@@ -64,7 +82,9 @@ class AssistantIdentity extends Equatable {
     surname,
     firstName,
     dateOfBirth,
+    birthDateUnknown,
     birthPlace,
+    birthPlaceUnknown,
     nationality,
     gender,
     formerStudent,
@@ -122,11 +142,24 @@ enum PreviousSchooling {
   /// Pas encore répondu.
   unknown,
 
-  /// « Il était dans une autre école (ou déjà chez nous) ».
+  /// « Dans une autre école » (transfert).
   elsewhere,
+
+  /// v2.2 (R8) : « Déjà chez nous » — son dossier de l'an dernier est
+  /// rattaché ; l'année précédente se remplit depuis la cohorte N-1, et se
+  /// range comme une autre école (`former_student` en plus).
+  ourSchool,
 
   /// « C'est sa première école » : rien d'autre à remplir.
   firstSchool,
+}
+
+extension PreviousSchoolingX on PreviousSchooling {
+  /// Une école l'an dernier, dont les champs se rangent (autre école ou
+  /// chez nous).
+  bool get carriesDetails =>
+      this == PreviousSchooling.elsewhere ||
+      this == PreviousSchooling.ourSchool;
 }
 
 class AssistantPreviousYear extends Equatable {
@@ -158,8 +191,7 @@ class AssistantPreviousYear extends Equatable {
   });
 
   /// Les valeurs que lit la complétude (`DossierCompletenessInput`).
-  List<Object?> get completenessValues =>
-      schooling == PreviousSchooling.elsewhere
+  List<Object?> get completenessValues => schooling.carriesDetails
       ? [
           schoolName,
           academicYear,
@@ -173,7 +205,7 @@ class AssistantPreviousYear extends Equatable {
 
   bool get isBlank =>
       schooling == PreviousSchooling.unknown ||
-      (schooling == PreviousSchooling.elsewhere &&
+      (schooling.carriesDetails &&
           !completenessValues.any(
             (v) => v != null && (v is! String || v.trim().isNotEmpty),
           ));

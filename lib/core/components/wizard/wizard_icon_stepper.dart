@@ -102,8 +102,8 @@ class WizardIconStepper extends StatelessWidget {
       reduceMotion: reduceMotion,
       leftActive: i > 0 && _connectorActive(i - 1),
       rightActive: _connectorActive(i),
-      leftTone: i > 0 ? _toneOf(i - 1) : null,
-      rightTone: _toneOf(i),
+      leftTones: (_pathTone(i - 0.5), _pathTone(i.toDouble())),
+      rightTones: (_pathTone(i.toDouble()), _pathTone(i + 0.5)),
       isFirst: i == 0,
       isLast: i == items.length - 1,
       onTap: status.canTap && !status.isCurrent ? () => onStepTap(i) : null,
@@ -121,7 +121,14 @@ class WizardIconStepper extends StatelessWidget {
     return left.isDone && (right.isDone || right.isCurrent);
   }
 
-  Color _toneOf(int i) => items[i].tone;
+  /// La couleur du chemin parcouru en [position] : un seul dégradé, de la
+  /// teinte de la première étape à celle de l'étape courante.
+  Color _pathTone(double position) {
+    final current = progression.currentStep.clamp(0, items.length - 1);
+    if (current == 0) return items.first.tone;
+    final t = (position / current).clamp(0.0, 1.0);
+    return Color.lerp(items.first.tone, items[current].tone, t)!;
+  }
 }
 
 class _StepCell extends StatefulWidget {
@@ -132,8 +139,8 @@ class _StepCell extends StatefulWidget {
   final bool reduceMotion;
   final bool leftActive;
   final bool rightActive;
-  final Color? leftTone;
-  final Color rightTone;
+  final (Color, Color) leftTones;
+  final (Color, Color) rightTones;
   final bool isFirst;
   final bool isLast;
   final VoidCallback? onTap;
@@ -146,8 +153,8 @@ class _StepCell extends StatefulWidget {
     required this.reduceMotion,
     required this.leftActive,
     required this.rightActive,
-    required this.leftTone,
-    required this.rightTone,
+    required this.leftTones,
+    required this.rightTones,
     required this.isFirst,
     required this.isLast,
     required this.onTap,
@@ -228,7 +235,7 @@ class _StepCellState extends State<_StepCell>
                       child: _track(
                         !widget.isFirst,
                         widget.leftActive,
-                        widget.leftTone,
+                        widget.leftTones,
                         fromStart: true,
                       ),
                     ),
@@ -263,7 +270,7 @@ class _StepCellState extends State<_StepCell>
                       child: _track(
                         !widget.isLast,
                         widget.rightActive,
-                        widget.rightTone,
+                        widget.rightTones,
                         fromStart: true,
                       ),
                     ),
@@ -282,7 +289,7 @@ class _StepCellState extends State<_StepCell>
                     color: _ink,
                     fontWeight: status.isCurrent || status.isDone
                         ? FontWeight.w700
-                        : FontWeight.w500,
+                        : FontWeight.w600,
                   ),
                 ),
                 if (item.hint != null && !compact)
@@ -306,7 +313,7 @@ class _StepCellState extends State<_StepCell>
   Widget _track(
     bool visible,
     bool active,
-    Color? tone, {
+    (Color, Color) tones, {
     required bool fromStart,
   }) {
     if (!visible) return const SizedBox.shrink();
@@ -321,7 +328,11 @@ class _StepCellState extends State<_StepCell>
         builder: (context, f, _) => FractionallySizedBox(
           widthFactor: f,
           heightFactor: 1,
-          child: ColoredBox(color: tone ?? AppColors.asstStepDone),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [tones.$1, tones.$2]),
+            ),
+          ),
         ),
       ),
     );
@@ -350,9 +361,17 @@ class _StepCellState extends State<_StepCell>
       );
     }
     if (status.isDone) {
-      return const BoxDecoration(
+      return BoxDecoration(
         color: AppColors.asstStepDone,
         shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.asstStepDone.withValues(
+              alpha: AppDimensions.asstStepHaloAlpha,
+            ),
+            spreadRadius: AppDimensions.asstStepDoneHalo,
+          ),
+        ],
       );
     }
     return BoxDecoration(

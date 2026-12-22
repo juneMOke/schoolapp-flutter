@@ -7,9 +7,9 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/student_document.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/student_documents_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/attachments/attachment_section.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/attachments/attachment_tile.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/attachments/attachments_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/attachments/assistant_attachment_parts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/attachments/assistant_file_chip.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les pièces selon la maquette (§ Pièces) : acte de naissance, une carte
@@ -26,6 +26,12 @@ class AssistantAttachmentsLayout extends StatelessWidget {
   final String? academicYearName;
   final String? academicYearId;
 
+  /// La note sous les cartes.
+  final String note;
+
+  /// Dossier déjà enregistré : dire ce qui attend encore l'envoi.
+  final bool showPending;
+
   const AssistantAttachmentsLayout({
     super.key,
     required this.state,
@@ -33,6 +39,8 @@ class AssistantAttachmentsLayout extends StatelessWidget {
     required this.targetLevelName,
     required this.academicYearName,
     required this.academicYearId,
+    required this.note,
+    this.showPending = false,
   });
 
   /// L'année d'une classe passée : la dernière classe est l'an dernier.
@@ -56,13 +64,19 @@ class AssistantAttachmentsLayout extends StatelessWidget {
         title: AttachmentSection.titleOf(l10n, kind),
         subtitle: hint,
         trailing: canAdd
-            ? AssistantDocButtons(
+            ? (inline) => AssistantDocButtons(
                 busy: state.busy,
-                fileLabel: l10n.asstDocsPickFile,
+                fileLabel: inline ? l10n.asstDocsPickFile : l10n.asstDocsFile,
                 onAdd: (camera) => actions.add(kind, camera: camera),
               )
             : null,
-        children: [for (final d in docs) _tile(d)],
+        children: [
+          if (docs.isNotEmpty)
+            Wrap(
+              spacing: AppSpacing.sm,
+              children: [for (final d in docs) _tile(d)],
+            ),
+        ],
       );
     }
 
@@ -87,7 +101,7 @@ class AssistantAttachmentsLayout extends StatelessWidget {
                 : l10n.asstDocsReportsHint(targetLevelName),
             trailing: levels.isEmpty
                 ? null
-                : AssistantDocCount(
+                : (_) => AssistantDocCount(
                     text: l10n.attachmentsFileCountOf(
                       filled.length,
                       levels.length,
@@ -99,8 +113,9 @@ class AssistantAttachmentsLayout extends StatelessWidget {
                 Container(
                   margin: const EdgeInsets.only(top: AppSpacing.sm),
                   decoration: BoxDecoration(
+                    color: AppColors.surfaceRaised,
                     borderRadius: AppRadius.brMd,
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.asstDocBorder),
                   ),
                   child: Column(
                     children: [
@@ -138,6 +153,10 @@ class AssistantAttachmentsLayout extends StatelessWidget {
           index: 2,
           child: single(StudentDocumentKind.other, l10n.asstDocsOtherHint),
         ),
+        if (actions.canWrite) ...[
+          const SizedBox(height: AppSpacing.md),
+          AssistantDocNote(text: note),
+        ],
       ],
     );
   }
@@ -145,7 +164,8 @@ class AssistantAttachmentsLayout extends StatelessWidget {
   // M7 : une pièce ajoutée monte en apparaissant.
   Widget _tile(StudentDocument d) => AssistantRise(
     key: ValueKey(d.id),
-    child: AttachmentTile(
+    child: AssistantFileChip(
+      showPending: showPending,
       document: d,
       alreadyOnFile:
           d.state == StudentDocumentState.synced &&

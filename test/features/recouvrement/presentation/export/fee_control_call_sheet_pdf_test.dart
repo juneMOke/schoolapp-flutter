@@ -13,6 +13,8 @@ import 'package:school_app_flutter/features/student/domain/entities/student_summ
 import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
+import '../../../../helpers/pdf_embedded_fonts.dart';
+
 /// La feuille d'appel à signer.
 ///
 /// Deux choses se vérifient sans rendre une page : la règle des montants — on
@@ -60,6 +62,7 @@ FeeControlRow row(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late AppLocalizations l10n;
 
   setUpAll(() async {
@@ -104,6 +107,21 @@ void main() {
       );
       return bytes.length;
     }
+
+    // Une police standard est fournie par la machine : un poste mis à jour
+    // a cessé d'en peindre une. La feuille porte les siennes.
+    test('embarque ses polices et ne cite aucune police standard', () async {
+      final bytes = await FeeControlCallSheetPdf.build(
+        rows: [row('0142')],
+        context: 'Scolarité · 1ère A',
+        academicYearLabel: '2026-2027',
+        issuedOn: DateTime(2026, 9, 10),
+        l10n: l10n,
+      );
+
+      expect(standardFontsCited(bytes), isEmpty);
+      expect(embeddedFontFiles(bytes), greaterThan(0));
+    });
 
     test('sans cours du jour — la mention tombe, la feuille reste', () async {
       expect(await bytesFor([row('0142')]), greaterThan(0));

@@ -40,7 +40,7 @@ class AssistantReviewCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: toComplete
-            ? AppColors.orDoux.withValues(alpha: 0.08)
+            ? AppColors.asstReviewPending
             : AppColors.surfaceRaised,
         borderRadius: AppRadius.brMd,
         border: Border.all(color: AppColors.border),
@@ -69,8 +69,8 @@ class AssistantReviewCard extends StatelessWidget {
                           child: Text(
                             title,
                             style: AppTypography.titleSmall.copyWith(
-                              color: AppColors.textPrimary,
-                              fontWeight: FontWeight.w700,
+                              color: AppColors.bleuProfond,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
@@ -78,7 +78,9 @@ class AssistantReviewCard extends StatelessWidget {
                           onPressed: onEdit,
                           style: OutlinedButton.styleFrom(
                             foregroundColor: step.tone,
-                            side: BorderSide(color: step.tone),
+                            side: BorderSide(
+                              color: step.tone.withValues(alpha: 0.5),
+                            ),
                             shape: const StadiumBorder(),
                             // Pastille compacte de la maquette ; la zone de
                             // toucher reste à 48 dp (tapTargetSize.padded).

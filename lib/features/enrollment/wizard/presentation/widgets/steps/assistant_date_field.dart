@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_pickers.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_unknown_box.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La date de naissance, tapée « jj/mm/aaaa » ou choisie au calendrier
@@ -13,12 +14,24 @@ class AssistantDateField extends StatefulWidget {
   final String? errorText;
   final bool readOnly;
 
+  /// « Date inconnue » cochée (avenant du 18/12) : le champ se vide et se
+  /// fige. La case n'apparaît que si [onUnknownChanged] est fourni.
+  final bool unknown;
+  final ValueChanged<bool>? onUnknownChanged;
+
+  /// Faux : la date est facultative (assistant v2.2 R2, dossier v2.2 R16) —
+  /// pas d'astérisque, « facultatif » sous `FieldRequirementTags`.
+  final bool requiredField;
+
   const AssistantDateField({
     super.key,
     required this.isoValue,
     required this.onChanged,
     this.errorText,
     this.readOnly = false,
+    this.unknown = false,
+    this.onUnknownChanged,
+    this.requiredField = true,
   });
 
   /// `14/01/2012` → `2012-01-14` ; `null` si incomplète, impossible ou future.
@@ -62,6 +75,10 @@ class _AssistantDateFieldState extends State<AssistantDateField> {
         AssistantDateField.parse(_controller.text) != widget.isoValue) {
       _controller.text = AssistantDateField.display(widget.isoValue!);
     }
+    if (widget.unknown && !old.unknown) {
+      _controller.clear();
+      _typedInvalid = false;
+    }
   }
 
   @override
@@ -100,21 +117,44 @@ class _AssistantDateFieldState extends State<AssistantDateField> {
 
   @override
   Widget build(BuildContext context) {
+    final onUnknown = widget.onUnknownChanged;
+    if (onUnknown == null) return _input(context);
     final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _input(context),
+        AssistantUnknownBox(
+          label: l10n.asstBirthDateUnknown,
+          value: widget.unknown,
+          onChanged: widget.readOnly ? null : onUnknown,
+        ),
+      ],
+    );
+  }
+
+  Widget _input(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final locked = widget.readOnly || widget.unknown;
     return EteeloTextInput(
       label: l10n.asstDateOfBirth,
       controller: _controller,
-      placeholder: l10n.dateHint,
-      required: true,
-      readOnly: widget.readOnly,
+      placeholder: widget.unknown
+          ? l10n.asstBirthDateToComplete
+          : l10n.dateHint,
+      required: widget.requiredField && !widget.unknown,
+      readOnly: locked,
       keyboardType: EteeloTextInputType.number,
       capitalization: EteeloTextCapitalization.none,
-      errorText: _typedInvalid ? l10n.asstDateInvalid : widget.errorText,
+      errorText: widget.unknown
+          ? null
+          : (_typedInvalid ? l10n.asstDateInvalid : widget.errorText),
       inputFormatters: const [DateMaskFormatter()],
       onChanged: _typed,
       prefix: IconButton(
         tooltip: l10n.asstOpenCalendar,
-        onPressed: widget.readOnly ? null : _pick,
+        onPressed: locked ? null : _pick,
         icon: const Icon(Icons.calendar_today_outlined),
       ),
     );

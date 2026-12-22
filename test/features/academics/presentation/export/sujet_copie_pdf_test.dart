@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_cadre.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_sujet.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/sujet_question.dart';
-import 'package:school_app_flutter/features/academics/presentation/export/sujet_copie_fonts.dart';
+import 'package:school_app_flutter/core/export/app_pdf_fonts.dart';
 import 'package:school_app_flutter/features/academics/presentation/export/sujet_copie_pdf.dart';
 import 'package:school_app_flutter/features/academics/presentation/helpers/copie_options.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -43,7 +43,7 @@ void main() {
         content: content,
         options: options,
         l10n: lookupAppLocalizations(const Locale('fr')),
-        fonts: await SujetCopieFonts.load(),
+        fonts: await AppPdfFonts.load(),
       );
       expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
       expect(bytes.length, greaterThan(1000));

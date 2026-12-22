@@ -396,6 +396,15 @@ class AppDimensions {
   static const feDimmed = 0.55;
   static const feColCheck = minTouchTarget;
 
+  /// « Masquer les désactivés » (v2.2, R16) : la piste de l'interrupteur et
+  /// son curseur (maquette).
+  static const feToggleTrackWidth = 30.0;
+  static const feToggleTrackHeight = 18.0;
+  static const feToggleThumb = 14.0;
+
+  /// « Afficher {n} par page » (v2.2, R17) : largeur du menu.
+  static const fePageSizeMenu = 84.0;
+
   /// Carte téléphone : largeur gardée au dossier avant que ses gestes ne
   /// passent dessous.
   static const feCardDossierMin = 160.0;
@@ -429,8 +438,9 @@ class AppDimensions {
   static const feColStudentIdeal = 340.0;
   static const feColGrowMax = 160.0;
 
-  /// Trois cibles de 48 (carrés de 36 accolés) et la marge de la cellule.
-  static const feColActions = 160.0;
+  /// Trois cibles de 48 (carrés de 36 accolés) et la marge de la cellule ;
+  /// v2.2 (Q17) : la corbeille et « Reprendre » d'un brouillon y tiennent.
+  static const feColActions = 192.0;
   static const feTableMinWidth = 720.0;
   static const feTableCompactMinWidth = 520.0;
 
@@ -2771,6 +2781,20 @@ class AppDimensions {
   static const asstStepGlyph = 18.0;
   static const asstStepGlyphCompact = 16.0;
 
+  /// Étape Pièces : point d'une classe passée, bouton et fichier ajouté
+  /// (hauteurs peintes ; la cible reste à [minTouchTarget]).
+  static const asstDocDot = 8.0;
+
+  /// Carte d'un écran de l'assistant : filet de couleur et médaillon.
+  static const asstCardRail = 5.0;
+  static const asstCardMedallion = 44.0;
+
+  /// « Continuer », « Confirmer… » : largeur plancher du bouton principal.
+  static const asstFooterPrimaryMin = 168.0;
+  static const asstDocButtonHeight = 36.0;
+  static const asstDocChipInset = 5.0;
+  static const asstDocChipNameMax = 260.0;
+
   /// Épaisseur du trait entre deux pastilles.
   static const asstStepTrack = 3.0;
 
@@ -2784,6 +2808,9 @@ class AppDimensions {
   /// Assistant (spec v2.1 §6.2) : glissement d'une étape (M2), montée d'un
   /// bloc (M7, M10, M11), anneau de confirmation élargi ×1,9 (M10).
   static const asstStepSlide = 28.0;
+
+  /// Course de l'écran de fin qui part vers la gauche (v2.2 M13).
+  static const asstDoneLeaveShift = 48.0;
 
   /// Frise : la pastille rebondit depuis 40 % de sa taille (M3).
   static const asstStepPopFrom = 0.4;
@@ -2801,13 +2828,18 @@ class AppDimensions {
   static const asstLeaveSummaryTextMax = 240.0;
 
   /// Vérifier : hauteur visible des pastilles « Modifier » / « Compléter ».
-  static const asstReviewPillHeight = 32.0;
+  static const asstReviewPillHeight = 36.0;
+
+  /// v2.2 : tuile d'icône d'une section dans un écran, et son glyphe.
+  static const asstSectionTile = 36.0;
+  static const asstSectionGlyph = 18.0;
 
   /// Largeur d'une colonne d'étape (pastille + libellé) au poste.
-  static const asstStepColumn = 90.0;
+  static const asstStepColumn = 120.0;
 
   /// Halo de la pastille courante.
   static const asstStepHalo = 5.0;
+  static const asstStepDoneHalo = 3.0;
   static const asstStepHaloAlpha = 0.18;
   static const asstStepIdleBorder = 1.5;
 
@@ -2818,15 +2850,27 @@ class AppDimensions {
   /// Carte d'étape seule (bandeau d'aperçu au-dessus) : 820 dp au plus.
   static const asstCardMaxWidth = 820.0;
 
+  /// Fenêtres de l'assistant v2.2 : doublons et « Voir sa classe » (la
+  /// comparaison à trois colonnes), puis sortie et suppression.
+  static const asstWideDialogMaxWidth = 640.0;
+  static const asstDialogMaxWidth = 500.0;
+
+  /// Pied de l'assistant : sous cette place, l'état du brouillon se tait
+  /// (spec 360 « Vérifier » : flèche et « Confirmer l'inscription » seuls),
+  /// plutôt que de couper « Brouillon » au milieu du mot.
+  static const asstFooterSaveStateMin = 88.0;
+
   /// Carte + aperçu : contenu plafonné à 1240 et centré.
   static const asstContentMaxWidth = 1240.0;
 
   /// Vignette de l'élève dans l'aperçu (photo ou initiales).
-  static const asstPreviewAvatar = 72.0;
+  static const asstPreviewAvatar = 60.0;
+  static const asstPreviewAvatarHeight = 72.0;
   static const asstPreviewAvatarCompact = 40.0;
 
   /// Pastille d'état d'une ligne de l'aperçu.
   static const asstPreviewLineDot = 22.0;
+  static const asstPreviewLineLabel = 13.0;
 
   /// Liseré du haut de l'aperçu sombre et de la barre.
   static const asstPreviewAccent = 3.0;
@@ -2838,6 +2882,7 @@ class AppDimensions {
   /// Barre de part d'un frais dans le détail de l'année.
   static const asstFeeBarWidth = 180.0;
   static const asstFeeBarHeight = 6.0;
+  static const asstFeeAmountMin = 92.0;
 
   /// Le point de [SaveStateIndicator].
   static const saveStateDot = 8.0;

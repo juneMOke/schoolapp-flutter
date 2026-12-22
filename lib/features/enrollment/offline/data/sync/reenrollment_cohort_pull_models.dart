@@ -120,7 +120,8 @@ class ReenrollmentCandidateDto {
     lastName: j['lastName'] as String,
     surname: (j['surname'] as String?) ?? '',
     gender: j['gender'] as String,
-    dateOfBirth: j['dateOfBirth'] as String,
+    // Date inconnue (avenant du 18/12) : `null` descend, rangé `''`.
+    dateOfBirth: j['dateOfBirth'] as String? ?? '',
     birthPlace: (j['birthPlace'] as String?) ?? '',
     previousAcademicYearId: j['previousAcademicYearId'] as String?,
     previousSchoolLevelId: j['previousSchoolLevelId'] as String?,

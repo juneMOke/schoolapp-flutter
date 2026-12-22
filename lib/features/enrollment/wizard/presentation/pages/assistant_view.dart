@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/success/assistant_same_class_banner.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
@@ -8,6 +10,7 @@ import 'package:school_app_flutter/core/components/wizard/wizard_icon_stepper.da
 import 'package:school_app_flutter/core/components/wizard/wizard_step_progression.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/enrollment_journey_app_bar.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_preview.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/enrollment_fee_summary.dart';
@@ -75,7 +78,7 @@ class _AssistantViewState extends State<AssistantView> {
           child: BlocBuilder<AssistantCubit, AssistantState>(
             builder: (context, state) => state.phase == AssistantPhase.confirmed
                 ? AssistantSuccessView(
-                    onExit: () => _exit.leave(),
+                    onExit: () => _exit.leaveConfirmed(state),
                     onGo: _exit.goTo,
                   )
                 : _scaffold(context, state),
@@ -107,8 +110,9 @@ class _AssistantViewState extends State<AssistantView> {
     );
     final long = assistantSaveText(l10n, state, short: false);
     final short = assistantSaveText(l10n, state, short: true);
-    bool canOpen(AssistantStep s) => s.index <= state.maxReached;
-    final primary = state.current == AssistantStep.review
+    bool canOpen(AssistantStep s) =>
+        AssistantScreen.of(s).index <= state.maxReached;
+    final primary = state.current == AssistantScreen.review
         ? AssistantPrimary.confirm
         : cubit.isSkippable
         ? AssistantPrimary.skip
@@ -130,16 +134,34 @@ class _AssistantViewState extends State<AssistantView> {
             : l10n.asstModeNew,
         studentDisplayName: texts.displayName,
         currentStep: state.current.index,
-        totalSteps: AssistantStep.values.length,
+        totalSteps: AssistantScreen.values.length,
         showStepIndicator: false,
+        patterned: true,
         onExitRequested: () => _exit.request(cubit),
-        action: mode.compact
-            ? null
-            : SaveStateIndicator(
+        action: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!mode.compact)
+              SaveStateIndicator(
                 state: long.state,
                 text: long.text,
                 onDark: true,
               ),
+            // I12 (R18) : la corbeille ; inactive pendant la confirmation
+            // (Q17).
+            if (_exit.hasWork(state))
+              Padding(
+                padding: const EdgeInsets.only(left: AppSpacing.md),
+                child: JourneyBarAction(
+                  tooltip: l10n.asstDiscard,
+                  onPressed: state.phase == AssistantPhase.editing
+                      ? () => _exit.discard(cubit)
+                      : null,
+                  icon: Icons.delete_outline_rounded,
+                ),
+              ),
+          ],
+        ),
       ),
       body: state.phase == AssistantPhase.loading
           ? const SizedBox.shrink()
@@ -161,7 +183,7 @@ class _AssistantViewState extends State<AssistantView> {
               stepper: WizardIconStepper(
                 compact: mode.compact || mode.low,
                 progression: WizardStepProgression(
-                  stepCount: AssistantStep.values.length,
+                  stepCount: AssistantScreen.values.length,
                   currentStep: state.current.index,
                   maxStep: state.maxReached,
                   doneSteps: state.passed,
@@ -170,9 +192,9 @@ class _AssistantViewState extends State<AssistantView> {
                 // part (× et Précédent sont déjà retenus).
                 onStepTap: (i) => state.phase == AssistantPhase.confirming
                     ? null
-                    : cubit.goTo(AssistantStep.values[i]),
+                    : cubit.goTo(AssistantScreen.values[i]),
                 items: [
-                  for (final s in AssistantStep.values)
+                  for (final s in AssistantScreen.values)
                     WizardIconStepItem(
                       label: s.label(l10n),
                       icon: s.icon,
@@ -192,7 +214,22 @@ class _AssistantViewState extends State<AssistantView> {
                     ),
                 ],
               ),
-              stepBody: AssistantStepBody(step: state.current, hooks: _hooks),
+              stepBody: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // I12 : « Inscrire un élève dans la même classe ».
+                  if (widget.launch.sameAsName case final name?
+                      when state.current == AssistantScreen.identity)
+                    AssistantSameClassBanner(
+                      text: l10n.asstSameClassBanner(
+                        name,
+                        widget.launch.sameAsLevel ?? '',
+                      ),
+                      bold: [name, widget.launch.sameAsLevel ?? ''],
+                    ),
+                  AssistantStepBody(screen: state.current, hooks: _hooks),
+                ],
+              ),
               issueBanner: issue == null
                   ? null
                   : AssistantIssueBanner(
@@ -202,7 +239,7 @@ class _AssistantViewState extends State<AssistantView> {
               sidePreview: AssistantPreviewPanel(
                 texts: texts,
                 canOpen: canOpen,
-                onOpen: cubit.goTo,
+                onOpen: cubit.goToSection,
                 saveState: SaveStateIndicator(
                   state: long.state,
                   text: long.text,
@@ -213,7 +250,7 @@ class _AssistantViewState extends State<AssistantView> {
               bannerPreview: AssistantPreviewBanner(
                 texts: texts,
                 canOpen: canOpen,
-                onOpen: cubit.goTo,
+                onOpen: cubit.goToSection,
               ),
               footer: AssistantFooter(
                 compact: mode.compact,

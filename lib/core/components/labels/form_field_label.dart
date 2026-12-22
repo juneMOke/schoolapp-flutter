@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/labels/field_requirement_tag.dart';
 import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -36,27 +37,39 @@ class _FormFieldLabelState extends State<FormFieldLabel> {
     return Row(
       children: [
         Expanded(
-          child: RichText(
-            text: TextSpan(
-              text: widget.label,
-              style: widget.matchesInputLabel
-                  ? FormFieldTypography.label(context).copyWith(
+          child: widget.matchesInputLabel && FieldRequirementTags.of(context)
+              ? Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: FieldRequirementLabel(
+                    label: widget.label,
+                    requiredField: widget.requiredField,
+                    style: FormFieldTypography.label(context).copyWith(
                       color: widget.labelColor ?? AppColors.textPrimary,
                       height: 1.3,
-                    )
-                  : AppTypography.labelFormMedium.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: widget.labelColor ?? AppColors.textSecondary,
                     ),
-              children: [
-                if (widget.requiredField)
-                  const TextSpan(
-                    text: ' *',
-                    style: TextStyle(color: AppColors.error),
                   ),
-              ],
-            ),
-          ),
+                )
+              : RichText(
+                  text: TextSpan(
+                    text: widget.label,
+                    style: widget.matchesInputLabel
+                        ? FormFieldTypography.label(context).copyWith(
+                            color: widget.labelColor ?? AppColors.textPrimary,
+                            height: 1.3,
+                          )
+                        : AppTypography.labelFormMedium.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: widget.labelColor ?? AppColors.textSecondary,
+                          ),
+                    children: [
+                      if (widget.requiredField)
+                        const TextSpan(
+                          text: ' *',
+                          style: TextStyle(color: AppColors.error),
+                        ),
+                    ],
+                  ),
+                ),
         ),
         if (widget.helpMessage.isNotEmpty)
           Tooltip(

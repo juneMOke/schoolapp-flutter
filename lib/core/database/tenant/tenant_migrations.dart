@@ -359,10 +359,22 @@ Future<void> migrateTenantDatabase(
   if (upTo(203)) {
     await _dossierV2(db);
   }
-  if (upTo(204)) {
+  // v204-v205 : jamais livrés (voir AppConstants).
+  if (upTo(206)) {
+    // Première inscription v2.2 (contrat §4c) : la secrétaire a écarté les
+    // élèves proches ; poussé en `student.confirmedNotDuplicate`. Locale
+    // jusqu'au push, faux pour toute ligne déjà là.
+    await _addColumnIfTable(
+      db,
+      'enrollments',
+      'confirmed_not_duplicate',
+      type: 'INTEGER NOT NULL DEFAULT 0',
+    );
+  }
+  if (upTo(207)) {
     await _financesV2(db);
   }
-  if (upTo(205)) {
+  if (upTo(208)) {
     // Encaissement v2 (avenant A2 du contrat Finances v2) : le taux exact
     // d'une ligne de perçu, que six décimales ne tiennent pas — le taux
     // inverse d'un frais en francs réglé en dollars (0.000350877193).
@@ -371,7 +383,7 @@ Future<void> migrateTenantDatabase(
   }
 }
 
-/// v204 — Finances v2 (contrat `FINANCES_V2_CONTRAT_BACK`) : les frais et le
+/// v207 — Finances v2 (contrat `FINANCES_V2_CONTRAT_BACK`) : les frais et le
 /// rang de chaque échéance (§1.1, §1.4), la révision rétroactive d'une créance
 /// et les remboursements à faire (§1.6), le mobile money au guichet, le lien du
 /// payeur et la monnaie rendue (§2.2, §2.3, §2.5), l'arrondi d'un tender, et

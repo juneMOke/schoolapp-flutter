@@ -22,6 +22,8 @@ mixin _AssistantReturningFlow on Cubit<AssistantState> {
   SuspensionTarget? _reactivationTarget;
 
   Future<void> flush();
+  Future<void> confirmNotDuplicate();
+  Future<void> guardiansSaved();
   void _cancelSave();
 
   static String _keyOf(AssistantIdentity id) => [
@@ -99,10 +101,12 @@ mixin _AssistantReturningFlow on Cubit<AssistantState> {
     return state.returning.pending;
   }
 
-  /// I5 : « Ce n'est pas le même élève ».
+  /// I5 : « Ce n'est pas le même élève ». Comme dans la fenêtre des
+  /// doublons, le geste est retenu sur le brouillon (contrat §4c).
   void dismissReturning() {
     final c = state.returning.candidate;
     if (c == null) return;
+    unawaited(confirmNotDuplicate());
     emit(
       state.copyWith(
         returning: state.returning.copyWith(
@@ -193,8 +197,13 @@ mixin _AssistantReturningFlow on Cubit<AssistantState> {
         ),
       ),
     );
-    await port.discard(enrollmentId: draftEnrollment, studentId: draftStudent);
+    final dropped = await port.discard(
+      enrollmentId: draftEnrollment,
+      studentId: draftStudent,
+      attachedStudentId: target.studentId,
+    );
     if (isClosed) return;
+    _noteDropped(dropped);
     await flush();
   }
 
@@ -238,7 +247,35 @@ mixin _AssistantReturningFlow on Cubit<AssistantState> {
     // part : l'inverse laisserait une inscription sans élève.
     await flush();
     if (isClosed || state.saveFailed) return;
-    await port.discard(studentId: draftStudent);
+    await _discardProvisional(port, draftStudent, c.studentId);
+  }
+
+  /// REENROLL et « Déjà chez nous » : l'élève provisoire part une fois le
+  /// brouillon passé au dossier ; ses tuteurs ont pu le suivre, on relit.
+  Future<void> _discardProvisional(
+    AssistantReturningPort port,
+    String draftStudent,
+    String attachedStudent,
+  ) async {
+    final dropped = await port.discard(
+      studentId: draftStudent,
+      attachedStudentId: attachedStudent,
+    );
+    if (isClosed) return;
+    _noteDropped(dropped);
+    await guardiansSaved();
+  }
+
+  void _noteDropped(bool dropped) {
+    final attached = state.returning.attached;
+    if (!dropped || attached == null) return;
+    emit(
+      state.copyWith(
+        returning: state.returning.copyWith(
+          attached: () => attached.withFilesDropped(),
+        ),
+      ),
+    );
   }
 
   /// Reprise d'un brouillon : un dossier rattaché se reconnaît à ce qu'il

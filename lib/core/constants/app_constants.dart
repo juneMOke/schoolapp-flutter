@@ -1190,14 +1190,20 @@ class AppConstants {
   // `confirmed_by_*`, `dossier_pending_sections`, table
   // `enrollment_dossier_events`, auteurs des désactivations, pièces et photo.
   // Additif, aucune reprise. Palier d'école.
-  // v204 (2026-12-18) : Finances v2 — `ref_fee_items`, `refund_dues`,
+  // v204-v205 : jamais livrés. Finances v2 les portait sur sa branche et a été
+  // renuméroté en v207-v208, l'inscription étant sortie la première.
+  // v206 (2026-12-21) : Première inscription v2.2 —
+  // `enrollments.confirmed_not_duplicate`, « Ce n'est pas le même élève »
+  // retenu pour le push (contrat v2.2 §4c). Additif, aucune reprise. Palier
+  // d'école.
+  // v207 (2026-12-18) : Finances v2 — `ref_fee_items`, `refund_dues`,
   // `finance_dashboard_cache` ; frais et rang sur `ref_fee_tariffs` et
   // `student_charges`, révision, mobile money, lien du payeur, rendu et
   // arrondi sur les versements. Additif, aucune reprise. Palier d'école.
-  // v205 (2026-12-18) : Encaissement v2 — `payment_tenders.rate_text`, le taux
+  // v208 (2026-12-18) : Encaissement v2 — `payment_tenders.rate_text`, le taux
   // exact d'une ligne de perçu (taux inverse à 12 décimales, avenant A2).
   // Nullable, aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 205;
+  static const int offlineDbSchemaVersion = 208;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

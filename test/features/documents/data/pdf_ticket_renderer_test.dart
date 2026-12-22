@@ -1,16 +1,19 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/pdf.dart';
 import 'package:school_app_flutter/features/documents/data/ticket/pdf_ticket_renderer.dart';
 import 'package:school_app_flutter/features/documents/data/ticket/ticket_block_geometry.dart';
+import 'package:school_app_flutter/features/documents/data/ticket/ticket_pdf_fonts.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_line.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_receipt_model.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_text_layout.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
+
+import 'pdf_painted_text.dart';
 
 const _labels = TicketLabels(
   documentTitle: 'Ticket de perception',
@@ -75,6 +78,8 @@ TicketReceiptModel _model({int allocationCount = 2}) => TicketReceiptModel(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('produit un PDF valide', () async {
     final bytes = await PdfTicketRenderer.render(_model());
 
@@ -112,7 +117,7 @@ void main() {
 
       expect(String.fromCharCodes(nu.take(4)), '%PDF');
       expect(
-        'Courier-Bold'.allMatches(latin1.decode(nu, allowInvalid: true)),
+        'RobotoMono-Bold'.allMatches(latin1.decode(nu, allowInvalid: true)),
         isEmpty,
       );
     });
@@ -173,7 +178,8 @@ void main() {
   // ligne en silence — « Montant reçu … 25 » puis « 000 FC » en dessous, sur
   // le papier remis au parent.
   test('une ligne pleine largeur tient sur UNE ligne imprimée', () {
-    const courierAdvance = 0.6;
+    // Chasse de Roboto Mono, la police embarquée du ticket.
+    const courierAdvance = 1229 / 2048;
     final lineWidth =
         TicketBlockGeometry.columns *
         courierAdvance *
@@ -351,7 +357,7 @@ void main() {
       // La preuve qui compte sur une pièce d'argent : les 120 postes sont
       // TOUS peints, pages confondues. Une pagination qui tronque produirait un
       // PDF valide, paginé, et amputé — indétectable autrement.
-      expect('Poste'.allMatches(_visibleText(bytes)).length, 120);
+      expect('Poste'.allMatches(_paintedText(bytes)).length, 120);
     });
 
     // La consigne appartient au SUPPORT. On la fournit aux DEUX rendus : le
@@ -366,8 +372,8 @@ void main() {
       );
       final roll = await PdfTicketRenderer.render(_model(), cutNotice: notice);
 
-      expect(_visibleText(sheet), contains('Decoupez'));
-      expect(_visibleText(roll), isNot(contains('Decoupez')));
+      expect(_paintedText(sheet), contains('Decoupez'));
+      expect(_paintedText(roll), isNot(contains('Decoupez')));
     });
 
     // Le critère d'acceptation « même contenu textuel entre les deux sorties »
@@ -417,7 +423,7 @@ void main() {
         // tracé des verticales : ni l'un ni l'autre ne doit sortir sur la laize.
         expect('[3 3] 0 d'.allMatches(_visibleText(sheet)).length, 2);
         expect(_visibleText(thermal), isNot(contains('[3 3] 0 d')));
-        expect(_visibleText(thermal), isNot(contains('Decoupez')));
+        expect(_paintedText(thermal), isNot(contains('Decoupez')));
       },
     );
 
@@ -431,7 +437,7 @@ void main() {
         format: PdfPageFormat.a4,
       );
 
-      final peint = _visibleText(bytes);
+      final peint = _paintedText(bytes);
       expect(peint, contains('SACR'));
       expect(peint, contains('COEUR'));
     });
@@ -446,24 +452,28 @@ void main() {
   });
 
   group('gras', () {
-    /// Les polices Type1 que le document CITE, lues dans ses octets : le nom de
-    /// base d'une police standard n'est pas compressé.
+    /// Les polices que le document CITE, lues dans ses octets : le
+    /// dictionnaire d'une police n'est pas compressé.
     int cite(Uint8List bytes, String police) =>
         police.allMatches(latin1.decode(bytes, allowInvalid: true)).length;
 
     /// ⚠️ **La démonstration sur laquelle repose tout le gras.**
     ///
-    /// `TicketBlockGeometry` dérive le corps de texte d'une chasse de 0,6 em et
-    /// de 48 colonnes. Si `Courier-Bold` était plus large d'un millième, chaque
-    /// ligne grasse pleine largeur se replierait — le défaut typographique que
-    /// la classe documente déjà, et qu'aucun test de mise en page ne voit.
+    /// `TicketBlockGeometry` dérive le corps de texte d'une chasse de
+    /// 1229/2048 em et de 48 colonnes. Si le gras était plus large d'un
+    /// millième, chaque ligne grasse pleine largeur se replierait — le défaut
+    /// typographique que la classe documente déjà, et qu'aucun test de mise en
+    /// page ne voit. Les accents, `€` et `·` sont mesurés aussi : une police
+    /// « à chasse fixe » peut avoir des glyphes d'exception.
     ///
-    /// Mesuré, pas affirmé.
-    test('Courier-Bold a exactement la chasse de Courier', () {
+    /// Mesuré, pas affirmé — sur les fichiers que l'appli embarque.
+    test('Roboto Mono gras a exactement la chasse du maigre', () async {
       final doc = PdfDocument();
-      final maigre = PdfFont.courier(doc);
-      final gras = PdfFont.courierBold(doc);
-      const ligne = 'Montant recu                            1 500 FC';
+      Future<PdfFont> font(String asset) async =>
+          PdfTtfFont(doc, await rootBundle.load(asset));
+      final maigre = await font(TicketPdfFonts.regularAsset);
+      final gras = await font(TicketPdfFonts.boldAsset);
+      const ligne = 'Montant reçu  · Élève            1 500 FC € 2,00';
 
       expect(ligne.length, 48);
       expect(
@@ -471,17 +481,28 @@ void main() {
         maigre.stringMetrics(ligne).advanceWidth,
       );
       expect(
-        maigre.stringMetrics('x').advanceWidth,
-        closeTo(0.6, 0.0001),
+        maigre.stringMetrics(ligne).advanceWidth,
+        closeTo(48 * 1229 / 2048, 0.0001),
         reason: 'la chasse que TicketBlockGeometry tient pour acquise',
       );
     });
 
-    test('le ticket cite Courier-Bold', () async {
-      final bytes = await PdfTicketRenderer.render(_model());
+    /// LA régression du 2026-12-13 : une police standard (`Courier`) n'est
+    /// pas dans le fichier, la machine la fournit — et l'aperçu d'un poste
+    /// mis à jour n'a plus peint que les lignes grasses. Le ticket porte ses
+    /// propres polices, et n'en cite aucune autre.
+    test(
+      'le ticket embarque ses polices et ne cite aucune police standard',
+      () async {
+        final bytes = await PdfTicketRenderer.render(_model());
 
-      expect(cite(bytes, 'Courier-Bold'), greaterThan(0));
-    });
+        expect(cite(bytes, '/BaseFont/RobotoMono-Regular'), greaterThan(0));
+        expect(cite(bytes, '/BaseFont/RobotoMono-Bold'), greaterThan(0));
+        expect(cite(bytes, '/FontFile2'), greaterThan(0));
+        expect(cite(bytes, 'Courier'), 0);
+        expect(cite(bytes, 'Helvetica'), 0);
+      },
+    );
 
     /// La façade texte nu — celle du ticket de vente boutique — reste maigre.
     test('la façade texte nu ne cite aucune police grasse', () async {
@@ -490,22 +511,21 @@ void main() {
         'detail',
       ]);
 
-      expect(cite(bytes, 'Courier-Bold'), 0);
+      expect(cite(bytes, 'RobotoMono-Bold'), 0);
     });
 
     /// Distingue « la police est déclarée » de « la ligne l'a vraiment
     /// reçue » : avec une seule ligne, et grasse, le document ne peut plus
-    /// citer Courier maigre.
+    /// citer le maigre.
     test(
       'une ligne grasse est rendue en gras, pas seulement déclarée',
       () async {
         final bytes = await PdfTicketRenderer.renderRichLines(const [
           TicketLine('TITRE', bold: true),
         ]);
-        final texte = latin1.decode(bytes, allowInvalid: true);
 
-        expect(cite(bytes, 'Courier-Bold'), greaterThan(0));
-        expect(RegExp(r'/Courier(?!-)').allMatches(texte), isEmpty);
+        expect(cite(bytes, 'RobotoMono-Bold'), greaterThan(0));
+        expect(cite(bytes, 'RobotoMono-Regular'), 0);
       },
     );
   });
@@ -531,7 +551,7 @@ void main() {
 
         expect(_visibleText(withQr), contains(drawsImage));
         expect(_visibleText(without), isNot(contains(drawsImage)));
-        expect(_visibleText(withQr), isNot(contains('eteelo.com')));
+        expect(_paintedText(withQr), isNot(contains('eteelo.com')));
         expect(withQr.length, greaterThan(without.length));
       }
     },
@@ -583,12 +603,11 @@ List<double> _emittedFontSizes(Uint8List bytes) => RegExp(r'/F\d+ ([0-9.]+) Tf')
     .map((m) => double.parse(m.group(1)!))
     .toList();
 
-/// Mots réellement peints, dans l'ordre — le moteur émet `[(mot)]TJ` par mot.
-List<String> _paintedWords(Uint8List bytes) => RegExp(r'\[\((.*?)\)\]TJ')
-    .allMatches(_visibleText(bytes))
-    .map((m) => m.group(1)!)
-    .where((word) => word.isNotEmpty)
-    .toList();
+/// Mots réellement peints, dans l'ordre — cf. [paintedWords].
+List<String> _paintedWords(Uint8List bytes) => paintedWords(bytes);
+
+/// Les mots peints, mis bout à bout — pour chercher un mot, jamais une phrase.
+String _paintedText(Uint8List bytes) => paintedWords(bytes).join(' ');
 
 String _latin1(Uint8List bytes) => String.fromCharCodes(bytes);
 

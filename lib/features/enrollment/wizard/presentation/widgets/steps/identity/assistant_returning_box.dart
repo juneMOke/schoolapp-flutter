@@ -185,11 +185,19 @@ class _Attached extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
-              failed
-                  ? l10n.asstReturningReactivationFailed
-                  : reactivate
-                  ? l10n.asstReturningAttachedReactivate(attachment.displayName)
-                  : l10n.asstReturningAttachedReenroll(attachment.displayName),
+              [
+                failed
+                    ? l10n.asstReturningReactivationFailed
+                    : reactivate
+                    ? l10n.asstReturningAttachedReactivate(
+                        attachment.displayName,
+                      )
+                    : l10n.asstReturningAttachedReenroll(
+                        attachment.displayName,
+                      ),
+                if (!failed && attachment.filesDropped)
+                  l10n.asstAttachFilesDropped,
+              ].join(' '),
               style: AppTypography.bodySmall.copyWith(color: tone),
             ),
           ),

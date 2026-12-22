@@ -9,6 +9,7 @@ import 'package:school_app_flutter/features/enrollment/presentation/widgets/atta
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/attachments/assistant_attachments_layout.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Étape 6 · Pièces (facultative, R12) : l'étape v1 — acte de naissance, un
 /// bulletin par classe passée, « Photographier » / « Fichier ». Les pièces
@@ -79,6 +80,7 @@ class _AssistantAttachmentsStepState extends State<AssistantAttachmentsStep> {
         targetLevelName: _levelName(s),
         academicYearName: s.academicYearName,
         academicYearId: s.academicYearId,
+        note: AppLocalizations.of(context)!.asstDocsNote,
       ),
     );
   }

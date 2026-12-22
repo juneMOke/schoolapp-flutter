@@ -136,6 +136,15 @@ class AppBreakpoints {
   static const double treasuryPeriodSideBySideMin = 1140.0;
   static const double formGridThreeColMin = 880.0;
 
+  /// Écran de fin de l'assistant (v2.2, R16) : les trois actions et les
+  /// trois suites tiennent sur une ligne dès cette largeur de carte (la
+  /// carte plafonne à 820, la grille des champs n'y passerait jamais à 3).
+  static const double asstDoneThreeColMin = 640.0;
+
+  /// « Corriger ce dossier » dans la fenêtre des doublons : nom, post-nom et
+  /// prénom sur une ligne dès cette largeur de carte.
+  static const double asstDupFixThreeColMin = 480.0;
+
   /// Assistant d'inscription v2 : trois colonnes dès 640 dp de champs (la
   /// carte est plus étroite, la maquette aligne nom / post-nom / prénom).
   static const double asstFormGridThreeColMin = 640.0;
@@ -444,7 +453,15 @@ class AppBreakpoints {
   /// sous le titre (img04).
   static const feHeadOneRowMin = 480.0;
 
+  /// « Trier par » et « Masquer les désactivés » sur une ligne (v2.2, img20)
+  /// dès cette largeur de panneau ; en deçà, l'interrupteur passe dessous.
+  static const feSortToggleOneRowMin = 780.0;
+
   /// Largeur du tableau dès laquelle Classe et Frais ont leur colonne : la
   /// maquette les sépare dès ~1060 (avant : 1240, recette du 15/12).
   static const feTableSplitMin = 1060.0;
+
+  /// Carte de l'étape Pièces : gestes à droite du titre à partir d'ici, sous
+  /// le titre en deçà (largeur de la carte, pas de l'écran).
+  static const double asstDocInlineMin = 520;
 }

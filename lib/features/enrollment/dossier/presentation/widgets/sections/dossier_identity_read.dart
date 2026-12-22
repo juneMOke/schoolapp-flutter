@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/dossier_view.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_facts.dart';
@@ -22,26 +23,42 @@ class DossierIdentityRead extends StatelessWidget {
     final texts = DossierTexts(l10n);
     final student = facts.view.detail.student;
     final firstNameMissing = facts.view.gaps.contains(DossierGap.firstName);
+    final birthMissing = facts.view.gaps.contains(DossierGap.birthDate);
+    final placeMissing = facts.view.gaps.contains(DossierGap.birthPlace);
     final born = DateTime.tryParse(student.dateOfBirth.trim());
     final age = DossierTexts.ageOn(student.dateOfBirth, facts.today);
-    final birth = born == null
+    final birth = birthMissing
+        ? l10n.pdToComplete
+        : born == null
         ? texts.orDash(student.dateOfBirth)
         : age == null
         ? l10n.pdLongDate(born)
         : l10n.pdBirthDateAge(l10n.pdLongDate(born), l10n.pdAgeYears(age));
     return DossierCellGrid(
       cells: [
-        DossierCell(l10n.pdFieldLastName, texts.orDash(student.lastName)),
-        DossierCell(l10n.pdFieldSurname, texts.orDash(student.surname)),
+        // R17 : nom et post-nom en capitales, le prénom à sa casse de
+        // lecture (règle commune des noms), quelle que soit la saisie.
+        DossierCell(
+          l10n.pdFieldLastName,
+          texts.orDash(PersonNameFormat.family(lastName: student.lastName)),
+        ),
+        DossierCell(
+          l10n.pdFieldSurname,
+          texts.orDash(PersonNameFormat.family(surname: student.surname)),
+        ),
         DossierCell(
           l10n.pdFieldFirstName,
           firstNameMissing
               ? l10n.pdToComplete
-              : texts.orDash(student.firstName),
+              : texts.orDash(PersonNameFormat.given(student.firstName)),
           missing: firstNameMissing,
         ),
-        DossierCell(l10n.pdFieldBirthDate, birth),
-        DossierCell(l10n.pdFieldBirthPlace, texts.orDash(student.birthPlace)),
+        DossierCell(l10n.pdFieldBirthDate, birth, missing: birthMissing),
+        DossierCell(
+          l10n.pdFieldBirthPlace,
+          placeMissing ? l10n.pdToComplete : texts.orDash(student.birthPlace),
+          missing: placeMissing,
+        ),
         DossierCell(l10n.pdFieldSex, _sex(l10n, student)),
         DossierCell(l10n.pdFieldNationality, texts.orDash(student.nationality)),
         DossierCell(

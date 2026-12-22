@@ -1,8 +1,18 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_detail.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 
 /// Le brouillon relu, rendu à la forme de l'assistant.
 abstract final class AssistantFormMapper {
+  /// « Déjà chez nous » : seul « ancien élève » le dit une fois rangé. Il
+  /// vient alors du choix, plus de l'identité — en changer doit l'effacer.
+  static AssistantForm asOurs(AssistantForm form) => form.copyWith(
+    identity: form.identity.copyWith(formerStudent: false),
+    previousYear: form.previousYear.copyWith(
+      schooling: PreviousSchooling.ourSchool,
+    ),
+  );
+
   /// Le brouillon relu, rendu à la forme de l'assistant (D1 : `''` = absent).
   static AssistantForm formOf(
     LocalEnrollmentDetail detail, {
@@ -26,7 +36,17 @@ abstract final class AssistantFormMapper {
         surname: s.surname ?? '',
         firstName: s.firstName,
         dateOfBirth: s.dateOfBirth.trim().isEmpty ? null : s.dateOfBirth,
+        // Une date vide sur un brouillon qui a passé l'identité, ou sur un
+        // dossier confirmé : l'agent l'avait dite inconnue.
+        birthDateUnknown:
+            s.dateOfBirth.trim().isEmpty &&
+            (e.draftStage != null ||
+                e.status != OfflineEnrollmentStatus.inProgress),
         birthPlace: s.birthPlace ?? '',
+        birthPlaceUnknown:
+            (s.birthPlace ?? '').trim().isEmpty &&
+            (e.draftStage != null ||
+                e.status != OfflineEnrollmentStatus.inProgress),
         nationality: s.nationality,
         gender: s.genderUnset ? null : s.gender.apiValue,
         formerStudent: e.formerStudent,

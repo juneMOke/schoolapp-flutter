@@ -1,4 +1,4 @@
-/// Une ligne de `ref_fee_items` (palier v204) : un frais de l'année, tel que
+/// Une ligne de `ref_fee_items` (palier v207) : un frais de l'année, tel que
 /// le bundle référentiel le sert (contrat Finances v2 §1.4).
 class FeeItemLocalModel {
   final String id;

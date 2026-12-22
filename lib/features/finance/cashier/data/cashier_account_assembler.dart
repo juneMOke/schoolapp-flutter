@@ -1,7 +1,7 @@
 import 'package:school_app_flutter/features/finance/cashier/data/cashier_account_dao.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 
-/// Les créances regroupées en frais : par `fee_item_id` dès le palier v204,
+/// Les créances regroupées en frais : par `fee_item_id` dès le palier v207,
 /// sinon par nature et devise (une nature n'a qu'une devise par classe).
 abstract final class CashierAccountAssembler {
   static List<AccountFee> feesOf(List<AccountChargeRow> charges) {

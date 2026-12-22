@@ -12,7 +12,9 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_highlight.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_rights.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/helpers/first_enrollment_row_text.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/fe_discard_draft_dialog.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/rows/first_enrollment_row_actions.dart';
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/widgets/selection/first_enrollment_selection_bar.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/domain/entities/suspension_candidate.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/domain/entities/suspension_target.dart';
@@ -29,12 +31,16 @@ class FirstEnrollmentGestures {
   final ValueChanged<FirstEnrollmentRow> onOpen;
   final FirstEnrollmentHighlight highlight;
 
+  /// Efface un brouillon (R15) : `EnrollmentDraftDiscarder.discard`.
+  final FeDiscardDraft discardDraft;
+
   const FirstEnrollmentGestures(
     this.context, {
     required this.rights,
     required this.online,
     required this.onOpen,
     required this.highlight,
+    required this.discardDraft,
   });
 
   String? get _yearId =>
@@ -44,9 +50,45 @@ class FirstEnrollmentGestures {
     onOpen: onOpen,
     onPrint: rights.canPrint ? _printOne : null,
     onDeactivate: rights.canSuspend ? (r) => deactivate([r]) : null,
+    // Supprimer un brouillon : le même droit que le reprendre (R15, U7).
+    onDiscard: rights.canEnroll ? discard : null,
     canResume: rights.canEnroll,
     online: online,
   );
+
+  /// R15 · I16 : la fenêtre efface le brouillon ; puis la ligne glisse hors
+  /// de la liste relue (Q16), les compteurs suivent, et le message tombe en
+  /// bas (M9).
+  Future<void> discard(FirstEnrollmentRow row) async {
+    if (!row.isDiscardable) return;
+    final l10n = AppLocalizations.of(context)!;
+    final list = context.read<FirstEnrollmentListCubit>();
+    final done = await FeDiscardDraftDialog.show(
+      context,
+      row: row,
+      discard: discardDraft,
+    );
+    if (done == FeDiscardResult.kept || !context.mounted) return;
+    final animate = resultsMotion(context);
+    await list.refresh(
+      beforeSwap: (next) {
+        final shown = list.state.view?.shownIds ?? const <String>{};
+        final left = {
+          row.enrollmentId,
+        }.intersection(shown).difference(next.shownIds);
+        return highlight.leave(left, animate: animate);
+      },
+    );
+    if (!context.mounted) return;
+    if (done == FeDiscardResult.gone) {
+      AppSnackBar.showInfo(context, l10n.feDiscardDraftGone);
+      return;
+    }
+    AppSnackBar.showSuccess(
+      context,
+      l10n.feDiscardDraftDone(feStudentName(row)),
+    );
+  }
 
   void _printOne(FirstEnrollmentRow row) {
     final year = _yearId;

@@ -297,6 +297,8 @@ flutter:
       fonts:
         - asset: assets/fonts/roboto_mono/RobotoMono-Regular.ttf
           weight: 400
+        - asset: assets/fonts/roboto_mono/RobotoMono-Bold.ttf
+          weight: 700
 
 
 # Splash natif (couche A) — fond Bleu Profond (#0E2D42), symbole crème

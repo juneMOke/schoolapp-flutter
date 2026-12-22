@@ -261,6 +261,11 @@ abstract class EnrollmentOfflineRepository {
     required DraftStage stage,
   });
 
+  /// Assistant v2.2 (contrat §4c) : « Ce n'est pas le même élève » retenu
+  /// sur le brouillon, poussé en `student.confirmedNotDuplicate`. Sans effet
+  /// hors `DRAFT`.
+  Future<Either<Failure, Unit>> markNotDuplicate(String enrollmentId);
+
   /// Étape Affectation : UPDATE partiel de l'inscription DRAFT (niveau visé).
   Future<Either<Failure, Unit>> saveDraftTargetAcademic({
     required String enrollmentId,

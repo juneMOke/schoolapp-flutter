@@ -21,7 +21,7 @@ class FeeTariffLocalModel {
   final int? syncedAt;
   final int updatedAt;
 
-  /// Finances v2 (palier v204) : le frais, le rang de l'échéance, le nombre
+  /// Finances v2 (palier v207) : le frais, le rang de l'échéance, le nombre
   /// d'échéances de (frais, niveau), et l'archivage du couple (contrat §1.4).
   final String? feeItemId;
   final int? installmentRank;

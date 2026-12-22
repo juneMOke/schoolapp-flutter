@@ -1,4 +1,5 @@
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_source.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/known_student_identity.dart';
@@ -51,6 +52,21 @@ class EnrollmentDuplicateDao {
              s.first_name AS first_name, s.last_name AS last_name,
              s.surname AS surname, s.date_of_birth AS date_of_birth,
              es.suspended_at AS suspended_at,
+             e.sync_status AS sync_status,
+             s.matriculation_number AS matriculation_number,
+             s.gender AS gender, s.birth_place AS birth_place,
+             (SELECT l.name FROM ref_school_levels l
+               WHERE l.id = e.school_level_id) AS level_name,
+             (SELECT g.name FROM ref_school_level_groups g
+               WHERE g.id = e.school_level_group_id) AS level_group_name,
+             e.enrollment_date AS enrollment_date,
+             (SELECT TRIM(p.last_name ||
+                     COALESCE(' ' || NULLIF(p.surname, ''), '') ||
+                     ' ' || p.first_name) ||
+                     COALESCE(' · ' || p.phone_number, '')
+                FROM student_parent sp JOIN parents p ON p.id = sp.parent_id
+               WHERE sp.student_id = s.id
+               ORDER BY sp.emergency_contact DESC LIMIT 1) AS guardian_line,
              (SELECT rc.name FROM ref_classroom_members cm
                 JOIN ref_classrooms rc ON rc.id = cm.classroom_id
                WHERE cm.student_id = e.student_id
@@ -80,6 +96,16 @@ class EnrollmentDuplicateDao {
             r['suspended_at'] as String? ?? '',
           )?.toLocal(),
           classroomName: r['classroom_name'] as String?,
+          details: KnownDossierDetails(
+            isDraft: r['sync_status'] == SyncState.draft.dbValue,
+            matriculationNumber: r['matriculation_number'] as String?,
+            gender: r['gender'] as String?,
+            birthPlace: r['birth_place'] as String?,
+            levelName: r['level_name'] as String?,
+            levelGroupName: r['level_group_name'] as String?,
+            enrollmentDate: r['enrollment_date'] as String?,
+            guardianLine: r['guardian_line'] as String?,
+          ),
         ),
     ];
   }

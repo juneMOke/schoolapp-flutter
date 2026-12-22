@@ -43,11 +43,11 @@ class PaymentTenderLocalModel {
   final bool cashDayKnown;
 
   /// L'arrondi déclaré du guichet v2, en centimes de **francs** (avenant A1) ;
-  /// `0` sans conversion et pour tout règlement d'avant la v2 (v204).
+  /// `0` sans conversion et pour tout règlement d'avant la v2 (v207).
   final int roundingInCents;
 
   /// Le taux exact en décimal quand six décimales ne le tiennent pas — le
-  /// taux inverse d'un frais en francs réglé en dollars (A2, v205). Il fait
+  /// taux inverse d'un frais en francs réglé en dollars (A2, v208). Il fait
   /// foi ; [rateMicros] n'en est alors que l'arrondi.
   final String? rateText;
 

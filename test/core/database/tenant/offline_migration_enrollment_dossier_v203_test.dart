@@ -20,6 +20,8 @@ const _added = <String, List<String>>{
     'confirmed_by_name',
     'dossier_pending_sections',
     'dossier_saved_at',
+    // Palier v206, monté par le même rejeu.
+    'confirmed_not_duplicate',
   ],
   'enrollment_suspensions': [
     'suspended_by_user_id',
@@ -55,7 +57,7 @@ void main() {
     return db;
   }
 
-  test('le palier courant est au moins 203', () {
+  test('le palier 203 est franchi', () {
     expect(AppConstants.offlineDbSchemaVersion, greaterThanOrEqualTo(203));
   });
 

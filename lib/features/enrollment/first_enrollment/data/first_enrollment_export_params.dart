@@ -29,6 +29,12 @@ abstract final class FirstEnrollmentExportParams {
       'matricule': ?text(q.matricule),
       if (q.period != EnrolledPeriod.year) 'period': q.period.name,
       'sort': q.sort.name,
+      // R16 (v2.2, contrat v2.2 §2) : l'export suit « Masquer les
+      // désactivés ». Le serveur ne l'applique qu'à `list=ALL` (400 avec
+      // DEACTIVATED, sans effet ailleurs) ; reconnu à partir du lot 1 du
+      // back — avant, le paramètre est ignoré et l'export les garde.
+      if (q.hideDeactivated && q.list == FirstEnrollmentList.all)
+        'excludeDeactivated': true,
     };
   }
 }

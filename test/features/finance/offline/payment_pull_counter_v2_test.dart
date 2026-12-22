@@ -15,7 +15,7 @@ import '../../offline_full_db.dart';
 
 /// Le pull des versements porte les champs du guichet v2 (`PaymentDelta` :
 /// `payerRelationship`, `mobileMoneyOperator`, `externalReference`,
-/// `changeGiven`) : ils descendent dans les colonnes v204, et un delta qui
+/// `changeGiven`) : ils descendent dans les colonnes v207, et un delta qui
 /// les tait n'efface jamais ce que le poste a saisi.
 void main() {
   late Database db;
@@ -63,7 +63,7 @@ void main() {
     ],
   };
 
-  test('les quatre champs descendent dans les colonnes v204', () async {
+  test('les quatre champs descendent dans les colonnes v207', () async {
     await pull(delta(extra: v2));
 
     final r = await row();

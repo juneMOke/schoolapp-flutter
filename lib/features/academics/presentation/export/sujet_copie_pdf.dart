@@ -7,7 +7,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_sujet.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/sujet_question.dart';
-import 'package:school_app_flutter/features/academics/presentation/export/sujet_copie_fonts.dart';
+import 'package:school_app_flutter/core/export/app_pdf_fonts.dart';
 import 'package:school_app_flutter/features/academics/presentation/helpers/academics_notation_visuals.dart';
 import 'package:school_app_flutter/features/academics/presentation/helpers/copie_options.dart';
 import 'package:school_app_flutter/features/academics/presentation/helpers/eval_duree.dart';
@@ -63,7 +63,7 @@ abstract final class SujetCopiePdf {
     required SujetCopieContent content,
     required CopieOptions options,
     required AppLocalizations l10n,
-    required SujetCopieFonts fonts,
+    required AppPdfFonts fonts,
   }) async {
     final document = pw.Document(title: content.titre);
     final theme = pw.ThemeData.withFont(
@@ -99,7 +99,7 @@ abstract final class SujetCopiePdf {
     SujetCopieContent content,
     CopieOptions options,
     AppLocalizations l10n,
-    SujetCopieFonts fonts,
+    AppPdfFonts fonts,
   ) {
     final duree = content.sujet.cadre.dureeMinutes;
     final meta = [
@@ -159,7 +159,7 @@ abstract final class SujetCopiePdf {
   static List<pw.Widget> _programme(
     List<String> lines,
     AppLocalizations l10n,
-    SujetCopieFonts fonts,
+    AppPdfFonts fonts,
   ) => [
     pw.Text(
       l10n.sujetProgrammeLabel,
@@ -191,7 +191,7 @@ abstract final class SujetCopiePdf {
     pw.SizedBox(height: 8),
   ];
 
-  static pw.Widget _consignes(String text, SujetCopieFonts fonts) => pw.Padding(
+  static pw.Widget _consignes(String text, AppPdfFonts fonts) => pw.Padding(
     padding: const pw.EdgeInsets.only(bottom: 4),
     child: pw.Text(
       text,

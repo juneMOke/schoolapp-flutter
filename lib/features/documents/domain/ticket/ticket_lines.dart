@@ -25,7 +25,7 @@ class TicketTenderLine extends Equatable {
   /// La devise de la créance contre laquelle ce taux s'applique.
   final String pivotCurrency;
 
-  /// Le taux exact (v205) quand six décimales ne le tiennent pas : le taux
+  /// Le taux exact (v208) quand six décimales ne le tiennent pas : le taux
   /// **inverse** d'un frais en francs réglé en dollars (avenant A2), que
   /// [rateMicros] arrondit à `0.000351`. `null` sinon.
   final String? rateText;

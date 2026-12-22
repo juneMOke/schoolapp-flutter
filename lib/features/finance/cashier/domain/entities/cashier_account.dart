@@ -8,7 +8,7 @@ import 'package:school_app_flutter/features/finance/domain/rules/installment_sta
 class AccountInstallment extends Equatable {
   final String chargeId;
 
-  /// Rang dans le frais (1, 2, 3), `null` avant le palier v204 : l'ordre des
+  /// Rang dans le frais (1, 2, 3), `null` avant le palier v207 : l'ordre des
   /// échéances le remplace.
   final int? rank;
   final String label;

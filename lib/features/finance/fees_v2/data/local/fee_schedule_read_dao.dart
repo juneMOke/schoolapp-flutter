@@ -4,7 +4,7 @@ import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_
 import 'package:school_app_flutter/features/finance/offline/data/local/models/fee_tariff_local_model.dart';
 
 /// Lit le barème d'une année sur la tablette : `ref_fee_items` et les lignes
-/// de `ref_fee_tariffs` qui portent un frais (palier v204).
+/// de `ref_fee_tariffs` qui portent un frais (palier v207).
 ///
 /// Une ligne **archivée** (couple frais et niveau retiré, §1.5) n'est pas
 /// lue : l'écran barème la cache, l'encaissement lit encore ses créances.

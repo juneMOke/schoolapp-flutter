@@ -2,9 +2,10 @@
 ///
 /// ## Pourquoi ce passage est obligatoire
 ///
-/// Le rendu PDF utilise `courier`, une police base-14 Type1 encodée en WinAnsi
-/// (Latin-1). Le paquet `pdf` ne lève pas sur un caractère qu'elle ne couvre
-/// pas : il journalise et **supprime le glyphe**. « Institut Sacré-Cœur »
+/// Le rendu PDF utilisait `courier`, une police base-14 Type1 encodée en WinAnsi
+/// (Latin-1) — il embarque aujourd'hui Roboto Mono, mais le papier thermique
+/// garde la contrainte. Le paquet `pdf` ne lève pas sur un caractère que la
+/// police ne couvre pas : il journalise et **supprime le glyphe**. « Institut Sacré-Cœur »
 /// s'imprimait « Institut Sacré-Cur », et l'apostrophe typographique `’` —
 /// celle que produisent les claviers mobiles et les copier-coller — disparaissait
 /// purement et simplement. Sur une pièce remise à un parent, une perte

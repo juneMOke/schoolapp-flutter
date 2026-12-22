@@ -15,6 +15,11 @@ abstract final class FirstEnrollmentProjector {
     DossierGap.address,
     DossierGap.previousYear,
     DossierGap.firstName,
+    // Avenant du 18/12 : en dernier, comme au serveur.
+    DossierGap.birthDate,
+    DossierGap.birthPlace,
+    // v7 (contrat v2.2, avenant A4) : en dernier, comme au serveur.
+    DossierGap.nationality,
   ];
 
   static FirstEnrollmentViewData project(
@@ -36,12 +41,27 @@ abstract final class FirstEnrollmentProjector {
       for (final row in perimeter)
         if (FirstEnrollmentRules.matches(row, query, today: today)) row,
     ];
-    final matched = [
+    // R16 : « Masquer les désactivés » les retire des compteurs (sauf celui
+    // des Désactivés) et de toute liste autre que Désactivés.
+    final deactivated = [
       for (final row in searched)
+        if (row.state == DossierState.deactivated) row,
+    ];
+    final visible = query.hideDeactivated
+        ? [
+            for (final row in searched)
+              if (row.state != DossierState.deactivated) row,
+          ]
+        : searched;
+    final listed = query.hidesDeactivatedRows ? visible : searched;
+    final matched = [
+      for (final row in listed)
         if (FirstEnrollmentRules.inList(row, query.list, missing: missing)) row,
     ]..sort(FirstEnrollmentOrder.of(query.sort));
 
-    const size = FirstEnrollmentQuery.pageSize;
+    final size = query.pageSize < 1
+        ? FirstEnrollmentQuery.defaultPageSize
+        : query.pageSize;
     final pageCount = matched.isEmpty ? 1 : (matched.length + size - 1) ~/ size;
     final page = query.page.clamp(0, pageCount - 1);
     final start = page * size;
@@ -53,16 +73,25 @@ abstract final class FirstEnrollmentProjector {
       perimeterCount: perimeter.length,
       pageCount: pageCount,
       page: page,
-      counts: countsOf(searched),
+      counts: countsOf(
+        visible,
+        deactivated: query.hideDeactivated ? deactivated.length : null,
+      ),
       levelGroups: query.view == FirstEnrollmentView.byLevel
           ? levelGroupsOf(matched)
           : const [],
       draftMatches: matched.where((r) => r.isDraft).length,
       unsentMatches: matched.where((r) => !r.isDraft && r.isUnsynced).length,
+      hiddenDeactivated: query.hideDeactivated ? deactivated.length : 0,
     );
   }
 
-  static FirstEnrollmentCounts countsOf(List<FirstEnrollmentRow> perimeter) {
+  /// [deactivated] : le compte des Désactivés quand [perimeter] les a
+  /// retirés (R16) — la liste Désactivés garde le sien.
+  static FirstEnrollmentCounts countsOf(
+    List<FirstEnrollmentRow> perimeter, {
+    int? deactivated,
+  }) {
     final byList = {for (final list in FirstEnrollmentList.values) list: 0};
     final byGap = <DossierGap, int>{};
     for (final row in perimeter) {
@@ -76,6 +105,9 @@ abstract final class FirstEnrollmentProjector {
           byGap[gap] = (byGap[gap] ?? 0) + 1;
         }
       }
+    }
+    if (deactivated != null) {
+      byList[FirstEnrollmentList.deactivated] = deactivated;
     }
     return FirstEnrollmentCounts(
       byList: byList,

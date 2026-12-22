@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/labels/field_requirement_tag.dart';
 import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -347,17 +348,9 @@ class _EteeloTextInputState extends State<EteeloTextInput> {
   }
 
   Widget _buildLabel() {
-    return Text.rich(
-      TextSpan(
-        text: widget.label,
-        children: [
-          if (widget.required)
-            const TextSpan(
-              text: ' *',
-              style: TextStyle(color: AppColors.error),
-            ),
-        ],
-      ),
+    return FieldRequirementLabel(
+      label: widget.label,
+      requiredField: widget.required,
       style: FormFieldTypography.label(
         context,
       ).copyWith(color: AppColors.textPrimary, height: 1.3),

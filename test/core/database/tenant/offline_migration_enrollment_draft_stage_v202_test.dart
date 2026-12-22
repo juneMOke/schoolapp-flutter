@@ -31,7 +31,9 @@ void main() {
           .replaceFirst(',\n      draft_stage TEXT', '')
           .replaceFirst(',\n      draft_started_at INTEGER', '')
           .replaceFirst(
-            RegExp(r',\s*first_schooling[\s\S]*dossier_saved_at INTEGER'),
+            RegExp(
+              r',\s*first_schooling[\s\S]*confirmed_not_duplicate INTEGER NOT NULL DEFAULT 0',
+            ),
             '',
           ),
     );

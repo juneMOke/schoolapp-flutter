@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -60,6 +61,42 @@ extension AssistantStepMeta on AssistantStep {
     AssistantStep.attachments => l10n.asstHelpAttachments,
     AssistantStep.fees => l10n.asstHelpFees,
     AssistantStep.review => l10n.asstHelpReview,
+  };
+}
+
+/// Ce que l'écran dit de lui-même (v2.2, D2-D3) : libellé de frise, icône,
+/// teinte, titre et aide. Un écran d'une seule section reprend ses mots.
+extension AssistantScreenMeta on AssistantScreen {
+  AssistantStep get _lead => sections.first;
+
+  IconData get icon => switch (this) {
+    AssistantScreen.schooling => AssistantStep.target.icon,
+    _ => _lead.icon,
+  };
+
+  Color get tone => switch (this) {
+    AssistantScreen.schooling => AssistantStep.target.tone,
+    _ => _lead.tone,
+  };
+
+  String label(AppLocalizations l10n) => switch (this) {
+    AssistantScreen.identity => l10n.asstScreenIdentity,
+    AssistantScreen.schooling => l10n.asstScreenSchooling,
+    AssistantScreen.fees => l10n.asstScreenFees,
+    _ => _lead.label(l10n),
+  };
+
+  String title(AppLocalizations l10n) => switch (this) {
+    AssistantScreen.identity => l10n.asstScreenTitleIdentity,
+    AssistantScreen.schooling => l10n.asstScreenTitleSchooling,
+    _ => _lead.title(l10n),
+  };
+
+  String help(AppLocalizations l10n) => switch (this) {
+    AssistantScreen.identity => l10n.asstScreenHelpIdentity,
+    AssistantScreen.schooling => l10n.asstScreenHelpSchooling,
+    AssistantScreen.fees => l10n.asstScreenHelpFees,
+    _ => _lead.help(l10n),
   };
 }
 

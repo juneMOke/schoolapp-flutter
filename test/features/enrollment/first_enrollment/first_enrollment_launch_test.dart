@@ -16,4 +16,18 @@ void main() {
     expect(launch.takeFirstEnrollment(), query);
     expect(launch.takeFirstEnrollment(), isNull);
   });
+
+  test('I19 : le retour d’une inscription est rendu une fois', () {
+    final launch = EnrollmentListLaunch();
+    launch.requestFirstEnrollmentArrival(
+      const FirstEnrollmentArrival(
+        levelName: '1ère maternelle',
+        enrollmentId: 'e1',
+      ),
+    );
+    final arrival = launch.takeFirstEnrollmentArrival();
+    expect(arrival?.levelName, '1ère maternelle');
+    expect(arrival?.enrollmentId, 'e1');
+    expect(launch.takeFirstEnrollmentArrival(), isNull);
+  });
 }

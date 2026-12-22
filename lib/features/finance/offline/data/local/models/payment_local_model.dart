@@ -90,7 +90,7 @@ class PaymentLocalModel {
   /// pull ne l'écrit jamais.
   final String? receiptNumberSent;
 
-  /// Guichet v2 (v204) — la référence et l'opérateur d'un mobile money
+  /// Guichet v2 (v207) — la référence et l'opérateur d'un mobile money
   /// (§2.5), le lien du payeur (§2.3), la monnaie rendue en francs (§2.2 B, au
   /// plus une entrée ; vide sans rendu). Écrits par le poste qui encaisse,
   /// envoyés au serveur, et redescendus par `PaymentDelta` : le pull les

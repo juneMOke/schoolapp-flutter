@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_choice_card.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_schooling_cards.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_search.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_parts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_previous_fields.dart';
+import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Étape 3 · Année précédente (facultative, R8) : autre école (ou déjà chez
-/// nous) ou première école. Le cycle et la classe se choisissent dans la
+/// Écran 2 · Année précédente (facultative, R8) : « Déjà chez nous » (son
+/// dossier de l'an dernier rattaché, ou son année précisée à la main), « Dans une autre école » ou
+/// « Première scolarisation ». Le cycle et la classe se choisissent dans la
 /// liste de l'école : leur id sert la proposition de classe (R9).
 class AssistantPreviousStep extends StatefulWidget {
   const AssistantPreviousStep({super.key});
@@ -42,7 +42,12 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
     super.initState();
     _cubit = context.read<AssistantCubit>();
     final initial = _cubit.state.form.previousYear;
-    _school = TextEditingController(text: initial.schoolName);
+    // Le nom d'une AUTRE école : le nôtre ne passe jamais par ce champ.
+    _school = TextEditingController(
+      text: initial.schooling == PreviousSchooling.ourSchool
+          ? ''
+          : initial.schoolName,
+    );
     _rate = TextEditingController(text: _fmtRate(initial.rate));
     _rank = TextEditingController(text: initial.rank?.toString() ?? '');
   }
@@ -57,6 +62,17 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
 
   void _set(AssistantPreviousYear p) => _cubit.updatePreviousYear(p);
 
+  /// Un choix emporte son école : la nôtre pour « Déjà chez nous » (l'année
+  /// précédente est alors renseignée sans rien taper), celle saisie sinon.
+  void _choose(PreviousSchooling value) => _set(
+    _p.copyWith(
+      schooling: value,
+      schoolName: value == PreviousSchooling.ourSchool
+          ? context.read<SchoolIdentityCubit?>()?.state.school?.name ?? ''
+          : _school.text,
+    ),
+  );
+
   @override
   void dispose() {
     for (final c in [_school, _rate, _rank]) {
@@ -70,157 +86,67 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
     final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<AssistantCubit, AssistantState>(
       buildWhen: (a, b) =>
-          a.form.previousYear != b.form.previousYear || a.issues != b.issues,
+          a.form.previousYear != b.form.previousYear ||
+          a.issues != b.issues ||
+          a.returning.attached != b.returning.attached,
       builder: (context, state) {
         final p = state.form.previousYear;
-        final cards = [
-          AssistantChoiceCard(
-            icon: Icons.menu_book_outlined,
-            title: l10n.asstPreviousSchoolElsewhere,
-            hint: l10n.asstPreviousSchoolElsewhereHint,
-            selected: p.schooling == PreviousSchooling.elsewhere,
-            onTap: () =>
-                _set(_p.copyWith(schooling: PreviousSchooling.elsewhere)),
-          ),
-          AssistantChoiceCard(
-            icon: Icons.auto_awesome_outlined,
-            title: l10n.asstPreviousFirstSchool,
-            hint: l10n.asstPreviousFirstSchoolHint,
-            selected: p.schooling == PreviousSchooling.firstSchool,
-            onTap: () =>
-                _set(_p.copyWith(schooling: PreviousSchooling.firstSchool)),
-          ),
-        ];
+        // Rattaché depuis la cohorte : le choix ne se défait plus ici.
+        final locked =
+            p.schooling == PreviousSchooling.ourSchool &&
+            state.returning.attached != null;
+        AssistantPreviousFields fields({bool ourSchool = false}) =>
+            AssistantPreviousFields(
+              value: p,
+              structure: state.structure,
+              yearName: state.academicYearName,
+              rateError: state.issues.contains(AssistantIssue.rateOutOfRange)
+                  ? l10n.asstErrorRate
+                  : null,
+              school: _school,
+              rate: _rate,
+              rank: _rank,
+              ourSchool: ourSchool,
+              onChanged: _set,
+            );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            WizardFieldsGrid(
-              maxColumns: 2,
-              fields: [for (final c in cards) WizardGridField(c)],
+            AssistantSchoolingCards(
+              value: p.schooling,
+              locked: locked,
+              onChoose: _choose,
             ),
-            const SizedBox(height: AppSpacing.lg),
-            if (p.schooling == PreviousSchooling.firstSchool)
-              Text(
-                l10n.asstPreviousFirstSchoolDone,
-                style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textSecondary,
+            const SizedBox(height: AppSpacing.md),
+            switch (p.schooling) {
+              PreviousSchooling.firstSchool => AssistantRise(
+                child: AssistantFirstSchoolNote(
+                  text: l10n.asstSchoolingFirstDone,
                 ),
               ),
-            if (p.schooling == PreviousSchooling.elsewhere)
-              _fields(l10n, state),
+              PreviousSchooling.elsewhere => AssistantRise(child: fields()),
+              PreviousSchooling.ourSchool =>
+                locked
+                    ? AssistantRise(
+                        child: AssistantCohortAttached(state: state),
+                      )
+                    : AssistantRise(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const AssistantCohortSearch(),
+                            const SizedBox(height: AppSpacing.lg),
+                            const AssistantOursManualHeading(),
+                            const SizedBox(height: AppSpacing.md),
+                            fields(ourSchool: true),
+                          ],
+                        ),
+                      ),
+              PreviousSchooling.unknown => const SizedBox.shrink(),
+            },
           ],
         );
       },
-    );
-  }
-
-  Widget _fields(AppLocalizations l10n, AssistantState state) {
-    final p = state.form.previousYear;
-    final group = state.structure
-        .where((g) => g.group.id == p.levelGroupId)
-        .firstOrNull;
-    final years = AssistantPreviousStep.pastYears(state.academicYearName);
-    return WizardFieldsGrid(
-      fields: [
-        WizardGridField(
-          EteeloTextInput(
-            label: l10n.asstPreviousSchoolName,
-            controller: _school,
-            onChanged: (v) => _set(_p.copyWith(schoolName: v)),
-          ),
-          fullWidth: false,
-        ),
-        WizardGridField(
-          EteeloSelectInput<String>(
-            label: l10n.asstPreviousAcademicYear,
-            value: years.contains(p.academicYear) ? p.academicYear : null,
-            items: [
-              for (final y in years) EteeloSelectItem(value: y, label: y),
-            ],
-            onChanged: (v) => _set(_p.copyWith(academicYear: () => v)),
-          ),
-        ),
-        WizardGridField(
-          EteeloSelectInput<String>(
-            label: l10n.asstPreviousCycle,
-            value: group?.group.id,
-            items: [
-              for (final g in state.structure)
-                EteeloSelectItem(value: g.group.id, label: g.group.name),
-            ],
-            onChanged: (id) {
-              final g = state.structure
-                  .where((x) => x.group.id == id)
-                  .firstOrNull;
-              _set(
-                _p.copyWith(
-                  levelGroupId: () => id,
-                  levelGroupName: () => g?.group.name,
-                  levelId: () => null,
-                  levelName: () => null,
-                ),
-              );
-            },
-          ),
-        ),
-        WizardGridField(
-          EteeloSelectInput<String>(
-            label: l10n.asstPreviousLevel,
-            value: group?.levels.any((l) => l.id == p.levelId) == true
-                ? p.levelId
-                : null,
-            items: [
-              for (final l in group?.levels ?? const [])
-                EteeloSelectItem(value: l.id, label: l.name),
-            ],
-            onChanged: (id) {
-              final level = group?.levels.where((l) => l.id == id).firstOrNull;
-              _set(
-                _p.copyWith(levelId: () => id, levelName: () => level?.name),
-              );
-            },
-          ),
-        ),
-        WizardGridField(
-          EteeloTextInput(
-            label: l10n.asstPreviousRate,
-            controller: _rate,
-            keyboardType: EteeloTextInputType.number,
-            capitalization: EteeloTextCapitalization.none,
-            errorText: state.issues.contains(AssistantIssue.rateOutOfRange)
-                ? l10n.asstErrorRate
-                : null,
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
-            ],
-            onChanged: (v) => _set(
-              _p.copyWith(
-                rate: () => double.tryParse(v.replaceAll(',', '.').trim()),
-              ),
-            ),
-          ),
-        ),
-        WizardGridField(
-          EteeloTextInput(
-            label: l10n.asstPreviousRank,
-            controller: _rank,
-            keyboardType: EteeloTextInputType.number,
-            capitalization: EteeloTextCapitalization.none,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            onChanged: (v) =>
-                _set(_p.copyWith(rank: () => int.tryParse(v.trim()))),
-          ),
-        ),
-        WizardGridField(
-          AssistantTwoWayChoice(
-            label: l10n.asstPreviousPassed,
-            yes: l10n.asstPreviousPassedYes,
-            no: l10n.asstPreviousPassedNo,
-            value: p.validated,
-            onChanged: (v) => _set(_p.copyWith(validated: () => v)),
-          ),
-        ),
-      ],
     );
   }
 }

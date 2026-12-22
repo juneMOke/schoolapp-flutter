@@ -9,6 +9,7 @@ import 'package:printing/printing.dart';
 // n'exporte pas son interface de plateforme, le point de substitution prévu.
 // ignore: implementation_imports
 import 'package:printing/src/interface.dart';
+import 'package:school_app_flutter/features/documents/data/ticket/ticket_pdf_fonts.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/money.dart';
@@ -61,6 +62,13 @@ TicketPrintJob _job(
 /// lot D) : une imprimante pour tout le lot, chaque ticket marqué dès que SON
 /// envoi a réussi, et la première panne qui arrête tout.
 void main() {
+  // Le ticket embarque sa police : chargée ici, hors de l'horloge simulée de
+  // `testWidgets`, où le chargement d'une ressource n'aboutit jamais.
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await TicketPdfFonts.load();
+  });
+
   late _Queue queue;
   late _Receipts receipts;
   late _Cancellations cancellations;

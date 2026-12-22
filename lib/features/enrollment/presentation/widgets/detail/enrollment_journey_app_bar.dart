@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/components/app_bars/dark_bar_parts.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -44,6 +45,15 @@ class EnrollmentJourneyAppBar extends StatelessWidget
   /// (Q6).
   final bool showStudentName;
 
+  /// La flèche de retour. Faux : la croix seule — une page ouverte en
+  /// fenêtre par-dessus un écran (dossier v2.2, R15), qui n'a pas de
+  /// « retour ».
+  final bool showBackButton;
+
+  /// Habillage v2.2 (opt-in, assistant) : filigrane Kuba, filet or en haut,
+  /// titre plus petit.
+  final bool patterned;
+
   const EnrollmentJourneyAppBar({
     super.key,
     required this.modeLabel,
@@ -56,6 +66,8 @@ class EnrollmentJourneyAppBar extends StatelessWidget
     this.showStepIndicator = true,
     this.onBackRequested,
     this.showStudentName = true,
+    this.showBackButton = true,
+    this.patterned = false,
   });
 
   @override
@@ -73,22 +85,26 @@ class EnrollmentJourneyAppBar extends StatelessWidget
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Material(
+    final goldLine = _GoldLine(fromLeft: patterned);
+    final bar = Material(
       color: Colors.transparent,
       child: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.bleuProfond, AppColors.bleuArdoise],
-          ),
-        ),
+        decoration: patterned
+            ? null
+            : const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [AppColors.bleuProfond, AppColors.bleuArdoise],
+                ),
+              ),
         child: SafeArea(
           bottom: false,
           child: SizedBox(
             height: preferredSize.height,
             child: Column(
               children: [
+                if (patterned) goldLine,
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -96,17 +112,19 @@ class EnrollmentJourneyAppBar extends StatelessWidget
                     ),
                     child: Row(
                       children: [
-                        _JourneyIconButton(
-                          icon: Icons.arrow_back_rounded,
-                          tooltip: onBackRequested == null
-                              ? l10n.previous
-                              : l10n.studentFileBackToFile,
-                          onPressed:
-                              onBackRequested ??
-                              onExitRequested ??
-                              () => _defaultExit(context),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
+                        if (showBackButton) ...[
+                          _JourneyIconButton(
+                            icon: Icons.arrow_back_rounded,
+                            tooltip: onBackRequested == null
+                                ? l10n.previous
+                                : l10n.studentFileBackToFile,
+                            onPressed:
+                                onBackRequested ??
+                                onExitRequested ??
+                                () => _defaultExit(context),
+                          ),
+                          const SizedBox(width: AppSpacing.md),
+                        ],
                         if (avatar != null) ...[
                           avatar!,
                           const SizedBox(width: AppSpacing.md),
@@ -131,9 +149,13 @@ class EnrollmentJourneyAppBar extends StatelessWidget
                                   studentDisplayName,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: AppTypography.titleLarge.copyWith(
-                                    color: AppColors.textOnDark,
-                                  ),
+                                  style:
+                                      (patterned
+                                              ? AppTypography.titleMedium
+                                              : AppTypography.titleLarge)
+                                          .copyWith(
+                                            color: AppColors.textOnDark,
+                                          ),
                                 ),
                               ],
                             ],
@@ -163,31 +185,71 @@ class EnrollmentJourneyAppBar extends StatelessWidget
                     ),
                   ),
                 ),
-                Container(
-                  height: 2,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        AppColors.orDoux.withValues(alpha: 0),
-                        AppColors.orDoux.withValues(alpha: 0.65),
-                        AppColors.orDoux.withValues(alpha: 0),
-                      ],
-                    ),
-                  ),
-                ),
+                if (!patterned) goldLine,
               ],
             ),
           ),
         ),
       ),
     );
+    if (!patterned) return bar;
+    return Stack(
+      children: [
+        const Positioned.fill(child: KubaTopBarBackground()),
+        bar,
+      ],
+    );
   }
+}
+
+/// Le filet or : sous la barre, fondu aux deux bouts ; [fromLeft] (v2.2),
+/// au-dessus, plein à gauche et fondu vers la droite.
+class _GoldLine extends StatelessWidget {
+  final bool fromLeft;
+
+  const _GoldLine({required this.fromLeft});
+
+  @override
+  Widget build(BuildContext context) => GoldDivider(
+    height: 2,
+    colors: fromLeft
+        ? [AppColors.orDoux, AppColors.orDoux.withValues(alpha: 0)]
+        : [
+            AppColors.orDoux.withValues(alpha: 0),
+            AppColors.orDoux.withValues(alpha: 0.65),
+            AppColors.orDoux.withValues(alpha: 0),
+          ],
+  );
+}
+
+/// Un geste de la barre en tuile, comme le retour et la croix (corbeille).
+class JourneyBarAction extends StatelessWidget {
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback? onPressed;
+
+  const JourneyBarAction({
+    super.key,
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) => Opacity(
+    opacity: onPressed == null ? 0.5 : 1,
+    child: _JourneyIconButton(
+      icon: icon,
+      tooltip: tooltip,
+      onPressed: onPressed,
+    ),
+  );
 }
 
 class _JourneyIconButton extends StatelessWidget {
   final IconData icon;
   final String tooltip;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   const _JourneyIconButton({
     required this.icon,

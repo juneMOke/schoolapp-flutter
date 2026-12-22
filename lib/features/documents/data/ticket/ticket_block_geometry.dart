@@ -35,9 +35,10 @@ abstract final class TicketBlockGeometry {
   /// que le même bloc sorti du rouleau.
   static const double blockPadding = 5 * PdfPageFormat.mm;
 
-  /// Chasse de Courier, en fraction du corps. Constante de la police (600/1000),
-  /// pas un réglage.
-  static const double _courierAdvance = 0.6;
+  /// Chasse de Roboto Mono, en fraction du corps : 1229/2048, la même pour
+  /// tous ses glyphes, maigre et gras (cf. `TicketPdfFonts`). Constante de la
+  /// police, pas un réglage — à 1/10 000 près celle de Courier (600/1000).
+  static const double _courierAdvance = 1229 / 2048;
 
   /// Marge de sécurité sur la largeur utile : une imprimante thermique ne pose
   /// jamais le trait exactement au bord, et un arrondi au dernier caractère

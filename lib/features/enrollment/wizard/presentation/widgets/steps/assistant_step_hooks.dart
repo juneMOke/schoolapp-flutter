@@ -1,4 +1,6 @@
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_draft_discarder.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_duplicate_port.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/probe_enrollment_duplicates_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/enrollment_duplicate_guard.dart';
 
@@ -16,12 +18,28 @@ class AssistantStepHooks {
   /// prochain aller-retour. Résolue au premier usage seulement.
   final EnrollmentDuplicateGuard duplicates;
 
-  AssistantStepHooks({EnrollmentDuplicateGuard? duplicates})
-    : duplicates =
-          duplicates ??
-          EnrollmentDuplicateGuard.lazy(
-            () => getIt<ProbeEnrollmentDuplicatesUseCase>(),
-          );
+  /// v2.2 (R5, R6) : la sonde à la règle Q21 et la correction en place,
+  /// résolues au premier usage.
+  final AssistantDuplicatePort Function() duplicatePort;
+
+  /// v2.2 (R17) : l'abandon d'un brouillon, résolu au premier usage.
+  final EnrollmentDraftDiscarder Function() discarder;
+
+  /// Les identités dont la secrétaire a dit « ce n'est pas le même élève »
+  /// pendant cette saisie : la fenêtre ne revient pas pour elles.
+  final Set<String> notDuplicates = <String>{};
+
+  AssistantStepHooks({
+    EnrollmentDuplicateGuard? duplicates,
+    AssistantDuplicatePort Function()? duplicatePort,
+    EnrollmentDraftDiscarder Function()? discarder,
+  }) : duplicates =
+           duplicates ??
+           EnrollmentDuplicateGuard.lazy(
+             () => getIt<ProbeEnrollmentDuplicatesUseCase>(),
+           ),
+       duplicatePort = duplicatePort ?? (() => getIt<AssistantDuplicatePort>()),
+       discarder = discarder ?? (() => getIt<EnrollmentDraftDiscarder>());
 
   void register(AssistantBeforeNext hook) => _beforeNext = hook;
 

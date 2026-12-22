@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/labels/field_requirement_tag.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
-import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/gender_segmented_field.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/assistant_gender_field.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/identity_photo_layout.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/nationality_catalog.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/nationality_dropdown_field.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
-import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/duplicates/assistant_duplicate_flow.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_step_hooks.dart';
@@ -54,10 +55,10 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
   }
 
   /// R5 / R19 : un élève qui revient ne devient jamais un deuxième élève.
-  /// La sonde en ligne a la main : son encadré attend une réponse. Hors ligne
-  /// ou en échec, la sonde locale v1 (élèves de l'école, cohorte de l'an
-  /// dernier) prend le relais. Rien après un rattachement, ni après « ce
-  /// n'est pas le même élève » ; une identité incomplète passe sans sonde.
+  /// La sonde en ligne a la main : son encadré attend une réponse. Ensuite,
+  /// la fenêtre des doublons v2.2 (sonde locale, règle Q21), sans l'élève
+  /// déjà écarté dans l'encadré. Rien après un rattachement ; une identité
+  /// incomplète passe sans sonde.
   Future<bool> _beforeNext() async {
     final blocking = AssistantValidation.issuesOf(
       AssistantStep.identity,
@@ -67,21 +68,7 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
     if (_cubit.state.returning.attached != null) return true;
     if (await _cubit.settleReturning()) return false;
     if (!mounted) return false;
-    final s = _cubit.state;
-    if (s.returning.dismissed.isNotEmpty) return true;
-    final id = s.form.identity;
-    return widget.hooks.duplicates.allowIdentity(
-      context: context,
-      typed: EnrollmentIdentity(
-        lastName: id.lastName,
-        firstName: id.firstName,
-        surname: id.surname,
-        dateOfBirth: id.dateOfBirth ?? '',
-      ),
-      studentId: s.studentId,
-      enrollmentId: s.enrollmentId,
-      academicYearId: s.academicYearId,
-    );
+    return AssistantDuplicateFlow.run(context, _cubit, widget.hooks);
   }
 
   /// Un rattachement remplace l'identité saisie : les champs la reprennent.
@@ -140,172 +127,120 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
               photo: PhotoSlot(
                 key: ValueKey(state.studentId),
                 studentId: state.studentId,
+                captioned: true,
                 studentName: [
                   id.lastName,
                   id.surname,
                   id.firstName,
                 ].where((p) => p.trim().isNotEmpty).join(' '),
               ),
-              fields: WizardFieldsGrid(
-                fields: [
-                  WizardGridField(
-                    EteeloTextInput(
-                      label: l10n.lastName,
-                      capitalization: EteeloTextCapitalization.upper,
-                      controller: _lastName,
-                      required: true,
-                      autofocus: id.isBlank,
-                      errorText: err(
-                        AssistantIssue.lastName,
-                        l10n.asstMissingLastName,
-                      ),
-                      onChanged: (_) => _texts(),
-                    ),
-                  ),
-                  WizardGridField(
-                    EteeloTextInput(
-                      label: l10n.surname,
-                      capitalization: EteeloTextCapitalization.upper,
-                      controller: _surname,
-                      required: true,
-                      errorText: err(
-                        AssistantIssue.surname,
-                        l10n.asstMissingSurname,
-                      ),
-                      onChanged: (_) => _texts(),
-                    ),
-                  ),
-                  WizardGridField(
-                    EteeloTextInput(
-                      label: l10n.studentFirstNameOptional,
-                      capitalization: EteeloTextCapitalization.upper,
-                      controller: _firstName,
-                      onChanged: (_) => _texts(),
-                    ),
-                  ),
-                  WizardGridField(
-                    AssistantDateField(
-                      isoValue: id.dateOfBirth,
-                      errorText: err(
-                        AssistantIssue.dateOfBirth,
-                        l10n.asstMissingDateOfBirth,
-                      ),
-                      onChanged: (iso) => _cubit.updateIdentity(
-                        _id.copyWith(dateOfBirth: () => iso),
+              // v2.2 : chaque champ dit « obligatoire » ou « facultatif ».
+              fields: FieldRequirementTags(
+                child: WizardFieldsGrid(
+                  fields: [
+                    WizardGridField(
+                      EteeloTextInput(
+                        label: l10n.lastName,
+                        capitalization: EteeloTextCapitalization.upper,
+                        controller: _lastName,
+                        placeholder: l10n.asstPlaceholderLastName,
+                        required: true,
+                        autofocus: id.isBlank,
+                        errorText: err(
+                          AssistantIssue.lastName,
+                          l10n.asstMissingLastName,
+                        ),
+                        onChanged: (_) => _texts(),
                       ),
                     ),
-                  ),
-                  WizardGridField(
-                    EteeloTextInput(
-                      label: l10n.birthPlace,
-                      controller: _birthPlace,
-                      required: true,
-                      errorText: err(
-                        AssistantIssue.birthPlace,
-                        l10n.asstMissingBirthPlace,
-                      ),
-                      onChanged: (_) => _texts(),
-                    ),
-                  ),
-                  WizardGridField(
-                    NationalityDropdownField(
-                      label: l10n.nationality,
-                      value: id.nationality,
-                      options: NationalityCatalog.withOptionalSelection(
-                        id.nationality,
-                      ),
-                      requiredField: true,
-                      errorText: err(
-                        AssistantIssue.nationality,
-                        l10n.asstMissingNationality,
-                      ),
-                      onChanged: (v) => _cubit.updateIdentity(
-                        _id.copyWith(nationality: () => v),
+                    WizardGridField(
+                      EteeloTextInput(
+                        label: l10n.surname,
+                        capitalization: EteeloTextCapitalization.upper,
+                        controller: _surname,
+                        placeholder: l10n.asstPlaceholderSurname,
+                        required: true,
+                        errorText: err(
+                          AssistantIssue.surname,
+                          l10n.asstMissingSurname,
+                        ),
+                        onChanged: (_) => _texts(),
                       ),
                     ),
-                  ),
-                  WizardGridField(
-                    GenderSegmentedField(
-                      width: double.infinity,
-                      label: l10n.asstSex,
-                      selectedGender: switch (id.gender) {
-                        'MALE' => Gender.male,
-                        'FEMALE' => Gender.female,
-                        _ => null,
-                      },
-                      requiredField: true,
-                      helpMessage: l10n.genderHelp,
-                      onChanged: (g) => _cubit.updateIdentity(
-                        _id.copyWith(
-                          gender: () => switch (g) {
-                            Gender.male => 'MALE',
-                            Gender.female => 'FEMALE',
-                            null => null,
-                          },
+                    WizardGridField(
+                      EteeloTextInput(
+                        label: l10n.firstName,
+                        capitalization: EteeloTextCapitalization.upper,
+                        controller: _firstName,
+                        placeholder: l10n.asstPlaceholderFirstName,
+                        onChanged: (_) => _texts(),
+                      ),
+                    ),
+                    WizardGridField(
+                      AssistantDateField(
+                        isoValue: id.dateOfBirth,
+                        requiredField: false,
+                        onChanged: (iso) => _cubit.updateIdentity(
+                          _id.copyWith(dateOfBirth: () => iso),
                         ),
                       ),
                     ),
-                    fullWidth: true,
-                  ),
-                  WizardGridField(
-                    _FormerStudentBox(
-                      value: id.formerStudent,
-                      onChanged: (v) =>
-                          _cubit.updateIdentity(_id.copyWith(formerStudent: v)),
+                    WizardGridField(
+                      EteeloTextInput(
+                        label: l10n.birthPlace,
+                        controller: _birthPlace,
+                        placeholder: l10n.asstPlaceholderBirthPlace,
+                        onChanged: (_) => _texts(),
+                      ),
                     ),
-                    fullWidth: true,
-                  ),
-                ],
+                    WizardGridField(
+                      NationalityDropdownField(
+                        label: l10n.nationality,
+                        value: id.nationality,
+                        options: NationalityCatalog.withOptionalSelection(
+                          id.nationality,
+                        ),
+                        onChanged: (v) => _cubit.updateIdentity(
+                          _id.copyWith(nationality: () => v),
+                        ),
+                      ),
+                    ),
+                    WizardGridField(
+                      AssistantGenderField(
+                        value: id.gender,
+                        onChanged: (g) => _cubit.updateIdentity(
+                          _id.copyWith(gender: () => g),
+                        ),
+                      ),
+                      fullWidth: true,
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
-            Text(
-              l10n.asstRequiredLegend,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _FormerStudentBox extends StatelessWidget {
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  const _FormerStudentBox({required this.value, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return InkWell(
-      onTap: () => onChanged(!value),
-      child: Row(
-        children: [
-          Checkbox(value: value, onChanged: (v) => onChanged(v ?? false)),
-          Flexible(
-            child: Text.rich(
-              TextSpan(
-                text: l10n.formerStudentLabel,
-                style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textPrimary,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.info_outline_rounded,
+                  size: AppDimensions.detailMiniIconSize,
+                  color: AppColors.textSecondary,
                 ),
-                children: [
-                  TextSpan(
-                    text: ' ${l10n.asstFormerStudentHint}',
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    l10n.asstOptionalFieldsNote,
                     style: AppTypography.bodySmall.copyWith(
                       color: AppColors.textSecondary,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 }

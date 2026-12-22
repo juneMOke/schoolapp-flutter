@@ -108,6 +108,7 @@ class _AssistantGuardiansStepState extends State<AssistantGuardiansStep> {
           flowStepIndex: AssistantGuardiansStep._flowIndex,
           stepController: _controller,
           startWithBlankGuardian: true,
+          numbered: true,
         ),
       ),
     );

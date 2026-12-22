@@ -19,7 +19,7 @@ typedef FinDashCachedPayload = ({
 });
 
 /// La dernière photo datée du tableau de bord (`finance_dashboard_cache`,
-/// palier v204). **Scopée école et année** : une tablette partagée ne montre
+/// palier v207). **Scopée école et année** : une tablette partagée ne montre
 /// pas l'établissement voisin, ni l'an dernier pour l'année en cours.
 class FinDashboardCacheDao {
   static const String _table = 'finance_dashboard_cache';

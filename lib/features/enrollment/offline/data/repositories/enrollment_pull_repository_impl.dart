@@ -90,7 +90,7 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
 
   /// Seam vers Finances v2 (contrat §1.4) : le bloc `feeItems[]` du bundle,
   /// pour la même raison que [replaceTariffs]. Facultatif : sans lui, le bloc
-  /// est ignoré (montages de test d'avant le palier v204).
+  /// est ignoré (montages de test d'avant le palier v207).
   final Future<void> Function(
     List<FeeItemLocalModel> items,
     List<String> academicYearIds,

@@ -19,6 +19,18 @@ class EnrollmentListLaunch {
 
   ArrearsFilter? _arrears;
   FirstEnrollmentQuery? _firstEnrollment;
+  FirstEnrollmentArrival? _arrival;
+
+  /// I19 (v2.2) : l'assistant confirme une inscription et rend la main à la
+  /// liste ; elle dira « Classe {classe} affichée, triée par nom. » une fois.
+  void requestFirstEnrollmentArrival(FirstEnrollmentArrival arrival) =>
+      _arrival = arrival;
+
+  FirstEnrollmentArrival? takeFirstEnrollmentArrival() {
+    final a = _arrival;
+    _arrival = null;
+    return a;
+  }
 
   /// Première inscription v2 ouvre cette question (avenant U8).
   void requestFirstEnrollment(FirstEnrollmentQuery query) =>
@@ -38,4 +50,15 @@ class EnrollmentListLaunch {
     _arrears = null;
     return f;
   }
+}
+
+/// Le retour d'une inscription confirmée vers la liste (I19).
+class FirstEnrollmentArrival {
+  /// « 1ère maternelle » : la classe affichée.
+  final String levelName;
+
+  /// La ligne à éclairer à l'arrivée (M6), si l'assistant la connaît.
+  final String? enrollmentId;
+
+  const FirstEnrollmentArrival({required this.levelName, this.enrollmentId});
 }

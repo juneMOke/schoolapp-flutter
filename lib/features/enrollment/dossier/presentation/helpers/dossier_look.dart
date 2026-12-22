@@ -58,6 +58,9 @@ extension DossierSectionLook on DossierSection {
 extension DossierGapLook on DossierGap {
   DossierSection get section => switch (this) {
     DossierGap.firstName => DossierSection.identity,
+    DossierGap.birthDate => DossierSection.identity,
+    DossierGap.birthPlace => DossierSection.identity,
+    DossierGap.nationality => DossierSection.identity,
     DossierGap.address => DossierSection.address,
     DossierGap.previousYear => DossierSection.schooling,
     DossierGap.guardian => DossierSection.guardians,
@@ -65,10 +68,20 @@ extension DossierGapLook on DossierGap {
 
   String word(AppLocalizations l10n) => switch (this) {
     DossierGap.firstName => l10n.pdGapFirstName,
+    DossierGap.birthDate => l10n.pdGapBirthDate,
+    DossierGap.birthPlace => l10n.pdGapBirthPlace,
+    DossierGap.nationality => l10n.pdGapNationality,
     DossierGap.address => l10n.pdGapAddress,
     DossierGap.previousYear => l10n.pdGapPreviousYear,
     DossierGap.guardian => l10n.pdGapGuardian,
   };
+
+  /// Date, lieu de naissance et nationalité : une seule carte « Compléter :
+  /// état civil » (v2.2, R16), qui ouvre l'identité.
+  bool get isCivilStatus =>
+      this == DossierGap.birthDate ||
+      this == DossierGap.birthPlace ||
+      this == DossierGap.nationality;
 
   /// « Ajouter un tuteur » ou « Compléter : adresse » (§7).
   String action(AppLocalizations l10n) => this == DossierGap.guardian
@@ -77,6 +90,9 @@ extension DossierGapLook on DossierGap {
 
   String hint(AppLocalizations l10n) => switch (this) {
     DossierGap.firstName => l10n.pdTodoHintFirstName,
+    DossierGap.birthDate => l10n.pdTodoHintBirthDate,
+    DossierGap.birthPlace => l10n.pdTodoHintBirthPlace,
+    DossierGap.nationality => l10n.pdTodoHintNationality,
     DossierGap.address => l10n.pdTodoHintAddress,
     DossierGap.previousYear => l10n.pdTodoHintPreviousYear,
     DossierGap.guardian => l10n.pdTodoHintGuardian,
@@ -84,6 +100,9 @@ extension DossierGapLook on DossierGap {
 
   IconData get icon => switch (this) {
     DossierGap.firstName => Icons.badge_outlined,
+    DossierGap.birthDate => Icons.cake_outlined,
+    DossierGap.birthPlace => Icons.place_outlined,
+    DossierGap.nationality => Icons.flag_outlined,
     DossierGap.address => Icons.location_on_outlined,
     DossierGap.previousYear => Icons.school_outlined,
     DossierGap.guardian => Icons.person_add_alt_outlined,
@@ -164,6 +183,6 @@ abstract final class PdTones {
 
   /// Le cadre sans photo : la teinte des filles, celle des garçons.
   static Color photoFill(OfflineGender gender) => gender == OfflineGender.female
-      ? AppColors.asstStepGuardians
+      ? AppColors.enrollmentStatsFemale
       : AppColors.bleuArdoise;
 }

@@ -9,7 +9,8 @@ class StudentPayload {
   final String lastName;
   final String surname;
   final String gender; // MALE|FEMALE|OTHER
-  final String dateOfBirth; // yyyy-MM-dd
+  /// yyyy-MM-dd ; `''` = date inconnue (montée en `null`).
+  final String dateOfBirth;
   final String birthPlace;
   final String nationality;
   final String? city;
@@ -40,8 +41,8 @@ class StudentPayload {
     'lastName': lastName,
     'surname': surname,
     'gender': gender,
-    'dateOfBirth': dateOfBirth,
-    'birthPlace': birthPlace,
+    'dateOfBirth': dateOfBirth.trim().isEmpty ? null : dateOfBirth,
+    'birthPlace': birthPlace.trim().isEmpty ? null : birthPlace,
     'nationality': nationality,
     'city': city,
     'district': district,
@@ -56,7 +57,7 @@ class StudentPayload {
     lastName: j['lastName'] as String,
     surname: (j['surname'] as String?) ?? '',
     gender: j['gender'] as String,
-    dateOfBirth: j['dateOfBirth'] as String,
+    dateOfBirth: j['dateOfBirth'] as String? ?? '',
     birthPlace: (j['birthPlace'] as String?) ?? '',
     nationality: (j['nationality'] as String?) ?? '',
     city: j['city'] as String?,
@@ -199,6 +200,10 @@ class EnrollmentPayload {
   /// `false` effacerait un drapeau posé ailleurs.
   final bool? firstSchooling;
 
+  /// v2.2 (contrat §4c) : vrai quand la secrétaire a écarté les élèves
+  /// proches ; omis sinon. Monte dans `student`.
+  final bool? confirmedNotDuplicate;
+
   const EnrollmentPayload({
     required this.id,
     required this.enrollmentType,
@@ -222,6 +227,7 @@ class EnrollmentPayload {
     this.reductionCodes = const [],
     this.recordedAt,
     this.firstSchooling,
+    this.confirmedNotDuplicate,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -251,6 +257,7 @@ class EnrollmentPayload {
     if (reductionCodes.isNotEmpty) 'reductionCodes': reductionCodes,
     'recordedAt': ?recordedAt,
     'firstSchooling': ?firstSchooling,
+    'confirmedNotDuplicate': ?confirmedNotDuplicate,
   };
 
   factory EnrollmentPayload.fromJson(Map<String, dynamic> j) =>
@@ -293,6 +300,7 @@ class EnrollmentPayload {
         ],
         recordedAt: j['recordedAt'] as String?,
         firstSchooling: j['firstSchooling'] as bool?,
+        confirmedNotDuplicate: j['confirmedNotDuplicate'] as bool?,
       );
 }
 

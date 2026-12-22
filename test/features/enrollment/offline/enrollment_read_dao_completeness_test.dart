@@ -26,6 +26,8 @@ void main() {
       'surname': 'Mwamba',
       'gender': 'MALE',
       'date_of_birth': '2013-09-10',
+      'birth_place': 'Kinshasa',
+      'nationality': 'Congolaise (R.D. Congo)',
       'municipality': municipality,
       'neighborhood': neighborhood,
       'sync_status': 'SYNCED',
@@ -74,7 +76,14 @@ void main() {
       previousSchool: null,
       guardianPhones: const [],
     );
-    expect(await gaps(), DossierGap.values);
+    // Date et lieu de naissance connus dans le jeu d'essai : seuls les
+    // quatre autres manques.
+    expect(await gaps(), const [
+      DossierGap.firstName,
+      DossierGap.address,
+      DossierGap.previousYear,
+      DossierGap.guardian,
+    ]);
   });
 
   test('un tuteur sans numéro ne rend pas le dossier joignable', () async {

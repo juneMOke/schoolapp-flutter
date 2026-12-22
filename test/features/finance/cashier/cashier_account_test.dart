@@ -109,7 +109,7 @@ void main() {
       expect(fees[1].percent, 0);
     });
 
-    test('la fiche du frais (palier v204) l’emporte', () {
+    test('la fiche du frais (palier v207) l’emporte', () {
       final fees = CashierAccountAssembler.feesOf([
         row(
           'x',

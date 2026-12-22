@@ -8,7 +8,13 @@ import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
+import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_side_menu_frame.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/geo/address_geo_catalog.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:uuid/uuid.dart';
@@ -26,11 +32,15 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/repositori
 import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_duplicate_port.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/domain/repositories/dossier_repository.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_returning_port.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_view.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/grantable_reduction.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_finance_entities.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
+import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../../student_photo/student_photo_test_module.dart';
@@ -54,6 +64,8 @@ class MockAssistantOfflineBloc
 class MockAssistantFinance extends Mock implements FinanceOfflineRepository {}
 
 class MockAssistantWriter extends Mock implements AssistantDraftWriter {}
+
+class MockAssistantDossier extends Mock implements DossierRepository {}
 
 class MockAssistantProbe extends Mock
     implements ProbeEnrollmentDuplicatesUseCase {}
@@ -103,15 +115,28 @@ final assistantYear = AssistantYear(
 
 /// Le banc de l'assistant : un vrai [AssistantCubit] sur des doublures.
 class AssistantHarness {
+  /// Les réductions que l'école propose à l'étape Frais (aucune par défaut).
+  final List<GrantableReduction> reductions;
+
+  /// Les pièces déjà ajoutées à l'étape Pièces (aucune par défaut).
+  final List<StudentDocument> documents;
+
+  /// L'identité de l'école (« Déjà chez nous » en reprend le nom).
+  final SchoolIdentityCubit? school;
+
   final repo = MockAssistantRepo();
   final finance = MockAssistantFinance();
   final writer = MockAssistantWriter();
   final offline = MockAssistantOfflineBloc();
   final probe = MockAssistantProbe();
+  final dossier = MockAssistantDossier();
   late final AssistantCubit cubit;
 
   AssistantHarness({
     List<LocalFeeTariff> tariffs = const [],
+    this.reductions = const [],
+    this.documents = const [],
+    this.school,
     AssistantReturningPort? returning,
     bool online = false,
   }) {
@@ -138,6 +163,17 @@ class AssistantHarness {
       () => finance.getFeeTariffsForYear(any()),
     ).thenAnswer((_) async => Right(tariffs));
     when(
+      () => repo.getDraftDetail(any()),
+    ).thenAnswer((_) async => const Left(StorageFailure('absent')));
+    // Après la confirmation, l'écran de fin relit le dossier tant que le
+    // matricule manque.
+    when(
+      () => repo.getDetail(any()),
+    ).thenAnswer((_) async => const Left(StorageFailure('absent')));
+    when(
+      () => repo.markNotDuplicate(any()),
+    ).thenAnswer((_) async => const Right(unit));
+    when(
       () => writer.write(
         target: any(named: 'target'),
         form: any(named: 'form'),
@@ -150,6 +186,7 @@ class AssistantHarness {
         studentId: any(named: 'studentId'),
         enrollmentId: any(named: 'enrollmentId'),
         academicYearId: any(named: 'academicYearId'),
+        familyNames: any(named: 'familyNames'),
       ),
     ).thenAnswer((_) async => const Right([]));
     cubit = AssistantCubit(
@@ -166,6 +203,7 @@ class AssistantHarness {
     Size window = const Size(1280, 800),
     double textScale = 1,
     AssistantLaunch launch = const AssistantLaunch(),
+    AuthBloc? sideMenu,
   }) async {
     // Les paliers se lisent sur l'écran (MediaQuery), pas sur la surface.
     tester.view.physicalSize = window * tester.view.devicePixelRatio;
@@ -177,17 +215,21 @@ class AssistantHarness {
     );
     final unregister = registerInertStudentPhotoModule();
     addTearDown(unregister);
-    // Les réductions de l'étape Frais (D2) : aucune offerte.
+    // Les réductions de l'étape Frais (D2).
     final grants = MockAssistantGrants();
-    when(grants.grantable).thenAnswer((_) async => const Right([]));
+    when(grants.grantable).thenAnswer((_) async => Right(reductions));
     when(
       () => grants.grantedFor(any()),
     ).thenAnswer((_) async => const Right([]));
     getIt.registerFactory(() => ReductionSelectionCubit(grants));
     getIt.registerFactory<ProbeEnrollmentDuplicatesUseCase>(() => probe);
+    getIt.registerFactory<AssistantDuplicatePort>(
+      () => AssistantDuplicatePort(probe: probe, dossier: dossier),
+    );
+    addTearDown(() => getIt.unregister<AssistantDuplicatePort>());
     // Pièces (étape 6) : aucune pièce, deux bulletins attendus.
     final docsLoad = MockDocsLoad();
-    when(() => docsLoad(any())).thenAnswer((_) async => const Right([]));
+    when(() => docsLoad(any())).thenAnswer((_) async => Right(documents));
     final docsLevels = MockDocsLevels();
     when(() => docsLevels(any())).thenAnswer(
       (_) async => const [
@@ -216,36 +258,59 @@ class AssistantHarness {
     addTearDown(() => getIt.unregister<IdGenerator>());
     addTearDown(() => getIt.unregister<ProbeEnrollmentDuplicatesUseCase>());
     addTearDown(() => getIt.unregister<ReductionSelectionCubit>());
+    // L'adresse est sur le premier écran (v2.2) : le catalogue se lit une
+    // fois, hors horloge simulée.
+    await tester.runAsync(AddressGeoCatalog.load);
     await cubit.start(launch, assistantYear);
     final router = GoRouter(
       routes: [
         GoRoute(
           path: '/',
-          builder: (_, _) => MultiBlocProvider(
-            providers: [
-              BlocProvider<EnrollmentOfflineBloc>.value(value: offline),
-              BlocProvider.value(value: cubit),
-            ],
-            child: AssistantView(launch: launch),
-          ),
+          onExit: RouteExitGuard.onExit,
+          builder: (_, _) {
+            final page = MultiBlocProvider(
+              providers: [
+                BlocProvider<EnrollmentOfflineBloc>.value(value: offline),
+                BlocProvider.value(value: cubit),
+                if (school case final school?)
+                  BlocProvider<SchoolIdentityCubit>.value(value: school),
+              ],
+              child: AssistantView(launch: launch),
+            );
+            // Comme la route réelle : le menu de l'école à gauche.
+            return sideMenu == null
+                ? page
+                : ShellSideMenuFrame(
+                    subMenuId: MenuConstants.premiereInscriptionId,
+                    child: page,
+                  );
+          },
+        ),
+        GoRoute(
+          path: '/home/:subMenu',
+          builder: (_, state) =>
+              Text('écran ${state.pathParameters['subMenu']}'),
         ),
       ],
     );
-    await tester.pumpWidget(
-      MaterialApp.router(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('fr'),
-        routerConfig: router,
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
-          child: child!,
-        ),
+    final app = MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('fr'),
+      routerConfig: router,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
       ),
+    );
+    await tester.pumpWidget(
+      sideMenu == null
+          ? app
+          : BlocProvider<AuthBloc>.value(value: sideMenu, child: app),
     );
     await tester.pumpAndSettle();
   }

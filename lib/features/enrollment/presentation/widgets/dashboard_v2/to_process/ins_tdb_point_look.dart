@@ -137,6 +137,9 @@ class InsTdbPointLook {
         DossierGap.address => l10n.insTdbGapAddressInline,
         DossierGap.previousYear => l10n.insTdbGapPreviousYearInline,
         DossierGap.firstName => l10n.insTdbGapFirstNameInline,
+        DossierGap.birthDate => l10n.insTdbGapBirthDateInline,
+        DossierGap.birthPlace => l10n.insTdbGapBirthPlaceInline,
+        DossierGap.nationality => l10n.insTdbGapNationalityInline,
       };
 }
 
@@ -164,5 +167,20 @@ class InsTdbPointLook {
     label: l10n.insTdbGapFirstName,
     hint: l10n.insTdbGapFirstNameHint,
     icon: Icons.person_outline,
+  ),
+  DossierGap.birthDate => (
+    label: l10n.insTdbGapBirthDate,
+    hint: l10n.insTdbGapBirthDateHint,
+    icon: Icons.cake_outlined,
+  ),
+  DossierGap.birthPlace => (
+    label: l10n.insTdbGapBirthPlace,
+    hint: l10n.insTdbGapBirthPlaceHint,
+    icon: Icons.place_outlined,
+  ),
+  DossierGap.nationality => (
+    label: l10n.insTdbGapNationality,
+    hint: l10n.insTdbGapNationalityHint,
+    icon: Icons.flag_outlined,
   ),
 };

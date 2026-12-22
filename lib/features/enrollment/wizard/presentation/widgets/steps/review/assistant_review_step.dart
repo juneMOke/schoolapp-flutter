@@ -62,7 +62,7 @@ class AssistantReviewStep extends StatelessWidget {
           lines: lines.isEmpty ? [_capitalized(l10n.asstPreviewLater)] : lines,
           toComplete: toComplete,
           strongFirst: strong,
-          onEdit: () => cubit.goTo(step),
+          onEdit: () => cubit.goToSection(step),
         );
         final cards = [
           card(
@@ -101,7 +101,7 @@ class AssistantReviewStep extends StatelessWidget {
             AssistantStep.previousYear,
             switch (f.previousYear.schooling) {
               PreviousSchooling.firstSchool => [l10n.asstPreviewFirstSchool],
-              PreviousSchooling.elsewhere => [
+              PreviousSchooling.elsewhere || PreviousSchooling.ourSchool => [
                 [
                   f.previousYear.schoolName,
                   f.previousYear.levelName,
@@ -123,6 +123,19 @@ class AssistantReviewStep extends StatelessWidget {
             ],
             leads: [texts.levelName],
           ),
+          // Q20 : Pièces jointes puis Tuteurs, l'ordre des écrans.
+          card(AssistantStep.attachments, switch (state.docsTally) {
+            null => [l10n.asstReviewDocuments(state.attachmentCount)],
+            final t => [
+              l10n.asstReviewBirthLine(
+                t.birthCertificate
+                    ? l10n.asstReviewBirthReceived
+                    : l10n.asstDocsToBring.toLowerCase(),
+              ),
+              if (t.reportsTotal > 0)
+                l10n.asstReviewReportsLine(t.reportsFilled, t.reportsTotal),
+            ],
+          }, title: l10n.asstReviewAttachmentsTitle),
           card(
             AssistantStep.guardians,
             state.guardians.isEmpty
@@ -150,18 +163,6 @@ class AssistantReviewStep extends StatelessWidget {
             ],
             toComplete: gaps.contains(DossierGap.guardian),
           ),
-          card(AssistantStep.attachments, switch (state.docsTally) {
-            null => [l10n.asstReviewDocuments(state.attachmentCount)],
-            final t => [
-              l10n.asstReviewBirthLine(
-                t.birthCertificate
-                    ? l10n.asstReviewBirthReceived
-                    : l10n.asstDocsToBring.toLowerCase(),
-              ),
-              if (t.reportsTotal > 0)
-                l10n.asstReviewReportsLine(t.reportsFilled, t.reportsTotal),
-            ],
-          }, title: l10n.asstReviewAttachmentsTitle),
         ];
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -183,7 +184,7 @@ class AssistantReviewStep extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             AssistantReviewFeesStrip(
               state: state,
-              onDetail: () => cubit.goTo(AssistantStep.fees),
+              onDetail: () => cubit.goToSection(AssistantStep.fees),
             ),
           ],
         );

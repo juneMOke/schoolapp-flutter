@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -12,9 +13,9 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/fees/assistant_fee_cards.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Étape 7 · Frais (R13, V3) : « À payer à l'inscription » (inscription,
-/// dossier, admission), le total de l'année et son détail, lus dans le
-/// barème local ; puis les réductions de l'élève (D2, section v1).
+/// Étape Frais (R13, V3) : les réductions de l'élève (D2, section v1), puis
+/// « À payer à l'inscription » (inscription, dossier, admission), le total de
+/// l'année et son détail, lus dans le barème local.
 class AssistantFeesStep extends StatelessWidget {
   const AssistantFeesStep({super.key});
 
@@ -50,16 +51,33 @@ class AssistantFeesStep extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Les réductions d'abord : on les saisit, puis on lit les frais.
+            // La section s'escamote seule quand l'école n'en propose pas.
+            EnrollmentReductionsSection(
+              enrollmentId: state.enrollmentId,
+              illustrated: true,
+            ),
             body,
             const SizedBox(height: AppSpacing.lg),
-            Text(
-              l10n.asstFeesNote,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.lock_outline_rounded,
+                  size: AppDimensions.asstStepGlyphCompact,
+                  color: AppColors.textSecondary,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    l10n.asstFeesNote,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: AppSpacing.xl),
-            EnrollmentReductionsSection(enrollmentId: state.enrollmentId),
           ],
         );
       },

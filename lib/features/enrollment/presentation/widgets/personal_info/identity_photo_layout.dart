@@ -38,7 +38,9 @@ class IdentityPhotoLayout extends StatelessWidget {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            photo,
+            // Tab parcourt la photo d'un bloc, pas ses boutons entre deux
+            // champs voisins.
+            FocusTraversalGroup(child: photo),
             const SizedBox(width: AppSpacing.xl),
             Expanded(child: fields),
           ],

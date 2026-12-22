@@ -34,7 +34,7 @@ class ProvisionalTicketDao {
   /// Regroupé par (devise reçue, pivot, taux) : deux lignes d'une même pile de
   /// billets s'impriment comme une seule, ce qu'elles étaient sur le comptoir.
   ///
-  /// Le taux exact (`rate_text`, v205) suit le taux en micro-unités : un frais
+  /// Le taux exact (`rate_text`, v208) suit le taux en micro-unités : un frais
   /// en francs réglé en dollars porte le taux inverse, que six décimales
   /// arrondissent (`1 / 2 850` → `0.000351`). L'arrondi déclaré du guichet v2
   /// (`rounding_in_cents`, en centimes de francs) s'additionne avec le perçu.
@@ -90,7 +90,7 @@ class ProvisionalTicketDao {
         'receipt_id',
         'device_id',
         'sync_status',
-        // Guichet v2 (v204) : le moyen et, pour un mobile money, l'opérateur
+        // Guichet v2 (v207) : le moyen et, pour un mobile money, l'opérateur
         // et la référence ; le lien du payeur ; la monnaie rendue.
         'method',
         'mobile_money_operator',
@@ -700,7 +700,7 @@ class TicketTenderRow {
   final int rateMicros;
   final String pivotCurrency;
 
-  /// Le taux exact quand six décimales ne le tiennent pas (v205), sinon `null`.
+  /// Le taux exact quand six décimales ne le tiennent pas (v208), sinon `null`.
   final String? rateText;
 
   /// L'arrondi déclaré au guichet v2, en centimes de francs ; 0 sans arrondi.

@@ -12,6 +12,7 @@ import 'package:printing/printing.dart';
 // et « le filet s'est bien déployé » ne serait pas vérifiable.
 // ignore: implementation_imports
 import 'package:printing/src/interface.dart';
+import 'package:school_app_flutter/features/documents/data/ticket/ticket_pdf_fonts.dart';
 import 'package:school_app_flutter/features/school/domain/repositories/school_repository.dart';
 import 'package:school_app_flutter/features/school/domain/entities/school_logo.dart';
 import 'package:school_app_flutter/features/school/domain/entities/school.dart';
@@ -49,6 +50,13 @@ const _netum = ThermalPrinter(
 /// aille chercher la panne du côté de l'imprimante quand c'est une permission
 /// qui manque.
 void main() {
+  // Le ticket embarque sa police : chargée ici, hors de l'horloge simulée de
+  // `testWidgets`, où le chargement d'une ressource n'aboutit jamais.
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await TicketPdfFonts.load();
+  });
+
   late _FakePrinting printing;
   late _FakePort port;
   late _FakePermission permission;

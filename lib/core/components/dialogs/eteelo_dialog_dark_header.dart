@@ -30,6 +30,10 @@ class EteeloDialogDarkHeader extends StatelessWidget {
   /// Lignes permises au titre (1 par défaut, tronqué au-delà).
   final int titleMaxLines;
 
+  /// Sous le titre, dans le bandeau sombre (chiffres d'une classe…).
+  /// Absent par défaut.
+  final Widget? bottom;
+
   const EteeloDialogDarkHeader({
     super.key,
     required this.eyebrow,
@@ -40,6 +44,7 @@ class EteeloDialogDarkHeader extends StatelessWidget {
     this.uppercaseEyebrow = true,
     this.titleStyle,
     this.titleMaxLines = 1,
+    this.bottom,
   });
 
   @override
@@ -62,55 +67,71 @@ class EteeloDialogDarkHeader extends StatelessWidget {
               AppDimensions.spacingS,
               AppDimensions.spacingM,
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (leading != null) ...[
-                  leading!,
-                  const SizedBox(width: AppDimensions.spacingM),
-                ],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        uppercaseEyebrow ? eyebrow.toUpperCase() : eyebrow,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.orDoux,
-                          letterSpacing: AppTypography.eyebrowLetterSpacing,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: AppDimensions.spacingXS),
-                      Text(
-                        title,
-                        maxLines: titleMaxLines,
-                        overflow: TextOverflow.ellipsis,
-                        style:
-                            titleStyle ??
-                            AppTextStyles.totalAmountLora.copyWith(
-                              fontSize: 24,
-                              color: AppColors.textOnDark,
-                              fontWeight: FontWeight.w700,
-                            ),
-                      ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    if (leading != null) ...[
+                      leading!,
+                      const SizedBox(width: AppDimensions.spacingM),
                     ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            uppercaseEyebrow ? eyebrow.toUpperCase() : eyebrow,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.labelSmall.copyWith(
+                              color: AppColors.orDoux,
+                              letterSpacing: AppTypography.eyebrowLetterSpacing,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: AppDimensions.spacingXS),
+                          Text(
+                            title,
+                            maxLines: titleMaxLines,
+                            overflow: TextOverflow.ellipsis,
+                            style:
+                                titleStyle ??
+                                AppTextStyles.totalAmountLora.copyWith(
+                                  fontSize: 24,
+                                  color: AppColors.textOnDark,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (trailing != null) ...[
+                      const SizedBox(width: AppDimensions.spacingS),
+                      trailing!,
+                    ],
+                    const SizedBox(width: AppDimensions.spacingXS),
+                    IconButton(
+                      onPressed: onClose,
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).closeButtonTooltip,
+                      icon: const Icon(Icons.close_rounded, size: 20),
+                      color: AppColors.textOnDark,
+                    ),
+                  ],
+                ),
+                if (bottom != null)
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      top: AppDimensions.spacingM,
+                      right: AppDimensions.spacingS,
+                    ),
+                    child: bottom,
                   ),
-                ),
-                if (trailing != null) ...[
-                  const SizedBox(width: AppDimensions.spacingS),
-                  trailing!,
-                ],
-                const SizedBox(width: AppDimensions.spacingXS),
-                IconButton(
-                  onPressed: onClose,
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  icon: const Icon(Icons.close_rounded, size: 20),
-                  color: AppColors.textOnDark,
-                ),
               ],
             ),
           ),

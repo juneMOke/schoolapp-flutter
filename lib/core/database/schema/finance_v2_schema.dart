@@ -3,7 +3,7 @@ import 'package:school_app_flutter/core/database/table_schema.dart';
 /// `ref_fee_items` — un **frais** de l'année (contrat Finances v2 §1.1,
 /// `feeItems[]` du bundle référentiel) : nom, nature, devise unique. Ses
 /// échéances sont les lignes de `ref_fee_tariffs` qui portent son id, une par
-/// (niveau, rang). Palier v204.
+/// (niveau, rang). Palier v207.
 const TableSchema refFeeItemsTable = TableSchema(
   name: 'ref_fee_items',
   createTableSql: '''
@@ -27,7 +27,7 @@ const TableSchema refFeeItemsTable = TableSchema(
 /// qu'une baisse ou une suppression du barème a laissé de trop-perçu, faute de
 /// tranche ouverte dans la même devise. Descend par `/sync/refund-dues` ;
 /// jamais écrit par la tablette (le geste « rembourser » viendra plus tard,
-/// U7). Palier v204.
+/// U7). Palier v207.
 const TableSchema refundDuesTable = TableSchema(
   name: 'refund_dues',
   createTableSql: '''
@@ -50,7 +50,7 @@ const TableSchema refundDuesTable = TableSchema(
 
 /// `finance_dashboard_cache` — la dernière photo datée du tableau de bord
 /// Finances v2 (contrat §3.1) : une réponse par (école, année, nature).
-/// Palier v204.
+/// Palier v207.
 const TableSchema financeDashboardCacheTable = TableSchema(
   name: 'finance_dashboard_cache',
   createTableSql: '''
