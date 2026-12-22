@@ -38,6 +38,10 @@ class AddressFormContent extends StatelessWidget {
   /// perdent leur « (facultatif) ». Désactivé par défaut.
   final bool plainLabels;
 
+  /// L'invite des listes guide la cascade (« Choisissez d’abord un
+  /// district ») au lieu de « Choisir » partout. Désactivé par défaut.
+  final bool guided;
+
   const AddressFormContent({
     super.key,
     required this.cityValue,
@@ -64,6 +68,7 @@ class AddressFormContent extends StatelessWidget {
     required this.onSave,
     this.isEditable = true,
     this.plainLabels = false,
+    this.guided = false,
   });
 
   @override
@@ -87,6 +92,16 @@ class AddressFormContent extends StatelessWidget {
               ? l10n.addressSelectMunicipalityFirst
               : l10n.addressNoNeighborhoodAvailable)
         : null;
+
+    // Une liste fermée faute de réponse au-dessus dit laquelle ; un
+    // « Inconnu » au-dessus n'appelle plus rien : invite neutre.
+    String? prompt(String? parent, String first, String choose) => !guided
+        ? null
+        : parent == null
+        ? first
+        : AddressUnknown.matches(parent)
+        ? null
+        : choose;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,6 +138,11 @@ class AddressFormContent extends StatelessWidget {
                     !AddressUnknown.matches(cityValue),
                 readOnly: !isEditable,
                 emptyOptionsHint: districtHint,
+                placeholder: prompt(
+                  cityValue,
+                  l10n.asstAddressCityFirst,
+                  l10n.asstAddressChooseDistrict,
+                ),
                 onChanged: onDistrictChanged,
               ),
             ),
@@ -140,6 +160,11 @@ class AddressFormContent extends StatelessWidget {
                     !AddressUnknown.matches(districtValue),
                 readOnly: !isEditable,
                 emptyOptionsHint: municipalityHint,
+                placeholder: prompt(
+                  districtValue,
+                  l10n.asstAddressDistrictFirst,
+                  l10n.asstAddressChooseMunicipality,
+                ),
                 onChanged: onMunicipalityChanged,
               ),
             ),
@@ -157,6 +182,11 @@ class AddressFormContent extends StatelessWidget {
                     !AddressUnknown.matches(municipalityValue),
                 readOnly: !isEditable,
                 emptyOptionsHint: neighborhoodHint,
+                placeholder: prompt(
+                  municipalityValue,
+                  l10n.asstAddressMunicipalityFirst,
+                  l10n.asstAddressChooseNeighborhood,
+                ),
                 onChanged: onNeighborhoodChanged,
               ),
             ),
@@ -166,7 +196,9 @@ class AddressFormContent extends StatelessWidget {
               EteeloTextInput(
                 label: opt(l10n.addressComplementary),
                 controller: additionalAddressController,
-                placeholder: l10n.addressComplementaryPlaceholder,
+                placeholder: guided
+                    ? l10n.asstAddressLinePlaceholder
+                    : l10n.addressComplementaryPlaceholder,
                 readOnly: !isEditable,
               ),
               fullWidth: true,
@@ -237,6 +269,7 @@ class _AddressSelectField extends StatelessWidget {
   final bool enabled;
   final bool readOnly;
   final String? emptyOptionsHint;
+  final String? placeholder;
   final ValueChanged<String?> onChanged;
 
   const _AddressSelectField({
@@ -248,6 +281,7 @@ class _AddressSelectField extends StatelessWidget {
     required this.enabled,
     required this.readOnly,
     required this.emptyOptionsHint,
+    this.placeholder,
     required this.onChanged,
   });
 
@@ -269,7 +303,7 @@ class _AddressSelectField extends StatelessWidget {
           errorText: errorText,
           enabled: enabled && options.isNotEmpty,
           readOnly: readOnly,
-          placeholder: l10n.selectPlaceholderChoose,
+          placeholder: placeholder ?? l10n.selectPlaceholderChoose,
           menuMaxHeight: 320,
           items: options
               .map(

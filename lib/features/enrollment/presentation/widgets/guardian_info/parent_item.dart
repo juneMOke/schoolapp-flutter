@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/relationship_type.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_parent.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_card_header.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_numbered_header.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_link_existing_banner.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_phones_field.dart';
@@ -53,10 +54,15 @@ class ParentItem extends StatefulWidget {
   /// remplace cette carte.
   final ValueChanged<LocalParent>? onLinkParentRequested;
 
+  /// Rang de la carte (« Tuteur 1 ») : habillage de l'assistant v2.2 ;
+  /// `null` garde la carte d'origine.
+  final int? number;
+
   const ParentItem({
     super.key,
     required this.parent,
     required this.isPrimary,
+    this.number,
     required this.isExpanded,
     this.onToggleExpanded,
     this.onPrimaryChanged,
@@ -240,7 +246,9 @@ class _ParentItemState extends State<ParentItem> {
     final state = _currentState();
     final alerts = _alerts(value);
     final editable = widget.isEditable;
+    final number = widget.number;
     final showLinkBanner =
+        number == null &&
         editable &&
         !widget.identityLocked &&
         widget.onLinkExistingRequested != null;
@@ -252,49 +260,61 @@ class _ParentItemState extends State<ParentItem> {
         borderRadius: AppRadius.brMd,
         border: Border.all(
           color: widget.isExpanded ? AppColors.bleuArdoise : AppColors.border,
-          width: widget.isExpanded ? 2 : 1,
+          width: widget.isExpanded && number == null ? 2 : 1,
         ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.sm,
-              AppSpacing.xs,
-              AppSpacing.sm,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: GuardianCardHeader(
-                    parent: widget.parent,
-                    isPrimary: widget.isPrimary,
-                    isEmergencyContact: widget.isEmergencyContact,
-                    isExpanded: widget.isExpanded,
-                    isComplete: state.valid,
-                    onToggle: widget.onToggleExpanded,
-                  ),
-                ),
-                if (widget.onRemoveRequested != null)
-                  IconButton(
-                    onPressed: widget.onRemoveRequested,
-                    tooltip: l10n.guardianDeleteAction,
-                    icon: const Icon(
-                      Icons.delete_outline_rounded,
-                      color: AppColors.error,
+          if (number != null)
+            GuardianNumberedHeader(
+              number: number,
+              parent: widget.parent,
+              isPrimary: widget.isPrimary,
+              isEmergencyContact: widget.isEmergencyContact,
+              isExpanded: widget.isExpanded,
+              isComplete: state.valid,
+              onToggle: widget.onToggleExpanded,
+              onRemove: widget.onRemoveRequested,
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.sm,
+                AppSpacing.xs,
+                AppSpacing.sm,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: GuardianCardHeader(
+                      parent: widget.parent,
+                      isPrimary: widget.isPrimary,
+                      isEmergencyContact: widget.isEmergencyContact,
+                      isExpanded: widget.isExpanded,
+                      isComplete: state.valid,
+                      onToggle: widget.onToggleExpanded,
                     ),
                   ),
-              ],
+                  if (widget.onRemoveRequested != null)
+                    IconButton(
+                      onPressed: widget.onRemoveRequested,
+                      tooltip: l10n.guardianDeleteAction,
+                      icon: const Icon(
+                        Icons.delete_outline_rounded,
+                        color: AppColors.error,
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
           if (widget.isExpanded) ...[
-            const Divider(
+            Divider(
               height: 1,
               thickness: 1,
-              indent: AppSpacing.sm,
-              endIndent: AppSpacing.sm,
+              indent: number == null ? AppSpacing.sm : 0,
+              endIndent: number == null ? AppSpacing.sm : 0,
             ),
             Padding(
               padding: const EdgeInsets.all(AppSpacing.md),
@@ -340,6 +360,7 @@ class _ParentItemState extends State<ParentItem> {
                     isEmergencyContact: widget.isEmergencyContact,
                     onEmergencyContactChanged: widget.onEmergencyContactChanged,
                     identityReadOnly: widget.identityLocked,
+                    phonesLast: number != null,
                   ),
                 ],
               ),

@@ -49,7 +49,7 @@ class AssistantPreviousFields extends StatelessWidget {
             controller: school,
             onChanged: (v) => set(_p.copyWith(schoolName: v)),
           ),
-          fullWidth: false,
+          span: 2,
         ),
         WizardGridField(
           EteeloSelectInput<String>(
@@ -138,6 +138,7 @@ class AssistantPreviousFields extends StatelessWidget {
             value: p.validated,
             onChanged: (v) => set(_p.copyWith(validated: () => v)),
           ),
+          span: 2,
         ),
       ],
     );

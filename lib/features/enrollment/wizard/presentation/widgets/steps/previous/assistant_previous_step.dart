@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
@@ -105,7 +103,7 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
         final cards = [
           card(
             PreviousSchooling.ourSchool,
-            Icons.how_to_reg_outlined,
+            Icons.home_outlined,
             l10n.asstSchoolingOurs,
             l10n.asstSchoolingOursHint,
           ),
@@ -125,10 +123,7 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            WizardFieldsGrid(
-              maxColumns: 3,
-              fields: [for (final c in cards) WizardGridField(c)],
-            ),
+            WizardEqualCards(cards: cards),
             if (p.schooling != PreviousSchooling.unknown && !locked)
               AssistantClearChoice(
                 onClear: () =>
@@ -137,11 +132,8 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
             const SizedBox(height: AppSpacing.md),
             switch (p.schooling) {
               PreviousSchooling.firstSchool => AssistantRise(
-                child: Text(
-                  l10n.asstSchoolingFirstDone,
-                  style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                child: AssistantFirstSchoolNote(
+                  text: l10n.asstSchoolingFirstDone,
                 ),
               ),
               PreviousSchooling.elsewhere => AssistantRise(

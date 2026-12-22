@@ -51782,6 +51782,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get asstClassClose;
+
+  /// No description provided for @asstPlaceholderLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'KABONGO'**
+  String get asstPlaceholderLastName;
+
+  /// No description provided for @asstPlaceholderSurname.
+  ///
+  /// In en, this message translates to:
+  /// **'MWAMBA'**
+  String get asstPlaceholderSurname;
+
+  /// No description provided for @asstPlaceholderFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'DANIEL'**
+  String get asstPlaceholderFirstName;
+
+  /// No description provided for @asstPlaceholderBirthPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Kinshasa'**
+  String get asstPlaceholderBirthPlace;
+
+  /// No description provided for @photoCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get photoCaption;
+
+  /// No description provided for @asstAddressCityFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city first'**
+  String get asstAddressCityFirst;
+
+  /// No description provided for @asstAddressChooseDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a district'**
+  String get asstAddressChooseDistrict;
+
+  /// No description provided for @asstAddressDistrictFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a district first'**
+  String get asstAddressDistrictFirst;
+
+  /// No description provided for @asstAddressChooseMunicipality.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a municipality'**
+  String get asstAddressChooseMunicipality;
+
+  /// No description provided for @asstAddressMunicipalityFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a municipality first'**
+  String get asstAddressMunicipalityFirst;
+
+  /// No description provided for @asstAddressChooseNeighborhood.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a neighborhood'**
+  String get asstAddressChooseNeighborhood;
+
+  /// No description provided for @asstAddressLinePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Number and street, landmark…'**
+  String get asstAddressLinePlaceholder;
+
+  /// No description provided for @asstReductionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'optional · tick those that apply'**
+  String get asstReductionsHint;
+
+  /// No description provided for @guardianNumbered.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian {number}'**
+  String guardianNumbered(int number);
+
+  /// No description provided for @guardianEmailShort.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get guardianEmailShort;
+
+  /// No description provided for @guardianEmailExample.
+  ///
+  /// In en, this message translates to:
+  /// **'joseph.k@email.cd'**
+  String get guardianEmailExample;
+
+  /// No description provided for @guardianKinship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get guardianKinship;
 }
 
 class _AppLocalizationsDelegate

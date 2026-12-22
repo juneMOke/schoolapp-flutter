@@ -40,7 +40,6 @@ import 'package:school_app_flutter/features/enrollment/dossier/presentation/page
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_feature_scope.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_feature_scope.dart';
-import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_page.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
@@ -423,7 +422,11 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutesNames.premiereInscription,
-          builder: (context, state) => const FirstEnrollmentPage(),
+          // La liste dans la coquille, pas nue : quitter l'assistant (brouillon
+          // gardé, inscription confirmée, Précédent) revient à cette adresse,
+          // et le menu doit y être, à tous les formats.
+          builder: (context, state) =>
+              const HomePage(subMenuId: MenuConstants.premiereInscriptionId),
           routes: [
             // L'assistant v2 (page 2/3), plein écran au-dessus de la liste.
             // Une seule adresse pour la saisie neuve et la reprise
@@ -440,8 +443,15 @@ class AppRouter {
                 transitionDuration: AppMotion.layout,
                 reverseTransitionDuration: AppMotion.standard,
                 transitionsBuilder: _assistantTransition,
-                child: AssistantPage(
-                  launch: AssistantLaunch.fromQuery(state.uri.queryParameters),
+                // Spec v2.2 : le menu de l'école reste visible à gauche ; en
+                // sortir pose d'abord la question de la saisie en cours.
+                child: ShellSideMenuFrame(
+                  subMenuId: MenuConstants.premiereInscriptionId,
+                  child: AssistantPage(
+                    launch: AssistantLaunch.fromQuery(
+                      state.uri.queryParameters,
+                    ),
+                  ),
                 ),
               ),
             ),

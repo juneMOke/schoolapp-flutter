@@ -89,6 +89,7 @@ class _AssistantAddressStepState extends State<AssistantAddressStep> {
           canSave: false,
           onSave: () {},
           plainLabels: true,
+          guided: true,
         );
       },
     );

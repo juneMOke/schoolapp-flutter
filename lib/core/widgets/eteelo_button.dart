@@ -14,6 +14,9 @@ enum EteeloButtonVariant {
   success,
   dangerOutline,
   navy,
+
+  /// Contour gris bleuté, libellé bleu nuit (pied de l'assistant).
+  outline,
 }
 
 /// compact (sm) · regular (md)
@@ -108,6 +111,21 @@ class EteeloButton extends StatefulWidget {
     this.fullWidth = true,
     this.tooltip,
   }) : _variant = EteeloButtonVariant.navy;
+
+  /// Un geste second qui s'efface devant l'action principale : contour gris
+  /// bleuté, libellé bleu nuit en gras.
+  const EteeloButton.outline({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.iconTrailing = false,
+    this.isLoading = false,
+    this.loadingLabel,
+    this.size = EteeloButtonSize.compact,
+    this.fullWidth = true,
+    this.tooltip,
+  }) : _variant = EteeloButtonVariant.outline;
 
   const EteeloButton.success({
     super.key,
@@ -224,6 +242,10 @@ class _EteeloButtonState extends State<EteeloButton> {
     EteeloButtonVariant.dangerOutline => _buildOutlinedButton(
       ink: AppColors.error,
     ),
+    EteeloButtonVariant.outline => _buildOutlinedButton(
+      ink: AppColors.bleuProfond,
+      border: AppColors.outlineQuiet,
+    ),
     EteeloButtonVariant.ghost => _buildTextButton(),
   };
 
@@ -255,31 +277,38 @@ class _EteeloButtonState extends State<EteeloButton> {
     );
   }
 
-  Widget _buildOutlinedButton({Color ink = AppColors.bleuArdoise}) =>
-      _wrapWidth(
-        OutlinedButton(
-          focusNode: _focusNode,
-          onPressed: _effectiveOnPressed,
-          style:
-              OutlinedButton.styleFrom(
-                foregroundColor: ink,
-                disabledForegroundColor: AppColors.textMuted,
-                elevation: 0,
-                padding: _padding(),
-                minimumSize: _minimumSize(),
-                shape: _shape(),
-                textStyle: _textStyle(),
-              ).copyWith(
-                overlayColor: _tintOverlay(ink),
-                side: WidgetStateProperty.resolveWith<BorderSide?>(
-                  (states) => states.contains(WidgetState.disabled)
-                      ? const BorderSide(color: AppColors.stateDisabled)
-                      : BorderSide(color: ink, width: 1.5),
-                ),
-              ),
-          child: _child(),
-        ),
-      );
+  Widget _buildOutlinedButton({
+    Color ink = AppColors.bleuArdoise,
+    Color? border,
+  }) => _wrapWidth(
+    OutlinedButton(
+      focusNode: _focusNode,
+      onPressed: _effectiveOnPressed,
+      style:
+          OutlinedButton.styleFrom(
+            foregroundColor: ink,
+            disabledForegroundColor: AppColors.textMuted,
+            elevation: 0,
+            padding: _padding(),
+            minimumSize: _minimumSize(),
+            shape: _shape(),
+            textStyle: border == null
+                ? _textStyle()
+                : _textStyle().copyWith(fontWeight: FontWeight.w600),
+          ).copyWith(
+            overlayColor: _tintOverlay(ink),
+            side: WidgetStateProperty.resolveWith<BorderSide?>(
+              (states) => states.contains(WidgetState.disabled)
+                  ? const BorderSide(color: AppColors.stateDisabled)
+                  : BorderSide(
+                      color: border ?? ink,
+                      width: border == null ? 1.5 : 1,
+                    ),
+            ),
+          ),
+      child: _child(),
+    ),
+  );
 
   Widget _buildTextButton() => _wrapWidth(
     TextButton(

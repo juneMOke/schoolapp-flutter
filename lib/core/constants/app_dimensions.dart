@@ -2696,6 +2696,13 @@ class AppDimensions {
   /// Étape Pièces : point d'une classe passée, bouton et fichier ajouté
   /// (hauteurs peintes ; la cible reste à [minTouchTarget]).
   static const asstDocDot = 8.0;
+
+  /// Carte d'un écran de l'assistant : filet de couleur et médaillon.
+  static const asstCardRail = 5.0;
+  static const asstCardMedallion = 44.0;
+
+  /// « Continuer », « Confirmer… » : largeur plancher du bouton principal.
+  static const asstFooterPrimaryMin = 168.0;
   static const asstDocButtonHeight = 36.0;
   static const asstDocChipInset = 5.0;
   static const asstDocChipNameMax = 260.0;
@@ -2733,17 +2740,18 @@ class AppDimensions {
   static const asstLeaveSummaryTextMax = 240.0;
 
   /// Vérifier : hauteur visible des pastilles « Modifier » / « Compléter ».
-  static const asstReviewPillHeight = 32.0;
+  static const asstReviewPillHeight = 36.0;
 
   /// v2.2 : tuile d'icône d'une section dans un écran, et son glyphe.
   static const asstSectionTile = 36.0;
   static const asstSectionGlyph = 18.0;
 
   /// Largeur d'une colonne d'étape (pastille + libellé) au poste.
-  static const asstStepColumn = 90.0;
+  static const asstStepColumn = 120.0;
 
   /// Halo de la pastille courante.
   static const asstStepHalo = 5.0;
+  static const asstStepDoneHalo = 3.0;
   static const asstStepHaloAlpha = 0.18;
   static const asstStepIdleBorder = 1.5;
 
@@ -2768,11 +2776,13 @@ class AppDimensions {
   static const asstContentMaxWidth = 1240.0;
 
   /// Vignette de l'élève dans l'aperçu (photo ou initiales).
-  static const asstPreviewAvatar = 72.0;
+  static const asstPreviewAvatar = 60.0;
+  static const asstPreviewAvatarHeight = 72.0;
   static const asstPreviewAvatarCompact = 40.0;
 
   /// Pastille d'état d'une ligne de l'aperçu.
   static const asstPreviewLineDot = 22.0;
+  static const asstPreviewLineLabel = 13.0;
 
   /// Liseré du haut de l'aperçu sombre et de la barre.
   static const asstPreviewAccent = 3.0;
@@ -2784,6 +2794,7 @@ class AppDimensions {
   /// Barre de part d'un frais dans le détail de l'année.
   static const asstFeeBarWidth = 180.0;
   static const asstFeeBarHeight = 6.0;
+  static const asstFeeAmountMin = 92.0;
 
   /// Le point de [SaveStateIndicator].
   static const saveStateDot = 8.0;

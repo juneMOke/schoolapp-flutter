@@ -12,14 +12,29 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 ///
 /// Désactivé par défaut : sans ce widget, l'astérisque reste, partout.
 class FieldRequirementTags extends InheritedWidget {
-  const FieldRequirementTags({super.key, required super.child});
+  /// Faux : un champ facultatif ne porte aucune pastille, mais garde la
+  /// hauteur de ses voisins obligatoires (leurs champs restent alignés).
+  final bool showOptional;
+
+  const FieldRequirementTags({
+    super.key,
+    this.showOptional = true,
+    required super.child,
+  });
+
+  static bool showsOptionalOf(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<FieldRequirementTags>()
+          ?.showOptional ??
+      true;
 
   static bool of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<FieldRequirementTags>() !=
       null;
 
   @override
-  bool updateShouldNotify(FieldRequirementTags oldWidget) => false;
+  bool updateShouldNotify(FieldRequirementTags oldWidget) =>
+      oldWidget.showOptional != showOptional;
 }
 
 /// Le libellé d'un champ : astérisque rouge si [requiredField], ou, sous
@@ -60,7 +75,16 @@ class FieldRequirementLabel extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(label, style: style),
-        FieldRequirementPill(requiredField: requiredField),
+        if (requiredField || FieldRequirementTags.showsOptionalOf(context))
+          FieldRequirementPill(requiredField: requiredField)
+        else
+          const Visibility(
+            visible: false,
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            child: FieldRequirementPill(requiredField: false),
+          ),
       ],
     );
   }

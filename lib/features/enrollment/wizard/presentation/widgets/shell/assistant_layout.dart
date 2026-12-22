@@ -4,10 +4,11 @@ import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/step_page_card.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_card.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_pattern_background.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_transition.dart';
 
 /// Les paliers de l'assistant (§04.2), mesurés sur l'écran entier.
@@ -65,15 +66,14 @@ class AssistantLayout extends StatelessWidget {
     final card = AssistantStepTransition(
       step: step,
       announcement: l10n.asstStepEyebrow(step.number, step.label(l10n)),
-      child: StepPageCard(
+      child: AssistantStepCard(
         key: ValueKey(step),
-        uppercaseEyebrow: false,
         eyebrow: step.optional
             ? l10n.asstStepEyebrowOptional(step.number, step.label(l10n))
             : l10n.asstStepEyebrow(step.number, step.label(l10n)),
         title: step.title(l10n),
         subtitle: step.help(l10n),
-        accentColor: step.tone,
+        tone: step.tone,
         icon: step.icon,
         child: WizardFieldsGridScope(
           threeColumnMin: AppBreakpoints.asstFormGridThreeColMin,
@@ -93,7 +93,9 @@ class AssistantLayout extends StatelessWidget {
     );
     final Widget body;
     if (mode.side) {
-      body = Center(
+      // En haut, jamais centré : une carte courte ne flotte pas à mi-page.
+      body = Align(
+        alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: const BoxConstraints(
             maxWidth: AppDimensions.asstContentMaxWidth,
@@ -109,7 +111,7 @@ class AssistantLayout extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                width: AppDimensions.asstPreviewWidth,
+                width: AppDimensions.asstPreviewWidth + pad,
                 child: SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(0, pad, pad, pad),
                   child: sidePreview,
@@ -158,9 +160,7 @@ class AssistantLayout extends StatelessWidget {
             child: stepper,
           ),
         ),
-        Expanded(
-          child: ColoredBox(color: AppColors.surface, child: body),
-        ),
+        Expanded(child: AssistantPatternBackground(child: body)),
         footer,
       ],
     );

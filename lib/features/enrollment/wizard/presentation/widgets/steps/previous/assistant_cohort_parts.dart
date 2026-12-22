@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -31,6 +32,13 @@ class AssistantClearChoice extends StatelessWidget {
           icon: const Icon(
             Icons.restart_alt_rounded,
             size: AppDimensions.asstStepGlyphCompact,
+          ),
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.bleuArdoise,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+            textStyle: AppTypography.labelMedium.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
           label: Text(l10n.asstSchoolingClear),
         ),
@@ -126,6 +134,40 @@ class AssistantCohortPanel extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: children,
+    ),
+  );
+}
+
+/// « Première scolarisation : aucune information à saisir. »
+class AssistantFirstSchoolNote extends StatelessWidget {
+  final String text;
+
+  const AssistantFirstSchoolNote({super.key, required this.text});
+
+  @override
+  Widget build(BuildContext context) => EteeloDashedContainer(
+    backgroundColor: AppColors.asstStepPreviousYear.withValues(alpha: 0.05),
+    borderColor: AppColors.asstStepPreviousYear.withValues(alpha: 0.4),
+    borderRadius: AppRadius.brMd,
+    padding: const EdgeInsets.all(AppSpacing.md),
+    child: Row(
+      children: [
+        const Icon(
+          Icons.check_circle_outline_rounded,
+          size: AppDimensions.asstStepGlyph,
+          color: AppColors.asstStepPreviousYear,
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Text(
+            text,
+            style: AppTypography.bodyMedium.copyWith(
+              color: AppColors.bleuArdoise,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }

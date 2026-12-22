@@ -8,6 +8,10 @@ import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
+import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_side_menu_frame.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/geo/address_geo_catalog.dart';
@@ -156,6 +160,11 @@ class AssistantHarness {
     when(
       () => repo.getDraftDetail(any()),
     ).thenAnswer((_) async => const Left(StorageFailure('absent')));
+    // Après la confirmation, l'écran de fin relit le dossier tant que le
+    // matricule manque.
+    when(
+      () => repo.getDetail(any()),
+    ).thenAnswer((_) async => const Left(StorageFailure('absent')));
     when(
       () => repo.markNotDuplicate(any()),
     ).thenAnswer((_) async => const Right(unit));
@@ -189,6 +198,7 @@ class AssistantHarness {
     Size window = const Size(1280, 800),
     double textScale = 1,
     AssistantLaunch launch = const AssistantLaunch(),
+    AuthBloc? sideMenu,
   }) async {
     // Les paliers se lisent sur l'écran (MediaQuery), pas sur la surface.
     tester.view.physicalSize = window * tester.view.devicePixelRatio;
@@ -251,31 +261,49 @@ class AssistantHarness {
       routes: [
         GoRoute(
           path: '/',
-          builder: (_, _) => MultiBlocProvider(
-            providers: [
-              BlocProvider<EnrollmentOfflineBloc>.value(value: offline),
-              BlocProvider.value(value: cubit),
-            ],
-            child: AssistantView(launch: launch),
-          ),
+          onExit: RouteExitGuard.onExit,
+          builder: (_, _) {
+            final page = MultiBlocProvider(
+              providers: [
+                BlocProvider<EnrollmentOfflineBloc>.value(value: offline),
+                BlocProvider.value(value: cubit),
+              ],
+              child: AssistantView(launch: launch),
+            );
+            // Comme la route réelle : le menu de l'école à gauche.
+            return sideMenu == null
+                ? page
+                : ShellSideMenuFrame(
+                    subMenuId: MenuConstants.premiereInscriptionId,
+                    child: page,
+                  );
+          },
+        ),
+        GoRoute(
+          path: '/home/:subMenu',
+          builder: (_, state) =>
+              Text('écran ${state.pathParameters['subMenu']}'),
         ),
       ],
     );
-    await tester.pumpWidget(
-      MaterialApp.router(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('fr'),
-        routerConfig: router,
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
-          child: child!,
-        ),
+    final app = MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('fr'),
+      routerConfig: router,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
       ),
+    );
+    await tester.pumpWidget(
+      sideMenu == null
+          ? app
+          : BlocProvider<AuthBloc>.value(value: sideMenu, child: app),
     );
     await tester.pumpAndSettle();
   }

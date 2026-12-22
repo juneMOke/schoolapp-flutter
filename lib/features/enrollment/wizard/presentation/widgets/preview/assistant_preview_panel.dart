@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_dark_surface.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -11,34 +12,6 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/widge
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
 
 /// Le fond sombre commun à l'aperçu latéral et au bandeau.
-class _DarkSurface extends StatelessWidget {
-  final Widget child;
-  final EdgeInsets padding;
-
-  const _DarkSurface({required this.child, required this.padding});
-
-  @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: AppRadius.brCard,
-    child: DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.bleuArdoise, AppColors.bleuProfond],
-        ),
-        border: Border(
-          top: BorderSide(
-            color: AppColors.orDoux,
-            width: AppDimensions.asstPreviewAccent,
-          ),
-        ),
-      ),
-      child: Padding(padding: padding, child: child),
-    ),
-  );
-}
-
 /// Le corps de l'aperçu : cases, lignes, synthèse, état du brouillon.
 class _PreviewBody extends StatelessWidget {
   final AssistantPreviewTexts texts;
@@ -85,7 +58,7 @@ class AssistantPreviewPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _DarkSurface(
+    return AssistantDarkSurface(
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -93,7 +66,10 @@ class AssistantPreviewPanel extends StatelessWidget {
         children: [
           Text(
             texts.l10n.asstPreviewTitle,
-            style: AppTypography.labelMedium.copyWith(color: AppColors.orDoux),
+            style: AppTypography.labelMedium.copyWith(
+              color: AppColors.orDoux,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           Row(
@@ -160,7 +136,7 @@ class _AssistantPreviewBannerState extends State<AssistantPreviewBanner> {
     final l10n = texts.l10n;
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     final remaining = texts.preview.remaining;
-    return _DarkSurface(
+    return AssistantDarkSurface(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.xs,
@@ -195,6 +171,8 @@ class _AssistantPreviewBannerState extends State<AssistantPreviewBanner> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.labelLarge.copyWith(
+                              fontFamily: 'Lora',
+                              fontWeight: FontWeight.w700,
                               color: AppColors.textOnDark,
                             ),
                           ),
@@ -203,6 +181,7 @@ class _AssistantPreviewBannerState extends State<AssistantPreviewBanner> {
                         ],
                       ),
                     ),
+                    const SizedBox(width: AppSpacing.sm),
                     if (remaining > 0)
                       Container(
                         padding: const EdgeInsets.symmetric(

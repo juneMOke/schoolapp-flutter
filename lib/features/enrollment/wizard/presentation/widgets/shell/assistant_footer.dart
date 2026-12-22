@@ -40,9 +40,14 @@ class AssistantFooter extends StatelessWidget {
         ? IconButton(
             onPressed: confirming ? null : onBack,
             tooltip: l10n.asstPrevious,
+            style: IconButton.styleFrom(
+              foregroundColor: AppColors.bleuProfond,
+              side: const BorderSide(color: AppColors.outlineQuiet),
+              fixedSize: const Size.square(AppDimensions.minTouchTarget),
+            ),
             icon: const Icon(Icons.arrow_back_rounded),
           )
-        : EteeloButton.secondary(
+        : EteeloButton.outline(
             label: isFirst ? l10n.asstCancel : l10n.asstPrevious,
             icon: isFirst ? null : Icons.arrow_back_rounded,
             onPressed: confirming ? null : onBack,
@@ -58,7 +63,7 @@ class AssistantFooter extends StatelessWidget {
         size: EteeloButtonSize.regular,
         fullWidth: false,
       ),
-      AssistantPrimary.skip => EteeloButton.secondary(
+      AssistantPrimary.skip => EteeloButton.outline(
         label: compact ? l10n.asstSkip : l10n.asstSkipStep,
         icon: Icons.arrow_forward_rounded,
         iconTrailing: true,
@@ -70,7 +75,7 @@ class AssistantFooter extends StatelessWidget {
         label: l10n.asstConfirm,
         loadingLabel: l10n.asstConfirming,
         isLoading: confirming,
-        icon: Icons.check_rounded,
+        icon: Icons.check_circle_outline_rounded,
         onPressed: confirming ? null : onPrimary,
         size: EteeloButtonSize.regular,
         fullWidth: false,
@@ -103,7 +108,15 @@ class AssistantFooter extends StatelessWidget {
                       ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              action,
+              if (compact)
+                action
+              else
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minWidth: AppDimensions.asstFooterPrimaryMin,
+                  ),
+                  child: action,
+                ),
             ],
           ),
         ),

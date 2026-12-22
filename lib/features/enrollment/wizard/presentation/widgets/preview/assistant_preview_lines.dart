@@ -107,6 +107,8 @@ class _Line extends StatelessWidget {
                         label,
                         style: AppTypography.labelLarge.copyWith(
                           color: AppColors.textPrimary,
+                          fontSize: AppDimensions.asstPreviewLineLabel,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       Text(

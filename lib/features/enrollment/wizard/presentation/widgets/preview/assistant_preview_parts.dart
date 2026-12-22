@@ -24,7 +24,9 @@ class AssistantPreviewAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: size,
-      height: size,
+      height: size == AppDimensions.asstPreviewAvatar
+          ? AppDimensions.asstPreviewAvatarHeight
+          : size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: AppColors.textOnDark.withValues(alpha: 0.08),
@@ -32,16 +34,22 @@ class AssistantPreviewAvatar extends StatelessWidget {
         border: Border.all(color: AppColors.textOnDark.withValues(alpha: 0.7)),
       ),
       child: initials.isEmpty
-          ? Icon(
+          ? const Icon(
               Icons.person_outline_rounded,
               color: AppColors.textOnDark,
-              size: size / 3,
+              size: AppDimensions.asstPreviewLineDot,
             )
           : Text(
               initials,
-              style: AppTypography.titleMedium.copyWith(
-                color: AppColors.textOnDark,
-              ),
+              style:
+                  (size == AppDimensions.asstPreviewAvatar
+                          ? AppTypography.headlineMedium
+                          : AppTypography.titleMedium)
+                      .copyWith(
+                        fontFamily: 'Lora',
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textOnDark,
+                      ),
             ),
     );
   }
@@ -64,14 +72,23 @@ class AssistantPreviewLevelChip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         borderRadius: AppRadius.brPill,
-        border: Border.all(color: AppColors.textOnDark.withValues(alpha: 0.4)),
+        // Choisie : pastille pleine ; à choisir : simple contour.
+        color: levelName == null
+            ? null
+            : AppColors.textOnDark.withValues(alpha: 0.12),
+        border: levelName == null
+            ? Border.all(color: AppColors.textOnDark.withValues(alpha: 0.4))
+            : null,
       ),
       child: Text(
         levelName ?? l10n.asstPreviewClassToChoose,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: AppTypography.labelSmall.copyWith(
-          color: AppColors.textOnDark.withValues(alpha: 0.85),
+          color: AppColors.textOnDark.withValues(
+            alpha: levelName == null ? 0.85 : 1,
+          ),
+          fontWeight: FontWeight.w600,
         ),
       ),
     );
@@ -126,6 +143,7 @@ class AssistantPreviewTiles extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.labelLarge.copyWith(
                   color: AppColors.textOnDark,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
@@ -143,12 +161,13 @@ class AssistantPreviewTiles extends StatelessWidget {
           Row(
             children: [
               tile(
-                Icons.qr_code_2_rounded,
+                Icons.grid_view_outlined,
                 l10n.asstPreviewMatricule,
                 // R5 : un élève rattaché garde son matricule.
                 texts.state.returning.attached?.matricule ??
                     l10n.asstPreviewMatriculeLater,
               ),
+              const _TileRule(vertical: true),
               tile(
                 Icons.payments_outlined,
                 l10n.asstPreviewYearFees,
@@ -157,6 +176,7 @@ class AssistantPreviewTiles extends StatelessWidget {
               ),
             ],
           ),
+          const _TileRule(),
           Row(
             children: [
               tile(
@@ -164,6 +184,7 @@ class AssistantPreviewTiles extends StatelessWidget {
                 l10n.asstPreviewGuardian,
                 texts.guardian,
               ),
+              const _TileRule(vertical: true),
               tile(Icons.event_outlined, l10n.asstPreviewBorn, texts.born),
             ],
           ),
@@ -171,6 +192,20 @@ class AssistantPreviewTiles extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Le filet entre deux cases.
+class _TileRule extends StatelessWidget {
+  final bool vertical;
+
+  const _TileRule({this.vertical = false});
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: vertical ? 1 : double.infinity,
+    height: vertical ? AppDimensions.minTouchTarget : 1,
+    child: ColoredBox(color: AppColors.textOnDark.withValues(alpha: 0.12)),
+  );
 }
 
 /// La synthèse (R14) : rouge tant qu'il reste des obligatoires, ocre pour

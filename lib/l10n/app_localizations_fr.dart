@@ -34534,4 +34534,58 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get asstClassClose => 'Fermer';
+
+  @override
+  String get asstPlaceholderLastName => 'KABONGO';
+
+  @override
+  String get asstPlaceholderSurname => 'MWAMBA';
+
+  @override
+  String get asstPlaceholderFirstName => 'DANIEL';
+
+  @override
+  String get asstPlaceholderBirthPlace => 'Kinshasa';
+
+  @override
+  String get photoCaption => 'Photo';
+
+  @override
+  String get asstAddressCityFirst => 'Choisissez d’abord une ville';
+
+  @override
+  String get asstAddressChooseDistrict => 'Sélectionnez un district';
+
+  @override
+  String get asstAddressDistrictFirst => 'Choisissez d’abord un district';
+
+  @override
+  String get asstAddressChooseMunicipality => 'Sélectionnez une commune';
+
+  @override
+  String get asstAddressMunicipalityFirst => 'Choisissez d’abord une commune';
+
+  @override
+  String get asstAddressChooseNeighborhood => 'Sélectionnez un quartier';
+
+  @override
+  String get asstAddressLinePlaceholder => 'N° et avenue, repère…';
+
+  @override
+  String get asstReductionsHint =>
+      'facultatives · cochez celles qui s’appliquent';
+
+  @override
+  String guardianNumbered(int number) {
+    return 'Tuteur $number';
+  }
+
+  @override
+  String get guardianEmailShort => 'E-mail';
+
+  @override
+  String get guardianEmailExample => 'joseph.k@email.cd';
+
+  @override
+  String get guardianKinship => 'Lien de parenté';
 }

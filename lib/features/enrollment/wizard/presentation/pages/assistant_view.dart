@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/success/assistant_same_class_banner.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
@@ -136,6 +136,7 @@ class _AssistantViewState extends State<AssistantView> {
         currentStep: state.current.index,
         totalSteps: AssistantScreen.values.length,
         showStepIndicator: false,
+        patterned: true,
         onExitRequested: () => _exit.request(cubit),
         action: Row(
           mainAxisSize: MainAxisSize.min,
@@ -149,13 +150,15 @@ class _AssistantViewState extends State<AssistantView> {
             // I12 (R18) : la corbeille ; inactive pendant la confirmation
             // (Q17).
             if (_exit.hasWork(state))
-              IconButton(
-                tooltip: l10n.asstDiscard,
-                color: AppColors.textOnDark,
-                onPressed: state.phase == AssistantPhase.editing
-                    ? () => _exit.discard(cubit)
-                    : null,
-                icon: const Icon(Icons.delete_outline_rounded),
+              Padding(
+                padding: const EdgeInsets.only(left: AppSpacing.md),
+                child: JourneyBarAction(
+                  tooltip: l10n.asstDiscard,
+                  onPressed: state.phase == AssistantPhase.editing
+                      ? () => _exit.discard(cubit)
+                      : null,
+                  icon: Icons.delete_outline_rounded,
+                ),
               ),
           ],
         ),

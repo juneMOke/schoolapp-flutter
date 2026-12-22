@@ -6,9 +6,8 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
-import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/gender_segmented_field.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/assistant_gender_field.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/identity_photo_layout.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/nationality_catalog.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/nationality_dropdown_field.dart';
@@ -128,6 +127,7 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
               photo: PhotoSlot(
                 key: ValueKey(state.studentId),
                 studentId: state.studentId,
+                captioned: true,
                 studentName: [
                   id.lastName,
                   id.surname,
@@ -143,6 +143,7 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
                         label: l10n.lastName,
                         capitalization: EteeloTextCapitalization.upper,
                         controller: _lastName,
+                        placeholder: l10n.asstPlaceholderLastName,
                         required: true,
                         autofocus: id.isBlank,
                         errorText: err(
@@ -157,6 +158,7 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
                         label: l10n.surname,
                         capitalization: EteeloTextCapitalization.upper,
                         controller: _surname,
+                        placeholder: l10n.asstPlaceholderSurname,
                         required: true,
                         errorText: err(
                           AssistantIssue.surname,
@@ -170,6 +172,7 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
                         label: l10n.firstName,
                         capitalization: EteeloTextCapitalization.upper,
                         controller: _firstName,
+                        placeholder: l10n.asstPlaceholderFirstName,
                         onChanged: (_) => _texts(),
                       ),
                     ),
@@ -186,6 +189,7 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
                       EteeloTextInput(
                         label: l10n.birthPlace,
                         controller: _birthPlace,
+                        placeholder: l10n.asstPlaceholderBirthPlace,
                         onChanged: (_) => _texts(),
                       ),
                     ),
@@ -202,24 +206,10 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
                       ),
                     ),
                     WizardGridField(
-                      GenderSegmentedField(
-                        width: double.infinity,
-                        label: l10n.asstSex,
-                        selectedGender: switch (id.gender) {
-                          'MALE' => Gender.male,
-                          'FEMALE' => Gender.female,
-                          _ => null,
-                        },
-                        requiredField: true,
-                        helpMessage: l10n.genderHelp,
+                      AssistantGenderField(
+                        value: id.gender,
                         onChanged: (g) => _cubit.updateIdentity(
-                          _id.copyWith(
-                            gender: () => switch (g) {
-                              Gender.male => 'MALE',
-                              Gender.female => 'FEMALE',
-                              null => null,
-                            },
-                          ),
+                          _id.copyWith(gender: () => g),
                         ),
                       ),
                       fullWidth: true,

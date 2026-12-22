@@ -9,7 +9,10 @@ class WizardGridField {
   final Widget child;
   final bool fullWidth;
 
-  const WizardGridField(this.child, {this.fullWidth = false});
+  /// Colonnes occupées sur une grille de trois (1 par défaut).
+  final int span;
+
+  const WizardGridField(this.child, {this.fullWidth = false, this.span = 1});
 }
 
 /// Seuil de trois colonnes propre à une zone (opt-in) : l'assistant v2 pose
@@ -82,7 +85,11 @@ class WizardFieldsGrid extends StatelessWidget {
           children: [
             for (final field in fields)
               SizedBox(
-                width: field.fullWidth ? width : itemWidth,
+                width: field.fullWidth
+                    ? width
+                    : columns < 3
+                    ? itemWidth
+                    : itemWidth * field.span + spacing * (field.span - 1),
                 child: field.child,
               ),
           ],
@@ -90,4 +97,46 @@ class WizardFieldsGrid extends StatelessWidget {
       },
     );
   }
+}
+
+/// Une rangée de cartes d'égale hauteur quand elles tiennent toutes côte à
+/// côte ; sinon, la grille habituelle.
+class WizardEqualCards extends StatelessWidget {
+  final List<Widget> cards;
+  final double spacing;
+
+  const WizardEqualCards({super.key, required this.cards, this.spacing = 12});
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final columns = WizardFieldsGrid.columnsForWidth(
+        constraints.maxWidth,
+        threeColumnMin: WizardFieldsGridScope.threeColumnMinOf(context),
+      );
+      if (columns < cards.length) {
+        return WizardFieldsGrid(
+          spacing: spacing,
+          runSpacing: spacing,
+          fields: [for (final c in cards) WizardGridField(c)],
+        );
+      }
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, c) in cards.indexed) ...[
+              if (i > 0) SizedBox(width: spacing),
+              Expanded(child: c),
+            ],
+            // Deux cartes sur une grille de trois gardent leur largeur.
+            for (var i = cards.length; i < columns; i++) ...[
+              SizedBox(width: spacing),
+              const Spacer(),
+            ],
+          ],
+        ),
+      );
+    },
+  );
 }
