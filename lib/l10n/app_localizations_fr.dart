@@ -33391,6 +33391,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstDocsFile => 'Fichier';
 
   @override
+  String get asstDocsNote =>
+      'Sur tablette, « Photographier » ouvre l’appareil photo. Les pièces manquantes peuvent être ajoutées plus tard depuis le dossier.';
+
+  @override
   String get asstDocsPickFile => 'Choisir un fichier';
 
   @override

@@ -2693,6 +2693,13 @@ class AppDimensions {
   static const asstStepGlyph = 18.0;
   static const asstStepGlyphCompact = 16.0;
 
+  /// Étape Pièces : point d'une classe passée, bouton et fichier ajouté
+  /// (hauteurs peintes ; la cible reste à [minTouchTarget]).
+  static const asstDocDot = 8.0;
+  static const asstDocButtonHeight = 36.0;
+  static const asstDocChipInset = 5.0;
+  static const asstDocChipNameMax = 260.0;
+
   /// Épaisseur du trait entre deux pastilles.
   static const asstStepTrack = 3.0;
 

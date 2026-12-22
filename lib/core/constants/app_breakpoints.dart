@@ -460,4 +460,8 @@ class AppBreakpoints {
   /// Largeur du tableau dès laquelle Classe et Frais ont leur colonne : la
   /// maquette les sépare dès ~1060 (avant : 1240, recette du 15/12).
   static const feTableSplitMin = 1060.0;
+
+  /// Carte de l'étape Pièces : gestes à droite du titre à partir d'ici, sous
+  /// le titre en deçà (largeur de la carte, pas de l'écran).
+  static const double asstDocInlineMin = 520;
 }

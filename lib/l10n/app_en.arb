@@ -15333,6 +15333,7 @@
   "asstDocsOtherHint": "attendance certificate, leaving certificate…",
   "asstDocsToBring": "To bring",
   "asstDocsFile": "File",
+  "asstDocsNote": "On a tablet, “Take a photo” opens the camera. Missing documents can be added later from the student file.",
   "asstDocsPickFile": "Choose a file",
   "asstReviewBornGender": "Born on {date} in {place} · {nationality}",
   "@asstReviewBornGender": {"placeholders": {"gender": {"type": "String"}, "date": {"type": "String"}, "place": {"type": "String"}, "nationality": {"type": "String"}}},

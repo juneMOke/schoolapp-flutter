@@ -113,6 +113,9 @@ class AssistantHarness {
   /// Les réductions que l'école propose à l'étape Frais (aucune par défaut).
   final List<GrantableReduction> reductions;
 
+  /// Les pièces déjà ajoutées à l'étape Pièces (aucune par défaut).
+  final List<StudentDocument> documents;
+
   final repo = MockAssistantRepo();
   final finance = MockAssistantFinance();
   final writer = MockAssistantWriter();
@@ -124,6 +127,7 @@ class AssistantHarness {
   AssistantHarness({
     List<LocalFeeTariff> tariffs = const [],
     this.reductions = const [],
+    this.documents = const [],
     AssistantReturningPort? returning,
     bool online = false,
   }) {
@@ -210,7 +214,7 @@ class AssistantHarness {
     addTearDown(() => getIt.unregister<AssistantDuplicatePort>());
     // Pièces (étape 6) : aucune pièce, deux bulletins attendus.
     final docsLoad = MockDocsLoad();
-    when(() => docsLoad(any())).thenAnswer((_) async => const Right([]));
+    when(() => docsLoad(any())).thenAnswer((_) async => Right(documents));
     final docsLevels = MockDocsLevels();
     when(() => docsLevels(any())).thenAnswer(
       (_) async => const [

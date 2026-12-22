@@ -49948,6 +49948,12 @@ abstract class AppLocalizations {
   /// **'File'**
   String get asstDocsFile;
 
+  /// No description provided for @asstDocsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On a tablet, “Take a photo” opens the camera. Missing documents can be added later from the student file.'**
+  String get asstDocsNote;
+
   /// No description provided for @asstDocsPickFile.
   ///
   /// In en, this message translates to:

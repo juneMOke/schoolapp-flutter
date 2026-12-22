@@ -15386,6 +15386,7 @@
   "asstDocsOtherHint": "certificat de fréquentation, attestation de départ…",
   "asstDocsToBring": "À apporter",
   "asstDocsFile": "Fichier",
+  "asstDocsNote": "Sur tablette, « Photographier » ouvre l’appareil photo. Les pièces manquantes peuvent être ajoutées plus tard depuis le dossier.",
   "asstDocsPickFile": "Choisir un fichier",
   "asstReviewBornGender": "{gender, select, MALE{Né} FEMALE{Née} other{Né(e)}} le {date} à {place} · {nationality}",
   "@asstReviewBornGender": {"placeholders": {"gender": {"type": "String"}, "date": {"type": "String"}, "place": {"type": "String"}, "nationality": {"type": "String"}}},

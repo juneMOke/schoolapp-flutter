@@ -60,7 +60,8 @@ class AssistantFooter extends StatelessWidget {
       ),
       AssistantPrimary.skip => EteeloButton.secondary(
         label: compact ? l10n.asstSkip : l10n.asstSkipStep,
-        icon: Icons.skip_next_rounded,
+        icon: Icons.arrow_forward_rounded,
+        iconTrailing: true,
         onPressed: onPrimary,
         size: EteeloButtonSize.regular,
         fullWidth: false,

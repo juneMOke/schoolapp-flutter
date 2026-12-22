@@ -33171,6 +33171,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstDocsFile => 'File';
 
   @override
+  String get asstDocsNote =>
+      'On a tablet, “Take a photo” opens the camera. Missing documents can be added later from the student file.';
+
+  @override
   String get asstDocsPickFile => 'Choose a file';
 
   @override
