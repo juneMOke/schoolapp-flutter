@@ -4,6 +4,15 @@ import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_f
 
 /// Le brouillon relu, rendu à la forme de l'assistant.
 abstract final class AssistantFormMapper {
+  /// « Déjà chez nous » : seul « ancien élève » le dit une fois rangé. Il
+  /// vient alors du choix, plus de l'identité — en changer doit l'effacer.
+  static AssistantForm asOurs(AssistantForm form) => form.copyWith(
+    identity: form.identity.copyWith(formerStudent: false),
+    previousYear: form.previousYear.copyWith(
+      schooling: PreviousSchooling.ourSchool,
+    ),
+  );
+
   /// Le brouillon relu, rendu à la forme de l'assistant (D1 : `''` = absent).
   static AssistantForm formOf(
     LocalEnrollmentDetail detail, {

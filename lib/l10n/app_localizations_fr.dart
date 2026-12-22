@@ -31786,7 +31786,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get insTdbFilterType => 'Type';
 
   @override
-  String get insTdbFilterGender => 'Sexe';
+  String get insTdbFilterGender => 'Genre';
 
   @override
   String get insTdbFilterDossier => 'Dossier';
@@ -32904,7 +32904,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstMissingNationality => 'nationalité';
 
   @override
-  String get asstMissingGender => 'sexe';
+  String get asstMissingGender => 'genre';
 
   @override
   String get asstMissingFirstName => 'prénom';
@@ -33098,22 +33098,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le brouillon n’a pas pu être enregistré : la connexion est coupée.';
 
   @override
-  String get asstPreviousSchoolElsewhere => 'Il était dans une autre école';
-
-  @override
-  String get asstPreviousSchoolElsewhereHint => 'ou déjà chez nous';
-
-  @override
-  String get asstPreviousFirstSchool => 'C’est sa première école';
-
-  @override
-  String get asstPreviousFirstSchoolHint => 'aucune scolarité avant';
-
-  @override
-  String get asstPreviousFirstSchoolDone =>
-      'Rien d’autre à remplir : continuez vers la classe demandée.';
-
-  @override
   String get asstPreviousSchoolName => 'Nom de l’école';
 
   @override
@@ -33284,7 +33268,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstClose => 'Fermer';
 
   @override
-  String get asstSex => 'Sexe';
+  String get asstSex => 'Genre';
 
   @override
   String get asstDateOfBirth => 'Date de naissance';
@@ -33294,9 +33278,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get asstOpenCalendar => 'Ouvrir le calendrier';
-
-  @override
-  String get asstFormerStudentHint => '— déjà scolarisé ici l’an dernier';
 
   @override
   String get asstRequiredLegend => '* Champs obligatoires';
@@ -33733,7 +33714,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pdFieldBirthPlace => 'Lieu de naissance';
 
   @override
-  String get pdFieldSex => 'Sexe';
+  String get pdFieldSex => 'Genre';
 
   @override
   String get pdFieldNationality => 'Nationalité';
@@ -34287,6 +34268,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get asstSchoolingClear => 'Effacer ce choix';
+
+  @override
+  String get pdSchoolingLocked =>
+      'Réinscription : l’élève était déjà dans notre école. Seuls les renseignements de son année se corrigent ici.';
 
   @override
   String get asstOursManualTitle =>

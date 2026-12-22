@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/labels/field_requirement_tag.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
-import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/gender_segmented_field.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/assistant_gender_field.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -88,47 +88,51 @@ class _AssistantDuplicateCorrectionState
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        WizardFieldsGridScope(
-          threeColumnMin: AppBreakpoints.asstDupFixThreeColMin,
-          child: WizardFieldsGrid(
-            maxColumns: 3,
-            fields: [
-              WizardGridField(
-                EteeloTextInput(label: l10n.lastName, controller: _last),
-              ),
-              WizardGridField(
-                EteeloTextInput(label: l10n.surname, controller: _surname),
-              ),
-              WizardGridField(
-                EteeloTextInput(label: l10n.firstName, controller: _first),
-              ),
-              WizardGridField(
-                AssistantDateField(
-                  isoValue: _date,
-                  requiredField: false,
-                  onChanged: (iso) => _date = iso,
-                ),
-              ),
-              WizardGridField(
-                GenderSegmentedField(
-                  width: double.infinity,
-                  label: l10n.asstSex,
-                  selectedGender: switch (_gender) {
-                    'MALE' => Gender.male,
-                    'FEMALE' => Gender.female,
-                    _ => null,
-                  },
-                  onChanged: (g) => setState(
-                    () => _gender = switch (g) {
-                      Gender.male => 'MALE',
-                      Gender.female => 'FEMALE',
-                      null => null,
-                    },
+        FieldRequirementTags(
+          child: WizardFieldsGridScope(
+            threeColumnMin: AppBreakpoints.asstDupFixThreeColMin,
+            child: WizardFieldsGrid(
+              maxColumns: 3,
+              fields: [
+                WizardGridField(
+                  EteeloTextInput(
+                    label: l10n.lastName,
+                    capitalization: EteeloTextCapitalization.upper,
+                    controller: _last,
+                    required: true,
                   ),
                 ),
-                fullWidth: true,
-              ),
-            ],
+                WizardGridField(
+                  EteeloTextInput(
+                    label: l10n.surname,
+                    capitalization: EteeloTextCapitalization.upper,
+                    controller: _surname,
+                    required: true,
+                  ),
+                ),
+                WizardGridField(
+                  EteeloTextInput(
+                    label: l10n.firstName,
+                    capitalization: EteeloTextCapitalization.upper,
+                    controller: _first,
+                  ),
+                ),
+                WizardGridField(
+                  AssistantDateField(
+                    isoValue: _date,
+                    requiredField: false,
+                    onChanged: (iso) => _date = iso,
+                  ),
+                ),
+                WizardGridField(
+                  AssistantGenderField(
+                    value: _gender,
+                    onChanged: (g) => setState(() => _gender = g),
+                  ),
+                  fullWidth: true,
+                ),
+              ],
+            ),
           ),
         ),
         if (_failed)

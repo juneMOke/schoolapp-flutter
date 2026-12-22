@@ -183,6 +183,6 @@ abstract final class PdTones {
 
   /// Le cadre sans photo : la teinte des filles, celle des garçons.
   static Color photoFill(OfflineGender gender) => gender == OfflineGender.female
-      ? AppColors.asstStepGuardians
+      ? AppColors.enrollmentStatsFemale
       : AppColors.bleuArdoise;
 }

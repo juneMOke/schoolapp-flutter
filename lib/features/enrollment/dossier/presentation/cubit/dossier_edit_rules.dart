@@ -29,20 +29,24 @@ abstract final class DossierEditRules {
     DossierSection.guardians,
   };
 
-  /// La saisie de départ, reprise du dossier comme dans l'assistant ; une
-  /// première scolarisation rangée devient « C'est sa première école ».
+  /// La saisie de départ, reprise du dossier comme dans l'assistant : une
+  /// première scolarisation rangée devient « Première scolarisation », un
+  /// ancien élève « Déjà chez nous ».
   static AssistantForm formOf(DossierView view) {
     final form = AssistantFormMapper.formOf(
       view.detail,
       fallbackYearId: view.detail.enrollment.academicYearId,
     );
-    return view.firstSchooling &&
-            form.previousYear.schooling != PreviousSchooling.elsewhere
-        ? form.copyWith(
-            previousYear: const AssistantPreviousYear(
-              schooling: PreviousSchooling.firstSchool,
-            ),
-          )
+    if (view.firstSchooling &&
+        form.previousYear.schooling != PreviousSchooling.elsewhere) {
+      return form.copyWith(
+        previousYear: const AssistantPreviousYear(
+          schooling: PreviousSchooling.firstSchool,
+        ),
+      );
+    }
+    return view.detail.enrollment.formerStudent
+        ? AssistantFormMapper.asOurs(form)
         : form;
   }
 
@@ -107,8 +111,9 @@ abstract final class DossierEditRules {
             );
           }
         case DossierSection.schooling:
-          // « Première école » vide les champs : la moyenne n'y compte plus.
-          if (state.previousYear.schooling == PreviousSchooling.elsewhere &&
+          // « Première scolarisation » vide les champs : la moyenne n'y
+          // compte plus.
+          if (state.previousYear.schooling.carriesDetails &&
               AssistantValidation.issuesOf(
                 AssistantStep.previousYear,
                 form,
@@ -201,7 +206,6 @@ abstract final class DossierEditRules {
     i.birthPlace.trim(),
     _blank(i.nationality),
     i.gender,
-    i.formerStudent,
   ];
 
   static List<Object?> _addressKey(AssistantAddress a) => [

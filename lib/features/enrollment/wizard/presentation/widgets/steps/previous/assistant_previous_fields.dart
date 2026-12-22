@@ -1,21 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/level_proposal.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_choice_card.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_previous_step.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Dans une autre école » : école, année, cycle, classe, moyenne, place,
 /// année réussie (R8). Chez nous ([ourSchool]) : les mêmes, sans l'école.
+/// Communs à l'assistant et à la modification du dossier.
 class AssistantPreviousFields extends StatelessWidget {
-  final AssistantState state;
+  final AssistantPreviousYear value;
+  final List<LevelGroupOption> structure;
+
+  /// « 2026-2027 » : les dix années d'avant sont proposées.
+  final String? yearName;
+  final String? rateError;
+  final ValueChanged<AssistantPreviousYear> onChanged;
   final TextEditingController school;
   final TextEditingController rate;
   final TextEditingController rank;
@@ -23,31 +27,43 @@ class AssistantPreviousFields extends StatelessWidget {
 
   const AssistantPreviousFields({
     super.key,
-    required this.state,
+    required this.value,
+    required this.structure,
+    required this.yearName,
+    required this.onChanged,
+    this.rateError,
     required this.school,
     required this.rate,
     required this.rank,
     this.ourSchool = false,
   });
 
-  AssistantPreviousYear get _p => state.form.previousYear;
+  /// Un dossier relu ne garde pas l'id du cycle : il se déduit de la classe,
+  /// sinon de son nom.
+  LevelGroupOption? get _group {
+    final p = value;
+    LevelGroupOption? where(bool Function(LevelGroupOption g) test) =>
+        structure.where(test).firstOrNull;
+    if (p.levelGroupId != null) {
+      return where((g) => g.group.id == p.levelGroupId);
+    }
+    final byLevel = p.levelId == null
+        ? null
+        : where((g) => g.levels.any((l) => l.id == p.levelId));
+    final name = (p.levelGroupName ?? '').trim();
+    return byLevel ??
+        (name.isEmpty ? null : where((g) => g.group.name == name));
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final state = this.state;
-    final cubit = context.read<AssistantCubit>();
-    void set(AssistantPreviousYear p) => cubit.updatePreviousYear(p);
-    final p = state.form.previousYear;
-    final group = state.structure
-        .where(
-          // Un brouillon relu ne garde que la classe : son cycle s'en déduit.
-          (g) => p.levelGroupId == null
-              ? p.levelId != null && g.levels.any((l) => l.id == p.levelId)
-              : g.group.id == p.levelGroupId,
-        )
-        .firstOrNull;
-    final years = AssistantPreviousStep.pastYears(state.academicYearName);
+    final p = value;
+    final group = _group;
+    final level =
+        group?.levels.where((l) => l.id == p.levelId).firstOrNull ??
+        group?.levels.where((l) => l.name == p.levelName).firstOrNull;
+    final years = AssistantPreviousStep.pastYears(yearName);
     return WizardFieldsGrid(
       fields: [
         if (!ourSchool)
@@ -55,7 +71,7 @@ class AssistantPreviousFields extends StatelessWidget {
             EteeloTextInput(
               label: l10n.asstPreviousSchoolName,
               controller: school,
-              onChanged: (v) => set(_p.copyWith(schoolName: v)),
+              onChanged: (v) => onChanged(p.copyWith(schoolName: v)),
             ),
             span: 2,
           ),
@@ -66,7 +82,7 @@ class AssistantPreviousFields extends StatelessWidget {
             items: [
               for (final y in years) EteeloSelectItem(value: y, label: y),
             ],
-            onChanged: (v) => set(_p.copyWith(academicYear: () => v)),
+            onChanged: (v) => onChanged(p.copyWith(academicYear: () => v)),
           ),
         ),
         WizardGridField(
@@ -74,15 +90,13 @@ class AssistantPreviousFields extends StatelessWidget {
             label: l10n.asstPreviousCycle,
             value: group?.group.id,
             items: [
-              for (final g in state.structure)
+              for (final g in structure)
                 EteeloSelectItem(value: g.group.id, label: g.group.name),
             ],
             onChanged: (id) {
-              final g = state.structure
-                  .where((x) => x.group.id == id)
-                  .firstOrNull;
-              set(
-                _p.copyWith(
+              final g = structure.where((x) => x.group.id == id).firstOrNull;
+              onChanged(
+                p.copyWith(
                   levelGroupId: () => id,
                   levelGroupName: () => g?.group.name,
                   levelId: () => null,
@@ -95,16 +109,16 @@ class AssistantPreviousFields extends StatelessWidget {
         WizardGridField(
           EteeloSelectInput<String>(
             label: l10n.asstPreviousLevel,
-            value: group?.levels.any((l) => l.id == p.levelId) == true
-                ? p.levelId
-                : null,
+            value: level?.id,
             items: [
               for (final l in group?.levels ?? const [])
                 EteeloSelectItem(value: l.id, label: l.name),
             ],
             onChanged: (id) {
               final level = group?.levels.where((l) => l.id == id).firstOrNull;
-              set(_p.copyWith(levelId: () => id, levelName: () => level?.name));
+              onChanged(
+                p.copyWith(levelId: () => id, levelName: () => level?.name),
+              );
             },
           ),
         ),
@@ -114,14 +128,12 @@ class AssistantPreviousFields extends StatelessWidget {
             controller: rate,
             keyboardType: EteeloTextInputType.number,
             capitalization: EteeloTextCapitalization.none,
-            errorText: state.issues.contains(AssistantIssue.rateOutOfRange)
-                ? l10n.asstErrorRate
-                : null,
+            errorText: rateError,
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
             ],
-            onChanged: (v) => set(
-              _p.copyWith(
+            onChanged: (v) => onChanged(
+              p.copyWith(
                 rate: () => double.tryParse(v.replaceAll(',', '.').trim()),
               ),
             ),
@@ -135,7 +147,7 @@ class AssistantPreviousFields extends StatelessWidget {
             capitalization: EteeloTextCapitalization.none,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             onChanged: (v) =>
-                set(_p.copyWith(rank: () => int.tryParse(v.trim()))),
+                onChanged(p.copyWith(rank: () => int.tryParse(v.trim()))),
           ),
         ),
         WizardGridField(
@@ -144,7 +156,7 @@ class AssistantPreviousFields extends StatelessWidget {
             yes: l10n.asstPreviousPassedYes,
             no: l10n.asstPreviousPassedNo,
             value: p.validated,
-            onChanged: (v) => set(_p.copyWith(validated: () => v)),
+            onChanged: (v) => onChanged(p.copyWith(validated: () => v)),
           ),
           span: 2,
         ),

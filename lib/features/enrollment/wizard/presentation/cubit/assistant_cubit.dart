@@ -102,12 +102,8 @@ class AssistantCubit extends Cubit<AssistantState>
           ? _asOurs(form)
           : form;
     }
-    // « Déjà chez nous » sans rattachement : seul « ancien élève » le dit. Il
-    // vient alors du choix, pas de l'identité — en changer doit l'effacer.
     if (attached == null && former && before != PreviousSchooling.firstSchool) {
-      return _asOurs(
-        form.copyWith(identity: form.identity.copyWith(formerStudent: false)),
-      );
+      return AssistantFormMapper.asOurs(form);
     }
     return form;
   }

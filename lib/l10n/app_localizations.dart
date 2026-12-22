@@ -47360,7 +47360,7 @@ abstract class AppLocalizations {
   /// No description provided for @insTdbFilterGender.
   ///
   /// In en, this message translates to:
-  /// **'Sex'**
+  /// **'Gender'**
   String get insTdbFilterGender;
 
   /// No description provided for @insTdbFilterDossier.
@@ -49129,7 +49129,7 @@ abstract class AppLocalizations {
   /// No description provided for @asstMissingGender.
   ///
   /// In en, this message translates to:
-  /// **'sex'**
+  /// **'gender'**
   String get asstMissingGender;
 
   /// No description provided for @asstMissingFirstName.
@@ -49456,36 +49456,6 @@ abstract class AppLocalizations {
   /// **'The draft could not be saved: the connection is down.'**
   String get asstLeaveLostFailed;
 
-  /// No description provided for @asstPreviousSchoolElsewhere.
-  ///
-  /// In en, this message translates to:
-  /// **'They were at another school'**
-  String get asstPreviousSchoolElsewhere;
-
-  /// No description provided for @asstPreviousSchoolElsewhereHint.
-  ///
-  /// In en, this message translates to:
-  /// **'or already with us'**
-  String get asstPreviousSchoolElsewhereHint;
-
-  /// No description provided for @asstPreviousFirstSchool.
-  ///
-  /// In en, this message translates to:
-  /// **'This is their first school'**
-  String get asstPreviousFirstSchool;
-
-  /// No description provided for @asstPreviousFirstSchoolHint.
-  ///
-  /// In en, this message translates to:
-  /// **'no schooling before'**
-  String get asstPreviousFirstSchoolHint;
-
-  /// No description provided for @asstPreviousFirstSchoolDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing else to fill in: continue to the requested class.'**
-  String get asstPreviousFirstSchoolDone;
-
   /// No description provided for @asstPreviousSchoolName.
   ///
   /// In en, this message translates to:
@@ -49777,7 +49747,7 @@ abstract class AppLocalizations {
   /// No description provided for @asstSex.
   ///
   /// In en, this message translates to:
-  /// **'Sex'**
+  /// **'Gender'**
   String get asstSex;
 
   /// No description provided for @asstDateOfBirth.
@@ -49797,12 +49767,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the calendar'**
   String get asstOpenCalendar;
-
-  /// No description provided for @asstFormerStudentHint.
-  ///
-  /// In en, this message translates to:
-  /// **'— already at this school last year'**
-  String get asstFormerStudentHint;
 
   /// No description provided for @asstRequiredLegend.
   ///
@@ -50490,7 +50454,7 @@ abstract class AppLocalizations {
   /// No description provided for @pdFieldSex.
   ///
   /// In en, this message translates to:
-  /// **'Sex'**
+  /// **'Gender'**
   String get pdFieldSex;
 
   /// No description provided for @pdFieldNationality.
@@ -51350,6 +51314,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear this choice'**
   String get asstSchoolingClear;
+
+  /// No description provided for @pdSchoolingLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enrollment: the student was already at our school. Only the details of that year can be corrected here.'**
+  String get pdSchoolingLocked;
 
   /// No description provided for @asstOursManualTitle.
   ///

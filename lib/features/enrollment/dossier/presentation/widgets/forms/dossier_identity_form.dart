@@ -2,14 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/labels/field_requirement_tag.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
-import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_state.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/gender_segmented_field.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/identity/assistant_gender_field.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/nationality_catalog.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/personal_info/nationality_dropdown_field.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
@@ -17,8 +14,8 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/widge
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Section 1 en modification : les champs de l'étape Identité de
-/// l'assistant (nom, post-nom, prénom, naissance, nationalité, « Sexe »,
-/// « Ancien élève de l'école »), sur une colonne sous 560 (Q10).
+/// l'assistant (nom, post-nom, prénom, naissance, nationalité, genre), sur une
+/// colonne sous 560 (Q10). « Ancien élève » se dit dans la scolarité.
 class DossierIdentityForm extends StatefulWidget {
   const DossierIdentityForm({super.key});
 
@@ -29,7 +26,7 @@ class DossierIdentityForm extends StatefulWidget {
 class _DossierIdentityFormState extends State<DossierIdentityForm> {
   late final DossierEditCubit _cubit = context.read<DossierEditCubit>();
   late final AssistantIdentity _initial = _cubit.state.identity;
-  // R17 : nom et post-nom paraissent en capitales dès l'ouverture, comme
+  // R17 : nom, post-nom et prénom paraissent en capitales dès l'ouverture, comme
   // la frappe les écrit ; l'état ne change qu'à la première frappe (aucune
   // modification fantôme à la sortie).
   late final _lastName = TextEditingController(
@@ -38,7 +35,9 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
   late final _surname = TextEditingController(
     text: _initial.surname.toUpperCase(),
   );
-  late final _firstName = TextEditingController(text: _initial.firstName);
+  late final _firstName = TextEditingController(
+    text: _initial.firstName.toUpperCase(),
+  );
   late final _birthPlace = TextEditingController(text: _initial.birthPlace);
 
   @override
@@ -86,6 +85,7 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
                     label: l10n.lastName,
                     capitalization: EteeloTextCapitalization.upper,
                     controller: _lastName,
+                    placeholder: l10n.asstPlaceholderLastName,
                     required: true,
                     onChanged: (_) => _texts(),
                   ),
@@ -95,6 +95,7 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
                     label: l10n.surname,
                     capitalization: EteeloTextCapitalization.upper,
                     controller: _surname,
+                    placeholder: l10n.asstPlaceholderSurname,
                     required: true,
                     onChanged: (_) => _texts(),
                   ),
@@ -104,6 +105,7 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
                     label: l10n.firstName,
                     capitalization: EteeloTextCapitalization.upper,
                     controller: _firstName,
+                    placeholder: l10n.asstPlaceholderFirstName,
                     onChanged: (_) => _texts(),
                   ),
                 ),
@@ -122,6 +124,7 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
                   EteeloTextInput(
                     label: l10n.birthPlace,
                     controller: _birthPlace,
+                    placeholder: l10n.asstPlaceholderBirthPlace,
                     onChanged: (_) => _texts(),
                   ),
                 ),
@@ -138,33 +141,10 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
                   ),
                 ),
                 WizardGridField(
-                  GenderSegmentedField(
-                    width: double.infinity,
-                    label: l10n.asstSex,
-                    selectedGender: switch (id.gender) {
-                      'MALE' => Gender.male,
-                      'FEMALE' => Gender.female,
-                      _ => null,
-                    },
-                    requiredField: true,
-                    helpMessage: l10n.genderHelp,
-                    onChanged: (g) => _cubit.updateIdentity(
-                      _id.copyWith(
-                        gender: () => switch (g) {
-                          Gender.male => 'MALE',
-                          Gender.female => 'FEMALE',
-                          null => null,
-                        },
-                      ),
-                    ),
-                  ),
-                  fullWidth: true,
-                ),
-                WizardGridField(
-                  _FormerStudentBox(
-                    value: id.formerStudent,
-                    onChanged: (v) =>
-                        _cubit.updateIdentity(_id.copyWith(formerStudent: v)),
+                  AssistantGenderField(
+                    value: id.gender,
+                    onChanged: (g) =>
+                        _cubit.updateIdentity(_id.copyWith(gender: () => g)),
                   ),
                   fullWidth: true,
                 ),
@@ -173,45 +153,6 @@ class _DossierIdentityFormState extends State<DossierIdentityForm> {
           ),
         );
       },
-    );
-  }
-}
-
-/// « Ancien élève de l'école — déjà scolarisé ici l'an dernier ».
-class _FormerStudentBox extends StatelessWidget {
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  const _FormerStudentBox({required this.value, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return InkWell(
-      onTap: () => onChanged(!value),
-      child: Row(
-        children: [
-          Checkbox(value: value, onChanged: (v) => onChanged(v ?? false)),
-          Flexible(
-            child: Text.rich(
-              TextSpan(
-                text: l10n.formerStudentLabel,
-                style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textPrimary,
-                ),
-                children: [
-                  TextSpan(
-                    text: ' ${l10n.asstFormerStudentHint}',
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_choice_card.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_schooling_cards.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_search.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_parts.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_previous_fields.dart';
@@ -95,50 +95,28 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
         final locked =
             p.schooling == PreviousSchooling.ourSchool &&
             state.returning.attached != null;
-        AssistantChoiceCard card(
-          PreviousSchooling value,
-          IconData icon,
-          String title,
-          String hint,
-        ) => AssistantChoiceCard(
-          icon: icon,
-          title: title,
-          hint: hint,
-          selected: p.schooling == value,
-          // I6 : un second clic sur le choix retenu l'annule.
-          onTap: () {
-            if (locked) return;
-            _choose(p.schooling == value ? PreviousSchooling.unknown : value);
-          },
-        );
-        final cards = [
-          card(
-            PreviousSchooling.ourSchool,
-            Icons.home_outlined,
-            l10n.asstSchoolingOurs,
-            l10n.asstSchoolingOursHint,
-          ),
-          card(
-            PreviousSchooling.elsewhere,
-            Icons.menu_book_outlined,
-            l10n.asstSchoolingElsewhere,
-            l10n.asstSchoolingElsewhereHint,
-          ),
-          card(
-            PreviousSchooling.firstSchool,
-            Icons.auto_awesome_outlined,
-            l10n.asstSchoolingFirst,
-            l10n.asstSchoolingFirstHint,
-          ),
-        ];
+        AssistantPreviousFields fields({bool ourSchool = false}) =>
+            AssistantPreviousFields(
+              value: p,
+              structure: state.structure,
+              yearName: state.academicYearName,
+              rateError: state.issues.contains(AssistantIssue.rateOutOfRange)
+                  ? l10n.asstErrorRate
+                  : null,
+              school: _school,
+              rate: _rate,
+              rank: _rank,
+              ourSchool: ourSchool,
+              onChanged: _set,
+            );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            WizardEqualCards(cards: cards),
-            if (p.schooling != PreviousSchooling.unknown && !locked)
-              AssistantClearChoice(
-                onClear: () => _choose(PreviousSchooling.unknown),
-              ),
+            AssistantSchoolingCards(
+              value: p.schooling,
+              locked: locked,
+              onChoose: _choose,
+            ),
             const SizedBox(height: AppSpacing.md),
             switch (p.schooling) {
               PreviousSchooling.firstSchool => AssistantRise(
@@ -146,14 +124,7 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
                   text: l10n.asstSchoolingFirstDone,
                 ),
               ),
-              PreviousSchooling.elsewhere => AssistantRise(
-                child: AssistantPreviousFields(
-                  state: state,
-                  school: _school,
-                  rate: _rate,
-                  rank: _rank,
-                ),
-              ),
+              PreviousSchooling.elsewhere => AssistantRise(child: fields()),
               PreviousSchooling.ourSchool =>
                 locked
                     ? AssistantRise(
@@ -167,13 +138,7 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
                             const SizedBox(height: AppSpacing.lg),
                             const AssistantOursManualHeading(),
                             const SizedBox(height: AppSpacing.md),
-                            AssistantPreviousFields(
-                              state: state,
-                              school: _school,
-                              rate: _rate,
-                              rank: _rank,
-                              ourSchool: true,
-                            ),
+                            fields(ourSchool: true),
                           ],
                         ),
                       ),

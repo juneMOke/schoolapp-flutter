@@ -31573,7 +31573,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbFilterType => 'Type';
 
   @override
-  String get insTdbFilterGender => 'Sex';
+  String get insTdbFilterGender => 'Gender';
 
   @override
   String get insTdbFilterDossier => 'File';
@@ -32688,7 +32688,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstMissingNationality => 'nationality';
 
   @override
-  String get asstMissingGender => 'sex';
+  String get asstMissingGender => 'gender';
 
   @override
   String get asstMissingFirstName => 'first name';
@@ -32881,22 +32881,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The draft could not be saved: the connection is down.';
 
   @override
-  String get asstPreviousSchoolElsewhere => 'They were at another school';
-
-  @override
-  String get asstPreviousSchoolElsewhereHint => 'or already with us';
-
-  @override
-  String get asstPreviousFirstSchool => 'This is their first school';
-
-  @override
-  String get asstPreviousFirstSchoolHint => 'no schooling before';
-
-  @override
-  String get asstPreviousFirstSchoolDone =>
-      'Nothing else to fill in: continue to the requested class.';
-
-  @override
   String get asstPreviousSchoolName => 'School name';
 
   @override
@@ -33065,7 +33049,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstClose => 'Close';
 
   @override
-  String get asstSex => 'Sex';
+  String get asstSex => 'Gender';
 
   @override
   String get asstDateOfBirth => 'Date of birth';
@@ -33075,9 +33059,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asstOpenCalendar => 'Open the calendar';
-
-  @override
-  String get asstFormerStudentHint => '— already at this school last year';
 
   @override
   String get asstRequiredLegend => '* Required fields';
@@ -33503,7 +33484,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdFieldBirthPlace => 'Place of birth';
 
   @override
-  String get pdFieldSex => 'Sex';
+  String get pdFieldSex => 'Gender';
 
   @override
   String get pdFieldNationality => 'Nationality';
@@ -34045,6 +34026,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asstSchoolingClear => 'Clear this choice';
+
+  @override
+  String get pdSchoolingLocked =>
+      'Re-enrollment: the student was already at our school. Only the details of that year can be corrected here.';
 
   @override
   String get asstOursManualTitle => 'Not found? Fill in the year spent with us';

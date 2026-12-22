@@ -43,25 +43,22 @@ abstract final class DossierEditColumns {
 
   static Map<String, Object?> enrollment(DossierEdit edit) {
     final p = edit.previousYear;
-    final elsewhere = p.schooling == PreviousSchooling.elsewhere;
+    final details = p.schooling.carriesDetails;
     return {
-      // « Ancien élève » se saisit avec l'identité.
-      if (edit.sections.contains(DossierSection.identity))
-        'former_student': edit.identity.formerStudent ? 1 : 0,
       // Q9 : « Première école » vide les sept champs (refus 422 sinon).
       if (edit.sections.contains(DossierSection.schooling)) ...{
-        'previous_school_name': elsewhere ? _blankToNull(p.schoolName) : null,
-        'previous_academic_year': elsewhere
-            ? _blankToNull(p.academicYear)
-            : null,
-        'previous_school_level_group': elsewhere
+        // « Déjà chez nous » vaut « ancien élève », comme dans l'assistant.
+        'former_student': p.schooling == PreviousSchooling.ourSchool ? 1 : 0,
+        'previous_school_name': details ? _blankToNull(p.schoolName) : null,
+        'previous_academic_year': details ? _blankToNull(p.academicYear) : null,
+        'previous_school_level_group': details
             ? _blankToNull(p.levelGroupName)
             : null,
-        'previous_school_level': elsewhere ? _blankToNull(p.levelName) : null,
-        'previous_school_level_id': elsewhere ? p.levelId : null,
-        'previous_rate': elsewhere ? p.rate : null,
-        'previous_rank': elsewhere ? p.rank : null,
-        'validated_previous_year': elsewhere && p.validated != null
+        'previous_school_level': details ? _blankToNull(p.levelName) : null,
+        'previous_school_level_id': details ? p.levelId : null,
+        'previous_rate': details ? p.rate : null,
+        'previous_rank': details ? p.rank : null,
+        'validated_previous_year': details && p.validated != null
             ? (p.validated! ? 1 : 0)
             : null,
         'first_schooling': p.schooling == PreviousSchooling.firstSchool ? 1 : 0,
