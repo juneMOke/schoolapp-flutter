@@ -95,18 +95,28 @@ class AssistantCubit extends Cubit<AssistantState>
     AssistantAttachment? attached,
   ) {
     final form = AssistantFormMapper.formOf(detail, fallbackYearId: yearId);
-    final ours =
-        attached?.path == ReturnPath.reenroll &&
-        detail.enrollment.formerStudent &&
-        form.previousYear.schooling == PreviousSchooling.elsewhere;
-    return ours
-        ? form.copyWith(
-            previousYear: form.previousYear.copyWith(
-              schooling: PreviousSchooling.ourSchool,
-            ),
-          )
-        : form;
+    final before = form.previousYear.schooling;
+    final former = detail.enrollment.formerStudent;
+    if (attached?.path == ReturnPath.reenroll) {
+      return former && before == PreviousSchooling.elsewhere
+          ? _asOurs(form)
+          : form;
+    }
+    // « Déjà chez nous » sans rattachement : seul « ancien élève » le dit. Il
+    // vient alors du choix, pas de l'identité — en changer doit l'effacer.
+    if (attached == null && former && before != PreviousSchooling.firstSchool) {
+      return _asOurs(
+        form.copyWith(identity: form.identity.copyWith(formerStudent: false)),
+      );
+    }
+    return form;
   }
+
+  static AssistantForm _asOurs(AssistantForm form) => form.copyWith(
+    previousYear: form.previousYear.copyWith(
+      schooling: PreviousSchooling.ourSchool,
+    ),
+  );
 
   Future<void> start(AssistantLaunch launch, AssistantYear year) async {
     final structure = [

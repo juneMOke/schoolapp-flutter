@@ -34047,6 +34047,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstSchoolingClear => 'Clear this choice';
 
   @override
+  String get asstOursManualTitle => 'Not found? Fill in the year spent with us';
+
+  @override
+  String get asstOursManualHint =>
+      'All optional: left blank, the student is simply recorded as a former student.';
+
+  @override
   String get asstCohortTitle => 'Find last year’s record';
 
   @override

@@ -15617,6 +15617,8 @@
   "asstSchoolingFirstDone": "First schooling: nothing to fill in.",
   "asstSchoolingToggleNote": "Clicking the chosen option again cancels it.",
   "asstSchoolingClear": "Clear this choice",
+  "asstOursManualTitle": "Not found? Fill in the year spent with us",
+  "asstOursManualHint": "All optional: left blank, the student is simply recorded as a former student.",
   "asstCohortTitle": "Find last year’s record",
   "asstCohortHelp": "Once attached, the pupil keeps their student number and history; their details fill in by themselves.",
   "asstCohortAttach": "Attach",

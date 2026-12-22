@@ -407,6 +407,30 @@ void main() {
     },
   );
 
+  // Recette v2.2 : « Déjà chez nous » sans rattachement vaut l'ancienne coche
+  // « ancien élève » ; relu, le choix revient, et en changer l'efface.
+  for (final name in ['COLLEGE LA FONTAINE', null]) {
+    test('« Déjà chez nous » relu d un brouillon (école : $name)', () {
+      fakeAsync((async) {
+        when(() => repo.getDraftDetail('e9')).thenAnswer(
+          (_) async => Right(
+            _detail(
+              stage: DraftStage.previousYear,
+              formerStudent: true,
+              previousSchoolName: name,
+            ),
+          ),
+        );
+        final cubit = build();
+        cubit.start(const AssistantLaunch(resumeEnrollmentId: 'e9'), _year);
+        async.flushMicrotasks();
+        final form = cubit.state.form;
+        expect(form.previousYear.schooling, PreviousSchooling.ourSchool);
+        expect(form.identity.formerStudent, isFalse);
+      });
+    });
+  }
+
   test('I12 : même classe — niveau déjà choisi, adresse aller-retour', () {
     fakeAsync((async) {
       const launch = AssistantLaunch(
@@ -493,6 +517,8 @@ LocalEnrollmentDetail _detail({
   bool genderUnset = false,
   SyncState syncState = SyncState.draft,
   String? matricule,
+  bool formerStudent = false,
+  String? previousSchoolName,
 }) => LocalEnrollmentDetail(
   enrollment: LocalEnrollment(
     id: 'e9',
@@ -502,6 +528,8 @@ LocalEnrollmentDetail _detail({
     academicYearId: 'y26',
     enrollmentDate: '2026-12-16',
     draftStage: stage,
+    formerStudent: formerStudent,
+    previousSchoolName: previousSchoolName,
   ),
   student: LocalStudent(
     id: 's9',

@@ -79,20 +79,26 @@ class WizardFieldsGrid extends StatelessWidget {
         ).clamp(1, maxColumns);
         final itemWidth = (width - (columns - 1) * spacing) / columns;
 
-        return Wrap(
-          spacing: spacing,
-          runSpacing: runSpacing,
-          children: [
-            for (final field in fields)
-              SizedBox(
-                width: field.fullWidth
-                    ? width
-                    : columns < 3
-                    ? itemWidth
-                    : itemWidth * field.span + spacing * (field.span - 1),
-                child: field.child,
-              ),
-          ],
+        // Tab suit l'ordre des champs. L'ordre par défaut se lit à l'écran,
+        // et s'y trompe : une liste, plus haute qu'une zone de texte, passait
+        // avant le champ à sa gauche.
+        return FocusTraversalGroup(
+          policy: WidgetOrderTraversalPolicy(),
+          child: Wrap(
+            spacing: spacing,
+            runSpacing: runSpacing,
+            children: [
+              for (final field in fields)
+                SizedBox(
+                  width: field.fullWidth
+                      ? width
+                      : columns < 3
+                      ? itemWidth
+                      : itemWidth * field.span + spacing * (field.span - 1),
+                  child: field.child,
+                ),
+            ],
+          ),
         );
       },
     );

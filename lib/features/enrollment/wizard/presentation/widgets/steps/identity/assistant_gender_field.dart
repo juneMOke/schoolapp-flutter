@@ -6,6 +6,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/widge
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Genre » de l'élève : Masculin / Féminin sur une piste (maquette v2.2).
+/// Bleu pour un garçon, bordeaux pour une fille, comme leurs pastilles.
 /// Rien n'est choisi d'avance.
 class AssistantGenderField extends StatelessWidget {
   /// `MALE`, `FEMALE`, ou `null`.
@@ -33,11 +34,17 @@ class AssistantGenderField extends StatelessWidget {
         const SizedBox(height: AppSpacing.tight),
         AssistantSegmentTrack<String>(
           options: [
-            (value: 'MALE', label: l10n.genderMale, icon: Icons.male_rounded),
-            (
+            AssistantSegment(
+              value: 'MALE',
+              label: l10n.genderMale,
+              icon: Icons.male_rounded,
+              tone: AppColors.bleuArdoise,
+            ),
+            AssistantSegment(
               value: 'FEMALE',
               label: l10n.genderFemale,
               icon: Icons.female_rounded,
+              tone: AppColors.enrollmentStatsFemale,
             ),
           ],
           value: value,

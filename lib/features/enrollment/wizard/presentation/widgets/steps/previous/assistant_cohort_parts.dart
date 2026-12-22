@@ -171,3 +171,31 @@ class AssistantFirstSchoolNote extends StatelessWidget {
     ),
   );
 }
+
+/// « Déjà chez nous » sans dossier retrouvé : ses renseignements à la main,
+/// tous facultatifs.
+class AssistantOursManualHeading extends StatelessWidget {
+  const AssistantOursManualHeading({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.asstOursManualTitle,
+          style: AppTypography.labelLarge.copyWith(
+            color: AppColors.textPrimary,
+          ),
+        ),
+        Text(
+          l10n.asstOursManualHint,
+          style: AppTypography.bodySmall.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ],
+    );
+  }
+}

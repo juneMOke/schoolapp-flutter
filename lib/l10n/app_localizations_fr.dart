@@ -34289,6 +34289,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstSchoolingClear => 'Effacer ce choix';
 
   @override
+  String get asstOursManualTitle =>
+      'Pas retrouvé ? Précisez son année chez nous';
+
+  @override
+  String get asstOursManualHint =>
+      'Tout est facultatif : sans rien saisir, il est simplement noté ancien élève de l’école.';
+
+  @override
   String get asstCohortTitle => 'Retrouvez son dossier de l’an dernier';
 
   @override

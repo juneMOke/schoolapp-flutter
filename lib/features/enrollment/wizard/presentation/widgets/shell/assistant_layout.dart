@@ -107,14 +107,14 @@ class AssistantLayout extends StatelessWidget {
                 child: _StepScroll(
                   step: step,
                   padding: EdgeInsets.fromLTRB(pad, pad, AppSpacing.lg, pad),
-                  child: cardColumn,
+                  child: _tabOrder(2, cardColumn),
                 ),
               ),
               SizedBox(
                 width: AppDimensions.asstPreviewWidth + pad,
                 child: SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(0, pad, pad, pad),
-                  child: sidePreview,
+                  child: _tabOrder(4, sidePreview),
                 ),
               ),
             ],
@@ -125,46 +125,59 @@ class AssistantLayout extends StatelessWidget {
       body = _StepScroll(
         step: step,
         padding: EdgeInsets.all(pad),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppDimensions.asstCardMaxWidth,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (!mode.low) ...[
-                  bannerPreview,
-                  const SizedBox(height: AppSpacing.md),
+        child: _tabOrder(
+          2,
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppDimensions.asstCardMaxWidth,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (!mode.low) ...[
+                    bannerPreview,
+                    const SizedBox(height: AppSpacing.md),
+                  ],
+                  cardColumn,
                 ],
-                cardColumn,
-              ],
+              ),
             ),
           ),
         ),
       );
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        DecoratedBox(
-          decoration: const BoxDecoration(
-            color: AppColors.surfaceRaised,
-            border: Border(bottom: BorderSide(color: AppColors.border)),
-          ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: AppSpacing.sm,
-              vertical: mode.low ? 0 : AppSpacing.sm,
+    return FocusTraversalGroup(
+      policy: OrderedTraversalPolicy(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          DecoratedBox(
+            decoration: const BoxDecoration(
+              color: AppColors.surfaceRaised,
+              border: Border(bottom: BorderSide(color: AppColors.border)),
             ),
-            child: stepper,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: mode.low ? 0 : AppSpacing.sm,
+              ),
+              child: _tabOrder(1, stepper),
+            ),
           ),
-        ),
-        Expanded(child: AssistantPatternBackground(child: body)),
-        footer,
-      ],
+          Expanded(child: AssistantPatternBackground(child: body)),
+          _tabOrder(3, footer),
+        ],
+      ),
     );
   }
+
+  /// Tab : la frise, la saisie en entier, le pied (« Continuer »), puis
+  /// l'aperçu. Lu à l'écran, il sautait d'un champ à l'aperçu voisin.
+  static Widget _tabOrder(double rank, Widget child) => FocusTraversalOrder(
+    order: NumericFocusOrder(rank),
+    child: FocusTraversalGroup(child: child),
+  );
 }
 
 /// Chaque étape repart du haut (sinon la suivante s'ouvre à la hauteur où

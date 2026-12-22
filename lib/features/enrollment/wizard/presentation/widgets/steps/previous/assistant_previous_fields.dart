@@ -13,12 +13,13 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/widge
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Dans une autre école » : école, année, cycle, classe, moyenne, place,
-/// année réussie (R8).
+/// année réussie (R8). Chez nous ([ourSchool]) : les mêmes, sans l'école.
 class AssistantPreviousFields extends StatelessWidget {
   final AssistantState state;
   final TextEditingController school;
   final TextEditingController rate;
   final TextEditingController rank;
+  final bool ourSchool;
 
   const AssistantPreviousFields({
     super.key,
@@ -26,6 +27,7 @@ class AssistantPreviousFields extends StatelessWidget {
     required this.school,
     required this.rate,
     required this.rank,
+    this.ourSchool = false,
   });
 
   AssistantPreviousYear get _p => state.form.previousYear;
@@ -38,19 +40,25 @@ class AssistantPreviousFields extends StatelessWidget {
     void set(AssistantPreviousYear p) => cubit.updatePreviousYear(p);
     final p = state.form.previousYear;
     final group = state.structure
-        .where((g) => g.group.id == p.levelGroupId)
+        .where(
+          // Un brouillon relu ne garde que la classe : son cycle s'en déduit.
+          (g) => p.levelGroupId == null
+              ? p.levelId != null && g.levels.any((l) => l.id == p.levelId)
+              : g.group.id == p.levelGroupId,
+        )
         .firstOrNull;
     final years = AssistantPreviousStep.pastYears(state.academicYearName);
     return WizardFieldsGrid(
       fields: [
-        WizardGridField(
-          EteeloTextInput(
-            label: l10n.asstPreviousSchoolName,
-            controller: school,
-            onChanged: (v) => set(_p.copyWith(schoolName: v)),
+        if (!ourSchool)
+          WizardGridField(
+            EteeloTextInput(
+              label: l10n.asstPreviousSchoolName,
+              controller: school,
+              onChanged: (v) => set(_p.copyWith(schoolName: v)),
+            ),
+            span: 2,
           ),
-          span: 2,
-        ),
         WizardGridField(
           EteeloSelectInput<String>(
             label: l10n.asstPreviousAcademicYear,

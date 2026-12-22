@@ -139,8 +139,16 @@ class AssistantTwoWayChoice extends StatelessWidget {
         const SizedBox(height: AppSpacing.tight),
         AssistantSegmentTrack<bool>(
           options: [
-            (value: true, label: yes, icon: Icons.check_rounded),
-            (value: false, label: no, icon: Icons.close_rounded),
+            AssistantSegment(
+              value: true,
+              label: yes,
+              icon: Icons.check_rounded,
+            ),
+            AssistantSegment(
+              value: false,
+              label: no,
+              icon: Icons.close_rounded,
+            ),
           ],
           value: value,
           tone: AppColors.vertSavane,

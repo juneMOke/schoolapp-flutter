@@ -40,6 +40,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages
 import 'package:school_app_flutter/features/finance/offline/domain/entities/grantable_reduction.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_finance_entities.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
+import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../../student_photo/student_photo_test_module.dart';
@@ -120,6 +121,9 @@ class AssistantHarness {
   /// Les pièces déjà ajoutées à l'étape Pièces (aucune par défaut).
   final List<StudentDocument> documents;
 
+  /// L'identité de l'école (« Déjà chez nous » en reprend le nom).
+  final SchoolIdentityCubit? school;
+
   final repo = MockAssistantRepo();
   final finance = MockAssistantFinance();
   final writer = MockAssistantWriter();
@@ -132,6 +136,7 @@ class AssistantHarness {
     List<LocalFeeTariff> tariffs = const [],
     this.reductions = const [],
     this.documents = const [],
+    this.school,
     AssistantReturningPort? returning,
     bool online = false,
   }) {
@@ -267,6 +272,8 @@ class AssistantHarness {
               providers: [
                 BlocProvider<EnrollmentOfflineBloc>.value(value: offline),
                 BlocProvider.value(value: cubit),
+                if (school case final school?)
+                  BlocProvider<SchoolIdentityCubit>.value(value: school),
               ],
               child: AssistantView(launch: launch),
             );

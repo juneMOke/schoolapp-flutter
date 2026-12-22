@@ -117,6 +117,10 @@ class EteeloSelectField extends StatelessWidget {
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
+          // Le focus clavier est tenu par le champ (`EteeloSelectInput`) :
+          // sans ceci, Tab s'arrêtait une seconde fois ici, sans rien
+          // montrer.
+          canRequestFocus: false,
           onTap: onTap,
           borderRadius: AppRadius.brSm,
           hoverColor: AppColors.stateHover,

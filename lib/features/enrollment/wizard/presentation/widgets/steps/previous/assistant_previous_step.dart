@@ -10,10 +10,11 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/widge
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_search.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_parts.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_previous_fields.dart';
+import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Écran 2 · Année précédente (facultative, R8) : « Déjà chez nous » (son
-/// dossier de l'an dernier, rattaché), « Dans une autre école » ou
+/// dossier de l'an dernier rattaché, ou son année précisée à la main), « Dans une autre école » ou
 /// « Première scolarisation ». Le cycle et la classe se choisissent dans la
 /// liste de l'école : leur id sert la proposition de classe (R9).
 class AssistantPreviousStep extends StatefulWidget {
@@ -41,7 +42,12 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
     super.initState();
     _cubit = context.read<AssistantCubit>();
     final initial = _cubit.state.form.previousYear;
-    _school = TextEditingController(text: initial.schoolName);
+    // Le nom d'une AUTRE école : le nôtre ne passe jamais par ce champ.
+    _school = TextEditingController(
+      text: initial.schooling == PreviousSchooling.ourSchool
+          ? ''
+          : initial.schoolName,
+    );
     _rate = TextEditingController(text: _fmtRate(initial.rate));
     _rank = TextEditingController(text: initial.rank?.toString() ?? '');
   }
@@ -55,6 +61,17 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
   AssistantPreviousYear get _p => _cubit.state.form.previousYear;
 
   void _set(AssistantPreviousYear p) => _cubit.updatePreviousYear(p);
+
+  /// Un choix emporte son école : la nôtre pour « Déjà chez nous » (l'année
+  /// précédente est alors renseignée sans rien taper), celle saisie sinon.
+  void _choose(PreviousSchooling value) => _set(
+    _p.copyWith(
+      schooling: value,
+      schoolName: value == PreviousSchooling.ourSchool
+          ? context.read<SchoolIdentityCubit?>()?.state.school?.name ?? ''
+          : _school.text,
+    ),
+  );
 
   @override
   void dispose() {
@@ -91,13 +108,7 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
           // I6 : un second clic sur le choix retenu l'annule.
           onTap: () {
             if (locked) return;
-            _set(
-              _p.copyWith(
-                schooling: p.schooling == value
-                    ? PreviousSchooling.unknown
-                    : value,
-              ),
-            );
+            _choose(p.schooling == value ? PreviousSchooling.unknown : value);
           },
         );
         final cards = [
@@ -126,8 +137,7 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
             WizardEqualCards(cards: cards),
             if (p.schooling != PreviousSchooling.unknown && !locked)
               AssistantClearChoice(
-                onClear: () =>
-                    _set(_p.copyWith(schooling: PreviousSchooling.unknown)),
+                onClear: () => _choose(PreviousSchooling.unknown),
               ),
             const SizedBox(height: AppSpacing.md),
             switch (p.schooling) {
@@ -149,7 +159,24 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
                     ? AssistantRise(
                         child: AssistantCohortAttached(state: state),
                       )
-                    : const AssistantRise(child: AssistantCohortSearch()),
+                    : AssistantRise(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const AssistantCohortSearch(),
+                            const SizedBox(height: AppSpacing.lg),
+                            const AssistantOursManualHeading(),
+                            const SizedBox(height: AppSpacing.md),
+                            AssistantPreviousFields(
+                              state: state,
+                              school: _school,
+                              rate: _rate,
+                              rank: _rank,
+                              ourSchool: true,
+                            ),
+                          ],
+                        ),
+                      ),
               PreviousSchooling.unknown => const SizedBox.shrink(),
             },
           ],

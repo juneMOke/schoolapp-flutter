@@ -51351,6 +51351,18 @@ abstract class AppLocalizations {
   /// **'Clear this choice'**
   String get asstSchoolingClear;
 
+  /// No description provided for @asstOursManualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found? Fill in the year spent with us'**
+  String get asstOursManualTitle;
+
+  /// No description provided for @asstOursManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All optional: left blank, the student is simply recorded as a former student.'**
+  String get asstOursManualHint;
+
   /// No description provided for @asstCohortTitle.
   ///
   /// In en, this message translates to:
