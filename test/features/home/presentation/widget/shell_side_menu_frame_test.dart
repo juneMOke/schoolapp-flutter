@@ -2,6 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
@@ -75,5 +76,47 @@ void main() {
     expect(bar, greaterThan(200));
     expect(width, 1440 - bar);
     expect(find.text('Première inscription'), findsOneWidget);
+  });
+
+  // Recette v2.2 : l'œil de la liste ouvrait le dossier, qui se refermait
+  // aussitôt — la sélection initiale du sous-menu passait pour un clic.
+  testWidgets('1440 sous un routeur : la page reste ouverte', (tester) async {
+    final auth = _MockAuthBloc();
+    const state = AuthState(
+      status: AuthStatus.authenticated,
+      permissions: ['enrollment.read', 'finance.charge.read'],
+    );
+    when(() => auth.state).thenReturn(state);
+    whenListen(auth, const Stream<AuthState>.empty(), initialState: state);
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final router = GoRouter(
+      initialLocation: '/dossier',
+      routes: [
+        GoRoute(
+          path: '/dossier',
+          builder: (_, _) => const ShellSideMenuFrame(
+            subMenuId: MenuConstants.premiereInscriptionId,
+            child: Text('dossier'),
+          ),
+        ),
+        GoRoute(path: '/:rest(.*)', builder: (_, _) => const Text('ailleurs')),
+      ],
+    );
+    await tester.pumpWidget(
+      BlocProvider<AuthBloc>.value(
+        value: auth,
+        child: MaterialApp.router(
+          locale: const Locale('fr'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(router.routerDelegate.currentConfiguration.uri.path, '/dossier');
+    expect(find.text('dossier'), findsOneWidget);
   });
 }

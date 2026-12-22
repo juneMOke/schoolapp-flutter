@@ -51,7 +51,13 @@ class _ShellSideMenuFrameState extends State<ShellSideMenuFrame> {
       return ShellNavigationProvider(
         subMenuId: widget.subMenuId,
         child: BlocListener<NavigationBloc, NavigationState>(
-          listenWhen: (a, b) => a.selectedSubMenuId != b.selectedSubMenuId,
+          // La sélection initiale du sous-menu d'origine arrive par un
+          // événement, donc APRÈS l'abonnement : ce n'est pas un choix de
+          // l'utilisateur, elle ne doit pas quitter la page (sinon le
+          // dossier se referme aussitôt ouvert).
+          listenWhen: (a, b) =>
+              a.selectedSubMenuId != b.selectedSubMenuId &&
+              b.selectedSubMenuId != widget.subMenuId,
           listener: (context, state) => GoRouter.maybeOf(
             context,
           )?.go(AppRoutesNames.homeSubMenuPath(state.selectedSubMenuId)),
