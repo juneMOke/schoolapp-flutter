@@ -18,6 +18,7 @@ import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubi
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_rights.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/student_documents_cubit.dart';
+import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:uuid/uuid.dart';
 
@@ -69,7 +70,10 @@ class DossierEditHarness {
   late DossierCubit cubit;
   late DossierEditCubit edit;
 
-  DossierEditHarness(DossierView view) {
+  /// L'école connectée : son nom accompagne « Déjà chez nous ».
+  final SchoolIdentityCubit? school;
+
+  DossierEditHarness(DossierView view, {this.school}) {
     repo = RecordingDossierRepository(view);
     cubit = DossierCubit(repo);
     edit = DossierEditCubit(repo);
@@ -124,7 +128,11 @@ class DossierEditHarness {
     tester.view.physicalSize = window;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final content = page(rights: rights, initialSection: initialSection);
+    final school = this.school;
+    final bare = page(rights: rights, initialSection: initialSection);
+    final content = school == null
+        ? bare
+        : BlocProvider<SchoolIdentityCubit>.value(value: school, child: bare);
     await tester.pumpWidget(
       host?.call(content) ??
           MaterialApp(

@@ -91,6 +91,8 @@ class _DossierAddressFormState extends State<DossierAddressForm> {
           isCatalogLoading: _catalogLoading,
           canSave: false,
           onSave: () {},
+          plainLabels: true,
+          guided: true,
         );
       },
     );

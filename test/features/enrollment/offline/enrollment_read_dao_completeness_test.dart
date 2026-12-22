@@ -27,6 +27,7 @@ void main() {
       'gender': 'MALE',
       'date_of_birth': '2013-09-10',
       'birth_place': 'Kinshasa',
+      'nationality': 'Congolaise (R.D. Congo)',
       'municipality': municipality,
       'neighborhood': neighborhood,
       'sync_status': 'SYNCED',

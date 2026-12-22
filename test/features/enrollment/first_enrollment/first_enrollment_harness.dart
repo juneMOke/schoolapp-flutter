@@ -39,6 +39,7 @@ class FirstEnrollmentHarness {
   final highlight = FirstEnrollmentHighlight();
   final controllers = FeSearchControllers();
   final opened = <FirstEnrollmentRow>[];
+  final discarded = <FirstEnrollmentRow>[];
 
   FirstEnrollmentHarness() {
     whenListen(
@@ -116,6 +117,7 @@ class FirstEnrollmentHarness {
                         onOpen: opened.add,
                         onPrint: rights.canPrint ? (_) {} : null,
                         onDeactivate: rights.canSuspend ? (_) {} : null,
+                        onDiscard: rights.canEnroll ? discarded.add : null,
                         canResume: rights.canEnroll,
                       ),
                     ),

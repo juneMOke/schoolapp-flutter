@@ -35,6 +35,10 @@ class AssistantAttachment extends Equatable {
   /// REACTIVATE : la date du dossier rouvert, gardée.
   final String? enrollmentDate;
 
+  /// La photo ou des pièces prises avant le rattachement sont parties avec
+  /// la saisie provisoire : le dossier garde les siennes, l'écran le dit.
+  final bool filesDropped;
+
   const AssistantAttachment({
     required this.path,
     required this.studentId,
@@ -42,7 +46,18 @@ class AssistantAttachment extends Equatable {
     required this.enrollmentType,
     this.matricule,
     this.enrollmentDate,
+    this.filesDropped = false,
   });
+
+  AssistantAttachment withFilesDropped() => AssistantAttachment(
+    path: path,
+    studentId: studentId,
+    displayName: displayName,
+    enrollmentType: enrollmentType,
+    matricule: matricule,
+    enrollmentDate: enrollmentDate,
+    filesDropped: true,
+  );
 
   /// REACTIVATE : la classe du dossier repris ne se change pas ici (422
   /// `LEVEL_CHANGE_NOT_SUPPORTED`).
@@ -56,6 +71,7 @@ class AssistantAttachment extends Equatable {
     matricule,
     enrollmentType,
     enrollmentDate,
+    filesDropped,
   ];
 }
 

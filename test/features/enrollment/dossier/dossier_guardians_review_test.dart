@@ -96,7 +96,7 @@ void main() {
   testWidgets('A : retouche, rattachement, retouche annulée, enregistrer ⇒ '
       'le nom affiché part', (tester) async {
     final h = await open(tester);
-    final first = _input(find.byKey(_josephCard), 'Prénom (facultatif)');
+    final first = _input(find.byKey(_josephCard), 'Prénom');
     await _type(tester, first, 'Josèphe');
 
     await _tap(tester, find.text('Rattacher un parent existant'));

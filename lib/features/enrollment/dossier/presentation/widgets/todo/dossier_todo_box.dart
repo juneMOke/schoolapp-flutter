@@ -30,10 +30,13 @@ class DossierTodoBox extends StatelessWidget {
       if (gaps.contains(DossierGap.guardian)) l10n.pdTodoNoGuardian,
     ].join(' ');
     // Le tuteur d'abord : c'est le manque qui coupe relance et portail.
+    // L'état civil (date, lieu, nationalité) tient en une carte, à la place
+    // du premier de ses manques (v2.2, R16).
+    final civil = gaps.where((g) => g.isCivilStatus).firstOrNull;
     final ordered = [
       if (gaps.contains(DossierGap.guardian)) DossierGap.guardian,
       for (final g in gaps)
-        if (g != DossierGap.guardian) g,
+        if (g != DossierGap.guardian && (!g.isCivilStatus || g == civil)) g,
     ];
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -157,7 +160,7 @@ class _GapRowState extends State<_GapRow> {
                       borderRadius: AppRadius.brSm,
                     ),
                     child: Icon(
-                      gap.icon,
+                      gap.isCivilStatus ? Icons.grid_view_outlined : gap.icon,
                       size: PdDim.sectionGlyph,
                       color: gap.tone,
                     ),
@@ -168,18 +171,21 @@ class _GapRowState extends State<_GapRow> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          gap.action(l10n),
+                          gap.isCivilStatus
+                              ? l10n.pdTodoComplete(l10n.pdGapCivilStatus)
+                              : gap.action(l10n),
                           style: AppTypography.bodyMedium.copyWith(
                             fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary,
                           ),
                         ),
-                        Text(
-                          gap.hint(l10n),
-                          style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
+                        if (!gap.isCivilStatus)
+                          Text(
+                            gap.hint(l10n),
+                            style: AppTypography.bodySmall.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),

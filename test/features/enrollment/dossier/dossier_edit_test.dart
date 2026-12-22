@@ -244,4 +244,26 @@ void main() {
     expect(tester.takeException(), isNull);
     await h.dispose(tester);
   });
+
+  testWidgets('v2.2 R16 : pastilles « obligatoire » / « facultatif », état '
+      'civil vidé enregistré sans refus', (tester) async {
+    final h = DossierEditHarness(benoit());
+    await h.pump(tester);
+    await h.tapEdit(tester, _identity);
+    expect(find.text('obligatoire'), findsNWidgets(3));
+    expect(find.text('facultatif'), findsNWidgets(4));
+    expect(find.text('* Champs obligatoires'), findsNothing);
+    expect(
+      find.textContaining('Les champs facultatifs peuvent attendre'),
+      findsOneWidget,
+    );
+
+    await _type(tester, 'Lieu de naissance', '');
+    await _type(tester, 'Prénom', '');
+    await _tapText(tester, 'Enregistrer');
+
+    expect(find.textContaining('Il manque'), findsNothing);
+    expect(h.repo.saves, hasLength(1));
+    await h.dispose(tester);
+  });
 }

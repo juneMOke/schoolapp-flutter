@@ -384,6 +384,23 @@ void main() {
       );
     });
 
+    test('v2.2 §4c : confirmedNotDuplicate monte dans student, omis sinon', () {
+      Map<String, dynamic> studentOf(bool? flag) =>
+          EnrollmentAggregateRequest(
+                EnrollmentCommand(
+                  enrollment: EnrollmentPayload.fromJson(
+                    Map<String, dynamic>.of(tCommand.enrollment.toJson())
+                      ..['confirmedNotDuplicate'] = flag,
+                  ),
+                  student: tCommand.student,
+                  parents: tCommand.parents,
+                ),
+              ).toJson()['student']
+              as Map<String, dynamic>;
+      expect(studentOf(true)['confirmedNotDuplicate'], isTrue);
+      expect(studentOf(null).containsKey('confirmedNotDuplicate'), isFalse);
+    });
+
     /// Q9 (contrat §3.1) : un payload d'avant v203 n'a pas la clé ; la
     /// requête l'omet et le serveur garde la valeur rangée. Un payload neuf
     /// la porte toujours, `true` compris.

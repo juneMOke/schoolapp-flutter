@@ -16,6 +16,12 @@ class AssistantPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Une autre adresse (brouillon repris, saisie neuve) : une autre saisie,
+    // donc un autre cubit.
+    return KeyedSubtree(key: ValueKey(launch.toLocation('')), child: _scoped());
+  }
+
+  Widget _scoped() {
     return BlocProvider<AssistantCubit>(
       create: (_) => getIt<AssistantCubit>(),
       child: BlocListener<AcademicYearContextBloc, AcademicYearContextState>(

@@ -187,12 +187,62 @@ void main() {
     expect(ids(EnrolledPeriod.year), hasLength(4));
   });
 
-  test('R8 — 15 par page ; la page demandée est bornée', () {
+  test('R8 / R17 — 20 par page par défaut ; la page demandée est bornée', () {
     final view = project(demo(), const FirstEnrollmentQuery(page: 99));
 
-    expect(view.pageCount, 32);
-    expect(view.page, 31);
-    expect(view.pageRows, hasLength(478 - 31 * 15));
+    expect(view.pageCount, 24);
+    expect(view.page, 23);
+    expect(view.pageRows, hasLength(478 - 23 * 20));
+  });
+
+  test('R17 — 10 par page', () {
+    final view = project(demo(), const FirstEnrollmentQuery(pageSize: 10));
+    expect(view.pageCount, 48);
+    expect(view.pageRows, hasLength(10));
+  });
+
+  group('R16 — Masquer les désactivés', () {
+    const hide = FirstEnrollmentQuery(hideDeactivated: true);
+
+    test('« Tous les élèves 465 », « 465 élèves sur 478 »', () {
+      final view = project(demo(), hide);
+      expect(view.matchCount, 465);
+      expect(view.counts.of(FirstEnrollmentList.all), 465);
+      expect(view.hiddenDeactivated, 13);
+      expect(view.pageRows.any((r) => r.isSuspended), isFalse);
+    });
+
+    test('la liste Désactivés garde ses élèves et son compteur', () {
+      final view = project(
+        demo(),
+        hide.copyWith(list: FirstEnrollmentList.deactivated),
+      );
+      expect(view.matchCount, 13);
+      expect(view.counts.of(FirstEnrollmentList.deactivated), 13);
+    });
+
+    test(
+      'à compléter et sans tuteur ne changent pas (déjà hors désactivés)',
+      () {
+        final shown = project(demo(), hide).counts;
+        final all = project(demo()).counts;
+        expect(
+          shown.of(FirstEnrollmentList.incomplete),
+          all.of(FirstEnrollmentList.incomplete),
+        );
+        expect(
+          shown.of(FirstEnrollmentList.withoutGuardian),
+          all.of(FirstEnrollmentList.withoutGuardian),
+        );
+        expect(shown.of(FirstEnrollmentList.drafts), 10);
+      },
+    );
+
+    test('éteint : rien n’est retiré', () {
+      final view = project(demo());
+      expect(view.matchCount, 478);
+      expect(view.hiddenDeactivated, 0);
+    });
   });
 
   test('Plus récents : brouillons d’abord, puis la date décroissante', () {

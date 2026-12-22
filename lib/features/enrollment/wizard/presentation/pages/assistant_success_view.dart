@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/success/assistant_done_leave.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_pattern_background.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/navigation/assistant_dossier_entry.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/success/assistant_class_dialog.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_success_motion.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
@@ -8,17 +15,14 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/documents/first_enrollment_documents.dart';
-import 'package:school_app_flutter/features/enrollment/dossier/presentation/navigation/dossier_route.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/detail/enrollment_journey_app_bar.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_preview.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/enrollment_fee_summary.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_success_parts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/success/assistant_done_action.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/fees/assistant_fee_cards.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
@@ -47,34 +51,36 @@ class AssistantSuccessView extends StatelessWidget {
         final texts = AssistantPreviewTexts(l10n, state, preview);
         final synced = state.matriculeStatus == MatriculeStatus.assigned;
         final levelId = state.form.target.levelId;
-        final due = state.tariffs == null || levelId == null
-            ? null
-            : EnrollmentFeeSummary.of(
-                tariffs: state.tariffs!,
-                schoolLevelId: levelId,
-              ).dueAtEnrollment;
         final yearId = state.academicYearId;
+        final levelGroupId = state.form.target.levelGroupId;
+        String fresh(AssistantLaunch l) =>
+            l.toLocation(AppRoutesNames.premiereInscriptionAssistant);
+        String session() => '${DateTime.now().millisecondsSinceEpoch}';
+        // M13 : l'écran de fin part, puis l'assistant vierge s'ouvre.
+        Future<void> restart(AssistantLaunch launch) async {
+          await AssistantDoneLeave.play(context);
+          if (context.mounted) onGo(fresh(launch));
+        }
+
+        // v2.2 : la carte « Encaisser » revient en vague 2 (Finances v2),
+        // en tête de cette liste.
         final actions = [
           AssistantDoneAction(
-            icon: Icons.payments_outlined,
-            title: l10n.asstDoneCash,
-            hint: due == null || due.isEmpty
-                ? l10n.asstDoneCashNoFees
-                : l10n.asstDoneCashHint(formatMoneys(due)),
+            icon: Icons.description_outlined,
+            title: l10n.asstDoneOpen,
+            hint: preview.gaps.isEmpty
+                ? l10n.asstDoneOpenHint
+                : l10n.asstDoneOpenHintToComplete,
             primary: true,
-            onTap: yearId == null
-                ? null
-                : () => onGo(
-                    AppRoutesNames.facturationDetailPath(
-                      studentId: state.studentId,
-                      academicYearId: yearId,
-                    ),
-                  ),
+            window: true,
+            onTap: () =>
+                AssistantDossierEntry.openOver(context, state.enrollmentId),
           ),
           AssistantDoneAction(
             icon: Icons.print_outlined,
             title: l10n.asstDonePrint,
             hint: synced ? l10n.asstDonePrintHint : l10n.asstDonePrintWaiting,
+            window: true,
             // La fiche est composée par le serveur : il doit connaître le
             // dossier (matricule reçu).
             onTap: !synced || yearId == null
@@ -86,28 +92,61 @@ class AssistantSuccessView extends StatelessWidget {
                   ),
           ),
           AssistantDoneAction(
-            icon: Icons.description_outlined,
-            title: l10n.asstDoneOpen,
-            hint: preview.gaps.isEmpty
-                ? l10n.asstDoneOpenHint
-                : l10n.asstDoneOpenHintToComplete,
-            onTap: () => onGo(DossierRoute.location(state.enrollmentId)),
+            icon: Icons.groups_outlined,
+            title: l10n.asstDoneSeeClass,
+            hint: [
+              texts.levelName,
+              state.academicYearName,
+            ].whereType<String>().join(' · '),
+            window: true,
+            onTap: levelId == null
+                ? null
+                : () => AssistantClassDialog.showFor(
+                    context,
+                    state: state,
+                    levelName: texts.levelName,
+                    load: context.read<AssistantCubit>().classmates,
+                    onOpenList: onExit,
+                  ),
+          ),
+        ];
+        final after = [
+          AssistantDoneAction(
+            icon: Icons.group_add_outlined,
+            title: l10n.asstDoneSameClass,
+            hint: texts.levelName == null
+                ? l10n.asstDoneSameClassHint
+                : l10n.asstDoneSameClassChosen(texts.levelName!),
+            onward: true,
+            onTap: levelId == null
+                ? null
+                : () => restart(
+                    AssistantLaunch(
+                      sameLevelGroupId: levelGroupId,
+                      sameLevelId: levelId,
+                      sameAsName: texts.displayName,
+                      sameAsLevel: texts.levelName,
+                      session: session(),
+                    ),
+                  ),
           ),
           AssistantDoneAction(
             icon: Icons.person_add_alt_outlined,
             title: l10n.asstDoneNew,
             hint: l10n.asstDoneNewHint,
-            onTap: () => onGo(AppRoutesNames.premiereInscriptionAssistant),
+            onward: true,
+            onTap: () => restart(AssistantLaunch(session: session())),
           ),
         ];
         return Scaffold(
-          backgroundColor: AppColors.surfaceAlt,
+          backgroundColor: AppColors.surface,
           appBar: EnrollmentJourneyAppBar(
             modeLabel: l10n.asstModeConfirmed,
             studentDisplayName: texts.displayName,
-            currentStep: AssistantStep.review.index,
-            totalSteps: AssistantStep.values.length,
+            currentStep: AssistantScreen.review.index,
+            totalSteps: AssistantScreen.values.length,
             showStepIndicator: false,
+            patterned: true,
             onExitRequested: onExit,
           ),
           body: AssistantDoneAnnouncer(
@@ -115,70 +154,96 @@ class AssistantSuccessView extends StatelessWidget {
               texts.displayName,
               state.matricule ?? l10n.asstDoneMatriculeAtSync,
             ),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppDimensions.asstCardMaxWidth,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      AssistantDoneHero(
-                        name: texts.displayName,
-                        matricule: state.matricule,
-                        matriculeStatus: state.matriculeStatus,
-                        level: [
-                          texts.levelName,
-                          state.academicYearName,
-                        ].whereType<String>().join(' · '),
-                        status: [
-                          preview.gaps.isEmpty
-                              ? l10n.asstDoneComplete
-                              : l10n.asstDoneToComplete(texts.gapList()),
-                          // R5 : un geste de réactivation qui n'a pas pu
-                          // s'écrire se refait depuis le dossier.
-                          if (state.returning.attached != null &&
-                              state.returning.failure != null)
-                            l10n.asstReturningReactivationFailed,
-                        ].join(' '),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      WizardFieldsGrid(
-                        maxColumns: 2,
-                        fields: [
-                          for (final (i, a) in actions.indexed)
-                            WizardGridField(
-                              AssistantRise(
-                                delay:
-                                    AppMotion.doneActions +
-                                    AppMotion.stagger * i,
-                                child: a,
+            child: AssistantDoneLeave(
+              child: AssistantPatternBackground(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Center(
+                    child: WizardFieldsGridScope(
+                      threeColumnMin: AppBreakpoints.asstDoneThreeColMin,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          maxWidth: AppDimensions.asstCardMaxWidth,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            AssistantDoneHero(
+                              name: texts.displayName,
+                              matricule: state.matricule,
+                              matriculeStatus: state.matriculeStatus,
+                              level: [
+                                texts.levelName,
+                                state.academicYearName,
+                              ].whereType<String>().join(' · '),
+                              status: [
+                                preview.gaps.isEmpty
+                                    ? l10n.asstDoneComplete
+                                    : l10n.asstDoneToComplete(texts.gapList()),
+                                // R5 : un geste de réactivation qui n'a pas pu
+                                // s'écrire se refait depuis le dossier.
+                                if (state.returning.attached != null &&
+                                    state.returning.failure != null)
+                                  l10n.asstReturningReactivationFailed,
+                              ].join(' '),
+                            ),
+                            const SizedBox(height: AppSpacing.lg),
+                            WizardEqualCards(
+                              cards: [
+                                for (final (i, a) in actions.indexed)
+                                  AssistantRise(
+                                    delay:
+                                        AppMotion.doneActions +
+                                        AppMotion.stagger * i,
+                                    child: a,
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: AppSpacing.lg),
+                            AssistantRise(
+                              delay:
+                                  AppMotion.doneActions +
+                                  AppMotion.stagger * actions.length,
+                              child: AssistantDoneAfterHeading(
+                                label: l10n.asstDoneAfter,
                               ),
                             ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      Center(
-                        child: TextButton(
-                          onPressed: onExit,
-                          style: TextButton.styleFrom(
-                            minimumSize: const Size(
-                              0,
-                              AppDimensions.minTouchTarget,
+                            const SizedBox(height: AppSpacing.sm),
+                            WizardEqualCards(
+                              cards: [
+                                for (final (i, a) in after.indexed)
+                                  AssistantRise(
+                                    delay:
+                                        AppMotion.doneActions +
+                                        AppMotion.stagger *
+                                            (actions.length + 1 + i),
+                                    child: a,
+                                  ),
+                              ],
                             ),
-                          ),
-                          child: Text(
-                            l10n.asstDoneBack,
-                            style: AppTypography.labelLarge.copyWith(
-                              color: AppColors.bleuProfond,
-                              fontWeight: FontWeight.w700,
+                            const SizedBox(height: AppSpacing.lg),
+                            Center(
+                              child: TextButton(
+                                onPressed: onExit,
+                                style: TextButton.styleFrom(
+                                  minimumSize: const Size(
+                                    0,
+                                    AppDimensions.minTouchTarget,
+                                  ),
+                                ),
+                                child: Text(
+                                  l10n.asstDoneBack,
+                                  style: AppTypography.labelLarge.copyWith(
+                                    color: AppColors.bleuProfond,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),

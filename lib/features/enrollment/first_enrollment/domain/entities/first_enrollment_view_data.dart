@@ -75,6 +75,10 @@ class FirstEnrollmentViewData extends Equatable {
   final int draftMatches;
   final int unsentMatches;
 
+  /// Désactivés retirés par « Masquer les désactivés » (R16) : « 465 élèves
+  /// sur 478 » compte aussi ceux-là.
+  final int hiddenDeactivated;
+
   const FirstEnrollmentViewData({
     required this.pageRows,
     required this.matchCount,
@@ -85,6 +89,7 @@ class FirstEnrollmentViewData extends Equatable {
     this.levelGroups = const [],
     this.draftMatches = 0,
     this.unsentMatches = 0,
+    this.hiddenDeactivated = 0,
   });
 
   /// Les inscriptions à l'écran : la page, ou les élèves des groupes.
@@ -105,5 +110,6 @@ class FirstEnrollmentViewData extends Equatable {
     levelGroups,
     draftMatches,
     unsentMatches,
+    hiddenDeactivated,
   ];
 }

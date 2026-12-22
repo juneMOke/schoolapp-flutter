@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_draft_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_dao_support.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/guardian_replacement.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/models/enrollment_local_models.dart';
@@ -32,7 +33,7 @@ class DossierSaveDao {
   /// Id déterministe de l'entrée d'outbox de l'agrégat, partagé avec la
   /// confirmation du brouillon.
   static String outboxEntryId(String enrollmentId) =>
-      'outbox-enr-$enrollmentId';
+      EnrollmentDraftDao.aggregateEntryId(enrollmentId);
 
   /// [studentColumns] / [enrollmentColumns] : les colonnes des sections
   /// ouvertes, déjà normalisées. [guardians] `null` = tuteurs non touchés.

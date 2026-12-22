@@ -65,7 +65,8 @@ class DossierEditForms implements DossierFormBuilder {
       state.saved.contains(section) ? state.savedTick : null;
 }
 
-/// « ⓘ * Champs obligatoires » sous les champs de l'identité.
+/// Sous les champs de l'identité (spec v2.2, R16) : « ⓘ Les champs
+/// facultatifs peuvent attendre… » — les pastilles disent le reste.
 class _WithLegend extends StatelessWidget {
   final Widget child;
 
@@ -90,7 +91,7 @@ class _WithLegend extends StatelessWidget {
               color: AppColors.textSecondary,
             ),
             const SizedBox(width: AppSpacing.sm),
-            Expanded(child: Text(l10n.asstRequiredLegend, style: style)),
+            Expanded(child: Text(l10n.pdIdentityOptionalNote, style: style)),
           ],
         ),
       ],

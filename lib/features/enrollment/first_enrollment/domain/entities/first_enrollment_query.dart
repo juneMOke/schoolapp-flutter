@@ -25,9 +25,12 @@ enum FirstEnrollmentSort { name, matricule, classroom, newest }
 enum FirstEnrollmentView { list, byLevel }
 
 /// Ce que la secrétaire a demandé : liste, motif, critères, tri, vue, page.
-/// Tout ce qui est ici vit aussi dans l'adresse (Q2).
+/// Tout ce qui est ici vit aussi dans l'adresse (Q2), sauf la taille de page
+/// et « Masquer les désactivés », gardés pour la session (R16, R17).
 class FirstEnrollmentQuery extends Equatable {
-  static const int pageSize = 15;
+  /// R17 (v2.2) : 20 par défaut, au choix 10 à 50.
+  static const int defaultPageSize = 20;
+  static const List<int> pageSizes = [10, 20, 30, 40, 50];
 
   final FirstEnrollmentList list;
 
@@ -46,6 +49,13 @@ class FirstEnrollmentQuery extends Equatable {
   /// Page affichée, à partir de 0.
   final int page;
 
+  /// Élèves par page (R17).
+  final int pageSize;
+
+  /// « Masquer les désactivés » (R16) : retire les désactivés de la liste et
+  /// des compteurs, sauf de la liste Désactivés elle-même.
+  final bool hideDeactivated;
+
   const FirstEnrollmentQuery({
     this.list = FirstEnrollmentList.all,
     this.missing,
@@ -59,7 +69,14 @@ class FirstEnrollmentQuery extends Equatable {
     this.sort = FirstEnrollmentSort.name,
     this.view = FirstEnrollmentView.list,
     this.page = 0,
+    this.pageSize = defaultPageSize,
+    this.hideDeactivated = false,
   });
+
+  /// La liste montrée retire-t-elle les désactivés ? Jamais la liste
+  /// Désactivés ; les brouillons n'en ont pas.
+  bool get hidesDeactivatedRows =>
+      hideDeactivated && list != FirstEnrollmentList.deactivated;
 
   /// Un critère est posé (hors liste, tri, vue et page) : sert à choisir
   /// entre « Aucun élève inscrit » et « Aucun élève ne correspond ».
@@ -85,6 +102,8 @@ class FirstEnrollmentQuery extends Equatable {
     FirstEnrollmentSort? sort,
     FirstEnrollmentView? view,
     int? page,
+    int? pageSize,
+    bool? hideDeactivated,
   }) => FirstEnrollmentQuery(
     list: list ?? this.list,
     missing: identical(missing, _keep) ? this.missing : missing as DossierGap?,
@@ -98,6 +117,8 @@ class FirstEnrollmentQuery extends Equatable {
     sort: sort ?? this.sort,
     view: view ?? this.view,
     page: page ?? this.page,
+    pageSize: pageSize ?? this.pageSize,
+    hideDeactivated: hideDeactivated ?? this.hideDeactivated,
   );
 
   @override
@@ -114,6 +135,8 @@ class FirstEnrollmentQuery extends Equatable {
     sort,
     view,
     page,
+    pageSize,
+    hideDeactivated,
   ];
 }
 

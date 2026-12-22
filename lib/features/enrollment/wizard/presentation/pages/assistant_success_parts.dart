@@ -10,6 +10,8 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
+import 'package:school_app_flutter/core/widgets/kuba_pattern_layer.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_dark_surface.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le bandeau sombre de l'écran de fin : médaillon, nom, matricule, classe,
@@ -50,82 +52,83 @@ class AssistantDoneHero extends StatelessWidget {
               end: Alignment.bottomRight,
               colors: [AppColors.bleuProfond, AppColors.bleuArdoise],
             ),
-            border: Border(
-              top: BorderSide(
-                color: AppColors.orDoux,
-                width: AppDimensions.asstPreviewAccent,
-              ),
-            ),
           ),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.xl),
-            child: Column(
-              children: [
-                AssistantDoneBadgeMotion(
-                  ringColor: AppColors.asstStepDone,
-                  child: Container(
-                    width: AppDimensions.asstDoneBadge,
-                    height: AppDimensions.asstDoneBadge,
-                    decoration: const BoxDecoration(
-                      color: AppColors.asstStepDone,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.check_rounded,
-                      size: AppDimensions.asstDoneBadgeGlyph,
-                      color: onDark,
-                      semanticLabel: l10n.asstDoneTitle,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  l10n.asstDoneTitle,
-                  style: AppTypography.labelLarge.copyWith(
-                    color: AppColors.orDoux,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  name,
-                  textAlign: TextAlign.center,
-                  style:
-                      (MediaQuery.sizeOf(context).width <
-                                  AppBreakpoints.detailCompactMax
-                              ? AppTypography.headlineLarge
-                              : AppTypography.displayMedium)
-                          .copyWith(color: onDark),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              const KubaPatternLayer(),
+              const AssistantGoldAccent(centered: true),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                child: Column(
                   children: [
-                    AssistantRise(
-                      delay: AppMotion.doneMatricule,
-                      child: _Chip(
-                        text: matriculeText,
-                        mono: matricule != null,
+                    AssistantDoneBadgeMotion(
+                      ringColor: AppColors.asstStepDone,
+                      child: Container(
+                        width: AppDimensions.asstDoneBadge,
+                        height: AppDimensions.asstDoneBadge,
+                        decoration: const BoxDecoration(
+                          color: AppColors.asstStepDone,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.check_rounded,
+                          size: AppDimensions.asstDoneBadgeGlyph,
+                          color: onDark,
+                          semanticLabel: l10n.asstDoneTitle,
+                        ),
                       ),
                     ),
-                    if (level.isNotEmpty)
-                      AssistantRise(
-                        delay: AppMotion.doneLevel,
-                        child: _Chip(text: level, strong: true),
+                    const SizedBox(height: AppSpacing.md),
+                    Text(
+                      l10n.asstDoneTitle,
+                      style: AppTypography.labelLarge.copyWith(
+                        color: AppColors.orDoux,
                       ),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      name,
+                      textAlign: TextAlign.center,
+                      style:
+                          (MediaQuery.sizeOf(context).width <
+                                      AppBreakpoints.detailCompactMax
+                                  ? AppTypography.headlineLarge
+                                  : AppTypography.displayMedium)
+                              .copyWith(color: onDark),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.sm,
+                      children: [
+                        AssistantRise(
+                          delay: AppMotion.doneMatricule,
+                          child: _Chip(
+                            text: matriculeText,
+                            mono: matricule != null,
+                          ),
+                        ),
+                        if (level.isNotEmpty)
+                          AssistantRise(
+                            delay: AppMotion.doneLevel,
+                            child: _Chip(text: level, strong: true),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Text(
+                      status,
+                      textAlign: TextAlign.center,
+                      style: AppTypography.bodyMedium.copyWith(
+                        color: onDark.withValues(alpha: 0.85),
+                      ),
+                    ),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  status,
-                  textAlign: TextAlign.center,
-                  style: AppTypography.bodyMedium.copyWith(
-                    color: onDark.withValues(alpha: 0.85),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -150,7 +153,7 @@ class _Chip extends StatelessWidget {
     // pleine sans bord.
     decoration: BoxDecoration(
       color: strong
-          ? AppColors.orDoux.withValues(alpha: 0.22)
+          ? AppColors.textOnDark.withValues(alpha: 0.10)
           : AppColors.textOnDark.withValues(alpha: 0.06),
       borderRadius: strong ? AppRadius.brPill : AppRadius.brMd,
       border: !strong
@@ -190,95 +193,4 @@ class _Chip extends StatelessWidget {
       ],
     ),
   );
-}
-
-/// Un geste de l'écran de fin ; [primary] = l'encaissement, en terre cuite.
-class AssistantDoneAction extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String hint;
-  final bool primary;
-  final VoidCallback? onTap;
-
-  const AssistantDoneAction({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.hint,
-    this.primary = false,
-    this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final enabled = onTap != null;
-    final fg = primary ? AppColors.textOnDark : AppColors.textPrimary;
-    final sub = primary
-        ? AppColors.textOnDark.withValues(alpha: 0.85)
-        : AppColors.textSecondary;
-    return Opacity(
-      opacity: enabled ? 1 : 0.55,
-      child: Material(
-        color: primary ? AppColors.terreCuite : AppColors.surfaceRaised,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.brCard,
-          side: primary
-              ? BorderSide.none
-              : const BorderSide(color: AppColors.border),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Row(
-              children: [
-                Container(
-                  width: AppDimensions.asstDoneActionIcon,
-                  height: AppDimensions.asstDoneActionIcon,
-                  decoration: BoxDecoration(
-                    color: primary
-                        ? AppColors.textOnDark.withValues(alpha: 0.18)
-                        : AppColors.surfaceAlt,
-                    borderRadius: AppRadius.brMd,
-                  ),
-                  child: Icon(
-                    icon,
-                    size: AppDimensions.asstStepGlyph,
-                    color: primary
-                        ? AppColors.textOnDark
-                        : AppColors.bleuProfond,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: AppTypography.labelLarge.copyWith(
-                          color: fg,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        hint,
-                        style: AppTypography.bodySmall.copyWith(color: sub),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  size: AppDimensions.asstStepGlyph,
-                  color: fg,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }

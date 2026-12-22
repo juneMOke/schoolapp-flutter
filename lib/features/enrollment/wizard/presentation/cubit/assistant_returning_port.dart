@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_draft_purge_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_draft_discarder.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/returning/returning_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/returning/returning_candidates_repository.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/domain/entities/suspension_target.dart';
@@ -13,19 +13,19 @@ class AssistantReturningPort {
   final ResolveSuspensionTargetUseCase _resolve;
   final ReactivateStudentsUseCase _reactivate;
   final LoadEnrollmentSuspensionUseCase _suspension;
-  final EnrollmentDraftPurgeDao _purge;
+  final EnrollmentDraftDiscarder _discarder;
 
   const AssistantReturningPort({
     required ReturningCandidatesRepository candidates,
     required ResolveSuspensionTargetUseCase resolve,
     required ReactivateStudentsUseCase reactivate,
     required LoadEnrollmentSuspensionUseCase suspension,
-    required EnrollmentDraftPurgeDao purge,
+    required EnrollmentDraftDiscarder discarder,
   }) : _candidates = candidates,
        _resolve = resolve,
        _reactivate = reactivate,
        _suspension = suspension,
-       _purge = purge;
+       _discarder = discarder;
 
   Future<Either<Failure, List<ReturningCandidate>>> find({
     required String lastName,
@@ -54,9 +54,18 @@ class AssistantReturningPort {
     return result.fold((_) => false, (s) => s != null && s.isOpen);
   }
 
-  Future<bool> discard({String? enrollmentId, required String studentId}) =>
-      _purge.discardAbandonedDraft(
-        enrollmentId: enrollmentId,
-        studentId: studentId,
-      );
+  /// L'élève provisoire part après le rattachement ; rend `true` quand une
+  /// photo ou des pièces sont parties avec lui.
+  Future<bool> discard({
+    String? enrollmentId,
+    required String studentId,
+    required String attachedStudentId,
+  }) async {
+    final result = await _discarder.discardAttached(
+      enrollmentId: enrollmentId,
+      draftStudentId: studentId,
+      attachedStudentId: attachedStudentId,
+    );
+    return result.fold((_) => false, (dropped) => dropped);
+  }
 }

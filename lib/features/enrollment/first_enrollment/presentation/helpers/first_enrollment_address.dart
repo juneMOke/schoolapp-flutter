@@ -1,5 +1,7 @@
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
 
 /// La requête de la liste telle qu'elle vit dans l'adresse (Q2) : un F5, un
 /// lien ou Précédent rouvre la même liste. Une valeur par défaut n'y figure
@@ -50,6 +52,7 @@ abstract final class FirstEnrollmentAddress {
     DossierGap.firstName: 'prenom',
     DossierGap.birthDate: 'date-de-naissance',
     DossierGap.birthPlace: 'lieu-de-naissance',
+    DossierGap.nationality: 'nationalite',
   };
 
   static const _periodWords = {
@@ -69,6 +72,24 @@ abstract final class FirstEnrollmentAddress {
     FirstEnrollmentView.list: null,
     FirstEnrollmentView.byLevel: 'par-classe',
   };
+
+  /// I19 · R17 (v2.2) : après une inscription confirmée, la liste s'ouvre
+  /// sur « Tous les élèves », filtrée sur la classe de l'élève, triée par nom
+  /// (le défaut : `tri` n'y figure pas). Le message « Classe … affichée »
+  /// ne vit pas dans l'adresse — un F5 ne le rejoue pas — : il passe par
+  /// [EnrollmentListLaunch.requestFirstEnrollmentArrival].
+  static String afterConfirmation({required String levelId, String? cycleId}) {
+    final params = toParams(
+      FirstEnrollmentQuery(cycleId: cycleId, levelId: levelId),
+    );
+    return Uri(
+      path: AppRoutesNames.premiereInscription,
+      queryParameters: {
+        for (final e in params.entries)
+          if (e.value != null) e.key: e.value!,
+      },
+    ).toString();
+  }
 
   /// Le mot d'un motif, pour le lien du tableau de bord (U8).
   static String missingWord(DossierGap gap) => _missingWords[gap]!;

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/labels/form_field_label.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_segment_track.dart';
 
 /// Une grande carte de choix (« Il était dans une autre école » / « C'est sa
-/// première école ») : icône, titre, précision ; liseré bleu quand choisie.
+/// première école ») : icône, titre, précision ; liseré et coche quand choisie.
 class AssistantChoiceCard extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -43,11 +45,13 @@ class AssistantChoiceCard extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.md),
           decoration: BoxDecoration(
             color: selected
-                ? AppColors.bleuArdoise.withValues(alpha: 0.06)
+                ? AppColors.asstStepPreviousYear.withValues(alpha: 0.10)
                 : AppColors.surfaceRaised,
             borderRadius: AppRadius.brLg,
             border: Border.all(
-              color: selected ? AppColors.bleuArdoise : AppColors.border,
+              color: selected
+                  ? AppColors.asstStepPreviousYear
+                  : AppColors.border,
               width: selected
                   ? AppDimensions.asstChoiceBorderOn
                   : AppDimensions.asstChoiceBorderOff,
@@ -60,27 +64,30 @@ class AssistantChoiceCard extends StatelessWidget {
                 height: AppDimensions.asstStepDot,
                 decoration: BoxDecoration(
                   color: selected
-                      ? AppColors.bleuArdoise
+                      ? AppColors.asstStepPreviousYear
                       : AppColors.asstStepIdleFill,
                   borderRadius: AppRadius.brMd,
                 ),
                 child: Icon(
-                  icon,
+                  // Choisie : la coche prend la place du dessin.
+                  selected ? Icons.check_rounded : icon,
                   size: AppDimensions.asstStepGlyph,
                   color: selected
                       ? AppColors.textOnDark
-                      : AppColors.bleuArdoise,
+                      : AppColors.asstStepPreviousYear,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       title,
                       style: AppTypography.labelLarge.copyWith(
-                        color: AppColors.textPrimary,
+                        color: AppColors.bleuProfond,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
@@ -120,75 +127,32 @@ class AssistantTwoWayChoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget option(bool v, String text, IconData icon) {
-      final on = value == v;
-      return Expanded(
-        child: Semantics(
-          button: true,
-          selected: on,
-          child: InkWell(
-            onTap: () => onChanged(v),
-            borderRadius: AppRadius.brMd,
-            child: Container(
-              constraints: const BoxConstraints(
-                minHeight: AppDimensions.minTouchTarget,
-              ),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: on ? AppColors.vertSavane : Colors.transparent,
-                borderRadius: AppRadius.brMd,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    icon,
-                    size: AppDimensions.asstStepGlyphCompact,
-                    color: on ? AppColors.textOnDark : AppColors.textSecondary,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  Flexible(
-                    child: Text(
-                      text,
-                      style: AppTypography.labelMedium.copyWith(
-                        color: on
-                            ? AppColors.textOnDark
-                            : AppColors.textSecondary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: AppTypography.labelLarge.copyWith(
-            fontFamily: 'Lora',
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
-          ),
+        FormFieldLabel(
+          matchesInputLabel: true,
+          label: label,
+          requiredField: false,
+          helpMessage: '',
         ),
         const SizedBox(height: AppSpacing.tight),
-        Container(
-          padding: const EdgeInsets.all(AppSpacing.xs),
-          decoration: const BoxDecoration(
-            color: AppColors.surfaceAlt,
-            borderRadius: AppRadius.brMd,
-          ),
-          child: Row(
-            children: [
-              option(true, yes, Icons.check_rounded),
-              option(false, no, Icons.close_rounded),
-            ],
-          ),
+        AssistantSegmentTrack<bool>(
+          options: [
+            AssistantSegment(
+              value: true,
+              label: yes,
+              icon: Icons.check_rounded,
+            ),
+            AssistantSegment(
+              value: false,
+              label: no,
+              icon: Icons.close_rounded,
+            ),
+          ],
+          value: value,
+          tone: AppColors.vertSavane,
+          onChanged: onChanged,
         ),
       ],
     );

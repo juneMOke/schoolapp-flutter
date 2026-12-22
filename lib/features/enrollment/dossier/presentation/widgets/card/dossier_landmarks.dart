@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/dossier_view.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_dimensions.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_facts.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_texts.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_fee_parts.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_guardians_read.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/card/dossier_landmark_parts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/enrollment_fee_summary.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les quatre repères de la carte (R2, Q8) : Âge, Tuteur principal, Frais de
@@ -84,8 +86,9 @@ class DossierLandmarks extends StatelessWidget {
       values: [
         DossierLandmarkValue(age == null ? l10n.pdEmpty : l10n.pdAgeYears(age)),
       ],
+      // Sans date (spec v2.2) : « — » et « date de naissance à compléter ».
       sub: born == null
-          ? (s.dateOfBirth.trim().isEmpty ? l10n.pdToComplete : null)
+          ? l10n.pdBirthDateToComplete
           : l10n.pdBornOn(DossierTexts.genderKey(s.gender), born),
     );
   }
@@ -150,38 +153,57 @@ class DossierLandmarks extends StatelessWidget {
             height: PdDim.landmarkBar,
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            l10n.pdFeesPaidOf(
-              DossierTexts.money(t.paidCents, t.currency),
-              DossierTexts.money(t.expectedCents, t.currency),
-            ),
-            style: dossierLandmarkSub,
-          ),
+          Text(_feesSub(l10n, fees, t), style: dossierLandmarkSub),
         ],
       ],
     );
   }
 
+  /// « 360 $ payés sur 1 040 $ » ; rien encore payé (élève tout juste
+  /// inscrit, Q16) : « 75 $ à payer à l'inscription », lu sur le compte.
+  static String _feesSub(
+    AppLocalizations l10n,
+    DossierFees fees,
+    DossierFeeTotal t,
+  ) {
+    if (t.paidCents == 0) {
+      final atEnrollment = fees.lines
+          .where(
+            (l) =>
+                l.currency == t.currency &&
+                EnrollmentFeeSummary.isEnrollmentFee(l.feeCode),
+          )
+          .fold<int>(0, (sum, l) => sum + l.remainingCents);
+      if (atEnrollment > 0) {
+        return l10n.pdFeesDueAtEnrollment(
+          DossierTexts.money(atEnrollment, t.currency),
+        );
+      }
+    }
+    return l10n.pdFeesPaidOf(
+      DossierTexts.money(t.paidCents, t.currency),
+      DossierTexts.money(t.expectedCents, t.currency),
+    );
+  }
+
+  /// Q19 : les pièces attendues comptées comme l'assistant — l'acte, plus
+  /// un bulletin par classe passée (aucun pour une première scolarisation).
   Widget _attachments(AppLocalizations l10n) {
-    final expected = facts.view.reportCardsExpected;
-    // Q8 : « n sur N » = bulletins remplis sur bulletins attendus ; sans
-    // attente connue, les bulletins joints.
-    final received = expected > 0
-        ? facts.view.reportCardsFilled
-        : facts.reportCardsReceived;
+    final reportCards = facts.view.reportCardsExpected;
+    final total = 1 + reportCards;
+    final received =
+        (facts.birthCertificateReceived ? 1 : 0) +
+        (reportCards > 0
+            ? facts.view.reportCardsFilled.clamp(0, reportCards)
+            : 0);
+    final toBring = total - received;
     return DossierLandmark(
       icon: Icons.attach_file_rounded,
       label: l10n.pdLandmarkAttachments,
-      values: [
-        DossierLandmarkValue(
-          facts.birthCertificateReceived
-              ? l10n.pdAttachBirthReceived
-              : l10n.pdAttachBirthMissing,
-        ),
-      ],
-      sub: expected > 0
-          ? l10n.pdAttachReportCardsOf(received, expected)
-          : l10n.pdAttachReportCardsCount(received),
+      values: [DossierLandmarkValue(l10n.pdAttachOfTotal(received, total))],
+      sub: toBring > 0
+          ? l10n.pdAttachToBring(toBring)
+          : l10n.pdAttachAllProvided,
     );
   }
 }

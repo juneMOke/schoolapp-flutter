@@ -10,9 +10,32 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/entities/e
 /// persiste un brouillon local ; la finalisation bascule DRAFT → PENDING_SYNC et
 /// enfile l'agrégat outbox.
 class EnrollmentDraftDao {
+  /// Id déterministe de l'entrée d'outbox de l'agrégat d'une inscription :
+  /// une seule entrée par inscription, remplacée à chaque confirmation.
+  static String aggregateEntryId(String enrollmentId) =>
+      'outbox-enr-$enrollmentId';
+
   final Database _db;
 
   const EnrollmentDraftDao(this._db);
+
+  static const _identityColumns = [
+    'sync_status',
+    'first_name',
+    'last_name',
+    'surname',
+    'date_of_birth',
+  ];
+
+  static bool _identityChanged(
+    Map<String, Object?> row,
+    StudentLocalModel next,
+  ) =>
+      row['sync_status'] == SyncState.draft.dbValue &&
+      (row['first_name'] != next.firstName ||
+          row['last_name'] != next.lastName ||
+          row['surname'] != next.surname ||
+          row['date_of_birth'] != next.dateOfBirth);
 
   /// Écrit la ligne élève de l'étape Identité en état **DRAFT** — sémantique
   /// **préservante** : si la ligne DRAFT existe déjà (ré-entrée sur l'étape, ou
@@ -33,7 +56,7 @@ class EnrollmentDraftDao {
       }
       final existing = await txn.query(
         'students',
-        columns: ['sync_status'],
+        columns: _identityColumns,
         where: 'id = ?',
         whereArgs: [student.id],
         limit: 1,
@@ -42,6 +65,16 @@ class EnrollmentDraftDao {
         final map = student.toMap()..['sync_status'] = SyncState.draft.dbValue;
         await txn.insert('students', map);
         return;
+      }
+      // « Ce n'est pas le même élève » valait pour l'identité vue dans la
+      // fenêtre des doublons : une autre identité doit être revue.
+      if (_identityChanged(existing.single, student)) {
+        await txn.update(
+          'enrollments',
+          {'confirmed_not_duplicate': 0},
+          where: 'student_id = ? AND sync_status = ?',
+          whereArgs: [student.id, SyncState.draft.dbValue],
+        );
       }
       await txn.update(
         'students',
@@ -155,6 +188,13 @@ class EnrollmentDraftDao {
     required int nowMs,
   }) => _db.transaction(
     (txn) => _markStageIn(txn, stage, nowMs: nowMs, enrollmentId: enrollmentId),
+  );
+
+  /// v2.2 (contrat §4c) : la secrétaire a écarté les élèves proches.
+  Future<void> markNotDuplicate(String enrollmentId) => _db.rawUpdate(
+    'UPDATE enrollments SET confirmed_not_duplicate = 1 '
+    'WHERE id = ? AND sync_status = ?',
+    [enrollmentId, SyncState.draft.dbValue],
   );
 
   /// Pose la dernière étape enregistrée d'un brouillon et, la première fois,
@@ -536,7 +576,7 @@ class EnrollmentDraftDao {
         student: student,
         parents: parents,
         emitDocument: emitDocument,
-        outboxEntryId: 'outbox-enr-$enrollmentId',
+        outboxEntryId: aggregateEntryId(enrollmentId),
         schoolId: schoolId,
         authorId: authorId,
         nowMs: nowMs,

@@ -85,27 +85,26 @@ void main() {
           AssistantForm(identity: id),
         );
 
-    test('sans date ni case cochée, la date manque', () {
-      expect(issuesOf(named), contains(AssistantIssue.dateOfBirth));
+    test('v2.2 (R2) : seuls nom, post-nom et sexe bloquent', () {
+      expect(issuesOf(const AssistantIdentity()), [
+        AssistantIssue.lastName,
+        AssistantIssue.surname,
+        AssistantIssue.gender,
+      ]);
     });
 
-    test('« date inconnue » cochée, l’étape passe', () {
+    test('v2.2 (R2) : sans date, lieu ni nationalité, l’étape passe', () {
       expect(
-        issuesOf(named.copyWith(birthDateUnknown: true)),
-        isNot(contains(AssistantIssue.dateOfBirth)),
+        issuesOf(named.copyWith(birthPlace: '', nationality: () => null)),
+        isEmpty,
       );
-    });
-
-    test('« lieu inconnu » coché, le lieu ne manque plus', () {
-      final noPlace = named.copyWith(birthPlace: '', birthDateUnknown: true);
-      expect(issuesOf(noPlace), contains(AssistantIssue.birthPlace));
-      expect(issuesOf(noPlace.copyWith(birthPlaceUnknown: true)), isEmpty);
     });
   });
 
   test('un lieu vide rangé sur la tablette est un manque BIRTH_PLACE', () {
     final gaps = DossierCompleteness.missing(
       const DossierCompletenessInput(
+        nationality: 'Congolaise (R.D. Congo)',
         firstName: 'Amina',
         dateOfBirth: '2015-04-02',
         birthPlace: '',
@@ -123,6 +122,7 @@ void main() {
   test('une date vide rangée sur la tablette est un manque BIRTH_DATE', () {
     final gaps = DossierCompleteness.missing(
       const DossierCompletenessInput(
+        nationality: 'Congolaise (R.D. Congo)',
         firstName: 'Amina',
         dateOfBirth: '',
         birthPlace: 'Kinshasa',

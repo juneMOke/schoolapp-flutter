@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/enrollment_fee_summary.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/fees/assistant_fee_cards.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_bold_text.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le rappel des frais sous les cartes de Vérifier, montants en gras.
@@ -61,7 +62,7 @@ class AssistantReviewFeesStrip extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text.rich(
-              _boldParts(
+              assistantBoldParts(
                 l10n.asstReviewFees(due, year, (cycle ?? '').toLowerCase()),
                 [due, year],
               ),
@@ -84,30 +85,4 @@ class AssistantReviewFeesStrip extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Le texte, avec [strong] en gras là où ils apparaissent (les montants).
-TextSpan _boldParts(String text, List<String> strong) {
-  final spans = <TextSpan>[];
-  var rest = text;
-  while (rest.isNotEmpty) {
-    final hits = [
-      for (final s in strong)
-        if (s.isNotEmpty && rest.contains(s)) (rest.indexOf(s), s),
-    ]..sort((a, b) => a.$1.compareTo(b.$1));
-    if (hits.isEmpty) {
-      spans.add(TextSpan(text: rest));
-      break;
-    }
-    final (at, hit) = hits.first;
-    if (at > 0) spans.add(TextSpan(text: rest.substring(0, at)));
-    spans.add(
-      TextSpan(
-        text: hit,
-        style: const TextStyle(fontWeight: FontWeight.w700),
-      ),
-    );
-    rest = rest.substring(at + hit.length);
-  }
-  return TextSpan(children: spans);
 }

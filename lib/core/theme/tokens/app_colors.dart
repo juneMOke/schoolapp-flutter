@@ -1292,6 +1292,18 @@ class AppColors {
   static const asstCardHoverShadow = Color(0x24152A3A);
   static const asstStepAttachments = Color(0xFF6E5A4A);
   static const asstStepFees = Color(0xFFB8892E);
+
+  /// Étape Pièces (maquette v2.2) : carte, filet, bouton et fichier ajouté.
+  /// Contour d'un bouton second discret ([EteeloButton.outline]).
+  static const outlineQuiet = Color(0xFFC3D0D8);
+
+  /// Vérifier : fond d'une carte « à compléter ».
+  static const asstReviewPending = Color(0xFFFFFDF5);
+  static const asstDocFill = Color(0xFFFCFEFD);
+  static const asstDocBorder = Color(0xFFE0EAEA);
+  static const asstDocButtonBorder = Color(0xFFD3DEE4);
+  static const asstDocChipFill = Color(0xFFF0F9F4);
+  static const asstDocChipBorder = Color(0xFFD5E6DC);
   static const asstStepReview = terreCuite;
 
   /// Une étape franchie : pastille pleine et libellé.

@@ -190,7 +190,7 @@ class _Line extends StatelessWidget {
               label,
               style: AppTypography.bodyMedium.copyWith(
                 color: AppColors.textPrimary,
-                fontWeight: enrollmentFee ? FontWeight.w700 : null,
+                fontWeight: enrollmentFee ? FontWeight.w700 : FontWeight.w500,
               ),
             ),
           ),
@@ -208,10 +208,18 @@ class _Line extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.lg),
           ],
-          Text(
-            amount,
-            style: AppTypography.labelLarge.copyWith(
-              color: AppColors.textPrimary,
+          // Colonne de largeur plancher : les barres restent alignées.
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              minWidth: compact ? 0 : AppDimensions.asstFeeAmountMin,
+            ),
+            child: Text(
+              amount,
+              textAlign: TextAlign.end,
+              style: AppTypography.labelLarge.copyWith(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -227,8 +235,9 @@ class _KpiValue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTypography.headlineMedium.copyWith(
-      color: AppColors.textPrimary,
+    final style = AppTypography.headlineLarge.copyWith(
+      fontFamily: AppTypography.labelLarge.fontFamily,
+      color: AppColors.bleuProfond,
       fontWeight: FontWeight.w800,
     );
     if (amounts.length != 1) return Text(formatMoneys(amounts), style: style);

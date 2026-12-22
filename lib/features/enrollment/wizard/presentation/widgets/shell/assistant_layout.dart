@@ -4,10 +4,11 @@ import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/step_page_card.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_card.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_pattern_background.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_transition.dart';
 
 /// Les paliers de l'assistant (§04.2), mesurés sur l'écran entier.
@@ -38,7 +39,7 @@ class AssistantLayoutMode {
 /// aperçu), pied fixe.
 class AssistantLayout extends StatelessWidget {
   final AssistantLayoutMode mode;
-  final AssistantStep step;
+  final AssistantScreen step;
   final Widget stepper;
   final Widget stepBody;
   final Widget? issueBanner;
@@ -65,15 +66,14 @@ class AssistantLayout extends StatelessWidget {
     final card = AssistantStepTransition(
       step: step,
       announcement: l10n.asstStepEyebrow(step.number, step.label(l10n)),
-      child: StepPageCard(
+      child: AssistantStepCard(
         key: ValueKey(step),
-        uppercaseEyebrow: false,
         eyebrow: step.optional
             ? l10n.asstStepEyebrowOptional(step.number, step.label(l10n))
             : l10n.asstStepEyebrow(step.number, step.label(l10n)),
         title: step.title(l10n),
         subtitle: step.help(l10n),
-        accentColor: step.tone,
+        tone: step.tone,
         icon: step.icon,
         child: WizardFieldsGridScope(
           threeColumnMin: AppBreakpoints.asstFormGridThreeColMin,
@@ -93,7 +93,9 @@ class AssistantLayout extends StatelessWidget {
     );
     final Widget body;
     if (mode.side) {
-      body = Center(
+      // En haut, jamais centré : une carte courte ne flotte pas à mi-page.
+      body = Align(
+        alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: const BoxConstraints(
             maxWidth: AppDimensions.asstContentMaxWidth,
@@ -105,14 +107,14 @@ class AssistantLayout extends StatelessWidget {
                 child: _StepScroll(
                   step: step,
                   padding: EdgeInsets.fromLTRB(pad, pad, AppSpacing.lg, pad),
-                  child: cardColumn,
+                  child: _tabOrder(2, cardColumn),
                 ),
               ),
               SizedBox(
-                width: AppDimensions.asstPreviewWidth,
+                width: AppDimensions.asstPreviewWidth + pad,
                 child: SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(0, pad, pad, pad),
-                  child: sidePreview,
+                  child: _tabOrder(4, sidePreview),
                 ),
               ),
             ],
@@ -123,54 +125,65 @@ class AssistantLayout extends StatelessWidget {
       body = _StepScroll(
         step: step,
         padding: EdgeInsets.all(pad),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppDimensions.asstCardMaxWidth,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (!mode.low) ...[
-                  bannerPreview,
-                  const SizedBox(height: AppSpacing.md),
+        child: _tabOrder(
+          2,
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppDimensions.asstCardMaxWidth,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (!mode.low) ...[
+                    bannerPreview,
+                    const SizedBox(height: AppSpacing.md),
+                  ],
+                  cardColumn,
                 ],
-                cardColumn,
-              ],
+              ),
             ),
           ),
         ),
       );
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        DecoratedBox(
-          decoration: const BoxDecoration(
-            color: AppColors.surfaceRaised,
-            border: Border(bottom: BorderSide(color: AppColors.border)),
-          ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: AppSpacing.sm,
-              vertical: mode.low ? 0 : AppSpacing.sm,
+    return FocusTraversalGroup(
+      policy: OrderedTraversalPolicy(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          DecoratedBox(
+            decoration: const BoxDecoration(
+              color: AppColors.surfaceRaised,
+              border: Border(bottom: BorderSide(color: AppColors.border)),
             ),
-            child: stepper,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: mode.low ? 0 : AppSpacing.sm,
+              ),
+              child: _tabOrder(1, stepper),
+            ),
           ),
-        ),
-        Expanded(
-          child: ColoredBox(color: AppColors.surface, child: body),
-        ),
-        footer,
-      ],
+          Expanded(child: AssistantPatternBackground(child: body)),
+          _tabOrder(3, footer),
+        ],
+      ),
     );
   }
+
+  /// Tab : la frise, la saisie en entier, le pied (« Continuer »), puis
+  /// l'aperçu. Lu à l'écran, il sautait d'un champ à l'aperçu voisin.
+  static Widget _tabOrder(double rank, Widget child) => FocusTraversalOrder(
+    order: NumericFocusOrder(rank),
+    child: FocusTraversalGroup(child: child),
+  );
 }
 
 /// Chaque étape repart du haut (sinon la suivante s'ouvre à la hauteur où
 /// l'on avait laissé la précédente).
 class _StepScroll extends StatefulWidget {
-  final AssistantStep step;
+  final AssistantScreen step;
   final EdgeInsetsGeometry padding;
   final Widget child;
 

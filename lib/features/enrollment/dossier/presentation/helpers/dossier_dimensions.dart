@@ -10,6 +10,19 @@ abstract final class PdDim {
   /// Colonne latérale (À compléter · actions · historique), dès 976 (Q10).
   static const double sideWidth = 320;
 
+  // ── Dossier en fenêtre (spec v2.2, R15, M8) ───────────────────────────
+  /// La fenêtre : 1 180 dp au plus, coins arrondis, marges autour.
+  static const double windowMaxWidth = 1180;
+  static const double windowRadius = 20;
+  static const double windowMargin = 24;
+  static const double windowMarginPhone = 12;
+
+  /// La fenêtre monte de 18 dp en paraissant.
+  static const double windowRise = 18;
+
+  /// Flou du voile posé sur l'écran du dessous.
+  static const double windowVeilBlur = 6;
+
   /// Écart entre deux blocs de la page.
   static const double blockGap = 16;
 

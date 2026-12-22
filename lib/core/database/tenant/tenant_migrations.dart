@@ -358,6 +358,18 @@ Future<void> migrateTenantDatabase(
   if (upTo(203)) {
     await _dossierV2(db);
   }
+  // v204-v205 : réservés à Finances v2 (voir AppConstants).
+  if (upTo(206)) {
+    // Première inscription v2.2 (contrat §4c) : la secrétaire a écarté les
+    // élèves proches ; poussé en `student.confirmedNotDuplicate`. Locale
+    // jusqu'au push, faux pour toute ligne déjà là.
+    await _addColumnIfTable(
+      db,
+      'enrollments',
+      'confirmed_not_duplicate',
+      type: 'INTEGER NOT NULL DEFAULT 0',
+    );
+  }
 }
 
 /// v203 — Dossier d'un élève v2 (contrat `INSCRIPTION_DOSSIER_V2`) : la

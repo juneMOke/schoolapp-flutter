@@ -34,6 +34,15 @@ class EteeloCardDialog extends StatelessWidget {
   final Widget? leading;
   final bool uppercaseEyebrow;
 
+  /// Le titre sur plusieurs lignes au téléphone plutôt que coupé (opt-in).
+  final int titleMaxLines;
+
+  /// Voir [EteeloDialogActions.spread] ; désactivé par défaut.
+  final bool spreadActions;
+
+  /// Voir [EteeloDialogDarkHeader.bottom] ; absent par défaut.
+  final Widget? headerBottom;
+
   const EteeloCardDialog({
     super.key,
     required this.eyebrow,
@@ -45,6 +54,9 @@ class EteeloCardDialog extends StatelessWidget {
     this.maxWidth = AppDimensions.formDialogMaxWidth,
     this.leading,
     this.uppercaseEyebrow = true,
+    this.titleMaxLines = 1,
+    this.spreadActions = false,
+    this.headerBottom,
   });
 
   /// Ouvre [dialog] ; rend la valeur passée à `Navigator.pop`.
@@ -65,13 +77,15 @@ class EteeloCardDialog extends StatelessWidget {
           title: title,
           leading: leading,
           uppercaseEyebrow: uppercaseEyebrow,
+          titleMaxLines: titleMaxLines,
+          bottom: headerBottom,
           onClose: onClose ?? () => Navigator.of(context).pop(),
         ),
         bodyPadding: const EdgeInsets.all(AppSpacing.lg),
         body: body,
         footer: [
           const Divider(height: 1),
-          EteeloDialogActions(actions: actions),
+          EteeloDialogActions(actions: actions, spread: spreadActions),
         ],
       ),
     ),

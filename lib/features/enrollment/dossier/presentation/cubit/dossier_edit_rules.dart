@@ -29,20 +29,24 @@ abstract final class DossierEditRules {
     DossierSection.guardians,
   };
 
-  /// La saisie de départ, reprise du dossier comme dans l'assistant ; une
-  /// première scolarisation rangée devient « C'est sa première école ».
+  /// La saisie de départ, reprise du dossier comme dans l'assistant : une
+  /// première scolarisation rangée devient « Première scolarisation », un
+  /// ancien élève « Déjà chez nous ».
   static AssistantForm formOf(DossierView view) {
     final form = AssistantFormMapper.formOf(
       view.detail,
       fallbackYearId: view.detail.enrollment.academicYearId,
     );
-    return view.firstSchooling &&
-            form.previousYear.schooling != PreviousSchooling.elsewhere
-        ? form.copyWith(
-            previousYear: const AssistantPreviousYear(
-              schooling: PreviousSchooling.firstSchool,
-            ),
-          )
+    if (view.firstSchooling &&
+        form.previousYear.schooling != PreviousSchooling.elsewhere) {
+      return form.copyWith(
+        previousYear: const AssistantPreviousYear(
+          schooling: PreviousSchooling.firstSchool,
+        ),
+      );
+    }
+    return view.detail.enrollment.formerStudent
+        ? AssistantFormMapper.asOurs(form)
         : form;
   }
 
@@ -90,10 +94,15 @@ abstract final class DossierEditRules {
       );
       switch (s) {
         case DossierSection.identity:
-          final issues = AssistantValidation.issuesOf(
-            AssistantStep.identity,
-            form,
-          );
+          // A14 : seuls nom, post-nom et sexe bloquent ; l'état civil
+          // manquant met le dossier « à compléter », sans refuser.
+          final issues = [
+            for (final issue in AssistantValidation.issuesOf(
+              AssistantStep.identity,
+              form,
+            ))
+              if (_blockingIdentity.contains(issue)) issue,
+          ];
           if (issues.isNotEmpty) {
             return DossierEditError(
               section: s,
@@ -102,8 +111,9 @@ abstract final class DossierEditRules {
             );
           }
         case DossierSection.schooling:
-          // « Première école » vide les champs : la moyenne n'y compte plus.
-          if (state.previousYear.schooling == PreviousSchooling.elsewhere &&
+          // « Première scolarisation » vide les champs : la moyenne n'y
+          // compte plus.
+          if (state.previousYear.schooling.carriesDetails &&
               AssistantValidation.issuesOf(
                 AssistantStep.previousYear,
                 form,
@@ -146,10 +156,13 @@ abstract final class DossierEditRules {
     }
     if (failure is ValidationFailure &&
         sent.contains(DossierSection.identity)) {
-      final issues = AssistantValidation.issuesOf(
-        AssistantStep.identity,
-        AssistantForm(identity: state.identity),
-      );
+      final issues = [
+        for (final issue in AssistantValidation.issuesOf(
+          AssistantStep.identity,
+          AssistantForm(identity: state.identity),
+        ))
+          if (_blockingIdentity.contains(issue)) issue,
+      ];
       if (issues.isNotEmpty) {
         return DossierEditError(
           section: DossierSection.identity,
@@ -178,6 +191,13 @@ abstract final class DossierEditRules {
 
   static bool _same(List<Object?> a, List<Object?> b) => listEquals(a, b);
 
+  /// Ce qui refuse l'enregistrement de l'identité (R16, A14).
+  static const _blockingIdentity = {
+    AssistantIssue.lastName,
+    AssistantIssue.surname,
+    AssistantIssue.gender,
+  };
+
   static List<Object?> _identityKey(AssistantIdentity i) => [
     i.lastName.trim(),
     i.surname.trim(),
@@ -186,7 +206,6 @@ abstract final class DossierEditRules {
     i.birthPlace.trim(),
     _blank(i.nationality),
     i.gender,
-    i.formerStudent,
   ];
 
   static List<Object?> _addressKey(AssistantAddress a) => [

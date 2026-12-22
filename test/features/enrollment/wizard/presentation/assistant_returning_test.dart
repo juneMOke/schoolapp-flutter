@@ -13,6 +13,8 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/entities/e
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_detail.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_student.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/reenrollment_candidate.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/reenrollment_search_result.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_offline_repository.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
@@ -139,6 +141,12 @@ void main() {
       () => finance.getFeeTariffsForYear(any()),
     ).thenAnswer((_) async => const Right([]));
     when(
+      () => repo.getDraftDetail(any()),
+    ).thenAnswer((_) async => const Left(StorageFailure('absent')));
+    when(
+      () => repo.markNotDuplicate(any()),
+    ).thenAnswer((_) async => const Right(unit));
+    when(
       () => writer.write(
         target: any(named: 'target'),
         form: any(named: 'form'),
@@ -149,8 +157,9 @@ void main() {
       () => port.discard(
         enrollmentId: any(named: 'enrollmentId'),
         studentId: any(named: 'studentId'),
+        attachedStudentId: any(named: 'attachedStudentId'),
       ),
-    ).thenAnswer((_) async => true);
+    ).thenAnswer((_) async => false);
     when(() => port.reactivate(any())).thenAnswer((_) async => const Right(1));
   });
 
@@ -229,6 +238,8 @@ void main() {
       async.elapse(const Duration(seconds: 1));
       expect(cubit.state.returning.candidate, isNull);
       expect(cubit.state.returning.dismissed, {'old'});
+      // Le geste est retenu sur le brouillon, comme dans la fenêtre.
+      verify(() => repo.markNotDuplicate('e1')).called(1);
     });
   });
 
@@ -253,10 +264,35 @@ void main() {
         expect(t.enrollmentType, 'RE_ENROLLMENT');
         expect(t.matriculationNumber, 'GO-25-0042');
         expect(t.reopenEnrollmentId, isNull);
-        verify(() => port.discard(studentId: 's1')).called(1);
+        verify(
+          () => port.discard(studentId: 's1', attachedStudentId: 'old'),
+        ).called(1);
       });
     },
   );
+
+  test('rattaché après une photo : la ligne verte dit qu elle est retirée', () {
+    fakeAsync((async) {
+      when(
+        () => port.discard(
+          enrollmentId: any(named: 'enrollmentId'),
+          studentId: any(named: 'studentId'),
+          attachedStudentId: any(named: 'attachedStudentId'),
+        ),
+      ).thenAnswer((_) async => true);
+      found([_candidate(ReturnPath.reenroll)]);
+      final cubit = build();
+      cubit.start(const AssistantLaunch(), _year);
+      async.flushMicrotasks();
+      cubit.updateIdentity(_typed);
+      async.elapse(const Duration(seconds: 1));
+      cubit.attachReturning();
+      async.flushMicrotasks();
+      expect(cubit.state.returning.attached?.filesDropped, isTrue);
+      // Les tuteurs ont pu suivre : relus sur le dossier.
+      verify(() => repo.getDraftDetail('e1')).called(greaterThan(0));
+    });
+  });
 
   test('REACTIVATE : son dossier de l année, classe figée, réactivé à la '
       'confirmation', () {
@@ -282,7 +318,13 @@ void main() {
       expect(cubit.state.studentId, 'old');
       expect(cubit.state.form.target.levelId, 'p2');
       expect(cubit.state.returning.attached?.targetFrozen, isTrue);
-      verify(() => port.discard(enrollmentId: 'e1', studentId: 's1')).called(1);
+      verify(
+        () => port.discard(
+          enrollmentId: 'e1',
+          studentId: 's1',
+          attachedStudentId: any(named: 'attachedStudentId'),
+        ),
+      ).called(1);
       final t = lastTarget();
       expect(t.reopenEnrollmentId, 'eOld');
       expect(t.enrollmentDate, '2026-09-01');
@@ -319,6 +361,7 @@ void main() {
         () => port.discard(
           enrollmentId: any(named: 'enrollmentId'),
           studentId: any(named: 'studentId'),
+          attachedStudentId: any(named: 'attachedStudentId'),
         ),
       );
     });
@@ -341,6 +384,116 @@ void main() {
           firstName: any(named: 'firstName'),
         ),
       );
+    });
+  });
+
+  test('R6 : un élève de la cohorte déjà réinscrit n est pas rattaché', () {
+    fakeAsync((async) {
+      when(() => repo.searchReenrollmentCohort()).thenAnswer(
+        (_) async => const Right(
+          ReenrollmentSearchResult(
+            candidates: [
+              ReenrollmentCandidate(
+                studentId: 'old',
+                matriculationNumber: 'GO-25-0042',
+                firstName: 'Espérance',
+                lastName: 'TSHIMANGA',
+                surname: 'MBOMBO',
+                gender: '',
+                dateOfBirth: '',
+                previousSchoolLevelId: 'p2',
+                reenrolledEnrollmentId: 'eNew',
+              ),
+            ],
+            localDossiers: [],
+          ),
+        ),
+      );
+      final cubit = build();
+      cubit.start(const AssistantLaunch(), _year);
+      async.flushMicrotasks();
+      bool? attached;
+      cubit.attachCohortStudent('old').then((v) => attached = v);
+      async.flushMicrotasks();
+      expect(attached, isFalse);
+      expect(cubit.state.returning.attached, isNull);
+    });
+  });
+
+  test('R8 : une date et un sexe absents du dossier N-1 gardent la saisie', () {
+    fakeAsync((async) {
+      online = false;
+      final cubit = build();
+      cubit.start(const AssistantLaunch(), _year);
+      async.flushMicrotasks();
+      cubit.updateIdentity(
+        _typed.copyWith(
+          dateOfBirth: () => '2013-09-10',
+          gender: () => 'FEMALE',
+        ),
+      );
+      async.elapse(const Duration(seconds: 1));
+      cubit.attachFromCohort(
+        const ReenrollmentCandidate(
+          studentId: 'old',
+          matriculationNumber: 'GO-25-0042',
+          firstName: 'Espérance',
+          lastName: 'TSHIMANGA',
+          surname: 'MBOMBO',
+          gender: '',
+          dateOfBirth: '',
+          previousSchoolLevelId: 'p2',
+        ),
+      );
+      async.flushMicrotasks();
+      expect(cubit.state.form.identity.dateOfBirth, '2013-09-10');
+      expect(cubit.state.form.identity.gender, 'FEMALE');
+    });
+  });
+
+  test('R8 « Déjà chez nous » : rattaché depuis la cohorte N-1, année '
+      'précédente remplie, élève provisoire abandonné', () {
+    fakeAsync((async) {
+      online = false;
+      final cubit = build();
+      cubit.start(const AssistantLaunch(), _year);
+      async.flushMicrotasks();
+      cubit.updateIdentity(_typed);
+      async.elapse(const Duration(seconds: 1));
+      cubit.attachFromCohort(
+        const ReenrollmentCandidate(
+          studentId: 'old',
+          matriculationNumber: 'GO-25-0042',
+          firstName: 'Espérance',
+          lastName: 'TSHIMANGA',
+          surname: 'MBOMBO',
+          gender: 'FEMALE',
+          dateOfBirth: '2013-09-10',
+          previousSchoolLevelId: 'p2',
+          previousSchoolLevelName: '2e',
+          previousSchoolLevelGroupName: 'Primaire',
+          previousSchoolName: 'C.S. Eteelo',
+          outcome: 'REPEATING',
+        ),
+      );
+      async.flushMicrotasks();
+      expect(cubit.state.studentId, 'old');
+      final p = cubit.state.form.previousYear;
+      expect(p.schooling, PreviousSchooling.ourSchool);
+      expect(p.schoolName, 'C.S. Eteelo');
+      expect(p.academicYear, '2025-2026');
+      expect(p.levelGroupId, 'pri');
+      expect(p.levelId, 'p2');
+      expect(p.validated, isFalse);
+      // Il redouble : la classe proposée reste la sienne.
+      expect(cubit.state.form.target.levelId, 'p2');
+      final t = lastTarget();
+      expect(t.studentId, 'old');
+      expect(t.enrollmentType, 'RE_ENROLLMENT');
+      expect(t.matriculationNumber, 'GO-25-0042');
+      verify(
+        () => port.discard(studentId: 's1', attachedStudentId: 'old'),
+      ).called(1);
     });
   });
 }

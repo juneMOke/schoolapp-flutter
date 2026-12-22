@@ -23,6 +23,10 @@ class KnownStudentIdentity extends Equatable {
   final DateTime? suspendedAt;
   final String? classroomName;
 
+  /// v2.2 : de quoi comparer « Dossier existant / Votre saisie » et choisir
+  /// le geste (brouillon ou inscrit). `null` pour la cohorte N-1.
+  final KnownDossierDetails? details;
+
   const KnownStudentIdentity({
     required this.studentId,
     required this.identity,
@@ -30,6 +34,7 @@ class KnownStudentIdentity extends Equatable {
     this.enrollmentId,
     this.suspendedAt,
     this.classroomName,
+    this.details,
   });
 
   @override
@@ -40,5 +45,48 @@ class KnownStudentIdentity extends Equatable {
     source,
     suspendedAt,
     classroomName,
+    details,
+  ];
+}
+
+/// Ce que dit le dossier de l'année d'un élève retrouvé (v2.2, R6).
+class KnownDossierDetails extends Equatable {
+  /// Brouillon pas encore confirmé (`sync_status = DRAFT`).
+  final bool isDraft;
+  final String? matriculationNumber;
+
+  /// `MALE` | `FEMALE` | `OTHER`.
+  final String? gender;
+  final String? birthPlace;
+  final String? levelName;
+  final String? levelGroupName;
+
+  /// `yyyy-MM-dd`.
+  final String? enrollmentDate;
+
+  /// « ILUNGA NSIMBA Joseph · +243 … », le premier tuteur.
+  final String? guardianLine;
+
+  const KnownDossierDetails({
+    required this.isDraft,
+    this.matriculationNumber,
+    this.gender,
+    this.birthPlace,
+    this.levelName,
+    this.levelGroupName,
+    this.enrollmentDate,
+    this.guardianLine,
+  });
+
+  @override
+  List<Object?> get props => [
+    isDraft,
+    matriculationNumber,
+    gender,
+    birthPlace,
+    levelName,
+    levelGroupName,
+    enrollmentDate,
+    guardianLine,
   ];
 }

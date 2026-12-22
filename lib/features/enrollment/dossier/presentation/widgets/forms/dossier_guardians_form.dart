@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/relationship_type.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_detail.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_parent.dart';
@@ -80,17 +82,21 @@ class _DossierGuardiansFormState extends State<DossierGuardiansForm> {
     value: _flow,
     child: BlocListener<EnrollmentStepperFlowBloc, EnrollmentStepperFlowState>(
       listener: (_, flow) => _onFlow(flow),
-      child: GuardianInfoStep(
-        key: _step,
-        parentDetails: _initial,
-        studentId: widget.detail.student.id,
-        enrollmentId: widget.detail.enrollment.id,
-        showInlineSaveButton: false,
-        flowStepIndex: DossierGuardiansForm._flowIndex,
-        stepController: _controller,
-        startWithBlankGuardian: true,
-        onDraftsSubmitted: _cubit.guardiansSubmitted,
-        allowRemoval: false,
+      child: WizardFieldsGridScope(
+        threeColumnMin: AppBreakpoints.asstFormGridThreeColMin,
+        child: GuardianInfoStep(
+          key: _step,
+          parentDetails: _initial,
+          studentId: widget.detail.student.id,
+          enrollmentId: widget.detail.enrollment.id,
+          showInlineSaveButton: false,
+          flowStepIndex: DossierGuardiansForm._flowIndex,
+          stepController: _controller,
+          startWithBlankGuardian: true,
+          onDraftsSubmitted: _cubit.guardiansSubmitted,
+          allowRemoval: false,
+          numbered: true,
+        ),
       ),
     ),
   );

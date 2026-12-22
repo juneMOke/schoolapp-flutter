@@ -21,11 +21,13 @@ class _ReturningCandidatesApi implements ReturningCandidatesApi {
 
   @override
   Future<List<ReturningCandidateModel>> find(
+    Map<String, dynamic> extras,
     String lastName,
     String surname,
     String? firstName,
   ) async {
     final _extra = <String, dynamic>{};
+    _extra.addAll(extras);
     final queryParameters = <String, dynamic>{
       r'lastName': lastName,
       r'surname': surname,

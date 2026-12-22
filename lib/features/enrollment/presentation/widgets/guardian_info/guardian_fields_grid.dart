@@ -8,6 +8,7 @@ import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/relationship_type.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/relationship_label.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 class GuardianFieldsGrid extends StatelessWidget {
@@ -38,6 +39,10 @@ class GuardianFieldsGrid extends StatelessWidget {
   /// statut "principal" restent éditables (propres à CET élève).
   final bool identityReadOnly;
 
+  /// E-mail et lien de parenté avant les téléphones, sans filet (assistant
+  /// v2.2). Faux par défaut.
+  final bool phonesLast;
+
   const GuardianFieldsGrid({
     super.key,
     required this.firstNameController,
@@ -53,25 +58,18 @@ class GuardianFieldsGrid extends StatelessWidget {
     this.isEmergencyContact = false,
     this.onEmergencyContactChanged,
     this.identityReadOnly = false,
+    this.phonesLast = false,
   });
-
-  String _relationshipLabel(BuildContext context, RelationshipType type) {
-    final l10n = AppLocalizations.of(context)!;
-    return switch (type) {
-      RelationshipType.father => l10n.relationshipFather,
-      RelationshipType.mother => l10n.relationshipMother,
-      RelationshipType.guardian => l10n.relationshipGuardian,
-      RelationshipType.uncle => l10n.relationshipUncle,
-      RelationshipType.aunt => l10n.relationshipAunt,
-      RelationshipType.grandparent => l10n.relationshipGrandparent,
-      RelationshipType.other => l10n.relationshipOther,
-    };
-  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+
+    // L'étape entière est « facultative » dans l'assistant : pas de rappel
+    // sur chaque champ.
+    String opt(String label) =>
+        phonesLast ? label : l10n.optionalFieldLabel(label);
 
     return WizardFieldsGrid(
       fields: [
@@ -109,7 +107,7 @@ class GuardianFieldsGrid extends StatelessWidget {
         ),
         WizardGridField(
           EteeloTextInput(
-            label: l10n.optionalFieldLabel(l10n.surname),
+            label: opt(l10n.surname),
             capitalization: EteeloTextCapitalization.upper,
             controller: surnameController,
             readOnly: !isEditable || identityReadOnly,
@@ -118,35 +116,40 @@ class GuardianFieldsGrid extends StatelessWidget {
         WizardGridField(
           EteeloTextInput(
             // Facultatif (recette 2026-12-01), comme celui de l'élève.
-            label: l10n.optionalFieldLabel(l10n.firstName),
+            label: opt(l10n.firstName),
             capitalization: EteeloTextCapitalization.upper,
             controller: firstNameController,
             readOnly: !isEditable || identityReadOnly,
           ),
         ),
         // R11 : jusqu'à trois numéros, dont un principal (bloc dédié).
-        WizardGridField(phonesField, fullWidth: true),
+        if (!phonesLast) WizardGridField(phonesField, fullWidth: true),
         WizardGridField(
           EteeloTextInput(
-            label: l10n.emailLabel,
+            label: phonesLast ? l10n.guardianEmailShort : l10n.emailLabel,
             controller: emailController,
             keyboardType: EteeloTextInputType.email,
             readOnly: !isEditable || identityReadOnly,
-            placeholder: l10n.emailLabelHelp,
+            placeholder: phonesLast
+                ? l10n.guardianEmailExample
+                : l10n.emailLabelHelp,
             inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
           ),
         ),
-        WizardGridField(
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: AppColors.border.withValues(alpha: 0.7),
+        if (!phonesLast)
+          WizardGridField(
+            Divider(
+              height: 1,
+              thickness: 1,
+              color: AppColors.border.withValues(alpha: 0.7),
+            ),
+            fullWidth: true,
           ),
-          fullWidth: true,
-        ),
         WizardGridField(
           EteeloSelectInput<RelationshipType>(
-            label: l10n.guardianRelationshipLabel,
+            label: phonesLast
+                ? l10n.guardianKinship
+                : l10n.guardianRelationshipLabel,
             required: true,
             enabled: isEditable,
             readOnly: !isEditable,
@@ -156,7 +159,7 @@ class GuardianFieldsGrid extends StatelessWidget {
                 .map(
                   (type) => EteeloSelectItem<RelationshipType>(
                     value: type,
-                    label: _relationshipLabel(context, type),
+                    label: relationshipLabel(l10n, type),
                   ),
                 )
                 .toList(growable: false),
@@ -166,6 +169,7 @@ class GuardianFieldsGrid extends StatelessWidget {
             },
           ),
         ),
+        if (phonesLast) WizardGridField(phonesField, fullWidth: true),
         WizardGridField(
           Row(
             children: [

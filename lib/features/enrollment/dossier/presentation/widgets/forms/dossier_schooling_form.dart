@@ -8,16 +8,20 @@ import 'package:school_app_flutter/features/academic_year/presentation/bloc/acad
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/cubit/dossier_edit_state.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_facts.dart';
-import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/forms/dossier_previous_fields.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_schooling_boxes.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_choice_card.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/level_proposal.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_cohort_parts.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_previous_fields.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/previous/assistant_schooling_cards.dart';
+import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Section 3 en modification : l'an dernier, comme à l'étape de
-/// l'assistant (« Il était dans une autre école » / « C'est sa première
-/// école », puis ses champs). La classe demandée reste en lecture : elle se
+/// l'assistant (« Déjà chez nous », « Dans une autre école », « Première
+/// scolarisation », puis ses champs). La classe demandée reste en lecture : elle se
 /// change par « Changer de classe » (Q7), qui recalcule le barème.
 class DossierSchoolingForm extends StatefulWidget {
   final DossierFacts facts;
@@ -31,7 +35,12 @@ class DossierSchoolingForm extends StatefulWidget {
 class _DossierSchoolingFormState extends State<DossierSchoolingForm> {
   late final DossierEditCubit _cubit = context.read<DossierEditCubit>();
   late final AssistantPreviousYear _initial = _cubit.state.previousYear;
-  late final _school = TextEditingController(text: _initial.schoolName);
+  // Le nom d'une AUTRE école : le nôtre ne passe jamais par ce champ.
+  late final _school = TextEditingController(
+    text: _initial.schooling == PreviousSchooling.ourSchool
+        ? ''
+        : _initial.schoolName,
+  );
   late final _rate = TextEditingController(text: _fmtRate(_initial.rate));
   late final _rank = TextEditingController(
     text: _initial.rank?.toString() ?? '',
@@ -60,6 +69,26 @@ class _DossierSchoolingFormState extends State<DossierSchoolingForm> {
 
   AssistantPreviousYear get _p => _cubit.state.previousYear;
 
+  /// Une réinscription est « déjà chez nous » par nature : le choix ne se
+  /// défait pas, seuls les renseignements de l'année se corrigent.
+  bool get _locked =>
+      _initial.schooling == PreviousSchooling.ourSchool &&
+      widget.facts.view.detail.enrollment.enrollmentType ==
+          EnrollmentType.reEnrollment;
+
+  /// Un choix emporte son école : la nôtre pour « Déjà chez nous », celle
+  /// saisie sinon. Revenir au choix du dossier lui rend son nom rangé.
+  void _choose(PreviousSchooling value) => _cubit.updatePreviousYear(
+    _p.copyWith(
+      schooling: value,
+      schoolName: value != PreviousSchooling.ourSchool
+          ? _school.text
+          : _initial.schooling == value
+          ? _initial.schoolName
+          : context.read<SchoolIdentityCubit?>()?.state.school?.name ?? '',
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -72,76 +101,63 @@ class _DossierSchoolingFormState extends State<DossierSchoolingForm> {
         final rateError = state.error?.kind == DossierEditErrorKind.rate
             ? l10n.asstErrorRate
             : null;
+        AssistantPreviousFields fields({bool ourSchool = false}) =>
+            AssistantPreviousFields(
+              value: p,
+              structure: [
+                for (final b in year?.schoolLevelGroups ?? const [])
+                  LevelGroupOption(group: b.group, levels: b.levels),
+              ],
+              yearName: year?.academicYear.name,
+              rateError: rateError,
+              school: _school,
+              rate: _rate,
+              rank: _rank,
+              ourSchool: ourSchool,
+              onChanged: _cubit.updatePreviousYear,
+            );
         final previous = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            WizardFieldsGridScope(
-              threeColumnMin: AppBreakpoints.asstFormGridThreeColMin,
-              child: WizardFieldsGrid(
-                maxColumns: 2,
-                fields: [
-                  WizardGridField(
-                    AssistantChoiceCard(
-                      icon: Icons.menu_book_outlined,
-                      title: l10n.asstPreviousSchoolElsewhere,
-                      hint: l10n.asstPreviousSchoolElsewhereHint,
-                      selected: p.schooling == PreviousSchooling.elsewhere,
-                      onTap: () => _cubit.updatePreviousYear(
-                        _p.copyWith(schooling: PreviousSchooling.elsewhere),
-                      ),
-                    ),
-                  ),
-                  WizardGridField(
-                    AssistantChoiceCard(
-                      icon: Icons.auto_awesome_outlined,
-                      title: l10n.asstPreviousFirstSchool,
-                      hint: l10n.asstPreviousFirstSchoolHint,
-                      selected: p.schooling == PreviousSchooling.firstSchool,
-                      onTap: () => _cubit.updatePreviousYear(
-                        _p.copyWith(schooling: PreviousSchooling.firstSchool),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            AssistantSchoolingCards(
+              value: p.schooling,
+              locked: _locked,
+              onChoose: _choose,
             ),
-            const SizedBox(height: AppSpacing.lg),
-            if (p.schooling == PreviousSchooling.firstSchool)
-              Text(
-                l10n.asstPreviousFirstSchoolDone,
-                style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+            if (_locked)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: Text(l10n.pdSchoolingLocked, style: _note),
               ),
-            if (p.schooling == PreviousSchooling.elsewhere)
-              DossierPreviousFields(
-                value: p,
-                structure: year?.schoolLevelGroups ?? const [],
-                yearName: year?.academicYear.name,
-                school: _school,
-                rate: _rate,
-                rank: _rank,
-                rateError: rateError,
-                onChanged: _cubit.updatePreviousYear,
+            const SizedBox(height: AppSpacing.md),
+            switch (p.schooling) {
+              PreviousSchooling.firstSchool => AssistantFirstSchoolNote(
+                text: l10n.asstSchoolingFirstDone,
               ),
+              PreviousSchooling.elsewhere => fields(),
+              PreviousSchooling.ourSchool => fields(ourSchool: true),
+              PreviousSchooling.unknown => const SizedBox.shrink(),
+            },
           ],
         );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            previous,
+            WizardFieldsGridScope(
+              threeColumnMin: AppBreakpoints.asstFormGridThreeColMin,
+              child: previous,
+            ),
             const SizedBox(height: AppSpacing.lg),
             DossierTargetBox(facts: widget.facts),
             const SizedBox(height: AppSpacing.sm),
-            Text(
-              l10n.pdTargetLocked,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
-              ),
-            ),
+            Text(l10n.pdTargetLocked, style: _note),
           ],
         );
       },
     );
   }
+
+  static final _note = AppTypography.bodySmall.copyWith(
+    color: AppColors.textSecondary,
+  );
 }

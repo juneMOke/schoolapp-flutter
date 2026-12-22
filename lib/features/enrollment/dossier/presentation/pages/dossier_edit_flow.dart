@@ -24,12 +24,16 @@ class DossierEditFlow {
   final String? Function() _levelName;
   final String enrollmentId;
 
+  /// Faux en fenêtre (R15) : l'adresse reste celle de l'écran de dessous.
+  final bool writesAddress;
+
   DossierEditFlow({
     required BuildContext Function() context,
     required this.cubit,
     required DossierView? Function() view,
     required String? Function() levelName,
     required this.enrollmentId,
+    this.writesAddress = true,
   }) : _context = context,
        _view = view,
        _levelName = levelName;
@@ -128,6 +132,7 @@ class DossierEditFlow {
   /// l'attente du `push` qui a ouvert le dossier (go_router 17 lui donne une
   /// nouvelle complétion) — la liste ne se relirait plus au retour.
   void _syncAddress() {
+    if (!writesAddress) return;
     final context = _context();
     if (!context.mounted) return;
     final router = GoRouter.maybeOf(context);

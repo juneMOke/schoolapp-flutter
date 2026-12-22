@@ -1,14 +1,19 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/components/status/save_state_indicator.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_offline_repository.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/reenrollment_candidate.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_list_item.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/cohort_search.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/level_proposal.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form_mapper.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
@@ -22,11 +27,18 @@ import 'package:school_app_flutter/features/enrollment_suspension/domain/entitie
 import 'package:school_app_flutter/features/finance/offline/domain/repositories/finance_offline_repository.dart';
 
 part 'assistant_cubit_returning.dart';
+part 'assistant_cubit_cohort.dart';
+part 'assistant_cubit_navigation.dart';
+part 'assistant_cubit_confirm.dart';
 
 /// L'assistant d'inscription v2 : la saisie, les étapes, le brouillon
 /// automatique (R3), la confirmation (R15).
 class AssistantCubit extends Cubit<AssistantState>
-    with _AssistantReturningFlow {
+    with
+        _AssistantReturningFlow,
+        _AssistantCohortFlow,
+        _AssistantNavigationFlow,
+        _AssistantConfirmFlow {
   @override
   final EnrollmentOfflineRepository _repository;
   final FinanceOfflineRepository _finance;
@@ -36,10 +48,13 @@ class AssistantCubit extends Cubit<AssistantState>
   @override
   final AssistantReturningPort? _returningPort;
   final Future<int> Function(String currentYearId)? _purgeOldDrafts;
+  @override
   final DateTime Function() _now;
   @override
   final Duration _debounce;
+  @override
   final Duration _ackWait;
+  @override
   final Duration _ackPoll;
 
   Timer? _saveTimer;
@@ -54,7 +69,7 @@ class AssistantCubit extends Cubit<AssistantState>
     AssistantReturningPort? returning,
     Future<int> Function(String currentYearId)? purgeOldDrafts,
     DateTime Function()? now,
-    Duration debounce = const Duration(milliseconds: 600),
+    Duration debounce = AppMotion.draftAutosaveDebounce,
     Duration ackWait = const Duration(seconds: 8),
     Duration ackPoll = const Duration(milliseconds: 500),
   }) : _repository = repository,
@@ -70,6 +85,34 @@ class AssistantCubit extends Cubit<AssistantState>
        super(const AssistantState());
 
   // ─── Ouverture ────────────────────────────────────────────────────────
+
+  /// R8 : un brouillon rattaché depuis la cohorte N-1 (`RE_ENROLLMENT`,
+  /// ancien élève, école de l'an dernier rangée) se relit « Déjà chez
+  /// nous ». Le dossier, lui, garde « autre école ».
+  static AssistantForm _resumedForm(
+    LocalEnrollmentDetail detail,
+    String yearId,
+    AssistantAttachment? attached,
+  ) {
+    final form = AssistantFormMapper.formOf(detail, fallbackYearId: yearId);
+    final before = form.previousYear.schooling;
+    final former = detail.enrollment.formerStudent;
+    if (attached?.path == ReturnPath.reenroll) {
+      return former && before == PreviousSchooling.elsewhere
+          ? _asOurs(form)
+          : form;
+    }
+    if (attached == null && former && before != PreviousSchooling.firstSchool) {
+      return AssistantFormMapper.asOurs(form);
+    }
+    return form;
+  }
+
+  static AssistantForm _asOurs(AssistantForm form) => form.copyWith(
+    previousYear: form.previousYear.copyWith(
+      schooling: PreviousSchooling.ourSchool,
+    ),
+  );
 
   Future<void> start(AssistantLaunch launch, AssistantYear year) async {
     final structure = [
@@ -102,7 +145,13 @@ class AssistantCubit extends Cubit<AssistantState>
               nationality: AssistantDefaults.nationality,
             ),
             address: const AssistantAddress(city: AssistantDefaults.city),
-            target: AssistantTarget(academicYearId: year.id),
+            // I12 : « Inscrire un élève dans la même classe ».
+            target: AssistantTarget(
+              academicYearId: year.id,
+              levelGroupId: launch.sameLevelGroupId,
+              levelId: launch.sameLevelId,
+              manual: launch.sameLevelId != null,
+            ),
           ),
         ),
       );
@@ -123,7 +172,9 @@ class AssistantCubit extends Cubit<AssistantState>
     }
     final attached = await _attachmentOnResume(detail);
     if (isClosed) return;
-    final resumeStep = AssistantStep.resumeAfter(detail.enrollment.draftStage);
+    final resumeStep = AssistantScreen.resumeAfter(
+      detail.enrollment.draftStage,
+    );
     final requested = launch.requestedStep;
     final current = requested != null && requested.index <= resumeStep.index
         ? requested
@@ -133,7 +184,7 @@ class AssistantCubit extends Cubit<AssistantState>
         phase: AssistantPhase.editing,
         enrollmentId: detail.enrollment.id,
         studentId: detail.student.id,
-        form: AssistantFormMapper.formOf(detail, fallbackYearId: year.id),
+        form: _resumedForm(detail, year.id, attached),
         guardians: detail.parents,
         current: current,
         maxReached: resumeStep.index,
@@ -166,6 +217,7 @@ class AssistantCubit extends Cubit<AssistantState>
   void updateAddress(AssistantAddress address) =>
       _edit(state.form.copyWith(address: address));
 
+  @override
   void updatePreviousYear(AssistantPreviousYear previous) {
     var form = state.form.copyWith(previousYear: previous);
     form = _withProposal(form);
@@ -206,7 +258,7 @@ class AssistantCubit extends Cubit<AssistantState>
     if (form == state.form) return;
     final stillBlocked = state.issues.isEmpty
         ? const <AssistantIssue>[]
-        : AssistantValidation.issuesOf(
+        : AssistantValidation.issuesOfScreen(
             state.current,
             form,
             guardiansValid: state.guardiansValid,
@@ -222,6 +274,7 @@ class AssistantCubit extends Cubit<AssistantState>
   }
 
   /// Une écriture de l'étape Tuteurs a abouti : on relit les fiches.
+  @override
   Future<void> guardiansSaved() async {
     final result = await _repository.getDraftDetail(state.enrollmentId);
     if (isClosed) return;
@@ -252,8 +305,33 @@ class AssistantCubit extends Cubit<AssistantState>
     _saveTimer = null;
   }
 
+  /// R18 : la saisie est supprimée ; plus aucune écriture ne repart.
+  bool _discarded = false;
+
+  /// R18 « Supprimer définitivement » : les écritures s'arrêtent, celle qui
+  /// tourne finit, puis [discard] efface ce qui existe du brouillon. Rend
+  /// `true` quand il n'en reste rien.
+  Future<bool> discardWith(
+    Future<bool> Function(String enrollmentId) discard,
+  ) async {
+    _cancelSave();
+    _probeTimer?.cancel();
+    _discarded = true;
+    while (_inFlight != null) {
+      await _inFlight;
+    }
+    // Même sans écriture réussie, une écriture échouée a pu laisser l'élève
+    // ou ses pièces sur l'appareil : on demande toujours l'effacement, qui ne
+    // fait rien quand il n'y a rien (et rend alors « effacé »).
+    if (state.enrollmentId.isEmpty) return true;
+    final ok = await discard(state.enrollmentId);
+    if (!ok) _discarded = false;
+    return ok;
+  }
+
+  @override
   void _schedule() {
-    if (state.phase != AssistantPhase.editing) return;
+    if (_discarded || state.phase != AssistantPhase.editing) return;
     if (!state.form.identity.hasNames) return;
     _saveTimer?.cancel();
     emit(state.copyWith(saveState: SaveState.saving));
@@ -276,7 +354,7 @@ class AssistantCubit extends Cubit<AssistantState>
       if (isClosed) return;
     }
     _pending = false;
-    if (!state.form.identity.hasNames || isClosed) return;
+    if (_discarded || !state.form.identity.hasNames || isClosed) return;
     final done = Completer<void>();
     _inFlight = done.future;
     try {
@@ -310,171 +388,14 @@ class AssistantCubit extends Cubit<AssistantState>
     final passed = state.passed;
     if (passed.isEmpty) return DraftStage.identity;
     final last = passed.reduce((a, b) => a > b ? a : b);
-    return AssistantStep.values[last].stage;
-  }
-
-  // ─── Navigation (R1, R4, I1-I3) ───────────────────────────────────────
-
-  bool get isSkippable =>
-      !(state.current == AssistantStep.guardians && state.guardiansDirty) &&
-      AssistantValidation.isSkippable(
-        state.current,
-        state.form,
-        guardianCount: state.guardians.length,
-        attachmentCount: state.attachmentCount,
-      );
-
-  /// « Continuer » / « Passer cette étape » : l'étape valide passe à la
-  /// suivante, sinon elle reste et dit ce qui manque (le bandeau tremble).
-  /// Rend `true` quand on a avancé.
-  bool next() {
-    final issues = AssistantValidation.issuesOf(
-      state.current,
-      state.form,
-      guardiansValid: state.guardiansValid,
-    );
-    if (issues.isNotEmpty) {
-      emit(state.copyWith(issues: issues, attempt: state.attempt + 1));
-      return false;
-    }
-    if (state.current == AssistantStep.review) return false;
-    final next = AssistantStep.values[state.current.index + 1];
-    emit(
-      state.copyWith(
-        current: next,
-        maxReached: next.index > state.maxReached
-            ? next.index
-            : state.maxReached,
-        passed: {...state.passed, state.current.index},
-        issues: const [],
-        blockedByConfirm: false,
-      ),
-    );
-    _schedule();
-    return true;
-  }
-
-  void previous() {
-    if (state.current.index == 0) return;
-    goTo(AssistantStep.values[state.current.index - 1]);
-  }
-
-  /// Frise, « Modifier » / « Compléter », ligne de l'aperçu (I3) : seulement
-  /// vers une étape déjà atteinte.
-  void goTo(AssistantStep step) {
-    if (step.index > state.maxReached || step == state.current) return;
-    emit(
-      state.copyWith(current: step, issues: const [], blockedByConfirm: false),
-    );
-  }
-
-  // ─── Confirmation (R14, R15) ──────────────────────────────────────────
-
-  /// Rend `false` quand une étape obligatoire manque : on y est ramené.
-  Future<bool> confirm() async {
-    if (state.phase != AssistantPhase.editing) return false;
-    final blocking = AssistantValidation.firstBlockingStep(
-      state.form,
-      guardiansValid: state.guardiansValid,
-    );
-    if (blocking != null) {
-      emit(
-        state.copyWith(
-          current: blocking,
-          issues: AssistantValidation.issuesOf(
-            blocking,
-            state.form,
-            guardiansValid: state.guardiansValid,
-          ),
-          attempt: state.attempt + 1,
-          blockedByConfirm: true,
-        ),
-      );
-      return false;
-    }
-    emit(
-      state.copyWith(phase: AssistantPhase.confirming, confirmFailed: false),
-    );
-    await flush();
-    if (isClosed) return false;
-    if (state.saveFailed) {
-      emit(state.copyWith(phase: AssistantPhase.editing, confirmFailed: true));
-      return false;
-    }
-    final result = await _repository.finalizeDraft(
-      enrollmentId: state.enrollmentId,
-    );
-    if (isClosed) return false;
-    return result.fold(
-      (_) {
-        emit(
-          state.copyWith(phase: AssistantPhase.editing, confirmFailed: true),
-        );
-        return false;
-      },
-      (_) {
-        // Un élève rattaché garde son matricule : rien à attendre.
-        final kept = state.returning.attached?.matricule;
-        emit(
-          state.copyWith(
-            phase: AssistantPhase.confirmed,
-            passed: {for (var i = 0; i < AssistantStep.values.length; i++) i},
-            matriculeStatus: kept != null
-                ? MatriculeStatus.assigned
-                : MatriculeStatus.waiting,
-            matricule: kept,
-          ),
-        );
-        if (kept == null) unawaited(_awaitAck());
-        if (state.returning.attached?.path == ReturnPath.reactivate) {
-          unawaited(_reactivateAfterConfirm());
-        }
-        return true;
-      },
-    );
-  }
-
-  /// En ligne, l'écran de fin attend l'accusé ~8 s pour le vrai matricule ;
-  /// au-delà ou hors ligne : « attribué à la synchronisation ».
-  Future<void> _awaitAck() async {
-    if (!await _isOnline()) {
-      if (!isClosed) {
-        emit(state.copyWith(matriculeStatus: MatriculeStatus.atSync));
-      }
-      return;
-    }
-    final deadline = _now().add(_ackWait);
-    while (!isClosed && _now().isBefore(deadline)) {
-      await Future<void>.delayed(_ackPoll);
-      if (isClosed) return;
-      final read = await _repository.getDetail(state.enrollmentId);
-      final matricule = read.fold(
-        (_) => null,
-        (d) => d.student.syncState == SyncState.synced && d.student.hasMatricule
-            ? d.student.matriculationNumber
-            : null,
-      );
-      if (matricule != null) {
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              matriculeStatus: MatriculeStatus.assigned,
-              matricule: matricule,
-            ),
-          );
-        }
-        return;
-      }
-    }
-    if (!isClosed) {
-      emit(state.copyWith(matriculeStatus: MatriculeStatus.atSync));
-    }
+    return AssistantScreen.values[last].stage;
   }
 
   @override
   Future<void> close() {
     _saveTimer?.cancel();
     _probeTimer?.cancel();
+    _ackWatch?.cancel();
     return super.close();
   }
 }

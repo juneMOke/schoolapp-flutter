@@ -78,6 +78,7 @@ abstract final class StudentFileFacts {
     DossierGap.firstName => EnrollmentWizardStep.personalInfo,
     DossierGap.birthDate => EnrollmentWizardStep.personalInfo,
     DossierGap.birthPlace => EnrollmentWizardStep.personalInfo,
+    DossierGap.nationality => EnrollmentWizardStep.personalInfo,
     DossierGap.address => EnrollmentWizardStep.address,
     DossierGap.previousYear => EnrollmentWizardStep.previousAcademic,
     DossierGap.guardian => EnrollmentWizardStep.guardian,

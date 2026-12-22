@@ -26151,6 +26151,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dossierGapBirthPlace => 'Student\'s place of birth';
 
   @override
+  String get dossierGapNationality => 'Student\'s nationality';
+
+  @override
   String get dossierGapAddress => 'Address';
 
   @override
@@ -31092,6 +31095,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbGapBirthPlaceInline => 'place of birth';
 
   @override
+  String get insTdbGapNationalityInline => 'nationality';
+
+  @override
   String get insTdbGapGuardian => 'Guardian';
 
   @override
@@ -31125,7 +31131,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbGapBirthPlace => 'Place of birth';
 
   @override
+  String get insTdbGapNationality => 'Nationality';
+
+  @override
   String get insTdbGapBirthPlaceHint => 'the student’s place of birth';
+
+  @override
+  String get insTdbGapNationalityHint => 'the student’s nationality';
 
   @override
   String insTdbPointDrafts(int count, String shown) {
@@ -31561,7 +31573,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbFilterType => 'Type';
 
   @override
-  String get insTdbFilterGender => 'Sex';
+  String get insTdbFilterGender => 'Gender';
 
   @override
   String get insTdbFilterDossier => 'File';
@@ -32049,6 +32061,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feGapBirthPlace => 'Place of birth';
 
   @override
+  String get feGapNationality => 'Nationality';
+
+  @override
   String get feListsFooter =>
       'Files to complete are enrolled and billed as usual.';
 
@@ -32426,6 +32441,86 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get feHideDeactivated => 'Hide deactivated';
+
+  @override
+  String feHideDeactivatedCount(int count) {
+    return '($count)';
+  }
+
+  @override
+  String get fePageSizeShow => 'Show';
+
+  @override
+  String get fePageSizePerPage => 'per page';
+
+  @override
+  String get fePageSizeLabel => 'Students per page';
+
+  @override
+  String feBornFemale(String date) {
+    return 'born $date';
+  }
+
+  @override
+  String feBornMale(String date) {
+    return 'born $date';
+  }
+
+  @override
+  String get feDiscardDraftTooltip => 'Delete this draft';
+
+  @override
+  String feDiscardDraftSemantic(String student) {
+    return 'Delete the draft of $student';
+  }
+
+  @override
+  String get feDiscardDraftTitle => 'Delete this draft?';
+
+  @override
+  String get feDiscardDraftLead =>
+      'What was entered is erased: identity, address, guardians and attachments. This cannot be undone.';
+
+  @override
+  String feDiscardDraftStopped(
+    String level,
+    int step,
+    int total,
+    String stepName,
+  ) {
+    return '$level · stopped at step $step of $total · $stepName';
+  }
+
+  @override
+  String get feDiscardDraftNoCharge =>
+      'The student was not yet on the roll: nothing is billed, nothing is to be refunded.';
+
+  @override
+  String get feDiscardDraftKeep => 'Keep the draft';
+
+  @override
+  String get feDiscardDraftAction => 'Delete the draft';
+
+  @override
+  String feDiscardDraftDone(String student) {
+    return 'Draft of $student deleted.';
+  }
+
+  @override
+  String get feDiscardDraftFailed =>
+      'The draft could not be deleted. Try again.';
+
+  @override
+  String get feDiscardDraftGone =>
+      'This draft can no longer be deleted: it was confirmed or deleted in the meantime. The list is up to date.';
+
+  @override
+  String feLevelShown(String level) {
+    return 'Class $level shown, sorted by name.';
+  }
+
+  @override
   String get asstModeNew => 'First enrollment · new';
 
   @override
@@ -32466,7 +32561,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String asstStepEyebrow(int n, String step) {
-    return 'Step $n of 8 · $step';
+    return 'Step $n of 6 · $step';
   }
 
   @override
@@ -32593,7 +32688,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstMissingNationality => 'nationality';
 
   @override
-  String get asstMissingGender => 'sex';
+  String get asstMissingGender => 'gender';
 
   @override
   String get asstMissingFirstName => 'first name';
@@ -32761,6 +32856,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstLeaveSavingAction => 'Leave anyway';
 
   @override
+  String get asstLeaveLostNoDraftHint =>
+      'Enter at least the last name and middle name to keep a draft.';
+
+  @override
+  String get asstLeaveLostFailedHint =>
+      'Stay on the page: the draft saves again as soon as the connection is back.';
+
+  @override
   String get asstLeaveLostTitle => 'Leave without saving?';
 
   @override
@@ -32771,26 +32874,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asstLeaveLostNoDraft =>
-      'A draft only starts with the last name and middle name.';
+      'No draft exists yet: it is created as soon as the last name and middle name are entered.';
 
   @override
-  String get asstLeaveLostFailed => 'The draft could not be saved.';
-
-  @override
-  String get asstPreviousSchoolElsewhere => 'They were at another school';
-
-  @override
-  String get asstPreviousSchoolElsewhereHint => 'or already with us';
-
-  @override
-  String get asstPreviousFirstSchool => 'This is their first school';
-
-  @override
-  String get asstPreviousFirstSchoolHint => 'no schooling before';
-
-  @override
-  String get asstPreviousFirstSchoolDone =>
-      'Nothing else to fill in: continue to the requested class.';
+  String get asstLeaveLostFailed =>
+      'The draft could not be saved: the connection is down.';
 
   @override
   String get asstPreviousSchoolName => 'School name';
@@ -32961,7 +33049,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstClose => 'Close';
 
   @override
-  String get asstSex => 'Sex';
+  String get asstSex => 'Gender';
 
   @override
   String get asstDateOfBirth => 'Date of birth';
@@ -32973,14 +33061,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstOpenCalendar => 'Open the calendar';
 
   @override
-  String get asstFormerStudentHint => '— already at this school last year';
-
-  @override
   String get asstRequiredLegend => '* Required fields';
 
   @override
   String asstStepEyebrowOptional(int n, String step) {
-    return 'Step $n of 8 · $step · optional';
+    return 'Step $n of 6 · $step · optional';
   }
 
   @override
@@ -33020,8 +33105,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstLoadFailedHint => 'Go back to the list and reopen it.';
 
   @override
-  String asstLeaveSummary(String level, int n, String step) {
-    return '$level · stopped at step $n of 8 · $step';
+  String asstLeaveSummary(String level, int n, int total, String step) {
+    return '$level · stopped at step $n of $total · $step';
   }
 
   @override
@@ -33065,6 +33150,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asstDocsFile => 'File';
+
+  @override
+  String get asstDocsNote =>
+      'On a tablet, “Take a photo” opens the camera. Missing documents can be added later from the student file.';
 
   @override
   String get asstDocsPickFile => 'Choose a file';
@@ -33300,6 +33389,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdGapBirthPlace => 'place of birth';
 
   @override
+  String get pdGapNationality => 'nationality';
+
+  @override
+  String get pdGapCivilStatus => 'civil status';
+
+  @override
   String get pdGapAddress => 'address';
 
   @override
@@ -33316,6 +33411,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdTodoHintBirthPlace => 'Student’s place of birth';
+
+  @override
+  String get pdTodoHintNationality => 'Student’s nationality';
 
   @override
   String get pdTodoHintAddress => 'Municipality and neighbourhood';
@@ -33386,7 +33484,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdFieldBirthPlace => 'Place of birth';
 
   @override
-  String get pdFieldSex => 'Sex';
+  String get pdFieldSex => 'Gender';
 
   @override
   String get pdFieldNationality => 'Nationality';
@@ -33835,4 +33933,406 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdChangeClass => 'Change class';
+
+  @override
+  String get fieldTagRequired => 'required';
+
+  @override
+  String get fieldTagOptional => 'optional';
+
+  @override
+  String get pdIdentityOptionalNote =>
+      'Optional fields can wait: without them, the file is marked “to complete”.';
+
+  @override
+  String get pdBirthDateToComplete => 'date of birth to complete';
+
+  @override
+  String pdFeesDueAtEnrollment(String amount) {
+    return '$amount to pay at enrollment';
+  }
+
+  @override
+  String pdAttachOfTotal(int count, int total) {
+    return '$count of $total';
+  }
+
+  @override
+  String pdAttachToBring(int count) {
+    return '$count to bring';
+  }
+
+  @override
+  String get pdAttachAllProvided => 'all provided';
+
+  @override
+  String get asstScreenIdentity => 'Identity & address';
+
+  @override
+  String get asstScreenSchooling => 'Schooling';
+
+  @override
+  String get asstScreenFees => 'Fees & discounts';
+
+  @override
+  String get asstScreenTitleIdentity =>
+      'Who are you enrolling, and where do they live?';
+
+  @override
+  String get asstScreenTitleSchooling =>
+      'Where does the student come from, and into which class?';
+
+  @override
+  String get asstScreenHelpIdentity =>
+      'As on the birth certificate. The first name, photo and address can wait.';
+
+  @override
+  String get asstScreenHelpSchooling =>
+      'The previous year is optional. The requested class is required: it sets the headcount and the fee scale.';
+
+  @override
+  String get asstScreenHelpFees =>
+      'Based on the requested class, minus the discounts granted. Tell the parent before confirming.';
+
+  @override
+  String get asstOptionalFieldsNote =>
+      'Optional fields can wait: without them, the record is marked “to complete”.';
+
+  @override
+  String get asstSchoolingOurs => 'Already with us';
+
+  @override
+  String get asstSchoolingOursHint => 'a former pupil of the school';
+
+  @override
+  String get asstSchoolingElsewhere => 'At another school';
+
+  @override
+  String get asstSchoolingElsewhereHint =>
+      'transfer, with or without a report card';
+
+  @override
+  String get asstSchoolingFirst => 'First schooling';
+
+  @override
+  String get asstSchoolingFirstHint => 'no school before';
+
+  @override
+  String get asstSchoolingFirstDone => 'First schooling: nothing to fill in.';
+
+  @override
+  String get asstSchoolingToggleNote =>
+      'Clicking the chosen option again cancels it.';
+
+  @override
+  String get asstSchoolingClear => 'Clear this choice';
+
+  @override
+  String get pdSchoolingLocked =>
+      'Re-enrollment: the student was already at our school. Only the details of that year can be corrected here.';
+
+  @override
+  String get asstOursManualTitle => 'Not found? Fill in the year spent with us';
+
+  @override
+  String get asstOursManualHint =>
+      'All optional: left blank, the student is simply recorded as a former student.';
+
+  @override
+  String get asstCohortTitle => 'Find last year’s record';
+
+  @override
+  String get asstCohortHelp =>
+      'Once attached, the pupil keeps their student number and history; their details fill in by themselves.';
+
+  @override
+  String get asstCohortAttach => 'Attach';
+
+  @override
+  String get asstCohortSearchHint => 'Name, post-name or student number';
+
+  @override
+  String get asstCohortTypeMore =>
+      'Type at least two letters of the name or student number.';
+
+  @override
+  String get asstCohortNone => 'No pupil from last year matches.';
+
+  @override
+  String asstCohortBorn(String date) {
+    return 'born $date';
+  }
+
+  @override
+  String get asstCohortAttached => 'Attached to last year’s record';
+
+  @override
+  String get asstCohortAttachedHint =>
+      'Their student number and history are kept. To undo this, delete the entry and start again.';
+
+  @override
+  String get asstAttachFilesDropped =>
+      'The photo and documents added before linking are removed: the record keeps its own.';
+
+  @override
+  String asstDupEyebrow(String name) {
+    return 'Possible duplicate · you are entering $name';
+  }
+
+  @override
+  String get asstDupTitleOne => 'This pupil may already be registered';
+
+  @override
+  String asstDupTitleMany(int count) {
+    return '$count pupils look like this entry';
+  }
+
+  @override
+  String get asstDupBody =>
+      'Check before going on: enrolling the same pupil twice creates two student numbers and two invoices. Open the details to compare, and correct the existing record if needed.';
+
+  @override
+  String get asstDupExisting => 'Existing record';
+
+  @override
+  String get asstDupYours => 'Your entry';
+
+  @override
+  String get asstDupFullName => 'Full name';
+
+  @override
+  String get asstDupBorn => 'Born';
+
+  @override
+  String get asstDupClass => 'Class';
+
+  @override
+  String get asstDupGuardian => 'Guardian';
+
+  @override
+  String get asstDupEnrolledOn => 'Enrolled on';
+
+  @override
+  String get asstDupBoy => 'Boy';
+
+  @override
+  String get asstDupGirl => 'Girl';
+
+  @override
+  String get asstDupShow => 'Compare';
+
+  @override
+  String get asstDupHide => 'Hide';
+
+  @override
+  String get asstDupStatusEnrolled => 'Enrolled';
+
+  @override
+  String get asstDupStatusDraft => 'Draft';
+
+  @override
+  String get asstDupStatusSuspended => 'Deactivated';
+
+  @override
+  String get asstDupStatusLastYear => 'Last year’s pupil';
+
+  @override
+  String get asstDupMatchCertain =>
+      'same name, post-name, first name and date of birth';
+
+  @override
+  String get asstDupMatchProbable => 'same name, post-name and date of birth';
+
+  @override
+  String get asstDupMatchPossible => 'same name, post-name, first name';
+
+  @override
+  String get asstDupCorrect => 'Correct this record';
+
+  @override
+  String asstDupCorrectTitle(String matricule) {
+    return 'Correct the existing record ($matricule)';
+  }
+
+  @override
+  String get asstDupSaveCorrection => 'Save the correction';
+
+  @override
+  String get asstDupCorrected => 'Correction saved in their record.';
+
+  @override
+  String get asstDupCorrectFailed => 'The correction was not saved. Try again.';
+
+  @override
+  String get asstDupOpen => 'That’s them: open their record';
+
+  @override
+  String get asstDupResume => 'That’s them: resume this draft';
+
+  @override
+  String get asstDupAttach => 'That’s them: attach to their record';
+
+  @override
+  String get asstDupBack => 'Back to the entry';
+
+  @override
+  String get asstDupTypedDroppedEnrolled =>
+      'Your entry is dropped: the existing record opens.';
+
+  @override
+  String get asstDupTypedDroppedDraft =>
+      'Your entry is dropped: the existing draft resumes.';
+
+  @override
+  String get asstDupNotSameOne => 'Not the same pupil: continue';
+
+  @override
+  String get asstDupNotSameMany => 'None of these pupils: continue';
+
+  @override
+  String get asstDupAttachFailed =>
+      'Attaching failed: their record is not on this tablet.';
+
+  @override
+  String get asstDiscard => 'Delete this entry';
+
+  @override
+  String get asstDiscardLead => 'Not going on with this enrolment?';
+
+  @override
+  String get asstDiscardTitle => 'Delete this entry?';
+
+  @override
+  String get asstDiscardBody =>
+      'The draft is removed from the list: identity, address, guardians and attachments. This cannot be undone.';
+
+  @override
+  String get asstDiscardNoBill =>
+      'The pupil is not in the headcount yet: nothing is billed.';
+
+  @override
+  String get asstDiscardConfirm => 'Delete for good';
+
+  @override
+  String get asstDiscardKeep => 'Keep the entry';
+
+  @override
+  String get asstDiscardFailed => 'The entry could not be deleted. Try again.';
+
+  @override
+  String get asstDoneSeeClass => 'See their class';
+
+  @override
+  String get asstDoneSeeClassHint => 'headcount, girls and boys';
+
+  @override
+  String get asstDoneAfter => 'What next?';
+
+  @override
+  String get asstDoneSameClass => 'Enrol a pupil in the same class';
+
+  @override
+  String asstDoneSameClassChosen(String level) {
+    return '$level already chosen';
+  }
+
+  @override
+  String get asstDoneSameClassHint => 'the level is already chosen';
+
+  @override
+  String asstSameClassBanner(String name, String level) {
+    return 'Same class as $name: $level, already chosen. Enter the new student.';
+  }
+
+  @override
+  String asstClassTitle(String level, String year) {
+    return '$level · $year';
+  }
+
+  @override
+  String asstClassHeadcount(int count, int girls, int boys) {
+    return '$count pupils · $girls girls · $boys boys';
+  }
+
+  @override
+  String asstClassEyebrow(String where) {
+    return 'Their class · $where';
+  }
+
+  @override
+  String get asstClassEnrolled => 'Enrolled students';
+
+  @override
+  String get asstClassGirlsBoys => 'Girls · boys';
+
+  @override
+  String get asstClassToComplete => 'to complete';
+
+  @override
+  String get asstClassOpenList => 'Open the class list';
+
+  @override
+  String get asstClassNew => 'New';
+
+  @override
+  String get asstClassSearch => 'Search the class';
+
+  @override
+  String get asstClassNone => 'No pupil matches.';
+
+  @override
+  String get asstClassClose => 'Close';
+
+  @override
+  String get asstPlaceholderLastName => 'KABONGO';
+
+  @override
+  String get asstPlaceholderSurname => 'MWAMBA';
+
+  @override
+  String get asstPlaceholderFirstName => 'DANIEL';
+
+  @override
+  String get asstPlaceholderBirthPlace => 'Kinshasa';
+
+  @override
+  String get photoCaption => 'Photo';
+
+  @override
+  String get asstAddressCityFirst => 'Choose a city first';
+
+  @override
+  String get asstAddressChooseDistrict => 'Select a district';
+
+  @override
+  String get asstAddressDistrictFirst => 'Choose a district first';
+
+  @override
+  String get asstAddressChooseMunicipality => 'Select a municipality';
+
+  @override
+  String get asstAddressMunicipalityFirst => 'Choose a municipality first';
+
+  @override
+  String get asstAddressChooseNeighborhood => 'Select a neighborhood';
+
+  @override
+  String get asstAddressLinePlaceholder => 'Number and street, landmark…';
+
+  @override
+  String get asstReductionsHint => 'optional · tick those that apply';
+
+  @override
+  String guardianNumbered(int number) {
+    return 'Guardian $number';
+  }
+
+  @override
+  String get guardianEmailShort => 'E-mail';
+
+  @override
+  String get guardianEmailExample => 'joseph.k@email.cd';
+
+  @override
+  String get guardianKinship => 'Relationship';
 }

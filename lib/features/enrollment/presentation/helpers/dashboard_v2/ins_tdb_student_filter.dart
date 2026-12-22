@@ -90,6 +90,7 @@ class InsTdbStudentFilter extends Equatable {
     DossierGap.firstName: 'prenom',
     DossierGap.birthDate: 'date-de-naissance',
     DossierGap.birthPlace: 'lieu-de-naissance',
+    DossierGap.nationality: 'nationalite',
   };
 
   static const _arrearsWords = {

@@ -31,9 +31,9 @@ void main() {
     expect(find.text('Effacer les critères'), findsOneWidget);
   });
 
-  testWidgets('la première page dit « 1–15 sur 478 élèves »', (tester) async {
+  testWidgets('la première page dit « 1–20 sur 478 élèves »', (tester) async {
     await h.pump(tester, window: const Size(1280, 3000));
-    expect(find.text('1–15 sur 478 élèves'), findsOneWidget);
+    expect(find.text('1–20 sur 478 élèves'), findsOneWidget);
     expect(demoRows(), hasLength(478));
   });
 

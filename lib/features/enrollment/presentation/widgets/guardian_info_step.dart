@@ -62,6 +62,11 @@ class GuardianInfoStep extends StatefulWidget {
   /// dans cette saisie, jamais enregistrée, garde sa corbeille.
   final bool allowRemoval;
 
+  /// Habillage de l'assistant v2.2 : cartes numérotées, sans l'en-tête
+  /// « Informations des tuteurs » ni l'encart de rattachement (le pied suffit).
+  /// Désactivé par défaut (parcours v1, dossier).
+  final bool numbered;
+
   const GuardianInfoStep({
     super.key,
     required this.parentDetails,
@@ -76,6 +81,7 @@ class GuardianInfoStep extends StatefulWidget {
     this.startWithBlankGuardian = false,
     this.onDraftsSubmitted,
     this.allowRemoval = true,
+    this.numbered = false,
   });
 
   @override
@@ -627,11 +633,35 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     _linkFoundParent(found, replacedParentId: targetParentId);
   }
 
+  String? _blankCardId() {
+    for (final p in _editableParentDetails) {
+      if (_linkedFromSearchParentIds.contains(p.id)) continue;
+      final v = _currentValuesByParentId[p.id];
+      final typed = v == null
+          ? [
+              p.lastName,
+              p.surname ?? '',
+              p.firstName,
+              p.email,
+              p.phoneNumber ?? '',
+            ]
+          : [v.lastName, v.surname, v.firstName, v.email, ...v.allPhones];
+      if (typed.every((t) => t.trim().isEmpty)) return p.id;
+    }
+    return null;
+  }
+
   /// Pied d'étape « Rattacher un parent existant » : une carte neuve, aussitôt
   /// rattachée à la fiche choisie. Recherche abandonnée : la carte vide
   /// disparaît, rien n'a été écrit.
   Future<void> _onLinkExistingFromFooter() async {
     if (!widget.isEditable || _isBusy) return;
+    // Cartes numérotées : la fiche choisie prend la carte encore vierge,
+    // sinon un « Tuteur 1 » vide resterait à côté d'elle.
+    if (widget.numbered) {
+      final blank = _blankCardId();
+      if (blank != null) return _onLinkExistingParent(blank);
+    }
     final cardId = _onAddGuardian();
     if (cardId == null) return;
     final found = await showParentSearchDialog(context: context);
@@ -960,6 +990,7 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
 
   Widget _buildBody(BuildContext context) {
     return GuardianInfoStepBody(
+      numbered: widget.numbered,
       parentDetails: _editableParentDetails,
       onItemStateChanged: _onParentItemStateChanged,
       onItemValueChanged: _onParentItemValueChanged,

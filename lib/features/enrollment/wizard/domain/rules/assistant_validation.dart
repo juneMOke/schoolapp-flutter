@@ -1,9 +1,11 @@
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 
-/// Ce qui empêche une étape d'avancer (R2, R8, R11). L'ordre est celui du
-/// message « Il manque : nom, post-nom, date de naissance, lieu de
-/// naissance, sexe. »
+/// Ce qui empêche un écran d'avancer (R2, R8, R11). L'ordre est celui du
+/// message « Il manque : nom, post-nom, sexe. » ; la date, le lieu et la
+/// nationalité ne bloquent plus (v2.2, R2) mais restent nommés pour
+/// l'aperçu et le dossier.
 enum AssistantIssue {
   lastName,
   surname,
@@ -46,44 +48,46 @@ abstract final class AssistantValidation {
     AssistantStep.review => const [],
   };
 
-  /// La première étape obligatoire incomplète (R14) : « Confirmer » y ramène.
-  static AssistantStep? firstBlockingStep(
+  /// Les manques d'un écran : ceux de ses sections, dans l'ordre.
+  static List<AssistantIssue> issuesOfScreen(
+    AssistantScreen screen,
+    AssistantForm form, {
+    bool guardiansValid = true,
+  }) => [
+    for (final section in screen.sections)
+      ...issuesOf(section, form, guardiansValid: guardiansValid),
+  ];
+
+  /// Le premier écran obligatoire incomplet (R14) : « Confirmer » y ramène.
+  static AssistantScreen? firstBlockingScreen(
     AssistantForm form, {
     bool guardiansValid = true,
   }) {
-    for (final step in AssistantStep.values) {
-      if (issuesOf(step, form, guardiansValid: guardiansValid).isNotEmpty) {
-        return step;
-      }
+    for (final screen in AssistantScreen.values) {
+      final issues = issuesOfScreen(
+        screen,
+        form,
+        guardiansValid: guardiansValid,
+      );
+      if (issues.isNotEmpty) return screen;
     }
     return null;
   }
 
-  /// Une étape facultative sans rien de saisi : « Passer cette étape » (R1).
+  /// Pièces ou Tuteurs sans rien de saisi : « Passer cette étape » (R1).
   static bool isSkippable(
-    AssistantStep step,
-    AssistantForm form, {
+    AssistantScreen screen, {
     required int guardianCount,
     required int attachmentCount,
-  }) {
-    if (!step.optional) return false;
-    return switch (step) {
-      AssistantStep.address => form.address.isBlank,
-      AssistantStep.previousYear => form.previousYear.isBlank,
-      AssistantStep.guardians => guardianCount == 0,
-      AssistantStep.attachments => attachmentCount == 0,
-      _ => false,
-    };
-  }
+  }) => switch (screen) {
+    AssistantScreen.guardians => guardianCount == 0,
+    AssistantScreen.attachments => attachmentCount == 0,
+    _ => false,
+  };
 
   static List<AssistantIssue> _identity(AssistantIdentity id) => [
     if (id.lastName.trim().isEmpty) AssistantIssue.lastName,
     if (id.surname.trim().isEmpty) AssistantIssue.surname,
-    if (id.dateOfBirth == null && !id.birthDateUnknown)
-      AssistantIssue.dateOfBirth,
-    if (id.birthPlace.trim().isEmpty && !id.birthPlaceUnknown)
-      AssistantIssue.birthPlace,
-    if ((id.nationality ?? '').trim().isEmpty) AssistantIssue.nationality,
     if (id.gender == null) AssistantIssue.gender,
   ];
 

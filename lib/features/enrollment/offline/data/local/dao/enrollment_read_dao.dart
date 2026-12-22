@@ -46,7 +46,7 @@ class EnrollmentReadDao {
            slg.name AS school_level_group_name,
            s.first_name AS first_name, s.last_name AS last_name,
            s.surname AS surname, s.date_of_birth AS date_of_birth,
-           s.birth_place AS birth_place,
+           s.birth_place AS birth_place, s.nationality AS nationality,
            s.gender AS gender, s.matriculation_number AS matriculation_number,
            e.academic_year_id AS academic_year_id,
            e.review_note AS review_note,
@@ -135,6 +135,7 @@ class EnrollmentReadDao {
       firstName: r['first_name'] as String?,
       dateOfBirth: r['date_of_birth'] as String?,
       birthPlace: r['birth_place'] as String?,
+      nationality: r['nationality'] as String?,
       municipality: r['municipality'] as String?,
       neighborhood: r['neighborhood'] as String?,
       previousYearValues: [

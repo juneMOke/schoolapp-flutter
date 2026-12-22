@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/reduction_selection_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/forms/wizard_fields_grid.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -35,10 +36,15 @@ class EnrollmentReductionsSection extends StatelessWidget {
   /// [FormerStudentCheckbox]).
   final bool isEditable;
 
+  /// Habillage de l'assistant v2.2 : titre avec glyphe et consigne, cases
+  /// vertes. Désactivé par défaut (étape Frais du parcours v1).
+  final bool illustrated;
+
   const EnrollmentReductionsSection({
     super.key,
     required this.enrollmentId,
     this.isEditable = true,
+    this.illustrated = false,
   });
 
   @override
@@ -50,6 +56,7 @@ class EnrollmentReductionsSection extends StatelessWidget {
       child: _EnrollmentReductionsView(
         enrollmentId: enrollmentId,
         isEditable: isEditable,
+        illustrated: illustrated,
       ),
     );
   }
@@ -58,10 +65,12 @@ class EnrollmentReductionsSection extends StatelessWidget {
 class _EnrollmentReductionsView extends StatelessWidget {
   final String enrollmentId;
   final bool isEditable;
+  final bool illustrated;
 
   const _EnrollmentReductionsView({
     required this.enrollmentId,
     required this.isEditable,
+    required this.illustrated,
   });
 
   @override
@@ -84,12 +93,15 @@ class _EnrollmentReductionsView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                l10n.enrollmentReductionsSectionTitle,
-                style: AppTextStyles.bodyStrong.copyWith(
-                  color: AppColors.textPrimary,
+              if (illustrated)
+                const _IllustratedTitle()
+              else
+                Text(
+                  l10n.enrollmentReductionsSectionTitle,
+                  style: AppTextStyles.bodyStrong.copyWith(
+                    color: AppColors.textPrimary,
+                  ),
                 ),
-              ),
               const SizedBox(height: AppDimensions.spacingS),
               // Deux colonnes plutôt qu'une pile : un barème d'école porte
               // couramment six à dix motifs, et empilés ils repoussaient les
@@ -108,6 +120,12 @@ class _EnrollmentReductionsView extends StatelessWidget {
                         label: option.label,
                         value: state.selected.contains(option.code),
                         editable: isEditable,
+                        tone: illustrated
+                            ? AppColors.vertSavane
+                            : AppColors.bleuArdoise,
+                        fill: illustrated
+                            ? AppColors.vertSavane.withValues(alpha: 0.07)
+                            : AppColors.bleuArdoiseSoft,
                         onTap: () => context
                             .read<ReductionSelectionCubit>()
                             .toggle(enrollmentId, option.code),
@@ -132,12 +150,16 @@ class _ReductionTile extends StatelessWidget {
   final String label;
   final bool value;
   final bool editable;
+  final Color tone;
+  final Color fill;
   final VoidCallback onTap;
 
   const _ReductionTile({
     required this.label,
     required this.value,
     required this.editable,
+    required this.tone,
+    required this.fill,
     required this.onTap,
   });
 
@@ -150,7 +172,7 @@ class _ReductionTile extends StatelessWidget {
       enabled: editable,
       label: label,
       child: Material(
-        color: value ? AppColors.bleuArdoiseSoft : AppColors.surface,
+        color: value ? fill : AppColors.surface,
         borderRadius: AppRadius.brMd,
         child: InkWell(
           onTap: editable ? onTap : null,
@@ -159,7 +181,7 @@ class _ReductionTile extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: AppRadius.brMd,
               border: Border.all(
-                color: value ? AppColors.bleuArdoise : AppColors.borderStrong,
+                color: value ? tone : AppColors.borderStrong,
                 width: value ? 1.5 : 1,
               ),
             ),
@@ -180,7 +202,7 @@ class _ReductionTile extends StatelessWidget {
                       child: Checkbox(
                         value: value,
                         onChanged: (_) => onTap(),
-                        activeColor: AppColors.bleuArdoise,
+                        activeColor: tone,
                       ),
                     ),
                   ),
@@ -189,9 +211,7 @@ class _ReductionTile extends StatelessWidget {
                       label,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: value ? FontWeight.w600 : FontWeight.w400,
-                        color: value
-                            ? AppColors.bleuArdoise
-                            : AppColors.textPrimary,
+                        color: value ? tone : AppColors.textPrimary,
                       ),
                     ),
                   ),
@@ -201,6 +221,39 @@ class _ReductionTile extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// « % Réductions · facultatives · cochez celles qui s'appliquent ».
+class _IllustratedTitle extends StatelessWidget {
+  const _IllustratedTitle();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Wrap(
+      spacing: AppDimensions.spacingS,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        const Icon(
+          Icons.percent_rounded,
+          size: AppDimensions.asstStepGlyphCompact,
+          color: AppColors.vertSavane,
+        ),
+        Text(
+          l10n.enrollmentReductionsSectionTitle,
+          style: AppTextStyles.bodyStrong.copyWith(
+            color: AppColors.bleuProfond,
+          ),
+        ),
+        Text(
+          l10n.asstReductionsHint,
+          style: AppTypography.bodySmall.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ],
     );
   }
 }

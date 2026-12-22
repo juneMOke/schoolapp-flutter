@@ -6,6 +6,7 @@ import 'package:school_app_flutter/features/enrollment/dossier/presentation/help
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/student_documents_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/attachments/attachments_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/attachments/assistant_attachments_layout.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Section 5 en modification (« Ajouter », R11) : l'étape Pièces de
 /// l'assistant — acte de naissance, un bulletin par classe passée, autre
@@ -55,6 +56,8 @@ class _DossierAttachmentsFormState extends State<DossierAttachmentsForm> {
         targetLevelName: widget.facts.levelName ?? '',
         academicYearName: yearName,
         academicYearId: e.academicYearId,
+        note: AppLocalizations.of(context)!.attachmentsTabletHint,
+        showPending: true,
       ),
     );
   }

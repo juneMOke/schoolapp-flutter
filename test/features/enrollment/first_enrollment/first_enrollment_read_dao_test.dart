@@ -29,6 +29,7 @@ void main() {
         'gender': 'FEMALE',
         'date_of_birth': '2017-03-01',
         'birth_place': 'Kinshasa',
+        'nationality': 'Congolaise (R.D. Congo)',
         'matriculation_number': matricule,
         'municipality': city,
         'neighborhood': city,
@@ -117,6 +118,10 @@ void main() {
     expect(row.displayMatricule, isNull);
     expect(row.draftStage, DraftStage.guardians);
     expect(row.draftStartedAt, DateTime.fromMillisecondsSinceEpoch(1000));
+    // R15 : jamais parti au serveur, il se supprime.
+    expect(row.isDiscardable, isTrue);
+    await db.update('enrollments', {'synced_at': 1}, where: "id = 'e1'");
+    expect((await dao.rowsOf('ay-2026')).single.isDiscardable, isFalse);
   });
 
   test(

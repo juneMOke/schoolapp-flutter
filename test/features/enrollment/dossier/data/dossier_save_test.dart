@@ -187,6 +187,33 @@ void main() {
     ]);
   });
 
+  test('« Déjà chez nous » vaut ancien élève ; en changer l’efface ; '
+      'l’identité seule n’y touche pas', () async {
+    await repository.save(
+      _edit(
+        sections: {DossierSection.schooling},
+        schooling: PreviousSchooling.ourSchool,
+      ),
+    );
+    var e = await enrollment();
+    expect(e['former_student'], 1);
+    expect(e['first_schooling'], 0);
+    expect(e['previous_school_name'], 'EP Lumière');
+
+    await repository.save(_edit(sections: {DossierSection.identity}));
+    expect((await enrollment())['former_student'], 1);
+
+    await repository.save(
+      _edit(
+        sections: {DossierSection.schooling},
+        schooling: PreviousSchooling.elsewhere,
+      ),
+    );
+    e = await enrollment();
+    expect(e['former_student'], 0);
+    expect(e['previous_school_name'], 'EP Lumière');
+  });
+
   test('numéro de tuteur déjà pris : Left, rien n\'est écrit', () async {
     await seedOtherParent(db, phone: _phone);
 

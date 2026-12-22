@@ -19,6 +19,10 @@ enum DossierGap {
   firstName('FIRST_NAME'),
   birthDate('BIRTH_DATE'),
   birthPlace('BIRTH_PLACE'),
+
+  /// v7 (Inscriptions v2.2, dossier R16) : nationalité absente, blanche ou
+  /// égale à la sentinelle serveur « Non renseignée ».
+  nationality('NATIONALITY'),
   address('ADDRESS'),
   previousYear('PREVIOUS_YEAR'),
   guardian('GUARDIAN');
@@ -50,6 +54,9 @@ class DossierCompletenessInput {
   /// Lieu de naissance. Absent ou vide : lieu inconnu (vecteurs v6), un
   /// manque.
   final String? birthPlace;
+
+  /// Nationalité (v7). Absente, blanche ou « Non renseignée » : un manque.
+  final String? nationality;
   final String? municipality;
   final String? neighborhood;
   final List<Object?> previousYearValues;
@@ -66,6 +73,7 @@ class DossierCompletenessInput {
     required this.firstName,
     required this.dateOfBirth,
     required this.birthPlace,
+    required this.nationality,
     required this.municipality,
     required this.neighborhood,
     required this.previousYearValues,
@@ -85,6 +93,7 @@ abstract final class DossierCompleteness {
     if (_blank(input.firstName)) DossierGap.firstName,
     if (_blank(input.dateOfBirth)) DossierGap.birthDate,
     if (_blank(input.birthPlace)) DossierGap.birthPlace,
+    if (_blankNationality(input.nationality)) DossierGap.nationality,
     if (_blankAddress(input.municipality) || _blankAddress(input.neighborhood))
       DossierGap.address,
     if (!input.firstSchooling && !input.previousYearValues.any(_filled))
@@ -96,6 +105,13 @@ abstract final class DossierCompleteness {
   ];
 
   static bool _blank(String? value) => value == null || value.trim().isEmpty;
+
+  /// Sentinelle que le serveur écrivait quand la tablette envoyait un blanc
+  /// (avant V500.8.0) : elle vaut absente, casse ignorée.
+  static const String unknownNationality = 'non renseignée';
+
+  static bool _blankNationality(String? value) =>
+      _blank(value) || value!.trim().toLowerCase() == unknownNationality;
 
   /// Une adresse dite « Inconnue » ([AddressUnknown.value]) reste un manque.
   static bool _blankAddress(String? value) =>

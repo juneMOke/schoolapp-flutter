@@ -70,7 +70,9 @@ class EnrollmentAggregateRequest {
         'dateOfBirth': _nullIfBlank(s.dateOfBirth),
         // Lieu inconnu (avenant du 18/12) : `null`, jamais `''`.
         'birthPlace': _nullIfBlank(s.birthPlace),
-        'nationality': s.nationality,
+        // Avenant A1 (contrat v2.2) : jamais `null` (valeur gardée par le
+        // serveur) ; une nationalité vidée part en `''`, ce qui l'efface.
+        'nationality': s.nationality.trim(),
         'city': s.city,
         'district': s.district,
         'municipality': s.municipality,
@@ -78,6 +80,9 @@ class EnrollmentAggregateRequest {
         'address': s.address,
         'schoolLevelId': e.schoolLevelId,
         'schoolLevelGroupId': e.schoolLevelGroupId,
+        // v2.2 (contrat §4c) : lève POSSIBLE_DUPLICATE_STUDENT, jamais
+        // DUPLICATE_STUDENT ; omis tant que rien n'a été écarté.
+        'confirmedNotDuplicate': ?e.confirmedNotDuplicate,
       },
       'parents': command.parents
           .map(

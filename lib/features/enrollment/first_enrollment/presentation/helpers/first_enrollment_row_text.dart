@@ -1,8 +1,19 @@
 import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_policy.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// « KABONGO LWANGA Esther » : le nom de l'élève par la règle commune.
+String feStudentName(FirstEnrollmentRow row) => PersonNameFormat.full(
+  lastName: row.lastName,
+  surname: row.surname,
+  firstName: row.firstName,
+);
 
 /// Les textes d'une ligne (D4, D7) qui se calculent : âge, méta, étape d'un
 /// brouillon, ancienneté.
@@ -18,32 +29,39 @@ abstract final class FirstEnrollmentRowText {
     return age < 0 ? null : age;
   }
 
-  /// « Fille · 9 ans · 05/09/2026 » ; [classroom] devant quand la classe n'a
-  /// pas sa propre colonne.
+  /// R14 (v2.2) : « Fille · 9 ans · née le 14/06/2017 » — la date de
+  /// **naissance** ; sans date, ni âge ni « née le ». La classe se pose
+  /// devant, en gras, par [FeIdentity].
   static String meta(
     FirstEnrollmentRow row,
     DateTime today,
-    AppLocalizations l10n, {
-    String? classroom,
-  }) {
-    final age = ageOn(row.dateOfBirth, today);
+    AppLocalizations l10n,
+  ) {
+    final birth = row.dateOfBirth;
+    final age = ageOn(birth, today);
+    final day = birth == null ? null : formatLocalDay(birth);
     return [
-      ?classroom,
       row.isFemale ? l10n.feGirl : l10n.feBoy,
       if (age != null) l10n.feAge(age),
-      formatIsoDay(row.enrollmentDate),
+      if (day != null)
+        row.isFemale ? l10n.feBornFemale(day) : l10n.feBornMale(day),
     ].join(' · ');
   }
 
   static String classroom(FirstEnrollmentRow row, AppLocalizations l10n) =>
       row.classroomName ?? row.levelName ?? l10n.feNoClassroom;
 
-  /// L'étape où le brouillon reprendra (« étape 5/8 ») et son nom
-  /// (« Tuteurs »).
+  /// L'étape où le brouillon reprendra (« étape 4/6 ») et son nom
+  /// (« Tuteurs »). Une première inscription reprend dans l'assistant v2.2
+  /// (six écrans) ; une réinscription garde le parcours v1.
   static (int, int, String) draftStep(
     FirstEnrollmentRow row,
     AppLocalizations l10n,
   ) {
+    if (row.enrollmentType == EnrollmentType.newEnrollment.apiValue) {
+      final screen = AssistantScreen.resumeAfter(row.draftStage);
+      return (screen.number, AssistantScreen.values.length, screen.label(l10n));
+    }
     final step = EnrollmentWizardStepX.resumeAfter(row.draftStage);
     final label = switch (step) {
       EnrollmentWizardStep.personalInfo => l10n.wizardStepShortPersonal,

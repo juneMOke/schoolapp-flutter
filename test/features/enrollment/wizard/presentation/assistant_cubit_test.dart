@@ -19,6 +19,7 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/repositori
 import 'package:school_app_flutter/features/enrollment/wizard/data/assistant_draft_writer.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form_mapper.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_screen.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_step.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
@@ -104,7 +105,8 @@ void main() {
     ).thenAnswer((_) async => const Right(unit));
   });
 
-  AssistantCubit build() => AssistantCubit(
+  AssistantCubit build({DateTime Function()? now}) => AssistantCubit(
+    now: now,
     repository: repo,
     finance: finance,
     writer: writer,
@@ -177,8 +179,6 @@ void main() {
       expect(cubit.state.issues, [
         AssistantIssue.lastName,
         AssistantIssue.surname,
-        AssistantIssue.dateOfBirth,
-        AssistantIssue.birthPlace,
         AssistantIssue.gender,
       ]);
       cubit.next();
@@ -186,7 +186,7 @@ void main() {
       cubit.updateIdentity(_complete);
       expect(cubit.state.issues, isEmpty);
       expect(cubit.next(), isTrue);
-      expect(cubit.state.current, AssistantStep.address);
+      expect(cubit.state.current, AssistantScreen.schooling);
       expect(cubit.state.passed, {0});
     });
   });
@@ -198,12 +198,12 @@ void main() {
       async.flushMicrotasks();
       cubit.updateIdentity(_complete);
       cubit.next();
-      cubit.goTo(AssistantStep.target);
-      expect(cubit.state.current, AssistantStep.address);
-      cubit.goTo(AssistantStep.identity);
-      expect(cubit.state.current, AssistantStep.identity);
-      cubit.goTo(AssistantStep.address);
-      expect(cubit.state.current, AssistantStep.address);
+      cubit.goTo(AssistantScreen.fees);
+      expect(cubit.state.current, AssistantScreen.schooling);
+      cubit.goTo(AssistantScreen.identity);
+      expect(cubit.state.current, AssistantScreen.identity);
+      cubit.goToSection(AssistantStep.target);
+      expect(cubit.state.current, AssistantScreen.schooling);
     });
   });
 
@@ -250,7 +250,7 @@ void main() {
       cubit.updateIdentity(_complete);
       cubit.confirm();
       async.flushMicrotasks();
-      expect(cubit.state.current, AssistantStep.target);
+      expect(cubit.state.current, AssistantScreen.schooling);
       expect(cubit.state.blockedByConfirm, isTrue);
       verifyNever(
         () => repo.finalizeDraft(enrollmentId: any(named: 'enrollmentId')),
@@ -314,6 +314,53 @@ void main() {
     });
   });
 
+  // Recette v2.2 : envoi plus long que l'attente (ou réseau revenu) — l'écran
+  // restait « à la synchronisation » et « Imprimer la fiche » grisé.
+  for (final connected in [true, false]) {
+    test('accusé tardif (en ligne : $connected) : le matricule arrive', () {
+      fakeAsync((async) {
+        online = connected;
+        when(
+          () => repo.finalizeDraft(enrollmentId: 'e1'),
+        ).thenAnswer((_) async => const Right(unit));
+        when(() => repo.getDetail('e1')).thenAnswer(
+          (_) async =>
+              Right(_detail(syncState: SyncState.pendingSync, matricule: '')),
+        );
+        final start = DateTime(2026, 12, 22);
+        final cubit = build(now: () => start.add(async.elapsed));
+        cubit.start(const AssistantLaunch(), _year);
+        async.flushMicrotasks();
+        cubit.updateIdentity(_complete);
+        cubit.updateTarget(
+          const AssistantTarget(
+            academicYearId: 'y26',
+            levelGroupId: 'pri',
+            levelId: 'p6',
+            manual: true,
+          ),
+        );
+        cubit.confirm();
+        async.elapse(const Duration(seconds: 10));
+        expect(cubit.state.matriculeStatus, MatriculeStatus.atSync);
+
+        when(() => repo.getDetail('e1')).thenAnswer(
+          (_) async => Right(
+            _detail(syncState: SyncState.synced, matricule: 'CODE-2026-000137'),
+          ),
+        );
+        async.elapse(const Duration(seconds: 3));
+        expect(cubit.state.matriculeStatus, MatriculeStatus.assigned);
+        expect(cubit.state.matricule, 'CODE-2026-000137');
+
+        // Matricule connu ou écran quitté : plus aucune relecture.
+        cubit.close();
+        async.flushMicrotasks();
+        expect(async.periodicTimerCount, 0);
+      });
+    });
+  }
+
   test('échec de la finalisation : bandeau, saisie gardée', () {
     fakeAsync((async) {
       when(
@@ -349,14 +396,120 @@ void main() {
         final cubit = build();
         cubit.start(const AssistantLaunch(resumeEnrollmentId: 'e9'), _year);
         async.flushMicrotasks();
-        expect(cubit.state.current, AssistantStep.target);
-        expect(cubit.state.maxReached, AssistantStep.target.index);
+        // Un brouillon d'avant la v2.2 arrêté au milieu d'un écran le
+        // rouvre.
+        expect(cubit.state.current, AssistantScreen.schooling);
+        expect(cubit.state.maxReached, AssistantScreen.schooling.index);
         expect(cubit.state.form.identity.gender, isNull);
         expect(cubit.state.form.identity.dateOfBirth, isNull);
         expect(cubit.state.resumed, isTrue);
       });
     },
   );
+
+  // Recette v2.2 : « Déjà chez nous » sans rattachement vaut l'ancienne coche
+  // « ancien élève » ; relu, le choix revient, et en changer l'efface.
+  for (final name in ['COLLEGE LA FONTAINE', null]) {
+    test('« Déjà chez nous » relu d un brouillon (école : $name)', () {
+      fakeAsync((async) {
+        when(() => repo.getDraftDetail('e9')).thenAnswer(
+          (_) async => Right(
+            _detail(
+              stage: DraftStage.previousYear,
+              formerStudent: true,
+              previousSchoolName: name,
+            ),
+          ),
+        );
+        final cubit = build();
+        cubit.start(const AssistantLaunch(resumeEnrollmentId: 'e9'), _year);
+        async.flushMicrotasks();
+        final form = cubit.state.form;
+        expect(form.previousYear.schooling, PreviousSchooling.ourSchool);
+        expect(form.identity.formerStudent, isFalse);
+      });
+    });
+  }
+
+  test('I12 : même classe — niveau déjà choisi, adresse aller-retour', () {
+    fakeAsync((async) {
+      const launch = AssistantLaunch(
+        sameLevelGroupId: 'pri',
+        sameLevelId: 'p6',
+        sameAsName: 'KABONGO MWAMBA',
+        sameAsLevel: '6e',
+        session: '1',
+      );
+      final back = AssistantLaunch.fromQuery(
+        Uri.parse(launch.toLocation('/a')).queryParameters,
+      );
+      expect(back.sameLevelId, 'p6');
+      expect(back.sameAsName, 'KABONGO MWAMBA');
+      expect(back.session, '1');
+      final cubit = build();
+      cubit.start(back, _year);
+      async.flushMicrotasks();
+      expect(cubit.state.form.target.levelId, 'p6');
+      expect(cubit.state.form.target.manual, isTrue);
+    });
+  });
+
+  test('R18 : supprimer la saisie arrête les écritures puis efface', () {
+    fakeAsync((async) {
+      final cubit = build();
+      cubit.start(const AssistantLaunch(), _year);
+      async.flushMicrotasks();
+      cubit.updateIdentity(_complete);
+      async.elapse(const Duration(seconds: 1));
+      expect(cubit.state.draftExists, isTrue);
+      final erased = <String>[];
+      var ok = false;
+      cubit
+          .discardWith((id) async {
+            erased.add(id);
+            return true;
+          })
+          .then((v) => ok = v);
+      async.flushMicrotasks();
+      expect(ok, isTrue);
+      expect(erased, ['e1']);
+      clearInteractions(writer);
+      cubit.updateIdentity(_complete.copyWith(birthPlace: 'Matadi'));
+      async.elapse(const Duration(seconds: 2));
+      verifyNever(
+        () => writer.write(
+          target: any(named: 'target'),
+          form: any(named: 'form'),
+          passedStage: any(named: 'passedStage'),
+        ),
+      );
+    });
+  });
+
+  test('R18 : une écriture échouée est quand même effacée', () {
+    fakeAsync((async) {
+      when(
+        () => writer.write(
+          target: any(named: 'target'),
+          form: any(named: 'form'),
+          passedStage: any(named: 'passedStage'),
+        ),
+      ).thenAnswer((_) async => const Left(StorageFailure('disque')));
+      final cubit = build();
+      cubit.start(const AssistantLaunch(), _year);
+      async.flushMicrotasks();
+      cubit.updateIdentity(_complete);
+      async.elapse(const Duration(seconds: 1));
+      expect(cubit.state.draftExists, isFalse);
+      final erased = <String>[];
+      cubit.discardWith((id) async {
+        erased.add(id);
+        return true;
+      });
+      async.flushMicrotasks();
+      expect(erased, ['e1']);
+    });
+  });
 }
 
 LocalEnrollmentDetail _detail({
@@ -364,6 +517,8 @@ LocalEnrollmentDetail _detail({
   bool genderUnset = false,
   SyncState syncState = SyncState.draft,
   String? matricule,
+  bool formerStudent = false,
+  String? previousSchoolName,
 }) => LocalEnrollmentDetail(
   enrollment: LocalEnrollment(
     id: 'e9',
@@ -373,6 +528,8 @@ LocalEnrollmentDetail _detail({
     academicYearId: 'y26',
     enrollmentDate: '2026-12-16',
     draftStage: stage,
+    formerStudent: formerStudent,
+    previousSchoolName: previousSchoolName,
   ),
   student: LocalStudent(
     id: 's9',
