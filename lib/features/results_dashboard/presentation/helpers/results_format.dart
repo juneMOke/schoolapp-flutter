@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:school_app_flutter/core/components/results/results_status.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
@@ -101,11 +100,12 @@ abstract final class ResultsFormat {
     return '${material.formatMediumDate(local)} $time';
   }
 
-  /// « 15 avril 2027 » pour l'en-tête.
-  static String longDay(BuildContext context, DateTime day) => DateFormat(
-    'd MMMM y',
-    Localizations.localeOf(context).toString(),
-  ).format(day);
+  /// « 15 avril 2027 » : la date complète de Material, sans son jour de
+  /// semaine (« jeudi 15 avril 2027 », « Thursday, April 15, 2027 »).
+  static String longDay(BuildContext context, DateTime day) =>
+      MaterialLocalizations.of(
+        context,
+      ).formatFullDate(day).replaceFirst(RegExp(r'^\S+ '), '');
 
   /// « 15 avr. 2027 » pour l'historique de clôture.
   static String day(BuildContext context, DateTime at) =>

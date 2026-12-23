@@ -55661,6 +55661,522 @@ abstract class AppLocalizations {
   /// **'your courses'**
   String get rdRemindYourCourses;
 
+  /// No description provided for @rdRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass rate · {scope}'**
+  String rdRateTitle(String scope);
+
+  /// No description provided for @rdRateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · share of ranked students at {seuil}% or above.'**
+  String rdRateSubtitle(String time, int seuil);
+
+  /// No description provided for @rdRateCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'pass rate'**
+  String get rdRateCaption;
+
+  /// No description provided for @rdStableSince.
+  ///
+  /// In en, this message translates to:
+  /// **'steady since {code}'**
+  String rdStableSince(String code);
+
+  /// No description provided for @rdDeltaSince.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} since {code}'**
+  String rdDeltaSince(String delta, String code);
+
+  /// No description provided for @rdAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get rdAverage;
+
+  /// No description provided for @rdRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked students'**
+  String get rdRanked;
+
+  /// No description provided for @rdRowPassing.
+  ///
+  /// In en, this message translates to:
+  /// **'students pass'**
+  String get rdRowPassing;
+
+  /// No description provided for @rdRowNear.
+  ///
+  /// In en, this message translates to:
+  /// **'students close (40-49%)'**
+  String get rdRowNear;
+
+  /// No description provided for @rdRowStruggling.
+  ///
+  /// In en, this message translates to:
+  /// **'students struggling'**
+  String get rdRowStruggling;
+
+  /// No description provided for @rdByCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'By cycle'**
+  String get rdByCycle;
+
+  /// No description provided for @rdByClass.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get rdByClass;
+
+  /// No description provided for @rdRateByPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass rate by period'**
+  String get rdRateByPeriod;
+
+  /// No description provided for @rdCurveSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The curve will appear with the second period.'**
+  String get rdCurveSoon;
+
+  /// No description provided for @rdClassesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The best performing classes'**
+  String get rdClassesTitle;
+
+  /// No description provided for @rdClassesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked by pass rate. Tap a class to see its students.'**
+  String get rdClassesSubtitle;
+
+  /// No description provided for @rdBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest'**
+  String get rdBest;
+
+  /// No description provided for @rdWorst.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest'**
+  String get rdWorst;
+
+  /// No description provided for @rdSeeClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} classes'**
+  String rdSeeClasses(int count);
+
+  /// No description provided for @rdSeeLess.
+  ///
+  /// In en, this message translates to:
+  /// **'See less'**
+  String get rdSeeLess;
+
+  /// No description provided for @rdClassesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'rate change in points since {code}. The line marks the {seuil}% threshold.'**
+  String rdClassesNote(String code, int seuil);
+
+  /// No description provided for @rdClassesNoteBare.
+  ///
+  /// In en, this message translates to:
+  /// **'The line marks the {seuil}% threshold.'**
+  String rdClassesNoteBare(int seuil);
+
+  /// No description provided for @rdAverageShort.
+  ///
+  /// In en, this message translates to:
+  /// **'avg. {value}%'**
+  String rdAverageShort(String value);
+
+  /// No description provided for @rdTopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top students · {scope}'**
+  String rdTopTitle(String scope);
+
+  /// No description provided for @rdRanksFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Final ranks · {time}.'**
+  String rdRanksFinal(String time);
+
+  /// No description provided for @rdRanksProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional ranks · {time}.'**
+  String rdRanksProvisional(String time);
+
+  /// No description provided for @rdFullRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Full honours list'**
+  String get rdFullRanking;
+
+  /// No description provided for @rdAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Points needing attention'**
+  String get rdAlertsTitle;
+
+  /// No description provided for @rdAlertsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What calls for action, for {scope}.'**
+  String rdAlertsSubtitle(String scope);
+
+  /// No description provided for @rdAlertBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Students below {seuil}%'**
+  String rdAlertBelow(int seuil);
+
+  /// No description provided for @rdAlertBelowText.
+  ///
+  /// In en, this message translates to:
+  /// **'{part}% of ranked students.'**
+  String rdAlertBelowText(int part);
+
+  /// No description provided for @rdAlertDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Down 10 points or more'**
+  String get rdAlertDrop;
+
+  /// No description provided for @rdAlertNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody since {code}.'**
+  String rdAlertNobody(String code);
+
+  /// No description provided for @rdAlertDropText.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {code}.'**
+  String rdAlertDropText(String code);
+
+  /// No description provided for @rdAlertNoCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'No earlier period to compare yet.'**
+  String get rdAlertNoCompare;
+
+  /// No description provided for @rdAlertClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes below average'**
+  String get rdAlertClasses;
+
+  /// No description provided for @rdAlertClassesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Below {average}%. The lowest: {name} ({value}%).'**
+  String rdAlertClassesText(String average, String name, String value);
+
+  /// No description provided for @rdAlertClassesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None below {average}%.'**
+  String rdAlertClassesNone(String average);
+
+  /// No description provided for @rdAlertCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'Weakest courses'**
+  String get rdAlertCourses;
+
+  /// No description provided for @rdSeeList.
+  ///
+  /// In en, this message translates to:
+  /// **'See the list'**
+  String get rdSeeList;
+
+  /// No description provided for @rdSeeCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'See all courses'**
+  String get rdSeeCourses;
+
+  /// No description provided for @rdListPassing.
+  ///
+  /// In en, this message translates to:
+  /// **'Students at {seuil}% or above · {scope}'**
+  String rdListPassing(int seuil, String scope);
+
+  /// No description provided for @rdListNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Students between 40 and 49% · {scope}'**
+  String rdListNear(String scope);
+
+  /// No description provided for @rdListStruggling.
+  ///
+  /// In en, this message translates to:
+  /// **'Students below 40% · {scope}'**
+  String rdListStruggling(String scope);
+
+  /// No description provided for @rdListBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Students below {seuil}% · {scope}'**
+  String rdListBelow(int seuil, String scope);
+
+  /// No description provided for @rdListDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Down since {code} · {scope}'**
+  String rdListDrop(String code, String scope);
+
+  /// No description provided for @rdListClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {name} · ranking'**
+  String rdListClass(String name);
+
+  /// No description provided for @rdListClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes below {average}% · {scope}'**
+  String rdListClasses(String average, String scope);
+
+  /// No description provided for @rdListClassesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a class to see its students ranked.'**
+  String get rdListClassesHint;
+
+  /// No description provided for @rdListCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'Average by course · {scope}'**
+  String rdListCourses(String scope);
+
+  /// No description provided for @rdListCoursesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Weakest to strongest. Average of ranked students and share reaching {seuil}%.'**
+  String rdListCoursesHint(int seuil);
+
+  /// No description provided for @rdStudentsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No student} =1{1 student} other{{count} students}}'**
+  String rdStudentsCount(int count);
+
+  /// No description provided for @rdPassRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}% pass rate'**
+  String rdPassRate(String value);
+
+  /// No description provided for @rdPassShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}% pass'**
+  String rdPassShort(String value);
+
+  /// No description provided for @rdNoCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'No marked course yet.'**
+  String get rdNoCourses;
+
+  /// No description provided for @rdNoRanked.
+  ///
+  /// In en, this message translates to:
+  /// **'No ranked student yet.'**
+  String get rdNoRanked;
+
+  /// No description provided for @rdCloseThe.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the {period}'**
+  String rdCloseThe(String period);
+
+  /// No description provided for @rdCloseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For the head office only. Once closed, the period no longer changes: marks locked, ranks final, reports and honours list available.'**
+  String get rdCloseSubtitle;
+
+  /// No description provided for @rdLateToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'To complete'**
+  String get rdLateToggle;
+
+  /// No description provided for @rdAllToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get rdAllToggle;
+
+  /// No description provided for @rdToCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes to complete'**
+  String get rdToCompleteTitle;
+
+  /// No description provided for @rdCoursesToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no course to complete} =1{1 course to complete} other{{count} courses to complete}}'**
+  String rdCoursesToComplete(int count);
+
+  /// No description provided for @rdIncompleteStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no incomplete student} =1{1 incomplete student} other{{count} incomplete students}}'**
+  String rdIncompleteStudents(int count);
+
+  /// No description provided for @rdCloseNowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'You can close now: missing marks will count as 0 for {code}.'**
+  String rdCloseNowZero(String code);
+
+  /// No description provided for @rdCloseNowUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You can close now: 1 student with no mark will be unranked for {code}.} other{You can close now: {count} students with no mark will be unranked for {code}.}}'**
+  String rdCloseNowUnranked(int count, String code);
+
+  /// No description provided for @rdClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing…'**
+  String get rdClosing;
+
+  /// No description provided for @rdClosedLead.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is closed.'**
+  String rdClosedLead(String code);
+
+  /// No description provided for @rdClosedText.
+  ///
+  /// In en, this message translates to:
+  /// **'The reports and honours list for this period are ready to be generated.'**
+  String get rdClosedText;
+
+  /// No description provided for @rdMakeReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate {code} reports'**
+  String rdMakeReports(String code);
+
+  /// No description provided for @rdOlderTraces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 earlier action} other{{count} earlier actions}}'**
+  String rdOlderTraces(int count);
+
+  /// No description provided for @rdCloseEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing · {period}'**
+  String rdCloseEyebrow(String period);
+
+  /// No description provided for @rdReopenEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopening · {code}'**
+  String rdReopenEyebrow(String code);
+
+  /// No description provided for @rdCloseLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} marks are locked: no more entry or correction;'**
+  String rdCloseLocked(String code);
+
+  /// No description provided for @rdCloseFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'ranks are final; {code} reports and honours list become available;'**
+  String rdCloseFrozen(String code);
+
+  /// No description provided for @rdCloseUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'only the head office can reopen the period, with a reason.'**
+  String get rdCloseUnlock;
+
+  /// No description provided for @rdCloseIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Entry incomplete in 1 class} other{Entry incomplete in {count} classes}}'**
+  String rdCloseIncomplete(int count);
+
+  /// No description provided for @rdCloseClass.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({percent}%, {count, plural, =0{no course to complete} =1{1 course to complete} other{{count} courses to complete}})'**
+  String rdCloseClass(String name, String percent, int count);
+
+  /// No description provided for @rdCloseAck.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Close anyway.} =1{Close anyway: 1 incomplete student will get 0 for missing {code} marks.} other{Close anyway: {count} incomplete students will get 0 for missing {code} marks.}}'**
+  String rdCloseAck(int count, String code);
+
+  /// No description provided for @rdCloseAckUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student with no mark will be unranked.} other{{count} students with no mark will be unranked.}}'**
+  String rdCloseAckUnranked(int count);
+
+  /// No description provided for @rdReopenText.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} entry becomes possible again; {code} ranks, reports and honours list are provisional until it is closed again. The reopening is recorded.'**
+  String rdReopenText(String code);
+
+  /// No description provided for @rdReopenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. entry mistake in Mathematics, 6e B'**
+  String get rdReopenHint;
+
+  /// No description provided for @rdPalmaresTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Honours list · {period}'**
+  String rdPalmaresTitle(String period);
+
+  /// No description provided for @rdPalmaresSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The school’s top 10 for the last closed period. Final ranks.'**
+  String get rdPalmaresSubtitle;
+
+  /// No description provided for @rdNoClosedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No closed period yet.'**
+  String get rdNoClosedYet;
+
+  /// No description provided for @rdExamsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class cannot be closed: exam with no mark} other{{count} classes cannot be closed: exam with no mark}}'**
+  String rdExamsMissing(int count);
+
+  /// No description provided for @rdExamsMissingClass.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {courses}'**
+  String rdExamsMissingClass(String name, String courses);
+
   /// No description provided for @rdTileClosed.
   ///
   /// In en, this message translates to:

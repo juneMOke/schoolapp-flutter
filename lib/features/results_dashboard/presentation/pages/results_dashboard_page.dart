@@ -9,9 +9,7 @@ import 'package:school_app_flutter/features/academic_year/presentation/bloc/acad
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_event.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_state.dart';
-import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
-import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_filling_cubit.dart';
@@ -22,7 +20,6 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/widge
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_location.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_skeleton.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/states/results_dashboard_error_state.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/students/results_students_dialog.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 
 /// Résultats ▸ Tableau de bord — **où en sont les élèves, et que reste-t-il
@@ -86,25 +83,6 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
     ]);
   }
 
-  void _students(
-    ResultsDashboard dashboard,
-    ResultsStudentFilter filter,
-    String title,
-  ) {
-    final year = context.read<ResultsDashboardCubit>().state.academicYearId;
-    if (year == null) return;
-    unawaited(
-      ResultsStudentsDialog.show(
-        context,
-        academicYearId: year,
-        question: dashboard.entete.question,
-        filter: filter,
-        eyebrow: dashboard.entete.cibleLibelle,
-        title: title,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocListener<AcademicYearContextBloc, AcademicYearContextState>(
@@ -160,8 +138,6 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
               dashboard: dashboard,
               catalog: catalog,
               onAsk: _ask,
-              onStudents: (filter, title) =>
-                  _students(dashboard, filter, title),
             );
           },
         );

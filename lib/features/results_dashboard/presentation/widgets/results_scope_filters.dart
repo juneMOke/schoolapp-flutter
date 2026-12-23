@@ -18,12 +18,16 @@ class ResultsScopeFilters extends StatelessWidget {
   final ValueChanged<ResultsQuestion> onAsk;
   final Widget? trailing;
 
+  /// Le filtre Classe n'apparaît qu'une fois le niveau choisi.
+  final bool classOnceLevel;
+
   const ResultsScopeFilters({
     super.key,
     required this.catalog,
     required this.question,
     required this.onAsk,
     this.trailing,
+    this.classOnceLevel = false,
   });
 
   @override
@@ -79,6 +83,7 @@ class ResultsScopeFilters extends StatelessWidget {
             : question.withScope(ResultsScope.level, path.levelId),
       ),
     );
+    final showRoom = !classOnceLevel || path.levelId != null;
     final title = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -121,11 +126,16 @@ class ResultsScopeFilters extends StatelessWidget {
                         Expanded(child: level),
                       ],
                     ),
-                    const SizedBox(height: AppDimensions.rdFilterPad),
-                    room,
+                    if (showRoom) ...[
+                      const SizedBox(height: AppDimensions.rdFilterPad),
+                      room,
+                    ],
                     if (trailing != null) ...[
                       const SizedBox(height: AppDimensions.rdFilterPad),
-                      trailing!,
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: trailing,
+                      ),
                     ],
                   ],
                 )
@@ -135,8 +145,10 @@ class ResultsScopeFilters extends StatelessWidget {
                     _sized(oneLine, AppDimensions.rdFilterCycle, cycle),
                     gap,
                     _sized(oneLine, AppDimensions.rdFilterLevel, level),
-                    gap,
-                    _sized(oneLine, AppDimensions.rdFilterCycle, room),
+                    if (showRoom) ...[
+                      gap,
+                      _sized(oneLine, AppDimensions.rdFilterCycle, room),
+                    ],
                     if (trailing != null) ...[
                       gap,
                       if (oneLine)

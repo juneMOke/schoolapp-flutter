@@ -12,7 +12,6 @@ import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
-import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_palmares_link.dart';
@@ -32,7 +31,6 @@ class ResultsDashboardContent extends StatefulWidget {
   final ResultsDashboard dashboard;
   final ResultsScopeCatalog catalog;
   final ValueChanged<ResultsQuestion> onAsk;
-  final void Function(ResultsStudentFilter filter, String title) onStudents;
 
   const ResultsDashboardContent({
     super.key,
@@ -40,7 +38,6 @@ class ResultsDashboardContent extends StatefulWidget {
     required this.dashboard,
     required this.catalog,
     required this.onAsk,
-    required this.onStudents,
   });
 
   /// R4 : le Remplissage tant qu'une étape se saisit, sinon les Statistiques.
@@ -74,6 +71,9 @@ class _ResultsDashboardContentState extends State<ResultsDashboardContent> {
       const ModuleAccess([Perm.academicsResultRead]),
     );
     final question = dashboard.entete.question;
+    void openReports() => context.go(
+      AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsBulletinsId),
+    );
     return ResultsBoardText(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -95,13 +95,7 @@ class _ResultsDashboardContentState extends State<ResultsDashboardContent> {
                 : null,
             // La page Documents du module n'existe pas encore : les bulletins,
             // seuls documents imprimables d'ici là.
-            onDocuments: canRead
-                ? () => context.go(
-                    AppRoutesNames.homeSubMenuPath(
-                      MenuConstants.resultatsBulletinsId,
-                    ),
-                  )
-                : null,
+            onDocuments: canRead ? openReports : null,
             onClose: canClose ? () => select(ResultsTab.closing) : null,
           ),
           const SizedBox(height: AppDimensions.rdHeroGap),
@@ -124,15 +118,20 @@ class _ResultsDashboardContentState extends State<ResultsDashboardContent> {
                   dashboard: dashboard,
                   catalog: widget.catalog,
                   onAsk: widget.onAsk,
-                  onStudents: widget.onStudents,
                   onPalmares: canRead
                       ? () => openPalmaresPage(context, question)
                       : null,
-                  onClosure: () => select(ResultsTab.closing),
                 ),
                 ResultsTab.closing => ResultsClosingTab(
                   academicYearId: widget.state.academicYearId!,
                   dashboard: dashboard,
+                  onPalmares: canRead
+                      ? (key) => openPalmaresPage(
+                          context,
+                          ResultsQuestion(cibleKey: key),
+                        )
+                      : null,
+                  onReports: canRead ? openReports : null,
                 ),
               },
             ),

@@ -1,10 +1,12 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/results_dashboard/data/wire/results_closure_wire.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_button.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 
 import '../../../test_helpers/reference_formats.dart';
@@ -27,6 +29,26 @@ void main() {
         findsOneWidget,
       );
     });
+  }
+
+  for (final view in const ['statistiques', 'cloture']) {
+    for (final format in kReferenceFormats) {
+      testWidgets('$view tient sans débordement — $format', (tester) async {
+        await h.pump(
+          tester,
+          size: format.size,
+          textScale: format.textScale,
+          query: 'vue=$view',
+        );
+        // Toute la page, pas seulement ce qui tient à l'écran.
+        await tester.drag(
+          find.byType(Scrollable).first,
+          const Offset(0, -1200),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
   }
 
   testWidgets('CPL : la frise à plat tient au téléphone', (tester) async {
@@ -87,15 +109,26 @@ void main() {
     expect(find.text('Réessayer'), findsNothing);
   });
 
-  testWidgets('une tranche de l’histogramme ouvre ses élèves', (tester) async {
+  testWidgets('« Élèves sous 50 % » ouvre sa liste sur la même question', (
+    tester,
+  ) async {
     await h.pump(
       tester,
       size: const Size(1440, 3200),
       query: 'vue=statistiques',
     );
-    await tester.tap(find.text('40-49'));
+    await tester.tap(find.text('Voir la liste').first);
     await tester.pumpAndSettle();
     expect(find.text('KABONGO Ilunga Marie'), findsOneWidget);
+    verify(
+      () => h.repository.students(
+        any(),
+        any(),
+        ResultsStudentFilter.belowThreshold,
+        page: 0,
+        size: any(named: 'size'),
+      ),
+    ).called(1);
     expect(tester.takeException(), isNull);
   });
 
@@ -110,13 +143,63 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('la clôture est montrée, avec la case « quand même »', (
+  testWidgets('clôturer demande la case « quand même » d’abord', (
     tester,
   ) async {
     await h.pump(tester, size: const Size(1440, 4000), query: 'vue=cloture');
-    expect(find.text('Clôturer : 5e période'), findsOneWidget);
-    await tester.tap(find.widgetWithText(EteeloButton, 'Clôturer P5').last);
+    expect(find.text('Clôturer la 5e période'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ResultsBoardButton, 'Clôturer P5'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Je clôture quand même'), findsOneWidget);
+    ResultsBoardButton confirm() => tester.widget(
+      find.widgetWithText(ResultsBoardButton, 'Clôturer P5').last,
+    );
+    expect(confirm().onPressed, isNull);
+    await tester.tap(find.byType(Checkbox));
+    await tester.pump();
+    expect(confirm().onPressed, isNotNull);
+  });
+
+  testWidgets('rouvrir exige un motif', (tester) async {
+    await h.pump(tester, size: const Size(1440, 4000), query: 'vue=cloture');
+    await tester.tap(find.text('Rouvrir P4').last);
+    await tester.pumpAndSettle();
+    ResultsBoardButton confirm() =>
+        tester.widget(find.widgetWithText(ResultsBoardButton, 'Rouvrir P4'));
+    expect(confirm().onPressed, isNull);
+    await tester.enterText(find.byType(TextField), 'Erreur de saisie en 6e B');
+    await tester.pump();
+    expect(confirm().onPressed, isNotNull);
+  });
+
+  testWidgets('les examens manquants sont annoncés avant de clôturer', (
+    tester,
+  ) async {
+    final json = (resultsJson('closure')! as Map).cast<String, Object?>();
+    final line = ((json['lignes']! as List).first as Map)
+        .cast<String, Object?>();
+    when(() => h.repository.closureBoard(any())).thenAnswer(
+      (_) async => Right(
+        ResultsClosureWire.board({
+          ...json,
+          'lignes': [
+            {
+              ...line,
+              'examensManquants': [
+                {
+                  'classroomId': 'c1',
+                  'classe': '6e B',
+                  'cours': [
+                    {'coursId': 'k1', 'libelle': 'Dessin'},
+                    {'coursId': 'k2', 'libelle': 'Religion'},
+                  ],
+                },
+              ],
+            },
+          ],
+        }),
+      ),
+    );
+    await h.pump(tester, size: const Size(1440, 4000), query: 'vue=cloture');
+    expect(find.text('6e B : Dessin, Religion'), findsOneWidget);
   });
 }

@@ -36946,6 +36946,438 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rdRemindYourCourses => 'your courses';
 
   @override
+  String rdRateTitle(String scope) {
+    return 'Pass rate · $scope';
+  }
+
+  @override
+  String rdRateSubtitle(String time, int seuil) {
+    return '$time · share of ranked students at $seuil% or above.';
+  }
+
+  @override
+  String get rdRateCaption => 'pass rate';
+
+  @override
+  String rdStableSince(String code) {
+    return 'steady since $code';
+  }
+
+  @override
+  String rdDeltaSince(String delta, String code) {
+    return '$delta since $code';
+  }
+
+  @override
+  String get rdAverage => 'Average';
+
+  @override
+  String get rdRanked => 'Ranked students';
+
+  @override
+  String get rdRowPassing => 'students pass';
+
+  @override
+  String get rdRowNear => 'students close (40-49%)';
+
+  @override
+  String get rdRowStruggling => 'students struggling';
+
+  @override
+  String get rdByCycle => 'By cycle';
+
+  @override
+  String get rdByClass => 'By class';
+
+  @override
+  String get rdRateByPeriod => 'Pass rate by period';
+
+  @override
+  String get rdCurveSoon => 'The curve will appear with the second period.';
+
+  @override
+  String get rdClassesTitle => 'The best performing classes';
+
+  @override
+  String get rdClassesSubtitle =>
+      'Ranked by pass rate. Tap a class to see its students.';
+
+  @override
+  String get rdBest => 'Highest';
+
+  @override
+  String get rdWorst => 'Lowest';
+
+  @override
+  String rdSeeClasses(int count) {
+    return 'See all $count classes';
+  }
+
+  @override
+  String get rdSeeLess => 'See less';
+
+  @override
+  String rdClassesNote(String code, int seuil) {
+    return 'rate change in points since $code. The line marks the $seuil% threshold.';
+  }
+
+  @override
+  String rdClassesNoteBare(int seuil) {
+    return 'The line marks the $seuil% threshold.';
+  }
+
+  @override
+  String rdAverageShort(String value) {
+    return 'avg. $value%';
+  }
+
+  @override
+  String rdTopTitle(String scope) {
+    return 'Top students · $scope';
+  }
+
+  @override
+  String rdRanksFinal(String time) {
+    return 'Final ranks · $time.';
+  }
+
+  @override
+  String rdRanksProvisional(String time) {
+    return 'Provisional ranks · $time.';
+  }
+
+  @override
+  String get rdFullRanking => 'Full honours list';
+
+  @override
+  String get rdAlertsTitle => 'Points needing attention';
+
+  @override
+  String rdAlertsSubtitle(String scope) {
+    return 'What calls for action, for $scope.';
+  }
+
+  @override
+  String rdAlertBelow(int seuil) {
+    return 'Students below $seuil%';
+  }
+
+  @override
+  String rdAlertBelowText(int part) {
+    return '$part% of ranked students.';
+  }
+
+  @override
+  String get rdAlertDrop => 'Down 10 points or more';
+
+  @override
+  String rdAlertNobody(String code) {
+    return 'Nobody since $code.';
+  }
+
+  @override
+  String rdAlertDropText(String code) {
+    return 'Since $code.';
+  }
+
+  @override
+  String get rdAlertNoCompare => 'No earlier period to compare yet.';
+
+  @override
+  String get rdAlertClasses => 'Classes below average';
+
+  @override
+  String rdAlertClassesText(String average, String name, String value) {
+    return 'Below $average%. The lowest: $name ($value%).';
+  }
+
+  @override
+  String rdAlertClassesNone(String average) {
+    return 'None below $average%.';
+  }
+
+  @override
+  String get rdAlertCourses => 'Weakest courses';
+
+  @override
+  String get rdSeeList => 'See the list';
+
+  @override
+  String get rdSeeCourses => 'See all courses';
+
+  @override
+  String rdListPassing(int seuil, String scope) {
+    return 'Students at $seuil% or above · $scope';
+  }
+
+  @override
+  String rdListNear(String scope) {
+    return 'Students between 40 and 49% · $scope';
+  }
+
+  @override
+  String rdListStruggling(String scope) {
+    return 'Students below 40% · $scope';
+  }
+
+  @override
+  String rdListBelow(int seuil, String scope) {
+    return 'Students below $seuil% · $scope';
+  }
+
+  @override
+  String rdListDrop(String code, String scope) {
+    return 'Down since $code · $scope';
+  }
+
+  @override
+  String rdListClass(String name) {
+    return 'Class $name · ranking';
+  }
+
+  @override
+  String rdListClasses(String average, String scope) {
+    return 'Classes below $average% · $scope';
+  }
+
+  @override
+  String get rdListClassesHint => 'Tap a class to see its students ranked.';
+
+  @override
+  String rdListCourses(String scope) {
+    return 'Average by course · $scope';
+  }
+
+  @override
+  String rdListCoursesHint(int seuil) {
+    return 'Weakest to strongest. Average of ranked students and share reaching $seuil%.';
+  }
+
+  @override
+  String rdStudentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+      zero: 'No student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdPassRate(String value) {
+    return '$value% pass rate';
+  }
+
+  @override
+  String rdPassShort(String value) {
+    return '$value% pass';
+  }
+
+  @override
+  String get rdNoCourses => 'No marked course yet.';
+
+  @override
+  String get rdNoRanked => 'No ranked student yet.';
+
+  @override
+  String rdCloseThe(String period) {
+    return 'Close the $period';
+  }
+
+  @override
+  String get rdCloseSubtitle =>
+      'For the head office only. Once closed, the period no longer changes: marks locked, ranks final, reports and honours list available.';
+
+  @override
+  String get rdLateToggle => 'To complete';
+
+  @override
+  String get rdAllToggle => 'All';
+
+  @override
+  String get rdToCompleteTitle => 'Classes to complete';
+
+  @override
+  String rdCoursesToComplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses to complete',
+      one: '1 course to complete',
+      zero: 'no course to complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdIncompleteStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count incomplete students',
+      one: '1 incomplete student',
+      zero: 'no incomplete student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCloseNowZero(String code) {
+    return 'You can close now: missing marks will count as 0 for $code.';
+  }
+
+  @override
+  String rdCloseNowUnranked(int count, String code) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You can close now: $count students with no mark will be unranked for $code.',
+      one:
+          'You can close now: 1 student with no mark will be unranked for $code.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdClosing => 'Closing…';
+
+  @override
+  String rdClosedLead(String code) {
+    return '$code is closed.';
+  }
+
+  @override
+  String get rdClosedText =>
+      'The reports and honours list for this period are ready to be generated.';
+
+  @override
+  String rdMakeReports(String code) {
+    return 'Generate $code reports';
+  }
+
+  @override
+  String rdOlderTraces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count earlier actions',
+      one: '1 earlier action',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCloseEyebrow(String period) {
+    return 'Closing · $period';
+  }
+
+  @override
+  String rdReopenEyebrow(String code) {
+    return 'Reopening · $code';
+  }
+
+  @override
+  String rdCloseLocked(String code) {
+    return '$code marks are locked: no more entry or correction;';
+  }
+
+  @override
+  String rdCloseFrozen(String code) {
+    return 'ranks are final; $code reports and honours list become available;';
+  }
+
+  @override
+  String get rdCloseUnlock =>
+      'only the head office can reopen the period, with a reason.';
+
+  @override
+  String rdCloseIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Entry incomplete in $count classes',
+      one: 'Entry incomplete in 1 class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCloseClass(String name, String percent, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses to complete',
+      one: '1 course to complete',
+      zero: 'no course to complete',
+    );
+    return '$name ($percent%, $_temp0)';
+  }
+
+  @override
+  String rdCloseAck(int count, String code) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Close anyway: $count incomplete students will get 0 for missing $code marks.',
+      one:
+          'Close anyway: 1 incomplete student will get 0 for missing $code marks.',
+      zero: 'Close anyway.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCloseAckUnranked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students with no mark will be unranked.',
+      one: '1 student with no mark will be unranked.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdReopenText(String code) {
+    return '$code entry becomes possible again; $code ranks, reports and honours list are provisional until it is closed again. The reopening is recorded.';
+  }
+
+  @override
+  String get rdReopenHint => 'E.g. entry mistake in Mathematics, 6e B';
+
+  @override
+  String rdPalmaresTitle(String period) {
+    return 'Honours list · $period';
+  }
+
+  @override
+  String get rdPalmaresSubtitle =>
+      'The school’s top 10 for the last closed period. Final ranks.';
+
+  @override
+  String get rdNoClosedYet => 'No closed period yet.';
+
+  @override
+  String rdExamsMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes cannot be closed: exam with no mark',
+      one: '1 class cannot be closed: exam with no mark',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdExamsMissingClass(String name, String courses) {
+    return '$name: $courses';
+  }
+
+  @override
   String get rdTileClosed => 'Closed periods';
 
   @override

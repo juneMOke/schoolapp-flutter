@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/components/results/results_ring.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/helpers/pointer_target.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_close.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -113,7 +113,7 @@ class ResultsMissingHead extends StatelessWidget {
                     const SizedBox(width: AppSpacing.md),
                     _ring(look),
                     const SizedBox(width: AppSpacing.md),
-                    _close(context, l10n),
+                    const ResultsBoardClose(),
                   ],
                 ),
                 const SizedBox(height: AppDimensions.rdTilePad),
@@ -234,37 +234,6 @@ class ResultsMissingHead extends StatelessWidget {
       ],
     ),
   );
-
-  /// 38 à l'œil, 48 au doigt.
-  Widget _close(BuildContext context, AppLocalizations l10n) {
-    final side = pointerTarget(context, AppDimensions.rdDialogClose);
-    return Transform.translate(
-      offset: Offset(0, (AppDimensions.rdDialogClose - side) / 2),
-      child: IconButton(
-        tooltip: l10n.rdClose,
-        padding: EdgeInsets.zero,
-        onPressed: () => Navigator.of(context).maybePop(),
-        style: IconButton.styleFrom(
-          fixedSize: Size.square(side),
-          minimumSize: Size.square(side),
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        ),
-        icon: Container(
-          width: AppDimensions.rdDialogClose,
-          height: AppDimensions.rdDialogClose,
-          decoration: const BoxDecoration(
-            color: AppColors.kubaBannerTile,
-            borderRadius: AppRadius.brMd,
-          ),
-          child: const Icon(
-            Icons.close_rounded,
-            size: AppDimensions.rdTabIcon,
-            color: AppColors.kubaBannerOn,
-          ),
-        ),
-      ),
-    );
-  }
 
   Widget _figure(int value, String label) => Expanded(
     child: Container(

@@ -169,8 +169,8 @@ class ResultsRemindView extends StatelessWidget {
     child: Row(
       children: [
         PersonAvatar(
-          firstName: r.name.split(' ').first,
-          lastName: r.name.split(' ').last,
+          firstName: r.name.split(' ').last,
+          lastName: r.name.split(' ').first,
           personId: r.id,
           size: AppDimensions.rdRowEye,
         ),

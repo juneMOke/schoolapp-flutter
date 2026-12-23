@@ -163,6 +163,11 @@ class ResultsStudentFilter extends Equatable {
   static const near = ResultsStudentFilter._('PROCHES');
   static const struggling = ResultsStudentFilter._('EN_DIFFICULTE');
 
+  /// Tous les élèves classés. Le contrat n'a pas ce filtre : la liste réunit
+  /// les trois tranches de [rankedParts], sans recouvrement.
+  static const ranked = ResultsStudentFilter._('CLASSES');
+  static const rankedParts = [passing, near, struggling];
+
   bool get isDropping => this == dropping;
 
   /// La tranche d'un filtre `TRANCHE:…`, sinon `null`.

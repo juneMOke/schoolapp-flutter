@@ -429,6 +429,40 @@ class AppTypography {
     letterSpacing: 0,
     fontFeatures: [FontFeature.tabularFigures()],
   );
+
+  /// La phrase sous le titre d'une carte (maquette : 12,5).
+  static const rdCardNote = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 12.5,
+    height: 1.45,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+
+  /// Les mentions sous un nom ou un chiffre (maquette : 11,5).
+  static const rdMicro = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 11.5,
+    height: 1.4,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+  static const rdRateFigure = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 54,
+    fontWeight: FontWeight.w700,
+    height: 1,
+    letterSpacing: -1,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+  static const rdStatFigure = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 26,
+    fontWeight: FontWeight.w700,
+    height: 1.2,
+    letterSpacing: 0,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
   static const rdSerif = TextStyle(
     fontFamily: 'Lora',
     fontSize: 22,

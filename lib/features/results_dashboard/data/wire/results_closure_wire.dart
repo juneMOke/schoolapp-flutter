@@ -75,6 +75,17 @@ abstract final class ResultsClosureWire {
               refus: _refusal(reopen['refus']),
               bulletinsRemis: _R.intOr(reopen['bulletinsRemis'], 0),
             ),
+      examensManquants: [
+        for (final e in _R.list(json['examensManquants']))
+          ResultsMissingExams(
+            classroomId: _R.text(_R.map(e)['classroomId']),
+            classe: _R.textOrNull(_R.map(e)['classe']) ?? '',
+            cours: [
+              for (final c in _R.list(_R.map(e)['cours']))
+                _R.textOrNull(_R.map(c)['libelle']) ?? '—',
+            ],
+          ),
+      ],
     );
   }
 

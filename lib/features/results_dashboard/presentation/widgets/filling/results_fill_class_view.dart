@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/filling/results_fill_sibling.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_dashboard_skeletons.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -221,7 +222,7 @@ class ResultsFillClassView extends StatelessWidget {
                           ),
                         ),
                         for (final s in siblings)
-                          _Sibling(
+                          ResultsFillSibling(
                             classe: s,
                             selected: s.classroomId == classe.classroomId,
                             onTap: () => onSibling(s.classroomId),
@@ -351,77 +352,6 @@ class ResultsFillClassView extends StatelessWidget {
                 students,
               ],
             ),
-    );
-  }
-}
-
-/// Une classe sœur : « ● 5e B 100 % ».
-class _Sibling extends StatelessWidget {
-  final ResultsClassFill classe;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _Sibling({
-    required this.classe,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final look = ResultsFillLook.of(
-      AppLocalizations.of(context)!,
-      classe.state,
-    );
-    final percent = classe.counts.percent;
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: Material(
-        color: selected ? AppColors.bleuProfond : AppColors.surfaceRaised,
-        shape: StadiumBorder(
-          side: BorderSide(
-            color: selected ? AppColors.bleuProfond : AppColors.border,
-          ),
-        ),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: selected ? null : onTap,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: pointerTarget(context, AppSpacing.xxl),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ResultsFillDot(
-                    color: look.color,
-                    text: classe.name,
-                    style: AppTypography.labelMedium.copyWith(
-                      color: selected
-                          ? AppColors.kubaBannerOn
-                          : AppColors.bleuProfond,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.tight),
-                  Text(
-                    percent == null ? '—' : '$percent %',
-                    style: AppTypography.bodySmall.copyWith(
-                      color: selected
-                          ? AppColors.kubaBannerOnMuted
-                          : AppColors.textSecondary,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

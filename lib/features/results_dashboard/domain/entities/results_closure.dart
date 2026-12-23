@@ -86,6 +86,23 @@ class ResultsReopenable extends Equatable {
   List<Object?> get props => [cibleKey, code, possible, refus, bulletinsRemis];
 }
 
+/// Une classe que la clôture refuserait : personne n'y a l'examen de ces
+/// cours.
+class ResultsMissingExams extends Equatable {
+  final String classroomId;
+  final String classe;
+  final List<String> cours;
+
+  const ResultsMissingExams({
+    required this.classroomId,
+    required this.classe,
+    this.cours = const [],
+  });
+
+  @override
+  List<Object?> get props => [classroomId, classe, cours];
+}
+
 /// Une ligne du bloc Clôture : un rythme (et son unité) de toute l'école.
 class ResultsClosureLine extends Equatable {
   final String? cibleKey;
@@ -107,6 +124,9 @@ class ResultsClosureLine extends Equatable {
   final String? tacheEnCoursId;
   final ResultsReopenable? rouvrable;
 
+  /// Vide si l'examen n'est pas exigé pour l'école.
+  final List<ResultsMissingExams> examensManquants;
+
   const ResultsClosureLine({
     this.cibleKey,
     this.code,
@@ -124,6 +144,7 @@ class ResultsClosureLine extends Equatable {
     this.refusCloture,
     this.tacheEnCoursId,
     this.rouvrable,
+    this.examensManquants = const [],
   });
 
   /// Toutes les cibles de ce rythme sont closes : rien à préparer.
@@ -133,6 +154,18 @@ class ResultsClosureLine extends Equatable {
     for (final c in classesDetail)
       if (!c.prete && !c.scellee) c,
   ];
+
+  /// Les mêmes nombres que le Remplissage (A3).
+  int get coursesToComplete =>
+      classesDetail.fold(0, (n, c) => n + c.coursVides + c.coursIncomplets);
+
+  /// Ceux à qui il manque des notes, élèves sans aucune note compris.
+  int get incompleteStudents => partialStudents + elevesSansNote;
+
+  /// Ceux à qui il manque des notes sans qu'elles manquent toutes : ils
+  /// restent classés, leurs cases vides comptent 0.
+  int get partialStudents =>
+      classesDetail.fold(0, (n, c) => n + c.elevesIncomplets);
 
   @override
   List<Object?> get props => [
@@ -152,6 +185,7 @@ class ResultsClosureLine extends Equatable {
     refusCloture,
     tacheEnCoursId,
     rouvrable,
+    examensManquants,
   ];
 }
 

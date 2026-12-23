@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -8,7 +9,14 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 class ResultsBoardCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
+
+  /// Les marges des cartes de Statistiques et Clôture : 22 au bureau, 16 au
+  /// téléphone. [padding] est alors ignoré.
+  final bool large;
   final Color? border;
+
+  /// Une lueur dans le coin haut gauche.
+  final Color? wash;
 
   const ResultsBoardCard({
     super.key,
@@ -20,6 +28,8 @@ class ResultsBoardCard extends StatelessWidget {
       AppDimensions.rdPanelPad,
     ),
     this.border,
+    this.wash,
+    this.large = false,
   });
 
   static const radius = BorderRadius.all(
@@ -37,6 +47,13 @@ class ResultsBoardCard extends StatelessWidget {
     padding: const EdgeInsets.all(1),
     decoration: BoxDecoration(
       color: AppColors.surfaceRaised,
+      gradient: wash == null
+          ? null
+          : LinearGradient(
+              begin: Alignment.topLeft,
+              end: const Alignment(-0.3, 0.4),
+              colors: [wash!, AppColors.surfaceRaised],
+            ),
       borderRadius: radius,
       border: Border.all(color: border ?? AppColors.border),
       boxShadow: const [
@@ -47,7 +64,16 @@ class ResultsBoardCard extends StatelessWidget {
         ),
       ],
     ),
-    child: Padding(padding: padding, child: child),
+    child: Padding(
+      padding: !large
+          ? padding
+          : EdgeInsets.all(
+              MediaQuery.sizeOf(context).width < AppBreakpoints.detailCompactMax
+                  ? AppSpacing.lg
+                  : AppDimensions.rdPanelPad,
+            ),
+      child: child,
+    ),
   );
 }
 
@@ -62,6 +88,13 @@ class ResultsBoardHead extends StatelessWidget {
   final Color line;
   final Widget? action;
 
+  /// L'action, sous le titre quand la place manque.
+  final Widget? below;
+
+  /// L'en-tête des cartes de Statistiques et Clôture : médaillon de 38,
+  /// titre de 16, sans filet.
+  final bool large;
+
   const ResultsBoardHead({
     super.key,
     required this.icon,
@@ -71,6 +104,8 @@ class ResultsBoardHead extends StatelessWidget {
     this.soft = AppColors.rdMedallion,
     this.line = AppColors.rdMedallionBorder,
     this.action,
+    this.large = false,
+    this.below,
   });
 
   @override
@@ -78,16 +113,23 @@ class ResultsBoardHead extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Row(
+        crossAxisAlignment: large
+            ? CrossAxisAlignment.start
+            : CrossAxisAlignment.center,
         children: [
           Container(
-            width: AppDimensions.rdMedallion,
-            height: AppDimensions.rdMedallion,
+            width: large
+                ? AppDimensions.rdStatMedallion
+                : AppDimensions.rdMedallion,
+            height: large
+                ? AppDimensions.rdStatMedallion
+                : AppDimensions.rdMedallion,
             decoration: BoxDecoration(
               color: soft,
               borderRadius: BorderRadius.circular(
                 AppDimensions.rdMedallionRadius,
               ),
-              border: Border.all(color: line),
+              border: large ? null : Border.all(color: line),
             ),
             child: Icon(icon, size: AppDimensions.rdMedallionIcon, color: ink),
           ),
@@ -100,19 +142,25 @@ class ResultsBoardHead extends StatelessWidget {
                   header: true,
                   child: Text(
                     title,
-                    style: AppTypography.titleSmall.copyWith(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: large
+                        ? AppTypography.titleMedium.copyWith(
+                            color: AppColors.bleuProfond,
+                            fontWeight: FontWeight.w700,
+                          )
+                        : AppTypography.titleSmall.copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
                   ),
                 ),
                 if (subtitle != null)
                   Text(
                     subtitle!,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w400,
-                    ),
+                    style:
+                        (large
+                                ? AppTypography.rdCardNote
+                                : AppTypography.bodySmall)
+                            .copyWith(color: AppColors.textSecondary),
                   ),
               ],
             ),
@@ -123,16 +171,23 @@ class ResultsBoardHead extends StatelessWidget {
           ],
         ],
       ),
-      const SizedBox(height: AppDimensions.rdTilePad),
-      SizedBox(
-        height: 1,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(colors: [line, line.withValues(alpha: 0)]),
+      if (below != null) ...[
+        const SizedBox(height: AppSpacing.md),
+        Align(alignment: AlignmentDirectional.centerStart, child: below),
+      ],
+      SizedBox(height: large ? AppSpacing.lg : AppDimensions.rdTilePad),
+      if (!large)
+        SizedBox(
+          height: 1,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [line, line.withValues(alpha: 0)],
+              ),
+            ),
           ),
         ),
-      ),
-      const SizedBox(height: AppDimensions.rdTilePad),
+      if (!large) const SizedBox(height: AppDimensions.rdTilePad),
     ],
   );
 }

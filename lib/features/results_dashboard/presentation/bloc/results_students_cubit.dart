@@ -86,7 +86,9 @@ class ResultsStudentsCubit extends Cubit<ResultsStudentsState> {
 
   Future<void> load() async {
     emit(const ResultsStudentsState());
-    final result = await _fetch(0);
+    final result = await (_filter == ResultsStudentFilter.ranked
+        ? _fetchRanked()
+        : _fetch(0));
     if (isClosed) return;
     result.fold(
       (failure) => emit(
@@ -128,12 +130,47 @@ class ResultsStudentsCubit extends Cubit<ResultsStudentsState> {
     );
   }
 
-  Future<Either<Failure, ResultsStudentsPage>> _fetch(int page) =>
-      _repository.students(
-        _academicYearId,
-        _question,
-        _filter,
-        page: page,
-        size: AppConstants.resultsDashboardStudentsPageSize,
-      );
+  /// Une classe tient en quelques pages : on les lit toutes, puis on range
+  /// par place.
+  Future<Either<Failure, ResultsStudentsPage>> _fetchRanked() async {
+    final students = <ResultsStudent>[];
+    for (final part in ResultsStudentFilter.rankedParts) {
+      var page = 0;
+      var more = true;
+      while (more) {
+        final result = await _fetch(page, part);
+        Failure? failure;
+        result.fold((f) => failure = f, (value) {
+          students.addAll(value.eleves);
+          more = value.hasMore && value.eleves.isNotEmpty;
+          page++;
+        });
+        if (failure case final f?) return Left(f);
+      }
+    }
+    students.sort(
+      (a, b) => (a.place ?? students.length + 1).compareTo(
+        b.place ?? students.length + 1,
+      ),
+    );
+    return Right(
+      ResultsStudentsPage(
+        total: students.length,
+        page: 0,
+        size: students.length,
+        eleves: students,
+      ),
+    );
+  }
+
+  Future<Either<Failure, ResultsStudentsPage>> _fetch(
+    int page, [
+    ResultsStudentFilter? filter,
+  ]) => _repository.students(
+    _academicYearId,
+    _question,
+    filter ?? _filter,
+    page: page,
+    size: AppConstants.resultsDashboardStudentsPageSize,
+  );
 }

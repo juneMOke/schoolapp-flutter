@@ -68,6 +68,9 @@ class ResultsGauge extends StatelessWidget {
   /// Un repère vertical (la moitié des points), en % de la largeur.
   final double? marker;
 
+  /// Un dégradé, du clair au plein, dans le remplissage.
+  final bool fade;
+
   const ResultsGauge({
     super.key,
     required this.percent,
@@ -75,6 +78,7 @@ class ResultsGauge extends StatelessWidget {
     this.track = AppColors.rtbGaugeTrack,
     this.height = AppDimensions.rtbGauge,
     this.marker,
+    this.fade = false,
   });
 
   @override
@@ -99,7 +103,18 @@ class ResultsGauge extends StatelessWidget {
                     child: FractionallySizedBox(
                       widthFactor: f,
                       heightFactor: 1,
-                      child: ColoredBox(color: c),
+                      child: fade
+                          ? DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    Color.lerp(c, Colors.white, 0.4)!,
+                                    c,
+                                  ],
+                                ),
+                              ),
+                            )
+                          : ColoredBox(color: c),
                     ),
                   ),
                 ],

@@ -476,4 +476,7 @@ class AppBreakpoints {
   static const double resultsFiltersRowMin = 600.0;
   static const double resultsFillSummaryRowMin = 860.0;
   static const double resultsFillRowMin = 760.0;
+  static const double resultsRateThreeColumnsMin = 900.0;
+  static const double resultsPodiumMin = 280.0;
+  static const double resultsRankRowMin = 440.0;
 }

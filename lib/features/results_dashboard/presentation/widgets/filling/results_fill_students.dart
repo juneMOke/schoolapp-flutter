@@ -50,8 +50,8 @@ class ResultsFillStudents extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         PersonAvatar(
-          firstName: s.student.nom,
-          lastName: s.student.prenom ?? s.student.postnom ?? '',
+          firstName: s.student.prenom ?? s.student.postnom ?? '',
+          lastName: s.student.nom,
           personId: s.student.studentId,
           size: AppDimensions.rdStudentAvatar,
         ),
