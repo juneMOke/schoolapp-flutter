@@ -70,6 +70,7 @@ class CoteCourseBar extends StatelessWidget {
             text: formatCentis(summary.lowestCentis!),
           ),
         ],
+        if (compact) const _Rule(),
         _Figure(
           label: l10n.coteRibbonBelow,
           ink: summary.below > 0 ? AppColors.warningInk : AppColors.textMutedAa,

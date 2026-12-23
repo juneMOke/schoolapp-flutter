@@ -39,7 +39,7 @@ class CoteStatutButtons extends StatelessWidget {
           long ? l10n.coteRowAbsent : l10n.coteButtonAbsent,
           l10n.coteRowAbsent,
         ),
-        const SizedBox(width: AppSpacing.xs),
+        SizedBox(width: long ? AppSpacing.sm : AppSpacing.xs),
         _button(
           context,
           CoteStatut.dispense,
@@ -58,6 +58,11 @@ class CoteStatutButtons extends StatelessWidget {
   ) {
     final on = data.hasStatut(eleve, statut);
     final radius = BorderRadius.circular(AppDimensions.coteListItemRadius);
+    final height = long
+        ? AppDimensions.coteStatutLong
+        : AppDimensions.coteStatutHeight;
+    final target = pointerTarget(context, height);
+    final drawn = long ? height : target;
     return Semantics(
       button: true,
       toggled: on,
@@ -65,35 +70,47 @@ class CoteStatutButtons extends StatelessWidget {
       excludeSemantics: true,
       onTap: () => _toggle(context, statut),
       child: Material(
-        color: on ? AppColors.textSecondary : AppColors.surfaceRaised,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: BorderSide(
-            color: on ? AppColors.textSecondary : AppColors.border,
-          ),
-        ),
+        type: MaterialType.transparency,
         child: InkWell(
           borderRadius: radius,
           // Le clavier a ses touches A et D : Tab va de case en case.
           canRequestFocus: false,
           onTap: () => _toggle(context, statut),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minWidth: pointerTarget(context, AppDimensions.coteStatutWidth),
-              minHeight: pointerTarget(context, AppDimensions.coteStatutHeight),
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: long ? AppSpacing.md : AppSpacing.xs,
+          // Un élève à la fois : le bouton dessiné est plus fin que sa cible.
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: (target - drawn) / 2),
+            child: Ink(
+              decoration: BoxDecoration(
+                color: on ? AppColors.textSecondary : AppColors.surfaceRaised,
+                borderRadius: radius,
+                border: Border.all(
+                  color: on ? AppColors.textSecondary : AppColors.border,
+                ),
               ),
-              child: Center(
-                widthFactor: 1,
-                heightFactor: 1,
-                child: Text(
-                  label,
-                  style: AppTypography.labelMedium.copyWith(
-                    color: on ? AppColors.textOnDark : AppColors.textSecondary,
-                    fontWeight: FontWeight.w600,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: pointerTarget(
+                    context,
+                    AppDimensions.coteStatutWidth,
+                  ),
+                  minHeight: drawn,
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: long ? AppSpacing.md : AppSpacing.xs,
+                  ),
+                  child: Center(
+                    widthFactor: 1,
+                    heightFactor: 1,
+                    child: Text(
+                      label,
+                      style: AppTypography.labelMedium.copyWith(
+                        color: on
+                            ? AppColors.textOnDark
+                            : AppColors.textSecondary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ),
               ),

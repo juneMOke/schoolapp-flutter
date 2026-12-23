@@ -11,7 +11,7 @@ final _controlRadius = BorderRadius.circular(
 );
 
 TextStyle _controlText(Color ink) =>
-    AppTypography.labelLarge.copyWith(color: ink, fontWeight: FontWeight.w600);
+    AppTypography.resultsBannerControl.copyWith(color: ink);
 
 /// Le bouton à contour clair du bandeau (« Fiche centralisatrice »).
 class ResultsBannerButton extends StatelessWidget {
@@ -299,10 +299,11 @@ class ResultsBannerScopeToggle extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Text(
                   action,
-                  style: AppTypography.labelMedium.copyWith(
+                  style: AppTypography.resultsBannerText.copyWith(
                     color: AppColors.kubaBannerOnMuted,
                   ),
                 ),
+                const SizedBox(width: AppSpacing.xs),
                 Icon(
                   open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
                   size: AppDimensions.detailMiniIconSize,

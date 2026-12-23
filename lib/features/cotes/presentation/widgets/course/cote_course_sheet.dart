@@ -58,7 +58,8 @@ class CoteCourseSheet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         slot,
-        const SizedBox(height: AppSpacing.md),
+        // Au téléphone, la cible de la bascule apporte le reste de l'écart.
+        SizedBox(height: _phone ? AppSpacing.tight : AppSpacing.md),
         ..._phone ? _phoneBody(context) : _gridBody(context),
       ],
     ),
@@ -165,11 +166,12 @@ class CoteCourseSheet extends StatelessWidget {
         alignment: AlignmentDirectional.centerStart,
         child: ResultsSegmented<bool>(
           value: oneByOne,
+          slim: true,
           options: [(true, l10n.coteOneMode), (false, l10n.coteOneList)],
           onChanged: onOneByOne,
         ),
       ),
-      const SizedBox(height: AppSpacing.md),
+      const SizedBox(height: AppSpacing.tight),
       _complete(),
       if (oneByOne)
         CoteCourseOne(

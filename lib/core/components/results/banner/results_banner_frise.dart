@@ -101,7 +101,6 @@ class _ResultsBannerFriseState extends State<ResultsBannerFrise> {
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    clipBehavior: Clip.none,
     child: Row(
       children: [
         for (final (i, group) in widget.groups.indexed) ...[
@@ -143,7 +142,7 @@ class _ResultsBannerFriseState extends State<ResultsBannerFrise> {
               _Cell(
                 key: step.key == widget.selectedKey ? _selected : null,
                 step: step,
-                width: AppDimensions.resultsFriseCell * scale,
+                minWidth: AppDimensions.resultsFriseCell * scale,
                 selected: step.key == widget.selectedKey,
                 onTap: step.pickable ? () => widget.onPick(step.key) : null,
               ),
@@ -157,14 +156,14 @@ class _ResultsBannerFriseState extends State<ResultsBannerFrise> {
 
 class _Cell extends StatefulWidget {
   final ResultsBannerStep step;
-  final double width;
+  final double minWidth;
   final bool selected;
   final VoidCallback? onTap;
 
   const _Cell({
     super.key,
     required this.step,
-    required this.width,
+    required this.minWidth,
     required this.selected,
     required this.onTap,
   });
@@ -202,8 +201,8 @@ class _CellState extends State<_Cell> {
         onExit: (_) => setState(() => _hover = false),
         child: AnimatedContainer(
           duration: duration,
-          width: widget.width,
-          constraints: const BoxConstraints(
+          constraints: BoxConstraints(
+            minWidth: widget.minWidth,
             minHeight: AppDimensions.resultsFriseCellHeight,
           ),
           transform: Matrix4.translationValues(
@@ -234,45 +233,50 @@ class _CellState extends State<_Cell> {
               child: InkWell(
                 borderRadius: radius,
                 onTap: on ? null : widget.onTap,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.sm + AppSpacing.xs / 2,
-                    vertical: AppSpacing.tight,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              step.code,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTypography.labelLarge.copyWith(
-                                color: ink,
-                                fontWeight: FontWeight.w700,
+                // « Examen » élargit sa case plutôt que d'être rogné.
+                child: IntrinsicWidth(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm + AppSpacing.xs / 2,
+                      vertical: AppSpacing.tight,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                step.code,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.resultsFriseCode.copyWith(
+                                  color: ink,
+                                ),
                               ),
                             ),
+                            const SizedBox(width: AppSpacing.sm),
+                            Icon(
+                              step.icon,
+                              size: AppDimensions.resultsFriseIcon,
+                              color: on ? AppColors.bleuProfond : step.iconInk,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        _Gauge(value: step.progress, on: on),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          step.footer,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.coteGridScale.copyWith(
+                            color: muted,
                           ),
-                          Icon(
-                            step.icon,
-                            size: AppDimensions.resultsFriseIcon,
-                            color: on ? AppColors.bleuProfond : step.iconInk,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      _Gauge(value: step.progress, on: on),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        step.footer,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.labelSmall.copyWith(color: muted),
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

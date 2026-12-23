@@ -121,7 +121,12 @@ class _CoteCourseOneState extends State<CoteCourseOne> {
   Widget _student(AppLocalizations l10n, CoteEleve eleve, int index) {
     final data = widget.data;
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.lg,
+        AppSpacing.lg,
+        data.locked ? AppSpacing.lg : AppSpacing.md,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -164,7 +169,7 @@ class _CoteCourseOneState extends State<CoteCourseOne> {
             ),
           ],
           if (!data.locked) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.xs),
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: CoteStatutButtons(data: data, eleve: eleve, long: true),
@@ -187,7 +192,22 @@ class _CoteCourseOneState extends State<CoteCourseOne> {
         : next == null
         ? l10n.coteOneLast
         : l10n.coteCourseCompleteGo(next.branche);
-    return Padding(
+    return Container(
+      // En retrait d'un trait : le contour de la carte reste visible.
+      margin: const EdgeInsets.fromLTRB(
+        AppDimensions.coteRule,
+        0,
+        AppDimensions.coteRule,
+        AppDimensions.coteRule,
+      ),
+      decoration: const BoxDecoration(
+        color: AppColors.coteOneFooter,
+        borderRadius: BorderRadius.vertical(
+          bottom: Radius.circular(
+            AppDimensions.coteCardRadius - AppDimensions.coteRule,
+          ),
+        ),
+      ),
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Row(
         children: [

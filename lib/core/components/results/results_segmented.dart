@@ -18,29 +18,60 @@ class ResultsSegmented<T> extends StatelessWidget {
   /// passent à 2 au téléphone plutôt que de rogner (maquette).
   final int labelMaxLines;
 
+  /// Un rail dessiné plus fin que sa cible de 48 dp (téléphone, maquette).
+  final bool slim;
+
   const ResultsSegmented({
     super.key,
     required this.value,
     required this.options,
     required this.onChanged,
     this.labelMaxLines = 1,
+    this.slim = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final rail = BoxDecoration(
+      color: AppColors.surfaceAlt,
+      border: Border.all(color: AppColors.border),
+      borderRadius: BorderRadius.circular(AppDimensions.rtbSegmentRadius),
+    );
+    if (slim) {
+      return Stack(
+        children: [
+          Positioned.fill(
+            top: _slimOverflow,
+            bottom: _slimOverflow,
+            child: DecoratedBox(decoration: rail),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.resultsSlimInset,
+            ),
+            child: _options(),
+          ),
+        ],
+      );
+    }
     return Container(
       constraints: const BoxConstraints(
         minHeight: AppDimensions.minTouchTarget,
       ),
       padding: const EdgeInsets.all(AppDimensions.rtbSegmentInset),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceAlt,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(AppDimensions.rtbSegmentRadius),
-      ),
+      decoration: rail,
+      child: _options(),
+    );
+  }
+
+  /// Ce que la cible dépasse du rail fin, en haut et en bas.
+  static const _slimOverflow =
+      (AppDimensions.minTouchTarget - AppDimensions.resultsSlimRail) / 2;
+
+  Widget _options() =>
       // IntrinsicWidth : la largeur naturelle des choix, réduite seulement
       // quand la place manque (sans lui, Flexible étire la bascule).
-      child: IntrinsicWidth(
+      IntrinsicWidth(
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -52,26 +83,27 @@ class ResultsSegmented<T> extends StatelessWidget {
                   label: label,
                   maxLines: labelMaxLines,
                   selected: v == value,
+                  slim: slim,
                   onTap: () => onChanged(v),
                 ),
               ),
           ],
         ),
-      ),
-    );
-  }
+      );
 }
 
 class _Segment extends StatelessWidget {
   final String label;
   final int maxLines;
   final bool selected;
+  final bool slim;
   final VoidCallback onTap;
 
   const _Segment({
     required this.label,
     required this.maxLines,
     required this.selected,
+    required this.slim,
     required this.onTap,
   });
 
@@ -89,10 +121,19 @@ class _Segment extends StatelessWidget {
         child: AnimatedContainer(
           duration: resultsMotion(context) ? AppMotion.fast : Duration.zero,
           curve: AppMotion.outCurve,
-          constraints: const BoxConstraints(
-            minHeight:
-                AppDimensions.minTouchTarget -
-                2 * AppDimensions.rtbSegmentInset,
+          margin: slim
+              ? const EdgeInsets.symmetric(
+                  vertical:
+                      ResultsSegmented._slimOverflow +
+                      AppDimensions.resultsSlimInset,
+                )
+              : null,
+          constraints: BoxConstraints(
+            minHeight: slim
+                ? AppDimensions.resultsSlimRail -
+                      2 * AppDimensions.resultsSlimInset
+                : AppDimensions.minTouchTarget -
+                      2 * AppDimensions.rtbSegmentInset,
           ),
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(

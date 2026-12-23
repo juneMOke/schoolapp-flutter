@@ -43,7 +43,7 @@ class CoteClosedBanner extends StatelessWidget {
                 TextSpan(text: l10n.coteClosedBannerText),
               ],
             ),
-            style: AppTypography.bodyMedium.copyWith(
+            style: AppTypography.resultsBannerText.copyWith(
               color: AppColors.kubaBannerOn,
             ),
           ),

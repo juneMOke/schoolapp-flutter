@@ -23,12 +23,16 @@ class KubaBanner extends StatelessWidget {
   /// Inscriptions v2) ; faux par défaut.
   final bool goldFilet;
 
+  /// La marge de chaque côté ; 16 par défaut.
+  final double side;
+
   const KubaBanner({
     super.key,
     required this.child,
     this.colors,
     this.stripe = true,
     this.goldFilet = false,
+    this.side = AppSpacing.lg,
   });
 
   @override
@@ -81,9 +85,9 @@ class KubaBanner extends StatelessWidget {
           const KubaPatternLayer(),
           Padding(
             padding: EdgeInsets.fromLTRB(
+              side,
               AppSpacing.lg,
-              AppSpacing.lg,
-              AppSpacing.lg,
+              side,
               AppSpacing.lg + (stripe ? AppDimensions.kubaBannerStripe : 0),
             ),
             child: child,

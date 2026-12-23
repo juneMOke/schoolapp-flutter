@@ -84,6 +84,7 @@ class CoteHeaderBand extends StatelessWidget {
         child: KubaBanner(
           stripe: false,
           goldFilet: true,
+          side: compact ? AppSpacing.lg : AppDimensions.resultsBannerSide,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -207,7 +208,7 @@ class _Title extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final open = opened;
-    final body = AppTypography.bodyMedium.copyWith(
+    final body = AppTypography.resultsBannerText.copyWith(
       color: AppColors.kubaBannerOnMuted,
     );
     final heading = compact

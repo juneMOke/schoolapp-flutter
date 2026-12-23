@@ -51,11 +51,15 @@ class ResultsBannerSwitch<T> extends StatelessWidget {
           borderRadius: AppRadius.brPill,
           border: Border.all(color: AppColors.calendarBannerTileBorder),
         ),
+        // Le choix répond sur toute la hauteur du rail ; seule la pastille est
+        // en retrait.
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xs),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
           child: Stack(
             children: [
               Positioned.fill(
+                top: AppSpacing.xs,
+                bottom: AppSpacing.xs,
                 child: AnimatedAlign(
                   duration: resultsMotion(context)
                       ? AppMotion.modeSwitch
@@ -99,7 +103,7 @@ class ResultsBannerSwitch<T> extends StatelessWidget {
           constraints: BoxConstraints(
             minHeight: pointerTarget(
               context,
-              AppDimensions.resultsBannerButton - AppSpacing.sm,
+              AppDimensions.resultsBannerButton,
             ),
           ),
           child: Padding(
@@ -114,9 +118,8 @@ class ResultsBannerSwitch<T> extends StatelessWidget {
                     option.label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTypography.labelLarge.copyWith(
+                    style: AppTypography.resultsBannerControl.copyWith(
                       color: ink,
-                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),

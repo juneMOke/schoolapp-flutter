@@ -84,11 +84,11 @@ class CoteSaveStatusIndicator extends StatelessWidget {
           _animated(
             Icon(icon, size: AppDimensions.coteInlineIconSize, color: color),
           ),
-          const SizedBox(width: AppSpacing.xs),
+          const SizedBox(width: AppSpacing.tight),
           Flexible(
             child: Text(
               label,
-              style: AppTypography.bodyMedium.copyWith(color: color),
+              style: AppTypography.resultsBannerText.copyWith(color: color),
             ),
           ),
           if (retryable)
