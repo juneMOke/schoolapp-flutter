@@ -127,26 +127,27 @@ void main() {
     expect(
       tester.widget<TicketPaper>(find.byType(TicketPaper)).lines,
       TicketTextLayout.renderRich(
-        _ticket().withContent(balance: true, history: false),
+        _ticket().withContent(balance: true, history: true),
       ),
     );
   });
 
-  testWidgets('sans réglage, le ticket part sans l historique (maquette)', (
-    tester,
-  ) async {
-    await open(tester);
-    await tester.tap(find.text('Imprimer'));
-    await tester.pumpAndSettle();
-    expect(
-      printed.single.model,
-      _ticket().withContent(balance: true, history: false),
-    );
-    expect(printed.single.copies, 1);
-    expect(printed.single.format, TicketPaperFormat.roll);
-    // Le papier est parti : la fenêtre s'efface.
-    expect(find.byType(TicketPreviewWindow), findsNothing);
-  });
+  testWidgets(
+    'sans réglage, le ticket part avec le reste et les derniers paiements',
+    (tester) async {
+      await open(tester);
+      await tester.tap(find.text('Imprimer'));
+      await tester.pumpAndSettle();
+      expect(
+        printed.single.model,
+        _ticket().withContent(balance: true, history: true),
+      );
+      expect(printed.single.copies, 1);
+      expect(printed.single.format, TicketPaperFormat.roll);
+      // Le papier est parti : la fenêtre s'efface.
+      expect(find.byType(TicketPreviewWindow), findsNothing);
+    },
+  );
 
   testWidgets('format, exemplaires et contenu partent à l impression', (
     tester,
@@ -155,7 +156,10 @@ void main() {
     final balance = _ticket().labels.balanceLabel;
     final history = _ticket().labels.historyLabel;
     expect(find.text(balance), findsOneWidget);
-    // Les derniers paiements sont éteints au départ ; allumés, ils se lisent.
+    // Les deux options sont allumées au départ ; éteintes, elles s'effacent.
+    expect(find.text(history), findsOneWidget);
+    await tester.tap(find.text('Derniers paiements'));
+    await tester.pumpAndSettle();
     expect(find.text(history), findsNothing);
     await tester.tap(find.text('Derniers paiements'));
     await tester.pumpAndSettle();

@@ -25,10 +25,11 @@ class TicketPreviewController extends ChangeNotifier {
 
   TicketPaperFormat _format = TicketPaperFormat.roll;
   int _copies;
-  bool _balance = true;
 
-  /// Éteint au départ (maquette) : le ticket reste court.
-  bool _history = false;
+  /// Le reste à payer et les derniers paiements, allumés tous les deux au
+  /// départ (demande du 2026-12-23) : le caissier retire ce qu'il ne veut pas.
+  bool _balance = true;
+  bool _history = true;
   int _zoom = zoomFit;
   TicketPreviewBusy _busy = TicketPreviewBusy.none;
   bool _disposed = false;

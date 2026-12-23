@@ -257,7 +257,7 @@ void main() {
         // déclare fait rougir, d'où qu'elle vienne.
         final attendues = TicketTextLayout.renderRich(
           model,
-        ).where((l) => l.bold).length;
+        ).expand((l) => l.runs).where((r) => r.bold).length;
         var ouvertes = 0;
 
         final body = _body(bytes);

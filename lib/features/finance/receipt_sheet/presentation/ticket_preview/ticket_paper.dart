@@ -65,9 +65,19 @@ class TicketPaper extends StatelessWidget {
       }
     }
     if (line.text.isEmpty) return SizedBox(height: style.fontSize);
-    return Text(
-      line.text,
-      style: line.bold ? style.copyWith(fontWeight: FontWeight.w700) : style,
+    return Text.rich(
+      TextSpan(
+        children: [
+          for (final run in line.runs)
+            TextSpan(
+              text: run.text,
+              style: run.bold
+                  ? const TextStyle(fontWeight: FontWeight.w700)
+                  : null,
+            ),
+        ],
+      ),
+      style: style,
       maxLines: 1,
       softWrap: false,
       overflow: TextOverflow.visible,

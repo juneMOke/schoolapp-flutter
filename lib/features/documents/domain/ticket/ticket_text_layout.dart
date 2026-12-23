@@ -47,7 +47,8 @@ abstract final class TicketTextLayout {
     TicketReceiptModel model, {
     int columns = defaultColumns,
   }) {
-    final sheet = TicketSheet(columns);
+    // Les valeurs en gras, leurs libellés en maigre (demande du 2026-12-23).
+    final sheet = TicketSheet(columns, strongValues: true);
     final width = sheet.width;
     final lines = sheet.lines;
     void emphasised(void Function() build) => sheet.emphasised(build);
@@ -93,28 +94,24 @@ abstract final class TicketTextLayout {
     lines.add(_rule(width));
 
     // ── Z2 — l'élève.
-    lines.addAll(_wrapped(model.studentFullName.toUpperCase(), width));
+    // En gras : c’est le premier nom qu'on cherche sur le papier.
+    emphasised(
+      () => lines.addAll(_wrapped(model.studentFullName.toUpperCase(), width)),
+    );
     _addOptional(
-      lines,
+      sheet,
       model.labels.matriculationLabel,
       model.matriculationNumber,
-      width,
     );
     // Sous le matricule classique, qui reste — c'est ainsi que le serveur les
     // pose sur le reçu scellé, et les deux papiers finissent dans les mains du
     // même parent.
     _addOptional(
-      lines,
+      sheet,
       model.labels.annualMatriculationLabel,
       model.annualMatriculationNumber,
-      width,
     );
-    _addOptional(
-      lines,
-      model.labels.classroomLabel,
-      model.classroomName,
-      width,
-    );
+    _addOptional(sheet, model.labels.classroomLabel, model.classroomName);
     lines.add(_rule(width));
 
     // ── Z3 — la traçabilité. Sur une pièce non scellée, l'imputabilité humaine
@@ -128,13 +125,14 @@ abstract final class TicketTextLayout {
     final referenceLabel = model.isProvisional
         ? '${model.labels.referenceLabel} ${model.labels.provisionalMention}'
         : model.labels.referenceLabel;
-    lines.addAll(_wrapped('$referenceLabel ${model.reference}', width));
+    sheet.field(
+      referenceLabel,
+      () => lines.addAll(_wrapped('$referenceLabel ${model.reference}', width)),
+    );
     // Sous un numéro repris, seule l'édition distingue ce papier de celui du
     // reçu annulé. La première édition ne se dit pas, comme sur le PDF.
     if (!model.isProvisional && model.edition > 1) {
-      lines.addAll(
-        _wrapped('${model.labels.editionLabel} ${model.edition}', width),
-      );
+      _addOptional(sheet, model.labels.editionLabel, '${model.edition}');
     }
     // La date, puis le caissier (`TicketSections.dateAndCashier`). Un ticket
     // définitif dont on connaît le jour d'émission prend CE jour en date
@@ -180,18 +178,16 @@ abstract final class TicketTextLayout {
     // reçu de mobile money se rapproche du relevé de l'opérateur par elle.
     final mmMethod = model.mobileMoneyMethodName?.trim() ?? '';
     if (mmMethod.isNotEmpty && model.labels.methodLabel.trim().isNotEmpty) {
-      _addOptional(lines, model.labels.methodLabel, mmMethod, width);
+      _addOptional(sheet, model.labels.methodLabel, mmMethod);
       _addOptional(
-        lines,
+        sheet,
         model.labels.operatorLabel,
         model.mobileMoneyOperatorName,
-        width,
       );
       _addOptional(
-        lines,
+        sheet,
         model.labels.operatorReferenceLabel,
         model.externalReference,
-        width,
       );
     }
 
@@ -492,12 +488,16 @@ abstract final class TicketTextLayout {
   // Déléguées à `TicketTextPrimitives`, partagé avec le ticket de vente
   // boutique : deux copies divergeraient au premier ajustement de largeur.
 
-  static void _addOptional(
-    List<String> lines,
-    String label,
-    String? value,
-    int width,
-  ) => TicketTextPrimitives.addOptional(lines, label, value, width);
+  static void _addOptional(TicketSheet sheet, String label, String? value) =>
+      sheet.field(
+        label,
+        () => TicketTextPrimitives.addOptional(
+          sheet.lines,
+          label,
+          value,
+          sheet.width,
+        ),
+      );
 
   static String _rule(int width) => TicketTextPrimitives.rule(width);
 
