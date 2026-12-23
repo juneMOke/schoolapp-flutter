@@ -49,7 +49,7 @@ class CollectSummaryLine extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  CollectLook.short(line, AppLocalizations.of(context)!),
+                  CollectLook.short(outcome, AppLocalizations.of(context)!),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: CollectLook.text(AppColors.financeInk),

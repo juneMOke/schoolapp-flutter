@@ -2,14 +2,29 @@ import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
+import 'package:school_app_flutter/features/finance/domain/rules/charge_cascade_allocation.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/counter_conversion.dart';
 
-/// Ce qu'une tranche cochée donne : l'imputation (devise du frais), le perçu
+/// La part d'une tranche dans ce que le frais reçoit.
+class CollectShare {
+  final AccountInstallment installment;
+
+  /// Centimes imputés à la tranche ; 0 quand la cascade ne l'atteint pas.
+  final int cents;
+
+  const CollectShare(this.installment, this.cents);
+
+  bool get settles => cents > 0 && cents >= installment.remainingCents;
+  int get leftCents => installment.remainingCents - cents;
+}
+
+/// Ce qu'un frais coché donne : l'imputation (devise du frais), le perçu
 /// (devise payée), l'arrondi et la monnaie rendue (francs).
 class CollectOutcome {
   final CollectLine line;
 
-  /// Centimes imputés à la tranche, dans sa devise.
+  /// Centimes imputés au frais, dans sa devise.
   final int allocationCents;
 
   /// Centimes reçus, dans `line.payIn`.
@@ -36,9 +51,28 @@ class CollectOutcome {
   });
 
   bool get settles => allocationCents >= line.remainingCents;
+
+  /// La répartition sur les tranches ouvertes, la plus ancienne d'abord ;
+  /// leur somme vaut [allocationCents].
+  List<CollectShare> get shares {
+    final cents = cascadeAllocation(
+      amountInCents: allocationCents,
+      remainingInCents: [for (final i in line.installments) i.remainingCents],
+    );
+    return [
+      for (final (index, i) in line.installments.indexed)
+        CollectShare(i, cents[index]),
+    ];
+  }
+
+  /// Les tranches que ce versement touche.
+  List<CollectShare> get touched => [
+    for (final s in shares)
+      if (s.cents > 0) s,
+  ];
 }
 
-/// L'encaissement en cours : les tranches cochées, ce qu'elles donnent, ce
+/// L'encaissement en cours : les frais cochés, ce qu'ils donnent, ce
 /// qu'il faut recevoir et rendre — dollars et francs jamais additionnés
 /// (A3). Calcul au centime du serveur (`CounterConversion`, vecteurs V2/V6).
 class CollectPlan {
@@ -71,7 +105,7 @@ class CollectPlan {
     for (final o in outcomes) Money(o.allocationCents, o.line.feeCurrency),
   ]);
 
-  /// Le calcul d'une tranche cochée ; `null` si rien n'est à imputer (zéro
+  /// Le calcul d'un frais coché ; `null` si rien n'est à imputer (zéro
   /// tapé) ou si la conversion demandée n'a pas de taux.
   static CollectOutcome? outcomeOf(CollectLine l, int? rateMicros) {
     final remaining = l.remainingCents;

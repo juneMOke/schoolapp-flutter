@@ -15,7 +15,7 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/collect
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_amount_field.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Une tranche payée dans l'autre devise (R6, maquette 17) : la valeur à
+/// Un frais payé dans l'autre devise (R6, maquette 17) : la valeur à
 /// régler et ce que le parent donne, l'un recalculé de l'autre au taux du
 /// jour, puis la ligne de conversion.
 ///

@@ -34,7 +34,9 @@ void main() {
     expect(find.text('À régler maintenant'), findsNothing);
     expect(find.textContaining('À régler maintenant'), findsOneWidget);
     expect(find.text('Tout décocher'), findsOneWidget);
-    expect(find.text('réglé en entier'), findsNWidgets(2));
+    // La scolarité (80 \$ échus sur 240 \$) et les fournitures, soldées.
+    expect(find.text('réglé en entier'), findsOneWidget);
+    expect(spaced('sur 240 \$'), findsOneWidget);
     expect(spaced('120 \$'), findsWidgets);
     expect(collectButton, findsOneWidget);
   });
@@ -101,7 +103,7 @@ void main() {
     final h = CollectHarness();
     addTearDown(h.dispose);
     await h.pump(t, window: wide);
-    await t.enterText(find.byType(TextField).first, '95');
+    await t.enterText(find.byType(TextField).first, '245');
     await t.pumpAndSettle();
     expect(
       find.text('Un montant est vide ou dépasse ce qui reste'),
@@ -228,4 +230,48 @@ void main() {
       expect(t.takeException(), isNull);
     });
   }
+
+  group('le minerval se coche en une fois', () {
+    testWidgets('100 \$ : T1 soldée, 20 \$ sur T2, vérifiés avant d’écrire', (
+      t,
+    ) async {
+      final h = CollectHarness();
+      addTearDown(h.dispose);
+      await h.pump(t, window: wide);
+      expect(find.text('Frais de scolarité'), findsOneWidget);
+      await t.enterText(find.byType(TextField).first, '100');
+      await t.pumpAndSettle();
+      expect(spaced('soldée   80 \$'), findsOneWidget);
+      expect(spaced('acompte · reste 60 \$   20 \$'), findsOneWidget);
+      expect(spaced('reste 80 \$'), findsOneWidget);
+      expect(find.text('Scolarité · T1 + T2'), findsOneWidget);
+      await t.tap(collectButton);
+      await t.pumpAndSettle();
+      expect(find.text('Frais de scolarité · tranche 1'), findsOneWidget);
+      expect(find.text('Frais de scolarité · tranche 2'), findsOneWidget);
+      expect(find.text('Frais de scolarité · tranche 3'), findsNothing);
+    });
+
+    testWidgets('passer en francs garde le montant à régler', (t) async {
+      final h = CollectHarness();
+      addTearDown(h.dispose);
+      await h.pump(t, window: wide);
+      await t.enterText(find.byType(TextField).first, '100');
+      await t.pumpAndSettle();
+      await t.tap(find.textContaining('FC · Francs').first);
+      await t.pumpAndSettle();
+      expect(
+        spaced('100 \$ × 2 850 = 285 000 FC', contains: true),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('« Encaisser ce frais » propose tout le reste', (t) async {
+      final h = CollectHarness();
+      addTearDown(h.dispose);
+      await h.pump(t, window: wide, preset: const CollectFee('sco'));
+      expect(spaced('240 \$'), findsWidgets);
+      expect(find.text('Scolarité · T1 + T2 + T3'), findsOneWidget);
+    });
+  });
 }

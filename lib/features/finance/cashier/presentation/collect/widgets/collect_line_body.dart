@@ -12,6 +12,7 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/collect
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_currency_switch.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_field_label.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_resize.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_split.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que la carte cochée ouvre : « Il paie en », le montant, et la
@@ -79,6 +80,10 @@ class CollectLineBody extends StatelessWidget {
             ] else if (stacked) ...[
               const SizedBox(height: AppSpacing.sm),
               _field(l10n),
+            ],
+            if (line.splits) ...[
+              const SizedBox(height: AppSpacing.md),
+              CollectSplit(line: line, outcome: outcome),
             ],
           ],
         ),

@@ -4687,6 +4687,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finCollectDeposit => 'part payment';
 
   @override
+  String finCollectOutOf(String amount) {
+    return 'out of $amount';
+  }
+
+  @override
+  String get finCollectSplitTitle =>
+      'Spread over the installments, oldest first';
+
+  @override
+  String finCollectSplitLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
   String get finCollectRemaining => 'left to pay';
 
   @override

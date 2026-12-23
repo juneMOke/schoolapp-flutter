@@ -7,10 +7,9 @@ import 'package:school_app_flutter/features/finance/cashier/domain/collect/colle
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_payer_suggestions_use_case.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/repositories/cashier_account_repository.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
-import 'package:school_app_flutter/features/finance/domain/rules/installment_standing.dart';
 
-/// Encaissement v2 ▸ encaisser (R5-R9) : les tranches ouvertes de l'élève,
-/// cochées selon le geste qui a ouvert la page, et ce qu'elles donnent.
+/// Encaissement v2 ▸ encaisser (R5-R9) : les frais ouverts de l'élève,
+/// cochés selon le geste qui a ouvert la page, et ce qu'ils donnent.
 class CashierCollectCubit extends Cubit<CashierCollectState> {
   final CashierAccountRepository _repository;
   final GetPayerSuggestionsUseCase _payers;
@@ -72,20 +71,13 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
       (account) {
         final today = _schoolToday();
         final lines = <CollectLine>[
-          for (final fee in account.fees)
-            for (final i in fee.installments)
-              if (i.remainingCents > 0)
-                CollectLine(
-                  fee: fee,
-                  installment: i,
-                  due: InstallmentStanding.isDue(i.facts, today),
-                  payIn: i.currency,
-                ),
+          for (final fee in account.fees) ?CollectLine.of(fee, today),
         ];
-        // La plus ancienne d'abord, comme « Où en est… ».
+        // Le plus ancien d'abord, comme « Où en est… ».
         lines.sort(
-          (a, b) => (a.installment.dueAt ?? '￿').compareTo(
-            b.installment.dueAt ?? '￿',
+          (a, b) => CollectLine.compareDue(
+            a.installments.first.dueAt,
+            b.installments.first.dueAt,
           ),
         );
         final rate = ExchangeRates.at(
@@ -113,13 +105,16 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
             ),
             lines: [
               for (final l in lines)
-                l.copyWith(
-                  checked: switch (preset) {
-                    CollectLate() => l.due,
-                    CollectNothing() => false,
-                    CollectFee(:final feeKey) => l.fee.key == feeKey,
-                  },
-                ),
+                switch (preset) {
+                  CollectLate() => l.copyWith(checked: l.due),
+                  CollectNothing() => l,
+                  // « Encaisser ce frais » : tout ce qu'il en reste.
+                  CollectFee(:final feeKey) when l.key == feeKey => l.copyWith(
+                    checked: true,
+                    clearTyped: true,
+                  ),
+                  CollectFee() => l,
+                },
             ],
           ),
         );
@@ -159,14 +154,13 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
     );
   }
 
-  void _update(String chargeId, CollectLine Function(CollectLine) change) =>
+  void _update(String feeKey, CollectLine Function(CollectLine) change) =>
       _emitLines([
-        for (final l in state.lines)
-          l.installment.chargeId == chargeId ? change(l) : l,
+        for (final l in state.lines) l.key == feeKey ? change(l) : l,
       ]);
 
-  void toggle(String chargeId) =>
-      _update(chargeId, (l) => l.copyWith(checked: !l.checked));
+  void toggle(String feeKey) =>
+      _update(feeKey, (l) => l.copyWith(checked: !l.checked));
 
   /// « Tout cocher » / « Tout décocher » d'un groupe (échues ou à venir).
   void setGroup({required bool due, required bool checked}) => _emitLines([
@@ -174,20 +168,27 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
       l.due == due ? l.copyWith(checked: checked) : l,
   ]);
 
-  /// $ / FC : la saisie repart de « Tout » dans la nouvelle devise (M9).
-  void payIn(String chargeId, String currency) => _update(
-    chargeId,
+  /// $ / FC : la saisie repart de « Tout » dans la nouvelle devise (M9) —
+  /// sauf un montant à répartir, qui se garde : il est dans la devise du
+  /// frais, et changer de billets ne change pas ce que le parent règle.
+  void payIn(String feeKey, String currency) => _update(
+    feeKey,
     (l) => l.copyWith(
       payIn: currency,
       clearTyped: true,
+      typedCents: !l.splits
+          ? null
+          : l.driver == CollectDriver.value
+          ? l.typedCents
+          : l.proposedCents,
       driver: CollectDriver.value,
     ),
   );
 
   /// Un montant tapé : la valeur à régler (devise du frais) ou ce que le
   /// parent donne (devise payée). `null` = « Tout ».
-  void type(String chargeId, int? cents, {CollectDriver? driver}) => _update(
-    chargeId,
+  void type(String feeKey, int? cents, {CollectDriver? driver}) => _update(
+    feeKey,
     (l) => l.copyWith(
       typedCents: cents,
       clearTyped: cents == null,
@@ -238,7 +239,7 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
     );
   }
 
-  /// Relit le compte juste avant d'écrire : si le reste d'une tranche cochée
+  /// Relit le compte juste avant d'écrire : si le reste d'un frais coché
   /// a bougé (un versement du poste voisin vient de descendre), rien n'est
   /// écrit et l'écran montre les nouveaux restes.
   Future<bool> _balanceChanged(String studentId, String yearId) async {
@@ -255,25 +256,29 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
         if (i.feeTariffId case final tariff?) now[tariff] ??= (fee, i);
       }
     }
-    (AccountFee, AccountInstallment)? match(CollectLine l) =>
-        now[l.installment.chargeId] ?? now[l.installment.feeTariffId];
-    final changed = state.lines.any(
-      (l) => l.checked && match(l)?.$2.remainingCents != l.remainingCents,
+    (AccountFee, AccountInstallment)? match(AccountInstallment i) =>
+        now[i.chargeId] ?? now[i.feeTariffId];
+    // Tranche par tranche : un même total réparti autrement changerait ce que
+    // la cascade impute.
+    bool moved(CollectLine l) => l.installments.any(
+      (i) => match(i)?.$2.remainingCents != i.remainingCents,
     );
-    if (!changed) return false;
-    final lines = [
-      for (final l in state.lines)
-        if (match(l) case (final fee, final i)? when i.remainingCents > 0)
-          i.remainingCents == l.remainingCents
-              ? l
-              : CollectLine(
-                  fee: fee,
-                  installment: i,
-                  due: l.due,
-                  checked: l.checked,
-                  payIn: l.payIn,
-                ),
-    ];
+    if (!state.lines.any((l) => l.checked && moved(l))) return false;
+    final today = _schoolToday();
+    CollectLine? reread(CollectLine l) {
+      if (!moved(l)) return l;
+      for (final i in l.installments) {
+        if (match(i) case (final fee, _)?) {
+          return CollectLine.of(
+            fee,
+            today,
+          )?.copyWith(checked: l.checked, payIn: l.payIn);
+        }
+      }
+      return null;
+    }
+
+    final lines = [for (final l in state.lines) ?reread(l)];
     _emitPreview(
       state.copyWith(
         account: fresh,

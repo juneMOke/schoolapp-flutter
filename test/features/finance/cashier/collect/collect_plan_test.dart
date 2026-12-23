@@ -30,8 +30,8 @@ CollectLine line(
       currency: currency,
       installments: [i],
     ),
-    installment: i,
-    due: true,
+    installments: [i],
+    dueCents: i.remainingCents,
     checked: true,
     payIn: payIn ?? currency,
     typedCents: typed,
@@ -101,5 +101,76 @@ void main() {
       CollectPlan.of([line(8000, 'USD', payIn: 'CDF')], null).isEmpty,
       isTrue,
     );
+  });
+
+  group('un frais en tranches', () {
+    AccountInstallment tranche(
+      String id,
+      int rank,
+      String? dueAt, {
+      int paid = 0,
+    }) => AccountInstallment(
+      chargeId: id,
+      rank: rank,
+      label: 'T$rank',
+      expectedCents: 8000,
+      paidCents: paid,
+      currency: 'USD',
+      dueAt: dueAt,
+    );
+    CollectLine minerval(List<AccountInstallment> installments) =>
+        CollectLine.of(
+          AccountFee(
+            key: 'sco',
+            name: 'Minerval',
+            feeCode: 'TUITION',
+            currency: 'USD',
+            installments: installments,
+          ),
+          DateTime(2026, 9, 5),
+        )!.copyWith(checked: true);
+    final three = [
+      tranche('t3', 3, '2027-04-15'),
+      tranche('t1', 1, '2026-09-01'),
+      tranche('t2', 2, '2027-01-15'),
+    ];
+    List<int> split(CollectLine l) => [
+      for (final s in CollectPlan.of([l], rate).outcomes.single.shares) s.cents,
+    ];
+
+    test('la part échue est proposée, la plus ancienne tranche d’abord', () {
+      final l = minerval(three);
+      expect([for (final i in l.installments) i.chargeId], ['t1', 't2', 't3']);
+      expect(l.dueCents, 8000);
+      expect(l.typedCents, 8000);
+      expect(split(l), [8000, 0, 0]);
+    });
+
+    test('un montant se répartit en cascade ; « Tout » solde le frais', () {
+      final l = minerval(three);
+      expect(split(l.copyWith(typedCents: 10000)), [8000, 2000, 0]);
+      final all = l.copyWith(clearTyped: true);
+      expect(split(all), [8000, 8000, 8000]);
+      expect(CollectPlan.of([all], rate).outcomes.single.settles, isTrue);
+    });
+
+    test('un acompte déjà versé est retiré, une tranche soldée ignorée', () {
+      final l = minerval([
+        tranche('t1', 1, '2026-09-01', paid: 8000),
+        tranche('t2', 2, '2027-01-15', paid: 3000),
+        tranche('t3', 3, '2027-04-15'),
+      ]);
+      expect(l.due, isFalse);
+      expect(l.typedCents, isNull);
+      expect(split(l.copyWith(typedCents: 6000)), [5000, 1000]);
+    });
+
+    test('sans échéance : après les tranches datées', () {
+      final l = minerval([
+        tranche('x', 1, null),
+        tranche('t2', 2, '2027-01-15'),
+      ]);
+      expect(l.installments.first.chargeId, 't2');
+    });
   });
 }

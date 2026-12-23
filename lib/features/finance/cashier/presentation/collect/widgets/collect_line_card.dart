@@ -12,9 +12,9 @@ import 'package:school_app_flutter/features/finance/cashier/domain/collect/colle
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_line_body.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_line_head.dart';
 
-/// Une tranche ouverte (R5, R6) : case, libellé, échéance ; à droite « réglé
+/// Un frais ouvert (R5, R6) : case, libellé, échéance ; à droite « réglé
 /// en entier » / « acompte » (cochée) ou « reste à payer ». Cochée, elle
-/// s'ouvre sur « Il paie en » et le montant (M8).
+/// s'ouvre sur « Il paie en », le montant et sa répartition (M8).
 class CollectLineCard extends StatelessWidget {
   final CollectLine line;
   final CollectOutcome? outcome;

@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/tender_composition.dart';
+import 'package:school_app_flutter/features/finance/domain/rules/charge_cascade_allocation.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/counter_conversion.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/counter_payment_plan.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/counter_reconciliation.dart';
@@ -143,16 +144,13 @@ abstract final class CounterPaymentPlanner {
           }
         }
       }
-      allocations.add(
-        AllocationDraft(
-          studentChargeId: line.studentChargeId,
-          feeTariffId: line.feeTariffId,
-          feeCode: line.feeCode,
-          studentChargeLabel: line.label,
-          amountInCents: allocated,
-          currency: fee,
-        ),
-      );
+      final split = _allocationsOf(line, allocated, fee);
+      // La cascade ne perd rien : un montant au-delà des tranches encaisserait
+      // de l'argent que personne n'a imputé.
+      if (split.fold(0, (s, a) => s + a.amountInCents) != allocated) {
+        return const Left(ValidationFailure('Montant au-delà du reste.'));
+      }
+      allocations.addAll(split);
     }
 
     final currencies = identity.keys.toList()..sort();
@@ -246,5 +244,43 @@ abstract final class CounterPaymentPlanner {
         changeGiven: change,
       ),
     );
+  }
+
+  /// Ce que [allocated] règle : la créance de la ligne, ou ses tranches en
+  /// cascade, la plus ancienne d'abord. Une tranche que la cascade n'atteint
+  /// pas ne part pas.
+  static List<AllocationDraft> _allocationsOf(
+    CounterFeeLine line,
+    int allocated,
+    String currency,
+  ) {
+    if (line.installments.isEmpty) {
+      return [
+        AllocationDraft(
+          studentChargeId: line.studentChargeId,
+          feeTariffId: line.feeTariffId,
+          feeCode: line.feeCode,
+          studentChargeLabel: line.label,
+          amountInCents: allocated,
+          currency: currency,
+        ),
+      ];
+    }
+    final cents = cascadeAllocation(
+      amountInCents: allocated,
+      remainingInCents: [for (final i in line.installments) i.remainingInCents],
+    );
+    return [
+      for (final (index, i) in line.installments.indexed)
+        if (cents[index] > 0)
+          AllocationDraft(
+            studentChargeId: i.studentChargeId,
+            feeTariffId: i.feeTariffId,
+            feeCode: line.feeCode,
+            studentChargeLabel: i.label,
+            amountInCents: cents[index],
+            currency: currency,
+          ),
+    ];
   }
 }

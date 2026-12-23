@@ -20,6 +20,21 @@ enum CounterAmountKind {
   tendered,
 }
 
+/// Une tranche d'un frais coché : ce que la cascade peut y imputer.
+class CounterInstallment {
+  final String? studentChargeId;
+  final String? feeTariffId;
+  final String label;
+  final int remainingInCents;
+
+  const CounterInstallment({
+    this.studentChargeId,
+    this.feeTariffId,
+    required this.label,
+    required this.remainingInCents,
+  });
+}
+
 /// Une ligne « frais coché » de l'écran d'encaissement v2.
 class CounterFeeLine {
   /// La créance (tranche) visée ; `null` pour une créance pas encore
@@ -49,9 +64,14 @@ class CounterFeeLine {
   /// [feeCurrency] ; le même pour toutes les lignes d'un versement.
   final int rateMicros;
 
-  /// Le reste de la tranche, dans la devise du frais : la borne d'un montant
+  /// Le reste du frais, dans sa devise : la borne d'un montant
   /// versé ([CounterAmountKind.tendered]).
   final int remainingInCents;
+
+  /// Les tranches ouvertes du frais, la plus ancienne d'abord. Le montant est
+  /// converti **une seule fois**, pour le frais entier, puis imputé en cascade
+  /// sur elles. Vide : la seule créance [studentChargeId].
+  final List<CounterInstallment> installments;
 
   const CounterFeeLine({
     this.studentChargeId,
@@ -64,6 +84,7 @@ class CounterFeeLine {
     required this.paidCurrency,
     this.rateMicros = 0,
     required this.remainingInCents,
+    this.installments = const [],
   });
 }
 

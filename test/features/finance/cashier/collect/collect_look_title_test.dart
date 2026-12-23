@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -29,14 +30,28 @@ void main() {
     );
     final line = CollectLine(
       fee: fee,
-      installment: tranches[1],
-      due: true,
+      installments: [tranches[1]],
       checked: true,
       payIn: 'USD',
       typedCents: null,
       driver: CollectDriver.value,
     );
     expect(CollectLook.title(line, l10n), 'Frais de scolarité · tranche 2');
-    expect(CollectLook.short(line, l10n), 'Scolarité · T2');
+    expect(
+      CollectLook.short(CollectPlan.outcomeOf(line, null)!, l10n),
+      'Scolarité · T2',
+    );
+    // Deux tranches ouvertes : le frais seul, et les tranches touchées.
+    final both = CollectLine(
+      fee: fee,
+      installments: tranches,
+      payIn: 'USD',
+      typedCents: 7000,
+    );
+    expect(CollectLook.title(both, l10n), 'Frais de scolarité');
+    expect(
+      CollectLook.short(CollectPlan.outcomeOf(both, null)!, l10n),
+      'Scolarité · T1 + T2',
+    );
   });
 }

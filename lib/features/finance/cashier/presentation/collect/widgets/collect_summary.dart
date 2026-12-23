@@ -19,7 +19,7 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/collect
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_summary_line.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Le récapitulatif (R7) : une ligne par tranche cochée, « À recevoir » par
+/// Le récapitulatif (R7) : une ligne par frais coché, « À recevoir » par
 /// devise payée — jamais additionnées —, « À rendre au parent », puis
 /// « Encaisser » ou la raison qui le retient.
 class CollectSummary extends StatelessWidget {
@@ -121,7 +121,7 @@ class CollectSummary extends StatelessWidget {
             children: [
               for (final o in plan.outcomes)
                 CollectSummaryLine(
-                  key: ValueKey(o.line.installment.chargeId),
+                  key: ValueKey(o.line.key),
                   outcome: o,
                   edge: edgeOf(o.line.fee.key),
                 ),

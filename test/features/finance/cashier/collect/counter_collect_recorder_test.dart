@@ -40,8 +40,8 @@ CollectLine line(
       currency: currency,
       installments: [i],
     ),
-    installment: i,
-    due: true,
+    installments: [i],
+    dueCents: i.remainingCents,
     checked: true,
     payIn: payIn ?? currency,
     typedCents: typed,
@@ -248,4 +248,124 @@ void main() {
       expect(cash.changeGiven, isNull);
     },
   );
+
+  group('un frais en tranches', () {
+    CollectLine fee(
+      String currency,
+      int each, {
+      String? payIn,
+      int? typed,
+      CollectDriver driver = CollectDriver.value,
+    }) =>
+        CollectLine.of(
+          AccountFee(
+            key: 'sco',
+            name: 'Minerval',
+            feeCode: 'TUITION',
+            currency: currency,
+            installments: [
+              for (var r = 1; r <= 3; r++)
+                AccountInstallment(
+                  chargeId: 't$r',
+                  feeTariffId: 'tarif-t$r',
+                  rank: r,
+                  label: 'Minerval — T$r',
+                  expectedCents: each,
+                  paidCents: 0,
+                  currency: currency,
+                  dueAt: '2026-0$r-01',
+                ),
+            ],
+          ),
+          DateTime(2026, 1, 15),
+        )!.copyWith(
+          checked: true,
+          payIn: payIn,
+          clearTyped: true,
+          typedCents: typed,
+          driver: driver,
+        );
+
+    Future<RecordPaymentDraft> write(CollectLine line) async {
+      final repo = _Repo();
+      when(
+        () => repo.recordPayment(any()),
+      ).thenAnswer((_) async => const Right('p'));
+      final result =
+          await CounterCollectRecorder(
+            RecordCounterPaymentUseCase(RecordPaymentUseCase(repo)),
+            now: () => DateTime.utc(2026, 9, 5, 10),
+          ).record(
+            studentId: 's1',
+            academicYearId: 'ay',
+            plan: CollectPlan.of([line], rate),
+          );
+      expect(result.isRight(), isTrue);
+      return verify(() => repo.recordPayment(captureAny())).captured.single
+          as RecordPaymentDraft;
+    }
+
+    List<(String?, String?, int)> parts(RecordPaymentDraft d) => [
+      for (final a in d.allocations)
+        (a.feeTariffId, a.studentChargeLabel, a.amountInCents),
+    ];
+
+    test(
+      '100 \$ sur 3 × 80 \$ : T1 soldée, 20 \$ sur T2, rien sur T3',
+      () async {
+        final draft = await write(fee('USD', 8000, typed: 10000));
+        expect(parts(draft), [
+          ('tarif-t1', 'Minerval — T1', 8000),
+          ('tarif-t2', 'Minerval — T2', 2000),
+        ]);
+        expect(draft.tenders!.single.amountInCents, 10000);
+      },
+    );
+
+    test(
+      'A bis : 300 000 FC donnés, une seule conversion et un seul perçu',
+      () async {
+        final draft = await write(
+          fee(
+            'USD',
+            8000,
+            payIn: 'CDF',
+            typed: 30000000,
+            driver: CollectDriver.given,
+          ),
+        );
+        // 300 000 / 2 850 = 105,26 \$ : 80 \$ puis 25,26 \$.
+        expect(
+          [for (final a in draft.allocations) a.amountInCents],
+          [8000, 2526],
+        );
+        expect(draft.tenders!.single.amountInCents, 30000000);
+      },
+    );
+
+    test('B bis : 40 \$ donnés sur 3 × 85 000 FC', () async {
+      final draft = await write(
+        fee(
+          'CDF',
+          8500000,
+          payIn: 'USD',
+          typed: 4000,
+          driver: CollectDriver.given,
+        ),
+      );
+      expect(
+        [for (final a in draft.allocations) a.amountInCents],
+        [8500000, 2900000],
+      );
+      expect(draft.tenders!.single.amountInCents, 4000);
+    });
+
+    test('B : tout le frais en dollars, un seul rendu', () async {
+      final draft = await write(fee('CDF', 8500000, payIn: 'USD'));
+      expect(draft.allocations, hasLength(3));
+      // 255 000 / 2 850 = 89,47 → 90 \$, 1 500 FC rendus.
+      expect(draft.tenders!.single.amountInCents, 9000);
+      expect(draft.changeGiven.single.amountInCents, 150000);
+    });
+  });
 }

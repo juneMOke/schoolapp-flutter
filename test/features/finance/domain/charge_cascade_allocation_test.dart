@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:school_app_flutter/features/finance/presentation/helpers/charge_cascade_allocation.dart';
+import 'package:school_app_flutter/features/finance/domain/rules/charge_cascade_allocation.dart';
 
 /// La répartition en cascade (GE-0) — le cœur money-grade de l'encaissement
 /// groupé.

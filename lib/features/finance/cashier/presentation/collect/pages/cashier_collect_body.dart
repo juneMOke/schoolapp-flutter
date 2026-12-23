@@ -183,17 +183,16 @@ class CashierCollectBody extends StatelessWidget {
       Widget card(CollectLine l) => Padding(
         padding: const EdgeInsets.only(top: AppSpacing.sm),
         child: CollectLineCard(
-          key: ValueKey(l.installment.chargeId),
+          key: ValueKey(l.key),
           line: l,
           outcome: CollectPlan.outcomeOf(l, state.rateMicros),
           edge: edgeOf(l.fee.key),
           today: today,
           rateMicros: state.rateMicros,
           stacked: stacked,
-          onToggle: () => cubit.toggle(l.installment.chargeId),
-          onPayIn: (cur) => cubit.payIn(l.installment.chargeId, cur),
-          onTyped: (cents, driver) =>
-              cubit.type(l.installment.chargeId, cents, driver: driver),
+          onToggle: () => cubit.toggle(l.key),
+          onPayIn: (cur) => cubit.payIn(l.key, cur),
+          onTyped: (cents, driver) => cubit.type(l.key, cents, driver: driver),
         ),
       );
       Widget group(bool due, List<CollectLine> lines) {
@@ -203,7 +202,9 @@ class CashierCollectBody extends StatelessWidget {
           narrow: stacked,
           title: due ? l10n.finCollectDueGroup : l10n.finCollectUpcomingGroup,
           total: MoneyBag.of([
-            for (final l in lines) Money(l.remainingCents, l.feeCurrency),
+            // « À régler maintenant » ne compte que l'échu.
+            for (final l in lines)
+              Money(due ? l.dueCents : l.remainingCents, l.feeCurrency),
           ]),
           action: all ? l10n.finCollectUncheckAll : l10n.finCollectCheckAll,
           onAction: () => cubit.setGroup(due: due, checked: !all),

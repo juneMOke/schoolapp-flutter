@@ -50,7 +50,7 @@ sealed class CollectPreset {
   const CollectPreset();
 }
 
-/// « Encaisser ces retards » : exactement les tranches échues non payées (A4).
+/// « Encaisser ces retards » : exactement la part échue non payée (A4).
 class CollectLate extends CollectPreset {
   const CollectLate();
 }
@@ -60,7 +60,7 @@ class CollectNothing extends CollectPreset {
   const CollectNothing();
 }
 
-/// « Encaisser ce frais » : les tranches ouvertes d'un frais.
+/// « Encaisser ce frais » : tout le reste d'un frais.
 class CollectFee extends CollectPreset {
   final String feeKey;
 

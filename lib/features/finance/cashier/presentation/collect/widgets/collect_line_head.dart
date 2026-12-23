@@ -13,7 +13,7 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/collect
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_check.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// La tête d'une tranche : case, nom, échéance, déjà versé ; à droite ce
+/// La tête d'un frais : case, nom, échéance, déjà versé ; à droite ce
 /// qu'il en reste ou ce qui se règle. Toute la tête coche.
 class CollectLineHead extends StatelessWidget {
   final CollectLine line;
@@ -60,7 +60,7 @@ class CollectLineHead extends StatelessWidget {
   }
 
   Widget _name(AppLocalizations l10n) {
-    final day = AccountText.dayOf(line.installment.dueAt);
+    final day = AccountText.dayOf(line.installments.first.dueAt);
     final chip = day == null
         ? null
         : line.due
@@ -69,7 +69,9 @@ class CollectLineHead extends StatelessWidget {
             AccountText.shortDay(day, l10n),
             AccountText.until(day, today, l10n),
           );
-    final paid = line.installment.paidCents;
+    final paid = line.splits
+        ? line.fee.paidCents
+        : line.installments.single.paidCents;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -110,6 +112,10 @@ class CollectLineHead extends StatelessWidget {
         ? l10n.finCollectRemaining
         : settles
         ? l10n.finCollectSettledWhole
+        : line.splits
+        ? l10n.finCollectOutOf(
+            MoneyFormat.compact(Money(line.remainingCents, line.feeCurrency)),
+          )
         : l10n.finCollectDeposit;
     final cents = line.checked && o != null
         ? o.allocationCents

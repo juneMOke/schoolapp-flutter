@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_popin.dart';
@@ -38,7 +39,10 @@ class CollectConfirmSections extends StatelessWidget {
           icon: Icons.layers_outlined,
           title: l10n.finCollectSettledFees,
           ruled: true,
-          children: [for (final o in plan.outcomes) _fee(l10n, o)],
+          children: [
+            for (final o in plan.outcomes)
+              for (final s in o.touched) _share(l10n, o.line, s),
+          ],
         ),
         const SizedBox(height: AppSpacing.md),
         _Section(
@@ -69,19 +73,22 @@ class CollectConfirmSections extends StatelessWidget {
     );
   }
 
-  Widget _fee(AppLocalizations l10n, CollectOutcome o) {
-    final currency = o.line.feeCurrency;
-    final left = o.line.remainingCents - o.allocationCents;
+  /// Une ligne par tranche touchée : la répartition se vérifie avant
+  /// d'écrire.
+  Widget _share(AppLocalizations l10n, CollectLine line, CollectShare s) {
+    final currency = line.feeCurrency;
     return _Row(
-      dot: edgeOf(o.line.fee.key),
-      label: CollectLook.title(o.line, l10n),
-      caption: o.settles
+      dot: edgeOf(line.key),
+      label: CollectLook.trancheTitle(line.fee, s.installment, l10n),
+      caption: s.settles
           ? l10n.finCollectSettled
-          : l10n.finCollectPartLeft(MoneyFormat.compact(Money(left, currency))),
-      captionInk: o.settles
+          : l10n.finCollectPartLeft(
+              MoneyFormat.compact(Money(s.leftCents, currency)),
+            ),
+      captionInk: s.settles
           ? AppColors.feeStatusPaid
           : AppColors.feeStatusPartial,
-      amount: MoneyFormat.compact(Money(o.allocationCents, currency)),
+      amount: MoneyFormat.compact(Money(s.cents, currency)),
       ink: CollectLook.ink(currency),
     );
   }

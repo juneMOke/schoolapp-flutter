@@ -7,6 +7,8 @@ import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_text.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -35,23 +37,36 @@ abstract final class CollectLook {
   static double target(BuildContext context, double compact) =>
       pointerTarget(context, compact);
 
+  /// « Frais de scolarité » ; « Frais de scolarité · tranche 3 » quand il ne
+  /// reste que cette tranche.
+  static String title(CollectLine l, AppLocalizations l10n) =>
+      l.splits ? l.fee.name : trancheTitle(l.fee, l.installments.single, l10n);
+
   /// « Frais de scolarité · tranche 1 » ; le nom seul pour une échéance.
   /// Le libellé brut de la créance répète souvent le nom du frais (« Frais de
   /// scolarité — T1 ») : on nomme la tranche par son rang.
-  static String title(CollectLine l, AppLocalizations l10n) =>
-      l.fee.installments.length > 1
-      ? '${l.fee.name} · '
-            '${l10n.finBillAccountInstallment(_rank(l)).toLowerCase()}'
-      : l.fee.name;
+  static String trancheTitle(
+    AccountFee fee,
+    AccountInstallment i,
+    AppLocalizations l10n,
+  ) => fee.installments.length > 1
+      ? '${fee.name} · '
+            '${l10n.finBillAccountInstallment(rank(fee, i)).toLowerCase()}'
+      : fee.name;
 
-  static int _rank(CollectLine l) =>
-      l.installment.rank ?? l.fee.installments.indexOf(l.installment) + 1;
+  static int rank(AccountFee fee, AccountInstallment i) =>
+      i.rank ?? fee.installments.indexOf(i) + 1;
 
-  /// Le récapitulatif abrège : « Scolarité · T1 », « Fournitures ».
-  static String short(CollectLine l, AppLocalizations l10n) {
-    final name = AccountText.shortFee(l.fee.name);
-    if (l.fee.installments.length < 2) return name;
-    return '$name · ${l10n.finCollectShortInstallment(_rank(l))}';
+  /// Le récapitulatif abrège : « Scolarité · T1 + T2 », « Fournitures ».
+  static String short(CollectOutcome o, AppLocalizations l10n) {
+    final fee = o.line.fee;
+    final name = AccountText.shortFee(fee.name);
+    if (fee.installments.length < 2) return name;
+    final ranks = [
+      for (final s in o.touched)
+        l10n.finCollectShortInstallment(rank(fee, s.installment)),
+    ];
+    return '$name · ${ranks.join(' + ')}';
   }
 
   /// « 20 $ + 46 000 FC » : côte à côte, jamais additionnés.

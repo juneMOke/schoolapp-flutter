@@ -7454,6 +7454,24 @@ abstract class AppLocalizations {
   /// **'part payment'**
   String get finCollectDeposit;
 
+  /// No description provided for @finCollectOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'out of {amount}'**
+  String finCollectOutOf(String amount);
+
+  /// No description provided for @finCollectSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread over the installments, oldest first'**
+  String get finCollectSplitTitle;
+
+  /// No description provided for @finCollectSplitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String finCollectSplitLeft(String amount);
+
   /// No description provided for @finCollectRemaining.
   ///
   /// In en, this message translates to:
