@@ -154,12 +154,12 @@ Future<void> printProvisionalTicketWithFallback(
   if (openPreview != null) {
     await openPreview(
       context,
-      TicketPreviewRequest(
+      PaymentTicketPreview(
         model: model,
         logoBand: logoBand,
         cutNotice: cutNotice,
         initialCopies: defaultCopies,
-        print: ({required model, required copies, required format}) =>
+        onPrint: ({required model, required copies, required format}) =>
             printsTicketsThroughSpooler || format == TicketPaperFormat.sheet
             ? _sendTicketToSpooler(
                 paymentId: paymentId,

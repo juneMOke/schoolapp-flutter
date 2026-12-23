@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/treasury/data/xlsx/xlsx_workbook.dar
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:school_app_flutter/features/treasury/domain/repositories/treasury_reports_repository.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/cash_report_reader.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/cash_report_viewer_footer.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/xlsx_sheet_view.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_results_error_state.dart';
@@ -56,6 +57,10 @@ class CashReportViewer extends StatefulWidget {
   /// sélection) : la bascule PDF | Excel n'est pas montrée. Faux par défaut.
   final bool singleFormat;
 
+  /// Le lecteur commun des Finances (`CashReportReader`) à la place de la
+  /// modale, à ouvrir par `showReaderWindow`. Faux par défaut.
+  final bool reader;
+
   const CashReportViewer({
     super.key,
     required this.reportId,
@@ -67,6 +72,7 @@ class CashReportViewer extends StatefulWidget {
     this.errorBuilder,
     this.pdfPreviewBuilder,
     this.singleFormat = false,
+    this.reader = false,
   }) : assert(repository != null || loader != null);
 
   @override
@@ -141,6 +147,25 @@ class _CashReportViewerState extends State<CashReportViewer> {
     final loaded = _loaded[_format];
     final file = loaded?.file;
     final provisional = file?.status == CashReportStatus.provisional;
+    final subtitle =
+        widget.subtitleBuilder?.call(file) ??
+        (provisional
+            ? l10n.treasuryReportProvisionalRef(widget.reportId)
+            : widget.reportId);
+    if (widget.reader) {
+      return CashReportReader(
+        title: widget.title,
+        subtitle: subtitle,
+        format: _format,
+        file: file,
+        lead: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: _formats(l10n),
+        ),
+        body: _body(l10n, loaded),
+        pdfPreviewBuilder: widget.pdfPreviewBuilder,
+      );
+    }
     return EteeloAdaptiveDialog(
       clipBehavior: Clip.antiAlias,
       insetPadding: const EdgeInsets.all(AppDimensions.spacingL),
@@ -160,11 +185,7 @@ class _CashReportViewerState extends State<CashReportViewer> {
         children: [
           DocumentViewerHeader(
             title: widget.title,
-            subtitle:
-                widget.subtitleBuilder?.call(file) ??
-                (provisional
-                    ? l10n.treasuryReportProvisionalRef(widget.reportId)
-                    : widget.reportId),
+            subtitle: subtitle,
             onClose: () => Navigator.of(context).maybePop(),
           ),
           if (!widget.singleFormat)
@@ -172,24 +193,7 @@ class _CashReportViewerState extends State<CashReportViewer> {
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: SegmentedTabFilter<CashReportFormat>(
-                  style: TreasuryTones.filter,
-                  semanticsLabel: l10n.treasuryReportFormat,
-                  selected: _format,
-                  onSelected: _switch,
-                  options: [
-                    SegmentedTabOption(
-                      label: l10n.treasuryReportPdf,
-                      value: CashReportFormat.pdf,
-                      icon: Icons.description_outlined,
-                    ),
-                    SegmentedTabOption(
-                      label: l10n.treasuryReportExcel,
-                      value: CashReportFormat.xlsx,
-                      icon: Icons.grid_on,
-                    ),
-                  ],
-                ),
+                child: _formats(l10n),
               ),
             ),
           if (provisional)
@@ -224,6 +228,26 @@ class _CashReportViewerState extends State<CashReportViewer> {
       ),
     );
   }
+
+  Widget _formats(AppLocalizations l10n) =>
+      SegmentedTabFilter<CashReportFormat>(
+        style: TreasuryTones.filter,
+        semanticsLabel: l10n.treasuryReportFormat,
+        selected: _format,
+        onSelected: _switch,
+        options: [
+          SegmentedTabOption(
+            label: l10n.treasuryReportPdf,
+            value: CashReportFormat.pdf,
+            icon: Icons.description_outlined,
+          ),
+          SegmentedTabOption(
+            label: l10n.treasuryReportExcel,
+            value: CashReportFormat.xlsx,
+            icon: Icons.grid_on,
+          ),
+        ],
+      );
 
   Widget _body(AppLocalizations l10n, _Loaded? loaded) {
     if (loaded == null) {

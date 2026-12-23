@@ -7364,6 +7364,84 @@ abstract class AppLocalizations {
   /// **'T{rank}'**
   String finCollectShortInstallment(int rank);
 
+  /// No description provided for @finCorrectRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · rate on {day}: 1 \$ = {rate} FC'**
+  String finCorrectRate(String level, String day, String rate);
+
+  /// No description provided for @finCorrectReceivedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Received on {day} at {time}'**
+  String finCorrectReceivedOn(String day, String time);
+
+  /// No description provided for @finCorrectMotive.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String finCorrectMotive(String reason);
+
+  /// No description provided for @finCorrectChooseStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the student this payment belongs to'**
+  String get finCorrectChooseStudent;
+
+  /// No description provided for @finCorrectAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash of the corrected payment'**
+  String get finCorrectAmount;
+
+  /// No description provided for @finCorrectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The correction was not saved. The original payment has not changed.'**
+  String get finCorrectFailed;
+
+  /// No description provided for @finCorrectOriginMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment cannot be re-entered from this tablet. It has not been cancelled.'**
+  String get finCorrectOriginMissing;
+
+  /// No description provided for @finCorrectInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction in progress'**
+  String get finCorrectInProgress;
+
+  /// No description provided for @finCorrectAbandonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon this correction?'**
+  String get finCorrectAbandonTitle;
+
+  /// No description provided for @finCorrectAbandonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes will be lost. The original payment still stands: nothing was cancelled.'**
+  String get finCorrectAbandonBody;
+
+  /// No description provided for @finCorrectAbandonStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep correcting'**
+  String get finCorrectAbandonStay;
+
+  /// No description provided for @finCorrectClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the correction'**
+  String get finCorrectClose;
+
+  /// No description provided for @finCorrectBalanceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount left to pay has just changed: a payment probably arrived from another device. Nothing was cancelled, check the amounts.'**
+  String get finCorrectBalanceChanged;
+
   /// No description provided for @finCollectOvertitle.
   ///
   /// In en, this message translates to:
@@ -7795,11 +7873,11 @@ abstract class AppLocalizations {
   /// **'The balance has just changed: a payment probably came in from another device. Nothing was collected, check the amounts.'**
   String get finCollectBalanceChanged;
 
-  /// No description provided for @finDashCorrectConverted.
+  /// No description provided for @finDashCorrectNotCash.
   ///
   /// In en, this message translates to:
-  /// **'Paid in another currency, this payment cannot be re-entered from here: cancel it, then collect again.'**
-  String get finDashCorrectConverted;
+  /// **'This payment is not in cash: it cannot be re-entered here. Cancel it, then collect again.'**
+  String get finDashCorrectNotCash;
 
   /// No description provided for @finDashKeptFigures.
   ///
@@ -36552,7 +36630,7 @@ abstract class AppLocalizations {
   /// No description provided for @finDashCorrectEffect.
   ///
   /// In en, this message translates to:
-  /// **'This payment is cancelled, then the collection screen opens to enter the right payment.'**
+  /// **'The collection screen opens on this payment. It is cancelled and replaced once you confirm the right one.'**
   String get finDashCorrectEffect;
 
   /// No description provided for @finDashBack.
@@ -36782,6 +36860,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Options'**
   String get finReceiptOptions;
+
+  /// No description provided for @finReceiptCancelledPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation ticket'**
+  String get finReceiptCancelledPreviewTitle;
+
+  /// No description provided for @finReaderDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF document'**
+  String get finReaderDocument;
 
   /// No description provided for @finReceiptPaperA11y.
   ///

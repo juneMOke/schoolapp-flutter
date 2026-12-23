@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_bar.dart';
 import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -10,7 +11,6 @@ import 'package:school_app_flutter/features/documents/domain/ticket/ticket_recei
 import 'package:school_app_flutter/features/documents/presentation/ticket/ticket_preview_request.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/ticket_option_card.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/ticket_preview_controller.dart';
-import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/ticket_preview_desk.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les réglages en feuille, sur téléphone.
@@ -104,7 +104,7 @@ class TicketPreviewOptions extends StatelessWidget {
               value: c.history,
               onChanged: (v) => c.history = v,
             ),
-          if (c.request.model.printMention case final mention?) ...[
+          if (c.request.mention case final mention?) ...[
             const SizedBox(height: AppSpacing.lg),
             _Note(mention: mention),
           ],
@@ -148,7 +148,7 @@ class _Copies extends StatelessWidget {
       ),
       child: Row(
         children: [
-          TicketSquareButton(
+          ReaderSquareButton(
             icon: Icons.remove_rounded,
             tooltip: l10n.ticketCopiesDecrease,
             onPressed: copies > TicketCopies.min
@@ -163,7 +163,7 @@ class _Copies extends StatelessWidget {
               color: AppColors.financeInk,
             ),
           ),
-          TicketSquareButton(
+          ReaderSquareButton(
             icon: Icons.add_rounded,
             tooltip: l10n.ticketCopiesIncrease,
             onPressed: copies < TicketCopies.max

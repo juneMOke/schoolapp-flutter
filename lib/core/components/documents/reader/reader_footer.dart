@@ -2,52 +2,67 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:printing/printing.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_button.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/ticket_preview_controller.dart';
-import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_button.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Fermer · Partager · Télécharger le PDF · Imprimer. Le PDF partagé ou
-/// enregistré est celui qui est montré (format et contenu choisis).
-class TicketPreviewFooter extends StatelessWidget {
-  final TicketPreviewController controller;
-  final bool narrow;
-  final VoidCallback onPrint;
+/// Remet les octets du PDF montré à un geste (partager, enregistrer).
+typedef ReaderFile =
+    Future<void> Function(Future<void> Function(Uint8List bytes) action);
+
+/// Fermer · Partager · Télécharger le PDF · Imprimer. Un geste nul est éteint :
+/// la pièce n'est pas encore là, ou un autre geste est en vol.
+class ReaderFooter extends StatelessWidget {
+  final String fileName;
+  final ReaderFile? onFile;
+  final VoidCallback? onPrint;
+  final bool printing;
   final VoidCallback onClose;
 
-  const TicketPreviewFooter({
+  /// Un fichier qui ne s'imprime pas (feuille Excel) : un seul geste, celui-ci.
+  final String? saveOnlyLabel;
+
+  const ReaderFooter({
     super.key,
-    required this.controller,
-    required this.narrow,
+    required this.fileName,
+    required this.onFile,
     required this.onPrint,
     required this.onClose,
+    this.printing = false,
+    this.saveOnlyLabel,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final c = controller;
-    final printing = c.busy == TicketPreviewBusy.printing;
+    final narrow =
+        MediaQuery.sizeOf(context).width < AppBreakpoints.detailCompactMax;
+    final off = onFile == null;
     // Dans un navigateur, « partager » télécharge : un seul bouton suffit.
-    final share = kIsWeb
+    final saveOnly = saveOnlyLabel;
+    final share = kIsWeb || saveOnly != null
         ? null
-        : ReceiptButton(
+        : ReaderButton(
             label: l10n.documentViewerShareLabel,
             icon: Icons.arrow_forward_rounded,
-            onPressed: c.isBusy ? null : () => _share(context),
+            onPressed: off ? null : () => _share(context),
           );
-    final download = ReceiptButton(
-      label: l10n.finReceiptDownload,
+    final download = ReaderButton(
+      label: saveOnly ?? l10n.finReceiptDownload,
+      tone: saveOnly == null
+          ? ReaderButtonTone.outline
+          : ReaderButtonTone.primary,
       icon: Icons.file_download_outlined,
-      onPressed: c.isBusy ? null : () => _download(context),
+      onPressed: off ? null : () => _download(context),
     );
-    final print = ReceiptButton(
+    final print = ReaderButton(
       label: printing ? l10n.finReceiptPrinting : l10n.documentViewerPrintLabel,
       icon: Icons.print_outlined,
-      tone: ReceiptButtonTone.primary,
+      tone: ReaderButtonTone.primary,
       busy: printing,
-      onPressed: c.isBusy ? null : onPrint,
+      onPressed: onPrint,
     );
     const gap = SizedBox(width: AppSpacing.sm);
     return Padding(
@@ -71,12 +86,12 @@ class TicketPreviewFooter extends StatelessWidget {
                     Expanded(flex: 3, child: download),
                   ],
                 ),
-                print,
+                if (saveOnly == null) print,
               ],
             )
           : Row(
               children: [
-                ReceiptButton(
+                ReaderButton(
                   label: l10n.documentViewerCloseLabel,
                   icon: Icons.close_rounded,
                   onPressed: onClose,
@@ -87,7 +102,7 @@ class TicketPreviewFooter extends StatelessWidget {
                   child: Wrap(
                     alignment: WrapAlignment.end,
                     spacing: AppSpacing.sm,
-                    children: [?share, download, print],
+                    children: [?share, download, if (saveOnly == null) print],
                   ),
                 ),
               ],
@@ -97,23 +112,24 @@ class TicketPreviewFooter extends StatelessWidget {
 
   Future<void> _share(BuildContext context) => _run(
     context,
-    (bytes) => Printing.sharePdf(bytes: bytes, filename: controller.fileName),
+    (bytes) => Printing.sharePdf(bytes: bytes, filename: fileName),
   );
 
   Future<void> _download(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.maybeOf(context);
     return _run(context, (bytes) async {
-      final path = await FilePicker.saveFile(
-        fileName: controller.fileName,
-        bytes: bytes,
-      );
+      final path = await FilePicker.saveFile(fileName: fileName, bytes: bytes);
       // Le web télécharge sans rendre de chemin ; ailleurs, aucun chemin
-      // veut dire que le caissier a renoncé.
+      // veut dire que l'agent a renoncé.
       if (path != null || kIsWeb) {
         messenger?.showSnackBar(
           SnackBar(
-            content: Text(l10n.finReceiptDownloaded(controller.fileName)),
+            content: Text(
+              saveOnlyLabel == null
+                  ? l10n.finReceiptDownloaded(fileName)
+                  : l10n.treasuryReportSaved(fileName),
+            ),
           ),
         );
       }
@@ -128,7 +144,7 @@ class TicketPreviewFooter extends StatelessWidget {
     final failed = AppLocalizations.of(context)!.documentViewerActionFailed;
     final messenger = ScaffoldMessenger.maybeOf(context);
     try {
-      await controller.withPdf(action);
+      await onFile?.call(action);
     } catch (_) {
       messenger?.showSnackBar(SnackBar(content: Text(failed)));
     }

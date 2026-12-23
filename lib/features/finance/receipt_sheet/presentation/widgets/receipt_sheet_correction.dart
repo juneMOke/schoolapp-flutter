@@ -6,7 +6,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
-import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_button.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_button.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet_card.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet_reasons.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -23,9 +23,9 @@ class ReceiptSheetCorrection extends StatefulWidget {
   final bool canCorrect;
   final bool mobileMoney;
 
-  /// Un versement converti ne se ressaisit pas d'ici : la page de correction
-  /// ne connaît ni l'arrondi ni le rendu, la caisse en serait faussée.
-  final bool converted;
+  /// Un versement hors espèces ne se ressaisit pas d'ici : le guichet n'encaisse
+  /// que des espèces, le remplaçant entrerait dans la caisse.
+  final bool notCash;
   final bool submitting;
   final String? error;
   final void Function(PaymentCorrectionReason reason, String? detail) onCancel;
@@ -38,7 +38,7 @@ class ReceiptSheetCorrection extends StatefulWidget {
     required this.available,
     required this.canCorrect,
     required this.mobileMoney,
-    this.converted = false,
+    this.notCash = false,
     required this.submitting,
     required this.onCancel,
     required this.onCorrect,
@@ -81,23 +81,22 @@ class _ReceiptSheetCorrectionState extends State<ReceiptSheetCorrection> {
           if (!widget.available)
             _SyncHint(text: l10n.finDashSyncToCorrect)
           else if (!open) ...[
-            if (widget.converted)
-              Text(l10n.finDashCorrectConverted, style: small),
+            if (widget.notCash) Text(l10n.finDashCorrectNotCash, style: small),
             Wrap(
               spacing: AppSpacing.sm,
               children: [
-                ReceiptButton(
+                ReaderButton(
                   label: l10n.finDashCancelPayment,
                   icon: Icons.cancel_outlined,
-                  tone: ReceiptButtonTone.dangerOutline,
+                  tone: ReaderButtonTone.dangerOutline,
                   height: AppDimensions.finReceiptSmallButton,
                   onPressed: () => _open(ReceiptGesture.cancel),
                 ),
                 if (widget.canCorrect)
-                  ReceiptButton(
+                  ReaderButton(
                     label: l10n.finDashCorrect,
                     icon: Icons.edit_outlined,
-                    tone: ReceiptButtonTone.blueOutline,
+                    tone: ReaderButtonTone.blueOutline,
                     height: AppDimensions.finReceiptSmallButton,
                     onPressed: () => _open(ReceiptGesture.correct),
                   ),

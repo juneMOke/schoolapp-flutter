@@ -16,7 +16,7 @@ import 'package:school_app_flutter/features/finance/presentation/bloc/finance/ti
 import 'package:school_app_flutter/features/finance/presentation/widgets/facturation_ticket_print_row.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/domain/receipt_sheet_model.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/show_ticket_preview.dart';
-import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_button.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_button.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -82,6 +82,7 @@ class _ReceiptSheetFooterState extends State<ReceiptSheetFooter>
         context,
         paymentId: widget.model.paymentId,
         messenger: messenger,
+        openPreview: showTicketPreview,
       );
     } finally {
       if (mounted) setState(() => printing = false);
@@ -100,6 +101,7 @@ class _ReceiptSheetFooterState extends State<ReceiptSheetFooter>
         title: l10n.editiqueViewerReceiptTitle,
         documentId: documentId,
         documentNumber: receipt.cached?.documentNumber ?? m.receiptNumber,
+        reader: true,
       );
     }
     final canEmit = PermissionGate.allows(context, const [Perm.editiqueWrite]);
@@ -111,6 +113,7 @@ class _ReceiptSheetFooterState extends State<ReceiptSheetFooter>
       paymentId: m.paymentId,
       studentId: m.studentId,
       academicYearId: m.academicYearId,
+      reader: true,
     );
   }
 
@@ -139,7 +142,7 @@ class _ReceiptSheetFooterState extends State<ReceiptSheetFooter>
       child: Row(
         children: [
           Expanded(
-            child: ReceiptButton(
+            child: ReaderButton(
               label: l10n.finDashPrintA4,
               icon: Icons.description_outlined,
               onPressed: _a4(receipt, l10n),
@@ -147,12 +150,12 @@ class _ReceiptSheetFooterState extends State<ReceiptSheetFooter>
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: ReceiptButton(
+            child: ReaderButton(
               label: cancelled
                   ? l10n.finDashTicketCancelled
                   : l10n.finDashPrintTicket,
               icon: Icons.print_outlined,
-              tone: ReceiptButtonTone.primary,
+              tone: ReaderButtonTone.primary,
               onPressed: ticket,
             ),
           ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
+import 'package:school_app_flutter/core/components/documents/reader/document_reader.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
@@ -54,12 +54,15 @@ abstract final class FinFeesGestureRunner {
         TooManyRequestsFailure() => l10n.finFeesPrintBusy,
         _ => l10n.finFeesPrintFailed,
       }),
-      (document) => showEteeloDocumentViewer(
+      (document) => showDocumentReader(
         context,
         title: grid
             ? l10n.finFeesGridSheetTitle
             : l10n.finFeesClassSheetTitle(levelName),
-        eyebrow: l10n.finFeesDocEyebrow(data.year.name),
+        subtitle: [
+          ?document.reference,
+          l10n.finFeesDocEyebrow(data.year.name),
+        ].join(' · '),
         document: document,
       ),
     );

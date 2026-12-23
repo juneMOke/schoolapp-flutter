@@ -168,10 +168,11 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
               canCorrect:
                   canWrite &&
                   widget.onCorrect != null &&
-                  !m.isConverted &&
+                  m.method == ReceiptMethod.cash &&
                   m.studentId != null &&
                   m.academicYearId != null,
-              converted: m.isConverted && widget.onCorrect != null,
+              notCash:
+                  m.method != ReceiptMethod.cash && widget.onCorrect != null,
               mobileMoney: m.method == ReceiptMethod.mobileMoney,
               submitting: correction.isSubmitting || _saving,
               error: correction.phase == PaymentCorrectionPhase.failed

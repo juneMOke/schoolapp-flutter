@@ -3070,6 +3070,37 @@
   "finCollectGivenOpen": "Calculer la monnaie à rendre",
   "finCollectShortInstallment": "T{rank}",
   "@finCollectShortInstallment": {"placeholders": {"rank": {"type": "int"}}},
+  "finCorrectRate": "{level} · taux du {day} : 1 $ = {rate} FC",
+  "@finCorrectRate": {
+    "placeholders": {
+      "level": { "type": "String" },
+      "day": { "type": "String" },
+      "rate": { "type": "String" }
+    }
+  },
+  "finCorrectReceivedOn": "Reçu le {day} à {time}",
+  "@finCorrectReceivedOn": {
+    "placeholders": {
+      "day": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  },
+  "finCorrectMotive": "Motif : {reason}",
+  "@finCorrectMotive": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "finCorrectChooseStudent": "Choisissez l’élève à qui revient ce versement",
+  "finCorrectAmount": "Espèces du versement corrigé",
+  "finCorrectFailed": "La correction n’a pas été enregistrée. Le versement d’origine n’a pas changé.",
+  "finCorrectOriginMissing": "Ce versement ne se ressaisit pas depuis cette tablette. Il n’a pas été annulé.",
+  "finCorrectInProgress": "Correction en cours",
+  "finCorrectAbandonTitle": "Abandonner cette correction ?",
+  "finCorrectAbandonBody": "Vos changements seront perdus. Le versement d’origine reste valable : rien n’a été annulé.",
+  "finCorrectAbandonStay": "Continuer la correction",
+  "finCorrectClose": "Fermer la correction",
+  "finCorrectBalanceChanged": "Le reste à payer vient de changer : un versement est sans doute arrivé d’un autre poste. Rien n’a été annulé, vérifiez les montants.",
   "finCollectOvertitle": "Encaisser un paiement · espèces",
   "finCollectRate": "{level} · taux du jour 1 $ = {rate} FC",
   "@finCollectRate": {"placeholders": {"level": {"type": "String"}, "rate": {"type": "String"}}},
@@ -3153,7 +3184,7 @@
   "finCollectAbandonLeave": "Abandonner",
   "finCollectNothing": "Rien à encaisser : tous les frais sont soldés.",
   "finCollectBalanceChanged": "Le reste à payer vient de changer : un versement est sans doute arrivé d’un autre poste. Rien n’a été encaissé, vérifiez les montants.",
-  "finDashCorrectConverted": "Payé dans une autre devise, ce versement ne se ressaisit pas d’ici : annulez-le, puis encaissez de nouveau.",
+  "finDashCorrectNotCash": "Ce versement n’est pas en espèces : il ne se ressaisit pas d’ici. Annulez-le, puis encaissez de nouveau.",
   "finDashKeptFigures": "Relecture impossible : ces chiffres datent du {date}.",
   "@finDashKeptFigures": {"placeholders": {"date": {"type": "String"}}},
   "finBillAccountRefundTitle": "Remboursement à faire : {amount}",
@@ -13072,7 +13103,7 @@
   "finDashReasonDetailRequired": "Précisez le motif pour continuer.",
   "finDashCancelEffect": "Le montant sort de la caisse et le compte de l'élève est recrédité. L'annulation apparaît dans le tableau de bord (Reçus annulés).",
   "finDashCancelEffectMm": "Le compte de l'élève est recrédité ; la caisse n'est pas touchée, l'argent est sur le compte mobile money.",
-  "finDashCorrectEffect": "Ce versement est annulé, puis l'écran d'encaissement s'ouvre pour saisir le bon versement.",
+  "finDashCorrectEffect": "L'écran d'encaissement s'ouvre sur ce versement. Il est annulé et remplacé quand vous confirmez le bon.",
   "finDashBack": "Retour",
   "finDashCancelAndRetype": "Annuler et ressaisir",
   "finDashSaving": "Enregistrement…",
@@ -13146,6 +13177,8 @@
   "@finReceiptDownloaded": {"placeholders": {"file": {"type": "String"}}},
   "finReceiptPrinting": "Impression…",
   "finReceiptOptions": "Options",
+  "finReceiptCancelledPreviewTitle": "Ticket d'annulation",
+  "finReaderDocument": "Document PDF",
   "finReceiptPaperA11y": "Aperçu du ticket {number}",
   "@finReceiptPaperA11y": {"placeholders": {"number": {"type": "String"}}},
   "finDashCancelQueued": "Annulation enregistrée sur la tablette : elle partira à la prochaine synchronisation.",

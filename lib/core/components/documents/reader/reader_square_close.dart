@@ -4,14 +4,14 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le × carré d'une fenêtre : [size] dp à l'œil, 48 dp sous le doigt.
-class ReceiptSquareClose extends StatelessWidget {
+class ReaderSquareClose extends StatelessWidget {
   final VoidCallback onClose;
   final Color fill;
   final Color ink;
   final Color? border;
   final double size;
 
-  const ReceiptSquareClose({
+  const ReaderSquareClose({
     super.key,
     required this.onClose,
     required this.fill,

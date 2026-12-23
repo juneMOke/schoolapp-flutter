@@ -4633,6 +4633,56 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String finCorrectRate(String level, String day, String rate) {
+    return '$level · rate on $day: 1 \$ = $rate FC';
+  }
+
+  @override
+  String finCorrectReceivedOn(String day, String time) {
+    return 'Received on $day at $time';
+  }
+
+  @override
+  String finCorrectMotive(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get finCorrectChooseStudent =>
+      'Choose the student this payment belongs to';
+
+  @override
+  String get finCorrectAmount => 'Cash of the corrected payment';
+
+  @override
+  String get finCorrectFailed =>
+      'The correction was not saved. The original payment has not changed.';
+
+  @override
+  String get finCorrectOriginMissing =>
+      'This payment cannot be re-entered from this tablet. It has not been cancelled.';
+
+  @override
+  String get finCorrectInProgress => 'Correction in progress';
+
+  @override
+  String get finCorrectAbandonTitle => 'Abandon this correction?';
+
+  @override
+  String get finCorrectAbandonBody =>
+      'Your changes will be lost. The original payment still stands: nothing was cancelled.';
+
+  @override
+  String get finCorrectAbandonStay => 'Keep correcting';
+
+  @override
+  String get finCorrectClose => 'Close the correction';
+
+  @override
+  String get finCorrectBalanceChanged =>
+      'The amount left to pay has just changed: a payment probably arrived from another device. Nothing was cancelled, check the amounts.';
+
+  @override
   String get finCollectOvertitle => 'Collect a payment · cash';
 
   @override
@@ -4887,8 +4937,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'The balance has just changed: a payment probably came in from another device. Nothing was collected, check the amounts.';
 
   @override
-  String get finDashCorrectConverted =>
-      'Paid in another currency, this payment cannot be re-entered from here: cancel it, then collect again.';
+  String get finDashCorrectNotCash =>
+      'This payment is not in cash: it cannot be re-entered here. Cancel it, then collect again.';
 
   @override
   String finDashKeptFigures(String date) {
@@ -23860,7 +23910,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finDashCorrectEffect =>
-      'This payment is cancelled, then the collection screen opens to enter the right payment.';
+      'The collection screen opens on this payment. It is cancelled and replaced once you confirm the right one.';
 
   @override
   String get finDashBack => 'Back';
@@ -24000,6 +24050,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finReceiptOptions => 'Options';
+
+  @override
+  String get finReceiptCancelledPreviewTitle => 'Cancellation ticket';
+
+  @override
+  String get finReaderDocument => 'PDF document';
 
   @override
   String finReceiptPaperA11y(String number) {

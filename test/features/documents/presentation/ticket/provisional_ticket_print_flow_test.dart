@@ -329,7 +329,7 @@ void main() {
                   paymentId: 'pay-1',
                   messenger: ScaffoldMessenger.maybeOf(context),
                   openPreview: (context, request) => request.print(
-                    model: request.model,
+                    content: (balance: true, history: true),
                     copies: request.initialCopies,
                     format: format,
                   ),

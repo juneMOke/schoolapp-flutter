@@ -3121,6 +3121,37 @@
   "finCollectGivenOpen": "Work out the change",
   "finCollectShortInstallment": "T{rank}",
   "@finCollectShortInstallment": {"placeholders": {"rank": {"type": "int"}}},
+  "finCorrectRate": "{level} · rate on {day}: 1 $ = {rate} FC",
+  "@finCorrectRate": {
+    "placeholders": {
+      "level": { "type": "String" },
+      "day": { "type": "String" },
+      "rate": { "type": "String" }
+    }
+  },
+  "finCorrectReceivedOn": "Received on {day} at {time}",
+  "@finCorrectReceivedOn": {
+    "placeholders": {
+      "day": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  },
+  "finCorrectMotive": "Reason: {reason}",
+  "@finCorrectMotive": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "finCorrectChooseStudent": "Choose the student this payment belongs to",
+  "finCorrectAmount": "Cash of the corrected payment",
+  "finCorrectFailed": "The correction was not saved. The original payment has not changed.",
+  "finCorrectOriginMissing": "This payment cannot be re-entered from this tablet. It has not been cancelled.",
+  "finCorrectInProgress": "Correction in progress",
+  "finCorrectAbandonTitle": "Abandon this correction?",
+  "finCorrectAbandonBody": "Your changes will be lost. The original payment still stands: nothing was cancelled.",
+  "finCorrectAbandonStay": "Keep correcting",
+  "finCorrectClose": "Close the correction",
+  "finCorrectBalanceChanged": "The amount left to pay has just changed: a payment probably arrived from another device. Nothing was cancelled, check the amounts.",
   "finCollectOvertitle": "Collect a payment · cash",
   "finCollectRate": "{level} · today's rate $1 = {rate} FC",
   "@finCollectRate": {"placeholders": {"level": {"type": "String"}, "rate": {"type": "String"}}},
@@ -3204,7 +3235,7 @@
   "finCollectAbandonLeave": "Abandon",
   "finCollectNothing": "Nothing to collect: every fee is settled.",
   "finCollectBalanceChanged": "The balance has just changed: a payment probably came in from another device. Nothing was collected, check the amounts.",
-  "finDashCorrectConverted": "Paid in another currency, this payment cannot be re-entered from here: cancel it, then collect again.",
+  "finDashCorrectNotCash": "This payment is not in cash: it cannot be re-entered here. Cancel it, then collect again.",
   "finDashKeptFigures": "Could not refresh: these figures date from {date}.",
   "@finDashKeptFigures": {"placeholders": {"date": {"type": "String"}}},
   "finBillAccountRefundTitle": "Refund due: {amount}",
@@ -12988,7 +13019,7 @@
   "finDashReasonDetailRequired": "Give the reason to continue.",
   "finDashCancelEffect": "The amount leaves the till and the student's account is credited back. The cancellation shows on the dashboard (Cancelled receipts).",
   "finDashCancelEffectMm": "The student's account is credited back; the till is not touched, the money is on the mobile money account.",
-  "finDashCorrectEffect": "This payment is cancelled, then the collection screen opens to enter the right payment.",
+  "finDashCorrectEffect": "The collection screen opens on this payment. It is cancelled and replaced once you confirm the right one.",
   "finDashBack": "Back",
   "finDashCancelAndRetype": "Cancel and re-enter",
   "finDashSaving": "Saving…",
@@ -13062,6 +13093,8 @@
   "@finReceiptDownloaded": {"placeholders": {"file": {"type": "String"}}},
   "finReceiptPrinting": "Printing…",
   "finReceiptOptions": "Options",
+  "finReceiptCancelledPreviewTitle": "Cancellation ticket",
+  "finReaderDocument": "PDF document",
   "finReceiptPaperA11y": "Ticket preview {number}",
   "@finReceiptPaperA11y": {"placeholders": {"number": {"type": "String"}}},
   "finDashCancelQueued": "Cancellation saved on the tablet: it will go at the next sync.",

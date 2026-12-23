@@ -4658,6 +4658,56 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String finCorrectRate(String level, String day, String rate) {
+    return '$level · taux du $day : 1 \$ = $rate FC';
+  }
+
+  @override
+  String finCorrectReceivedOn(String day, String time) {
+    return 'Reçu le $day à $time';
+  }
+
+  @override
+  String finCorrectMotive(String reason) {
+    return 'Motif : $reason';
+  }
+
+  @override
+  String get finCorrectChooseStudent =>
+      'Choisissez l’élève à qui revient ce versement';
+
+  @override
+  String get finCorrectAmount => 'Espèces du versement corrigé';
+
+  @override
+  String get finCorrectFailed =>
+      'La correction n’a pas été enregistrée. Le versement d’origine n’a pas changé.';
+
+  @override
+  String get finCorrectOriginMissing =>
+      'Ce versement ne se ressaisit pas depuis cette tablette. Il n’a pas été annulé.';
+
+  @override
+  String get finCorrectInProgress => 'Correction en cours';
+
+  @override
+  String get finCorrectAbandonTitle => 'Abandonner cette correction ?';
+
+  @override
+  String get finCorrectAbandonBody =>
+      'Vos changements seront perdus. Le versement d’origine reste valable : rien n’a été annulé.';
+
+  @override
+  String get finCorrectAbandonStay => 'Continuer la correction';
+
+  @override
+  String get finCorrectClose => 'Fermer la correction';
+
+  @override
+  String get finCorrectBalanceChanged =>
+      'Le reste à payer vient de changer : un versement est sans doute arrivé d’un autre poste. Rien n’a été annulé, vérifiez les montants.';
+
+  @override
   String get finCollectOvertitle => 'Encaisser un paiement · espèces';
 
   @override
@@ -4912,8 +4962,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le reste à payer vient de changer : un versement est sans doute arrivé d’un autre poste. Rien n’a été encaissé, vérifiez les montants.';
 
   @override
-  String get finDashCorrectConverted =>
-      'Payé dans une autre devise, ce versement ne se ressaisit pas d’ici : annulez-le, puis encaissez de nouveau.';
+  String get finDashCorrectNotCash =>
+      'Ce versement n’est pas en espèces : il ne se ressaisit pas d’ici. Annulez-le, puis encaissez de nouveau.';
 
   @override
   String finDashKeptFigures(String date) {
@@ -23998,7 +24048,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get finDashCorrectEffect =>
-      'Ce versement est annulé, puis l\'écran d\'encaissement s\'ouvre pour saisir le bon versement.';
+      'L\'écran d\'encaissement s\'ouvre sur ce versement. Il est annulé et remplacé quand vous confirmez le bon.';
 
   @override
   String get finDashBack => 'Retour';
@@ -24138,6 +24188,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get finReceiptOptions => 'Options';
+
+  @override
+  String get finReceiptCancelledPreviewTitle => 'Ticket d\'annulation';
+
+  @override
+  String get finReaderDocument => 'Document PDF';
 
   @override
   String finReceiptPaperA11y(String number) {

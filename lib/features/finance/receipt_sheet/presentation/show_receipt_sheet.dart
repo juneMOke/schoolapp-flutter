@@ -7,7 +7,7 @@ import 'package:school_app_flutter/features/finance/presentation/bloc/finance/pa
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/ticket_print_status_cubit.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/domain/receipt_sheet_model.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/bloc/receipt_presence_cubit.dart';
-import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_modal_host.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_message_host.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet.dart';
 
 /// Ouvre la fiche d'un reçu (M6 : popin qui monte de 14 dp, feuille de
@@ -36,7 +36,7 @@ Future<ReceiptSheetResult> showReceiptSheet(
           create: (_) => getIt<ReceiptPresenceCubit>()..check(model.paymentId),
         ),
       ],
-      child: ReceiptModalHost(
+      child: ReaderMessageHost(
         child: ReceiptSheet(
           model: model,
           onCorrect: onCorrect,

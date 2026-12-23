@@ -6,7 +6,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_cycle_palette.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/domain/receipt_sheet_model.dart';
-import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_button.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_button.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -39,11 +39,11 @@ class ReceiptSheetStudent extends StatelessWidget {
     final onAccount = onStudentAccount;
     final account = onAccount == null
         ? null
-        : ReceiptButton(
+        : ReaderButton(
             label: l10n.finDashStudentAccount,
             icon: Icons.person_outline_rounded,
             trailing: Icons.arrow_forward_rounded,
-            tone: ReceiptButtonTone.blueSoft,
+            tone: ReaderButtonTone.blueSoft,
             height: AppDimensions.finReceiptSmallButton,
             square: true,
             onPressed: onAccount,

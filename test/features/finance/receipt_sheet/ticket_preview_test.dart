@@ -12,7 +12,7 @@ import 'package:school_app_flutter/features/documents/presentation/ticket/ticket
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/show_ticket_preview.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/ticket_paper.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/ticket_preview_window.dart';
-import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_modal_host.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_message_host.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/l10n/app_localizations_fr.dart';
 
@@ -87,12 +87,12 @@ void main() {
             builder: (context) => TextButton(
               onPressed: () => showTicketPreview(
                 context,
-                TicketPreviewRequest(
+                PaymentTicketPreview(
                   model: model ?? _ticket(),
                   logoBand: null,
                   cutNotice: 'À découper',
                   initialCopies: 1,
-                  print:
+                  onPrint:
                       ({
                         required model,
                         required copies,
@@ -240,7 +240,7 @@ void main() {
     Widget app({required bool open}) => MaterialApp(
       home: Scaffold(
         body: open
-            ? ReceiptModalHost(
+            ? ReaderMessageHost(
                 child: Builder(
                   builder: (context) {
                     inner = ScaffoldMessenger.of(context);

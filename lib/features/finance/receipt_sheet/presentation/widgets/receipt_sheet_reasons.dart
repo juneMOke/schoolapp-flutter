@@ -7,7 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/helpers/receipt_reason_labels.dart';
-import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_button.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_button.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -116,12 +116,12 @@ class _ReceiptSheetReasonsState extends State<ReceiptSheetReasons> {
             alignment: WrapAlignment.end,
             spacing: AppSpacing.sm,
             children: [
-              ReceiptButton(
+              ReaderButton(
                 label: l10n.finDashBack,
                 height: AppDimensions.finReceiptSmallButton,
                 onPressed: widget.submitting ? null : widget.onBack,
               ),
-              ReceiptButton(
+              ReaderButton(
                 label: widget.submitting
                     ? l10n.finDashSaving
                     : cancel
@@ -129,9 +129,7 @@ class _ReceiptSheetReasonsState extends State<ReceiptSheetReasons> {
                     : l10n.finDashCancelAndRetype,
                 icon: cancel ? Icons.cancel_outlined : Icons.edit_outlined,
                 busy: widget.submitting,
-                tone: cancel
-                    ? ReceiptButtonTone.danger
-                    : ReceiptButtonTone.blue,
+                tone: cancel ? ReaderButtonTone.danger : ReaderButtonTone.blue,
                 height: AppDimensions.finReceiptSmallButton,
                 onPressed: !_ready || widget.submitting
                     ? null

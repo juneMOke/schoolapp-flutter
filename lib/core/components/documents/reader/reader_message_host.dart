@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 /// (« Paramètres » d'une permission) seraient hors d'atteinte. Ici il se pose
 /// au-dessus de la fenêtre ; si elle s'est refermée entre-temps (une
 /// thermique répond parfois trente secondes plus tard), il passe à la page.
-class ReceiptModalHost extends StatelessWidget {
+class ReaderMessageHost extends StatelessWidget {
   final Widget child;
 
-  const ReceiptModalHost({super.key, required this.child});
+  const ReaderMessageHost({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) => _RelayMessenger(

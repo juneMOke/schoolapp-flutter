@@ -318,7 +318,7 @@ void main() {
       await tester.tap(find.byTooltip('Un exemplaire de plus'));
       await tester.pump();
       await tester.tap(find.text('Imprimer'));
-      await tester.pumpAndSettle();
+      await _settlePrinting(tester);
 
       expect(askedCopies, [4]);
       expect(outcome?.printed, 2);
@@ -330,7 +330,7 @@ void main() {
       await open(tester);
 
       await tester.tap(find.text('Imprimer'));
-      await tester.pumpAndSettle();
+      await _settlePrinting(tester);
 
       expect(outcome?.printed, 2);
       expect(sent, ['1', '2']);
@@ -348,7 +348,7 @@ void main() {
       await open(tester);
 
       await tester.tap(find.text('Imprimer'));
-      await tester.pumpAndSettle();
+      await _settlePrinting(tester);
 
       expect(printing.laidOut, 1);
       expect(sent, isEmpty);
@@ -367,7 +367,7 @@ void main() {
       await open(tester);
 
       await tester.tap(find.text('Imprimer'));
-      await tester.pumpAndSettle();
+      await _settlePrinting(tester);
       await tester.tap(find.text('Non, les garder'));
       await tester.pumpAndSettle();
 
@@ -380,7 +380,7 @@ void main() {
       await open(tester);
 
       await tester.tap(find.text('Imprimer'));
-      await tester.pumpAndSettle();
+      await _settlePrinting(tester);
 
       expect(outcome?.spoolerFailed, isTrue);
       expect(queue.printed, isEmpty);
@@ -535,4 +535,12 @@ class _FakePrinting extends PrintingPlatform {
   @override
   Stream<PdfRaster> raster(Uint8List document, List<int>? pages, double dpi) =>
       throw UnimplementedError();
+}
+
+/// « Impression… » tourne tant que la question suivante est ouverte :
+/// `pumpAndSettle` n'en verrait jamais la fin.
+Future<void> _settlePrinting(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
 }

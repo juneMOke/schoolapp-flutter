@@ -94,26 +94,3 @@ class TicketCutPainter extends CustomPainter {
   @override
   bool shouldRepaint(TicketCutPainter old) => false;
 }
-
-/// Le « bureau » gris-bleu à points sur lequel le papier est posé.
-class TicketDeskPainter extends CustomPainter {
-  const TicketDeskPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = AppColors.finReceiptDesk,
-    );
-    final dot = Paint()..color = AppColors.finReceiptDeskDot;
-    const step = AppDimensions.finReceiptDotStep;
-    for (var y = step / 2; y < size.height; y += step) {
-      for (var x = step / 2; x < size.width; x += step) {
-        canvas.drawCircle(Offset(x, y), AppDimensions.finReceiptDotSize, dot);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(TicketDeskPainter old) => false;
-}

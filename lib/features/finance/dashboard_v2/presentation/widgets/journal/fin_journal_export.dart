@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_window.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/error/report_line_cap.dart';
@@ -24,33 +24,30 @@ Future<bool> openFinJournalExport(
   required CashReportFormat format,
 }) async {
   var ready = false;
-  FocusManager.instance.primaryFocus?.unfocus();
-  await showEteeloAdaptiveDialog<void>(
-    context: context,
-    builder: (dialogContext) {
-      final l10n = AppLocalizations.of(dialogContext)!;
-      return CashReportViewer(
-        reportId: l10n.finDashExportReference,
-        title: l10n.finDashExportTitle,
-        initialFormat: format,
-        subtitleBuilder: (file) {
-          final number = file?.format == CashReportFormat.pdf
-              ? ContentDispositionParser.documentNumber(file?.fileName)
-              : null;
-          return number == null
-              ? l10n.finDashExportReference
-              : l10n.finDashExportReferenceNumber(number);
-        },
-        errorBuilder: (failure, retry) =>
-            FinJournalExportErrorState(failure: failure, onRetry: retry),
-        loader: (format) async {
-          final file = await repository.export(window, filter, format);
-          ready = ready || file.isRight();
-          return file;
-        },
-      );
-    },
-  );
+  await showReaderWindow(context, (dialogContext) {
+    final l10n = AppLocalizations.of(dialogContext)!;
+    return CashReportViewer(
+      reader: true,
+      reportId: l10n.finDashExportReference,
+      title: l10n.finDashExportTitle,
+      initialFormat: format,
+      subtitleBuilder: (file) {
+        final number = file?.format == CashReportFormat.pdf
+            ? ContentDispositionParser.documentNumber(file?.fileName)
+            : null;
+        return number == null
+            ? l10n.finDashExportReference
+            : l10n.finDashExportReferenceNumber(number);
+      },
+      errorBuilder: (failure, retry) =>
+          FinJournalExportErrorState(failure: failure, onRetry: retry),
+      loader: (format) async {
+        final file = await repository.export(window, filter, format);
+        ready = ready || file.isRight();
+        return file;
+      },
+    );
+  });
   return ready;
 }
 

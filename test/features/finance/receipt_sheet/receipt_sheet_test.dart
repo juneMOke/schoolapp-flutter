@@ -179,6 +179,36 @@ void main() {
     verifyNever(() => correction.submit(any()));
   });
 
+  for (final (method, offered) in [
+    (ReceiptMethod.cash, true),
+    (ReceiptMethod.mobileMoney, false),
+  ]) {
+    testWidgets('corriger un versement converti ($method) : $offered', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        onCorrect: (_, _, _, _, _) async {},
+        model: ReceiptSheetModel(
+          paymentId: 'p2',
+          amount: const Money(22800000, 'CDF'),
+          paidAt: DateTime(2026, 9, 5, 9, 12),
+          studentName: 'KALONJI Ntumba Nathalie',
+          studentId: 's1',
+          academicYearId: 'y1',
+          convertedFrom: 'USD',
+          rate: 2850,
+          method: method,
+        ),
+      );
+      expect(find.text('Corriger'), offered ? findsOneWidget : findsNothing);
+      expect(
+        find.textContaining('pas en espèces'),
+        offered ? findsNothing : findsOneWidget,
+      );
+    });
+  }
+
   testWidgets('un bloc par devise de frais réglée, et le rendu de monnaie', (
     tester,
   ) async {

@@ -8,7 +8,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/kuba_pattern_layer.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/domain/receipt_sheet_model.dart';
-import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_square_close.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_square_close.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// L'en-tête sombre de la fiche : « Détail du paiement · caisse francs »,
@@ -125,7 +125,7 @@ class ReceiptSheetHeader extends StatelessWidget {
           Positioned(
             top: AppSpacing.sm,
             right: AppSpacing.sm + 2,
-            child: ReceiptSquareClose(
+            child: ReaderSquareClose(
               onClose: onClose,
               fill: AppColors.kubaBannerTile,
               ink: AppColors.kubaBannerOn,

@@ -8,7 +8,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
 /// Les habits d'un bouton de la fiche et de l'aperçu du ticket.
-enum ReceiptButtonTone {
+enum ReaderButtonTone {
   /// Contour gris, encre bleu nuit (« Reçu A4 », « Fermer »).
   outline(
     fill: AppColors.surfaceRaised,
@@ -65,7 +65,7 @@ enum ReceiptButtonTone {
   final Color ink;
   final Color? border;
 
-  const ReceiptButtonTone({
+  const ReaderButtonTone({
     required this.fill,
     required this.hover,
     required this.ink,
@@ -75,23 +75,23 @@ enum ReceiptButtonTone {
 
 /// Un bouton de la fiche : [height] dp à l'œil, 48 dp sous le doigt. Le fond
 /// se teinte au survol ; [busy] remplace l'icône par un anneau qui tourne.
-class ReceiptButton extends StatelessWidget {
+class ReaderButton extends StatelessWidget {
   final String label;
   final IconData? icon;
   final IconData? trailing;
   final VoidCallback? onPressed;
-  final ReceiptButtonTone tone;
+  final ReaderButtonTone tone;
   final double height;
   final bool busy;
   final bool square;
 
-  const ReceiptButton({
+  const ReaderButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.icon,
     this.trailing,
-    this.tone = ReceiptButtonTone.outline,
+    this.tone = ReaderButtonTone.outline,
     this.height = AppDimensions.finReceiptButton,
     this.busy = false,
     this.square = false,
