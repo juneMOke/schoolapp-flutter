@@ -1274,7 +1274,7 @@ void main() {
       ]);
     });
 
-    test('exactement le nom de l\'école, les titres et les totaux', () {
+    test('exactement l\'école, l\'élève, les titres et les totaux', () {
       // Espaces d'alignement écrasées : ce test dit QUELLES lignes sont
       // grasses, pas comment elles sont calées — la largeur a ses propres
       // tests, et y faire dépendre celui-ci le ferait rougir au premier
@@ -1286,6 +1286,7 @@ void main() {
 
       expect(gras, [
         'COMPLEXE SCOLAIRE LA COLOMBE',
+        'MBALA KASA AMINA',
         'Montant reçu 1 500 FC',
         'Répartition',
         'Solde restant à payer pour ce(s) frais',

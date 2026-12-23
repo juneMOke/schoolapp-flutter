@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/theme/color_mix.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart' as tokens;
 
 /// Grammaire chromatique des écrans de **liste** — recherche puis résultats.
 ///
@@ -151,6 +152,16 @@ class ListingTones {
     // Une zébrure entièrement transparente : la ligne ne se peint pas, le
     // cadre reste visible de bout en bout.
     zebra: AppColors.surfaceRaised.withValues(alpha: 0),
+    border: bordTeinte(zoneResultat, bordPercent),
+  );
+
+  /// Les tables des écrans Finances v2 (journal, élèves à encaisser) :
+  /// en-tête pêche, zébrure à peine posée.
+  static DataTableTone get financeTable => DataTableTone(
+    header: tokens.AppColors.financeTableHeader,
+    headerInk: tokens.AppColors.financeTableHeaderInk,
+    headerInkSorted: tokens.AppColors.financeTableHeaderInk,
+    zebra: tokens.AppColors.financeTableZebra,
     border: bordTeinte(zoneResultat, bordPercent),
   );
 

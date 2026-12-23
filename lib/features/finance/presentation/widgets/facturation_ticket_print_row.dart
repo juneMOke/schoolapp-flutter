@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/layout/leading_trailing_row.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
+import 'package:school_app_flutter/core/layout/leading_trailing_row.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/documents/presentation/ticket/provisional_ticket_print_flow.dart';
+import 'package:school_app_flutter/features/documents/presentation/ticket/ticket_preview_request.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/ticket_print_status_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -62,7 +63,12 @@ mixin TicketPrintGesture<T extends StatefulWidget> on State<T> {
   /// appuis produiraient deux tickets pour un versement.
   bool printing = false;
 
-  Future<void> printTicket(String paymentId) async {
+  /// [openPreview] : l'aperçu propre à l'écran appelant ; `null`, le défaut :
+  /// la visionneuse partagée.
+  Future<void> printTicket(
+    String paymentId, {
+    TicketPreviewOpener? openPreview,
+  }) async {
     if (printing) return;
 
     // Capturés AVANT tout await : le premier survit à la fermeture de la
@@ -75,6 +81,7 @@ mixin TicketPrintGesture<T extends StatefulWidget> on State<T> {
       context,
       paymentId: paymentId,
       messenger: messenger,
+      openPreview: openPreview,
     );
     if (!mounted) return;
 

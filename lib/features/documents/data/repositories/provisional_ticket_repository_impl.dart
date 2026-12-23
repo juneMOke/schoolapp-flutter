@@ -200,6 +200,20 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
           // bloc payeur entier plutôt que d'imprimer un cadre vide.
           payerFullName: payment.payerFullName,
           payerPhoneNumber: payment.payerPhoneNumber,
+          // Guichet v2 : le lien du payeur (§2.3), le mobile money (§2.5) et
+          // la monnaie rendue (§2.2 B), traduits par les libellés.
+          payerRelationshipName:
+              labels.payerRelationshipNames[payment.payerRelationship],
+          mobileMoneyMethodName: payment.isMobileMoney
+              ? labels.mobileMoneyMethodName
+              : null,
+          mobileMoneyOperatorName: payment.isMobileMoney
+              ? labels.mobileMoneyOperatorNames[payment.mobileMoneyOperator]
+              : null,
+          externalReference: payment.isMobileMoney
+              ? payment.externalReference
+              : null,
+          changeGiven: payment.changeGiven,
           // Ce que le TIROIR a vu, et non ce que les imputations totalisent :
           // c'est toute la correction de ce lot. Le montant reçu du ticket en
           // dérive (`TicketReceiptModel.amountReceived`), il n'est plus posable
@@ -211,6 +225,8 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
                 currency: tender.currency,
                 rateMicros: tender.rateMicros,
                 pivotCurrency: tender.pivotCurrency,
+                rateText: tender.rateText,
+                roundingInCents: tender.roundingInCents,
               ),
           ],
           allocations: allocations

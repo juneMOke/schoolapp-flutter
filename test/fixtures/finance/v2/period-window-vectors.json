@@ -1,0 +1,309 @@
+{
+  "description": "Vecteurs V4 du tableau de bord des frais v2 (Finances v2, contrat §3.2). Meme fichier cote tablette. Jours de l'ecole (Kinshasa), bornes incluses. day : aujourd'hui, compare au meme jour J-7 (SAME_DAY_LAST_WEEK). week : du lundi a aujourd'hui, contre les memes jours de la semaine precedente (PREVIOUS_WEEK). month : du 1er a aujourd'hui ; le mois de la rentree (mois de yearStart) contre la meme plage un an plus tot (SAME_DATE_LAST_YEAR, rien sans annee precedente) ; les autres mois contre les n premiers jours du mois precedent, plafonnes a sa longueur (PREVIOUS_MONTH). schoolYear : de max(yearStart, firstTillDay) a aujourd'hui, contre la meme plage un an plus tot (SAME_DATE_LAST_YEAR) s'il y a une annee precedente, sinon comparison null. custom : from..to (from = to accepte, 366 jours au plus, sinon 400), contre la meme duree juste avant (PREVIOUS_SPAN). step : DAY si le nombre de jours comptes <= 45, WEEK au-dela ; bucketStarts = from, from+7, ... (cle = premier jour de la tranche, la derniere peut etre courte). Une date un an plus tot d'un 29 fevrier tombe le 28.",
+  "cases": [
+    {
+      "name": "jour : meme jour de la semaine precedente",
+      "period": "day",
+      "today": "2026-11-18",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": true,
+      "expected": {
+        "from": "2026-11-18",
+        "to": "2026-11-18",
+        "step": "DAY",
+        "comparison": {
+          "label": "SAME_DAY_LAST_WEEK",
+          "from": "2026-11-11",
+          "to": "2026-11-11"
+        }
+      }
+    },
+    {
+      "name": "semaine : du lundi a aujourd'hui, a jours egaux",
+      "period": "week",
+      "today": "2026-11-18",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": true,
+      "expected": {
+        "from": "2026-11-16",
+        "to": "2026-11-18",
+        "step": "DAY",
+        "comparison": {
+          "label": "PREVIOUS_WEEK",
+          "from": "2026-11-09",
+          "to": "2026-11-11"
+        }
+      }
+    },
+    {
+      "name": "semaine un lundi : un seul jour",
+      "period": "week",
+      "today": "2026-11-16",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": true,
+      "expected": {
+        "from": "2026-11-16",
+        "to": "2026-11-16",
+        "step": "DAY",
+        "comparison": {
+          "label": "PREVIOUS_WEEK",
+          "from": "2026-11-09",
+          "to": "2026-11-09"
+        }
+      }
+    },
+    {
+      "name": "mois : n premiers jours du mois precedent",
+      "period": "month",
+      "today": "2026-11-18",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": true,
+      "expected": {
+        "from": "2026-11-01",
+        "to": "2026-11-18",
+        "step": "DAY",
+        "comparison": {
+          "label": "PREVIOUS_MONTH",
+          "from": "2026-10-01",
+          "to": "2026-10-18"
+        }
+      }
+    },
+    {
+      "name": "mois : plafonne a la longueur du mois precedent",
+      "period": "month",
+      "today": "2027-03-31",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": true,
+      "expected": {
+        "from": "2027-03-01",
+        "to": "2027-03-31",
+        "step": "DAY",
+        "comparison": {
+          "label": "PREVIOUS_MONTH",
+          "from": "2027-02-01",
+          "to": "2027-02-28"
+        }
+      }
+    },
+    {
+      "name": "mois de la rentree : la meme plage un an plus tot",
+      "period": "month",
+      "today": "2026-09-12",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": true,
+      "expected": {
+        "from": "2026-09-01",
+        "to": "2026-09-12",
+        "step": "DAY",
+        "comparison": {
+          "label": "SAME_DATE_LAST_YEAR",
+          "from": "2025-09-01",
+          "to": "2025-09-12"
+        }
+      }
+    },
+    {
+      "name": "mois de la rentree sans annee precedente : rien a comparer",
+      "period": "month",
+      "today": "2026-09-12",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": false,
+      "expected": {
+        "from": "2026-09-01",
+        "to": "2026-09-12",
+        "step": "DAY",
+        "comparison": null
+      }
+    },
+    {
+      "name": "annee scolaire : depuis la premiere caisse, au-dela de 45 jours par semaine",
+      "period": "schoolYear",
+      "today": "2026-11-18",
+      "yearStart": "2026-09-01",
+      "firstTillDay": "2026-09-07",
+      "hasPreviousYear": true,
+      "expected": {
+        "from": "2026-09-07",
+        "to": "2026-11-18",
+        "step": "WEEK",
+        "comparison": {
+          "label": "SAME_DATE_LAST_YEAR",
+          "from": "2025-09-07",
+          "to": "2025-11-18"
+        },
+        "bucketStarts": [
+          "2026-09-07",
+          "2026-09-14",
+          "2026-09-21",
+          "2026-09-28",
+          "2026-10-05",
+          "2026-10-12",
+          "2026-10-19",
+          "2026-10-26",
+          "2026-11-02",
+          "2026-11-09",
+          "2026-11-16"
+        ]
+      }
+    },
+    {
+      "name": "annee scolaire : une caisse ouverte avant la rentree part de la rentree",
+      "period": "schoolYear",
+      "today": "2026-10-01",
+      "yearStart": "2026-09-01",
+      "firstTillDay": "2026-08-20",
+      "hasPreviousYear": true,
+      "expected": {
+        "from": "2026-09-01",
+        "to": "2026-10-01",
+        "step": "DAY",
+        "comparison": {
+          "label": "SAME_DATE_LAST_YEAR",
+          "from": "2025-09-01",
+          "to": "2025-10-01"
+        }
+      }
+    },
+    {
+      "name": "annee scolaire sans caisse ni annee precedente",
+      "period": "schoolYear",
+      "today": "2026-10-16",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": false,
+      "expected": {
+        "from": "2026-09-01",
+        "to": "2026-10-16",
+        "step": "WEEK",
+        "comparison": null,
+        "bucketStarts": [
+          "2026-09-01",
+          "2026-09-08",
+          "2026-09-15",
+          "2026-09-22",
+          "2026-09-29",
+          "2026-10-06",
+          "2026-10-13"
+        ]
+      }
+    },
+    {
+      "name": "annee scolaire : 45 jours restent au jour",
+      "period": "schoolYear",
+      "today": "2026-10-15",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": true,
+      "expected": {
+        "from": "2026-09-01",
+        "to": "2026-10-15",
+        "step": "DAY",
+        "comparison": {
+          "label": "SAME_DATE_LAST_YEAR",
+          "from": "2025-09-01",
+          "to": "2025-10-15"
+        }
+      }
+    },
+    {
+      "name": "libre : un seul jour (une barre du rythme)",
+      "period": "custom",
+      "today": "2026-11-18",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": true,
+      "from": "2026-10-05",
+      "to": "2026-10-05",
+      "expected": {
+        "from": "2026-10-05",
+        "to": "2026-10-05",
+        "step": "DAY",
+        "comparison": {
+          "label": "PREVIOUS_SPAN",
+          "from": "2026-10-04",
+          "to": "2026-10-04"
+        }
+      }
+    },
+    {
+      "name": "libre : la meme duree juste avant",
+      "period": "custom",
+      "today": "2026-11-18",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": true,
+      "from": "2026-10-01",
+      "to": "2026-10-10",
+      "expected": {
+        "from": "2026-10-01",
+        "to": "2026-10-10",
+        "step": "DAY",
+        "comparison": {
+          "label": "PREVIOUS_SPAN",
+          "from": "2026-09-21",
+          "to": "2026-09-30"
+        }
+      }
+    },
+    {
+      "name": "libre : 46 jours passent a la semaine",
+      "period": "custom",
+      "today": "2026-11-18",
+      "yearStart": "2026-09-01",
+      "firstTillDay": null,
+      "hasPreviousYear": true,
+      "from": "2026-09-01",
+      "to": "2026-10-16",
+      "expected": {
+        "from": "2026-09-01",
+        "to": "2026-10-16",
+        "step": "WEEK",
+        "comparison": {
+          "label": "PREVIOUS_SPAN",
+          "from": "2026-07-17",
+          "to": "2026-08-31"
+        },
+        "bucketStarts": [
+          "2026-09-01",
+          "2026-09-08",
+          "2026-09-15",
+          "2026-09-22",
+          "2026-09-29",
+          "2026-10-06",
+          "2026-10-13"
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "name": "libre sans borne",
+      "period": "custom",
+      "today": "2026-11-18",
+      "from": null,
+      "to": "2026-10-10"
+    },
+    {
+      "name": "libre a l'envers",
+      "period": "custom",
+      "today": "2026-11-18",
+      "from": "2026-10-10",
+      "to": "2026-10-01"
+    },
+    {
+      "name": "libre de 367 jours",
+      "period": "custom",
+      "today": "2026-11-18",
+      "from": "2025-09-01",
+      "to": "2026-09-02"
+    }
+  ]
+}

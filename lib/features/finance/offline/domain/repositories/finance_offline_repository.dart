@@ -7,6 +7,9 @@ import 'package:school_app_flutter/features/finance/offline/domain/entities/loca
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_finance_entities.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_payer_identity.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
+import 'package:school_app_flutter/core/money/mobile_money_operator.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payer_relationship.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/money/tender_composition.dart';
 
@@ -74,6 +77,27 @@ class RecordPaymentDraft {
   final List<TenderDraft>? tenders;
   final List<AllocationDraft> allocations;
 
+  /// La monnaie **rendue** au parent lors d'une conversion (guichet v2,
+  /// contrat §2.2 B) : au plus une entrée, en francs, à côté d'une ligne de
+  /// perçu convertie vers des francs. Une SORTIE de la caisse francs, inscrite
+  /// par le serveur même si cette caisse est close (jamais un refus).
+  ///
+  /// Vide hors conversion — et toujours pour le mobile money. La monnaie
+  /// rendue sur des espèces données en trop dans la devise du frais reste
+  /// locale (Q5) : seul le net part, dans [tenders].
+  final List<Money> changeGiven;
+
+  /// L'opérateur d'un versement mobile money (§2.5). Ignoré pour un autre
+  /// moyen, comme le serveur le fait (avenant A4).
+  final MobileMoneyOperator? mobileMoneyOperator;
+
+  /// La référence de l'opérateur. **Obligatoire** si [method] vaut
+  /// `MOBILE_MONEY` (`MOBILE_MONEY_REFERENCE_REQUIRED`, refusé avant écriture).
+  final String? externalReference;
+
+  /// Le lien d'un « nouveau payeur » avec l'élève (§2.3), facultatif.
+  final PayerRelationship? payerRelationship;
+
   const RecordPaymentDraft({
     required this.studentId,
     required this.academicYearId,
@@ -86,7 +110,19 @@ class RecordPaymentDraft {
     this.amounts,
     this.tenders,
     required this.allocations,
+    this.changeGiven = const [],
+    this.mobileMoneyOperator,
+    this.externalReference,
+    this.payerRelationship,
   });
+
+  /// Vrai quand le versement porte ce que seul le guichet v2 sait dire :
+  /// mobile money, rendu, arrondi ou taux exact. Il est alors jugé par
+  /// `CounterReconciliation`, sinon par `TenderComposition.check` (v1).
+  bool get isCounterV2 =>
+      (method ?? '').toUpperCase() == 'MOBILE_MONEY' ||
+      changeGiven.isNotEmpty ||
+      (tenders ?? const <TenderDraft>[]).any((t) => t.isCounterV2);
 }
 
 /// Repository offline-first du module Facturation.

@@ -7,7 +7,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/student_finder_entry.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/student_finder_cubit.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_results_search_field.dart';
+import 'package:school_app_flutter/core/components/search/eteelo_search_field.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -91,7 +91,7 @@ class _StudentFinderFieldState extends State<StudentFinderField> {
     if (!widget.allowed) {
       return Tooltip(
         message: l10n.rclFinderUnavailable,
-        child: ClassResultsSearchField(
+        child: EteeloSearchField(
           controller: _controller,
           hint: l10n.rclFinderLabel,
           clearLabel: l10n.selectSearchClear,
@@ -121,7 +121,7 @@ class _StudentFinderFieldState extends State<StudentFinderField> {
                 focus.unfocus();
               },
             },
-            child: ClassResultsSearchField(
+            child: EteeloSearchField(
               controller: controller,
               focusNode: focus,
               hint: l10n.rclFinderLabel,

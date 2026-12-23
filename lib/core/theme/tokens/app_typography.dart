@@ -23,6 +23,14 @@ class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
+  /// Un titre en toutes lettres : [displayMedium] sans chiffres tabulaires,
+  /// qui élargissent aussi l'espace entre les mots de Lora.
+  static const serifTitle = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 32,
+    fontWeight: FontWeight.w600,
+  );
+
   static const headlineLarge = TextStyle(
     fontFamily: 'Inter',
     fontSize: 28,
@@ -81,6 +89,16 @@ class AppTypography {
     fontFamily: 'Inter',
     fontSize: 12,
     fontWeight: FontWeight.w500,
+  );
+
+  /// Le corps des listes et des cartes Finances v2 (maquette : 13), entre
+  /// [bodySmall] et [bodyMedium] ; la graisse et la couleur par `copyWith`.
+  static const finance = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 13.5,
+    fontWeight: FontWeight.w400,
+    height: 1.3,
+    letterSpacing: 0,
   );
 
   static const labelSmall = TextStyle(

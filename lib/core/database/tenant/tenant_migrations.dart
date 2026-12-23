@@ -15,6 +15,7 @@ import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.d
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_dossier_event_schema.dart';
+import 'package:school_app_flutter/core/database/schema/finance_v2_schema.dart';
 import 'package:school_app_flutter/core/database/schema/results_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_journal_schema.dart';
 import 'package:school_app_flutter/core/database/schema/cote_saisie_schema.dart';
@@ -358,7 +359,7 @@ Future<void> migrateTenantDatabase(
   if (upTo(203)) {
     await _dossierV2(db);
   }
-  // v204-v205 : réservés à Finances v2 (voir AppConstants).
+  // v204-v205 : jamais livrés (voir AppConstants).
   if (upTo(206)) {
     // Première inscription v2.2 (contrat §4c) : la secrétaire a écarté les
     // élèves proches ; poussé en `student.confirmedNotDuplicate`. Locale
@@ -370,7 +371,16 @@ Future<void> migrateTenantDatabase(
       type: 'INTEGER NOT NULL DEFAULT 0',
     );
   }
-  // v207-v208 : réservés à Finances v2 (voir AppConstants).
+  if (upTo(207)) {
+    await _financesV2(db);
+  }
+  if (upTo(208)) {
+    // Encaissement v2 (avenant A2 du contrat Finances v2) : le taux exact
+    // d'une ligne de perçu, que six décimales ne tiennent pas — le taux
+    // inverse d'un frais en francs réglé en dollars (0.000350877193).
+    // Nullable, aucune reprise : toute ligne antérieure tient en micro-unités.
+    await _addColumnIfTable(db, 'payment_tenders', 'rate_text');
+  }
   if (upTo(209)) {
     await _resultatsV2ReglesCommunes(db);
   }
@@ -401,6 +411,60 @@ Future<void> _resultatsV2ReglesCommunes(DatabaseExecutor db) async {
     "OR substr(resource, 1, 16) = 'academics_cours@' "
     "OR substr(resource, 1, 16) = 'academics_cotes:'",
   );
+}
+
+/// v207 — Finances v2 (contrat `FINANCES_V2_CONTRAT_BACK`) : les frais et le
+/// rang de chaque échéance (§1.1, §1.4), la révision rétroactive d'une créance
+/// et les remboursements à faire (§1.6), le mobile money au guichet, le lien du
+/// payeur et la monnaie rendue (§2.2, §2.3, §2.5), l'arrondi d'un tender, et
+/// la photo du tableau de bord (§3.1).
+///
+/// Le barème, les créances et les versements oublient leur curseur : ils se
+/// re-tirent en entier, et le frais, le rang et les reports arrivent sur les
+/// lignes déjà connues.
+Future<void> _financesV2(DatabaseExecutor db) async {
+  await _createTables(db, financeV2Tables);
+  for (final column in const ['fee_item_id']) {
+    await _addColumnIfTable(db, 'ref_fee_tariffs', column);
+    await _addColumnIfTable(db, 'student_charges', column);
+  }
+  for (final table in const ['ref_fee_tariffs', 'student_charges']) {
+    await _addColumnIfTable(db, table, 'installment_rank', type: 'INTEGER');
+    await _addColumnIfTable(db, table, 'installment_count', type: 'INTEGER');
+  }
+  await _addColumnIfTable(
+    db,
+    'ref_fee_tariffs',
+    'archived',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(db, 'student_charges', 'revised_at');
+  for (final column in const [
+    'external_reference',
+    'mobile_money_operator',
+    'payer_relationship',
+    'change_given',
+  ]) {
+    await _addColumnIfTable(db, 'payments', column);
+  }
+  await _addColumnIfTable(db, 'payment_allocations', 'revision_id');
+  await _addColumnIfTable(db, 'payment_allocations', 'refund_due_id');
+  await _addColumnIfTable(
+    db,
+    'payment_tenders',
+    'rounding_in_cents',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      "DELETE FROM sync_meta WHERE resource LIKE 'finance_student_charges%' "
+      "OR resource LIKE 'finance_payments%' "
+      "OR resource LIKE 'enrollment_referential%'",
+    );
+  }
 }
 
 /// v203 — Dossier d'un élève v2 (contrat `INSCRIPTION_DOSSIER_V2`) : la

@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_labels.dart';
@@ -142,6 +141,19 @@ class TicketReceiptModel extends Equatable {
   /// désigne quelqu'un.
   final String? payerPhoneNumber;
 
+  /// Le lien du payeur avec l'élève, **déjà traduit** (guichet v2, §2.3) :
+  /// imprimé à côté de son nom, et seulement quand le nom est là.
+  final String? payerRelationshipName;
+
+  /// Un mobile money (§2.5) : le nom du moyen, de l'opérateur, et la
+  /// référence de l'opération. `null` hors mobile money — rien ne s'imprime.
+  final String? mobileMoneyMethodName;
+  final String? mobileMoneyOperatorName;
+  final String? externalReference;
+
+  /// La monnaie rendue au parent (guichet v2, §2.2 B) ; vide sans rendu.
+  final List<Money> changeGiven;
+
   /// L'en-tête de l'école, sous la forme que partagent tous les tickets de
   /// caisse (`TicketSections.schoolHeader`).
   TicketSchoolHeader get school => TicketSchoolHeader(
@@ -231,6 +243,10 @@ class TicketReceiptModel extends Equatable {
 
   final TicketLabels labels;
 
+  /// Le bloc des versements de l'année s'imprime ; faux quand le caissier l'a
+  /// retiré du tirage ([withContent]).
+  final bool printsHistory;
+
   const TicketReceiptModel({
     required this.schoolName,
     this.schoolLocality,
@@ -251,6 +267,11 @@ class TicketReceiptModel extends Equatable {
     this.cashierFullName,
     this.payerFullName,
     this.payerPhoneNumber,
+    this.payerRelationshipName,
+    this.mobileMoneyMethodName,
+    this.mobileMoneyOperatorName,
+    this.externalReference,
+    this.changeGiven = const <Money>[],
     required this.tenders,
     this.allocations = const <TicketAllocationLine>[],
     this.remainingBalance,
@@ -259,7 +280,50 @@ class TicketReceiptModel extends Equatable {
     this.printMention,
     this.exigibleAfter,
     required this.labels,
+    this.printsHistory = true,
   });
+
+  /// Le même ticket, avec le seul contenu choisi pour CE tirage : sans le
+  /// reste à payer ([balance]), sans les versements de l'année ([history]).
+  /// Le versement enregistré, lui, ne change pas.
+  TicketReceiptModel withContent({
+    required bool balance,
+    required bool history,
+  }) => TicketReceiptModel(
+    schoolName: schoolName,
+    schoolLocality: schoolLocality,
+    schoolAddress: schoolAddress,
+    schoolEmail: schoolEmail,
+    schoolPhone: schoolPhone,
+    schoolTillPhone: schoolTillPhone,
+    studentFullName: studentFullName,
+    matriculationNumber: matriculationNumber,
+    annualMatriculationNumber: annualMatriculationNumber,
+    classroomName: classroomName,
+    reference: reference,
+    isProvisional: isProvisional,
+    paidAt: paidAt,
+    receiptIssuedOn: receiptIssuedOn,
+    verificationUrl: verificationUrl,
+    edition: edition,
+    cashierFullName: cashierFullName,
+    payerFullName: payerFullName,
+    payerPhoneNumber: payerPhoneNumber,
+    payerRelationshipName: payerRelationshipName,
+    mobileMoneyMethodName: mobileMoneyMethodName,
+    mobileMoneyOperatorName: mobileMoneyOperatorName,
+    externalReference: externalReference,
+    changeGiven: changeGiven,
+    tenders: tenders,
+    allocations: allocations,
+    remainingBalance: balance ? remainingBalance : null,
+    remainingByCharge: balance ? remainingByCharge : const [],
+    paymentHistory: paymentHistory,
+    printMention: printMention,
+    exigibleAfter: balance ? exigibleAfter : null,
+    labels: labels,
+    printsHistory: history,
+  );
 
   /// Ce que le guichet a reçu, **par devise reçue**.
   ///
@@ -306,35 +370,42 @@ class TicketReceiptModel extends Equatable {
     final pivot = allocation.currency.trim().toUpperCase();
     final tender = tenderForPivot(pivot);
     if (tender == null) return null;
+    // Le taux EXACT : le taux inverse d'un frais en francs réglé en dollars
+    // ne tient pas en micro-unités (avenant A2).
+    final rate = tender.exactRate;
 
     final ofPivot = allocations
         .where((line) => line.currency.trim().toUpperCase() == pivot)
         .toList(growable: false);
     final isLast = identical(ofPivot.last, allocation);
     if (!isLast) {
-      return Money(
-        ExchangeRates.convertCents(allocation.amountInCents, tender.rate),
-        tender.currency,
-      );
+      return Money(rate.fromPivot(allocation.amountInCents), tender.currency);
     }
 
     // La dernière absorbe : on lui donne ce qui reste du perçu de ce pivot,
-    // et non sa propre conversion.
-    final received = tenders
-        .where(
-          (line) =>
-              line.pivotCurrency == pivot && line.currency == tender.currency,
-        )
-        .fold<int>(0, (sum, line) => sum + line.amountInCents);
+    // et non sa propre conversion — **moins la monnaie rendue** et l'arrondi
+    // de ce rendu (guichet v2, §2.2 B) : cet argent est ressorti du tiroir,
+    // il n'a réglé aucun frais.
+    final ofTender = tenders.where(
+      (line) => line.pivotCurrency == pivot && line.currency == tender.currency,
+    );
+    final received = ofTender.fold<int>(
+      0,
+      (sum, line) => sum + line.amountInCents,
+    );
+    final givenBack = rate.fromPivot(
+      ofTender.fold<int>(0, (sum, line) => sum + line.roundingInPivot) +
+          _changeIn(pivot),
+    );
     final others = ofPivot
         .take(ofPivot.length - 1)
-        .fold<int>(
-          0,
-          (sum, line) =>
-              sum + ExchangeRates.convertCents(line.amountInCents, tender.rate),
-        );
-    return Money(received - others, tender.currency);
+        .fold<int>(0, (sum, line) => sum + rate.fromPivot(line.amountInCents));
+    return Money(received - givenBack - others, tender.currency);
   }
+
+  /// La monnaie rendue dans [currency], en centimes ; 0 sans rendu.
+  int _changeIn(String currency) =>
+      MoneyBag.of(changeGiven).amountIn(currency)?.amountInCents ?? 0;
 
   /// Somme des lignes de répartition. Dérivée, jamais stockée.
   ///
@@ -359,15 +430,22 @@ class TicketReceiptModel extends Equatable {
   /// présente à droite et pas à gauche ? Ici elle en a une : ce qui est imputé
   /// sans avoir été reçu est une saisie incohérente, pas une avance, et ne
   /// s'imprime pas.
+  ///
+  /// Le guichet v2 y ajoute ce qui n'est **pas** une avance : l'arrondi
+  /// déclaré (`roundingInCents`, avenant A1) et la monnaie rendue (§2.2 B).
+  /// L'invariant du serveur — `converti − rendu − arrondi = dû` — se relit
+  /// ici au taux exact, et un versement juste ne laisse aucune avance.
   MoneyBag get advance {
     final imputed = allocated;
     return MoneyBag.of([
       for (final tender in tenders)
         Money(
           tender.amountInCents -
-              ExchangeRates.convertCents(
-                imputed.amountIn(tender.pivotCurrency)?.amountInCents ?? 0,
-                tender.rate,
+              tender.roundingInReceived -
+              tender.exactRate.fromPivot(
+                (imputed.amountIn(tender.pivotCurrency)?.amountInCents ?? 0) +
+                    tender.roundingInPivot +
+                    (tender.isIdentity ? 0 : _changeIn(tender.pivotCurrency)),
               ),
           tender.currency,
         ),
@@ -393,6 +471,7 @@ class TicketReceiptModel extends Equatable {
   /// Une date seule sur une colonne de montants ne se lit pas ; mieux vaut un
   /// versement de moins qu'une ligne qu'on ne peut pas interpréter.
   List<TicketHistoryEntry> get printedPayments {
+    if (!printsHistory) return const [];
     if (amountReceived.isEmpty) return paymentHistory;
 
     final current = TicketHistoryEntry(
@@ -431,6 +510,11 @@ class TicketReceiptModel extends Equatable {
     schoolTillPhone,
     payerFullName,
     payerPhoneNumber,
+    payerRelationshipName,
+    mobileMoneyMethodName,
+    mobileMoneyOperatorName,
+    externalReference,
+    changeGiven,
     studentFullName,
     matriculationNumber,
     annualMatriculationNumber,
@@ -450,6 +534,7 @@ class TicketReceiptModel extends Equatable {
     printMention,
     exigibleAfter,
     labels,
+    printsHistory,
   ];
 }
 

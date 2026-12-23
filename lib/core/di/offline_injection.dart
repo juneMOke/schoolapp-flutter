@@ -73,7 +73,9 @@ import 'package:school_app_flutter/features/configuration/domain/repositories/pr
 import 'package:school_app_flutter/core/di/offline_modules/class_presence_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/attendance_justification_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/class_journal_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/fin_fees_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/first_enrollment_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/finance_cashier_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/course_programme_di.dart';
 import 'package:school_app_flutter/features/student_photo/data/student_photo_change_bus.dart';
 
@@ -395,8 +397,13 @@ void registerOfflineModules(GetIt getIt) {
   registerCotes(getIt); // Saisie des notes — cache de classe et file d'envoi
   registerSchoolCalendar(getIt); // Calendrier scolaire — flux et lot d'envoi
   registerFirstEnrollment(getIt); // Première inscription v2 — liste locale
+  registerFinanceCashier(
+    getIt,
+  ); // Finances v2 · encaissement — recherche locale
   registerEnrollmentAssistant(getIt); // Assistant d'inscription v2
   registerEnrollmentDossier(getIt); // Dossier v2 — après pièces et photo
+  // Finances v2 · frais et échéances — après le tirage du référentiel
+  registerFinFees(getIt);
 }
 
 /// Plan de synchronisation par profil (ADR-015 F2).

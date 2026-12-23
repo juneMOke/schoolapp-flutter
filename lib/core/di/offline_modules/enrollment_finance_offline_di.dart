@@ -2,6 +2,7 @@ import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/en
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/di/offline_modules/receipt_book_di.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/data/local/fee_item_sync_dao.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_qr_signer.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/domain/tablet_enrollment_repository.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/data/receipt_book_pull_handler.dart';
@@ -126,6 +127,7 @@ import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/has_fee_grid_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/initialize_charges_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_payer_suggestions_use_case.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/record_counter_payment_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/record_payment_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/search_payers_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/presentation/bloc/finance_offline_bloc.dart';
@@ -485,6 +487,10 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
       reconciliationDao: getIt<EnrollmentReconciliationDao>(),
       replaceTariffs: (tariffs, academicYearIds) => getIt<FinanceLocalDao>()
           .replaceTariffsForYears(tariffs, academicYearIds: academicYearIds),
+      // Finances v2 · frais et échéances : le bloc `feeItems[]` du bundle.
+      replaceFeeItems: (items, academicYearIds) => FeeItemSyncDao(
+        getIt<Database>(),
+      ).replaceForYears(items, academicYearIds: academicYearIds),
       // Même seam, même raison : le bundle porte le catalogue de la caisse, et
       // `enrollment` n'a rien à savoir de la boutique. Le `schoolId` est résolu
       // à l'appel et non à l'enregistrement — la DI offline est montée AVANT
@@ -779,6 +785,11 @@ void registerEnrollmentFinanceOffline(GetIt getIt) {
       getIt<FinanceOfflineRepository>(),
       lock: _cashRegisterLock(),
     ),
+  );
+  // Guichet v2 (Finances v2 §2) : compose le versement depuis les frais cochés,
+  // puis l'écrit par le chemin v1 (mêmes gardes, même reçu, même outbox).
+  getIt.registerFactory<RecordCounterPaymentUseCase>(
+    () => RecordCounterPaymentUseCase(getIt<RecordPaymentUseCase>()),
   );
   getIt.registerFactory<CorrectPaymentUseCase>(
     () => CorrectPaymentUseCase(

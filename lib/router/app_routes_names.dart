@@ -59,6 +59,9 @@ class AppRoutesNames {
       '/finances/${MenuConstants.financesDashboardId}';
   static const String facturations =
       '/finances/${MenuConstants.facturationsId}';
+
+  // Finances v2 · frais et échéances
+  static const String finFees = '/finances/${MenuConstants.finFeesId}';
   static const String facturationDetail =
       '/finances/${MenuConstants.facturationsId}/detail/:studentId/:academicYearId';
 
@@ -67,6 +70,50 @@ class AppRoutesNames {
     required String academicYearId,
   }) =>
       '/finances/${MenuConstants.facturationsId}/detail/$studentId/$academicYearId';
+
+  /// Encaissement v2 ▸ compte d'un élève (R4) : l'élève vit dans l'adresse
+  /// (Q2), l'année est celle du contexte.
+  static const String cashierAccountSegment = 'compte/:studentId';
+
+  static String cashierAccountPath(String studentId) =>
+      '/finances/${MenuConstants.facturationsId}/compte/$studentId';
+
+  /// Finances v2 ▸ encaisser (R5) : sous-route du compte. Ce qui est coché à
+  /// l'ouverture vit dans l'adresse (I4) : `cocher=retards`, `frais={clé}`,
+  /// rien pour « Encaisser un paiement ».
+  static const String cashierCollectSegment = 'encaisser';
+
+  static String cashierCollectPath(
+    String studentId, {
+    bool late = false,
+    String? feeKey,
+  }) => Uri(
+    path: '${cashierAccountPath(studentId)}/$cashierCollectSegment',
+    queryParameters: {if (late) 'cocher': 'retards', 'frais': ?feeKey},
+  ).toString();
+
+  /// « Corriger » un versement (tableau de bord, R11) : l'encaissement de
+  /// l'élève, ouvert sur ce versement, avec le motif choisi dans la fiche.
+  static const String collectCorrectParam = 'corriger';
+  static const String collectReasonParam = 'motif';
+  static const String collectDetailParam = 'precision';
+  static const String collectYearParam = 'annee';
+
+  static String cashierCorrectPath(
+    String studentId, {
+    required String paymentId,
+    required String academicYearId,
+    required String reasonCode,
+    String? detail,
+  }) => Uri(
+    path: '${cashierAccountPath(studentId)}/$cashierCollectSegment',
+    queryParameters: {
+      collectCorrectParam: paymentId,
+      collectYearParam: academicYearId,
+      collectReasonParam: reasonCode,
+      collectDetailParam: ?detail,
+    },
+  ).toString();
 
   /// Encaissement d'un paiement — écran plein poussé au-dessus de la fiche.
   ///

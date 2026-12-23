@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -17,6 +19,7 @@ class EtPopinRoute<T> extends PageRouteBuilder<T> {
     super.barrierDismissible = true,
     super.barrierLabel,
     super.settings,
+    this.blurred = false,
   }) : super(
          opaque: false,
          barrierColor: AppColors.motionScrim,
@@ -25,6 +28,28 @@ class EtPopinRoute<T> extends PageRouteBuilder<T> {
          pageBuilder: (context, _, _) => builder(context),
          transitionsBuilder: _transition,
        );
+
+  /// La page derrière se floute avec le voile (popins Finances v2). Faux par
+  /// défaut : le voile seul.
+  final bool blurred;
+
+  @override
+  Widget buildModalBarrier() {
+    final barrier = super.buildModalBarrier();
+    if (!blurred) return barrier;
+    return AnimatedBuilder(
+      animation: animation!,
+      child: barrier,
+      builder: (context, child) {
+        final sigma = AppDimensions.motionPopinBlur * animation!.value;
+        return BackdropFilter(
+          enabled: sigma > 0,
+          filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+          child: child,
+        );
+      },
+    );
+  }
 
   static Widget _transition(
     BuildContext context,
@@ -66,15 +91,27 @@ class EtPopinRoute<T> extends PageRouteBuilder<T> {
 
 /// Ouvre une popin (large) ou une feuille montante (étroit) au mouvement
 /// du socle.
-Future<T?> etShowPopin<T>(BuildContext context, WidgetBuilder builder) =>
-    Navigator.of(context).push<T>(
-      EtPopinRoute<T>(
-        builder: builder,
-        barrierLabel: MaterialLocalizations.of(
-          context,
-        ).modalBarrierDismissLabel,
-      ),
-    );
+///
+/// [blurred] floute la page derrière ; [overShell] l'ouvre au-dessus de
+/// toute l'app (barre latérale comprise), sous les thèmes de l'appelant.
+Future<T?> etShowPopin<T>(
+  BuildContext context,
+  WidgetBuilder builder, {
+  bool blurred = false,
+  bool overShell = false,
+  bool barrierDismissible = true,
+}) {
+  final navigator = Navigator.of(context, rootNavigator: overShell);
+  final themes = InheritedTheme.capture(from: context, to: navigator.context);
+  return navigator.push<T>(
+    EtPopinRoute<T>(
+      builder: (context) => themes.wrap(Builder(builder: builder)),
+      blurred: blurred,
+      barrierDismissible: barrierDismissible,
+      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+    ),
+  );
+}
 
 /// Un changement d'étape ou de page, dans le sens du parcours : l'entrante
 /// glisse de 28 dp ([forward] : depuis la droite), la quittée sort en même

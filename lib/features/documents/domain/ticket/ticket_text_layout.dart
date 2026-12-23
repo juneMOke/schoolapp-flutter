@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/documents/domain/ticket/ticket_allocation_blocks.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_charset.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_line.dart';
 import 'package:school_app_flutter/core/money/money.dart';
@@ -46,7 +47,8 @@ abstract final class TicketTextLayout {
     TicketReceiptModel model, {
     int columns = defaultColumns,
   }) {
-    final sheet = TicketSheet(columns);
+    // Les valeurs en gras, leurs libellés en maigre (demande du 2026-12-23).
+    final sheet = TicketSheet(columns, strongValues: true);
     final width = sheet.width;
     final lines = sheet.lines;
     void emphasised(void Function() build) => sheet.emphasised(build);
@@ -92,28 +94,24 @@ abstract final class TicketTextLayout {
     lines.add(_rule(width));
 
     // ── Z2 — l'élève.
-    lines.addAll(_wrapped(model.studentFullName.toUpperCase(), width));
+    // En gras : c’est le premier nom qu'on cherche sur le papier.
+    emphasised(
+      () => lines.addAll(_wrapped(model.studentFullName.toUpperCase(), width)),
+    );
     _addOptional(
-      lines,
+      sheet,
       model.labels.matriculationLabel,
       model.matriculationNumber,
-      width,
     );
     // Sous le matricule classique, qui reste — c'est ainsi que le serveur les
     // pose sur le reçu scellé, et les deux papiers finissent dans les mains du
     // même parent.
     _addOptional(
-      lines,
+      sheet,
       model.labels.annualMatriculationLabel,
       model.annualMatriculationNumber,
-      width,
     );
-    _addOptional(
-      lines,
-      model.labels.classroomLabel,
-      model.classroomName,
-      width,
-    );
+    _addOptional(sheet, model.labels.classroomLabel, model.classroomName);
     lines.add(_rule(width));
 
     // ── Z3 — la traçabilité. Sur une pièce non scellée, l'imputabilité humaine
@@ -127,13 +125,14 @@ abstract final class TicketTextLayout {
     final referenceLabel = model.isProvisional
         ? '${model.labels.referenceLabel} ${model.labels.provisionalMention}'
         : model.labels.referenceLabel;
-    lines.addAll(_wrapped('$referenceLabel ${model.reference}', width));
+    sheet.field(
+      referenceLabel,
+      () => lines.addAll(_wrapped('$referenceLabel ${model.reference}', width)),
+    );
     // Sous un numéro repris, seule l'édition distingue ce papier de celui du
     // reçu annulé. La première édition ne se dit pas, comme sur le PDF.
     if (!model.isProvisional && model.edition > 1) {
-      lines.addAll(
-        _wrapped('${model.labels.editionLabel} ${model.edition}', width),
-      );
+      _addOptional(sheet, model.labels.editionLabel, '${model.edition}');
     }
     // La date, puis le caissier (`TicketSections.dateAndCashier`). Un ticket
     // définitif dont on connaît le jour d'émission prend CE jour en date
@@ -157,6 +156,7 @@ abstract final class TicketTextLayout {
       phoneLabel: model.labels.phoneLabel,
       fullName: model.payerFullName,
       phoneNumber: model.payerPhoneNumber,
+      relationship: model.payerRelationshipName,
     );
 
     // ── Z5 — l'argent. Montant reçu et répartition sont des FAITS : ils
@@ -169,64 +169,36 @@ abstract final class TicketTextLayout {
       amountReceivedLabel: model.labels.amountReceivedLabel,
       rateLabel: model.labels.rateLabel,
       tenders: model.tenders,
+      // La monnaie rendue au parent (avenant A8), sous le taux qui l'explique.
+      changeGivenLabel: model.labels.changeGivenLabel,
+      changeGiven: model.changeGiven,
     );
 
-    // Part du montant reçu qu'aucune créance n'absorbe. Elle EXISTE : un
-    // versement peut dépasser le dû (`isOptimisticallyOverpaid`), le paiement
-    // est alors accepté et le ticket reste valide.
-    //
-    // Elle s'imprime comme une ligne de répartition, et pas à part, pour une
-    // raison de lecture : la ventilation somme alors exactement au montant
-    // reçu. Sans elle, un parent qui additionne trouve un écart que rien
-    // n'explique — le pire des trois cas, puisque le silence se lit comme une
-    // erreur de caisse. Ce qu'elle ne fait PAS, c'est arbitrer le trop-perçu :
-    // l'imputation définitive appartient au reçu scellé.
-    // ⚠️ Uniquement quand une ventilation est IMPRIMÉE : c'est un écart visible
-    // qu'on ferme, pas une comptabilité qu'on tient. Sans bloc « Répartition »,
-    // le lecteur n'a aucune soustraction à faire, et une ligne d'avance seule
-    // ne ferait que dupliquer le montant reçu deux lignes plus haut.
-    if (model.allocations.isNotEmpty) {
-      lines.add('');
-      emphasised(
-        () => lines.add(TicketCharset.printable(model.labels.allocationsLabel)),
+    // Le moyen d'un mobile money, son opérateur et sa référence (§2.5) : un
+    // reçu de mobile money se rapproche du relevé de l'opérateur par elle.
+    final mmMethod = model.mobileMoneyMethodName?.trim() ?? '';
+    if (mmMethod.isNotEmpty && model.labels.methodLabel.trim().isNotEmpty) {
+      _addOptional(sheet, model.labels.methodLabel, mmMethod);
+      _addOptional(
+        sheet,
+        model.labels.operatorLabel,
+        model.mobileMoneyOperatorName,
       );
-      // Un filet sous le titre : sans lui, la première ligne de répartition se
-      // lit comme un prolongement du mot « Répartition » plutôt que comme la
-      // première d'une liste.
-      lines.add(_rule(width));
-      for (final allocation in model.allocations) {
-        _addPair(
-          lines,
-          '  ${allocation.label}',
-          formatAmount(allocation.amountInCents, allocation.currency),
-          width,
-        );
-        // Ce que ce poste vaut dans la monnaie posée sur le comptoir. Sur une
-        // ligne à part, jamais dans une troisième colonne : le gabarit fait 48
-        // caractères en 80 mm et **32 en 58 mm**, où « libellé + montant » prend
-        // déjà toute la largeur.
-        final derived = model.derivedAmountOf(allocation);
-        if (derived == null) continue;
-        _addPair(
-          lines,
-          '    ${model.labels.derivedAmountPrefix}',
-          formatAmount(derived.amountInCents, derived.currency),
-          width,
-        );
-      }
-      // Un écart NÉGATIF (ventilation supérieure au reçu) est une saisie
-      // incohérente, pas une avance : `advance` l'écarte devise par devise, et
-      // on ne l'habille pas d'un libellé qui la ferait passer pour normale.
-      for (final advance in model.advance.entries) {
-        if (advance.amountInCents <= 0) continue;
-        _addPair(
-          lines,
-          '  ${model.labels.advanceLabel}',
-          formatAmount(advance.amountInCents, advance.currency),
-          width,
-        );
-      }
+      _addOptional(
+        sheet,
+        model.labels.operatorReferenceLabel,
+        model.externalReference,
+      );
     }
+
+    // La répartition, un bloc par devise de frais réglée (avenant A7), puis
+    // l'avance éventuelle (`TicketAllocationBlocks`).
+    //
+    // L'avance s'imprime comme une ligne de répartition, et pas à part : la
+    // ventilation somme alors exactement au montant reçu. Ce qu'elle ne fait
+    // PAS, c'est arbitrer le trop-perçu : l'imputation définitive appartient
+    // au reçu scellé.
+    TicketAllocationBlocks.render(sheet, model);
 
     final balance = model.remainingBalance;
     if (balance != null && balance.isNotEmpty) {
@@ -516,12 +488,16 @@ abstract final class TicketTextLayout {
   // Déléguées à `TicketTextPrimitives`, partagé avec le ticket de vente
   // boutique : deux copies divergeraient au premier ajustement de largeur.
 
-  static void _addOptional(
-    List<String> lines,
-    String label,
-    String? value,
-    int width,
-  ) => TicketTextPrimitives.addOptional(lines, label, value, width);
+  static void _addOptional(TicketSheet sheet, String label, String? value) =>
+      sheet.field(
+        label,
+        () => TicketTextPrimitives.addOptional(
+          sheet.lines,
+          label,
+          value,
+          sheet.width,
+        ),
+      );
 
   static String _rule(int width) => TicketTextPrimitives.rule(width);
 

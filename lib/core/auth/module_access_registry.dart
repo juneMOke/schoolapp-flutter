@@ -390,6 +390,10 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // Qui encaisse ET sort des tickets règle son imprimante. `editique.read`
     // seul ouvrait le menu Finances au secrétariat, pour ce seul écran.
     MenuConstants.ticketPrinterId: kTicketPrinterSettingsAccess,
+    // Finances v2 · frais et échéances : la lecture du barème ouvre l'écran ;
+    // écrire (`finance.grid.write`) se garde dans la page, qui se lit sans
+    // bouton pour qui ne l'a pas.
+    MenuConstants.finFeesId: ModuleAccess([Perm.financeGridRead]),
   },
   // Le contrôle ne lit que des créances et leur solde : `finance.charge.read`
   // suffit, et c'est exactement ce que détient le secrétariat. Qui le détient

@@ -6728,6 +6728,1259 @@ abstract class AppLocalizations {
   /// **'School fee'**
   String get studentChargeFeeCodeFallback;
 
+  /// No description provided for @finBillSubMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash desk'**
+  String get finBillSubMenu;
+
+  /// No description provided for @finBillOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finances · cash desk · {year}'**
+  String finBillOvertitle(String year);
+
+  /// No description provided for @finBillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect from a parent'**
+  String get finBillTitle;
+
+  /// No description provided for @finBillSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the cycle then the class, or type the student’s name directly.'**
+  String get finBillSubtitle;
+
+  /// No description provided for @finBillToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected today · {count, plural, =0{0 receipts} =1{1 receipt} other{{count} receipts}}'**
+  String finBillToday(int count);
+
+  /// No description provided for @finBillCycleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'1 · Cycle'**
+  String get finBillCycleLabel;
+
+  /// No description provided for @finBillAllCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'All cycles'**
+  String get finBillAllCycles;
+
+  /// No description provided for @finBillLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'2 · Class'**
+  String get finBillLevelLabel;
+
+  /// No description provided for @finBillLevelNeedsCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a cycle'**
+  String get finBillLevelNeedsCycle;
+
+  /// No description provided for @finBillWholeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole class…'**
+  String get finBillWholeLevel;
+
+  /// No description provided for @finBillStudentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'3 · Student'**
+  String get finBillStudentLabel;
+
+  /// No description provided for @finBillAssistedSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'assisted search'**
+  String get finBillAssistedSchool;
+
+  /// No description provided for @finBillAssistedCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'assisted search in the cycle'**
+  String get finBillAssistedCycle;
+
+  /// No description provided for @finBillAssistedLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'assisted search in the class'**
+  String get finBillAssistedLevel;
+
+  /// No description provided for @finBillStudentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Student’s last name, middle name or first name'**
+  String get finBillStudentHint;
+
+  /// No description provided for @finBillSuggestHead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student found} other{{count} students found}} · ↑ ↓ to pick, Enter to open'**
+  String finBillSuggestHead(int count);
+
+  /// No description provided for @finBillSuggestOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get finBillSuggestOpen;
+
+  /// No description provided for @finBillClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get finBillClearSearch;
+
+  /// No description provided for @finBillStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which student are you collecting for?'**
+  String get finBillStartTitle;
+
+  /// No description provided for @finBillStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with the cycle, or type the student’s name directly.'**
+  String get finBillStartHint;
+
+  /// No description provided for @finBillClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class} other{{count} classes}}'**
+  String finBillClasses(int count);
+
+  /// No description provided for @finBillStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No students} =1{1 student} other{{count} students}}'**
+  String finBillStudents(int count);
+
+  /// No description provided for @finBillLevelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which class in {cycle}?'**
+  String finBillLevelsTitle(String cycle);
+
+  /// No description provided for @finBillLevelsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the student’s class, or type their name.'**
+  String get finBillLevelsHint;
+
+  /// No description provided for @finBillBackToCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles'**
+  String get finBillBackToCycles;
+
+  /// No description provided for @finBillListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{students} · {scope}'**
+  String finBillListTitle(String students, String scope);
+
+  /// No description provided for @finBillColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get finBillColStudent;
+
+  /// No description provided for @finBillColLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get finBillColLevel;
+
+  /// No description provided for @finBillColPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get finBillColPaid;
+
+  /// No description provided for @finBillColRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get finBillColRemaining;
+
+  /// No description provided for @finBillNothingToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay'**
+  String get finBillNothingToPay;
+
+  /// No description provided for @finBillOpenAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}’s account'**
+  String finBillOpenAccount(String name);
+
+  /// No description provided for @finBillRemoveFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the {label} filter'**
+  String finBillRemoveFilter(String label);
+
+  /// No description provided for @finBillRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} students'**
+  String finBillRange(String from, String to, String total);
+
+  /// No description provided for @finBillEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches'**
+  String get finBillEmptyTitle;
+
+  /// No description provided for @finBillEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the spelling: last name, middle name or first name.'**
+  String get finBillEmptyHint;
+
+  /// No description provided for @finBillEmptyInScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody by that name here. Search the whole school?'**
+  String get finBillEmptyInScope;
+
+  /// No description provided for @finBillSearchWholeSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the whole school'**
+  String get finBillSearchWholeSchool;
+
+  /// No description provided for @finBillLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading students'**
+  String get finBillLoading;
+
+  /// No description provided for @finBillErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The students could not be read'**
+  String get finBillErrorTitle;
+
+  /// No description provided for @finBillErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the students stored on this tablet failed. Try again; if it happens again, report the code below.'**
+  String get finBillErrorBody;
+
+  /// No description provided for @finBillRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get finBillRetry;
+
+  /// No description provided for @finBillAccountOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pupil account · {level}'**
+  String finBillAccountOvertitle(String level);
+
+  /// No description provided for @finBillAccountCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get finBillAccountCall;
+
+  /// No description provided for @finBillAccountCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of the year'**
+  String get finBillAccountCost;
+
+  /// No description provided for @finBillAccountCostDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'all the pupil\'s fees'**
+  String get finBillAccountCostDetail;
+
+  /// No description provided for @finBillAccountPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get finBillAccountPaid;
+
+  /// No description provided for @finBillAccountPaidPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the total'**
+  String finBillAccountPaidPercent(int percent);
+
+  /// No description provided for @finBillAccountRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get finBillAccountRemaining;
+
+  /// No description provided for @finBillAccountRemainingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'until the end of the year'**
+  String get finBillAccountRemainingDetail;
+
+  /// No description provided for @finBillAccountCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect a payment'**
+  String get finBillAccountCollect;
+
+  /// No description provided for @finBillAccountStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Account statement'**
+  String get finBillAccountStatement;
+
+  /// No description provided for @finBillAccountBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the list'**
+  String get finBillAccountBack;
+
+  /// No description provided for @finBillAccountWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does {name} stand?'**
+  String finBillAccountWhere(String name);
+
+  /// No description provided for @finBillAccountLateCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has {count, plural, =1{1 late payment} other{{count} late payments}}.'**
+  String finBillAccountLateCount(String name, int count);
+
+  /// No description provided for @finBillAccountDueNowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To settle now: '**
+  String get finBillAccountDueNowLabel;
+
+  /// No description provided for @finBillAccountDueNowTail.
+  ///
+  /// In en, this message translates to:
+  /// **'. Here is what was expected and is not paid yet.'**
+  String get finBillAccountDueNowTail;
+
+  /// No description provided for @finBillAccountLateSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Due on {date} · {days, plural, =0{today} =1{1 day ago} other{{days} days ago}}'**
+  String finBillAccountLateSince(String date, int days);
+
+  /// No description provided for @finBillAccountCollectLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect these late payments'**
+  String get finBillAccountCollectLate;
+
+  /// No description provided for @finBillAccountUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Next, the upcoming due dates'**
+  String get finBillAccountUpcoming;
+
+  /// No description provided for @finBillAccountUpcomingWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date} · {when}'**
+  String finBillAccountUpcomingWhen(String date, String when);
+
+  /// No description provided for @finBillAccountNoLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Every past due date is settled.'**
+  String get finBillAccountNoLate;
+
+  /// No description provided for @finBillAccountSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to collect for this pupil: every fee of the year is settled. Thank the parent!'**
+  String get finBillAccountSettled;
+
+  /// No description provided for @finBillAccountNoFees.
+  ///
+  /// In en, this message translates to:
+  /// **'No fee is billed to this pupil for the year yet.'**
+  String get finBillAccountNoFees;
+
+  /// No description provided for @finBillAccountFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Pupil\'s fees'**
+  String get finBillAccountFees;
+
+  /// No description provided for @finBillAccountFeesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What each fee costs, what is paid, what is left · {count, plural, =1{1 fee} other{{count} fees}}'**
+  String finBillAccountFeesHint(int count);
+
+  /// No description provided for @finBillAccountFeeCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get finBillAccountFeeCost;
+
+  /// No description provided for @finBillAccountFeePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get finBillAccountFeePaid;
+
+  /// No description provided for @finBillAccountFeeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get finBillAccountFeeLeft;
+
+  /// No description provided for @finBillAccountSingleDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get finBillAccountSingleDue;
+
+  /// No description provided for @finBillAccountInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment {rank}'**
+  String finBillAccountInstallment(int rank);
+
+  /// No description provided for @finBillAccountStatePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get finBillAccountStatePaid;
+
+  /// No description provided for @finBillAccountStatePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Part paid'**
+  String get finBillAccountStatePartial;
+
+  /// No description provided for @finBillAccountAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} already paid'**
+  String finBillAccountAlreadyPaid(String amount);
+
+  /// No description provided for @finBillAccountStatePartialOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid · {amount}'**
+  String finBillAccountStatePartialOf(String amount);
+
+  /// No description provided for @finBillAccountAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String finBillAccountAnd(String first, String second);
+
+  /// No description provided for @finBillAccountStateToSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'To settle'**
+  String get finBillAccountStateToSettle;
+
+  /// No description provided for @finBillAccountStateUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get finBillAccountStateUpcoming;
+
+  /// No description provided for @finBillAccountFeeSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get finBillAccountFeeSettled;
+
+  /// No description provided for @finBillAccountFeeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See the payments of this fee'**
+  String get finBillAccountFeeOpen;
+
+  /// No description provided for @finBillAccountPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest payments'**
+  String get finBillAccountPayments;
+
+  /// No description provided for @finBillAccountPaymentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 receipt} other{{count} receipts}} · newest first'**
+  String finBillAccountPaymentsHint(int count);
+
+  /// No description provided for @finBillAccountNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment recorded for this pupil. The first receipt will show here.'**
+  String get finBillAccountNoPayments;
+
+  /// No description provided for @finBillAccountToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get finBillAccountToday;
+
+  /// No description provided for @finBillAccountReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}'**
+  String finBillAccountReceipt(String number);
+
+  /// No description provided for @finBillAccountReceiptPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt awaiting its number'**
+  String get finBillAccountReceiptPending;
+
+  /// No description provided for @finBillAccountPaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'paid by {name}'**
+  String finBillAccountPaidBy(String name);
+
+  /// No description provided for @finBillAccountCollectedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'collected by {name}'**
+  String finBillAccountCollectedBy(String name);
+
+  /// No description provided for @finBillAccountLineSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} · settled'**
+  String finBillAccountLineSettled(String fee);
+
+  /// No description provided for @finBillAccountLinePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} · part paid'**
+  String finBillAccountLinePartial(String fee);
+
+  /// No description provided for @finBillAccountCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get finBillAccountCancelled;
+
+  /// No description provided for @finBillAccountOpenReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the receipt'**
+  String get finBillAccountOpenReceipt;
+
+  /// No description provided for @finBillAccountErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The account does not open'**
+  String get finBillAccountErrorTitle;
+
+  /// No description provided for @finBillAccountNotEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'This pupil is not enrolled in the year shown.'**
+  String get finBillAccountNotEnrolled;
+
+  /// No description provided for @finBillAccountInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{today} =1{tomorrow} other{in {days} days}}'**
+  String finBillAccountInDays(int days);
+
+  /// No description provided for @finBillAccountInMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, =1{in 1 month} other{in {months} months}}'**
+  String finBillAccountInMonths(int months);
+
+  /// No description provided for @finBillAccountNoDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'no due date'**
+  String get finBillAccountNoDueDate;
+
+  /// No description provided for @finBillAccountPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String finBillAccountPercent(int percent);
+
+  /// No description provided for @finBillAccountMonthAbbr.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String finBillAccountMonthAbbr(DateTime date);
+
+  /// No description provided for @finBillAccountWeekdayLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String finBillAccountWeekdayLong(DateTime date);
+
+  /// No description provided for @finBillAccountClock.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String finBillAccountClock(DateTime date);
+
+  /// No description provided for @finCollectAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} already paid'**
+  String finCollectAlreadyPaid(String amount);
+
+  /// No description provided for @finCollectDoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · receipt {number}'**
+  String finCollectDoneSub(String amount, String number);
+
+  /// No description provided for @finCollectDoneReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number} · {time}'**
+  String finCollectDoneReceipt(String number, String time);
+
+  /// No description provided for @finCollectDonePending.
+  ///
+  /// In en, this message translates to:
+  /// **'{receipt} · {time}'**
+  String finCollectDonePending(String receipt, String time);
+
+  /// No description provided for @finCollectBackToAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the account'**
+  String get finCollectBackToAccount;
+
+  /// No description provided for @finCollectGivenOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Work out the change'**
+  String get finCollectGivenOpen;
+
+  /// No description provided for @finCollectShortInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'T{rank}'**
+  String finCollectShortInstallment(int rank);
+
+  /// No description provided for @finCorrectRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · rate on {day}: 1 \$ = {rate} FC'**
+  String finCorrectRate(String level, String day, String rate);
+
+  /// No description provided for @finCorrectReceivedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Received on {day} at {time}'**
+  String finCorrectReceivedOn(String day, String time);
+
+  /// No description provided for @finCorrectMotive.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String finCorrectMotive(String reason);
+
+  /// No description provided for @finCorrectChooseStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the student this payment belongs to'**
+  String get finCorrectChooseStudent;
+
+  /// No description provided for @finCorrectAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash of the corrected payment'**
+  String get finCorrectAmount;
+
+  /// No description provided for @finCorrectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The correction was not saved. The original payment has not changed.'**
+  String get finCorrectFailed;
+
+  /// No description provided for @finCorrectOriginMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment cannot be re-entered from this tablet. It has not been cancelled.'**
+  String get finCorrectOriginMissing;
+
+  /// No description provided for @finCorrectInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction in progress'**
+  String get finCorrectInProgress;
+
+  /// No description provided for @finCorrectAbandonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon this correction?'**
+  String get finCorrectAbandonTitle;
+
+  /// No description provided for @finCorrectAbandonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes will be lost. The original payment still stands: nothing was cancelled.'**
+  String get finCorrectAbandonBody;
+
+  /// No description provided for @finCorrectAbandonStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep correcting'**
+  String get finCorrectAbandonStay;
+
+  /// No description provided for @finCorrectClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the correction'**
+  String get finCorrectClose;
+
+  /// No description provided for @finCorrectBalanceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount left to pay has just changed: a payment probably arrived from another device. Nothing was cancelled, check the amounts.'**
+  String get finCorrectBalanceChanged;
+
+  /// No description provided for @finCollectOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect a payment · cash'**
+  String get finCollectOvertitle;
+
+  /// No description provided for @finCollectRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · today\'s rate \$1 = {rate} FC'**
+  String finCollectRate(String level, String rate);
+
+  /// No description provided for @finCollectNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · no rate today: each fee is paid in its own currency'**
+  String finCollectNoRate(String level);
+
+  /// No description provided for @finCollectClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the collection'**
+  String get finCollectClose;
+
+  /// No description provided for @finCollectCrumb.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get finCollectCrumb;
+
+  /// No description provided for @finCollectStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the parent paying?'**
+  String get finCollectStep1Title;
+
+  /// No description provided for @finCollectStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the fees, then say for each one whether it is paid in dollars or francs.'**
+  String get finCollectStep1Hint;
+
+  /// No description provided for @finCollectDueGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now'**
+  String get finCollectDueGroup;
+
+  /// No description provided for @finCollectUpcomingGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming instalments'**
+  String get finCollectUpcomingGroup;
+
+  /// No description provided for @finCollectCheckAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick all'**
+  String get finCollectCheckAll;
+
+  /// No description provided for @finCollectUncheckAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick all'**
+  String get finCollectUncheckAll;
+
+  /// No description provided for @finCollectDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due since {date}'**
+  String finCollectDueOn(String date);
+
+  /// No description provided for @finCollectDueAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date} · {until}'**
+  String finCollectDueAt(String date, String until);
+
+  /// No description provided for @finCollectSettledWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'paid in full'**
+  String get finCollectSettledWhole;
+
+  /// No description provided for @finCollectDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'part payment'**
+  String get finCollectDeposit;
+
+  /// No description provided for @finCollectOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'out of {amount}'**
+  String finCollectOutOf(String amount);
+
+  /// No description provided for @finCollectSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread over the installments, oldest first'**
+  String get finCollectSplitTitle;
+
+  /// No description provided for @finCollectSplitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String finCollectSplitLeft(String amount);
+
+  /// No description provided for @finCollectRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'left to pay'**
+  String get finCollectRemaining;
+
+  /// No description provided for @finCollectPaysIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in'**
+  String get finCollectPaysIn;
+
+  /// No description provided for @finCollectDollars.
+  ///
+  /// In en, this message translates to:
+  /// **'\$ · Dollars'**
+  String get finCollectDollars;
+
+  /// No description provided for @finCollectFrancs.
+  ///
+  /// In en, this message translates to:
+  /// **'FC · Francs'**
+  String get finCollectFrancs;
+
+  /// No description provided for @finCollectConverted.
+  ///
+  /// In en, this message translates to:
+  /// **'converted'**
+  String get finCollectConverted;
+
+  /// No description provided for @finCollectAmountPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get finCollectAmountPaid;
+
+  /// No description provided for @finCollectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All: {amount}'**
+  String finCollectAll(String amount);
+
+  /// No description provided for @finCollectAllShort.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get finCollectAllShort;
+
+  /// No description provided for @finCollectValueUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'Value to settle in dollars'**
+  String get finCollectValueUsd;
+
+  /// No description provided for @finCollectValueCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Value to settle in francs'**
+  String get finCollectValueCdf;
+
+  /// No description provided for @finCollectGivesCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'The parent gives in francs'**
+  String get finCollectGivesCdf;
+
+  /// No description provided for @finCollectGivesUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'The parent gives in dollars'**
+  String get finCollectGivesUsd;
+
+  /// No description provided for @finCollectFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} × {rate} = {to}'**
+  String finCollectFormula(String from, String rate, String to);
+
+  /// No description provided for @finCollectFormulaChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{due} ÷ {rate} → {given} · change {change}'**
+  String finCollectFormulaChange(
+    String due,
+    String rate,
+    String given,
+    String change,
+  );
+
+  /// No description provided for @finCollectSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the other amount'**
+  String get finCollectSwap;
+
+  /// No description provided for @finCollectStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is paying?'**
+  String get finCollectStep2Title;
+
+  /// No description provided for @finCollectStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: the name printed on the receipt.'**
+  String get finCollectStep2Hint;
+
+  /// No description provided for @finCollectNoPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'No payer · optional'**
+  String get finCollectNoPayer;
+
+  /// No description provided for @finCollectNewPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'New payer'**
+  String get finCollectNewPayer;
+
+  /// No description provided for @finCollectPaidBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment} other{{count} payments}}'**
+  String finCollectPaidBefore(int count);
+
+  /// No description provided for @finCollectPayerLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get finCollectPayerLastName;
+
+  /// No description provided for @finCollectPayerMiddleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle name'**
+  String get finCollectPayerMiddleName;
+
+  /// No description provided for @finCollectPayerFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get finCollectPayerFirstName;
+
+  /// No description provided for @finCollectPayerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get finCollectPayerPhone;
+
+  /// No description provided for @finCollectPayerLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship to the pupil'**
+  String get finCollectPayerLink;
+
+  /// No description provided for @finCollectLinkUncle.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncle / aunt'**
+  String get finCollectLinkUncle;
+
+  /// No description provided for @finCollectLinkSibling.
+  ///
+  /// In en, this message translates to:
+  /// **'Brother / sister'**
+  String get finCollectLinkSibling;
+
+  /// No description provided for @finCollectPayerSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this payer'**
+  String get finCollectPayerSave;
+
+  /// No description provided for @finCollectPayerRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name, first name and phone are required.'**
+  String get finCollectPayerRequired;
+
+  /// No description provided for @finCollectSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get finCollectSummary;
+
+  /// No description provided for @finCollectToReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'To receive'**
+  String get finCollectToReceive;
+
+  /// No description provided for @finCollectToGiveBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Change for the parent'**
+  String get finCollectToGiveBack;
+
+  /// No description provided for @finCollectSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get finCollectSubmit;
+
+  /// No description provided for @finCollectSubmitAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect {amount}'**
+  String finCollectSubmitAmount(String amount);
+
+  /// No description provided for @finCollectNeedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick at least one fee'**
+  String get finCollectNeedOne;
+
+  /// No description provided for @finCollectBadAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'An amount is empty or above what is left'**
+  String get finCollectBadAmount;
+
+  /// No description provided for @finCollectConfirmOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before collecting'**
+  String get finCollectConfirmOvertitle;
+
+  /// No description provided for @finCollectConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the collection'**
+  String get finCollectConfirmTitle;
+
+  /// No description provided for @finCollectSettledFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees paid'**
+  String get finCollectSettledFees;
+
+  /// No description provided for @finCollectSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'settled'**
+  String get finCollectSettled;
+
+  /// No description provided for @finCollectPartLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'part payment · {amount} left'**
+  String finCollectPartLeft(String amount);
+
+  /// No description provided for @finCollectCashToReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash to receive'**
+  String get finCollectCashToReceive;
+
+  /// No description provided for @finCollectInDollars.
+  ///
+  /// In en, this message translates to:
+  /// **'In dollars'**
+  String get finCollectInDollars;
+
+  /// No description provided for @finCollectInFrancs.
+  ///
+  /// In en, this message translates to:
+  /// **'In francs'**
+  String get finCollectInFrancs;
+
+  /// No description provided for @finCollectEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get finCollectEdit;
+
+  /// No description provided for @finCollectDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment collected'**
+  String get finCollectDone;
+
+  /// No description provided for @finCollectInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection in progress'**
+  String get finCollectInProgress;
+
+  /// No description provided for @finCollectAbandonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon this collection?'**
+  String get finCollectAbandonTitle;
+
+  /// No description provided for @finCollectAbandonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticked fees and typed amounts will be lost. Nothing has been collected.'**
+  String get finCollectAbandonBody;
+
+  /// No description provided for @finCollectAbandonStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep collecting'**
+  String get finCollectAbandonStay;
+
+  /// No description provided for @finCollectAbandonLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandon'**
+  String get finCollectAbandonLeave;
+
+  /// No description provided for @finCollectNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to collect: every fee is settled.'**
+  String get finCollectNothing;
+
+  /// No description provided for @finCollectBalanceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance has just changed: a payment probably came in from another device. Nothing was collected, check the amounts.'**
+  String get finCollectBalanceChanged;
+
+  /// No description provided for @finDashCorrectNotCash.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment is not in cash: it cannot be re-entered here. Cancel it, then collect again.'**
+  String get finDashCorrectNotCash;
+
+  /// No description provided for @finDashKeptFigures.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh: these figures date from {date}.'**
+  String finDashKeptFigures(String date);
+
+  /// No description provided for @finBillAccountRefundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund due: {amount}'**
+  String finBillAccountRefundTitle(String amount);
+
+  /// No description provided for @finBillAccountRefundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A fee went down after it had been paid. This amount is still to be given back to the parent.'**
+  String get finBillAccountRefundBody;
+
+  /// No description provided for @finFeesNotReread.
+  ///
+  /// In en, this message translates to:
+  /// **'The displayed schedule could not be refreshed: it will update at the next sync.'**
+  String get finFeesNotReread;
+
+  /// No description provided for @finCollectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The collection was not saved. Nothing was collected.'**
+  String get finCollectFailed;
+
+  /// No description provided for @finCollectGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Money handed over'**
+  String get finCollectGiven;
+
+  /// No description provided for @finCollectChangeDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Change due'**
+  String get finCollectChangeDue;
+
+  /// No description provided for @finCollectGivenShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} short'**
+  String finCollectGivenShort(String amount);
+
+  /// No description provided for @finBillFeeSheetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment on this fee yet.'**
+  String get finBillFeeSheetNone;
+
+  /// No description provided for @finBillFeeSheetCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect this fee'**
+  String get finBillFeeSheetCollect;
+
+  /// No description provided for @finBillFeeSheetClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get finBillFeeSheetClose;
+
+  /// No description provided for @finBillStatementConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue the account statement?'**
+  String get finBillStatementConfirmTitle;
+
+  /// No description provided for @finBillStatementConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each statement gets a number: issue only one per request from the parent.'**
+  String get finBillStatementConfirmBody;
+
+  /// No description provided for @finBillStatementConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue the statement'**
+  String get finBillStatementConfirmAction;
+
+  /// No description provided for @finBillStatementOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The statement is issued online: reconnect the tablet.'**
+  String get finBillStatementOffline;
+
   /// No description provided for @facturationSearchTitle.
   ///
   /// In en, this message translates to:
@@ -8612,6 +9865,930 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remaining {amount}'**
   String facturationCreatePaymentChargeRemaining(String amount);
+
+  /// No description provided for @finFeesSubMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees and schedules'**
+  String get finFeesSubMenu;
+
+  /// No description provided for @finFeesOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finances · school year {year}'**
+  String finFeesOvertitle(String year);
+
+  /// No description provided for @finFeesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees and schedules'**
+  String get finFeesTitle;
+
+  /// No description provided for @finFeesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What a class costs over the year, and when each instalment is due.'**
+  String get finFeesSubtitle;
+
+  /// No description provided for @finFeesViewByClass.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get finFeesViewByClass;
+
+  /// No description provided for @finFeesViewGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'School grid'**
+  String get finFeesViewGrid;
+
+  /// No description provided for @finFeesViewsA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule view'**
+  String get finFeesViewsA11y;
+
+  /// No description provided for @finFeesGridIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class of the school and its fees. Tap an amount to edit it, an empty cell to add the fee to the class.'**
+  String get finFeesGridIntro;
+
+  /// No description provided for @finFeesPrintClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Print for parents'**
+  String get finFeesPrintClass;
+
+  /// No description provided for @finFeesPrintGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the fee grid'**
+  String get finFeesPrintGrid;
+
+  /// No description provided for @finFeesNewFee.
+  ///
+  /// In en, this message translates to:
+  /// **'New fee'**
+  String get finFeesNewFee;
+
+  /// No description provided for @finFeesCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get finFeesCycle;
+
+  /// No description provided for @finFeesClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get finFeesClass;
+
+  /// No description provided for @finFeesNeedsNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network required: the fee schedule is saved online.'**
+  String get finFeesNeedsNetwork;
+
+  /// No description provided for @finFeesPrintNeedsNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network required: the document is composed by the server.'**
+  String get finFeesPrintNeedsNetwork;
+
+  /// No description provided for @finFeesOfflineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: last known fee schedule. Editing and printing need the network.'**
+  String get finFeesOfflineNote;
+
+  /// No description provided for @finFeesMarkerTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Year total'**
+  String get finFeesMarkerTotal;
+
+  /// No description provided for @finFeesMarkerTotalDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{fees, plural, =1{1 fee} other{{fees} fees}} · {installments, plural, =0{no instalment} =1{1 instalment} other{{installments} instalments}}'**
+  String finFeesMarkerTotalDetail(int fees, int installments);
+
+  /// No description provided for @finFeesMarkerEnrollment.
+  ///
+  /// In en, this message translates to:
+  /// **'Due at enrolment'**
+  String get finFeesMarkerEnrollment;
+
+  /// No description provided for @finFeesMarkerEnrollmentDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'before the first day of class'**
+  String get finFeesMarkerEnrollmentDetail;
+
+  /// No description provided for @finFeesMarkerDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Already due on {date}'**
+  String finFeesMarkerDue(String date);
+
+  /// No description provided for @finFeesMarkerDueDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'due from an up-to-date pupil'**
+  String get finFeesMarkerDueDetail;
+
+  /// No description provided for @finFeesMarkerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next instalment'**
+  String get finFeesMarkerNext;
+
+  /// No description provided for @finFeesMarkerNextDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} · instalment {rank} · {amount}'**
+  String finFeesMarkerNextDetail(String fee, int rank, String amount);
+
+  /// No description provided for @finFeesYearOver.
+  ///
+  /// In en, this message translates to:
+  /// **'year over'**
+  String get finFeesYearOver;
+
+  /// No description provided for @finFeesMarkerA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}. {detail}. Tap to find the fee.'**
+  String finFeesMarkerA11y(String label, String value, String detail);
+
+  /// No description provided for @finFeesPanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees · {level}'**
+  String finFeesPanelTitle(String level);
+
+  /// No description provided for @finFeesPanelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Each fee and how it splits into instalments'**
+  String get finFeesPanelSubtitle;
+
+  /// No description provided for @finFeesCurrencyUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'dollars'**
+  String get finFeesCurrencyUsd;
+
+  /// No description provided for @finFeesCurrencyCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'francs'**
+  String get finFeesCurrencyCdf;
+
+  /// No description provided for @finFeesOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'in one payment'**
+  String get finFeesOnce;
+
+  /// No description provided for @finFeesInstallmentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 instalment} other{{count} instalments}}'**
+  String finFeesInstallmentCount(int count);
+
+  /// No description provided for @finFeesDuePill.
+  ///
+  /// In en, this message translates to:
+  /// **'due'**
+  String get finFeesDuePill;
+
+  /// No description provided for @finFeesYearTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Year total'**
+  String get finFeesYearTotal;
+
+  /// No description provided for @finFeesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No fee for this class'**
+  String get finFeesEmptyTitle;
+
+  /// No description provided for @finFeesEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the first fee and its schedule.'**
+  String get finFeesEmptyMessage;
+
+  /// No description provided for @finFeesEditFeeA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {fee}'**
+  String finFeesEditFeeA11y(String fee);
+
+  /// No description provided for @finFeesFoldA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse or expand {fee}'**
+  String finFeesFoldA11y(String fee);
+
+  /// No description provided for @finFeesPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String finFeesPercent(int percent);
+
+  /// No description provided for @finFeesScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule of the year'**
+  String get finFeesScheduleTitle;
+
+  /// No description provided for @finFeesScheduleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an instalment to find its fee'**
+  String get finFeesScheduleSubtitle;
+
+  /// No description provided for @finFeesScheduleHover.
+  ///
+  /// In en, this message translates to:
+  /// **'Hovering: “{fee}”'**
+  String finFeesScheduleHover(String fee);
+
+  /// No description provided for @finFeesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get finFeesFilterAll;
+
+  /// No description provided for @finFeesFilterDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get finFeesFilterDue;
+
+  /// No description provided for @finFeesFilterUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get finFeesFilterUpcoming;
+
+  /// No description provided for @finFeesCumulative.
+  ///
+  /// In en, this message translates to:
+  /// **'running total: {amount}'**
+  String finFeesCumulative(String amount);
+
+  /// No description provided for @finFeesNextPill.
+  ///
+  /// In en, this message translates to:
+  /// **'next instalment'**
+  String get finFeesNextPill;
+
+  /// No description provided for @finFeesInstallmentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment {index} of {count}'**
+  String finFeesInstallmentOf(int index, int count);
+
+  /// No description provided for @finFeesSinglePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Single payment'**
+  String get finFeesSinglePayment;
+
+  /// No description provided for @finFeesPayable.
+  ///
+  /// In en, this message translates to:
+  /// **'payable'**
+  String get finFeesPayable;
+
+  /// No description provided for @finFeesScheduleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No instalment for this filter'**
+  String get finFeesScheduleEmpty;
+
+  /// No description provided for @finFeesCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare classes · {cycle}'**
+  String finFeesCompareTitle(String cycle);
+
+  /// No description provided for @finFeesCompareSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Total of each fee per class; tap a class to show it'**
+  String get finFeesCompareSubtitle;
+
+  /// No description provided for @finFeesCompareFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get finFeesCompareFee;
+
+  /// No description provided for @finFeesCompareTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get finFeesCompareTotal;
+
+  /// No description provided for @finFeesGridCycleMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {fees, plural, =1{1 fee} other{{fees} fees}}'**
+  String finFeesGridCycleMeta(int classes, int fees);
+
+  /// No description provided for @finFeesGridForCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee for this cycle'**
+  String get finFeesGridForCycle;
+
+  /// No description provided for @finFeesGridCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment calendar · {count, plural, =1{1 instalment} other{{count} instalments}}'**
+  String finFeesGridCalendar(int count);
+
+  /// No description provided for @finFeesGridClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get finFeesGridClass;
+
+  /// No description provided for @finFeesGridInCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'in {currency}'**
+  String finFeesGridInCurrency(String currency);
+
+  /// No description provided for @finFeesGridAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {fee} to {level}'**
+  String finFeesGridAdd(String fee, String level);
+
+  /// No description provided for @finFeesGridEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No fee in this cycle'**
+  String get finFeesGridEmpty;
+
+  /// No description provided for @finFeesEditorNewEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'New fee · year {year}'**
+  String finFeesEditorNewEyebrow(String year);
+
+  /// No description provided for @finFeesEditorEditEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the fee · {level}'**
+  String finFeesEditorEditEyebrow(String level);
+
+  /// No description provided for @finFeesEditorAddEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the fee · {level}'**
+  String finFeesEditorAddEyebrow(String level);
+
+  /// No description provided for @finFeesEditorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee name'**
+  String get finFeesEditorName;
+
+  /// No description provided for @finFeesEditorNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. State exam fee'**
+  String get finFeesEditorNameHint;
+
+  /// No description provided for @finFeesEditorTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount ({symbol})'**
+  String finFeesEditorTotal(String symbol);
+
+  /// No description provided for @finFeesEditorNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee category'**
+  String get finFeesEditorNature;
+
+  /// No description provided for @finFeesEditorCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee currency'**
+  String get finFeesEditorCurrency;
+
+  /// No description provided for @finFeesEditorUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'\$ · dollars'**
+  String get finFeesEditorUsd;
+
+  /// No description provided for @finFeesEditorCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'FC · francs'**
+  String get finFeesEditorCdf;
+
+  /// No description provided for @finFeesEditorInstallments.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalments · {count, plural, =1{1 instalment} other{{count} instalments}}'**
+  String finFeesEditorInstallments(int count);
+
+  /// No description provided for @finFeesEditorSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split equally'**
+  String get finFeesEditorSplit;
+
+  /// No description provided for @finFeesEditorDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get finFeesEditorDueDate;
+
+  /// No description provided for @finFeesEditorAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({symbol})'**
+  String finFeesEditorAmount(String symbol);
+
+  /// No description provided for @finFeesEditorAddInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an instalment'**
+  String get finFeesEditorAddInstallment;
+
+  /// No description provided for @finFeesEditorRemoveInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove instalment {index}'**
+  String finFeesEditorRemoveInstallment(int index);
+
+  /// No description provided for @finFeesEditorTotalFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the total first'**
+  String get finFeesEditorTotalFirst;
+
+  /// No description provided for @finFeesEditorRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String finFeesEditorRemaining(String amount);
+
+  /// No description provided for @finFeesEditorExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount}'**
+  String finFeesEditorExceeded(String amount);
+
+  /// No description provided for @finFeesEditorBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ Instalments = total ({amount})'**
+  String finFeesEditorBalanced(String amount);
+
+  /// No description provided for @finFeesEditorLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'For which levels?'**
+  String get finFeesEditorLevels;
+
+  /// No description provided for @finFeesEditorLevelCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no level} =1{1 level} other{{count} levels}}'**
+  String finFeesEditorLevelCount(int count);
+
+  /// No description provided for @finFeesEditorClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get finFeesEditorClasses;
+
+  /// No description provided for @finFeesEditorClassesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one or more classes'**
+  String get finFeesEditorClassesHint;
+
+  /// No description provided for @finFeesEditorCycleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch cycle to add classes from another cycle: the selection is kept.'**
+  String get finFeesEditorCycleHint;
+
+  /// No description provided for @finFeesEditorRemoveLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {level}'**
+  String finFeesEditorRemoveLevel(String level);
+
+  /// No description provided for @finFeesEditorScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the change to'**
+  String get finFeesEditorScope;
+
+  /// No description provided for @finFeesEditorScopeIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'The name, category and currency apply to every class with this fee; this choice only sets the schedule.'**
+  String get finFeesEditorScopeIdentity;
+
+  /// No description provided for @finFeesEditorScopeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} only'**
+  String finFeesEditorScopeLevel(String level);
+
+  /// No description provided for @finFeesEditorScopeCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'All classes of {cycle} ({count})'**
+  String finFeesEditorScopeCycle(String cycle, int count);
+
+  /// No description provided for @finFeesEditorRetro.
+  ///
+  /// In en, this message translates to:
+  /// **'The change also applies to pupils already enrolled: their amounts change.'**
+  String get finFeesEditorRetro;
+
+  /// No description provided for @finFeesEditorRetroNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Pupils already enrolled in the chosen levels will be billed this fee as soon as it is saved.'**
+  String get finFeesEditorRetroNew;
+
+  /// No description provided for @finFeesEditorRetroLower.
+  ///
+  /// In en, this message translates to:
+  /// **'An amount goes down: any overpayment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.'**
+  String get finFeesEditorRetroLower;
+
+  /// No description provided for @finFeesEditorDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this fee'**
+  String get finFeesEditorDelete;
+
+  /// No description provided for @finFeesEditorDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{fee}” from {level}?'**
+  String finFeesEditorDeleteTitle(String fee, String level);
+
+  /// No description provided for @finFeesEditorDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments already received for this fee stay in the till.'**
+  String get finFeesEditorDeleteMessage;
+
+  /// No description provided for @finFeesEditorDeleteRetro.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid instalments are removed from pupils; a part payment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.'**
+  String get finFeesEditorDeleteRetro;
+
+  /// No description provided for @finFeesEditorKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the fee'**
+  String get finFeesEditorKeep;
+
+  /// No description provided for @finFeesEditorConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get finFeesEditorConfirmDelete;
+
+  /// No description provided for @finFeesEditorCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get finFeesEditorCancel;
+
+  /// No description provided for @finFeesEditorSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get finFeesEditorSave;
+
+  /// No description provided for @finFeesEditorCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the fee'**
+  String get finFeesEditorCreate;
+
+  /// No description provided for @finFeesEditorAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the fee'**
+  String get finFeesEditorAdd;
+
+  /// No description provided for @finFeesEditorClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get finFeesEditorClose;
+
+  /// No description provided for @finFeesErrName.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the fee a name.'**
+  String get finFeesErrName;
+
+  /// No description provided for @finFeesErrTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the total amount.'**
+  String get finFeesErrTotal;
+
+  /// No description provided for @finFeesErrDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Each instalment needs a date.'**
+  String get finFeesErrDate;
+
+  /// No description provided for @finFeesErrOutOfYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates must fall within the year {year}.'**
+  String finFeesErrOutOfYear(String year);
+
+  /// No description provided for @finFeesErrOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalments must follow one another in time.'**
+  String get finFeesErrOrder;
+
+  /// No description provided for @finFeesErrAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Each instalment needs an amount.'**
+  String get finFeesErrAmount;
+
+  /// No description provided for @finFeesErrSum.
+  ///
+  /// In en, this message translates to:
+  /// **'The sum of instalments ({sum}) must equal the total ({total}).'**
+  String finFeesErrSum(String sum, String total);
+
+  /// No description provided for @finFeesErrLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one level.'**
+  String get finFeesErrLevels;
+
+  /// No description provided for @finFeesErrCurrencyLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This fee has already been billed: its currency can no longer change.'**
+  String get finFeesErrCurrencyLocked;
+
+  /// No description provided for @finFeesErrCodeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This fee has already been billed: its category can no longer change.'**
+  String get finFeesErrCodeLocked;
+
+  /// No description provided for @finFeesErrRanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Installments must be numbered from 1 to the last one, with no gap or duplicate.'**
+  String get finFeesErrRanks;
+
+  /// No description provided for @finFeesErrYearRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'The fee\'s school year is missing. Close the window, then try again.'**
+  String get finFeesErrYearRequired;
+
+  /// No description provided for @finFeesErrUnknownLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the chosen classes no longer exists on the server. Sync, then try again.'**
+  String get finFeesErrUnknownLevel;
+
+  /// No description provided for @finFeesErrDuplicateLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'A class is chosen twice. Remove the duplicate.'**
+  String get finFeesErrDuplicateLevel;
+
+  /// No description provided for @finFeesErrNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No network: your entry is kept. Try again once connected.'**
+  String get finFeesErrNetwork;
+
+  /// No description provided for @finFeesErrForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot change the fee schedule.'**
+  String get finFeesErrForbidden;
+
+  /// No description provided for @finFeesErrSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired: sign in again. Your entry is kept.'**
+  String get finFeesErrSession;
+
+  /// No description provided for @finFeesErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This fee no longer exists on the server. Close the window to reload the schedule.'**
+  String get finFeesErrNotFound;
+
+  /// No description provided for @finFeesErrServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not save. Your entry is kept.'**
+  String get finFeesErrServer;
+
+  /// No description provided for @finFeesErrIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident code: {code}'**
+  String finFeesErrIncident(String code);
+
+  /// No description provided for @finFeesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'“{fee}” is saved.'**
+  String finFeesSaved(String fee);
+
+  /// No description provided for @finFeesCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'“{fee}” is created.'**
+  String finFeesCreated(String fee);
+
+  /// No description provided for @finFeesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'“{fee}” is removed from {level}.'**
+  String finFeesDeleted(String fee, String level);
+
+  /// No description provided for @finFeesArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Already billed: it is archived and its unpaid instalments are removed from pupils.'**
+  String get finFeesArchived;
+
+  /// No description provided for @finFeesTouched.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pupil charge updated} other{{count} pupil charges updated}}'**
+  String finFeesTouched(int count);
+
+  /// No description provided for @finFeesIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 charge issued to a pupil already enrolled} other{{count} charges issued to pupils already enrolled}}'**
+  String finFeesIssued(int count);
+
+  /// No description provided for @finFeesCarried.
+  ///
+  /// In en, this message translates to:
+  /// **'Carried to the next instalment: {amount}'**
+  String finFeesCarried(String amount);
+
+  /// No description provided for @finFeesRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds to make: {amount}'**
+  String finFeesRefunds(String amount);
+
+  /// No description provided for @finFeesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the fee schedule'**
+  String get finFeesLoading;
+
+  /// No description provided for @finFeesLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule unreadable'**
+  String get finFeesLoadErrorTitle;
+
+  /// No description provided for @finFeesLoadErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The fee schedule stored on the tablet could not be read.'**
+  String get finFeesLoadErrorMessage;
+
+  /// No description provided for @finFeesNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule unavailable offline'**
+  String get finFeesNetworkTitle;
+
+  /// No description provided for @finFeesNetworkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the tablet once to download the fee schedule.'**
+  String get finFeesNetworkMessage;
+
+  /// No description provided for @finFeesForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied'**
+  String get finFeesForbiddenTitle;
+
+  /// No description provided for @finFeesForbiddenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot view the fee schedule. Contact the administrator.'**
+  String get finFeesForbiddenMessage;
+
+  /// No description provided for @finFeesSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get finFeesSessionTitle;
+
+  /// No description provided for @finFeesSessionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to continue.'**
+  String get finFeesSessionMessage;
+
+  /// No description provided for @finFeesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get finFeesRetry;
+
+  /// No description provided for @finFeesReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get finFeesReconnect;
+
+  /// No description provided for @finFeesClassSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee schedule · {level}'**
+  String finFeesClassSheetTitle(String level);
+
+  /// No description provided for @finFeesGridSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School fee grid'**
+  String get finFeesGridSheetTitle;
+
+  /// No description provided for @finFeesDocEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'School year {year}'**
+  String finFeesDocEyebrow(String year);
+
+  /// No description provided for @finFeesPrintFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not compose the document.'**
+  String get finFeesPrintFailed;
+
+  /// No description provided for @finFeesPrintForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot print this document.'**
+  String get finFeesPrintForbidden;
+
+  /// No description provided for @finFeesPrintBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is already rendering a long document: try again in a moment.'**
+  String get finFeesPrintBusy;
+
+  /// No description provided for @finFeesLongDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String finFeesLongDay(DateTime day);
+
+  /// No description provided for @finFeesMonthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String finFeesMonthYear(DateTime day);
+
+  /// No description provided for @finFeesMonthShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String finFeesMonthShort(DateTime day);
 
   /// No description provided for @boutiqueTenderCurrency.
   ///
@@ -32982,6 +35159,48 @@ abstract class AppLocalizations {
   /// **'Collection on hold: this student\'s level correction is waiting to sync. It will resume as soon as the new amount due is received.'**
   String get levelCorrectionCollectionHeld;
 
+  /// No description provided for @counterRefusalTenderSumMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment does not add up: the amount received, converted at today\'s rate, minus the change given, does not exactly settle the selected fees. Nothing was collected.'**
+  String get counterRefusalTenderSumMismatch;
+
+  /// No description provided for @counterRefusalRoundingOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The rounding of this payment exceeds 250 FC, or applies to a payment without a conversion into francs. Nothing was collected.'**
+  String get counterRefusalRoundingOutOfRange;
+
+  /// No description provided for @counterRefusalChangeGivenNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Change is only given in francs, for franc fees paid in dollars. Nothing was collected.'**
+  String get counterRefusalChangeGivenNotAllowed;
+
+  /// No description provided for @counterRefusalMobileMoneyConversion.
+  ///
+  /// In en, this message translates to:
+  /// **'A mobile money payment is made in the currency of the fees, with no conversion, rounding or change. Nothing was collected.'**
+  String get counterRefusalMobileMoneyConversion;
+
+  /// No description provided for @counterRefusalMobileMoneyReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the mobile money transaction reference before collecting.'**
+  String get counterRefusalMobileMoneyReference;
+
+  /// No description provided for @counterRefusalUnknownTenderPivot.
+  ///
+  /// In en, this message translates to:
+  /// **'An amount received matches none of the selected fees. Nothing was collected.'**
+  String get counterRefusalUnknownTenderPivot;
+
+  /// No description provided for @counterRefusalInvalidRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s rate on this payment is not valid. Nothing was collected.'**
+  String get counterRefusalInvalidRate;
+
   /// No description provided for @cashRegisterClosedHeld.
   ///
   /// In en, this message translates to:
@@ -33239,6 +35458,1552 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The school\'s cash registers, one per currency: what they hold and their evening closing.'**
   String get accueilModuleTreasuryDescription;
+
+  /// No description provided for @finDashOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finances · school year {year}'**
+  String finDashOvertitle(String year);
+
+  /// No description provided for @finDashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money collected'**
+  String get finDashTitle;
+
+  /// No description provided for @finDashRatePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s rate'**
+  String get finDashRatePrefix;
+
+  /// No description provided for @finDashRateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'\$1 = {rate} FC'**
+  String finDashRateValue(String rate);
+
+  /// No description provided for @finDashRateMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s rate not entered'**
+  String get finDashRateMissing;
+
+  /// No description provided for @finDashPeriodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get finDashPeriodToday;
+
+  /// No description provided for @finDashPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get finDashPeriodWeek;
+
+  /// No description provided for @finDashPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get finDashPeriodMonth;
+
+  /// No description provided for @finDashPeriodSchoolYear.
+  ///
+  /// In en, this message translates to:
+  /// **'School year'**
+  String get finDashPeriodSchoolYear;
+
+  /// No description provided for @finDashPeriodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get finDashPeriodCustom;
+
+  /// No description provided for @finDashPeriodA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Period counted'**
+  String get finDashPeriodA11y;
+
+  /// No description provided for @finDashWindowWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {to}'**
+  String finDashWindowWeek(String from, String to);
+
+  /// No description provided for @finDashWindowSchoolYear.
+  ///
+  /// In en, this message translates to:
+  /// **'since the till opened, on {day}'**
+  String finDashWindowSchoolYear(String day);
+
+  /// No description provided for @finDashWindowCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {to}'**
+  String finDashWindowCustom(String from, String to);
+
+  /// No description provided for @finDashComparedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'compared with {what}'**
+  String finDashComparedTo(String what);
+
+  /// No description provided for @finDashNothingToCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing to compare'**
+  String get finDashNothingToCompare;
+
+  /// No description provided for @finDashLastWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'last {day}'**
+  String finDashLastWeekday(String day);
+
+  /// No description provided for @finDashPreviousWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'last week'**
+  String get finDashPreviousWeek;
+
+  /// No description provided for @finDashPreviousMonthSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}, 1st → {day}'**
+  String finDashPreviousMonthSpan(String month, int day);
+
+  /// No description provided for @finDashSameDateYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} on the same date'**
+  String finDashSameDateYear(String year);
+
+  /// No description provided for @finDashSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {to}'**
+  String finDashSpan(String from, String to);
+
+  /// No description provided for @finDashWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday, select, 1{Monday} 2{Tuesday} 3{Wednesday} 4{Thursday} 5{Friday} 6{Saturday} other{Sunday}}'**
+  String finDashWeekday(String weekday);
+
+  /// No description provided for @finDashWeekdayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday, select, 1{Mon} 2{Tue} 3{Wed} 4{Thu} 5{Fri} 6{Sat} other{Sun}}'**
+  String finDashWeekdayShort(String weekday);
+
+  /// No description provided for @finDashMonthName.
+  ///
+  /// In en, this message translates to:
+  /// **'{month, select, 1{January} 2{February} 3{March} 4{April} 5{May} 6{June} 7{July} 8{August} 9{September} 10{October} 11{November} other{December}}'**
+  String finDashMonthName(String month);
+
+  /// No description provided for @finDashTrendPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String finDashTrendPercent(String value);
+
+  /// No description provided for @finDashPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String finDashPercent(String value);
+
+  /// No description provided for @finDashTillUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'Dollar till'**
+  String get finDashTillUsd;
+
+  /// No description provided for @finDashTillCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Franc till'**
+  String get finDashTillCdf;
+
+  /// No description provided for @finDashTillOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency} till'**
+  String finDashTillOther(String currency);
+
+  /// No description provided for @finDashCurrencyUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'dollars'**
+  String get finDashCurrencyUsd;
+
+  /// No description provided for @finDashCurrencyCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'francs'**
+  String get finDashCurrencyCdf;
+
+  /// No description provided for @finDashAmountsAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {last}'**
+  String finDashAmountsAnd(String first, String last);
+
+  /// No description provided for @finDashCashReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no cash receipt} =1{1 cash receipt} other{{n} cash receipts}}'**
+  String finDashCashReceipts(int count, String n);
+
+  /// No description provided for @finDashMobileMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile money'**
+  String get finDashMobileMoney;
+
+  /// No description provided for @finDashSeparateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'separate account'**
+  String get finDashSeparateAccount;
+
+  /// No description provided for @finDashConfirmedPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no confirmed payment} =1{1 confirmed payment} other{{n} confirmed payments}}'**
+  String finDashConfirmedPayments(int count, String n);
+
+  /// No description provided for @finDashEquivalent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total equivalent'**
+  String get finDashEquivalent;
+
+  /// No description provided for @finDashIndicative.
+  ///
+  /// In en, this message translates to:
+  /// **'indicative'**
+  String get finDashIndicative;
+
+  /// No description provided for @finDashEquivalentDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'tills + mobile money, at today\'s rate'**
+  String get finDashEquivalentDetail;
+
+  /// No description provided for @finDashEquivalentNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'no rate for today, nothing to convert'**
+  String get finDashEquivalentNoRate;
+
+  /// No description provided for @finDashTileA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}. {detail}'**
+  String finDashTileA11y(String label, String value, String detail);
+
+  /// No description provided for @finDashViewOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get finDashViewOverview;
+
+  /// No description provided for @finDashViewOverviewShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get finDashViewOverviewShort;
+
+  /// No description provided for @finDashViewJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash journal'**
+  String get finDashViewJournal;
+
+  /// No description provided for @finDashViewJournalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal'**
+  String get finDashViewJournalShort;
+
+  /// No description provided for @finDashViewsA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance dashboard views'**
+  String get finDashViewsA11y;
+
+  /// No description provided for @finDashToProcessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To review'**
+  String get finDashToProcessTitle;
+
+  /// No description provided for @finDashToProcessSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellations to check and refunds to make.'**
+  String get finDashToProcessSubtitle;
+
+  /// No description provided for @finDashNoReasonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 receipt cancelled without a reason} other{{n} receipts cancelled without a reason}}'**
+  String finDashNoReasonTitle(int count, String n);
+
+  /// No description provided for @finDashNoReasonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A cancellation must be justified: ask {names} for the reason.'**
+  String finDashNoReasonBody(String names);
+
+  /// No description provided for @finDashNoReasonBodyAnon.
+  ///
+  /// In en, this message translates to:
+  /// **'A cancellation must be justified: ask the till for the reason.'**
+  String get finDashNoReasonBodyAnon;
+
+  /// No description provided for @finDashCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 receipt cancelled in the period} other{{n} receipts cancelled in the period}}'**
+  String finDashCancelledTitle(int count, String n);
+
+  /// No description provided for @finDashCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken out of the till: {amounts}. These amounts are no longer counted.'**
+  String finDashCancelledBody(String amounts);
+
+  /// No description provided for @finDashLateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 late cancellation} other{{n} late cancellations}}'**
+  String finDashLateTitle(int count, String n);
+
+  /// No description provided for @finDashLateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Made more than a day after the money was collected: to be checked.'**
+  String get finDashLateBody;
+
+  /// No description provided for @finDashRefundsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 refund to make} other{{n} refunds to make}}'**
+  String finDashRefundsTitle(int count, String n);
+
+  /// No description provided for @finDashRefundsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To give back to parents: {amounts}.'**
+  String finDashRefundsBody(String amounts);
+
+  /// No description provided for @finDashSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get finDashSee;
+
+  /// No description provided for @finDashSeeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'See details'**
+  String get finDashSeeDetail;
+
+  /// No description provided for @finDashNothingToProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'No cancelled receipt and no refund to make in the period.'**
+  String get finDashNothingToProcess;
+
+  /// No description provided for @finDashRhythmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection pace'**
+  String get finDashRhythmTitle;
+
+  /// No description provided for @finDashRhythmSubtitleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{window} · one bar per day · in red below the axis: cancellations'**
+  String finDashRhythmSubtitleDay(String window);
+
+  /// No description provided for @finDashRhythmSubtitleWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{window} · one bar per week · in red below the axis: cancellations'**
+  String finDashRhythmSubtitleWeek(String window);
+
+  /// No description provided for @finDashRhythmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click to see the receipts'**
+  String get finDashRhythmHint;
+
+  /// No description provided for @finDashVersus.
+  ///
+  /// In en, this message translates to:
+  /// **'vs {against}: {amount}'**
+  String finDashVersus(String against, String amount);
+
+  /// No description provided for @finDashRhythmBarA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {amount} collected, {cancelled} cancelled'**
+  String finDashRhythmBarA11y(String day, String amount, String cancelled);
+
+  /// No description provided for @finDashRhythmEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No money collected in this till in the period.'**
+  String get finDashRhythmEmpty;
+
+  /// No description provided for @finDashByFeeItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By fee · {currency} till'**
+  String finDashByFeeItemTitle(String currency);
+
+  /// No description provided for @finDashByFeeItemSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What came in in {currency}, split across the fees paid'**
+  String finDashByFeeItemSubtitle(String currency);
+
+  /// No description provided for @finDashFeeItemCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% · {receipts} receipts · {students} students'**
+  String finDashFeeItemCaption(
+    String percent,
+    String receipts,
+    String students,
+  );
+
+  /// No description provided for @finDashFeeItemUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed fee'**
+  String get finDashFeeItemUnnamed;
+
+  /// No description provided for @finDashFeeItemUnallocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allocated'**
+  String get finDashFeeItemUnallocated;
+
+  /// No description provided for @finDashNoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get finDashNoValue;
+
+  /// No description provided for @finDashFeeItemEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing came into this till in the period.'**
+  String get finDashFeeItemEmpty;
+
+  /// No description provided for @finDashSettledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees paid'**
+  String get finDashSettledTitle;
+
+  /// No description provided for @finDashSettledSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A parent can pay in francs a fee set in dollars, and the other way round. Here is what each till actually settled.'**
+  String get finDashSettledSubtitle;
+
+  /// No description provided for @finDashSettledFixedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees set in {currency}'**
+  String finDashSettledFixedIn(String currency);
+
+  /// No description provided for @finDashSettledCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected in {currency}'**
+  String finDashSettledCollected(String currency);
+
+  /// No description provided for @finDashSettledLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'went to pay fees in {currency}'**
+  String finDashSettledLeft(String currency);
+
+  /// No description provided for @finDashSettledWith.
+  ///
+  /// In en, this message translates to:
+  /// **'paid with {currency}'**
+  String finDashSettledWith(String currency);
+
+  /// No description provided for @finDashSettledTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency} fees paid'**
+  String finDashSettledTotal(String currency);
+
+  /// No description provided for @finDashHighlightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmarks'**
+  String get finDashHighlightsTitle;
+
+  /// No description provided for @finDashHighlightsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To size up the period at a glance'**
+  String get finDashHighlightsSubtitle;
+
+  /// No description provided for @finDashBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day in {currency}'**
+  String finDashBestDay(String currency);
+
+  /// No description provided for @finDashAverageReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Average receipt'**
+  String get finDashAverageReceipt;
+
+  /// No description provided for @finDashUsdShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Dollar share'**
+  String get finDashUsdShare;
+
+  /// No description provided for @finDashCdfShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Franc share'**
+  String get finDashCdfShare;
+
+  /// No description provided for @finDashShareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'in dollar equivalent, at today\'s rate'**
+  String get finDashShareNote;
+
+  /// No description provided for @finDashCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get finDashCash;
+
+  /// No description provided for @finDashMobileMoneyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Mobile money · 1 payment} other{Mobile money · {n} payments}}'**
+  String finDashMobileMoneyCount(num count, String n);
+
+  /// No description provided for @finDashLatestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest collections'**
+  String get finDashLatestTitle;
+
+  /// No description provided for @finDashLatestSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The 5 most recent; every detail is in the cash journal.'**
+  String get finDashLatestSubtitle;
+
+  /// No description provided for @finDashOpenJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the journal'**
+  String get finDashOpenJournal;
+
+  /// No description provided for @finDashDayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} at {time}'**
+  String finDashDayAt(String day, String time);
+
+  /// No description provided for @finDashFeePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · paid'**
+  String finDashFeePaid(String name);
+
+  /// No description provided for @finDashFeePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · part payment'**
+  String finDashFeePartial(String name);
+
+  /// No description provided for @finDashNoReceiptNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'no number'**
+  String get finDashNoReceiptNumber;
+
+  /// No description provided for @finDashOpenReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'See receipt {number}'**
+  String finDashOpenReceipt(String number);
+
+  /// No description provided for @finDashEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No collection · {period}'**
+  String finDashEmptyTitle(String period);
+
+  /// No description provided for @finDashEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipt was issued in this period, neither in dollars nor in francs.'**
+  String get finDashEmptyBody;
+
+  /// No description provided for @finDashSeeSchoolYear.
+  ///
+  /// In en, this message translates to:
+  /// **'See the school year'**
+  String get finDashSeeSchoolYear;
+
+  /// No description provided for @finDashErrorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get finDashErrorNetworkTitle;
+
+  /// No description provided for @finDashErrorNetworkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Finances are read from the server. Check the connection and try again.'**
+  String get finDashErrorNetworkMessage;
+
+  /// No description provided for @finDashErrorSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get finDashErrorSessionTitle;
+
+  /// No description provided for @finDashErrorSessionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again to see the finances.'**
+  String get finDashErrorSessionMessage;
+
+  /// No description provided for @finDashErrorForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied'**
+  String get finDashErrorForbiddenTitle;
+
+  /// No description provided for @finDashErrorForbiddenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not allowed to view the finances. Ask your school administrator for access.'**
+  String get finDashErrorForbiddenMessage;
+
+  /// No description provided for @finDashErrorServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get finDashErrorServerTitle;
+
+  /// No description provided for @finDashErrorServerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not answer. Try again in a moment.'**
+  String get finDashErrorServerMessage;
+
+  /// No description provided for @finDashErrorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get finDashErrorRetry;
+
+  /// No description provided for @finDashErrorReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get finDashErrorReconnect;
+
+  /// No description provided for @finDashErrorContactAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the administrator'**
+  String get finDashErrorContactAdmin;
+
+  /// No description provided for @finDashErrorIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident code: {code}'**
+  String finDashErrorIncident(String code);
+
+  /// No description provided for @finDashOfflineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · figures read on {at}'**
+  String finDashOfflineNote(String at);
+
+  /// No description provided for @finDashRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh: the figures shown are the previous ones.'**
+  String get finDashRefreshFailed;
+
+  /// No description provided for @finDashStatusAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get finDashStatusAll;
+
+  /// No description provided for @finDashStatusValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid'**
+  String get finDashStatusValid;
+
+  /// No description provided for @finDashStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get finDashStatusCancelled;
+
+  /// No description provided for @finDashStatusNoReason.
+  ///
+  /// In en, this message translates to:
+  /// **'No reason'**
+  String get finDashStatusNoReason;
+
+  /// No description provided for @finDashStatusA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt status'**
+  String get finDashStatusA11y;
+
+  /// No description provided for @finDashJournalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each receipt counts on the day the money is collected, even if the receipt is issued later.'**
+  String get finDashJournalNote;
+
+  /// No description provided for @finDashJournalCancelledNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellations made during the period, whatever the day the money had been collected.'**
+  String get finDashJournalCancelledNote;
+
+  /// No description provided for @finDashMethodFilterMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile money only'**
+  String get finDashMethodFilterMm;
+
+  /// No description provided for @finDashSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get finDashSearchLabel;
+
+  /// No description provided for @finDashSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Student or receipt no.'**
+  String get finDashSearchHint;
+
+  /// No description provided for @finDashFilterCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get finDashFilterCurrency;
+
+  /// No description provided for @finDashFilterClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get finDashFilterClassroom;
+
+  /// No description provided for @finDashFilterFeeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get finDashFilterFeeItem;
+
+  /// No description provided for @finDashFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get finDashFilterAll;
+
+  /// No description provided for @finDashUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get finDashUnassigned;
+
+  /// No description provided for @finDashUnknownValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value from the address'**
+  String get finDashUnknownValue;
+
+  /// No description provided for @finDashClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get finDashClearFilters;
+
+  /// No description provided for @finDashDayFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Day: {day}'**
+  String finDashDayFilter(String day);
+
+  /// No description provided for @finDashColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get finDashColStudent;
+
+  /// No description provided for @finDashColPaidAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected on'**
+  String get finDashColPaidAt;
+
+  /// No description provided for @finDashColReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get finDashColReceipt;
+
+  /// No description provided for @finDashColSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get finDashColSettled;
+
+  /// No description provided for @finDashColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get finDashColAmount;
+
+  /// No description provided for @finDashCollectedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'collected by {name}'**
+  String finDashCollectedBy(String name);
+
+  /// No description provided for @finDashCollectedByShort.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String finDashCollectedByShort(String name);
+
+  /// No description provided for @finDashCardPaidAt.
+  ///
+  /// In en, this message translates to:
+  /// **'paid {day} {time}'**
+  String finDashCardPaidAt(String day, String time);
+
+  /// No description provided for @finDashExportPdfBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF…'**
+  String get finDashExportPdfBusy;
+
+  /// No description provided for @finDashExportPdfDone.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF ready'**
+  String get finDashExportPdfDone;
+
+  /// No description provided for @finDashExportExcelBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel…'**
+  String get finDashExportExcelBusy;
+
+  /// No description provided for @finDashExportExcelDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel ready'**
+  String get finDashExportExcelDone;
+
+  /// No description provided for @finDashJournalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipt matches these filters in the period.'**
+  String get finDashJournalEmpty;
+
+  /// No description provided for @finDashJournalEmptyCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'No cancellation in the period: all receipts are valid.'**
+  String get finDashJournalEmptyCancelled;
+
+  /// No description provided for @finDashJournalEmptyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipt in the period.'**
+  String get finDashJournalEmptyAll;
+
+  /// No description provided for @finDashJournalLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the cash journal'**
+  String get finDashJournalLoading;
+
+  /// No description provided for @finDashJournalOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · page read on {at}'**
+  String finDashJournalOffline(String at);
+
+  /// No description provided for @finDashCancelledTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get finDashCancelledTag;
+
+  /// No description provided for @finDashExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get finDashExportPdf;
+
+  /// No description provided for @finDashExportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get finDashExportExcel;
+
+  /// No description provided for @finDashExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash journal'**
+  String get finDashExportTitle;
+
+  /// No description provided for @finDashExportReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections report'**
+  String get finDashExportReference;
+
+  /// No description provided for @finDashExportReferenceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections report no. {number}'**
+  String finDashExportReferenceNumber(String number);
+
+  /// No description provided for @finDashExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed'**
+  String get finDashExportFailed;
+
+  /// No description provided for @finDashExportTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'{lines} lines: the PDF stops at {cap}. Narrow the period or the filters, or take the Excel file, which has no cap.'**
+  String finDashExportTooLarge(int lines, int cap);
+
+  /// No description provided for @finDashExportBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds, plural, =0{A report is already being prepared. Try again in a moment.} =1{A report is already being prepared. Try again in 1 second.} other{A report is already being prepared. Try again in {seconds} seconds.}}'**
+  String finDashExportBusy(int seconds);
+
+  /// No description provided for @finDashReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details · {currency} till'**
+  String finDashReceiptTitle(String currency);
+
+  /// No description provided for @finDashReceiptTitleMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details · mobile money account'**
+  String get finDashReceiptTitleMm;
+
+  /// No description provided for @finDashReceiptValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid'**
+  String get finDashReceiptValid;
+
+  /// No description provided for @finDashReceiptCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get finDashReceiptCancelled;
+
+  /// No description provided for @finDashReceiptNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}'**
+  String finDashReceiptNumber(String number);
+
+  /// No description provided for @finDashPaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by {name}'**
+  String finDashPaidBy(String name);
+
+  /// No description provided for @finDashNoPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'No payer named'**
+  String get finDashNoPayer;
+
+  /// No description provided for @finDashStudentAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Student account'**
+  String get finDashStudentAccount;
+
+  /// No description provided for @finDashAmountPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get finDashAmountPaid;
+
+  /// No description provided for @finDashPaidAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected on'**
+  String get finDashPaidAt;
+
+  /// No description provided for @finDashMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get finDashMethod;
+
+  /// No description provided for @finDashMethodCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get finDashMethodCash;
+
+  /// No description provided for @finDashMethodMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile money'**
+  String get finDashMethodMm;
+
+  /// No description provided for @finDashMethodOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other method'**
+  String get finDashMethodOther;
+
+  /// No description provided for @finDashCollectedByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected by'**
+  String get finDashCollectedByLabel;
+
+  /// No description provided for @finDashOperator.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel · operator'**
+  String get finDashOperator;
+
+  /// No description provided for @finDashOperatorName.
+  ///
+  /// In en, this message translates to:
+  /// **'{operator, select, MPESA{M-Pesa} ORANGE_MONEY{Orange Money} AIRTEL_MONEY{Airtel Money} other{Mobile money}}'**
+  String finDashOperatorName(String operator);
+
+  /// No description provided for @finDashReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get finDashReference;
+
+  /// No description provided for @finDashPayerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Payer\'s number'**
+  String get finDashPayerPhone;
+
+  /// No description provided for @finDashConversion.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversion'**
+  String get finDashConversion;
+
+  /// No description provided for @finDashConversionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'fees in {currency}, at \$1 = {rate} FC'**
+  String finDashConversionValue(String currency, String rate);
+
+  /// No description provided for @finDashAllocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Split by fee'**
+  String get finDashAllocations;
+
+  /// No description provided for @finDashAllocationsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Split by fee · {currency}'**
+  String finDashAllocationsIn(String currency);
+
+  /// No description provided for @finDashChangeGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Change given'**
+  String get finDashChangeGiven;
+
+  /// No description provided for @finDashPartialOn.
+  ///
+  /// In en, this message translates to:
+  /// **'part payment · of {total}'**
+  String finDashPartialOn(String total);
+
+  /// No description provided for @finDashSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'paid'**
+  String get finDashSettled;
+
+  /// No description provided for @finDashPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'part payment'**
+  String get finDashPartial;
+
+  /// No description provided for @finDashErrorQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'A mistake in this payment?'**
+  String get finDashErrorQuestion;
+
+  /// No description provided for @finDashErrorExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment is never edited or deleted: it is cancelled, and a new one takes its place. Works offline.'**
+  String get finDashErrorExplain;
+
+  /// No description provided for @finDashCancelPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the payment'**
+  String get finDashCancelPayment;
+
+  /// No description provided for @finDashCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get finDashCorrect;
+
+  /// No description provided for @finDashSyncToCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync the tablet to correct this receipt.'**
+  String get finDashSyncToCorrect;
+
+  /// No description provided for @finDashPrintA4.
+  ///
+  /// In en, this message translates to:
+  /// **'A4 receipt'**
+  String get finDashPrintA4;
+
+  /// No description provided for @finDashPrintTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the ticket'**
+  String get finDashPrintTicket;
+
+  /// No description provided for @finDashTicketCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket (cancelled)'**
+  String get finDashTicketCancelled;
+
+  /// No description provided for @finDashWhyCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Why cancel this payment?'**
+  String get finDashWhyCancel;
+
+  /// No description provided for @finDashWhatIsWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong?'**
+  String get finDashWhatIsWrong;
+
+  /// No description provided for @finDashReasonDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the reason'**
+  String get finDashReasonDetail;
+
+  /// No description provided for @finDashReasonDetailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. the parent paid for another child'**
+  String get finDashReasonDetailHint;
+
+  /// No description provided for @finDashReasonDetailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the reason to continue.'**
+  String get finDashReasonDetailRequired;
+
+  /// No description provided for @finDashCancelEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount leaves the till and the student\'s account is credited back. The cancellation shows on the dashboard (Cancelled receipts).'**
+  String get finDashCancelEffect;
+
+  /// No description provided for @finDashCancelEffectMm.
+  ///
+  /// In en, this message translates to:
+  /// **'The student\'s account is credited back; the till is not touched, the money is on the mobile money account.'**
+  String get finDashCancelEffectMm;
+
+  /// No description provided for @finDashCorrectEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'The collection screen opens on this payment. It is cancelled and replaced once you confirm the right one.'**
+  String get finDashCorrectEffect;
+
+  /// No description provided for @finDashBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get finDashBack;
+
+  /// No description provided for @finDashCancelAndRetype.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel and re-enter'**
+  String get finDashCancelAndRetype;
+
+  /// No description provided for @finDashSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get finDashSaving;
+
+  /// No description provided for @finDashCancelledDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment cancelled'**
+  String get finDashCancelledDone;
+
+  /// No description provided for @finDashCancelledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment cancelled on {date} at {time}'**
+  String finDashCancelledOn(String date, String time);
+
+  /// No description provided for @finDashCancelledBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {name}'**
+  String finDashCancelledBy(String name);
+
+  /// No description provided for @finDashCancelledReason.
+  ///
+  /// In en, this message translates to:
+  /// **'reason: \"{reason}\"'**
+  String finDashCancelledReason(String reason);
+
+  /// No description provided for @finDashCancelledWithoutReason.
+  ///
+  /// In en, this message translates to:
+  /// **'no reason'**
+  String get finDashCancelledWithoutReason;
+
+  /// No description provided for @finDashNoLongerCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'It is no longer counted in the till or in the student\'s account.'**
+  String get finDashNoLongerCounted;
+
+  /// No description provided for @finDashDelaySameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'the same day'**
+  String get finDashDelaySameDay;
+
+  /// No description provided for @finDashDelayDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day later} other{{count} days later}}'**
+  String finDashDelayDays(int count);
+
+  /// No description provided for @finReceiptConversionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'fees in {currency} · 1 \$ = {rate} FC'**
+  String finReceiptConversionValue(String currency, String rate);
+
+  /// No description provided for @finReceiptPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment receipt'**
+  String get finReceiptPreviewTitle;
+
+  /// No description provided for @finReceiptOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get finReceiptOriginal;
+
+  /// No description provided for @finReceiptDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get finReceiptDuplicate;
+
+  /// No description provided for @finReceiptNumberOf.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {number} · {name}'**
+  String finReceiptNumberOf(String number, String name);
+
+  /// No description provided for @finReceiptFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get finReceiptFormat;
+
+  /// No description provided for @finReceiptTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'80 mm ticket'**
+  String get finReceiptTicket;
+
+  /// No description provided for @finReceiptTicketHint.
+  ///
+  /// In en, this message translates to:
+  /// **'till printer'**
+  String get finReceiptTicketHint;
+
+  /// No description provided for @finReceiptSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'A4 page'**
+  String get finReceiptSheet;
+
+  /// No description provided for @finReceiptSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'office printer'**
+  String get finReceiptSheetHint;
+
+  /// No description provided for @finReceiptCopiesParent.
+  ///
+  /// In en, this message translates to:
+  /// **'parent'**
+  String get finReceiptCopiesParent;
+
+  /// No description provided for @finReceiptCopiesSame.
+  ///
+  /// In en, this message translates to:
+  /// **'identical'**
+  String get finReceiptCopiesSame;
+
+  /// No description provided for @finReceiptContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get finReceiptContent;
+
+  /// No description provided for @finReceiptBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get finReceiptBalance;
+
+  /// No description provided for @finReceiptBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'per fee, after this payment'**
+  String get finReceiptBalanceHint;
+
+  /// No description provided for @finReceiptHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest payments'**
+  String get finReceiptHistory;
+
+  /// No description provided for @finReceiptHistoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'the student\'s, this year'**
+  String get finReceiptHistoryHint;
+
+  /// No description provided for @finReceiptNoteOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Never printed: this print will be the **original**. Later ones will be marked DUPLICATE.'**
+  String get finReceiptNoteOriginal;
+
+  /// No description provided for @finReceiptNoteDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already printed: this print will be marked **DUPLICATE**.'**
+  String get finReceiptNoteDuplicate;
+
+  /// No description provided for @finReceiptZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get finReceiptZoomIn;
+
+  /// No description provided for @finReceiptZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get finReceiptZoomOut;
+
+  /// No description provided for @finReceiptZoomValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String finReceiptZoomValue(int percent);
+
+  /// No description provided for @finReceiptZoomFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit'**
+  String get finReceiptZoomFit;
+
+  /// No description provided for @finReceiptDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download PDF'**
+  String get finReceiptDownload;
+
+  /// No description provided for @finReceiptDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved: {file}'**
+  String finReceiptDownloaded(String file);
+
+  /// No description provided for @finReceiptPrinting.
+  ///
+  /// In en, this message translates to:
+  /// **'Printing…'**
+  String get finReceiptPrinting;
+
+  /// No description provided for @finReceiptOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get finReceiptOptions;
+
+  /// No description provided for @finReceiptCancelledPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation ticket'**
+  String get finReceiptCancelledPreviewTitle;
+
+  /// No description provided for @finReaderDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF document'**
+  String get finReaderDocument;
+
+  /// No description provided for @finReceiptPaperA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket preview {number}'**
+  String finReceiptPaperA11y(String number);
+
+  /// No description provided for @finDashCancelQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation saved on the tablet: it will go at the next sync.'**
+  String get finDashCancelQueued;
+
+  /// No description provided for @finDashCancelFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The cancellation could not be saved: {message}'**
+  String finDashCancelFailed(String message);
+
+  /// No description provided for @finDashClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get finDashClose;
+
+  /// No description provided for @finDashReasonWrongAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong amount'**
+  String get finDashReasonWrongAmount;
+
+  /// No description provided for @finDashReasonWrongStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong student selected'**
+  String get finDashReasonWrongStudent;
+
+  /// No description provided for @finDashReasonWrongAllocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong fee'**
+  String get finDashReasonWrongAllocation;
+
+  /// No description provided for @finDashReasonWrongCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong currency'**
+  String get finDashReasonWrongCurrency;
+
+  /// No description provided for @finDashReasonDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered twice'**
+  String get finDashReasonDuplicate;
+
+  /// No description provided for @finDashReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get finDashReasonOther;
+
+  /// No description provided for @finDashReasonsA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Reasons'**
+  String get finDashReasonsA11y;
+
+  /// No description provided for @finDashJournalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 receipt · {amounts}} other{{n} receipts · {amounts}}}'**
+  String finDashJournalSubtitle(int count, String n, String amounts);
+
+  /// Total des lignes retenues par le filtre (avenant C11) : en « tous », annulées comprises.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, valid{valid: {amounts}} cancelled{cancelled: {amounts}} other{total, cancelled included: {amounts}}}'**
+  String finDashJournalTotals(String status, String amounts);
+
+  /// No description provided for @finDashJournalRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} receipts'**
+  String finDashJournalRange(String from, String to, String total);
+
+  /// No description provided for @finDashConverted.
+  ///
+  /// In en, this message translates to:
+  /// **'converted · rate {rate}'**
+  String finDashConverted(String rate);
 
   /// No description provided for @treasuryConfigTitle.
   ///
@@ -41067,6 +44832,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Instalments up to date'**
   String get ticketExigibleNoneLabel;
+
+  /// No description provided for @ticketChangeGivenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change given'**
+  String get ticketChangeGivenLabel;
+
+  /// No description provided for @ticketMethodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Method:'**
+  String get ticketMethodLabel;
+
+  /// No description provided for @ticketMobileMoneyMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile money'**
+  String get ticketMobileMoneyMethod;
+
+  /// No description provided for @ticketOperatorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator:'**
+  String get ticketOperatorLabel;
+
+  /// No description provided for @ticketOperatorReferenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction ref.:'**
+  String get ticketOperatorReferenceLabel;
+
+  /// No description provided for @ticketAllocationsInLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown · {currency}'**
+  String ticketAllocationsInLabel(String currency);
 
   /// No description provided for @tabletEnrollmentTitle.
   ///

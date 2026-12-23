@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/features/finance/presentation/helpers/student_charge_grouping.dart';
-import 'package:school_app_flutter/features/finance/presentation/helpers/charge_cascade_allocation.dart';
+import 'package:school_app_flutter/features/finance/domain/rules/charge_cascade_allocation.dart';
 import 'package:school_app_flutter/features/finance/presentation/helpers/facturation_charge_entry.dart';
 import 'package:school_app_flutter/features/finance/presentation/utils/facturation_collect_payment_utils.dart';
 

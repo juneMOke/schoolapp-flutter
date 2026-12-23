@@ -4178,6 +4178,858 @@ class AppLocalizationsFr extends AppLocalizations {
   String get studentChargeFeeCodeFallback => 'Frais scolaire';
 
   @override
+  String get finBillSubMenu => 'Encaissement';
+
+  @override
+  String finBillOvertitle(String year) {
+    return 'Finances · encaissement · $year';
+  }
+
+  @override
+  String get finBillTitle => 'Encaisser un parent';
+
+  @override
+  String get finBillSubtitle =>
+      'Choisissez le cycle puis la classe, ou tapez directement le nom de l’élève.';
+
+  @override
+  String finBillToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reçus',
+      one: '1 reçu',
+      zero: '0 reçu',
+    );
+    return 'Encaissé aujourd’hui · $_temp0';
+  }
+
+  @override
+  String get finBillCycleLabel => '1 · Cycle';
+
+  @override
+  String get finBillAllCycles => 'Tous les cycles';
+
+  @override
+  String get finBillLevelLabel => '2 · Classe';
+
+  @override
+  String get finBillLevelNeedsCycle => 'Choisissez un cycle';
+
+  @override
+  String get finBillWholeLevel => 'Toute la classe…';
+
+  @override
+  String get finBillStudentLabel => '3 · Élève';
+
+  @override
+  String get finBillAssistedSchool => 'saisie assistée';
+
+  @override
+  String get finBillAssistedCycle => 'saisie assistée dans le cycle';
+
+  @override
+  String get finBillAssistedLevel => 'saisie assistée dans la classe';
+
+  @override
+  String get finBillStudentHint => 'Nom, post-nom ou prénom de l’élève';
+
+  @override
+  String finBillSuggestHead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves trouvés',
+      one: '1 élève trouvé',
+    );
+    return '$_temp0 · ↑ ↓ pour choisir, Entrée pour ouvrir';
+  }
+
+  @override
+  String get finBillSuggestOpen => 'Ouvrir';
+
+  @override
+  String get finBillClearSearch => 'Effacer la recherche';
+
+  @override
+  String get finBillStartTitle => 'Quel élève encaissez-vous ?';
+
+  @override
+  String get finBillStartHint =>
+      'Commencez par le cycle, ou tapez directement le nom de l’élève.';
+
+  @override
+  String finBillClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes',
+      one: '1 classe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finBillStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: 'Aucun élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finBillLevelsTitle(String cycle) {
+    return 'Quelle classe en $cycle ?';
+  }
+
+  @override
+  String get finBillLevelsHint =>
+      'Ouvrez la classe de l’élève, ou tapez son nom.';
+
+  @override
+  String get finBillBackToCycles => 'Cycles';
+
+  @override
+  String finBillListTitle(String students, String scope) {
+    return '$students · $scope';
+  }
+
+  @override
+  String get finBillColStudent => 'Élève';
+
+  @override
+  String get finBillColLevel => 'Classe';
+
+  @override
+  String get finBillColPaid => 'Déjà payé';
+
+  @override
+  String get finBillColRemaining => 'Reste à payer';
+
+  @override
+  String get finBillNothingToPay => 'Rien à payer';
+
+  @override
+  String finBillOpenAccount(String name) {
+    return 'Ouvrir le compte de $name';
+  }
+
+  @override
+  String finBillRemoveFilter(String label) {
+    return 'Retirer le filtre $label';
+  }
+
+  @override
+  String finBillRange(String from, String to, String total) {
+    return '$from–$to sur $total élèves';
+  }
+
+  @override
+  String get finBillEmptyTitle => 'Aucun élève ne correspond';
+
+  @override
+  String get finBillEmptyHint =>
+      'Vérifiez l’orthographe : nom, post-nom ou prénom.';
+
+  @override
+  String get finBillEmptyInScope =>
+      'Personne de ce nom ici. Cherchez dans toute l’école ?';
+
+  @override
+  String get finBillSearchWholeSchool => 'Chercher dans toute l’école';
+
+  @override
+  String get finBillLoading => 'Chargement des élèves';
+
+  @override
+  String get finBillErrorTitle => 'Les élèves n’ont pas pu être lus';
+
+  @override
+  String get finBillErrorBody =>
+      'La lecture des élèves de la tablette a échoué. Réessayez ; si cela se reproduit, signalez le code ci-dessous.';
+
+  @override
+  String get finBillRetry => 'Réessayer';
+
+  @override
+  String finBillAccountOvertitle(String level) {
+    return 'Compte élève · $level';
+  }
+
+  @override
+  String get finBillAccountCall => 'Appeler';
+
+  @override
+  String get finBillAccountCost => 'Coût de l’année';
+
+  @override
+  String get finBillAccountCostDetail => 'tous les frais de l’élève';
+
+  @override
+  String get finBillAccountPaid => 'Déjà payé';
+
+  @override
+  String finBillAccountPaidPercent(int percent) {
+    return '$percent % du total';
+  }
+
+  @override
+  String get finBillAccountRemaining => 'Reste à payer';
+
+  @override
+  String get finBillAccountRemainingDetail => 'jusqu’à la fin de l’année';
+
+  @override
+  String get finBillAccountCollect => 'Encaisser un paiement';
+
+  @override
+  String get finBillAccountStatement => 'Relevé de compte';
+
+  @override
+  String get finBillAccountBack => 'Retour à la liste';
+
+  @override
+  String finBillAccountWhere(String name) {
+    return 'Où en est $name ?';
+  }
+
+  @override
+  String finBillAccountLateCount(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paiements en retard',
+      one: '1 paiement en retard',
+    );
+    return '$name a $_temp0.';
+  }
+
+  @override
+  String get finBillAccountDueNowLabel => 'À régler maintenant : ';
+
+  @override
+  String get finBillAccountDueNowTail =>
+      '. Voici ce qui était attendu et n’est pas encore payé.';
+
+  @override
+  String finBillAccountLateSince(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'depuis $days jours',
+      one: 'depuis 1 jour',
+      zero: 'aujourd’hui',
+    );
+    return 'Attendue le $date · $_temp0';
+  }
+
+  @override
+  String get finBillAccountCollectLate => 'Encaisser ces retards';
+
+  @override
+  String get finBillAccountUpcoming => 'Ensuite, les prochaines échéances';
+
+  @override
+  String finBillAccountUpcomingWhen(String date, String when) {
+    return 'Le $date · $when';
+  }
+
+  @override
+  String get finBillAccountNoLate =>
+      'Toutes les échéances passées sont réglées.';
+
+  @override
+  String get finBillAccountSettled =>
+      'Plus rien à encaisser pour cet élève : tous les frais de l’année sont réglés. Merci au parent !';
+
+  @override
+  String get finBillAccountNoFees =>
+      'Aucun frais n’est encore facturé à cet élève pour l’année.';
+
+  @override
+  String get finBillAccountFees => 'Frais de l’élève';
+
+  @override
+  String finBillAccountFeesHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count frais',
+      one: '1 frais',
+    );
+    return 'Ce que coûte chaque frais, ce qui est payé, ce qui reste · $_temp0';
+  }
+
+  @override
+  String get finBillAccountFeeCost => 'Coût';
+
+  @override
+  String get finBillAccountFeePaid => 'Payé';
+
+  @override
+  String get finBillAccountFeeLeft => 'Reste';
+
+  @override
+  String get finBillAccountSingleDue => 'Échéance';
+
+  @override
+  String finBillAccountInstallment(int rank) {
+    return 'Tranche $rank';
+  }
+
+  @override
+  String get finBillAccountStatePaid => 'Payée';
+
+  @override
+  String get finBillAccountStatePartial => 'Acompte';
+
+  @override
+  String finBillAccountAlreadyPaid(String amount) {
+    return '$amount déjà versés';
+  }
+
+  @override
+  String finBillAccountStatePartialOf(String amount) {
+    return 'Payée en partie · $amount';
+  }
+
+  @override
+  String finBillAccountAnd(String first, String second) {
+    return '$first et $second';
+  }
+
+  @override
+  String get finBillAccountStateToSettle => 'À régler';
+
+  @override
+  String get finBillAccountStateUpcoming => 'À venir';
+
+  @override
+  String get finBillAccountFeeSettled => 'Soldé';
+
+  @override
+  String get finBillAccountFeeOpen => 'Voir les versements de ce frais';
+
+  @override
+  String get finBillAccountPayments => 'Derniers paiements';
+
+  @override
+  String finBillAccountPaymentsHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reçus',
+      one: '1 reçu',
+    );
+    return '$_temp0 · du plus récent au plus ancien';
+  }
+
+  @override
+  String get finBillAccountNoPayments =>
+      'Aucun paiement enregistré pour cet élève. Le premier reçu apparaîtra ici.';
+
+  @override
+  String get finBillAccountToday => 'Aujourd’hui';
+
+  @override
+  String finBillAccountReceipt(String number) {
+    return 'Reçu $number';
+  }
+
+  @override
+  String get finBillAccountReceiptPending => 'Reçu en attente de numéro';
+
+  @override
+  String finBillAccountPaidBy(String name) {
+    return 'payé par $name';
+  }
+
+  @override
+  String finBillAccountCollectedBy(String name) {
+    return 'encaissé par $name';
+  }
+
+  @override
+  String finBillAccountLineSettled(String fee) {
+    return '$fee · soldé';
+  }
+
+  @override
+  String finBillAccountLinePartial(String fee) {
+    return '$fee · acompte';
+  }
+
+  @override
+  String get finBillAccountCancelled => 'Annulé';
+
+  @override
+  String get finBillAccountOpenReceipt => 'Ouvrir le reçu';
+
+  @override
+  String get finBillAccountErrorTitle => 'Le compte ne s’ouvre pas';
+
+  @override
+  String get finBillAccountNotEnrolled =>
+      'Cet élève n’est pas inscrit sur l’année affichée.';
+
+  @override
+  String finBillAccountInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'dans $days jours',
+      one: 'demain',
+      zero: 'aujourd’hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finBillAccountInMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'dans $months mois',
+      one: 'dans 1 mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finBillAccountNoDueDate => 'sans échéance';
+
+  @override
+  String finBillAccountPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String finBillAccountMonthAbbr(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String finBillAccountWeekdayLong(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String finBillAccountClock(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.Hm(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String finCollectAlreadyPaid(String amount) {
+    return '$amount déjà versés';
+  }
+
+  @override
+  String finCollectDoneSub(String amount, String number) {
+    return '$amount · reçu $number';
+  }
+
+  @override
+  String finCollectDoneReceipt(String number, String time) {
+    return 'Reçu $number · $time';
+  }
+
+  @override
+  String finCollectDonePending(String receipt, String time) {
+    return '$receipt · $time';
+  }
+
+  @override
+  String get finCollectBackToAccount => 'Retour au compte';
+
+  @override
+  String get finCollectGivenOpen => 'Calculer la monnaie à rendre';
+
+  @override
+  String finCollectShortInstallment(int rank) {
+    return 'T$rank';
+  }
+
+  @override
+  String finCorrectRate(String level, String day, String rate) {
+    return '$level · taux du $day : 1 \$ = $rate FC';
+  }
+
+  @override
+  String finCorrectReceivedOn(String day, String time) {
+    return 'Reçu le $day à $time';
+  }
+
+  @override
+  String finCorrectMotive(String reason) {
+    return 'Motif : $reason';
+  }
+
+  @override
+  String get finCorrectChooseStudent =>
+      'Choisissez l’élève à qui revient ce versement';
+
+  @override
+  String get finCorrectAmount => 'Espèces du versement corrigé';
+
+  @override
+  String get finCorrectFailed =>
+      'La correction n’a pas été enregistrée. Le versement d’origine n’a pas changé.';
+
+  @override
+  String get finCorrectOriginMissing =>
+      'Ce versement ne se ressaisit pas depuis cette tablette. Il n’a pas été annulé.';
+
+  @override
+  String get finCorrectInProgress => 'Correction en cours';
+
+  @override
+  String get finCorrectAbandonTitle => 'Abandonner cette correction ?';
+
+  @override
+  String get finCorrectAbandonBody =>
+      'Vos changements seront perdus. Le versement d’origine reste valable : rien n’a été annulé.';
+
+  @override
+  String get finCorrectAbandonStay => 'Continuer la correction';
+
+  @override
+  String get finCorrectClose => 'Fermer la correction';
+
+  @override
+  String get finCorrectBalanceChanged =>
+      'Le reste à payer vient de changer : un versement est sans doute arrivé d’un autre poste. Rien n’a été annulé, vérifiez les montants.';
+
+  @override
+  String get finCollectOvertitle => 'Encaisser un paiement · espèces';
+
+  @override
+  String finCollectRate(String level, String rate) {
+    return '$level · taux du jour 1 \$ = $rate FC';
+  }
+
+  @override
+  String finCollectNoRate(String level) {
+    return '$level · pas de taux du jour : chaque frais se paie dans sa devise';
+  }
+
+  @override
+  String get finCollectClose => 'Fermer l’encaissement';
+
+  @override
+  String get finCollectCrumb => 'Encaisser';
+
+  @override
+  String get finCollectStep1Title => 'Que paie le parent ?';
+
+  @override
+  String get finCollectStep1Hint =>
+      'Cochez les frais, puis dites pour chacun s’il paie en dollars ou en francs.';
+
+  @override
+  String get finCollectDueGroup => 'À régler maintenant';
+
+  @override
+  String get finCollectUpcomingGroup => 'Prochaines échéances';
+
+  @override
+  String get finCollectCheckAll => 'Tout cocher';
+
+  @override
+  String get finCollectUncheckAll => 'Tout décocher';
+
+  @override
+  String finCollectDueOn(String date) {
+    return 'Échue le $date';
+  }
+
+  @override
+  String finCollectDueAt(String date, String until) {
+    return 'Échéance $date · $until';
+  }
+
+  @override
+  String get finCollectSettledWhole => 'réglé en entier';
+
+  @override
+  String get finCollectDeposit => 'acompte';
+
+  @override
+  String finCollectOutOf(String amount) {
+    return 'sur $amount';
+  }
+
+  @override
+  String get finCollectSplitTitle =>
+      'Réparti sur les tranches, la plus ancienne d’abord';
+
+  @override
+  String finCollectSplitLeft(String amount) {
+    return 'reste $amount';
+  }
+
+  @override
+  String get finCollectRemaining => 'reste à payer';
+
+  @override
+  String get finCollectPaysIn => 'Il paie en';
+
+  @override
+  String get finCollectDollars => '\$ · Dollars';
+
+  @override
+  String get finCollectFrancs => 'FC · Francs';
+
+  @override
+  String get finCollectConverted => 'converti';
+
+  @override
+  String get finCollectAmountPaid => 'Montant versé';
+
+  @override
+  String finCollectAll(String amount) {
+    return 'Tout : $amount';
+  }
+
+  @override
+  String get finCollectAllShort => 'Tout';
+
+  @override
+  String get finCollectValueUsd => 'Valeur à régler en dollars';
+
+  @override
+  String get finCollectValueCdf => 'Valeur à régler en francs';
+
+  @override
+  String get finCollectGivesCdf => 'Le parent donne en francs';
+
+  @override
+  String get finCollectGivesUsd => 'Le parent donne en dollars';
+
+  @override
+  String finCollectFormula(String from, String rate, String to) {
+    return '$from × $rate = $to';
+  }
+
+  @override
+  String finCollectFormulaChange(
+    String due,
+    String rate,
+    String given,
+    String change,
+  ) {
+    return '$due ÷ $rate → $given · à rendre $change';
+  }
+
+  @override
+  String get finCollectSwap => 'Saisir l’autre montant';
+
+  @override
+  String get finCollectStep2Title => 'Qui paie ?';
+
+  @override
+  String get finCollectStep2Hint => 'Facultatif : le nom imprimé sur le reçu.';
+
+  @override
+  String get finCollectNoPayer => 'Aucun payeur · facultatif';
+
+  @override
+  String get finCollectNewPayer => 'Nouveau payeur';
+
+  @override
+  String finCollectPaidBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versements',
+      one: '1 versement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finCollectPayerLastName => 'Nom';
+
+  @override
+  String get finCollectPayerMiddleName => 'Post-nom';
+
+  @override
+  String get finCollectPayerFirstName => 'Prénom';
+
+  @override
+  String get finCollectPayerPhone => 'Téléphone';
+
+  @override
+  String get finCollectPayerLink => 'Lien avec l’élève';
+
+  @override
+  String get finCollectLinkUncle => 'Oncle / tante';
+
+  @override
+  String get finCollectLinkSibling => 'Frère / sœur';
+
+  @override
+  String get finCollectPayerSave => 'Choisir ce payeur';
+
+  @override
+  String get finCollectPayerRequired => 'Nom, prénom et téléphone sont requis.';
+
+  @override
+  String get finCollectSummary => 'Récapitulatif';
+
+  @override
+  String get finCollectToReceive => 'À recevoir';
+
+  @override
+  String get finCollectToGiveBack => 'À rendre au parent';
+
+  @override
+  String get finCollectSubmit => 'Encaisser';
+
+  @override
+  String finCollectSubmitAmount(String amount) {
+    return 'Encaisser $amount';
+  }
+
+  @override
+  String get finCollectNeedOne => 'Cochez au moins un frais';
+
+  @override
+  String get finCollectBadAmount =>
+      'Un montant est vide ou dépasse ce qui reste';
+
+  @override
+  String get finCollectConfirmOvertitle => 'Vérifiez avant d’encaisser';
+
+  @override
+  String get finCollectConfirmTitle => 'Confirmer l’encaissement';
+
+  @override
+  String get finCollectSettledFees => 'Frais réglés';
+
+  @override
+  String get finCollectSettled => 'soldée';
+
+  @override
+  String finCollectPartLeft(String amount) {
+    return 'acompte · reste $amount';
+  }
+
+  @override
+  String get finCollectCashToReceive => 'Espèces à recevoir';
+
+  @override
+  String get finCollectInDollars => 'En dollars';
+
+  @override
+  String get finCollectInFrancs => 'En francs';
+
+  @override
+  String get finCollectEdit => 'Modifier';
+
+  @override
+  String get finCollectDone => 'Paiement encaissé';
+
+  @override
+  String get finCollectInProgress => 'Encaissement en cours';
+
+  @override
+  String get finCollectAbandonTitle => 'Abandonner cet encaissement ?';
+
+  @override
+  String get finCollectAbandonBody =>
+      'Les frais cochés et les montants saisis seront perdus. Rien n’a été encaissé.';
+
+  @override
+  String get finCollectAbandonStay => 'Continuer l’encaissement';
+
+  @override
+  String get finCollectAbandonLeave => 'Abandonner';
+
+  @override
+  String get finCollectNothing =>
+      'Rien à encaisser : tous les frais sont soldés.';
+
+  @override
+  String get finCollectBalanceChanged =>
+      'Le reste à payer vient de changer : un versement est sans doute arrivé d’un autre poste. Rien n’a été encaissé, vérifiez les montants.';
+
+  @override
+  String get finDashCorrectNotCash =>
+      'Ce versement n’est pas en espèces : il ne se ressaisit pas d’ici. Annulez-le, puis encaissez de nouveau.';
+
+  @override
+  String finDashKeptFigures(String date) {
+    return 'Relecture impossible : ces chiffres datent du $date.';
+  }
+
+  @override
+  String finBillAccountRefundTitle(String amount) {
+    return 'Remboursement à faire : $amount';
+  }
+
+  @override
+  String get finBillAccountRefundBody =>
+      'Un frais a baissé alors qu’il était déjà payé. Cette somme reste à rendre au parent.';
+
+  @override
+  String get finFeesNotReread =>
+      'Le barème affiché n’a pas pu être relu : il se mettra à jour à la prochaine synchronisation.';
+
+  @override
+  String get finCollectFailed =>
+      'L’encaissement n’a pas été enregistré. Rien n’a été encaissé.';
+
+  @override
+  String get finCollectGiven => 'Argent donné';
+
+  @override
+  String get finCollectChangeDue => 'Monnaie à rendre';
+
+  @override
+  String finCollectGivenShort(String amount) {
+    return 'Il manque $amount';
+  }
+
+  @override
+  String get finBillFeeSheetNone =>
+      'Aucun versement sur ce frais pour l’instant.';
+
+  @override
+  String get finBillFeeSheetCollect => 'Encaisser ce frais';
+
+  @override
+  String get finBillFeeSheetClose => 'Fermer';
+
+  @override
+  String get finBillStatementConfirmTitle => 'Émettre le relevé de compte ?';
+
+  @override
+  String get finBillStatementConfirmBody =>
+      'Chaque relevé reçoit un numéro : n’en émettez qu’un par demande du parent.';
+
+  @override
+  String get finBillStatementConfirmAction => 'Émettre le relevé';
+
+  @override
+  String get finBillStatementOffline =>
+      'Le relevé s’émet en ligne : reconnectez la tablette.';
+
+  @override
   String get facturationSearchTitle => 'Rechercher les élèves';
 
   @override
@@ -5381,6 +6233,658 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String facturationCreatePaymentChargeRemaining(String amount) {
     return 'Restant $amount';
+  }
+
+  @override
+  String get finFeesSubMenu => 'Frais et échéances';
+
+  @override
+  String finFeesOvertitle(String year) {
+    return 'Finances · année scolaire $year';
+  }
+
+  @override
+  String get finFeesTitle => 'Frais et échéances';
+
+  @override
+  String get finFeesSubtitle =>
+      'Ce que coûte une classe sur l\'année, et quand chaque tranche doit être payée.';
+
+  @override
+  String get finFeesViewByClass => 'Par classe';
+
+  @override
+  String get finFeesViewGrid => 'Grille de l\'école';
+
+  @override
+  String get finFeesViewsA11y => 'Vue du barème';
+
+  @override
+  String get finFeesGridIntro =>
+      'Toutes les classes de l\'école et leurs frais. Touchez un montant pour le modifier, une case vide pour ajouter le frais à la classe.';
+
+  @override
+  String get finFeesPrintClass => 'Imprimer pour les parents';
+
+  @override
+  String get finFeesPrintGrid => 'Imprimer la grille tarifaire';
+
+  @override
+  String get finFeesNewFee => 'Nouveau frais';
+
+  @override
+  String get finFeesCycle => 'Cycle';
+
+  @override
+  String get finFeesClass => 'Classe';
+
+  @override
+  String get finFeesNeedsNetwork =>
+      'Réseau requis : le barème s\'enregistre en ligne.';
+
+  @override
+  String get finFeesPrintNeedsNetwork =>
+      'Réseau requis : la pièce est composée par le serveur.';
+
+  @override
+  String get finFeesOfflineNote =>
+      'Hors ligne : dernier barème connu. Le modifier et l\'imprimer demandent le réseau.';
+
+  @override
+  String get finFeesMarkerTotal => 'Total de l\'année';
+
+  @override
+  String finFeesMarkerTotalDetail(int fees, int installments) {
+    String _temp0 = intl.Intl.pluralLogic(
+      installments,
+      locale: localeName,
+      other: '$installments échéances',
+      one: '1 échéance',
+      zero: 'aucune échéance',
+    );
+    return '$fees frais · $_temp0';
+  }
+
+  @override
+  String get finFeesMarkerEnrollment => 'À payer à l\'inscription';
+
+  @override
+  String get finFeesMarkerEnrollmentDetail => 'avant l\'entrée en classe';
+
+  @override
+  String finFeesMarkerDue(String date) {
+    return 'Déjà échu au $date';
+  }
+
+  @override
+  String get finFeesMarkerDueDetail => 'exigible d\'un élève à jour';
+
+  @override
+  String get finFeesMarkerNext => 'Prochaine échéance';
+
+  @override
+  String finFeesMarkerNextDetail(String fee, int rank, String amount) {
+    return '$fee · tranche $rank · $amount';
+  }
+
+  @override
+  String get finFeesYearOver => 'année terminée';
+
+  @override
+  String finFeesMarkerA11y(String label, String value, String detail) {
+    return '$label : $value. $detail. Toucher pour retrouver le frais.';
+  }
+
+  @override
+  String finFeesPanelTitle(String level) {
+    return 'Frais · $level';
+  }
+
+  @override
+  String get finFeesPanelSubtitle =>
+      'Chaque frais et son découpage en échéances';
+
+  @override
+  String get finFeesCurrencyUsd => 'dollars';
+
+  @override
+  String get finFeesCurrencyCdf => 'francs';
+
+  @override
+  String get finFeesOnce => 'en une fois';
+
+  @override
+  String finFeesInstallmentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count échéances',
+      one: '1 échéance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finFeesDuePill => 'échu';
+
+  @override
+  String get finFeesYearTotal => 'Total de l\'année';
+
+  @override
+  String get finFeesEmptyTitle => 'Aucun frais pour cette classe';
+
+  @override
+  String get finFeesEmptyMessage => 'Créez le premier frais et son échéancier.';
+
+  @override
+  String finFeesEditFeeA11y(String fee) {
+    return 'Modifier $fee';
+  }
+
+  @override
+  String finFeesFoldA11y(String fee) {
+    return 'Replier ou déplier $fee';
+  }
+
+  @override
+  String finFeesPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get finFeesScheduleTitle => 'Échéancier de l\'année';
+
+  @override
+  String get finFeesScheduleSubtitle =>
+      'Touchez une échéance pour retrouver son frais';
+
+  @override
+  String finFeesScheduleHover(String fee) {
+    return 'Survol : « $fee »';
+  }
+
+  @override
+  String get finFeesFilterAll => 'Toutes';
+
+  @override
+  String get finFeesFilterDue => 'Échues';
+
+  @override
+  String get finFeesFilterUpcoming => 'À venir';
+
+  @override
+  String finFeesCumulative(String amount) {
+    return 'cumul : $amount';
+  }
+
+  @override
+  String get finFeesNextPill => 'prochaine échéance';
+
+  @override
+  String finFeesInstallmentOf(int index, int count) {
+    return 'Échéance $index sur $count';
+  }
+
+  @override
+  String get finFeesSinglePayment => 'Paiement unique';
+
+  @override
+  String get finFeesPayable => 'exigible';
+
+  @override
+  String get finFeesScheduleEmpty => 'Aucune échéance pour ce filtre';
+
+  @override
+  String finFeesCompareTitle(String cycle) {
+    return 'Comparer les classes · $cycle';
+  }
+
+  @override
+  String get finFeesCompareSubtitle =>
+      'Total de chaque frais par classe ; touchez une classe pour l\'afficher';
+
+  @override
+  String get finFeesCompareFee => 'Frais';
+
+  @override
+  String get finFeesCompareTotal => 'Total';
+
+  @override
+  String finFeesGridCycleMeta(int classes, int fees) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    return '$_temp0 · $fees frais';
+  }
+
+  @override
+  String get finFeesGridForCycle => 'Frais pour ce cycle';
+
+  @override
+  String finFeesGridCalendar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count échéances',
+      one: '1 échéance',
+    );
+    return 'Calendrier des échéances · $_temp0';
+  }
+
+  @override
+  String get finFeesGridClass => 'Classe';
+
+  @override
+  String finFeesGridInCurrency(String currency) {
+    return 'en $currency';
+  }
+
+  @override
+  String finFeesGridAdd(String fee, String level) {
+    return 'Ajouter $fee en $level';
+  }
+
+  @override
+  String get finFeesGridEmpty => 'Aucun frais dans ce cycle';
+
+  @override
+  String finFeesEditorNewEyebrow(String year) {
+    return 'Nouveau frais · année $year';
+  }
+
+  @override
+  String finFeesEditorEditEyebrow(String level) {
+    return 'Modifier le frais · $level';
+  }
+
+  @override
+  String finFeesEditorAddEyebrow(String level) {
+    return 'Ajouter le frais · $level';
+  }
+
+  @override
+  String get finFeesEditorName => 'Nom du frais';
+
+  @override
+  String get finFeesEditorNameHint => 'Ex. Frais d\'examen d\'État';
+
+  @override
+  String finFeesEditorTotal(String symbol) {
+    return 'Montant total ($symbol)';
+  }
+
+  @override
+  String get finFeesEditorNature => 'Nature du frais';
+
+  @override
+  String get finFeesEditorCurrency => 'Devise du frais';
+
+  @override
+  String get finFeesEditorUsd => '\$ · dollars';
+
+  @override
+  String get finFeesEditorCdf => 'FC · francs';
+
+  @override
+  String finFeesEditorInstallments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tranches',
+      one: '1 tranche',
+    );
+    return 'Échéances · $_temp0';
+  }
+
+  @override
+  String get finFeesEditorSplit => 'Répartir à parts égales';
+
+  @override
+  String get finFeesEditorDueDate => 'Date d\'échéance';
+
+  @override
+  String finFeesEditorAmount(String symbol) {
+    return 'Montant ($symbol)';
+  }
+
+  @override
+  String get finFeesEditorAddInstallment => 'Ajouter une échéance';
+
+  @override
+  String finFeesEditorRemoveInstallment(int index) {
+    return 'Retirer l\'échéance $index';
+  }
+
+  @override
+  String get finFeesEditorTotalFirst => 'Saisissez d\'abord le total';
+
+  @override
+  String finFeesEditorRemaining(String amount) {
+    return 'Il reste $amount';
+  }
+
+  @override
+  String finFeesEditorExceeded(String amount) {
+    return 'Dépassement de $amount';
+  }
+
+  @override
+  String finFeesEditorBalanced(String amount) {
+    return '✓ Échéances = total ($amount)';
+  }
+
+  @override
+  String get finFeesEditorLevels => 'Pour quels niveaux ?';
+
+  @override
+  String finFeesEditorLevelCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count niveaux',
+      one: '1 niveau',
+      zero: 'aucun niveau',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finFeesEditorClasses => 'Classes';
+
+  @override
+  String get finFeesEditorClassesHint => 'Choisir une ou plusieurs classes';
+
+  @override
+  String get finFeesEditorCycleHint =>
+      'Changez de cycle pour ajouter des classes d\'un autre cycle : la sélection est conservée.';
+
+  @override
+  String finFeesEditorRemoveLevel(String level) {
+    return 'Retirer $level';
+  }
+
+  @override
+  String get finFeesEditorScope => 'Appliquer la modification à';
+
+  @override
+  String get finFeesEditorScopeIdentity =>
+      'Le nom, la nature et la devise valent pour toutes les classes de ce frais ; ce choix ne règle que l\'échéancier.';
+
+  @override
+  String finFeesEditorScopeLevel(String level) {
+    return '$level seulement';
+  }
+
+  @override
+  String finFeesEditorScopeCycle(String cycle, int count) {
+    return 'Toutes les classes du $cycle ($count)';
+  }
+
+  @override
+  String get finFeesEditorRetro =>
+      'La modification vaut aussi pour les élèves déjà inscrits : leurs montants changent.';
+
+  @override
+  String get finFeesEditorRetroNew =>
+      'Les élèves déjà inscrits sur les niveaux choisis seront facturés de ce frais dès l\'enregistrement.';
+
+  @override
+  String get finFeesEditorRetroLower =>
+      'Un montant baisse : ce qui a déjà été payé en trop passe sur la prochaine tranche ouverte de la même devise, sinon il devient un remboursement à faire.';
+
+  @override
+  String get finFeesEditorDelete => 'Supprimer ce frais';
+
+  @override
+  String finFeesEditorDeleteTitle(String fee, String level) {
+    return 'Supprimer « $fee » de $level ?';
+  }
+
+  @override
+  String get finFeesEditorDeleteMessage =>
+      'Les paiements déjà reçus pour ce frais restent dans la caisse.';
+
+  @override
+  String get finFeesEditorDeleteRetro =>
+      'Les tranches pas encore payées sont retirées des élèves ; un acompte déjà versé passe sur la prochaine tranche ouverte de la même devise, sinon il devient un remboursement à faire.';
+
+  @override
+  String get finFeesEditorKeep => 'Garder le frais';
+
+  @override
+  String get finFeesEditorConfirmDelete => 'Supprimer';
+
+  @override
+  String get finFeesEditorCancel => 'Annuler';
+
+  @override
+  String get finFeesEditorSave => 'Enregistrer';
+
+  @override
+  String get finFeesEditorCreate => 'Créer le frais';
+
+  @override
+  String get finFeesEditorAdd => 'Ajouter le frais';
+
+  @override
+  String get finFeesEditorClose => 'Fermer';
+
+  @override
+  String get finFeesErrName => 'Donnez un nom au frais.';
+
+  @override
+  String get finFeesErrTotal => 'Indiquez le montant total.';
+
+  @override
+  String get finFeesErrDate => 'Chaque échéance doit avoir une date.';
+
+  @override
+  String finFeesErrOutOfYear(String year) {
+    return 'Les dates doivent tomber dans l\'année $year.';
+  }
+
+  @override
+  String get finFeesErrOrder =>
+      'Les échéances doivent se suivre dans le temps.';
+
+  @override
+  String get finFeesErrAmount => 'Chaque échéance doit avoir un montant.';
+
+  @override
+  String finFeesErrSum(String sum, String total) {
+    return 'La somme des échéances ($sum) doit égaler le total ($total).';
+  }
+
+  @override
+  String get finFeesErrLevels => 'Choisissez au moins un niveau.';
+
+  @override
+  String get finFeesErrCurrencyLocked =>
+      'Ce frais a déjà été facturé : sa devise ne peut plus changer.';
+
+  @override
+  String get finFeesErrCodeLocked =>
+      'Ce frais a déjà été facturé : sa nature ne peut plus changer.';
+
+  @override
+  String get finFeesErrRanks =>
+      'Les échéances doivent être numérotées de 1 à la dernière, sans trou ni doublon.';
+
+  @override
+  String get finFeesErrYearRequired =>
+      'L\'année scolaire du frais manque. Fermez la fenêtre, puis recommencez.';
+
+  @override
+  String get finFeesErrUnknownLevel =>
+      'Une des classes choisies n\'existe plus sur le serveur. Synchronisez, puis recommencez.';
+
+  @override
+  String get finFeesErrDuplicateLevel =>
+      'Une classe est choisie deux fois. Retirez le doublon.';
+
+  @override
+  String get finFeesErrNetwork =>
+      'Pas de réseau : la saisie est conservée. Réessayez une fois connecté.';
+
+  @override
+  String get finFeesErrForbidden =>
+      'Votre compte ne permet pas de modifier le barème.';
+
+  @override
+  String get finFeesErrSession =>
+      'Votre session a expiré : reconnectez-vous. La saisie est conservée.';
+
+  @override
+  String get finFeesErrNotFound =>
+      'Ce frais n\'existe plus sur le serveur. Fermez la fenêtre pour relire le barème.';
+
+  @override
+  String get finFeesErrServer =>
+      'Le serveur n\'a pas pu enregistrer. La saisie est conservée.';
+
+  @override
+  String finFeesErrIncident(String code) {
+    return 'Code incident : $code';
+  }
+
+  @override
+  String finFeesSaved(String fee) {
+    return '« $fee » est enregistré.';
+  }
+
+  @override
+  String finFeesCreated(String fee) {
+    return '« $fee » est créé.';
+  }
+
+  @override
+  String finFeesDeleted(String fee, String level) {
+    return '« $fee » est retiré de $level.';
+  }
+
+  @override
+  String get finFeesArchived =>
+      'Déjà facturé : il est archivé et ses tranches non payées sont retirées des élèves.';
+
+  @override
+  String finFeesTouched(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count créances d\'élèves mises à jour',
+      one: '1 créance d\'élève mise à jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finFeesIssued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count créances émises pour des élèves déjà inscrits',
+      one: '1 créance émise pour un élève déjà inscrit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finFeesCarried(String amount) {
+    return 'Reporté sur la tranche suivante : $amount';
+  }
+
+  @override
+  String finFeesRefunds(String amount) {
+    return 'Remboursements à faire : $amount';
+  }
+
+  @override
+  String get finFeesLoading => 'Chargement du barème';
+
+  @override
+  String get finFeesLoadErrorTitle => 'Barème illisible';
+
+  @override
+  String get finFeesLoadErrorMessage =>
+      'Le barème enregistré sur la tablette n\'a pas pu être lu.';
+
+  @override
+  String get finFeesNetworkTitle => 'Barème indisponible hors ligne';
+
+  @override
+  String get finFeesNetworkMessage =>
+      'Connectez la tablette une première fois pour télécharger le barème.';
+
+  @override
+  String get finFeesForbiddenTitle => 'Accès refusé';
+
+  @override
+  String get finFeesForbiddenMessage =>
+      'Votre compte ne permet pas de consulter le barème. Contactez l\'administrateur.';
+
+  @override
+  String get finFeesSessionTitle => 'Session expirée';
+
+  @override
+  String get finFeesSessionMessage => 'Reconnectez-vous pour continuer.';
+
+  @override
+  String get finFeesRetry => 'Réessayer';
+
+  @override
+  String get finFeesReconnect => 'Se reconnecter';
+
+  @override
+  String finFeesClassSheetTitle(String level) {
+    return 'Barème · $level';
+  }
+
+  @override
+  String get finFeesGridSheetTitle => 'Grille tarifaire de l\'école';
+
+  @override
+  String finFeesDocEyebrow(String year) {
+    return 'Année scolaire $year';
+  }
+
+  @override
+  String get finFeesPrintFailed => 'Le serveur n\'a pas pu composer la pièce.';
+
+  @override
+  String get finFeesPrintForbidden =>
+      'Votre compte ne permet pas d\'imprimer cette pièce.';
+
+  @override
+  String get finFeesPrintBusy =>
+      'Le serveur compose déjà un long document : réessayez dans un instant.';
+
+  @override
+  String finFeesLongDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String finFeesMonthYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String finFeesMonthShort(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMM(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
   }
 
   @override
@@ -21528,6 +23032,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Encaissement suspendu : la correction de niveau de cet élève attend sa synchronisation. Il reprendra dès que le nouveau dû sera reçu.';
 
   @override
+  String get counterRefusalTenderSumMismatch =>
+      'Ce versement ne tombe pas juste : le montant perçu, converti au taux du jour, moins la monnaie rendue, ne règle pas exactement les frais cochés. Rien n\'a été encaissé.';
+
+  @override
+  String get counterRefusalRoundingOutOfRange =>
+      'L\'arrondi de ce versement dépasse 250 FC, ou porte sur un règlement sans conversion en francs. Rien n\'a été encaissé.';
+
+  @override
+  String get counterRefusalChangeGivenNotAllowed =>
+      'La monnaie se rend seulement en francs, pour des frais en francs réglés en dollars. Rien n\'a été encaissé.';
+
+  @override
+  String get counterRefusalMobileMoneyConversion =>
+      'Un versement mobile money se fait dans la devise des frais, sans conversion, arrondi ni monnaie rendue. Rien n\'a été encaissé.';
+
+  @override
+  String get counterRefusalMobileMoneyReference =>
+      'Saisissez la référence de la transaction mobile money avant d\'encaisser.';
+
+  @override
+  String get counterRefusalUnknownTenderPivot =>
+      'Une somme perçue ne correspond à aucun des frais cochés. Rien n\'a été encaissé.';
+
+  @override
+  String get counterRefusalInvalidRate =>
+      'Le taux du jour de ce versement n\'est pas valable. Rien n\'a été encaissé.';
+
+  @override
   String cashRegisterClosedHeld(String currency) {
     return 'La caisse $currency est clôturée pour aujourd\'hui : plus aucun encaissement en espèces dans cette devise avant demain, sauf réouverture par le promoteur.';
   }
@@ -21687,6 +23219,1073 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get accueilModuleTreasuryDescription =>
       'Les caisses en espèces de l\'école, une par devise : ce qu\'elles détiennent et leur clôture du soir.';
+
+  @override
+  String finDashOvertitle(String year) {
+    return 'Finances · année scolaire $year';
+  }
+
+  @override
+  String get finDashTitle => 'Argent encaissé';
+
+  @override
+  String get finDashRatePrefix => 'Taux du jour';
+
+  @override
+  String finDashRateValue(String rate) {
+    return '1 \$ = $rate FC';
+  }
+
+  @override
+  String get finDashRateMissing => 'Taux du jour non saisi';
+
+  @override
+  String get finDashPeriodToday => 'Aujourd\'hui';
+
+  @override
+  String get finDashPeriodWeek => 'Cette semaine';
+
+  @override
+  String get finDashPeriodMonth => 'Ce mois';
+
+  @override
+  String get finDashPeriodSchoolYear => 'Année scolaire';
+
+  @override
+  String get finDashPeriodCustom => 'Période';
+
+  @override
+  String get finDashPeriodA11y => 'Période comptée';
+
+  @override
+  String finDashWindowWeek(String from, String to) {
+    return 'du $from au $to';
+  }
+
+  @override
+  String finDashWindowSchoolYear(String day) {
+    return 'depuis l\'ouverture de la caisse, le $day';
+  }
+
+  @override
+  String finDashWindowCustom(String from, String to) {
+    return 'du $from au $to';
+  }
+
+  @override
+  String finDashComparedTo(String what) {
+    return 'comparé à $what';
+  }
+
+  @override
+  String get finDashNothingToCompare => 'rien à comparer';
+
+  @override
+  String finDashLastWeekday(String day) {
+    return '$day dernier';
+  }
+
+  @override
+  String get finDashPreviousWeek => 'la semaine dernière';
+
+  @override
+  String finDashPreviousMonthSpan(String month, int day) {
+    return '$month, 1er → $day';
+  }
+
+  @override
+  String finDashSameDateYear(String year) {
+    return '$year à la même date';
+  }
+
+  @override
+  String finDashSpan(String from, String to) {
+    return 'du $from au $to';
+  }
+
+  @override
+  String finDashWeekday(String weekday) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      '1': 'lundi',
+      '2': 'mardi',
+      '3': 'mercredi',
+      '4': 'jeudi',
+      '5': 'vendredi',
+      '6': 'samedi',
+      'other': 'dimanche',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String finDashWeekdayShort(String weekday) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      '1': 'lun',
+      '2': 'mar',
+      '3': 'mer',
+      '4': 'jeu',
+      '5': 'ven',
+      '6': 'sam',
+      'other': 'dim',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String finDashMonthName(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'janvier',
+      '2': 'février',
+      '3': 'mars',
+      '4': 'avril',
+      '5': 'mai',
+      '6': 'juin',
+      '7': 'juillet',
+      '8': 'août',
+      '9': 'septembre',
+      '10': 'octobre',
+      '11': 'novembre',
+      'other': 'décembre',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String finDashTrendPercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String finDashPercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String get finDashTillUsd => 'Caisse dollars';
+
+  @override
+  String get finDashTillCdf => 'Caisse francs';
+
+  @override
+  String finDashTillOther(String currency) {
+    return 'Caisse $currency';
+  }
+
+  @override
+  String get finDashCurrencyUsd => 'dollars';
+
+  @override
+  String get finDashCurrencyCdf => 'francs';
+
+  @override
+  String finDashAmountsAnd(String first, String last) {
+    return '$first et $last';
+  }
+
+  @override
+  String finDashCashReceipts(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n reçus en espèces',
+      one: '1 reçu en espèces',
+      zero: 'aucun reçu en espèces',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finDashMobileMoney => 'Mobile money';
+
+  @override
+  String get finDashSeparateAccount => 'compte séparé';
+
+  @override
+  String finDashConfirmedPayments(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n paiements confirmés',
+      one: '1 paiement confirmé',
+      zero: 'aucun paiement confirmé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finDashEquivalent => 'Équivalent total';
+
+  @override
+  String get finDashIndicative => 'indicatif';
+
+  @override
+  String get finDashEquivalentDetail =>
+      'caisses + mobile money, au taux du jour';
+
+  @override
+  String get finDashEquivalentNoRate => 'sans taux du jour, rien à convertir';
+
+  @override
+  String finDashTileA11y(String label, String value, String detail) {
+    return '$label : $value. $detail';
+  }
+
+  @override
+  String get finDashViewOverview => 'Vue d\'ensemble';
+
+  @override
+  String get finDashViewOverviewShort => 'Ensemble';
+
+  @override
+  String get finDashViewJournal => 'Journal de caisse';
+
+  @override
+  String get finDashViewJournalShort => 'Journal';
+
+  @override
+  String get finDashViewsA11y => 'Vues du tableau de bord des finances';
+
+  @override
+  String get finDashToProcessTitle => 'À traiter';
+
+  @override
+  String get finDashToProcessSubtitle =>
+      'Annulations à vérifier et remboursements à faire.';
+
+  @override
+  String finDashNoReasonTitle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n reçus annulés sans motif',
+      one: '1 reçu annulé sans motif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finDashNoReasonBody(String names) {
+    return 'Une annulation doit être justifiée : demandez le motif à $names.';
+  }
+
+  @override
+  String get finDashNoReasonBodyAnon =>
+      'Une annulation doit être justifiée : demandez le motif à la caisse.';
+
+  @override
+  String finDashCancelledTitle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n reçus annulés sur la période',
+      one: '1 reçu annulé sur la période',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finDashCancelledBody(String amounts) {
+    return 'Retiré de la caisse : $amounts. Ces montants ne sont plus comptés.';
+  }
+
+  @override
+  String finDashLateTitle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n annulations tardives',
+      one: '1 annulation tardive',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finDashLateBody =>
+      'Faite plus d\'un jour après la perception de l\'argent : à vérifier.';
+
+  @override
+  String finDashRefundsTitle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n remboursements à faire',
+      one: '1 remboursement à faire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finDashRefundsBody(String amounts) {
+    return 'À rendre aux parents : $amounts.';
+  }
+
+  @override
+  String get finDashSee => 'Voir';
+
+  @override
+  String get finDashSeeDetail => 'Voir le détail';
+
+  @override
+  String get finDashNothingToProcess =>
+      'Aucun reçu annulé ni remboursement à faire sur la période.';
+
+  @override
+  String get finDashRhythmTitle => 'Rythme des encaissements';
+
+  @override
+  String finDashRhythmSubtitleDay(String window) {
+    return '$window · une barre par jour · en rouge sous l\'axe : les annulations';
+  }
+
+  @override
+  String finDashRhythmSubtitleWeek(String window) {
+    return '$window · une barre par semaine · en rouge sous l\'axe : les annulations';
+  }
+
+  @override
+  String get finDashRhythmHint => 'Cliquer pour voir les reçus';
+
+  @override
+  String finDashVersus(String against, String amount) {
+    return 'vs $against : $amount';
+  }
+
+  @override
+  String finDashRhythmBarA11y(String day, String amount, String cancelled) {
+    return '$day : $amount encaissés, $cancelled annulés';
+  }
+
+  @override
+  String get finDashRhythmEmpty =>
+      'Aucun encaissement dans cette caisse sur la période.';
+
+  @override
+  String finDashByFeeItemTitle(String currency) {
+    return 'Par rubrique · caisse $currency';
+  }
+
+  @override
+  String finDashByFeeItemSubtitle(String currency) {
+    return 'Ce qui est entré en $currency, réparti entre les frais réglés';
+  }
+
+  @override
+  String finDashFeeItemCaption(
+    String percent,
+    String receipts,
+    String students,
+  ) {
+    return '$percent % · $receipts reçus · $students élèves';
+  }
+
+  @override
+  String get finDashFeeItemUnnamed => 'Rubrique sans nom';
+
+  @override
+  String get finDashFeeItemUnallocated => 'Non ventilé';
+
+  @override
+  String get finDashNoValue => '—';
+
+  @override
+  String get finDashFeeItemEmpty =>
+      'Rien n\'est entré dans cette caisse sur la période.';
+
+  @override
+  String get finDashSettledTitle => 'Frais réglés';
+
+  @override
+  String get finDashSettledSubtitle =>
+      'Un parent peut régler en francs un frais fixé en dollars, et l\'inverse. Voici ce que chaque caisse a réellement soldé.';
+
+  @override
+  String finDashSettledFixedIn(String currency) {
+    return 'Frais fixés en $currency';
+  }
+
+  @override
+  String finDashSettledCollected(String currency) {
+    return 'Encaissé en $currency';
+  }
+
+  @override
+  String finDashSettledLeft(String currency) {
+    return 'parti régler des frais en $currency';
+  }
+
+  @override
+  String finDashSettledWith(String currency) {
+    return 'réglés avec des $currency';
+  }
+
+  @override
+  String finDashSettledTotal(String currency) {
+    return 'Frais en $currency réglés';
+  }
+
+  @override
+  String get finDashHighlightsTitle => 'Repères';
+
+  @override
+  String get finDashHighlightsSubtitle =>
+      'Pour situer la période en un coup d\'œil';
+
+  @override
+  String finDashBestDay(String currency) {
+    return 'Meilleur jour en $currency';
+  }
+
+  @override
+  String get finDashAverageReceipt => 'Reçu moyen';
+
+  @override
+  String get finDashUsdShare => 'Part des dollars';
+
+  @override
+  String get finDashCdfShare => 'Part des francs';
+
+  @override
+  String get finDashShareNote => 'en équivalent dollars, au taux du jour';
+
+  @override
+  String get finDashCash => 'Espèces';
+
+  @override
+  String finDashMobileMoneyCount(num count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mobile money · $n paiements',
+      one: 'Mobile money · 1 paiement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finDashLatestTitle => 'Derniers encaissements';
+
+  @override
+  String get finDashLatestSubtitle =>
+      'Les 5 plus récents ; tout le détail est dans le journal de caisse.';
+
+  @override
+  String get finDashOpenJournal => 'Ouvrir le journal';
+
+  @override
+  String finDashDayAt(String day, String time) {
+    return '$day à $time';
+  }
+
+  @override
+  String finDashFeePaid(String name) {
+    return '$name · soldé';
+  }
+
+  @override
+  String finDashFeePartial(String name) {
+    return '$name · acompte';
+  }
+
+  @override
+  String get finDashNoReceiptNumber => 'sans numéro';
+
+  @override
+  String finDashOpenReceipt(String number) {
+    return 'Voir le reçu $number';
+  }
+
+  @override
+  String finDashEmptyTitle(String period) {
+    return 'Aucun encaissement · $period';
+  }
+
+  @override
+  String get finDashEmptyBody =>
+      'Aucun reçu n\'a été émis sur cette période, ni en dollars ni en francs.';
+
+  @override
+  String get finDashSeeSchoolYear => 'Voir l\'année scolaire';
+
+  @override
+  String get finDashErrorNetworkTitle => 'Pas de connexion';
+
+  @override
+  String get finDashErrorNetworkMessage =>
+      'Les finances se lisent sur le serveur. Vérifiez la connexion puis réessayez.';
+
+  @override
+  String get finDashErrorSessionTitle => 'Session expirée';
+
+  @override
+  String get finDashErrorSessionMessage =>
+      'Votre session a expiré. Reconnectez-vous pour voir les finances.';
+
+  @override
+  String get finDashErrorForbiddenTitle => 'Accès refusé';
+
+  @override
+  String get finDashErrorForbiddenMessage =>
+      'Votre compte n\'a pas les droits pour consulter les finances. Demandez l\'accès à l\'administrateur de votre école.';
+
+  @override
+  String get finDashErrorServerTitle => 'Erreur du serveur';
+
+  @override
+  String get finDashErrorServerMessage =>
+      'Le serveur n\'a pas pu répondre. Réessayez dans un instant.';
+
+  @override
+  String get finDashErrorRetry => 'Réessayer';
+
+  @override
+  String get finDashErrorReconnect => 'Se reconnecter';
+
+  @override
+  String get finDashErrorContactAdmin => 'Contacter l\'administrateur';
+
+  @override
+  String finDashErrorIncident(String code) {
+    return 'Code incident : $code';
+  }
+
+  @override
+  String finDashOfflineNote(String at) {
+    return 'Hors ligne · chiffres lus le $at';
+  }
+
+  @override
+  String get finDashRefreshFailed =>
+      'Actualisation impossible : les chiffres affichés restent ceux d\'avant.';
+
+  @override
+  String get finDashStatusAll => 'Tous';
+
+  @override
+  String get finDashStatusValid => 'Valides';
+
+  @override
+  String get finDashStatusCancelled => 'Annulés';
+
+  @override
+  String get finDashStatusNoReason => 'Sans motif';
+
+  @override
+  String get finDashStatusA11y => 'Statut des reçus';
+
+  @override
+  String get finDashJournalNote =>
+      'Chaque reçu compte au jour où l\'argent est perçu, même si le reçu est émis plus tard.';
+
+  @override
+  String get finDashJournalCancelledNote =>
+      'Annulations faites pendant la période, quel que soit le jour où l\'argent avait été perçu.';
+
+  @override
+  String get finDashMethodFilterMm => 'Mobile money seulement';
+
+  @override
+  String get finDashSearchLabel => 'Rechercher';
+
+  @override
+  String get finDashSearchHint => 'Élève ou n° de reçu';
+
+  @override
+  String get finDashFilterCurrency => 'Devise';
+
+  @override
+  String get finDashFilterClassroom => 'Classe';
+
+  @override
+  String get finDashFilterFeeItem => 'Rubrique';
+
+  @override
+  String get finDashFilterAll => 'Toutes';
+
+  @override
+  String get finDashUnassigned => 'Non affectés';
+
+  @override
+  String get finDashUnknownValue => 'Valeur de l\'adresse';
+
+  @override
+  String get finDashClearFilters => 'Effacer les filtres';
+
+  @override
+  String finDashDayFilter(String day) {
+    return 'Jour : $day';
+  }
+
+  @override
+  String get finDashColStudent => 'Élève';
+
+  @override
+  String get finDashColPaidAt => 'Perçu le';
+
+  @override
+  String get finDashColReceipt => 'Reçu';
+
+  @override
+  String get finDashColSettled => 'Réglé';
+
+  @override
+  String get finDashColAmount => 'Perçu';
+
+  @override
+  String finDashCollectedBy(String name) {
+    return 'encaissé par $name';
+  }
+
+  @override
+  String finDashCollectedByShort(String name) {
+    return 'par $name';
+  }
+
+  @override
+  String finDashCardPaidAt(String day, String time) {
+    return 'perçu $day $time';
+  }
+
+  @override
+  String get finDashExportPdfBusy => 'PDF…';
+
+  @override
+  String get finDashExportPdfDone => 'PDF prêt';
+
+  @override
+  String get finDashExportExcelBusy => 'Excel…';
+
+  @override
+  String get finDashExportExcelDone => 'Excel prêt';
+
+  @override
+  String get finDashJournalEmpty =>
+      'Aucun reçu ne correspond à ces filtres sur la période.';
+
+  @override
+  String get finDashJournalEmptyCancelled =>
+      'Aucune annulation sur la période : tous les reçus sont valides.';
+
+  @override
+  String get finDashJournalEmptyAll => 'Aucun reçu sur la période.';
+
+  @override
+  String get finDashJournalLoading => 'Chargement du journal de caisse';
+
+  @override
+  String finDashJournalOffline(String at) {
+    return 'Hors ligne · page lue le $at';
+  }
+
+  @override
+  String get finDashCancelledTag => 'Annulé';
+
+  @override
+  String get finDashExportPdf => 'PDF';
+
+  @override
+  String get finDashExportExcel => 'Excel';
+
+  @override
+  String get finDashExportTitle => 'Journal de caisse';
+
+  @override
+  String get finDashExportReference => 'Rapport des encaissements';
+
+  @override
+  String finDashExportReferenceNumber(String number) {
+    return 'Rapport des encaissements n° $number';
+  }
+
+  @override
+  String get finDashExportFailed => 'Export impossible';
+
+  @override
+  String finDashExportTooLarge(int lines, int cap) {
+    return '$lines lignes : le PDF s\'arrête à $cap. Resserrez la période ou les filtres, ou prenez l\'Excel, qui n\'a pas de plafond.';
+  }
+
+  @override
+  String finDashExportBusy(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other:
+          'Un rapport est déjà en préparation. Réessayez dans $seconds secondes.',
+      one: 'Un rapport est déjà en préparation. Réessayez dans 1 seconde.',
+      zero: 'Un rapport est déjà en préparation. Réessayez dans un instant.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finDashReceiptTitle(String currency) {
+    return 'Détail du paiement · caisse $currency';
+  }
+
+  @override
+  String get finDashReceiptTitleMm =>
+      'Détail du paiement · compte mobile money';
+
+  @override
+  String get finDashReceiptValid => 'Valide';
+
+  @override
+  String get finDashReceiptCancelled => 'Annulé';
+
+  @override
+  String finDashReceiptNumber(String number) {
+    return 'Reçu $number';
+  }
+
+  @override
+  String finDashPaidBy(String name) {
+    return 'Payé par $name';
+  }
+
+  @override
+  String get finDashNoPayer => 'Sans payeur nommé';
+
+  @override
+  String get finDashStudentAccount => 'Compte de l\'élève';
+
+  @override
+  String get finDashAmountPaid => 'Montant versé';
+
+  @override
+  String get finDashPaidAt => 'Perçu le';
+
+  @override
+  String get finDashMethod => 'Moyen de paiement';
+
+  @override
+  String get finDashMethodCash => 'Espèces';
+
+  @override
+  String get finDashMethodMm => 'Mobile money';
+
+  @override
+  String get finDashMethodOther => 'Autre moyen';
+
+  @override
+  String get finDashCollectedByLabel => 'Encaissé par';
+
+  @override
+  String get finDashOperator => 'Canal · opérateur';
+
+  @override
+  String finDashOperatorName(String operator) {
+    String _temp0 = intl.Intl.selectLogic(operator, {
+      'MPESA': 'M-Pesa',
+      'ORANGE_MONEY': 'Orange Money',
+      'AIRTEL_MONEY': 'Airtel Money',
+      'other': 'Mobile money',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get finDashReference => 'Référence';
+
+  @override
+  String get finDashPayerPhone => 'Numéro du payeur';
+
+  @override
+  String get finDashConversion => 'Conversion';
+
+  @override
+  String finDashConversionValue(String currency, String rate) {
+    return 'frais en $currency, au taux 1 \$ = $rate FC';
+  }
+
+  @override
+  String get finDashAllocations => 'Répartition par frais';
+
+  @override
+  String finDashAllocationsIn(String currency) {
+    return 'Répartition par frais · $currency';
+  }
+
+  @override
+  String get finDashChangeGiven => 'Rendu de monnaie';
+
+  @override
+  String finDashPartialOn(String total) {
+    return 'acompte · sur $total';
+  }
+
+  @override
+  String get finDashSettled => 'soldé';
+
+  @override
+  String get finDashPartial => 'acompte';
+
+  @override
+  String get finDashErrorQuestion => 'Une erreur sur ce versement ?';
+
+  @override
+  String get finDashErrorExplain =>
+      'Un versement n\'est jamais modifié ni supprimé : il est annulé, et un nouveau prend sa place. Fonctionne hors ligne.';
+
+  @override
+  String get finDashCancelPayment => 'Annuler le versement';
+
+  @override
+  String get finDashCorrect => 'Corriger';
+
+  @override
+  String get finDashSyncToCorrect =>
+      'Synchronisez la tablette pour corriger ce reçu.';
+
+  @override
+  String get finDashPrintA4 => 'Reçu A4';
+
+  @override
+  String get finDashPrintTicket => 'Imprimer le ticket';
+
+  @override
+  String get finDashTicketCancelled => 'Ticket (annulé)';
+
+  @override
+  String get finDashWhyCancel => 'Pourquoi annuler ce versement ?';
+
+  @override
+  String get finDashWhatIsWrong => 'Qu\'est-ce qui est faux ?';
+
+  @override
+  String get finDashReasonDetail => 'Précisez le motif';
+
+  @override
+  String get finDashReasonDetailHint =>
+      'Ex. le parent a payé pour un autre enfant';
+
+  @override
+  String get finDashReasonDetailRequired => 'Précisez le motif pour continuer.';
+
+  @override
+  String get finDashCancelEffect =>
+      'Le montant sort de la caisse et le compte de l\'élève est recrédité. L\'annulation apparaît dans le tableau de bord (Reçus annulés).';
+
+  @override
+  String get finDashCancelEffectMm =>
+      'Le compte de l\'élève est recrédité ; la caisse n\'est pas touchée, l\'argent est sur le compte mobile money.';
+
+  @override
+  String get finDashCorrectEffect =>
+      'L\'écran d\'encaissement s\'ouvre sur ce versement. Il est annulé et remplacé quand vous confirmez le bon.';
+
+  @override
+  String get finDashBack => 'Retour';
+
+  @override
+  String get finDashCancelAndRetype => 'Annuler et ressaisir';
+
+  @override
+  String get finDashSaving => 'Enregistrement…';
+
+  @override
+  String get finDashCancelledDone => 'Versement annulé';
+
+  @override
+  String finDashCancelledOn(String date, String time) {
+    return 'Versement annulé le $date à $time';
+  }
+
+  @override
+  String finDashCancelledBy(String name) {
+    return 'Par $name';
+  }
+
+  @override
+  String finDashCancelledReason(String reason) {
+    return 'motif : « $reason »';
+  }
+
+  @override
+  String get finDashCancelledWithoutReason => 'sans motif';
+
+  @override
+  String get finDashNoLongerCounted =>
+      'Il n\'est plus compté dans la caisse ni dans le compte de l\'élève.';
+
+  @override
+  String get finDashDelaySameDay => 'le jour même';
+
+  @override
+  String finDashDelayDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours après',
+      one: '1 jour après',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finReceiptConversionValue(String currency, String rate) {
+    return 'frais en $currency · 1 \$ = $rate FC';
+  }
+
+  @override
+  String get finReceiptPreviewTitle => 'Reçu de paiement';
+
+  @override
+  String get finReceiptOriginal => 'Original';
+
+  @override
+  String get finReceiptDuplicate => 'Duplicata';
+
+  @override
+  String finReceiptNumberOf(String number, String name) {
+    return 'N° $number · $name';
+  }
+
+  @override
+  String get finReceiptFormat => 'Format';
+
+  @override
+  String get finReceiptTicket => 'Ticket 80 mm';
+
+  @override
+  String get finReceiptTicketHint => 'imprimante de caisse';
+
+  @override
+  String get finReceiptSheet => 'Page A4';
+
+  @override
+  String get finReceiptSheetHint => 'imprimante de bureau';
+
+  @override
+  String get finReceiptCopiesParent => 'parent';
+
+  @override
+  String get finReceiptCopiesSame => 'identiques';
+
+  @override
+  String get finReceiptContent => 'Contenu';
+
+  @override
+  String get finReceiptBalance => 'Reste à payer';
+
+  @override
+  String get finReceiptBalanceHint => 'par frais, après ce versement';
+
+  @override
+  String get finReceiptHistory => 'Derniers paiements';
+
+  @override
+  String get finReceiptHistoryHint => 'ceux de l\'élève cette année';
+
+  @override
+  String get finReceiptNoteOriginal =>
+      'Jamais imprimé : cette impression sera l\'**original**. Les suivantes porteront DUPLICATA.';
+
+  @override
+  String get finReceiptNoteDuplicate =>
+      'Déjà imprimé : cette impression portera **DUPLICATA**.';
+
+  @override
+  String get finReceiptZoomIn => 'Agrandir';
+
+  @override
+  String get finReceiptZoomOut => 'Réduire';
+
+  @override
+  String finReceiptZoomValue(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get finReceiptZoomFit => 'Ajuster';
+
+  @override
+  String get finReceiptDownload => 'Télécharger le PDF';
+
+  @override
+  String finReceiptDownloaded(String file) {
+    return 'PDF enregistré : $file';
+  }
+
+  @override
+  String get finReceiptPrinting => 'Impression…';
+
+  @override
+  String get finReceiptOptions => 'Options';
+
+  @override
+  String get finReceiptCancelledPreviewTitle => 'Ticket d\'annulation';
+
+  @override
+  String get finReaderDocument => 'Document PDF';
+
+  @override
+  String finReceiptPaperA11y(String number) {
+    return 'Aperçu du ticket $number';
+  }
+
+  @override
+  String get finDashCancelQueued =>
+      'Annulation enregistrée sur la tablette : elle partira à la prochaine synchronisation.';
+
+  @override
+  String finDashCancelFailed(String message) {
+    return 'L\'annulation n\'a pas pu être enregistrée : $message';
+  }
+
+  @override
+  String get finDashClose => 'Fermer';
+
+  @override
+  String get finDashReasonWrongAmount => 'Erreur de montant';
+
+  @override
+  String get finDashReasonWrongStudent => 'Mauvais élève sélectionné';
+
+  @override
+  String get finDashReasonWrongAllocation => 'Mauvaise rubrique';
+
+  @override
+  String get finDashReasonWrongCurrency => 'Erreur de devise';
+
+  @override
+  String get finDashReasonDuplicate => 'Saisi deux fois';
+
+  @override
+  String get finDashReasonOther => 'Autre';
+
+  @override
+  String get finDashReasonsA11y => 'Motifs';
+
+  @override
+  String finDashJournalSubtitle(int count, String n, String amounts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n reçus · $amounts',
+      one: '1 reçu · $amounts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String finDashJournalTotals(String status, String amounts) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'valid': 'valides : $amounts',
+      'cancelled': 'annulés : $amounts',
+      'other': 'total, annulés compris : $amounts',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String finDashJournalRange(String from, String to, String total) {
+    return '$from–$to sur $total reçus';
+  }
+
+  @override
+  String finDashConverted(String rate) {
+    return 'converti · taux $rate';
+  }
 
   @override
   String get treasuryConfigTitle => 'Configuration des caisses';
@@ -27183,6 +29782,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ticketExigibleNoneLabel => 'Échéances à jour';
+
+  @override
+  String get ticketChangeGivenLabel => 'Rendu de monnaie';
+
+  @override
+  String get ticketMethodLabel => 'Moyen :';
+
+  @override
+  String get ticketMobileMoneyMethod => 'Mobile money';
+
+  @override
+  String get ticketOperatorLabel => 'Opérateur :';
+
+  @override
+  String get ticketOperatorReferenceLabel => 'Réf. opération :';
+
+  @override
+  String ticketAllocationsInLabel(String currency) {
+    return 'Répartition · $currency';
+  }
 
   @override
   String get tabletEnrollmentTitle => 'Carnet de reçus';

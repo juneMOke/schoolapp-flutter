@@ -26,10 +26,17 @@ import 'package:equatable/equatable.dart';
 /// ⚠️ **Le gras ne vaut que s'il est rare.** Tout emphatiser ne crée aucune
 /// hiérarchie : ça noircit le papier, et sur une tête thermique usée la double
 /// frappe bave. Il est réservé au nom de l'école, aux titres de section et aux
-/// lignes de total — ce que le porteur a arbitré le 2026-09-24.
+/// lignes de total — ce que le porteur a arbitré le 2026-09-24 —, puis au nom
+/// de l'élève et aux **valeurs** des champs du ticket de perception (« Matricule
+/// : **1234** »), demandés le 2026-12-23 : le libellé maigre s'efface devant ce
+/// qu'on vient lire.
 class TicketLine extends Equatable {
   final String text;
   final bool bold;
+
+  /// La colonne où le gras commence, quand seule la **fin** de la ligne est
+  /// grasse (la valeur, après son libellé) ; `null` sinon.
+  final int? boldFrom;
 
   /// Le contenu d'un **QR** à poser à cette place, `null` pour une ligne de
   /// texte.
@@ -41,21 +48,40 @@ class TicketLine extends Equatable {
   /// le dessine depuis la même matrice (`TicketQrBand`).
   final String? qrPayload;
 
-  const TicketLine(this.text, {this.bold = false}) : qrPayload = null;
+  const TicketLine(this.text, {this.bold = false, this.boldFrom})
+    : qrPayload = null;
 
   /// Une ligne sans attribut — ce que rend un gabarit qui n'en pose aucun.
-  const TicketLine.plain(this.text) : bold = false, qrPayload = null;
+  const TicketLine.plain(this.text)
+    : bold = false,
+      boldFrom = null,
+      qrPayload = null;
 
   /// Le QR de [payload], à cette place du ticket.
   const TicketLine.qr(String payload)
     : text = '',
       bold = false,
+      boldFrom = null,
       qrPayload = payload;
 
   bool get isQr => qrPayload != null;
 
+  /// La ligne en morceaux d'une seule graisse, dans l'ordre : ce que les
+  /// sorties dessinent. Mis bout à bout, ils redonnent [text].
+  List<({String text, bool bold})> get runs {
+    final from = boldFrom;
+    if (bold || from == null || from >= text.length) {
+      return [(text: text, bold: bold)];
+    }
+    if (from <= 0) return [(text: text, bold: true)];
+    return [
+      (text: text.substring(0, from), bold: false),
+      (text: text.substring(from), bold: true),
+    ];
+  }
+
   @override
-  List<Object?> get props => [text, bold, qrPayload];
+  List<Object?> get props => [text, bold, boldFrom, qrPayload];
 
   @override
   String toString() => isQr ? '[QR $qrPayload]' : (bold ? '**$text**' : text);

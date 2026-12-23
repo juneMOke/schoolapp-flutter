@@ -153,13 +153,19 @@ class MenuFactory {
         ),
         SubMenuItem(
           id: MenuConstants.facturationsId,
-          title: l10n.subMenuBilling,
+          title: l10n.finBillSubMenu,
           route: AppRoutesNames.facturations,
         ),
         SubMenuItem(
           id: MenuConstants.ticketPrinterId,
           title: l10n.subMenuTicketPrinter,
           route: AppRoutesNames.ticketPrinter,
+        ),
+        // Finances v2 · frais et échéances
+        SubMenuItem(
+          id: MenuConstants.finFeesId,
+          title: l10n.finFeesSubMenu,
+          route: AppRoutesNames.finFees,
         ),
       ],
     );

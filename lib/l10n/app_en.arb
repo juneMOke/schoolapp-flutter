@@ -2977,6 +2977,285 @@
     }
   },
   "studentChargeFeeCodeFallback": "School fee",
+  "finBillSubMenu": "Cash desk",
+  "finBillOvertitle": "Finances · cash desk · {year}",
+  "@finBillOvertitle": {"placeholders": {"year": {"type": "String"}}},
+  "finBillTitle": "Collect from a parent",
+  "finBillSubtitle": "Pick the cycle then the class, or type the student’s name directly.",
+  "finBillToday": "Collected today · {count, plural, =0{0 receipts} =1{1 receipt} other{{count} receipts}}",
+  "@finBillToday": {"placeholders": {"count": {"type": "int"}}},
+  "finBillCycleLabel": "1 · Cycle",
+  "finBillAllCycles": "All cycles",
+  "finBillLevelLabel": "2 · Class",
+  "finBillLevelNeedsCycle": "Pick a cycle",
+  "finBillWholeLevel": "Whole class…",
+  "finBillStudentLabel": "3 · Student",
+  "finBillAssistedSchool": "assisted search",
+  "finBillAssistedCycle": "assisted search in the cycle",
+  "finBillAssistedLevel": "assisted search in the class",
+  "finBillStudentHint": "Student’s last name, middle name or first name",
+  "finBillSuggestHead": "{count, plural, =1{1 student found} other{{count} students found}} · ↑ ↓ to pick, Enter to open",
+  "@finBillSuggestHead": {"placeholders": {"count": {"type": "int"}}},
+  "finBillSuggestOpen": "Open",
+  "finBillClearSearch": "Clear the search",
+  "finBillStartTitle": "Which student are you collecting for?",
+  "finBillStartHint": "Start with the cycle, or type the student’s name directly.",
+  "finBillClasses": "{count, plural, =1{1 class} other{{count} classes}}",
+  "@finBillClasses": {"placeholders": {"count": {"type": "int"}}},
+  "finBillStudents": "{count, plural, =0{No students} =1{1 student} other{{count} students}}",
+  "@finBillStudents": {"placeholders": {"count": {"type": "int"}}},
+  "finBillLevelsTitle": "Which class in {cycle}?",
+  "@finBillLevelsTitle": {"placeholders": {"cycle": {"type": "String"}}},
+  "finBillLevelsHint": "Open the student’s class, or type their name.",
+  "finBillBackToCycles": "Cycles",
+  "finBillListTitle": "{students} · {scope}",
+  "@finBillListTitle": {"placeholders": {"students": {"type": "String"}, "scope": {"type": "String"}}},
+  "finBillColStudent": "Student",
+  "finBillColLevel": "Class",
+  "finBillColPaid": "Already paid",
+  "finBillColRemaining": "Left to pay",
+  "finBillNothingToPay": "Nothing to pay",
+  "finBillOpenAccount": "Open {name}’s account",
+  "@finBillOpenAccount": {"placeholders": {"name": {"type": "String"}}},
+  "finBillRemoveFilter": "Remove the {label} filter",
+  "@finBillRemoveFilter": {"placeholders": {"label": {"type": "String"}}},
+  "finBillRange": "{from}–{to} of {total} students",
+  "@finBillRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "total": {"type": "String"}}},
+  "finBillEmptyTitle": "No student matches",
+  "finBillEmptyHint": "Check the spelling: last name, middle name or first name.",
+  "finBillEmptyInScope": "Nobody by that name here. Search the whole school?",
+  "finBillSearchWholeSchool": "Search the whole school",
+  "finBillLoading": "Loading students",
+  "finBillErrorTitle": "The students could not be read",
+  "finBillErrorBody": "Reading the students stored on this tablet failed. Try again; if it happens again, report the code below.",
+  "finBillRetry": "Try again",
+  "finBillAccountOvertitle": "Pupil account · {level}",
+  "@finBillAccountOvertitle": {"placeholders": {"level": {"type": "String"}}},
+  "finBillAccountCall": "Call",
+  "finBillAccountCost": "Cost of the year",
+  "finBillAccountCostDetail": "all the pupil's fees",
+  "finBillAccountPaid": "Already paid",
+  "finBillAccountPaidPercent": "{percent}% of the total",
+  "@finBillAccountPaidPercent": {"placeholders": {"percent": {"type": "int"}}},
+  "finBillAccountRemaining": "Left to pay",
+  "finBillAccountRemainingDetail": "until the end of the year",
+  "finBillAccountCollect": "Collect a payment",
+  "finBillAccountStatement": "Account statement",
+  "finBillAccountBack": "Back to the list",
+  "finBillAccountWhere": "Where does {name} stand?",
+  "@finBillAccountWhere": {"placeholders": {"name": {"type": "String"}}},
+  "finBillAccountLateCount": "{name} has {count, plural, =1{1 late payment} other{{count} late payments}}.",
+  "@finBillAccountLateCount": {"placeholders": {"name": {"type": "String"}, "count": {"type": "int"}}},
+  "finBillAccountDueNowLabel": "To settle now: ",
+  "finBillAccountDueNowTail": ". Here is what was expected and is not paid yet.",
+  "finBillAccountLateSince": "Due on {date} · {days, plural, =0{today} =1{1 day ago} other{{days} days ago}}",
+  "@finBillAccountLateSince": {"placeholders": {"date": {"type": "String"}, "days": {"type": "int"}}},
+  "finBillAccountCollectLate": "Collect these late payments",
+  "finBillAccountUpcoming": "Next, the upcoming due dates",
+  "finBillAccountUpcomingWhen": "On {date} · {when}",
+  "@finBillAccountUpcomingWhen": {"placeholders": {"date": {"type": "String"}, "when": {"type": "String"}}},
+  "finBillAccountNoLate": "Every past due date is settled.",
+  "finBillAccountSettled": "Nothing left to collect for this pupil: every fee of the year is settled. Thank the parent!",
+  "finBillAccountNoFees": "No fee is billed to this pupil for the year yet.",
+  "finBillAccountFees": "Pupil's fees",
+  "finBillAccountFeesHint": "What each fee costs, what is paid, what is left · {count, plural, =1{1 fee} other{{count} fees}}",
+  "@finBillAccountFeesHint": {"placeholders": {"count": {"type": "int"}}},
+  "finBillAccountFeeCost": "Cost",
+  "finBillAccountFeePaid": "Paid",
+  "finBillAccountFeeLeft": "Left",
+  "finBillAccountSingleDue": "Due date",
+  "finBillAccountInstallment": "Installment {rank}",
+  "@finBillAccountInstallment": {"placeholders": {"rank": {"type": "int"}}},
+  "finBillAccountStatePaid": "Paid",
+  "finBillAccountStatePartial": "Part paid",
+  "finBillAccountAlreadyPaid": "{amount} already paid",
+  "@finBillAccountAlreadyPaid": {"placeholders": {"amount": {"type": "String"}}},
+  "finBillAccountStatePartialOf": "Partly paid · {amount}",
+  "@finBillAccountStatePartialOf": {"placeholders": {"amount": {"type": "String"}}},
+  "finBillAccountAnd": "{first} and {second}",
+  "@finBillAccountAnd": {"placeholders": {"first": {"type": "String"}, "second": {"type": "String"}}},
+  "finBillAccountStateToSettle": "To settle",
+  "finBillAccountStateUpcoming": "Upcoming",
+  "finBillAccountFeeSettled": "Settled",
+  "finBillAccountFeeOpen": "See the payments of this fee",
+  "finBillAccountPayments": "Latest payments",
+  "finBillAccountPaymentsHint": "{count, plural, =1{1 receipt} other{{count} receipts}} · newest first",
+  "@finBillAccountPaymentsHint": {"placeholders": {"count": {"type": "int"}}},
+  "finBillAccountNoPayments": "No payment recorded for this pupil. The first receipt will show here.",
+  "finBillAccountToday": "Today",
+  "finBillAccountReceipt": "Receipt {number}",
+  "@finBillAccountReceipt": {"placeholders": {"number": {"type": "String"}}},
+  "finBillAccountReceiptPending": "Receipt awaiting its number",
+  "finBillAccountPaidBy": "paid by {name}",
+  "@finBillAccountPaidBy": {"placeholders": {"name": {"type": "String"}}},
+  "finBillAccountCollectedBy": "collected by {name}",
+  "@finBillAccountCollectedBy": {"placeholders": {"name": {"type": "String"}}},
+  "finBillAccountLineSettled": "{fee} · settled",
+  "@finBillAccountLineSettled": {"placeholders": {"fee": {"type": "String"}}},
+  "finBillAccountLinePartial": "{fee} · part paid",
+  "@finBillAccountLinePartial": {"placeholders": {"fee": {"type": "String"}}},
+  "finBillAccountCancelled": "Cancelled",
+  "finBillAccountOpenReceipt": "Open the receipt",
+  "finBillAccountErrorTitle": "The account does not open",
+  "finBillAccountNotEnrolled": "This pupil is not enrolled in the year shown.",
+  "finBillAccountInDays": "{days, plural, =0{today} =1{tomorrow} other{in {days} days}}",
+  "@finBillAccountInDays": {"placeholders": {"days": {"type": "int"}}},
+  "finBillAccountInMonths": "{months, plural, =1{in 1 month} other{in {months} months}}",
+  "@finBillAccountInMonths": {"placeholders": {"months": {"type": "int"}}},
+  "finBillAccountNoDueDate": "no due date",
+  "finBillAccountPercent": "{percent}%",
+  "@finBillAccountPercent": {"placeholders": {"percent": {"type": "int"}}},
+  "finBillAccountMonthAbbr": "{date}",
+  "@finBillAccountMonthAbbr": {"placeholders": {"date": {"type": "DateTime", "format": "MMM"}}},
+  "finBillAccountWeekdayLong": "{date}",
+  "@finBillAccountWeekdayLong": {"placeholders": {"date": {"type": "DateTime", "format": "yMMMMEEEEd"}}},
+  "finBillAccountClock": "{date}",
+  "@finBillAccountClock": {"placeholders": {"date": {"type": "DateTime", "format": "Hm"}}},
+  "finCollectAlreadyPaid": "{amount} already paid",
+  "@finCollectAlreadyPaid": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectDoneSub": "{amount} · receipt {number}",
+  "@finCollectDoneSub": {"placeholders": {"amount": {"type": "String"}, "number": {"type": "String"}}},
+  "finCollectDoneReceipt": "Receipt {number} · {time}",
+  "@finCollectDoneReceipt": {"placeholders": {"number": {"type": "String"}, "time": {"type": "String"}}},
+  "finCollectDonePending": "{receipt} · {time}",
+  "@finCollectDonePending": {"placeholders": {"receipt": {"type": "String"}, "time": {"type": "String"}}},
+  "finCollectBackToAccount": "Back to the account",
+  "finCollectGivenOpen": "Work out the change",
+  "finCollectShortInstallment": "T{rank}",
+  "@finCollectShortInstallment": {"placeholders": {"rank": {"type": "int"}}},
+  "finCorrectRate": "{level} · rate on {day}: 1 $ = {rate} FC",
+  "@finCorrectRate": {
+    "placeholders": {
+      "level": { "type": "String" },
+      "day": { "type": "String" },
+      "rate": { "type": "String" }
+    }
+  },
+  "finCorrectReceivedOn": "Received on {day} at {time}",
+  "@finCorrectReceivedOn": {
+    "placeholders": {
+      "day": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  },
+  "finCorrectMotive": "Reason: {reason}",
+  "@finCorrectMotive": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "finCorrectChooseStudent": "Choose the student this payment belongs to",
+  "finCorrectAmount": "Cash of the corrected payment",
+  "finCorrectFailed": "The correction was not saved. The original payment has not changed.",
+  "finCorrectOriginMissing": "This payment cannot be re-entered from this tablet. It has not been cancelled.",
+  "finCorrectInProgress": "Correction in progress",
+  "finCorrectAbandonTitle": "Abandon this correction?",
+  "finCorrectAbandonBody": "Your changes will be lost. The original payment still stands: nothing was cancelled.",
+  "finCorrectAbandonStay": "Keep correcting",
+  "finCorrectClose": "Close the correction",
+  "finCorrectBalanceChanged": "The amount left to pay has just changed: a payment probably arrived from another device. Nothing was cancelled, check the amounts.",
+  "finCollectOvertitle": "Collect a payment · cash",
+  "finCollectRate": "{level} · today's rate $1 = {rate} FC",
+  "@finCollectRate": {"placeholders": {"level": {"type": "String"}, "rate": {"type": "String"}}},
+  "finCollectNoRate": "{level} · no rate today: each fee is paid in its own currency",
+  "@finCollectNoRate": {"placeholders": {"level": {"type": "String"}}},
+  "finCollectClose": "Close the collection",
+  "finCollectCrumb": "Collect",
+  "finCollectStep1Title": "What is the parent paying?",
+  "finCollectStep1Hint": "Tick the fees, then say for each one whether it is paid in dollars or francs.",
+  "finCollectDueGroup": "Due now",
+  "finCollectUpcomingGroup": "Upcoming instalments",
+  "finCollectCheckAll": "Tick all",
+  "finCollectUncheckAll": "Untick all",
+  "finCollectDueOn": "Due since {date}",
+  "@finCollectDueOn": {"placeholders": {"date": {"type": "String"}}},
+  "finCollectDueAt": "Due {date} · {until}",
+  "@finCollectDueAt": {"placeholders": {"date": {"type": "String"}, "until": {"type": "String"}}},
+  "finCollectSettledWhole": "paid in full",
+  "finCollectDeposit": "part payment",
+  "finCollectOutOf": "out of {amount}",
+  "@finCollectOutOf": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectSplitTitle": "Spread over the installments, oldest first",
+  "finCollectSplitLeft": "{amount} left",
+  "@finCollectSplitLeft": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectRemaining": "left to pay",
+  "finCollectPaysIn": "Paid in",
+  "finCollectDollars": "$ · Dollars",
+  "finCollectFrancs": "FC · Francs",
+  "finCollectConverted": "converted",
+  "finCollectAmountPaid": "Amount paid",
+  "finCollectAll": "All: {amount}",
+  "@finCollectAll": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectAllShort": "All",
+  "finCollectValueUsd": "Value to settle in dollars",
+  "finCollectValueCdf": "Value to settle in francs",
+  "finCollectGivesCdf": "The parent gives in francs",
+  "finCollectGivesUsd": "The parent gives in dollars",
+  "finCollectFormula": "{from} × {rate} = {to}",
+  "@finCollectFormula": {"placeholders": {"from": {"type": "String"}, "rate": {"type": "String"}, "to": {"type": "String"}}},
+  "finCollectFormulaChange": "{due} ÷ {rate} → {given} · change {change}",
+  "@finCollectFormulaChange": {"placeholders": {"due": {"type": "String"}, "rate": {"type": "String"}, "given": {"type": "String"}, "change": {"type": "String"}}},
+  "finCollectSwap": "Type the other amount",
+  "finCollectStep2Title": "Who is paying?",
+  "finCollectStep2Hint": "Optional: the name printed on the receipt.",
+  "finCollectNoPayer": "No payer · optional",
+  "finCollectNewPayer": "New payer",
+  "finCollectPaidBefore": "{count, plural, =1{1 payment} other{{count} payments}}",
+  "@finCollectPaidBefore": {"placeholders": {"count": {"type": "int"}}},
+  "finCollectPayerLastName": "Last name",
+  "finCollectPayerMiddleName": "Middle name",
+  "finCollectPayerFirstName": "First name",
+  "finCollectPayerPhone": "Phone",
+  "finCollectPayerLink": "Relationship to the pupil",
+  "finCollectLinkUncle": "Uncle / aunt",
+  "finCollectLinkSibling": "Brother / sister",
+  "finCollectPayerSave": "Use this payer",
+  "finCollectPayerRequired": "Last name, first name and phone are required.",
+  "finCollectSummary": "Summary",
+  "finCollectToReceive": "To receive",
+  "finCollectToGiveBack": "Change for the parent",
+  "finCollectSubmit": "Collect",
+  "finCollectSubmitAmount": "Collect {amount}",
+  "@finCollectSubmitAmount": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectNeedOne": "Tick at least one fee",
+  "finCollectBadAmount": "An amount is empty or above what is left",
+  "finCollectConfirmOvertitle": "Check before collecting",
+  "finCollectConfirmTitle": "Confirm the collection",
+  "finCollectSettledFees": "Fees paid",
+  "finCollectSettled": "settled",
+  "finCollectPartLeft": "part payment · {amount} left",
+  "@finCollectPartLeft": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectCashToReceive": "Cash to receive",
+  "finCollectInDollars": "In dollars",
+  "finCollectInFrancs": "In francs",
+  "finCollectEdit": "Edit",
+  "finCollectDone": "Payment collected",
+  "finCollectInProgress": "Collection in progress",
+  "finCollectAbandonTitle": "Abandon this collection?",
+  "finCollectAbandonBody": "The ticked fees and typed amounts will be lost. Nothing has been collected.",
+  "finCollectAbandonStay": "Keep collecting",
+  "finCollectAbandonLeave": "Abandon",
+  "finCollectNothing": "Nothing to collect: every fee is settled.",
+  "finCollectBalanceChanged": "The balance has just changed: a payment probably came in from another device. Nothing was collected, check the amounts.",
+  "finDashCorrectNotCash": "This payment is not in cash: it cannot be re-entered here. Cancel it, then collect again.",
+  "finDashKeptFigures": "Could not refresh: these figures date from {date}.",
+  "@finDashKeptFigures": {"placeholders": {"date": {"type": "String"}}},
+  "finBillAccountRefundTitle": "Refund due: {amount}",
+  "@finBillAccountRefundTitle": {"placeholders": {"amount": {"type": "String"}}},
+  "finBillAccountRefundBody": "A fee went down after it had been paid. This amount is still to be given back to the parent.",
+  "finFeesNotReread": "The displayed schedule could not be refreshed: it will update at the next sync.",
+  "finCollectFailed": "The collection was not saved. Nothing was collected.",
+  "finCollectGiven": "Money handed over",
+  "finCollectChangeDue": "Change due",
+  "finCollectGivenShort": "{amount} short",
+  "@finCollectGivenShort": {"placeholders": {"amount": {"type": "String"}}},
+  "finBillFeeSheetNone": "No payment on this fee yet.",
+  "finBillFeeSheetCollect": "Collect this fee",
+  "finBillFeeSheetClose": "Close",
+  "finBillStatementConfirmTitle": "Issue the account statement?",
+  "finBillStatementConfirmBody": "Each statement gets a number: issue only one per request from the parent.",
+  "finBillStatementConfirmAction": "Issue the statement",
+  "finBillStatementOffline": "The statement is issued online: reconnect the tablet.",
   "facturationSearchTitle": "Search Students",
   "facturationSearchHint": "Enter First name, Last name, Surname and/or Cycle/Level to filter results.",
   "facturationSearchInvitationTitle": "No search in progress",
@@ -3566,6 +3845,535 @@
     "placeholders": {
       "amount": {
         "type": "String"
+      }
+    }
+  },
+  "finFeesSubMenu": "Fees and schedules",
+  "finFeesOvertitle": "Finances · school year {year}",
+  "@finFeesOvertitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesTitle": "Fees and schedules",
+  "finFeesSubtitle": "What a class costs over the year, and when each instalment is due.",
+  "finFeesViewByClass": "By class",
+  "finFeesViewGrid": "School grid",
+  "finFeesViewsA11y": "Fee schedule view",
+  "finFeesGridIntro": "Every class of the school and its fees. Tap an amount to edit it, an empty cell to add the fee to the class.",
+  "finFeesPrintClass": "Print for parents",
+  "finFeesPrintGrid": "Print the fee grid",
+  "finFeesNewFee": "New fee",
+  "finFeesCycle": "Cycle",
+  "finFeesClass": "Class",
+  "finFeesNeedsNetwork": "Network required: the fee schedule is saved online.",
+  "finFeesPrintNeedsNetwork": "Network required: the document is composed by the server.",
+  "finFeesOfflineNote": "Offline: last known fee schedule. Editing and printing need the network.",
+  "finFeesMarkerTotal": "Year total",
+  "finFeesMarkerTotalDetail": "{fees, plural, =1{1 fee} other{{fees} fees}} · {installments, plural, =0{no instalment} =1{1 instalment} other{{installments} instalments}}",
+  "@finFeesMarkerTotalDetail": {
+    "placeholders": {
+      "fees": {
+        "type": "int"
+      },
+      "installments": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesMarkerEnrollment": "Due at enrolment",
+  "finFeesMarkerEnrollmentDetail": "before the first day of class",
+  "finFeesMarkerDue": "Already due on {date}",
+  "@finFeesMarkerDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesMarkerDueDetail": "due from an up-to-date pupil",
+  "finFeesMarkerNext": "Next instalment",
+  "finFeesMarkerNextDetail": "{fee} · instalment {rank} · {amount}",
+  "@finFeesMarkerNextDetail": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesYearOver": "year over",
+  "finFeesMarkerA11y": "{label}: {value}. {detail}. Tap to find the fee.",
+  "@finFeesMarkerA11y": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPanelTitle": "Fees · {level}",
+  "@finFeesPanelTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPanelSubtitle": "Each fee and how it splits into instalments",
+  "finFeesCurrencyUsd": "dollars",
+  "finFeesCurrencyCdf": "francs",
+  "finFeesOnce": "in one payment",
+  "finFeesInstallmentCount": "{count, plural, =1{1 instalment} other{{count} instalments}}",
+  "@finFeesInstallmentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesDuePill": "due",
+  "finFeesYearTotal": "Year total",
+  "finFeesEmptyTitle": "No fee for this class",
+  "finFeesEmptyMessage": "Create the first fee and its schedule.",
+  "finFeesEditFeeA11y": "Edit {fee}",
+  "@finFeesEditFeeA11y": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesFoldA11y": "Collapse or expand {fee}",
+  "@finFeesFoldA11y": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPercent": "{percent}%",
+  "@finFeesPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesScheduleTitle": "Schedule of the year",
+  "finFeesScheduleSubtitle": "Tap an instalment to find its fee",
+  "finFeesScheduleHover": "Hovering: “{fee}”",
+  "@finFeesScheduleHover": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesFilterAll": "All",
+  "finFeesFilterDue": "Due",
+  "finFeesFilterUpcoming": "Upcoming",
+  "finFeesCumulative": "running total: {amount}",
+  "@finFeesCumulative": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesNextPill": "next instalment",
+  "finFeesInstallmentOf": "Instalment {index} of {count}",
+  "@finFeesInstallmentOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesSinglePayment": "Single payment",
+  "finFeesPayable": "payable",
+  "finFeesScheduleEmpty": "No instalment for this filter",
+  "finFeesCompareTitle": "Compare classes · {cycle}",
+  "@finFeesCompareTitle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesCompareSubtitle": "Total of each fee per class; tap a class to show it",
+  "finFeesCompareFee": "Fee",
+  "finFeesCompareTotal": "Total",
+  "finFeesGridCycleMeta": "{classes, plural, =1{1 class} other{{classes} classes}} · {fees, plural, =1{1 fee} other{{fees} fees}}",
+  "@finFeesGridCycleMeta": {
+    "placeholders": {
+      "classes": {
+        "type": "int"
+      },
+      "fees": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesGridForCycle": "Fee for this cycle",
+  "finFeesGridCalendar": "Instalment calendar · {count, plural, =1{1 instalment} other{{count} instalments}}",
+  "@finFeesGridCalendar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesGridClass": "Class",
+  "finFeesGridInCurrency": "in {currency}",
+  "@finFeesGridInCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridAdd": "Add {fee} to {level}",
+  "@finFeesGridAdd": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridEmpty": "No fee in this cycle",
+  "finFeesEditorNewEyebrow": "New fee · year {year}",
+  "@finFeesEditorNewEyebrow": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorEditEyebrow": "Edit the fee · {level}",
+  "@finFeesEditorEditEyebrow": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorAddEyebrow": "Add the fee · {level}",
+  "@finFeesEditorAddEyebrow": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorName": "Fee name",
+  "finFeesEditorNameHint": "E.g. State exam fee",
+  "finFeesEditorTotal": "Total amount ({symbol})",
+  "@finFeesEditorTotal": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorNature": "Fee category",
+  "finFeesEditorCurrency": "Fee currency",
+  "finFeesEditorUsd": "$ · dollars",
+  "finFeesEditorCdf": "FC · francs",
+  "finFeesEditorInstallments": "Instalments · {count, plural, =1{1 instalment} other{{count} instalments}}",
+  "@finFeesEditorInstallments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorSplit": "Split equally",
+  "finFeesEditorDueDate": "Due date",
+  "finFeesEditorAmount": "Amount ({symbol})",
+  "@finFeesEditorAmount": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorAddInstallment": "Add an instalment",
+  "finFeesEditorRemoveInstallment": "Remove instalment {index}",
+  "@finFeesEditorRemoveInstallment": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorTotalFirst": "Enter the total first",
+  "finFeesEditorRemaining": "{amount} left",
+  "@finFeesEditorRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorExceeded": "Over by {amount}",
+  "@finFeesEditorExceeded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorBalanced": "✓ Instalments = total ({amount})",
+  "@finFeesEditorBalanced": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorLevels": "For which levels?",
+  "finFeesEditorLevelCount": "{count, plural, =0{no level} =1{1 level} other{{count} levels}}",
+  "@finFeesEditorLevelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorClasses": "Classes",
+  "finFeesEditorClassesHint": "Choose one or more classes",
+  "finFeesEditorCycleHint": "Switch cycle to add classes from another cycle: the selection is kept.",
+  "finFeesEditorRemoveLevel": "Remove {level}",
+  "@finFeesEditorRemoveLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorScope": "Apply the change to",
+  "finFeesEditorScopeIdentity": "The name, category and currency apply to every class with this fee; this choice only sets the schedule.",
+  "finFeesEditorScopeLevel": "{level} only",
+  "@finFeesEditorScopeLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorScopeCycle": "All classes of {cycle} ({count})",
+  "@finFeesEditorScopeCycle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorRetro": "The change also applies to pupils already enrolled: their amounts change.",
+  "finFeesEditorRetroNew": "Pupils already enrolled in the chosen levels will be billed this fee as soon as it is saved.",
+  "finFeesEditorRetroLower": "An amount goes down: any overpayment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.",
+  "finFeesEditorDelete": "Delete this fee",
+  "finFeesEditorDeleteTitle": "Delete “{fee}” from {level}?",
+  "@finFeesEditorDeleteTitle": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorDeleteMessage": "Payments already received for this fee stay in the till.",
+  "finFeesEditorDeleteRetro": "Unpaid instalments are removed from pupils; a part payment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.",
+  "finFeesEditorKeep": "Keep the fee",
+  "finFeesEditorConfirmDelete": "Delete",
+  "finFeesEditorCancel": "Cancel",
+  "finFeesEditorSave": "Save",
+  "finFeesEditorCreate": "Create the fee",
+  "finFeesEditorAdd": "Add the fee",
+  "finFeesEditorClose": "Close",
+  "finFeesErrName": "Give the fee a name.",
+  "finFeesErrTotal": "Enter the total amount.",
+  "finFeesErrDate": "Each instalment needs a date.",
+  "finFeesErrOutOfYear": "Dates must fall within the year {year}.",
+  "@finFeesErrOutOfYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesErrOrder": "Instalments must follow one another in time.",
+  "finFeesErrAmount": "Each instalment needs an amount.",
+  "finFeesErrSum": "The sum of instalments ({sum}) must equal the total ({total}).",
+  "@finFeesErrSum": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesErrLevels": "Choose at least one level.",
+  "finFeesErrCurrencyLocked": "This fee has already been billed: its currency can no longer change.",
+  "finFeesErrCodeLocked": "This fee has already been billed: its category can no longer change.",
+  "finFeesErrRanks": "Installments must be numbered from 1 to the last one, with no gap or duplicate.",
+  "finFeesErrYearRequired": "The fee's school year is missing. Close the window, then try again.",
+  "finFeesErrUnknownLevel": "One of the chosen classes no longer exists on the server. Sync, then try again.",
+  "finFeesErrDuplicateLevel": "A class is chosen twice. Remove the duplicate.",
+  "finFeesErrNetwork": "No network: your entry is kept. Try again once connected.",
+  "finFeesErrForbidden": "Your account cannot change the fee schedule.",
+  "finFeesErrSession": "Your session has expired: sign in again. Your entry is kept.",
+  "finFeesErrNotFound": "This fee no longer exists on the server. Close the window to reload the schedule.",
+  "finFeesErrServer": "The server could not save. Your entry is kept.",
+  "finFeesErrIncident": "Incident code: {code}",
+  "@finFeesErrIncident": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesSaved": "“{fee}” is saved.",
+  "@finFeesSaved": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesCreated": "“{fee}” is created.",
+  "@finFeesCreated": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesDeleted": "“{fee}” is removed from {level}.",
+  "@finFeesDeleted": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesArchived": "Already billed: it is archived and its unpaid instalments are removed from pupils.",
+  "finFeesTouched": "{count, plural, =1{1 pupil charge updated} other{{count} pupil charges updated}}",
+  "@finFeesTouched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesIssued": "{count, plural, =1{1 charge issued to a pupil already enrolled} other{{count} charges issued to pupils already enrolled}}",
+  "@finFeesIssued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesCarried": "Carried to the next instalment: {amount}",
+  "@finFeesCarried": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesRefunds": "Refunds to make: {amount}",
+  "@finFeesRefunds": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesLoading": "Loading the fee schedule",
+  "finFeesLoadErrorTitle": "Fee schedule unreadable",
+  "finFeesLoadErrorMessage": "The fee schedule stored on the tablet could not be read.",
+  "finFeesNetworkTitle": "Fee schedule unavailable offline",
+  "finFeesNetworkMessage": "Connect the tablet once to download the fee schedule.",
+  "finFeesForbiddenTitle": "Access denied",
+  "finFeesForbiddenMessage": "Your account cannot view the fee schedule. Contact the administrator.",
+  "finFeesSessionTitle": "Session expired",
+  "finFeesSessionMessage": "Sign in again to continue.",
+  "finFeesRetry": "Retry",
+  "finFeesReconnect": "Sign in again",
+  "finFeesClassSheetTitle": "Fee schedule · {level}",
+  "@finFeesClassSheetTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridSheetTitle": "School fee grid",
+  "finFeesDocEyebrow": "School year {year}",
+  "@finFeesDocEyebrow": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPrintFailed": "The server could not compose the document.",
+  "finFeesPrintForbidden": "Your account cannot print this document.",
+  "finFeesPrintBusy": "The server is already rendering a long document: try again in a moment.",
+  "finFeesLongDay": "{day}",
+  "@finFeesLongDay": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMMEEEEd"
+      }
+    }
+  },
+  "finFeesMonthYear": "{day}",
+  "@finFeesMonthYear": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMM"
+      }
+    }
+  },
+  "finFeesMonthShort": "{day}",
+  "@finFeesMonthShort": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMM"
       }
     }
   },
@@ -11447,6 +12255,13 @@
   "levelCorrectionRefusedGeneric": "Level correction refused by the server.",
   "syncAggregateEnrollmentLevelCorrection": "Level correction",
   "levelCorrectionCollectionHeld": "Collection on hold: this student's level correction is waiting to sync. It will resume as soon as the new amount due is received.",
+  "counterRefusalTenderSumMismatch": "This payment does not add up: the amount received, converted at today's rate, minus the change given, does not exactly settle the selected fees. Nothing was collected.",
+  "counterRefusalRoundingOutOfRange": "The rounding of this payment exceeds 250 FC, or applies to a payment without a conversion into francs. Nothing was collected.",
+  "counterRefusalChangeGivenNotAllowed": "Change is only given in francs, for franc fees paid in dollars. Nothing was collected.",
+  "counterRefusalMobileMoneyConversion": "A mobile money payment is made in the currency of the fees, with no conversion, rounding or change. Nothing was collected.",
+  "counterRefusalMobileMoneyReference": "Enter the mobile money transaction reference before collecting.",
+  "counterRefusalUnknownTenderPivot": "An amount received matches none of the selected fees. Nothing was collected.",
+  "counterRefusalInvalidRate": "Today's rate on this payment is not valid. Nothing was collected.",
   "cashRegisterClosedHeld": "The {currency} register is closed for today: no more cash collection in this currency until tomorrow, unless the promoter reopens it.",
   "@cashRegisterClosedHeld": {"placeholders": {"currency": {"type": "String"}}},
   "levelCorrectionAction": "Correct the level",
@@ -11500,6 +12315,860 @@
   "menuTreasury": "Treasury",
   "subMenuTreasuryConfig": "Configuration",
   "accueilModuleTreasuryDescription": "The school's cash registers, one per currency: what they hold and their evening closing.",
+  "finDashOvertitle": "Finances · school year {year}",
+  "@finDashOvertitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashTitle": "Money collected",
+  "finDashRatePrefix": "Today's rate",
+  "finDashRateValue": "$1 = {rate} FC",
+  "@finDashRateValue": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRateMissing": "Today's rate not entered",
+  "finDashPeriodToday": "Today",
+  "finDashPeriodWeek": "This week",
+  "finDashPeriodMonth": "This month",
+  "finDashPeriodSchoolYear": "School year",
+  "finDashPeriodCustom": "Period",
+  "finDashPeriodA11y": "Period counted",
+  "finDashWindowWeek": "from {from} to {to}",
+  "@finDashWindowWeek": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWindowSchoolYear": "since the till opened, on {day}",
+  "@finDashWindowSchoolYear": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWindowCustom": "from {from} to {to}",
+  "@finDashWindowCustom": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashComparedTo": "compared with {what}",
+  "@finDashComparedTo": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNothingToCompare": "nothing to compare",
+  "finDashLastWeekday": "last {day}",
+  "@finDashLastWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashPreviousWeek": "last week",
+  "finDashPreviousMonthSpan": "{month}, 1st → {day}",
+  "@finDashPreviousMonthSpan": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "finDashSameDateYear": "{year} on the same date",
+  "@finDashSameDateYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSpan": "from {from} to {to}",
+  "@finDashSpan": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWeekday": "{weekday, select, 1{Monday} 2{Tuesday} 3{Wednesday} 4{Thursday} 5{Friday} 6{Saturday} other{Sunday}}",
+  "@finDashWeekday": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWeekdayShort": "{weekday, select, 1{Mon} 2{Tue} 3{Wed} 4{Thu} 5{Fri} 6{Sat} other{Sun}}",
+  "@finDashWeekdayShort": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashMonthName": "{month, select, 1{January} 2{February} 3{March} 4{April} 5{May} 6{June} 7{July} 8{August} 9{September} 10{October} 11{November} other{December}}",
+  "@finDashMonthName": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashTrendPercent": "{value}%",
+  "@finDashTrendPercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashPercent": "{value}%",
+  "@finDashPercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashTillUsd": "Dollar till",
+  "finDashTillCdf": "Franc till",
+  "finDashTillOther": "{currency} till",
+  "@finDashTillOther": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCurrencyUsd": "dollars",
+  "finDashCurrencyCdf": "francs",
+  "finDashAmountsAnd": "{first} and {last}",
+  "@finDashAmountsAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCashReceipts": "{count, plural, =0{no cash receipt} =1{1 cash receipt} other{{n} cash receipts}}",
+  "@finDashCashReceipts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashMobileMoney": "Mobile money",
+  "finDashSeparateAccount": "separate account",
+  "finDashConfirmedPayments": "{count, plural, =0{no confirmed payment} =1{1 confirmed payment} other{{n} confirmed payments}}",
+  "@finDashConfirmedPayments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashEquivalent": "Total equivalent",
+  "finDashIndicative": "indicative",
+  "finDashEquivalentDetail": "tills + mobile money, at today's rate",
+  "finDashEquivalentNoRate": "no rate for today, nothing to convert",
+  "finDashTileA11y": "{label}: {value}. {detail}",
+  "@finDashTileA11y": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashViewOverview": "Overview",
+  "finDashViewOverviewShort": "Overview",
+  "finDashViewJournal": "Cash journal",
+  "finDashViewJournalShort": "Journal",
+  "finDashViewsA11y": "Finance dashboard views",
+  "finDashToProcessTitle": "To review",
+  "finDashToProcessSubtitle": "Cancellations to check and refunds to make.",
+  "finDashNoReasonTitle": "{count, plural, =1{1 receipt cancelled without a reason} other{{n} receipts cancelled without a reason}}",
+  "@finDashNoReasonTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoReasonBody": "A cancellation must be justified: ask {names} for the reason.",
+  "@finDashNoReasonBody": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoReasonBodyAnon": "A cancellation must be justified: ask the till for the reason.",
+  "finDashCancelledTitle": "{count, plural, =1{1 receipt cancelled in the period} other{{n} receipts cancelled in the period}}",
+  "@finDashCancelledTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledBody": "Taken out of the till: {amounts}. These amounts are no longer counted.",
+  "@finDashCancelledBody": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashLateTitle": "{count, plural, =1{1 late cancellation} other{{n} late cancellations}}",
+  "@finDashLateTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashLateBody": "Made more than a day after the money was collected: to be checked.",
+  "finDashRefundsTitle": "{count, plural, =1{1 refund to make} other{{n} refunds to make}}",
+  "@finDashRefundsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRefundsBody": "To give back to parents: {amounts}.",
+  "@finDashRefundsBody": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSee": "See",
+  "finDashSeeDetail": "See details",
+  "finDashNothingToProcess": "No cancelled receipt and no refund to make in the period.",
+  "finDashRhythmTitle": "Collection pace",
+  "finDashRhythmSubtitleDay": "{window} · one bar per day · in red below the axis: cancellations",
+  "@finDashRhythmSubtitleDay": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmSubtitleWeek": "{window} · one bar per week · in red below the axis: cancellations",
+  "@finDashRhythmSubtitleWeek": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmHint": "Click to see the receipts",
+  "finDashVersus": "vs {against}: {amount}",
+  "@finDashVersus": {
+    "placeholders": {
+      "against": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmBarA11y": "{day}: {amount} collected, {cancelled} cancelled",
+  "@finDashRhythmBarA11y": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmEmpty": "No money collected in this till in the period.",
+  "finDashByFeeItemTitle": "By fee · {currency} till",
+  "@finDashByFeeItemTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashByFeeItemSubtitle": "What came in in {currency}, split across the fees paid",
+  "@finDashByFeeItemSubtitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeeItemCaption": "{percent}% · {receipts} receipts · {students} students",
+  "@finDashFeeItemCaption": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "receipts": {
+        "type": "String"
+      },
+      "students": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeeItemUnnamed": "Unnamed fee",
+  "finDashFeeItemUnallocated": "Not allocated",
+  "finDashNoValue": "—",
+  "finDashFeeItemEmpty": "Nothing came into this till in the period.",
+  "finDashSettledTitle": "Fees paid",
+  "finDashSettledSubtitle": "A parent can pay in francs a fee set in dollars, and the other way round. Here is what each till actually settled.",
+  "finDashSettledFixedIn": "Fees set in {currency}",
+  "@finDashSettledFixedIn": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledCollected": "Collected in {currency}",
+  "@finDashSettledCollected": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledLeft": "went to pay fees in {currency}",
+  "@finDashSettledLeft": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledWith": "paid with {currency}",
+  "@finDashSettledWith": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledTotal": "{currency} fees paid",
+  "@finDashSettledTotal": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashHighlightsTitle": "Landmarks",
+  "finDashHighlightsSubtitle": "To size up the period at a glance",
+  "finDashBestDay": "Best day in {currency}",
+  "@finDashBestDay": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashAverageReceipt": "Average receipt",
+  "finDashUsdShare": "Dollar share",
+  "finDashCdfShare": "Franc share",
+  "finDashShareNote": "in dollar equivalent, at today's rate",
+  "finDashCash": "Cash",
+  "finDashMobileMoneyCount": "{count, plural, =1{Mobile money · 1 payment} other{Mobile money · {n} payments}}",
+  "@finDashMobileMoneyCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashLatestTitle": "Latest collections",
+  "finDashLatestSubtitle": "The 5 most recent; every detail is in the cash journal.",
+  "finDashOpenJournal": "Open the journal",
+  "finDashDayAt": "{day} at {time}",
+  "@finDashDayAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeePaid": "{name} · paid",
+  "@finDashFeePaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeePartial": "{name} · part payment",
+  "@finDashFeePartial": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoReceiptNumber": "no number",
+  "finDashOpenReceipt": "See receipt {number}",
+  "@finDashOpenReceipt": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashEmptyTitle": "No collection · {period}",
+  "@finDashEmptyTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashEmptyBody": "No receipt was issued in this period, neither in dollars nor in francs.",
+  "finDashSeeSchoolYear": "See the school year",
+  "finDashErrorNetworkTitle": "No connection",
+  "finDashErrorNetworkMessage": "Finances are read from the server. Check the connection and try again.",
+  "finDashErrorSessionTitle": "Session expired",
+  "finDashErrorSessionMessage": "Your session has expired. Sign in again to see the finances.",
+  "finDashErrorForbiddenTitle": "Access denied",
+  "finDashErrorForbiddenMessage": "Your account is not allowed to view the finances. Ask your school administrator for access.",
+  "finDashErrorServerTitle": "Server error",
+  "finDashErrorServerMessage": "The server could not answer. Try again in a moment.",
+  "finDashErrorRetry": "Try again",
+  "finDashErrorReconnect": "Sign in again",
+  "finDashErrorContactAdmin": "Contact the administrator",
+  "finDashErrorIncident": "Incident code: {code}",
+  "@finDashErrorIncident": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashOfflineNote": "Offline · figures read on {at}",
+  "@finDashOfflineNote": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRefreshFailed": "Could not refresh: the figures shown are the previous ones.",
+  "finDashStatusAll": "All",
+  "finDashStatusValid": "Valid",
+  "finDashStatusCancelled": "Cancelled",
+  "finDashStatusNoReason": "No reason",
+  "finDashStatusA11y": "Receipt status",
+  "finDashJournalNote": "Each receipt counts on the day the money is collected, even if the receipt is issued later.",
+  "finDashJournalCancelledNote": "Cancellations made during the period, whatever the day the money had been collected.",
+  "finDashMethodFilterMm": "Mobile money only",
+  "finDashSearchLabel": "Search",
+  "finDashSearchHint": "Student or receipt no.",
+  "finDashFilterCurrency": "Currency",
+  "finDashFilterClassroom": "Class",
+  "finDashFilterFeeItem": "Fee",
+  "finDashFilterAll": "All",
+  "finDashUnassigned": "Not assigned",
+  "finDashUnknownValue": "Value from the address",
+  "finDashClearFilters": "Clear filters",
+  "finDashDayFilter": "Day: {day}",
+  "@finDashDayFilter": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashColStudent": "Student",
+  "finDashColPaidAt": "Collected on",
+  "finDashColReceipt": "Receipt",
+  "finDashColSettled": "Paid",
+  "finDashColAmount": "Collected",
+  "finDashCollectedBy": "collected by {name}",
+  "@finDashCollectedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCollectedByShort": "by {name}",
+  "@finDashCollectedByShort": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCardPaidAt": "paid {day} {time}",
+  "@finDashCardPaidAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashExportPdfBusy": "PDF…",
+  "finDashExportPdfDone": "PDF ready",
+  "finDashExportExcelBusy": "Excel…",
+  "finDashExportExcelDone": "Excel ready",
+  "finDashJournalEmpty": "No receipt matches these filters in the period.",
+  "finDashJournalEmptyCancelled": "No cancellation in the period: all receipts are valid.",
+  "finDashJournalEmptyAll": "No receipt in the period.",
+  "finDashJournalLoading": "Loading the cash journal",
+  "finDashJournalOffline": "Offline · page read on {at}",
+  "@finDashJournalOffline": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledTag": "Cancelled",
+  "finDashExportPdf": "PDF",
+  "finDashExportExcel": "Excel",
+  "finDashExportTitle": "Cash journal",
+  "finDashExportReference": "Collections report",
+  "finDashExportReferenceNumber": "Collections report no. {number}",
+  "@finDashExportReferenceNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashExportFailed": "Export failed",
+  "finDashExportTooLarge": "{lines} lines: the PDF stops at {cap}. Narrow the period or the filters, or take the Excel file, which has no cap.",
+  "@finDashExportTooLarge": {
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "finDashExportBusy": "{seconds, plural, =0{A report is already being prepared. Try again in a moment.} =1{A report is already being prepared. Try again in 1 second.} other{A report is already being prepared. Try again in {seconds} seconds.}}",
+  "@finDashExportBusy": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "finDashReceiptTitle": "Payment details · {currency} till",
+  "@finDashReceiptTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashReceiptTitleMm": "Payment details · mobile money account",
+  "finDashReceiptValid": "Valid",
+  "finDashReceiptCancelled": "Cancelled",
+  "finDashReceiptNumber": "Receipt {number}",
+  "@finDashReceiptNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashPaidBy": "Paid by {name}",
+  "@finDashPaidBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoPayer": "No payer named",
+  "finDashStudentAccount": "Student account",
+  "finDashAmountPaid": "Amount paid",
+  "finDashPaidAt": "Collected on",
+  "finDashMethod": "Payment method",
+  "finDashMethodCash": "Cash",
+  "finDashMethodMm": "Mobile money",
+  "finDashMethodOther": "Other method",
+  "finDashCollectedByLabel": "Collected by",
+  "finDashOperator": "Channel · operator",
+  "finDashOperatorName": "{operator, select, MPESA{M-Pesa} ORANGE_MONEY{Orange Money} AIRTEL_MONEY{Airtel Money} other{Mobile money}}",
+  "@finDashOperatorName": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashReference": "Reference",
+  "finDashPayerPhone": "Payer's number",
+  "finDashConversion": "Conversion",
+  "finDashConversionValue": "fees in {currency}, at $1 = {rate} FC",
+  "@finDashConversionValue": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashAllocations": "Split by fee",
+  "finDashAllocationsIn": "Split by fee · {currency}",
+  "@finDashAllocationsIn": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashChangeGiven": "Change given",
+  "finDashPartialOn": "part payment · of {total}",
+  "@finDashPartialOn": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettled": "paid",
+  "finDashPartial": "part payment",
+  "finDashErrorQuestion": "A mistake in this payment?",
+  "finDashErrorExplain": "A payment is never edited or deleted: it is cancelled, and a new one takes its place. Works offline.",
+  "finDashCancelPayment": "Cancel the payment",
+  "finDashCorrect": "Correct",
+  "finDashSyncToCorrect": "Sync the tablet to correct this receipt.",
+  "finDashPrintA4": "A4 receipt",
+  "finDashPrintTicket": "Print the ticket",
+  "finDashTicketCancelled": "Ticket (cancelled)",
+  "finDashWhyCancel": "Why cancel this payment?",
+  "finDashWhatIsWrong": "What is wrong?",
+  "finDashReasonDetail": "Give the reason",
+  "finDashReasonDetailHint": "E.g. the parent paid for another child",
+  "finDashReasonDetailRequired": "Give the reason to continue.",
+  "finDashCancelEffect": "The amount leaves the till and the student's account is credited back. The cancellation shows on the dashboard (Cancelled receipts).",
+  "finDashCancelEffectMm": "The student's account is credited back; the till is not touched, the money is on the mobile money account.",
+  "finDashCorrectEffect": "The collection screen opens on this payment. It is cancelled and replaced once you confirm the right one.",
+  "finDashBack": "Back",
+  "finDashCancelAndRetype": "Cancel and re-enter",
+  "finDashSaving": "Saving…",
+  "finDashCancelledDone": "Payment cancelled",
+  "finDashCancelledOn": "Payment cancelled on {date} at {time}",
+  "@finDashCancelledOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledBy": "By {name}",
+  "@finDashCancelledBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledReason": "reason: \"{reason}\"",
+  "@finDashCancelledReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledWithoutReason": "no reason",
+  "finDashNoLongerCounted": "It is no longer counted in the till or in the student's account.",
+  "finDashDelaySameDay": "the same day",
+  "finDashDelayDays": "{count, plural, =1{1 day later} other{{count} days later}}",
+  "@finDashDelayDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finReceiptConversionValue": "fees in {currency} · 1 $ = {rate} FC",
+  "@finReceiptConversionValue": {"placeholders": {"currency": {"type": "String"}, "rate": {"type": "String"}}},
+  "finReceiptPreviewTitle": "Payment receipt",
+  "finReceiptOriginal": "Original",
+  "finReceiptDuplicate": "Duplicate",
+  "finReceiptNumberOf": "No. {number} · {name}",
+  "@finReceiptNumberOf": {"placeholders": {"number": {"type": "String"}, "name": {"type": "String"}}},
+  "finReceiptFormat": "Format",
+  "finReceiptTicket": "80 mm ticket",
+  "finReceiptTicketHint": "till printer",
+  "finReceiptSheet": "A4 page",
+  "finReceiptSheetHint": "office printer",
+  "finReceiptCopiesParent": "parent",
+  "finReceiptCopiesSame": "identical",
+  "finReceiptContent": "Content",
+  "finReceiptBalance": "Left to pay",
+  "finReceiptBalanceHint": "per fee, after this payment",
+  "finReceiptHistory": "Latest payments",
+  "finReceiptHistoryHint": "the student's, this year",
+  "finReceiptNoteOriginal": "Never printed: this print will be the **original**. Later ones will be marked DUPLICATE.",
+  "finReceiptNoteDuplicate": "Already printed: this print will be marked **DUPLICATE**.",
+  "finReceiptZoomIn": "Zoom in",
+  "finReceiptZoomOut": "Zoom out",
+  "finReceiptZoomValue": "{percent}%",
+  "@finReceiptZoomValue": {"placeholders": {"percent": {"type": "int"}}},
+  "finReceiptZoomFit": "Fit",
+  "finReceiptDownload": "Download PDF",
+  "finReceiptDownloaded": "PDF saved: {file}",
+  "@finReceiptDownloaded": {"placeholders": {"file": {"type": "String"}}},
+  "finReceiptPrinting": "Printing…",
+  "finReceiptOptions": "Options",
+  "finReceiptCancelledPreviewTitle": "Cancellation ticket",
+  "finReaderDocument": "PDF document",
+  "finReceiptPaperA11y": "Ticket preview {number}",
+  "@finReceiptPaperA11y": {"placeholders": {"number": {"type": "String"}}},
+  "finDashCancelQueued": "Cancellation saved on the tablet: it will go at the next sync.",
+  "finDashCancelFailed": "The cancellation could not be saved: {message}",
+  "@finDashCancelFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashClose": "Close",
+  "finDashReasonWrongAmount": "Wrong amount",
+  "finDashReasonWrongStudent": "Wrong student selected",
+  "finDashReasonWrongAllocation": "Wrong fee",
+  "finDashReasonWrongCurrency": "Wrong currency",
+  "finDashReasonDuplicate": "Entered twice",
+  "finDashReasonOther": "Other",
+  "finDashReasonsA11y": "Reasons",
+  "finDashJournalSubtitle": "{count, plural, =1{1 receipt · {amounts}} other{{n} receipts · {amounts}}}",
+  "@finDashJournalSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashJournalTotals": "{status, select, valid{valid: {amounts}} cancelled{cancelled: {amounts}} other{total, cancelled included: {amounts}}}",
+  "@finDashJournalTotals": {
+    "description": "Total des lignes retenues par le filtre (avenant C11) : en « tous », annulées comprises.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashJournalRange": "{from}–{to} of {total} receipts",
+  "@finDashJournalRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashConverted": "converted · rate {rate}",
+  "@finDashConverted": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "treasuryConfigTitle": "Cash register settings",
   "treasuryConfigSubtitle": "The school's registers and the amount each one holds. One register = one currency.",
   "treasuryNewRegister": "New register",
@@ -13160,6 +14829,13 @@
   "ticketDuplicateMention": "Duplicate",
   "ticketExigibleLabel": "Still due",
   "ticketExigibleNoneLabel": "Instalments up to date",
+  "ticketChangeGivenLabel": "Change given",
+  "ticketMethodLabel": "Method:",
+  "ticketMobileMoneyMethod": "Mobile money",
+  "ticketOperatorLabel": "Operator:",
+  "ticketOperatorReferenceLabel": "Transaction ref.:",
+  "ticketAllocationsInLabel": "Breakdown · {currency}",
+  "@ticketAllocationsInLabel": {"placeholders": {"currency": {"type": "String"}}},
   "tabletEnrollmentTitle": "Receipt book",
   "tabletEnrollmentNotYet": "This tablet is not registered for the receipt book yet: its tickets keep a provisional number.",
   "tabletEnrollmentRevoked": "The server no longer recognises this tablet (till {code}, noticed on {date}): its tickets no longer carry a receipt book number or a signed QR code. The management can register it again; it will get a new till code.",

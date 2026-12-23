@@ -1,25 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
-import 'package:school_app_flutter/features/communication/presentation/widgets/deliveries/student_deliveries_section.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_level_labels.dart';
-import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
+import 'package:school_app_flutter/features/communication/presentation/widgets/deliveries/student_deliveries_section.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_payer_suggestions_use_case.dart';
-import 'package:school_app_flutter/features/finance/presentation/context/facturation_detail_intent.dart';
+import 'package:school_app_flutter/features/finance/presentation/bloc/finance/fee_section_titles_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_bloc.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/fee_control_selection_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/bloc/follow_up/recovery_follow_up_cubit.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/export/fee_control_call_sheet_pdf.dart';
-import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_follow_up_actions.dart';
-import 'package:school_app_flutter/features/recouvrement/presentation/widgets/fiche/fee_control_follow_up_block.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/export/fee_control_notify_pdf.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/helpers/fee_control_query_phrase.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_follow_up_actions.dart';
+import 'package:school_app_flutter/features/recouvrement/presentation/widgets/fiche/fee_control_follow_up_block.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/fiche/fee_control_student_sheet.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/relance/fee_control_notify_content.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/widgets/relance/fee_control_notify_dialog.dart';
@@ -197,7 +195,7 @@ Future<void> notifyParents(
 /// Ouvre la **Facturation**. L'issue d'un écran où personne n'a payé n'est pas
 /// de re-chercher : c'est d'encaisser.
 void openBilling(BuildContext context) {
-  context.push(AppRoutesNames.facturations);
+  context.go(AppRoutesNames.homeSubMenuPath(MenuConstants.facturationsId));
 }
 
 /// Ouvre la fiche financière de l'élève — la page de détail de la Facturation,
@@ -214,37 +212,8 @@ void openFinancialRecord(
     return;
   }
 
-  final levelId = row.line.schoolLevelId;
-  final academicYearContext = context
-      .read<AcademicYearContextBloc>()
-      .state
-      .context;
-
-  // Troisième porte sur la MÊME fiche que Facturation et son sur-titre : les
-  // frais contrôlés imposent déjà une classe, mais la ligne reste la source la
-  // plus sûre quand le référentiel n'est pas encore descendu.
-  final labels = resolveEnrollmentLevelLabels(
-    row.summary,
-    bundles: academicYearContext?.schoolLevelGroups ?? const [],
-    searchedLevelId: levelId ?? '',
-  );
-
-  final student = row.summary.student;
-  context.push(
-    AppRoutesNames.facturationDetailPath(
-      studentId: student.id,
-      academicYearId: academicYearId,
-    ),
-    extra: FacturationDetailIntent(
-      studentId: student.id,
-      academicYearId: academicYearId,
-      firstName: student.firstName,
-      lastName: student.lastName,
-      surname: student.surname,
-      levelName: labels.levelName,
-      levelGroupName: labels.levelGroupName,
-    ),
-  );
+  // Le compte v2 de l'élève (Finances v2) : l'année est celle du contexte.
+  context.push(AppRoutesNames.cashierAccountPath(row.summary.student.id));
 }
 
 /// Ouvre **Recouvrement ▸ Contrôle des frais** dans la coquille, sur la

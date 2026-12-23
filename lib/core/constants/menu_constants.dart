@@ -86,6 +86,10 @@ class MenuConstants {
   static const String financesDashboardId = 'finances-dashboard';
   static const String facturationsId = 'facturations';
 
+  // Finances v2 · frais et échéances : le barème de l'école, par classe et
+  // en grille (écran `fin-frais`).
+  static const String finFeesId = 'fin-frais';
+
   /// L'imprimante de tickets de la tablette et ses exemplaires par défaut.
   static const String ticketPrinterId = 'imprimante-tickets';
 
