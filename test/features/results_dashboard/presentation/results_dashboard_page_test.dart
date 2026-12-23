@@ -22,7 +22,10 @@ void main() {
     testWidgets('tient sans débordement — $format', (tester) async {
       await h.pump(tester, size: format.size, textScale: format.textScale);
       expect(tester.takeException(), isNull);
-      expect(find.text("Toute l'école · 4e période"), findsOneWidget);
+      expect(
+        find.text('Remplissage des notes · 5ème période (P5)'),
+        findsOneWidget,
+      );
     });
   }
 
@@ -85,7 +88,11 @@ void main() {
   });
 
   testWidgets('une tranche de l’histogramme ouvre ses élèves', (tester) async {
-    await h.pump(tester, size: const Size(1440, 3200));
+    await h.pump(
+      tester,
+      size: const Size(1440, 3200),
+      query: 'vue=statistiques',
+    );
     await tester.tap(find.text('40-49'));
     await tester.pumpAndSettle();
     expect(find.text('KABONGO Ilunga Marie'), findsOneWidget);
@@ -106,7 +113,7 @@ void main() {
   testWidgets('la clôture est montrée, avec la case « quand même »', (
     tester,
   ) async {
-    await h.pump(tester, size: const Size(1440, 4000));
+    await h.pump(tester, size: const Size(1440, 4000), query: 'vue=cloture');
     expect(find.text('Clôturer : 5e période'), findsOneWidget);
     await tester.tap(find.widgetWithText(EteeloButton, 'Clôturer P5').last);
     await tester.pumpAndSettle();

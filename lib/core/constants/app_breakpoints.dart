@@ -470,4 +470,10 @@ class AppBreakpoints {
   /// Carte de l'étape Pièces : gestes à droite du titre à partir d'ici, sous
   /// le titre en deçà (largeur de la carte, pas de l'écran).
   static const double asstDocInlineMin = 520;
+
+  /// Résultats ▸ Tableau de bord v2 : les filtres sur une ligne, et la
+  /// synthèse à côté de ses compteurs.
+  static const double resultsFiltersRowMin = 600.0;
+  static const double resultsFillSummaryRowMin = 860.0;
+  static const double resultsFillRowMin = 760.0;
 }

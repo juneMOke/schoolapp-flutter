@@ -397,4 +397,65 @@ class AppTypography {
     fontWeight: FontWeight.w600,
     height: 1.15,
   );
+
+  // Résultats ▸ Tableau de bord v2 : tailles relevées sur la maquette.
+  static const rdHeroTitle = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 30,
+    fontWeight: FontWeight.w600,
+    height: 1.2,
+    letterSpacing: -0.25,
+  );
+  static const rdHeroTitleCompact = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 24,
+    fontWeight: FontWeight.w600,
+    height: 1.2,
+    letterSpacing: 0,
+  );
+  static const rdTileFigure = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 27,
+    fontWeight: FontWeight.w700,
+    height: 1.15,
+    letterSpacing: 0,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+  static const rdRingFigure = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 32,
+    fontWeight: FontWeight.w700,
+    height: 1.1,
+    letterSpacing: 0,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+  static const rdSerif = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 22,
+    fontWeight: FontWeight.w600,
+    height: 1.25,
+    letterSpacing: 0,
+  );
+  static const rdClassName = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+    height: 1.2,
+    letterSpacing: 0,
+  );
+  static const rdTab = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
+    height: 1.2,
+    letterSpacing: 0,
+  );
+  static const rdFriseValue = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 15,
+    fontWeight: FontWeight.w700,
+    height: 1.2,
+    letterSpacing: 0,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
 }

@@ -55546,6 +55546,672 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Relationship'**
   String get guardianKinship;
+
+  /// No description provided for @rdEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Results · school year {year}'**
+  String rdEyebrow(String year);
+
+  /// No description provided for @rdStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'as of {date} · {rhythm} · pass mark {seuil}%'**
+  String rdStatus(String date, String rhythm, int seuil);
+
+  /// No description provided for @rdStatusEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} · {code} being entered'**
+  String rdStatusEntry(String base, String code);
+
+  /// No description provided for @rdTrimesters.
+  ///
+  /// In en, this message translates to:
+  /// **'trimesters'**
+  String get rdTrimesters;
+
+  /// No description provided for @rdSemesters.
+  ///
+  /// In en, this message translates to:
+  /// **'semesters'**
+  String get rdSemesters;
+
+  /// No description provided for @rdSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'stages'**
+  String get rdSteps;
+
+  /// No description provided for @rdMixedRhythms.
+  ///
+  /// In en, this message translates to:
+  /// **'rhythms per cycle'**
+  String get rdMixedRhythms;
+
+  /// No description provided for @rdDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get rdDocuments;
+
+  /// No description provided for @rdFriseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods of the year'**
+  String get rdFriseLabel;
+
+  /// No description provided for @rdYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get rdYear;
+
+  /// No description provided for @rdFriseValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, average {value}%, {status}'**
+  String rdFriseValue(String label, String value, String status);
+
+  /// No description provided for @rdTileAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average · {time}'**
+  String rdTileAverage(String time);
+
+  /// No description provided for @rdTilePassRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass rate'**
+  String get rdTilePassRate;
+
+  /// No description provided for @rdTileReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes ready · {code}'**
+  String rdTileReady(String code);
+
+  /// No description provided for @rdTileEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks entered · {code}'**
+  String rdTileEntry(String code);
+
+  /// No description provided for @rdFigReadyClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes ready'**
+  String get rdFigReadyClasses;
+
+  /// No description provided for @rdClosingReservedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing is reserved for management'**
+  String get rdClosingReservedTitle;
+
+  /// No description provided for @rdClosingReservedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Only management closes and reopens periods.'**
+  String get rdClosingReservedText;
+
+  /// No description provided for @rdRemindYourCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'your courses'**
+  String get rdRemindYourCourses;
+
+  /// No description provided for @rdTileClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed periods'**
+  String get rdTileClosed;
+
+  /// No description provided for @rdTileYearOver.
+  ///
+  /// In en, this message translates to:
+  /// **'year over'**
+  String get rdTileYearOver;
+
+  /// No description provided for @rdTileYearClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'year closed'**
+  String get rdTileYearClosed;
+
+  /// No description provided for @rdWholeSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'whole school'**
+  String get rdWholeSchool;
+
+  /// No description provided for @rdFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope} · final'**
+  String rdFinal(String scope);
+
+  /// No description provided for @rdProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope} · provisional'**
+  String rdProvisional(String scope);
+
+  /// No description provided for @rdPassing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no student at 50% or more} =1{1 student at 50% or more} other{{count} students at 50% or more}}'**
+  String rdPassing(int count);
+
+  /// No description provided for @rdToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{all ready to close} =1{1 class to complete} other{{count} classes to complete}}'**
+  String rdToComplete(int count);
+
+  /// No description provided for @rdMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no missing mark} =1{1 missing mark} other{{count} missing marks}}'**
+  String rdMissing(int count);
+
+  /// No description provided for @rdTabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard sections'**
+  String get rdTabs;
+
+  /// No description provided for @rdTabFilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark entry'**
+  String get rdTabFilling;
+
+  /// No description provided for @rdTabFillingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get rdTabFillingShort;
+
+  /// No description provided for @rdTabStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get rdTabStats;
+
+  /// No description provided for @rdTabStatsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get rdTabStatsShort;
+
+  /// No description provided for @rdTabClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing & rankings'**
+  String get rdTabClosing;
+
+  /// No description provided for @rdTabClosingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing'**
+  String get rdTabClosingShort;
+
+  /// No description provided for @rdTabBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {count, plural, =1{1 class to complete} other{{count} classes to complete}}'**
+  String rdTabBadge(String label, int count);
+
+  /// No description provided for @rdFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get rdFilter;
+
+  /// No description provided for @rdClassLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {name}'**
+  String rdClassLabel(String name);
+
+  /// No description provided for @rdOpenEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark entry'**
+  String get rdOpenEntry;
+
+  /// No description provided for @rdEnterMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter marks'**
+  String get rdEnterMarks;
+
+  /// No description provided for @rdFillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark entry · {period}'**
+  String rdFillTitle(String period);
+
+  /// No description provided for @rdFillSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope} · a class is ready when every student has a mark in every course.'**
+  String rdFillSubtitle(String scope);
+
+  /// No description provided for @rdScopeSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole school'**
+  String get rdScopeSchool;
+
+  /// No description provided for @rdEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'entered'**
+  String get rdEntered;
+
+  /// No description provided for @rdReadyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No class ready out of {total}} =1{1 class ready out of {total}} other{{count} classes ready out of {total}}}'**
+  String rdReadyOf(int count, int total);
+
+  /// No description provided for @rdEnteredOf.
+  ///
+  /// In en, this message translates to:
+  /// **' marks entered out of {total}'**
+  String rdEnteredOf(String total);
+
+  /// No description provided for @rdFigMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'missing marks'**
+  String get rdFigMissing;
+
+  /// No description provided for @rdFigEmptyCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'courses without any mark'**
+  String get rdFigEmptyCourses;
+
+  /// No description provided for @rdFigEmptyCoursesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'courses without marks'**
+  String get rdFigEmptyCoursesShort;
+
+  /// No description provided for @rdFigPartialCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'incomplete courses'**
+  String get rdFigPartialCourses;
+
+  /// No description provided for @rdFigStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'incomplete students'**
+  String get rdFigStudents;
+
+  /// No description provided for @rdByLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'By level'**
+  String get rdByLevel;
+
+  /// No description provided for @rdStateReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get rdStateReady;
+
+  /// No description provided for @rdStateAlmost.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost ready'**
+  String get rdStateAlmost;
+
+  /// No description provided for @rdStateAlmostShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost'**
+  String get rdStateAlmostShort;
+
+  /// No description provided for @rdStateLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get rdStateLate;
+
+  /// No description provided for @rdStateNoGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'No grading scale'**
+  String get rdStateNoGrid;
+
+  /// No description provided for @rdStateNoStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'No student'**
+  String get rdStateNoStudent;
+
+  /// No description provided for @rdStateUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get rdStateUpcoming;
+
+  /// No description provided for @rdStateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown state'**
+  String get rdStateUnknown;
+
+  /// No description provided for @rdStateCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{state} {count}'**
+  String rdStateCount(String state, int count);
+
+  /// No description provided for @rdExpandAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand all'**
+  String get rdExpandAll;
+
+  /// No description provided for @rdCollapseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse all'**
+  String get rdCollapseAll;
+
+  /// No description provided for @rdLevelReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} / {total} {total, plural, =1{class ready} other{classes ready}}'**
+  String rdLevelReady(int ready, int total);
+
+  /// No description provided for @rdLevelLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} · {missing}'**
+  String rdLevelLine(String ready, String missing);
+
+  /// No description provided for @rdClassSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{students, plural, =0{no student} =1{1 student} other{{students} students}} · {courses, plural, =0{no course} =1{1 course} other{{courses} courses}}'**
+  String rdClassSize(int students, int courses);
+
+  /// No description provided for @rdAllEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'All marks are entered'**
+  String get rdAllEntered;
+
+  /// No description provided for @rdNoMark.
+  ///
+  /// In en, this message translates to:
+  /// **'(no mark)'**
+  String get rdNoMark;
+
+  /// No description provided for @rdNoMarkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No mark'**
+  String get rdNoMarkTitle;
+
+  /// No description provided for @rdStudentsParen.
+  ///
+  /// In en, this message translates to:
+  /// **'({count, plural, =1{1 student} other{{count} students}})'**
+  String rdStudentsParen(int count);
+
+  /// No description provided for @rdMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count}'**
+  String rdMore(int count);
+
+  /// No description provided for @rdNothingExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to enter for this period'**
+  String get rdNothingExpected;
+
+  /// No description provided for @rdReminded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminded on {date}'**
+  String rdReminded(String date);
+
+  /// No description provided for @rdRowSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {name}, {percent}, {state}. See details'**
+  String rdRowSemantics(String name, String percent, String state);
+
+  /// No description provided for @rdPercentEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of marks entered'**
+  String rdPercentEntered(int percent);
+
+  /// No description provided for @rdNoPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'no mark expected'**
+  String get rdNoPercent;
+
+  /// No description provided for @rdBackToLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'All classes of {level}'**
+  String rdBackToLevel(String level);
+
+  /// No description provided for @rdClassLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} · {size} · {period}'**
+  String rdClassLine(String level, String size, String period);
+
+  /// No description provided for @rdSameLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Same level:'**
+  String get rdSameLevel;
+
+  /// No description provided for @rdByCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'By course'**
+  String get rdByCourse;
+
+  /// No description provided for @rdByStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'By student'**
+  String get rdByStudent;
+
+  /// No description provided for @rdByCourseTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{All courses are complete.} =1{1 course to complete.} other{{count} courses to complete, from the latest to the closest.}}'**
+  String rdByCourseTodo(int count);
+
+  /// No description provided for @rdByStudentTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Every student has all their marks.} =1{1 student with missing marks.} other{{count} students with missing marks.}}'**
+  String rdByStudentTodo(int count);
+
+  /// No description provided for @rdEveryoneHasMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Every student has a mark in every course.'**
+  String get rdEveryoneHasMarks;
+
+  /// No description provided for @rdCompleteCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 complete course} other{{count} complete courses}}'**
+  String rdCompleteCourses(int count);
+
+  /// No description provided for @rdCourseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 course} other{{count} courses}}'**
+  String rdCourseCount(int count);
+
+  /// No description provided for @rdNoTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher'**
+  String get rdNoTeacher;
+
+  /// No description provided for @rdDialogEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark entry · {code} · {level}'**
+  String rdDialogEyebrow(String code, String level);
+
+  /// No description provided for @rdDialogState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state} · {missing}'**
+  String rdDialogState(String state, String missing);
+
+  /// No description provided for @rdClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get rdClose;
+
+  /// No description provided for @rdRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind'**
+  String get rdRemind;
+
+  /// No description provided for @rdRemindBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get rdRemindBack;
+
+  /// No description provided for @rdRemindMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get rdRemindMessage;
+
+  /// No description provided for @rdRemindText.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, some {code} marks are missing in {classe} for: your courses. Please enter them before the period closes. — The management'**
+  String rdRemindText(String code, String classe);
+
+  /// No description provided for @rdRemindSend.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Send to 1 teacher} other{Send to {count} teachers}}'**
+  String rdRemindSend(int count);
+
+  /// No description provided for @rdRemindSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get rdRemindSending;
+
+  /// No description provided for @rdRemindSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder sent'**
+  String get rdRemindSent;
+
+  /// No description provided for @rdRemindSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 teacher of {classe} notified by message.} other{{count} teachers of {classe} notified by message.}}'**
+  String rdRemindSentTo(int count, String classe);
+
+  /// No description provided for @rdRemindNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No message sent'**
+  String get rdRemindNone;
+
+  /// No description provided for @rdRemindAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 teacher already reminded.} other{{count} teachers already reminded.}}'**
+  String rdRemindAlready(int count);
+
+  /// No description provided for @rdRemindNoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 teacher without a phone number.} other{{count} teachers without a phone number.}}'**
+  String rdRemindNoNumber(int count);
+
+  /// No description provided for @rdRemindUncovered.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 course has no teacher: nobody to notify.} other{{count} courses have no teacher: nobody to notify.}}'**
+  String rdRemindUncovered(int count);
+
+  /// No description provided for @rdRemindOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection: the reminder was not sent. Try again.'**
+  String get rdRemindOffline;
+
+  /// No description provided for @rdRemindFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder was not sent. Try again in a moment.'**
+  String get rdRemindFailed;
+
+  /// No description provided for @rdRemindNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No mark is missing in this class any more.'**
+  String get rdRemindNothing;
+
+  /// No description provided for @rdRemindClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The period is closed: there is nothing left to remind.'**
+  String get rdRemindClosed;
+
+  /// No description provided for @rdRemindUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are not available yet.'**
+  String get rdRemindUnavailable;
+
+  /// No description provided for @rdAllClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All periods are closed'**
+  String get rdAllClosedTitle;
+
+  /// No description provided for @rdAllClosedText.
+  ///
+  /// In en, this message translates to:
+  /// **'No more marks to enter this year.'**
+  String get rdAllClosedText;
+
+  /// No description provided for @rdNoClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No class'**
+  String get rdNoClassTitle;
+
+  /// No description provided for @rdNoClassText.
+  ///
+  /// In en, this message translates to:
+  /// **'No class in this scope for this period.'**
+  String get rdNoClassText;
 }
 
 class _AppLocalizationsDelegate

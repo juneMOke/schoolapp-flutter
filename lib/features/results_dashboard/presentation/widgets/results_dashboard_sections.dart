@@ -23,7 +23,7 @@ class ResultsDashboardSections extends StatelessWidget {
   final ResultsDashboard dashboard;
   final ValueChanged<ResultsQuestion> onAsk;
   final void Function(ResultsStudentFilter filter, String title) onStudents;
-  final VoidCallback onPalmares;
+  final VoidCallback? onPalmares;
   final VoidCallback? onClosure;
 
   const ResultsDashboardSections({
@@ -106,12 +106,14 @@ class ResultsDashboardSections extends StatelessWidget {
       subtitle: header.provisoire
           ? l10n.rtbBestSubtitleProvisional(header.cibleLibelle)
           : l10n.rtbBestSubtitleFinal(header.cibleLibelle),
-      action: EteeloButton.secondary(
-        label: l10n.rtbBestFullRanking,
-        icon: Icons.emoji_events_outlined,
-        fullWidth: false,
-        onPressed: onPalmares,
-      ),
+      action: onPalmares == null
+          ? null
+          : EteeloButton.secondary(
+              label: l10n.rtbBestFullRanking,
+              icon: Icons.emoji_events_outlined,
+              fullWidth: false,
+              onPressed: onPalmares,
+            ),
       child: ResultsPodium(
         students: dashboard.meilleurs,
         showClass: header.scope != ResultsScope.classroom,

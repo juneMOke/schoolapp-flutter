@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_dashboard_address.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_palmares_link.dart';
 
@@ -39,6 +40,7 @@ class ResultsDashboardLocation extends StatelessWidget {
       openPalmaresPage(context, legacy);
       return Future.value();
     }
+    context.read<ResultsTabCubit>().select(address.tab);
     final year = context
         .read<AcademicYearContextBloc>()
         .state
@@ -60,6 +62,7 @@ class ResultsDashboardLocation extends StatelessWidget {
         builder: (context, dashboard) => LocationParamsSync(
           current: ResultsDashboardAddress(
             question: dashboard.question,
+            tab: context.watch<ResultsTabCubit>().state,
           ).toParams(),
           quietKeys: dashboard.corrected
               ? const {

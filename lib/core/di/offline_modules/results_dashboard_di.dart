@@ -5,8 +5,11 @@ import 'package:school_app_flutter/features/results_dashboard/data/results_dashb
 import 'package:school_app_flutter/features/results_dashboard/data/results_dashboard_cache_dao.dart';
 import 'package:school_app_flutter/features/results_dashboard/data/results_dashboard_repository_impl.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/repositories/results_dashboard_repository.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_class_filling_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_filling_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_closing_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -31,6 +34,13 @@ void registerResultsDashboard(GetIt getIt) {
   );
   getIt.registerFactory<ResultsDashboardCubit>(
     () => ResultsDashboardCubit(getIt<ResultsDashboardRepository>()),
+  );
+  getIt.registerFactory<ResultsTabCubit>(ResultsTabCubit.new);
+  getIt.registerFactory<ResultsFillingCubit>(
+    () => ResultsFillingCubit(getIt<ResultsDashboardRepository>()),
+  );
+  getIt.registerFactory<ResultsClassFillingCubit>(
+    () => ResultsClassFillingCubit(getIt<ResultsDashboardRepository>()),
   );
   getIt.registerFactory<ResultsClosureCubit>(
     () => ResultsClosureCubit(getIt<ResultsDashboardRepository>()),

@@ -1,13 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_palmares_link.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
-import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_page_header.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_event.dart';
@@ -17,7 +14,8 @@ import 'package:school_app_flutter/features/results_dashboard/domain/entities/re
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_filling_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/banner/results_hero_plain.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/pages/results_dashboard_feature_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_content.dart';
@@ -26,7 +24,6 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/widge
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/states/results_dashboard_error_state.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/students/results_students_dialog.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
-import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Résultats ▸ Tableau de bord — **où en sont les élèves, et que reste-t-il
 /// à faire pour clore la période ?** Tous les chiffres viennent du serveur
@@ -48,7 +45,6 @@ class ResultsDashboardView extends StatefulWidget {
 }
 
 class _ResultsDashboardViewState extends State<ResultsDashboardView> {
-  final _closureKey = GlobalKey();
   bool _asked = false;
 
   @override
@@ -75,14 +71,6 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
     );
   }
 
-  /// « 15 avr. 2027 » ; la chaîne du serveur telle quelle si elle ne se lit
-  /// pas comme une date.
-  static String _today(BuildContext context, String? raw) {
-    if (raw == null) return '—';
-    final day = DateTime.tryParse(raw);
-    return day == null ? raw : ResultsFormat.day(context, day);
-  }
-
   void _ask(ResultsQuestion question) {
     final year = context.read<ResultsDashboardCubit>().state.academicYearId;
     if (year == null) return;
@@ -93,21 +81,9 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
     final cubit = context.read<ResultsDashboardCubit>();
     await Future.wait([
       cubit.retry(),
+      context.read<ResultsFillingCubit>().refresh(),
       context.read<ResultsClosureCubit>().refresh(),
     ]);
-  }
-
-  void _goToClosure() {
-    final target = _closureKey.currentContext;
-    if (target == null) return;
-    final motion = !(MediaQuery.maybeOf(context)?.disableAnimations ?? false);
-    unawaited(
-      Scrollable.ensureVisible(
-        target,
-        duration: motion ? AppMotion.layout : Duration.zero,
-        curve: AppMotion.outCurve,
-      ),
-    );
   }
 
   void _students(
@@ -131,7 +107,6 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     return BlocListener<AcademicYearContextBloc, AcademicYearContextState>(
       listenWhen: (p, c) =>
           p.context?.academicYear.id != c.context?.academicYear.id,
@@ -145,26 +120,7 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                BlocBuilder<ResultsDashboardCubit, ResultsDashboardState>(
-                  buildWhen: (p, c) =>
-                      p.dashboard?.entete != c.dashboard?.entete,
-                  builder: (context, state) {
-                    final header = state.dashboard?.entete;
-                    return EteeloPageHeader(
-                      eyebrow: l10n.menuResultats,
-                      title: l10n.subMenuDashboard,
-                      subtitle: header == null
-                          ? l10n.rtbPageSubtitleNoYear
-                          : l10n.rtbPageSubtitle(
-                              header.anneeScolaire,
-                              _today(context, header.aujourdhui),
-                              header.seuil,
-                            ),
-                    );
-                  },
-                ),
-                const SizedBox(height: AppDimensions.spacingL),
-                _body(context, l10n),
+                _body(context),
                 const SizedBox(height: AppDimensions.spacingXL),
               ],
             ),
@@ -174,7 +130,7 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
     );
   }
 
-  Widget _body(BuildContext context, AppLocalizations l10n) {
+  Widget _body(BuildContext context) {
     return BlocBuilder<ClassroomOfflineBloc, ClassroomOfflineState>(
       buildWhen: (p, c) => p.classrooms != c.classrooms,
       builder: (context, rooms) {
@@ -185,9 +141,16 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
             final dashboard = state.dashboard;
             if (dashboard == null) {
               if (state.status == ResultsDashboardStatus.failure) {
-                return ResultsDashboardErrorState(
-                  failure: state.failure!,
-                  onRetry: context.read<ResultsDashboardCubit>().retry,
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const ResultsHeroPlain(),
+                    const SizedBox(height: AppDimensions.rdHeroGap),
+                    ResultsDashboardErrorState(
+                      failure: state.failure!,
+                      onRetry: context.read<ResultsDashboardCubit>().retry,
+                    ),
+                  ],
                 );
               }
               return const ResultsDashboardSkeleton();
@@ -196,11 +159,7 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
               state: state,
               dashboard: dashboard,
               catalog: catalog,
-              closureKey: _closureKey,
               onAsk: _ask,
-              onPalmares: () =>
-                  openPalmaresPage(context, dashboard.entete.question),
-              onGoToClosure: _goToClosure,
               onStudents: (filter, title) =>
                   _students(dashboard, filter, title),
             );

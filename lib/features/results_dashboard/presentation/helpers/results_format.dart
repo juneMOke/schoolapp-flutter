@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:school_app_flutter/core/components/results/results_status.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
@@ -99,6 +100,12 @@ abstract final class ResultsFormat {
     );
     return '${material.formatMediumDate(local)} $time';
   }
+
+  /// « 15 avril 2027 » pour l'en-tête.
+  static String longDay(BuildContext context, DateTime day) => DateFormat(
+    'd MMMM y',
+    Localizations.localeOf(context).toString(),
+  ).format(day);
 
   /// « 15 avr. 2027 » pour l'historique de clôture.
   static String day(BuildContext context, DateTime at) =>

@@ -36872,4 +36872,539 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianKinship => 'Relationship';
+
+  @override
+  String rdEyebrow(String year) {
+    return 'Results · school year $year';
+  }
+
+  @override
+  String rdStatus(String date, String rhythm, int seuil) {
+    return 'as of $date · $rhythm · pass mark $seuil%';
+  }
+
+  @override
+  String rdStatusEntry(String base, String code) {
+    return '$base · $code being entered';
+  }
+
+  @override
+  String get rdTrimesters => 'trimesters';
+
+  @override
+  String get rdSemesters => 'semesters';
+
+  @override
+  String get rdSteps => 'stages';
+
+  @override
+  String get rdMixedRhythms => 'rhythms per cycle';
+
+  @override
+  String get rdDocuments => 'Documents';
+
+  @override
+  String get rdFriseLabel => 'Periods of the year';
+
+  @override
+  String get rdYear => 'Year';
+
+  @override
+  String rdFriseValue(String label, String value, String status) {
+    return '$label, average $value%, $status';
+  }
+
+  @override
+  String rdTileAverage(String time) {
+    return 'Average · $time';
+  }
+
+  @override
+  String get rdTilePassRate => 'Pass rate';
+
+  @override
+  String rdTileReady(String code) {
+    return 'Classes ready · $code';
+  }
+
+  @override
+  String rdTileEntry(String code) {
+    return 'Marks entered · $code';
+  }
+
+  @override
+  String get rdFigReadyClasses => 'Classes ready';
+
+  @override
+  String get rdClosingReservedTitle => 'Closing is reserved for management';
+
+  @override
+  String get rdClosingReservedText =>
+      'Only management closes and reopens periods.';
+
+  @override
+  String get rdRemindYourCourses => 'your courses';
+
+  @override
+  String get rdTileClosed => 'Closed periods';
+
+  @override
+  String get rdTileYearOver => 'year over';
+
+  @override
+  String get rdTileYearClosed => 'year closed';
+
+  @override
+  String get rdWholeSchool => 'whole school';
+
+  @override
+  String rdFinal(String scope) {
+    return '$scope · final';
+  }
+
+  @override
+  String rdProvisional(String scope) {
+    return '$scope · provisional';
+  }
+
+  @override
+  String rdPassing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students at 50% or more',
+      one: '1 student at 50% or more',
+      zero: 'no student at 50% or more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdToComplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes to complete',
+      one: '1 class to complete',
+      zero: 'all ready to close',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missing marks',
+      one: '1 missing mark',
+      zero: 'no missing mark',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdTabs => 'Dashboard sections';
+
+  @override
+  String get rdTabFilling => 'Mark entry';
+
+  @override
+  String get rdTabFillingShort => 'Entry';
+
+  @override
+  String get rdTabStats => 'Statistics';
+
+  @override
+  String get rdTabStatsShort => 'Stats';
+
+  @override
+  String get rdTabClosing => 'Closing & rankings';
+
+  @override
+  String get rdTabClosingShort => 'Closing';
+
+  @override
+  String rdTabBadge(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes to complete',
+      one: '1 class to complete',
+    );
+    return '$label, $_temp0';
+  }
+
+  @override
+  String get rdFilter => 'Filter';
+
+  @override
+  String rdClassLabel(String name) {
+    return 'Class $name';
+  }
+
+  @override
+  String get rdOpenEntry => 'Mark entry';
+
+  @override
+  String get rdEnterMarks => 'Enter marks';
+
+  @override
+  String rdFillTitle(String period) {
+    return 'Mark entry · $period';
+  }
+
+  @override
+  String rdFillSubtitle(String scope) {
+    return '$scope · a class is ready when every student has a mark in every course.';
+  }
+
+  @override
+  String get rdScopeSchool => 'Whole school';
+
+  @override
+  String get rdEntered => 'entered';
+
+  @override
+  String rdReadyOf(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes ready out of $total',
+      one: '1 class ready out of $total',
+      zero: 'No class ready out of $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdEnteredOf(String total) {
+    return ' marks entered out of $total';
+  }
+
+  @override
+  String get rdFigMissing => 'missing marks';
+
+  @override
+  String get rdFigEmptyCourses => 'courses without any mark';
+
+  @override
+  String get rdFigEmptyCoursesShort => 'courses without marks';
+
+  @override
+  String get rdFigPartialCourses => 'incomplete courses';
+
+  @override
+  String get rdFigStudents => 'incomplete students';
+
+  @override
+  String get rdByLevel => 'By level';
+
+  @override
+  String get rdStateReady => 'Ready';
+
+  @override
+  String get rdStateAlmost => 'Almost ready';
+
+  @override
+  String get rdStateAlmostShort => 'Almost';
+
+  @override
+  String get rdStateLate => 'Late';
+
+  @override
+  String get rdStateNoGrid => 'No grading scale';
+
+  @override
+  String get rdStateNoStudent => 'No student';
+
+  @override
+  String get rdStateUpcoming => 'Upcoming';
+
+  @override
+  String get rdStateUnknown => 'Unknown state';
+
+  @override
+  String rdStateCount(String state, int count) {
+    return '$state $count';
+  }
+
+  @override
+  String get rdExpandAll => 'Expand all';
+
+  @override
+  String get rdCollapseAll => 'Collapse all';
+
+  @override
+  String rdLevelReady(int ready, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'classes ready',
+      one: 'class ready',
+    );
+    return '$ready / $total $_temp0';
+  }
+
+  @override
+  String rdLevelLine(String ready, String missing) {
+    return '$ready · $missing';
+  }
+
+  @override
+  String rdClassSize(int students, int courses) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students students',
+      one: '1 student',
+      zero: 'no student',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      courses,
+      locale: localeName,
+      other: '$courses courses',
+      one: '1 course',
+      zero: 'no course',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get rdAllEntered => 'All marks are entered';
+
+  @override
+  String get rdNoMark => '(no mark)';
+
+  @override
+  String get rdNoMarkTitle => 'No mark';
+
+  @override
+  String rdStudentsParen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '($_temp0)';
+  }
+
+  @override
+  String rdMore(int count) {
+    return '+$count';
+  }
+
+  @override
+  String get rdNothingExpected => 'Nothing to enter for this period';
+
+  @override
+  String rdReminded(String date) {
+    return 'Reminded on $date';
+  }
+
+  @override
+  String rdRowSemantics(String name, String percent, String state) {
+    return 'Class $name, $percent, $state. See details';
+  }
+
+  @override
+  String rdPercentEntered(int percent) {
+    return '$percent% of marks entered';
+  }
+
+  @override
+  String get rdNoPercent => 'no mark expected';
+
+  @override
+  String rdBackToLevel(String level) {
+    return 'All classes of $level';
+  }
+
+  @override
+  String rdClassLine(String level, String size, String period) {
+    return '$level · $size · $period';
+  }
+
+  @override
+  String get rdSameLevel => 'Same level:';
+
+  @override
+  String get rdByCourse => 'By course';
+
+  @override
+  String get rdByStudent => 'By student';
+
+  @override
+  String rdByCourseTodo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses to complete, from the latest to the closest.',
+      one: '1 course to complete.',
+      zero: 'All courses are complete.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdByStudentTodo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students with missing marks.',
+      one: '1 student with missing marks.',
+      zero: 'Every student has all their marks.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdEveryoneHasMarks => 'Every student has a mark in every course.';
+
+  @override
+  String rdCompleteCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count complete courses',
+      one: '1 complete course',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCourseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses',
+      one: '1 course',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdNoTeacher => 'No teacher';
+
+  @override
+  String rdDialogEyebrow(String code, String level) {
+    return 'Mark entry · $code · $level';
+  }
+
+  @override
+  String rdDialogState(String state, String missing) {
+    return '$state · $missing';
+  }
+
+  @override
+  String get rdClose => 'Close';
+
+  @override
+  String get rdRemind => 'Remind';
+
+  @override
+  String get rdRemindBack => 'Back';
+
+  @override
+  String get rdRemindMessage => 'Message';
+
+  @override
+  String rdRemindText(String code, String classe) {
+    return 'Hello, some $code marks are missing in $classe for: your courses. Please enter them before the period closes. — The management';
+  }
+
+  @override
+  String rdRemindSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Send to $count teachers',
+      one: 'Send to 1 teacher',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdRemindSending => 'Sending…';
+
+  @override
+  String get rdRemindSent => 'Reminder sent';
+
+  @override
+  String rdRemindSentTo(int count, String classe) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count teachers of $classe notified by message.',
+      one: '1 teacher of $classe notified by message.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdRemindNone => 'No message sent';
+
+  @override
+  String rdRemindAlready(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count teachers already reminded.',
+      one: '1 teacher already reminded.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdRemindNoNumber(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count teachers without a phone number.',
+      one: '1 teacher without a phone number.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdRemindUncovered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses have no teacher: nobody to notify.',
+      one: '1 course has no teacher: nobody to notify.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdRemindOffline =>
+      'No connection: the reminder was not sent. Try again.';
+
+  @override
+  String get rdRemindFailed =>
+      'The reminder was not sent. Try again in a moment.';
+
+  @override
+  String get rdRemindNothing => 'No mark is missing in this class any more.';
+
+  @override
+  String get rdRemindClosed =>
+      'The period is closed: there is nothing left to remind.';
+
+  @override
+  String get rdRemindUnavailable => 'Reminders are not available yet.';
+
+  @override
+  String get rdAllClosedTitle => 'All periods are closed';
+
+  @override
+  String get rdAllClosedText => 'No more marks to enter this year.';
+
+  @override
+  String get rdNoClassTitle => 'No class';
+
+  @override
+  String get rdNoClassText => 'No class in this scope for this period.';
 }

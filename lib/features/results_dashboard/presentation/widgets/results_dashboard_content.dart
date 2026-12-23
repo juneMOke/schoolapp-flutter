@@ -1,8 +1,10 @@
-import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_text.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
@@ -12,24 +14,24 @@ import 'package:school_app_flutter/features/results_dashboard/domain/entities/re
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_palmares_link.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_closure_section.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/header/results_header_band.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_sections.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/banner/results_hero.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_closing_tab.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/filling/results_filling_tab.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_offline_note.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/stats/results_stats_tab.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
-/// Le tableau de bord chargé : la note hors ligne, le bandeau, l'état vide ou
-/// les sections, puis la Clôture (pour qui a le droit d'y toucher).
-class ResultsDashboardContent extends StatelessWidget {
+/// Le tableau de bord chargé : le bandeau, puis l'onglet choisi, qui arrive
+/// dans le sens du parcours (M2).
+class ResultsDashboardContent extends StatefulWidget {
   final ResultsDashboardState state;
   final ResultsDashboard dashboard;
   final ResultsScopeCatalog catalog;
-  final GlobalKey closureKey;
   final ValueChanged<ResultsQuestion> onAsk;
-  final VoidCallback onPalmares;
-  final VoidCallback onGoToClosure;
   final void Function(ResultsStudentFilter filter, String title) onStudents;
 
   const ResultsDashboardContent({
@@ -37,88 +39,129 @@ class ResultsDashboardContent extends StatelessWidget {
     required this.state,
     required this.dashboard,
     required this.catalog,
-    required this.closureKey,
     required this.onAsk,
-    required this.onPalmares,
-    required this.onGoToClosure,
     required this.onStudents,
   });
 
+  /// R4 : le Remplissage tant qu'une étape se saisit, sinon les Statistiques.
+  static ResultsTab defaultTab(ResultsDashboard dashboard) =>
+      dashboard.entete.saisieCibleKey != null ||
+          dashboard.ecole?.remplissage != null
+      ? ResultsTab.filling
+      : ResultsTab.stats;
+
+  @override
+  State<ResultsDashboardContent> createState() =>
+      _ResultsDashboardContentState();
+}
+
+class _ResultsDashboardContentState extends State<ResultsDashboardContent> {
+  ResultsTab? _shown;
+  bool _forward = true;
+
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final dashboard = widget.dashboard;
+    final tab =
+        context.watch<ResultsTabCubit>().state ??
+        ResultsDashboardContent.defaultTab(dashboard);
+    if (_shown != null && _shown != tab) _forward = tab.index > _shown!.index;
+    _shown = tab;
+    final select = context.read<ResultsTabCubit>().select;
     final canClose = PermissionGate.allowsAccess(context, kResultsCloseAccess);
-    final canReopen = PermissionGate.allowsAccess(context, kPeriodReopenAccess);
-    final header = dashboard.entete;
-    final closeKey = header.saisieCibleKey;
-    final closeCode = closeKey == null
-        ? null
-        : dashboard.caseOf(closeKey)?.code;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (dashboard.cachedAt != null) ...[
-          ResultsOfflineNote(at: dashboard.cachedAt!),
-          const SizedBox(height: AppDimensions.spacingM),
-        ],
-        // La génération change à chaque réponse : les entrées rejouent.
-        KeyedSubtree(
-          key: ValueKey(state.generation),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ResultsHeaderBand(
-                dashboard: dashboard,
-                catalog: catalog,
-                onAsk: onAsk,
-                onPalmares: onPalmares,
-                closeCode: canClose ? closeCode : null,
-                onGoToClosure: canClose ? onGoToClosure : null,
-              ),
-              const SizedBox(height: AppDimensions.spacingM),
-              if (header.vide)
-                EteeloEmptyResult(
-                  medallionIcon: Icons.percent,
-                  label: l10n.rtbEmptyTitle,
-                  description: l10n.rtbEmptyMessage,
-                  primaryAction: EteeloButton.secondary(
-                    label: l10n.rtbEmptyAction,
-                    icon: Icons.edit_outlined,
-                    fullWidth: false,
-                    onPressed: () => context.go(
-                      AppRoutesNames.homeSubMenuPath(
-                        MenuConstants.resultatsSaisieId,
-                      ),
+    final canRead = PermissionGate.allowsAccess(
+      context,
+      const ModuleAccess([Perm.academicsResultRead]),
+    );
+    final question = dashboard.entete.question;
+    return ResultsBoardText(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (dashboard.cachedAt != null) ...[
+            ResultsOfflineNote(at: dashboard.cachedAt!),
+            const SizedBox(height: AppDimensions.rdTilePad),
+          ],
+          ResultsHero(
+            dashboard: dashboard,
+            tab: tab,
+            onTab: select,
+            onCible: (key) {
+              select(ResultsTab.stats);
+              widget.onAsk(question.withCible(key));
+            },
+            onPalmares: canRead
+                ? () => openPalmaresPage(context, question)
+                : null,
+            // La page Documents du module n'existe pas encore : les bulletins,
+            // seuls documents imprimables d'ici là.
+            onDocuments: canRead
+                ? () => context.go(
+                    AppRoutesNames.homeSubMenuPath(
+                      MenuConstants.resultatsBulletinsId,
                     ),
-                  ),
-                  fullWidthCard: true,
-                )
-              else
-                ResultsDashboardSections(
-                  dashboard: dashboard,
-                  onAsk: onAsk,
-                  onPalmares: onPalmares,
-                  onStudents: onStudents,
-                  onClosure: canClose || canReopen ? onGoToClosure : null,
+                  )
+                : null,
+            onClose: canClose ? () => select(ResultsTab.closing) : null,
+          ),
+          const SizedBox(height: AppDimensions.rdHeroGap),
+          if (dashboard.entete.vide)
+            _empty(context)
+          else
+            EtStepSwitcher(
+              stepKey: tab,
+              forward: _forward,
+              child: switch (tab) {
+                ResultsTab.filling => ResultsFillingTab(
+                  academicYearId: widget.state.academicYearId!,
+                  question: widget.state.question.scope == question.scope
+                      ? question
+                      : widget.state.question,
+                  catalog: widget.catalog,
+                  onAsk: widget.onAsk,
                 ),
-            ],
-          ),
-        ),
-        if (!header.vide && (canClose || canReopen)) ...[
-          const SizedBox(height: AppDimensions.spacingM),
-          EteeloEntrance(
-            index: 7,
-            child: ResultsClosureSection(
-              key: closureKey,
-              academicYearId: state.academicYearId!,
-              dashboard: dashboard,
-              canClose: canClose,
-              canReopen: canReopen,
-              onChanged: () => context.read<ResultsDashboardCubit>().retry(),
+                ResultsTab.stats => ResultsStatsTab(
+                  dashboard: dashboard,
+                  catalog: widget.catalog,
+                  onAsk: widget.onAsk,
+                  onStudents: widget.onStudents,
+                  onPalmares: canRead
+                      ? () => openPalmaresPage(context, question)
+                      : null,
+                  onClosure: () => select(ResultsTab.closing),
+                ),
+                ResultsTab.closing => ResultsClosingTab(
+                  academicYearId: widget.state.academicYearId!,
+                  dashboard: dashboard,
+                ),
+              },
             ),
-          ),
         ],
-      ],
+      ),
+    );
+  }
+
+  Widget _empty(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final canEnter = PermissionGate.allowsAccess(
+      context,
+      const ModuleAccess([Perm.academicsGradeEnter]),
+    );
+    return EteeloEmptyResult(
+      medallionIcon: Icons.percent,
+      label: l10n.rtbEmptyTitle,
+      description: l10n.rtbEmptyMessage,
+      primaryAction: canEnter
+          ? EteeloButton.secondary(
+              label: l10n.rtbEmptyAction,
+              icon: Icons.edit_outlined,
+              fullWidth: false,
+              onPressed: () => context.go(
+                AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsSaisieId),
+              ),
+            )
+          : null,
+      fullWidthCard: true,
     );
   }
 }

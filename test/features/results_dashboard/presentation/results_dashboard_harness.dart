@@ -22,8 +22,11 @@ import 'package:school_app_flutter/features/results_dashboard/domain/entities/re
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/repositories/results_dashboard_repository.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_class_filling_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_filling_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_closing_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/pages/results_dashboard_page.dart';
@@ -65,6 +68,9 @@ class ResultsDashboardHarness {
     final getIt = GetIt.instance;
     getIt.registerSingleton<ResultsDashboardRepository>(repository);
     getIt.registerFactory(() => ResultsDashboardCubit(repository));
+    getIt.registerFactory(ResultsTabCubit.new);
+    getIt.registerFactory(() => ResultsFillingCubit(repository));
+    getIt.registerFactory(() => ResultsClassFillingCubit(repository));
     getIt.registerFactory(() => ResultsClosureCubit(repository));
     getIt.registerFactory(() => SchoolClosingCubit(repository));
     getIt.registerFactory(() => SchoolLeadersCubit(repository));
@@ -121,6 +127,12 @@ class ResultsDashboardHarness {
     when(
       () => repository.dashboard(any(), any()),
     ).thenAnswer((_) async => Right((dashboard ?? schoolDashboard)()));
+    when(
+      () => repository.filling(any(), any()),
+    ).thenAnswer((_) async => Right(schoolFilling()));
+    when(
+      () => repository.classFilling(any(), cibleKey: any(named: 'cibleKey')),
+    ).thenAnswer((_) async => Right(classFilling()));
     when(
       () => repository.closureBoard(any()),
     ).thenAnswer((_) async => Right(closureBoard()));

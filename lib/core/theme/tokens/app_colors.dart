@@ -1584,4 +1584,43 @@ class AppColors {
   static const finReceiptSwitchOn = Color(0xFF2F7A4A);
   static const finReceiptSwitchOff = Color(0xFFC9D3DA);
   static const finReceiptNote = Color(0xFFF1F6F2);
+
+  // --- Résultats ▸ Tableau de bord v2 (relevés sur la maquette) ---
+  static const rdReady = Color(0xFF3D8B57);
+  static const rdReadyInk = Color(0xFF2F7A4A);
+  static const rdReadySoft = Color(0xFFE7F4EC);
+  static const rdReadyCell = Color(0xFFB0D1BE);
+  static const rdReadyLine = Color(0xFFD5EADC);
+  static const rdReadyWash = Color(0xFFF5FAF6);
+  static const rdAlmost = orDoux;
+  static const rdAlmostInk = Color(0xFF8A5A00);
+  static const rdAlmostSoft = Color(0xFFFBF1DF);
+  static const rdAlmostCell = Color(0xFFF0D7AF);
+  static const rdAlmostLine = Color(0xFFF0DDB4);
+  static const rdLate = Color(0xFFC3523F);
+  static const rdLateInk = Color(0xFFA93226);
+  static const rdLateSoft = Color(0xFFFBE9E6);
+  static const rdLateCell = Color(0xFFE9B8B0);
+  static const rdNeutral = Color(0xFF9FB0BC);
+  static const rdNeutralInk = Color(0xFF5E6E7A);
+  static const rdNeutralSoft = Color(0xFFEEF2F5);
+  static const rdNeutralCell = Color(0xFFDCE4EA);
+  static const rdFigure = Color(0xFFF1EDE2);
+  static const rdMedallion = Color(0xFFF1ECE0);
+  static const rdMedallionBorder = Color(0xFFE0D7BF);
+  static const rdMedallionInk = Color(0xFF8A5A00);
+  static const rdOpenBorder = Color(0xFFC9D8E4);
+  static const rdHeadOpen = Color(0xFFF6FAFD);
+  static const rdRowLine = Color(0xFFEDF0F3);
+  static const rdEye = Color(0xFFEFF4F8);
+  static const rdSheet = Color(0xFFF6F8FA);
+  static const rdSelectBorder = Color(0xFFD9E3EA);
+  static const rdTileAverage = Color(0xFF99C1DA);
+  static const rdTileRate = Color(0xFF9DCEB0);
+  static const rdTileEntry = Color(0xFFE9C082);
+  static const rdTileTrack = Color(0x2EFFFFFF);
+  static const rdTileUp = Color(0xFF93D2AB);
+  static const rdFriseSelectedVeil = Color(0x29D9A24E);
+  static const rdFriseShadow = Color(0x59D9A24E);
+  static const rdBadgeSoft = Color(0xFFFBEAE7);
 }

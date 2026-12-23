@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
 
 /// La question de la page, telle qu'elle vit dans l'adresse (règle 13) : un
 /// F5 retrouve la cible, le périmètre et la vue.
@@ -36,12 +37,16 @@ class ResultsDashboardAddress extends Equatable {
 
   final ResultsQuestion question;
 
+  /// L'onglet choisi ; `null` : celui que la page ouvre d'elle-même.
+  final ResultsTab? tab;
+
   /// Un ancien lien vers le palmarès intégré (`vue=palmares`) : la question
   /// du palmarès à rouvrir sur sa page ; `null` sinon.
   final ResultsQuestion? legacyPalmares;
 
   const ResultsDashboardAddress({
     this.question = ResultsQuestion.opening,
+    this.tab,
     this.legacyPalmares,
   });
 
@@ -66,6 +71,7 @@ class ResultsDashboardAddress extends Equatable {
     scopeIdParam: question.scope == ResultsScope.school
         ? null
         : question.scopeId,
+    viewParam: tab?.word,
   };
 
   /// Lit une adresse, en retombant sur le défaut pour toute valeur douteuse :
@@ -84,7 +90,10 @@ class ResultsDashboardAddress extends Equatable {
       scopeId: scope == ResultsScope.school ? null : validId,
     );
     if (values[viewParam] != palmaresView) {
-      return ResultsDashboardAddress(question: question);
+      return ResultsDashboardAddress(
+        question: question,
+        tab: ResultsTab.fromWord(values[viewParam]),
+      );
     }
     // L'ancien palmarès intégré : sa période, et sa classe s'il en montrait
     // une ; la liste de l'école rouvre l'école.
@@ -113,5 +122,5 @@ class ResultsDashboardAddress extends Equatable {
   }
 
   @override
-  List<Object?> get props => [question, legacyPalmares];
+  List<Object?> get props => [question, tab, legacyPalmares];
 }

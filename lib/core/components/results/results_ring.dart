@@ -13,22 +13,24 @@ class ResultsRingPainter extends CustomPainter {
   final double fraction;
   final Color color;
   final double stroke;
+  final Color track;
 
   ResultsRingPainter({
     required this.fraction,
     required this.color,
     this.stroke = AppDimensions.rtbRingStroke,
+    this.track = AppColors.rtbTrack,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
     final arc = rect.deflate(stroke / 2);
-    final track = Paint()
-      ..color = AppColors.rtbTrack
+    final rail = Paint()
+      ..color = track
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke;
-    canvas.drawArc(arc, 0, 2 * math.pi, false, track);
+    canvas.drawArc(arc, 0, 2 * math.pi, false, rail);
     if (fraction <= 0) return;
     final paint = Paint()
       ..color = color
@@ -46,7 +48,10 @@ class ResultsRingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(ResultsRingPainter old) =>
-      old.fraction != fraction || old.color != color || old.stroke != stroke;
+      old.fraction != fraction ||
+      old.color != color ||
+      old.track != track ||
+      old.stroke != stroke;
 }
 
 /// Un anneau qui se trace jusqu'à sa part, puis glisse vers la suivante ;
@@ -59,6 +64,9 @@ class ResultsRing extends StatelessWidget {
   final Color color;
   final Color completeColor;
 
+  /// Le rail ; celui du papier par défaut.
+  final Color track;
+
   /// Change pour retracer l'anneau depuis zéro (un autre cours).
   final Object? replayKey;
 
@@ -69,6 +77,7 @@ class ResultsRing extends StatelessWidget {
     this.stroke = AppDimensions.rtbRingSmallStroke,
     this.color = AppColors.warning,
     this.completeColor = AppColors.vertSavane,
+    this.track = AppColors.rtbTrack,
     this.replayKey,
   });
 
@@ -81,7 +90,12 @@ class ResultsRing extends StatelessWidget {
     Widget paint(double f, Color c) => SizedBox.square(
       dimension: size,
       child: CustomPaint(
-        painter: ResultsRingPainter(fraction: f, color: c, stroke: stroke),
+        painter: ResultsRingPainter(
+          fraction: f,
+          color: c,
+          stroke: stroke,
+          track: track,
+        ),
       ),
     );
     final ring = motion

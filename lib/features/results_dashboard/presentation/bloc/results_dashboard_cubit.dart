@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/repositories/results_dashboard_repository.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_fallback.dart';
 
 enum ResultsDashboardStatus { initial, loading, success, failure }
 
@@ -53,8 +54,6 @@ class ResultsDashboardState extends Equatable {
 /// mixte à l'école) n'est pas une erreur : la page repart sur le défaut que
 /// le serveur nomme dans la même réponse — une fois, jamais en boucle.
 class ResultsDashboardCubit extends Cubit<ResultsDashboardState> {
-  static const cibleNotOffered = 'CIBLE_NOT_OFFERED';
-
   final ResultsDashboardRepository _repository;
   int _ticket = 0;
 
@@ -84,7 +83,10 @@ class ResultsDashboardCubit extends Cubit<ResultsDashboardState> {
     );
     final result = await _repository.dashboard(academicYearId, asked);
     if (isClosed || ticket != _ticket) return;
-    final fallback = result.fold((f) => _fallbackOf(f, asked), (_) => null);
+    final fallback = result.fold(
+      (f) => ResultsFallback.of(f, asked),
+      (_) => null,
+    );
     if (fallback != null && !corrected && fallback != asked) {
       return load(academicYearId, fallback, corrected: true);
     }
@@ -131,28 +133,5 @@ class ResultsDashboardCubit extends Cubit<ResultsDashboardState> {
       return Future.value();
     }
     return load(academicYearId, question);
-  }
-
-  /// Le défaut nommé par un `422 CIBLE_NOT_OFFERED`, sinon `null`.
-  /// Sans périmètre nommé, la cible par défaut s'applique au périmètre
-  /// demandé.
-  static ResultsQuestion? _fallbackOf(Failure failure, ResultsQuestion asked) {
-    if (failure is! ApiValidationFailure ||
-        failure.detailCode != cibleNotOffered) {
-      return null;
-    }
-    final details = failure.details ?? const {};
-    final key = details['defaultCibleKey'];
-    final scope = ResultsScope.fromWire(details['defaultScope']);
-    final scopeId = details['defaultScopeId'];
-    if (key is! String && scope == null) return null;
-    final fallback = scope == null
-        ? asked.withCible(key as String)
-        : ResultsQuestion(
-            cibleKey: key is String ? key : null,
-            scope: scope,
-            scopeId: scopeId is String ? scopeId : null,
-          );
-    return fallback.isWellFormed ? fallback : null;
   }
 }
