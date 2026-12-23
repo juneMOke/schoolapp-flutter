@@ -14,6 +14,7 @@ import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_eleve_name.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_rank_text.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une ligne de la liste. Son calcul, son rang et la sélection se lisent à part :
@@ -61,6 +62,10 @@ class CoteStudentTile extends StatelessWidget {
         : missing > 0
         ? l10n.coteListMissing(missing)
         : l10n.coteListComplete;
+    final small = AppTypography.coteGridScale.copyWith(
+      color: AppColors.textMutedAa,
+      height: AppTypography.coteListName.height,
+    );
     return Semantics(
       selected: current,
       button: true,
@@ -76,9 +81,9 @@ class CoteStudentTile extends StatelessWidget {
           constraints: const BoxConstraints(
             minHeight: AppDimensions.coteListRowHeight,
           ),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.xs,
+          padding: const EdgeInsets.only(
+            left: AppSpacing.md,
+            right: AppSpacing.md,
           ),
           decoration: BoxDecoration(
             color: current ? AppColors.bleuArdoiseSoft : null,
@@ -93,7 +98,7 @@ class CoteStudentTile extends StatelessWidget {
           child: Row(
             children: [
               _avatar(calc),
-              const SizedBox(width: AppSpacing.sm),
+              const SizedBox(width: AppDimensions.coteCourseMarkGap),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,17 +106,12 @@ class CoteStudentTile extends StatelessWidget {
                   children: [
                     EteeloOverflowText(
                       eleve.displayName,
-                      style: AppTypography.bodySmall.copyWith(
+                      style: AppTypography.coteListName.copyWith(
                         color: AppColors.noirChaud,
                         fontWeight: current ? FontWeight.w600 : FontWeight.w500,
                       ),
                     ),
-                    EteeloOverflowText(
-                      subtitle,
-                      style: AppTypography.labelSmall.copyWith(
-                        color: AppColors.textMutedAa,
-                      ),
-                    ),
+                    EteeloOverflowText(subtitle, style: small),
                   ],
                 ),
               ),
@@ -122,23 +122,18 @@ class CoteStudentTile extends StatelessWidget {
                 children: [
                   Text(
                     percent == null ? '—' : l10n.cotePercent(percent),
-                    style: AppTypography.bodySmall.copyWith(
+                    style: AppTypography.coteListName.copyWith(
                       color: calc == null
                           ? AppColors.textMutedAa
-                          : coteScoreInk(calc.total, calc.maxFilled) ??
+                          : cotePercentInk(calc.total, calc.maxFilled) ??
                                 AppColors.textMutedAa,
                       fontWeight: FontWeight.w600,
-                      decoration: calc == null
-                          ? TextDecoration.none
-                          : coteScoreMark(calc.total, calc.maxFilled),
                     ),
                   ),
-                  Text(
-                    rank == null ? l10n.coteRankNone : l10n.coteRank(rank),
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.textMutedAa,
-                    ),
-                  ),
+                  if (rank == null)
+                    Text(l10n.coteRankNone, style: small)
+                  else
+                    CoteRankText(rank, style: small),
                 ],
               ),
             ],
@@ -158,6 +153,7 @@ class CoteStudentTile extends StatelessWidget {
           firstName: eleve.firstName,
           lastName: eleve.lastName,
           personId: eleve.studentId,
+          size: AppDimensions.coteListAvatar,
         ),
         if (invalid || complete)
           Positioned(

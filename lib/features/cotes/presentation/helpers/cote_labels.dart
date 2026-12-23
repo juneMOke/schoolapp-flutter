@@ -136,42 +136,6 @@ abstract final class CoteLabels {
       column.intitule?.libelle ?? columnShort(l10n, classe.decoupage, column),
   };
 
-  /// L'en-tête d'une colonne de maxima : « Max pér. », « Max ex. », « Max T1 ».
-  static String maxShort(
-    AppLocalizations l10n,
-    Decoupage decoupage,
-    CoteColumn column,
-  ) => switch (column.kind) {
-    CoteColumnKind.periode ||
-    CoteColumnKind.evalEtape ||
-    CoteColumnKind.etape => l10n.coteColumnMaxPeriod,
-    CoteColumnKind.examen => switch (column.intitule) {
-      final intitule? => l10n.coteColumnMaxOf(intitule.libelleCourt),
-      null => l10n.coteColumnMaxExam,
-    },
-    CoteColumnKind.totalGroupe => l10n.coteColumnMaxOf(
-      groupShort(l10n, decoupage, column.numero),
-    ),
-  };
-
-  /// L'info-bulle et le lecteur d'écran d'une colonne de maxima.
-  static String maxLong(
-    AppLocalizations l10n,
-    CoteClasse classe,
-    CoteColumn column,
-  ) => switch (column.kind) {
-    CoteColumnKind.periode ||
-    CoteColumnKind.evalEtape ||
-    CoteColumnKind.etape => l10n.coteColumnMaxPeriodLong,
-    CoteColumnKind.examen => switch (column.intitule) {
-      final intitule? => l10n.coteColumnMaxGroupLong(intitule.libelle),
-      null => l10n.coteColumnMaxExamLong,
-    },
-    CoteColumnKind.totalGroupe => l10n.coteColumnMaxGroupLong(
-      _periodeLibelle(l10n, classe, column.periodeId),
-    ),
-  };
-
   /// La puce d'une cible : « P3 », « Examen S1 ».
   static String columnChip(
     AppLocalizations l10n,
@@ -230,10 +194,38 @@ abstract final class CoteLabels {
   };
 
   /// La pastille d'examen de la légende : le nom que la grille donne à
-  /// l'examen, sinon « Examen ».
-  static String examLegend(AppLocalizations l10n, List<CoteColumn> columns) =>
-      columns.where((c) => c.isExamen).firstOrNull?.intitule?.libelle ??
-      l10n.coteLegendExam;
+  /// l'examen, sinon « Examen » ; « (max × 2) » quand chaque cours le compte
+  /// au double d'une période.
+  static String examLegend(
+    AppLocalizations l10n,
+    List<CoteColumn> columns,
+    Iterable<CoteCours> cours,
+  ) {
+    final exams = columns.where((c) => c.isExamen);
+    final label = exams.firstOrNull?.intitule?.libelle ?? l10n.coteLegendExam;
+    final marked = [
+      for (final exam in exams)
+        for (final course in cours)
+          if (exam.appliesTo(course))
+            exam.maxFor(course) == course.maxJournalier * 2,
+    ];
+    return marked.isNotEmpty && marked.every((twice) => twice)
+        ? l10n.coteLegendExamDouble(label)
+        : label;
+  }
+
+  /// « Total trimestre », dans la règle du pied ; `null` hors d'un groupe.
+  static String? footerTotal(
+    AppLocalizations l10n,
+    CoteClasse classe,
+    CoteScope scope,
+  ) => scope.portee != CotePortee.groupe
+      ? null
+      : classe.unite.parEtape
+      ? l10n.coteFooterTotalStage
+      : classe.decoupage == Decoupage.trimestre
+      ? l10n.coteFooterTotalTrimester
+      : l10n.coteFooterTotalSemester;
 
   static String rejection(AppLocalizations l10n, String? reason) =>
       switch (reason) {

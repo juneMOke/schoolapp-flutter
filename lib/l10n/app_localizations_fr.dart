@@ -22554,6 +22554,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune fiche à imprimer : cette classe n\'a aucun élève actif.';
 
   @override
+  String get coteFicheNoGrid =>
+      'Aucune fiche à imprimer : cette classe n\'a pas encore de barème.';
+
+  @override
   String get coteFicheFailed =>
       'La fiche centralisatrice n\'a pas pu être obtenue. Réessayez.';
 
@@ -22598,36 +22602,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String coteGroupShortTrimester(int ordre) {
     return 'T$ordre';
-  }
-
-  @override
-  String get coteColumnMaxPeriod => 'Max pér.';
-
-  @override
-  String get coteColumnMaxPeriodLong => 'Maximum par période';
-
-  @override
-  String get coteColumnMaxExam => 'Max ex.';
-
-  @override
-  String get coteColumnMaxExamLong => 'Maximum à l\'examen';
-
-  @override
-  String coteColumnMaxOf(String group) {
-    return 'Max $group';
-  }
-
-  @override
-  String coteColumnMaxGroupLong(String group) {
-    return 'Maximum · $group';
-  }
-
-  @override
-  String get coteSubtotal => 'Sous-total';
-
-  @override
-  String coteMaxCellSemantics(String label, String course) {
-    return '$label, $course';
   }
 
   @override
@@ -22809,13 +22783,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteLegendTotal => 'Total calculé';
 
   @override
-  String get coteLegendBelowHalf => 'Moins de la moitié';
-
-  @override
   String get coteLegendChanged => 'Modifiée ailleurs';
-
-  @override
-  String get coteLegendHalfOrMore => 'La moitié ou plus';
 
   @override
   String get coteRubriqueExpand => 'Déplier';
@@ -22850,6 +22818,41 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cotePercentRow => 'Pourcentage';
+
+  @override
+  String coteCourseScale(String max) {
+    return 'sur $max';
+  }
+
+  @override
+  String coteCourseScaleExam(String max, String exam) {
+    return 'sur $max · ex. $exam';
+  }
+
+  @override
+  String coteLegendExamDouble(String label) {
+    return '$label (max × 2)';
+  }
+
+  @override
+  String get coteFooterTotalTrimester => 'Total trimestre';
+
+  @override
+  String get coteFooterTotalSemester => 'Total semestre';
+
+  @override
+  String get coteFooterTotalStage => 'Total étape';
+
+  @override
+  String coteFooterGroupRule(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count périodes',
+      one: '1 période',
+    );
+    return '= $_temp0 + examen.';
+  }
 
   @override
   String coteFooterRule(String group) {

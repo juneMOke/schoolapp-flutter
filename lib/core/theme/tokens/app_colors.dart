@@ -824,9 +824,17 @@ class AppColors {
   static const coteEmptyBorder = Color(0xFFC3CDD5);
   static const coteExamSurface = Color(0xFFFFFBF2);
   static const coteExamBorder = Color(0xFFE8D9B0);
+  static const coteExamHeader = Color(0xFFFBF5EA);
 
   /// L'encre de l'examen, 5,0:1 sur [coteExamSurface].
   static const coteExamInk = Color(0xFF8A6A1F);
+
+  /// Une case clôturée : grise, son filet gardé.
+  static const coteLockedSurface = Color(0xFFF2F3F6);
+
+  /// Les filets de la ligne sombre du total : entre zones, entre colonnes.
+  static const coteTotalRule = Color(0xFF4B677D);
+  static const coteTotalRuleSoft = Color(0xFF27465B);
   static const coteInvalidSurface = Color(0xFFFAECEA);
 
   /// Une cellule remplacée par une écriture plus récente, le temps de le voir.
@@ -843,8 +851,6 @@ class AppColors {
   static const coteHeaderKpiBorder = Color(0x24FAFAF7);
 
   // Saisie des notes — teintes des domaines du bulletin, par rotation.
-  /// Les colonnes de maxima : ni une note, ni un total.
-  static const coteMaxSurface = Color(0xFFE4ECF3);
   static const coteDomainTerreSoft = Color(0xFFF8EEE6);
   static const coteDomainVertSoft = Color(0xFFEDF5EF);
   static const coteDomainPrune = Color(0xFF7A4E68);
@@ -1302,6 +1308,7 @@ class AppColors {
 
   /// Le ruban collant : blanc légèrement transparent.
   static const coteRibbonSurface = Color(0xF2FFFFFF);
+  static const coteOneFooter = Color(0xFFFAFCFE);
   static const coteRibbonShadow = Color(0x1A16324F);
 
   /// « Sous la moitié » quand il y en a : l'ocre pâle.

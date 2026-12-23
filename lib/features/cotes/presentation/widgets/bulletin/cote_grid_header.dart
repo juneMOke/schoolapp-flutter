@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_columns.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_zone_rows.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Portée année : le libellé de chaque groupe au-dessus de ses colonnes.
@@ -20,13 +19,13 @@ class CoteGroupBand extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: grid.heights.group,
-      color: AppColors.bleuProfond,
+      color: AppColors.blancCasse,
       child: Row(
         children: [
           for (final periode in grid.classe.periodes)
             SizedBox(
-              width: grid.gridColumns
-                  .where((c) => c.source.periodeId == periode.id)
+              width: grid.columns
+                  .where((c) => c.periodeId == periode.id)
                   .fold<double>(0, (w, c) => w + grid.metrics.widthOf(c)),
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
@@ -44,7 +43,7 @@ class CoteGroupBand extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelMedium.copyWith(
-                    color: AppColors.textOnDark,
+                    color: AppColors.bleuProfond,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -67,25 +66,22 @@ class CoteHeaderRow extends StatelessWidget {
     final decoupage = grid.classe.decoupage;
     return Container(
       height: grid.heights.header,
-      color: AppColors.bleuProfond,
+      decoration: const BoxDecoration(
+        color: AppColors.blancCasse,
+        border: Border(bottom: BorderSide(color: AppColors.border)),
+      ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final column in grid.gridColumns)
-            SizedBox(
+          for (final column in grid.columns)
+            Container(
               width: grid.metrics.widthOf(column),
+              decoration: BoxDecoration(border: coteColumnEdge(column, grid)),
               child: Tooltip(
-                message: column.isMax
-                    ? CoteLabels.maxLong(l10n, grid.classe, column.source)
-                    : CoteLabels.columnLong(l10n, grid.classe, column.source),
+                message: CoteLabels.columnLong(l10n, grid.classe, column),
                 child: Center(
                   child: _HeaderChip(
-                    label: column.isMax
-                        ? CoteLabels.maxShort(l10n, decoupage, column.source)
-                        : CoteLabels.columnShort(
-                            l10n,
-                            decoupage,
-                            column.source,
-                          ),
+                    label: CoteLabels.columnShort(l10n, decoupage, column),
                     column: column,
                   ),
                 ),
@@ -97,21 +93,20 @@ class CoteHeaderRow extends StatelessWidget {
   }
 }
 
+/// « P3 », « EXAM. » sur son or pâle.
 class _HeaderChip extends StatelessWidget {
   final String label;
-  final CoteGridColumn column;
+  final CoteColumn column;
 
   const _HeaderChip({required this.label, required this.column});
 
   @override
   Widget build(BuildContext context) {
-    final source = column.source;
-    final (Color? background, Color ink) = switch (source.kind) {
-      _ when column.isMax => (AppColors.coteMaxSurface, AppColors.bleuArdoise),
+    final (Color? background, Color ink) = switch (column.kind) {
       CoteColumnKind.periode ||
-      CoteColumnKind.evalEtape => (null, AppColors.textOnDark),
+      CoteColumnKind.evalEtape => (null, AppColors.textSecondary),
       CoteColumnKind.examen => (
-        AppColors.coteExamSurface,
+        AppColors.coteExamHeader,
         AppColors.coteExamInk,
       ),
       CoteColumnKind.etape || CoteColumnKind.totalGroupe => (
@@ -121,36 +116,20 @@ class _HeaderChip extends StatelessWidget {
     };
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.xs,
+        horizontal: AppSpacing.sm,
         vertical: AppSpacing.xs / 2,
       ),
       decoration: background == null
           ? null
           : BoxDecoration(color: background, borderRadius: AppRadius.brSm),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (source.locked && source.isInput && !column.isMax) ...[
-            Icon(
-              Icons.lock_outline_rounded,
-              size: AppDimensions.coteHeaderLockIcon,
-              color: ink,
-            ),
-            const SizedBox(width: AppSpacing.xs),
-          ],
-          Flexible(
-            child: Text(
-              label.toUpperCase(),
-              maxLines: column.isMax ? 2 : 1,
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.labelSmall.copyWith(
-                color: ink,
-                fontWeight: column.isMax ? FontWeight.w800 : FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
+      child: Text(
+        label.toUpperCase(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTypography.coteGridBand.copyWith(
+          color: ink,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }

@@ -1,9 +1,8 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_focus_registry.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_columns.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 
 /// Les hauteurs communes aux trois zones : leurs lignes s'alignent parce
@@ -11,28 +10,41 @@ import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid
 class CoteGridHeights {
   final double scale;
 
-  /// Sur téléphone, les titres passent sur deux lignes plutôt que de se couper.
-  final bool phone;
+  /// La case : compacte à la souris, 48 dp au doigt.
+  final double cellBase;
 
-  const CoteGridHeights(this.scale, {this.phone = false});
+  /// Le nombre de rangs de cases sous le nom d'un cours, au téléphone.
+  final int phoneCellRows;
+
+  const CoteGridHeights(
+    this.scale, {
+    required this.cellBase,
+    this.phoneCellRows = 0,
+  });
 
   double get header => AppDimensions.coteRowHeader * scale;
   double get group => AppDimensions.coteRowGroup * scale;
-  double get domain =>
-      (phone ? AppDimensions.coteRowDomainPhone : AppDimensions.coteRowDomain) *
+  double get band => AppDimensions.coteRowBand * scale;
+  double get cell => cellBase * scale;
+
+  /// Le nom du cours et son total, sans les cases du téléphone.
+  double get courseHead =>
+      ((phoneCellRows > 0 ? AppDimensions.coteCell : cellBase) +
+          AppDimensions.coteRowCoursePadding) *
       scale;
-  double get branch => AppDimensions.coteRowBranch * scale;
-  double get subtotal => AppDimensions.coteRowSubtotal * scale;
-  double get course => AppDimensions.coteRowCourse * scale;
-  double get cell => AppDimensions.minTouchTarget * scale;
+  double get phoneCellRow =>
+      AppDimensions.cotePhoneCellCaption * scale +
+      cell +
+      AppDimensions.cotePhoneCellsGap;
+  double get course => courseHead + phoneCellRows * phoneCellRow;
   double get maxima => AppDimensions.coteRowMaxima * scale;
   double get total => AppDimensions.coteRowTotal * scale;
   double get percent => AppDimensions.coteRowPercent * scale;
 
   double of(CoteGridRow row) => switch (row) {
-    final CoteRubriqueRow r => r.isDomain ? domain : branch,
-    CoteCourseRow() => course,
-    CoteSubtotalRow() => subtotal,
+    CoteRubriqueRow() => band,
+    final CoteCourseRow r =>
+      course + (r.last ? AppDimensions.coteRowGroupGap : 0),
   };
 }
 
@@ -40,7 +52,6 @@ class CoteGridHeights {
 class CoteGridContext {
   final CoteClasse classe;
   final List<CoteColumn> columns;
-  final List<CoteGridColumn> gridColumns;
   final List<CoteColumn> year;
   final List<CoteCours> cours;
   final List<CoteGridRow> rows;
@@ -58,10 +69,13 @@ class CoteGridContext {
   final ValueNotifier<double> hintBandHeight;
   final ValueChanged<String> onToggleRubrique;
 
+  /// Les clés des cases : tourner le téléphone les change de place, pas le
+  /// focus ni la frappe en cours.
+  final Map<String, GlobalKey> cellKeys;
+
   const CoteGridContext({
     required this.classe,
     required this.columns,
-    required this.gridColumns,
     required this.year,
     required this.cours,
     required this.rows,
@@ -73,11 +87,21 @@ class CoteGridContext {
     required this.hoveredCours,
     required this.hintBandHeight,
     required this.onToggleRubrique,
+    required this.cellKeys,
   });
 
-  /// Une colonne de total de groupe ? Alors une ligne « Pourcentage » par
-  /// groupe, et un bandeau de groupes au-dessus de l'en-tête.
+  /// Une colonne de total de groupe : la portée est l'année.
   bool get hasGroupTotals => columns.any((c) => c.isGroupTotal);
 
-  double get rowsTop => (hasGroupTotals ? heights.group : 0) + heights.header;
+  /// Le bandeau des groupes au-dessus des titres ; pas au téléphone, qui n'a
+  /// pas de colonnes de notes.
+  bool get showsGroups => hasGroupTotals && !metrics.phone;
+
+  double get rowsTop => (showsGroups ? heights.group : 0) + heights.header;
+
+  double get footHeight =>
+      heights.maxima + heights.total + (showsGroups ? heights.percent : 0);
+
+  GlobalKey cellKey(CoteCours cours, CoteColumn column) =>
+      cellKeys.putIfAbsent('${cours.coursId}|${column.id}', GlobalKey.new);
 }

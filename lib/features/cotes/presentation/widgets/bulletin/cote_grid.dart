@@ -1,26 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_focus_registry.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_columns.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_center.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_course_zone.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_header_band.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_hint_band.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_phone_cells.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_rubrique.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_context.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_total_zone.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_scrolling_center.dart';
 
 export 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_context.dart';
 
-/// La grille : cours figés à gauche, notes au centre, total figé à droite. Les
-/// titres de rubrique passent par-dessus les trois zones : un titre centré sur
-/// la ligne ne dépend ni de la colonne figée ni du défilement.
+/// La grille : cours figés à gauche, notes au centre, total à droite, qui prend
+/// la place libre. Au téléphone, pas de zone des notes : les cases passent sous
+/// le nom du cours.
 /// Toutes les hauteurs sont communes, donc aucune synchronisation de défilement
 /// vertical : seule la zone centrale défile, et de côté.
 class CoteGrid extends StatefulWidget {
@@ -52,6 +54,8 @@ class CoteGridState extends State<CoteGrid> {
   /// fenêtre redimensionnée) : sa clé garde ses cases, donc le focus, la
   /// frappe en cours — qui ne s'écrit pas pour autant — et le clavier.
   final _centerKey = GlobalKey(debugLabel: 'CoteGridCenter');
+
+  final Map<String, GlobalKey> _cellKeys = {};
 
   /// La grille entière, qu'elle grandisse en s'animant ou non.
   final _stackKey = GlobalKey(debugLabel: 'CoteGridStack');
@@ -149,69 +153,78 @@ class CoteGridState extends State<CoteGrid> {
     super.dispose();
   }
 
+  CoteGridContext _context(BuildContext context, double width) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final scale = scaler.scale(1);
+    final metrics = CoteGridMetrics.of(
+      width,
+      _opened.columns,
+      textScale: scale,
+      longestCourse: coteLongestCourse(_opened.cours, scaler),
+    );
+    return CoteGridContext(
+      classe: _opened.classe,
+      columns: _opened.columns,
+      year: _opened.year,
+      cours: _opened.cours,
+      rows: _rows(),
+      studentId: _opened.currentId,
+      metrics: metrics,
+      heights: CoteGridHeights(
+        scale,
+        cellBase: pointerTarget(context, AppDimensions.coteCell),
+        phoneCellRows: metrics.phone
+            ? cotePhoneCellRows(_opened.columns).length
+            : 0,
+      ),
+      registry: _registry,
+      enterMove: widget.enterMove,
+      hoveredCours: _hoveredCours,
+      hintBandHeight: _hintBandHeight,
+      onToggleRubrique: widget.onToggleRubrique,
+      cellKeys: _cellKeys,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final scale = MediaQuery.textScalerOf(context).scale(1);
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final metrics = CoteGridMetrics.of(
-          width,
-          _opened.columns,
-          textScale: scale,
-        );
-        final grid = CoteGridContext(
-          classe: _opened.classe,
-          columns: _opened.columns,
-          gridColumns: coteGridColumns(_opened.columns),
-          year: _opened.year,
-          cours: _opened.cours,
-          rows: _rows(),
-          studentId: _opened.currentId,
-          metrics: metrics,
-          heights: CoteGridHeights(scale, phone: metrics.phone),
-          registry: _registry,
-          enterMove: widget.enterMove,
-          hoveredCours: _hoveredCours,
-          hintBandHeight: _hintBandHeight,
-          onToggleRubrique: widget.onToggleRubrique,
-        );
-        final center = metrics.centerWidth;
-        final room = width - metrics.courseWidth - metrics.totalWidth;
-        final fits = center <= room;
+        final grid = _context(context, constraints.maxWidth);
+        final metrics = grid.metrics;
         final grow = MediaQuery.disableAnimationsOf(context)
             ? Duration.zero
             : AppMotion.medium;
-        // Le total garde sa largeur : étiré sur la place libre d'un poste
-        // large, il éloignait le chiffre de sa ligne. La grille s'arrête là,
-        // calée à gauche sous l'en-tête du bulletin.
-        final used = fits
-            ? metrics.courseWidth + center + metrics.totalWidth
-            : width;
-        return Align(
-          alignment: Alignment.topLeft,
-          child: SizedBox(
-            width: used,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _grid(grid, metrics, fits: fits, grow: grow),
-                CoteGridHintBand(grid: grid),
-              ],
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _grid(
+              context,
+              grid,
+              fits:
+                  metrics.phone ||
+                  metrics.courseWidth +
+                          metrics.centerWidth +
+                          metrics.totalWidth <=
+                      constraints.maxWidth,
+              grow: grow,
             ),
-          ),
+            CoteGridHintBand(grid: grid),
+          ],
         );
       },
     );
   }
 
   Widget _grid(
-    CoteGridContext grid,
-    CoteGridMetrics metrics, {
+    BuildContext context,
+    CoteGridContext grid, {
     required bool fits,
     required Duration grow,
   }) {
-    final center = metrics.centerWidth;
+    final metrics = grid.metrics;
+    final center = CoteGridCenter(key: _centerKey, grid: grid);
+    final total = CoteGridTotalZone(grid: grid);
     final stack = KeyedSubtree(
       key: _stackKey,
       child: Stack(
@@ -224,30 +237,23 @@ class CoteGridState extends State<CoteGrid> {
                 child: CoteGridCourseZone(grid: grid),
               ),
               if (fits) ...[
-                SizedBox(
-                  width: center,
-                  child: CoteGridCenter(key: _centerKey, grid: grid),
-                ),
-                SizedBox(
-                  width: metrics.totalWidth,
-                  child: CoteGridTotalZone(grid: grid),
-                ),
+                if (!metrics.phone)
+                  SizedBox(width: metrics.centerWidth, child: center),
+                Expanded(child: total),
               ] else ...[
                 Expanded(
-                  child: _ScrollingCenter(
+                  child: CoteScrollingCenter(
                     controller: _horizontal,
-                    width: center,
-                    child: CoteGridCenter(key: _centerKey, grid: grid),
+                    width: metrics.centerWidth,
+                    child: center,
                   ),
                 ),
-                SizedBox(
-                  width: metrics.totalWidth,
-                  child: CoteGridTotalZone(grid: grid),
-                ),
+                SizedBox(width: metrics.totalWidth, child: total),
               ],
             ],
           ),
-          ...coteRubriqueTitles(grid),
+          if (metrics.phone) ...cotePhoneCells(grid),
+          ...coteRubriqueTargets(context, grid),
           // En dernier : collé en haut de l'écran, il passe par-dessus les
           // lignes et leurs titres.
           Positioned(
@@ -272,40 +278,6 @@ class CoteGridState extends State<CoteGrid> {
       curve: AppMotion.outCurve,
       alignment: Alignment.topCenter,
       child: stack,
-    );
-  }
-}
-
-/// La zone centrale quand elle ne tient pas : elle défile de côté, barre
-/// visible, entre les filets des colonnes figées.
-class _ScrollingCenter extends StatelessWidget {
-  final ScrollController controller;
-  final double width;
-  final Widget child;
-
-  const _ScrollingCenter({
-    required this.controller,
-    required this.width,
-    required this.child,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        border: Border.symmetric(
-          vertical: BorderSide(color: AppColors.borderStrong),
-        ),
-      ),
-      child: Scrollbar(
-        controller: controller,
-        thumbVisibility: true,
-        child: SingleChildScrollView(
-          controller: controller,
-          scrollDirection: Axis.horizontal,
-          child: SizedBox(width: width, child: child),
-        ),
-      ),
     );
   }
 }

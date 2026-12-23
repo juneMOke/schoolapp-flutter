@@ -5,7 +5,6 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/keyboard/route_key_shortcut.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
@@ -150,44 +149,64 @@ class _CoteBulletinCardState extends State<CoteBulletinCard> {
             _fromStart = _shownIndex != null && index < _shownIndex!;
             _shownIndex = index;
           }
-          return LayoutBuilder(
-            builder: (context, constraints) {
-              return ResultsSlideIn(
-                key: ValueKey(state.currentId),
-                enabled: _slides,
-                fromStart: _fromStart,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    CoteBulletinHeader(
-                      classroomName: widget.classroomName,
-                      onStepped: _stepped,
-                    ),
-                    CoteBulletinLegend(
-                      columns: state.columns,
-                      enterMove: _enterMove,
-                      showKeyboardHelp:
-                          constraints.maxWidth >=
-                          AppBreakpoints.coteGridPhoneMax,
-                      onToggleEnter: () => setState(
-                        () => _enterMove = _enterMove == CoteMove.down
-                            ? CoteMove.right
-                            : CoteMove.down,
-                      ),
-                    ),
-                    CoteGrid(
-                      key: _gridKey,
-                      enterMove: _enterMove,
-                      collapsed: _collapsed,
-                      onToggleRubrique: _toggleRubrique,
-                    ),
-                    CoteBulletinFooter(onStepped: _stepped),
-                  ],
+          return ResultsSlideIn(
+            key: ValueKey(state.currentId),
+            enabled: _slides,
+            fromStart: _fromStart,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                CoteBulletinHeader(
+                  classroomName: widget.classroomName,
+                  onStepped: _stepped,
                 ),
-              );
-            },
+                _legend(state),
+                CoteGrid(
+                  key: _gridKey,
+                  enterMove: _enterMove,
+                  collapsed: _collapsed,
+                  onToggleRubrique: _toggleRubrique,
+                ),
+                CoteBulletinFooter(onStepped: _stepped),
+              ],
+            ),
           );
         },
+      ),
+    );
+  }
+
+  /// La légende suit l'élève : elle n'explique que les états qu'il montre.
+  Widget _legend(CoteSaisieReady opened) {
+    return BlocSelector<CoteSaisieBloc, CoteSaisieState, (bool, bool)>(
+      selector: (state) {
+        if (state is! CoteSaisieReady) return (false, false);
+        final id = state.currentId;
+        return (
+          state.cours.any(
+            (cours) => state.columns.any(
+              (column) =>
+                  column.isInput &&
+                  (state.cells
+                          .cell(id, cours.coursId, column.id)
+                          ?.isCalculated ??
+                      false),
+            ),
+          ),
+          state.changedKeys.any((key) => key.studentId == id),
+        );
+      },
+      builder: (context, shown) => CoteBulletinLegend(
+        columns: opened.columns,
+        cours: opened.cours,
+        enterMove: _enterMove,
+        hasCalculated: shown.$1,
+        hasChanged: shown.$2,
+        onToggleEnter: () => setState(
+          () => _enterMove = _enterMove == CoteMove.down
+              ? CoteMove.right
+              : CoteMove.down,
+        ),
       ),
     );
   }

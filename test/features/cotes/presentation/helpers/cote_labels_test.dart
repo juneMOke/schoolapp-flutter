@@ -54,7 +54,7 @@ void main() {
     expect(CoteLabels.columnLong(l10n, classe, p3), '3e période');
     expect(CoteLabels.columnShort(l10n, classe.decoupage, exam), 'Exam.');
     expect(CoteLabels.columnChip(l10n, classe.decoupage, exam), 'Examen S2');
-    expect(CoteLabels.examLegend(l10n, columns), 'Examen');
+    expect(CoteLabels.examLegend(l10n, columns, const []), 'Examen');
   });
 
   test('les noms de la grille, tels quels', () {
@@ -80,7 +80,6 @@ void main() {
       CoteLabels.columnLong(l10n, classe, exam),
       'Composition · Semestre 2',
     );
-    expect(CoteLabels.maxShort(l10n, classe.decoupage, exam), 'Max Compo.');
-    expect(CoteLabels.examLegend(l10n, columns), 'Composition');
+    expect(CoteLabels.examLegend(l10n, columns, const []), 'Composition');
   });
 }

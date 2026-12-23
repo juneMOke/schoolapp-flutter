@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_calculator.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_input.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
@@ -13,9 +13,12 @@ import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_percent_meter.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-const _padding = EdgeInsets.symmetric(horizontal: AppSpacing.md);
+const _padding = EdgeInsets.only(
+  left: AppSpacing.xs,
+  right: AppDimensions.coteGridEdge,
+);
 
-/// La colonne figée de droite : le total de la portée, ligne par ligne.
+/// La colonne de droite : le total de la portée, ligne par ligne.
 class CoteGridTotalZone extends StatelessWidget {
   final CoteGridContext grid;
 
@@ -28,7 +31,6 @@ class CoteGridTotalZone extends StatelessWidget {
       studentId: grid.studentId,
       builder: (context, state) {
         final calc = state.calcs[grid.studentId]!;
-        final maxima = formatCentis(calc.maxScope);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -38,19 +40,26 @@ class CoteGridTotalZone extends StatelessWidget {
                 final CoteRubriqueRow r => CoteRubriqueStrip(
                   row: r,
                   grid: grid,
+                  child: r.showsSum ? _bandTotal(calc, r) : null,
                 ),
                 final CoteCourseRow r => _courseTotal(calc, r),
-                final CoteSubtotalRow r => _subtotal(calc, r),
               }),
             Container(
               height: heights.maxima,
-              color: AppColors.coteMaxSurface,
+              color: AppColors.blancCasse,
               padding: _padding,
               alignment: Alignment.centerRight,
-              child: Text(maxima, maxLines: 1, style: coteMaximaStyle()),
+              child: Text(
+                formatCentis(calc.maxScope),
+                maxLines: 1,
+                style: coteFigureStyle(
+                  AppColors.textMutedAa,
+                  weight: FontWeight.w500,
+                ),
+              ),
             ),
             _grandTotal(AppLocalizations.of(context)!, calc),
-            if (grid.hasGroupTotals)
+            if (grid.showsGroups)
               Container(height: heights.percent, color: AppColors.bleuArdoise),
           ],
         );
@@ -58,7 +67,7 @@ class CoteGridTotalZone extends StatelessWidget {
     );
   }
 
-  Widget _subtotal(CoteEleveCalc calc, CoteSubtotalRow row) {
+  Widget _bandTotal(CoteEleveCalc calc, CoteRubriqueRow row) {
     var total = 0, filled = 0, scope = 0;
     for (final cours in row.rubrique.allCours) {
       final part = calc.cours[cours.coursId];
@@ -67,21 +76,17 @@ class CoteGridTotalZone extends StatelessWidget {
       filled += part.maxFilled;
       scope += part.maxScope;
     }
-    return CoteSubtotalStrip(
-      row: row,
-      grid: grid,
-      child: Container(
-        padding: _padding,
-        alignment: Alignment.centerRight,
-        child: CoteTotalValue(
-          obtained: formatCentis(total),
-          max: formatCentis(scope),
-          percent: roundedPercent(total, filled),
-          ink: coteScoreInk(total, filled),
-          fails: coteScoreFails(total, filled),
-          showMeter: !grid.metrics.phone,
-          dense: grid.metrics.dense,
-        ),
+    return Container(
+      padding: _padding,
+      alignment: Alignment.centerRight,
+      child: CoteTotalValue(
+        obtained: formatCentis(total),
+        max: formatCentis(scope),
+        percent: roundedPercent(total, filled),
+        obtainedInk: row.tone.ink,
+        percentInk: cotePercentInk(total, filled),
+        band: true,
+        dense: grid.metrics.dense,
       ),
     );
   }
@@ -97,9 +102,9 @@ class CoteGridTotalZone extends StatelessWidget {
         obtained: formatCentis(part?.total ?? 0),
         max: formatCentis(part?.maxScope ?? 0),
         percent: part?.pct,
-        ink: part == null ? null : coteScoreInk(part.total, part.maxFilled),
-        fails: part != null && coteScoreFails(part.total, part.maxFilled),
-        showMeter: !grid.metrics.phone,
+        percentInk: part == null
+            ? null
+            : cotePercentInk(part.total, part.maxFilled),
         dense: grid.metrics.dense,
       ),
     );
@@ -107,7 +112,6 @@ class CoteGridTotalZone extends StatelessWidget {
 
   Widget _grandTotal(AppLocalizations l10n, CoteEleveCalc calc) {
     final percent = calc.pct;
-    final ink = coteScoreInk(calc.total, calc.maxFilled);
     return Container(
       height: grid.heights.total,
       color: AppColors.bleuProfond,
@@ -121,32 +125,30 @@ class CoteGridTotalZone extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.fade,
               softWrap: false,
-              style: coteDarkRowStyle(
-                strong: true,
-              ).copyWith(decoration: coteScoreMark(calc.total, calc.maxFilled)),
+              style: coteDarkRowStyle().copyWith(
+                fontSize: AppDimensions.coteGrandTotalSize,
+              ),
             ),
           ),
-          if (!grid.metrics.phone) ...[
-            const SizedBox(width: AppSpacing.sm),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.xs,
-              ),
-              decoration: BoxDecoration(
-                color: ink ?? AppColors.stateFocusOnDark,
-                borderRadius: AppRadius.brPill,
-              ),
-              child: Text(
-                percent == null ? '—' : l10n.cotePercent(percent),
-                maxLines: 1,
-                style: AppTypography.labelMedium.copyWith(
-                  color: AppColors.textOnDark,
-                  fontWeight: FontWeight.w700,
-                ),
+          const SizedBox(width: AppSpacing.sm),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.xs,
+            ),
+            decoration: const BoxDecoration(
+              color: AppColors.orDoux,
+              borderRadius: AppRadius.brPill,
+            ),
+            child: Text(
+              percent == null ? '—' : l10n.cotePercent(percent),
+              maxLines: 1,
+              style: coteFigureStyle(
+                AppColors.bleuProfond,
+                weight: FontWeight.w700,
               ),
             ),
-          ],
+          ),
         ],
       ),
     );

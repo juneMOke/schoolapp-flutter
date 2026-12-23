@@ -6,7 +6,6 @@ import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.da
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
@@ -17,7 +16,6 @@ import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_focus_registry.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_cell_look.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -269,7 +267,6 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
 
   Widget _frame(AppLocalizations l10n, CoteCell? cell, bool changed) {
     final max = widget.column.maxFor(widget.cours);
-    final value = cell?.displayedValue;
     final look = CoteCellLook.of(
       cell: cell,
       column: widget.column,
@@ -277,11 +274,6 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
       changed: changed,
       empty: _controller.text.isEmpty,
       large: widget.largeStyle != null,
-      // La grande case : le chiffre reste bleu, la barre de la ligne dit
-      // la moitié.
-      scoreInk: value == null || widget.largeStyle != null
-          ? null
-          : coteScoreInk(toCentis(value), max * 100),
     );
     // Le survol ne touche ni l'erreur ni le focus, qui parlent déjà.
     final edge = _hovered && !(cell?.isInvalid ?? false)
@@ -307,8 +299,8 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
       style:
           (widget.largeStyle ??
                   (widget.dense
-                      ? AppTypography.bodyMedium
-                      : AppTypography.bodyLarge))
+                      ? AppTypography.coteGridFigure
+                      : AppTypography.coteGridNote))
               .copyWith(
                 color: look.ink,
                 fontWeight: widget.largeStyle != null
@@ -321,9 +313,6 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
                     widget.largeStyle != null && cell?.displayedStatut != null
                     ? AppTypography.labelLarge.fontSize
                     : null,
-                decoration: value == null || widget.largeStyle != null
-                    ? TextDecoration.none
-                    : coteScoreMark(toCentis(value), max * 100),
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
       decoration: const InputDecoration(
@@ -350,7 +339,7 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: look.surface,
-        borderRadius: widget.radius ?? AppRadius.brSm,
+        borderRadius: widget.radius ?? coteCellRadius,
         border: look.dashed
             ? null
             : Border.all(color: edge, width: look.borderWidth),
@@ -369,7 +358,7 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
         painter: look.dashed
             ? DashedRRectPainter(
                 color: edge,
-                borderRadius: widget.radius ?? AppRadius.brSm,
+                borderRadius: widget.radius ?? coteCellRadius,
                 strokeWidth: 1,
                 dash: AppDimensions.coteCellDash,
                 gap: AppDimensions.coteCellDashGap,

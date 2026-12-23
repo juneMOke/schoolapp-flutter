@@ -1514,47 +1514,80 @@ class AppDimensions {
 
   /// Évite que la liste clignote autour du seuil, barre de défilement comprise.
   static const coteListHysteresis = 32.0;
-  static const coteListRowHeight = 64.0;
-  static const coteCourseColumn = 240.0;
-  static const coteCourseColumnDense = 200.0;
-  static const coteCourseColumnPhone = 110.0;
+  static const coteListRowHeight = 53.0;
+  static const coteListAvatar = 32.0;
+  static const coteListControl = 38.0;
+  static const coteListFilter = 30.0;
+  static const coteListControlRadius = 12.0;
+  static const coteListSearchLine = 20.0;
+  static const coteListSearchIcon = 14.0;
+  static const coteListSearchIconSlot = 31.0;
+  static const coteListFilterInset = 3.0;
+  static const coteListFilterRadius = 10.0;
 
-  /// Le surplus de largeur va aux noms de cours, jusqu'ici.
-  static const coteCourseColumnMax = 360.0;
-  static const coteMaxColumn = 56.0;
-  static const coteMaxColumnDense = 46.0;
+  /// La colonne des cours : un nom plus long que « Éducation physique »
+  /// l'élargit, jusqu'à [coteCourseColumnMax]. Le reste va au total.
+  static const coteCourseColumn = 176.0;
+  static const coteCourseColumnDense = 160.0;
+  static const coteCourseColumnPhone = 135.0;
+  static const coteCourseColumnMax = 320.0;
   static const coteNoteColumn = 84.0;
   static const coteNoteColumnMedium = 72.0;
   static const coteNoteColumnDense = 64.0;
   static const coteGroupColumn = 78.0;
   static const coteGroupColumnDense = 70.0;
-  static const coteTotalColumn = 158.0;
-  static const coteTotalColumnDense = 150.0;
-  static const coteTotalColumnPhone = 96.0;
+  static const coteTotalColumn = 186.0;
+  static const coteTotalColumnDense = 164.0;
+  static const coteGridEdge = 18.0;
   static const coteCellHorizontalPadding = 5.0;
-  static const coteRowHeader = 40.0;
+  static const coteRowHeader = 38.0;
   static const coteRowGroup = 30.0;
-  // Titres repliables : une cible d'appui entière, sur toute la largeur.
-  static const coteRowDomain = minTouchTarget;
-  static const coteRowDomainPhone = 56.0;
-  static const coteRowBranch = minTouchTarget;
-  static const coteRowSubtotal = 38.0;
 
-  /// Une cellule de [minTouchTarget] et ses 4 dp de part et d'autre.
-  static const coteRowCourse = minTouchTarget + 8;
-  static const coteRowMaxima = 34.0;
-  static const coteRowTotal = 44.0;
+  /// La bande d'une rubrique : son nom, ses sommes, son total.
+  static const coteRowBand = 35.0;
+
+  /// Le filet entre deux lignes.
+  static const coteRule = 1.0;
+
+  /// La case à la souris ; 48 au doigt. Autour d'elle, 6 dp et le filet.
+  static const coteCell = 38.0;
+  static const coteCellRadius = 8.0;
+  static const coteRowCoursePadding = 13.0;
+
+  /// Le blanc qui ferme une rubrique, sans filet.
+  static const coteRowGroupGap = 5.0;
+  static const coteBandDot = 8.0;
+  static const coteBandDotGap = 8.0;
+  static const coteCourseMarkGap = 10.0;
+  static const coteRowMaxima = 31.0;
+  static const coteRowTotal = 48.0;
+  static const coteTotalPercentMin = 32.0;
+  static const coteGrandTotalSize = 14.0;
+
+  /// Au téléphone, les cases passent sous le nom du cours, quatre au plus
+  /// par rang.
+  static const cotePhoneCellsPerRow = 4;
+  static const cotePhoneCellCaption = 16.0;
+  static const cotePhoneCellsGap = 8.0;
   static const coteRowPercent = 38.0;
   static const coteMeterWidth = 30.0;
   static const coteMeterWidthDense = 22.0;
   static const coteMeterHeight = 5.0;
-  static const coteBranchRule = 2.0;
-  static const coteChevron = 20.0;
-  static const coteSubtotalRule = 1.5;
+  static const coteChevron = 16.0;
   static const coteCourseMarkWidth = 3.0;
   static const coteCourseMarkHeight = 30.0;
+  static const coteLegend = 38.0;
   static const coteLegendSwatch = 14.0;
+  static const coteKeyRadius = 5.0;
+  static const coteEnterKey = 20.0;
   static const coteHeaderKpiMinWidth = 86.0;
+  static const coteHeaderKpiHeight = 58.0;
+  static const coteHeaderKpiRadius = 14.0;
+  static const coteHeaderStep = 38.0;
+  static const coteHeaderPadding = 20.0;
+  static const coteHeaderPaddingStacked = 14.0;
+  static const coteHeaderKpiPadding = 14.0;
+  static const coteHeaderStepIcon = 20.0;
 
   /// Le trait d'une case en erreur, en focus ou modifiée : plus appuyé que le
   /// filet d'une case au repos.
@@ -1588,7 +1621,6 @@ class AppDimensions {
   static const coteStatusBadgeIcon = 10.0;
   static const coteStatusBadgeOffset = 3.0;
   static const coteSwatchRadius = 4.0;
-  static const coteHeaderLockIcon = 10.0;
   static const coteSkeletonHeader = 72.0;
   static const coteSkeletonListRows = 8;
   static const coteSkeletonGridRows = 9;
@@ -2631,6 +2663,11 @@ class AppDimensions {
   static const resultsBannerControl = 38.0;
   static const resultsBannerControlRadius = 12.0;
   static const resultsBannerButton = 42.0;
+  static const resultsBannerSide = 22.0;
+
+  /// Bascule à rail fin : le rail dessiné est plus bas que sa cible.
+  static const resultsSlimRail = 34.0;
+  static const resultsSlimInset = 3.0;
   static const resultsBannerGauge = 110.0;
   static const resultsBannerSelectMin = 150.0;
   static const resultsBannerSelectMax = 240.0;
@@ -2716,6 +2753,7 @@ class AppDimensions {
   static const coteNextEmpty = 34.0;
   static const coteStatutWidth = 44.0;
   static const coteStatutHeight = 30.0;
+  static const coteStatutLong = 34.0;
   static const coteConfirmHeight = 26.0;
 
   /// Un élève à la fois : la grande case, un trait par élève.

@@ -12,7 +12,6 @@ import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_focus_registry.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_header_band.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -140,57 +139,40 @@ Future<CoteSaisieBloc> _pump(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('la grille suit le bulletin : maxima, titres, sous-total', (
+  testWidgets('la grille suit le bulletin : bandes, barème, maxima', (
     tester,
   ) async {
     await _pump(tester);
-    expect(find.text('MAX PÉR.'), findsOneWidget);
-    expect(find.text('MAX EX.'), findsOneWidget);
     expect(find.text('DOMAINE DES LANGUES'), findsOneWidget);
     expect(find.text('FRANÇAIS'), findsOneWidget);
-    expect(find.text('Sous-total'), findsOneWidget);
-    // Le nom long s'affiche, l'ancienne ligne de barème a disparu.
+    expect(find.text('Sous-total'), findsNothing);
+    // Le nom et son barème, dessous.
     expect(find.text(_longName), findsOneWidget);
-    expect(find.textContaining('sur 10'), findsNothing);
+    expect(find.text('sur 10 · ex. 20'), findsOneWidget);
+    expect(find.text('sur 20 · ex. 40'), findsOneWidget);
     // Σ des maxima : 10 + 20 par période, 20 + 40 à l'examen.
     expect(find.text('30'), findsWidgets);
     expect(find.text('60'), findsWidgets);
-    // Σ de P1 sur la branche.
-    expect(find.text('19,5'), findsWidgets);
-
-    final title = tester.getCenter(find.text('DOMAINE DES LANGUES'));
-    // Le centre de la grille dessinée — son en-tête —, et non de la place
-    // qu'elle reçoit : sur un poste large, elle s'arrête avant le bord.
-    final grid = tester.getCenter(find.byType(CoteGridHeaderBand));
-    expect((title.dx - grid.dx).abs(), lessThan(40));
+    // Σ de P1 : la bande du domaine, celle de la branche, le total.
+    expect(find.text('19,5'), findsAtLeastNWidgets(3));
   });
 
-  testWidgets('les points se colorent selon la moitié du maximum', (
+  testWidgets('une note ne se colore ni ne se souligne : le % le fait', (
     tester,
   ) async {
     await _pump(tester);
-    Color? ink(String value) => tester
+    TextStyle? style(String value) => tester
         .widget<TextField>(
           find.ancestor(of: find.text(value), matching: find.byType(TextField)),
         )
-        .style
-        ?.color;
-    expect(ink('4'), AppColors.error); // 4/10
-    expect(ink('15,5'), AppColors.vertSavane); // 15,5/20
-  });
-
-  testWidgets('une note sous la moitié se souligne : pas la couleur seule', (
-    tester,
-  ) async {
-    await _pump(tester);
-    TextDecoration? mark(String value) => tester
-        .widget<TextField>(
-          find.ancestor(of: find.text(value), matching: find.byType(TextField)),
-        )
-        .style
-        ?.decoration;
-    expect(mark('4'), TextDecoration.underline); // 4/10
-    expect(mark('15,5'), TextDecoration.none); // 15,5/20
+        .style;
+    // 4/10 et 15,5/20.
+    expect(style('4')?.color, style('15,5')?.color);
+    expect(style('4')?.decoration, isNot(TextDecoration.underline));
+    Color? percent(String text) =>
+        tester.widget<Text>(find.text(text).first).style?.color;
+    expect(percent('40 %'), AppColors.error);
+    expect(percent('78 %'), AppColors.vertSavane);
   });
 
   testWidgets('une branche se replie : il reste son titre et sa somme', (
@@ -202,7 +184,6 @@ void main() {
     await tester.tap(find.text('FRANÇAIS'));
     await tester.pump();
     expect(find.text(_longName), findsNothing);
-    expect(find.text('Sous-total'), findsOneWidget);
     expect(find.text('19,5'), findsWidgets);
 
     await tester.tap(find.text('FRANÇAIS'));
@@ -225,25 +206,12 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('le survol d\'un domaine prend le voile de survol', (
-    tester,
-  ) async {
-    await _pump(tester);
-    final ink = tester.widget<InkWell>(
-      find.ancestor(
-        of: find.text('DOMAINE DES LANGUES'),
-        matching: find.byType(InkWell),
-      ),
-    );
-    expect(ink.hoverColor, AppColors.stateHoverOnDark);
-  });
-
   testWidgets('un domaine replié cache ses branches', (tester) async {
     await _pump(tester);
     await tester.tap(find.text('DOMAINE DES LANGUES'));
     await tester.pump();
     expect(find.text('FRANÇAIS'), findsNothing);
-    expect(find.text('Sous-total'), findsOneWidget);
+    expect(find.text('19,5'), findsWidgets);
   });
 
   testWidgets('replier une frappe en cours l\'enregistre', (tester) async {

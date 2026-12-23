@@ -8,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_controls.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
@@ -206,8 +206,8 @@ void main() {
       );
 
       expect(tester.widget<TextField>(search()).controller!.text, 'mba');
-      final filter = tester.widget<SegmentedTabFilter<CoteStudentFilter>>(
-        find.byType(SegmentedTabFilter<CoteStudentFilter>),
+      final filter = tester.widget<CoteStudentFilterBar>(
+        find.byType(CoteStudentFilterBar),
       );
       expect(filter.selected, CoteStudentFilter.todo);
       expect(find.textContaining('TSHALA'), findsNothing);

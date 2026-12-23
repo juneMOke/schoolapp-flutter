@@ -34476,6 +34476,12 @@ abstract class AppLocalizations {
   /// **'No sheet to print: this class has no active student.'**
   String get coteFicheNoStudent;
 
+  /// No description provided for @coteFicheNoGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'No sheet to print: this class has no grading scale yet.'**
+  String get coteFicheNoGrid;
+
   /// No description provided for @coteFicheFailed.
   ///
   /// In en, this message translates to:
@@ -34535,54 +34541,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'T{ordre}'**
   String coteGroupShortTrimester(int ordre);
-
-  /// No description provided for @coteColumnMaxPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Max per.'**
-  String get coteColumnMaxPeriod;
-
-  /// No description provided for @coteColumnMaxPeriodLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum per period'**
-  String get coteColumnMaxPeriodLong;
-
-  /// No description provided for @coteColumnMaxExam.
-  ///
-  /// In en, this message translates to:
-  /// **'Max ex.'**
-  String get coteColumnMaxExam;
-
-  /// No description provided for @coteColumnMaxExamLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Exam maximum'**
-  String get coteColumnMaxExamLong;
-
-  /// No description provided for @coteColumnMaxOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Max {group}'**
-  String coteColumnMaxOf(String group);
-
-  /// No description provided for @coteColumnMaxGroupLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum · {group}'**
-  String coteColumnMaxGroupLong(String group);
-
-  /// No description provided for @coteSubtotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Subtotal'**
-  String get coteSubtotal;
-
-  /// No description provided for @coteMaxCellSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'{label}, {course}'**
-  String coteMaxCellSemantics(String label, String course);
 
   /// No description provided for @coteColumnCours.
   ///
@@ -34830,23 +34788,11 @@ abstract class AppLocalizations {
   /// **'Calculated total'**
   String get coteLegendTotal;
 
-  /// No description provided for @coteLegendBelowHalf.
-  ///
-  /// In en, this message translates to:
-  /// **'Below half'**
-  String get coteLegendBelowHalf;
-
   /// No description provided for @coteLegendChanged.
   ///
   /// In en, this message translates to:
   /// **'Changed elsewhere'**
   String get coteLegendChanged;
-
-  /// No description provided for @coteLegendHalfOrMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Half or more'**
-  String get coteLegendHalfOrMore;
 
   /// No description provided for @coteRubriqueExpand.
   ///
@@ -34913,6 +34859,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Percentage'**
   String get cotePercentRow;
+
+  /// No description provided for @coteCourseScale.
+  ///
+  /// In en, this message translates to:
+  /// **'out of {max}'**
+  String coteCourseScale(String max);
+
+  /// No description provided for @coteCourseScaleExam.
+  ///
+  /// In en, this message translates to:
+  /// **'out of {max} · ex. {exam}'**
+  String coteCourseScaleExam(String max, String exam);
+
+  /// No description provided for @coteLegendExamDouble.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} (max × 2)'**
+  String coteLegendExamDouble(String label);
+
+  /// No description provided for @coteFooterTotalTrimester.
+  ///
+  /// In en, this message translates to:
+  /// **'Trimester total'**
+  String get coteFooterTotalTrimester;
+
+  /// No description provided for @coteFooterTotalSemester.
+  ///
+  /// In en, this message translates to:
+  /// **'Semester total'**
+  String get coteFooterTotalSemester;
+
+  /// No description provided for @coteFooterTotalStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage total'**
+  String get coteFooterTotalStage;
+
+  /// No description provided for @coteFooterGroupRule.
+  ///
+  /// In en, this message translates to:
+  /// **'= {count, plural, =1{1 period} other{{count} periods}} + exam.'**
+  String coteFooterGroupRule(int count);
 
   /// No description provided for @coteFooterRule.
   ///

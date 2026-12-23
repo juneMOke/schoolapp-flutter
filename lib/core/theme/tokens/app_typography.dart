@@ -133,20 +133,104 @@ class AppTypography {
     letterSpacing: capsLetterSpacing,
   );
 
-  /// Le titre d'un domaine dans un bulletin.
-  static const bulletinDomain = TextStyle(
-    fontFamily: 'Lora',
-    fontSize: 15,
-    fontWeight: FontWeight.w700,
-    letterSpacing: 0.8,
+  /// Le texte courant et les commandes du bandeau Résultats.
+  static const resultsBannerText = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 13,
+    height: 1.4,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+  static const resultsBannerControl = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
   );
 
-  /// Le titre d'une branche dans un bulletin.
-  static const bulletinBranch = TextStyle(
-    fontFamily: 'Lora',
+  /// « P3 », « Examen » : une case de la frise du bandeau Résultats.
+  static const resultsFriseCode = TextStyle(
+    fontFamily: 'Inter',
     fontSize: 13,
     fontWeight: FontWeight.w700,
-    letterSpacing: 0.3,
+    letterSpacing: 0,
+  );
+
+  /// Le nom d'un domaine ou d'une branche, dans la grille du bulletin.
+  static const coteGridBand = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 11,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.5,
+  );
+
+  /// Le nom d'un cours, et son barème dessous.
+  static const coteGridCourse = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+    height: 1.15,
+    letterSpacing: 0,
+  );
+  static const coteGridScale = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 11,
+    fontWeight: FontWeight.w400,
+    height: 1.1,
+    letterSpacing: 0,
+  );
+
+  /// Un chiffre de la grille du bulletin : sommes, totaux, maxima.
+  static const coteGridFigure = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
+    fontFeatures: [FontFeature.tabularFigures()],
+    letterSpacing: 0,
+  );
+
+  /// La note d'une case du bulletin.
+  static const coteGridNote = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
+    fontFeatures: [FontFeature.tabularFigures()],
+    letterSpacing: 0,
+  );
+
+  /// Un chiffre clé sur l'en-tête sombre du bulletin.
+  static const coteHeaderKpi = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    height: 1.2,
+    letterSpacing: 0.5,
+  );
+
+  /// Le nom de l'élève sur ce même en-tête.
+  static const coteHeaderName = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 17,
+    fontWeight: FontWeight.w600,
+    height: 1.3,
+    letterSpacing: 0,
+  );
+
+  /// Un élève et son pourcentage, dans la liste.
+  static const coteListName = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 13,
+    fontWeight: FontWeight.w500,
+    height: 1.35,
+    letterSpacing: 0,
+  );
+
+  /// Une touche du clavier (« Entrée »).
+  static const coteKeyCap = TextStyle(
+    fontFamily: 'Roboto Mono',
+    fontSize: 10,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
   );
 
   static const money = TextStyle(

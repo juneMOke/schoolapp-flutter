@@ -4,8 +4,13 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
 
-/// Six apparences, la légende les reprend. [CoteCellLook.of] colore le chiffre
-/// selon `scoreInk` ; une frappe hors barème garde son rouge d'erreur.
+/// L'arrondi d'une case du bulletin.
+const coteCellRadius = BorderRadius.all(
+  Radius.circular(AppDimensions.coteCellRadius),
+);
+
+/// Six apparences. Le chiffre reste bleu nuit quelle que soit la note — ce sont
+/// les pourcentages qui disent la moitié ; une frappe hors barème passe au rouge.
 class CoteCellLook {
   final Color surface;
   final Color border;
@@ -28,7 +33,6 @@ class CoteCellLook {
     required bool changed,
     required bool empty,
     bool large = false,
-    Color? scoreInk,
   }) {
     final exam = column.isExamen;
     if (cell?.isInvalid ?? false) {
@@ -40,18 +44,18 @@ class CoteCellLook {
       );
     }
     if (focused) {
-      return CoteCellLook(
+      return const CoteCellLook(
         surface: AppColors.surfaceRaised,
         border: AppColors.bleuArdoise,
-        ink: scoreInk ?? AppColors.bleuProfond,
+        ink: AppColors.bleuProfond,
         borderWidth: AppDimensions.coteCellStrongBorder,
       );
     }
     if (changed) {
-      return CoteCellLook(
+      return const CoteCellLook(
         surface: AppColors.coteChangedSurface,
         border: AppColors.coteChangedBorder,
-        ink: scoreInk ?? AppColors.bleuProfond,
+        ink: AppColors.bleuProfond,
         borderWidth: AppDimensions.coteCellStrongBorder,
       );
     }
@@ -70,14 +74,14 @@ class CoteCellLook {
       return CoteCellLook(
         surface: surface,
         border: border,
-        ink: scoreInk ?? AppColors.textSecondary,
+        ink: AppColors.textSecondary,
         dashed: true,
       );
     }
     return CoteCellLook(
       surface: surface,
       border: border,
-      ink: scoreInk ?? (exam ? AppColors.coteExamInk : AppColors.bleuProfond),
+      ink: exam ? AppColors.coteExamInk : AppColors.bleuProfond,
     );
   }
 }
