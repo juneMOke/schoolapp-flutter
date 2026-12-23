@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:printing/printing.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -34,24 +34,48 @@ class EteeloPdfPreview extends StatelessWidget {
   /// neutre ne saurait pas dire. Absent ⇒ le repli du socle.
   final WidgetBuilder? errorBuilder;
 
+  /// La largeur d'une page posée sur le bureau du lecteur (`ReaderPdfDesk`),
+  /// zoom compris : le fond laisse voir le bureau, la page porte son ombre.
+  /// Absente ⇒ l'aperçu ordinaire.
+  final double? deskPageWidth;
+
   const EteeloPdfPreview({
     super.key,
     required this.bytes,
     required this.fileName,
     this.errorBuilder,
+    this.deskPageWidth,
   });
 
   @override
   Widget build(BuildContext context) {
+    final desk = deskPageWidth;
     return PdfPreview(
       build: (_) => bytes,
       useActions: false,
       canChangePageFormat: false,
       canChangeOrientation: false,
       canDebug: false,
-      maxPageWidth: AppDimensions.documentViewerMaxWidth,
+      maxPageWidth: desk ?? AppDimensions.documentViewerMaxWidth,
       pdfFileName: fileName,
-      scrollViewDecoration: const BoxDecoration(color: AppColors.surfaceAlt),
+      scrollViewDecoration: desk == null
+          ? const BoxDecoration(color: AppColors.surfaceAlt)
+          : const BoxDecoration(),
+      previewPageMargin: desk == null
+          ? null
+          : const EdgeInsets.symmetric(vertical: AppDimensions.finReceiptInset),
+      pdfPreviewPageDecoration: desk == null
+          ? null
+          : const BoxDecoration(
+              color: AppColors.surfaceRaised,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.finReceiptPaperShadow,
+                  blurRadius: AppDimensions.finReceiptInset,
+                  offset: Offset(0, AppDimensions.finReceiptEdge),
+                ),
+              ],
+            ),
       // Le rendu des pages passe par le canal natif du plugin. Il échoue si le
       // binaire installé précède l'ajout de la dépendance (le classique
       // `MissingPluginException` après un simple hot restart), ou si la

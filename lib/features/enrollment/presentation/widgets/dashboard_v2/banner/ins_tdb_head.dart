@@ -15,7 +15,7 @@ import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboa
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_address.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/enrollment_dashboard_error_state.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/banner/ins_tdb_banner.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/banner/ins_tdb_tabs.dart';
+import 'package:school_app_flutter/core/components/banners/kuba_banner_tabs.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le haut de page et ses états : squelette au premier chargement, erreur
@@ -115,25 +115,25 @@ class InsTdbHead extends StatelessWidget {
     final shown = view == InsTdbView.reenrollment && !withReenrollment
         ? InsTdbView.overview
         : view;
-    return InsTdbTabs<InsTdbView>(
+    return KubaBannerTabs<InsTdbView>(
       semanticsLabel: l10n.insTdbTabsLabel,
       expand: narrow,
       selected: shown,
       onSelected: onView,
       tabs: [
-        InsTdbTab(
+        KubaBannerTab(
           value: InsTdbView.overview,
           label: narrow ? l10n.insTdbTabOverviewShort : l10n.insTdbTabOverview,
           icon: narrow ? null : Icons.grid_view_outlined,
         ),
-        InsTdbTab(
+        KubaBannerTab(
           value: InsTdbView.students,
           label: l10n.insTdbTabStudents,
           icon: narrow ? null : Icons.people_outline,
           count: narrow ? null : overview.headcount.total,
         ),
         if (withReenrollment)
-          InsTdbTab(
+          KubaBannerTab(
             value: InsTdbView.reenrollment,
             label: l10n.insTdbTabReenrollment,
             icon: narrow ? null : Icons.replay_outlined,

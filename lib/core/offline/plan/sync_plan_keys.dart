@@ -246,6 +246,10 @@ abstract final class SyncPlanKeys {
   /// Les promesses de paiement de l'année, annulées comprises, accordées par
   /// `finance.charge.read` (§ 2.2).
   static const String financePaymentPromises = 'finance.payment-promises';
+
+  /// Les remboursements à faire (Finances v2, §1.6), annulés compris,
+  /// accordés par `finance.charge.read`.
+  static const String financeRefundDues = 'finance.refund-dues';
 }
 
 /// `planKey` → les `PullHandler.resource` qu'elle couvre.
@@ -308,6 +312,7 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.calendarEvents: ['calendar_events'],
   SyncPlanKeys.financeRecoveryMarks: ['recovery_marks'],
   SyncPlanKeys.financePaymentPromises: ['payment_promises'],
+  SyncPlanKeys.financeRefundDues: ['refund_dues'],
 };
 
 /// L'index inverse, construit une fois : `PullHandler.resource` → `planKey`.
@@ -388,6 +393,7 @@ Set<String> pullCompletionSubjectsOf(String resource) {
 /// | `boutique_sales` | `boutique_sales@<schoolId>` |
 /// | `enrollment_reenrollment_cohort` | `…:<yearId>`, nue en repli |
 /// | `recovery_marks`, `payment_promises` | `…@<schoolId>@<yearId>` |
+/// | `refund_dues` | `refund_dues@<schoolId>` |
 ///
 /// D'où une liste explicite plutôt qu'une déduction depuis `mode`/`scope` : la
 /// déduction serait fausse sur les trois dernières lignes.
@@ -395,6 +401,7 @@ bool isCursorKeyPrefix(String resource) =>
     _kCursorKeyPrefixes.contains(resource);
 
 const Set<String> _kCursorKeyPrefixes = {
+  'refund_dues',
   'academics_cours',
   'academics_evaluations',
   'academics_notes',

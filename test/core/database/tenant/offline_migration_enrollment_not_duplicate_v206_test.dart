@@ -23,8 +23,8 @@ void main() {
       .firstWhere((t) => t.name == 'enrollments')
       .createTableSql;
 
-  test('le palier courant est 206', () {
-    expect(AppConstants.offlineDbSchemaVersion, 206);
+  test('le palier 206 est franchi', () {
+    expect(AppConstants.offlineDbSchemaVersion, greaterThanOrEqualTo(206));
   });
 
   test('une base v203 reçoit la colonne, à faux ; rejouable', () async {

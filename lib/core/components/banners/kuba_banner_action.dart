@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
 /// Un bouton à libellé posé sur un [KubaBanner] : contour clair (secondaire)
 /// ou terre cuite plein (primaire). Né dans Première inscription v2 (« Séance
@@ -27,6 +27,9 @@ class KubaBannerAction extends StatelessWidget {
   /// Ce qu'un bouton grisé explique au survol (plafond, hors ligne).
   final String? tooltip;
 
+  /// Hauteur dessinée ; la cible tactile reste de 48. `null` : 48 dessinés.
+  final double? height;
+
   const KubaBannerAction({
     super.key,
     required this.label,
@@ -37,13 +40,17 @@ class KubaBannerAction extends StatelessWidget {
     this.fill,
     this.ink,
     this.tooltip,
+    this.height,
   });
 
   @override
   Widget build(BuildContext context) {
     final style = ButtonStyle(
       minimumSize: WidgetStatePropertyAll(
-        Size(expand ? double.infinity : 0, AppDimensions.minTouchTarget),
+        Size(
+          expand ? double.infinity : 0,
+          height ?? AppDimensions.minTouchTarget,
+        ),
       ),
       padding: const WidgetStatePropertyAll(
         EdgeInsets.symmetric(horizontal: AppSpacing.lg),
@@ -51,7 +58,13 @@ class KubaBannerAction extends StatelessWidget {
       shape: const WidgetStatePropertyAll(
         RoundedRectangleBorder(borderRadius: BorderRadius.all(AppRadius.pill)),
       ),
-      textStyle: const WidgetStatePropertyAll(AppTypography.labelLarge),
+      tapTargetSize: height == null ? null : MaterialTapTargetSize.padded,
+      visualDensity: height == null ? null : VisualDensity.standard,
+      textStyle: WidgetStatePropertyAll(
+        height == null
+            ? AppTypography.labelLarge
+            : AppTypography.finance.copyWith(fontWeight: FontWeight.w600),
+      ),
       foregroundColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.disabled)
             ? AppColors.kubaBannerOn.withValues(

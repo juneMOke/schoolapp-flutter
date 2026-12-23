@@ -2,21 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
-import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/device/desktop_platform.dart';
-import 'package:school_app_flutter/features/documents/data/ticket/pdf_ticket_renderer.dart';
+import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
-import 'package:school_app_flutter/features/school/data/school_logo_band_loader.dart';
 import 'package:school_app_flutter/features/documents/data/printing/thermal_printer_permission.dart';
-import 'package:school_app_flutter/features/documents/domain/usecases/resolve_ticket_copies_use_case.dart';
+import 'package:school_app_flutter/features/documents/data/ticket/pdf_ticket_renderer.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_logo_band.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_receipt_model.dart';
+import 'package:school_app_flutter/features/documents/domain/usecases/resolve_ticket_copies_use_case.dart';
 import 'package:school_app_flutter/features/documents/domain/usecases/ticket_print_trace_use_cases.dart';
 import 'package:school_app_flutter/features/documents/presentation/ticket/provisional_ticket_printer.dart';
 import 'package:school_app_flutter/features/documents/presentation/ticket/thermal_ticket_outcome.dart';
-import 'package:school_app_flutter/features/documents/presentation/ticket/ticket_copies_stepper.dart';
 import 'package:school_app_flutter/features/documents/presentation/ticket/thermal_ticket_printer.dart';
+import 'package:school_app_flutter/features/documents/presentation/ticket/ticket_copies_stepper.dart';
+import 'package:school_app_flutter/features/documents/presentation/ticket/ticket_preview_request.dart';
+import 'package:school_app_flutter/features/school/data/school_logo_band_loader.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Sort le ticket provisoire du versement [paymentId] : **la thermique
@@ -53,12 +54,17 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// [previewBuilder] substitue l'aperçu, et c'est la seule façon de tester ce
 /// flux : le vrai `PdfPreview` rasterise par canal de plateforme, et son gabarit
 /// de chargement anime en boucle — `pumpAndSettle` n'y rendrait jamais la main.
+///
+/// [openPreview] remplace la visionneuse partagée par un écran propre au
+/// module (la fiche du reçu Finances v2) ; `null`, le défaut : la visionneuse.
+/// Les contrôles, l'impression et la trace restent les mêmes.
 Future<void> printProvisionalTicketWithFallback(
   BuildContext context, {
   required String paymentId,
   required ScaffoldMessengerState? messenger,
   Widget Function(BuildContext context, PrintableDocument document)?
   previewBuilder,
+  TicketPreviewOpener? openPreview,
 }) async {
   final l10n = AppLocalizations.of(context)!;
   // Tout ce qui vient du contexte est prélevé MAINTENANT. Ce qui suit doit
@@ -145,6 +151,45 @@ Future<void> printProvisionalTicketWithFallback(
     return;
   }
 
+  if (openPreview != null) {
+    await openPreview(
+      context,
+      PaymentTicketPreview(
+        model: model,
+        logoBand: logoBand,
+        cutNotice: cutNotice,
+        initialCopies: defaultCopies,
+        onPrint: ({required model, required copies, required format}) =>
+            printsTicketsThroughSpooler || format == TicketPaperFormat.sheet
+            ? _sendTicketToSpooler(
+                paymentId: paymentId,
+                model: model,
+                cutNotice: cutNotice,
+                logoBand: logoBand,
+                copies: copies,
+                messenger: messenger,
+                l10n: l10n,
+                format: format == TicketPaperFormat.sheet
+                    ? PdfPageFormat.a4
+                    : tillRollSpoolerFormat,
+                // Sur tablette, le spouleur ne prouve aucun papier.
+                marks: printsTicketsThroughSpooler,
+              )
+            : _sendTicketToPrinter(
+                context,
+                model: model,
+                paymentId: paymentId,
+                cutNotice: cutNotice,
+                logoBand: logoBand,
+                defaultCopies: copies,
+                messenger: messenger,
+                l10n: l10n,
+              ),
+      ),
+    );
+    return;
+  }
+
   // ## L'aperçu d'abord, et c'est LUI qui décide
   //
   // Le caissier voit le ticket avant qu'il ne sorte, comme pour toute autre
@@ -218,6 +263,8 @@ Future<void> _sendTicketToSpooler({
   required int copies,
   required ScaffoldMessengerState? messenger,
   required AppLocalizations l10n,
+  PdfPageFormat? format,
+  bool marks = true,
 }) async {
   final printed = await sendTicketToSystemPrinter(
     model: model,
@@ -226,8 +273,9 @@ Future<void> _sendTicketToSpooler({
     copies: copies,
     messenger: messenger,
     l10n: l10n,
+    format: format,
   );
-  if (printed) await getIt<MarkTicketPrintedUseCase>()(paymentId);
+  if (printed && marks) await getIt<MarkTicketPrintedUseCase>()(paymentId);
 }
 
 /// Sort le papier : la thermique, puis le filet PDF si elle n'a pas pu.

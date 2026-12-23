@@ -65,7 +65,7 @@ class EnrollmentLocalModel {
   /// pas un manque. Toujours poussé (`true`/`false`, jamais nul, O3).
   final bool firstSchooling;
 
-  /// v2.2 (palier v204, contrat §4c) : « Ce n'est pas le même élève »,
+  /// v2.2 (palier v206, contrat §4c) : « Ce n'est pas le même élève »,
   /// poussé en `student.confirmedNotDuplicate`. Lu seulement : il s'écrit
   /// par son propre geste.
   final bool confirmedNotDuplicate;

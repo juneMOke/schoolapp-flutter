@@ -30,12 +30,35 @@ abstract final class StudentRecordRoutes {
   static String _yearId(GoRouterState state) =>
       state.pathParameters['academicYearId'] ?? '';
 
+  /// Le compte v1 lui-même part au compte v2 de l'élève ; ce qui s'empile
+  /// dessus (l'encaissement v1) reste servi.
+  static String? detailRedirect({
+    required String path,
+    required String studentId,
+    required String academicYearId,
+  }) {
+    final detail = AppRoutesNames.facturationDetailPath(
+      studentId: studentId,
+      academicYearId: academicYearId,
+    );
+    return path == detail ? AppRoutesNames.cashierAccountPath(studentId) : null;
+  }
+
   /// `detail/:studentId/:academicYearId`, sous la liste Facturation.
   static GoRoute facturationDetail() => GoRoute(
     path: 'detail/:studentId/:academicYearId',
-    redirect: (context, state) => hasRequiredPathParameters(state, _ids)
-        ? null
-        : AppRoutesNames.facturations,
+    // Finances v2 : le compte v1 a cédé la place au compte v2 de l'élève.
+    // L'encaissement v1 empilé (`_createPayment`) reste joignable tel quel.
+    redirect: (context, state) {
+      if (!hasRequiredPathParameters(state, _ids)) {
+        return AppRoutesNames.facturations;
+      }
+      return detailRedirect(
+        path: state.uri.path,
+        studentId: _studentId(state),
+        academicYearId: _yearId(state),
+      );
+    },
     builder: (context, state) {
       final intent = FacturationDetailIntent.fromRouteContext(
         studentId: _studentId(state),

@@ -1,0 +1,247 @@
+{
+  "description": "Vecteurs V3 des frais regles croises (Finances v2, contrat §3.2 feesSettled). Meme fichier cote tablette. Montants en centimes de leur devise, jamais convertis. Entree : les versements valides de la periode (especes et mobile money), chacun avec ses lignes (amountInCents, currency recue, pivot = devise des frais eteints, null = currency) et ses imputations de guichet (amountInCents, currency du frais ; les lignes de report et de correction de niveau exclues). Par devise X : collected = somme des lignes recues en X ; leftForOther = somme des lignes recues en X dont le pivot n'est pas X ; settled = somme des imputations en X ; settledWithOther = somme, par versement, de max(0, imputations en X - lignes recues en X de pivot X). Une devise dont les quatre montants sont nuls n'est pas rendue. Ordre : USD, CDF, puis les autres par code.",
+  "cases": [
+    {
+      "name": "frais en $ regle en $ : rien de croise",
+      "payments": [
+        {
+          "tenders": [
+            {
+              "amountInCents": 5000,
+              "currency": "USD",
+              "pivot": "USD"
+            }
+          ],
+          "allocations": [
+            {
+              "amountInCents": 5000,
+              "currency": "USD"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "currency": "USD",
+          "collectedInCents": 5000,
+          "leftForOtherInCents": 0,
+          "settledWithOtherInCents": 0,
+          "settledInCents": 5000
+        }
+      ]
+    },
+    {
+      "name": "A : frais en $ regle en FC (33 $ a 2 850, 94 000 FC percus)",
+      "payments": [
+        {
+          "tenders": [
+            {
+              "amountInCents": 9400000,
+              "currency": "CDF",
+              "pivot": "USD"
+            }
+          ],
+          "allocations": [
+            {
+              "amountInCents": 3300,
+              "currency": "USD"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "currency": "USD",
+          "collectedInCents": 0,
+          "leftForOtherInCents": 0,
+          "settledWithOtherInCents": 3300,
+          "settledInCents": 3300
+        },
+        {
+          "currency": "CDF",
+          "collectedInCents": 9400000,
+          "leftForOtherInCents": 9400000,
+          "settledWithOtherInCents": 0,
+          "settledInCents": 0
+        }
+      ]
+    },
+    {
+      "name": "B : frais en FC regle en $ (30 $, rendu 500 FC)",
+      "payments": [
+        {
+          "tenders": [
+            {
+              "amountInCents": 3000,
+              "currency": "USD",
+              "pivot": "CDF"
+            }
+          ],
+          "allocations": [
+            {
+              "amountInCents": 8500000,
+              "currency": "CDF"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "currency": "USD",
+          "collectedInCents": 3000,
+          "leftForOtherInCents": 3000,
+          "settledWithOtherInCents": 0,
+          "settledInCents": 0
+        },
+        {
+          "currency": "CDF",
+          "collectedInCents": 0,
+          "leftForOtherInCents": 0,
+          "settledWithOtherInCents": 8500000,
+          "settledInCents": 8500000
+        }
+      ]
+    },
+    {
+      "name": "mixte : 20 $ directs et 28 500 FC pour le reste d'un frais en $",
+      "payments": [
+        {
+          "tenders": [
+            {
+              "amountInCents": 2000,
+              "currency": "USD",
+              "pivot": "USD"
+            },
+            {
+              "amountInCents": 2850000,
+              "currency": "CDF",
+              "pivot": "USD"
+            }
+          ],
+          "allocations": [
+            {
+              "amountInCents": 3000,
+              "currency": "USD"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "currency": "USD",
+          "collectedInCents": 2000,
+          "leftForOtherInCents": 0,
+          "settledWithOtherInCents": 1000,
+          "settledInCents": 3000
+        },
+        {
+          "currency": "CDF",
+          "collectedInCents": 2850000,
+          "leftForOtherInCents": 2850000,
+          "settledWithOtherInCents": 0,
+          "settledInCents": 0
+        }
+      ]
+    },
+    {
+      "name": "deux versements, deux sens",
+      "payments": [
+        {
+          "tenders": [
+            {
+              "amountInCents": 9400000,
+              "currency": "CDF",
+              "pivot": "USD"
+            }
+          ],
+          "allocations": [
+            {
+              "amountInCents": 3300,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "tenders": [
+            {
+              "amountInCents": 3000,
+              "currency": "USD",
+              "pivot": "CDF"
+            }
+          ],
+          "allocations": [
+            {
+              "amountInCents": 8500000,
+              "currency": "CDF"
+            }
+          ]
+        },
+        {
+          "tenders": [
+            {
+              "amountInCents": 10000,
+              "currency": "USD",
+              "pivot": "USD"
+            }
+          ],
+          "allocations": [
+            {
+              "amountInCents": 10000,
+              "currency": "USD"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "currency": "USD",
+          "collectedInCents": 13000,
+          "leftForOtherInCents": 3000,
+          "settledWithOtherInCents": 3300,
+          "settledInCents": 13300
+        },
+        {
+          "currency": "CDF",
+          "collectedInCents": 9400000,
+          "leftForOtherInCents": 9400000,
+          "settledWithOtherInCents": 8500000,
+          "settledInCents": 8500000
+        }
+      ]
+    },
+    {
+      "name": "aucun versement : aucune ligne",
+      "payments": [],
+      "rows": []
+    },
+    {
+      "name": "une devise a zero n'est pas rendue",
+      "payments": [
+        {
+          "tenders": [
+            {
+              "amountInCents": 100000,
+              "currency": "CDF",
+              "pivot": "CDF"
+            }
+          ],
+          "allocations": [
+            {
+              "amountInCents": 100000,
+              "currency": "CDF"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "currency": "CDF",
+          "collectedInCents": 100000,
+          "leftForOtherInCents": 0,
+          "settledWithOtherInCents": 0,
+          "settledInCents": 100000
+        }
+      ]
+    }
+  ]
+}

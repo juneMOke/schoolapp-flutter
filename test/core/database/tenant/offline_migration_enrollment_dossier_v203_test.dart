@@ -129,9 +129,11 @@ void main() {
       'enrollment_suspensions@school-1',
       'student_documents@school-1',
       'student_photos@school-1',
+      // Palier v207 (Finances v2), monté par le même rejeu : le barème descend
+      // avec le référentiel.
+      'enrollment_referential@school-1',
     ];
     const kept = [
-      'enrollment_referential@school-1',
       'pre_enrollments@school-1',
       'enrollment_dossier_events@school-1',
     ];

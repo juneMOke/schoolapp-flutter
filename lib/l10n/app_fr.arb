@@ -2924,6 +2924,285 @@
     }
   },
   "studentChargeFeeCodeFallback": "Frais scolaire",
+  "finBillSubMenu": "Encaissement",
+  "finBillOvertitle": "Finances · encaissement · {year}",
+  "@finBillOvertitle": {"placeholders": {"year": {"type": "String"}}},
+  "finBillTitle": "Encaisser un parent",
+  "finBillSubtitle": "Choisissez le cycle puis la classe, ou tapez directement le nom de l’élève.",
+  "finBillToday": "Encaissé aujourd’hui · {count, plural, =0{0 reçu} =1{1 reçu} other{{count} reçus}}",
+  "@finBillToday": {"placeholders": {"count": {"type": "int"}}},
+  "finBillCycleLabel": "1 · Cycle",
+  "finBillAllCycles": "Tous les cycles",
+  "finBillLevelLabel": "2 · Classe",
+  "finBillLevelNeedsCycle": "Choisissez un cycle",
+  "finBillWholeLevel": "Toute la classe…",
+  "finBillStudentLabel": "3 · Élève",
+  "finBillAssistedSchool": "saisie assistée",
+  "finBillAssistedCycle": "saisie assistée dans le cycle",
+  "finBillAssistedLevel": "saisie assistée dans la classe",
+  "finBillStudentHint": "Nom, post-nom ou prénom de l’élève",
+  "finBillSuggestHead": "{count, plural, =1{1 élève trouvé} other{{count} élèves trouvés}} · ↑ ↓ pour choisir, Entrée pour ouvrir",
+  "@finBillSuggestHead": {"placeholders": {"count": {"type": "int"}}},
+  "finBillSuggestOpen": "Ouvrir",
+  "finBillClearSearch": "Effacer la recherche",
+  "finBillStartTitle": "Quel élève encaissez-vous ?",
+  "finBillStartHint": "Commencez par le cycle, ou tapez directement le nom de l’élève.",
+  "finBillClasses": "{count, plural, =1{1 classe} other{{count} classes}}",
+  "@finBillClasses": {"placeholders": {"count": {"type": "int"}}},
+  "finBillStudents": "{count, plural, =0{Aucun élève} =1{1 élève} other{{count} élèves}}",
+  "@finBillStudents": {"placeholders": {"count": {"type": "int"}}},
+  "finBillLevelsTitle": "Quelle classe en {cycle} ?",
+  "@finBillLevelsTitle": {"placeholders": {"cycle": {"type": "String"}}},
+  "finBillLevelsHint": "Ouvrez la classe de l’élève, ou tapez son nom.",
+  "finBillBackToCycles": "Cycles",
+  "finBillListTitle": "{students} · {scope}",
+  "@finBillListTitle": {"placeholders": {"students": {"type": "String"}, "scope": {"type": "String"}}},
+  "finBillColStudent": "Élève",
+  "finBillColLevel": "Classe",
+  "finBillColPaid": "Déjà payé",
+  "finBillColRemaining": "Reste à payer",
+  "finBillNothingToPay": "Rien à payer",
+  "finBillOpenAccount": "Ouvrir le compte de {name}",
+  "@finBillOpenAccount": {"placeholders": {"name": {"type": "String"}}},
+  "finBillRemoveFilter": "Retirer le filtre {label}",
+  "@finBillRemoveFilter": {"placeholders": {"label": {"type": "String"}}},
+  "finBillRange": "{from}–{to} sur {total} élèves",
+  "@finBillRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "total": {"type": "String"}}},
+  "finBillEmptyTitle": "Aucun élève ne correspond",
+  "finBillEmptyHint": "Vérifiez l’orthographe : nom, post-nom ou prénom.",
+  "finBillEmptyInScope": "Personne de ce nom ici. Cherchez dans toute l’école ?",
+  "finBillSearchWholeSchool": "Chercher dans toute l’école",
+  "finBillLoading": "Chargement des élèves",
+  "finBillErrorTitle": "Les élèves n’ont pas pu être lus",
+  "finBillErrorBody": "La lecture des élèves de la tablette a échoué. Réessayez ; si cela se reproduit, signalez le code ci-dessous.",
+  "finBillRetry": "Réessayer",
+  "finBillAccountOvertitle": "Compte élève · {level}",
+  "@finBillAccountOvertitle": {"placeholders": {"level": {"type": "String"}}},
+  "finBillAccountCall": "Appeler",
+  "finBillAccountCost": "Coût de l’année",
+  "finBillAccountCostDetail": "tous les frais de l’élève",
+  "finBillAccountPaid": "Déjà payé",
+  "finBillAccountPaidPercent": "{percent} % du total",
+  "@finBillAccountPaidPercent": {"placeholders": {"percent": {"type": "int"}}},
+  "finBillAccountRemaining": "Reste à payer",
+  "finBillAccountRemainingDetail": "jusqu’à la fin de l’année",
+  "finBillAccountCollect": "Encaisser un paiement",
+  "finBillAccountStatement": "Relevé de compte",
+  "finBillAccountBack": "Retour à la liste",
+  "finBillAccountWhere": "Où en est {name} ?",
+  "@finBillAccountWhere": {"placeholders": {"name": {"type": "String"}}},
+  "finBillAccountLateCount": "{name} a {count, plural, =1{1 paiement en retard} other{{count} paiements en retard}}.",
+  "@finBillAccountLateCount": {"placeholders": {"name": {"type": "String"}, "count": {"type": "int"}}},
+  "finBillAccountDueNowLabel": "À régler maintenant : ",
+  "finBillAccountDueNowTail": ". Voici ce qui était attendu et n’est pas encore payé.",
+  "finBillAccountLateSince": "Attendue le {date} · {days, plural, =0{aujourd’hui} =1{depuis 1 jour} other{depuis {days} jours}}",
+  "@finBillAccountLateSince": {"placeholders": {"date": {"type": "String"}, "days": {"type": "int"}}},
+  "finBillAccountCollectLate": "Encaisser ces retards",
+  "finBillAccountUpcoming": "Ensuite, les prochaines échéances",
+  "finBillAccountUpcomingWhen": "Le {date} · {when}",
+  "@finBillAccountUpcomingWhen": {"placeholders": {"date": {"type": "String"}, "when": {"type": "String"}}},
+  "finBillAccountNoLate": "Toutes les échéances passées sont réglées.",
+  "finBillAccountSettled": "Plus rien à encaisser pour cet élève : tous les frais de l’année sont réglés. Merci au parent !",
+  "finBillAccountNoFees": "Aucun frais n’est encore facturé à cet élève pour l’année.",
+  "finBillAccountFees": "Frais de l’élève",
+  "finBillAccountFeesHint": "Ce que coûte chaque frais, ce qui est payé, ce qui reste · {count, plural, =1{1 frais} other{{count} frais}}",
+  "@finBillAccountFeesHint": {"placeholders": {"count": {"type": "int"}}},
+  "finBillAccountFeeCost": "Coût",
+  "finBillAccountFeePaid": "Payé",
+  "finBillAccountFeeLeft": "Reste",
+  "finBillAccountSingleDue": "Échéance",
+  "finBillAccountInstallment": "Tranche {rank}",
+  "@finBillAccountInstallment": {"placeholders": {"rank": {"type": "int"}}},
+  "finBillAccountStatePaid": "Payée",
+  "finBillAccountStatePartial": "Acompte",
+  "finBillAccountAlreadyPaid": "{amount} déjà versés",
+  "@finBillAccountAlreadyPaid": {"placeholders": {"amount": {"type": "String"}}},
+  "finBillAccountStatePartialOf": "Payée en partie · {amount}",
+  "@finBillAccountStatePartialOf": {"placeholders": {"amount": {"type": "String"}}},
+  "finBillAccountAnd": "{first} et {second}",
+  "@finBillAccountAnd": {"placeholders": {"first": {"type": "String"}, "second": {"type": "String"}}},
+  "finBillAccountStateToSettle": "À régler",
+  "finBillAccountStateUpcoming": "À venir",
+  "finBillAccountFeeSettled": "Soldé",
+  "finBillAccountFeeOpen": "Voir les versements de ce frais",
+  "finBillAccountPayments": "Derniers paiements",
+  "finBillAccountPaymentsHint": "{count, plural, =1{1 reçu} other{{count} reçus}} · du plus récent au plus ancien",
+  "@finBillAccountPaymentsHint": {"placeholders": {"count": {"type": "int"}}},
+  "finBillAccountNoPayments": "Aucun paiement enregistré pour cet élève. Le premier reçu apparaîtra ici.",
+  "finBillAccountToday": "Aujourd’hui",
+  "finBillAccountReceipt": "Reçu {number}",
+  "@finBillAccountReceipt": {"placeholders": {"number": {"type": "String"}}},
+  "finBillAccountReceiptPending": "Reçu en attente de numéro",
+  "finBillAccountPaidBy": "payé par {name}",
+  "@finBillAccountPaidBy": {"placeholders": {"name": {"type": "String"}}},
+  "finBillAccountCollectedBy": "encaissé par {name}",
+  "@finBillAccountCollectedBy": {"placeholders": {"name": {"type": "String"}}},
+  "finBillAccountLineSettled": "{fee} · soldé",
+  "@finBillAccountLineSettled": {"placeholders": {"fee": {"type": "String"}}},
+  "finBillAccountLinePartial": "{fee} · acompte",
+  "@finBillAccountLinePartial": {"placeholders": {"fee": {"type": "String"}}},
+  "finBillAccountCancelled": "Annulé",
+  "finBillAccountOpenReceipt": "Ouvrir le reçu",
+  "finBillAccountErrorTitle": "Le compte ne s’ouvre pas",
+  "finBillAccountNotEnrolled": "Cet élève n’est pas inscrit sur l’année affichée.",
+  "finBillAccountInDays": "{days, plural, =0{aujourd’hui} =1{demain} other{dans {days} jours}}",
+  "@finBillAccountInDays": {"placeholders": {"days": {"type": "int"}}},
+  "finBillAccountInMonths": "{months, plural, =1{dans 1 mois} other{dans {months} mois}}",
+  "@finBillAccountInMonths": {"placeholders": {"months": {"type": "int"}}},
+  "finBillAccountNoDueDate": "sans échéance",
+  "finBillAccountPercent": "{percent} %",
+  "@finBillAccountPercent": {"placeholders": {"percent": {"type": "int"}}},
+  "finBillAccountMonthAbbr": "{date}",
+  "@finBillAccountMonthAbbr": {"placeholders": {"date": {"type": "DateTime", "format": "MMM"}}},
+  "finBillAccountWeekdayLong": "{date}",
+  "@finBillAccountWeekdayLong": {"placeholders": {"date": {"type": "DateTime", "format": "yMMMMEEEEd"}}},
+  "finBillAccountClock": "{date}",
+  "@finBillAccountClock": {"placeholders": {"date": {"type": "DateTime", "format": "Hm"}}},
+  "finCollectAlreadyPaid": "{amount} déjà versés",
+  "@finCollectAlreadyPaid": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectDoneSub": "{amount} · reçu {number}",
+  "@finCollectDoneSub": {"placeholders": {"amount": {"type": "String"}, "number": {"type": "String"}}},
+  "finCollectDoneReceipt": "Reçu {number} · {time}",
+  "@finCollectDoneReceipt": {"placeholders": {"number": {"type": "String"}, "time": {"type": "String"}}},
+  "finCollectDonePending": "{receipt} · {time}",
+  "@finCollectDonePending": {"placeholders": {"receipt": {"type": "String"}, "time": {"type": "String"}}},
+  "finCollectBackToAccount": "Retour au compte",
+  "finCollectGivenOpen": "Calculer la monnaie à rendre",
+  "finCollectShortInstallment": "T{rank}",
+  "@finCollectShortInstallment": {"placeholders": {"rank": {"type": "int"}}},
+  "finCorrectRate": "{level} · taux du {day} : 1 $ = {rate} FC",
+  "@finCorrectRate": {
+    "placeholders": {
+      "level": { "type": "String" },
+      "day": { "type": "String" },
+      "rate": { "type": "String" }
+    }
+  },
+  "finCorrectReceivedOn": "Reçu le {day} à {time}",
+  "@finCorrectReceivedOn": {
+    "placeholders": {
+      "day": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  },
+  "finCorrectMotive": "Motif : {reason}",
+  "@finCorrectMotive": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "finCorrectChooseStudent": "Choisissez l’élève à qui revient ce versement",
+  "finCorrectAmount": "Espèces du versement corrigé",
+  "finCorrectFailed": "La correction n’a pas été enregistrée. Le versement d’origine n’a pas changé.",
+  "finCorrectOriginMissing": "Ce versement ne se ressaisit pas depuis cette tablette. Il n’a pas été annulé.",
+  "finCorrectInProgress": "Correction en cours",
+  "finCorrectAbandonTitle": "Abandonner cette correction ?",
+  "finCorrectAbandonBody": "Vos changements seront perdus. Le versement d’origine reste valable : rien n’a été annulé.",
+  "finCorrectAbandonStay": "Continuer la correction",
+  "finCorrectClose": "Fermer la correction",
+  "finCorrectBalanceChanged": "Le reste à payer vient de changer : un versement est sans doute arrivé d’un autre poste. Rien n’a été annulé, vérifiez les montants.",
+  "finCollectOvertitle": "Encaisser un paiement · espèces",
+  "finCollectRate": "{level} · taux du jour 1 $ = {rate} FC",
+  "@finCollectRate": {"placeholders": {"level": {"type": "String"}, "rate": {"type": "String"}}},
+  "finCollectNoRate": "{level} · pas de taux du jour : chaque frais se paie dans sa devise",
+  "@finCollectNoRate": {"placeholders": {"level": {"type": "String"}}},
+  "finCollectClose": "Fermer l’encaissement",
+  "finCollectCrumb": "Encaisser",
+  "finCollectStep1Title": "Que paie le parent ?",
+  "finCollectStep1Hint": "Cochez les frais, puis dites pour chacun s’il paie en dollars ou en francs.",
+  "finCollectDueGroup": "À régler maintenant",
+  "finCollectUpcomingGroup": "Prochaines échéances",
+  "finCollectCheckAll": "Tout cocher",
+  "finCollectUncheckAll": "Tout décocher",
+  "finCollectDueOn": "Échue le {date}",
+  "@finCollectDueOn": {"placeholders": {"date": {"type": "String"}}},
+  "finCollectDueAt": "Échéance {date} · {until}",
+  "@finCollectDueAt": {"placeholders": {"date": {"type": "String"}, "until": {"type": "String"}}},
+  "finCollectSettledWhole": "réglé en entier",
+  "finCollectDeposit": "acompte",
+  "finCollectOutOf": "sur {amount}",
+  "@finCollectOutOf": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectSplitTitle": "Réparti sur les tranches, la plus ancienne d’abord",
+  "finCollectSplitLeft": "reste {amount}",
+  "@finCollectSplitLeft": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectRemaining": "reste à payer",
+  "finCollectPaysIn": "Il paie en",
+  "finCollectDollars": "$ · Dollars",
+  "finCollectFrancs": "FC · Francs",
+  "finCollectConverted": "converti",
+  "finCollectAmountPaid": "Montant versé",
+  "finCollectAll": "Tout : {amount}",
+  "@finCollectAll": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectAllShort": "Tout",
+  "finCollectValueUsd": "Valeur à régler en dollars",
+  "finCollectValueCdf": "Valeur à régler en francs",
+  "finCollectGivesCdf": "Le parent donne en francs",
+  "finCollectGivesUsd": "Le parent donne en dollars",
+  "finCollectFormula": "{from} × {rate} = {to}",
+  "@finCollectFormula": {"placeholders": {"from": {"type": "String"}, "rate": {"type": "String"}, "to": {"type": "String"}}},
+  "finCollectFormulaChange": "{due} ÷ {rate} → {given} · à rendre {change}",
+  "@finCollectFormulaChange": {"placeholders": {"due": {"type": "String"}, "rate": {"type": "String"}, "given": {"type": "String"}, "change": {"type": "String"}}},
+  "finCollectSwap": "Saisir l’autre montant",
+  "finCollectStep2Title": "Qui paie ?",
+  "finCollectStep2Hint": "Facultatif : le nom imprimé sur le reçu.",
+  "finCollectNoPayer": "Aucun payeur · facultatif",
+  "finCollectNewPayer": "Nouveau payeur",
+  "finCollectPaidBefore": "{count, plural, =1{1 versement} other{{count} versements}}",
+  "@finCollectPaidBefore": {"placeholders": {"count": {"type": "int"}}},
+  "finCollectPayerLastName": "Nom",
+  "finCollectPayerMiddleName": "Post-nom",
+  "finCollectPayerFirstName": "Prénom",
+  "finCollectPayerPhone": "Téléphone",
+  "finCollectPayerLink": "Lien avec l’élève",
+  "finCollectLinkUncle": "Oncle / tante",
+  "finCollectLinkSibling": "Frère / sœur",
+  "finCollectPayerSave": "Choisir ce payeur",
+  "finCollectPayerRequired": "Nom, prénom et téléphone sont requis.",
+  "finCollectSummary": "Récapitulatif",
+  "finCollectToReceive": "À recevoir",
+  "finCollectToGiveBack": "À rendre au parent",
+  "finCollectSubmit": "Encaisser",
+  "finCollectSubmitAmount": "Encaisser {amount}",
+  "@finCollectSubmitAmount": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectNeedOne": "Cochez au moins un frais",
+  "finCollectBadAmount": "Un montant est vide ou dépasse ce qui reste",
+  "finCollectConfirmOvertitle": "Vérifiez avant d’encaisser",
+  "finCollectConfirmTitle": "Confirmer l’encaissement",
+  "finCollectSettledFees": "Frais réglés",
+  "finCollectSettled": "soldée",
+  "finCollectPartLeft": "acompte · reste {amount}",
+  "@finCollectPartLeft": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectCashToReceive": "Espèces à recevoir",
+  "finCollectInDollars": "En dollars",
+  "finCollectInFrancs": "En francs",
+  "finCollectEdit": "Modifier",
+  "finCollectDone": "Paiement encaissé",
+  "finCollectInProgress": "Encaissement en cours",
+  "finCollectAbandonTitle": "Abandonner cet encaissement ?",
+  "finCollectAbandonBody": "Les frais cochés et les montants saisis seront perdus. Rien n’a été encaissé.",
+  "finCollectAbandonStay": "Continuer l’encaissement",
+  "finCollectAbandonLeave": "Abandonner",
+  "finCollectNothing": "Rien à encaisser : tous les frais sont soldés.",
+  "finCollectBalanceChanged": "Le reste à payer vient de changer : un versement est sans doute arrivé d’un autre poste. Rien n’a été encaissé, vérifiez les montants.",
+  "finDashCorrectNotCash": "Ce versement n’est pas en espèces : il ne se ressaisit pas d’ici. Annulez-le, puis encaissez de nouveau.",
+  "finDashKeptFigures": "Relecture impossible : ces chiffres datent du {date}.",
+  "@finDashKeptFigures": {"placeholders": {"date": {"type": "String"}}},
+  "finBillAccountRefundTitle": "Remboursement à faire : {amount}",
+  "@finBillAccountRefundTitle": {"placeholders": {"amount": {"type": "String"}}},
+  "finBillAccountRefundBody": "Un frais a baissé alors qu’il était déjà payé. Cette somme reste à rendre au parent.",
+  "finFeesNotReread": "Le barème affiché n’a pas pu être relu : il se mettra à jour à la prochaine synchronisation.",
+  "finCollectFailed": "L’encaissement n’a pas été enregistré. Rien n’a été encaissé.",
+  "finCollectGiven": "Argent donné",
+  "finCollectChangeDue": "Monnaie à rendre",
+  "finCollectGivenShort": "Il manque {amount}",
+  "@finCollectGivenShort": {"placeholders": {"amount": {"type": "String"}}},
+  "finBillFeeSheetNone": "Aucun versement sur ce frais pour l’instant.",
+  "finBillFeeSheetCollect": "Encaisser ce frais",
+  "finBillFeeSheetClose": "Fermer",
+  "finBillStatementConfirmTitle": "Émettre le relevé de compte ?",
+  "finBillStatementConfirmBody": "Chaque relevé reçoit un numéro : n’en émettez qu’un par demande du parent.",
+  "finBillStatementConfirmAction": "Émettre le relevé",
+  "finBillStatementOffline": "Le relevé s’émet en ligne : reconnectez la tablette.",
   "facturationSearchTitle": "Rechercher les élèves",
   "facturationSearchHint": "Renseignez le Prénom, Nom et Post-nom et/ou le Cycle/Niveau pour filtrer les résultats.",
   "facturationSearchInvitationTitle": "Aucune recherche en cours",
@@ -3513,6 +3792,535 @@
     "placeholders": {
       "amount": {
         "type": "String"
+      }
+    }
+  },
+  "finFeesSubMenu": "Frais et échéances",
+  "finFeesOvertitle": "Finances · année scolaire {year}",
+  "@finFeesOvertitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesTitle": "Frais et échéances",
+  "finFeesSubtitle": "Ce que coûte une classe sur l'année, et quand chaque tranche doit être payée.",
+  "finFeesViewByClass": "Par classe",
+  "finFeesViewGrid": "Grille de l'école",
+  "finFeesViewsA11y": "Vue du barème",
+  "finFeesGridIntro": "Toutes les classes de l'école et leurs frais. Touchez un montant pour le modifier, une case vide pour ajouter le frais à la classe.",
+  "finFeesPrintClass": "Imprimer pour les parents",
+  "finFeesPrintGrid": "Imprimer la grille tarifaire",
+  "finFeesNewFee": "Nouveau frais",
+  "finFeesCycle": "Cycle",
+  "finFeesClass": "Classe",
+  "finFeesNeedsNetwork": "Réseau requis : le barème s'enregistre en ligne.",
+  "finFeesPrintNeedsNetwork": "Réseau requis : la pièce est composée par le serveur.",
+  "finFeesOfflineNote": "Hors ligne : dernier barème connu. Le modifier et l'imprimer demandent le réseau.",
+  "finFeesMarkerTotal": "Total de l'année",
+  "finFeesMarkerTotalDetail": "{fees} frais · {installments, plural, =0{aucune échéance} =1{1 échéance} other{{installments} échéances}}",
+  "@finFeesMarkerTotalDetail": {
+    "placeholders": {
+      "fees": {
+        "type": "int"
+      },
+      "installments": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesMarkerEnrollment": "À payer à l'inscription",
+  "finFeesMarkerEnrollmentDetail": "avant l'entrée en classe",
+  "finFeesMarkerDue": "Déjà échu au {date}",
+  "@finFeesMarkerDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesMarkerDueDetail": "exigible d'un élève à jour",
+  "finFeesMarkerNext": "Prochaine échéance",
+  "finFeesMarkerNextDetail": "{fee} · tranche {rank} · {amount}",
+  "@finFeesMarkerNextDetail": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesYearOver": "année terminée",
+  "finFeesMarkerA11y": "{label} : {value}. {detail}. Toucher pour retrouver le frais.",
+  "@finFeesMarkerA11y": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPanelTitle": "Frais · {level}",
+  "@finFeesPanelTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPanelSubtitle": "Chaque frais et son découpage en échéances",
+  "finFeesCurrencyUsd": "dollars",
+  "finFeesCurrencyCdf": "francs",
+  "finFeesOnce": "en une fois",
+  "finFeesInstallmentCount": "{count, plural, =1{1 échéance} other{{count} échéances}}",
+  "@finFeesInstallmentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesDuePill": "échu",
+  "finFeesYearTotal": "Total de l'année",
+  "finFeesEmptyTitle": "Aucun frais pour cette classe",
+  "finFeesEmptyMessage": "Créez le premier frais et son échéancier.",
+  "finFeesEditFeeA11y": "Modifier {fee}",
+  "@finFeesEditFeeA11y": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesFoldA11y": "Replier ou déplier {fee}",
+  "@finFeesFoldA11y": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPercent": "{percent} %",
+  "@finFeesPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesScheduleTitle": "Échéancier de l'année",
+  "finFeesScheduleSubtitle": "Touchez une échéance pour retrouver son frais",
+  "finFeesScheduleHover": "Survol : « {fee} »",
+  "@finFeesScheduleHover": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesFilterAll": "Toutes",
+  "finFeesFilterDue": "Échues",
+  "finFeesFilterUpcoming": "À venir",
+  "finFeesCumulative": "cumul : {amount}",
+  "@finFeesCumulative": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesNextPill": "prochaine échéance",
+  "finFeesInstallmentOf": "Échéance {index} sur {count}",
+  "@finFeesInstallmentOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesSinglePayment": "Paiement unique",
+  "finFeesPayable": "exigible",
+  "finFeesScheduleEmpty": "Aucune échéance pour ce filtre",
+  "finFeesCompareTitle": "Comparer les classes · {cycle}",
+  "@finFeesCompareTitle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesCompareSubtitle": "Total de chaque frais par classe ; touchez une classe pour l'afficher",
+  "finFeesCompareFee": "Frais",
+  "finFeesCompareTotal": "Total",
+  "finFeesGridCycleMeta": "{classes, plural, =1{1 classe} other{{classes} classes}} · {fees} frais",
+  "@finFeesGridCycleMeta": {
+    "placeholders": {
+      "classes": {
+        "type": "int"
+      },
+      "fees": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesGridForCycle": "Frais pour ce cycle",
+  "finFeesGridCalendar": "Calendrier des échéances · {count, plural, =1{1 échéance} other{{count} échéances}}",
+  "@finFeesGridCalendar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesGridClass": "Classe",
+  "finFeesGridInCurrency": "en {currency}",
+  "@finFeesGridInCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridAdd": "Ajouter {fee} en {level}",
+  "@finFeesGridAdd": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridEmpty": "Aucun frais dans ce cycle",
+  "finFeesEditorNewEyebrow": "Nouveau frais · année {year}",
+  "@finFeesEditorNewEyebrow": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorEditEyebrow": "Modifier le frais · {level}",
+  "@finFeesEditorEditEyebrow": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorAddEyebrow": "Ajouter le frais · {level}",
+  "@finFeesEditorAddEyebrow": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorName": "Nom du frais",
+  "finFeesEditorNameHint": "Ex. Frais d'examen d'État",
+  "finFeesEditorTotal": "Montant total ({symbol})",
+  "@finFeesEditorTotal": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorNature": "Nature du frais",
+  "finFeesEditorCurrency": "Devise du frais",
+  "finFeesEditorUsd": "$ · dollars",
+  "finFeesEditorCdf": "FC · francs",
+  "finFeesEditorInstallments": "Échéances · {count, plural, =1{1 tranche} other{{count} tranches}}",
+  "@finFeesEditorInstallments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorSplit": "Répartir à parts égales",
+  "finFeesEditorDueDate": "Date d'échéance",
+  "finFeesEditorAmount": "Montant ({symbol})",
+  "@finFeesEditorAmount": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorAddInstallment": "Ajouter une échéance",
+  "finFeesEditorRemoveInstallment": "Retirer l'échéance {index}",
+  "@finFeesEditorRemoveInstallment": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorTotalFirst": "Saisissez d'abord le total",
+  "finFeesEditorRemaining": "Il reste {amount}",
+  "@finFeesEditorRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorExceeded": "Dépassement de {amount}",
+  "@finFeesEditorExceeded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorBalanced": "✓ Échéances = total ({amount})",
+  "@finFeesEditorBalanced": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorLevels": "Pour quels niveaux ?",
+  "finFeesEditorLevelCount": "{count, plural, =0{aucun niveau} =1{1 niveau} other{{count} niveaux}}",
+  "@finFeesEditorLevelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorClasses": "Classes",
+  "finFeesEditorClassesHint": "Choisir une ou plusieurs classes",
+  "finFeesEditorCycleHint": "Changez de cycle pour ajouter des classes d'un autre cycle : la sélection est conservée.",
+  "finFeesEditorRemoveLevel": "Retirer {level}",
+  "@finFeesEditorRemoveLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorScope": "Appliquer la modification à",
+  "finFeesEditorScopeIdentity": "Le nom, la nature et la devise valent pour toutes les classes de ce frais ; ce choix ne règle que l'échéancier.",
+  "finFeesEditorScopeLevel": "{level} seulement",
+  "@finFeesEditorScopeLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorScopeCycle": "Toutes les classes du {cycle} ({count})",
+  "@finFeesEditorScopeCycle": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesEditorRetro": "La modification vaut aussi pour les élèves déjà inscrits : leurs montants changent.",
+  "finFeesEditorRetroNew": "Les élèves déjà inscrits sur les niveaux choisis seront facturés de ce frais dès l'enregistrement.",
+  "finFeesEditorRetroLower": "Un montant baisse : ce qui a déjà été payé en trop passe sur la prochaine tranche ouverte de la même devise, sinon il devient un remboursement à faire.",
+  "finFeesEditorDelete": "Supprimer ce frais",
+  "finFeesEditorDeleteTitle": "Supprimer « {fee} » de {level} ?",
+  "@finFeesEditorDeleteTitle": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesEditorDeleteMessage": "Les paiements déjà reçus pour ce frais restent dans la caisse.",
+  "finFeesEditorDeleteRetro": "Les tranches pas encore payées sont retirées des élèves ; un acompte déjà versé passe sur la prochaine tranche ouverte de la même devise, sinon il devient un remboursement à faire.",
+  "finFeesEditorKeep": "Garder le frais",
+  "finFeesEditorConfirmDelete": "Supprimer",
+  "finFeesEditorCancel": "Annuler",
+  "finFeesEditorSave": "Enregistrer",
+  "finFeesEditorCreate": "Créer le frais",
+  "finFeesEditorAdd": "Ajouter le frais",
+  "finFeesEditorClose": "Fermer",
+  "finFeesErrName": "Donnez un nom au frais.",
+  "finFeesErrTotal": "Indiquez le montant total.",
+  "finFeesErrDate": "Chaque échéance doit avoir une date.",
+  "finFeesErrOutOfYear": "Les dates doivent tomber dans l'année {year}.",
+  "@finFeesErrOutOfYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesErrOrder": "Les échéances doivent se suivre dans le temps.",
+  "finFeesErrAmount": "Chaque échéance doit avoir un montant.",
+  "finFeesErrSum": "La somme des échéances ({sum}) doit égaler le total ({total}).",
+  "@finFeesErrSum": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesErrLevels": "Choisissez au moins un niveau.",
+  "finFeesErrCurrencyLocked": "Ce frais a déjà été facturé : sa devise ne peut plus changer.",
+  "finFeesErrCodeLocked": "Ce frais a déjà été facturé : sa nature ne peut plus changer.",
+  "finFeesErrRanks": "Les échéances doivent être numérotées de 1 à la dernière, sans trou ni doublon.",
+  "finFeesErrYearRequired": "L'année scolaire du frais manque. Fermez la fenêtre, puis recommencez.",
+  "finFeesErrUnknownLevel": "Une des classes choisies n'existe plus sur le serveur. Synchronisez, puis recommencez.",
+  "finFeesErrDuplicateLevel": "Une classe est choisie deux fois. Retirez le doublon.",
+  "finFeesErrNetwork": "Pas de réseau : la saisie est conservée. Réessayez une fois connecté.",
+  "finFeesErrForbidden": "Votre compte ne permet pas de modifier le barème.",
+  "finFeesErrSession": "Votre session a expiré : reconnectez-vous. La saisie est conservée.",
+  "finFeesErrNotFound": "Ce frais n'existe plus sur le serveur. Fermez la fenêtre pour relire le barème.",
+  "finFeesErrServer": "Le serveur n'a pas pu enregistrer. La saisie est conservée.",
+  "finFeesErrIncident": "Code incident : {code}",
+  "@finFeesErrIncident": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesSaved": "« {fee} » est enregistré.",
+  "@finFeesSaved": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesCreated": "« {fee} » est créé.",
+  "@finFeesCreated": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesDeleted": "« {fee} » est retiré de {level}.",
+  "@finFeesDeleted": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesArchived": "Déjà facturé : il est archivé et ses tranches non payées sont retirées des élèves.",
+  "finFeesTouched": "{count, plural, =1{1 créance d'élève mise à jour} other{{count} créances d'élèves mises à jour}}",
+  "@finFeesTouched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesIssued": "{count, plural, =1{1 créance émise pour un élève déjà inscrit} other{{count} créances émises pour des élèves déjà inscrits}}",
+  "@finFeesIssued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finFeesCarried": "Reporté sur la tranche suivante : {amount}",
+  "@finFeesCarried": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesRefunds": "Remboursements à faire : {amount}",
+  "@finFeesRefunds": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesLoading": "Chargement du barème",
+  "finFeesLoadErrorTitle": "Barème illisible",
+  "finFeesLoadErrorMessage": "Le barème enregistré sur la tablette n'a pas pu être lu.",
+  "finFeesNetworkTitle": "Barème indisponible hors ligne",
+  "finFeesNetworkMessage": "Connectez la tablette une première fois pour télécharger le barème.",
+  "finFeesForbiddenTitle": "Accès refusé",
+  "finFeesForbiddenMessage": "Votre compte ne permet pas de consulter le barème. Contactez l'administrateur.",
+  "finFeesSessionTitle": "Session expirée",
+  "finFeesSessionMessage": "Reconnectez-vous pour continuer.",
+  "finFeesRetry": "Réessayer",
+  "finFeesReconnect": "Se reconnecter",
+  "finFeesClassSheetTitle": "Barème · {level}",
+  "@finFeesClassSheetTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesGridSheetTitle": "Grille tarifaire de l'école",
+  "finFeesDocEyebrow": "Année scolaire {year}",
+  "@finFeesDocEyebrow": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finFeesPrintFailed": "Le serveur n'a pas pu composer la pièce.",
+  "finFeesPrintForbidden": "Votre compte ne permet pas d'imprimer cette pièce.",
+  "finFeesPrintBusy": "Le serveur compose déjà un long document : réessayez dans un instant.",
+  "finFeesLongDay": "{day}",
+  "@finFeesLongDay": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMMEEEEd"
+      }
+    }
+  },
+  "finFeesMonthYear": "{day}",
+  "@finFeesMonthYear": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMM"
+      }
+    }
+  },
+  "finFeesMonthShort": "{day}",
+  "@finFeesMonthShort": {
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMM"
       }
     }
   },
@@ -4948,9 +5756,6 @@
     }
   },
   "subMenuTicketPrinter": "Imprimante de tickets",
-  "ticketPrinterSubtitle": "Où sortent les tickets de cette tablette, et en combien d'exemplaires.",
-  "ticketPrinterPermissionTitle": "Autorisation Bluetooth",
-  "ticketPrinterPermissionGranted": "« Appareils à proximité » est accordée : l'application peut joindre l'imprimante.",
   "ticketPrinterPermissionMissing": "Il manque l'autorisation « Appareils à proximité » ({permissions}) : sans elle, aucun ticket ne part sur l'imprimante.",
   "@ticketPrinterPermissionMissing": {
     "placeholders": {
@@ -4962,6 +5767,37 @@
   "ticketPrinterPermissionAllow": "Autoriser",
   "ticketPrinterPermissionOpenSettings": "Ouvrir les réglages Android",
   "ticketPrinterPermissionManagedHint": "Tablette gérée par une console de gestion de parc : accordez ces permissions dans la politique de l'application (« Automatically granted »), Android ne les demandera pas.",
+  "finPrinterOvertitle": "Finances · impression",
+  "finPrinterSubtitle": "Où sortent les tickets de cet appareil, en combien d'exemplaires et sous quel numéro.",
+  "finPrinterSystem": "Celle du poste",
+  "finPrinterSystemDetail": "choisie au moment d'imprimer",
+  "finPrinterReadyDetail": "les tickets y partent sans question",
+  "finPrinterTodoDetail": "à régler ci-dessous",
+  "finPrinterToAllow": "À autoriser",
+  "finPrinterBluetoothOff": "Bluetooth éteint",
+  "finPrinterNonePaired": "Aucune appairée",
+  "finPrinterUnreadable": "Liste illisible",
+  "finPrinterToChoose": "À choisir",
+  "finPrinterCopiesDevice": "réglage de cet appareil",
+  "finPrinterCopiesDefault": "réglage par défaut",
+  "finPrinterTill": "Caisse {code}",
+  "@finPrinterTill": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "finPrinterNotEnrolled": "Non enregistrée",
+  "finPrinterRevoked": "Révoquée",
+  "finPrinterProvisional": "numéros provisoires",
+  "finPrinterPanelHint": "Celle de ce guichet, parmi les imprimantes appairées.",
+  "finPrinterSystemPanelHint": "Celle que propose le poste.",
+  "finPrinterReload": "Relire la liste",
+  "finPrinterTestNothing": "Rien n'est sorti ? Vérifiez que l'imprimante est allumée et qu'elle a du papier.",
+  "finPrinterCopiesPanelHint": "Enregistré dès que vous changez le nombre.",
+  "finPrinterBookPanelHint": "Le code de caisse et le numéro officiel de chaque reçu.",
+  "finPrinterRegistryPanelHint": "Les caisses enregistrées, chacune avec son code.",
   "ticketPrinterTitle": "Imprimante",
   "ticketPrinterChoose": "Choisissez l'imprimante de ce guichet : les tickets y partiront sans question.",
   "ticketPrinterGone": "L'imprimante retenue ({printer}) n'est plus appairée. Choisissez-en une autre.",
@@ -4975,7 +5811,6 @@
   "ticketPrinterPairHint": "Aucune imprimante n'est appairée : appairez-la dans les réglages Bluetooth d'Android, puis revenez ici.",
   "ticketPrinterBluetoothOffHint": "Le Bluetooth est éteint : allumez-le pour voir les imprimantes.",
   "ticketPrinterUnreachableHint": "La liste des imprimantes n'a pas pu se lire.",
-  "ticketPrinterWaitPermission": "Les imprimantes s'afficheront une fois l'autorisation accordée.",
   "ticketPrinterTestPrint": "Imprimer un ticket d'essai",
   "ticketPrinterTestSent": "Ticket d'essai envoyé sur {printer}.",
   "@ticketPrinterTestSent": {
@@ -11524,6 +12359,13 @@
   "levelCorrectionRefusedGeneric": "Correction de niveau refusée par le serveur.",
   "syncAggregateEnrollmentLevelCorrection": "Correction de niveau",
   "levelCorrectionCollectionHeld": "Encaissement suspendu : la correction de niveau de cet élève attend sa synchronisation. Il reprendra dès que le nouveau dû sera reçu.",
+  "counterRefusalTenderSumMismatch": "Ce versement ne tombe pas juste : le montant perçu, converti au taux du jour, moins la monnaie rendue, ne règle pas exactement les frais cochés. Rien n'a été encaissé.",
+  "counterRefusalRoundingOutOfRange": "L'arrondi de ce versement dépasse 250 FC, ou porte sur un règlement sans conversion en francs. Rien n'a été encaissé.",
+  "counterRefusalChangeGivenNotAllowed": "La monnaie se rend seulement en francs, pour des frais en francs réglés en dollars. Rien n'a été encaissé.",
+  "counterRefusalMobileMoneyConversion": "Un versement mobile money se fait dans la devise des frais, sans conversion, arrondi ni monnaie rendue. Rien n'a été encaissé.",
+  "counterRefusalMobileMoneyReference": "Saisissez la référence de la transaction mobile money avant d'encaisser.",
+  "counterRefusalUnknownTenderPivot": "Une somme perçue ne correspond à aucun des frais cochés. Rien n'a été encaissé.",
+  "counterRefusalInvalidRate": "Le taux du jour de ce versement n'est pas valable. Rien n'a été encaissé.",
   "cashRegisterClosedHeld": "La caisse {currency} est clôturée pour aujourd'hui : plus aucun encaissement en espèces dans cette devise avant demain, sauf réouverture par le promoteur.",
   "@cashRegisterClosedHeld": {"placeholders": {"currency": {"type": "String"}}},
   "levelCorrectionAction": "Corriger le niveau",
@@ -11577,6 +12419,865 @@
   "menuTreasury": "Trésorerie",
   "subMenuTreasuryConfig": "Configuration",
   "accueilModuleTreasuryDescription": "Les caisses en espèces de l'école, une par devise : ce qu'elles détiennent et leur clôture du soir.",
+  "finDashOvertitle": "Finances · année scolaire {year}",
+  "@finDashOvertitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashTitle": "Argent encaissé",
+  "finDashRatePrefix": "Taux du jour",
+  "finDashRateValue": "1 $ = {rate} FC",
+  "@finDashRateValue": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRateMissing": "Taux du jour non saisi",
+  "finDashPeriodToday": "Aujourd'hui",
+  "finDashPeriodWeek": "Cette semaine",
+  "finDashPeriodMonth": "Ce mois",
+  "finDashPeriodSchoolYear": "Année scolaire",
+  "finDashPeriodCustom": "Période",
+  "finDashPeriodA11y": "Période comptée",
+  "finDashWindowWeek": "du {from} au {to}",
+  "@finDashWindowWeek": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWindowSchoolYear": "depuis l'ouverture de la caisse, le {day}",
+  "@finDashWindowSchoolYear": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWindowCustom": "du {from} au {to}",
+  "@finDashWindowCustom": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashComparedTo": "comparé à {what}",
+  "@finDashComparedTo": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNothingToCompare": "rien à comparer",
+  "finDashLastWeekday": "{day} dernier",
+  "@finDashLastWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashPreviousWeek": "la semaine dernière",
+  "finDashPreviousMonthSpan": "{month}, 1er → {day}",
+  "@finDashPreviousMonthSpan": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "finDashSameDateYear": "{year} à la même date",
+  "@finDashSameDateYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSpan": "du {from} au {to}",
+  "@finDashSpan": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWeekday": "{weekday, select, 1{lundi} 2{mardi} 3{mercredi} 4{jeudi} 5{vendredi} 6{samedi} other{dimanche}}",
+  "@finDashWeekday": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashWeekdayShort": "{weekday, select, 1{lun} 2{mar} 3{mer} 4{jeu} 5{ven} 6{sam} other{dim}}",
+  "@finDashWeekdayShort": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashMonthName": "{month, select, 1{janvier} 2{février} 3{mars} 4{avril} 5{mai} 6{juin} 7{juillet} 8{août} 9{septembre} 10{octobre} 11{novembre} other{décembre}}",
+  "@finDashMonthName": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashTrendPercent": "{value} %",
+  "@finDashTrendPercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashPercent": "{value} %",
+  "@finDashPercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashTillUsd": "Caisse dollars",
+  "finDashTillCdf": "Caisse francs",
+  "finDashTillOther": "Caisse {currency}",
+  "@finDashTillOther": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCurrencyUsd": "dollars",
+  "finDashCurrencyCdf": "francs",
+  "finDashAmountsAnd": "{first} et {last}",
+  "@finDashAmountsAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCashReceipts": "{count, plural, =0{aucun reçu en espèces} =1{1 reçu en espèces} other{{n} reçus en espèces}}",
+  "@finDashCashReceipts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashMobileMoney": "Mobile money",
+  "finDashSeparateAccount": "compte séparé",
+  "finDashConfirmedPayments": "{count, plural, =0{aucun paiement confirmé} =1{1 paiement confirmé} other{{n} paiements confirmés}}",
+  "@finDashConfirmedPayments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashEquivalent": "Équivalent total",
+  "finDashIndicative": "indicatif",
+  "finDashEquivalentDetail": "caisses + mobile money, au taux du jour",
+  "finDashEquivalentNoRate": "sans taux du jour, rien à convertir",
+  "finDashTileA11y": "{label} : {value}. {detail}",
+  "@finDashTileA11y": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashViewOverview": "Vue d'ensemble",
+  "finDashViewOverviewShort": "Ensemble",
+  "finDashViewJournal": "Journal de caisse",
+  "finDashViewJournalShort": "Journal",
+  "finDashViewsA11y": "Vues du tableau de bord des finances",
+  "finDashToProcessTitle": "À traiter",
+  "finDashToProcessSubtitle": "Annulations à vérifier et remboursements à faire.",
+  "finDashNoReasonTitle": "{count, plural, =1{1 reçu annulé sans motif} other{{n} reçus annulés sans motif}}",
+  "@finDashNoReasonTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoReasonBody": "Une annulation doit être justifiée : demandez le motif à {names}.",
+  "@finDashNoReasonBody": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoReasonBodyAnon": "Une annulation doit être justifiée : demandez le motif à la caisse.",
+  "finDashCancelledTitle": "{count, plural, =1{1 reçu annulé sur la période} other{{n} reçus annulés sur la période}}",
+  "@finDashCancelledTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledBody": "Retiré de la caisse : {amounts}. Ces montants ne sont plus comptés.",
+  "@finDashCancelledBody": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashLateTitle": "{count, plural, =1{1 annulation tardive} other{{n} annulations tardives}}",
+  "@finDashLateTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashLateBody": "Faite plus d'un jour après la perception de l'argent : à vérifier.",
+  "finDashRefundsTitle": "{count, plural, =1{1 remboursement à faire} other{{n} remboursements à faire}}",
+  "@finDashRefundsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRefundsBody": "À rendre aux parents : {amounts}.",
+  "@finDashRefundsBody": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSee": "Voir",
+  "finDashSeeDetail": "Voir le détail",
+  "finDashNothingToProcess": "Aucun reçu annulé ni remboursement à faire sur la période.",
+  "finDashRhythmTitle": "Rythme des encaissements",
+  "finDashRhythmSubtitleDay": "{window} · une barre par jour · en rouge sous l'axe : les annulations",
+  "@finDashRhythmSubtitleDay": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmSubtitleWeek": "{window} · une barre par semaine · en rouge sous l'axe : les annulations",
+  "@finDashRhythmSubtitleWeek": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmHint": "Cliquer pour voir les reçus",
+  "finDashVersus": "vs {against} : {amount}",
+  "@finDashVersus": {
+    "placeholders": {
+      "against": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmBarA11y": "{day} : {amount} encaissés, {cancelled} annulés",
+  "@finDashRhythmBarA11y": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRhythmEmpty": "Aucun encaissement dans cette caisse sur la période.",
+  "finDashByFeeItemTitle": "Par rubrique · caisse {currency}",
+  "@finDashByFeeItemTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashByFeeItemSubtitle": "Ce qui est entré en {currency}, réparti entre les frais réglés",
+  "@finDashByFeeItemSubtitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeeItemCaption": "{percent} % · {receipts} reçus · {students} élèves",
+  "@finDashFeeItemCaption": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "receipts": {
+        "type": "String"
+      },
+      "students": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeeItemUnnamed": "Rubrique sans nom",
+  "finDashFeeItemUnallocated": "Non ventilé",
+  "finDashNoValue": "—",
+  "finDashFeeItemEmpty": "Rien n'est entré dans cette caisse sur la période.",
+  "finDashSettledTitle": "Frais réglés",
+  "finDashSettledSubtitle": "Un parent peut régler en francs un frais fixé en dollars, et l'inverse. Voici ce que chaque caisse a réellement soldé.",
+  "finDashSettledFixedIn": "Frais fixés en {currency}",
+  "@finDashSettledFixedIn": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledCollected": "Encaissé en {currency}",
+  "@finDashSettledCollected": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledLeft": "parti régler des frais en {currency}",
+  "@finDashSettledLeft": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledWith": "réglés avec des {currency}",
+  "@finDashSettledWith": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettledTotal": "Frais en {currency} réglés",
+  "@finDashSettledTotal": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashHighlightsTitle": "Repères",
+  "finDashHighlightsSubtitle": "Pour situer la période en un coup d'œil",
+  "finDashBestDay": "Meilleur jour en {currency}",
+  "@finDashBestDay": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashAverageReceipt": "Reçu moyen",
+  "finDashUsdShare": "Part des dollars",
+  "finDashCdfShare": "Part des francs",
+  "finDashShareNote": "en équivalent dollars, au taux du jour",
+  "finDashCash": "Espèces",
+  "finDashMobileMoneyCount": "{count, plural, =1{Mobile money · 1 paiement} other{Mobile money · {n} paiements}}",
+  "@finDashMobileMoneyCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashLatestTitle": "Derniers encaissements",
+  "finDashLatestSubtitle": "Les 5 plus récents ; tout le détail est dans le journal de caisse.",
+  "finDashOpenJournal": "Ouvrir le journal",
+  "finDashDayAt": "{day} à {time}",
+  "@finDashDayAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeePaid": "{name} · soldé",
+  "@finDashFeePaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashFeePartial": "{name} · acompte",
+  "@finDashFeePartial": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoReceiptNumber": "sans numéro",
+  "finDashOpenReceipt": "Voir le reçu {number}",
+  "@finDashOpenReceipt": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashEmptyTitle": "Aucun encaissement · {period}",
+  "@finDashEmptyTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashEmptyBody": "Aucun reçu n'a été émis sur cette période, ni en dollars ni en francs.",
+  "finDashSeeSchoolYear": "Voir l'année scolaire",
+  "finDashErrorNetworkTitle": "Pas de connexion",
+  "finDashErrorNetworkMessage": "Les finances se lisent sur le serveur. Vérifiez la connexion puis réessayez.",
+  "finDashErrorSessionTitle": "Session expirée",
+  "finDashErrorSessionMessage": "Votre session a expiré. Reconnectez-vous pour voir les finances.",
+  "finDashErrorForbiddenTitle": "Accès refusé",
+  "finDashErrorForbiddenMessage": "Votre compte n'a pas les droits pour consulter les finances. Demandez l'accès à l'administrateur de votre école.",
+  "finDashErrorServerTitle": "Erreur du serveur",
+  "finDashErrorServerMessage": "Le serveur n'a pas pu répondre. Réessayez dans un instant.",
+  "finDashErrorRetry": "Réessayer",
+  "finDashErrorReconnect": "Se reconnecter",
+  "finDashErrorContactAdmin": "Contacter l'administrateur",
+  "finDashErrorIncident": "Code incident : {code}",
+  "@finDashErrorIncident": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashOfflineNote": "Hors ligne · chiffres lus le {at}",
+  "@finDashOfflineNote": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashRefreshFailed": "Actualisation impossible : les chiffres affichés restent ceux d'avant.",
+  "finDashStatusAll": "Tous",
+  "finDashStatusValid": "Valides",
+  "finDashStatusCancelled": "Annulés",
+  "finDashStatusNoReason": "Sans motif",
+  "finDashStatusA11y": "Statut des reçus",
+  "finDashJournalNote": "Chaque reçu compte au jour où l'argent est perçu, même si le reçu est émis plus tard.",
+  "finDashJournalCancelledNote": "Annulations faites pendant la période, quel que soit le jour où l'argent avait été perçu.",
+  "finDashMethodFilterMm": "Mobile money seulement",
+  "finDashSearchLabel": "Rechercher",
+  "finDashSearchHint": "Élève ou n° de reçu",
+  "finDashFilterCurrency": "Devise",
+  "finDashFilterClassroom": "Classe",
+  "finDashFilterFeeItem": "Rubrique",
+  "finDashFilterAll": "Toutes",
+  "finDashUnassigned": "Non affectés",
+  "finDashUnknownValue": "Valeur de l'adresse",
+  "finDashClearFilters": "Effacer les filtres",
+  "finDashDayFilter": "Jour : {day}",
+  "@finDashDayFilter": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashColStudent": "Élève",
+  "finDashColPaidAt": "Perçu le",
+  "finDashColReceipt": "Reçu",
+  "finDashColSettled": "Réglé",
+  "finDashColAmount": "Perçu",
+  "finDashCollectedBy": "encaissé par {name}",
+  "@finDashCollectedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCollectedByShort": "par {name}",
+  "@finDashCollectedByShort": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCardPaidAt": "perçu {day} {time}",
+  "@finDashCardPaidAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashExportPdfBusy": "PDF…",
+  "finDashExportPdfDone": "PDF prêt",
+  "finDashExportExcelBusy": "Excel…",
+  "finDashExportExcelDone": "Excel prêt",
+  "finDashJournalEmpty": "Aucun reçu ne correspond à ces filtres sur la période.",
+  "finDashJournalEmptyCancelled": "Aucune annulation sur la période : tous les reçus sont valides.",
+  "finDashJournalEmptyAll": "Aucun reçu sur la période.",
+  "finDashJournalLoading": "Chargement du journal de caisse",
+  "finDashJournalOffline": "Hors ligne · page lue le {at}",
+  "@finDashJournalOffline": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledTag": "Annulé",
+  "finDashExportPdf": "PDF",
+  "finDashExportExcel": "Excel",
+  "finDashExportTitle": "Journal de caisse",
+  "finDashExportReference": "Rapport des encaissements",
+  "finDashExportReferenceNumber": "Rapport des encaissements n° {number}",
+  "@finDashExportReferenceNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashExportFailed": "Export impossible",
+  "finDashExportTooLarge": "{lines} lignes : le PDF s'arrête à {cap}. Resserrez la période ou les filtres, ou prenez l'Excel, qui n'a pas de plafond.",
+  "@finDashExportTooLarge": {
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "finDashExportBusy": "{seconds, plural, =0{Un rapport est déjà en préparation. Réessayez dans un instant.} =1{Un rapport est déjà en préparation. Réessayez dans 1 seconde.} other{Un rapport est déjà en préparation. Réessayez dans {seconds} secondes.}}",
+  "@finDashExportBusy": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "finDashReceiptTitle": "Détail du paiement · caisse {currency}",
+  "@finDashReceiptTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashReceiptTitleMm": "Détail du paiement · compte mobile money",
+  "finDashReceiptValid": "Valide",
+  "finDashReceiptCancelled": "Annulé",
+  "finDashReceiptNumber": "Reçu {number}",
+  "@finDashReceiptNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashPaidBy": "Payé par {name}",
+  "@finDashPaidBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashNoPayer": "Sans payeur nommé",
+  "finDashStudentAccount": "Compte de l'élève",
+  "finDashAmountPaid": "Montant versé",
+  "finDashPaidAt": "Perçu le",
+  "finDashMethod": "Moyen de paiement",
+  "finDashMethodCash": "Espèces",
+  "finDashMethodMm": "Mobile money",
+  "finDashMethodOther": "Autre moyen",
+  "finDashCollectedByLabel": "Encaissé par",
+  "finDashOperator": "Canal · opérateur",
+  "finDashOperatorName": "{operator, select, MPESA{M-Pesa} ORANGE_MONEY{Orange Money} AIRTEL_MONEY{Airtel Money} other{Mobile money}}",
+  "@finDashOperatorName": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashReference": "Référence",
+  "finDashPayerPhone": "Numéro du payeur",
+  "finDashConversion": "Conversion",
+  "finDashConversionValue": "frais en {currency}, au taux 1 $ = {rate} FC",
+  "@finDashConversionValue": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashAllocations": "Répartition par frais",
+  "finDashAllocationsIn": "Répartition par frais · {currency}",
+  "@finDashAllocationsIn": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashChangeGiven": "Rendu de monnaie",
+  "finDashPartialOn": "acompte · sur {total}",
+  "@finDashPartialOn": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashSettled": "soldé",
+  "finDashPartial": "acompte",
+  "finDashErrorQuestion": "Une erreur sur ce versement ?",
+  "finDashErrorExplain": "Un versement n'est jamais modifié ni supprimé : il est annulé, et un nouveau prend sa place. Fonctionne hors ligne.",
+  "finDashCancelPayment": "Annuler le versement",
+  "finDashCorrect": "Corriger",
+  "finDashSyncToCorrect": "Synchronisez la tablette pour corriger ce reçu.",
+  "finDashPrintA4": "Reçu A4",
+  "finDashPrintTicket": "Imprimer le ticket",
+  "finDashTicketCancelled": "Ticket (annulé)",
+  "finDashWhyCancel": "Pourquoi annuler ce versement ?",
+  "finDashWhatIsWrong": "Qu'est-ce qui est faux ?",
+  "finDashReasonDetail": "Précisez le motif",
+  "finDashReasonDetailHint": "Ex. le parent a payé pour un autre enfant",
+  "finDashReasonDetailRequired": "Précisez le motif pour continuer.",
+  "finDashCancelEffect": "Le compte de l'élève est recrédité. L'annulation apparaît dans le tableau de bord (Reçus annulés).",
+  "finDashRefundQuestion": "L'argent est-il rendu au parent ?",
+  "finDashRefundYes": "Oui, l'argent est rendu",
+  "finDashRefundNo": "Non, rien n'est rendu",
+  "finDashRefundYesEffect": "Le montant sort de la caisse aujourd'hui.",
+  "finDashRefundNoEffect": "Aucun argent ne sort du tiroir. L'encaissement est retiré de la caisse, sauf si sa journée est déjà close.",
+  "finDashCancelEffectMm": "Le compte de l'élève est recrédité ; la caisse n'est pas touchée, l'argent est sur le compte mobile money.",
+  "finDashCorrectEffect": "L'écran d'encaissement s'ouvre sur ce versement. Il est annulé et remplacé quand vous confirmez le bon.",
+  "finDashBack": "Retour",
+  "finDashCancelAndRetype": "Annuler et ressaisir",
+  "finDashSaving": "Enregistrement…",
+  "finDashCancelledDone": "Versement annulé",
+  "finDashCancelledOn": "Versement annulé le {date} à {time}",
+  "@finDashCancelledOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledBy": "Par {name}",
+  "@finDashCancelledBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledReason": "motif : « {reason} »",
+  "@finDashCancelledReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashCancelledWithoutReason": "sans motif",
+  "finDashNoLongerCounted": "Il n'est plus compté dans la caisse ni dans le compte de l'élève.",
+  "finDashDelaySameDay": "le jour même",
+  "finDashDelayDays": "{count, plural, =1{1 jour après} other{{count} jours après}}",
+  "@finDashDelayDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "finReceiptConversionValue": "frais en {currency} · 1 $ = {rate} FC",
+  "@finReceiptConversionValue": {"placeholders": {"currency": {"type": "String"}, "rate": {"type": "String"}}},
+  "finReceiptPreviewTitle": "Reçu de paiement",
+  "finReceiptOriginal": "Original",
+  "finReceiptDuplicate": "Duplicata",
+  "finReceiptNumberOf": "N° {number} · {name}",
+  "@finReceiptNumberOf": {"placeholders": {"number": {"type": "String"}, "name": {"type": "String"}}},
+  "finReceiptFormat": "Format",
+  "finReceiptTicket": "Ticket 80 mm",
+  "finReceiptTicketHint": "imprimante de caisse",
+  "finReceiptSheet": "Page A4",
+  "finReceiptSheetHint": "imprimante de bureau",
+  "finReceiptCopiesParent": "parent",
+  "finReceiptCopiesSame": "identiques",
+  "finReceiptContent": "Contenu",
+  "finReceiptBalance": "Reste à payer",
+  "finReceiptBalanceHint": "par frais, après ce versement",
+  "finReceiptHistory": "Derniers paiements",
+  "finReceiptHistoryHint": "ceux de l'élève cette année",
+  "finReceiptNoteOriginal": "Jamais imprimé : cette impression sera l'**original**. Les suivantes porteront DUPLICATA.",
+  "finReceiptNoteDuplicate": "Déjà imprimé : cette impression portera **DUPLICATA**.",
+  "finReceiptZoomIn": "Agrandir",
+  "finReceiptZoomOut": "Réduire",
+  "finReceiptZoomValue": "{percent} %",
+  "@finReceiptZoomValue": {"placeholders": {"percent": {"type": "int"}}},
+  "finReceiptZoomFit": "Ajuster",
+  "finReceiptDownload": "Télécharger le PDF",
+  "finReceiptDownloaded": "PDF enregistré : {file}",
+  "@finReceiptDownloaded": {"placeholders": {"file": {"type": "String"}}},
+  "finReceiptPrinting": "Impression…",
+  "finReceiptOptions": "Options",
+  "finReceiptCancelledPreviewTitle": "Ticket d'annulation",
+  "finReaderDocument": "Document PDF",
+  "finReceiptPaperA11y": "Aperçu du ticket {number}",
+  "@finReceiptPaperA11y": {"placeholders": {"number": {"type": "String"}}},
+  "finDashCancelQueued": "Annulation enregistrée sur la tablette : elle partira à la prochaine synchronisation.",
+  "finDashCancelFailed": "L'annulation n'a pas pu être enregistrée : {message}",
+  "@finDashCancelFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashClose": "Fermer",
+  "finDashReasonWrongAmount": "Erreur de montant",
+  "finDashReasonWrongStudent": "Mauvais élève sélectionné",
+  "finDashReasonWrongAllocation": "Mauvaise rubrique",
+  "finDashReasonWrongCurrency": "Erreur de devise",
+  "finDashReasonDuplicate": "Saisi deux fois",
+  "finDashReasonOther": "Autre",
+  "finDashReasonsA11y": "Motifs",
+  "finDashJournalSubtitle": "{count, plural, =1{1 reçu · {amounts}} other{{n} reçus · {amounts}}}",
+  "@finDashJournalSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashJournalTotals": "{status, select, valid{valides : {amounts}} cancelled{annulés : {amounts}} other{total, annulés compris : {amounts}}}",
+  "@finDashJournalTotals": {
+    "description": "Total des lignes retenues par le filtre (avenant C11) : en « tous », annulées comprises.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashJournalRange": "{from}–{to} sur {total} reçus",
+  "@finDashJournalRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "finDashConverted": "converti · taux {rate}",
+  "@finDashConverted": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "treasuryConfigTitle": "Configuration des caisses",
   "treasuryConfigSubtitle": "Les caisses de l'école et le montant que chacune détient. Une caisse = une seule devise.",
   "treasuryNewRegister": "Nouvelle caisse",
@@ -13215,6 +14916,13 @@
   "ticketDuplicateMention": "Duplicata",
   "ticketExigibleLabel": "Exigible restant",
   "ticketExigibleNoneLabel": "Échéances à jour",
+  "ticketChangeGivenLabel": "Rendu de monnaie",
+  "ticketMethodLabel": "Moyen :",
+  "ticketMobileMoneyMethod": "Mobile money",
+  "ticketOperatorLabel": "Opérateur :",
+  "ticketOperatorReferenceLabel": "Réf. opération :",
+  "ticketAllocationsInLabel": "Répartition · {currency}",
+  "@ticketAllocationsInLabel": {"placeholders": {"currency": {"type": "String"}}},
   "tabletEnrollmentTitle": "Carnet de reçus",
   "tabletEnrollmentNotYet": "Cette tablette n'est pas encore enregistrée pour le carnet de reçus : ses tickets gardent un numéro provisoire.",
   "tabletEnrollmentRevoked": "Le serveur ne reconnaît plus cette tablette (caisse {code}, constaté le {date}) : ses tickets n'ont plus de numéro du carnet ni de QR signé. La direction peut la réenregistrer ; elle recevra un nouveau code de caisse.",

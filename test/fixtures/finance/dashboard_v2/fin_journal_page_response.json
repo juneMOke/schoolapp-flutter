@@ -1,0 +1,360 @@
+{
+  "content": [
+    {
+      "paymentId": "p139",
+      "tenderId": "p139-t1",
+      "paidAt": "2026-09-05T15:45:00Z",
+      "receiptNumber": "FA-2026-0139",
+      "studentId": "stu-p139",
+      "academicYearId": "year-2026",
+      "studentName": "MBUYI Mwamba Éric",
+      "firstName": "Éric",
+      "lastName": "MBUYI",
+      "surname": "Mwamba",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "2ème primaire",
+      "levelGroup": "Primaire",
+      "collectedBy": "Moke Junior",
+      "amount": 7000,
+      "currency": "USD",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": "MBUYI Nsimba Emmanuel",
+        "phone": "+243830003103",
+        "relationship": "FATHER"
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins",
+          "name": "Inscription",
+          "amount": 4000,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        },
+        {
+          "feeItemId": "fi-fou",
+          "name": "Fournitures",
+          "amount": 3000,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        }
+      ]
+    },
+    {
+      "paymentId": "p379",
+      "tenderId": "p379-t1",
+      "paidAt": "2026-09-05T15:17:00Z",
+      "receiptNumber": "FA-2026-0379",
+      "studentId": "stu-p379",
+      "academicYearId": "year-2026",
+      "studentName": "KAPINGA Kasongo Merveille",
+      "firstName": "Merveille",
+      "lastName": "KAPINGA",
+      "surname": "Kasongo",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "7ème EB",
+      "levelGroup": "Primaire",
+      "collectedBy": "Moke Junior",
+      "amount": 7500,
+      "currency": "USD",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": null,
+        "phone": null,
+        "relationship": null
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins",
+          "name": "Inscription",
+          "amount": 5000,
+          "statusAfter": "PARTIAL",
+          "chargeTotal": {
+            "currency": "USD",
+            "amountInCents": 10000
+          }
+        },
+        {
+          "feeItemId": "fi-fou",
+          "name": "Fournitures",
+          "amount": 2500,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        }
+      ]
+    },
+    {
+      "paymentId": "p303",
+      "tenderId": "p303-t1",
+      "paidAt": "2026-09-05T14:21:00Z",
+      "receiptNumber": "FA-2026-0303",
+      "studentId": "stu-p303",
+      "academicYearId": "year-2026",
+      "studentName": "ILUNGA Mwamba Esther",
+      "firstName": "Esther",
+      "lastName": "ILUNGA",
+      "surname": "Mwamba",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "6ème primaire",
+      "levelGroup": "Primaire",
+      "collectedBy": "Ilunga Céline",
+      "amount": 1000,
+      "currency": "USD",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": null,
+        "phone": null,
+        "relationship": null
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins",
+          "name": "Inscription",
+          "amount": 1000,
+          "statusAfter": "PARTIAL",
+          "chargeTotal": {
+            "currency": "USD",
+            "amountInCents": 10000
+          }
+        }
+      ]
+    },
+    {
+      "paymentId": "p305",
+      "tenderId": "p305-t1",
+      "paidAt": "2026-09-05T14:11:00Z",
+      "receiptNumber": "FA-2026-0305",
+      "studentId": "stu-p305",
+      "academicYearId": "year-2026",
+      "studentName": "NGOY Wembo Merveille",
+      "firstName": "Merveille",
+      "lastName": "NGOY",
+      "surname": "Wembo",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "6ème primaire",
+      "levelGroup": "Primaire",
+      "collectedBy": "Bofunda Alain",
+      "amount": 8500000,
+      "currency": "CDF",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": "NGOY Mwamba Grâce",
+        "phone": null,
+        "relationship": "MOTHER"
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins-cdf",
+          "name": "Frais d'inscription",
+          "amount": 8500000,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        }
+      ]
+    },
+    {
+      "paymentId": "p433",
+      "tenderId": "p433-t1",
+      "paidAt": "2026-09-05T08:47:00Z",
+      "receiptNumber": "FA-2026-0433",
+      "studentId": "stu-p433",
+      "academicYearId": "year-2026",
+      "studentName": "KALONJI Wembo Michel",
+      "firstName": "Michel",
+      "lastName": "KALONJI",
+      "surname": "Wembo",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "8ème EB",
+      "levelGroup": "Primaire",
+      "collectedBy": "Ilunga Céline",
+      "amount": 5750000,
+      "currency": "CDF",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "CANCELLED",
+      "cancellation": {
+        "at": "2026-09-05T11:16:00Z",
+        "by": "Ilunga Céline",
+        "reasonCode": "WRONG_ALLOCATION",
+        "reason": null,
+        "delayDays": 0
+      },
+      "payer": {
+        "name": null,
+        "phone": null,
+        "relationship": null
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins-cdf",
+          "name": "Frais d'inscription",
+          "amount": 5750000,
+          "statusAfter": "PARTIAL",
+          "chargeTotal": {
+            "currency": "CDF",
+            "amountInCents": 11500000
+          }
+        }
+      ]
+    },
+    {
+      "paymentId": "p051",
+      "tenderId": "p051-t1",
+      "paidAt": "2026-09-05T13:53:00Z",
+      "receiptNumber": "FA-2026-0051",
+      "studentId": "stu-p051",
+      "academicYearId": "year-2026",
+      "studentName": "KALONJI Ntumba Nathalie",
+      "firstName": "Nathalie",
+      "lastName": "KALONJI",
+      "surname": "Ntumba",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "2ème maternelle",
+      "levelGroup": "Primaire",
+      "collectedBy": "Moke Junior",
+      "amount": 22000,
+      "currency": "USD",
+      "method": "CASH",
+      "mobileMoneyOperator": null,
+      "externalReference": null,
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": null,
+        "phone": null,
+        "relationship": null
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": 62700000,
+      "settledCurrency": "CDF",
+      "rate": 0.000350877193,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins",
+          "name": "Inscription",
+          "amount": 28500000,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        },
+        {
+          "feeItemId": "fi-sco",
+          "name": "Scolarité",
+          "amount": 34200000,
+          "statusAfter": "PAID",
+          "chargeTotal": null
+        }
+      ]
+    },
+    {
+      "paymentId": "p777",
+      "tenderId": "p777-t1",
+      "paidAt": "2026-09-05T13:40:00Z",
+      "receiptNumber": "FA-2026-0777",
+      "studentId": "stu-p777",
+      "academicYearId": "year-2026",
+      "studentName": "MBALA Mwamba Divine",
+      "firstName": "Divine",
+      "lastName": "MBALA",
+      "surname": "Mwamba",
+      "classroomId": "6f1c3a2e-1111-4a6b-9c0d-000000000001",
+      "classroom": "4ème primaire",
+      "levelGroup": "Primaire",
+      "collectedBy": "Moke Junior",
+      "amount": 4250000,
+      "currency": "CDF",
+      "method": "MOBILE_MONEY",
+      "mobileMoneyOperator": "AIRTEL_MONEY",
+      "externalReference": "AM260905.0103.D80012",
+      "status": "VALID",
+      "cancellation": null,
+      "payer": {
+        "name": null,
+        "phone": null,
+        "relationship": null
+      },
+      "changeGiven": [],
+      "roundingInCents": 0,
+      "settledAmount": null,
+      "settledCurrency": null,
+      "rate": null,
+      "feeItems": [
+        {
+          "feeItemId": "fi-ins-cdf",
+          "name": "Frais d'inscription",
+          "amount": 4250000,
+          "statusAfter": "PARTIAL",
+          "chargeTotal": {
+            "currency": "CDF",
+            "amountInCents": 11500000
+          }
+        }
+      ]
+    }
+  ],
+  "page": 0,
+  "size": 10,
+  "totalElements": 426,
+  "totalPages": 43,
+  "counts": {
+    "ALL": 426,
+    "VALID": 419,
+    "CANCELLED": 7,
+    "NO_REASON": 2
+  },
+  "totals": [
+    {
+      "currency": "USD",
+      "amount": 3990500,
+      "lines": 227
+    },
+    {
+      "currency": "CDF",
+      "amount": 5488300000,
+      "lines": 192
+    }
+  ],
+  "withoutReceiptNumber": 0
+}

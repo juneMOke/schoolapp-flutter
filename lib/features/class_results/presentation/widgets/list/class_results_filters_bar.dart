@@ -7,7 +7,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results_header.dart';
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_filters.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_results_search_field.dart';
+import 'package:school_app_flutter/core/components/search/eteelo_search_field.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Recherche dans la classe, Tous / Réussite / Échec / Non classés,
@@ -60,7 +60,7 @@ class _ClassResultsFiltersBarState extends State<ClassResultsFiltersBar> {
     final l10n = AppLocalizations.of(context)!;
     final header = widget.header;
     final filters = widget.filters;
-    final search = ClassResultsSearchField(
+    final search = EteeloSearchField(
       controller: _controller,
       hint: l10n.rclSearchInClass,
       clearLabel: l10n.selectSearchClear,

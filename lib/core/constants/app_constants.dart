@@ -145,6 +145,20 @@ class AppConstants {
       '/api/v1/bootstrap/previous-year';
   static const String feeTariffsEndpoint = '/api/v1/finance/tariffs';
 
+  // ─── Finances v2 · frais et échéances (contrat §1.3) ─────────────────────
+  /// Frais de l'année : écriture EN LIGNE seulement (U3), sous
+  /// `finance.grid.write`. La lecture de l'écran est locale (référentiel).
+  static const String feeItemsEndpoint = '/api/v1/finance/fee-items';
+  static const String feeItemEndpoint = '/api/v1/finance/fee-items/{id}';
+
+  /// Pièce BC « Barème de la classe » (`?academicYearId=&schoolLevelId=`).
+  static const String feeItemsClassSheetEndpoint =
+      '/api/v1/finance/fee-items/print';
+
+  /// Pièce BG « Grille tarifaire » de l'école (`?academicYearId=`).
+  static const String feeItemsGridPdfEndpoint =
+      '/api/v1/finance/fee-items/grid.pdf';
+
   // ─── Configuration — mise en service de l'école ──────────────────────────
   /// Catalogue du système éducatif. Référentiel figé, identique pour toutes les
   /// écoles : sans paramètre, et gardé par une simple lecture.
@@ -1176,13 +1190,20 @@ class AppConstants {
   // `confirmed_by_*`, `dossier_pending_sections`, table
   // `enrollment_dossier_events`, auteurs des désactivations, pièces et photo.
   // Additif, aucune reprise. Palier d'école.
-  // v204-v205 : RÉSERVÉS au chantier Finances v2 (branche feat/v2-finances,
-  // pas encore dans v2). Le chantier qui fusionne en second renumérote.
+  // v204-v205 : jamais livrés. Finances v2 les portait sur sa branche et a été
+  // renuméroté en v207-v208, l'inscription étant sortie la première.
   // v206 (2026-12-21) : Première inscription v2.2 —
   // `enrollments.confirmed_not_duplicate`, « Ce n'est pas le même élève »
   // retenu pour le push (contrat v2.2 §4c). Additif, aucune reprise. Palier
   // d'école.
-  static const int offlineDbSchemaVersion = 206;
+  // v207 (2026-12-18) : Finances v2 — `ref_fee_items`, `refund_dues`,
+  // `finance_dashboard_cache` ; frais et rang sur `ref_fee_tariffs` et
+  // `student_charges`, révision, mobile money, lien du payeur, rendu et
+  // arrondi sur les versements. Additif, aucune reprise. Palier d'école.
+  // v208 (2026-12-18) : Encaissement v2 — `payment_tenders.rate_text`, le taux
+  // exact d'une ligne de perçu (taux inverse à 12 décimales, avenant A2).
+  // Nullable, aucune reprise. Palier d'école.
+  static const int offlineDbSchemaVersion = 208;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1867,6 +1888,10 @@ class AppConstants {
   /// (`finance.charge.read`).
   static const String syncRecoveryMarksEndpoint = '/api/v1/sync/recovery-marks';
 
+  /// Remboursements à faire (Finances v2, §1.6), annulés compris : mêmes
+  /// droits que les créances.
+  static const String syncRefundDuesEndpoint = '/api/v1/sync/refund-dues';
+
   /// Promesses de paiement (§ 2.2) : mêmes droits que les marques.
   static const String syncPaymentPromisesEndpoint =
       '/api/v1/sync/payment-promises';
@@ -2294,4 +2319,39 @@ class AppConstants {
   static const Duration desktopUpdateProgressPollInterval = Duration(
     milliseconds: 500,
   );
+
+  // ── Finances v2 · tableau de bord ──────────────────────────────────────────
+  // Contrat `eteelo-backend-v2/FINANCES_V2_CONTRAT_BACK.md` §3 : routes neuves
+  // sous `/finance-stats/fees/v2`, les routes v1 restent jusqu'à la bascule.
+
+  /// Caisses, mobile money, équivalent, « À traiter », rythme, rubriques,
+  /// frais réglés, repères, derniers reçus — sous `finance.stats.read`.
+  static const String finDashDashboardEndpoint =
+      '/api/v1/finance-stats/fees/v2/dashboard';
+
+  /// Le journal de caisse ; ⚠️ `finance.stats.read` **et**
+  /// `finance.payment.read` (ses lignes portent des noms).
+  static const String finDashPaymentsEndpoint =
+      '/api/v1/finance-stats/fees/v2/payments';
+
+  /// Pièce RP sur les mêmes filtres ; 429 `Retry-After`, `REPORT_LINE_CAP`.
+  static const String finDashPaymentsPdfEndpoint =
+      '/api/v1/finance-stats/fees/v2/payments.pdf';
+
+  /// Classeur du journal, sans plafond de lignes.
+  static const String finDashPaymentsXlsxEndpoint =
+      '/api/v1/finance-stats/fees/v2/payments.xlsx';
+
+  /// « 10 par page » (R9).
+  static const int finDashJournalPageSize = 10;
+
+  /// Les « 5 derniers encaissements » (bloc D).
+  static const int finDashLatestCount = 5;
+
+  /// Un rendu PDF d'une grosse fenêtre prend plusieurs secondes.
+  static const Duration finDashExportTimeout = Duration(seconds: 60);
+
+  /// Pause après la dernière frappe de la recherche du journal (100 %
+  /// serveur) avant de relire.
+  static const Duration finDashSearchDebounce = Duration(milliseconds: 400);
 }

@@ -30,6 +30,9 @@ import 'package:school_app_flutter/features/school/data/school_logo_band_loader.
 import 'package:school_app_flutter/features/school/domain/entities/school.dart';
 import 'package:school_app_flutter/features/school/domain/entities/school_logo.dart';
 import 'package:school_app_flutter/features/school/domain/repositories/school_repository.dart';
+import 'package:school_app_flutter/features/documents/presentation/ticket/ticket_preview_request.dart';
+import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/show_ticket_preview.dart';
+import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/ticket_preview_window.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/documents/domain/printing/ticket_printer_settings.dart';
 import '../../../../test_helpers/memory_ticket_printer_settings.dart';
@@ -103,7 +106,10 @@ void main() {
 
   tearDown(getIt.reset);
 
-  Future<bool?> open(WidgetTester tester) async {
+  Future<bool?> open(
+    WidgetTester tester, {
+    TicketPreviewOpener? openPreview,
+  }) async {
     bool? result;
     await tester.pumpWidget(
       MaterialApp(
@@ -119,6 +125,7 @@ void main() {
                   paymentId: 'pay-1',
                   messenger: ScaffoldMessenger.maybeOf(context),
                   previewBuilder: (_, _) => const SizedBox.shrink(),
+                  openPreview: openPreview,
                 );
               },
               child: const Text('go'),
@@ -147,7 +154,7 @@ void main() {
     await open(tester);
 
     await tester.tap(find.text('Imprimer'));
-    await tester.pumpAndSettle();
+    await _settlePrinting(tester);
     await tester.tap(find.text('NT-8003DD'));
     await tester.pumpAndSettle();
 
@@ -163,7 +170,7 @@ void main() {
       await open(tester);
 
       await tester.tap(find.text('Imprimer'));
-      await tester.pumpAndSettle();
+      await _settlePrinting(tester);
 
       expect(printing.laidOut, 1);
       expect(port.sentTo, isEmpty);
@@ -174,6 +181,30 @@ void main() {
       TargetPlatform.linux,
     }),
   );
+
+  testWidgets('le lecteur du ticket de paiement : même fenêtre, même envoi', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await open(tester, openPreview: showTicketPreview);
+
+    expect(find.byType(TicketPreviewWindow), findsOneWidget);
+    expect(find.text('Annulé'), findsOneWidget);
+    expect(find.text('Télécharger le PDF'), findsOneWidget);
+    // Un ticket d'annulation n'a pas de contenu à choisir.
+    expect(find.text('Reste à payer'), findsNothing);
+    expect(port.sentTo, isEmpty);
+
+    await tester.tap(find.text('Imprimer'));
+    await _settlePrinting(tester);
+    await tester.tap(find.text('NT-8003DD'));
+    await tester.pumpAndSettle();
+    expect(port.sentTo, [_netum.macAddress]);
+    expect(queue.marked, 1);
+    expect(find.byType(TicketPreviewWindow), findsNothing);
+  });
 
   testWidgets('sans nom d élève, aucun aperçu', (tester) async {
     tickets.studentFullName = '';
@@ -322,4 +353,12 @@ class _FakeSchools implements SchoolRepository {
   @override
   Future<Either<Failure, SchoolLogo?>> loadCurrentSchoolLogo() async =>
       const Right(null);
+}
+
+/// « Impression… » tourne tant que la question suivante est ouverte :
+/// `pumpAndSettle` n'en verrait jamais la fin.
+Future<void> _settlePrinting(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
 }

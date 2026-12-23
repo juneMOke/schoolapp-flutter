@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/layout/page_content_width.dart';
-import 'package:school_app_flutter/core/widgets/content_max_width.dart';
 import 'package:school_app_flutter/core/components/selection/desktop_selection_area.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/layout/page_content_width.dart';
+import 'package:school_app_flutter/core/widgets/content_max_width.dart';
 import 'package:school_app_flutter/core/widgets/kuba_pattern_layer.dart';
 import 'package:school_app_flutter/core/widgets/page_background_halos.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 
 enum AppPageBackgroundStyle { decorated, flat }
 
@@ -30,6 +30,10 @@ class AppPageBackground extends StatelessWidget {
   /// [PageContentWidth.wide] pour une liste, un tableau, un tableau de bord.
   final PageContentWidth width;
 
+  /// Marge haute du contenu, quand un fil d'Ariane (48 au doigt) y tient déjà
+  /// lieu d'air ; `null` : celle de toutes les pages.
+  final double? topPadding;
+
   const AppPageBackground({
     super.key,
     required this.child,
@@ -42,6 +46,7 @@ class AppPageBackground extends StatelessWidget {
     this.flatBackgroundColor = AppColors.surface,
     this.selectableText = false,
     this.width = PageContentWidth.reading,
+    this.topPadding,
   });
 
   double _horizontalPadding(BuildContext context) {
@@ -64,7 +69,7 @@ class AppPageBackground extends StatelessWidget {
   EdgeInsets _contentPadding(BuildContext context) {
     return EdgeInsets.fromLTRB(
           _horizontalPadding(context),
-          AppDimensions.spacingL,
+          topPadding ?? AppDimensions.spacingL,
           _horizontalPadding(context),
           floatingActionButton == null
               ? AppDimensions.spacingL

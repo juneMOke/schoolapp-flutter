@@ -20,6 +20,7 @@ import 'package:school_app_flutter/features/enrollment/offline/data/sync/enrollm
 import 'package:school_app_flutter/features/enrollment/offline/data/sync/enrollment_pull_models.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_entities.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/repositories/enrollment_pull_repository.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/data/local/fee_item_local_model.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/finance_local_models.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/models/reduction_catalog_local_models.dart';
 
@@ -86,6 +87,15 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
     List<String> academicYearIds,
   )
   replaceTariffs;
+
+  /// Seam vers Finances v2 (contrat §1.4) : le bloc `feeItems[]` du bundle,
+  /// pour la même raison que [replaceTariffs]. Facultatif : sans lui, le bloc
+  /// est ignoré (montages de test d'avant le palier v207).
+  final Future<void> Function(
+    List<FeeItemLocalModel> items,
+    List<String> academicYearIds,
+  )?
+  replaceFeeItems;
 
   /// Seam vers la Boutique, pour la même raison que [replaceTariffs] : le
   /// bundle porte une section `boutiqueArticles`, mais `enrollment` n'a rien à
@@ -199,6 +209,7 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
     required this.seedDao,
     required this.reconciliationDao,
     required this.replaceTariffs,
+    this.replaceFeeItems,
     required this.replaceBoutiqueArticles,
     required this.replaceReductionCatalog,
     required this.replaceFeeCodeSections,
@@ -539,6 +550,7 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
       if (body.current.feeTariffs != null) body.current,
       if (body.previous?.feeTariffs != null) body.previous!,
     ];
+    final feeItemsApplied = await _applyFeeItems(body, syncedAt);
     final boutiqueApplied = await _applyBoutiqueCatalog(body);
     final reductionsApplied = await _applyReductionCatalog(body, syncedAt);
     final sectionsApplied = await _applyFeeCodeSections(body, syncedAt);
@@ -549,6 +561,7 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
         await _applyPayrollSettings(body);
     if (tariffBundles.isEmpty) {
       return upserted +
+          feeItemsApplied +
           boutiqueApplied +
           reductionsApplied +
           sectionsApplied +
@@ -582,6 +595,10 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
               dueAt: t.dueAt,
               syncedAt: syncedAt,
               updatedAt: syncedAt,
+              feeItemId: t.feeItemId,
+              installmentRank: t.installmentRank,
+              installmentCount: t.installmentCount,
+              archived: t.archived,
             ),
           )
           .toList(growable: false),
@@ -589,11 +606,42 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
     );
     return upserted +
         allTariffs.length +
+        feeItemsApplied +
         boutiqueApplied +
         reductionsApplied +
         sectionsApplied +
         expenseTypesApplied +
         staffSectionsApplied;
+  }
+
+  /// Frais de l'année (Finances v2) → `ref_fee_items`, par le seam
+  /// [replaceFeeItems]. Même lecture que la grille : seules les années dont
+  /// le bundle a réellement porté le bloc sont remplacées ; `null` = non
+  /// communiqué, le cache reste.
+  Future<int> _applyFeeItems(ReferentialBundleDto body, int syncedAt) async {
+    final replace = replaceFeeItems;
+    if (replace == null) return 0;
+    final bundles = <ReferentialYearBundleDto>[
+      if (body.current.feeItems != null) body.current,
+      if (body.previous?.feeItems != null) body.previous!,
+    ];
+    if (bundles.isEmpty) return 0;
+    final items = [
+      for (final b in bundles)
+        for (final i in b.feeItems!)
+          FeeItemLocalModel(
+            id: i.id,
+            academicYearId: i.academicYearId,
+            name: i.name,
+            feeCode: i.feeCode,
+            currency: i.currency,
+            sortOrder: i.sortOrder,
+            archived: i.archived,
+            updatedAt: syncedAt,
+          ),
+    ];
+    await replace(items, [for (final b in bundles) b.academicYear.id]);
+    return items.length;
   }
 
   /// Pièces du dossier RH du bundle → `ref_staff_document_types`, par le seam

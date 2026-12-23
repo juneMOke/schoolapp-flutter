@@ -260,6 +260,53 @@ void main() {
     expect(await usd(), 1);
   });
 
+  group('guichet v2 (Finances v2 §2.2 B, §2.5)', () {
+    test(
+      'un mobile money n entre jamais en caisse : il ne bloque rien',
+      () async {
+        await payment('p1');
+        await db.update(
+          'payments',
+          {'method': 'MOBILE_MONEY'},
+          where: 'id = ?',
+          whereArgs: ['p1'],
+        );
+        expect(await usd(), 0);
+      },
+    );
+
+    test('ni son annulation', () async {
+      await payment('p1', syncStatus: 'SYNCED', outboxStatus: 'ACKED');
+      await db.update(
+        'payments',
+        {'method': 'MOBILE_MONEY'},
+        where: 'id = ?',
+        whereArgs: ['p1'],
+      );
+      await _insert(db, 'payment_corrections', {
+        'id': 'c1',
+        'payment_id': 'p1',
+        'status': 'PENDING',
+        'client_cancelled_at': _inDay,
+      });
+      await _outbox(db, type: 'PAYMENT_CORRECTION', id: 'c1');
+      expect(await usd(), 0);
+    });
+
+    test('des dollars perçus avec un rendu en francs bloquent les deux '
+        'caisses : le rendu sort de la caisse francs', () async {
+      await payment('p1');
+      await db.update(
+        'payments',
+        {'change_given': '[{"amountInCents":50000,"currency":"CDF"}]'},
+        where: 'id = ?',
+        whereArgs: ['p1'],
+      );
+      expect(await usd(), 1);
+      expect(await cdf(), 1);
+    });
+  });
+
   test('les familles s additionnent', () async {
     await payment('p1');
     await payment('p2');

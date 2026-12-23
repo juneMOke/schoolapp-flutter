@@ -1,4 +1,8 @@
+import 'package:school_app_flutter/core/money/currency_code.dart';
+import 'package:school_app_flutter/core/money/mobile_money_operator.dart';
+import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_receipt_model.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payer_relationship.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Traduit les libellés du ticket.
@@ -42,4 +46,39 @@ TicketLabels provisionalTicketLabels(AppLocalizations l10n) => TicketLabels(
   duplicateMention: l10n.ticketDuplicateMention,
   exigibleLabel: l10n.ticketExigibleLabel,
   exigibleNoneLabel: l10n.ticketExigibleNoneLabel,
+  changeGivenLabel: l10n.ticketChangeGivenLabel,
+  methodLabel: l10n.ticketMethodLabel,
+  mobileMoneyMethodName: l10n.ticketMobileMoneyMethod,
+  operatorLabel: l10n.ticketOperatorLabel,
+  operatorReferenceLabel: l10n.ticketOperatorReferenceLabel,
+  mobileMoneyOperatorNames: {
+    for (final operator in MobileMoneyOperator.values)
+      operator.wire: l10n.finDashOperatorName(operator.wire),
+  },
+  payerRelationshipNames: {
+    for (final link in PayerRelationship.values)
+      link.wire: _relationshipName(l10n, link),
+  },
+  allocationsByCurrencyLabels: {
+    for (final currency in const [
+      CurrencyCode.usd,
+      CurrencyCode.cdf,
+      CurrencyCode.eur,
+    ])
+      currency: l10n.ticketAllocationsInLabel(MoneyFormat.symbolOf(currency)),
+  },
 );
+
+/// Le lien du payeur tel que le guichet l'a proposé (« Oncle / tante »,
+/// « Frère / sœur ») : le ticket redit le mot choisi au comptoir.
+String _relationshipName(AppLocalizations l10n, PayerRelationship link) =>
+    switch (link) {
+      PayerRelationship.father => l10n.relationshipFather,
+      PayerRelationship.mother => l10n.relationshipMother,
+      PayerRelationship.guardian => l10n.relationshipGuardian,
+      PayerRelationship.uncle => l10n.finCollectLinkUncle,
+      PayerRelationship.aunt => l10n.relationshipAunt,
+      PayerRelationship.grandparent => l10n.relationshipGrandparent,
+      PayerRelationship.sibling => l10n.finCollectLinkSibling,
+      PayerRelationship.other => l10n.relationshipOther,
+    };

@@ -15,6 +15,7 @@ const Set<String> shellFullBleedSubMenuIds = {
   MenuConstants.premiereInscriptionId,
   MenuConstants.facturationsId,
   MenuConstants.ticketPrinterId,
+  MenuConstants.finFeesId, // Finances v2 · frais et échéances
   MenuConstants.recouvrementDashboardId,
   MenuConstants.recouvrementControlId,
   MenuConstants.boutiqueDashboardId,

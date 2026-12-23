@@ -7,6 +7,7 @@ import 'package:school_app_flutter/features/home/presentation/widget/shell/shell
 import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_navigation_mode.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_navigation_provider.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/sidebar.dart';
+import 'package:school_app_flutter/features/home/presentation/widget/top_bar.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
 /// Une page plein écran (hors coquille) qui garde le menu de l'école à
@@ -25,8 +26,13 @@ class ShellSideMenuFrame extends StatefulWidget {
   final String subMenuId;
   final Widget child;
 
+  /// La barre d'en-tête de la coquille reste elle aussi au-dessus de la page
+  /// (compte et encaissement d'un élève, Finances v2). Faux par défaut.
+  final bool topBar;
+
   const ShellSideMenuFrame({
     super.key,
+    this.topBar = false,
     required this.subMenuId,
     required this.child,
   });
@@ -74,24 +80,32 @@ class _ShellSideMenuFrameState extends State<ShellSideMenuFrame> {
                       : null,
                 ),
                 Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, inner) {
-                      final media = MediaQuery.of(context);
-                      return MediaQuery(
-                        data: media
-                            .copyWith(
-                              size: Size(inner.maxWidth, media.size.height),
-                            )
-                            .removePadding(removeLeft: true),
-                        child: page,
-                      );
-                    },
-                  ),
+                  child: widget.topBar
+                      ? Column(
+                          children: [
+                            const TopBar(isCompact: false),
+                            Expanded(child: _sized(page, removeTop: true)),
+                          ],
+                        )
+                      : _sized(page),
                 ),
               ],
             ),
           ),
         ),
+      );
+    },
+  );
+
+  /// La page, à qui l'on dit la largeur qu'elle occupe vraiment.
+  Widget _sized(Widget page, {bool removeTop = false}) => LayoutBuilder(
+    builder: (context, inner) {
+      final media = MediaQuery.of(context);
+      return MediaQuery(
+        data: media
+            .copyWith(size: Size(inner.maxWidth, media.size.height))
+            .removePadding(removeLeft: true, removeTop: removeTop),
+        child: page,
       );
     },
   );

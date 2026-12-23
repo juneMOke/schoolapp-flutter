@@ -52,6 +52,28 @@ class AppColors {
   static const gestureNeutral = Color(0xFF5E6E7A);
   static const gestureNeutralSoft = Color(0xFFEEF2F5);
 
+  /// Reflet d'un bouton principal (`EtShine`) ; ombre d'une carte soulevée.
+  static const motionShine = Color(0x59FFFFFF);
+  static const motionShineClear = Color(0x00FFFFFF);
+
+  /// Encaisser v2 : fond des groupes, de la bascule $/FC et des popins, bord
+  /// d'un champ ; halo de la page « Paiement encaissé » ; fin du bandeau
+  /// d'une popin d'abandon.
+  static const finCollectLateWash = Color(0xFFFDF1EE);
+  static const finCollectLateInk = Color(0xFFB03A2E);
+  static const finCollectNextWash = Color(0xFFF4F7F9);
+  static const finCollectNextInk = Color(0xFF33424D);
+  static const finCollectIdleInk = Color(0xFF6F7F8B);
+  static const finCollectSwitch = Color(0xFFEEF2F5);
+  static const finCollectFieldBorder = Color(0xFFC7D6E1);
+  static const finCollectFieldTint = Color(0xFFF6FAFC);
+  static const finCollectCheckBorder = Color(0xFFB4C1CB);
+  static const finCollectPopinBody = Color(0xFFF6F8FB);
+  static const finCollectDoneWash = Color(0xFFE9F5EC);
+  static const finCollectAbandonEnd = Color(0xFF31475C);
+  static const motionLiftShadow = Color(0x1F0E2D42);
+  static const motionLiftShadowNone = Color(0x000E2D42);
+
   /// Voile d'une popin (bleu profond à 55 %) ; voile d'une confirmation
   /// tenue (gris très clair à 88 %).
   static const motionScrim = Color(0x8C0E2D42);
@@ -655,6 +677,10 @@ class AppColors {
   static const kubaBannerOnFaint = presenceMarkOnBannerFaint;
   // Le fond d'une tuile chiffrée du bandeau.
   static const kubaBannerTile = Color(0x1AFFFFFF);
+
+  /// Une tuile du bandeau survolée : elle s'éclaircit (Finances ▸ Tableau
+  /// de bord M2).
+  static const kubaBannerTileHover = Color(0x29FFFFFF);
   // Le liseré sous le bandeau : terre cuite, or, savane.
   static const kubaBannerStripeStart = terreCuite;
   static const kubaBannerStripeMid = orDoux;
@@ -1278,6 +1304,35 @@ class AppColors {
   static const coteCompleteSurface = Color(0xFFEEF5EF);
   static const coteCompleteBorder = Color(0xFFCFE2D4);
 
+  // ─── Finances v2 · encaissement ──────────────────────────────────────────
+  /// La frappe surlignée dans un nom (saisie assistée, liste) : pêche de la
+  /// maquette.
+  /// Compte et liste de l'Encaissement v2, relevés sur la maquette : filet
+  /// d'un panneau, cases Coût / Payé / Reste, barre, lignes d'une carte.
+  static const finBillRule = Color(0xFFCBD6DD);
+  static const finBillCostWash = Color(0xFFF6F8FA);
+  static const finBillPaidWash = Color(0xFFF1F8F3);
+  static const finBillLeftWash = Color(0xFFFDF3F1);
+  static const finBillZero = Color(0xFFB4BEC6);
+  static const finBillBar = Color(0xFF2F9E5B);
+  static const finBillBarTrack = Color(0xFFF6E1DD);
+  static const finBillCardBorder = Color(0xFFE4EAEF);
+  static const finBillLine = Color(0xFFEEF2F5);
+  static const finBillUpcomingWash = Color(0xFFF1F4F6);
+  static const finBillEyeBorder = Color(0xFFCCDAE2);
+  static const finBillRail = Color(0xFFDEE9F1);
+  static const finBillActivities = Color(0xFF2E6E8E);
+  static const finBillChipBorder = Color(0xFFE2BBA3);
+  static const finBillMatchWash = Color(0xFFF6DDCB);
+
+  /// Compte de l'élève : « Reste à payer » sur le bandeau sombre (terre cuite
+  /// éclaircie, ≥ 4,5:1 sur `bleuProfond`).
+  static const finBillAccountRemainingOnDark = Color(0xFFF2A57E);
+
+  /// « Où en est… » en retard : le voile rosé du bloc et son bord.
+  static const finBillAccountLateWash = Color(0xFFFDF3F1);
+  static const finBillAccountLateBorder = Color(0xFFF3D3CD);
+
   // ─── Assistant d'inscription v2 (spec du 16/12) ───────────────────────────
   // Une teinte par étape : la pastille courante, l'icône et le filet de la
   // carte d'étape la prennent. Relevées sur les captures de la maquette.
@@ -1323,4 +1378,188 @@ class AppColors {
 
   /// Le trait entre deux étapes non franchies.
   static const asstStepTrack = Color(0xFFE3E7EB);
+
+  // ─── Finances v2 · frais et échéances (spec fin-bareme) ──────────────────
+  /// Liserés des quatre repères du bandeau (R7) : total, inscription, échu,
+  /// prochaine échéance.
+  static const finFeesMarkerTotal = Color(0xFF9DB9D6);
+  static const finFeesMarkerEnrollment = Color(0xFF9FD9B4);
+  static const finFeesMarkerDue = Color(0xFFF2A29A);
+  static const finFeesMarkerNext = Color(0xFFEBD5A3);
+
+  /// Pastilles de devise : dollars en bleu, francs en vert.
+  static const finFeesUsdSoft = Color(0xFFE3ECF5);
+  static const finFeesCdfSoft = Color(0xFFE2F0E5);
+
+  /// Une échéance échue : encre rouge, fond rosé de la ligne et de la date.
+  static const finFeesDueInk = Color(0xFFB3261E);
+  static const finFeesDueSoft = Color(0xFFFCE9E6);
+  static const finFeesDueRow = Color(0xFFFEF8F6);
+  static const finFeesDueBorder = Color(0xFFF4CFC8);
+
+  /// La prochaine échéance : terre cuite, pastille et carte.
+  static const finFeesNextSoft = Color(0xFFFBE7DA);
+  static const finFeesNextBorder = Color(0xFFF0C9AE);
+
+  /// Relevés de la maquette : icônes de panneau, crayon, pavé de date et
+  /// anneau d'un mois à venir, ligne de total paire de la grille, contour des
+  /// boutons blancs.
+  static const finFeesIconBorder = Color(0xFFDCD8C6);
+  static const finFeesIconSoft = Color(0xFFF4EEDF);
+  static const finFeesIconBlueBorder = Color(0xFFC6D4DC);
+  static const finFeesIconBlueSoft = Color(0xFFE6ECF0);
+  static const finFeesPencilSoft = Color(0xFFFCEEE6);
+  static const finFeesDateSoft = Color(0xFFF1F5F8);
+  static const finFeesDotDueRing = Color(0xFFFBDDD8);
+  static const finFeesDotIdle = Color(0xFFC9D4DD);
+  static const finFeesTotalAlt = Color(0xFFF7F0DE);
+  static const finFeesButtonBorder = Color(0xFFBDD0DB);
+
+  /// Une ligne d'échéance à venir, et le filet de l'échéancier.
+  static const finFeesRow = Color(0xFFF7FAFC);
+  static const finFeesTrack = Color(0xFFD5DCE3);
+
+  /// La bande « Total de l'année » et la colonne de total de la grille.
+  static const finFeesTotalBand = Color(0xFFFAF4E6);
+  static const finFeesTotalBorder = Color(0xFFEADFC4);
+
+  /// L'en-tête crème des tableaux (comparaison, grille).
+  static const finFeesTableHead = Color(0xFFFBF6EA);
+
+  /// Teintes des frais (liseré de la carte, puce de l'échéancier, filet de
+  /// colonne de la grille), par rang du frais dans l'année.
+  static const finFeesFeeTones = <Color>[
+    vertSavane,
+    bleuArdoise,
+    orDoux,
+    finBillActivities,
+    terreCuite,
+    Color(0xFF6B4E9B),
+  ];
+
+  // ── Finances v2 ────────────────────────────────────────────────────────────
+
+  /// L'encre des noms, libellés et montants des écrans Finances v2 ; le noir
+  /// chaud y reste aux titres de panneau et aux libellés de champ.
+  static const financeInk = bleuProfond;
+
+  /// L'encre du texte courant d'une ligne : date, classe, échéance.
+  static const financeBodyInk = Color(0xFF33424D);
+
+  /// Ce qui est payé, ce qui reste dû.
+  static const financePaidInk = gestureOk;
+  static const financeDueInk = error;
+
+  /// L'habillage de leurs tables.
+  static const financeTableHeader = Color(0xFFF4DFD2);
+  static const financeTableHeaderInk = Color(0xFF8A3A17);
+
+  /// #FCFBF8 sur blanc, en voile : la ligne laisse voir le cadre dessous.
+  static const financeTableZebra = Color(0x089B7A16);
+
+  // ── Finances v2 · tableau de bord ──────────────────────────────────────────
+
+  /// Une caisse = une couleur, du bandeau au journal : dollars en ardoise,
+  /// francs en savane ; le mobile money (compte séparé) en violet.
+  static const finDashUsd = bleuArdoise;
+  static const finDashCdf = vertSavane;
+  static const finDashMm = Color(0xFF6B4FA0);
+  static const finDashMmSoft = Color(0xFFF1ECF8);
+
+  /// Les annulations, sous l'axe du rythme et dans le journal.
+  static const finDashCancel = error;
+  static const finDashCancelSoft = Color(0xFFFBECEA);
+
+  /// La barre d'aujourd'hui (« Aujourd'hui » : en relief).
+  static const finDashToday = terreCuite;
+
+  /// Les filets des tuiles sur le bandeau sombre, éclaircis pour se lire.
+  static const finDashTileUsd = Color(0xFF9CC3DE);
+  static const finDashTileCdf = Color(0xFFA8D5B5);
+  static const finDashTileMm = Color(0xFFB9A6E0);
+  static const finDashTileEquivalent = orDoux;
+
+  /// Les étiquettes d'une tuile (« compte séparé », « indicatif »).
+  static const finDashTagMmFill = Color(0x337B5EA7);
+  static const finDashTagMmInk = Color(0xFFD9CCF5);
+  static const finDashTagGoldFill = Color(0x2ED9A24E);
+
+  /// La tendance d'une caisse sur le bandeau.
+  static const finDashTrendUpFill = Color(0x2E9FD9B4);
+  static const finDashTrendUpInk = Color(0xFF9FD9B4);
+  static const finDashTrendDownFill = Color(0x2EF2A29A);
+  static const finDashTrendDownInk = Color(0xFFF2A29A);
+
+  /// Le voile du graphique d'une caisse et des cartes « Frais réglés ».
+  static const finDashUsdWash = Color(0xFFEEF4F9);
+  static const finDashUsdWashBorder = Color(0xFFD5E3EE);
+  static const finDashCdfWash = Color(0xFFEEF6EF);
+  static const finDashCdfWashBorder = Color(0xFFD6E7D9);
+
+  /// « À traiter » : rouge (sans motif), ocre (annulés, tardives, à rendre).
+  static const finDashPointRed = error;
+  static const finDashPointRedSoft = Color(0xFFFBECEA);
+  static const finDashPointOcre = Color(0xFFC98A1B);
+  static const finDashPointOcreSoft = Color(0xFFFBF1E1);
+  static const finDashToProcessWash = Color(0xFFFDF3F1);
+
+  /// Les rubriques d'une caisse, dans l'ordre de leur poids.
+  static const finDashFeeItemPalette = [
+    bleuArdoise,
+    orDoux,
+    vertSavane,
+    Color(0xFF2E7DA6),
+    terreCuite,
+    finDashMm,
+    Color(0xFF6E5A4A),
+    Color(0xFF8E2350),
+  ];
+
+  /// Les étiquettes « soldé » / « acompte » d'une rubrique.
+  static const finDashFeePaidInk = Color(0xFF2F5A3B);
+  static const finDashFeePaidFill = Color(0xFFE7F2EC);
+  static const finDashFeePartialInk = Color(0xFF8A5800);
+  static const finDashFeePartialFill = Color(0xFFFBF3E3);
+
+  /// L'encre et le fond des statuts et des médaillons d'or.
+  static const finDashPaidInk = vertSavane;
+  static const finDashPaidFill = Color(0xFFEAF3EC);
+  static const finDashPartialInk = Color(0xFFA66A00);
+  static const finDashPartialFill = Color(0xFFFBF1E1);
+
+  // ── Fiche du reçu et aperçu du ticket ──────────────────────────────────────
+
+  static const finReceiptBody = Color(0xFFF6F8FA);
+  static const finReceiptRule = Color(0xFFEEF2F5);
+  static const finReceiptBorder = Color(0xFFE4EAEF);
+  static const finReceiptIcon = Color(0xFF6B7A86);
+  static const finReceiptAllocHead = Color(0xFFFBF6EA);
+  static const finReceiptAllocRule = Color(0xFFEADFC6);
+  static const finReceiptAllocIcon = Color(0xFFB07A12);
+  static const finReceiptErrorWash = Color(0xFFFBF8F1);
+  static const finReceiptCancelBorder = Color(0xFFF2C9C1);
+  static const finReceiptCorrectBorder = Color(0xFFC9DCE8);
+  static const finReceiptButtonBorder = Color(0xFFBCCBD6);
+  static const finReceiptHover = Color(0xFFF1F6FA);
+  static const finReceiptCancelHover = Color(0xFFFDF1EE);
+  static const finReceiptTerreHover = Color(0xFFA34F24);
+  static const finReceiptAccountWash = Color(0xFFEEF5F9);
+  static const finReceiptHalo = Color(0x733D6B4A);
+  static const finReceiptHaloCancelled = Color(0x99B3261E);
+
+  static const finReceiptBar = Color(0xFFF4F7F9);
+  static const finReceiptDesk = Color(0xFFE6ECF0);
+  static const finReceiptDeskDot = Color(0xFFDFE6EB);
+  static const finReceiptPaperInk = Color(0xFF111111);
+  static const finReceiptPaperShadow = Color(0x1A0E2D42);
+  static const finReceiptCut = Color(0xFF9E9E9E);
+  static const finReceiptOriginalFill = Color(0xFFE7F4EC);
+  static const finReceiptChosen = Color(0xFFEBF2F7);
+  static const finReceiptChosenHalo = Color(0x1F1B4D6B);
+  static const finReceiptIconWash = Color(0xFFF1F4F6);
+  static const finReceiptOptionOn = Color(0xFFF7FAFC);
+  static const finReceiptOptionOnBorder = Color(0xFFBFD3E2);
+  static const finReceiptSwitchOn = Color(0xFF2F7A4A);
+  static const finReceiptSwitchOff = Color(0xFFC9D3DA);
+  static const finReceiptNote = Color(0xFFF1F6F2);
 }

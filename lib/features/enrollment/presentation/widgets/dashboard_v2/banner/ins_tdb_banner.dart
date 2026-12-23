@@ -1,6 +1,8 @@
 import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/banners/kuba_banner_overtitle.dart';
+import 'package:school_app_flutter/core/components/banners/kuba_banner_pill.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -81,7 +83,7 @@ class InsTdbBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          InsTdbOvertitle(l10n.insTdbOvertitle(overview.academicYearName)),
+          KubaBannerOvertitle(l10n.insTdbOvertitle(overview.academicYearName)),
           const SizedBox(height: AppSpacing.sm),
           InsTdbHeadcount(
             total: h.total,
@@ -93,15 +95,15 @@ class InsTdbBanner extends StatelessWidget {
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
             children: [
-              InsTdbPill(
+              KubaBannerPill(
                 text: l10n.insTdbAddedToday(formatCount(h.addedToday)),
                 strong: '+${formatCount(h.addedToday)}',
               ),
-              InsTdbPill(
+              KubaBannerPill(
                 text: l10n.insTdbAddedWeek(formatCount(h.addedThisWeek)),
                 strong: '+${formatCount(h.addedThisWeek)}',
               ),
-              InsTdbPill(
+              KubaBannerPill(
                 text: l10n.insTdbAsOf(day),
                 icon: Icons.calendar_today_outlined,
               ),
