@@ -161,7 +161,7 @@ class CoteStepBoard {
     List<CoteEleve> eleves,
     List<CoteCours> cours,
     CoteCourseUnit unit,
-  ) => eleves.length * cours.where((c) => unit.inputsOf(c).isNotEmpty).length;
+  ) => CoteCourseProgress.expectedOf(eleves: eleves, cours: cours, unit: unit);
 
   static double _weighted(
     List<CoteStep> steps,

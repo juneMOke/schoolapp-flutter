@@ -189,6 +189,23 @@ void main() {
     });
   });
 
+  test('le % saisi compte les cases : une étape à deux notes en attend 2', () {
+    final unit = CoteCourseUnit.of(yearColumns(_cpl)).first;
+    double progress(List<CoteCell> cells) => CoteCourseProgress.ofUnit(
+      eleves: _cpl.eleves,
+      cours: const [_math],
+      unit: unit,
+      cells: CoteCellTable.of(cells),
+    );
+    final expected = _cpl.eleves.length * 2;
+
+    expect(progress([_cell('e1', 'P1', 80)]), 1 / expected);
+    expect(
+      progress([_cell('e1', 'P1', 80), _cell('e1', 'E1', 60)]),
+      2 / expected,
+    );
+  });
+
   for (final entry in _formats.entries) {
     testWidgets('${entry.key} : la fiche tient sans débordement', (
       tester,

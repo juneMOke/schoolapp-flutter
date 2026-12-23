@@ -191,26 +191,16 @@ class CoteCourseSummary {
   }
 }
 
-/// Où en est une étape sur toute la classe : les lignes complètes, cours par
-/// cours, sur toutes les lignes attendues.
+/// Où en est une étape sur toute la classe : les cases renseignées sur les
+/// cases attendues, cours par cours, comme sur la fiche de l'étape. Une étape
+/// à deux notes attend deux cases ; un cours sans examen n'attend rien.
 abstract final class CoteCourseProgress {
-  static int completeOf({
+  static int expectedOf({
     required List<CoteEleve> eleves,
-    required CoteCours cours,
+    required List<CoteCours> cours,
     required CoteCourseUnit unit,
-    required CoteCellTable cells,
-  }) => eleves
-      .where(
-        (e) =>
-            CoteCourseSummary.rowOf(
-              studentId: e.studentId,
-              cours: cours,
-              unit: unit,
-              cells: cells,
-            ).status ==
-            CoteRowStatus.complete,
-      )
-      .length;
+  }) =>
+      eleves.length * cours.fold(0, (sum, c) => sum + unit.inputsOf(c).length);
 
   /// De 0 à 1.
   static double ofUnit({
@@ -219,17 +209,17 @@ abstract final class CoteCourseProgress {
     required CoteCourseUnit unit,
     required CoteCellTable cells,
   }) {
-    // Un examen ne compte pas pour un cours qui n'en a pas.
-    final applicable = [
-      for (final c in cours)
-        if (unit.inputsOf(c).isNotEmpty) c,
-    ];
-    final expected = eleves.length * applicable.length;
+    final expected = expectedOf(eleves: eleves, cours: cours, unit: unit);
     if (expected == 0) return 0;
-    var done = 0;
-    for (final c in applicable) {
-      done += completeOf(eleves: eleves, cours: c, unit: unit, cells: cells);
+    var filled = 0;
+    for (final c in cours) {
+      for (final column in unit.inputsOf(c)) {
+        for (final e in eleves) {
+          final cell = cells.cell(e.studentId, c.coursId, column.id);
+          if (cell?.isFilled ?? false) filled++;
+        }
+      }
     }
-    return done / expected;
+    return filled / expected;
   }
 }
