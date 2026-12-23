@@ -11,7 +11,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class ResultsHeroPlain extends StatelessWidget {
   final bool loading;
 
-  const ResultsHeroPlain({super.key, this.loading = false});
+  /// Le titre de la page ; celui du tableau de bord sans lui.
+  final String? title;
+
+  const ResultsHeroPlain({super.key, this.loading = false, this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +41,7 @@ class ResultsHeroPlain extends StatelessWidget {
           Semantics(
             header: true,
             child: Text(
-              l10n.subMenuDashboard,
+              title ?? l10n.subMenuDashboard,
               style: AppTypography.rdHeroTitleCompact.copyWith(
                 color: AppColors.bleuProfond,
               ),

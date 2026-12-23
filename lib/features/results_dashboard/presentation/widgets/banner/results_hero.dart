@@ -1,16 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/banners/kuba_banner.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/banner/results_hero_frame.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_action.dart';
-import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
-import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
@@ -47,77 +40,37 @@ class ResultsHero extends StatelessWidget {
 
   /// La disposition étroite se mesure sur la fenêtre (spec §04.1).
   static bool isNarrow(BuildContext context) =>
-      MediaQuery.sizeOf(context).width < AppBreakpoints.detailCompactMax;
+      ResultsHeroFrame.isNarrow(context);
 
   @override
   Widget build(BuildContext context) {
-    final narrow = isNarrow(context);
-    final head = _Head(dashboard: dashboard, narrow: narrow);
-    final actions = _actions(context);
-    const gap = SizedBox(height: AppDimensions.rdHeroGap - 1);
-    return EtRiseIn(
-      duration: AppMotion.emphasis,
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          borderRadius: AppRadius.brCard,
-          boxShadow: AppElevation.shadowRaised,
-        ),
-        child: KubaBanner(
-          stripe: false,
-          goldFilet: true,
-          side: narrow ? AppSpacing.lg : AppDimensions.rdSide,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: AppDimensions.rdHeroTop),
-              if (narrow) ...[
-                head,
-                if (actions.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
-                    children: actions,
-                  ),
-                ],
-              ] else
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: head),
-                    const SizedBox(width: AppSpacing.lg),
-                    for (final (i, action) in actions.indexed) ...[
-                      if (i > 0) const SizedBox(width: AppSpacing.sm),
-                      action,
-                    ],
-                  ],
-                ),
-              gap,
-              ResultsHeroFrise(
-                frises: dashboard.ecole?.frises ?? dashboard.frises,
-                // Le temps choisi ne compte que pour les statistiques.
-                selectedKey: tab == ResultsTab.stats
-                    ? dashboard.entete.cibleKey
-                    : null,
-                onPick: onCible,
-              ),
-              gap,
-              ResultsHeroFigures(dashboard: dashboard),
-              gap,
-              ResultsHeroTabs(
-                selected: tab,
-                toComplete: dashboard.ecole?.remplissage == null
-                    ? 0
-                    : dashboard.ecole!.remplissage!.classes -
-                          dashboard.ecole!.remplissage!.ready,
-                short: narrow,
-                onSelected: onTab,
-              ),
-              const SizedBox(height: AppSpacing.xs / 2),
-            ],
-          ),
-        ),
+    final l10n = AppLocalizations.of(context)!;
+    return ResultsHeroFrame(
+      head: ResultsHeroHead(
+        eyebrow: l10n.rdEyebrow(dashboard.entete.anneeScolaire),
+        title: l10n.subMenuDashboard,
+        status: _status(context, l10n),
       ),
+      actions: _actions(context),
+      blocks: [
+        ResultsHeroFrise(
+          frises: dashboard.ecole?.frises ?? dashboard.frises,
+          // Le temps choisi ne compte que pour les statistiques.
+          selectedKey: tab == ResultsTab.stats
+              ? dashboard.entete.cibleKey
+              : null,
+          onPick: onCible,
+        ),
+        ResultsHeroFigures(dashboard: dashboard),
+        ResultsHeroTabs(
+          selected: tab,
+          toComplete: dashboard.ecole?.remplissage == null
+              ? 0
+              : dashboard.ecole!.remplissage!.classes -
+                    dashboard.ecole!.remplissage!.ready,
+          onSelected: onTab,
+        ),
+      ],
     );
   }
 
@@ -152,49 +105,6 @@ class ResultsHero extends StatelessWidget {
           onPressed: onClose,
         ),
     ];
-  }
-}
-
-class _Head extends StatelessWidget {
-  final ResultsDashboard dashboard;
-  final bool narrow;
-
-  const _Head({required this.dashboard, required this.narrow});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final header = dashboard.entete;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          l10n.rdEyebrow(header.anneeScolaire),
-          style: AppTypography.resultsBannerControl.copyWith(
-            color: AppColors.orDoux,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.subMenuDashboard,
-            style:
-                (narrow
-                        ? AppTypography.rdHeroTitleCompact
-                        : AppTypography.rdHeroTitle)
-                    .copyWith(color: AppColors.kubaBannerOn),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          _status(context, l10n),
-          style: AppTypography.resultsBannerText.copyWith(
-            color: AppColors.kubaBannerOnMuted,
-          ),
-        ),
-      ],
-    );
   }
 
   String _status(BuildContext context, AppLocalizations l10n) {
