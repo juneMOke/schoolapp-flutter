@@ -13,6 +13,8 @@ class ClassResultsErrorState extends StatelessWidget {
 
   final Failure failure;
   final VoidCallback? onRetry;
+  final VoidCallback? onReconnect;
+  final VoidCallback? onContactAdmin;
 
   /// La fiche : un 404 dit que l'élève n'est plus dans la classe.
   final bool sheet;
@@ -21,6 +23,8 @@ class ClassResultsErrorState extends StatelessWidget {
     super.key,
     required this.failure,
     this.onRetry,
+    this.onReconnect,
+    this.onContactAdmin,
     this.sheet = false,
   });
 
@@ -43,6 +47,11 @@ class ClassResultsErrorState extends StatelessWidget {
         fullWidthCard: true,
       );
     }
-    return ResultsDashboardErrorState(failure: failure, onRetry: onRetry);
+    return ResultsDashboardErrorState(
+      failure: failure,
+      onRetry: onRetry,
+      onReconnect: onReconnect,
+      onContactAdmin: onContactAdmin,
+    );
   }
 }

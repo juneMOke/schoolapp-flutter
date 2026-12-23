@@ -13,20 +13,19 @@ class ClassResultsSparkline extends StatelessWidget {
 
   /// Change à chaque réponse : la courbe se retrace.
   final Object? replayKey;
+  final double width;
 
   const ClassResultsSparkline({
     super.key,
     required this.values,
     required this.seuil,
     this.replayKey,
+    this.width = AppDimensions.rclSparkWidth,
   });
 
   @override
   Widget build(BuildContext context) {
-    final size = const Size(
-      AppDimensions.rclSparkWidth,
-      AppDimensions.rclSparkHeight,
-    );
+    final size = Size(width, AppDimensions.rclSparkHeight);
     if (!resultsMotion(context)) {
       return CustomPaint(size: size, painter: _Painter(values, seuil, 1));
     }
@@ -62,13 +61,16 @@ class _Painter extends CustomPainter {
         half,
       );
     }
-    final step = values.length == 1 ? 0.0 : size.width / (values.length - 1);
-    final shown = (values.length * progress).ceil();
+    // Les étapes à venir ne laissent pas de vide à droite.
+    final count = values.lastIndexWhere((v) => v != null) + 1;
+    final step = count <= 1 ? 0.0 : size.width / (count - 1);
+    final shown = (count * progress).ceil();
     final line = Paint()
       ..color = AppColors.vertSavane
       ..strokeWidth = AppDimensions.rtbChartLineParent
       ..style = PaintingStyle.stroke;
-    final dot = Paint()..color = AppColors.vertSavane;
+    final hole = Paint()..color = AppColors.surfaceRaised;
+    final points = <Offset>[];
     Offset? previous;
     for (var i = 0; i < shown; i++) {
       final v = values[i];
@@ -76,13 +78,16 @@ class _Painter extends CustomPainter {
         previous = null;
         continue;
       }
-      final point = Offset(
-        values.length == 1 ? size.width / 2 : i * step,
-        y(v),
-      );
+      final point = Offset(count == 1 ? size.width / 2 : i * step, y(v));
       if (previous != null) canvas.drawLine(previous, point, line);
-      canvas.drawCircle(point, AppDimensions.rclSparkDot, dot);
+      points.add(point);
       previous = point;
+    }
+    // Des points creux, par-dessus le trait.
+    for (final point in points) {
+      canvas
+        ..drawCircle(point, AppDimensions.rclSparkDot, hole)
+        ..drawCircle(point, AppDimensions.rclSparkDot, line);
     }
   }
 

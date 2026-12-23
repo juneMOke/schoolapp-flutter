@@ -31733,15 +31733,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rclEyebrow => 'Résultats';
-
-  @override
   String get rclTitle => 'Résultats par classe';
-
-  @override
-  String rclSubtitle(String annee, String date, int seuil) {
-    return 'Année scolaire $annee · au $date · consultation · seuil de réussite $seuil %';
-  }
 
   @override
   String get rclPickCycle => 'Cycle';
@@ -31763,30 +31755,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String rclHeaderTitle(String classe, String cible) {
     return 'Classe $classe · $cible';
   }
-
-  @override
-  String rclHeaderSubtitle(String niveau, int effectif, int classes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      effectif,
-      locale: localeName,
-      other: '$effectif élèves',
-      one: '1 élève',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      classes,
-      locale: localeName,
-      other: '$classes classés',
-      one: '1 classé',
-      zero: 'aucun classé',
-    );
-    return '$niveau · $_temp0 · $_temp1';
-  }
-
-  @override
-  String get rclBadgeProvisional => 'Résultats provisoires';
-
-  @override
-  String get rclBadgeFinal => 'Résultats définitifs';
 
   @override
   String get rclProvisionalTitle => 'Provisoire.';
@@ -31833,128 +31801,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclFigurePassRate => 'Taux de réussite';
 
   @override
-  String rclFigurePassSplit(int reussites, int echecs) {
-    return '$reussites réussites · $echecs échecs';
-  }
-
-  @override
   String get rclFigureRanked => 'Élèves classés';
-
-  @override
-  String rclFigureOutOf(int effectif) {
-    return '/ $effectif';
-  }
-
-  @override
-  String rclFigureUnranked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count non classés (aucune note)',
-      one: '1 non classé (aucune note)',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rclFigureAllRanked => 'Tous classés';
 
   @override
   String get rclFigureLevelPlace => 'Place dans le niveau';
 
   @override
-  String rclFigureLevelOutOf(int classes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      classes,
-      locale: localeName,
-      other: '/ $classes classes',
-      one: '/ 1 classe',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rclFigureLevelAverage(String value) {
-    return 'Niveau : $value %';
-  }
-
-  @override
-  String get rclFigureLevelAlone => 'Seule classe classée du niveau';
-
-  @override
   String get rclExAequo => 'ex æquo';
-
-  @override
-  String get rclDistributionTitle => 'Répartition des moyennes';
-
-  @override
-  String get rclDistributionHint =>
-      'Cliquez une barre pour filtrer le classement';
-
-  @override
-  String get rclLandmarksTitle => 'Repères';
-
-  @override
-  String get rclLandmarkBest => 'Meilleure moyenne';
-
-  @override
-  String get rclLandmarkLowest => 'Moyenne la plus basse';
-
-  @override
-  String rclLandmarkRise(String etape) {
-    return 'Plus forte progression vs $etape';
-  }
-
-  @override
-  String rclLandmarkDrop(String etape) {
-    return 'Plus forte baisse vs $etape';
-  }
-
-  @override
-  String get rclLandmarkBestCourse => 'Cours le mieux réussi';
-
-  @override
-  String get rclLandmarkWeakCourse => 'Cours le plus faible';
-
-  @override
-  String rclUnderHalf(int count) {
-    return '$count sous la moitié';
-  }
 
   @override
   String get rclTabRanking => 'Classement';
 
   @override
   String get rclTabCourses => 'Par cours';
-
-  @override
-  String rclFilterAll(int count) {
-    return 'Tous $count';
-  }
-
-  @override
-  String rclFilterPass(int count) {
-    return 'Réussite $count';
-  }
-
-  @override
-  String rclFilterFail(int count) {
-    return 'Échec $count';
-  }
-
-  @override
-  String rclFilterUnranked(int count) {
-    return 'Non classés $count';
-  }
-
-  @override
-  String get rclGenderAll => 'Tous';
-
-  @override
-  String get rclGenderGirls => 'Filles';
-
-  @override
-  String get rclGenderBoys => 'Garçons';
 
   @override
   String get rclGirl => 'Fille';
@@ -31966,82 +31825,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclSearchInClass => 'Chercher dans la classe';
 
   @override
-  String rclStudentsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves',
-      one: '1 élève',
-      zero: 'Aucun élève',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rclBucketChip(String tranche) {
-    return 'Moyenne $tranche %';
-  }
-
-  @override
-  String get rclClearFilters => 'Retirer les filtres';
-
-  @override
-  String get rclNoMatchTitle => 'Aucun élève ne correspond';
-
-  @override
-  String get rclNoMatchMessage =>
-      'Aucun élève de la classe ne répond à ces filtres.';
-
-  @override
-  String get rclColPlace => '#';
-
-  @override
   String get rclColStudent => 'Élève';
 
   @override
   String get rclColAverage => 'Moyenne';
 
   @override
-  String get rclColCourse => 'Cours';
-
-  @override
-  String get rclColPath => 'Parcours';
-
-  @override
   String get rclUnranked => 'Non classé';
-
-  @override
-  String get rclUnrankedShort => 'NC';
-
-  @override
-  String rclPlaceOutOf(int place, int count) {
-    return '${place}e sur $count';
-  }
-
-  @override
-  String rclPlacesGained(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '+$count places',
-      one: '+1 place',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rclPlacesLost(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '−$count places',
-      one: '−1 place',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rclClassAverageRow => 'Moyenne de la classe';
 
   @override
   String get rclMentionPassable => 'Passable';
@@ -32066,14 +31856,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vérifiez la classe choisie ou la composition des classes.';
 
   @override
-  String get rclNoNotesTitle => 'Aucune note pour cette étape';
-
-  @override
-  String rclNoNotesMessage(String selection, String classe) {
-    return 'Aucune note n\'a encore été saisie pour $selection dans la classe $classe.';
-  }
-
-  @override
   String get rclNoCourseTitle => 'Aucun cours au barème';
 
   @override
@@ -32086,9 +31868,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rclFinderLabel => 'Retrouver un élève de l\'école';
-
-  @override
-  String get rclFinderHint => 'Nom, post-nom ou prénom';
 
   @override
   String get rclFinderTooShort => 'Tapez au moins 2 lettres';
@@ -32111,9 +31890,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclPrintRanking => 'Imprimer';
 
   @override
-  String get rclExportExcel => 'Excel';
-
-  @override
   String rclRankingDocTitle(String classe, String cible) {
     return 'Classement · $classe · $cible';
   }
@@ -32125,12 +31901,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String rclRankingReferenceNumber(String number) {
     return 'Classement n° $number';
   }
-
-  @override
-  String get rclOnlineOnly => 'Disponible en ligne seulement';
-
-  @override
-  String get rclOpenClassDetail => 'Détail de la classe';
 
   @override
   String rclSheetBack(String classe) {
@@ -32149,67 +31919,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclSheetNext => 'Élève suivant';
 
   @override
-  String rclSheetSubtitle(String classe, String niveau) {
-    return '$classe · $niveau';
-  }
-
-  @override
   String get rclSheetBulletin => 'Bulletin';
 
   @override
   String get rclSheetEvolution => 'Feuille d\'évolution';
 
   @override
-  String get rclSheetCorrect => 'Corriger dans la Saisie';
-
-  @override
-  String rclSheetAverage(String cible) {
-    return 'Moyenne · $cible';
-  }
-
-  @override
-  String get rclSheetPlace => 'Rang';
-
-  @override
   String get rclSheetGap => 'Écart à la classe';
-
-  @override
-  String get rclSheetMention => 'Mention';
-
-  @override
-  String get rclSheetNoMention => 'Aucune';
-
-  @override
-  String get rclSheetProgress => 'Progression par période';
-
-  @override
-  String get rclSheetClassLine => 'Moyenne de la classe';
-
-  @override
-  String get rclSheetStrengths => 'Points forts';
-
-  @override
-  String get rclSheetToImprove => 'À renforcer';
-
-  @override
-  String get rclSheetNothing => 'Rien à signaler';
-
-  @override
-  String get rclSheetDetail => 'Détail par cours';
-
-  @override
-  String get rclSheetClass => 'Classe';
-
-  @override
-  String get rclSheetStudent => 'Élève';
-
-  @override
-  String get rclSheetUnrankedTitle => 'Élève non classé';
-
-  @override
-  String rclSheetUnrankedMessage(String cible) {
-    return 'Aucune note n\'a été saisie pour cet élève ($cible). Il n\'entre pas dans le classement ni dans les moyennes de la classe.';
-  }
 
   @override
   String get rclSheetNotInClass => 'Cet élève n\'est plus dans cette classe.';
@@ -32242,52 +31958,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclDocumentOffline => 'Les documents se préparent en ligne.';
 
   @override
-  String rclPlaceShort(int place) {
-    return '${place}e';
-  }
-
-  @override
   String rclPercent(String value) {
     return '$value %';
-  }
-
-  @override
-  String rclOutOf(int count) {
-    return 'sur $count';
   }
 
   @override
   String get rclProvisionalClose => 'Moyennes et rangs peuvent encore bouger.';
 
   @override
-  String rclThreshold(int seuil) {
-    return 'seuil $seuil %';
-  }
-
-  @override
-  String get rclVsLevelWord => 'niveau';
-
-  @override
-  String get rclAverageProvisional => 'provisoire';
-
-  @override
-  String get rclAverageFinal => 'définitive';
-
-  @override
-  String get rclStudentsTitle => 'Élèves de la classe';
-
-  @override
-  String rclStudentsSubtitle(String vue, String cible) {
-    return '$vue · $cible';
-  }
-
-  @override
   String get rclColExam => 'Examen';
-
-  @override
-  String rclColExamCount(int saisis, int total) {
-    return '$saisis/$total cours';
-  }
 
   @override
   String get rclColExamShort => 'Ex.';
@@ -32296,79 +31975,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclColEvolution => 'Évolution';
 
   @override
-  String get rclSameRank => '= rang';
-
-  @override
-  String rclPlaces(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count places',
-      one: '1 place',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rclListFooter =>
-      'Cliquez un élève pour ouvrir sa fiche. Non classés : aucune note saisie, placés en fin de liste.';
-
-  @override
-  String get rclHeatAverageHint => 'et élèves sous la moitié';
-
-  @override
-  String rclUnder50(int count) {
-    return '$count sous 50';
-  }
-
-  @override
-  String get rclNoneUnder => 'aucun';
-
-  @override
-  String get rclHeatLegend => 'Couleurs :';
-
-  @override
   String get rclOpenEntryFull => 'Ouvrir la saisie des notes';
-
-  @override
-  String get rclSheetEyebrow => 'Fiche de l\'élève';
-
-  @override
-  String get rclSheetBulletinHint => 'Le bulletin officiel de l\'élève';
-
-  @override
-  String get rclSheetEvolutionHint => 'Période par période, cours par cours';
-
-  @override
-  String get rclSheetCorrectHint => 'L\'étape est encore ouverte';
-
-  @override
-  String rclSheetClassAverage(String value) {
-    return 'moyenne de la classe $value %';
-  }
-
-  @override
-  String get rclSheetEvolutionFigure => 'Évolution';
-
-  @override
-  String rclSheetVersus(String etape) {
-    return 'par rapport à $etape';
-  }
-
-  @override
-  String get rclSheetFirstStep => 'première étape';
-
-  @override
-  String get rclSheetProgressHint =>
-      'Barres : l\'élève · trait : la moyenne de la classe';
-
-  @override
-  String rclSheetDetailHint(String cible) {
-    return '$cible · points obtenus sur le maximum';
-  }
-
-  @override
-  String get rclSheetKeysHint => '← → élève précédent / suivant';
 
   @override
   String rclWholeOf(String libelle) {
@@ -38134,4 +37741,343 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rdNoClassText =>
       'Aucune classe dans ce périmètre pour cette période.';
+
+  @override
+  String rcvEyebrow(String niveau) {
+    return 'Résultats par classe · $niveau';
+  }
+
+  @override
+  String rcvStatus(
+    int effectif,
+    int classes,
+    String date,
+    int seuil,
+    String etat,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      effectif,
+      locale: localeName,
+      other: '$effectif élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classés',
+      one: '1 classé',
+      zero: '0 classé',
+    );
+    return '$_temp0 · $_temp1 · au $date · seuil de réussite $seuil % · $etat';
+  }
+
+  @override
+  String get rcvProvisional => 'résultats provisoires';
+
+  @override
+  String get rcvFinal => 'résultats définitifs';
+
+  @override
+  String get rcvExport => 'Exporter';
+
+  @override
+  String rcvPlaceUnit(int place, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      place,
+      locale: localeName,
+      other: 'e',
+      one: 'er',
+    );
+    return '$_temp0 / $classes';
+  }
+
+  @override
+  String rcvLevelAverage(String value) {
+    return 'niveau : $value %';
+  }
+
+  @override
+  String rcvLevelGap(String value, String delta) {
+    return 'niveau : $value % · classe $delta pts';
+  }
+
+  @override
+  String get rcvLevelAlone => 'seule classe classée du niveau';
+
+  @override
+  String rcvTied(String detail) {
+    return 'ex æquo · $detail';
+  }
+
+  @override
+  String rcvNoNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sans note',
+      zero: 'tous classés',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rcvTabs => 'Vues de la classe';
+
+  @override
+  String rcvExamPartial(int saisis, int total) {
+    return 'L’examen n’est saisi que pour $saisis cours sur $total : les autres cours comptent sur leurs périodes seulement.';
+  }
+
+  @override
+  String rcvOngoing(String libelle) {
+    return 'Provisoire. $libelle : saisie en cours, rangs et moyennes bougeront jusqu’à la clôture.';
+  }
+
+  @override
+  String get rcvProvisionalPlain =>
+      'Provisoire. Rangs et moyennes bougeront jusqu’à la clôture.';
+
+  @override
+  String get rcvSeeFilling => 'Voir le remplissage';
+
+  @override
+  String get rcvRise => 'Plus forte progression';
+
+  @override
+  String get rcvDrop => 'Plus forte baisse';
+
+  @override
+  String get rcvNear => 'Plus proche du seuil';
+
+  @override
+  String rcvSince(String code) {
+    return 'depuis $code';
+  }
+
+  @override
+  String rcvToPass(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'à $count pts de la réussite',
+      one: 'à 1 pt de la réussite',
+      zero: 'à moins d’un pt de la réussite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rcvNoComparison => 'Pas de comparaison';
+
+  @override
+  String get rcvNoComparisonYear => 'Pas de comparaison pour l’année';
+
+  @override
+  String get rcvFirstStep => 'Première période de l’année';
+
+  @override
+  String get rcvYearWhole => 'Les périodes se comparent entre elles';
+
+  @override
+  String get rcvNoRise => 'Aucune progression';
+
+  @override
+  String rcvNobodyRises(String code) {
+    return 'Personne ne progresse depuis $code';
+  }
+
+  @override
+  String get rcvNoDrop => 'Aucune baisse';
+
+  @override
+  String rcvNobodyDrops(String code) {
+    return 'Personne ne baisse depuis $code';
+  }
+
+  @override
+  String get rcvNoneUnder => 'Personne sous le seuil';
+
+  @override
+  String get rcvAllPass => 'Tous les élèves classés réussissent';
+
+  @override
+  String get rcvFilterAll => 'Tous';
+
+  @override
+  String get rcvFilterSupport => 'À accompagner';
+
+  @override
+  String get rcvFilterRising => 'En progrès';
+
+  @override
+  String get rcvFilterFalling => 'En baisse';
+
+  @override
+  String get rcvFilterUnranked => 'Non classés';
+
+  @override
+  String get rcvNoMatch => 'Aucun élève ne correspond.';
+
+  @override
+  String get rcvColRank => 'Rang';
+
+  @override
+  String get rcvColExam => 'Exam.';
+
+  @override
+  String get rcvColDetail => 'Détail';
+
+  @override
+  String get rcvUnranked => 'Non classé · aucune note';
+
+  @override
+  String rcvFootMoves(String code, int seuil) {
+    return '▲▼ places gagnées ou perdues depuis $code. Le trait dans la barre marque le seuil de $seuil %. L’œil ouvre le détail de l’élève.';
+  }
+
+  @override
+  String rcvFoot(int seuil) {
+    return 'Le trait dans la barre marque le seuil de $seuil %. L’œil ouvre le détail de l’élève.';
+  }
+
+  @override
+  String rcvRowRanked(String student, int place, int count, String value) {
+    return '$student, $place sur $count, $value %';
+  }
+
+  @override
+  String rcvRowUnranked(String student) {
+    return '$student, non classé';
+  }
+
+  @override
+  String rcvRanksUpdated(String cible) {
+    return 'Rangs mis à jour : $cible';
+  }
+
+  @override
+  String get rcvEmptyTitle => 'Aucun résultat pour cette classe';
+
+  @override
+  String rcvEmptyText(String temps) {
+    return 'Aucune note n’a encore été saisie pour $temps dans cette classe.';
+  }
+
+  @override
+  String rcvCoursesTitle(String classe) {
+    return 'Où la $classe est forte, où elle décroche';
+  }
+
+  @override
+  String get rcvCoursesText =>
+      'Moyenne de la classe par cours, comparée au niveau (trait). Touchez un cours pour voir ses élèves.';
+
+  @override
+  String get rcvWeakestFirst => 'Du plus faible';
+
+  @override
+  String get rcvReportOrder => 'Ordre du bulletin';
+
+  @override
+  String rcvVsLevel(String delta) {
+    return '$delta pts vs niveau';
+  }
+
+  @override
+  String rcvVsLevelShort(String delta) {
+    return '$delta vs niveau';
+  }
+
+  @override
+  String rcvUnderHalf(int count, int seuil) {
+    return '$count sous $seuil %';
+  }
+
+  @override
+  String rcvPassRate(String value) {
+    return '$value % de réussite';
+  }
+
+  @override
+  String get rcvNoTeacher => 'Enseignant non affecté';
+
+  @override
+  String get rcvCourseEmpty => 'Aucune note dans ce cours.';
+
+  @override
+  String get rcvHeatTitle => 'Carte de chaleur élèves × cours';
+
+  @override
+  String rcvHeatText(int seuil) {
+    return 'Rouge : sous $seuil %. Survolez pour suivre une ligne et une colonne, touchez un nom pour ouvrir la fiche.';
+  }
+
+  @override
+  String rcvHeatTextTouch(int seuil) {
+    return 'Rouge : sous $seuil %. Touchez une case pour la lire, un nom pour ouvrir la fiche.';
+  }
+
+  @override
+  String get rcvColAverage => 'Moy.';
+
+  @override
+  String rcvSheetEyebrow(String classe, String temps) {
+    return 'Classe $classe · $temps';
+  }
+
+  @override
+  String rcvSheetRank(int place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      place,
+      locale: localeName,
+      other: '${place}e',
+      one: '1er',
+    );
+    return '$_temp0 sur $count';
+  }
+
+  @override
+  String rcvSheetMove(int delta, String code) {
+    String _temp0 = intl.Intl.pluralLogic(
+      delta,
+      locale: localeName,
+      other: '$delta places depuis $code',
+      one: '1 place depuis $code',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rcvSheetAverage => 'Moyenne';
+
+  @override
+  String rcvSheetSince(String code) {
+    return 'Depuis $code';
+  }
+
+  @override
+  String get rcvSheetPeriods => 'Par période';
+
+  @override
+  String get rcvSheetPeriodsHint => 'barre : l’élève · trait : la classe';
+
+  @override
+  String get rcvSheetStrong => 'Points forts';
+
+  @override
+  String get rcvSheetWeak => 'À travailler';
+
+  @override
+  String get rcvSheetCourses => 'Tous les cours';
+
+  @override
+  String get rcvSheetCoursesHint => 'trait : moyenne de la classe';
+
+  @override
+  String get rcvSheetEvolution => 'Évolution';
+
+  @override
+  String get rcvSheetUnranked =>
+      'Aucune note pour cet élève : il n’est pas classé.';
 }

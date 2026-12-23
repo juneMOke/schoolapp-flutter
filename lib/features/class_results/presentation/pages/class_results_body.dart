@@ -1,12 +1,18 @@
 import 'dart:async';
 
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_text.dart';
+import 'package:school_app_flutter/features/class_results/presentation/widgets/class_results_content.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/banner/results_hero_plain.dart';
+import 'package:school_app_flutter/features/class_results/presentation/widgets/banner/class_hero.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_offline_note.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
@@ -17,12 +23,7 @@ import 'package:school_app_flutter/features/class_results/presentation/bloc/clas
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_sheet_cubit.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_view_cubit.dart';
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_filters.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/class_results_class_view.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_actions.dart';
-import 'package:school_app_flutter/core/components/results/results_picker_layout.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_pickers.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/header/student_finder_field.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_results_sheet_view.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/states/class_results_error_state.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_state.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
@@ -33,10 +34,13 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/widge
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
-/// Le corps : la classe, ou la fiche d'un élève (page à part, C19). Tient
-/// les gestes qui changent la question (classe, cible, élève).
+/// Le corps de la page. Tient les gestes qui changent la question (classe,
+/// temps, élève).
 class ClassResultsBody extends StatefulWidget {
-  const ClassResultsBody({super.key});
+  /// « Contacter l'administrateur » (accès refusé).
+  final VoidCallback onContactAdmin;
+
+  const ClassResultsBody({super.key, required this.onContactAdmin});
 
   @override
   State<ClassResultsBody> createState() => _ClassResultsBodyState();
@@ -73,12 +77,6 @@ class _ClassResultsBodyState extends State<ClassResultsBody> {
     final year = state.academicYearId;
     final room = state.classroomId;
     if (year == null || room == null) return;
-    // « Non classés » ne survit pas au changement d'étape : la nouvelle
-    // peut n'en avoir aucun, et le filtre deviendrait invisible.
-    final view = context.read<ClassResultsViewCubit>();
-    if (view.state.outcome == ClassResultsOutcome.unranked) {
-      view.outcome(ClassResultsOutcome.all);
-    }
     unawaited(context.read<ClassResultsCubit>().load(year, room, key));
   }
 
@@ -113,130 +111,147 @@ class _ClassResultsBodyState extends State<ClassResultsBody> {
     });
   }
 
+  void _openFilling() => context.go(
+    AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsTableauId),
+  );
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      BlocBuilder<ClassroomOfflineBloc, ClassroomOfflineState>(
+        buildWhen: (p, c) =>
+            p.classrooms != c.classrooms ||
+            p.classroomsStatus != c.classroomsStatus,
+        builder: (context, rooms) {
+          final year = context.watch<AcademicYearContextBloc>().state.context;
+          final catalog = ResultsScopeCatalog.of(year, rooms.classrooms);
+          _defaultClassroom(catalog);
+          return BlocBuilder<ClassResultsCubit, ClassResultsState>(
+            builder: (context, state) => state.classroomId == null
+                ? _withoutClass(context, rooms, catalog, year?.academicYear.id)
+                : _page(context, state, catalog),
+          );
+        },
+      );
+
+  /// Les classes de l'appareil ne sont pas là : illisibles, une erreur qu'on
+  /// relance ; aucune, on le dit ; sinon elles arrivent.
+  Widget _withoutClass(
+    BuildContext context,
+    ClassroomOfflineState rooms,
+    ResultsScopeCatalog catalog,
+    String? yearId,
+  ) {
     final l10n = AppLocalizations.of(context)!;
-    final canSeeClasses = PermissionGate.allowsAccess(
-      context,
-      const ModuleAccess([Perm.classroomRead]),
-    );
-    final canEnter = PermissionGate.allowsAccess(
-      context,
-      const ModuleAccess([Perm.academicsGradeEnter]),
-    );
-    return BlocBuilder<ClassroomOfflineBloc, ClassroomOfflineState>(
-      buildWhen: (p, c) =>
-          p.classrooms != c.classrooms ||
-          p.classroomsStatus != c.classroomsStatus,
-      builder: (context, rooms) {
-        final year = context.watch<AcademicYearContextBloc>().state.context;
-        final catalog = ResultsScopeCatalog.of(year, rooms.classrooms);
-        _defaultClassroom(catalog);
-        return BlocBuilder<ClassResultsSheetCubit, ClassResultsSheetState>(
-          buildWhen: (p, c) => (p.question == null) != (c.question == null),
-          builder: (context, sheet) =>
-              BlocBuilder<ClassResultsCubit, ClassResultsState>(
-                builder: (context, state) {
-                  final results = state.results;
-                  if (state.classroomId == null) {
-                    // Les classes de l'appareil illisibles : une erreur
-                    // qu'on relance, jamais un squelette sans fin.
-                    if (rooms.classroomsStatus == ClassroomStatus.failure) {
-                      return ClassResultsErrorState(
-                        failure: const StorageFailure(),
-                        onRetry: () {
-                          final yearId = year?.academicYear.id;
-                          if (yearId == null) return;
-                          context.read<ClassroomOfflineBloc>().add(
-                            OfflineClassroomsRequested(academicYearId: yearId),
-                          );
-                        },
-                      );
-                    }
-                    if (rooms.classroomsStatus == ClassroomStatus.success &&
-                        catalog.classrooms.isEmpty) {
-                      return EteeloEmptyResult(
-                        medallionIcon: Icons.class_outlined,
-                        label: l10n.rclChooseClassTitle,
-                        description: l10n.rclChooseClassMessage,
-                        fullWidthCard: true,
-                      );
-                    }
-                    return const ResultsDashboardSkeleton();
-                  }
-                  if (results == null) {
-                    if (state.status == ClassResultsStatus.failure) {
-                      // Les listes restent au-dessus de l'erreur : une classe
-                      // sans grille (NO_COURSE) ou disparue (404) ne bloque
-                      // jamais le choix d'une autre.
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Container(
-                            decoration: ResultsPanel.decoration(
-                              radius: AppDimensions.rtbBannerRadius,
-                            ),
-                            padding: const EdgeInsets.all(
-                              AppDimensions.spacingM,
-                            ),
-                            child: ResultsPickerRow(
-                              pickers: ClassResultsScopePickers.of(
-                                context,
-                                catalog: catalog,
-                                classroomId: state.classroomId,
-                                onClassroom: _classroom,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: AppDimensions.spacingM),
-                          ClassResultsErrorState(
-                            failure: state.failure!,
-                            onRetry: context.read<ClassResultsCubit>().retry,
-                          ),
-                        ],
-                      );
-                    }
-                    return const ResultsDashboardSkeleton();
-                  }
-                  if (sheet.question != null) {
-                    return ClassResultsSheetView(
-                      results: results,
-                      onCible: _cible,
-                      onStudent: _student,
-                      onOpenEntry: canEnter ? _openEntry : null,
-                    );
-                  }
-                  return BlocBuilder<
-                    ClassResultsViewCubit,
-                    ClassResultsFilters
-                  >(
-                    builder: (context, filters) => ClassResultsClassView(
-                      results: results,
-                      filters: filters,
-                      view: context.read<ClassResultsViewCubit>(),
-                      generation: state.generation,
-                      scopePickers: ClassResultsScopePickers.of(
-                        context,
-                        catalog: catalog,
-                        classroomId: state.classroomId,
-                        onClassroom: _classroom,
-                      ),
-                      finder: StudentFinderField(
-                        academicYearId: state.academicYearId,
-                        catalog: catalog,
-                        allowed: canSeeClasses,
-                        onPick: _pick,
-                      ),
-                      actions: ClassResultsActions(results: results),
-                      onCible: _cible,
-                      onStudent: _student,
-                      onOpenEntry: canEnter ? _openEntry : null,
-                    ),
-                  );
-                },
+    if (rooms.classroomsStatus == ClassroomStatus.failure) {
+      return ClassResultsErrorState(
+        failure: const StorageFailure(),
+        onRetry: () {
+          if (yearId == null) return;
+          context.read<ClassroomOfflineBloc>().add(
+            OfflineClassroomsRequested(academicYearId: yearId),
+          );
+        },
+      );
+    }
+    if (rooms.classroomsStatus == ClassroomStatus.success &&
+        catalog.classrooms.isEmpty) {
+      return EteeloEmptyResult(
+        medallionIcon: Icons.class_outlined,
+        label: l10n.rclChooseClassTitle,
+        description: l10n.rclChooseClassMessage,
+        fullWidthCard: true,
+      );
+    }
+    return const ResultsDashboardSkeleton();
+  }
+
+  Widget _page(
+    BuildContext context,
+    ClassResultsState state,
+    ResultsScopeCatalog catalog,
+  ) {
+    final results = state.results;
+    final failure = results == null ? state.failure : null;
+    const gap = SizedBox(height: AppDimensions.rdHeroGap);
+    // Un droit manquant ou une panne : le titre seul (maquette). Partout
+    // ailleurs, le bandeau reste : une classe sans barème ou disparue ne
+    // bloque jamais le choix d'une autre.
+    final plain = switch (failure) {
+      UnauthorizedFailure() ||
+      InvalidCredentialsFailure() ||
+      ServerFailure() => true,
+      _ => false,
+    };
+    if (failure != null && plain) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ResultsHeroPlain(title: AppLocalizations.of(context)!.rclTitle),
+          gap,
+          _error(context, failure),
+        ],
+      );
+    }
+    return ResultsBoardText(
+      child: BlocBuilder<ClassResultsViewCubit, ClassResultsFilters>(
+        builder: (context, filters) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (results?.cachedAt case final at?) ...[
+              ResultsOfflineNote(at: at),
+              const SizedBox(height: AppDimensions.rdTilePad),
+            ],
+            ClassHero(
+              results: results,
+              catalog: catalog,
+              classroomId: state.classroomId!,
+              finder: StudentFinderField(
+                academicYearId: state.academicYearId,
+                catalog: catalog,
+                allowed: PermissionGate.allowsAccess(
+                  context,
+                  const ModuleAccess([Perm.classroomRead]),
+                ),
+                onPick: _pick,
               ),
-        );
-      },
+              tab: filters.tab,
+              onTab: context.read<ClassResultsViewCubit>().tab,
+              onClassroom: _classroom,
+              onCible: _cible,
+            ),
+            gap,
+            if (failure != null)
+              _error(context, failure)
+            else if (results == null)
+              const ClassResultsLoading()
+            else
+              ClassResultsContent(
+                results: results,
+                filters: filters,
+                generation: state.generation,
+                onStudent: _student,
+                onEntry: _allowed(context, Perm.academicsGradeEnter)
+                    ? _openEntry
+                    : null,
+                onFilling: _allowed(context, Perm.academicsStatsRead)
+                    ? _openFilling
+                    : null,
+              ),
+          ],
+        ),
+      ),
     );
   }
+
+  static bool _allowed(BuildContext context, Perm perm) =>
+      PermissionGate.allowsAccess(context, ModuleAccess([perm]));
+
+  Widget _error(BuildContext context, Failure failure) =>
+      ClassResultsErrorState(
+        failure: failure,
+        onRetry: () => unawaited(context.read<ClassResultsCubit>().retry()),
+        onReconnect: () =>
+            context.read<AuthBloc>().add(const AuthLogoutRequested()),
+        onContactAdmin: widget.onContactAdmin,
+      );
 }

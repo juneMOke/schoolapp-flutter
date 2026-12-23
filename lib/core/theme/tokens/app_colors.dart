@@ -1649,4 +1649,15 @@ class AppColors {
   static const rdFriseSelectedVeil = Color(0x29D9A24E);
   static const rdFriseShadow = Color(0x59D9A24E);
   static const rdBadgeSoft = Color(0xFFFBEAE7);
+
+  // Résultats par classe v2 (maquette).
+  static const rcvThresholdTick = Color(0x400A2233);
+  static const rcvHeadDark = Color(0xFF9C4A22);
+  static const rcvHeatBand = Color(0xFFF1F6FA);
+  static const rcvMentionVeil = Color(0x4DD9A24E);
+  static const rcvMentionInk = Color(0xFFF6D59A);
+  static const rcvUnderWash = Color(0xFFFFFBFA);
+  static const rcvRiseWash = Color(0xFFE4F2E9);
+  static const rcvDropWash = Color(0xFFFBE5E1);
+  static const rcvNearWash = Color(0xFFF9ECD2);
 }

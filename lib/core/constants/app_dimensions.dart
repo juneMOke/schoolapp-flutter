@@ -2532,7 +2532,6 @@ class AppDimensions {
   // ── Résultats par classe (spec rcl v1) ──
   static const rclRankBadge = 30.0;
   static const rclAvatar = 36.0;
-  static const rclRowMinHeight = 64.0;
   static const rclPlaceColumn = 52.0;
   static const rclStudentColumnMin = 200.0;
 
@@ -2586,40 +2585,17 @@ class AppDimensions {
   static const rplCeremonyRise = 18.0;
   static const rplCeremonyRiseScale = 0.94;
   static const rplCeremonyGlowBlur = 28.0;
-  static const rclScoreColumn = 84.0;
-  static const rclAverageColumn = 120.0;
-  static const rclAverageBarWidth = 64.0;
-  static const rclAverageBar = 4.0;
   static const rclSparkWidth = 64.0;
   static const rclSparkHeight = 18.0;
   static const rclSparkDot = 2.5;
-  static const rclEvolutionColumn = 150.0;
-  static const rclHeatNameColumn = 230.0;
 
   /// Part de la largeur laissée aux noms de la vue Par cours au téléphone.
   /// Le panneau de « Retrouver un élève », plus large que le champ.
   static const rclFinderPanelWidth = 420.0;
 
-  /// Le chevron d'un repère.
-  static const rclLandmarkChevron = 18.0;
-
-  static const rclHeatNameShareCompact = 0.42;
-  static const rclHeatCellWidth = 76.0;
-  static const rclHeatCellHeight = 32.0;
-  static const rclHeatCellRadius = 8.0;
   static const rclHeatHoverScale = 1.06;
-  static const rclFinderWidth = 300.0;
   static const rclFinderPanelMaxHeight = 420.0;
-  static const rclLandmarkIcon = 36.0;
-  static const rclSheetAvatar = 64.0;
-  static const rclSheetRank = 52.0;
-  static const rclProgressHeight = 140.0;
-  static const rclProgressBarWidth = 56.0;
   static const rclProgressLine = 2.0;
-  static const rclStrengthBar = 6.0;
-  static const rclStrengthLabelWidth = 140.0;
-  static const rclDocButtonMinWidth = 220.0;
-  static const rclCardChipRadius = 8.0;
 
   /// Le repère de la moitié sur une jauge : largeur et débord.
   static const rtbGaugeMarker = 1.5;
@@ -3552,4 +3528,49 @@ class AppDimensions {
   static const double rdReopenDialog = 520.0;
   static const double rdListRank = 44.0;
   static const double rdHeroLoading = 300.0;
+
+  // Résultats ▸ Résultats par classe v2 : mesures relevées sur la maquette.
+  static const double rcvFinder = 276.0;
+  static const double rcvFinderHeight = 44.0;
+  static const double rcvSelect = 150.0;
+  static const double rcvLandmark = 78.0;
+  static const double rcvLandmarkAvatar = 44.0;
+  static const double rcvFilterChip = 34.0;
+  static const double rcvSearch = 240.0;
+  static const double rcvSearchHeight = 38.0;
+  static const double rcvHead = 33.0;
+  static const double rcvMedal = 34.0;
+  static const double rcvMedalCompact = 32.0;
+  static const double rcvRank = 70.0;
+  static const double rcvAvatar = 36.0;
+  static const double rcvScore = 78.0;
+  static const double rcvSpark = 72.0;
+  static const double rcvEvolution = 94.0;
+  static const double rcvBarHeight = 8.0;
+  static const double rcvPercent = 54.0;
+  static const double rcvPercentCompact = 44.0;
+  static const double rcvTickBold = 18.0;
+  static const double rcvTickThin = 14.0;
+  static const double rcvCourseRow = 60.0;
+  static const double rcvCourseGap = 9.0;
+  static const double rcvCourseName = 226.0;
+  static const double rcvCourseBar = 10.0;
+  static const double rcvCourseScore = 108.0;
+  static const double rcvCourseShare = 126.0;
+  static const double rcvHeatRow = 30.0;
+  static const double rcvHeatName = 230.0;
+  static const double rcvHeatNameCompact = 150.0;
+  static const double rcvHeatColumn = 62.0;
+  static const double rcvHeatCellWidth = 46.0;
+  static const double rcvHeatCellHeight = 25.0;
+  static const double rcvHeatCellRadius = 7.0;
+  static const double rcvHeatScale = 1.1;
+  static const double rcvSheetWidth = 820.0;
+  static const double rcvSheetAvatar = 60.0;
+  static const double rcvSheetRing = 68.0;
+  static const double rcvSheetChart = 84.0;
+  static const double rcvSheetBar = 38.0;
+  static const double rcvSheetLine = 48.0;
+  static const double rcvSheetCourse = 25.0;
+  static const double rcvSheetCourseName = 128.0;
 }

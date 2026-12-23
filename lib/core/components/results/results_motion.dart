@@ -71,6 +71,9 @@ class ResultsGauge extends StatelessWidget {
   /// Un dégradé, du clair au plein, dans le remplissage.
   final bool fade;
 
+  /// Le bout du remplissage arrondi, comme celui du rail.
+  final bool roundEnd;
+
   const ResultsGauge({
     super.key,
     required this.percent,
@@ -79,7 +82,12 @@ class ResultsGauge extends StatelessWidget {
     this.height = AppDimensions.rtbGauge,
     this.marker,
     this.fade = false,
+    this.roundEnd = false,
   });
+
+  Widget _end(Widget fill) => roundEnd
+      ? ClipRRect(borderRadius: BorderRadius.circular(height / 2), child: fill)
+      : fill;
 
   @override
   Widget build(BuildContext context) {
@@ -103,18 +111,20 @@ class ResultsGauge extends StatelessWidget {
                     child: FractionallySizedBox(
                       widthFactor: f,
                       heightFactor: 1,
-                      child: fade
-                          ? DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    Color.lerp(c, Colors.white, 0.4)!,
-                                    c,
-                                  ],
+                      child: _end(
+                        fade
+                            ? DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      Color.lerp(c, Colors.white, 0.4)!,
+                                      c,
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            )
-                          : ColoredBox(color: c),
+                              )
+                            : ColoredBox(color: c),
+                      ),
                     ),
                   ),
                 ],

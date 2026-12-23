@@ -22,6 +22,16 @@ class AppBreakpoints {
 
   static const double detailCompactMax = 760.0;
 
+  /// Résultats par classe : les boutons à côté du titre du bandeau, les
+  /// colonnes de période, puis la courbe et la barre du classement.
+  static const double classHeroInlineMin = 900.0;
+  static const double classRankingScoresMin = 600.0;
+  static const double classRankingFullMin = 900.0;
+
+  /// Un cours sur une ligne, et la fiche d'un élève sur deux colonnes.
+  static const double classCourseRowMin = 560.0;
+  static const double classSheetColumnsMin = 640.0;
+
   /// Champ téléphone d'un tuteur : dès cette largeur, la pastille
   /// « Principal » et les actions se posent à droite du champ (maquette v1).
   static const double guardianPhoneActionsInlineMin = 520.0;

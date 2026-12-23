@@ -190,6 +190,13 @@ Map<String, dynamic> richClassResultsJson({
       'rythme': 'TRIMESTER',
       'uniteCloture': 'PERIODE',
       'cycles': [],
+      'annee': {
+        'cibleKey': 'ANNEE',
+        'statut': 'PROVISOIRE',
+        'moyenne': 56.0,
+        'tauxReussite': 60.0,
+        'selectionnable': true,
+      },
       'groupes': [
         {
           'cibleKey': 'TRIMESTER:PERIODE:1',
@@ -331,13 +338,19 @@ ClassResults richClassResults({bool vide = false, int effectif = 11}) =>
     );
 
 /// La fiche de l'élève n° [i] (1 = première), sur le 2ème trimestre.
-ClassResultsSheet richSheet(int i, {bool nonClasse = false}) {
+/// [studentId] : un élève d'une autre classe, sous ces mêmes chiffres.
+ClassResultsSheet richSheet(
+  int i, {
+  bool nonClasse = false,
+  String? studentId,
+}) {
   final page = richClassResultsJson();
   final student = (page['eleves'] as List)[i - 1] as Map<String, dynamic>;
   return ClassResultsWire.sheet({
     'entete': page['entete'],
     'eleve': {
       ...student,
+      'studentId': ?studentId,
       'classes': 10,
       'ecartClasse': nonClasse ? null : 17.0,
       if (nonClasse) ...{'nonClasse': true, 'pourcentage': null, 'place': null},
