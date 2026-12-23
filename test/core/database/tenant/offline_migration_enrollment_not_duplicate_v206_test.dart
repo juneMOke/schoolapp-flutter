@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/database/offline_schema.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_migrations.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -22,10 +21,6 @@ void main() {
   String createSql() => buildOfflineSchema()
       .firstWhere((t) => t.name == 'enrollments')
       .createTableSql;
-
-  test('le palier courant est 206', () {
-    expect(AppConstants.offlineDbSchemaVersion, 206);
-  });
 
   test('une base v203 reçoit la colonne, à faux ; rejouable', () async {
     final db = await open();

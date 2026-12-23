@@ -53,10 +53,7 @@ CoteEditStep? nextCoteEdit(
         ),
       );
     case CoteInputEmpty():
-      final hasOwnValue = cell.hasDraft
-          ? cell.draftValue != null || cell.isRejected
-          : cell.serverCote != null;
-      if (hasOwnValue) return draft(null);
+      if (cell.hasOwnEntry || cell.isRejected) return draft(null);
       return cell.invalidRaw == null ? null : clearOnly();
     case CoteInputValue(:final value):
       final shown = cell.displayedValue;

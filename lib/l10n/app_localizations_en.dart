@@ -1870,6 +1870,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Creating the evaluation failed. Please try again.';
 
   @override
+  String get evalCreateNoExamError => 'No exam for this course in this period.';
+
+  @override
   String get evalCreateClosedPeriodError =>
       'Closed period: you can\'t add an evaluation to it.';
 
@@ -2483,6 +2486,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noteRejectionUnknownEvaluation =>
       'Evaluation unknown to the server';
+
+  @override
+  String get noteRejectionNoExam => 'Course declared without an exam';
 
   @override
   String get noteRejectionPeriodeClose => 'Closed period';
@@ -21198,6 +21204,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coteCellLocked => 'Column closed';
+
+  @override
+  String get coteStatutAbsent => 'Abs.';
+
+  @override
+  String get coteStatutDispense => 'Exempt';
+
+  @override
+  String get coteCellAbsent => 'Absent (excused): not counted';
+
+  @override
+  String get coteCellAbsentCalculated =>
+      'Absent (excused) from every assessment: not counted';
+
+  @override
+  String get coteCellDispense => 'Exempt: not counted';
 
   @override
   String get coteCellNoExam => 'This course has no exam';

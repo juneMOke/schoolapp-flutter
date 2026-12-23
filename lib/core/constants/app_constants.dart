@@ -1182,7 +1182,12 @@ class AppConstants {
   // `enrollments.confirmed_not_duplicate`, « Ce n'est pas le même élève »
   // retenu pour le push (contrat v2.2 §4c). Additif, aucune reprise. Palier
   // d'école.
-  static const int offlineDbSchemaVersion = 206;
+  // v207-v208 : RÉSERVÉS au chantier Finances v2 (branche feat/v2-finances),
+  // à fusionner dans v2 avant Résultats v2.
+  // v209 (2026-12-23) : Résultats v2, règles communes — statut et confirmation
+  // d'une cote (`cote_saisie`, `ref_cote_cours`), `ref_cours.sans_examen` ; les
+  // flux des cours et des cotes sont relus une fois. Palier d'école.
+  static const int offlineDbSchemaVersion = 209;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

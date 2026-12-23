@@ -182,7 +182,7 @@ class _LockedCell extends StatelessWidget {
             ? null
             : coteScoreInk(toCentis(value), column.maxFor(cours) * 100);
         return CoteStaticCell(
-          text: value == null ? '—' : formatCote(value),
+          text: CoteLabels.shown(l10n, cell),
           height: grid.heights.cell,
           background: rejected
               ? AppColors.coteInvalidSurface

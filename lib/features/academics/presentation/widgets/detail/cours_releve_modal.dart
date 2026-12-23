@@ -11,6 +11,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/moyenne_eleve.dart';
 import 'package:school_app_flutter/features/academics/presentation/helpers/academics_notation_visuals.dart';
 import 'package:school_app_flutter/features/academics/presentation/helpers/cours_notation_view_model.dart';
+import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 
@@ -447,7 +448,7 @@ class _ReleveRow extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.sm),
           ],
-          _ScorePill(moyenne: eleve.moyenne),
+          _ScorePill(moyenne: eleve.moyenne, statut: eleve.statut),
         ],
       ),
     );
@@ -456,16 +457,19 @@ class _ReleveRow extends StatelessWidget {
 
 class _ScorePill extends StatelessWidget {
   final double? moyenne;
+  final CoteStatut? statut;
 
-  const _ScorePill({required this.moyenne});
+  const _ScorePill({required this.moyenne, this.statut});
 
   @override
   Widget build(BuildContext context) {
     if (moyenne == null) {
-      return Text(
-        '—',
-        style: AppTypography.labelMedium.copyWith(color: AppColors.textMuted),
-      );
+      final l10n = AppLocalizations.of(context)!;
+      return Text(switch (statut) {
+        CoteStatut.absent => l10n.coteStatutAbsent,
+        CoteStatut.dispense => l10n.coteStatutDispense,
+        null => '—',
+      }, style: AppTypography.labelMedium.copyWith(color: AppColors.textMuted));
     }
     final tone = scoreTone(moyenne!);
     return Container(

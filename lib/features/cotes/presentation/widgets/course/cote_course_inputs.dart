@@ -4,7 +4,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
-import 'package:school_app_flutter/features/cotes/domain/services/cote_input.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_focus.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_focus_registry.dart';
@@ -49,11 +48,9 @@ class CoteCourseInput extends StatelessWidget {
       );
     }
     if (!CoteFocusRegistry.isEditable(cours, column)) {
-      final value = state.cells
-          .cell(eleve.studentId, cours.coursId, column.id)
-          ?.displayedValue;
+      final cell = state.cells.cell(eleve.studentId, cours.coursId, column.id);
       return CoteStaticCell(
-        text: value == null ? '—' : formatCote(value),
+        text: CoteLabels.shown(l10n, cell),
         height: height,
         tooltip: l10n.coteCellLocked,
       );

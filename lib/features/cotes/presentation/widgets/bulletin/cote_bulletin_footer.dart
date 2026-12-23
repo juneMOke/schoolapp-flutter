@@ -144,7 +144,10 @@ class _RejectedLine extends StatelessWidget {
     final official = cell.serverCote ?? cell.calculee;
     final title =
         '${cours.branche} · ${CoteLabels.columnLong(l10n, state.classe, column)}'
-        '${value == null ? '' : ' : ${formatCote(value)}'}';
+        '${switch (cell.draftStatut) {
+          final statut? => ' : ${CoteLabels.statutShort(l10n, statut)}',
+          null => value == null ? '' : ' : ${formatCote(value)}',
+        }}';
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Container(

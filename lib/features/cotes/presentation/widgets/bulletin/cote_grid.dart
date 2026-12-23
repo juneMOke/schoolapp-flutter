@@ -96,8 +96,8 @@ class CoteGridState extends State<CoteGrid> {
           (course, column) =>
               state.cells
                   .cell(state.currentId, course.coursId, column.id)
-                  ?.displayedValue ==
-              null,
+                  ?.isBlank ??
+              true,
         )
         ?.requestFocus();
   }

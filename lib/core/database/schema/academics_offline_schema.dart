@@ -128,6 +128,9 @@ const TableSchema refRecurringSessionsTable = TableSchema(
 /// `owner_uid` : même rôle que sur `ref_recurring_sessions` (partition par
 /// compte sur tablette partagée). Un cours appartenant à un seul enseignant,
 /// la clé primaire reste l'id.
+///
+/// v209 — `sans_examen` : les périodes scolaires où la direction a déclaré ce
+/// cours « sans examen », ids séparés par une virgule.
 const TableSchema refCoursTable = TableSchema(
   name: 'ref_cours',
   createTableSql: '''
@@ -137,6 +140,7 @@ const TableSchema refCoursTable = TableSchema(
       classroom_id TEXT NOT NULL,
       ligne_bareme_id TEXT NOT NULL,
       teacher_id TEXT,
+      sans_examen TEXT,
       server_updated_at INTEGER,
       synced_at INTEGER NOT NULL
     )

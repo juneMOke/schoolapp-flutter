@@ -370,6 +370,37 @@ Future<void> migrateTenantDatabase(
       type: 'INTEGER NOT NULL DEFAULT 0',
     );
   }
+  // v207-v208 : réservés à Finances v2 (voir AppConstants).
+  if (upTo(209)) {
+    await _resultatsV2ReglesCommunes(db);
+  }
+}
+
+/// v209 — Résultats v2, règles communes (contrat
+/// `RESULTATS_V2_REGLES_COMMUNES`) : absent, dispensé, « C'est juste » et cours
+/// sans examen.
+///
+/// Les curseurs des cours et des cotes repartent de zéro : une version d'avant a
+/// pu tirer ces lignes en ignorant leurs champs neufs, et le delta ne les
+/// rendrait plus. Sans perte, ces deux flux sont en lecture seule.
+Future<void> _resultatsV2ReglesCommunes(DatabaseExecutor db) async {
+  const flag = 'INTEGER NOT NULL DEFAULT 0';
+  await _addColumnIfTable(db, 'cote_saisie', 'server_statut');
+  await _addColumnIfTable(db, 'cote_saisie', 'server_verifiee', type: flag);
+  await _addColumnIfTable(db, 'cote_saisie', 'statut_calcule');
+  await _addColumnIfTable(db, 'cote_saisie', 'draft_statut');
+  await _addColumnIfTable(db, 'cote_saisie', 'draft_verifiee', type: flag);
+  await _addColumnIfTable(db, 'ref_cote_cours', 'statut');
+  await _addColumnIfTable(db, 'ref_cours', 'sans_examen');
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isEmpty) return;
+  await db.execute(
+    "DELETE FROM sync_meta WHERE resource = 'academics_cours' "
+    "OR substr(resource, 1, 16) = 'academics_cours@' "
+    "OR substr(resource, 1, 16) = 'academics_cotes:'",
+  );
 }
 
 /// v203 — Dossier d'un élève v2 (contrat `INSCRIPTION_DOSSIER_V2`) : la

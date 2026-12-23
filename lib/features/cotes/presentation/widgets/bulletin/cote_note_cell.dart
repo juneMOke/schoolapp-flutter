@@ -90,7 +90,13 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
       ..onKeyEvent = _onKey
       ..addListener(_onFocusChanged);
     widget.hintBandHeight?.addListener(_onBandResized);
-    _controller.text = _textOf(_cell(_bloc.state));
+  }
+
+  /// « Abs. » se lit dans les traductions, hors de portée d'`initState`.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_dirty) _controller.text = _textOf(_cell(_bloc.state));
   }
 
   @override
@@ -114,6 +120,10 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
     if (cell == null) return '';
     final raw = cell.invalidRaw;
     if (raw != null) return raw;
+    final statut = cell.displayedStatut;
+    if (statut != null) {
+      return CoteLabels.statutShort(AppLocalizations.of(context)!, statut);
+    }
     final value = cell.displayedValue;
     return value == null ? '' : formatCote(value);
   }

@@ -193,8 +193,8 @@ class _CoteCourseViewState extends State<CoteCourseView> {
                   (sid, column) =>
                       state.cells
                           .cell(sid, cours.coursId, column.id)
-                          ?.countedValue ==
-                      null,
+                          ?.isFilled !=
+                      true,
                 )
                 ?.requestFocus(),
             onGoNext: () {

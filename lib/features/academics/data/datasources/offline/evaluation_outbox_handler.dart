@@ -48,6 +48,7 @@ class EvaluationOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
   static const List<String> backstopCodes = [
     'PERIOD_CLOSED',
     'EXAM_NOT_ALLOWED',
+    'NO_EXAM',
     'MAX_REACHED',
   ];
   final AcademicsEvaluationSyncApi syncApi;

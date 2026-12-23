@@ -47,4 +47,36 @@ void main() {
       isEmpty,
     );
   });
+
+  test('cours déclaré « sans examen » sur une période : elle seule refuse', () {
+    EvalCreationRules on(String periodeId) => EvalCreationRules(
+      detail: CoursNotationDetail(
+        coursId: 'c',
+        classroomId: 'cl',
+        brancheNom: 'Maths',
+        effectif: 1,
+        periodes: [
+          for (final (id, examen) in [
+            ('p1', const ColonneExamen.absente()),
+            ('p2', const ColonneExamen.inconnue()),
+          ])
+            PeriodeNotation(
+              periodeScolaireId: id,
+              ordre: 1,
+              statut: StatutPeriode.ouverte,
+              sousPeriodes: const [],
+              intituleExamen: examen,
+            ),
+        ],
+      ),
+      type: TypeEvaluation.examen,
+      periodeId: periodeId,
+      sousPeriodeId: null,
+      date: null,
+    );
+
+    expect(on('p1').isExamenAbsent, isTrue);
+    expect(on('p1').isTargetOpen, isFalse);
+    expect(on('p2').isTargetOpen, isTrue);
+  });
 }

@@ -80,10 +80,11 @@ class CoteColumn extends Equatable {
     _ => CoteNature.sousPeriode,
   };
 
-  /// Faux pour l'examen ou l'éval d'étape d'un cours qui n'en a pas : pas de
+  /// Faux pour l'examen ou l'éval d'étape d'un cours qui n'en a pas, ou
+  /// déclaré « sans examen » sur la période : pas de
   /// cellule, et rien dans les notes attendues ni dans les maxima.
   bool appliesTo(CoteCours cours) => switch (kind) {
-    CoteColumnKind.examen => cours.hasExamen,
+    CoteColumnKind.examen => cours.hasExamenIn(periodeId),
     CoteColumnKind.evalEtape => cours.hasEvalEtape,
     _ => true,
   };
@@ -91,10 +92,10 @@ class CoteColumn extends Equatable {
   int maxFor(CoteCours cours) => switch (kind) {
     CoteColumnKind.periode || CoteColumnKind.etape => cours.maxJournalier,
     CoteColumnKind.evalEtape => cours.maxEvalSousPeriode,
-    CoteColumnKind.examen => cours.maxExamen,
+    CoteColumnKind.examen => cours.maxExamenFor(periodeId),
     CoteColumnKind.totalGroupe =>
       sousPeriodeCount * cours.maxJournalier +
-          (groupHasExamen ? cours.maxExamen : 0),
+          (groupHasExamen ? cours.maxExamenFor(periodeId) : 0),
   };
 
   @override

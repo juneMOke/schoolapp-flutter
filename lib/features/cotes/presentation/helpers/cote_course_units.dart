@@ -107,7 +107,7 @@ class CoteCourseSummary {
     for (final column in inputs) {
       final cell = cells.cell(studentId, cours.coursId, column.id);
       if (cell?.isInvalid ?? false) invalid = true;
-      if (cell?.countedValue != null) filled++;
+      if (cell?.isFilled ?? false) filled++;
     }
     final status = invalid
         ? CoteRowStatus.invalid

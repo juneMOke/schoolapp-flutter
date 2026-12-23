@@ -245,6 +245,21 @@ abstract final class CoteLabels {
         _ => l10n.coteRejectedOther,
       };
 
+  /// « Abs. », « Disp. » : ce que montre la case, comme sur le bulletin.
+  static String statutShort(AppLocalizations l10n, CoteStatut statut) =>
+      switch (statut) {
+        CoteStatut.absent => l10n.coteStatutAbsent,
+        CoteStatut.dispense => l10n.coteStatutDispense,
+      };
+
+  /// Le contenu d'une case en lecture seule : la note, le statut, ou « — ».
+  static String shown(AppLocalizations l10n, CoteCell? cell) {
+    final statut = cell?.displayedStatut;
+    if (statut != null) return statutShort(l10n, statut);
+    final value = cell?.displayedValue;
+    return value == null ? '—' : formatCote(value);
+  }
+
   /// L'aide d'une case modifiable : frappe hors barème, refus, moyenne des
   /// évaluations. La même pour l'info-bulle, le lecteur d'écran et la bande
   /// d'aide sous la grille ; `null` quand la case n'a rien à dire.
@@ -252,6 +267,15 @@ abstract final class CoteLabels {
     if (cell == null) return null;
     if (cell.invalidRaw != null) return l10n.coteCellInvalid('$max');
     if (cell.isRejected) return rejection(l10n, cell.rejectionReason);
+    final statut = cell.displayedStatut;
+    if (statut != null) {
+      return switch (statut) {
+        CoteStatut.absent when cell.isCalculated =>
+          l10n.coteCellAbsentCalculated,
+        CoteStatut.absent => l10n.coteCellAbsent,
+        CoteStatut.dispense => l10n.coteCellDispense,
+      };
+    }
     if (cell.isCalculated) return l10n.coteCellCalculated;
     final calculee = cell.calculee;
     return calculee == null

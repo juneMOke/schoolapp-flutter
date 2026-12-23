@@ -2936,6 +2936,12 @@ abstract class AppLocalizations {
   /// **'Creating the evaluation failed. Please try again.'**
   String get evalCreateErrorToast;
 
+  /// No description provided for @evalCreateNoExamError.
+  ///
+  /// In en, this message translates to:
+  /// **'No exam for this course in this period.'**
+  String get evalCreateNoExamError;
+
   /// No description provided for @evalCreateClosedPeriodError.
   ///
   /// In en, this message translates to:
@@ -3847,6 +3853,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Evaluation unknown to the server'**
   String get noteRejectionUnknownEvaluation;
+
+  /// No description provided for @noteRejectionNoExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Course declared without an exam'**
+  String get noteRejectionNoExam;
 
   /// No description provided for @noteRejectionPeriodeClose.
   ///
@@ -32694,6 +32706,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Column closed'**
   String get coteCellLocked;
+
+  /// No description provided for @coteStatutAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Abs.'**
+  String get coteStatutAbsent;
+
+  /// No description provided for @coteStatutDispense.
+  ///
+  /// In en, this message translates to:
+  /// **'Exempt'**
+  String get coteStatutDispense;
+
+  /// No description provided for @coteCellAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent (excused): not counted'**
+  String get coteCellAbsent;
+
+  /// No description provided for @coteCellAbsentCalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent (excused) from every assessment: not counted'**
+  String get coteCellAbsentCalculated;
+
+  /// No description provided for @coteCellDispense.
+  ///
+  /// In en, this message translates to:
+  /// **'Exempt: not counted'**
+  String get coteCellDispense;
 
   /// No description provided for @coteCellNoExam.
   ///
