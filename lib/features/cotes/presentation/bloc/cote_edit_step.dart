@@ -64,3 +64,60 @@ CoteEditStep? nextCoteEdit(
       return draft(value);
   }
 }
+
+/// Pose [statut], ou l'enlève s'il y est déjà.
+CoteEditStep toggleCoteStatut(
+  CotesRepository repository,
+  CoteCell cell,
+  CoteStatut statut,
+) {
+  final key = cell.key;
+  if (cell.ownStatut == statut && !cell.isInvalid) {
+    return CoteEditStep(
+      cell: cell.withDraft(null),
+      sends: true,
+      write: (classroomId) =>
+          repository.saveValue(classroomId: classroomId, key: key, value: null),
+    );
+  }
+  return CoteEditStep(
+    cell: cell.withStatut(statut),
+    sends: true,
+    write: (classroomId) => repository.saveStatut(
+      classroomId: classroomId,
+      key: key,
+      statut: statut,
+    ),
+  );
+}
+
+/// Remet dans la case ce que [before] y avait posé, confirmation comprise.
+CoteEditStep restoreCoteEntry(CotesRepository repository, CoteCell before) {
+  final key = before.key;
+  final statut = before.ownStatut;
+  if (statut != null) {
+    return CoteEditStep(
+      cell: before.withStatut(statut),
+      sends: true,
+      write: (classroomId) => repository.saveStatut(
+        classroomId: classroomId,
+        key: key,
+        statut: statut,
+      ),
+    );
+  }
+  final restored = before.withDraft(before.ownValue);
+  return CoteEditStep(
+    cell: before.isVerified ? restored.confirmed() : restored,
+    sends: true,
+    write: (classroomId) async {
+      final saved = await repository.saveValue(
+        classroomId: classroomId,
+        key: key,
+        value: before.ownValue,
+      );
+      if (saved.isLeft() || !before.isVerified) return saved;
+      return repository.confirmValue(classroomId: classroomId, key: key);
+    },
+  );
+}

@@ -3,6 +3,7 @@ import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_calculator.dart';
+import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_replacement.dart';
 import 'package:school_app_flutter/features/resultats/presentation/bloc/resultats_error_type.dart';
 
 sealed class CoteSaisieState extends Equatable {
@@ -71,6 +72,9 @@ final class CoteSaisieReady extends CoteSaisieState {
   /// Croît à chaque écriture ratée sur l'appareil : chacune se signale.
   final int storageFailures;
 
+  /// La dernière cote remplacée ici ; le message « Annuler » la suit.
+  final CoteReplacement? replacement;
+
   const CoteSaisieReady({
     required this.classe,
     required this.cours,
@@ -88,6 +92,7 @@ final class CoteSaisieReady extends CoteSaisieState {
     this.changedNotice = 0,
     this.changedCount = 0,
     this.storageFailures = 0,
+    this.replacement,
   });
 
   CoteEleveCalc get current => calcs[currentId]!;
@@ -112,6 +117,7 @@ final class CoteSaisieReady extends CoteSaisieState {
     int? changedNotice,
     int? changedCount,
     int? storageFailures,
+    CoteReplacement? replacement,
   }) => CoteSaisieReady(
     classe: classe,
     cours: cours,
@@ -129,6 +135,7 @@ final class CoteSaisieReady extends CoteSaisieState {
     changedNotice: changedNotice ?? this.changedNotice,
     changedCount: changedCount ?? this.changedCount,
     storageFailures: storageFailures ?? this.storageFailures,
+    replacement: replacement ?? this.replacement,
   );
 
   @override
@@ -147,5 +154,6 @@ final class CoteSaisieReady extends CoteSaisieState {
     changedNotice,
     changedCount,
     storageFailures,
+    replacement,
   ];
 }

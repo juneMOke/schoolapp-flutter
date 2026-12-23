@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
+import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_replacement.dart';
 
 sealed class CoteSaisieEvent extends Equatable {
   const CoteSaisieEvent();
@@ -101,6 +102,39 @@ final class CoteCellReverted extends CoteSaisieEvent {
 
   @override
   List<Object?> get props => [base];
+}
+
+/// Absent ou dispensé (boutons, touches A et D). Le redemander l'enlève. [base] :
+/// la case à l'arrivée du focus, si une frappe était en cours.
+final class CoteStatutToggled extends CoteSaisieEvent {
+  final CoteCellKey key;
+  final CoteStatut statut;
+  final CoteCell? base;
+
+  const CoteStatutToggled(this.key, this.statut, {this.base});
+
+  @override
+  List<Object?> get props => [key, statut, base];
+}
+
+/// « C'est juste » : la note signalée est la bonne.
+final class CoteValuesConfirmed extends CoteSaisieEvent {
+  final List<CoteCellKey> keys;
+
+  const CoteValuesConfirmed(this.keys);
+
+  @override
+  List<Object?> get props => [keys];
+}
+
+/// « Annuler » du message « Note modifiée » : la case reprend ce qu'elle avait.
+final class CoteReplacementUndone extends CoteSaisieEvent {
+  final CoteReplacement replacement;
+
+  const CoteReplacementUndone(this.replacement);
+
+  @override
+  List<Object?> get props => [replacement];
 }
 
 /// Renonce à une cote que le serveur a refusée.

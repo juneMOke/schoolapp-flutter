@@ -181,6 +181,15 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
       widget.registry.move(_key, move);
       return KeyEventResult.handled;
     }
+    final statut = switch (key) {
+      LogicalKeyboardKey.keyA => CoteStatut.absent,
+      LogicalKeyboardKey.keyD => CoteStatut.dispense,
+      _ => null,
+    };
+    if (statut != null) {
+      if (event is KeyDownEvent) _mark(statut);
+      return KeyEventResult.handled;
+    }
     // Rien à annuler : Échap remonte (fermer, revenir), au lieu de mourir ici.
     if (key == LogicalKeyboardKey.escape && _dirty) {
       _revert();
@@ -211,6 +220,13 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
     );
   }
 
+  /// A ou D : le statut remplace ce qui se tapait, et s'écrit tout de suite.
+  void _mark(CoteStatut statut) {
+    _bloc.add(CoteStatutToggled(_key, statut, base: _dirty ? _base : null));
+    _dirty = false;
+    _base = null;
+  }
+
   void _typed(String raw) {
     _base ??= _currentCell;
     _dirty = true;
@@ -223,9 +239,17 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
     return BlocListener<CoteSaisieBloc, CoteSaisieState>(
       listenWhen: (previous, current) => _cell(previous) != _cell(current),
       listener: (context, state) {
-        if (_focusNode.hasFocus) return;
+        // Une frappe en cours garde son texte et son curseur ; un statut posé
+        // au clavier, lui, se montre dans la case.
+        if (_focusNode.hasFocus && _dirty) return;
         final text = _textOf(_cell(state));
-        if (text != _controller.text) _controller.text = text;
+        if (text == _controller.text) return;
+        _controller.value = TextEditingValue(
+          text: text,
+          selection: _focusNode.hasFocus
+              ? TextSelection(baseOffset: 0, extentOffset: text.length)
+              : TextSelection.collapsed(offset: text.length),
+        );
       },
       child: BlocSelector<CoteSaisieBloc, CoteSaisieState, (CoteCell?, bool)>(
         selector: (state) => (

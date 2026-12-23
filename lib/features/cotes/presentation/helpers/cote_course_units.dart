@@ -58,10 +58,14 @@ class CoteCourseEntry {
   final int? centis;
   final int maxCentis;
 
+  /// Absent ou dispensé : la ligne est renseignée, sans note.
+  final CoteStatut? statut;
+
   const CoteCourseEntry({
     required this.status,
     required this.centis,
     required this.maxCentis,
+    this.statut,
   });
 
   double? get percent =>
@@ -104,8 +108,10 @@ class CoteCourseSummary {
     final inputs = unit.inputsOf(cours);
     var filled = 0;
     var invalid = false;
+    CoteStatut? firstStatut;
     for (final column in inputs) {
       final cell = cells.cell(studentId, cours.coursId, column.id);
+      firstStatut ??= cell?.displayedStatut;
       if (cell?.isInvalid ?? false) invalid = true;
       if (cell?.isFilled ?? false) filled++;
     }
@@ -116,6 +122,8 @@ class CoteCourseSummary {
         : filled < inputs.length
         ? CoteRowStatus.partial
         : CoteRowStatus.complete;
+    // Une étape en deux notes n'est neutralisée que si les deux le sont.
+    final statut = status == CoteRowStatus.complete ? firstStatut : null;
     final result = unit.result;
     if (result != null) {
       final etape = _calculator.etape(
@@ -128,6 +136,7 @@ class CoteCourseSummary {
         status: status,
         centis: etape?.centis,
         maxCentis: result.maxFor(cours) * 100,
+        statut: etape == null ? statut : null,
       );
     }
     final value = cells
@@ -137,6 +146,7 @@ class CoteCourseSummary {
       status: status,
       centis: value == null ? null : toCentis(value),
       maxCentis: unit.head.maxFor(cours) * 100,
+      statut: value == null ? statut : null,
     );
   }
 
