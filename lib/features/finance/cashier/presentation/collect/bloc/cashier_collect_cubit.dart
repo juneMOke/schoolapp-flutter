@@ -1,8 +1,13 @@
+import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_correction.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_origin.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_target.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_payer_suggestions_use_case.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/repositories/cashier_account_repository.dart';
@@ -23,6 +28,12 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
   final Future<void> Function(String studentId, String academicYearId)?
   _refreshLedger;
 
+  /// Le versement à corriger, relu sur la tablette.
+  final Future<Either<Failure, PaymentCorrectionOrigin>> Function(
+    String paymentId,
+  )?
+  _loadOrigin;
+
   CashierCollectCubit(
     this._repository,
     this._payers,
@@ -31,7 +42,10 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
     DateTime Function()? now,
     Future<void> Function(String studentId, String academicYearId)?
     refreshLedger,
-  }) : _schoolToday = schoolToday,
+    Future<Either<Failure, PaymentCorrectionOrigin>> Function(String paymentId)?
+    loadOrigin,
+  }) : _loadOrigin = loadOrigin,
+       _schoolToday = schoolToday,
        _refreshLedger = refreshLedger,
        _now = now ?? DateTime.now,
        super(const CashierCollectState());
@@ -55,71 +69,153 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
       // Hors ligne ou serveur muet : on encaisse sur le compte local.
     }
     if (isClosed || ticket != _ticket) return;
-    final result = await _repository.load(studentId, academicYearId);
+    final loaded = await _repository.load(studentId, academicYearId);
+    var account = loaded.fold((_) => null, (a) => a);
+    CollectCorrection? correction;
+    if (preset case CollectReplacing() when account != null) {
+      correction = await _correctionOf(preset, account);
+      // Le versement n'est plus là, ou n'est pas en espèces : rien à ressaisir.
+      account = correction?.reopen(account);
+    }
     final rates = await _repository.rates();
-    final payers = await _payers(studentId);
+    final payers = await _knownPayers(studentId);
     if (isClosed || ticket != _ticket) return;
     _studentId = studentId;
     _yearId = academicYearId;
-    result.fold(
-      (failure) => emit(
+    if (account == null) {
+      emit(
         CashierCollectState(
           status: CashierCollectStatus.failure,
-          failure: failure,
+          failure: loaded.fold(
+            (failure) => failure,
+            (_) => const CollectOriginMissingFailure(),
+          ),
         ),
+      );
+      return;
+    }
+    final rate = ExchangeRates.at(
+      rates,
+      base: CurrencyCode.usd,
+      quote: CurrencyCode.cdf,
+      // Une correction se compte au taux du jour où l'argent est entré.
+      moment: correction?.paidAt ?? _now(),
+    );
+    final lines = _linesOf(account);
+    emit(
+      CashierCollectState(
+        status: CashierCollectStatus.ready,
+        account: account,
+        rateMicros: rate?.rateMicros,
+        knownPayers: payers,
+        payer: correction == null ? null : CollectPayer.of(correction.origin),
+        correction: correction,
+        lines: correction != null
+            ? correction.prefill(lines, canConvert: rate != null)
+            : [for (final l in lines) _preset(l, preset)],
       ),
-      (account) {
-        final today = _schoolToday();
-        final lines = <CollectLine>[
-          for (final fee in account.fees) ?CollectLine.of(fee, today),
-        ];
-        // Le plus ancien d'abord, comme « Où en est… ».
-        lines.sort(
-          (a, b) => CollectLine.compareDue(
-            a.installments.first.dueAt,
-            b.installments.first.dueAt,
-          ),
-        );
-        final rate = ExchangeRates.at(
-          rates,
-          base: CurrencyCode.usd,
-          quote: CurrencyCode.cdf,
-          moment: _now(),
-        );
-        emit(
-          CashierCollectState(
-            status: CashierCollectStatus.ready,
-            account: account,
-            rateMicros: rate?.rateMicros,
-            knownPayers: payers.fold(
-              (_) => const [],
-              (list) => [
-                for (final p in list)
-                  CollectPayer(
-                    lastName: p.lastName,
-                    middleName: p.middleName,
-                    firstName: p.firstName,
-                    phone: p.phoneNumber,
-                  ),
-              ],
+    );
+    _emitLines(state.lines);
+  }
+
+  /// Ce que le geste d'ouverture coche (I4).
+  static CollectLine _preset(CollectLine l, CollectPreset preset) =>
+      switch (preset) {
+        CollectLate() => l.copyWith(checked: l.due),
+        // « Encaisser ce frais » : tout ce qu'il en reste.
+        CollectFee(:final feeKey) when l.key == feeKey => l.copyWith(
+          checked: true,
+          clearTyped: true,
+        ),
+        CollectFee() || CollectNothing() || CollectReplacing() => l,
+      };
+
+  /// Les frais ouverts, le plus ancien d'abord, comme « Où en est… ».
+  List<CollectLine> _linesOf(CashierAccount account) {
+    final today = _schoolToday();
+    return [for (final fee in account.fees) ?CollectLine.of(fee, today)]..sort(
+      (a, b) => CollectLine.compareDue(
+        a.installments.first.dueAt,
+        b.installments.first.dueAt,
+      ),
+    );
+  }
+
+  Future<List<CollectPayer>> _knownPayers(String studentId) async =>
+      (await _payers(studentId)).fold(
+        (_) => const [],
+        (list) => [
+          for (final p in list)
+            CollectPayer(
+              lastName: p.lastName,
+              middleName: p.middleName,
+              firstName: p.firstName,
+              phone: p.phoneNumber,
             ),
-            lines: [
-              for (final l in lines)
-                switch (preset) {
-                  CollectLate() => l.copyWith(checked: l.due),
-                  CollectNothing() => l,
-                  // « Encaisser ce frais » : tout ce qu'il en reste.
-                  CollectFee(:final feeKey) when l.key == feeKey => l.copyWith(
-                    checked: true,
-                    clearTyped: true,
-                  ),
-                  CollectFee() => l,
-                },
-            ],
-          ),
-        );
-        _emitLines(state.lines);
-      },
+        ],
+      );
+
+  Future<CollectCorrection?> _correctionOf(
+    CollectReplacing preset,
+    CashierAccount account,
+  ) async {
+    final origin = (await _loadOrigin?.call(
+      preset.paymentId,
+    ))?.fold((_) => null, (o) => o);
+    if (origin == null ||
+        !origin.isCash ||
+        origin.studentId != account.student.studentId) {
+      return null;
+    }
+    return CollectCorrection(
+      origin: origin,
+      reason: preset.reason,
+      detail: preset.detail,
+      student: account.student,
+      byFee: CollectCorrection.feesOf(origin, account),
+    );
+  }
+
+  /// « Mauvais élève » : le versement passe à [target] ; `null` le rend à
+  /// l'élève d'origine. Le payeur reste, c'est le même argent.
+  Future<void> moveTo(PaymentCorrectionTarget? target) async {
+    final correction = state.correction;
+    final yearId = _yearId;
+    if (correction == null || yearId == null) return;
+    if (state.submit == CollectSubmit.writing ||
+        state.submit == CollectSubmit.done) {
+      return;
+    }
+    final ticket = ++_ticket;
+    final studentId = target?.studentId ?? correction.origin.studentId;
+    final loaded = await _repository.load(studentId, yearId);
+    final payers = await _knownPayers(studentId);
+    if (isClosed || ticket != _ticket) return;
+    final account = loaded.fold((_) => null, (a) => a);
+    if (account == null) {
+      emit(state.copyWith(submit: CollectSubmit.idle));
+      emit(
+        state.copyWith(
+          submit: CollectSubmit.failed,
+          submitFailure: const CollectStudentUnreadableFailure(),
+        ),
+      );
+      return;
+    }
+    final next = correction.withTarget(target);
+    final shown = target == null ? next.reopen(account) : account;
+    _studentId = studentId;
+    _emitPreview(
+      state.copyWith(
+        account: shown,
+        knownPayers: payers,
+        correction: next,
+        lines: next.prefill(
+          _linesOf(shown),
+          canConvert: state.rateMicros != null,
+        ),
+        submit: CollectSubmit.idle,
+      ),
     );
   }
 
@@ -216,20 +312,30 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
     emit(state.copyWith(submit: CollectSubmit.writing));
     if (await _balanceChanged(studentId, yearId) || isClosed) return;
     final p = state.payer;
-    final result = await _recorder.record(
-      studentId: studentId,
-      academicYearId: yearId,
-      plan: state.plan,
-      payer: p == null
-          ? null
-          : CollectPayerInput(
-              lastName: p.lastName,
-              middleName: p.middleName,
-              firstName: p.firstName,
-              phone: p.phone,
-              relationship: p.relationship,
-            ),
-    );
+    final payer = p == null
+        ? null
+        : CollectPayerInput(
+            lastName: p.lastName,
+            middleName: p.middleName,
+            firstName: p.firstName,
+            phone: p.phone,
+            relationship: p.relationship,
+          );
+    final correction = state.correction;
+    final result = correction == null
+        ? await _recorder.record(
+            studentId: studentId,
+            academicYearId: yearId,
+            plan: state.plan,
+            payer: payer,
+          )
+        : await _recorder.replace(
+            correction: correction,
+            studentId: studentId,
+            academicYearId: yearId,
+            plan: state.plan,
+            payer: payer,
+          );
     if (isClosed) return;
     result.fold(
       (failure) => emit(
@@ -243,10 +349,17 @@ class CashierCollectCubit extends Cubit<CashierCollectState> {
   /// a bougé (un versement du poste voisin vient de descendre), rien n'est
   /// écrit et l'écran montre les nouveaux restes.
   Future<bool> _balanceChanged(String studentId, String yearId) async {
-    final fresh = (await _repository.load(
+    final read = (await _repository.load(
       studentId,
       yearId,
     )).fold((_) => null, (a) => a);
+    // Le compte se compare comme il a été montré : l'origine encore là, ses
+    // tranches rouvertes.
+    final correction = state.correction;
+    final fresh =
+        read == null || correction == null || correction.target != null
+        ? read
+        : correction.reopen(read);
     if (fresh == null || isClosed) return false;
     final now = <String, (AccountFee, AccountInstallment)>{};
     for (final fee in fresh.fees) {

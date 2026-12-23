@@ -15,7 +15,16 @@ import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_correction.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
+import 'package:school_app_flutter/features/finance/domain/usecases/get_student_charges_usecase.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_origin.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_target.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/search_payment_correction_targets_use_case.dart';
+import 'package:school_app_flutter/features/finance/presentation/bloc/finance/payment_correction_target_cubit.dart';
+
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_cubit.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
@@ -55,7 +64,87 @@ class FakeRecorder implements CollectRecorder {
     records.add(plan);
     return answer;
   }
+
+  final replaced = <({CollectCorrection correction, String studentId})>[];
+
+  @override
+  Future<Either<Failure, String>> replace({
+    required CollectCorrection correction,
+    required String studentId,
+    required String academicYearId,
+    required CollectPlan plan,
+    CollectPayerInput? payer,
+  }) async {
+    replaced.add((correction: correction, studentId: studentId));
+    records.add(plan);
+    return answer;
+  }
 }
+
+class _MockSearch extends Mock
+    implements SearchPaymentCorrectionTargetsUseCase {}
+
+class _MockCharges extends Mock
+    implements GetStudentChargesByAcademicYearUseCase {}
+
+/// Le versement à corriger : 100 \$ de scolarité, 80 sur T1 et 20 sur T2.
+const origin100 = PaymentCorrectionOrigin(
+  paymentId: 'p-orig',
+  studentId: 's1',
+  academicYearId: 'ay',
+  paidAt: '2026-09-03T09:31:00.000Z',
+  payerLastName: 'Banza',
+  payerMiddleName: 'Wembo',
+  payerFirstName: 'Sarah',
+  payerPhoneNumber: '+243845983765',
+  allocations: [
+    PaymentCorrectionOriginAllocation(
+      studentChargeId: 'c2',
+      feeCode: 'TUITION',
+      amountInCents: 8000,
+      currency: 'USD',
+    ),
+    PaymentCorrectionOriginAllocation(
+      studentChargeId: 'c3',
+      feeCode: 'TUITION',
+      amountInCents: 2000,
+      currency: 'USD',
+    ),
+  ],
+  tenders: [
+    PaymentCorrectionOriginTender(amountInCents: 10000, currency: 'USD'),
+  ],
+);
+
+/// Le compte de Josué une fois ce versement encaissé.
+CashierAccount josuePaid100() {
+  final account = josue();
+  return account.withFees([
+    for (final fee in account.fees)
+      fee.withInstallments([
+        for (final i in fee.installments)
+          i.lessPaid(0).paidMore(origin100.centsByCharge[i.chargeId] ?? 0),
+      ]),
+  ]);
+}
+
+extension on AccountInstallment {
+  AccountInstallment paidMore(int cents) => AccountInstallment(
+    chargeId: chargeId,
+    feeTariffId: feeTariffId,
+    rank: rank,
+    label: label,
+    expectedCents: expectedCents,
+    paidCents: paidCents + cents,
+    currency: currency,
+    dueAt: dueAt,
+  );
+}
+
+const correcting = CollectReplacing(
+  paymentId: 'p-orig',
+  reason: PaymentCorrectionReason.wrongAmount,
+);
 
 class FakeReceipts implements PaymentReceiptResolver {
   PaymentReceiptReference answer = const PaymentReceiptReference();
@@ -73,6 +162,9 @@ class CollectHarness {
   final payers = _MockPayers();
   final recorder = FakeRecorder();
   final receipts = FakeReceipts();
+
+  final search = _MockSearch();
+  Either<Failure, PaymentCorrectionOrigin> origin = const Right(origin100);
 
   /// Ce que la page a rendu au compte en se fermant.
   String? returned;
@@ -111,11 +203,32 @@ class CollectHarness {
     dispose();
     getIt.registerFactory<PaymentReceiptResolver>(() => receipts);
     getIt.registerFactory<TicketPrintStatusCubit>(_MockPrintStatus.new);
+    when(
+      () => search(
+        query: any(named: 'query'),
+        academicYearId: any(named: 'academicYearId'),
+        excludeStudentId: any(named: 'excludeStudentId'),
+      ),
+    ).thenAnswer(
+      (_) async => const Right([
+        PaymentCorrectionTarget(
+          studentId: 's2',
+          lastName: 'Ilunga',
+          surname: 'Mbuyi',
+          firstName: 'Grâce',
+          levelName: '2ème primaire',
+        ),
+      ]),
+    );
+    getIt.registerFactory<PaymentCorrectionTargetCubit>(
+      () => PaymentCorrectionTargetCubit(search, _MockCharges()),
+    );
     getIt.registerFactory<CashierCollectCubit>(
       () => CashierCollectCubit(
         repository,
         payers,
         recorder,
+        loadOrigin: (_) async => origin,
         schoolToday: () => DateTime(2026, 9, 5),
         now: () => DateTime(2026, 9, 5, 10),
       ),
@@ -196,6 +309,9 @@ class CollectHarness {
     }
     if (getIt.isRegistered<TicketPrintStatusCubit>()) {
       getIt.unregister<TicketPrintStatusCubit>();
+    }
+    if (getIt.isRegistered<PaymentCorrectionTargetCubit>()) {
+      getIt.unregister<PaymentCorrectionTargetCubit>();
     }
     if (getIt.isRegistered<CashierCollectCubit>()) {
       getIt.unregister<CashierCollectCubit>();

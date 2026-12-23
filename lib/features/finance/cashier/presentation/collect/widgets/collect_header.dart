@@ -12,6 +12,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_kuba_head.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -22,6 +23,9 @@ class CollectHeader extends StatelessWidget {
   final AccountStudent student;
   final int? rateMicros;
   final bool narrow;
+
+  /// Une correction : le jour du versement d'origine, dont elle garde le taux.
+  final DateTime? correctedDay;
   final VoidCallback onClose;
 
   const CollectHeader({
@@ -30,6 +34,7 @@ class CollectHeader extends StatelessWidget {
     required this.rateMicros,
     required this.narrow,
     required this.onClose,
+    this.correctedDay,
   });
 
   @override
@@ -39,7 +44,8 @@ class CollectHeader extends StatelessWidget {
     final rate = rateMicros;
     final meta = rate == null
         ? l10n.finCollectNoRate(level)
-        : l10n.finCollectRate(
+        : _rate(
+            l10n,
             level,
             MoneyFormat.amountOnly(Money(rate ~/ 10000, CurrencyCode.cdf)),
           );
@@ -58,7 +64,9 @@ class CollectHeader extends StatelessWidget {
             child: Row(
               children: [
                 CollectKubaClose(
-                  tooltip: l10n.finCollectClose,
+                  tooltip: correctedDay == null
+                      ? l10n.finCollectClose
+                      : l10n.finCorrectClose,
                   onPressed: onClose,
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -79,10 +87,25 @@ class CollectHeader extends StatelessWidget {
     );
   }
 
+  String _rate(AppLocalizations l10n, String level, String rate) =>
+      switch (correctedDay) {
+        final day? => l10n.finCorrectRate(
+          level,
+          AccountText.shortDay(day, l10n),
+          rate,
+        ),
+        null => l10n.finCollectRate(level, rate),
+      };
+
   Widget _identity(AppLocalizations l10n, String meta) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      KubaBannerOvertitle(l10n.finCollectOvertitle, caps: false),
+      KubaBannerOvertitle(
+        correctedDay == null
+            ? l10n.finCollectOvertitle
+            : l10n.paymentCorrectionCorrectEyebrow,
+        caps: false,
+      ),
       Text(
         PersonNameFormat.full(
           lastName: student.lastName,

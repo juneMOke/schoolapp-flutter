@@ -39,6 +39,10 @@ class CollectSummary extends StatelessWidget {
   final String? blocked;
   final VoidCallback onSubmit;
 
+  /// Une correction : l'argent est déjà entré, il n'y a rien à redemander au
+  /// parent ni de monnaie à calculer.
+  final bool correcting;
+
   const CollectSummary({
     super.key,
     required this.studentName,
@@ -49,6 +53,7 @@ class CollectSummary extends StatelessWidget {
     required this.edgeOf,
     required this.blocked,
     required this.onSubmit,
+    this.correcting = false,
   });
 
   @override
@@ -129,7 +134,10 @@ class CollectSummary extends StatelessWidget {
           ),
         ),
         if (!plan.isEmpty) const SizedBox(height: AppSpacing.md),
-        Text(l10n.finCollectToReceive, style: caption),
+        Text(
+          correcting ? l10n.finCorrectAmount : l10n.finCollectToReceive,
+          style: caption,
+        ),
         if (receive.isEmpty)
           const CollectBigAmount(
             amount: Money(0, CurrencyCode.usd),
@@ -154,7 +162,9 @@ class CollectSummary extends StatelessWidget {
           enabled: blocked == null,
           borderRadius: AppRadius.brPill,
           child: CollectButton(
-            label: l10n.finCollectSubmit,
+            label: correcting
+                ? l10n.paymentCorrectionSubmit
+                : l10n.finCollectSubmit,
             icon: Icons.check_circle_outline,
             height: AppDimensions.finCollectButton,
             onPressed: blocked == null ? onSubmit : null,
@@ -170,7 +180,10 @@ class CollectSummary extends StatelessWidget {
             ),
           ),
         ],
-        if (given != null && onGiven != null && receive.isNotEmpty)
+        if (!correcting &&
+            given != null &&
+            onGiven != null &&
+            receive.isNotEmpty)
           CollectGiven(due: receive, given: given!, onGiven: onGiven!),
       ],
     );

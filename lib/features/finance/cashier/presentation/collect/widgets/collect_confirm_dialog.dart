@@ -29,6 +29,7 @@ Future<bool> showCollectConfirmDialog(
   CollectCash? cash,
   required Color Function(String feeKey) edgeOf,
   required Future<CollectWritten> Function() onCollect,
+  bool correcting = false,
 }) async =>
     await showCollectPopin<bool>(
       context,
@@ -38,6 +39,7 @@ Future<bool> showCollectConfirmDialog(
         cash: cash,
         edgeOf: edgeOf,
         onCollect: onCollect,
+        correcting: correcting,
       ),
     ) ??
     false;
@@ -48,6 +50,7 @@ class _ConfirmDialog extends StatefulWidget {
   final CollectCash? cash;
   final Color Function(String feeKey) edgeOf;
   final Future<CollectWritten> Function() onCollect;
+  final bool correcting;
 
   const _ConfirmDialog({
     required this.studentName,
@@ -55,6 +58,7 @@ class _ConfirmDialog extends StatefulWidget {
     this.cash,
     required this.edgeOf,
     required this.onCollect,
+    required this.correcting,
   });
 
   @override
@@ -98,10 +102,15 @@ class _ConfirmDialogState extends State<_ConfirmDialog> {
     final l10n = AppLocalizations.of(context)!;
     final total = CollectLook.sum(_receive.entries);
     final written = _written;
+    final correcting = widget.correcting;
     final locked = _writing || written != null;
     return CollectPopin(
-      overtitle: l10n.finCollectConfirmOvertitle,
-      title: l10n.finCollectConfirmTitle,
+      overtitle: correcting
+          ? l10n.paymentCorrectionCorrectEyebrow
+          : l10n.finCollectConfirmOvertitle,
+      title: correcting
+          ? l10n.paymentCorrectionConfirmTitle(total)
+          : l10n.finCollectConfirmTitle,
       locked: locked,
       onSubmit: _collect,
       head: [
@@ -125,11 +134,14 @@ class _ConfirmDialogState extends State<_ConfirmDialog> {
         receive: _receive,
         changeCdfCents: _change,
         edgeOf: widget.edgeOf,
+        correcting: correcting,
       ),
       overlay: written == null
           ? null
           : EtConfirmOverlay(
-              label: l10n.finCollectDone,
+              label: correcting
+                  ? l10n.paymentCorrectionCorrectedDone
+                  : l10n.finCollectDone,
               sub: switch (written.receiptNumber) {
                 final n? => l10n.finCollectDoneSub(total, n),
                 null => total,
@@ -145,6 +157,8 @@ class _ConfirmDialogState extends State<_ConfirmDialog> {
         CollectButton(
           label: locked
               ? l10n.finDashSaving
+              : correcting
+              ? l10n.paymentCorrectionSubmit
               : l10n.finCollectSubmitAmount(total),
           icon: Icons.check_circle_outline,
           busy: locked,

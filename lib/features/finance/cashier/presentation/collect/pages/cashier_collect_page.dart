@@ -9,6 +9,8 @@ import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
+import 'package:school_app_flutter/features/finance/presentation/bloc/finance/payment_correction_target_cubit.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_tones.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/navigation/cashier_account_transition.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_cubit.dart';
@@ -30,14 +32,30 @@ class CashierCollectPage extends StatelessWidget {
   final String studentId;
   final CollectPreset preset;
 
+  /// L'année du versement à corriger ; absente, l'année en cours.
+  final String? academicYearId;
+
   const CashierCollectPage({
     super.key,
     required this.studentId,
     required this.preset,
+    this.academicYearId,
   });
 
   /// I4 : ce que l'adresse demande de cocher.
   static CollectPreset presetOf(Map<String, String> query) {
+    if (query[AppRoutesNames.collectCorrectParam] case final id?
+        when id.isNotEmpty) {
+      return CollectReplacing(
+        paymentId: id,
+        reason:
+            PaymentCorrectionReason.fromCode(
+              query[AppRoutesNames.collectReasonParam],
+            ) ??
+            PaymentCorrectionReason.wrongAmount,
+        detail: query[AppRoutesNames.collectDetailParam],
+      );
+    }
     if (query['cocher'] == 'retards') return const CollectLate();
     if (query['frais'] case final key? when key.isNotEmpty) {
       return CollectFee(key);
@@ -53,16 +71,27 @@ class CashierCollectPage extends StatelessWidget {
         create: (_) => CollectReceiptCubit(getIt<PaymentReceiptResolver>()),
       ),
       BlocProvider(create: (_) => getIt<TicketPrintStatusCubit>()),
+      if (preset is CollectReplacing)
+        BlocProvider(create: (_) => getIt<PaymentCorrectionTargetCubit>()),
     ],
-    child: _CollectView(studentId: studentId, preset: preset),
+    child: _CollectView(
+      studentId: studentId,
+      preset: preset,
+      academicYearId: academicYearId,
+    ),
   );
 }
 
 class _CollectView extends StatefulWidget {
   final String studentId;
   final CollectPreset preset;
+  final String? academicYearId;
 
-  const _CollectView({required this.studentId, required this.preset});
+  const _CollectView({
+    required this.studentId,
+    required this.preset,
+    this.academicYearId,
+  });
 
   @override
   State<_CollectView> createState() => _CollectViewState();
@@ -90,7 +119,10 @@ class _CollectViewState extends State<_CollectView> {
     _load();
   }
 
+  bool get _correcting => widget.preset is CollectReplacing;
+
   String? get _yearId =>
+      widget.academicYearId ??
       context.read<AcademicYearContextBloc>().state.context?.academicYear.id;
 
   void _load() {
@@ -129,6 +161,7 @@ class _CollectViewState extends State<_CollectView> {
       ),
       plan: state.plan,
       cash: state.cash,
+      correcting: _correcting,
       edgeOf: (key) => AccountTones.fee(
         account.fees.indexWhere((f) => f.key == key).clamp(0, 99),
       ),
@@ -140,10 +173,11 @@ class _CollectViewState extends State<_CollectView> {
         }
         written = (
           paymentId: id,
-          studentId: widget.studentId,
+          // L'élève du compte montré : une correction a pu en changer.
+          studentId: account.student.studentId,
           academicYearId: yearId,
           amounts: state.cash?.collected ?? state.plan.toReceive,
-          at: DateTime.now(),
+          at: state.correction?.paidAt ?? DateTime.now(),
         );
         final receipt = await receipts.read(id);
         return (
@@ -163,7 +197,11 @@ class _CollectViewState extends State<_CollectView> {
       case CollectSubmit.failed:
         AppSnackBar.showError(
           context,
-          collectFailureText(l10n, state.submitFailure),
+          collectFailureText(
+            l10n,
+            state.submitFailure,
+            correcting: _correcting,
+          ),
         );
       case CollectSubmit.idle || CollectSubmit.writing || CollectSubmit.done:
         break;
@@ -182,7 +220,8 @@ class _CollectViewState extends State<_CollectView> {
           builder: (context, state) => RouteExitGuard(
             isBusy: () => _cubit.state.submit == CollectSubmit.writing,
             hasUnsavedWork: () => _cubit.state.started,
-            confirmExit: () => showCollectAbandonDialog(context),
+            confirmExit: () =>
+                showCollectAbandonDialog(context, correcting: _correcting),
             child: CallbackShortcuts(
               bindings: {
                 const SingleActivator(LogicalKeyboardKey.escape): _close,
@@ -206,6 +245,7 @@ class _CollectViewState extends State<_CollectView> {
                       onClose: _close,
                       onAccount: _close,
                       onSubmit: _submit,
+                      academicYearId: _yearId,
                     ),
                   ),
                 ),

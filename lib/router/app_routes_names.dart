@@ -92,6 +92,29 @@ class AppRoutesNames {
     queryParameters: {if (late) 'cocher': 'retards', 'frais': ?feeKey},
   ).toString();
 
+  /// « Corriger » un versement (tableau de bord, R11) : l'encaissement de
+  /// l'élève, ouvert sur ce versement, avec le motif choisi dans la fiche.
+  static const String collectCorrectParam = 'corriger';
+  static const String collectReasonParam = 'motif';
+  static const String collectDetailParam = 'precision';
+  static const String collectYearParam = 'annee';
+
+  static String cashierCorrectPath(
+    String studentId, {
+    required String paymentId,
+    required String academicYearId,
+    required String reasonCode,
+    String? detail,
+  }) => Uri(
+    path: '${cashierAccountPath(studentId)}/$cashierCollectSegment',
+    queryParameters: {
+      collectCorrectParam: paymentId,
+      collectYearParam: academicYearId,
+      collectReasonParam: reasonCode,
+      collectDetailParam: ?detail,
+    },
+  ).toString();
+
   /// Encaissement d'un paiement — écran plein poussé au-dessus de la fiche.
   ///
   /// Sous-route de la fiche : l'élève et l'année sont dans le chemin, et le

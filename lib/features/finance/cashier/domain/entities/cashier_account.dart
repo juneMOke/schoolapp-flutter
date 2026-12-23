@@ -42,6 +42,20 @@ class AccountInstallment extends Equatable {
 
   int get remainingCents => facts.remainingCents;
 
+  /// La même tranche, [cents] de moins au payé (un versement qu'on corrige).
+  AccountInstallment lessPaid(int cents) => cents <= 0
+      ? this
+      : AccountInstallment(
+          chargeId: chargeId,
+          feeTariffId: feeTariffId,
+          rank: rank,
+          label: label,
+          expectedCents: expectedCents,
+          paidCents: paidCents > cents ? paidCents - cents : 0,
+          currency: currency,
+          dueAt: dueAt,
+        );
+
   @override
   List<Object?> get props => [
     chargeId,
@@ -71,6 +85,15 @@ class AccountFee extends Equatable {
     required this.currency,
     required this.installments,
   });
+
+  AccountFee withInstallments(List<AccountInstallment> installments) =>
+      AccountFee(
+        key: key,
+        name: name,
+        feeCode: feeCode,
+        currency: currency,
+        installments: installments,
+      );
 
   int get costCents => installments.fold(0, (s, i) => s + i.expectedCents);
   int get paidCents => installments.fold(
@@ -255,6 +278,15 @@ class CashierAccount extends Equatable {
     required this.payments,
     this.refundsDue = MoneyBag.empty,
   });
+
+  CashierAccount withFees(List<AccountFee> fees) => CashierAccount(
+    student: student,
+    guardianName: guardianName,
+    guardianPhone: guardianPhone,
+    fees: fees,
+    payments: payments,
+    refundsDue: refundsDue,
+  );
 
   @override
   List<Object?> get props => [

@@ -20,6 +20,7 @@ class CollectConfirmSections extends StatelessWidget {
   final MoneyBag receive;
   final int changeCdfCents;
   final Color Function(String feeKey) edgeOf;
+  final bool correcting;
 
   const CollectConfirmSections({
     super.key,
@@ -27,6 +28,7 @@ class CollectConfirmSections extends StatelessWidget {
     required this.receive,
     required this.changeCdfCents,
     required this.edgeOf,
+    this.correcting = false,
   });
 
   @override
@@ -35,6 +37,15 @@ class CollectConfirmSections extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (correcting) ...[
+          CollectPopinCard(
+            child: Text(
+              l10n.paymentCorrectionConfirmNotice,
+              style: CollectLook.text(AppColors.finDashCancel),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
         _Section(
           icon: Icons.layers_outlined,
           title: l10n.finCollectSettledFees,
@@ -47,7 +58,9 @@ class CollectConfirmSections extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         _Section(
           icon: Icons.payments_outlined,
-          title: l10n.finCollectCashToReceive,
+          title: correcting
+              ? l10n.finCorrectAmount
+              : l10n.finCollectCashToReceive,
           children: [
             for (final m in CollectLook.ordered(receive.entries))
               _Row(

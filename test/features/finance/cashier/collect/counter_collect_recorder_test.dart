@@ -2,7 +2,13 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/finance/cashier/data/collect/counter_collect_recorder.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_correction.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_origin.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/repositories/payment_correction_repository.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/correct_payment_use_case.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
@@ -52,6 +58,7 @@ CollectLine line(
 CollectCash preview(List<CollectLine> lines) {
   final recorder = CounterCollectRecorder(
     RecordCounterPaymentUseCase(RecordPaymentUseCase(_Repo())),
+    CorrectPaymentUseCase(_Corrections()),
     now: () => DateTime.utc(2026, 9, 5, 10),
   );
   return recorder
@@ -63,10 +70,67 @@ CollectCash preview(List<CollectLine> lines) {
       .fold((f) => throw StateError('$f'), (c) => c);
 }
 
+class _Corrections implements PaymentCorrectionRepository {
+  final drafts = <PaymentCorrectionDraft>[];
+
+  @override
+  Future<Either<Failure, PaymentCorrectionOutcome>> correctPayment(
+    PaymentCorrectionDraft draft,
+  ) async {
+    drafts.add(draft);
+    return const Right(
+      PaymentCorrectionOutcome(correctionId: 'k', replacementPaymentId: 'p2'),
+    );
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 class _FakeDraft extends Fake implements RecordPaymentDraft {}
 
 void main() {
   setUpAll(() => registerFallbackValue(_FakeDraft()));
+
+  test('corriger : un seul geste, à la date de l origine, sans mouvement de '
+      'caisse', () async {
+    final repo = _Repo();
+    final corrections = _Corrections();
+    final result =
+        await CounterCollectRecorder(
+          RecordCounterPaymentUseCase(RecordPaymentUseCase(repo)),
+          CorrectPaymentUseCase(corrections),
+          now: () => DateTime.utc(2026, 9, 5, 10),
+        ).replace(
+          correction: const CollectCorrection(
+            origin: PaymentCorrectionOrigin(
+              paymentId: 'p1',
+              studentId: 's1',
+              paidAt: '2026-09-03T09:31:00.000Z',
+            ),
+            reason: PaymentCorrectionReason.wrongAmount,
+            student: AccountStudent(
+              studentId: 's1',
+              lastName: 'Banza',
+              surname: '',
+              firstName: 'Josué',
+              matricule: null,
+              levelName: null,
+              cycleCode: null,
+            ),
+          ),
+          studentId: 's2',
+          academicYearId: 'ay',
+          plan: CollectPlan.of([line('a', 8000, 'USD', payIn: 'CDF')], rate),
+        );
+    expect(result, const Right<Failure, String>('p2'));
+    final draft = corrections.drafts.single;
+    expect(draft.paymentId, 'p1');
+    expect(draft.cashMoved, isFalse);
+    expect(draft.replacement?.paidAt, '2026-09-03T09:31:00.000Z');
+    expect(draft.replacement?.studentId, 's2');
+    verifyNever(() => repo.recordPayment(any()));
+  });
 
   test(
     'deux tranches de même nature partent avec leur ligne de grille',
@@ -80,6 +144,7 @@ void main() {
       final result =
           await CounterCollectRecorder(
             RecordCounterPaymentUseCase(RecordPaymentUseCase(repo)),
+            CorrectPaymentUseCase(_Corrections()),
             now: () => DateTime.utc(2026, 9, 5, 10),
           ).record(
             studentId: 's1',
@@ -118,6 +183,7 @@ void main() {
   test('un reste sous 250 FC ne se règle pas par zéro franc', () {
     final recorder = CounterCollectRecorder(
       RecordCounterPaymentUseCase(RecordPaymentUseCase(_Repo())),
+      CorrectPaymentUseCase(_Corrections()),
     );
     final r = recorder.preview(
       studentId: 's1',
@@ -294,6 +360,7 @@ void main() {
       final result =
           await CounterCollectRecorder(
             RecordCounterPaymentUseCase(RecordPaymentUseCase(repo)),
+            CorrectPaymentUseCase(_Corrections()),
             now: () => DateTime.utc(2026, 9, 5, 10),
           ).record(
             studentId: 's1',

@@ -8,23 +8,38 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Abandonner cet encaissement ? » (R11, M11, maquette 22). Rend `true`
 /// pour quitter.
-Future<bool> showCollectAbandonDialog(BuildContext context) async =>
-    await showCollectPopin<bool>(context, const _AbandonDialog()) ?? false;
+///
+/// [correcting] : on quitte une correction, l'origine reste valable.
+Future<bool> showCollectAbandonDialog(
+  BuildContext context, {
+  bool correcting = false,
+}) async =>
+    await showCollectPopin<bool>(
+      context,
+      _AbandonDialog(correcting: correcting),
+    ) ??
+    false;
 
 class _AbandonDialog extends StatelessWidget {
-  const _AbandonDialog();
+  final bool correcting;
+
+  const _AbandonDialog({required this.correcting});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return CollectPopin(
-      overtitle: l10n.finCollectInProgress,
-      title: l10n.finCollectAbandonTitle,
+      overtitle: correcting
+          ? l10n.finCorrectInProgress
+          : l10n.finCollectInProgress,
+      title: correcting
+          ? l10n.finCorrectAbandonTitle
+          : l10n.finCollectAbandonTitle,
       danger: true,
       width: AppDimensions.finCollectAbandonWidth,
       body: CollectPopinCard(
         child: Text(
-          l10n.finCollectAbandonBody,
+          correcting ? l10n.finCorrectAbandonBody : l10n.finCollectAbandonBody,
           style: AppTypography.bodyMedium.copyWith(
             color: AppColors.textSecondary,
           ),
@@ -32,7 +47,9 @@ class _AbandonDialog extends StatelessWidget {
       ),
       actions: [
         CollectButton(
-          label: l10n.finCollectAbandonStay,
+          label: correcting
+              ? l10n.finCorrectAbandonStay
+              : l10n.finCollectAbandonStay,
           tone: CollectButtonTone.outline,
           onPressed: () => Navigator.of(context).pop(false),
         ),

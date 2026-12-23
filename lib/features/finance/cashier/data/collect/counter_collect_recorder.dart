@@ -1,12 +1,15 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_correction.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/finance_offline_enums.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/payer_relationship.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/repositories/payment_correction_repository.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/correct_payment_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/record_counter_payment_use_case.dart';
 
 /// L'encaissement de l'écran, traduit pour le guichet v2
@@ -14,10 +17,14 @@ import 'package:school_app_flutter/features/finance/offline/domain/usecases/reco
 /// avec ses tranches ; le planificateur y répartit le montant.
 class CounterCollectRecorder implements CollectRecorder {
   final RecordCounterPaymentUseCase _counter;
+  final CorrectPaymentUseCase _correct;
   final DateTime Function() _now;
 
-  CounterCollectRecorder(this._counter, {DateTime Function()? now})
-    : _now = now ?? DateTime.now;
+  CounterCollectRecorder(
+    this._counter,
+    this._correct, {
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now;
 
   @override
   Either<Failure, CollectCash> preview({
@@ -41,15 +48,54 @@ class CounterCollectRecorder implements CollectRecorder {
     CollectPayerInput? payer,
   }) => _counter(_request(studentId, academicYearId, plan, payer));
 
+  @override
+  Future<Either<Failure, String>> replace({
+    required CollectCorrection correction,
+    required String studentId,
+    required String academicYearId,
+    required CollectPlan plan,
+    CollectPayerInput? payer,
+  }) async {
+    final planned = _counter.plan(
+      _request(
+        studentId,
+        academicYearId,
+        plan,
+        payer,
+        // L'argent est entré ce jour-là : le remplaçant garde l'instant.
+        paidAt: correction.origin.paidAt,
+      ),
+    );
+    return planned.fold((failure) async => Left(failure), (p) async {
+      final result = await _correct(
+        PaymentCorrectionDraft(
+          paymentId: correction.origin.paymentId,
+          reason: correction.reason,
+          reasonDetail: correction.detail,
+          // Aucune somme ne change de main au guichet (contrat §3.4).
+          cashMoved: false,
+          replacement: p.draft,
+        ),
+      );
+      return result.flatMap(
+        (outcome) => switch (outcome.replacementPaymentId) {
+          final id? => Right(id),
+          null => const Left(StorageFailure('Replacement not written')),
+        },
+      );
+    });
+  }
+
   CounterPaymentRequest _request(
     String studentId,
     String academicYearId,
     CollectPlan plan,
-    CollectPayerInput? payer,
-  ) => CounterPaymentRequest(
+    CollectPayerInput? payer, {
+    String? paidAt,
+  }) => CounterPaymentRequest(
     studentId: studentId,
     academicYearId: academicYearId,
-    paidAt: _now().toUtc().toIso8601String(),
+    paidAt: paidAt ?? _now().toUtc().toIso8601String(),
     // Le guichet est en espèces seulement (arbitrage du 18/12).
     method: PaymentMethod.cash,
     payerLastName: payer?.lastName,

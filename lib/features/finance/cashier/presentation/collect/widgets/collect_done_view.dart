@@ -43,6 +43,9 @@ class CollectDoneView extends StatefulWidget {
   final CollectedPayment payment;
   final VoidCallback onBack;
 
+  /// Le versement en remplace un autre : « Versement corrigé ».
+  final bool corrected;
+
   /// Remplace l'ouverture de l'aperçu (tests).
   final Future<void> Function(String paymentId)? openTicket;
 
@@ -50,6 +53,7 @@ class CollectDoneView extends StatefulWidget {
     super.key,
     required this.payment,
     required this.onBack,
+    this.corrected = false,
     this.openTicket,
   });
 
@@ -113,6 +117,7 @@ class _CollectDoneViewState extends State<CollectDoneView>
         title: l10n.editiqueViewerReceiptTitle,
         documentId: id,
         documentNumber: receipt.cacheEntry?.documentNumber ?? receipt.number,
+        reader: true,
       );
     }
     if (receipt.isCancelled ||
@@ -124,6 +129,7 @@ class _CollectDoneViewState extends State<CollectDoneView>
       paymentId: widget.payment.paymentId,
       studentId: widget.payment.studentId,
       academicYearId: widget.payment.academicYearId,
+      reader: true,
     );
   }
 
@@ -173,7 +179,9 @@ class _CollectDoneViewState extends State<CollectDoneView>
             header: true,
             liveRegion: true,
             child: Text(
-              l10n.finCollectDone,
+              widget.corrected
+                  ? l10n.paymentCorrectionCorrectedDone
+                  : l10n.finCollectDone,
               textAlign: TextAlign.center,
               style: CollectLook.serif(
                 AppColors.financeInk,

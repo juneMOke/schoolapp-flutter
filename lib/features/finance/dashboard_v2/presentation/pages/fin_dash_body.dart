@@ -10,7 +10,10 @@ import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/bl
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/bloc/fin_journal_cubit.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_address.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_look.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_v1_correction.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/open_collect_correction.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
+import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/journal/fin_journal_bits.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/receipt_from_journal_line.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/pages/fin_dash_targets.dart';
@@ -68,7 +71,7 @@ class _FinDashBodyState extends State<FinDashBody> {
     final result = await showReceiptSheet(
       context,
       model: model,
-      onCorrect: finDashV1Correction(context, model),
+      onCorrect: _correct,
     );
     if (!mounted) return;
     setState(
@@ -81,6 +84,29 @@ class _FinDashBodyState extends State<FinDashBody> {
     // La photo du serveur ne sait l'annulation qu'après la synchronisation :
     // on relit quand même, la ligne passera « Annulé » dès qu'il l'aura.
     await widget.onReload();
+  }
+
+  /// « Corriger » (R11, A7) : l'encaissement s'ouvre sur ce versement ; une
+  /// fois remplacé, on arrive sur le compte de l'élève.
+  Future<void> _correct(
+    String paymentId,
+    String studentId,
+    String academicYearId,
+    PaymentCorrectionReason reason,
+    String? detail,
+  ) async {
+    final corrected = await openCollectCorrection(
+      context,
+      paymentId: paymentId,
+      studentId: studentId,
+      academicYearId: academicYearId,
+      reason: reason,
+      detail: detail,
+    );
+    if (!mounted || corrected == null) return;
+    final reload = widget.onReload();
+    await context.push(AppRoutesNames.cashierAccountPath(corrected.studentId));
+    await reload;
   }
 
   List<FinFilterOption> _feeItems(FinDashboardState s) {

@@ -27,7 +27,8 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/account
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/navigation/cashier_account_transition.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/pages/cashier_account_body.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_fee_sheet.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_v1_correction.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/open_collect_correction.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/show_receipt_sheet.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
@@ -135,7 +136,8 @@ class _AccountViewState extends State<_AccountView> {
     });
   }
 
-  /// L'œil d'un paiement : la fiche du reçu (F3), avec sa correction v1.
+  /// L'œil d'un paiement : la fiche du reçu (F3) ; « Corriger » ouvre
+  /// l'encaissement sur ce versement.
   Future<void> _openPayment(AccountPayment payment) async {
     final account = _cubit.state.account;
     if (account == null || payment.amounts.isEmpty) return;
@@ -143,13 +145,47 @@ class _AccountViewState extends State<_AccountView> {
     final result = await showReceiptSheet(
       context,
       model: model,
-      onCorrect: finDashV1Correction(context, model),
+      onCorrect: _correct,
     );
     if (!mounted) return;
     if (result.cancelled) await _cubit.refresh();
     if (!mounted) return;
     setState(() {
       _flash = AccountFlash.receipt(payment.id, cancelled: result.cancelled);
+    });
+  }
+
+  Future<void> _correct(
+    String paymentId,
+    String studentId,
+    String academicYearId,
+    PaymentCorrectionReason reason,
+    String? detail,
+  ) async {
+    final before = _cubit.state.account;
+    final corrected = await openCollectCorrection(
+      context,
+      paymentId: paymentId,
+      studentId: studentId,
+      academicYearId: academicYearId,
+      reason: reason,
+      detail: detail,
+    );
+    if (!mounted) return;
+    setState(() => _returns++);
+    await _cubit.refresh();
+    if (!mounted || corrected == null) return;
+    if (corrected.studentId != widget.studentId) {
+      // « Mauvais élève » : on suit le versement sur le bon compte.
+      await context.push(
+        AppRoutesNames.cashierAccountPath(corrected.studentId),
+      );
+      return;
+    }
+    final after = _cubit.state.account;
+    if (before == null || after == null) return;
+    setState(() {
+      _flash = AccountFlash.collected(before, after, corrected.paymentId);
     });
   }
 
@@ -184,6 +220,7 @@ class _AccountViewState extends State<_AccountView> {
       context,
       studentId: widget.studentId,
       academicYearId: year,
+      reader: true,
     );
   }
 

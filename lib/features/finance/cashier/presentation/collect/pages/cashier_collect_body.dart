@@ -8,6 +8,11 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_origin_card.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_student_step.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_tones.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_breadcrumb.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_states.dart';
@@ -33,6 +38,9 @@ class CashierCollectBody extends StatelessWidget {
   final VoidCallback onAccount;
   final VoidCallback onSubmit;
 
+  /// L'année du compte : la recherche du bon élève s'y tient.
+  final String? academicYearId;
+
   /// Le versement écrit : « Paiement encaissé » remplace la saisie.
   final CollectedPayment? done;
 
@@ -44,6 +52,7 @@ class CashierCollectBody extends StatelessWidget {
     required this.onClose,
     required this.onAccount,
     required this.onSubmit,
+    this.academicYearId,
     this.done,
   });
 
@@ -53,13 +62,16 @@ class CashierCollectBody extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final narrow = width < AppBreakpoints.detailCompactMax;
     final account = state.account;
+    final correction = state.correction;
     final crumb = narrow
         ? const SizedBox.shrink()
         : AccountBreadcrumb(
             levelName: account?.student.levelName,
             student: account?.student,
             onBack: onClose,
-            tail: l10n.finCollectCrumb,
+            tail: correction == null
+                ? l10n.finCollectCrumb
+                : l10n.paymentCorrectionCorrectEyebrow,
             onStudent: onAccount,
           );
     if (done case final payment?) {
@@ -68,7 +80,11 @@ class CashierCollectBody extends StatelessWidget {
         children: [
           crumb,
           const SizedBox(height: AppSpacing.sm),
-          CollectDoneView(payment: payment, onBack: onClose),
+          CollectDoneView(
+            payment: payment,
+            onBack: onClose,
+            corrected: correction != null,
+          ),
         ],
       );
     }
@@ -78,7 +94,12 @@ class CashierCollectBody extends StatelessWidget {
         children: [
           crumb,
           const SizedBox(height: AppSpacing.md),
-          if (state.status == CashierCollectStatus.failure)
+          if (state.failure is CollectOriginMissingFailure)
+            EteeloEmptyResult(
+              label: l10n.finCorrectOriginMissing,
+              fullWidthCard: true,
+            )
+          else if (state.status == CashierCollectStatus.failure)
             AccountErrorState(
               failure: state.failure,
               onRetry: onAccount,
@@ -108,13 +129,28 @@ class CashierCollectBody extends StatelessWidget {
         CollectBlock.nothingChecked => l10n.finCollectNeedOne,
         CollectBlock.badAmount => l10n.finCollectBadAmount,
         CollectBlock.refused => collectFailureText(l10n, state.cashFailure),
+        CollectBlock.chooseStudent => l10n.finCorrectChooseStudent,
+        CollectBlock.unchanged => l10n.paymentCorrectionNoChange,
         null => null,
       },
       onSubmit: onSubmit,
+      correcting: correction != null,
     );
     final steps = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (correction != null) ...[
+          CollectOriginCard(correction: correction),
+          const SizedBox(height: AppSpacing.md),
+          if (correction.reason == PaymentCorrectionReason.wrongStudent) ...[
+            CollectStudentStep(
+              correction: correction,
+              academicYearId: academicYearId ?? '',
+              onChanged: cubit.moveTo,
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
+        ],
         CollectStepCard(
           number: 1,
           title: l10n.finCollectStep1Title,
@@ -147,6 +183,9 @@ class CashierCollectBody extends StatelessWidget {
           rateMicros: state.rateMicros,
           narrow: narrow,
           onClose: onClose,
+          correctedDay: correction == null
+              ? null
+              : SchoolTime.wallClock(correction.paidAt),
         ),
         const SizedBox(height: AppSpacing.md),
         if (side)

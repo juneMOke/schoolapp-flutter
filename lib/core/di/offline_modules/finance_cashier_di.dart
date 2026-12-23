@@ -9,6 +9,8 @@ import 'package:school_app_flutter/features/finance/offline/domain/usecases/refr
 import 'package:school_app_flutter/features/finance/cashier/data/collect/counter_collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_cubit.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/correct_payment_use_case.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/usecases/load_payment_correction_origin_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_payer_suggestions_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/record_counter_payment_use_case.dart';
 import 'package:get_it/get_it.dart';
@@ -60,7 +62,10 @@ void registerFinanceCashier(GetIt getIt) {
     ),
   );
   getIt.registerLazySingleton<CollectRecorder>(
-    () => CounterCollectRecorder(getIt<RecordCounterPaymentUseCase>()),
+    () => CounterCollectRecorder(
+      getIt<RecordCounterPaymentUseCase>(),
+      getIt<CorrectPaymentUseCase>(),
+    ),
   );
   getIt.registerFactory<CashierCollectCubit>(
     () => CashierCollectCubit(
@@ -68,6 +73,7 @@ void registerFinanceCashier(GetIt getIt) {
       getIt<GetPayerSuggestionsUseCase>(),
       getIt<CollectRecorder>(),
       schoolToday: () => SchoolTime.today(DateTime.now()),
+      loadOrigin: (id) => getIt<LoadPaymentCorrectionOriginUseCase>()(id),
       refreshLedger: (studentId, academicYearId) =>
           getIt<RefreshLedgerBeforeCollectionUseCase>()(
             studentId: studentId,

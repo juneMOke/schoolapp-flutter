@@ -1,9 +1,12 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_correction.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_origin.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
 
 enum CashierCollectStatus { loading, ready, failure }
 
@@ -32,6 +35,21 @@ class CollectPayer extends Equatable {
     this.relationship,
   });
 
+  /// Le payeur d'un versement déjà écrit ; `null` s'il n'en nommait pas.
+  static CollectPayer? of(PaymentCorrectionOrigin origin) {
+    String? text(String? raw) =>
+        (raw == null || raw.trim().isEmpty) ? null : raw.trim();
+    final last = text(origin.payerLastName);
+    final first = text(origin.payerFirstName);
+    if (last == null && first == null) return null;
+    return CollectPayer(
+      lastName: last ?? '',
+      middleName: text(origin.payerMiddleName),
+      firstName: first ?? '',
+      phone: text(origin.payerPhoneNumber),
+    );
+  }
+
   @override
   List<Object?> get props => [
     lastName,
@@ -42,8 +60,18 @@ class CollectPayer extends Equatable {
   ];
 }
 
-/// Les deux raisons de R7.
-enum CollectBlock { nothingChecked, badAmount, refused }
+/// Pourquoi « Encaisser » est retenu (R7).
+enum CollectBlock {
+  nothingChecked,
+  badAmount,
+  refused,
+
+  /// Correction : le bon élève reste à choisir.
+  chooseStudent,
+
+  /// Correction : rien n'est changé, « Annuler » serait le bon geste.
+  unchanged,
+}
 
 /// Ce que les cases cochées à l'ouverture reprennent (I4).
 sealed class CollectPreset {
@@ -65,6 +93,19 @@ class CollectFee extends CollectPreset {
   final String feeKey;
 
   const CollectFee(this.feeKey);
+}
+
+/// « Corriger » (tableau de bord, R11) : ce versement, à ressaisir.
+class CollectReplacing extends CollectPreset {
+  final String paymentId;
+  final PaymentCorrectionReason reason;
+  final String? detail;
+
+  const CollectReplacing({
+    required this.paymentId,
+    required this.reason,
+    this.detail,
+  });
 }
 
 class CashierCollectState extends Equatable {
@@ -94,6 +135,9 @@ class CashierCollectState extends Equatable {
   final String? paymentId;
   final Failure? submitFailure;
 
+  /// Le versement qu'on corrige ; `null` pour un encaissement.
+  final CollectCorrection? correction;
+
   const CashierCollectState({
     this.status = CashierCollectStatus.loading,
     this.account,
@@ -108,18 +152,30 @@ class CashierCollectState extends Equatable {
     this.cashFailure,
     this.paymentId,
     this.submitFailure,
+    this.correction,
   });
 
   CollectPlan get plan => CollectPlan.of(lines, rateMicros);
 
   /// Une saisie commencée : quitter demande confirmation (R11, A6) — sauf
   /// une fois encaissée.
+  ///
+  /// Une correction s'ouvre déjà remplie : elle ne commence qu'à la première
+  /// chose changée.
   bool get started =>
       submit != CollectSubmit.done &&
-      (lines.any((l) => l.checked) || payer != null);
+      (correction != null
+          ? !_unchanged
+          : lines.any((l) => l.checked) || payer != null);
+
+  bool get _unchanged {
+    final c = correction;
+    return c != null && c.sameMoney(plan) && payer == CollectPayer.of(c.origin);
+  }
 
   /// R7 : pourquoi « Encaisser » est retenu ; `null` s'il peut partir.
   CollectBlock? get block {
+    if (correction?.needsStudent ?? false) return CollectBlock.chooseStudent;
     if (!lines.any((l) => l.checked)) return CollectBlock.nothingChecked;
     final p = plan;
     final checked = lines.where((l) => l.checked).length;
@@ -130,7 +186,7 @@ class CashierCollectState extends Equatable {
         return CollectBlock.badAmount;
       }
     }
-    return null;
+    return _unchanged ? CollectBlock.unchanged : null;
   }
 
   List<CollectLine> get dueLines => [
@@ -158,6 +214,7 @@ class CashierCollectState extends Equatable {
     Failure? cashFailure,
     String? paymentId,
     Failure? submitFailure,
+    CollectCorrection? correction,
   }) => CashierCollectState(
     status: status ?? this.status,
     account: account ?? this.account,
@@ -172,6 +229,7 @@ class CashierCollectState extends Equatable {
     cashFailure: clearCash ? cashFailure : cashFailure ?? this.cashFailure,
     paymentId: paymentId ?? this.paymentId,
     submitFailure: submitFailure,
+    correction: correction ?? this.correction,
   );
 
   @override
@@ -189,5 +247,6 @@ class CashierCollectState extends Equatable {
     cashFailure,
     paymentId,
     submitFailure,
+    correction,
   ];
 }

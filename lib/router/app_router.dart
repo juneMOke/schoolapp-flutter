@@ -548,6 +548,9 @@ class AppRouter {
                       preset: CashierCollectPage.presetOf(
                         state.uri.queryParameters,
                       ),
+                      academicYearId: state
+                          .uri
+                          .queryParameters[AppRoutesNames.collectYearParam],
                     ),
                   ),
                 ),
