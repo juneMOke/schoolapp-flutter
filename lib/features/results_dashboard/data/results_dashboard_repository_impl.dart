@@ -180,6 +180,20 @@ class ResultsDashboardRepositoryImpl implements ResultsDashboardRepository {
   );
 
   @override
+  Future<Either<Failure, Unit>> declareWithoutExam(
+    ResultsMissingExam exam, {
+    String? motif,
+  }) => _online(() async {
+    final reason = motif?.trim() ?? '';
+    await _api.withoutExam(exam.coursId, {
+      'periodeScolaireId': exam.periodeScolaireId,
+      'sansExamen': true,
+      if (reason.isNotEmpty) 'motif': reason,
+    });
+    return unit;
+  });
+
+  @override
   Future<Either<Failure, SchoolLeaders>> leaders(
     String academicYearId,
     String cibleKey,

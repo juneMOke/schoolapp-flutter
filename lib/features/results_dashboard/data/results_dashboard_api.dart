@@ -93,6 +93,16 @@ class ResultsDashboardApi {
     return response.data;
   }
 
+  Future<void> withoutExam(String coursId, Map<String, dynamic> body) =>
+      _dio.put<Object?>(
+        AppConstants.courseWithoutExamEndpoint.replaceFirst(
+          '{coursId}',
+          coursId,
+        ),
+        data: body,
+        options: Options(extra: _extras),
+      );
+
   Future<Object?> leaders(Map<String, dynamic> query) =>
       _get(AppConstants.resultsDashboardLeadersEndpoint, query);
 

@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
 import 'package:school_app_flutter/features/results_dashboard/data/wire/results_closure_wire.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_button.dart';
@@ -171,9 +172,7 @@ void main() {
     expect(confirm().onPressed, isNotNull);
   });
 
-  testWidgets('les examens manquants sont annoncés avant de clôturer', (
-    tester,
-  ) async {
+  testWidgets('un examen manquant se déclare « sans examen »', (tester) async {
     final json = (resultsJson('closure')! as Map).cast<String, Object?>();
     final line = ((json['lignes']! as List).first as Map)
         .cast<String, Object?>();
@@ -189,7 +188,11 @@ void main() {
                   'classroomId': 'c1',
                   'classe': '6e B',
                   'cours': [
-                    {'coursId': 'k1', 'libelle': 'Dessin'},
+                    {
+                      'coursId': 'k1',
+                      'libelle': 'Dessin',
+                      'periodeScolaireId': 'p3',
+                    },
                     {'coursId': 'k2', 'libelle': 'Religion'},
                   ],
                 },
@@ -199,7 +202,23 @@ void main() {
         }),
       ),
     );
+    const exam = ResultsMissingExam(
+      coursId: 'k1',
+      libelle: 'Dessin',
+      periodeScolaireId: 'p3',
+    );
+    when(
+      () => h.repository.declareWithoutExam(exam, motif: any(named: 'motif')),
+    ).thenAnswer((_) async => const Right(unit));
     await h.pump(tester, size: const Size(1440, 4000), query: 'vue=cloture');
-    expect(find.text('6e B : Dessin, Religion'), findsOneWidget);
+    expect(find.text('6e B : Religion'), findsOneWidget);
+    // Sans période nommée par le serveur, rien à déclarer : un seul bouton.
+    await tester.tap(find.text('Sans examen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Déclarer sans examen'));
+    await tester.pumpAndSettle();
+    verify(() => h.repository.declareWithoutExam(exam, motif: '')).called(1);
+    // La préparation est relue.
+    verify(() => h.repository.closureBoard(any())).called(greaterThan(1));
   });
 }

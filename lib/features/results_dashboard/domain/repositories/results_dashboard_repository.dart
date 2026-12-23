@@ -75,6 +75,13 @@ abstract class ResultsDashboardRepository {
     required String gesteId,
   });
 
+  /// Déclare que [exam] n'a pas lieu : l'examen sort du calcul pour toute la
+  /// classe. Rejouable.
+  Future<Either<Failure, Unit>> declareWithoutExam(
+    ResultsMissingExam exam, {
+    String? motif,
+  });
+
   Future<Either<Failure, SchoolLeaders>> leaders(
     String academicYearId,
     String cibleKey,

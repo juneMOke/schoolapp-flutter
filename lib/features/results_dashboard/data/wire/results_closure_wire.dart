@@ -82,7 +82,13 @@ abstract final class ResultsClosureWire {
             classe: _R.textOrNull(_R.map(e)['classe']) ?? '',
             cours: [
               for (final c in _R.list(_R.map(e)['cours']))
-                _R.textOrNull(_R.map(c)['libelle']) ?? '—',
+                ResultsMissingExam(
+                  coursId: _R.text(_R.map(c)['coursId']),
+                  libelle: _R.textOrNull(_R.map(c)['libelle']) ?? '—',
+                  periodeScolaireId: _R.textOrNull(
+                    _R.map(c)['periodeScolaireId'],
+                  ),
+                ),
             ],
           ),
       ],

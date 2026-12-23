@@ -56177,6 +56177,90 @@ abstract class AppLocalizations {
   /// **'{name}: {courses}'**
   String rdExamsMissingClass(String name, String courses);
 
+  /// No description provided for @rdNoExamAction.
+  ///
+  /// In en, this message translates to:
+  /// **'No exam'**
+  String get rdNoExamAction;
+
+  /// No description provided for @rdNoExamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{course} without exam'**
+  String rdNoExamTitle(String course);
+
+  /// No description provided for @rdNoExamText.
+  ///
+  /// In en, this message translates to:
+  /// **'The {course} exam leaves the computation for the whole class {name}, points and maximum. No exam mark can be entered for it any more.'**
+  String rdNoExamText(String course, String name);
+
+  /// No description provided for @rdNoExamReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get rdNoExamReason;
+
+  /// No description provided for @rdNoExamHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. no exam for this course this term'**
+  String get rdNoExamHint;
+
+  /// No description provided for @rdNoExamConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Declare without exam'**
+  String get rdNoExamConfirm;
+
+  /// No description provided for @rdNoExamDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{course} is declared without exam.'**
+  String rdNoExamDone(String course);
+
+  /// No description provided for @rdNoExamHasNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam marks already exist for this course.'**
+  String get rdNoExamHasNotes;
+
+  /// No description provided for @rdNoExamClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The period is already closed for this class.'**
+  String get rdNoExamClosed;
+
+  /// No description provided for @rdNoExamNone.
+  ///
+  /// In en, this message translates to:
+  /// **'This course has no exam in the grading scale.'**
+  String get rdNoExamNone;
+
+  /// No description provided for @rdNoExamRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'A closing is running for this class. Try again shortly.'**
+  String get rdNoExamRunning;
+
+  /// No description provided for @rdNoExamNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the server. You can safely try again.'**
+  String get rdNoExamNetwork;
+
+  /// No description provided for @rdNoExamForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to make this declaration.'**
+  String get rdNoExamForbidden;
+
+  /// No description provided for @rdNoExamFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The declaration was not saved.'**
+  String get rdNoExamFailed;
+
   /// No description provided for @rdTileClosed.
   ///
   /// In en, this message translates to:

@@ -37619,6 +37619,59 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get rdNoExamAction => 'Sans examen';
+
+  @override
+  String rdNoExamTitle(String course) {
+    return '$course sans examen';
+  }
+
+  @override
+  String rdNoExamText(String course, String name) {
+    return 'L’examen de $course sort du calcul pour toute la classe $name, points et maximum. Plus aucune note d’examen ne pourra y être saisie.';
+  }
+
+  @override
+  String get rdNoExamReason => 'Motif (facultatif)';
+
+  @override
+  String get rdNoExamHint => 'Ex. : cours sans épreuve ce trimestre';
+
+  @override
+  String get rdNoExamConfirm => 'Déclarer sans examen';
+
+  @override
+  String rdNoExamDone(String course) {
+    return '$course est déclaré sans examen.';
+  }
+
+  @override
+  String get rdNoExamHasNotes =>
+      'Des notes d’examen existent déjà pour ce cours.';
+
+  @override
+  String get rdNoExamClosed =>
+      'La période est déjà clôturée pour cette classe.';
+
+  @override
+  String get rdNoExamNone => 'Ce cours n’a pas d’examen dans le barème.';
+
+  @override
+  String get rdNoExamRunning =>
+      'Une clôture est en cours pour cette classe. Réessayez dans un instant.';
+
+  @override
+  String get rdNoExamNetwork =>
+      'Pas de réponse du serveur. Vous pouvez recommencer sans risque.';
+
+  @override
+  String get rdNoExamForbidden =>
+      'Vous n’avez pas le droit de faire cette déclaration.';
+
+  @override
+  String get rdNoExamFailed => 'La déclaration n’a pas été enregistrée.';
+
+  @override
   String get rdTileClosed => 'Périodes clôturées';
 
   @override

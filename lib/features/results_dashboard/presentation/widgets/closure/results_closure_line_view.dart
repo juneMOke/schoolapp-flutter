@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_missing_exams_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
@@ -28,6 +28,10 @@ class ResultsClosureLineView extends StatelessWidget {
   final VoidCallback? onReopen;
   final ValueChanged<ResultsClassReadiness> onClass;
 
+  /// Déclare un cours « sans examen » ; `null` sans le droit de clôturer.
+  final void Function(ResultsMissingExams classe, ResultsMissingExam exam)?
+  onWithoutExam;
+
   const ResultsClosureLineView({
     super.key,
     required this.line,
@@ -37,6 +41,7 @@ class ResultsClosureLineView extends StatelessWidget {
     this.caption,
     this.onClose,
     this.onReopen,
+    this.onWithoutExam,
   });
 
   String _message(AppLocalizations l10n) {
@@ -84,7 +89,10 @@ class ResultsClosureLineView extends StatelessWidget {
           const SizedBox(height: AppDimensions.rdTabPad),
         ],
         if (line.examensManquants.isNotEmpty) ...[
-          _missingExams(l10n),
+          ResultsMissingExamsPanel(
+            classes: line.examensManquants,
+            onDeclare: running ? null : onWithoutExam,
+          ),
           const SizedBox(height: AppDimensions.rdTabPad),
         ],
         if (mine && closing.status != SchoolClosingStatus.idle && !clean) ...[
@@ -97,36 +105,6 @@ class ResultsClosureLineView extends StatelessWidget {
       ],
     );
   }
-
-  /// Ces classes seraient refusées ; les autres se clôturent quand même.
-  Widget _missingExams(AppLocalizations l10n) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: AppColors.rdWarnSurface,
-      borderRadius: AppRadius.brMd,
-      border: Border.all(color: AppColors.rdWarnLine),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(AppDimensions.rdTilePad),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.rdExamsMissing(line.examensManquants.length),
-            style: AppTypography.resultsBannerControl.copyWith(
-              color: AppColors.rdAlmostInk,
-            ),
-          ),
-          for (final e in line.examensManquants)
-            Text(
-              l10n.rdExamsMissingClass(e.classe, e.cours.join(', ')),
-              style: AppTypography.rdCardNote.copyWith(
-                color: AppColors.rdAlmostInk,
-              ),
-            ),
-        ],
-      ),
-    ),
-  );
 
   Widget _footer(BuildContext context, AppLocalizations l10n, bool running) {
     final reopenable = line.rouvrable;

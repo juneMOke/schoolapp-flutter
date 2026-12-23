@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_without_exam_dialog.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
@@ -175,6 +176,31 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
     cubit.clearReopen();
   }
 
+  Future<void> _withoutExam(
+    ResultsMissingExams classe,
+    ResultsMissingExam exam,
+  ) async {
+    final motif = await ResultsWithoutExamDialog.show(
+      context,
+      ResultsWithoutExamDialog(classe: classe.classe, exam: exam),
+    );
+    if (!mounted || motif == null) return;
+    final failure = await context
+        .read<ResultsClosureCubit>()
+        .declareWithoutExam(exam, motif: motif);
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    if (failure == null) {
+      AppSnackBar.showSuccess(context, l10n.rdNoExamDone(exam.libelle));
+      widget.onChanged();
+    } else {
+      AppSnackBar.showError(
+        context,
+        ResultsWithoutExamDialog.message(l10n, failure),
+      );
+    }
+  }
+
   /// « Clôturer la 5ème période » ; un trimestre ou un semestre est masculin.
   static String _title(AppLocalizations l10n, ResultsClosureLine line) {
     final label = line.libelle;
@@ -307,6 +333,9 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
                             cases: _casesOf(line),
                             closing: closing,
                             onClass: (c) => _missing(line, c),
+                            onWithoutExam: widget.canClose
+                                ? _withoutExam
+                                : null,
                             caption: lines.length > 1
                                 ? line.cycles.map((c) => c.libelle).join(' · ')
                                 : null,

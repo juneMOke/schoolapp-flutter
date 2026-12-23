@@ -86,12 +86,30 @@ class ResultsReopenable extends Equatable {
   List<Object?> get props => [cibleKey, code, possible, refus, bulletinsRemis];
 }
 
+/// Un cours dont personne n'a l'examen, sur la période à clore.
+class ResultsMissingExam extends Equatable {
+  final String coursId;
+  final String libelle;
+
+  /// `null` : le serveur ne sait pas encore la nommer, rien à déclarer d'ici.
+  final String? periodeScolaireId;
+
+  const ResultsMissingExam({
+    required this.coursId,
+    required this.libelle,
+    this.periodeScolaireId,
+  });
+
+  @override
+  List<Object?> get props => [coursId, libelle, periodeScolaireId];
+}
+
 /// Une classe que la clôture refuserait : personne n'y a l'examen de ces
 /// cours.
 class ResultsMissingExams extends Equatable {
   final String classroomId;
   final String classe;
-  final List<String> cours;
+  final List<ResultsMissingExam> cours;
 
   const ResultsMissingExams({
     required this.classroomId,

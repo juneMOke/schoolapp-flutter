@@ -759,6 +759,10 @@ class AppConstants {
       '/api/v1/academics/tableau-de-bord/rouvrir';
 
   /// Les meilleurs élèves de l'école sur une cible close, et leur PDF (PE).
+  /// Déclare (ou annule) qu'un cours n'a pas d'examen sur une période.
+  static const String courseWithoutExamEndpoint =
+      '/api/v1/academics/cours/{coursId}/sans-examen';
+
   static const String resultsDashboardLeadersEndpoint =
       '/api/v1/academics/tableau-de-bord/meilleurs-eleves';
   static const String resultsDashboardLeadersPdfEndpoint =

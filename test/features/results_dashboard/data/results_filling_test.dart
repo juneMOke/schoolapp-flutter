@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/results_dashboard/data/results_dashboard_api.dart';
@@ -197,6 +198,31 @@ void main() {
           verify(() => api.remind(captureAny())).captured.single as Map;
       expect(body, {'gesteId': 'g', 'classroomId': 'c', 'cibleKey': 'k'});
     });
+
+    test(
+      '« sans examen » : la période du serveur, le motif s\'il existe',
+      () async {
+        const exam = ResultsMissingExam(
+          coursId: 'k1',
+          libelle: 'Dessin',
+          periodeScolaireId: 'p3',
+        );
+        when(() => api.withoutExam(any(), any())).thenAnswer((_) async {});
+        await repository.declareWithoutExam(exam, motif: '  ');
+        await repository.declareWithoutExam(exam, motif: ' Pas d\'épreuve ');
+        final bodies = verify(
+          () => api.withoutExam('k1', captureAny()),
+        ).captured;
+        expect(bodies, [
+          {'periodeScolaireId': 'p3', 'sansExamen': true},
+          {
+            'periodeScolaireId': 'p3',
+            'sansExamen': true,
+            'motif': 'Pas d\'épreuve',
+          },
+        ]);
+      },
+    );
 
     test('hors ligne, relancer ne tente rien', () async {
       when(net.isOnline).thenAnswer((_) async => false);

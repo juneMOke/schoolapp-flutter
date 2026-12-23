@@ -37378,6 +37378,57 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rdNoExamAction => 'No exam';
+
+  @override
+  String rdNoExamTitle(String course) {
+    return '$course without exam';
+  }
+
+  @override
+  String rdNoExamText(String course, String name) {
+    return 'The $course exam leaves the computation for the whole class $name, points and maximum. No exam mark can be entered for it any more.';
+  }
+
+  @override
+  String get rdNoExamReason => 'Reason (optional)';
+
+  @override
+  String get rdNoExamHint => 'E.g. no exam for this course this term';
+
+  @override
+  String get rdNoExamConfirm => 'Declare without exam';
+
+  @override
+  String rdNoExamDone(String course) {
+    return '$course is declared without exam.';
+  }
+
+  @override
+  String get rdNoExamHasNotes => 'Exam marks already exist for this course.';
+
+  @override
+  String get rdNoExamClosed => 'The period is already closed for this class.';
+
+  @override
+  String get rdNoExamNone => 'This course has no exam in the grading scale.';
+
+  @override
+  String get rdNoExamRunning =>
+      'A closing is running for this class. Try again shortly.';
+
+  @override
+  String get rdNoExamNetwork =>
+      'No answer from the server. You can safely try again.';
+
+  @override
+  String get rdNoExamForbidden =>
+      'You are not allowed to make this declaration.';
+
+  @override
+  String get rdNoExamFailed => 'The declaration was not saved.';
+
+  @override
   String get rdTileClosed => 'Closed periods';
 
   @override
