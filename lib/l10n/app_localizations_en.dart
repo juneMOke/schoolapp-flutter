@@ -9465,17 +9465,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuTicketPrinter => 'Ticket printer';
 
   @override
-  String get ticketPrinterSubtitle =>
-      'Where this tablet\'s tickets print, and how many copies.';
-
-  @override
-  String get ticketPrinterPermissionTitle => 'Bluetooth permission';
-
-  @override
-  String get ticketPrinterPermissionGranted =>
-      'Nearby devices is granted: the app can reach the printer.';
-
-  @override
   String ticketPrinterPermissionMissing(String permissions) {
     return 'The Nearby devices permission is missing ($permissions): without it, no ticket reaches the printer.';
   }
@@ -9489,6 +9478,86 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ticketPrinterPermissionManagedHint =>
       'Tablet managed by a device management console: grant these permissions in the app\'s policy (\"Automatically granted\"); Android will not ask for them.';
+
+  @override
+  String get finPrinterOvertitle => 'Finance · printing';
+
+  @override
+  String get finPrinterSubtitle =>
+      'Where this device prints its tickets, how many copies, and under which number.';
+
+  @override
+  String get finPrinterSystem => 'The computer\'s';
+
+  @override
+  String get finPrinterSystemDetail => 'chosen when printing';
+
+  @override
+  String get finPrinterReadyDetail => 'tickets go there without asking';
+
+  @override
+  String get finPrinterTodoDetail => 'to set up below';
+
+  @override
+  String get finPrinterToAllow => 'Needs permission';
+
+  @override
+  String get finPrinterBluetoothOff => 'Bluetooth is off';
+
+  @override
+  String get finPrinterNonePaired => 'None paired';
+
+  @override
+  String get finPrinterUnreadable => 'List unavailable';
+
+  @override
+  String get finPrinterToChoose => 'To be chosen';
+
+  @override
+  String get finPrinterCopiesDevice => 'set on this device';
+
+  @override
+  String get finPrinterCopiesDefault => 'default setting';
+
+  @override
+  String finPrinterTill(String code) {
+    return 'Till $code';
+  }
+
+  @override
+  String get finPrinterNotEnrolled => 'Not registered';
+
+  @override
+  String get finPrinterRevoked => 'Revoked';
+
+  @override
+  String get finPrinterProvisional => 'provisional numbers';
+
+  @override
+  String get finPrinterPanelHint =>
+      'This counter\'s printer, among the paired ones.';
+
+  @override
+  String get finPrinterSystemPanelHint => 'The one this computer offers.';
+
+  @override
+  String get finPrinterReload => 'Refresh the list';
+
+  @override
+  String get finPrinterTestNothing =>
+      'Nothing came out? Check that the printer is on and has paper.';
+
+  @override
+  String get finPrinterCopiesPanelHint =>
+      'Saved as soon as you change the number.';
+
+  @override
+  String get finPrinterBookPanelHint =>
+      'The till code and the official number of each receipt.';
+
+  @override
+  String get finPrinterRegistryPanelHint =>
+      'Registered tills, each with its code.';
 
   @override
   String get ticketPrinterTitle => 'Printer';
@@ -9513,10 +9582,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ticketPrinterUnreachableHint =>
       'The printer list could not be read.';
-
-  @override
-  String get ticketPrinterWaitPermission =>
-      'Printers will show once the permission is granted.';
 
   @override
   String get ticketPrinterTestPrint => 'Print a test ticket';

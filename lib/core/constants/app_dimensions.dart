@@ -275,6 +275,18 @@ class AppDimensions {
   /// chiffres sans que les boutons ne bougent quand la valeur change.
   static const ticketCopiesValueWidth = 32.0;
 
+  /// Finances ▸ Imprimante de tickets (v2) : le compteur, les petits tickets
+  /// dessinés en face, et les messages.
+  static const double ticketPrinterCopiesWidth = 56.0;
+  static const double ticketPrinterPaperWidth = 28.0;
+  static const double ticketPrinterPaperHeight = 40.0;
+  static const double ticketPrinterPaperLine = 1.5;
+  static const List<double> ticketPrinterPaperLines = [0.7, 1, 1, 0.5];
+  static const double ticketPrinterPaperOff = 0.3;
+  static const double ticketPrinterPaperDrop = 0.1;
+  static const double ticketPrinterHeldOpacity = 0.55;
+  static const double ticketPrinterNoticeBorder = 0.35;
+
   /// Icône d'une ligne de détail des modales Facturation — même chasse que les
   /// lignes clé/valeur au-dessus desquelles elle s'aligne.
   static const financeRowIconSize = 18.0;

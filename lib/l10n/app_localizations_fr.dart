@@ -9526,17 +9526,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subMenuTicketPrinter => 'Imprimante de tickets';
 
   @override
-  String get ticketPrinterSubtitle =>
-      'Où sortent les tickets de cette tablette, et en combien d\'exemplaires.';
-
-  @override
-  String get ticketPrinterPermissionTitle => 'Autorisation Bluetooth';
-
-  @override
-  String get ticketPrinterPermissionGranted =>
-      '« Appareils à proximité » est accordée : l\'application peut joindre l\'imprimante.';
-
-  @override
   String ticketPrinterPermissionMissing(String permissions) {
     return 'Il manque l\'autorisation « Appareils à proximité » ($permissions) : sans elle, aucun ticket ne part sur l\'imprimante.';
   }
@@ -9551,6 +9540,86 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ticketPrinterPermissionManagedHint =>
       'Tablette gérée par une console de gestion de parc : accordez ces permissions dans la politique de l\'application (« Automatically granted »), Android ne les demandera pas.';
+
+  @override
+  String get finPrinterOvertitle => 'Finances · impression';
+
+  @override
+  String get finPrinterSubtitle =>
+      'Où sortent les tickets de cet appareil, en combien d\'exemplaires et sous quel numéro.';
+
+  @override
+  String get finPrinterSystem => 'Celle du poste';
+
+  @override
+  String get finPrinterSystemDetail => 'choisie au moment d\'imprimer';
+
+  @override
+  String get finPrinterReadyDetail => 'les tickets y partent sans question';
+
+  @override
+  String get finPrinterTodoDetail => 'à régler ci-dessous';
+
+  @override
+  String get finPrinterToAllow => 'À autoriser';
+
+  @override
+  String get finPrinterBluetoothOff => 'Bluetooth éteint';
+
+  @override
+  String get finPrinterNonePaired => 'Aucune appairée';
+
+  @override
+  String get finPrinterUnreadable => 'Liste illisible';
+
+  @override
+  String get finPrinterToChoose => 'À choisir';
+
+  @override
+  String get finPrinterCopiesDevice => 'réglage de cet appareil';
+
+  @override
+  String get finPrinterCopiesDefault => 'réglage par défaut';
+
+  @override
+  String finPrinterTill(String code) {
+    return 'Caisse $code';
+  }
+
+  @override
+  String get finPrinterNotEnrolled => 'Non enregistrée';
+
+  @override
+  String get finPrinterRevoked => 'Révoquée';
+
+  @override
+  String get finPrinterProvisional => 'numéros provisoires';
+
+  @override
+  String get finPrinterPanelHint =>
+      'Celle de ce guichet, parmi les imprimantes appairées.';
+
+  @override
+  String get finPrinterSystemPanelHint => 'Celle que propose le poste.';
+
+  @override
+  String get finPrinterReload => 'Relire la liste';
+
+  @override
+  String get finPrinterTestNothing =>
+      'Rien n\'est sorti ? Vérifiez que l\'imprimante est allumée et qu\'elle a du papier.';
+
+  @override
+  String get finPrinterCopiesPanelHint =>
+      'Enregistré dès que vous changez le nombre.';
+
+  @override
+  String get finPrinterBookPanelHint =>
+      'Le code de caisse et le numéro officiel de chaque reçu.';
+
+  @override
+  String get finPrinterRegistryPanelHint =>
+      'Les caisses enregistrées, chacune avec son code.';
 
   @override
   String get ticketPrinterTitle => 'Imprimante';
@@ -9575,10 +9644,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ticketPrinterUnreachableHint =>
       'La liste des imprimantes n\'a pas pu se lire.';
-
-  @override
-  String get ticketPrinterWaitPermission =>
-      'Les imprimantes s\'afficheront une fois l\'autorisation accordée.';
 
   @override
   String get ticketPrinterTestPrint => 'Imprimer un ticket d\'essai';

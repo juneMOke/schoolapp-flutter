@@ -5756,9 +5756,6 @@
     }
   },
   "subMenuTicketPrinter": "Imprimante de tickets",
-  "ticketPrinterSubtitle": "Où sortent les tickets de cette tablette, et en combien d'exemplaires.",
-  "ticketPrinterPermissionTitle": "Autorisation Bluetooth",
-  "ticketPrinterPermissionGranted": "« Appareils à proximité » est accordée : l'application peut joindre l'imprimante.",
   "ticketPrinterPermissionMissing": "Il manque l'autorisation « Appareils à proximité » ({permissions}) : sans elle, aucun ticket ne part sur l'imprimante.",
   "@ticketPrinterPermissionMissing": {
     "placeholders": {
@@ -5770,6 +5767,37 @@
   "ticketPrinterPermissionAllow": "Autoriser",
   "ticketPrinterPermissionOpenSettings": "Ouvrir les réglages Android",
   "ticketPrinterPermissionManagedHint": "Tablette gérée par une console de gestion de parc : accordez ces permissions dans la politique de l'application (« Automatically granted »), Android ne les demandera pas.",
+  "finPrinterOvertitle": "Finances · impression",
+  "finPrinterSubtitle": "Où sortent les tickets de cet appareil, en combien d'exemplaires et sous quel numéro.",
+  "finPrinterSystem": "Celle du poste",
+  "finPrinterSystemDetail": "choisie au moment d'imprimer",
+  "finPrinterReadyDetail": "les tickets y partent sans question",
+  "finPrinterTodoDetail": "à régler ci-dessous",
+  "finPrinterToAllow": "À autoriser",
+  "finPrinterBluetoothOff": "Bluetooth éteint",
+  "finPrinterNonePaired": "Aucune appairée",
+  "finPrinterUnreadable": "Liste illisible",
+  "finPrinterToChoose": "À choisir",
+  "finPrinterCopiesDevice": "réglage de cet appareil",
+  "finPrinterCopiesDefault": "réglage par défaut",
+  "finPrinterTill": "Caisse {code}",
+  "@finPrinterTill": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "finPrinterNotEnrolled": "Non enregistrée",
+  "finPrinterRevoked": "Révoquée",
+  "finPrinterProvisional": "numéros provisoires",
+  "finPrinterPanelHint": "Celle de ce guichet, parmi les imprimantes appairées.",
+  "finPrinterSystemPanelHint": "Celle que propose le poste.",
+  "finPrinterReload": "Relire la liste",
+  "finPrinterTestNothing": "Rien n'est sorti ? Vérifiez que l'imprimante est allumée et qu'elle a du papier.",
+  "finPrinterCopiesPanelHint": "Enregistré dès que vous changez le nombre.",
+  "finPrinterBookPanelHint": "Le code de caisse et le numéro officiel de chaque reçu.",
+  "finPrinterRegistryPanelHint": "Les caisses enregistrées, chacune avec son code.",
   "ticketPrinterTitle": "Imprimante",
   "ticketPrinterChoose": "Choisissez l'imprimante de ce guichet : les tickets y partiront sans question.",
   "ticketPrinterGone": "L'imprimante retenue ({printer}) n'est plus appairée. Choisissez-en une autre.",
@@ -5783,7 +5811,6 @@
   "ticketPrinterPairHint": "Aucune imprimante n'est appairée : appairez-la dans les réglages Bluetooth d'Android, puis revenez ici.",
   "ticketPrinterBluetoothOffHint": "Le Bluetooth est éteint : allumez-le pour voir les imprimantes.",
   "ticketPrinterUnreachableHint": "La liste des imprimantes n'a pas pu se lire.",
-  "ticketPrinterWaitPermission": "Les imprimantes s'afficheront une fois l'autorisation accordée.",
   "ticketPrinterTestPrint": "Imprimer un ticket d'essai",
   "ticketPrinterTestSent": "Ticket d'essai envoyé sur {printer}.",
   "@ticketPrinterTestSent": {
