@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_row_motion.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_overflow_text.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_gap.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_row_scope.dart';
@@ -10,11 +7,14 @@ import 'package:school_app_flutter/core/components/tables/eteelo_column_rule.dar
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table_cards.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_frozen_column.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_min_width_scroll.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_overflow_text.dart';
 
 /// Une rangée de cellules aux largeurs partagées par l'en-tête et les lignes :
 /// `null` = la colonne qui prend le reste.
@@ -151,6 +151,14 @@ class EteeloColumnTable extends StatefulWidget {
   /// Vide — le défaut — : tout l'en-tête est du texte.
   final Map<int, Widget> headerWidgets;
 
+  /// Marge de l'en-tête ; les lignes prennent la leur
+  /// ([EteeloColumnTableRow.padding]).
+  final EdgeInsets headerPadding;
+
+  /// Le tableau occupe toute la largeur d'une carte : ni cadre à lui, ni
+  /// en-tête arrondi. Faux par défaut.
+  final bool flush;
+
   const EteeloColumnTable({
     super.key,
     required this.minWidth,
@@ -166,6 +174,8 @@ class EteeloColumnTable extends StatefulWidget {
     this.ruleAfter,
     this.raised = false,
     this.headerWidgets = const {},
+    this.headerPadding = const EdgeInsets.all(AppSpacing.sm),
+    this.flush = false,
   });
 
   @override
@@ -228,10 +238,12 @@ class _EteeloColumnTableState extends State<EteeloColumnTable> {
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.all(AppSpacing.sm),
+            padding: widget.headerPadding,
             decoration: BoxDecoration(
               color: headerBackground,
-              borderRadius: widget.raised ? null : AppRadius.brSm,
+              borderRadius: widget.raised || widget.flush
+                  ? null
+                  : AppRadius.brSm,
             ),
             child: EteeloColumns(
               widths: widget.widths,
@@ -278,7 +290,7 @@ class _EteeloColumnTableState extends State<EteeloColumnTable> {
             ),
             child: ClipRRect(borderRadius: AppRadius.brLg, child: ruled),
           )
-        : tone == null
+        : tone == null || widget.flush
         ? ruled
         : DecoratedBox(decoration: tone.frame, child: ruled);
     if (!widget.frozenFirstColumn) return framed;
@@ -326,6 +338,9 @@ class EteeloColumnTableRow extends StatefulWidget {
   final Color? flash;
   final Object? flashTrigger;
 
+  /// Marge de la rangée.
+  final EdgeInsets padding;
+
   const EteeloColumnTableRow({
     super.key,
     required this.widths,
@@ -338,6 +353,7 @@ class EteeloColumnTableRow extends StatefulWidget {
     this.focusOutline,
     this.flash,
     this.flashTrigger,
+    this.padding = const EdgeInsets.all(AppSpacing.sm),
   });
 
   /// Le style des chiffres d'une cellule : tabulaires, pour qu'ils
@@ -392,7 +408,7 @@ class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
         child: EteeloColumnRule.under(
           context,
           child: Container(
-            padding: const EdgeInsets.all(AppSpacing.sm),
+            padding: widget.padding,
             decoration: const BoxDecoration(
               border: Border(bottom: BorderSide(color: AppColors.border)),
             ),

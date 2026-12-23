@@ -52,6 +52,28 @@ class AppColors {
   static const gestureNeutral = Color(0xFF5E6E7A);
   static const gestureNeutralSoft = Color(0xFFEEF2F5);
 
+  /// Reflet d'un bouton principal (`EtShine`) ; ombre d'une carte soulevée.
+  static const motionShine = Color(0x59FFFFFF);
+  static const motionShineClear = Color(0x00FFFFFF);
+
+  /// Encaisser v2 : fond des groupes, de la bascule $/FC et des popins, bord
+  /// d'un champ ; halo de la page « Paiement encaissé » ; fin du bandeau
+  /// d'une popin d'abandon.
+  static const finCollectLateWash = Color(0xFFFDF1EE);
+  static const finCollectLateInk = Color(0xFFB03A2E);
+  static const finCollectNextWash = Color(0xFFF4F7F9);
+  static const finCollectNextInk = Color(0xFF33424D);
+  static const finCollectIdleInk = Color(0xFF6F7F8B);
+  static const finCollectSwitch = Color(0xFFEEF2F5);
+  static const finCollectFieldBorder = Color(0xFFC7D6E1);
+  static const finCollectFieldTint = Color(0xFFF6FAFC);
+  static const finCollectCheckBorder = Color(0xFFB4C1CB);
+  static const finCollectPopinBody = Color(0xFFF6F8FB);
+  static const finCollectDoneWash = Color(0xFFE9F5EC);
+  static const finCollectAbandonEnd = Color(0xFF31475C);
+  static const motionLiftShadow = Color(0x1F0E2D42);
+  static const motionLiftShadowNone = Color(0x000E2D42);
+
   /// Voile d'une popin (bleu profond à 55 %) ; voile d'une confirmation
   /// tenue (gris très clair à 88 %).
   static const motionScrim = Color(0x8C0E2D42);
@@ -1285,6 +1307,22 @@ class AppColors {
   // ─── Finances v2 · encaissement ──────────────────────────────────────────
   /// La frappe surlignée dans un nom (saisie assistée, liste) : pêche de la
   /// maquette.
+  /// Compte et liste de l'Encaissement v2, relevés sur la maquette : filet
+  /// d'un panneau, cases Coût / Payé / Reste, barre, lignes d'une carte.
+  static const finBillRule = Color(0xFFCBD6DD);
+  static const finBillCostWash = Color(0xFFF6F8FA);
+  static const finBillPaidWash = Color(0xFFF1F8F3);
+  static const finBillLeftWash = Color(0xFFFDF3F1);
+  static const finBillZero = Color(0xFFB4BEC6);
+  static const finBillBar = Color(0xFF2F9E5B);
+  static const finBillBarTrack = Color(0xFFF6E1DD);
+  static const finBillCardBorder = Color(0xFFE4EAEF);
+  static const finBillLine = Color(0xFFEEF2F5);
+  static const finBillUpcomingWash = Color(0xFFF1F4F6);
+  static const finBillEyeBorder = Color(0xFFCCDAE2);
+  static const finBillRail = Color(0xFFDEE9F1);
+  static const finBillActivities = Color(0xFF2E6E8E);
+  static const finBillChipBorder = Color(0xFFE2BBA3);
   static const finBillMatchWash = Color(0xFFF6DDCB);
 
   /// Compte de l'élève : « Reste à payer » sur le bandeau sombre (terre cuite
@@ -1347,7 +1385,7 @@ class AppColors {
   static const finFeesMarkerTotal = Color(0xFF9DB9D6);
   static const finFeesMarkerEnrollment = Color(0xFF9FD9B4);
   static const finFeesMarkerDue = Color(0xFFF2A29A);
-  static const finFeesMarkerNext = orDoux;
+  static const finFeesMarkerNext = Color(0xFFEBD5A3);
 
   /// Pastilles de devise : dollars en bleu, francs en vert.
   static const finFeesUsdSoft = Color(0xFFE3ECF5);
@@ -1356,15 +1394,29 @@ class AppColors {
   /// Une échéance échue : encre rouge, fond rosé de la ligne et de la date.
   static const finFeesDueInk = Color(0xFFB3261E);
   static const finFeesDueSoft = Color(0xFFFCE9E6);
-  static const finFeesDueRow = Color(0xFFFDF5F3);
+  static const finFeesDueRow = Color(0xFFFEF8F6);
   static const finFeesDueBorder = Color(0xFFF4CFC8);
 
   /// La prochaine échéance : terre cuite, pastille et carte.
   static const finFeesNextSoft = Color(0xFFFBE7DA);
   static const finFeesNextBorder = Color(0xFFF0C9AE);
 
+  /// Relevés de la maquette : icônes de panneau, crayon, pavé de date et
+  /// anneau d'un mois à venir, ligne de total paire de la grille, contour des
+  /// boutons blancs.
+  static const finFeesIconBorder = Color(0xFFDCD8C6);
+  static const finFeesIconSoft = Color(0xFFF4EEDF);
+  static const finFeesIconBlueBorder = Color(0xFFC6D4DC);
+  static const finFeesIconBlueSoft = Color(0xFFE6ECF0);
+  static const finFeesPencilSoft = Color(0xFFFCEEE6);
+  static const finFeesDateSoft = Color(0xFFF1F5F8);
+  static const finFeesDotDueRing = Color(0xFFFBDDD8);
+  static const finFeesDotIdle = Color(0xFFC9D4DD);
+  static const finFeesTotalAlt = Color(0xFFF7F0DE);
+  static const finFeesButtonBorder = Color(0xFFBDD0DB);
+
   /// Une ligne d'échéance à venir, et le filet de l'échéancier.
-  static const finFeesRow = Color(0xFFF5F7FA);
+  static const finFeesRow = Color(0xFFF7FAFC);
   static const finFeesTrack = Color(0xFFD5DCE3);
 
   /// La bande « Total de l'année » et la colonne de total de la grille.
@@ -1378,9 +1430,9 @@ class AppColors {
   /// colonne de la grille), par rang du frais dans l'année.
   static const finFeesFeeTones = <Color>[
     vertSavane,
-    bleuProfond,
-    orDoux,
     bleuArdoise,
+    orDoux,
+    finBillActivities,
     terreCuite,
     Color(0xFF6B4E9B),
   ];
@@ -1474,4 +1526,40 @@ class AppColors {
   static const finDashPaidFill = Color(0xFFEAF3EC);
   static const finDashPartialInk = Color(0xFFA66A00);
   static const finDashPartialFill = Color(0xFFFBF1E1);
+
+  // ── Fiche du reçu et aperçu du ticket ──────────────────────────────────────
+
+  static const finReceiptBody = Color(0xFFF6F8FA);
+  static const finReceiptRule = Color(0xFFEEF2F5);
+  static const finReceiptBorder = Color(0xFFE4EAEF);
+  static const finReceiptIcon = Color(0xFF6B7A86);
+  static const finReceiptAllocHead = Color(0xFFFBF6EA);
+  static const finReceiptAllocRule = Color(0xFFEADFC6);
+  static const finReceiptAllocIcon = Color(0xFFB07A12);
+  static const finReceiptErrorWash = Color(0xFFFBF8F1);
+  static const finReceiptCancelBorder = Color(0xFFF2C9C1);
+  static const finReceiptCorrectBorder = Color(0xFFC9DCE8);
+  static const finReceiptButtonBorder = Color(0xFFBCCBD6);
+  static const finReceiptHover = Color(0xFFF1F6FA);
+  static const finReceiptCancelHover = Color(0xFFFDF1EE);
+  static const finReceiptTerreHover = Color(0xFFA34F24);
+  static const finReceiptAccountWash = Color(0xFFEEF5F9);
+  static const finReceiptHalo = Color(0x733D6B4A);
+  static const finReceiptHaloCancelled = Color(0x99B3261E);
+
+  static const finReceiptBar = Color(0xFFF4F7F9);
+  static const finReceiptDesk = Color(0xFFE6ECF0);
+  static const finReceiptDeskDot = Color(0xFFDFE6EB);
+  static const finReceiptPaperInk = Color(0xFF111111);
+  static const finReceiptPaperShadow = Color(0x1A0E2D42);
+  static const finReceiptCut = Color(0xFF9E9E9E);
+  static const finReceiptOriginalFill = Color(0xFFE7F4EC);
+  static const finReceiptChosen = Color(0xFFEBF2F7);
+  static const finReceiptChosenHalo = Color(0x1F1B4D6B);
+  static const finReceiptIconWash = Color(0xFFF1F4F6);
+  static const finReceiptOptionOn = Color(0xFFF7FAFC);
+  static const finReceiptOptionOnBorder = Color(0xFFBFD3E2);
+  static const finReceiptSwitchOn = Color(0xFF2F7A4A);
+  static const finReceiptSwitchOff = Color(0xFFC9D3DA);
+  static const finReceiptNote = Color(0xFFF1F6F2);
 }

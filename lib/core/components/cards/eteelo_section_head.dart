@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
@@ -18,6 +17,10 @@ class EteeloSectionHead extends StatelessWidget {
   /// Le titre en Lora (la recherche, img18) plutôt qu'en Inter.
   final bool serif;
 
+  /// Les tailles de la maquette Finances v2 (pastille 32, titre 13, phrase
+  /// 11). Faux par défaut.
+  final bool compact;
+
   const EteeloSectionHead({
     super.key,
     required this.icon,
@@ -27,14 +30,15 @@ class EteeloSectionHead extends StatelessWidget {
     this.soft = AppColors.surfaceAlt,
     this.trailing,
     this.serif = false,
+    this.compact = false,
   });
 
   @override
   Widget build(BuildContext context) => Row(
     children: [
       Container(
-        width: AppDimensions.filterNavIcon + AppSpacing.xs,
-        height: AppDimensions.filterNavIcon + AppSpacing.xs,
+        width: AppDimensions.filterNavIcon + (compact ? 0 : AppSpacing.xs),
+        height: AppDimensions.filterNavIcon + (compact ? 0 : AppSpacing.xs),
         decoration: BoxDecoration(
           color: soft,
           borderRadius: BorderRadius.circular(AppDimensions.filterNavRowRadius),
@@ -53,14 +57,21 @@ class EteeloSectionHead extends StatelessWidget {
                   ? AppTypography.titleMedium.copyWith(
                       fontFamily: AppTypography.displayMedium.fontFamily,
                     )
+                  : compact
+                  ? AppTypography.finance.copyWith(fontWeight: FontWeight.w600)
                   : AppTypography.titleSmall,
             ),
             if (subtitle != null)
               Text(
                 subtitle!,
-                style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+                style:
+                    (compact
+                            ? AppTypography.labelSmall
+                            : AppTypography.bodySmall)
+                        .copyWith(
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.textSecondary,
+                        ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),

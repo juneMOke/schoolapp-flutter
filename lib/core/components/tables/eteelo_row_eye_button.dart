@@ -29,11 +29,33 @@ class EteeloRowEyeButton extends StatefulWidget {
   /// Force l'état survolé (ligne hors d'un tableau). `null` : la ligne le dit.
   final bool? hovered;
 
+  /// Côté du carré dessiné.
+  final double square;
+
+  /// La ligne ENTIÈRE ouvre le même détail et fait la cible tactile : l'œil
+  /// ne réserve pas ses 48 dp, et la ligne garde la hauteur de la maquette.
+  /// Faux par défaut.
+  final bool rowIsTarget;
+
+  /// Fond et filet au repos ; `null` : les teintes du socle.
+  final Color? restFill;
+  final Color? restEdge;
+
+  /// Fond sous le survol.
+  final Color hoverFill;
+  final BorderRadius borderRadius;
+
   const EteeloRowEyeButton({
     super.key,
     required this.tooltip,
     required this.onPressed,
     this.hovered,
+    this.square = AppDimensions.rowEyeSquare,
+    this.rowIsTarget = false,
+    this.restFill,
+    this.restEdge,
+    this.hoverFill = AppColors.bleuProfond,
+    this.borderRadius = AppRadius.brMd,
   });
 
   @override
@@ -60,19 +82,22 @@ class _EteeloRowEyeButtonState extends State<EteeloRowEyeButton> {
       onPressed: widget.onPressed,
       onHover: (h) => setState(() => _self = h),
       style: IconButton.styleFrom(
-        fixedSize: const Size.square(AppDimensions.rowEyeSquare),
-        minimumSize: const Size.square(AppDimensions.rowEyeSquare),
-        tapTargetSize: MaterialTapTargetSize.padded,
+        fixedSize: Size.square(widget.square),
+        minimumSize: Size.square(widget.square),
+        tapTargetSize: widget.rowIsTarget
+            ? MaterialTapTargetSize.shrinkWrap
+            : MaterialTapTargetSize.padded,
         padding: EdgeInsets.zero,
         animationDuration: duration,
         overlayColor: Colors.transparent,
         backgroundColor: filled
-            ? AppColors.bleuProfond
-            : DashboardTones.teinte(AppColors.bleuArdoise, _restPercent),
+            ? widget.hoverFill
+            : widget.restFill ??
+                  DashboardTones.teinte(AppColors.bleuArdoise, _restPercent),
         foregroundColor: filled ? AppColors.textOnDark : AppColors.bleuArdoise,
         disabledForegroundColor: AppColors.textMuted,
         shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.brMd,
+          borderRadius: widget.borderRadius,
           side: ring
               ? const BorderSide(
                   color: AppColors.orDoux,
@@ -80,11 +105,12 @@ class _EteeloRowEyeButtonState extends State<EteeloRowEyeButton> {
                 )
               : BorderSide(
                   color: filled
-                      ? AppColors.bleuProfond
-                      : DashboardTones.teinte(
-                          AppColors.bleuArdoise,
-                          _edgePercent,
-                        ),
+                      ? widget.hoverFill
+                      : widget.restEdge ??
+                            DashboardTones.teinte(
+                              AppColors.bleuArdoise,
+                              _edgePercent,
+                            ),
                 ),
         ),
       ),

@@ -42,6 +42,9 @@ class MoneyBagText extends StatelessWidget {
   /// « 31 588 $ » plutôt que « 31 588,00 $ » (`MoneyFormat.compact`).
   final bool compact;
 
+  /// L'écart entre deux devises.
+  final double lineGap;
+
   const MoneyBagText({
     super.key,
     required this.bag,
@@ -52,6 +55,7 @@ class MoneyBagText extends StatelessWidget {
     this.currencies,
     this.zeroStyle,
     this.compact = false,
+    this.lineGap = AppDimensions.spacingXS,
   });
 
   String _format(Money amount) =>
@@ -75,8 +79,7 @@ class MoneyBagText extends StatelessWidget {
       crossAxisAlignment: crossAxisAlignment,
       children: [
         for (final amount in bag.entries) ...[
-          if (amount != bag.entries.first)
-            const SizedBox(height: AppDimensions.spacingXS),
+          if (amount != bag.entries.first) SizedBox(height: lineGap),
           Text(_format(amount), style: style, textAlign: textAlign),
         ],
       ],
@@ -88,7 +91,7 @@ class MoneyBagText extends StatelessWidget {
     crossAxisAlignment: crossAxisAlignment,
     children: [
       for (var i = 0; i < fixed.length; i++) ...[
-        if (i > 0) const SizedBox(height: AppDimensions.spacingXS),
+        if (i > 0) SizedBox(height: lineGap),
         _line(fixed[i]),
       ],
     ],

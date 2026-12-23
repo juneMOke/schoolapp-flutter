@@ -13,6 +13,10 @@ class AppBreakpoints {
   /// portable. Une fenêtre de navigateur de 1 100 n'a pas à attendre 1 280
   /// pour recevoir deux volets d'une page plein écran.
   static const double wideWindow = 1100.0;
+
+  /// Finances ▸ Frais et échéances : frais et échéancier côte à côte dès
+  /// 1080 de contenu (spec §04.1).
+  static const double finFeesSideBySideMin = 1080.0;
   static const double large = 1600.0;
   static const double xlarge = 1920.0;
 

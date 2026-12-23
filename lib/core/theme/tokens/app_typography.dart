@@ -91,6 +91,16 @@ class AppTypography {
     fontWeight: FontWeight.w500,
   );
 
+  /// Le corps des listes et des cartes Finances v2 (maquette : 13), entre
+  /// [bodySmall] et [bodyMedium] ; la graisse et la couleur par `copyWith`.
+  static const finance = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 13.5,
+    fontWeight: FontWeight.w400,
+    height: 1.3,
+    letterSpacing: 0,
+  );
+
   static const labelSmall = TextStyle(
     fontFamily: 'Inter',
     fontSize: 11,

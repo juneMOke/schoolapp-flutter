@@ -2708,6 +2708,46 @@ class AppDimensions {
   /// Tableau de la liste : largeur au-dessous de laquelle il défile.
   static const finBillTableMinWidth = 720.0;
 
+  /// Les colonnes de la liste (maquette) : nom et classe se partagent la
+  /// place libre, les montants et l'œil gardent leur largeur.
+  static const finBillColPaid = 138.0;
+  static const finBillColLeft = 183.0;
+  static const finBillColEye = 50.0;
+  static const finBillNameShare = 0.63;
+  static const finBillRowInset = 20.0;
+  static const finBillRowAvatar = 38.0;
+  static const finBillEye = 36.0;
+
+  /// Le compte : boutons du bandeau, bande d'une échéance, montant d'une
+  /// tranche, carte soulevée au survol.
+  static const finBillButton = 42.0;
+  static const finBillBack = 40.0;
+  static const finBillDueEdge = 8.0;
+  static const finBillInstallmentRow = 39.0;
+  static const finBillInstallmentAmount = 80.0;
+  static const finBillStateSquare = 23.0;
+  static const finBillCardLift = 2.0;
+  static const finBillReceiptBadge = 40.0;
+  static const finBillLateBadge = 42.0;
+  static const finBillPopinWidth = 560.0;
+  static const finBillAccountName = 23.0;
+  static const finBillListHead = 66.0;
+  static const finBillArrowNudge = .15;
+  static const finBillRise = 10.0;
+  static const finBillSuggestRise = 6.0;
+  static const finBillSuggestScale = .98;
+  static const finBillHeroTitle = 28.0;
+  static const finBillFieldRadius = 10.0;
+
+  /// Marge du bandeau de la recherche en plus de celle du bandeau partagé.
+  static const finBillHeroInset = 12.0;
+  static const finBillDaysPerMonth = 30.44;
+  static const finBillFieldOff = .55;
+  static const finBillSealFrom = .4;
+  static const finBillSealPeak = 1.15;
+  static const finBillChipDot = 6.0;
+  static const finBillReceiptAmount = 16.5;
+
   /// Colonnes « Classe », « Déjà payé », « Reste à payer » et l'œil.
   static const finBillColLevel = 220.0;
   static const finBillColMoney = 150.0;
@@ -2715,10 +2755,10 @@ class AppDimensions {
 
   /// Carte d'élève (< 760) : les montants s'alignent sous le nom, après la
   /// pastille (40) et son écart (8).
-  static const finBillCardIndent = 48.0;
+  static const finBillCardIndent = 46.0;
 
   /// Compte de l'élève : l'avatar du bandeau.
-  static const finBillAccountAvatar = 52.0;
+  static const finBillAccountAvatar = 54.0;
 
   /// Bande de couleur d'une ligne de retard, d'une échéance, d'une carte de
   /// frais (§04, 4 px).
@@ -2763,12 +2803,55 @@ class AppDimensions {
   static const finCollectPayerMenuMin = 280.0;
 
   /// Le récapitulatif collé à droite, dès [finCollectSideMin] (spec §4).
-  static const finCollectSummaryWidth = 330.0;
-  static const finCollectSideMin = 1080.0;
+  static const finCollectSummaryWidth = 328.0;
+  static const finCollectSideMin = 940.0;
 
   /// Sous cette largeur de carte (÷ échelle du texte), les champs d'une
   /// tranche s'empilent.
-  static const finCollectCardInlineMin = 520.0;
+  static const finCollectCardInlineMin = 470.0;
+
+  /// Encaisser au pixel (maquette du 23/12) : bandeau, case,
+  /// bascule $/FC, champs.
+  static const finCollectGap = 14.0;
+  static const finCollectHeadPadding = 18.0;
+  static const finCollectHeadSide = 22.0;
+  static const finCollectBigLine = 1.22;
+  static const finCollectStepTitle = 16.0;
+  static const finCollectAvatar = 46.0;
+  static const finCollectClose = 40.0;
+  static const finCollectName = 22.0;
+  static const finCollectNameCompact = 18.0;
+  static const finCollectCheck = 24.0;
+  static const finCollectCheckIcon = 14.0;
+  static const finCollectCheckRadius = 7.0;
+  static const finCollectCheckFrom = 0.6;
+  static const finCollectCheckPeak = 1.2;
+  static const finCollectCheckBorder = 1.5;
+  static const finCollectBodyIndent = 28.0;
+  static const finCollectControl = 41.0;
+  static const finCollectControlPad = 3.0;
+  static const finCollectLabelRow = 24.0;
+  static const finCollectPill = 28.0;
+  static const finCollectChipIcon = 11.0;
+  static const finCollectBig = 26.0;
+  static const finCollectSwapIcon = 20.0;
+  static const finCollectHoverLift = 1.0;
+  static const finCollectStrong = 13.0;
+  static const finCollectButton = 50.0;
+  static const finCollectPopinButton = 44.0;
+  static const finCollectGradientStop = 0.6;
+  static const finCollectDash = 3.0;
+
+  /// Popins de l'encaissement (vérifier, abandonner) et page « Paiement
+  /// encaissé ».
+  static const finCollectPopinWidth = 520.0;
+  static const finCollectAbandonWidth = 440.0;
+  static const finCollectPopinMaxPart = 0.92;
+  static const finCollectPopinPinnedMin = 420.0;
+  static const finCollectPopinAmount = 26.0;
+  static const finCollectDoneWidth = 760.0;
+  static const finCollectDoneSeal = 56.0;
+  static const finCollectDoneTitle = 24.0;
 
   // ─── Assistant d'inscription v2 ──────────────────────────────────────────
 
@@ -2937,6 +3020,16 @@ class AppDimensions {
   /// Champ, motif, suggestion qui descend en apparaissant.
   static const motionRiseSmall = 6.0;
 
+  /// Survol d'une carte (`EtHoverLift`) et reflet d'un bouton (`EtShine`,
+  /// largeur de la bande en part du bouton).
+  static const motionHoverLift = 3.0;
+  static const motionLiftBlur = 22.0;
+  static const motionLiftShadowY = 8.0;
+  static const motionShineWidth = 0.45;
+
+  /// Flou de la page derrière une popin ([EtPopinRoute], à la demande).
+  static const motionPopinBlur = 4.0;
+
   /// Carte de popin qui monte ; feuille montante (sous
   /// [AppBreakpoints.detailCompactMax]).
   static const motionPopinRise = 14.0;
@@ -2992,7 +3085,7 @@ class AppDimensions {
 
   // ─── Finances v2 · frais et échéances (spec fin-bareme) ──────────────────
   /// Titre du bandeau (Lora), poste puis téléphone.
-  static const finFeesBannerTitle = 30.0;
+  static const finFeesBannerTitle = 28.0;
   static const finFeesBannerTitleCompact = 24.0;
 
   /// La carte blanche Cycle / Classe du bandeau.
@@ -3000,51 +3093,101 @@ class AppDimensions {
 
   /// Repères du bandeau : liseré gauche, icône, valeur, flèche, hauteur.
   static const finFeesMarkerFilet = 3.0;
-  static const finFeesMarkerIcon = 16.0;
+  static const finFeesMarkerIcon = 14.0;
   static const finFeesMarkerValue = 20.0;
   static const finFeesMarkerArrow = 14.0;
   static const finFeesMarkerMinHeight = 86.0;
 
   /// Carte d'un frais : liseré, soulèvement au survol (M2) et son ombre.
-  static const finFeesCardFilet = 3.0;
-  static const finFeesCardLift = 2.0;
+  static const finFeesCardFilet = 4.0;
+  static const finFeesCardLift = 3.0;
   static const finFeesCardShadowBlur = 16.0;
   static const finFeesCardShadowY = 6.0;
-  static const finFeesEditIcon = 18.0;
+  static const finFeesEditIcon = 16.0;
   static const finFeesPillPadV = 2.0;
 
   /// Demi-tour du chevron (M8), en tours.
   static const finFeesChevronHalfTurn = 0.5;
 
-  /// Ligne d'échéance : pastille de rang, hauteur, colonne de la part ; sous
+  /// Ligne d’échéance : pastille de rang, hauteur ; sous
   /// [finFeesInstallmentStackMax] la date passe sur sa propre ligne (Q6).
-  static const finFeesRankBadge = 28.0;
-  static const finFeesInstallmentMinHeight = 44.0;
+  static const finFeesRankBadge = 24.0;
+  static const finFeesInstallmentMinHeight = 42.0;
   static const finFeesInstallmentStackMax = 340.0;
-  static const finFeesPercentColumn = 48.0;
+
+  /// Mesures relevées sur la maquette (échelle 1) : dessin des boutons (la
+  /// cible reste de 48), bascule des vues, crayon, chevron, lignes, pavés.
+  static const finFeesBannerInset = 12.0;
+  static const finFeesBannerInsetV = 8.0;
+  static const finFeesBannerButton = 42.0;
+  static const finFeesTabHeight = 42.0;
+  static const finFeesTabPadH = 18.0;
+  static const finFeesTabInset = 5.0;
+  static const finFeesTabGap = 4.0;
+  static const finFeesMarkerFiletInset = 10.0;
+  static const finFeesMarkerGap = 10.0;
+  static const finFeesPanelIcon = 34.0;
+  static const finFeesPanelGlyph = 18.0;
+  static const finFeesPanelButton = 34.0;
+  static const finFeesPanelRule = 1.0;
+  static const finFeesPanelRuleStop = 0.7;
+  static const finFeesPencil = 36.0;
+  static const finFeesChevron = 18.0;
+  static const finFeesRowGap = 3.0;
+  static const finFeesAmountColumn = 78.0;
+  static const finFeesDotRing = 2.0;
+  static const finFeesDotIdle = 14.0;
+  static const finFeesDotIdleRing = 3.0;
+  static const finFeesEntryShift = 4.0;
+  static const finFeesSegment = 28.0;
+  static const finFeesFeeDotRadius = 3.0;
+  static const finFeesMarkerValueCompact = 17.0;
+  static const finFeesPanelPad = 22.0;
+  static const finFeesRailDot = 16.0;
+  static const finFeesFeeName = 14.5;
+  static const finFeesEntryName = 13.5;
+  static const finFeesBannerTop = 5.0;
+  static const finFeesFirstColumnShare = 1.5;
+
+  /// Comparaison : largeur d'une classe sans repli du total, puis la plus
+  /// petite où il se replie sur deux lignes ; en dessous, le tableau défile.
+  static const finFeesCompareColumn = 140.0;
+  static const finFeesCompareColumnMin = 100.0;
+  static const finFeesChipClose = 14.0;
+  static const finFeesCellLift = 2.0;
+  static const finFeesHeadCloseGlyph = 18.0;
+  static const finFeesSegmentInset = 3.0;
+  static const finFeesCompareRow = 35.0;
+  static const finFeesCompareHead = 31.0;
+  static const finFeesCompareTint = 0.07;
+  static const finFeesCompareTotalTint = 0.1;
+  static const finFeesCycleHeadTint = 0.13;
+  static const finFeesCycleHeadStop = 0.7;
+  static const finFeesCellRadius = 8.0;
+  static const finFeesEditorButton = 44.0;
+  static const finFeesEditorSwitch = 40.0;
+  static const finFeesEditorTitle = 20.0;
+  static const finFeesEditorClose = 36.0;
 
   /// L'état vide du panneau des frais.
   static const finFeesEmptyMinHeight = 260.0;
 
   /// Échéancier : frise (largeur, filet, points), pavé de date, puce du
   /// frais, opacité des échéances des autres frais au survol (M2).
-  static const finFeesRailWidth = 20.0;
+  static const finFeesRailWidth = 22.0;
   static const finFeesTrackWidth = 2.0;
-  static const finFeesDot = 12.0;
-  static const finFeesDotNext = 18.0;
-  static const finFeesDotNextRing = 4.0;
-  static const finFeesDotTop = 4.0;
-  static const finFeesDateTile = 48.0;
-  static const finFeesFeeDot = 8.0;
-  static const finFeesFadedOpacity = 0.35;
+  static const finFeesDotNext = 23.0;
+  static const finFeesDotNextRing = 6.0;
+  static const finFeesDateTile = 44.0;
+  static const finFeesFeeDot = 9.0;
+  static const finFeesFadedOpacity = 0.3;
 
   /// Où la page amène un élément retrouvé (M3) : un peu sous le haut.
   static const finFeesFindAlignment = 0.2;
 
-  /// Tableaux (comparaison, grille) : texte, hauteur d'une ligne, voile de
+  /// Tableaux (comparaison, grille) : hauteur d’une ligne, voile de
   /// la teinte du cycle (survol M7, colonne de la classe affichée).
-  static const finFeesTableText = 13.0;
-  static const finFeesGridRowHeight = 52.0;
+  static const finFeesGridRowHeight = 54.0;
   static const finFeesCycleWashAlpha = 0.08;
   static const finFeesCycleDot = 12.0;
 
@@ -3125,12 +3268,55 @@ class AppDimensions {
   static const int finDashCardInfoFlex = 3;
   static const int finDashCardAmountFlex = 2;
 
-  /// La fiche du reçu en popin.
-  static const double finDashReceiptMaxWidth = 560.0;
-
   /// Le liseré gauche d'un point « À traiter ».
   static const double finDashPointAccent = 3.0;
 
   /// La liste montre son ancienne page à 35 % pendant la relecture (M4).
   static const double finDashJournalFadedOpacity = 0.35;
+
+  // ── Fiche du reçu et aperçu du ticket (maquette du 23/12) ──────────────────
+
+  static const double finReceiptWidth = 486.0;
+  static const double finReceiptMaxHeight = 650.0;
+  static const double finReceiptMaxPart = 0.92;
+  static const double finReceiptInset = 14.0;
+  static const double finReceiptGap = 11.0;
+  static const double finReceiptHeadH = 18.0;
+  static const double finReceiptAvatar = 40.0;
+  static const double finReceiptClose = 32.0;
+  static const double finReceiptButton = 40.0;
+  static const double finReceiptSmallButton = 36.0;
+  static const double finReceiptIcon = 14.0;
+  static const double finReceiptButtonIcon = 15.0;
+  static const double finReceiptDotRadius = 2.0;
+  static const double finReceiptEdge = 4.0;
+  static const double finReceiptStrike = 1.0;
+  static const double finReceiptAccountMin = 380.0;
+
+  /// Le halo coloré en haut à droite de l'en-tête (vert, rouge une fois
+  /// annulé).
+  static const double finReceiptHaloRadius = 1.4;
+
+  static const double finReceiptPreviewWidth = 1098.0;
+  static const double finReceiptPreviewHeight = 678.0;
+  static const double finReceiptPreviewMaxPart = 0.96;
+  static const double finReceiptPreviewSide = 280.0;
+  static const double finReceiptPreviewHead = 63.0;
+  static const double finReceiptPreviewIcon = 38.0;
+  static const double finReceiptPreviewTop = 29.0;
+  static const double finReceiptZoomButton = 27.0;
+  static const double finReceiptFormatIcon = 31.0;
+  static const double finReceiptSwitchWidth = 34.0;
+  static const double finReceiptSwitchHeight = 19.0;
+  static const double finReceiptSwitchPad = 2.0;
+  static const double finReceiptHaloSpread = 3.0;
+
+  /// Le papier de l'aperçu à 100 %. Plus large que sur la maquette (272) : le
+  /// vrai ticket compte 48 colonnes au lieu de 39, à la même taille de texte.
+  static const double finReceiptPaper = 328.0;
+
+  /// La page A4 à 100 % : elle se règle sur la place, sans dépasser ceci.
+  static const double finReceiptSheetPaper = 595.0;
+  static const double finReceiptDotStep = 14.0;
+  static const double finReceiptDotSize = 1.0;
 }

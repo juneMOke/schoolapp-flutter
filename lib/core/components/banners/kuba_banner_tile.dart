@@ -30,6 +30,10 @@ class KubaBannerTile extends StatelessWidget {
   final Color? labelColor;
   final Widget Function(int index, TextStyle style)? valueBuilder;
 
+  /// Libellé et détail à 11, marges serrées (compte de l'élève). Faux par
+  /// défaut.
+  final bool compact;
+
   const KubaBannerTile({
     super.key,
     required this.label,
@@ -41,14 +45,17 @@ class KubaBannerTile extends StatelessWidget {
     this.icon,
     this.labelColor,
     this.valueBuilder,
+    this.compact = false,
   });
 
   @override
   Widget build(BuildContext context) {
     if (dense) return _dense();
-    final muted = AppTypography.bodySmall.copyWith(
-      color: AppColors.kubaBannerOnMuted,
-    );
+    final muted = (compact ? AppTypography.labelSmall : AppTypography.bodySmall)
+        .copyWith(
+          fontWeight: FontWeight.w400,
+          color: AppColors.kubaBannerOnMuted,
+        );
     final labelStyle = labelColor == null
         ? muted
         : muted.copyWith(color: labelColor, fontWeight: FontWeight.w600);
@@ -58,7 +65,12 @@ class KubaBannerTile extends StatelessWidget {
       fontFeatures: const [FontFeature.tabularFigures()],
     );
     final body = Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: compact
+          ? const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm + AppSpacing.xs / 2,
+            )
+          : const EdgeInsets.all(AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -82,7 +94,7 @@ class KubaBannerTile extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xs),
+          SizedBox(height: compact ? AppSpacing.xs / 2 : AppSpacing.xs),
           for (var i = 0; i < values.length; i++)
             // Un montant ne se coupe jamais : il rétrécit plutôt.
             FittedBox(
@@ -118,10 +130,17 @@ class KubaBannerTile extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ColoredBox(
-                      color: edge!,
-                      child: const SizedBox(
-                        width: AppDimensions.kubaBannerTileEdge,
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: compact
+                            ? AppDimensions.finFeesMarkerFiletInset
+                            : 0,
+                      ),
+                      child: ColoredBox(
+                        color: edge!,
+                        child: const SizedBox(
+                          width: AppDimensions.kubaBannerTileEdge,
+                        ),
                       ),
                     ),
                     Expanded(child: body),
