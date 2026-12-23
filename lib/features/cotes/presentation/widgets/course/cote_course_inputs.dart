@@ -1,58 +1,75 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
-import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_focus.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_sheet_data.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_focus_registry.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_note_cell.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_static_cell.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_cell.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_eleve_name.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// La grande case d'une note dans la saisie par cours (44 de haut, 50 au
-/// téléphone) : pointillée si vide, rouge hors barème, grise une fois
-/// l'étape clôturée ; « — » pour un cours qui n'a pas cette note.
+/// La grande case d'une note dans la saisie par cours ; une fois l'étape
+/// clôturée, la note seule avec un cadenas (R3).
 class CoteCourseInput extends StatelessWidget {
-  final CoteSaisieReady state;
-  final CoteCours cours;
+  final CoteCourseSheetData data;
   final CoteColumn column;
   final CoteEleve eleve;
-  final CoteCourseFocus focus;
   final double height;
+  final TextStyle style;
+
+  /// La hauteur de la barre collée : la case au focus se montre dessous.
+  final double stickyHeight;
 
   const CoteCourseInput({
     super.key,
-    required this.state,
-    required this.cours,
+    required this.data,
     required this.column,
     required this.eleve,
-    required this.focus,
-    required this.height,
+    this.height = AppDimensions.coteCourseCellHeight,
+    this.style = AppTypography.titleMedium,
+    this.stickyHeight = 0,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final radius = BorderRadius.circular(AppDimensions.coteCourseCellRadius);
-    if (!column.appliesTo(cours)) {
-      return CoteStaticCell(
-        text: '—',
-        height: height,
-        background: Colors.transparent,
-        ink: AppColors.textMuted,
-        tooltip: l10n.coteCourseNotApplicable,
-      );
-    }
+    final cours = data.cours;
     if (!CoteFocusRegistry.isEditable(cours, column)) {
-      final cell = state.cells.cell(eleve.studentId, cours.coursId, column.id);
-      return CoteStaticCell(
-        text: CoteLabels.shown(l10n, cell),
-        height: height,
-        tooltip: l10n.coteCellLocked,
+      final cell = data.state.cells.cell(
+        eleve.studentId,
+        cours.coursId,
+        column.id,
+      );
+      return Tooltip(
+        message: l10n.coteCellLocked,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Text(
+                CoteLabels.shown(l10n, cell),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: style.copyWith(
+                  color: AppColors.bleuProfond,
+                  fontWeight: FontWeight.w700,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            const Icon(
+              Icons.lock_outline,
+              size: AppDimensions.resultsFriseIcon,
+              color: AppColors.textMutedAa,
+            ),
+          ],
+        ),
       );
     }
     return CoteCourseCell(
@@ -63,12 +80,13 @@ class CoteCourseInput extends StatelessWidget {
         key: ValueKey('${eleve.studentId}|${cours.coursId}|${column.id}'),
         cours: cours,
         column: column,
-        registry: focus.rowOf(eleve.studentId),
+        registry: data.focus.rowOf(eleve.studentId),
         height: height,
-        radius: radius,
-        largeStyle: AppTypography.titleLarge,
+        radius: BorderRadius.circular(AppDimensions.coteCourseCellRadius),
+        largeStyle: style,
+        headerHeight: stickyHeight,
         columnLabel:
-            '${CoteLabels.columnLong(l10n, state.classe, column)} · ${eleve.fullName}',
+            '${CoteLabels.columnLong(l10n, data.state.classe, column)} · ${eleve.displayName}',
         enterMove: CoteMove.down,
       ),
     );

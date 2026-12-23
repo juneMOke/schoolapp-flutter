@@ -309,16 +309,18 @@ class AppBreakpoints {
 
   /// En deçà, un téléphone : une colonne à la fois, le total sans jauge, et
   /// plus d'aide clavier.
-  /// Saisie par cours (spec §4.1, largeur de contenu) : Cours · Saisie ·
-  /// En direct au-delà ; en deçà, les chiffres passent dans le ruban collant.
-  static const double coteCourseThreeColMin = 1240.0;
-
-  /// En deçà, la liste des cours devient une liste déroulante au-dessus de
-  /// cartes d'élèves.
+  /// En deçà, la disposition téléphone des pages Résultats : cours en rangée,
+  /// un élève à la fois.
   static const double coteCourseRailMin = 700.0;
 
-  /// En deçà, la grille perd sa colonne « Note / maximum ».
-  static const double coteCourseBarMin = 1100.0;
+  /// Au-delà, la grille de saisie gagne la colonne « Rappel ».
+  static const double coteCourseReminderMin = 1160.0;
+
+  /// Au-delà, la barre du cours tient sur une ligne.
+  static const double coteBarOneLineMin = 760.0;
+
+  /// Au-delà, les boutons du bandeau Résultats tiennent à côté de la bascule.
+  static const double resultsBannerActionsMin = 480.0;
 
   static const double coteGridPhoneMax = dataTableCardsMax;
 

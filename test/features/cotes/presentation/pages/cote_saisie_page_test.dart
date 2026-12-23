@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:dartz/dartz.dart' show Right;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,18 +17,21 @@ import 'package:school_app_flutter/features/academic_year/presentation/bloc/acad
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_event.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_state.dart';
+import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
+import 'package:school_app_flutter/features/cotes/domain/repositories/cotes_repository.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_save_cubit.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_selection.dart';
 import 'package:school_app_flutter/features/cotes/presentation/pages/cote_saisie_page.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_note_cell.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_view.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_closed_banner.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_header_band.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_mode_switch.dart';
+import 'package:school_app_flutter/core/components/results/banner/results_banner_switch.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_step_frise.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_panel.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_query.dart';
@@ -206,7 +210,7 @@ void main() {
         find.byType(SegmentedTabFilter<CoteStudentFilter>),
       );
       expect(filter.selected, CoteStudentFilter.todo);
-      expect(find.textContaining('Tshala'), findsNothing);
+      expect(find.textContaining('TSHALA'), findsNothing);
     });
 
     testWidgets('la recherche tapée s\'écrit dans l\'adresse, « tous » non', (
@@ -261,6 +265,40 @@ void main() {
     });
   });
 
+  testWidgets('une note remplacée le dit, et « Annuler » la remet', (
+    tester,
+  ) async {
+    const key = CoteCellKey(
+      studentId: 'e1',
+      coursId: 'fr',
+      colonneId: 'P1',
+      nature: CoteNature.sousPeriode,
+    );
+    const cell = CoteCell(key: key, serverCote: 14);
+    repository
+      ..cells = [cell]
+      ..loadResult = const Right(
+        CoteSnapshot(classe: demoClasse, cells: [cell], fromCache: false),
+      );
+    await pumpRouted(tester, location: '/saisie?classe=c1');
+
+    bloc.add(const CoteCellCommitted(key, '16', cell));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.textContaining('14 → 16'), findsOneWidget);
+
+    await tester.tap(find.text('Annuler'));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(repository.saved.last, (key, 14.0));
+  });
+
   testWidgets('sans classe : le bandeau sans frise, et l\'invite', (
     tester,
   ) async {
@@ -270,7 +308,7 @@ void main() {
     expect(find.text('Aucune classe ouverte'), findsOneWidget);
     expect(find.text('Choisissez une classe'), findsOneWidget);
     expect(find.byType(CoteStepFrise), findsNothing);
-    expect(find.byType(CoteModeSwitch), findsNothing);
+    expect(find.byType(ResultsBannerSwitch<CoteSaisieView>), findsNothing);
     // Choisir une classe la charge : plus de bouton d'ouverture (I1).
     expect(find.text('Ouvrir la saisie'), findsNothing);
     expect(tester.takeException(), isNull);
@@ -290,7 +328,7 @@ void main() {
 
     expect(find.byType(CoteWorkspace), findsOneWidget);
     expect(find.byType(CoteStepFrise), findsOneWidget);
-    expect(find.byType(CoteModeSwitch), findsOneWidget);
+    expect(find.byType(ResultsBannerSwitch<CoteSaisieView>), findsOneWidget);
     // L'étape par défaut : la première ouverte et incomplète (S4).
     expect(find.textContaining('1ère période'), findsWidgets);
     expect(tester.takeException(), isNull);

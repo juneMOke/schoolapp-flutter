@@ -1,11 +1,12 @@
 import 'package:school_app_flutter/core/theme/course_domain_tones.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 
-/// Un cours de l'étape : ses lignes complètes et celles hors barème.
+/// Un cours de l'étape : ses lignes complètes, hors barème et à vérifier.
 class CoteCourseItem {
   final CoteCours cours;
   final int done;
   final int invalid;
+  final int alerts;
 
   /// Le maximum de la note de l'étape (« sur 20 »).
   final int max;
@@ -15,6 +16,7 @@ class CoteCourseItem {
     required this.done,
     required this.max,
     this.invalid = 0,
+    this.alerts = 0,
   });
 
   bool completeFor(int students) => done == students && invalid == 0;

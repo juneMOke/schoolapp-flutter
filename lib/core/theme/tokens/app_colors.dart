@@ -215,6 +215,19 @@ class AppColors {
   // Le plateau sombre des onglets, et le compteur de l'onglet choisi.
   static const enrollmentBannerTabTray = Color(0x40061724);
   static const enrollmentBannerTabBadgeSelected = Color(0x140E2D42);
+
+  // Le bandeau sombre des pages Résultats v2 : listes, pastilles de classe,
+  // frise des étapes.
+  static const resultsBannerField = Color(0x800A2233);
+  static const resultsBannerLine = Color(0x38FAFAF7);
+  static const resultsBannerSaved = feeStatusPaidOnDark;
+  static const resultsBannerWarning = Color(0xFFF0CF8E);
+  static const resultsBannerDanger = Color(0xFFF3A99C);
+  static const resultsBannerClosedSurface = Color(0x268FD0A3);
+  static const resultsBannerClosedLine = Color(0x738FD0A3);
+  static const resultsFriseTrack = Color(0x26FAFAF7);
+  static const resultsFriseOnGoldTrack = Color(0x330E2D42);
+
   static const enrollmentStatsCardSurface = surfaceRaised;
   static const enrollmentStatsChartGrid = border;
 
@@ -1301,6 +1314,8 @@ class AppColors {
   static const coteGridZebra = Color(0xFFF9FBFC);
 
   /// Le message « cours complet ».
+  static const coteEnteredSurface = Color(0xFFE4F0E6);
+  static const coteStatutSurface = Color(0xFFF1EDE6);
   static const coteCompleteSurface = Color(0xFFEEF5EF);
   static const coteCompleteBorder = Color(0xFFCFE2D4);
 

@@ -283,8 +283,30 @@ class AppTypography {
     height: 1.15,
   );
 
-  /// Saisie des notes : le titre du bandeau (« Classe 7e A · 3ème période »),
-  /// serif 600 26 à tous les formats (il passe à la ligne au téléphone).
+  /// Le titre du bandeau des pages Résultats, au téléphone.
+  static const resultsBannerTitleCompact = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 21,
+    fontWeight: FontWeight.w600,
+    height: 1.2,
+  );
+
+  /// Saisie des notes : le cours ouvert, l'élève montré au téléphone.
+  static const coteBarTitle = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 17,
+    fontWeight: FontWeight.w600,
+    height: 1.25,
+  );
+
+  /// La note en grand, un élève à la fois.
+  static const coteOneNote = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 28,
+    fontWeight: FontWeight.w700,
+  );
+
+  /// Saisie des notes : le titre du bandeau (« Classe 7e A · 3ème période »).
   static const coteBandTitle = TextStyle(
     fontFamily: 'Lora',
     fontSize: 26,

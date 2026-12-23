@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_eleve_name.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une ligne de la liste. Son calcul, son rang et la sélection se lisent à part :
@@ -99,7 +100,7 @@ class CoteStudentTile extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     EteeloOverflowText(
-                      eleve.fullName,
+                      eleve.displayName,
                       style: AppTypography.bodySmall.copyWith(
                         color: AppColors.noirChaud,
                         fontWeight: current ? FontWeight.w600 : FontWeight.w500,

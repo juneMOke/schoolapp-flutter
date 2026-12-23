@@ -21850,11 +21850,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteSaisieEyebrow => 'Résultats · Saisie des notes';
 
   @override
-  String coteSelectionSummary(String classe, String portee) {
-    return '$classe · $portee';
-  }
-
-  @override
   String get coteSelectionChange => 'Changer';
 
   @override
@@ -21874,9 +21869,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteDecoupageSemestres => 'Semestres';
-
-  @override
-  String get cotePorteeColonne => 'Période / examen';
 
   @override
   String get cotePorteeUnSemestre => 'Un semestre';
@@ -21903,12 +21895,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cotePorteeLesTrimestres => 'Les trimestres';
-
-  @override
-  String get cotePorteeSemantics => 'Portée de la saisie';
-
-  @override
-  String get coteGroupChipSemantics => 'Choisir une colonne ou un groupe';
 
   @override
   String coteColumnPeriod(int numero) {
@@ -22091,47 +22077,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteViewLabel => 'Mode de saisie';
 
   @override
-  String get coteViewCourse => 'Par cours';
-
-  @override
-  String get coteViewStudent => 'Par élève (bulletin)';
-
-  @override
-  String get coteCourseBranches => 'Branches';
-
-  @override
-  String coteCourseBranchesDone(int done, int total) {
-    return '$done / $total complètes';
-  }
-
-  @override
-  String coteCourseCount(int done, int total) {
-    return '$done/$total';
-  }
-
-  @override
-  String get coteCourseUnitsLabel => 'Étape à saisir';
-
-  @override
-  String get coteCourseUnitsSubtitle =>
-      'L\'avancement compte les notes posées dans toutes les branches.';
-
-  @override
-  String coteCourseUnitProgress(String unit, int percent) {
-    return '$unit · $percent %';
-  }
-
-  @override
-  String coteCourseUnitSemantics(String unit, int percent) {
-    return '$unit, $percent % des notes posées';
-  }
-
-  @override
-  String coteCourseSheetTitle(String branche, int max, String unit) {
-    return '$branche (/$max) · $unit';
-  }
-
-  @override
   String get coteCourseColStudent => 'Élève';
 
   @override
@@ -22147,60 +22092,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteCourseColStatus => 'État';
 
   @override
-  String get coteCourseResultHint => 'calculée';
-
-  @override
-  String coteCourseNextEmpty(String name) {
-    return 'Aller à la case vide · $name';
-  }
-
-  @override
-  String get coteCourseNextBranch => 'Cours complet · branche suivante';
-
-  @override
-  String get coteCourseKeys =>
-      'Entrée descend à l\'élève suivant · Tab passe à la note suivante · Échap annule la frappe';
-
-  @override
-  String get coteCourseHalfMark => 'Le trait marque la moitié des points.';
-
-  @override
-  String get coteRowComplete => 'Complète';
-
-  @override
   String get coteRowPartial => 'Partielle';
 
   @override
   String get coteRowEmpty => 'À saisir';
-
-  @override
-  String get coteRowInvalid => 'À corriger';
-
-  @override
-  String get coteCourseKpiComplete => 'Saisies complètes';
-
-  @override
-  String get coteCourseKpiAverage => 'Moyenne';
-
-  @override
-  String get coteCourseKpiBest => 'Plus haute';
-
-  @override
-  String get coteCourseKpiBelow => 'Sous la moitié';
-
-  @override
-  String get coteCourseDistribution => 'Répartition des notes';
-
-  @override
-  String get coteCourseDistributionSubtitle => 'Élèves notés, en % des points';
-
-  @override
-  String get coteCoursePartialNote =>
-      'Partielle : une des deux notes manque et compte 0. La moyenne reste visible, la ligne reste à finir.';
-
-  @override
-  String get coteCourseNotApplicable =>
-      'Ce cours n\'a pas cette note : rien à saisir ici.';
 
   @override
   String get coteCourseNoUnit => 'Aucune étape à saisir dans cette grille.';
@@ -22208,11 +22103,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String coteCourseUnitExam(String exam, String group) {
     return '$exam $group';
-  }
-
-  @override
-  String coteCourseBin(int low, int high) {
-    return '$low–$high';
   }
 
   @override
@@ -22461,6 +22351,165 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get coteFicheShort => 'Fiche';
+
+  @override
+  String get resultsScopeChange => 'Changer';
+
+  @override
+  String get coteRejectedStatutWithValue =>
+      'Refusée : un élève absent ou dispensé n\'a pas de note.';
+
+  @override
+  String coteStepGroupTrimester(int numero) {
+    return 'T$numero';
+  }
+
+  @override
+  String coteStepGroupSemester(int numero) {
+    return 'S$numero';
+  }
+
+  @override
+  String coteCourseCheckCount(int count) {
+    return '$count à vérifier';
+  }
+
+  @override
+  String get coteCourseCompleteShort => 'Complet';
+
+  @override
+  String coteCourseCompleteOf(int total) {
+    return '/ $total complets';
+  }
+
+  @override
+  String coteBarEntered(int total, int max) {
+    return '/ $total saisies · sur $max';
+  }
+
+  @override
+  String coteBarEnteredExam(int total, int max) {
+    return '/ $total saisies · sur $max (examen)';
+  }
+
+  @override
+  String get coteKeyNextStudent => 'élève suivant';
+
+  @override
+  String get coteKeyMove => 'naviguer';
+
+  @override
+  String get coteKeyAbsent => 'absent';
+
+  @override
+  String get coteKeyExempt => 'dispensé';
+
+  @override
+  String get coteKeyEscape => 'Échap';
+
+  @override
+  String get coteKeyCancel => 'annuler';
+
+  @override
+  String get coteKeyDecimal => 'décimale';
+
+  @override
+  String coteCourseColReminder(String step) {
+    return 'Rappel $step';
+  }
+
+  @override
+  String get coteCourseColStatuts => 'Absent · Disp.';
+
+  @override
+  String coteReminder(String step, String note) {
+    return '$step : $note';
+  }
+
+  @override
+  String coteReminderAverageOf(String first, String last) {
+    return 'Moy. $first-$last';
+  }
+
+  @override
+  String get coteButtonAbsent => 'Abs';
+
+  @override
+  String get coteButtonExempt => 'Disp';
+
+  @override
+  String get coteRowAbsent => 'Absent';
+
+  @override
+  String get coteRowExempt => 'Dispensé';
+
+  @override
+  String get coteRowLocked => 'Verrouillée';
+
+  @override
+  String get coteRowCheck => 'À vérifier';
+
+  @override
+  String get coteRowRejected => 'Refusée';
+
+  @override
+  String coteRowRange(int max) {
+    return 'De 0 à $max';
+  }
+
+  @override
+  String get coteAlertZero => 'Zéro : absent plutôt ?';
+
+  @override
+  String coteAlertGap(String step, String note) {
+    return 'Écart avec $step ($note)';
+  }
+
+  @override
+  String get coteAlertConfirm => 'C\'est juste';
+
+  @override
+  String coteReplacedTitle(String name) {
+    return 'Note de $name modifiée';
+  }
+
+  @override
+  String coteReplacedDetail(String branche, String before, String after) {
+    return '$branche · $before → $after';
+  }
+
+  @override
+  String get coteReplacedUndo => 'Annuler';
+
+  @override
+  String get coteOneMode => 'Un élève à la fois';
+
+  @override
+  String get coteOneList => 'Toute la liste';
+
+  @override
+  String coteOnePosition(int index, int total) {
+    return 'élève $index / $total';
+  }
+
+  @override
+  String coteOneNext(String name) {
+    return 'Suivant · $name';
+  }
+
+  @override
+  String get coteOneLast => 'Dernier élève';
+
+  @override
+  String get coteOnePrevious => 'Élève précédent';
+
+  @override
+  String coteOneHint(int total) {
+    return '/ $total saisies · glissez pour changer d\'élève';
+  }
+
+  @override
   String get coteFicheAction => 'Fiche centralisatrice';
 
   @override
@@ -22578,32 +22627,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteColumnAnnual => 'Annuel · %';
-
-  @override
-  String coteClassBarEyebrow(String classe) {
-    return 'Classe $classe';
-  }
-
-  @override
-  String coteClassBarSummary(String scope, int students, int complete) {
-    String _temp0 = intl.Intl.pluralLogic(
-      students,
-      locale: localeName,
-      other: '$students élèves',
-      one: '1 élève',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      complete,
-      locale: localeName,
-      other: '$complete complets',
-      one: '1 complet',
-      zero: 'aucun complet',
-    );
-    return '$scope · $_temp0 · $_temp1';
-  }
-
-  @override
-  String get coteSaveIdle => 'Brouillon · enregistrement automatique';
 
   @override
   String get coteSaving => 'Enregistrement…';
@@ -22914,11 +22937,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String coteTotalSemantics(String column, String course) {
     return 'Total $column, $course';
-  }
-
-  @override
-  String coteValueOutOf(String value, String max) {
-    return '$value sur $max';
   }
 
   @override
@@ -31538,25 +31556,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String coteBandSubtitle(String year, String decoupage) {
-    return 'Année scolaire $year · découpage en $decoupage · enregistrement automatique';
-  }
-
-  @override
-  String coteBandSubtitleNoClass(String year) {
-    return 'Année scolaire $year · enregistrement automatique';
-  }
-
-  @override
-  String get coteBandDecoupageTrimestres => 'trimestres';
-
-  @override
-  String get coteBandDecoupageSemestres => 'semestres';
-
-  @override
-  String get coteBandDecoupageEtapes => 'étapes';
-
-  @override
   String coteBandTitle(String classe, String etape) {
     return 'Classe $classe · $etape';
   }
@@ -31576,7 +31575,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get coteBandStepShare => 'des notes de l’étape';
+  String get coteBandStepShare => 'de l\'étape saisie';
 
   @override
   String coteBandPercent(String value) {
@@ -31590,22 +31589,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteModeCourseTitle => 'Par cours';
 
   @override
-  String get coteModeCourseHint => 'Un cours, toute la classe';
-
-  @override
   String get coteModeStudentTitle => 'Par élève';
-
-  @override
-  String get coteModeStudentHint => 'Le bulletin d’un élève';
-
-  @override
-  String get cotePickerTrimester => 'Trimestre';
-
-  @override
-  String get cotePickerSemester => 'Semestre';
-
-  @override
-  String get cotePickerStep => 'Étape';
 
   @override
   String coteStepPeriodLong(int numero) {
@@ -31640,13 +31624,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteStepStatusClosed => 'Clôturée';
 
   @override
-  String get coteStepStatusClosedGroup => 'Clôturé';
-
-  @override
   String get coteStepStatusOpen => 'Ouverte';
-
-  @override
-  String get coteStepStatusCurrent => 'En cours';
 
   @override
   String get coteStepStatusUpcoming => 'À venir';
@@ -31667,27 +31645,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteCourseListTitle => 'Cours';
 
   @override
-  String coteCourseListSubtitle(String etape) {
-    return '$etape · par domaine';
-  }
-
-  @override
-  String get coteCourseListDoneLabel => 'cours complets';
-
-  @override
   String coteCourseListDone(int done, int total) {
     return '$done / $total';
   }
-
-  @override
-  String get coteCourseFilterAll => 'Tous';
-
-  @override
-  String get coteCourseFilterIncomplete => 'Incomplets';
-
-  @override
-  String get coteCourseFilterEmpty =>
-      'Tous les cours de l\'étape sont complets.';
 
   @override
   String coteCourseOutOf(int max) {
@@ -31709,33 +31669,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteCourseDomainOther => 'Autres cours';
 
   @override
-  String coteCourseCompleteSemantics(String branche) {
-    return '$branche, complet';
-  }
-
-  @override
-  String coteCourseSheetHead(String branche, String etape) {
-    return '$branche · $etape';
-  }
-
-  @override
-  String coteCourseSheetSub(int max, int done, int total) {
-    return 'Sur $max · $done / $total saisies';
-  }
-
-  @override
-  String get coteCourseHelpLead => 'Tapez la note puis ';
-
-  @override
   String get coteCourseHelpKey => 'Entrée';
 
   @override
-  String get coteCourseHelpTail =>
-      ' pour passer à l\'élève suivant. Virgule acceptée (12,5).';
-
-  @override
   String coteCourseNextEmptyShort(String name) {
-    return 'Prochaine case vide · $name';
+    return 'Case vide suivante · $name';
   }
 
   @override
@@ -31744,26 +31682,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get coteCourseColBar => 'Note / maximum';
-
-  @override
   String get coteCourseStateEntered => 'Saisie';
-
-  @override
-  String get coteCourseStateInvalid => 'Hors barème';
-
-  @override
-  String coteCourseRangeHint(int max) {
-    return 'note de 0 à $max';
-  }
 
   @override
   String coteCourseCompleteGo(String next) {
     return 'Passer à $next';
   }
-
-  @override
-  String get coteRibbonEntered => 'Saisies';
 
   @override
   String get coteRibbonAverage => 'Moyenne';
@@ -31776,56 +31700,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteRibbonBelow => 'Sous la moitié';
-
-  @override
-  String coteRibbonOf(int total) {
-    return '/ $total';
-  }
-
-  @override
-  String coteRibbonSemantics(
-    int done,
-    int total,
-    String average,
-    String high,
-    String low,
-    int below,
-  ) {
-    return '$done sur $total saisies, moyenne $average, plus haute $high, plus basse $low, $below sous la moitié';
-  }
-
-  @override
-  String get coteLiveTitle => 'En direct';
-
-  @override
-  String coteLiveSubtitle(String branche, String etape) {
-    return '$branche · $etape';
-  }
-
-  @override
-  String get coteCourseKpiLow => 'Plus basse';
-
-  @override
-  String coteLiveBelow(int count, String half, int max) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves sous $half / $max',
-      one: '1 élève sous $half / $max',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get coteLiveNoneBelow => 'Aucun élève sous la moitié';
-
-  @override
-  String coteCourseOptionDetail(int done, int total, int max) {
-    return '$done / $total · sur $max';
-  }
-
-  @override
-  String get coteCourseLocked => 'Clôturée';
 
   @override
   String coteCourseCompleteLead(String branche) {

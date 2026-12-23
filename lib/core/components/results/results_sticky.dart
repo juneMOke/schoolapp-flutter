@@ -31,7 +31,7 @@ class _ResultsStickyFrameState extends State<ResultsStickyFrame> {
   final _slotKey = GlobalKey();
   ScrollPosition? _position;
   Rect? _slot;
-  double _dy = 0;
+  final _dy = ValueNotifier<double>(0);
 
   @override
   void didChangeDependencies() {
@@ -45,6 +45,7 @@ class _ResultsStickyFrameState extends State<ResultsStickyFrame> {
   @override
   void dispose() {
     _position?.removeListener(_follow);
+    _dy.dispose();
     super.dispose();
   }
 
@@ -61,13 +62,8 @@ class _ResultsStickyFrameState extends State<ResultsStickyFrame> {
     final slot = _box(_slotKey);
     if (frame == null || slot == null) return;
     final rect = slot.localToGlobal(Offset.zero, ancestor: frame) & slot.size;
-    final dy = _offset(frame, rect);
-    if (rect != _slot || dy != _dy) {
-      setState(() {
-        _slot = rect;
-        _dy = dy;
-      });
-    }
+    _dy.value = _offset(frame, rect);
+    if (rect != _slot) setState(() => _slot = rect);
   }
 
   double _offset(RenderBox frame, Rect slot) {
@@ -83,8 +79,7 @@ class _ResultsStickyFrameState extends State<ResultsStickyFrame> {
     final frame = _box(_frameKey);
     final slot = _slot;
     if (frame == null || slot == null) return;
-    final dy = _offset(frame, slot);
-    if (dy != _dy) setState(() => _dy = dy);
+    _dy.value = _offset(frame, slot);
   }
 
   @override
@@ -111,11 +106,17 @@ class _ResultsStickyFrameState extends State<ResultsStickyFrame> {
           ),
         ),
         if (slot != null)
-          Positioned(
-            left: slot.left,
-            top: slot.top + _dy,
-            width: slot.width,
+          // Seul le bandeau suit le défilement : les lignes ne se rebâtissent
+          // pas à chaque pixel.
+          ValueListenableBuilder<double>(
+            valueListenable: _dy,
             child: widget.sticky,
+            builder: (context, dy, child) => Positioned(
+              left: slot.left,
+              top: slot.top + dy,
+              width: slot.width,
+              child: child!,
+            ),
           ),
       ],
     );

@@ -14,11 +14,11 @@ import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_cour
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_units.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_bulletin_card.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_note_cell.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_pickers.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_card.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_bar.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_list.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_ribbon.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_stats.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_one.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_row.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_view.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_workspace.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
@@ -197,7 +197,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.byType(CoteCourseView), findsOneWidget);
-      expect(find.textContaining('Mbaya'), findsWidgets);
+      expect(find.textContaining('MBAYA'), findsWidgets);
     });
   }
 
@@ -207,32 +207,45 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('sous 700 : la liste des cours devient une liste déroulante, '
-      'et la grille des cartes', (tester) async {
+  testWidgets('sous 700 : les cours en rangée, un élève à la fois, ou toute '
+      'la liste', (tester) async {
     await _pump(tester, size: const Size(600, 960));
 
     expect(find.byType(CoteCourseList), findsNothing);
-    expect(find.byType(CoteCoursePicker), findsOneWidget);
-    expect(find.byType(CoteCourseCard), findsWidgets);
+    expect(find.byType(CoteCourseStrip), findsOneWidget);
+    expect(find.byType(CoteCourseOne), findsOneWidget);
+    expect(find.textContaining('TSHALA'), findsNothing);
+
+    await tester.tap(find.text('Toute la liste'));
+    await tester.pump();
+
+    expect(find.byType(CoteCourseCard), findsNWidgets(2));
   });
 
-  testWidgets('de 700 à 1240 : le ruban, sans colonne « En direct »', (
+  testWidgets('au-delà de 700 : la liste des cours, la barre et la grille', (
     tester,
   ) async {
     await _pump(tester, size: const Size(1024, 768));
 
     expect(find.byType(CoteCourseList), findsOneWidget);
-    expect(find.byType(CoteCourseRibbon), findsWidgets);
-    expect(find.byType(CoteCourseStats), findsNothing);
+    expect(find.byType(CoteCourseBar), findsWidgets);
+    expect(find.byType(CoteCourseRowView), findsNWidgets(2));
   });
 
-  testWidgets('au-delà de 1240 : la colonne « En direct » remplace le ruban', (
-    tester,
-  ) async {
-    await _pump(tester, size: const Size(1440, 900));
+  testWidgets('un élève à la fois : Entrée montre le suivant et y met le '
+      'curseur', (tester) async {
+    await _pump(tester, size: const Size(360, 740));
+    final field = find.byType(TextField).first;
+    await tester.ensureVisible(field);
+    await tester.tap(field);
+    await tester.pump();
+    await tester.testTextInput.receiveAction(TextInputAction.next);
+    await tester.pump();
+    await tester.pump();
 
-    expect(find.byType(CoteCourseStats), findsOneWidget);
-    expect(find.byType(CoteCourseRibbon), findsNothing);
+    expect(find.textContaining('TSHALA'), findsOneWidget);
+    final next = tester.widget<TextField>(find.byType(TextField).first);
+    expect(next.focusNode!.hasFocus, isTrue);
   });
 
   testWidgets('les cases de saisie font au moins 48 dp', (tester) async {
@@ -303,6 +316,12 @@ void main() {
     await tester.pump();
 
     expect(selection.coursId, 'fr');
-    expect(find.textContaining('Français · '), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(CoteCourseBar),
+        matching: find.text('Français'),
+      ),
+      findsWidgets,
+    );
   });
 }

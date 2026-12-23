@@ -69,7 +69,6 @@ Future<(CoteSaisieBloc, CoteSaveCubit)> _pump(
                   // Le bandeau (titre, bascule, listes, frise) à chaque
                   // format, au-dessus du bulletin.
                   CoteSaisieTop(
-                    yearName: '2026-2027',
                     cycleOptions: const [],
                     classroomId: 'c1',
                     classroomName: '7e A',
@@ -128,7 +127,7 @@ void main() {
         );
 
         expect(tester.takeException(), isNull);
-        expect(find.textContaining('Mbaya'), findsWidgets);
+        expect(find.textContaining('MBAYA'), findsWidgets);
       });
     }
   }
@@ -241,7 +240,7 @@ void main() {
     await tester.enterText(search, 'mba');
     await tester.tap(find.textContaining('À compléter'));
     await tester.pump();
-    expect(find.textContaining('Tshala'), findsNothing);
+    expect(find.textContaining('TSHALA'), findsNothing);
 
     // La fenêtre rétrécit : la liste cède la place au sélecteur…
     tester.view.physicalSize = const Size(800, 1280);

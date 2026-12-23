@@ -240,6 +240,7 @@ abstract final class CoteLabels {
         'PERIODE_CLOSE' => l10n.coteRejectedClosed,
         'OUT_OF_RANGE' => l10n.coteRejectedRange,
         'NO_EXAM' => l10n.coteRejectedNoExam,
+        'STATUT_WITH_VALUE' => l10n.coteRejectedStatutWithValue,
         'STUDENT_NOT_IN_CLASS' => l10n.coteRejectedStudent,
         'UNKNOWN_COLUMN' => l10n.coteRejectedColumn,
         _ => l10n.coteRejectedOther,
@@ -250,6 +251,13 @@ abstract final class CoteLabels {
       switch (statut) {
         CoteStatut.absent => l10n.coteStatutAbsent,
         CoteStatut.dispense => l10n.coteStatutDispense,
+      };
+
+  /// « Absent », « Dispensé » : dans la grande case.
+  static String statutLong(AppLocalizations l10n, CoteStatut statut) =>
+      switch (statut) {
+        CoteStatut.absent => l10n.coteRowAbsent,
+        CoteStatut.dispense => l10n.coteRowExempt,
       };
 
   /// Le contenu d'une case en lecture seule : la note, le statut, ou « — ».

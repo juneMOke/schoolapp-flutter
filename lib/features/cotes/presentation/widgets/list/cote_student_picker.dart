@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_eleve_name.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La liste des élèves quand la grille prend toute la largeur : un sélecteur
@@ -41,7 +42,7 @@ class CoteStudentPicker extends StatelessWidget {
                 value: eleve.studentId,
                 label: l10n.cotePickerItem(
                   '${index + 1}'.padLeft(2, '0'),
-                  eleve.fullName,
+                  eleve.displayName,
                   state.calcs[eleve.studentId]?.filled ?? 0,
                   state.calcs[eleve.studentId]?.cells ?? 0,
                 ),

@@ -31,9 +31,11 @@ import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_step_board.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_saisie_top.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/states/cote_saisie_states.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_replacement_notice.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_workspace.dart';
 import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_error_state.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_eleve_name.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Résultats ▸ Saisie des notes. La classe, la portée, l'élève, la recherche
@@ -192,7 +194,7 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
   void _announce(BuildContext context, CoteSaisieReady state) {
     final l10n = AppLocalizations.of(context)!;
     final percent = state.current.pct;
-    final name = state.currentEleve.fullName;
+    final name = state.currentEleve.displayName;
     final index = state.currentIndex + 1;
     final total = state.eleves.length;
     final message = percent == null
@@ -228,6 +230,15 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
     } else if (previous.scope != state.scope) {
       _flush();
       _writeAddress(state);
+    }
+    final replacement = state.replacement;
+    if (replacement != null && replacement != previous.replacement) {
+      showCoteReplacement(
+        context,
+        state,
+        replacement,
+        onUndo: () => bloc.add(CoteReplacementUndone(replacement)),
+      );
     }
     if (previous.changedNotice != state.changedNotice) {
       AppSnackBar.showInfo(context, l10n.coteChangedNotice(state.changedCount));
@@ -326,19 +337,10 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
     List<ClassesListCycleOption> cycleOptions,
     ClassroomOfflineState classrooms,
   ) {
-    final yearName =
-        context
-            .read<AcademicYearContextBloc>()
-            .state
-            .context
-            ?.academicYear
-            .name ??
-        '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         CoteSaisieTop(
-          yearName: yearName,
           cycleOptions: cycleOptions,
           classroomId:
               context.read<CoteSaisieBloc>().classroomId ?? _addressClassroomId,
@@ -350,7 +352,7 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
           onClassroom: _open,
           onStep: _pickStep,
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.lg),
         BlocBuilder<CoteSaisieBloc, CoteSaisieState>(
           buildWhen: (previous, current) =>
               previous.runtimeType != current.runtimeType,

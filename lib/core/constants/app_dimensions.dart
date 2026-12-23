@@ -1488,11 +1488,11 @@ class AppDimensions {
   static const hrPresenceInsightTextMaxWidth = 560.0;
 
   // ── Saisie des notes — par cours ─────────────────────────────────────────
-  static const coteCourseRail = 260.0;
+  static const coteCourseRail = 250.0;
   static const coteCourseStats = 300.0;
   static const coteCourseInput = 120.0;
   static const coteCourseResult = 72.0;
-  static const coteCourseStatus = 96.0;
+  static const coteCourseStatus = 118.0;
   static const coteCourseRow = 61.0;
   static const coteCourseBar = 7.0;
   static const coteCourseProgress = 4.0;
@@ -2626,6 +2626,23 @@ class AppDimensions {
   static const coteModeIconRadius = 8.0;
   static const coteModeIcon = 16.0;
 
+  /// Le bandeau sombre des pages Résultats v2 : une liste, une pastille de
+  /// classe ou un bouton à la souris (48 au doigt).
+  static const resultsBannerControl = 38.0;
+  static const resultsBannerControlRadius = 12.0;
+  static const resultsBannerButton = 42.0;
+  static const resultsBannerGauge = 110.0;
+  static const resultsBannerSelectMin = 150.0;
+  static const resultsBannerSelectMax = 240.0;
+
+  /// La frise : une case, son filet, le groupe qui la porte.
+  static const resultsFriseCell = 84.0;
+  static const resultsFriseCellHeight = 56.0;
+  static const resultsFriseCellRadius = 10.0;
+  static const resultsFriseGauge = 3.0;
+  static const resultsFriseIcon = 13.0;
+  static const resultsFriseGroupLabel = 30.0;
+
   /// Le titre du bandeau qui se renouvelle : glissement (part de sa hauteur).
   static const coteTitleSlide = 0.15;
 
@@ -2644,7 +2661,7 @@ class AppDimensions {
   static const coteListActiveRule = 3.0;
 
   /// Le glissement d'une ligne de cours survolée.
-  static const coteListHoverShift = 4.0;
+  static const coteListHoverShift = 2.0;
 
   /// La pastille d'un domaine.
   static const coteListDot = 7.0;
@@ -2669,13 +2686,50 @@ class AppDimensions {
   static const coteSavedCheckOffset = 6.0;
 
   /// La grande case de la saisie par cours.
-  static const coteCourseCellRadius = 10.0;
+  static const coteCourseCellRadius = 12.0;
   static const coteCourseCellHeight = 48.0;
   static const coteCourseCellHeightPhone = 50.0;
   static const coteCourseCellWidth = 112.0;
 
+  /// La grille v2 : en-tête, colonnes et largeur mini de l'élève.
+  static const coteCourseHeader = 35.0;
+  static const coteCourseStatuts = 120.0;
+  static const coteCourseStateWide = 240.0;
+  static const coteCourseStateWideMin = 800.0;
+  static const coteCourseReminder = 108.0;
+  static const coteCourseStudentMin = 180.0;
+
+  /// Les cartes de la saisie, la barre collée et l'anneau d'un cours.
+  static const coteCardRadius = 16.0;
+  static const coteBarHeight = 72.0;
+  static const coteBarHeightPhone = 104.0;
+  static const coteBarTitleMax = 220.0;
+  static const coteBarMark = 38.0;
+  static const coteMark = 30.0;
+  static const coteMarkStroke = 4.0;
+  static const coteMarkCheckRatio = 0.5;
+  static const coteFlagBorderAlpha = 0.35;
+  static const coteStripTextMax = 200.0;
+
+  /// Les touches, « Case vide suivante », Abs · Disp, « C'est juste ».
+  static const coteKeyMin = 22.0;
+  static const coteNextEmpty = 34.0;
+  static const coteStatutWidth = 44.0;
+  static const coteStatutHeight = 30.0;
+  static const coteConfirmHeight = 26.0;
+
+  /// Un élève à la fois : la grande case, un trait par élève.
+  static const coteOneCell = 68.0;
+  static const coteOneDash = 6.0;
+  static const coteOneDashCurrent = 8.0;
+  static const coteOneDashGap = 3.0;
+
+  /// Le message « Note modifiée ».
+  static const coteNoticeWidth = 440.0;
+  static const coteNoticeRadius = 14.0;
+
   /// Le n° d'un élève dans la grille de saisie.
-  static const coteCourseNumber = 22.0;
+  static const coteCourseNumber = 44.0;
 
   /// La coche du message « cours complet ».
   static const coteCompleteCheck = 24.0;

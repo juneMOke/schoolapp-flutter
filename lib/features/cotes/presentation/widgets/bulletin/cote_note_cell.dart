@@ -122,7 +122,10 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
     if (raw != null) return raw;
     final statut = cell.displayedStatut;
     if (statut != null) {
-      return CoteLabels.statutShort(AppLocalizations.of(context)!, statut);
+      final l10n = AppLocalizations.of(context)!;
+      return widget.largeStyle == null
+          ? CoteLabels.statutShort(l10n, statut)
+          : CoteLabels.statutLong(l10n, statut);
     }
     final value = cell.displayedValue;
     return value == null ? '' : formatCote(value);
@@ -273,6 +276,7 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
       focused: _focusNode.hasFocus,
       changed: changed,
       empty: _controller.text.isEmpty,
+      large: widget.largeStyle != null,
       // La grande case : le chiffre reste bleu, la barre de la ligne dit
       // la moitié.
       scoreInk: value == null || widget.largeStyle != null
@@ -307,7 +311,16 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
                       : AppTypography.bodyLarge))
               .copyWith(
                 color: look.ink,
-                fontWeight: look.dashed ? FontWeight.w500 : FontWeight.w600,
+                fontWeight: widget.largeStyle != null
+                    ? FontWeight.w700
+                    : look.dashed
+                    ? FontWeight.w500
+                    : FontWeight.w600,
+                // « Absent » est un mot, pas une note.
+                fontSize:
+                    widget.largeStyle != null && cell?.displayedStatut != null
+                    ? AppTypography.labelLarge.fontSize
+                    : null,
                 decoration: value == null || widget.largeStyle != null
                     ? TextDecoration.none
                     : coteScoreMark(toCentis(value), max * 100),

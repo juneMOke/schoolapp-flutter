@@ -27,6 +27,7 @@ class CoteCellLook {
     required bool focused,
     required bool changed,
     required bool empty,
+    bool large = false,
     Color? scoreInk,
   }) {
     final exam = column.isExamen;
@@ -54,7 +55,8 @@ class CoteCellLook {
         borderWidth: AppDimensions.coteCellStrongBorder,
       );
     }
-    if (empty) {
+    // La grande case garde un cadre plein, même vide (maquette v2).
+    if (empty && !large) {
       return const CoteCellLook(
         surface: AppColors.coteEmptySurface,
         border: AppColors.coteEmptyBorder,

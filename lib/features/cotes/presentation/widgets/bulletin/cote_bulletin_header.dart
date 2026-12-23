@@ -12,6 +12,7 @@ import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_eleve_name.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le bandeau de l'élève courant : identité, chiffres et passage à l'élève
@@ -60,7 +61,7 @@ class CoteBulletinHeader extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   EteeloOverflowText(
-                    eleve.fullName,
+                    eleve.displayName,
                     style: AppTypography.titleMedium.copyWith(
                       color: AppColors.textOnDark,
                     ),

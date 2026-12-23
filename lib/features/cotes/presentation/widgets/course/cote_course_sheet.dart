@@ -1,302 +1,210 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/core/components/results/results_segmented.dart';
 import 'package:school_app_flutter/core/components/results/results_sticky.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_min_width_scroll.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
-import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_focus.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_units.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_sheet_data.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_bar.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_card.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_complete.dart';
-import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_ribbon.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_keys.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_layout.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_one.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_row.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// La disposition de la fiche, prise par la vue sur la largeur de contenu.
-enum CoteSheetLayout {
-  /// Téléphone : ruban sur deux lignes, une carte par élève.
-  cards,
-
-  /// Tablette : ruban collant, grille sans « Note / maximum ».
-  gridNarrow,
-
-  /// Ruban collant, toutes les colonnes.
-  grid,
-
-  /// Trois colonnes : la colonne « En direct » remplace le ruban.
-  gridLive,
-}
-
-/// La fiche d'un cours pour une étape (§4.4) : en-tête, ruban des
-/// statistiques, aide à la frappe, message « cours complet », puis la grille.
-/// À chaque cours, les lignes arrivent en cascade et les barres se
-/// remplissent ; pendant la frappe, rien ne rejoue.
+/// La fiche d'un cours pour une étape : la barre collée, le rappel des touches,
+/// « cours complet », puis la grille — ou, au téléphone, un élève à la fois. À
+/// chaque cours les lignes arrivent en cascade ; pendant la frappe, rien ne
+/// rejoue.
 class CoteCourseSheet extends StatelessWidget {
-  final CoteSaisieReady state;
-  final CoteCours cours;
-  final CoteCourseUnit unit;
-
-  /// « 3ème période ».
-  final String stepName;
-  final CoteCourseFocus focus;
-  final CoteCourseSummary summary;
+  final CoteCourseSheetData data;
   final CoteSheetLayout layout;
 
-  /// Le prochain cours incomplet de l'étape (S13) ; `null` : tous saisis.
+  /// Le prochain cours incomplet de l'étape (R9) ; `null` : tous saisis.
   final CoteCours? next;
-  final VoidCallback onNextEmpty;
   final VoidCallback onGoNext;
+
+  /// Téléphone : un élève à la fois, ou toute la liste ; l'élève montré.
+  final bool oneByOne;
+  final ValueChanged<bool> onOneByOne;
+  final String studentId;
+  final ValueChanged<String> onStudent;
 
   const CoteCourseSheet({
     super.key,
-    required this.state,
-    required this.cours,
-    required this.unit,
-    required this.stepName,
-    required this.focus,
-    required this.summary,
+    required this.data,
     required this.layout,
     required this.next,
-    required this.onNextEmpty,
     required this.onGoNext,
+    required this.oneByOne,
+    required this.onOneByOne,
+    required this.studentId,
+    required this.onStudent,
   });
 
-  String get _replayKey => '${cours.coursId}|${unit.id}';
+  bool get _phone => layout == CoteSheetLayout.phone;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final students = state.eleves.length;
-    final firstEmpty = state.eleves
-        .where(
-          (e) => summary.rows[e.studentId]?.status != CoteRowStatus.complete,
-        )
-        .firstOrNull;
-    final complete =
-        students > 0 && summary.complete == students && summary.invalid == 0;
-    final ribbon = layout == CoteSheetLayout.gridLive
-        ? null
-        : CoteCourseRibbon(
-            summary: summary,
-            students: students,
-            replayKey: _replayKey,
-          );
-    Widget content(BuildContext context, Widget? slot) => Column(
+  Widget build(BuildContext context) => ResultsStickyFrame(
+    top: AppSpacing.sm,
+    sticky: CoteCourseBar(data: data, compact: _phone),
+    builder: (context, slot) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Head(
-          title: l10n.coteCourseSheetHead(cours.branche, stepName),
-          subtitle: l10n.coteCourseSheetSub(
-            unit.head.maxFor(cours),
-            summary.complete,
-            students,
-          ),
+        slot,
+        const SizedBox(height: AppSpacing.md),
+        ..._phone ? _phoneBody(context) : _gridBody(context),
+      ],
+    ),
+  );
+
+  Widget _complete() => AnimatedSize(
+    duration: AppMotion.layout,
+    curve: AppMotion.outCurve,
+    alignment: Alignment.topCenter,
+    child: data.complete && !data.locked
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: CoteCourseComplete(
+              branche: data.cours.branche,
+              stepName: data.stepName,
+              next: next,
+              onGoNext: onGoNext,
+            ),
+          )
+        : const SizedBox(width: double.infinity),
+  );
+
+  /// La case suivante change avec le focus : le bouton l'écoute.
+  Widget _nextEmpty() => ListenableBuilder(
+    listenable: data.focus,
+    builder: (context, _) {
+      final next = data.focus.nextStudentToFill(data.isEmpty);
+      final eleve = data.eleves.where((e) => e.studentId == next).firstOrNull;
+      if (eleve == null) return const SizedBox.shrink();
+      return CoteNextEmptyButton(
+        name: eleve.lastName,
+        onPressed: () => data.focus.goToNextEmpty(data.isEmpty),
+      );
+    },
+  );
+
+  List<Widget> _gridBody(BuildContext context) => [
+    if (!data.locked) ...[
+      // Faute de place, le bouton passe dessous : le rappel garde sa ligne.
+      Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.md,
+        runSpacing: AppSpacing.sm,
+        children: [const CoteCourseKeys(), _nextEmpty()],
+      ),
+      const SizedBox(height: AppSpacing.md),
+    ],
+    _complete(),
+    _grid(),
+  ];
+
+  Widget _grid() => LayoutBuilder(
+    builder: (context, constraints) {
+      final widths = CoteCourseRowWidths.of(
+        context,
+        width: constraints.maxWidth,
+        reminder: layout == CoteSheetLayout.gridWide,
+      );
+      return DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppDimensions.coteCardRadius),
+          border: Border.all(color: AppColors.border),
         ),
-        const SizedBox(height: AppSpacing.md),
-        const Divider(height: 1, color: AppColors.border),
-        const SizedBox(height: AppSpacing.md),
-        if (slot != null) ...[slot, const SizedBox(height: AppSpacing.md)],
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.sm,
-          children: [
-            Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: l10n.coteCourseHelpLead),
-                  TextSpan(
-                    text: l10n.coteCourseHelpKey,
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w700,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppDimensions.coteCardRadius),
+          child: EteeloMinWidthScroll(
+            minWidth: widths.minWidth(data),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                CoteCourseHeaderRow(data: data, widths: widths),
+                for (final (i, eleve) in data.eleves.indexed)
+                  _enter(
+                    i,
+                    eleve,
+                    CoteCourseRowView(
+                      data: data,
+                      eleve: eleve,
+                      number: i + 1,
+                      widths: widths,
                     ),
                   ),
-                  TextSpan(text: l10n.coteCourseHelpTail),
-                ],
-              ),
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              ],
             ),
-            if (firstEmpty != null)
-              OutlinedButton.icon(
-                onPressed: onNextEmpty,
-                icon: const Icon(Icons.skip_next_outlined),
-                label: Text(l10n.coteCourseNextEmptyShort(firstEmpty.lastName)),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.bleuProfond,
-                  minimumSize: const Size(0, AppDimensions.minTouchTarget),
-                  side: const BorderSide(color: AppColors.rtbOutlineButton),
-                  shape: const StadiumBorder(),
-                  textStyle: AppTypography.labelLarge.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-          ],
+          ),
         ),
-        AnimatedSize(
-          duration: AppMotion.layout,
-          curve: AppMotion.outCurve,
-          alignment: Alignment.topCenter,
-          child: complete
-              ? Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.md),
-                  child: CoteCourseComplete(
-                    branche: cours.branche,
-                    stepName: stepName,
-                    next: next,
-                    onGoNext: onGoNext,
-                  ),
-                )
-              : const SizedBox(width: double.infinity),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        if (layout == CoteSheetLayout.cards) _cards() else _grid(context),
-      ],
-    );
-    final body = ribbon == null
-        ? content(context, null)
-        : ResultsStickyFrame(
-            top: AppSpacing.sm,
-            sticky: ribbon,
-            builder: content,
-          );
-    return Container(
-      decoration: ResultsPanel.decoration(
-        radius: AppDimensions.rtbBannerRadius,
-      ),
-      padding: EdgeInsets.all(
-        layout == CoteSheetLayout.cards ? AppSpacing.md : AppSpacing.lg,
-      ),
-      child: body,
-    );
-  }
+      );
+    },
+  );
 
-  Widget _grid(BuildContext context) {
-    final scale = MediaQuery.textScalerOf(context).scale(1);
-    final widths = CoteCourseRowWidths.of(
-      scale,
-      bar: layout != CoteSheetLayout.gridNarrow,
-    );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppDimensions.coteCourseCellRadius),
-        border: Border.all(color: AppColors.border),
+  Widget _enter(int index, CoteEleve eleve, Widget child) => ResultsCascade(
+    key: ValueKey('${data.replayKey}|${eleve.studentId}'),
+    index: index,
+    stagger: AppMotion.gridStagger,
+    child: child,
+  );
+
+  List<Widget> _phoneBody(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return [
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: ResultsSegmented<bool>(
+          value: oneByOne,
+          options: [(true, l10n.coteOneMode), (false, l10n.coteOneList)],
+          onChanged: onOneByOne,
+        ),
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppDimensions.coteCourseCellRadius),
-        child: EteeloMinWidthScroll(
-          minWidth: AppDimensions.coteCourseSheetMinWidth * scale,
+      const SizedBox(height: AppSpacing.md),
+      _complete(),
+      if (oneByOne)
+        CoteCourseOne(
+          data: data,
+          studentId: studentId,
+          onStudent: onStudent,
+          next: next,
+          onGoNext: onGoNext,
+        )
+      else ...[
+        if (data.firstToFill != null) ...[
+          Align(alignment: AlignmentDirectional.centerEnd, child: _nextEmpty()),
+          const SizedBox(height: AppSpacing.md),
+        ],
+        DecoratedBox(
+          decoration: coteCardDecoration(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              CoteCourseHeaderRow(
-                state: state,
-                cours: cours,
-                unit: unit,
-                widths: widths,
-              ),
-              for (final (i, eleve) in state.eleves.indexed)
-                ResultsCascade(
-                  key: ValueKey('$_replayKey|${eleve.studentId}'),
-                  index: i,
-                  stagger: AppMotion.gridStagger,
-                  child: CoteCourseRowView(
-                    state: state,
-                    cours: cours,
-                    unit: unit,
+              for (final (i, eleve) in data.eleves.indexed) ...[
+                if (i > 0) const Divider(height: 1, color: AppColors.border),
+                _enter(
+                  i,
+                  eleve,
+                  CoteCourseCard(
+                    data: data,
                     eleve: eleve,
-                    number: i + 1,
-                    row: summary.rows[eleve.studentId]!,
-                    focus: focus,
-                    widths: widths,
-                    zebra: i.isOdd,
+                    stickyHeight: AppDimensions.coteBarHeightPhone,
                   ),
                 ),
+              ],
             ],
           ),
         ),
-      ),
-    );
+      ],
+    ];
   }
-
-  Widget _cards() => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (final (i, eleve) in state.eleves.indexed)
-        ResultsCascade(
-          key: ValueKey('$_replayKey|${eleve.studentId}'),
-          index: i,
-          stagger: AppMotion.gridStagger,
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: CoteCourseCard(
-              state: state,
-              cours: cours,
-              unit: unit,
-              eleve: eleve,
-              row: summary.rows[eleve.studentId]!,
-              focus: focus,
-            ),
-          ),
-        ),
-    ],
-  );
-}
-
-class _Head extends StatelessWidget {
-  final String title;
-  final String subtitle;
-
-  const _Head({required this.title, required this.subtitle});
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Container(
-        width: AppDimensions.coteListIconTile,
-        height: AppDimensions.coteListIconTile,
-        decoration: BoxDecoration(
-          color: AppColors.bleuArdoiseSoft,
-          borderRadius: BorderRadius.circular(AppDimensions.coteListIconRadius),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: const Icon(
-          Icons.edit_outlined,
-          size: AppDimensions.detailMiniIconSize,
-          color: AppColors.bleuProfond,
-        ),
-      ),
-      const SizedBox(width: AppSpacing.md),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: AppTypography.titleSmall.copyWith(
-                color: AppColors.bleuProfond,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            Text(
-              subtitle,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ),
-      ),
-    ],
-  );
 }
