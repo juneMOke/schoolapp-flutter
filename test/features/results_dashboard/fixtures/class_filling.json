@@ -1,0 +1,89 @@
+{
+  "classe": {
+    "classroomId": "c1a55000-0000-0000-0000-00000000000b",
+    "nom": "7e B",
+    "effectif": 11,
+    "cours": 13,
+    "etat": "EN_RETARD",
+    "attendues": 143,
+    "renseignees": 104,
+    "pourcentage": 72,
+    "notesManquantes": 39,
+    "coursVides": 2,
+    "coursIncomplets": 3,
+    "elevesIncomplets": 11,
+    "manques": [
+      {
+        "coursId": "h",
+        "libelle": "Histoire",
+        "elevesSansNote": 11,
+        "vide": true
+      },
+      {
+        "coursId": "i",
+        "libelle": "Informatique",
+        "elevesSansNote": 11,
+        "vide": true
+      },
+      {
+        "coursId": "g",
+        "libelle": "Géographie",
+        "elevesSansNote": 7,
+        "vide": false
+      }
+    ],
+    "relance": {
+      "le": "2027-04-15T09:12:00Z",
+      "enseignants": 2
+    }
+  },
+  "niveau": "7ème (CTEB)",
+  "cibleKey": "TRIMESTER:SOUS_PERIODE:5",
+  "code": "P5",
+  "libelle": "5ème période",
+  "examen": false,
+  "parCours": [
+    {
+      "coursId": "h",
+      "libelle": "Histoire",
+      "enseignant": null,
+      "attendues": 11,
+      "renseignees": 0,
+      "vide": true,
+      "elevesSansNote": [
+        {
+          "studentId": "s1",
+          "nom": "MBAYA",
+          "postnom": "NUMBI",
+          "prenom": "Ada"
+        }
+      ]
+    },
+    {
+      "coursId": "m",
+      "libelle": "Mathématiques",
+      "enseignant": {
+        "teacherId": "t1",
+        "nom": "KABWE Jean"
+      },
+      "attendues": 11,
+      "renseignees": 11,
+      "vide": false,
+      "elevesSansNote": []
+    }
+  ],
+  "parEleve": [
+    {
+      "studentId": "s1",
+      "nom": "MBAYA",
+      "postnom": "NUMBI",
+      "prenom": "Ada",
+      "cours": [
+        {
+          "coursId": "h",
+          "libelle": "Histoire"
+        }
+      ]
+    }
+  ]
+}

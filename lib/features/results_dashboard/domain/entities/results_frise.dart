@@ -124,6 +124,32 @@ class ResultsFriseGroup extends Equatable {
   ];
 }
 
+/// L'année entière d'un rythme : la dernière case de la frise (v2).
+class ResultsFriseYear extends Equatable {
+  final String cibleKey;
+  final ResultsStatut statut;
+  final double? moyenne;
+  final double? tauxReussite;
+  final bool selectionnable;
+
+  const ResultsFriseYear({
+    required this.cibleKey,
+    required this.statut,
+    this.moyenne,
+    this.tauxReussite,
+    this.selectionnable = false,
+  });
+
+  @override
+  List<Object?> get props => [
+    cibleKey,
+    statut,
+    moyenne,
+    tauxReussite,
+    selectionnable,
+  ];
+}
+
 /// Une frise par rythme ; en rythme mixte à l'école, plusieurs.
 class ResultsFrise extends Equatable {
   final ResultsRythme rythme;
@@ -133,11 +159,15 @@ class ResultsFrise extends Equatable {
   final List<ResultsCycleRef> cycles;
   final List<ResultsFriseGroup> groupes;
 
+  /// `null` : un serveur d'avant la v2.
+  final ResultsFriseYear? annee;
+
   const ResultsFrise({
     required this.rythme,
     required this.uniteCloture,
     this.cycles = const [],
     this.groupes = const [],
+    this.annee,
   });
 
   /// Les étapes à plat : un groupe sans clé.
@@ -148,5 +178,5 @@ class ResultsFrise extends Equatable {
   ];
 
   @override
-  List<Object?> get props => [rythme, uniteCloture, cycles, groupes];
+  List<Object?> get props => [rythme, uniteCloture, cycles, groupes, annee];
 }

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/results_dashboard/data/wire/results_school_wire.dart';
 import 'package:school_app_flutter/features/results_dashboard/data/wire/results_wire_read.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_blocks.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
@@ -21,6 +22,8 @@ abstract final class ResultsDashboardWire {
       repartition: [for (final b in _R.list(json['repartition'])) bucket(b)],
       meilleurs: [for (final s in _R.list(json['meilleurs'])) _R.student(s)],
       aSurveiller: _watch(json['aSurveiller']),
+      ecole: ResultsSchoolWire.school(json['ecole']),
+      classement: ResultsSchoolWire.ranking(json['classement']),
     );
   }
 
@@ -61,6 +64,8 @@ abstract final class ResultsDashboardWire {
 
   static ResultsFrise frise(Object? raw) {
     final json = _R.map(raw);
+    final annee = _R.mapOrNull(json['annee']);
+    final anneeKey = _R.textOrNull(annee?['cibleKey']);
     return ResultsFrise(
       rythme: ResultsRythme.fromWire(json['rythme']),
       uniteCloture: _R.textOrNull(json['uniteCloture']) ?? 'PERIODE',
@@ -81,6 +86,15 @@ abstract final class ResultsDashboardWire {
             );
           }(),
       ],
+      annee: annee == null || anneeKey == null
+          ? null
+          : ResultsFriseYear(
+              cibleKey: anneeKey,
+              statut: ResultsStatut.fromWire(annee['statut']),
+              moyenne: _R.number(annee['moyenne']),
+              tauxReussite: _R.number(annee['tauxReussite']),
+              selectionnable: _R.flag(annee['selectionnable']),
+            ),
     );
   }
 
@@ -99,23 +113,11 @@ abstract final class ResultsDashboardWire {
 
   static ResultsKeyFigures _figures(Object? raw) {
     final json = _R.map(raw);
-    final comparison = _R.mapOrNull(json['comparaison']);
     final entry = _R.mapOrNull(json['saisie']) ?? const {};
     return ResultsKeyFigures(
       moyenne: _R.number(json['moyenne']),
       tauxReussite: _R.number(json['tauxReussite']),
-      comparaison: comparison == null
-          ? null
-          : ResultsComparison(
-              cibleKey: _R.textOrNull(comparison['cibleKey']),
-              code:
-                  _R.textOrNull(comparison['code']) ??
-                  _R.textOrNull(comparison['libelle']) ??
-                  '',
-              libelle: _R.textOrNull(comparison['libelle']) ?? '',
-              moyenneDeltaPts: _R.number(comparison['moyenneDeltaPts']),
-              tauxDeltaPts: _R.number(comparison['tauxDeltaPts']),
-            ),
+      comparaison: comparison(json['comparaison']),
       elevesClasses: _R.intOr(json['elevesClasses'], 0),
       effectif: _R.intOr(json['effectif'], 0),
       saisie: ResultsEntryProgress(
@@ -124,6 +126,22 @@ abstract final class ResultsDashboardWire {
         classesEnRetard: _R.intOr(entry['classesEnRetard'], 0),
         anneeCloturee: _R.flag(entry['anneeCloturee']),
       ),
+      reussites: _R.intOrNull(json['reussites']),
+      proches: _R.intOrNull(json['proches']),
+      enDifficulte: _R.intOrNull(json['enDifficulte']),
+    );
+  }
+
+  static ResultsComparison? comparison(Object? raw) {
+    final json = _R.mapOrNull(raw);
+    if (json == null) return null;
+    final libelle = _R.textOrNull(json['libelle']) ?? '';
+    return ResultsComparison(
+      cibleKey: _R.textOrNull(json['cibleKey']),
+      code: _R.textOrNull(json['code']) ?? libelle,
+      libelle: libelle,
+      moyenneDeltaPts: _R.number(json['moyenneDeltaPts']),
+      tauxDeltaPts: _R.number(json['tauxDeltaPts']),
     );
   }
 
@@ -156,6 +174,7 @@ abstract final class ResultsDashboardWire {
                   cibleKey: _R.textOrNull(_R.map(p)['cibleKey']),
                   code: _R.textOrNull(_R.map(p)['code']) ?? '',
                   moyenne: _R.number(_R.map(p)['moyenne']),
+                  tauxReussite: _R.number(_R.map(p)['tauxReussite']),
                   enCours: _R.flag(_R.map(p)['enCours']),
                 ),
             ],
@@ -172,6 +191,10 @@ abstract final class ResultsDashboardWire {
           ResultsDetailGroup(
             cycleId: _R.textOrNull(_R.map(item)['cycleId']),
             cycleLibelle: _R.textOrNull(_R.map(item)['cycleLibelle']),
+            moyenne: _R.number(_R.map(item)['moyenne']),
+            tauxReussite: _R.number(_R.map(item)['tauxReussite']),
+            elevesClasses: _R.intOr(_R.map(item)['elevesClasses'], 0),
+            effectif: _R.intOr(_R.map(item)['effectif'], 0),
             lignes: [
               for (final l in _R.list(_R.map(item)['lignes']))
                 ResultsDetailLine(
@@ -229,6 +252,9 @@ abstract final class ResultsDashboardWire {
             coursSansNote: _R.intOr(_R.map(c)['coursSansNote'], 0),
           ),
       ],
+      classesSousMoyenne: ResultsSchoolWire.belowAverage(
+        json['classesSousMoyenne'],
+      ),
     );
   }
 }

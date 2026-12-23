@@ -728,6 +728,20 @@ class AppConstants {
   static const String resultsDashboardStudentsEndpoint =
       '/api/v1/academics/tableau-de-bord/eleves';
 
+  /// Tous les cours du périmètre, du plus faible au plus fort (lot 2, v2).
+  static const String resultsDashboardCoursesEndpoint =
+      '/api/v1/academics/tableau-de-bord/cours';
+
+  /// La saisie des notes d'une étape, par niveau puis par classe. ETag/304.
+  static const String resultsDashboardFillingEndpoint =
+      '/api/v1/academics/tableau-de-bord/remplissage';
+  static const String resultsDashboardClassFillingEndpoint =
+      '/api/v1/academics/tableau-de-bord/remplissage/classes/{id}';
+
+  /// Relance les enseignants d'une classe à qui il manque des notes.
+  static const String resultsDashboardRemindersEndpoint =
+      '/api/v1/academics/tableau-de-bord/relances';
+
   /// La préparation de la clôture, toujours pour toute l'école.
   static const String resultsDashboardClosureEndpoint =
       '/api/v1/academics/tableau-de-bord/cloture';

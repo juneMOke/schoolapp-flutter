@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_filling.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 
 /// Un refus nommé par le serveur (`{code, message}`).
@@ -22,6 +23,14 @@ class ResultsClassReadiness extends Equatable {
   final bool prete;
   final bool scellee;
 
+  /// Les nombres du remplissage (v2). [elevesIncomplets] ne compte pas les
+  /// élèves sans aucune note, à l'inverse de celui du remplissage.
+  final ResultsFillState etat;
+  final int notesManquantes;
+  final int coursVides;
+  final int coursIncomplets;
+  final int elevesIncomplets;
+
   const ResultsClassReadiness({
     required this.classroomId,
     required this.classe,
@@ -30,6 +39,11 @@ class ResultsClassReadiness extends Equatable {
     this.elevesSansNote = 0,
     this.prete = false,
     this.scellee = false,
+    this.etat = ResultsFillState.unknown,
+    this.notesManquantes = 0,
+    this.coursVides = 0,
+    this.coursIncomplets = 0,
+    this.elevesIncomplets = 0,
   });
 
   @override
@@ -41,6 +55,11 @@ class ResultsClassReadiness extends Equatable {
     elevesSansNote,
     prete,
     scellee,
+    etat,
+    notesManquantes,
+    coursVides,
+    coursIncomplets,
+    elevesIncomplets,
   ];
 }
 

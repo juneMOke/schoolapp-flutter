@@ -238,6 +238,9 @@ enum Perm {
   // Résultats ▸ Tableau de bord : les chiffres de toute l'école (direction,
   // administration académique).
   academicsStatsRead('academics.stats.read'),
+
+  /// Relancer les enseignants à qui il manque des notes (Résultats v2).
+  academicsTeacherRemind('academics.teacher.remind'),
   // Rouvrir une période close (motif obligatoire) : la direction seule.
   academicsPeriodReopen('academics.period.reopen'),
   academicsReferentialRead('academics.referential.read'),

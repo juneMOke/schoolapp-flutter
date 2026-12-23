@@ -85,6 +85,7 @@ void main() {
     Perm.academicsGradeEnter: 'academics.grade.enter',
     Perm.academicsResultRead: 'academics.result.read',
     Perm.academicsStatsRead: 'academics.stats.read',
+    Perm.academicsTeacherRemind: 'academics.teacher.remind',
     Perm.academicsPeriodReopen: 'academics.period.reopen',
     Perm.academicsReferentialRead: 'academics.referential.read',
     Perm.academicsReferentialWrite: 'academics.referential.write',
@@ -116,7 +117,7 @@ void main() {
   };
 
   test(
-    'le catalogue compte 97 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
+    'le catalogue compte 100 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
     () {
       // 48 → 49 : `attendance.amend` sépare corriger un appel d'un jour révolu de
       // le prendre. Un ajout, pas un renommage — aucune ligne de
@@ -219,7 +220,9 @@ void main() {
       // 98 → 99 : `academics.bulletin.deliver`, marquer un bulletin comme
       // remis (Bulletins v1, contrat §1.2 — DIRECTOR, ACADEMIC_ADMIN,
       // SECRETARY, back V256). ⚠️ Déclarée avant que le serveur ne la sème.
-      expect(Perm.values, hasLength(99));
+      // 99 → 100 : `academics.teacher.remind`, relancer les enseignants à qui il
+      // manque des notes (Résultats v2, lot 2 ; direction et préfet des études).
+      expect(Perm.values, hasLength(100));
     },
   );
 

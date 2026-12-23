@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/features/results_dashboard/data/wire/results_wire_read.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_filling.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/school_leaders.dart';
@@ -55,6 +56,11 @@ abstract final class ResultsClosureWire {
             elevesSansNote: _R.intOr(_R.map(c)['elevesSansNote'], 0),
             prete: _R.flag(_R.map(c)['prete']),
             scellee: _R.flag(_R.map(c)['scellee']),
+            etat: ResultsFillState.fromWire(_R.map(c)['etat']),
+            notesManquantes: _R.intOr(_R.map(c)['notesManquantes'], 0),
+            coursVides: _R.intOr(_R.map(c)['coursVides'], 0),
+            coursIncomplets: _R.intOr(_R.map(c)['coursIncomplets'], 0),
+            elevesIncomplets: _R.intOr(_R.map(c)['elevesIncomplets'], 0),
           ),
       ],
       peutCloturer: _R.flag(json['peutCloturer']),
