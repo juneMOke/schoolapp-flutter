@@ -147,6 +147,7 @@ class _FicheContentState extends State<_FicheContent> {
                   (FicheRefusal.noCourse, _) => l10n.coteFicheNoCourse,
                   (FicheRefusal.noExam, _) => l10n.coteFicheNoExam,
                   (FicheRefusal.noStudent, _) => l10n.coteFicheNoStudent,
+                  (FicheRefusal.noGrid, _) => l10n.coteFicheNoGrid,
                   (_, ResultatsErrorType.forbidden) =>
                     l10n.resultatsDocumentForbidden,
                   (_, ResultatsErrorType.busy) => l10n.resultatsDocumentBusy,

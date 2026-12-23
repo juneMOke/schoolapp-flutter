@@ -37,7 +37,8 @@ class FicheRequest extends Equatable {
 enum FicheRefusal {
   noCourse('NO_COURSE'),
   noExam('NO_EXAM'),
-  noStudent('STAGE_EMPTY');
+  noStudent('STAGE_EMPTY'),
+  noGrid('GRID_NOT_ASSIGNED');
 
   final String code;
 

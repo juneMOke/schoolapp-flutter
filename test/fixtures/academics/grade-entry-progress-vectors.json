@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rule": "Au plus proche, demi vers le haut ; 99 au plus s'il manque une case, 1 au moins dès qu'une case est renseignée.",
+  "cases": [
+    { "filled": 0, "expected": 88, "percent": 0 },
+    { "filled": 1, "expected": 300, "percent": 1 },
+    { "filled": 80, "expected": 88, "percent": 91 },
+    { "filled": 299, "expected": 300, "percent": 99 },
+    { "filled": 88, "expected": 88, "percent": 100 },
+    { "filled": 1, "expected": 2, "percent": 50 },
+    { "filled": 1, "expected": 8, "percent": 13 }
+  ]
+}

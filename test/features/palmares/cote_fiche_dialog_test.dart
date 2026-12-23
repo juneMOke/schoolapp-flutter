@@ -21,6 +21,11 @@ import '../cotes/presentation/cote_demo.dart';
 class _Repo implements ResultatsEditionsRepository {
   final calls = <String>[];
 
+  Failure etapeFailure = const ApiValidationFailure(
+    code: ApiErrorCode.unprocessable,
+    detailCode: 'NO_EXAM',
+  );
+
   @override
   Future<Either<Failure, PrintableDocument>> ficheCours(
     String coursId, {
@@ -42,12 +47,7 @@ class _Repo implements ResultatsEditionsRepository {
     required bool examen,
   }) async {
     calls.add('etape $classroomId $colonneId examen=$examen');
-    return const Left(
-      ApiValidationFailure(
-        code: ApiErrorCode.unprocessable,
-        detailCode: 'NO_EXAM',
-      ),
-    );
+    return Left(etapeFailure);
   }
 
   @override
@@ -170,6 +170,28 @@ void main() {
       find.textContaining('n\'a d\'examen sur cette période'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('sans barème, ou un autre rendu en cours : chacun sa phrase', (
+    tester,
+  ) async {
+    await open(tester, classe: coteDemoClasse, step: demoStep('P3'));
+    final tile = find.text('Toute la classe · 3ème période');
+
+    repo.etapeFailure = const ApiValidationFailure(
+      code: ApiErrorCode.unprocessable,
+      detailCode: 'GRID_NOT_ASSIGNED',
+    );
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('n\'a pas encore de barème'), findsOneWidget);
+
+    repo.etapeFailure = const TooManyRequestsFailure();
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('n\'a pas encore de barème'), findsNothing);
+    final l10n = await AppLocalizations.delegate.load(const Locale('fr'));
+    expect(find.text(l10n.resultatsDocumentBusy), findsOneWidget);
   });
 
   testWidgets('vierge ou remplie, la classe ou un cours ; un refus se dit', (

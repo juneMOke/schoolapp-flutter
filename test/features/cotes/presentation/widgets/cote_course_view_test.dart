@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -206,18 +209,23 @@ void main() {
   });
 
   test('100 % veut dire complet, 0 % veut dire rien', () {
-    const cases = {
-      (0, 88): 0,
-      (1, 300): 1,
-      (80, 88): 91,
-      (299, 300): 99,
-      (88, 88): 100,
-      (1, 2): 50,
-      (1, 8): 13,
-    };
-    for (final MapEntry(key: (filled, expected), value: percent)
-        in cases.entries) {
-      expect(CoteCourseProgress(filled, expected).percent, percent);
+    // Les vecteurs du serveur, copiés tels quels : la fiche PDF et le tableau
+    // de bord comptent pareil.
+    final vectors =
+        jsonDecode(
+              File(
+                'test/fixtures/academics/grade-entry-progress-vectors.json',
+              ).readAsStringSync(),
+            )
+            as Map<String, dynamic>;
+    final cases = (vectors['cases'] as List).cast<Map<String, dynamic>>();
+    expect(cases, hasLength(7));
+    for (final c in cases) {
+      expect(
+        CoteCourseProgress(c['filled'] as int, c['expected'] as int).percent,
+        c['percent'],
+        reason: '$c',
+      );
     }
   });
 
