@@ -243,6 +243,10 @@ class TicketReceiptModel extends Equatable {
 
   final TicketLabels labels;
 
+  /// Le bloc des versements de l'année s'imprime ; faux quand le caissier l'a
+  /// retiré du tirage ([withContent]).
+  final bool printsHistory;
+
   const TicketReceiptModel({
     required this.schoolName,
     this.schoolLocality,
@@ -276,7 +280,50 @@ class TicketReceiptModel extends Equatable {
     this.printMention,
     this.exigibleAfter,
     required this.labels,
+    this.printsHistory = true,
   });
+
+  /// Le même ticket, avec le seul contenu choisi pour CE tirage : sans le
+  /// reste à payer ([balance]), sans les versements de l'année ([history]).
+  /// Le versement enregistré, lui, ne change pas.
+  TicketReceiptModel withContent({
+    required bool balance,
+    required bool history,
+  }) => TicketReceiptModel(
+    schoolName: schoolName,
+    schoolLocality: schoolLocality,
+    schoolAddress: schoolAddress,
+    schoolEmail: schoolEmail,
+    schoolPhone: schoolPhone,
+    schoolTillPhone: schoolTillPhone,
+    studentFullName: studentFullName,
+    matriculationNumber: matriculationNumber,
+    annualMatriculationNumber: annualMatriculationNumber,
+    classroomName: classroomName,
+    reference: reference,
+    isProvisional: isProvisional,
+    paidAt: paidAt,
+    receiptIssuedOn: receiptIssuedOn,
+    verificationUrl: verificationUrl,
+    edition: edition,
+    cashierFullName: cashierFullName,
+    payerFullName: payerFullName,
+    payerPhoneNumber: payerPhoneNumber,
+    payerRelationshipName: payerRelationshipName,
+    mobileMoneyMethodName: mobileMoneyMethodName,
+    mobileMoneyOperatorName: mobileMoneyOperatorName,
+    externalReference: externalReference,
+    changeGiven: changeGiven,
+    tenders: tenders,
+    allocations: allocations,
+    remainingBalance: balance ? remainingBalance : null,
+    remainingByCharge: balance ? remainingByCharge : const [],
+    paymentHistory: paymentHistory,
+    printMention: printMention,
+    exigibleAfter: balance ? exigibleAfter : null,
+    labels: labels,
+    printsHistory: history,
+  );
 
   /// Ce que le guichet a reçu, **par devise reçue**.
   ///
@@ -424,6 +471,7 @@ class TicketReceiptModel extends Equatable {
   /// Une date seule sur une colonne de montants ne se lit pas ; mieux vaut un
   /// versement de moins qu'une ligne qu'on ne peut pas interpréter.
   List<TicketHistoryEntry> get printedPayments {
+    if (!printsHistory) return const [];
     if (amountReceived.isEmpty) return paymentHistory;
 
     final current = TicketHistoryEntry(
@@ -486,6 +534,7 @@ class TicketReceiptModel extends Equatable {
     printMention,
     exigibleAfter,
     labels,
+    printsHistory,
   ];
 }
 

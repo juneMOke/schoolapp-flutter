@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
@@ -35,8 +36,20 @@ class CashierSearchFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final cycle = _labelled(l10n.finBillCycleLabel, null, _cycle(l10n));
-    final level = _labelled(l10n.finBillLevelLabel, null, _level(l10n));
+    final cycle = _labelled(
+      l10n.finBillCycleLabel,
+      null,
+      _framed(_cycle(l10n), chosen: query.cycleId != null),
+    );
+    final level = _labelled(
+      l10n.finBillLevelLabel,
+      null,
+      _framed(
+        _level(l10n),
+        chosen: query.levelId != null,
+        enabled: query.cycleId != null,
+      ),
+    );
     final scope = query.levelId != null
         ? l10n.finBillAssistedLevel
         : query.cycleId != null
@@ -79,7 +92,7 @@ class CashierSearchFields extends StatelessWidget {
   Widget _labelled(String label, String? note, Widget field) {
     final strong = AppTypography.bodySmall.copyWith(
       color: AppColors.kubaBannerOn,
-      fontWeight: FontWeight.w700,
+      fontWeight: FontWeight.w600,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -106,6 +119,25 @@ class CashierSearchFields extends StatelessWidget {
       ],
     );
   }
+
+  /// Choisi : bord or ; inactif : il s'efface dans le bandeau (maquette).
+  static Widget _framed(
+    Widget field, {
+    required bool chosen,
+    bool enabled = true,
+  }) => Opacity(
+    opacity: enabled ? 1 : AppDimensions.finBillFieldOff,
+    child: DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(
+        borderRadius: AppRadius.brSm,
+        border: Border.all(
+          color: chosen ? AppColors.orDoux : Colors.transparent,
+        ),
+      ),
+      child: field,
+    ),
+  );
 
   Widget _cycle(AppLocalizations l10n) => EteeloSelectInput<String>(
     label: l10n.finBillCycleLabel,

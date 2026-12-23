@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
 
 /// Une étape numérotée de l'encaissement : pastille, titre en Lora, consigne.
 class CollectStepCard extends StatelessWidget {
@@ -22,19 +24,19 @@ class CollectStepCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: AppColors.surface,
+      color: AppColors.surfaceRaised,
       borderRadius: BorderRadius.circular(AppDimensions.rtbPanelRadius),
       border: Border.all(color: AppColors.border),
+      boxShadow: AppElevation.shadowCard,
     ),
     child: Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppDimensions.finCollectHeadPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Semantics(
             header: true,
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CircleAvatar(
                   radius: AppDimensions.finCollectStepBadge / 2,
@@ -42,21 +44,21 @@ class CollectStepCard extends StatelessWidget {
                   child: Text(
                     '$number',
                     style: AppTypography.labelMedium.copyWith(
-                      color: AppColors.textOnDark,
+                      color: AppColors.orDoux,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
-                const SizedBox(width: AppSpacing.md),
+                const SizedBox(width: AppSpacing.sm + AppSpacing.xs / 2),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         title,
-                        style: AppTypography.serifTitle.copyWith(
-                          color: AppColors.financeInk,
-                          fontSize: AppTypography.titleLarge.fontSize,
+                        style: CollectLook.serif(
+                          AppColors.financeInk,
+                          AppDimensions.finCollectStepTitle,
                         ),
                       ),
                       Text(

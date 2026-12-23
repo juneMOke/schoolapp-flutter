@@ -37,11 +37,12 @@ class FeeLevelPicker extends StatelessWidget {
       children: [
         Text(
           label,
-          style: AppTypography.labelFormMedium.copyWith(
+          style: AppTypography.labelFormLarge.copyWith(
             color: AppColors.financeInk,
+            fontWeight: FontWeight.w700,
           ),
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: AppSpacing.tight),
         MenuAnchor(
           menuChildren: [
             for (final l in levels)
@@ -92,7 +93,7 @@ class FeeLevelPicker extends StatelessWidget {
                           horizontal: AppSpacing.sm,
                         ),
                         decoration: const BoxDecoration(
-                          color: AppColors.bleuProfond,
+                          color: AppColors.bleuArdoise,
                           borderRadius: AppRadius.brPill,
                         ),
                         child: Text(

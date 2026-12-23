@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 
 /// Une boîte arrondie à filet fin, avec un liseré gauche d'une autre
-/// couleur. Flutter refuse un rayon sur une bordure bicolore (assertion au
-/// `paint()`) : la boîte arrondie porte le filet uniforme et coupe son
-/// contenu, le liseré est une bordure gauche seule, sans rayon, dedans.
+/// couleur ; le filet et l'ombre se fondent quand ils changent (M2). Flutter
+/// refuse un rayon sur une bordure bicolore (assertion au `paint()`) : la
+/// boîte arrondie porte le filet uniforme et coupe son contenu, le liseré est
+/// une bordure gauche seule, sans rayon, dedans.
 class FinFeesFiletBox extends StatelessWidget {
   final Color color;
   final Color border;
@@ -28,7 +31,9 @@ class FinFeesFiletBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return AnimatedContainer(
+      duration: etDuration(context, AppMotion.standard),
+      curve: AppMotion.easeOut,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: color,

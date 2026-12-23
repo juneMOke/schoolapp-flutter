@@ -24,6 +24,10 @@ class FinFeesFindTarget extends StatefulWidget {
 }
 
 class _FinFeesFindTargetState extends State<FinFeesFindTarget> {
+  /// Le halo demandé, donné APRÈS le premier dessin : un élément qui apparaît
+  /// déjà recherché (filtre rouvert) reçoit aussi son halo.
+  Object? _halo;
+
   @override
   void initState() {
     super.initState();
@@ -40,6 +44,7 @@ class _FinFeesFindTargetState extends State<FinFeesFindTarget> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final reduce = etReduceMotion(context);
+      setState(() => _halo = widget.haloId);
       Scrollable.ensureVisible(
         context,
         alignment: AppDimensions.finFeesFindAlignment,
@@ -53,7 +58,7 @@ class _FinFeesFindTargetState extends State<FinFeesFindTarget> {
   Widget build(BuildContext context) {
     if (etReduceMotion(context)) return widget.child;
     return EtHalo(
-      haloId: widget.haloId,
+      haloId: _halo,
       borderRadius: widget.borderRadius,
       child: widget.child,
     );

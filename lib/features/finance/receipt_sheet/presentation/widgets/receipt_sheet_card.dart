@@ -12,23 +12,69 @@ class ReceiptSheetCard extends StatelessWidget {
   final Color color;
   final Color border;
 
+  /// Un liseré gauche épais (« Versement annulé »).
+  final Color? edge;
+
   const ReceiptSheetCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(AppSpacing.md),
+    this.padding = const EdgeInsets.all(AppDimensions.finReceiptInset),
     this.color = AppColors.surfaceRaised,
-    this.border = AppColors.border,
+    this.border = AppColors.finReceiptBorder,
+    this.edge,
   });
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: padding,
-    decoration: BoxDecoration(
-      color: color,
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(color: color, borderRadius: AppRadius.brMd),
+    foregroundDecoration: BoxDecoration(
       borderRadius: AppRadius.brMd,
       border: Border.all(color: border),
     ),
-    child: child,
+    child: Stack(
+      children: [
+        if (edge case final edge?)
+          Positioned(
+            left: 0,
+            top: 0,
+            bottom: 0,
+            width: AppDimensions.finReceiptEdge,
+            child: ColoredBox(color: edge),
+          ),
+        Padding(padding: padding, child: child),
+      ],
+    ),
+  );
+}
+
+/// Les lignes de la fiche, un filet gris clair entre elles.
+class ReceiptSheetLines extends StatelessWidget {
+  final List<Widget> lines;
+
+  const ReceiptSheetLines({super.key, required this.lines});
+
+  @override
+  Widget build(BuildContext context) => ReceiptSheetCard(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppDimensions.finReceiptInset,
+      vertical: AppSpacing.xs / 2,
+    ),
+    child: Column(
+      children: [
+        for (final (i, line) in lines.indexed)
+          i == 0
+              ? line
+              : DecoratedBox(
+                  decoration: const BoxDecoration(
+                    border: Border(
+                      top: BorderSide(color: AppColors.finReceiptRule),
+                    ),
+                  ),
+                  child: line,
+                ),
+      ],
+    ),
   );
 }
 
@@ -51,32 +97,39 @@ class ReceiptSheetLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm - 0.5),
     child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(
           icon,
-          size: AppDimensions.detailMiniIconSize,
-          color: AppColors.textMuted,
+          size: AppDimensions.finReceiptIcon,
+          color: AppColors.finReceiptIcon,
         ),
         const SizedBox(width: AppSpacing.sm),
+        // La valeur prend sa place d'abord : c'est le libellé qui se replie.
         Expanded(
+          flex: 3,
           child: Text(
             label,
-            style: AppTypography.bodyMedium.copyWith(
+            style: AppTypography.bodySmall.copyWith(
               color: AppColors.textSecondary,
             ),
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
-        Flexible(
+        Expanded(
+          flex: 5,
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: AppTypography.titleSmall.copyWith(
-              color: struck ? AppColors.finDashCancel : valueColor,
+            style: AppTypography.finance.copyWith(
+              fontSize: AppTypography.bodySmall.fontSize,
+              fontWeight: FontWeight.w700,
+              color: struck
+                  ? AppColors.finDashCancel
+                  : valueColor ?? AppColors.financeInk,
               decoration: struck ? TextDecoration.lineThrough : null,
+              decorationColor: AppColors.finDashCancel,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),

@@ -14,6 +14,7 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/account
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_cubit.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_failure_text.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_done_view.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_group_bar.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_header.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_line_card.dart';
@@ -23,7 +24,7 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/collect
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// L'encaissement (R5-R8) : fil d'Ariane, bandeau, « Que paie le parent ? »,
-/// « Qui paie ? » et le récapitulatif — à droite dès 1080, dessous sinon.
+/// « Qui paie ? » et le récapitulatif — à droite dès [AppDimensions.finCollectSideMin] de contenu, dessous sinon.
 class CashierCollectBody extends StatelessWidget {
   final CashierCollectState state;
   final CashierCollectCubit cubit;
@@ -31,6 +32,9 @@ class CashierCollectBody extends StatelessWidget {
   final VoidCallback onClose;
   final VoidCallback onAccount;
   final VoidCallback onSubmit;
+
+  /// Le versement écrit : « Paiement encaissé » remplace la saisie.
+  final CollectedPayment? done;
 
   const CashierCollectBody({
     super.key,
@@ -40,6 +44,7 @@ class CashierCollectBody extends StatelessWidget {
     required this.onClose,
     required this.onAccount,
     required this.onSubmit,
+    this.done,
   });
 
   @override
@@ -57,6 +62,16 @@ class CashierCollectBody extends StatelessWidget {
             tail: l10n.finCollectCrumb,
             onStudent: onAccount,
           );
+    if (done case final payment?) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          crumb,
+          const SizedBox(height: AppSpacing.sm),
+          CollectDoneView(payment: payment, onBack: onClose),
+        ],
+      );
+    }
     if (account == null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -126,7 +141,7 @@ class CashierCollectBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         crumb,
-        if (!narrow) const SizedBox(height: AppSpacing.sm),
+
         CollectHeader(
           student: account.student,
           rateMicros: state.rateMicros,
@@ -139,7 +154,7 @@ class CashierCollectBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: steps),
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppDimensions.finCollectGap),
               SizedBox(
                 width: AppDimensions.finCollectSummaryWidth,
                 child: summary,
@@ -185,6 +200,7 @@ class CashierCollectBody extends StatelessWidget {
         final all = lines.every((l) => l.checked);
         return CollectGroupBar(
           late: due,
+          narrow: stacked,
           title: due ? l10n.finCollectDueGroup : l10n.finCollectUpcomingGroup,
           total: MoneyBag.of([
             for (final l in lines) Money(l.remainingCents, l.feeCurrency),
@@ -201,7 +217,7 @@ class CashierCollectBody extends StatelessWidget {
         children: [
           if (due.isNotEmpty) ...[group(true, due), ...due.map(card)],
           if (due.isNotEmpty && upcoming.isNotEmpty)
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.lg),
           if (upcoming.isNotEmpty) ...[
             group(false, upcoming),
             ...upcoming.map(card),

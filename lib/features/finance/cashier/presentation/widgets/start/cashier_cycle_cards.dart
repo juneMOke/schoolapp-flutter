@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_hover_lift.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -61,57 +64,70 @@ class _CycleCard extends StatelessWidget {
       button: true,
       label: '${cycle.name}, $meta',
       excludeSemantics: true,
-      child: Material(
-        color: AppColors.surfaceRaised,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadius.brMd,
-          side: BorderSide(color: AppColors.border),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  DashboardTones.teinte(tone, 8),
-                  AppColors.surfaceRaised,
-                ],
-              ),
-              border: BorderDirectional(
-                start: BorderSide(
-                  color: tone,
-                  width: AppDimensions.finBillCycleEdge,
+      child: EtHoverLift(
+        borderRadius: AppRadius.brMd,
+        builder: (context, hovered) => Material(
+          color: AppColors.surfaceRaised,
+          shape: const RoundedRectangleBorder(
+            borderRadius: AppRadius.brMd,
+            side: BorderSide(color: AppColors.border),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    DashboardTones.teinte(tone, 8),
+                    AppColors.surfaceRaised,
+                  ],
+                ),
+                border: BorderDirectional(
+                  start: BorderSide(
+                    color: tone,
+                    width: AppDimensions.finBillCycleEdge,
+                  ),
                 ),
               ),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          cycle.name,
-                          style: AppTypography.titleMedium.copyWith(
-                            fontFamily: AppTypography.displayMedium.fontFamily,
-                            color: AppColors.bleuProfond,
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            cycle.name,
+                            style: AppTypography.titleMedium.copyWith(
+                              fontFamily:
+                                  AppTypography.displayMedium.fontFamily,
+                              color: AppColors.bleuProfond,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          meta,
-                          style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            meta,
+                            style: AppTypography.bodySmall.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  Icon(Icons.arrow_forward_rounded, color: tone),
-                ],
+                    // Survolée, la carte avance sa flèche.
+                    AnimatedSlide(
+                      duration: etDuration(context, AppMotion.medium),
+                      curve: AppMotion.outCurve,
+                      offset: Offset(
+                        hovered ? AppDimensions.finBillArrowNudge : 0,
+                        0,
+                      ),
+                      child: Icon(Icons.arrow_forward_rounded, color: tone),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

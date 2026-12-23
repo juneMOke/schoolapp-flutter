@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_action.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/bloc/fin_fees_state.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -33,6 +34,7 @@ class FinFeesBannerActions extends StatelessWidget {
             label: l10n.finFeesNewFee,
             icon: Icons.add_rounded,
             primary: !grid,
+            height: AppDimensions.finFeesBannerButton,
             tooltip: online ? null : l10n.finFeesNeedsNetwork,
             onPressed: online ? onCreate : null,
           );
@@ -42,13 +44,14 @@ class FinFeesBannerActions extends StatelessWidget {
             label: grid ? l10n.finFeesPrintGrid : l10n.finFeesPrintClass,
             icon: Icons.print_outlined,
             primary: grid,
+            height: AppDimensions.finFeesBannerButton,
             tooltip: online ? null : l10n.finFeesPrintNeedsNetwork,
             onPressed: online ? onPrint : null,
           );
     final ordered = grid ? [create, print] : [print, create];
     return Wrap(
-      spacing: AppSpacing.md,
-      runSpacing: AppSpacing.md,
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
       children: [...ordered.nonNulls],
     );
   }

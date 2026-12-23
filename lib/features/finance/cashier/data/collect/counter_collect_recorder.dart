@@ -58,6 +58,14 @@ class CounterCollectRecorder implements CollectRecorder {
     lines: [for (final o in plan.outcomes) _line(o, plan.rateMicros)],
   );
 
+  /// Le nom écrit avec le versement. La créance porte souvent déjà le nom du
+  /// frais (« Frais de scolarité — T1 ») : jamais deux fois.
+  static String _label(CollectLine l) {
+    final own = l.installment.label;
+    if (l.fee.installments.length < 2) return l.fee.name;
+    return own.startsWith(l.fee.name) ? own : '${l.fee.name} · $own';
+  }
+
   CounterFeeLine _line(CollectOutcome o, int? rateMicros) {
     final l = o.line;
     // A bis / B bis : ce que le parent donne, imputé par le planificateur.
@@ -67,9 +75,7 @@ class CounterCollectRecorder implements CollectRecorder {
       studentChargeId: l.installment.chargeId,
       feeTariffId: l.installment.feeTariffId,
       feeCode: l.fee.feeCode,
-      label: l.fee.installments.length > 1
-          ? '${l.fee.name} · ${l.installment.label}'
-          : l.fee.name,
+      label: _label(l),
       feeCurrency: l.feeCurrency,
       amountInCents: tendered ? l.typedCents! : o.allocationCents,
       amountKind: tendered

@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_card_dialog.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// « Abandonner cet encaissement ? » (R11, maquette 22). Rend `true` pour
-/// quitter.
+/// « Abandonner cet encaissement ? » (R11, M11, maquette 22). Rend `true`
+/// pour quitter.
 Future<bool> showCollectAbandonDialog(BuildContext context) async =>
-    await EteeloCardDialog.show<bool>(context, const _AbandonDialog()) ?? false;
+    await showCollectPopin<bool>(context, const _AbandonDialog()) ?? false;
 
 class _AbandonDialog extends StatelessWidget {
   const _AbandonDialog();
@@ -16,25 +17,29 @@ class _AbandonDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return EteeloCardDialog(
-      eyebrow: l10n.finCollectInProgress,
-      uppercaseEyebrow: false,
+    return CollectPopin(
+      overtitle: l10n.finCollectInProgress,
       title: l10n.finCollectAbandonTitle,
-      body: Text(
-        l10n.finCollectAbandonBody,
-        style: AppTypography.bodyMedium.copyWith(
-          color: AppColors.textSecondary,
+      danger: true,
+      width: AppDimensions.finCollectAbandonWidth,
+      body: CollectPopinCard(
+        child: Text(
+          l10n.finCollectAbandonBody,
+          style: AppTypography.bodyMedium.copyWith(
+            color: AppColors.textSecondary,
+          ),
         ),
       ),
       actions: [
-        EteeloButton.secondary(
+        CollectButton(
           label: l10n.finCollectAbandonStay,
-          fullWidth: false,
+          tone: CollectButtonTone.outline,
           onPressed: () => Navigator.of(context).pop(false),
         ),
-        EteeloButton.danger(
+        CollectButton(
           label: l10n.finCollectAbandonLeave,
-          fullWidth: false,
+          icon: Icons.cancel_outlined,
+          tone: CollectButtonTone.danger,
           onPressed: () => Navigator.of(context).pop(true),
         ),
       ],

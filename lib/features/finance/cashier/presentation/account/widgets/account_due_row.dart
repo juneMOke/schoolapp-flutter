@@ -30,16 +30,18 @@ class AccountDueRow extends StatelessWidget {
     excludeSemantics: true,
     child: DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceRaised,
         borderRadius: AppRadius.brMd,
         border: Border.all(
-          color: late ? AppColors.finBillAccountLateBorder : AppColors.border,
+          color: late
+              ? AppColors.finBillAccountLateBorder
+              : AppColors.finBillCardBorder,
         ),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.sm + AppSpacing.xs,
+          horizontal: AppSpacing.sm + AppSpacing.xs / 2,
+          vertical: AppSpacing.sm + AppSpacing.xs / 4,
         ),
         child: IntrinsicHeight(
           child: Row(
@@ -50,9 +52,9 @@ class AccountDueRow extends StatelessWidget {
                   color: edge,
                   borderRadius: AppRadius.brSm,
                 ),
-                child: const SizedBox(width: AppDimensions.finBillAccountEdge),
+                child: const SizedBox(width: AppDimensions.finBillDueEdge),
               ),
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppSpacing.sm + AppSpacing.xs / 2),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,7 +62,7 @@ class AccountDueRow extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: AppTypography.bodyMedium.copyWith(
+                      style: AppTypography.finance.copyWith(
                         color: AppColors.financeInk,
                         fontWeight: FontWeight.w600,
                       ),
@@ -68,7 +70,8 @@ class AccountDueRow extends StatelessWidget {
                     const SizedBox(height: AppSpacing.xs / 2),
                     Text(
                       detail,
-                      style: AppTypography.bodySmall.copyWith(
+                      style: AppTypography.labelSmall.copyWith(
+                        fontWeight: FontWeight.w400,
                         color: late ? AppColors.error : AppColors.textSecondary,
                       ),
                     ),
@@ -79,7 +82,7 @@ class AccountDueRow extends StatelessWidget {
               Center(
                 child: Text(
                   amount,
-                  style: AppTypography.titleSmall.copyWith(
+                  style: AppTypography.finance.copyWith(
                     color: late ? AppColors.error : AppColors.financeInk,
                     fontWeight: FontWeight.w700,
                     fontFeatures: const [FontFeature.tabularFigures()],

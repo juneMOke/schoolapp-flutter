@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_schedule_data.dart';
@@ -12,7 +10,10 @@ import 'package:school_app_flutter/features/finance/fees_v2/domain/rules/fee_sch
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/bloc/fin_fees_state.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_text.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_tone.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_type.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/class_view/fee_card.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/fin_fees_button.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/fin_fees_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Frais · {classe} » : une carte par frais, puis le total de l'année par
@@ -29,6 +30,10 @@ class FeesPanel extends StatelessWidget {
   final ValueChanged<String> onToggle;
   final ValueChanged<String?> onHover;
 
+  /// Le frais mis en avant par un survol (M2), ici ou dans l'échéancier.
+  final String? hoveredFee;
+  final void Function(String feeItemId, int rank) onFind;
+
   const FeesPanel({
     super.key,
     required this.data,
@@ -41,6 +46,8 @@ class FeesPanel extends StatelessWidget {
     required this.onEdit,
     required this.onToggle,
     required this.onHover,
+    required this.hoveredFee,
+    required this.onFind,
   });
 
   @override
@@ -48,18 +55,16 @@ class FeesPanel extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final onCreate = this.onCreate;
     final onEdit = this.onEdit;
-    return ResultsPanel(
+    return FinFeesPanel(
       icon: Icons.layers_outlined,
-      tone: AppColors.insOcre,
-      toneSoft: AppColors.finFeesTotalBand,
+      warm: true,
       title: l10n.finFeesPanelTitle(levelName),
       subtitle: l10n.finFeesPanelSubtitle,
       action: onCreate == null
           ? null
-          : EteeloButton.secondary(
+          : FinFeesButton(
               label: l10n.finFeesNewFee,
               icon: Icons.add_rounded,
-              fullWidth: false,
               tooltip: online ? null : l10n.finFeesNeedsNetwork,
               onPressed: online ? onCreate : null,
             ),
@@ -94,9 +99,11 @@ class FeesPanel extends StatelessWidget {
                     onEdit: onEdit == null || !online
                         ? null
                         : () => onEdit(f.item.id),
+                    lifted: hoveredFee == f.item.id,
+                    onFind: (rank) => onFind(f.item.id, rank),
                     onHover: (v) => onHover(v ? f.item.id : null),
                   ),
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: AppDimensions.finFeesMarkerGap),
                 ],
                 _TotalBand(
                   label: l10n.finFeesYearTotal,
@@ -116,14 +123,11 @@ class _TotalBand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTypography.titleSmall.copyWith(
-      color: AppColors.financeInk,
-      fontWeight: FontWeight.w700,
-    );
+    final style = FinFeesType.title.copyWith(fontWeight: FontWeight.w700);
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+        vertical: AppSpacing.sm,
       ),
       decoration: BoxDecoration(
         color: AppColors.finFeesTotalBand,

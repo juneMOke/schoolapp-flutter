@@ -15,6 +15,8 @@ import 'package:school_app_flutter/features/finance/presentation/bloc/finance/pa
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/ticket_print_status_cubit.dart';
 import 'package:school_app_flutter/features/finance/presentation/widgets/facturation_ticket_print_row.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/domain/receipt_sheet_model.dart';
+import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/ticket_preview/show_ticket_preview.dart';
+import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_button.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -27,12 +29,16 @@ class ReceiptPrintStatus extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final at = context.watch<TicketPrintStatusCubit>().state.printedAt;
     return ReceiptSheetCard(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDimensions.finReceiptInset,
+        vertical: AppSpacing.sm,
+      ),
       child: Row(
         children: [
           const Icon(
             Icons.print_outlined,
-            size: AppDimensions.detailMiniIconSize,
-            color: AppColors.textSecondary,
+            size: AppDimensions.finReceiptIcon,
+            color: AppColors.finReceiptIcon,
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
@@ -42,7 +48,9 @@ class ReceiptPrintStatus extends StatelessWidget {
                   : l10n.facturationPaymentTicketPrintedAt(
                       formatLocalDateTime(at),
                     ),
-              style: AppTypography.bodyMedium,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.financeBodyInk,
+              ),
             ),
           ),
         ],
@@ -118,37 +126,34 @@ class _ReceiptSheetFooterState extends State<ReceiptSheetFooter>
         ? _printCancellation
         : (receipt.cached?.isCancelled ?? false)
         ? null
-        : () => printTicket(widget.model.paymentId);
+        : () => printTicket(
+            widget.model.paymentId,
+            openPreview: showTicketPreview,
+          );
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      // 11 dp à l'œil : les boutons portent déjà 4 dp de zone tactile.
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDimensions.finReceiptInset,
+        vertical: AppSpacing.tight + 1,
+      ),
       child: Row(
         children: [
           Expanded(
-            child: OutlinedButton.icon(
+            child: ReceiptButton(
+              label: l10n.finDashPrintA4,
+              icon: Icons.description_outlined,
               onPressed: _a4(receipt, l10n),
-              icon: const Icon(Icons.description_outlined),
-              label: Text(l10n.finDashPrintA4),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size(0, AppDimensions.minTouchTarget),
-                shape: const StadiumBorder(),
-              ),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: FilledButton.icon(
+            child: ReceiptButton(
+              label: cancelled
+                  ? l10n.finDashTicketCancelled
+                  : l10n.finDashPrintTicket,
+              icon: Icons.print_outlined,
+              tone: ReceiptButtonTone.primary,
               onPressed: ticket,
-              icon: const Icon(Icons.print_outlined),
-              label: Text(
-                cancelled
-                    ? l10n.finDashTicketCancelled
-                    : l10n.finDashPrintTicket,
-              ),
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.terreCuite,
-                minimumSize: const Size(0, AppDimensions.minTouchTarget),
-                shape: const StadiumBorder(),
-              ),
             ),
           ),
         ],

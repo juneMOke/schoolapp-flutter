@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +22,8 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/collect
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/pages/cashier_collect_page.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/local_payer_identity.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_payer_suggestions_use_case.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/payment_receipt_resolver.dart';
+import 'package:school_app_flutter/features/finance/presentation/bloc/finance/ticket_print_status_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../account/cashier_account_harness.dart';
@@ -53,11 +57,25 @@ class FakeRecorder implements CollectRecorder {
   }
 }
 
+class FakeReceipts implements PaymentReceiptResolver {
+  PaymentReceiptReference answer = const PaymentReceiptReference();
+
+  @override
+  Future<PaymentReceiptReference> resolve(String paymentId) async => answer;
+}
+
+class _MockPrintStatus extends MockCubit<TicketPrintStatusState>
+    implements TicketPrintStatusCubit {}
+
 /// La page « Encaisser », sans routeur, sur le compte de la maquette.
 class CollectHarness {
   final year = _MockYear();
   final payers = _MockPayers();
   final recorder = FakeRecorder();
+  final receipts = FakeReceipts();
+
+  /// Ce que la page a rendu au compte en se fermant.
+  String? returned;
   final FakeAccountRepository repository = FakeAccountRepository(
     Right(josue()),
   );
@@ -91,6 +109,8 @@ class CollectHarness {
       ]),
     );
     dispose();
+    getIt.registerFactory<PaymentReceiptResolver>(() => receipts);
+    getIt.registerFactory<TicketPrintStatusCubit>(_MockPrintStatus.new);
     getIt.registerFactory<CashierCollectCubit>(
       () => CashierCollectCubit(
         repository,
@@ -107,13 +127,14 @@ class CollectHarness {
     required Size window,
     double textScale = 1,
     CollectPreset preset = const CollectLate(),
+    bool animations = false,
   }) async {
     await tester.binding.setSurfaceSize(window);
     addTearDown(() => tester.binding.setSurfaceSize(null));
     Widget wrap(Widget child) => MediaQuery(
       data: MediaQueryData(
         size: window,
-        disableAnimations: true,
+        disableAnimations: !animations,
         textScaler: TextScaler.linear(textScale),
       ),
       child: Scaffold(
@@ -125,7 +146,7 @@ class CollectHarness {
     );
     // Le compte dessous, l'encaissement poussé dessus : il rend l'id écrit.
     final router = GoRouter(
-      initialLocation: '/compte/encaisser',
+      initialLocation: '/compte',
       routes: [
         GoRoute(
           path: '/compte',
@@ -152,12 +173,30 @@ class CollectHarness {
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('fr'),
         routerConfig: router,
+        // Les popins s'ouvrent au-dessus de la page : même média qu'elle.
+        builder: (_, child) => MediaQuery(
+          data: MediaQueryData(
+            size: window,
+            disableAnimations: !animations,
+            textScaler: TextScaler.linear(textScale),
+          ),
+          child: child!,
+        ),
       ),
+    );
+    unawaited(
+      router.push<String>('/compte/encaisser').then((id) => returned = id),
     );
     await tester.pumpAndSettle();
   }
 
   void dispose() {
+    if (getIt.isRegistered<PaymentReceiptResolver>()) {
+      getIt.unregister<PaymentReceiptResolver>();
+    }
+    if (getIt.isRegistered<TicketPrintStatusCubit>()) {
+      getIt.unregister<TicketPrintStatusCubit>();
+    }
     if (getIt.isRegistered<CashierCollectCubit>()) {
       getIt.unregister<CashierCollectCubit>();
     }

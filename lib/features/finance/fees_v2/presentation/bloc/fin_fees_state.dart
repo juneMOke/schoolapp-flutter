@@ -10,17 +10,22 @@ enum ScheduleFilter { all, due, upcoming }
 
 enum FinFeesStatus { initial, loading, ready, failure }
 
-/// L'élément mis en avant (halo, M3) : un frais, ou une de ses échéances.
+/// L'élément mis en avant (halo, M3) : la carte d'un frais ([rank] nul), ou
+/// une de ses échéances dans l'échéancier.
 /// [seq] change à chaque demande, pour rejouer le halo sur le même élément.
 class FinFeesHighlight extends Equatable {
   final String feeItemId;
   final int? rank;
   final int seq;
 
-  const FinFeesHighlight(this.feeItemId, this.rank, this.seq);
+  /// La classe de la case de la grille à retrouver (M6) ; `null` : la vue
+  /// « Par classe ».
+  final String? levelId;
+
+  const FinFeesHighlight(this.feeItemId, this.rank, this.seq, [this.levelId]);
 
   @override
-  List<Object?> get props => [feeItemId, rank, seq];
+  List<Object?> get props => [feeItemId, rank, seq, levelId];
 }
 
 class FinFeesState extends Equatable {
@@ -59,6 +64,7 @@ class FinFeesState extends Equatable {
     bool clearLevel = false,
     ScheduleFilter? filter,
     FinFeesHighlight? highlight,
+    bool clearHighlight = false,
     Set<String>? collapsed,
   }) => FinFeesState(
     status: status ?? this.status,
@@ -68,7 +74,7 @@ class FinFeesState extends Equatable {
     cycleId: cycleId ?? this.cycleId,
     levelId: clearLevel ? levelId : levelId ?? this.levelId,
     filter: filter ?? this.filter,
-    highlight: highlight ?? this.highlight,
+    highlight: clearHighlight ? null : (highlight ?? this.highlight),
     collapsed: collapsed ?? this.collapsed,
   );
 

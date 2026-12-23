@@ -33,7 +33,12 @@ class FinFeesSelectors extends StatelessWidget {
       constraints: const BoxConstraints(
         maxWidth: AppDimensions.finFeesSelectorsMaxWidth,
       ),
-      padding: const EdgeInsets.all(AppSpacing.sm),
+      padding: const EdgeInsets.fromLTRB(
+        AppDimensions.finFeesMarkerGap,
+        AppSpacing.xs,
+        AppDimensions.finFeesMarkerGap,
+        AppSpacing.sm,
+      ),
       decoration: const BoxDecoration(
         color: AppColors.surfaceRaised,
         borderRadius: AppRadius.brLg,
@@ -42,6 +47,7 @@ class FinFeesSelectors extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
+            flex: 5,
             child: EteeloSelectInput<String>(
               label: l10n.finFeesCycle,
               minWidth: 0,
@@ -55,8 +61,9 @@ class FinFeesSelectors extends StatelessWidget {
               },
             ),
           ),
-          const SizedBox(width: AppSpacing.sm),
+          const SizedBox(width: AppDimensions.finFeesMarkerGap),
           Expanded(
+            flex: 6,
             child: EteeloSelectInput<String>(
               label: l10n.finFeesClass,
               minWidth: 0,

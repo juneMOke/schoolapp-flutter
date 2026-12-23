@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
-import 'package:school_app_flutter/core/components/results/results_segmented.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -8,7 +6,9 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_schedule_data.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/rules/fee_schedule_rules.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/bloc/fin_fees_state.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/class_view/schedule_filter_switch.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/class_view/schedule_month_block.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/fin_fees_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Échéancier de l'année » (R8) : les échéances de la classe par mois,
@@ -21,7 +21,11 @@ class SchedulePanel extends StatelessWidget {
   final DateTime today;
   final String? hoveredFee;
   final ValueChanged<ScheduleFilter> onFilter;
-  final void Function(String feeItemId, int rank) onFind;
+  final ValueChanged<String?> onHover;
+  final FinFeesHighlight? highlight;
+
+  /// Retrouve la carte du frais.
+  final ValueChanged<String> onFind;
 
   const SchedulePanel({
     super.key,
@@ -31,6 +35,8 @@ class SchedulePanel extends StatelessWidget {
     required this.today,
     required this.hoveredFee,
     required this.onFilter,
+    required this.onHover,
+    required this.highlight,
     required this.onFind,
   });
 
@@ -38,6 +44,7 @@ class SchedulePanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final next = FeeScheduleRules.next(fees, today);
+    final hovered = fees.where((f) => f.item.id == hoveredFee).firstOrNull;
     bool keep(ScheduleEntry e) => switch (filter) {
       ScheduleFilter.all => true,
       ScheduleFilter.due => FeeScheduleRules.isDue(e.installment, today),
@@ -47,21 +54,14 @@ class SchedulePanel extends StatelessWidget {
       for (final m in FeeScheduleRules.months(fees))
         if (m.entries.any(keep)) m,
     ];
-    return ResultsPanel(
-      icon: Icons.calendar_month_outlined,
-      tone: AppColors.bleuArdoise,
-      toneSoft: AppColors.bleuArdoiseSoft,
+    return FinFeesPanel(
+      icon: Icons.calendar_today_outlined,
       title: l10n.finFeesScheduleTitle,
       subtitle: l10n.finFeesScheduleSubtitle,
-      action: ResultsSegmented<ScheduleFilter>(
-        value: filter,
-        onChanged: onFilter,
-        options: [
-          (ScheduleFilter.all, l10n.finFeesFilterAll),
-          (ScheduleFilter.due, l10n.finFeesFilterDue),
-          (ScheduleFilter.upcoming, l10n.finFeesFilterUpcoming),
-        ],
-      ),
+      passing: hovered == null
+          ? null
+          : l10n.finFeesScheduleHover(hovered.item.name),
+      action: ScheduleFilterSwitch(value: filter, onChanged: onFilter),
       child: months.isEmpty
           ? Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
@@ -89,10 +89,12 @@ class SchedulePanel extends StatelessWidget {
                       data: data,
                       month: m,
                       entries: [...m.entries.where(keep)],
-                      last: i == months.length - 1,
+                      first: i == 0,
                       today: today,
                       next: next,
                       hoveredFee: hoveredFee,
+                      highlight: highlight,
+                      onHover: onHover,
                       onFind: onFind,
                     ),
                 ],

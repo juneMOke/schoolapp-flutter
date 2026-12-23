@@ -1,28 +1,35 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
-import 'package:school_app_flutter/core/offline/connectivity_service.dart';
-import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
-import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
-import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
-import 'package:school_app_flutter/features/auth/presentation/widgets/session_write_gate.dart';
-import 'package:school_app_flutter/features/documents/presentation/widgets/editique_document_dialog.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_fee_sheet.dart';
-import 'package:school_app_flutter/l10n/app_localizations.dart';
-import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
+import 'package:school_app_flutter/core/offline/connectivity_service.dart';
+import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/session_write_gate.dart';
+import 'package:school_app_flutter/features/documents/presentation/widgets/editique_document_dialog.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/bloc/cashier_account_cubit.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/bloc/cashier_account_state.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_flash.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_tones.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/receipt_from_account.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/navigation/cashier_account_transition.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/pages/cashier_account_body.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_fee_sheet.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_v1_correction.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/show_receipt_sheet.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/account/bloc/cashier_account_state.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/account/pages/cashier_account_body.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -55,6 +62,9 @@ class _AccountView extends StatefulWidget {
 
 class _AccountViewState extends State<_AccountView> {
   bool _started = false;
+  bool _wasCurrent = true;
+  int _returns = 0;
+  AccountFlash? _flash;
 
   CashierAccountCubit get _cubit => context.read<CashierAccountCubit>();
 
@@ -64,6 +74,13 @@ class _AccountViewState extends State<_AccountView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // Navigateur web : « Précédent » change l'adresse sans rendre de valeur ;
+    // le compte se relit dès qu'il redevient visible.
+    final current = ModalRoute.of(context)?.isCurrent ?? true;
+    if (kIsWeb && _started && current && !_wasCurrent) {
+      unawaited(_cubit.refresh());
+    }
+    _wasCurrent = current;
     if (_started) return;
     _started = true;
     // Chaque page demande son année : un lien ouvert à froid n'en a pas.
@@ -97,6 +114,7 @@ class _AccountViewState extends State<_AccountView> {
 
   /// L'encaissement v2 (R5) ; au retour, le compte se relit (R10).
   Future<void> _collect({bool late = false, String? feeKey}) async {
+    final before = _cubit.state.account;
     final paymentId = await context.push<String>(
       AppRoutesNames.cashierCollectPath(
         widget.studentId,
@@ -105,13 +123,16 @@ class _AccountViewState extends State<_AccountView> {
       ),
     );
     if (!mounted) return;
+    // Le compte revient de la gauche (M5), puis se relit.
+    setState(() => _returns++);
     await _cubit.refresh();
-    if (!mounted || paymentId == null) return;
-    // R10 : le reçu de ce qu'on vient d'encaisser s'ouvre sur le compte relu.
-    final payment = _cubit.state.account?.payments
-        .where((p) => p.id == paymentId)
-        .firstOrNull;
-    if (payment != null) await _openPayment(payment);
+    final after = _cubit.state.account;
+    if (!mounted || paymentId == null || after == null) return;
+    // M10 : ce qui vient d'être réglé s'éclaire en vert. Le ticket, lui, est
+    // déjà passé par la page « Paiement encaissé ».
+    setState(() {
+      _flash = AccountFlash.collected(before, after, paymentId);
+    });
   }
 
   /// L'œil d'un paiement : la fiche du reçu (F3), avec sa correction v1.
@@ -126,6 +147,10 @@ class _AccountViewState extends State<_AccountView> {
     );
     if (!mounted) return;
     if (result.cancelled) await _cubit.refresh();
+    if (!mounted) return;
+    setState(() {
+      _flash = AccountFlash.receipt(payment.id, cancelled: result.cancelled);
+    });
   }
 
   /// I7 : le relevé de compte, pièce numérotée émise en ligne. Chaque
@@ -141,16 +166,20 @@ class _AccountViewState extends State<_AccountView> {
       return;
     }
     if (!mounted) return;
-    final confirmed = await showAppConfirmationDialog(
-      context: context,
-      title: l10n.finBillStatementConfirmTitle,
-      message: l10n.finBillStatementConfirmBody,
-      confirmLabel: l10n.finBillStatementConfirmAction,
-      cancelLabel: l10n.cancel,
-      headerIcon: Icons.receipt_long_outlined,
-      confirmIcon: Icons.description_outlined,
+    final confirmed = await etShowPopin<bool>(
+      context,
+      blurred: true,
+      overShell: true,
+      (_) => AppConfirmationDialog(
+        title: l10n.finBillStatementConfirmTitle,
+        message: l10n.finBillStatementConfirmBody,
+        confirmLabel: l10n.finBillStatementConfirmAction,
+        cancelLabel: l10n.cancel,
+        headerIcon: Icons.receipt_long_outlined,
+        confirmIcon: Icons.description_outlined,
+      ),
     );
-    if (!confirmed || !mounted) return;
+    if (confirmed != true || !mounted) return;
     await showEditiqueAccountStatementDialog(
       context,
       studentId: widget.studentId,
@@ -168,6 +197,8 @@ class _AccountViewState extends State<_AccountView> {
       fee: fee,
       payments: account.payments,
       canCollect: canCollect,
+      feeColor: (key) =>
+          AccountTones.of([for (final f in account.fees) f.key], key),
     );
     if (!mounted) return;
     switch (choice) {
@@ -199,20 +230,25 @@ class _AccountViewState extends State<_AccountView> {
           child: AppPageBackground(
             width: PageContentWidth.wide,
             scrollable: true,
-            child: CashierAccountBody(
-              state: state,
-              today: _cubit.today,
-              actions: AccountActions(
-                back: _back,
-                retry: _cubit.refresh,
-                call: (phone) => launchUrl(
-                  Uri(scheme: 'tel', path: phone.replaceAll(' ', '')),
+            topPadding: cashierCrumbTop(context),
+            child: CashierReturnGlide(
+              trigger: _returns,
+              child: CashierAccountBody(
+                flash: _flash,
+                state: state,
+                today: _cubit.today,
+                actions: AccountActions(
+                  back: _back,
+                  retry: _cubit.refresh,
+                  call: (phone) => launchUrl(
+                    Uri(scheme: 'tel', path: phone.replaceAll(' ', '')),
+                  ),
+                  collect: canCollect ? _collect : null,
+                  collectLate: canCollect ? () => _collect(late: true) : null,
+                  statement: canStatement ? _statement : null,
+                  openFee: (fee) => _openFee(fee, canCollect: canCollect),
+                  openPayment: _openPayment,
                 ),
-                collect: canCollect ? _collect : null,
-                collectLate: canCollect ? () => _collect(late: true) : null,
-                statement: canStatement ? _statement : null,
-                openFee: (fee) => _openFee(fee, canCollect: canCollect),
-                openPayment: _openPayment,
               ),
             ),
           ),

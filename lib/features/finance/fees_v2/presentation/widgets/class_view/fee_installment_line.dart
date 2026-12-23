@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_pressable.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_type.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une ligne d'échéance d'une carte de frais : rang, date longue, « échu »,
 /// part du frais, montant. Échue : fond rosé. Étroite (Q6) : la date sur sa
-/// propre ligne, part et montant dessous.
+/// propre ligne, part et montant dessous. La toucher retrouve l'échéance dans
+/// l'échéancier (M3) ; la cible déborde du dessin pour faire 48.
 class FeeInstallmentLine extends StatelessWidget {
   final int rank;
   final String day;
   final bool due;
   final int percent;
   final String amount;
+  final VoidCallback? onTap;
 
   const FeeInstallmentLine({
     super.key,
@@ -23,6 +26,7 @@ class FeeInstallmentLine extends StatelessWidget {
     required this.due,
     required this.percent,
     required this.amount,
+    required this.onTap,
   });
 
   @override
@@ -33,12 +37,13 @@ class FeeInstallmentLine extends StatelessWidget {
       height: AppDimensions.finFeesRankBadge,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: due ? AppColors.finFeesDueSoft : AppColors.surfaceRaised,
+        color: due ? AppColors.finFeesDueSoft : AppColors.bleuArdoiseSoft,
         borderRadius: AppRadius.brSm,
       ),
       child: Text(
         '$rank',
-        style: AppTypography.labelMedium.copyWith(
+        textScaler: TextScaler.noScaling,
+        style: FinFeesType.pill.copyWith(
           color: due ? AppColors.finFeesDueInk : AppColors.bleuArdoise,
         ),
       ),
@@ -51,82 +56,75 @@ class FeeInstallmentLine extends StatelessWidget {
             const TextSpan(text: '  '),
             TextSpan(
               text: l10n.finFeesDuePill,
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.finFeesDueInk,
-                fontWeight: FontWeight.w700,
-              ),
+              style: FinFeesType.pill.copyWith(color: AppColors.finFeesDueInk),
             ),
           ],
         ],
       ),
-      style: AppTypography.bodyMedium.copyWith(color: AppColors.financeBodyInk),
+      style: FinFeesType.body,
     );
-    final share = Text(
-      l10n.finFeesPercent(percent),
-      style: AppTypography.bodySmall.copyWith(color: AppColors.textMuted),
-    );
+    final share = Text(l10n.finFeesPercent(percent), style: FinFeesType.note);
     final money = Text(
       amount,
-      style: AppTypography.labelLarge.copyWith(
-        color: AppColors.financeInk,
-        fontWeight: FontWeight.w700,
-        fontFeatures: const [FontFeature.tabularFigures()],
-      ),
+      textAlign: TextAlign.end,
+      style: FinFeesType.amount,
     );
-    return Container(
-      constraints: const BoxConstraints(
-        minHeight: AppDimensions.finFeesInstallmentMinHeight,
-      ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: due ? AppColors.finFeesDueRow : AppColors.finFeesRow,
-        borderRadius: AppRadius.brMd,
-      ),
-      child: LayoutBuilder(
-        builder: (context, c) {
-          if (c.maxWidth < AppDimensions.finFeesInstallmentStackMax) {
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    return EtPressable(
+      onTap: onTap,
+      borderRadius: AppRadius.brMd,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: AppDimensions.finFeesRowGap,
+        ),
+        child: Container(
+          constraints: const BoxConstraints(
+            minHeight: AppDimensions.finFeesInstallmentMinHeight,
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppDimensions.finFeesMarkerGap,
+            vertical: AppSpacing.xs,
+          ),
+          decoration: BoxDecoration(
+            color: due ? AppColors.finFeesDueRow : AppColors.finFeesRow,
+            borderRadius: AppRadius.brMd,
+          ),
+          child: LayoutBuilder(
+            builder: (context, c) => Row(
               children: [
                 badge,
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      date,
-                      const SizedBox(height: AppSpacing.xs),
-                      // Part et montant se replient l'un sous l'autre
-                      // plutôt que de déborder (texte ×1,3).
-                      Wrap(
-                        alignment: WrapAlignment.spaceBetween,
-                        spacing: AppSpacing.sm,
-                        children: [share, money],
-                      ),
-                    ],
+                const SizedBox(width: AppDimensions.finFeesMarkerGap),
+                if (c.maxWidth < AppDimensions.finFeesInstallmentStackMax)
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        date,
+                        // Part et montant se replient l'un sous l'autre
+                        // plutôt que de déborder (texte ×1,3).
+                        Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          spacing: AppSpacing.sm,
+                          children: [share, money],
+                        ),
+                      ],
+                    ),
+                  )
+                else ...[
+                  Expanded(child: date),
+                  const SizedBox(width: AppSpacing.md),
+                  share,
+                  const SizedBox(width: AppSpacing.md),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minWidth: AppDimensions.finFeesAmountColumn,
+                    ),
+                    child: money,
                   ),
-                ),
+                ],
               ],
-            );
-          }
-          return Row(
-            children: [
-              badge,
-              const SizedBox(width: AppSpacing.md),
-              Expanded(child: date),
-              const SizedBox(width: AppSpacing.md),
-              SizedBox(
-                width: AppDimensions.finFeesPercentColumn,
-                child: Align(alignment: Alignment.centerRight, child: share),
-              ),
-              const SizedBox(width: AppSpacing.lg),
-              money,
-            ],
-          );
-        },
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/money_bag_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_student.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/widgets/common/finance_eye_button.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les dollars puis les francs, toujours dans cet ordre (R2).
 const cashierCurrencies = [CurrencyCode.usd, CurrencyCode.cdf];
 
-TextStyle _amount(Color color) => AppTypography.bodyMedium.copyWith(
+TextStyle _amount(Color color) => AppTypography.finance.copyWith(
   color: color,
   fontWeight: FontWeight.w700,
   fontFeatures: const [FontFeature.tabularFigures()],
 );
 
-final _zero = AppTypography.bodyMedium.copyWith(
-  color: AppColors.textMuted,
+final _zero = AppTypography.finance.copyWith(
+  color: AppColors.finBillZero,
   fontWeight: FontWeight.w600,
 );
 
@@ -37,6 +37,7 @@ class CashierPaidCell extends StatelessWidget {
     bag: student.paid,
     currencies: cashierCurrencies,
     compact: true,
+    lineGap: 0,
     crossAxisAlignment: alignment,
     style: _amount(AppColors.financePaidInk),
     zeroStyle: _zero,
@@ -66,6 +67,7 @@ class CashierRemainingCell extends StatelessWidget {
       bag: student.remaining,
       currencies: cashierCurrencies,
       compact: true,
+      lineGap: 0,
       crossAxisAlignment: alignment,
       style: _amount(AppColors.financeDueInk),
       zeroStyle: _zero,
@@ -87,18 +89,9 @@ class CashierOpenButton extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => IconButton.filledTonal(
+  Widget build(BuildContext context) => FinanceEyeButton(
     tooltip: AppLocalizations.of(context)!.finBillOpenAccount(name),
     onPressed: onOpen,
-    style: IconButton.styleFrom(
-      shape: const RoundedRectangleBorder(borderRadius: AppRadius.brSm),
-      backgroundColor: emphasized
-          ? AppColors.bleuProfond
-          : AppColors.rowHoverWash,
-      foregroundColor: emphasized
-          ? AppColors.textOnDark
-          : AppColors.bleuProfond,
-    ),
-    icon: const Icon(Icons.visibility_outlined),
+    hovered: emphasized ? true : null,
   );
 }

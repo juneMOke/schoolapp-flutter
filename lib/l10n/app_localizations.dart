@@ -7154,6 +7154,24 @@ abstract class AppLocalizations {
   /// **'Part paid'**
   String get finBillAccountStatePartial;
 
+  /// No description provided for @finBillAccountAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} already paid'**
+  String finBillAccountAlreadyPaid(String amount);
+
+  /// No description provided for @finBillAccountStatePartialOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid · {amount}'**
+  String finBillAccountStatePartialOf(String amount);
+
+  /// No description provided for @finBillAccountAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String finBillAccountAnd(String first, String second);
+
   /// No description provided for @finBillAccountStateToSettle.
   ///
   /// In en, this message translates to:
@@ -7303,6 +7321,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}'**
   String finBillAccountClock(DateTime date);
+
+  /// No description provided for @finCollectAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} already paid'**
+  String finCollectAlreadyPaid(String amount);
+
+  /// No description provided for @finCollectDoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · receipt {number}'**
+  String finCollectDoneSub(String amount, String number);
+
+  /// No description provided for @finCollectDoneReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number} · {time}'**
+  String finCollectDoneReceipt(String number, String time);
+
+  /// No description provided for @finCollectDonePending.
+  ///
+  /// In en, this message translates to:
+  /// **'{receipt} · {time}'**
+  String finCollectDonePending(String receipt, String time);
+
+  /// No description provided for @finCollectBackToAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the account'**
+  String get finCollectBackToAccount;
+
+  /// No description provided for @finCollectGivenOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Work out the change'**
+  String get finCollectGivenOpen;
+
+  /// No description provided for @finCollectShortInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'T{rank}'**
+  String finCollectShortInstallment(int rank);
 
   /// No description provided for @finCollectOvertitle.
   ///
@@ -9827,7 +9887,7 @@ abstract class AppLocalizations {
   /// No description provided for @finFeesMarkerDueDetail.
   ///
   /// In en, this message translates to:
-  /// **'what an up-to-date pupil has already paid'**
+  /// **'due from an up-to-date pupil'**
   String get finFeesMarkerDueDetail;
 
   /// No description provided for @finFeesMarkerNext.
@@ -9943,6 +10003,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap an instalment to find its fee'**
   String get finFeesScheduleSubtitle;
+
+  /// No description provided for @finFeesScheduleHover.
+  ///
+  /// In en, this message translates to:
+  /// **'Hovering: “{fee}”'**
+  String finFeesScheduleHover(String fee);
 
   /// No description provided for @finFeesFilterAll.
   ///
@@ -36536,6 +36602,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 day later} other{{count} days later}}'**
   String finDashDelayDays(int count);
+
+  /// No description provided for @finReceiptConversionValue.
+  ///
+  /// In en, this message translates to:
+  /// **'fees in {currency} · 1 \$ = {rate} FC'**
+  String finReceiptConversionValue(String currency, String rate);
+
+  /// No description provided for @finReceiptPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment receipt'**
+  String get finReceiptPreviewTitle;
+
+  /// No description provided for @finReceiptOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get finReceiptOriginal;
+
+  /// No description provided for @finReceiptDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get finReceiptDuplicate;
+
+  /// No description provided for @finReceiptNumberOf.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {number} · {name}'**
+  String finReceiptNumberOf(String number, String name);
+
+  /// No description provided for @finReceiptFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get finReceiptFormat;
+
+  /// No description provided for @finReceiptTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'80 mm ticket'**
+  String get finReceiptTicket;
+
+  /// No description provided for @finReceiptTicketHint.
+  ///
+  /// In en, this message translates to:
+  /// **'till printer'**
+  String get finReceiptTicketHint;
+
+  /// No description provided for @finReceiptSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'A4 page'**
+  String get finReceiptSheet;
+
+  /// No description provided for @finReceiptSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'office printer'**
+  String get finReceiptSheetHint;
+
+  /// No description provided for @finReceiptCopiesParent.
+  ///
+  /// In en, this message translates to:
+  /// **'parent'**
+  String get finReceiptCopiesParent;
+
+  /// No description provided for @finReceiptCopiesSame.
+  ///
+  /// In en, this message translates to:
+  /// **'identical'**
+  String get finReceiptCopiesSame;
+
+  /// No description provided for @finReceiptContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get finReceiptContent;
+
+  /// No description provided for @finReceiptBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get finReceiptBalance;
+
+  /// No description provided for @finReceiptBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'per fee, after this payment'**
+  String get finReceiptBalanceHint;
+
+  /// No description provided for @finReceiptHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest payments'**
+  String get finReceiptHistory;
+
+  /// No description provided for @finReceiptHistoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'the student\'s, this year'**
+  String get finReceiptHistoryHint;
+
+  /// No description provided for @finReceiptNoteOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Never printed: this print will be the **original**. Later ones will be marked DUPLICATE.'**
+  String get finReceiptNoteOriginal;
+
+  /// No description provided for @finReceiptNoteDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already printed: this print will be marked **DUPLICATE**.'**
+  String get finReceiptNoteDuplicate;
+
+  /// No description provided for @finReceiptZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get finReceiptZoomIn;
+
+  /// No description provided for @finReceiptZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get finReceiptZoomOut;
+
+  /// No description provided for @finReceiptZoomValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String finReceiptZoomValue(int percent);
+
+  /// No description provided for @finReceiptZoomFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit'**
+  String get finReceiptZoomFit;
+
+  /// No description provided for @finReceiptDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download PDF'**
+  String get finReceiptDownload;
+
+  /// No description provided for @finReceiptDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved: {file}'**
+  String finReceiptDownloaded(String file);
+
+  /// No description provided for @finReceiptPrinting.
+  ///
+  /// In en, this message translates to:
+  /// **'Printing…'**
+  String get finReceiptPrinting;
+
+  /// No description provided for @finReceiptOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get finReceiptOptions;
+
+  /// No description provided for @finReceiptPaperA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket preview {number}'**
+  String finReceiptPaperA11y(String number);
 
   /// No description provided for @finDashCancelQueued.
   ///

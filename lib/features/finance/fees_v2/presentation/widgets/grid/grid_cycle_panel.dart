@@ -4,11 +4,12 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_cycle_palette.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_item.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_schedule_data.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/bloc/fin_fees_state.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/fin_fees_button.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/grid/grid_calendar.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/grid/grid_cycle_table.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -17,6 +18,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// · n frais », « Frais pour ce cycle », le tableau, puis le calendrier.
 class GridCyclePanel extends StatelessWidget {
   final FeeScheduleData data;
+
+  /// La case que l'on vient d'enregistrer (M6).
+  final FinFeesHighlight? highlight;
   final SchoolLevelGroupBundle cycle;
   final bool online;
   final ValueChanged<String> onLevel;
@@ -26,6 +30,7 @@ class GridCyclePanel extends StatelessWidget {
   const GridCyclePanel({
     super.key,
     required this.data,
+    this.highlight,
     required this.cycle,
     required this.online,
     required this.onLevel,
@@ -45,14 +50,24 @@ class GridCyclePanel extends StatelessWidget {
     final onCell = this.onCell;
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: ResultsPanel.decoration(
-        wash: tone.withValues(alpha: AppDimensions.finFeesCycleWashAlpha),
-      ),
+      decoration: ResultsPanel.decoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  tone.withValues(alpha: AppDimensions.finFeesCycleHeadTint),
+                  tone.withValues(alpha: 0),
+                ],
+                stops: const [0, AppDimensions.finFeesCycleHeadStop],
+              ),
+            ),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.sm,
+            ),
             child: Wrap(
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,
@@ -73,7 +88,7 @@ class GridCyclePanel extends StatelessWidget {
                     ),
                     Text(
                       cycle.group.name,
-                      style: AppTypography.headlineMedium.copyWith(
+                      style: AppTypography.titleLarge.copyWith(
                         fontFamily: 'Lora',
                         color: AppColors.bleuProfond,
                         fontWeight: FontWeight.w600,
@@ -91,10 +106,9 @@ class GridCyclePanel extends StatelessWidget {
                   ],
                 ),
                 if (create != null)
-                  EteeloButton.secondary(
+                  FinFeesButton(
                     label: l10n.finFeesGridForCycle,
                     icon: Icons.add_rounded,
-                    fullWidth: false,
                     tooltip: online ? null : l10n.finFeesNeedsNetwork,
                     onPressed: online ? create : null,
                   ),
@@ -105,7 +119,7 @@ class GridCyclePanel extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
-                0,
+                AppSpacing.md,
                 AppSpacing.lg,
                 AppSpacing.lg,
               ),
@@ -121,6 +135,7 @@ class GridCyclePanel extends StatelessWidget {
               color: AppColors.surfaceRaised,
               child: GridCycleTable(
                 data: data,
+                highlight: highlight,
                 cycle: cycle,
                 items: items,
                 tone: tone,
@@ -130,7 +145,7 @@ class GridCyclePanel extends StatelessWidget {
             ),
             const Divider(height: 1, color: AppColors.border),
             ColoredBox(
-              color: AppColors.surfaceRaised,
+              color: AppColors.finCollectFieldTint,
               child: GridCalendar(data: data, cycle: cycle, items: items),
             ),
           ],

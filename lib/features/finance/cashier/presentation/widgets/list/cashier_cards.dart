@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_row_motion.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -17,12 +18,16 @@ class CashierCards extends StatelessWidget {
   final ValueChanged<CashierStudent> onOpen;
   final String? selectedId;
 
+  /// Change au retour du compte : la carte quittée s'éclaire (M5).
+  final Object? flashTrigger;
+
   const CashierCards({
     super.key,
     required this.students,
     required this.query,
     required this.onOpen,
     this.selectedId,
+    this.flashTrigger,
   });
 
   @override
@@ -31,11 +36,15 @@ class CashierCards extends StatelessWidget {
     children: [
       for (final (i, s) in students.indexed) ...[
         if (i > 0) const Divider(height: 1, color: AppColors.border),
-        _Card(
-          student: s,
-          query: query,
-          selected: s.studentId == selectedId,
-          onOpen: () => onOpen(s),
+        EteeloRowFlash(
+          color: s.studentId == selectedId ? AppColors.gestureInfoSoft : null,
+          trigger: flashTrigger,
+          child: _Card(
+            student: s,
+            query: query,
+            selected: s.studentId == selectedId,
+            onOpen: () => onOpen(s),
+          ),
         ),
       ],
     ],
@@ -87,6 +96,7 @@ class _Card extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: AppSpacing.sm),
               Padding(
                 padding: const EdgeInsetsDirectional.only(
                   start: AppDimensions.finBillCardIndent,

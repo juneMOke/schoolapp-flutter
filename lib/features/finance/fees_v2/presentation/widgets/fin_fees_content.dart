@@ -77,7 +77,7 @@ class FinFeesContent extends StatelessWidget {
           controls: grid
               ? Text(
                   l10n.finFeesGridIntro,
-                  style: AppTypography.bodyMedium.copyWith(
+                  style: AppTypography.finance.copyWith(
                     color: AppColors.kubaBannerOnMuted,
                   ),
                 )
@@ -110,7 +110,11 @@ class FinFeesContent extends StatelessWidget {
         ],
         const SizedBox(height: AppSpacing.sectionGap),
         EteeloEntrance(
-          key: ValueKey(state.view),
+          key: ValueKey(
+            grid
+                ? (state.view, null, null)
+                : (state.view, state.cycleId, levelId),
+          ),
           index: 0,
           duration: AppMotion.tabContent,
           offsetY: AppDimensions.finFeesNoticeRise,
@@ -118,6 +122,7 @@ class FinFeesContent extends StatelessWidget {
           child: grid
               ? FinFeesGridView(
                   data: data,
+                  highlight: state.highlight,
                   online: online,
                   onLevel: cubit.openLevel,
                   onCreateForCycle: gestures.createForCycle,

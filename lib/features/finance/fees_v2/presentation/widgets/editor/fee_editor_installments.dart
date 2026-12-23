@@ -6,11 +6,12 @@ import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/rules/fee_draft.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/bloc/fee_editor_state.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_type.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/editor/fee_editor_installment_row.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/editor/fee_editor_section.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/fin_fees_button.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Échéances · n tranches » : « Répartir à parts égales » (R4, inactif
@@ -65,7 +66,7 @@ class FeeEditorInstallments extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            color: AppColors.finFeesRow,
+            color: AppColors.finCollectFieldTint,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             child: Row(
               children: [
@@ -78,39 +79,45 @@ class FeeEditorInstallments extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l10n.finFeesEditorInstallments(state.rows.length),
-                    style: AppTypography.titleSmall.copyWith(
-                      color: AppColors.bleuProfond,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: FinFeesType.title,
                   ),
                 ),
                 // Le libellé se replie plutôt que de déborder (360, ×1,3).
                 Flexible(
-                  child: TextButton(
-                    onPressed: canSplit ? onSplit : null,
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(0, AppDimensions.minTouchTarget),
-                      foregroundColor: AppColors.bleuProfond,
-                    ),
-                    child: Text(
-                      l10n.finFeesEditorSplit,
-                      textAlign: TextAlign.end,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    heightFactor: 1,
+                    child: TextButton(
+                      onPressed: canSplit ? onSplit : null,
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(
+                          0,
+                          AppDimensions.minTouchTarget,
+                        ),
+                        foregroundColor: AppColors.bleuArdoise,
+                        textStyle: FinFeesType.strong,
+                      ),
+                      child: Text(
+                        l10n.finFeesEditorSplit,
+                        textAlign: TextAlign.end,
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          const Divider(height: 1, color: AppColors.border),
+          const Divider(height: 1, color: AppColors.finBillCardBorder),
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             child: LayoutBuilder(
               builder: (context, c) {
                 final narrow = c.maxWidth < AppBreakpoints.dialogCompactMax;
                 return Column(
                   children: [
                     for (final (i, r) in state.rows.indexed) ...[
-                      if (i > 0) const SizedBox(height: AppSpacing.md),
+                      if (i > 0)
+                        const Divider(height: 1, color: AppColors.finBillLine),
                       FeeEditorInstallmentRow(
                         key: ValueKey(r.uid),
                         index: i,
@@ -120,7 +127,6 @@ class FeeEditorInstallments extends StatelessWidget {
                         firstDate: yearStart,
                         lastDate: yearEnd,
                         narrow: narrow,
-                        showLabels: i == 0,
                         onDay: (d) => onDay(r.uid, d),
                         onRemove: state.rows.length > 1
                             ? () => onRemove(r.uid)
@@ -132,11 +138,11 @@ class FeeEditorInstallments extends StatelessWidget {
               },
             ),
           ),
-          const Divider(height: 1, color: AppColors.border),
+          const Divider(height: 1, color: AppColors.finBillCardBorder),
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.lg,
-              vertical: AppSpacing.sm,
+              vertical: AppDimensions.finFeesPillPadV,
             ),
             child: Wrap(
               alignment: WrapAlignment.spaceBetween,
@@ -144,10 +150,9 @@ class FeeEditorInstallments extends StatelessWidget {
               spacing: AppSpacing.md,
               runSpacing: AppSpacing.sm,
               children: [
-                EteeloButton.secondary(
+                FinFeesButton(
                   label: l10n.finFeesEditorAddInstallment,
                   icon: Icons.add_rounded,
-                  fullWidth: false,
                   onPressed: onAdd,
                 ),
                 Semantics(

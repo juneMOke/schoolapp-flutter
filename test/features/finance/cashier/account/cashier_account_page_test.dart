@@ -1,5 +1,8 @@
+import 'package:flutter/gestures.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/widgets/common/finance_eye_button.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_payment_tile.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -55,9 +58,67 @@ void main() {
     expect(find.text('Payée'), findsNWidgets(3));
     expect(find.text('Reçu FA-2026-0125'), findsOneWidget);
     expect(find.text('jeudi 3 septembre 2026'), findsOneWidget);
-    expect(find.text('Inscription · soldé'), findsNothing);
-    expect(find.text('Frais d’inscription · soldé'), findsOneWidget);
+    // L'étiquette d'un reçu porte le nom court du frais (maquette).
+    expect(find.text('Inscription · soldé'), findsOneWidget);
   });
+
+  testWidgets('les derniers paiements passent avant les frais', (t) async {
+    final h = AccountHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: desk);
+    expect(
+      t.getTopLeft(find.text('Derniers paiements')).dy,
+      lessThan(t.getTopLeft(find.text('Frais de l’élève')).dy),
+    );
+  });
+
+  testWidgets('survoler un reçu remplit son œil ; en sortir le vide', (
+    t,
+  ) async {
+    final h = AccountHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: const Size(1280, 2400));
+    final receipt = find.text('Reçu FA-2026-0125');
+    bool filled() => t
+        .widget<FinanceEyeButton>(
+          find
+              .descendant(
+                of: find.ancestor(
+                  of: receipt,
+                  matching: find.byType(AccountPaymentTile),
+                ),
+                matching: find.byType(FinanceEyeButton),
+              )
+              .first,
+        )
+        .hovered!;
+    final mouse = await t.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: Offset.zero);
+    await t.pump();
+    expect(filled(), isFalse);
+    await mouse.moveTo(t.getCenter(receipt));
+    await t.pumpAndSettle();
+    expect(filled(), isTrue);
+    await mouse.moveTo(Offset.zero);
+    await t.pumpAndSettle();
+    expect(filled(), isFalse);
+  });
+
+  for (final (w, scale) in [(1024.0, 1.3), (1024.0, 1.0), (800.0, 1.3)]) {
+    testWidgets('bandeau ${w.toInt()} ×$scale : le contact sous le nom', (
+      t,
+    ) async {
+      final h = AccountHarness();
+      addTearDown(h.dispose);
+      await h.pump(t, window: Size(w, 1400), textScale: scale);
+      final name = t.getRect(find.text('BANZA KASONGO Josué').last);
+      expect(
+        t.getRect(find.text('Appeler')).top,
+        greaterThanOrEqualTo(name.bottom),
+      );
+    });
+  }
 
   testWidgets('soldé : le merci au parent', (t) async {
     final h = AccountHarness(answer: Right(josue(settled: true)));

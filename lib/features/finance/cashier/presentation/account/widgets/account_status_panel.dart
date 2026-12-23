@@ -1,15 +1,18 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_feedback.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/money/money_bag.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/rules/account_overview.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_due_row.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_late_badge.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/installment_standing.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -42,9 +45,19 @@ class AccountStatusPanel extends StatelessWidget {
     final settled = overview.standing == AccountStanding.settled;
     final tone = late ? AppColors.error : AppColors.vertSavane;
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: const EdgeInsets.all(AppDimensions.finBillRowInset),
       decoration: BoxDecoration(
-        color: late ? AppColors.finBillAccountLateWash : AppColors.surface,
+        color: AppColors.surfaceRaised,
+        // Le rose de l'angle s'efface vers la droite (maquette).
+        gradient: late
+            ? const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.finBillLeftWash, AppColors.surfaceRaised],
+                stops: [0, 1 / 2],
+              )
+            : null,
+        boxShadow: AppElevation.shadowCard,
         borderRadius: BorderRadius.circular(AppDimensions.rtbPanelRadius),
         border: Border.all(
           color: late
@@ -68,10 +81,7 @@ class AccountStatusPanel extends StatelessWidget {
             for (final d in overview.late) ...[
               AccountDueRow(
                 title: _titleOf(l10n, d),
-                detail: l10n.finBillAccountLateSince(
-                  _dayOf(l10n, d),
-                  d.daysLate,
-                ),
+                detail: _lateDetail(l10n, d),
                 amount: AccountText.money(
                   d.installment.remainingCents,
                   d.installment.currency,
@@ -85,18 +95,26 @@ class AccountStatusPanel extends StatelessWidget {
               alignment: AlignmentDirectional.centerEnd,
               child: FilledButton.icon(
                 onPressed: onCollectLate,
-                icon: const Icon(Icons.payments_outlined),
+                icon: const Icon(
+                  Icons.payments_outlined,
+                  size: AppDimensions.kubaBannerActionIcon,
+                ),
                 label: Text(l10n.finBillAccountCollectLate),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.terreCuite,
                   foregroundColor: AppColors.textOnDark,
-                  minimumSize: const Size(0, AppDimensions.minTouchTarget),
+                  minimumSize: const Size(0, AppDimensions.finBillButton),
+                  visualDensity: VisualDensity.standard,
+                  tapTargetSize: MaterialTapTargetSize.padded,
+                  textStyle: AppTypography.finance.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
           ],
           if (overview.upcoming.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.sm),
             _upcomingHead(l10n),
             const SizedBox(height: AppSpacing.sm),
             LayoutBuilder(
@@ -125,17 +143,18 @@ class AccountStatusPanel extends StatelessWidget {
                     ],
                   );
                 }
-                return Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
+                // Un tiers de la largeur chacune, sous les tuiles du bandeau.
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final c in cards)
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          maxWidth: AppDimensions.finBillAccountUpcomingMax,
-                        ),
-                        child: c,
+                    for (var i = 0; i < max(cards.length, 3); i++) ...[
+                      if (i > 0) const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: i < cards.length
+                            ? cards[i]
+                            : const SizedBox.shrink(),
                       ),
+                    ],
                   ],
                 );
               },
@@ -147,22 +166,22 @@ class AccountStatusPanel extends StatelessWidget {
   }
 
   Widget _badge(bool late, bool settled, Color tone) {
-    final icon = Container(
-      width: AppDimensions.finBillPanelIcon,
-      height: AppDimensions.finBillPanelIcon,
-      decoration: BoxDecoration(
-        color: late ? AppColors.gestureDangerSoft : AppColors.feeStatusPaidSoft,
-        borderRadius: AppRadius.brMd,
-      ),
-      child: Icon(
-        late ? Icons.error_outline : Icons.verified_outlined,
-        color: tone,
-      ),
+    final icon = AccountStateSquare(
+      icon: late ? Icons.error_outline : Icons.verified_outlined,
+      ink: tone,
+      soft: late ? AppColors.gestureDangerSoft : AppColors.finDashFeePaidFill,
     );
     // M6 : en retard, la pastille pulse ; soldé, le badge rebondit.
-    if (late) return EtPulse(trigger: overview.late.length, child: icon);
+    if (late) return AccountLateBadge(child: icon);
     if (settled) {
-      return EtBump(trigger: settled, playOnFirstBuild: true, child: icon);
+      return EtBump(
+        trigger: settled,
+        playOnFirstBuild: true,
+        from: AppDimensions.finBillSealFrom,
+        peak: AppDimensions.finBillSealPeak,
+        duration: AppMotion.cascade,
+        child: icon,
+      );
     }
     return icon;
   }
@@ -178,7 +197,7 @@ class AccountStatusPanel extends StatelessWidget {
       children: [
         Text(
           l10n.finBillAccountWhere(firstName),
-          style: AppTypography.labelMedium.copyWith(
+          style: AppTypography.labelSmall.copyWith(
             color: tone,
             fontWeight: FontWeight.w600,
           ),
@@ -189,20 +208,21 @@ class AccountStatusPanel extends StatelessWidget {
           // Le titre en Lora, à la taille d'un titre de bloc (maquette).
           style: AppTypography.serifTitle.copyWith(
             color: AppColors.financeInk,
-            fontSize: AppTypography.headlineMedium.fontSize,
+            fontSize: AppTypography.titleLarge.fontSize,
+            fontWeight: FontWeight.w700,
           ),
         ),
         if (late) ...[
           const SizedBox(height: AppSpacing.xs),
           Text.rich(
             TextSpan(
-              style: AppTypography.bodyMedium.copyWith(
+              style: AppTypography.finance.copyWith(
                 color: AppColors.textSecondary,
               ),
               children: [
                 TextSpan(text: l10n.finBillAccountDueNowLabel),
                 TextSpan(
-                  text: _bag(overview.dueNow),
+                  text: AccountText.bag(overview.dueNow, l10n),
                   style: const TextStyle(
                     color: AppColors.error,
                     fontWeight: FontWeight.w700,
@@ -245,6 +265,15 @@ class AccountStatusPanel extends StatelessWidget {
     return '${d.fee.name} · ${l10n.finBillAccountInstallment(rank).toLowerCase()}';
   }
 
+  /// « Attendue le 20 août · depuis 16 jours · 24 000 FC déjà versés ».
+  static String _lateDetail(AppLocalizations l10n, AccountDue d) => [
+    l10n.finBillAccountLateSince(_dayOf(l10n, d), d.daysLate),
+    if (d.installment.paidCents > 0)
+      l10n.finBillAccountAlreadyPaid(
+        AccountText.money(d.installment.paidCents, d.installment.currency),
+      ),
+  ].join(' · ');
+
   static String _dayOf(AppLocalizations l10n, AccountDue d) {
     final day = AccountText.dayOf(d.installment.dueAt);
     return day == null
@@ -260,9 +289,4 @@ class AccountStatusPanel extends StatelessWidget {
       AccountText.until(day, today, l10n),
     );
   }
-
-  static String _bag(MoneyBag bag) => [
-    for (final m in bag.withoutZeros.entries)
-      AccountText.money(m.amountInCents, m.currency),
-  ].join(' · ');
 }

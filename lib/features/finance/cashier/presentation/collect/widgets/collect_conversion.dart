@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_amount_field.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -43,6 +46,7 @@ class CollectConversion extends StatelessWidget {
       label: usdFee ? l10n.finCollectValueUsd : l10n.finCollectValueCdf,
       currency: line.feeCurrency,
       cents: outcome?.allocationCents ?? 0,
+      fill: AppColors.finCollectFieldTint,
       allLabel: l10n.finCollectAllShort,
       onAll: () => onTyped(null, CollectDriver.value),
       onChanged: (c) => onTyped(c, CollectDriver.value),
@@ -51,14 +55,15 @@ class CollectConversion extends StatelessWidget {
       label: usdFee ? l10n.finCollectGivesCdf : l10n.finCollectGivesUsd,
       currency: line.payIn,
       cents: outcome?.receivedCents ?? 0,
+      ink: CollectLook.ink(line.payIn),
       onChanged: (c) => onTyped(c, CollectDriver.given),
     );
     const swap = Padding(
       padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       child: Icon(
-        Icons.swap_horiz,
+        Icons.repeat,
         color: AppColors.terreCuite,
-        size: AppDimensions.finBillPanelIcon,
+        size: AppDimensions.finCollectSwapIcon,
       ),
     );
     return Column(
@@ -74,40 +79,47 @@ class CollectConversion extends StatelessWidget {
             children: [
               Expanded(child: value),
               const Padding(
-                padding: EdgeInsets.only(bottom: AppSpacing.sm),
+                padding: EdgeInsets.only(
+                  bottom: AppSpacing.sm + AppSpacing.xs / 2,
+                ),
                 child: swap,
               ),
               Expanded(child: given),
             ],
           ),
         if (_formula(l10n) case final f?) ...[
-          const SizedBox(height: AppSpacing.sm),
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
-              vertical: AppSpacing.sm,
-            ),
-            decoration: const BoxDecoration(
-              color: AppColors.bleuArdoiseSoft,
-              borderRadius: AppRadius.brSm,
-            ),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.swap_horiz,
-                  size: AppDimensions.detailMiniIconSize,
-                  color: AppColors.bleuArdoise,
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(
-                    f,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.bleuArdoise,
+          const SizedBox(height: AppSpacing.md),
+          // M9 : la ligne de conversion descend sous les champs.
+          EtRiseIn(
+            offset: const Offset(0, -AppSpacing.xs),
+            duration: AppMotion.entrance,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm + AppSpacing.xs / 2,
+                vertical: AppSpacing.xs + AppSpacing.xs / 2,
+              ),
+              decoration: const BoxDecoration(
+                color: AppColors.bleuArdoiseSoft,
+                borderRadius: AppRadius.brSm,
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.repeat,
+                    size: AppDimensions.detailMiniIconSize,
+                    color: AppColors.bleuArdoise,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      f,
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.bleuArdoise,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],

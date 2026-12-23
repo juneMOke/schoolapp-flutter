@@ -7,12 +7,13 @@ import 'package:school_app_flutter/core/components/banners/kuba_banner_tile.dart
 import 'package:school_app_flutter/core/components/motion/et_count_up.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
+import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -61,24 +62,24 @@ class AccountBanner extends StatelessWidget {
             overview.cost,
             l10n.finBillAccountCostDetail,
             Icons.receipt_long_outlined,
-            AppColors.kubaBannerOnMuted,
-            AppColors.bleuArdoiseSoft,
+            AppColors.finDashTileUsd,
+            AppColors.finDashTileUsd,
           ),
           _tile(
             l10n.finBillAccountPaid,
             overview.paid,
             percent == null ? null : l10n.finBillAccountPaidPercent(percent),
             Icons.check_circle_outline,
-            AppColors.feeStatusPaidOnDark,
-            AppColors.feeStatusPaidOnDark,
+            AppColors.finDashTileCdf,
+            AppColors.finDashTileCdf,
           ),
           _tile(
             l10n.finBillAccountRemaining,
             overview.remaining,
             l10n.finBillAccountRemainingDetail,
             Icons.schedule,
-            AppColors.finBillAccountRemainingOnDark,
-            AppColors.finBillAccountRemainingOnDark,
+            AppColors.finDashTrendDownInk,
+            AppColors.finDashTrendDownInk,
           ),
         ];
         return Semantics(
@@ -91,30 +92,24 @@ class AccountBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _identity(context, l10n, narrow),
-                const SizedBox(height: AppSpacing.lg),
+                const SizedBox(height: AppSpacing.md),
                 // Sous 760 : deux tuiles par rangée (maquette 360).
                 for (final row in _rows(tiles, narrow ? 2 : 3)) ...[
                   IntrinsicHeight(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        for (var i = 0; i < (narrow ? 2 : 3); i++) ...[
-                          if (i > 0)
-                            SizedBox(
-                              width: narrow ? AppSpacing.sm : AppSpacing.md,
-                            ),
-                          Expanded(
-                            child: i < row.length
-                                ? row[i]
-                                : const SizedBox.shrink(),
-                          ),
+                        // Seule sur sa rangée, une tuile la prend toute.
+                        for (final (i, tile) in row.indexed) ...[
+                          if (i > 0) const SizedBox(width: AppSpacing.sm),
+                          Expanded(child: tile),
                         ],
                       ],
                     ),
                   ),
                   if (narrow) const SizedBox(height: AppSpacing.sm),
                 ],
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.sm),
                 _actions(l10n, narrow),
               ],
             ),
@@ -138,21 +133,103 @@ class AccountBanner extends StatelessWidget {
       ?account.guardianName,
       if (account.guardianPhone case final p?) PhoneNumberFormat.display(p),
     ].join(' · ');
+    final contact = Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (s.matricule case final m?)
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.xs / 2,
+            ),
+            decoration: const BoxDecoration(
+              color: AppColors.kubaBannerTile,
+              borderRadius: AppRadius.brSm,
+            ),
+            child: Text(
+              m,
+              style: AppTextStyles.identifier.copyWith(
+                fontSize: AppTypography.labelSmall.fontSize,
+                color: AppColors.kubaBannerOnMuted,
+              ),
+            ),
+          ),
+        if (guardian.isNotEmpty) Text(guardian, style: meta),
+        if (account.guardianPhone case final phone?)
+          FilledButton.icon(
+            onPressed: () => onCall(phone),
+            icon: const Icon(
+              Icons.call_outlined,
+              size: AppDimensions.detailMiniIconSize,
+            ),
+            label: Text(l10n.finBillAccountCall),
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.vertSavane,
+              foregroundColor: AppColors.textOnDark,
+              // 24 dessinés, 48 au doigt.
+              minimumSize: const Size(0, AppSpacing.lg),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm + AppSpacing.xs / 2,
+                vertical: AppSpacing.xs + AppSpacing.xs / 4,
+              ),
+              visualDensity: VisualDensity.standard,
+              tapTargetSize: isMousePlatform(context)
+                  ? MaterialTapTargetSize.shrinkWrap
+                  : MaterialTapTargetSize.padded,
+              textStyle: AppTypography.labelSmall.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+      ],
+    );
+    final names = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        KubaBannerOvertitle(
+          l10n.finBillAccountOvertitle(s.levelName ?? ''),
+          caps: false,
+        ),
+        Text(
+          name,
+          style: AppTypography.serifTitle.copyWith(
+            color: AppColors.kubaBannerOn,
+            fontSize: narrow
+                ? AppDimensions.feBannerTitleCompact
+                : AppDimensions.finBillAccountName,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        contact,
+      ],
+    );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         if (onBack case final back?) ...[
-          IconButton.outlined(
+          IconButton(
             onPressed: back,
             tooltip: l10n.finBillAccountBack,
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(
+              Icons.arrow_back,
+              size: AppDimensions.kubaBannerActionIcon,
+            ),
             color: AppColors.kubaBannerOn,
             style: IconButton.styleFrom(
-              minimumSize: const Size.square(AppDimensions.minTouchTarget),
-              side: const BorderSide(color: AppColors.kubaBannerOnFaint),
+              fixedSize: const Size.square(AppDimensions.finBillBack),
+              minimumSize: const Size.square(AppDimensions.finBillBack),
+              padding: EdgeInsets.zero,
+              backgroundColor: AppColors.kubaBannerTile,
+              hoverColor: AppColors.kubaBannerTileHover,
+              shape: const RoundedRectangleBorder(
+                borderRadius: AppRadius.brMd,
+                side: BorderSide(color: AppColors.kubaBannerOnFaint),
+              ),
             ),
           ),
-          const SizedBox(width: AppSpacing.md),
+          const SizedBox(width: AppSpacing.xs),
         ],
         PersonAvatar(
           firstName: s.firstName,
@@ -161,68 +238,8 @@ class AccountBanner extends StatelessWidget {
           size: AppDimensions.finBillAccountAvatar,
           studentPhotoOf: s.studentId,
         ),
-        const SizedBox(width: AppSpacing.md),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              KubaBannerOvertitle(
-                l10n.finBillAccountOvertitle(s.levelName ?? ''),
-                caps: false,
-              ),
-              Text(
-                name,
-                style: AppTypography.serifTitle.copyWith(
-                  color: AppColors.kubaBannerOn,
-                  fontSize: narrow
-                      ? AppDimensions.feBannerTitleCompact
-                      : AppDimensions.feBannerTitle,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.xs,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (s.matricule case final m?)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.sm,
-                        vertical: AppSpacing.xs / 2,
-                      ),
-                      decoration: const BoxDecoration(
-                        color: AppColors.kubaBannerTile,
-                        borderRadius: AppRadius.brSm,
-                      ),
-                      child: Text(
-                        m,
-                        style: AppTextStyles.identifier.copyWith(
-                          color: AppColors.kubaBannerOnMuted,
-                        ),
-                      ),
-                    ),
-                  if (guardian.isNotEmpty) Text(guardian, style: meta),
-                  if (account.guardianPhone case final phone?)
-                    FilledButton.icon(
-                      onPressed: () => onCall(phone),
-                      icon: const Icon(Icons.call_outlined),
-                      label: Text(l10n.finBillAccountCall),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.vertSavane,
-                        foregroundColor: AppColors.textOnDark,
-                        minimumSize: const Size(
-                          0,
-                          AppDimensions.minTouchTarget,
-                        ),
-                        textStyle: AppTypography.labelMedium,
-                      ),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ),
+        const SizedBox(width: AppSpacing.sm + AppSpacing.xs / 2),
+        Expanded(child: names),
       ],
     );
   }
@@ -244,6 +261,7 @@ class AccountBanner extends StatelessWidget {
     icon: icon,
     labelColor: labelColor,
     edge: edge,
+    compact: true,
     valueBuilder: (i, style) {
       final currency = _currencies[i];
       final cents = bag.amountIn(currency)?.amountInCents ?? 0;
@@ -273,21 +291,20 @@ class AccountBanner extends StatelessWidget {
       label: l10n.finBillAccountCollect,
       icon: Icons.add,
       primary: true,
+      height: AppDimensions.finBillButton,
       onPressed: onCollect,
     );
     final statement = KubaBannerAction(
       label: l10n.finBillAccountStatement,
       icon: Icons.description_outlined,
+      height: AppDimensions.finBillButton,
       onPressed: onStatement,
     );
     if (narrow) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          collect,
-          const SizedBox(height: AppSpacing.sm),
-          statement,
-        ],
+      return Wrap(
+        spacing: AppSpacing.sm,
+        runSpacing: AppSpacing.xs,
+        children: [collect, statement],
       );
     }
     return Row(children: [collect, const Spacer(), statement]);

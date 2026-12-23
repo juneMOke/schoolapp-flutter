@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_sheet.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_payment_tile.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que la caissière choisit dans le volet d'un frais.
@@ -32,10 +33,12 @@ Future<AccountFeeChoice?> showAccountFeeSheet(
   required AccountFee fee,
   required List<AccountPayment> payments,
   required bool canCollect,
-}) => showEteeloAdaptiveSheet<AccountFeeChoice>(
-  context: context,
-  builder: (_) => AccountFeeSheet(
+  required Color Function(String? feeKey) feeColor,
+}) => showCollectPopin<AccountFeeChoice>(
+  context,
+  AccountFeeSheet(
     fee: fee,
+    feeColor: feeColor,
     payments: [
       for (final p in payments)
         if (p.allocations.any((a) => a.feeKey == fee.key)) p,
@@ -48,12 +51,14 @@ class AccountFeeSheet extends StatelessWidget {
   final AccountFee fee;
   final List<AccountPayment> payments;
   final bool canCollect;
+  final Color Function(String? feeKey) feeColor;
 
   const AccountFeeSheet({
     super.key,
     required this.fee,
     required this.payments,
     required this.canCollect,
+    required this.feeColor,
   });
 
   @override
@@ -62,98 +67,69 @@ class AccountFeeSheet extends StatelessWidget {
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.textSecondary,
     );
-    return Padding(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+    return CollectPopin(
+      overtitle: l10n.finBillAccountFees,
+      title: fee.name,
+      width: AppDimensions.finBillPopinWidth,
+      head: [
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          [
+            '${l10n.finBillAccountFeeCost} '
+                '${AccountText.money(fee.costCents, fee.currency)}',
+            '${l10n.finBillAccountFeePaid} '
+                '${AccountText.money(fee.paidCents, fee.currency)}',
+            fee.settled
+                ? l10n.finBillAccountFeeSettled
+                : '${l10n.finBillAccountFeeLeft} '
+                      '${AccountText.money(fee.remainingCents, fee.currency)}',
+          ].join(' · '),
+          style: AppTypography.bodySmall.copyWith(
+            color: AppColors.kubaBannerOnMuted,
+          ),
+        ),
+      ],
+      body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            fee.name,
-            style: AppTypography.titleMedium.copyWith(
-              color: AppColors.financeInk,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            [
-              '${l10n.finBillAccountFeeCost} '
-                  '${AccountText.money(fee.costCents, fee.currency)}',
-              '${l10n.finBillAccountFeePaid} '
-                  '${AccountText.money(fee.paidCents, fee.currency)}',
-              fee.settled
-                  ? l10n.finBillAccountFeeSettled
-                  : '${l10n.finBillAccountFeeLeft} '
-                        '${AccountText.money(fee.remainingCents, fee.currency)}',
-            ].join(' · '),
-            style: muted,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Flexible(
-            child: payments.isEmpty
-                ? Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: AppSpacing.lg,
-                    ),
-                    child: Text(
-                      l10n.finBillFeeSheetNone,
-                      textAlign: TextAlign.center,
-                      style: muted,
-                    ),
-                  )
-                : ListView.separated(
-                    shrinkWrap: true,
-                    itemCount: payments.length,
-                    separatorBuilder: (_, _) =>
-                        const SizedBox(height: AppSpacing.sm),
-                    itemBuilder: (context, i) {
-                      final p = payments[i];
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            AccountText.weekdayLong(
-                              SchoolTime.wallClock(p.paidAt),
-                              l10n,
-                            ),
-                            style: muted,
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          AccountPaymentTile(
-                            payment: p,
-                            onOpen: () => Navigator.of(
-                              context,
-                            ).pop(AccountFeeOpenPayment(p)),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              EteeloButton.secondary(
-                label: l10n.finBillFeeSheetClose,
-                fullWidth: false,
-                onPressed: () => Navigator.of(context).pop(),
+          if (payments.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+              child: Text(
+                l10n.finBillFeeSheetNone,
+                textAlign: TextAlign.center,
+                style: muted,
               ),
-              if (canCollect && !fee.settled)
-                EteeloButton.primary(
-                  label: l10n.finBillFeeSheetCollect,
-                  icon: Icons.payments_outlined,
-                  fullWidth: false,
-                  onPressed: () =>
-                      Navigator.of(context).pop(const AccountFeeCollect()),
-                ),
-            ],
-          ),
+            ),
+          for (final (i, p) in payments.indexed) ...[
+            if (i > 0) const SizedBox(height: AppSpacing.md),
+            Text(
+              AccountText.weekdayLong(SchoolTime.wallClock(p.paidAt), l10n),
+              style: muted,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            AccountPaymentTile(
+              payment: p,
+              feeColor: feeColor,
+              onOpen: () => Navigator.of(context).pop(AccountFeeOpenPayment(p)),
+            ),
+          ],
         ],
       ),
+      actions: [
+        CollectButton(
+          label: l10n.finBillFeeSheetClose,
+          tone: CollectButtonTone.outline,
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        if (canCollect && !fee.settled)
+          CollectButton(
+            label: l10n.finBillFeeSheetCollect,
+            icon: Icons.payments_outlined,
+            onPressed: () =>
+                Navigator.of(context).pop(const AccountFeeCollect()),
+          ),
+      ],
     );
   }
 }

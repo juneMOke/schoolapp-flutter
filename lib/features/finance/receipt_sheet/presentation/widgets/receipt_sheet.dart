@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
@@ -5,6 +7,7 @@ import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dar
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -50,11 +53,16 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
   String? _detail;
   bool _stamp = false;
 
+  /// « Enregistrement… » : le geste est écrit, le tampon arrive.
+  bool _saving = false;
+  DateTime? _submittedAt;
+
   void _close() => Navigator.of(context).maybePop();
 
   void _cancel(PaymentCorrectionReason reason, String? detail) {
     _reason = reason;
     _detail = detail == null || detail.isEmpty ? null : detail;
+    _submittedAt = DateTime.now();
     context.read<PaymentCorrectionCubit>().submit(
       PaymentCorrectionDraft(
         paymentId: _model.paymentId,
@@ -84,11 +92,33 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
     );
   }
 
-  void _onCorrection(BuildContext context, PaymentCorrectionState state) {
+  /// Ce qui reste des 500 ms de « Enregistrement… » (M8) : l'écriture locale
+  /// est instantanée, et le tampon tomberait avant que l'œil ait suivi.
+  Duration _leftToShow(BuildContext context) {
+    final since = _submittedAt;
+    if (since == null || etReduceMotion(context)) return Duration.zero;
+    return AppMotion.finReceiptSaving - DateTime.now().difference(since);
+  }
+
+  Future<void> _onCorrection(
+    BuildContext context,
+    PaymentCorrectionState state,
+  ) async {
     if (state.phase != PaymentCorrectionPhase.succeeded) return;
     final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.maybeOf(context);
     final reason = _reason;
+    // L'annulation est écrite : l'appelant le sait même si la fiche se ferme
+    // pendant l'animation.
+    widget.onCancelled?.call();
+    final wait = _leftToShow(context);
+    if (wait > Duration.zero) {
+      setState(() => _saving = true);
+      await Future<void>.delayed(wait);
+      if (!mounted) return;
+    }
     setState(() {
+      _saving = false;
       _stamp = true;
       _model = _model.cancelled(
         ReceiptCancellation(
@@ -98,11 +128,10 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
         ),
       );
     });
-    widget.onCancelled?.call();
     if (state.outcome?.localOnly == false) {
-      ScaffoldMessenger.maybeOf(
-        context,
-      )?.showSnackBar(SnackBar(content: Text(l10n.finDashCancelQueued)));
+      messenger?.showSnackBar(
+        SnackBar(content: Text(l10n.finDashCancelQueued)),
+      );
     }
   }
 
@@ -124,16 +153,16 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
     final correction = context.watch<PaymentCorrectionCubit>().state;
 
     final scroll = SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppDimensions.finReceiptInset),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ReceiptSheetBody(model: m, onStudentAccount: widget.onStudentAccount),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppDimensions.finReceiptGap),
           const ReceiptPrintStatus(),
           // Sans le droit d'annuler (403), la zone n'existe pas (§5).
           if (canCancel && !m.isCancelled) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppDimensions.finReceiptGap),
             ReceiptSheetCorrection(
               available: presence == ReceiptPresence.present,
               canCorrect:
@@ -144,7 +173,7 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
                   m.academicYearId != null,
               converted: m.isConverted && widget.onCorrect != null,
               mobileMoney: m.method == ReceiptMethod.mobileMoney,
-              submitting: correction.isSubmitting,
+              submitting: correction.isSubmitting || _saving,
               error: correction.phase == PaymentCorrectionPhase.failed
                   ? l10n.finDashCancelFailed(correction.failure?.message ?? '')
                   : null,
@@ -157,7 +186,7 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
     );
 
     final card = Material(
-      color: AppColors.surface,
+      color: AppColors.surfaceRaised,
       clipBehavior: Clip.antiAlias,
       borderRadius: narrow
           ? const BorderRadius.vertical(top: AppRadius.card)
@@ -169,8 +198,13 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ReceiptSheetHeader(model: m, onClose: _close),
-              Flexible(child: scroll),
-              const Divider(height: 1, color: AppColors.border),
+              Flexible(
+                child: ColoredBox(
+                  color: AppColors.finReceiptBody,
+                  child: scroll,
+                ),
+              ),
+              const Divider(height: 1, color: AppColors.finReceiptBorder),
               ReceiptSheetFooter(model: m),
             ],
           ),
@@ -178,6 +212,7 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
             Positioned.fill(
               child: EtConfirmOverlay(
                 label: l10n.finDashCancelledDone,
+                sub: l10n.finDashNoLongerCounted,
                 tone: EtTone.danger,
                 cross: true,
                 onDone: () {
@@ -199,13 +234,18 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
           child: Padding(
             padding: narrow
                 ? EdgeInsets.zero
-                : const EdgeInsets.all(AppSpacing.xl),
+                : const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 maxWidth: narrow
                     ? double.infinity
-                    : AppDimensions.finDashReceiptMaxWidth,
-                maxHeight: size.height * (narrow ? 0.92 : 1),
+                    : AppDimensions.finReceiptWidth,
+                maxHeight: narrow
+                    ? size.height * AppDimensions.finReceiptMaxPart
+                    : math.min(
+                        size.height * AppDimensions.finReceiptMaxPart,
+                        AppDimensions.finReceiptMaxHeight,
+                      ),
               ),
               child: card,
             ),

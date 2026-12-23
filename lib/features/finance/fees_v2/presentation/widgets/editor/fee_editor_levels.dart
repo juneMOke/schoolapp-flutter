@@ -122,7 +122,16 @@ class FeeEditorLevels extends StatelessWidget {
                       size: AppDimensions.finFeesChipDot,
                       color: AppColors.bleuProfond,
                     ),
-                    backgroundColor: AppColors.bleuArdoiseSoft,
+                    backgroundColor: AppColors.finFeesIconBlueSoft,
+                    side: const BorderSide(
+                      color: AppColors.finFeesIconBlueBorder,
+                    ),
+                    shape: const StadiumBorder(),
+                    deleteIcon: const Icon(
+                      Icons.close,
+                      size: AppDimensions.finFeesChipClose,
+                      color: AppColors.textSecondary,
+                    ),
                     labelStyle: AppTypography.labelMedium.copyWith(
                       color: AppColors.bleuProfond,
                       fontWeight: FontWeight.w600,

@@ -3,19 +3,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_tones.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/navigation/cashier_account_transition.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_cubit.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/collect_receipt_cubit.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_failure_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/pages/cashier_collect_body.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_abandon_dialog.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_confirm_dialog.dart';
-import 'package:school_app_flutter/core/helpers/person_name_format.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_done_view.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/payment_receipt_resolver.dart';
+import 'package:school_app_flutter/features/finance/presentation/bloc/finance/ticket_print_status_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
@@ -41,8 +46,14 @@ class CashierCollectPage extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<CashierCollectCubit>(),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => getIt<CashierCollectCubit>()),
+      BlocProvider(
+        create: (_) => CollectReceiptCubit(getIt<PaymentReceiptResolver>()),
+      ),
+      BlocProvider(create: (_) => getIt<TicketPrintStatusCubit>()),
+    ],
     child: _CollectView(studentId: studentId, preset: preset),
   );
 }
@@ -60,6 +71,9 @@ class _CollectView extends StatefulWidget {
 class _CollectViewState extends State<_CollectView> {
   bool _started = false;
 
+  /// Écrit : la page de fin remplace la saisie, et ne se recharge plus.
+  CollectedPayment? _done;
+
   CashierCollectCubit get _cubit => context.read<CashierCollectCubit>();
 
   @override
@@ -76,29 +90,36 @@ class _CollectViewState extends State<_CollectView> {
     _load();
   }
 
+  String? get _yearId =>
+      context.read<AcademicYearContextBloc>().state.context?.academicYear.id;
+
   void _load() {
-    final year = context
-        .read<AcademicYearContextBloc>()
-        .state
-        .context
-        ?.academicYear
-        .id;
+    if (_done != null) return;
+    final year = _yearId;
     if (year != null) _cubit.load(widget.studentId, year, widget.preset);
   }
 
   /// ×, Échap, fil d'Ariane : la garde de la route pose la question (R11).
+  /// Une fois encaissé, toute sortie rend au compte l'id du versement (R10).
   void _close() {
+    final paymentId = _done?.paymentId;
+    if (paymentId != null) RouteExitGuard.release(context);
     if (context.canPop()) {
-      context.pop();
+      context.pop(paymentId);
     } else {
       context.go(AppRoutesNames.cashierAccountPath(widget.studentId));
     }
   }
 
   Future<void> _submit() async {
-    final state = _cubit.state;
+    // Retenu avant l'écriture : la page peut être recréée pendant.
+    final cubit = _cubit;
+    final state = cubit.state;
     final account = state.account;
     if (account == null || state.block != null) return;
+    final receipts = context.read<CollectReceiptCubit>();
+    final yearId = _yearId;
+    CollectedPayment? written;
     final ok = await showCollectConfirmDialog(
       context,
       studentName: PersonNameFormat.full(
@@ -112,14 +133,28 @@ class _CollectViewState extends State<_CollectView> {
         account.fees.indexWhere((f) => f.key == key).clamp(0, 99),
       ),
       onCollect: () async {
-        await _cubit.submit();
-        return _cubit.state.submit == CollectSubmit.done;
+        await cubit.submit();
+        final id = cubit.state.paymentId;
+        if (cubit.state.submit != CollectSubmit.done || id == null) {
+          return (ok: false, receiptNumber: null);
+        }
+        written = (
+          paymentId: id,
+          studentId: widget.studentId,
+          academicYearId: yearId,
+          amounts: state.cash?.collected ?? state.plan.toReceive,
+          at: DateTime.now(),
+        );
+        final receipt = await receipts.read(id);
+        return (
+          ok: true,
+          receiptNumber: receipt.isPrintable ? receipt.number : null,
+        );
       },
     );
-    if (!mounted || !ok) return;
-    // R10 : encaissé — le compte se relit et ouvrira le reçu.
-    RouteExitGuard.release(context);
-    context.pop(_cubit.state.paymentId);
+    if (!mounted || !ok || written == null) return;
+    // M10 : encaissé — la page de fin glisse à la place de la saisie.
+    setState(() => _done = written);
   }
 
   void _onState(BuildContext context, CashierCollectState state) {
@@ -154,16 +189,24 @@ class _CollectViewState extends State<_CollectView> {
               },
               child: Focus(
                 autofocus: true,
-                child: AppPageBackground(
-                  width: PageContentWidth.wide,
-                  scrollable: true,
-                  child: CashierCollectBody(
-                    state: state,
-                    cubit: _cubit,
-                    today: _cubit.today,
-                    onClose: _close,
-                    onAccount: _close,
-                    onSubmit: _submit,
+                child: PopScope(
+                  canPop: _done == null,
+                  onPopInvokedWithResult: (popped, _) {
+                    if (!popped) _close();
+                  },
+                  child: AppPageBackground(
+                    width: PageContentWidth.wide,
+                    scrollable: true,
+                    topPadding: cashierCrumbTop(context),
+                    child: CashierCollectBody(
+                      done: _done,
+                      state: state,
+                      cubit: _cubit,
+                      today: _cubit.today,
+                      onClose: _close,
+                      onAccount: _close,
+                      onSubmit: _submit,
+                    ),
                   ),
                 ),
               ),

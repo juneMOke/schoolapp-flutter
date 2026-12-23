@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_row_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -16,7 +17,12 @@ class AccountInstallmentRow extends StatelessWidget {
   final AccountInstallment installment;
   final String label;
   final DateTime today;
-  final bool divider;
+
+  /// La première ligne : un filet plein la sépare de la barre ; les
+  /// suivantes, des pointillés.
+  final bool first;
+  final Color? flash;
+  final Object? flashTrigger;
 
   /// Carte étroite (téléphone, texte agrandi) : la pastille passe sous le
   /// libellé plutôt que de pousser le montant hors de la carte.
@@ -27,7 +33,9 @@ class AccountInstallmentRow extends StatelessWidget {
     required this.installment,
     required this.label,
     required this.today,
-    required this.divider,
+    required this.first,
+    this.flash,
+    this.flashTrigger,
     this.stacked = false,
   });
 
@@ -42,20 +50,22 @@ class AccountInstallmentRow extends StatelessWidget {
         : AccountText.shortDay(day, l10n);
     final pill = switch (status) {
       InstallmentStatus.paid => l10n.finBillAccountStatePaid,
-      InstallmentStatus.partial => l10n.finBillAccountStatePartial,
+      InstallmentStatus.partial => l10n.finBillAccountStatePartialOf(
+        AccountText.money(installment.paidCents, installment.currency),
+      ),
       InstallmentStatus.toSettle => l10n.finBillAccountStateToSettle,
       InstallmentStatus.upcoming => l10n.finBillAccountStateUpcoming,
     };
     final icon = switch (status) {
       InstallmentStatus.paid => Icons.check,
-      InstallmentStatus.partial => Icons.timelapse,
+      InstallmentStatus.partial => Icons.schedule,
       InstallmentStatus.toSettle => Icons.error_outline,
       InstallmentStatus.upcoming => Icons.event_outlined,
     };
     final pillBox = Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs / 2,
+        vertical: AppSpacing.xs / 4,
       ),
       decoration: BoxDecoration(color: soft, borderRadius: AppRadius.brPill),
       child: Text(
@@ -83,59 +93,108 @@ class AccountInstallmentRow extends StatelessWidget {
         ],
       ),
     );
-    return Container(
+    final row = ConstrainedBox(
       constraints: const BoxConstraints(
-        minHeight: AppDimensions.minTouchTarget - AppSpacing.sm,
+        minHeight: AppDimensions.finBillInstallmentRow,
       ),
-      decoration: divider
-          ? const BoxDecoration(
-              border: Border(top: BorderSide(color: AppColors.border)),
-            )
-          : null,
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
         children: [
           Container(
-            width: AppDimensions.finBillAccountStateIcon,
-            height: AppDimensions.finBillAccountStateIcon,
+            width: AppDimensions.finBillStateSquare,
+            height: AppDimensions.finBillStateSquare,
             decoration: BoxDecoration(
               color: soft,
-              borderRadius: AppRadius.brSm,
+              borderRadius: BorderRadius.circular(
+                AppDimensions.finDashPillDotRadius * 3,
+              ),
             ),
             child: Icon(
               icon,
-              size: AppDimensions.detailMiniIconSize,
+              size: AppTypography.bodySmall.fontSize,
               color: ink,
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: stacked
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      labelText,
-                      const SizedBox(height: AppSpacing.xs / 2),
-                      pillBox,
-                    ],
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppSpacing.xs,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        labelText,
+                        const SizedBox(height: AppSpacing.xs / 2),
+                        pillBox,
+                      ],
+                    ),
                   )
                 : labelText,
           ),
-          if (!stacked) ...[
-            pillBox,
-            const SizedBox(width: AppSpacing.md),
-          ] else
-            const SizedBox(width: AppSpacing.sm),
-          Text(
-            AccountText.money(installment.expectedCents, installment.currency),
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.financeInk,
-              fontWeight: FontWeight.w700,
-              fontFeatures: const [FontFeature.tabularFigures()],
+          if (!stacked) pillBox else const SizedBox(width: AppSpacing.sm),
+          // Les pastilles s'alignent d'une ligne à l'autre : le montant garde
+          // sa colonne.
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              minWidth: stacked ? 0 : AppDimensions.finBillInstallmentAmount,
+            ),
+            child: Text(
+              AccountText.money(
+                installment.expectedCents,
+                installment.currency,
+              ),
+              textAlign: TextAlign.end,
+              style: AppTypography.finance.copyWith(
+                color: AppColors.financeInk,
+                fontWeight: FontWeight.w700,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
             ),
           ),
         ],
       ),
     );
+    return EteeloRowFlash(
+      color: flash,
+      trigger: flashTrigger,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _Rule(dashed: !first),
+          row,
+        ],
+      ),
+    );
   }
+}
+
+class _Rule extends StatelessWidget {
+  final bool dashed;
+
+  const _Rule({required this.dashed});
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 1,
+    child: dashed
+        ? const CustomPaint(painter: _DashPainter())
+        : const ColoredBox(color: AppColors.finBillLine),
+  );
+}
+
+class _DashPainter extends CustomPainter {
+  const _DashPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = AppColors.finBillCardBorder;
+    const dash = AppSpacing.xs;
+    for (var x = 0.0; x < size.width; x += dash * 1.5) {
+      canvas.drawRect(Rect.fromLTWH(x, 0, dash, 1), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashPainter old) => false;
 }

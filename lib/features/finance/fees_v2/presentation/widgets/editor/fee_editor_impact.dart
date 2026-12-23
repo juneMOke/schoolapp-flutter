@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/bloc/fee_editor_state.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_type.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/editor/fee_editor_section.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -53,13 +54,7 @@ class FeeEditorImpact extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (showScope) ...[
-            Text(
-              l10n.finFeesEditorScope,
-              style: AppTypography.titleSmall.copyWith(
-                color: AppColors.bleuProfond,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            Text(l10n.finFeesEditorScope, style: FinFeesType.title),
             RadioGroup<FeeEditScope>(
               groupValue: scope,
               onChanged: (v) {
@@ -70,13 +65,21 @@ class FeeEditorImpact extends StatelessWidget {
                   RadioListTile<FeeEditScope>(
                     value: FeeEditScope.levelOnly,
                     contentPadding: EdgeInsets.zero,
-                    title: Text(l10n.finFeesEditorScopeLevel(levelName)),
+                    dense: true,
+                    activeColor: AppColors.bleuArdoise,
+                    title: Text(
+                      l10n.finFeesEditorScopeLevel(levelName),
+                      style: FinFeesType.body,
+                    ),
                   ),
                   RadioListTile<FeeEditScope>(
                     value: FeeEditScope.wholeCycle,
                     contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    activeColor: AppColors.bleuArdoise,
                     title: Text(
                       l10n.finFeesEditorScopeCycle(cycleName, cycleSize),
+                      style: FinFeesType.body,
                     ),
                   ),
                 ],

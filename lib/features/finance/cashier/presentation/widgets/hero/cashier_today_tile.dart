@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
@@ -51,8 +52,9 @@ class CashierTodayTile extends StatelessWidget {
             const Icon(
               Icons.account_balance_wallet_outlined,
               color: AppColors.orDoux,
+              size: AppDimensions.kubaBannerActionIcon,
             ),
-            const SizedBox(width: AppSpacing.md),
+            const SizedBox(width: AppSpacing.sm),
             Flexible(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,7 +62,8 @@ class CashierTodayTile extends StatelessWidget {
                 children: [
                   Text(
                     l10n.finBillToday(receipts),
-                    style: AppTypography.bodySmall.copyWith(
+                    style: AppTypography.labelSmall.copyWith(
+                      fontWeight: FontWeight.w400,
                       color: AppColors.kubaBannerOnMuted,
                     ),
                   ),
@@ -69,7 +72,7 @@ class CashierTodayTile extends StatelessWidget {
                     alignment: AlignmentDirectional.centerStart,
                     child: Text(
                       line,
-                      style: AppTypography.titleMedium.copyWith(
+                      style: AppTypography.titleSmall.copyWith(
                         color: AppColors.kubaBannerOn,
                         fontWeight: FontWeight.w800,
                         fontFeatures: const [FontFeature.tabularFigures()],

@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_type.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Supprimer ce frais » (R6), puis la confirmation dans la fenêtre : ce
@@ -40,9 +41,13 @@ class FeeEditorDelete extends StatelessWidget {
           onPressed: busy ? null : onAsk,
           style: TextButton.styleFrom(
             foregroundColor: AppColors.finFeesDueInk,
+            textStyle: FinFeesType.strong,
             minimumSize: const Size(0, AppDimensions.minTouchTarget),
           ),
-          icon: const Icon(Icons.delete_outline_rounded),
+          icon: const Icon(
+            Icons.delete_outline_rounded,
+            size: AppDimensions.finFeesEditIcon,
+          ),
           label: Text(l10n.finFeesEditorDelete),
         ),
       );

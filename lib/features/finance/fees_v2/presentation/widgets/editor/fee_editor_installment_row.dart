@@ -18,10 +18,6 @@ class FeeEditorInstallmentRow extends StatelessWidget {
   final DateTime? firstDate;
   final DateTime? lastDate;
   final bool narrow;
-
-  /// Les libellés ne se dessinent qu'au-dessus de la première ligne (en-tête
-  /// de colonnes) ; les lecteurs d'écran les lisent partout.
-  final bool showLabels;
   final ValueChanged<DateTime> onDay;
   final VoidCallback? onRemove;
 
@@ -34,7 +30,6 @@ class FeeEditorInstallmentRow extends StatelessWidget {
     required this.firstDate,
     required this.lastDate,
     required this.narrow,
-    required this.showLabels,
     required this.onDay,
     required this.onRemove,
   });
@@ -42,10 +37,8 @@ class FeeEditorInstallmentRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final labels = showLabels || narrow;
     final date = EteeloDateInput(
       label: l10n.finFeesEditorDueDate,
-      hideLabel: !labels,
       placeholder: l10n.dateHint,
       value: day,
       firstDate: firstDate,
@@ -57,18 +50,23 @@ class FeeEditorInstallmentRow extends StatelessWidget {
     final money = EteeloTextInput(
       controller: amount,
       label: amountLabel,
-      hideLabel: !labels,
       placeholder: '0',
       keyboardType: EteeloTextInputType.number,
     );
     final remove = Padding(
-      padding: EdgeInsets.only(
-        top: labels ? AppDimensions.finFeesEditorLabelOffset : 0,
+      padding: const EdgeInsets.only(
+        top: AppDimensions.finFeesEditorLabelOffset,
       ),
       child: IconButton(
         tooltip: l10n.finFeesEditorRemoveInstallment(index + 1),
         onPressed: onRemove,
         style: IconButton.styleFrom(
+          fixedSize: const Size.square(AppDimensions.finFeesPencil),
+          minimumSize: const Size.square(AppDimensions.finFeesPencil),
+          padding: EdgeInsets.zero,
+          visualDensity: VisualDensity.standard,
+          tapTargetSize: MaterialTapTargetSize.padded,
+          backgroundColor: AppColors.surfaceRaised,
           side: BorderSide(
             color: onRemove == null
                 ? AppColors.border
@@ -78,6 +76,7 @@ class FeeEditorInstallmentRow extends StatelessWidget {
         ),
         icon: Icon(
           Icons.delete_outline_rounded,
+          size: AppDimensions.finFeesEditIcon,
           color: onRemove == null
               ? AppColors.finFeesDueBorder
               : AppColors.finFeesDueInk,
@@ -85,62 +84,78 @@ class FeeEditorInstallmentRow extends StatelessWidget {
       ),
     );
     final badge = Padding(
-      padding: EdgeInsets.only(
-        top: labels ? AppDimensions.finFeesEditorLabelOffset : 0,
+      padding: const EdgeInsets.only(
+        top: AppDimensions.finFeesEditorLabelOffset,
       ),
-      child: Container(
-        width: AppDimensions.finFeesRankBadge,
+      child: SizedBox(
         height: AppDimensions.minTouchTarget,
-        alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          color: AppColors.bleuArdoiseSoft,
-          borderRadius: AppRadius.brSm,
-        ),
-        child: Text(
-          '${index + 1}',
-          style: AppTypography.labelMedium.copyWith(
-            color: AppColors.bleuArdoise,
-            fontWeight: FontWeight.w700,
+        child: Center(
+          child: Container(
+            width: AppDimensions.finFeesRankBadge,
+            height: AppDimensions.finFeesRankBadge,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
+              color: AppColors.bleuArdoiseSoft,
+              borderRadius: AppRadius.brSm,
+            ),
+            child: Text(
+              '${index + 1}',
+              style: AppTypography.labelMedium.copyWith(
+                color: AppColors.bleuArdoise,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         ),
       ),
     );
     if (narrow) {
-      return Row(
+      return Padding(
+        padding: _pad,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            badge,
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                children: [
+                  date,
+                  const SizedBox(height: AppSpacing.sm),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: money),
+                      const SizedBox(width: AppSpacing.sm),
+                      remove,
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    return Padding(
+      padding: _pad,
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           badge,
           const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              children: [
-                date,
-                const SizedBox(height: AppSpacing.sm),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: money),
-                    const SizedBox(width: AppSpacing.sm),
-                    remove,
-                  ],
-                ),
-              ],
-            ),
-          ),
+          Expanded(child: date),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(child: money),
+          const SizedBox(width: AppSpacing.sm),
+          remove,
         ],
-      );
-    }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        badge,
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(child: date),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(child: money),
-        const SizedBox(width: AppSpacing.sm),
-        remove,
-      ],
+      ),
     );
   }
+
+  static const _pad = EdgeInsets.only(
+    top: AppSpacing.sm,
+    bottom: AppDimensions.finFeesMarkerGap,
+  );
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
-import 'package:school_app_flutter/core/components/banners/kuba_banner.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_overtitle.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
@@ -8,9 +7,13 @@ import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_kuba_head.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le bandeau de l'encaissement (maquette 16) : ×, l'élève, sa classe et le
@@ -43,60 +46,62 @@ class CollectHeader extends StatelessWidget {
     return Semantics(
       container: true,
       header: true,
-      child: KubaBanner(
-        stripe: false,
-        goldFilet: true,
-        child: Row(
-          children: [
-            IconButton.outlined(
-              onPressed: onClose,
-              tooltip: l10n.finCollectClose,
-              icon: const Icon(Icons.close),
-              color: AppColors.kubaBannerOn,
-              style: IconButton.styleFrom(
-                minimumSize: const Size.square(AppDimensions.minTouchTarget),
-                side: const BorderSide(color: AppColors.kubaBannerOnFaint),
-              ),
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          borderRadius: AppRadius.brCard,
+          boxShadow: AppElevation.shadowCard,
+        ),
+        child: ClipRRect(
+          borderRadius: AppRadius.brCard,
+          child: CollectKubaHead(
+            filet: true,
+            child: Row(
+              children: [
+                CollectKubaClose(
+                  tooltip: l10n.finCollectClose,
+                  onPressed: onClose,
+                ),
+                const SizedBox(width: AppSpacing.md),
+                PersonAvatar(
+                  firstName: student.firstName,
+                  lastName: student.lastName,
+                  personId: student.studentId,
+                  size: AppDimensions.finCollectAvatar,
+                  studentPhotoOf: student.studentId,
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(child: _identity(l10n, meta)),
+              ],
             ),
-            const SizedBox(width: AppSpacing.md),
-            PersonAvatar(
-              firstName: student.firstName,
-              lastName: student.lastName,
-              personId: student.studentId,
-              size: AppDimensions.finBillAccountAvatar,
-              studentPhotoOf: student.studentId,
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  KubaBannerOvertitle(l10n.finCollectOvertitle, caps: false),
-                  Text(
-                    PersonNameFormat.full(
-                      lastName: student.lastName,
-                      surname: student.surname,
-                      firstName: student.firstName,
-                    ),
-                    style: AppTypography.serifTitle.copyWith(
-                      color: AppColors.kubaBannerOn,
-                      fontSize: narrow
-                          ? AppDimensions.feBannerTitleCompact
-                          : AppDimensions.feBannerTitle,
-                    ),
-                  ),
-                  Text(
-                    meta,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.kubaBannerOnMuted,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
+
+  Widget _identity(AppLocalizations l10n, String meta) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      KubaBannerOvertitle(l10n.finCollectOvertitle, caps: false),
+      Text(
+        PersonNameFormat.full(
+          lastName: student.lastName,
+          surname: student.surname,
+          firstName: student.firstName,
+        ),
+        style: CollectLook.serif(
+          AppColors.kubaBannerOn,
+          narrow
+              ? AppDimensions.finCollectNameCompact
+              : AppDimensions.finCollectName,
+        ),
+      ),
+      Text(
+        meta,
+        style: AppTypography.bodySmall.copyWith(
+          color: AppColors.kubaBannerOnMuted,
+        ),
+      ),
+    ],
+  );
 }

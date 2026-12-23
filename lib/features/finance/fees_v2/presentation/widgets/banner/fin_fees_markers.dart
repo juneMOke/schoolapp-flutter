@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
-import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_item.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_item.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/rules/fee_currency_order.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/rules/fee_schedule_rules.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_text.dart';
@@ -52,8 +52,9 @@ class FinFeesMarkers extends StatelessWidget {
         ? null
         : firstWhere((i) => i.dueDay != null && !i.dueDay!.isAfter(start));
     final dueFee = firstWhere((i) => FeeScheduleRules.isDue(i, today));
-    final tiles = [
+    List<Widget> tilesFor(bool compact) => [
       FinFeesMarkerTile(
+        compact: compact,
         icon: Icons.receipt_long_outlined,
         tone: AppColors.finFeesMarkerTotal,
         label: l10n.finFeesMarkerTotal,
@@ -66,6 +67,7 @@ class FinFeesMarkers extends StatelessWidget {
         onTap: firstFee == null ? null : () => onFind(firstFee, null),
       ),
       FinFeesMarkerTile(
+        compact: compact,
         icon: Icons.person_add_alt_outlined,
         tone: AppColors.finFeesMarkerEnrollment,
         label: l10n.finFeesMarkerEnrollment,
@@ -75,6 +77,7 @@ class FinFeesMarkers extends StatelessWidget {
         onTap: enrollmentFee == null ? null : () => onFind(enrollmentFee, null),
       ),
       FinFeesMarkerTile(
+        compact: compact,
         icon: Icons.error_outline_rounded,
         tone: AppColors.finFeesMarkerDue,
         label: l10n.finFeesMarkerDue(FinFeesText.dayMonth(today)),
@@ -84,6 +87,7 @@ class FinFeesMarkers extends StatelessWidget {
         onTap: dueFee == null ? null : () => onFind(dueFee, null),
       ),
       FinFeesMarkerTile(
+        compact: compact,
         icon: Icons.event_outlined,
         tone: AppColors.finFeesMarkerNext,
         label: l10n.finFeesMarkerNext,
@@ -105,10 +109,11 @@ class FinFeesMarkers extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, c) {
         final perRow = c.maxWidth >= AppBreakpoints.detailCompactMax ? 4 : 2;
+        final tiles = tilesFor(c.maxWidth < AppBreakpoints.dataTableCardsMax);
         final rows = <Widget>[];
         for (var i = 0; i < tiles.length; i += perRow) {
           if (rows.isNotEmpty) {
-            rows.add(const SizedBox(height: AppSpacing.md));
+            rows.add(const SizedBox(height: AppDimensions.finFeesMarkerGap));
           }
           rows.add(
             IntrinsicHeight(
@@ -116,7 +121,8 @@ class FinFeesMarkers extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (var j = i; j < i + perRow; j++) ...[
-                    if (j > i) const SizedBox(width: AppSpacing.md),
+                    if (j > i)
+                      const SizedBox(width: AppDimensions.finFeesMarkerGap),
                     Expanded(child: tiles[j]),
                   ],
                 ],

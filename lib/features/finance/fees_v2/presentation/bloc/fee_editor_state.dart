@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_write.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/rules/fee_draft.dart';
@@ -75,6 +76,22 @@ class FeeEditorState extends Equatable {
 
   bool get busy =>
       status == FeeEditorStatus.saving || status == FeeEditorStatus.deleting;
+
+  /// Quelque chose a été saisi depuis [opened].
+  bool editedSince(FeeEditorState opened) =>
+      name != opened.name ||
+      feeCode != opened.feeCode ||
+      currency != opened.currency ||
+      (totalCents ?? 0) != (opened.totalCents ?? 0) ||
+      scope != opened.scope ||
+      !setEquals(levelIds, opened.levelIds) ||
+      rows.length != opened.rows.length ||
+      [
+        for (final (i, r) in rows.indexed)
+          r.uid != opened.rows[i].uid ||
+              r.value.day != opened.rows[i].value.day ||
+              (r.value.cents ?? 0) != (opened.rows[i].value.cents ?? 0),
+      ].contains(true);
 
   InstallmentBalance get balance =>
       FeeDraftRules.balance(totalCents, installments);

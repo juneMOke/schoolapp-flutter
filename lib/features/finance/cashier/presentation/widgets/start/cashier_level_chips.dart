@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_hover_lift.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
@@ -35,44 +36,48 @@ class CashierLevelChips extends StatelessWidget {
             button: true,
             label: '${level.name}, ${l10n.finBillStudents(level.studentCount)}',
             excludeSemantics: true,
-            child: Material(
-              color: AppColors.surfaceRaised,
-              shape: const RoundedRectangleBorder(
-                borderRadius: AppRadius.brMd,
-                side: BorderSide(color: AppColors.border),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: () => onLevel(level),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: AppDimensions.minTouchTarget,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md,
+            child: EtHoverLift(
+              lift: 1,
+              borderRadius: AppRadius.brMd,
+              builder: (context, _) => Material(
+                color: AppColors.surfaceRaised,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: AppRadius.brMd,
+                  side: BorderSide(color: AppColors.border),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => onLevel(level),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: AppDimensions.minTouchTarget,
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.circle, size: AppSpacing.sm, color: tone),
-                        const SizedBox(width: AppSpacing.sm),
-                        Text(
-                          level.name,
-                          style: AppTypography.bodyMedium.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.bleuProfond,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.circle, size: AppSpacing.sm, color: tone),
+                          const SizedBox(width: AppSpacing.sm),
+                          Text(
+                            level.name,
+                            style: AppTypography.bodyMedium.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.bleuProfond,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Text(
-                          formatCount(level.studentCount),
-                          style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textMuted,
-                            fontWeight: FontWeight.w600,
+                          const SizedBox(width: AppSpacing.sm),
+                          Text(
+                            formatCount(level.studentCount),
+                            style: AppTypography.bodySmall.copyWith(
+                              color: AppColors.textMuted,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

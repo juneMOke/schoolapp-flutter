@@ -12,7 +12,10 @@ class FeeEditorSection extends StatelessWidget {
   const FeeEditorSection({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(AppSpacing.lg),
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: AppSpacing.lg,
+      vertical: AppSpacing.md,
+    ),
   });
 
   @override
@@ -20,10 +23,14 @@ class FeeEditorSection extends StatelessWidget {
     return Container(
       clipBehavior: Clip.antiAlias,
       padding: padding,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.surfaceRaised,
         borderRadius: AppRadius.brLg,
-        border: Border.all(color: AppColors.border),
+      ),
+      // Au premier plan : un en-tête teinté ne mange pas l'arrondi.
+      foregroundDecoration: BoxDecoration(
+        borderRadius: AppRadius.brLg,
+        border: Border.all(color: AppColors.finBillCardBorder),
       ),
       child: child,
     );

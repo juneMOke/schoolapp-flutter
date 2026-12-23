@@ -54,6 +54,7 @@ class AccountBreadcrumb extends StatelessWidget {
           style: TextButton.styleFrom(
             foregroundColor: AppColors.bleuArdoise,
             minimumSize: const Size(0, AppDimensions.minTouchTarget),
+            padding: EdgeInsets.zero,
             textStyle: AppTypography.bodySmall.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -87,6 +88,7 @@ class AccountBreadcrumb extends StatelessWidget {
       style: TextButton.styleFrom(
         foregroundColor: AppColors.bleuArdoise,
         minimumSize: const Size(0, AppDimensions.minTouchTarget),
+        padding: EdgeInsets.zero,
         textStyle: style.copyWith(fontWeight: FontWeight.w600),
       ),
       child: Text(name),

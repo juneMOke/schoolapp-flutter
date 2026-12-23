@@ -83,8 +83,14 @@ void main() {
     await t.pump(const Duration(seconds: 2));
     await t.pumpAndSettle();
     expect(h.recorder.records, hasLength(1));
-    // R10 : encaissé, la page rend la main au compte.
+    // M10 : la page de fin ; le numéro n'est pas encore descendu.
+    expect(find.text('Paiement encaissé'), findsOneWidget);
+    expect(find.textContaining('Reçu en attente de numéro ·'), findsOneWidget);
+    // R10 : au retour, le compte reçoit l'id du versement.
+    await t.tap(find.text('Retour au compte'));
+    await t.pumpAndSettle();
     expect(find.text('compte'), findsOneWidget);
+    expect(h.returned, 'pay-1');
     expect(
       h.recorder.records.single.settled.amountIn('USD')?.amountInCents,
       12000,
@@ -144,6 +150,8 @@ void main() {
     final h = CollectHarness();
     addTearDown(h.dispose);
     await h.pump(t, window: wide);
+    await t.tap(find.text('Calculer la monnaie à rendre'));
+    await t.pumpAndSettle();
     await t.enterText(find.byType(TextField).last, '150');
     await t.pumpAndSettle();
     expect(spaced('Monnaie à rendre · 30 \$'), findsOneWidget);

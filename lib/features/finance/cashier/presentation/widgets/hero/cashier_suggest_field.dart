@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
+import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/components/search/eteelo_search_field.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -112,44 +115,49 @@ class _Panel extends StatelessWidget {
       alignment: AlignmentDirectional.topStart,
       child: Padding(
         padding: const EdgeInsets.only(top: AppSpacing.xs),
-        child: Container(
-          decoration: ResultsPanel.decoration(radius: AppRadius.md.x),
-          clipBehavior: Clip.antiAlias,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: width,
-              maxHeight: AppDimensions.finBillSuggestMaxHeight,
-            ),
-            child: Material(
-              color: AppColors.surfaceRaised,
-              child: ListView(
-                shrinkWrap: true,
-                padding: EdgeInsets.zero,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.md,
-                      AppSpacing.sm,
-                      AppSpacing.md,
-                      AppSpacing.xs,
-                    ),
-                    child: Text(
-                      l10n.finBillSuggestHead(found),
-                      style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w600,
+        child: EtRiseIn(
+          offset: const Offset(0, -AppDimensions.finBillSuggestRise),
+          fromScale: AppDimensions.finBillSuggestScale,
+          duration: AppMotion.medium,
+          child: Container(
+            decoration: ResultsPanel.decoration(radius: AppRadius.md.x),
+            clipBehavior: Clip.antiAlias,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: width,
+                maxHeight: AppDimensions.finBillSuggestMaxHeight,
+              ),
+              child: Material(
+                color: AppColors.surfaceRaised,
+                child: ListView(
+                  shrinkWrap: true,
+                  padding: EdgeInsets.zero,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.md,
+                        AppSpacing.sm,
+                        AppSpacing.md,
+                        AppSpacing.xs,
+                      ),
+                      child: Text(
+                        l10n.finBillSuggestHead(found),
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.textSecondary,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                  ),
-                  for (final (i, student) in options.indexed)
-                    _Option(
-                      student: student,
-                      meta: metaOf(student),
-                      query: query,
-                      highlighted: i == highlighted,
-                      onTap: () => onSelected(student),
-                    ),
-                ],
+                    for (final (i, student) in options.indexed)
+                      _Option(
+                        student: student,
+                        meta: metaOf(student),
+                        query: query,
+                        highlighted: i == highlighted,
+                        onTap: () => onSelected(student),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -182,45 +190,50 @@ class _Option extends StatelessWidget {
         if (context.mounted) Scrollable.ensureVisible(context);
       });
     }
-    return Material(
+    // Le fond passe d'un nom à l'autre en fondu, au clavier aussi (M1).
+    return AnimatedContainer(
+      duration: etDuration(context, AppMotion.fast),
       color: highlighted ? AppColors.rowHoverWarm : AppColors.surfaceRaised,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: AppDimensions.minTouchTarget,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
-              vertical: AppSpacing.sm,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppDimensions.minTouchTarget,
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: CashierIdentity(
-                    student: student,
-                    meta: meta,
-                    query: query,
-                    monoMeta: false,
-                  ),
-                ),
-                if (highlighted) ...[
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    l10n.finBillSuggestOpen,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.bleuProfond,
-                      fontWeight: FontWeight.w700,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.md,
+                vertical: AppSpacing.sm,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CashierIdentity(
+                      student: student,
+                      meta: meta,
+                      query: query,
+                      monoMeta: false,
                     ),
                   ),
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    size: AppDimensions.detailMiniIconSize,
-                    color: AppColors.bleuProfond,
-                  ),
+                  if (highlighted) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    Text(
+                      l10n.finBillSuggestOpen,
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.bleuProfond,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const Icon(
+                      Icons.arrow_forward_rounded,
+                      size: AppDimensions.detailMiniIconSize,
+                      color: AppColors.bleuProfond,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

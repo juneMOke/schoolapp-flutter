@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_section_head.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_flash.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_payment_tile.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/widgets/common/cashier_panel.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/widgets/common/cashier_section_rule.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Bloc D6 : « Derniers paiements », une frise par jour (« Aujourd'hui »,
@@ -17,12 +19,16 @@ class AccountPaymentsPanel extends StatelessWidget {
   final List<AccountPayment> payments;
   final DateTime today;
   final ValueChanged<AccountPayment> onOpen;
+  final Color Function(String? feeKey) feeColor;
+  final AccountFlash? flash;
 
   const AccountPaymentsPanel({
     super.key,
     required this.payments,
     required this.today,
     required this.onOpen,
+    required this.feeColor,
+    this.flash,
   });
 
   @override
@@ -35,18 +41,21 @@ class AccountPaymentsPanel extends StatelessWidget {
     }
     return CashierPanel(
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+        padding: const EdgeInsets.all(AppDimensions.finBillRowInset),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             EteeloSectionHead(
+              compact: true,
               icon: Icons.receipt_long_outlined,
+              tone: AppColors.bleuArdoise,
+              soft: AppColors.finFeesIconBlueSoft,
               title: l10n.finBillAccountPayments,
               subtitle: payments.isEmpty
                   ? null
                   : l10n.finBillAccountPaymentsHint(payments.length),
             ),
-            const Divider(height: AppSpacing.xl, color: AppColors.border),
+            const CashierSectionRule(),
             if (payments.isEmpty)
               Text(
                 l10n.finBillAccountNoPayments,
@@ -56,7 +65,7 @@ class AccountPaymentsPanel extends StatelessWidget {
               )
             else
               for (final day in days.entries) ...[
-                _dayHead(l10n, day.key),
+                _Rail(fromDot: true, child: _dayHead(l10n, day.key)),
                 for (final p in day.value)
                   _Rail(
                     child: Padding(
@@ -64,6 +73,9 @@ class AccountPaymentsPanel extends StatelessWidget {
                       child: AccountPaymentTile(
                         payment: p,
                         onOpen: () => onOpen(p),
+                        feeColor: feeColor,
+                        flash: flash?.ofPayment(p.id),
+                        flashTrigger: flash,
                       ),
                     ),
                   ),
@@ -90,7 +102,7 @@ class AccountPaymentsPanel extends StatelessWidget {
               shape: BoxShape.circle,
               border: Border.all(
                 color: isToday ? AppColors.terreCuite : AppColors.bleuArdoise,
-                width: AppDimensions.finBillAccountDayDot / 4,
+                width: AppDimensions.finBillAccountDayDot / 5,
               ),
             ),
           ),
@@ -100,7 +112,7 @@ class AccountPaymentsPanel extends StatelessWidget {
               isToday
                   ? l10n.finBillAccountToday
                   : AccountText.weekdayLong(day, l10n),
-              style: AppTypography.labelMedium.copyWith(
+              style: AppTypography.labelSmall.copyWith(
                 color: AppColors.financeInk,
                 fontWeight: FontWeight.w700,
               ),
@@ -117,20 +129,29 @@ class AccountPaymentsPanel extends StatelessWidget {
 class _Rail extends StatelessWidget {
   final Widget child;
 
-  const _Rail({required this.child});
+  /// La ligne du jour : le trait part du point, pas du haut.
+  final bool fromDot;
+
+  const _Rail({required this.child, this.fromDot = false});
 
   @override
   Widget build(BuildContext context) => Stack(
     children: [
-      const Positioned(
-        left: AppDimensions.finBillAccountDayDot / 2,
-        top: 0,
+      Positioned(
+        left: AppDimensions.finBillAccountDayDot / 2 - 1,
+        top: fromDot ? AppSpacing.md : 0,
         bottom: 0,
-        child: SizedBox(width: 1, child: ColoredBox(color: AppColors.border)),
+        child: const SizedBox(
+          width: 2,
+          child: ColoredBox(color: AppColors.finBillRail),
+        ),
       ),
       Padding(
-        padding: const EdgeInsetsDirectional.only(
-          start: AppDimensions.finBillAccountDayDot + AppSpacing.sm,
+        // La ligne du jour porte déjà son point, sur le trait.
+        padding: EdgeInsetsDirectional.only(
+          start: fromDot
+              ? 0
+              : AppDimensions.finBillAccountDayDot + AppSpacing.sm,
         ),
         child: child,
       ),

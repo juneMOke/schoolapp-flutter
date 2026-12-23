@@ -9,7 +9,7 @@ import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/class_view/schedule_panel.dart';
 
 /// La vue « Par classe » sous le bandeau : les frais et l'échéancier côte à
-/// côte dès 976 (empilés en dessous), puis la comparaison du cycle.
+/// côte dès 1080 (empilés en dessous), puis la comparaison du cycle.
 class FinFeesClassView extends StatefulWidget {
   final FeeScheduleData data;
   final FinFeesState state;
@@ -44,6 +44,10 @@ class _FinFeesClassViewState extends State<FinFeesClassView> {
   /// Le frais survolé (M2) : ses échéances restent vives, les autres pâlissent.
   String? _hovered;
 
+  void _hover(String? id) {
+    if (_hovered != id) setState(() => _hovered = id);
+  }
+
   @override
   Widget build(BuildContext context) {
     final data = widget.data;
@@ -61,9 +65,9 @@ class _FinFeesClassViewState extends State<FinFeesClassView> {
       onCreate: widget.onCreate,
       onEdit: widget.onEdit,
       onToggle: widget.onToggle,
-      onHover: (id) {
-        if (_hovered != id) setState(() => _hovered = id);
-      },
+      onHover: _hover,
+      hoveredFee: _hovered,
+      onFind: widget.onFind,
     );
     final schedule = SchedulePanel(
       data: data,
@@ -72,7 +76,9 @@ class _FinFeesClassViewState extends State<FinFeesClassView> {
       today: widget.today,
       hoveredFee: _hovered,
       onFilter: widget.onFilter,
-      onFind: (id, rank) => widget.onFind(id, rank),
+      highlight: widget.state.highlight,
+      onHover: _hover,
+      onFind: (id) => widget.onFind(id, null),
     );
     final compare = ComparePanel(
       data: data,
@@ -82,7 +88,7 @@ class _FinFeesClassViewState extends State<FinFeesClassView> {
     );
     return LayoutBuilder(
       builder: (context, c) {
-        final side = c.maxWidth >= AppBreakpoints.sideBySideMin;
+        final side = c.maxWidth >= AppBreakpoints.finFeesSideBySideMin;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -90,9 +96,9 @@ class _FinFeesClassViewState extends State<FinFeesClassView> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: feesPanel),
+                  Expanded(flex: 11, child: feesPanel),
                   const SizedBox(width: AppSpacing.lg),
-                  Expanded(child: schedule),
+                  Expanded(flex: 10, child: schedule),
                 ],
               )
             else ...[

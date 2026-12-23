@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_feedback.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -8,7 +10,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
 /// Le bandeau rouge d'un refus (R3) : il tremble à chaque essai (M5) et
 /// s'annonce aux lecteurs d'écran.
-class FeeEditorAlert extends StatelessWidget {
+class FeeEditorAlert extends StatefulWidget {
   final String message;
   final String? incident;
   final int attempt;
@@ -21,10 +23,40 @@ class FeeEditorAlert extends StatelessWidget {
   });
 
   @override
+  State<FeeEditorAlert> createState() => _FeeEditorAlertState();
+}
+
+class _FeeEditorAlertState extends State<FeeEditorAlert> {
+  @override
+  void initState() {
+    super.initState();
+    _reveal();
+  }
+
+  @override
+  void didUpdateWidget(FeeEditorAlert old) {
+    super.didUpdateWidget(old);
+    if (old.attempt != widget.attempt || old.message != widget.message) {
+      _reveal();
+    }
+  }
+
+  /// Le corps de la fenêtre défile : un refus sous le pli ne se verrait pas.
+  void _reveal() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    Scrollable.ensureVisible(
+      context,
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      duration: etDuration(context, AppMotion.standard),
+      curve: AppMotion.outCurve,
+    );
+  });
+
+  @override
   Widget build(BuildContext context) {
-    final incident = this.incident;
+    final incident = widget.incident;
     return EtShake(
-      attempt: attempt,
+      attempt: widget.attempt,
       child: Semantics(
         liveRegion: true,
         container: true,
@@ -49,7 +81,7 @@ class FeeEditorAlert extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      message,
+                      widget.message,
                       style: AppTypography.bodyMedium.copyWith(
                         color: AppColors.finFeesDueInk,
                         fontWeight: FontWeight.w500,

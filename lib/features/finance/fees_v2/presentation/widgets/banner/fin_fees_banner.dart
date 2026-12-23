@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_overtitle.dart';
-import 'package:school_app_flutter/core/components/banners/kuba_banner_tabs.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/bloc/fin_fees_state.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/banner/fin_fees_view_tabs.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le bandeau de l'écran : surtitre, titre, sous-titre, onglets « Par
@@ -45,77 +44,70 @@ class FinFeesBanner extends StatelessWidget {
           child: KubaBanner(
             stripe: false,
             goldFilet: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                KubaBannerOvertitle(l10n.finFeesOvertitle(yearName)),
-                const SizedBox(height: AppSpacing.tight),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.finFeesTitle,
-                    style: AppTypography.serifTitle.copyWith(
-                      color: AppColors.kubaBannerOn,
-                      fontSize: phone
-                          ? AppDimensions.finFeesBannerTitleCompact
-                          : AppDimensions.finFeesBannerTitle,
+            child: Padding(
+              padding: phone
+                  ? EdgeInsets.zero
+                  : const EdgeInsets.fromLTRB(
+                      AppDimensions.finFeesBannerInset,
+                      AppDimensions.finFeesBannerTop,
+                      AppDimensions.finFeesBannerInset,
+                      AppDimensions.finFeesBannerInsetV,
+                    ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  KubaBannerOvertitle(l10n.finFeesOvertitle(yearName)),
+                  const SizedBox(height: AppDimensions.finFeesPillPadV),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.finFeesTitle,
+                      style: AppTypography.serifTitle.copyWith(
+                        color: AppColors.kubaBannerOn,
+                        fontSize: phone
+                            ? AppDimensions.finFeesBannerTitleCompact
+                            : AppDimensions.finFeesBannerTitle,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  l10n.finFeesSubtitle,
-                  style: AppTextStyles.body.copyWith(
-                    color: AppColors.kubaBannerOnMuted,
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    l10n.finFeesSubtitle,
+                    style: AppTypography.finance.copyWith(
+                      color: AppColors.kubaBannerOnMuted,
+                    ),
                   ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: KubaBannerTabs<FinFeesView>(
-                    expand: phone,
-                    semanticsLabel: l10n.finFeesViewsA11y,
-                    selected: view,
-                    onSelected: onView,
-                    tabs: [
-                      KubaBannerTab(
-                        value: FinFeesView.byClass,
-                        label: l10n.finFeesViewByClass,
-                        icon: Icons.school_outlined,
-                      ),
-                      KubaBannerTab(
-                        value: FinFeesView.grid,
-                        label: l10n.finFeesViewGrid,
-                        icon: Icons.grid_view_rounded,
-                      ),
-                    ],
+                  const SizedBox(height: AppSpacing.md),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: FinFeesViewTabs(selected: view, onSelected: onView),
                   ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                if (wide)
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Expanded(
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: controls,
+                  const SizedBox(height: AppSpacing.lg),
+                  if (wide)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: controls,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: AppSpacing.lg),
-                      actions,
-                    ],
-                  )
-                else ...[
-                  controls,
-                  const SizedBox(height: AppSpacing.lg),
-                  actions,
+                        const SizedBox(width: AppSpacing.lg),
+                        actions,
+                      ],
+                    )
+                  else ...[
+                    controls,
+                    const SizedBox(height: AppSpacing.lg),
+                    actions,
+                  ],
+                  if (markers != null) ...[
+                    const SizedBox(height: AppSpacing.lg),
+                    markers,
+                  ],
                 ],
-                if (markers != null) ...[
-                  const SizedBox(height: AppSpacing.lg),
-                  markers,
-                ],
-              ],
+              ),
             ),
           ),
         );

@@ -1,8 +1,10 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/listing_tones.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_cycle_palette.dart';
@@ -31,43 +33,66 @@ class CashierTable extends StatelessWidget {
     this.flashTrigger,
   });
 
-  static const _widths = <double?>[
-    null,
-    AppDimensions.finBillColLevel,
-    AppDimensions.finBillColMoney,
-    AppDimensions.finBillColMoney,
-    AppDimensions.finBillColAction,
-  ];
+  /// Le nom et la classe se partagent la place que laissent les montants :
+  /// sur un grand écran, les colonnes s'écartent en proportion.
+  static List<double?> _widthsFor(double width) {
+    const fixed =
+        AppDimensions.finBillColPaid +
+        AppDimensions.finBillColLeft +
+        AppDimensions.finBillColEye +
+        2 * AppDimensions.finBillRowInset;
+    final free = max(width, AppDimensions.finBillTableMinWidth) - fixed;
+    return [
+      null,
+      free * (1 - AppDimensions.finBillNameShare),
+      AppDimensions.finBillColPaid,
+      AppDimensions.finBillColLeft,
+      AppDimensions.finBillColEye,
+    ];
+  }
+
+  static const _inset = EdgeInsets.symmetric(
+    horizontal: AppDimensions.finBillRowInset,
+    vertical: AppSpacing.md - AppSpacing.xs / 4,
+  );
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return EteeloColumnTable(
-      tone: ListingTones.financeTable,
-      minWidth: AppDimensions.finBillTableMinWidth,
-      widths: _widths,
-      headers: [
-        l10n.finBillColStudent,
-        l10n.finBillColLevel,
-        l10n.finBillColPaid,
-        l10n.finBillColRemaining,
-        '',
-      ],
-      endAligned: const {2, 3, 4},
-      rowCount: students.length,
-      row: (context, i) => _row(students[i]),
+    return LayoutBuilder(
+      builder: (context, box) => _table(l10n, _widthsFor(box.maxWidth)),
     );
   }
 
-  EteeloColumnTableRow _row(CashierStudent s) {
+  Widget _table(AppLocalizations l10n, List<double?> widths) =>
+      EteeloColumnTable(
+        tone: ListingTones.financeTable,
+        minWidth: AppDimensions.finBillTableMinWidth,
+        headerPadding: _inset,
+        flush: true,
+        widths: widths,
+        headers: [
+          l10n.finBillColStudent,
+          l10n.finBillColLevel,
+          l10n.finBillColPaid,
+          l10n.finBillColRemaining,
+          '',
+        ],
+        endAligned: const {2, 3, 4},
+        rowCount: students.length,
+        row: (context, i) => _row(students[i], widths),
+      );
+
+  EteeloColumnTableRow _row(CashierStudent s, List<double?> widths) {
     final name = CashierText.fullName(s);
     return EteeloColumnTableRow(
       hoverBackground: AppColors.rowHoverWarm,
       focusOutline: AppColors.orDoux,
       onTap: () => onOpen(s),
-      flash: s.studentId == flashId ? AppColors.rowHoverWarm : null,
+      flash: s.studentId == flashId ? AppColors.gestureInfoSoft : null,
       flashTrigger: s.studentId == flashId ? flashTrigger : null,
-      widths: _widths,
+      widths: widths,
+      padding: _inset,
       cells: [
         CashierIdentity(student: s, meta: s.matricule, query: query),
         _LevelCell(student: s),
@@ -99,7 +124,7 @@ class _LevelCell extends StatelessWidget {
             student.levelName ?? '—',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.bodyMedium.copyWith(
+            style: AppTypography.finance.copyWith(
               color: AppColors.financeBodyInk,
             ),
           ),

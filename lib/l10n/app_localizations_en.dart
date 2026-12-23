@@ -4456,6 +4456,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillAccountStatePartial => 'Part paid';
 
   @override
+  String finBillAccountAlreadyPaid(String amount) {
+    return '$amount already paid';
+  }
+
+  @override
+  String finBillAccountStatePartialOf(String amount) {
+    return 'Partly paid · $amount';
+  }
+
+  @override
+  String finBillAccountAnd(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
   String get finBillAccountStateToSettle => 'To settle';
 
   @override
@@ -4584,6 +4599,37 @@ class AppLocalizationsEn extends AppLocalizations {
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
+  }
+
+  @override
+  String finCollectAlreadyPaid(String amount) {
+    return '$amount already paid';
+  }
+
+  @override
+  String finCollectDoneSub(String amount, String number) {
+    return '$amount · receipt $number';
+  }
+
+  @override
+  String finCollectDoneReceipt(String number, String time) {
+    return 'Receipt $number · $time';
+  }
+
+  @override
+  String finCollectDonePending(String receipt, String time) {
+    return '$receipt · $time';
+  }
+
+  @override
+  String get finCollectBackToAccount => 'Back to the account';
+
+  @override
+  String get finCollectGivenOpen => 'Work out the change';
+
+  @override
+  String finCollectShortInstallment(int rank) {
+    return 'T$rank';
   }
 
   @override
@@ -6166,8 +6212,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finFeesMarkerDueDetail =>
-      'what an up-to-date pupil has already paid';
+  String get finFeesMarkerDueDetail => 'due from an up-to-date pupil';
 
   @override
   String get finFeesMarkerNext => 'Next instalment';
@@ -6246,6 +6291,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finFeesScheduleSubtitle => 'Tap an instalment to find its fee';
+
+  @override
+  String finFeesScheduleHover(String fee) {
+    return 'Hovering: “$fee”';
+  }
 
   @override
   String get finFeesFilterAll => 'All';
@@ -23844,6 +23894,102 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 day later',
     );
     return '$_temp0';
+  }
+
+  @override
+  String finReceiptConversionValue(String currency, String rate) {
+    return 'fees in $currency · 1 \$ = $rate FC';
+  }
+
+  @override
+  String get finReceiptPreviewTitle => 'Payment receipt';
+
+  @override
+  String get finReceiptOriginal => 'Original';
+
+  @override
+  String get finReceiptDuplicate => 'Duplicate';
+
+  @override
+  String finReceiptNumberOf(String number, String name) {
+    return 'No. $number · $name';
+  }
+
+  @override
+  String get finReceiptFormat => 'Format';
+
+  @override
+  String get finReceiptTicket => '80 mm ticket';
+
+  @override
+  String get finReceiptTicketHint => 'till printer';
+
+  @override
+  String get finReceiptSheet => 'A4 page';
+
+  @override
+  String get finReceiptSheetHint => 'office printer';
+
+  @override
+  String get finReceiptCopiesParent => 'parent';
+
+  @override
+  String get finReceiptCopiesSame => 'identical';
+
+  @override
+  String get finReceiptContent => 'Content';
+
+  @override
+  String get finReceiptBalance => 'Left to pay';
+
+  @override
+  String get finReceiptBalanceHint => 'per fee, after this payment';
+
+  @override
+  String get finReceiptHistory => 'Latest payments';
+
+  @override
+  String get finReceiptHistoryHint => 'the student\'s, this year';
+
+  @override
+  String get finReceiptNoteOriginal =>
+      'Never printed: this print will be the **original**. Later ones will be marked DUPLICATE.';
+
+  @override
+  String get finReceiptNoteDuplicate =>
+      'Already printed: this print will be marked **DUPLICATE**.';
+
+  @override
+  String get finReceiptZoomIn => 'Zoom in';
+
+  @override
+  String get finReceiptZoomOut => 'Zoom out';
+
+  @override
+  String finReceiptZoomValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get finReceiptZoomFit => 'Fit';
+
+  @override
+  String get finReceiptDownload => 'Download PDF';
+
+  @override
+  String finReceiptDownloaded(String file) {
+    return 'PDF saved: $file';
+  }
+
+  @override
+  String get finReceiptPrinting => 'Printing…';
+
+  @override
+  String get finReceiptOptions => 'Options';
+
+  @override
+  String finReceiptPaperA11y(String number) {
+    return 'Ticket preview $number';
   }
 
   @override

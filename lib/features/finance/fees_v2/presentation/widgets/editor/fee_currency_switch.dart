@@ -3,10 +3,10 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_type.dart';
 
 /// « $ · dollars » / « FC · francs » : deux boutons, le choix en bleu
-/// profond plein (une seule devise par frais, A6).
+/// ardoise plein (une seule devise par frais, A6).
 class FeeCurrencySwitch extends StatelessWidget {
   final String label;
   final String value;
@@ -26,20 +26,15 @@ class FeeCurrencySwitch extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: AppTypography.labelFormMedium.copyWith(
-            color: AppColors.financeInk,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
+        Text(label, style: FinFeesType.strong),
+        const SizedBox(height: AppDimensions.finFeesPillPadV),
         Semantics(
           container: true,
           label: label,
           child: Row(
             children: [
               for (final (i, (code, text)) in options.indexed) ...[
-                if (i > 0) const SizedBox(width: AppSpacing.sm),
+                if (i > 0) const SizedBox(width: AppSpacing.tight),
                 Expanded(child: _choice(code, text)),
               ],
             ],
@@ -57,14 +52,16 @@ class FeeCurrencySwitch extends StatelessWidget {
       child: OutlinedButton(
         onPressed: on ? () {} : () => onChanged(code),
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size(0, AppDimensions.minTouchTarget),
-          backgroundColor: on ? AppColors.bleuProfond : AppColors.surfaceRaised,
+          minimumSize: const Size(0, AppDimensions.finFeesEditorSwitch),
+          backgroundColor: on ? AppColors.bleuArdoise : AppColors.surfaceRaised,
           foregroundColor: on ? AppColors.kubaBannerOn : AppColors.financeInk,
           side: BorderSide(
-            color: on ? AppColors.bleuProfond : AppColors.border,
+            color: on ? AppColors.bleuArdoise : AppColors.border,
           ),
+          tapTargetSize: MaterialTapTargetSize.padded,
+          visualDensity: VisualDensity.standard,
           shape: const RoundedRectangleBorder(borderRadius: AppRadius.brMd),
-          textStyle: AppTypography.labelLarge.copyWith(
+          textStyle: FinFeesType.strong.copyWith(
             fontWeight: on ? FontWeight.w700 : FontWeight.w500,
           ),
         ),

@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_cycle_palette.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_schedule_data.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/rules/fee_schedule_rules.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_text.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_tone.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_type.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/fin_fees_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Comparer les classes · {cycle} » (R9) : le total de chaque frais par
@@ -40,59 +40,67 @@ class ComparePanel extends StatelessWidget {
         if (levels.any((l) => i.appliesTo(l.id))) i,
     ];
     final current = levels.indexWhere((l) => l.id == levelId);
-    final cycleTone = cycleColorForCode(cycle.group.code);
     final head = AppTypography.labelMedium.copyWith(
       color: AppColors.insOcre,
       fontWeight: FontWeight.w700,
     );
-    const body = TextStyle(
-      fontFamily: 'Inter',
-      fontSize: AppDimensions.finFeesTableText,
-      color: AppColors.financeInk,
-      fontFeatures: [FontFeature.tabularFigures()],
-    );
     Widget cell(String text, {TextStyle? style, bool right = true}) => Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.md,
+        horizontal: AppDimensions.finFeesMarkerGap,
       ),
       child: Text(
         text,
         textAlign: right ? TextAlign.right : TextAlign.left,
-        style: style ?? body,
+        style: style ?? _body,
       ),
     );
-    TableRow row(List<Widget> cells, {Color? color}) => TableRow(
-      decoration: BoxDecoration(
-        color: color,
-        border: const Border(bottom: BorderSide(color: AppColors.border)),
-      ),
+    TableRow row(List<Widget> cells, {bool total = false}) => TableRow(
+      decoration: total
+          ? null
+          : const BoxDecoration(
+              border: Border(bottom: BorderSide(color: AppColors.finBillLine)),
+            ),
       children: [
         for (final (i, c) in cells.indexed)
-          i == current + 1
-              ? ColoredBox(
-                  color: cycleTone.withValues(
-                    alpha: AppDimensions.finFeesCycleWashAlpha,
-                  ),
-                  child: c,
-                )
-              : c,
+          _Cell(
+            tint: i != current + 1
+                ? null
+                : total
+                ? AppDimensions.finFeesCompareTotalTint
+                : AppDimensions.finFeesCompareTint,
+            // Toute la colonne d'une classe l'affiche ; l'en-tête le dit aux
+            // lecteurs d'écran.
+            onTap: i == 0 || i == current + 1
+                ? null
+                : () => onLevel(levels[i - 1].id),
+            child: c,
+          ),
       ],
     );
-    final table = Table(
+    Table table({required bool folded}) => Table(
       defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-      defaultColumnWidth: const IntrinsicColumnWidth(),
-      columnWidths: const {0: IntrinsicColumnWidth(flex: 1)},
+      // Sans part imposée, la place en trop se répartit entre les colonnes ;
+      // [folded] : les classes se partagent la largeur, le total se replie.
+      defaultColumnWidth: folded
+          ? const FlexColumnWidth()
+          : const IntrinsicColumnWidth(),
+      columnWidths: folded
+          ? const {0: FlexColumnWidth(AppDimensions.finFeesFirstColumnShare)}
+          : null,
       children: [
         TableRow(
-          decoration: const BoxDecoration(color: AppColors.finFeesTableHead),
+          decoration: const BoxDecoration(
+            color: AppColors.finFeesTableHead,
+            border: Border(
+              bottom: BorderSide(color: AppColors.finFeesTotalBorder),
+            ),
+          ),
           children: [
             cell(l10n.finFeesCompareFee, style: head, right: false),
             for (final (i, l) in levels.indexed)
               _LevelHead(
                 name: l.name,
                 current: i == current,
-                tone: cycleTone,
                 style: head,
                 onTap: () => onLevel(l.id),
               ),
@@ -101,7 +109,9 @@ class ComparePanel extends StatelessWidget {
         for (final item in items)
           row([
             Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.finFeesMarkerGap,
+              ),
               child: Row(
                 children: [
                   Container(
@@ -109,16 +119,19 @@ class ComparePanel extends StatelessWidget {
                     height: AppDimensions.finFeesFeeDot,
                     decoration: BoxDecoration(
                       color: FinFeesTone.ofFee(data, item.id),
-                      borderRadius: AppRadius.brSm,
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(AppDimensions.finFeesFeeDotRadius),
+                      ),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
-                  Flexible(child: Text(item.name, style: body)),
+                  Flexible(child: Text(item.name, style: _body)),
                 ],
               ),
             ),
-            for (final l in levels)
+            for (final (i, l) in levels.indexed)
               cell(
+                style: i == current ? FinFeesType.amount : null,
                 item.appliesTo(l.id)
                     ? FinFeesText.money(
                         ClassFee(item, item.installmentsOf(l.id)).total,
@@ -129,66 +142,105 @@ class ComparePanel extends StatelessWidget {
         row([
           cell(
             l10n.finFeesCompareTotal,
-            style: body.copyWith(fontWeight: FontWeight.w700),
+            style: FinFeesType.amount,
             right: false,
           ),
           for (final l in levels)
-            cell(
-              FinFeesText.bag(_total(l.id)),
-              style: body.copyWith(fontWeight: FontWeight.w700),
-            ),
-        ]),
+            cell(FinFeesText.bag(_total(l.id)), style: FinFeesType.amount),
+        ], total: true),
       ],
     );
-    return ResultsPanel(
-      icon: Icons.grid_view_rounded,
-      tone: AppColors.bleuArdoise,
-      toneSoft: AppColors.bleuArdoiseSoft,
+    return FinFeesPanel(
+      icon: Icons.grid_view_outlined,
       title: l10n.finFeesCompareTitle(cycle.group.name),
       subtitle: l10n.finFeesCompareSubtitle,
       child: LayoutBuilder(
-        builder: (context, c) => SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minWidth: c.maxWidth),
-            child: table,
-          ),
-        ),
+        builder: (context, c) {
+          final columns = levels.length + AppDimensions.finFeesFirstColumnShare;
+          final unit = c.maxWidth / MediaQuery.textScalerOf(context).scale(1);
+          if (unit < columns * AppDimensions.finFeesCompareColumn &&
+              unit >= columns * AppDimensions.finFeesCompareColumnMin) {
+            return table(folded: true);
+          }
+          return SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minWidth: c.maxWidth),
+              child: table(folded: false),
+            ),
+          );
+        },
       ),
     );
   }
+
+  static final _body = FinFeesType.amount.copyWith(fontWeight: FontWeight.w400);
 
   MoneyBag _total(String levelId) =>
       FeeScheduleRules.total(FeeScheduleRules.classFees(data.items, levelId));
 }
 
+/// Une case : 35 de haut, teintée pour la classe affichée.
+class _Cell extends StatelessWidget {
+  final double? tint;
+  final VoidCallback? onTap;
+  final Widget child;
+
+  const _Cell({required this.tint, required this.onTap, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final tint = this.tint;
+    return InkWell(
+      onTap: onTap,
+      excludeFromSemantics: true,
+      canRequestFocus: false,
+      child: Container(
+        constraints: BoxConstraints(
+          minHeight: pointerTarget(context, AppDimensions.finFeesCompareRow),
+        ),
+        alignment: AlignmentDirectional.center,
+        color: tint == null
+            ? null
+            : AppColors.bleuArdoise.withValues(alpha: tint),
+        child: SizedBox(width: double.infinity, child: child),
+      ),
+    );
+  }
+}
+
+/// La tête d'une colonne : bleu ardoise pour la classe affichée.
 class _LevelHead extends StatelessWidget {
   final String name;
   final bool current;
-  final Color tone;
   final TextStyle style;
   final VoidCallback onTap;
 
   const _LevelHead({
     required this.name,
     required this.current,
-    required this.tone,
     required this.style,
     required this.onTap,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: current ? tone : Colors.transparent,
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: current,
+    child: Material(
+      color: current
+          ? AppColors.bleuArdoise
+          : AppColors.surfaceRaised.withValues(alpha: 0),
       child: InkWell(
         onTap: current ? null : onTap,
         child: Container(
-          constraints: const BoxConstraints(
-            minHeight: AppDimensions.minTouchTarget,
+          constraints: BoxConstraints(
+            minHeight: pointerTarget(context, AppDimensions.finFeesCompareHead),
           ),
           alignment: Alignment.centerRight,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppDimensions.finFeesMarkerGap,
+          ),
           child: Text(
             name,
             textAlign: TextAlign.right,
@@ -198,6 +250,6 @@ class _LevelHead extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

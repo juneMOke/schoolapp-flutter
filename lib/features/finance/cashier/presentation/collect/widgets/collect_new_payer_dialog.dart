@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_card_dialog.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_phone_input.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Nouveau payeur » (R8) : Nom *, Post-nom, Prénom *, Téléphone *, lien.
 /// Il ne crée pas de tuteur : il est imprimé sur le reçu, c'est tout.
 Future<CollectPayer?> showCollectNewPayerDialog(BuildContext context) =>
-    EteeloCardDialog.show<CollectPayer>(context, const _NewPayerDialog());
+    showCollectPopin<CollectPayer>(context, const _NewPayerDialog());
 
 class _NewPayerDialog extends StatefulWidget {
   const _NewPayerDialog();
@@ -67,61 +67,62 @@ class _NewPayerDialogState extends State<_NewPayerDialog> {
     ];
     void refresh(_) => setState(() {});
     const gap = SizedBox(height: AppSpacing.md);
-    return EteeloCardDialog(
-      eyebrow: l10n.finCollectStep2Title,
+    return CollectPopin(
+      overtitle: l10n.finCollectStep2Title,
       title: l10n.finCollectNewPayer,
       onSubmit: _valid ? _save : null,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          EteeloTextInput(
-            controller: _last,
-            label: l10n.finCollectPayerLastName,
-            required: true,
-            autofocus: true,
-            onChanged: refresh,
-          ),
-          gap,
-          EteeloTextInput(
-            controller: _middle,
-            label: l10n.finCollectPayerMiddleName,
-          ),
-          gap,
-          EteeloTextInput(
-            controller: _first,
-            label: l10n.finCollectPayerFirstName,
-            required: true,
-            onChanged: refresh,
-          ),
-          gap,
-          EteeloPhoneInput(
-            controller: _phone,
-            label: l10n.finCollectPayerPhone,
-            required: true,
-            onChanged: refresh,
-          ),
-          gap,
-          EteeloSelectInput<String>(
-            label: l10n.finCollectPayerLink,
-            value: _link,
-            items: [
-              for (final (v, label) in links)
-                EteeloSelectItem(value: v, label: label),
-            ],
-            onChanged: (v) => setState(() => _link = v),
-          ),
-        ],
+      body: CollectPopinCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            EteeloTextInput(
+              controller: _last,
+              label: l10n.finCollectPayerLastName,
+              required: true,
+              autofocus: true,
+              onChanged: refresh,
+            ),
+            gap,
+            EteeloTextInput(
+              controller: _middle,
+              label: l10n.finCollectPayerMiddleName,
+            ),
+            gap,
+            EteeloTextInput(
+              controller: _first,
+              label: l10n.finCollectPayerFirstName,
+              required: true,
+              onChanged: refresh,
+            ),
+            gap,
+            EteeloPhoneInput(
+              controller: _phone,
+              label: l10n.finCollectPayerPhone,
+              required: true,
+              onChanged: refresh,
+            ),
+            gap,
+            EteeloSelectInput<String>(
+              label: l10n.finCollectPayerLink,
+              value: _link,
+              items: [
+                for (final (v, label) in links)
+                  EteeloSelectItem(value: v, label: label),
+              ],
+              onChanged: (v) => setState(() => _link = v),
+            ),
+          ],
+        ),
       ),
       actions: [
-        EteeloButton.secondary(
+        CollectButton(
           label: l10n.cancel,
-          fullWidth: false,
+          tone: CollectButtonTone.outline,
           onPressed: () => Navigator.of(context).pop(),
         ),
-        EteeloButton.primary(
+        CollectButton(
           label: l10n.finCollectPayerSave,
-          fullWidth: false,
           onPressed: _valid ? _save : null,
         ),
       ],

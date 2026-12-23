@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_refund_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/bloc/cashier_account_state.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_flash.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_tones.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_banner.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_breadcrumb.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_fees_panel.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_payments_panel.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_refund_panel.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_states.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_status_panel.dart';
 
@@ -44,11 +45,15 @@ class CashierAccountBody extends StatelessWidget {
   final DateTime today;
   final AccountActions actions;
 
+  /// Ce qui vient de changer, à faire clignoter ; `null` : rien.
+  final AccountFlash? flash;
+
   const CashierAccountBody({
     super.key,
     required this.state,
     required this.today,
     required this.actions,
+    this.flash,
   });
 
   @override
@@ -71,7 +76,6 @@ class CashierAccountBody extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           crumb,
-          const SizedBox(height: AppSpacing.md),
           if (state.status == CashierAccountStatus.failure)
             AccountErrorState(
               failure: state.failure,
@@ -84,7 +88,7 @@ class CashierAccountBody extends StatelessWidget {
       );
     }
     final keys = [for (final f in account.fees) f.key];
-    Color feeColor(String key) => AccountTones.fee(keys.indexOf(key));
+    Color feeColor(String? key) => AccountTones.of(keys, key);
     final blocks = <Widget>[
       AccountBanner(
         account: account,
@@ -104,23 +108,26 @@ class CashierAccountBody extends StatelessWidget {
       ),
       if (account.refundsDue.withoutZeros.isNotEmpty)
         AccountRefundPanel(refundsDue: account.refundsDue),
+      // Recette du 23/12 : les derniers paiements d'abord, puis les frais.
+      AccountPaymentsPanel(
+        payments: account.payments,
+        today: today,
+        feeColor: feeColor,
+        onOpen: actions.openPayment,
+        flash: flash,
+      ),
       AccountFeesPanel(
         fees: account.fees,
         today: today,
         feeColor: feeColor,
         onOpenFee: actions.openFee,
-      ),
-      AccountPaymentsPanel(
-        payments: account.payments,
-        today: today,
-        onOpen: actions.openPayment,
+        flash: flash,
       ),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         crumb,
-        const SizedBox(height: AppSpacing.md),
         for (var i = 0; i < blocks.length; i++) ...[
           if (i > 0) const SizedBox(height: AppSpacing.md),
           blocks[i],

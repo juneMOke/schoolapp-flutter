@@ -61,7 +61,10 @@ class FinFeesCubit extends Cubit<FinFeesState> {
     emit(data == null ? next : _placed(next, data));
   }
 
-  void setView(FinFeesView view) => emit(state.copyWith(view: view));
+  /// Changer de vue, de cycle ou de classe oublie l'élément mis en avant :
+  /// la vue qui réapparaît n'a pas à y défiler de nouveau.
+  void setView(FinFeesView view) =>
+      emit(state.copyWith(view: view, clearHighlight: true));
 
   /// Changer de cycle prend sa première classe.
   void selectCycle(String cycleId) {
@@ -74,6 +77,7 @@ class FinFeesCubit extends Cubit<FinFeesState> {
         cycleId: cycleId,
         clearLevel: true,
         levelId: cycle.levels.firstOrNull?.id,
+        clearHighlight: true,
       ),
     );
   }
@@ -82,7 +86,13 @@ class FinFeesCubit extends Cubit<FinFeesState> {
     final data = state.data;
     final cycle = data?.cycleOfLevel(levelId);
     if (cycle == null) return;
-    emit(state.copyWith(cycleId: cycle.group.id, levelId: levelId));
+    emit(
+      state.copyWith(
+        cycleId: cycle.group.id,
+        levelId: levelId,
+        clearHighlight: true,
+      ),
+    );
   }
 
   /// Une classe de la comparaison ou de la grille : la vue par classe.
@@ -99,14 +109,16 @@ class FinFeesCubit extends Cubit<FinFeesState> {
     emit(state.copyWith(collapsed: next));
   }
 
-  /// Met en avant un frais (ou une de ses échéances) : il se déplie, la page
-  /// y défile et il reçoit le halo (M3, I2, I8).
-  void highlight(String feeItemId, {int? rank}) {
+  /// Met en avant la carte d'un frais, ou l'échéance [rank] dans
+  /// l'échéancier : la page y défile et l'élément reçoit le halo (M3, I2,
+  /// I8). Le frais se déplie ; un filtre qui cacherait l'échéance s'ouvre.
+  void highlight(String feeItemId, {int? rank, String? levelId}) {
     final open = {...state.collapsed}..remove(feeItemId);
     emit(
       state.copyWith(
         collapsed: open,
-        highlight: FinFeesHighlight(feeItemId, rank, ++_seq),
+        filter: rank == null ? null : ScheduleFilter.all,
+        highlight: FinFeesHighlight(feeItemId, rank, ++_seq, levelId),
       ),
     );
   }

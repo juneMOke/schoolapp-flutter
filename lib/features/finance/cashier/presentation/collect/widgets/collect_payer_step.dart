@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -13,7 +15,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Qui paie ? » (R8) : aucun payeur, un payeur connu (tuteur, personnes
 /// ayant déjà payé) ou « Nouveau payeur ».
-class CollectPayerStep extends StatelessWidget {
+class CollectPayerStep extends StatefulWidget {
   final CollectPayer? payer;
   final List<CollectPayer> known;
   final ValueChanged<CollectPayer?> onChanged;
@@ -32,24 +34,38 @@ class CollectPayerStep extends StatelessWidget {
   );
 
   @override
+  State<CollectPayerStep> createState() => _CollectPayerStepState();
+}
+
+class _CollectPayerStepState extends State<CollectPayerStep> {
+  bool _open = false;
+
+  void _setOpen(bool open) {
+    if (mounted) setState(() => _open = open);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final current = payer;
+    final current = widget.payer;
     return PopupMenuButton<Object>(
+      onOpened: () => _setOpen(true),
+      onCanceled: () => _setOpen(false),
       tooltip: l10n.finCollectStep2Title,
       position: PopupMenuPosition.under,
       constraints: const BoxConstraints(
         minWidth: AppDimensions.finCollectPayerMenuMin,
       ),
       onSelected: (choice) async {
-        if (choice is CollectPayer) return onChanged(choice);
-        if (choice == _none) return onChanged(null);
+        _setOpen(false);
+        if (choice is CollectPayer) return widget.onChanged(choice);
+        if (choice == _none) return widget.onChanged(null);
         final created = await showCollectNewPayerDialog(context);
-        if (created != null) onChanged(created);
+        if (created != null) widget.onChanged(created);
       },
       itemBuilder: (_) => [
         PopupMenuItem(value: _none, child: Text(l10n.finCollectNoPayer)),
-        for (final p in known)
+        for (final p in widget.known)
           PopupMenuItem(
             value: p,
             child: _PayerTile(payer: p),
@@ -65,7 +81,8 @@ class CollectPayerStep extends StatelessWidget {
           ),
         ),
       ],
-      child: Container(
+      child: AnimatedContainer(
+        duration: etDuration(context, AppMotion.fast),
         constraints: const BoxConstraints(
           minHeight: AppDimensions.minTouchTarget + AppSpacing.sm,
         ),
@@ -74,9 +91,11 @@ class CollectPayerStep extends StatelessWidget {
           vertical: AppSpacing.sm,
         ),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: AppColors.surfaceRaised,
           borderRadius: AppRadius.brMd,
-          border: Border.all(color: AppColors.border),
+          border: Border.all(
+            color: _open ? AppColors.orDoux : AppColors.finCollectFieldBorder,
+          ),
         ),
         child: Row(
           children: [
@@ -86,18 +105,18 @@ class CollectPayerStep extends StatelessWidget {
                       children: [
                         const CircleAvatar(
                           radius: AppDimensions.finCollectPayerAvatar / 2,
-                          backgroundColor: AppColors.surfaceAlt,
+                          backgroundColor: AppColors.finCollectSwitch,
                           child: Icon(
                             Icons.person_outline,
-                            color: AppColors.textMuted,
+                            color: AppColors.finCollectIdleInk,
                           ),
                         ),
                         const SizedBox(width: AppSpacing.md),
                         Flexible(
                           child: Text(
                             l10n.finCollectNoPayer,
-                            style: AppTypography.bodyMedium.copyWith(
-                              color: AppColors.textMuted,
+                            style: AppTypography.titleSmall.copyWith(
+                              color: AppColors.finCollectIdleInk,
                             ),
                           ),
                         ),
@@ -105,7 +124,14 @@ class CollectPayerStep extends StatelessWidget {
                     )
                   : _PayerTile(payer: current),
             ),
-            const Icon(Icons.expand_more, color: AppColors.textSecondary),
+            AnimatedRotation(
+              turns: _open ? 0.5 : 0,
+              duration: etDuration(context, AppMotion.medium),
+              child: const Icon(
+                Icons.expand_more,
+                color: AppColors.textSecondary,
+              ),
+            ),
           ],
         ),
       ),

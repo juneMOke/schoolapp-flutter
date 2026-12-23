@@ -91,7 +91,12 @@ class _FinFeesViewState extends State<_FinFeesView> {
     });
     if (!result.deleted) {
       final id = result.outcome.feeItemId;
-      if (id != null) context.read<FinFeesCubit>().highlight(id);
+      if (id != null) {
+        context.read<FinFeesCubit>().highlight(
+          id,
+          levelId: request.levelId ?? request.levelIds.firstOrNull,
+        );
+      }
     }
   }
 

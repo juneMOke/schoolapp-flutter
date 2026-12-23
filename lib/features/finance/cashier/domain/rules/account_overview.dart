@@ -92,7 +92,7 @@ class AccountOverview {
       final c = currencies.single;
       final total = cost.amountIn(c)?.amountInCents ?? 0;
       if (total == 0) return null;
-      return (paid.amountIn(c)?.amountInCents ?? 0) * 100 ~/ total;
+      return _percent(paid.amountIn(c)?.amountInCents ?? 0, total);
     }
     if (usdToCdf == null || usdToCdf.rateMicros <= 0) return null;
     int inUsd(MoneyBag bag) {
@@ -106,6 +106,14 @@ class AccountOverview {
     }
 
     final total = inUsd(cost);
-    return total == 0 ? null : inUsd(paid) * 100 ~/ total;
+    return total == 0 ? null : _percent(inUsd(paid), total);
+  }
+
+  /// Arrondi, sans jamais dire 100 % tant qu'il reste à payer, ni 0 % dès
+  /// qu'un versement est entré.
+  static int _percent(int paid, int total) {
+    if (paid >= total) return 100;
+    if (paid <= 0) return 0;
+    return (paid * 100 / total).round().clamp(1, 99);
   }
 }

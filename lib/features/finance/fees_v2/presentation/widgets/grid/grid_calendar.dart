@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_
 import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_schedule_data.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_text.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_tone.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/helpers/fin_fees_type.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une échéance du calendrier d'un cycle : un frais, son rang, sa date.
@@ -84,10 +85,7 @@ class _GridCalendarState extends State<GridCalendar> {
                 Expanded(
                   child: Text(
                     l10n.finFeesGridCalendar(slots.length),
-                    style: AppTypography.labelLarge.copyWith(
-                      color: AppColors.bleuProfond,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: FinFeesType.strong,
                   ),
                 ),
                 AnimatedRotation(
@@ -95,6 +93,7 @@ class _GridCalendarState extends State<GridCalendar> {
                   duration: etDuration(context, AppMotion.chevronTurn),
                   child: const Icon(
                     Icons.keyboard_arrow_down_rounded,
+                    size: AppDimensions.finFeesChevron,
                     color: AppColors.textSecondary,
                   ),
                 ),
@@ -145,7 +144,9 @@ class _GridCalendarState extends State<GridCalendar> {
           height: AppDimensions.finFeesFeeDot,
           decoration: BoxDecoration(
             color: FinFeesTone.ofFee(widget.data, s.item.id),
-            borderRadius: AppRadius.brSm,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(AppDimensions.finFeesFeeDotRadius),
+            ),
           ),
         ),
         const SizedBox(width: AppSpacing.xs),

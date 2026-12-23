@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -15,6 +16,7 @@ import 'package:school_app_flutter/features/finance/presentation/bloc/finance/pa
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/ticket_print_status_cubit.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/domain/receipt_sheet_model.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/bloc/receipt_presence_cubit.dart';
+import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/show_receipt_sheet.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -200,7 +202,9 @@ void main() {
       ),
     );
     expect(find.text('Rendu de monnaie'), findsOneWidget);
-    expect(find.text('Répartition par frais · francs'), findsOneWidget);
+    // Une seule carte (maquette) : la devise se lit sur chaque montant.
+    expect(find.text('Répartition par frais'), findsOneWidget);
+    expect(find.textContaining('frais en francs · 1'), findsOneWidget);
     // Le taux inverse du tender (A2) se lit « 1 $ = 2 850 FC ».
     expect(find.textContaining(FinDashLabels.rate(2850)), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -262,6 +266,77 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pump(tester, size: const Size(360, 740));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('cibles de 48 dp', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pump(tester, size: const Size(360, 740));
+    await tester.ensureVisible(find.text('Annuler le versement'));
+    await tester.tap(find.text('Annuler le versement'));
+    await tester.pumpAndSettle();
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    handle.dispose();
+  });
+
+  testWidgets('ouverte pour de vrai : au-dessus de l app, et elle rend '
+      '« annulé » à son appelant', (tester) async {
+    final receipt = _Receipt();
+    final printed = _Printed();
+    when(() => receipt.state).thenReturn(const PaymentReceiptState());
+    when(() => receipt.load(any())).thenAnswer((_) async {});
+    when(() => receipt.close()).thenAnswer((_) async {});
+    when(() => printed.state).thenReturn(const TicketPrintStatusState());
+    when(() => printed.load(any())).thenAnswer((_) async {});
+    when(() => printed.close()).thenAnswer((_) async {});
+    when(() => correction.close()).thenAnswer((_) async {});
+    when(() => presence.check(any())).thenAnswer((_) async {});
+    when(() => presence.close()).thenAnswer((_) async {});
+    final states = StreamController<PaymentCorrectionState>();
+    addTearDown(states.close);
+    whenListen(
+      correction,
+      states.stream,
+      initialState: const PaymentCorrectionState(),
+    );
+    final getIt = GetIt.instance;
+    getIt
+      ..registerFactory<PaymentReceiptCubit>(() => receipt)
+      ..registerFactory<TicketPrintStatusCubit>(() => printed)
+      ..registerFactory<PaymentCorrectionCubit>(() => correction)
+      ..registerFactory<ReceiptPresenceCubit>(() => presence);
+    addTearDown(getIt.reset);
+    ReceiptSheetResult? result;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('fr'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        // Un navigateur de coque, comme celui de la barre latérale.
+        home: Navigator(
+          onGenerateRoute: (_) => MaterialPageRoute<void>(
+            builder: (context) => TextButton(
+              onPressed: () async =>
+                  result = await showReceiptSheet(context, model: _model),
+              child: const Text('go'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(find.text('Minerval'), findsOneWidget);
+    states.add(
+      const PaymentCorrectionState(
+        phase: PaymentCorrectionPhase.succeeded,
+        outcome: PaymentCorrectionOutcome(correctionId: 'c1'),
+      ),
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Minerval'), findsNothing);
+    expect(result?.cancelled, isTrue);
   });
 
   group('mouvement (pas de 16 ms)', () {

@@ -9,9 +9,15 @@ abstract final class AccountTones {
   static const _fees = [
     AppColors.vertSavane,
     AppColors.bleuArdoise,
-    AppColors.insOcre,
-    AppColors.bleuArdoiseLight,
+    AppColors.orDoux,
+    AppColors.finBillActivities,
   ];
+
+  /// La couleur du frais [key] parmi ceux de l'élève ; gris hors du compte.
+  static Color of(List<String> keys, String? key) {
+    final i = key == null ? -1 : keys.indexOf(key);
+    return i < 0 ? AppColors.textMuted : fee(i);
+  }
 
   static Color fee(int index) => _fees[index % _fees.length];
 
@@ -19,11 +25,11 @@ abstract final class AccountTones {
   static (Color ink, Color soft) installment(InstallmentStatus state) =>
       switch (state) {
         InstallmentStatus.paid => (
-          AppColors.feeStatusPaid,
-          AppColors.feeStatusPaidSoft,
+          AppColors.financePaidInk,
+          AppColors.finDashFeePaidFill,
         ),
         InstallmentStatus.partial => (
-          AppColors.feeStatusPartial,
+          AppColors.finDashFeePartialInk,
           AppColors.feeStatusPartialSoft,
         ),
         InstallmentStatus.toSettle => (
@@ -32,7 +38,7 @@ abstract final class AccountTones {
         ),
         InstallmentStatus.upcoming => (
           AppColors.textSecondary,
-          AppColors.surfaceAlt,
+          AppColors.finBillUpcomingWash,
         ),
       };
 }

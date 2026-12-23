@@ -49,13 +49,13 @@ class CashierHero extends StatelessWidget {
                 color: AppColors.kubaBannerOn,
                 fontSize: phone
                     ? AppDimensions.feBannerTitleCompact
-                    : AppDimensions.feBannerTitle,
+                    : AppDimensions.finBillHeroTitle,
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
               l10n.finBillSubtitle,
-              style: AppTypography.bodyMedium.copyWith(
+              style: AppTypography.finance.copyWith(
                 color: AppColors.kubaBannerOnMuted,
               ),
             ),
@@ -67,29 +67,35 @@ class CashierHero extends StatelessWidget {
           child: KubaBanner(
             stripe: false,
             goldFilet: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (wide)
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(child: head),
-                      const SizedBox(width: AppSpacing.lg),
-                      today,
-                    ],
-                  )
-                else ...[
-                  head,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: wide ? AppDimensions.finBillHeroInset : 0,
+                vertical: wide ? AppSpacing.xs : 0,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (wide)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: head),
+                        const SizedBox(width: AppSpacing.lg),
+                        today,
+                      ],
+                    )
+                  else ...[
+                    head,
+                    const SizedBox(height: AppSpacing.md),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: today,
+                    ),
+                  ],
                   const SizedBox(height: AppSpacing.md),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: today,
-                  ),
+                  fields,
                 ],
-                const SizedBox(height: AppSpacing.lg),
-                fields,
-              ],
+              ),
             ),
           ),
         );
