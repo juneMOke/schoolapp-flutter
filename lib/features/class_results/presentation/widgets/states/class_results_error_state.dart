@@ -52,6 +52,7 @@ class ClassResultsErrorState extends StatelessWidget {
       onRetry: onRetry,
       onReconnect: onReconnect,
       onContactAdmin: onContactAdmin,
+      forbiddenMessage: l10n.rcvForbidden,
     );
   }
 }

@@ -37744,6 +37744,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rcvForbidden =>
+      'Your account cannot see the results of this class. Ask the management if you need them.';
+
+  @override
   String get rcvNoTeacher => 'No teacher assigned';
 
   @override

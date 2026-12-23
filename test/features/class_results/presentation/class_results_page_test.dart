@@ -256,6 +256,7 @@ void main() {
     ).thenAnswer((_) async => const Left(UnauthorizedFailure()));
     await h.pump(tester, query: opening);
     expect(find.text('Réessayer'), findsNothing);
+    expect(find.textContaining('résultats de cette classe'), findsOneWidget);
     expect(find.text("Contacter l'administrateur"), findsOneWidget);
   });
 

@@ -140,13 +140,15 @@ class ResultsHeroHead extends StatelessWidget {
                   .copyWith(color: AppColors.kubaBannerOn),
         ),
       ),
-      const SizedBox(height: AppSpacing.xs),
-      Text(
-        status,
-        style: AppTypography.resultsBannerText.copyWith(
-          color: AppColors.kubaBannerOnMuted,
+      if (status.isNotEmpty) ...[
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          status,
+          style: AppTypography.resultsBannerText.copyWith(
+            color: AppColors.kubaBannerOnMuted,
+          ),
         ),
-      ),
+      ],
     ],
   );
 }

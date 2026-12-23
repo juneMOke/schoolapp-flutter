@@ -17673,6 +17673,7 @@
   "@rcvUnderHalf": {"placeholders": {"count": {"type": "int"}, "seuil": {"type": "int"}}},
   "rcvPassRate": "{value} % de réussite",
   "@rcvPassRate": {"placeholders": {"value": {"type": "String"}}},
+  "rcvForbidden": "Votre compte ne permet pas de voir les résultats de cette classe. Adressez-vous à la direction si vous en avez besoin.",
   "rcvNoTeacher": "Enseignant non affecté",
   "rcvCourseEmpty": "Aucune note dans ce cours.",
   "rcvHeatTitle": "Carte de chaleur élèves × cours",

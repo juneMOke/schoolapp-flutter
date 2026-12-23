@@ -16,12 +16,16 @@ class ResultsDashboardErrorState extends StatelessWidget {
   final VoidCallback? onReconnect;
   final VoidCallback? onContactAdmin;
 
+  /// Le refus d'accès d'une autre page ; celui du tableau de bord sans lui.
+  final String? forbiddenMessage;
+
   const ResultsDashboardErrorState({
     super.key,
     required this.failure,
     this.onRetry,
     this.onReconnect,
     this.onContactAdmin,
+    this.forbiddenMessage,
   });
 
   @override
@@ -42,7 +46,7 @@ class ResultsDashboardErrorState extends StatelessWidget {
       ),
       EteeloErrorType.forbidden => (
         l10n.rtbErrorForbiddenTitle,
-        l10n.rtbErrorForbiddenMessage,
+        forbiddenMessage ?? l10n.rtbErrorForbiddenMessage,
       ),
       _ => (l10n.rtbErrorServerTitle, l10n.rtbErrorServerMessage),
     };

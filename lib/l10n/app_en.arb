@@ -17620,6 +17620,7 @@
   "@rcvUnderHalf": {"placeholders": {"count": {"type": "int"}, "seuil": {"type": "int"}}},
   "rcvPassRate": "{value}% pass",
   "@rcvPassRate": {"placeholders": {"value": {"type": "String"}}},
+  "rcvForbidden": "Your account cannot see the results of this class. Ask the management if you need them.",
   "rcvNoTeacher": "No teacher assigned",
   "rcvCourseEmpty": "No marks in this course.",
   "rcvHeatTitle": "Students × courses heat map",

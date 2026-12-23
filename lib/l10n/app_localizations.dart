@@ -56609,6 +56609,12 @@ abstract class AppLocalizations {
   /// **'{value}% pass'**
   String rcvPassRate(String value);
 
+  /// No description provided for @rcvForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot see the results of this class. Ask the management if you need them.'**
+  String get rcvForbidden;
+
   /// No description provided for @rcvNoTeacher.
   ///
   /// In en, this message translates to:

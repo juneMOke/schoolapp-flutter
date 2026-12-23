@@ -38000,6 +38000,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get rcvForbidden =>
+      'Votre compte ne permet pas de voir les résultats de cette classe. Adressez-vous à la direction si vous en avez besoin.';
+
+  @override
   String get rcvNoTeacher => 'Enseignant non affecté';
 
   @override
