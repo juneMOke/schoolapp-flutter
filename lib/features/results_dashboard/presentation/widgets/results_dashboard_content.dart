@@ -151,7 +151,7 @@ class _ResultsDashboardContentState extends State<ResultsDashboardContent> {
       label: l10n.rtbEmptyTitle,
       description: l10n.rtbEmptyMessage,
       primaryAction: canEnter
-          ? EteeloButton.secondary(
+          ? EteeloButton.primary(
               label: l10n.rtbEmptyAction,
               icon: Icons.edit_outlined,
               fullWidth: false,

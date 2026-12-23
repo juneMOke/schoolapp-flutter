@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_text.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -15,36 +15,36 @@ class ResultsHeroPlain extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (loading) {
+      return const KubaBanner(
+        stripe: false,
+        goldFilet: true,
+        side: AppDimensions.rdSide,
+        child: SizedBox(height: AppDimensions.rdHeroLoading),
+      );
+    }
     final l10n = AppLocalizations.of(context)!;
-    return KubaBanner(
-      stripe: false,
-      goldFilet: true,
-      side: AppDimensions.rdSide,
-      child: SizedBox(
-        height: loading ? AppDimensions.rdHeroLoading : null,
-        child: loading
-            ? null
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.menuResultats,
-                    style: AppTypography.resultsBannerControl.copyWith(
-                      color: AppColors.orDoux,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.subMenuDashboard,
-                      style: AppTypography.rdHeroTitleCompact.copyWith(
-                        color: AppColors.kubaBannerOn,
-                      ),
-                    ),
-                  ),
-                ],
+    return ResultsBoardText(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.menuResultats.toUpperCase(),
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.rdAlmostInk,
+              letterSpacing: 1.2,
+            ),
+          ),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.subMenuDashboard,
+              style: AppTypography.rdHeroTitleCompact.copyWith(
+                color: AppColors.bleuProfond,
               ),
+            ),
+          ),
+        ],
       ),
     );
   }

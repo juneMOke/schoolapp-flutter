@@ -2,6 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
@@ -83,6 +87,10 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
     ]);
   }
 
+  Future<void> _contactAdmin() async {
+    await launchUrl(Uri(scheme: 'mailto', path: AppConstants.supportEmail));
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<AcademicYearContextBloc, AcademicYearContextState>(
@@ -123,10 +131,14 @@ class _ResultsDashboardViewState extends State<ResultsDashboardView> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const ResultsHeroPlain(),
-                    const SizedBox(height: AppDimensions.rdHeroGap),
+                    const SizedBox(height: AppDimensions.rdTilePad),
                     ResultsDashboardErrorState(
                       failure: state.failure!,
                       onRetry: context.read<ResultsDashboardCubit>().retry,
+                      onReconnect: () => context.read<AuthBloc>().add(
+                        const AuthLogoutRequested(),
+                      ),
+                      onContactAdmin: _contactAdmin,
                     ),
                   ],
                 );

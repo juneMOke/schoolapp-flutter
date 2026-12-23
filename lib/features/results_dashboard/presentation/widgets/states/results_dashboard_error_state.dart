@@ -12,10 +12,16 @@ class ResultsDashboardErrorState extends StatelessWidget {
   final Failure failure;
   final VoidCallback? onRetry;
 
+  /// Sans eux, l'erreur reste sans bouton (petites zones).
+  final VoidCallback? onReconnect;
+  final VoidCallback? onContactAdmin;
+
   const ResultsDashboardErrorState({
     super.key,
     required this.failure,
     this.onRetry,
+    this.onReconnect,
+    this.onContactAdmin,
   });
 
   @override
@@ -40,23 +46,33 @@ class ResultsDashboardErrorState extends StatelessWidget {
       ),
       _ => (l10n.rtbErrorServerTitle, l10n.rtbErrorServerMessage),
     };
-    final retry =
-        type == EteeloErrorType.forbidden ||
-            type == EteeloErrorType.unauthorized ||
-            onRetry == null
+    final (label, icon, onPressed) = switch (type) {
+      EteeloErrorType.unauthorized => (
+        l10n.myCoursesErrorReconnect,
+        Icons.login_rounded,
+        onReconnect,
+      ),
+      EteeloErrorType.forbidden => (
+        l10n.myCoursesErrorContactAdmin,
+        Icons.support_agent_rounded,
+        onContactAdmin,
+      ),
+      _ => (l10n.rtbRetry, Icons.refresh_rounded, onRetry),
+    };
+    final action = onPressed == null
         ? null
         : EteeloButton.primary(
-            label: l10n.rtbRetry,
-            icon: Icons.refresh,
-            onPressed: onRetry,
+            label: label,
+            icon: icon,
+            onPressed: onPressed,
             fullWidth: false,
           );
     return EteeloErrorResult(
       type: type,
       title: title,
       message: message,
-      primaryAction: retry,
-      autofocusPrimaryAction: retry != null,
+      primaryAction: action,
+      autofocusPrimaryAction: action != null,
       incidentCodeLabel:
           type == EteeloErrorType.server &&
               incident != null &&

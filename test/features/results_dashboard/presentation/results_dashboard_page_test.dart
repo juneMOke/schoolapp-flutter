@@ -107,6 +107,7 @@ void main() {
     ).thenAnswer((_) async => const Left(UnauthorizedFailure()));
     await h.pump(tester);
     expect(find.text('Accès réservé'), findsOneWidget);
+    expect(find.text('Contacter l\'administrateur'), findsOneWidget);
     expect(find.text('Réessayer'), findsNothing);
   });
 
