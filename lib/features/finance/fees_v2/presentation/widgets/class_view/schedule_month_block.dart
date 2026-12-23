@@ -101,7 +101,7 @@ class ScheduleMonthBlock extends StatelessWidget {
                           Text(
                             FinFeesText.month(month.month, l10n),
                             style: AppTypography.titleSmall.copyWith(
-                              color: AppColors.textPrimary,
+                              color: AppColors.financeInk,
                               fontWeight: FontWeight.w700,
                             ),
                           ),

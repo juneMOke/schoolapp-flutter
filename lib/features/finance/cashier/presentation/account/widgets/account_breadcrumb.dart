@@ -70,7 +70,7 @@ class AccountBreadcrumb extends StatelessWidget {
   }
 
   TextStyle _strong(TextStyle style) =>
-      style.copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w700);
+      style.copyWith(color: AppColors.financeInk, fontWeight: FontWeight.w700);
 
   Widget _student(AccountStudent s, TextStyle style) {
     final name = PersonNameFormat.full(

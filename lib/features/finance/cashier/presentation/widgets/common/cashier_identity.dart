@@ -31,7 +31,7 @@ class CashierIdentity extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = CashierText.fullName(student);
     final base = AppTypography.bodyMedium.copyWith(
-      color: AppColors.textPrimary,
+      color: AppColors.financeInk,
       fontWeight: FontWeight.w600,
     );
     final meta = this.meta;

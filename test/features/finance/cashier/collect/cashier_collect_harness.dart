@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -133,8 +134,11 @@ class CollectHarness {
             GoRoute(
               path: 'encaisser',
               onExit: RouteExitGuard.onExit,
-              builder: (_, _) =>
-                  wrap(CashierCollectPage(studentId: 's1', preset: preset)),
+              builder: (_, _) => wrap(
+                TightTextTheme(
+                  child: CashierCollectPage(studentId: 's1', preset: preset),
+                ),
+              ),
             ),
           ],
         ),

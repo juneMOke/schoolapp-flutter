@@ -57,7 +57,7 @@ class _GridCycleTableState extends State<GridCycleTable> {
       alpha: AppDimensions.finFeesCycleWashAlpha,
     );
     final head = AppTypography.labelMedium.copyWith(
-      color: AppColors.textPrimary,
+      color: AppColors.financeInk,
       fontWeight: FontWeight.w700,
     );
     final sub = AppTypography.labelSmall.copyWith(color: AppColors.vertSavane);
@@ -207,7 +207,7 @@ class _LevelName extends StatelessWidget {
               Text(
                 name,
                 style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textPrimary,
+                  color: AppColors.financeInk,
                   fontWeight: FontWeight.w500,
                 ),
               ),

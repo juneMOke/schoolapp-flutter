@@ -101,7 +101,7 @@ class AccountPaymentsPanel extends StatelessWidget {
                   ? l10n.finBillAccountToday
                   : AccountText.weekdayLong(day, l10n),
               style: AppTypography.labelMedium.copyWith(
-                color: AppColors.textPrimary,
+                color: AppColors.financeInk,
                 fontWeight: FontWeight.w700,
               ),
             ),

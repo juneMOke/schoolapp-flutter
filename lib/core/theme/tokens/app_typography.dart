@@ -23,6 +23,14 @@ class AppTypography {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
+  /// Un titre en toutes lettres : [displayMedium] sans chiffres tabulaires,
+  /// qui élargissent aussi l'espace entre les mots de Lora.
+  static const serifTitle = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 32,
+    fontWeight: FontWeight.w600,
+  );
+
   static const headlineLarge = TextStyle(
     fontFamily: 'Inter',
     fontSize: 28,

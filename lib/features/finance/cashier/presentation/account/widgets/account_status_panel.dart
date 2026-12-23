@@ -187,8 +187,8 @@ class AccountStatusPanel extends StatelessWidget {
         Text(
           title,
           // Le titre en Lora, à la taille d'un titre de bloc (maquette).
-          style: AppTypography.displayMedium.copyWith(
-            color: AppColors.textPrimary,
+          style: AppTypography.serifTitle.copyWith(
+            color: AppColors.financeInk,
             fontSize: AppTypography.headlineMedium.fontSize,
           ),
         ),

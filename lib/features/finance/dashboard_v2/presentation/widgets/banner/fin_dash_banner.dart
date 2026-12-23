@@ -100,7 +100,7 @@ class FinDashBanner extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             Text(
               l10n.finDashTitle,
-              style: AppTypography.displayMedium.copyWith(
+              style: AppTypography.serifTitle.copyWith(
                 color: AppColors.kubaBannerOn,
                 fontSize: narrow
                     ? AppTypography.headlineMedium.fontSize

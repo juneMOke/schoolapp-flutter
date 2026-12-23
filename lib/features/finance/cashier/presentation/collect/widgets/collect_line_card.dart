@@ -167,7 +167,7 @@ class CollectLineCard extends StatelessWidget {
                   Text(
                     title,
                     style: AppTypography.titleSmall.copyWith(
-                      color: AppColors.textPrimary,
+                      color: AppColors.financeInk,
                     ),
                   ),
                   if (chip != null) ...[

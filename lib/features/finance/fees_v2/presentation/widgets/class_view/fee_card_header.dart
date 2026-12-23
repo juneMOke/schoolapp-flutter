@@ -58,7 +58,7 @@ class FeeCardHeader extends StatelessWidget {
                   Text(
                     fee.item.name,
                     style: AppTypography.titleSmall.copyWith(
-                      color: AppColors.textPrimary,
+                      color: AppColors.financeInk,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

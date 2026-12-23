@@ -172,7 +172,7 @@ class AccountBanner extends StatelessWidget {
               ),
               Text(
                 name,
-                style: AppTypography.displayMedium.copyWith(
+                style: AppTypography.serifTitle.copyWith(
                   color: AppColors.kubaBannerOn,
                   fontSize: narrow
                       ? AppDimensions.feBannerTitleCompact

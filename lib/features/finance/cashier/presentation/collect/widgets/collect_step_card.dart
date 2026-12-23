@@ -38,7 +38,7 @@ class CollectStepCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: AppDimensions.finCollectStepBadge / 2,
-                  backgroundColor: AppColors.textPrimary,
+                  backgroundColor: AppColors.financeInk,
                   child: Text(
                     '$number',
                     style: AppTypography.labelMedium.copyWith(
@@ -54,8 +54,8 @@ class CollectStepCard extends StatelessWidget {
                     children: [
                       Text(
                         title,
-                        style: AppTypography.displayMedium.copyWith(
-                          color: AppColors.textPrimary,
+                        style: AppTypography.serifTitle.copyWith(
+                          color: AppColors.financeInk,
                           fontSize: AppTypography.titleLarge.fontSize,
                         ),
                       ),

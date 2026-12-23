@@ -47,7 +47,7 @@ class GridCell extends StatelessWidget {
           Text(
             FinFeesText.money(ClassFee(item, installments).total),
             style: AppTypography.labelLarge.copyWith(
-              color: AppColors.textPrimary,
+              color: AppColors.financeInk,
               fontWeight: FontWeight.w700,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),

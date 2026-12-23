@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
@@ -207,7 +208,9 @@ class AccountHarness {
           child: Scaffold(
             body: BlocProvider<AcademicYearContextBloc>.value(
               value: year,
-              child: const CashierAccountPage(studentId: 's1'),
+              child: const TightTextTheme(
+                child: CashierAccountPage(studentId: 's1'),
+              ),
             ),
           ),
         ),

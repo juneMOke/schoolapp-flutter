@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -43,7 +43,7 @@ class CashierTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return EteeloColumnTable(
-      tone: ListingTones.tableLight,
+      tone: ListingTones.financeTable,
       minWidth: AppDimensions.finBillTableMinWidth,
       widths: _widths,
       headers: [
@@ -99,7 +99,9 @@ class _LevelCell extends StatelessWidget {
             student.levelName ?? '—',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.bodyMedium,
+            style: AppTypography.bodyMedium.copyWith(
+              color: AppColors.financeBodyInk,
+            ),
           ),
         ),
       ],

@@ -54,7 +54,7 @@ class FinFeesBanner extends StatelessWidget {
                   header: true,
                   child: Text(
                     l10n.finFeesTitle,
-                    style: AppTypography.displayMedium.copyWith(
+                    style: AppTypography.serifTitle.copyWith(
                       color: AppColors.kubaBannerOn,
                       fontSize: phone
                           ? AppDimensions.finFeesBannerTitleCompact

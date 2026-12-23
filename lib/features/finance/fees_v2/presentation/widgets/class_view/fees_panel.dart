@@ -117,7 +117,7 @@ class _TotalBand extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = AppTypography.titleSmall.copyWith(
-      color: AppColors.textPrimary,
+      color: AppColors.financeInk,
       fontWeight: FontWeight.w700,
     );
     return Container(

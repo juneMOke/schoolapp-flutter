@@ -153,7 +153,7 @@ class _GridCalendarState extends State<GridCalendar> {
           s.count <= 1
               ? s.item.name
               : '${s.item.name} · ${l10n.finFeesInstallmentOf(s.rank, s.count)}',
-          style: AppTypography.bodySmall.copyWith(color: AppColors.textPrimary),
+          style: AppTypography.bodySmall.copyWith(color: AppColors.financeInk),
         ),
       ],
     ),

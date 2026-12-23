@@ -110,7 +110,7 @@ class _CollectAmountFieldState extends State<CollectAmountField> {
           textAlign: TextAlign.end,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           style: AppTypography.titleMedium.copyWith(
-            color: AppColors.textPrimary,
+            color: AppColors.financeInk,
             fontWeight: FontWeight.w700,
           ),
           decoration: InputDecoration(

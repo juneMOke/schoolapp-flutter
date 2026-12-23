@@ -45,7 +45,7 @@ class CashierHero extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             Text(
               l10n.finBillTitle,
-              style: AppTypography.displayMedium.copyWith(
+              style: AppTypography.serifTitle.copyWith(
                 color: AppColors.kubaBannerOn,
                 fontSize: phone
                     ? AppDimensions.feBannerTitleCompact

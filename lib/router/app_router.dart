@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/pages/cashier_page.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -514,7 +515,8 @@ class AppRouter {
         // Finances v2 · frais et échéances
         GoRoute(
           path: AppRoutesNames.finFees,
-          builder: (context, state) => const FinFeesPage(),
+          builder: (context, state) =>
+              const TightTextTheme(child: FinFeesPage()),
         ),
         GoRoute(
           path: AppRoutesNames.facturations,
@@ -532,8 +534,10 @@ class AppRouter {
                 transitionDuration: AppMotion.stepIn,
                 reverseTransitionDuration: AppMotion.standard,
                 transitionsBuilder: cashierAccountTransition,
-                child: CashierAccountPage(
-                  studentId: state.pathParameters['studentId']!,
+                child: TightTextTheme(
+                  child: CashierAccountPage(
+                    studentId: state.pathParameters['studentId']!,
+                  ),
                 ),
               ),
               routes: [
@@ -546,10 +550,12 @@ class AppRouter {
                     transitionDuration: AppMotion.stepIn,
                     reverseTransitionDuration: AppMotion.standard,
                     transitionsBuilder: cashierAccountTransition,
-                    child: CashierCollectPage(
-                      studentId: state.pathParameters['studentId']!,
-                      preset: CashierCollectPage.presetOf(
-                        state.uri.queryParameters,
+                    child: TightTextTheme(
+                      child: CashierCollectPage(
+                        studentId: state.pathParameters['studentId']!,
+                        preset: CashierCollectPage.presetOf(
+                          state.uri.queryParameters,
+                        ),
                       ),
                     ),
                   ),

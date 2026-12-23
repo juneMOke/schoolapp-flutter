@@ -61,7 +61,7 @@ class FinDashPointCard extends StatelessWidget {
                 Text(
                   p.title,
                   style: AppTypography.titleSmall.copyWith(
-                    color: AppColors.textPrimary,
+                    color: AppColors.financeInk,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xs / 2),

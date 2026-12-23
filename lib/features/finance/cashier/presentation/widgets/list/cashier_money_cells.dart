@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -38,7 +38,7 @@ class CashierPaidCell extends StatelessWidget {
     currencies: cashierCurrencies,
     compact: true,
     crossAxisAlignment: alignment,
-    style: _amount(AppColors.vertSavane),
+    style: _amount(AppColors.financePaidInk),
     zeroStyle: _zero,
   );
 }
@@ -59,7 +59,7 @@ class CashierRemainingCell extends StatelessWidget {
     if (student.nothingToPay) {
       return Text(
         AppLocalizations.of(context)!.finBillNothingToPay,
-        style: _amount(AppColors.vertSavane),
+        style: _amount(AppColors.financePaidInk),
       );
     }
     return MoneyBagText(
@@ -67,7 +67,7 @@ class CashierRemainingCell extends StatelessWidget {
       currencies: cashierCurrencies,
       compact: true,
       crossAxisAlignment: alignment,
-      style: _amount(AppColors.terreCuite),
+      style: _amount(AppColors.financeDueInk),
       zeroStyle: _zero,
     );
   }

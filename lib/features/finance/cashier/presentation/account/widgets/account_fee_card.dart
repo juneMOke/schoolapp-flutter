@@ -93,7 +93,7 @@ class AccountFeeCard extends StatelessWidget {
         child: Text(
           fee.name,
           style: AppTypography.titleMedium.copyWith(
-            color: AppColors.textPrimary,
+            color: AppColors.financeInk,
           ),
         ),
       ),
@@ -103,7 +103,7 @@ class AccountFeeCard extends StatelessWidget {
           playOnFirstBuild: true,
           child: const Icon(
             Icons.verified,
-            color: AppColors.vertSavane,
+            color: AppColors.financePaidInk,
             size: AppDimensions.financeRowIconSize,
           ),
         ),
@@ -111,7 +111,7 @@ class AccountFeeCard extends StatelessWidget {
         Text(
           l10n.finBillAccountFeeSettled,
           style: AppTypography.labelMedium.copyWith(
-            color: AppColors.vertSavane,
+            color: AppColors.financePaidInk,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -150,7 +150,7 @@ class AccountFeeCard extends StatelessWidget {
               child: Text(
                 AccountText.money(cents, fee.currency),
                 style: AppTypography.titleSmall.copyWith(
-                  color: cents == 0 && ink != AppColors.textPrimary
+                  color: cents == 0 && ink != AppColors.financeInk
                       ? AppColors.textMuted
                       : ink,
                   fontWeight: FontWeight.w700,
@@ -170,7 +170,7 @@ class AccountFeeCard extends StatelessWidget {
           l10n.finBillAccountFeeCost,
           fee.costCents,
           AppColors.surfaceAlt,
-          AppColors.textPrimary,
+          AppColors.financeInk,
         ),
         const SizedBox(width: AppSpacing.sm),
         cell(

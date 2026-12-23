@@ -38,7 +38,7 @@ class FeeLevelPicker extends StatelessWidget {
         Text(
           label,
           style: AppTypography.labelFormMedium.copyWith(
-            color: AppColors.textPrimary,
+            color: AppColors.financeInk,
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -81,7 +81,7 @@ class FeeLevelPicker extends StatelessWidget {
                         style: AppTypography.bodyMedium.copyWith(
                           color: inCycle.isEmpty
                               ? AppColors.textMuted
-                              : AppColors.textPrimary,
+                              : AppColors.financeInk,
                         ),
                       ),
                     ),

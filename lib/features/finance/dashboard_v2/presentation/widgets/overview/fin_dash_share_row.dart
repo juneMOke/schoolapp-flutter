@@ -47,7 +47,7 @@ class FinDashShareRow extends StatelessWidget {
                 child: Text(
                   label,
                   style: AppTypography.titleSmall.copyWith(
-                    color: AppColors.textPrimary,
+                    color: AppColors.financeInk,
                   ),
                 ),
               ),
@@ -55,7 +55,7 @@ class FinDashShareRow extends StatelessWidget {
               Text(
                 value,
                 style: AppTypography.titleSmall.copyWith(
-                  color: AppColors.textPrimary,
+                  color: AppColors.financeInk,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),

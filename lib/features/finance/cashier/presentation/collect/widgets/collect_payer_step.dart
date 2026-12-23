@@ -141,7 +141,7 @@ class _PayerTile extends StatelessWidget {
               Text(
                 CollectPayerStep.nameOf(payer),
                 style: AppTypography.labelLarge.copyWith(
-                  color: AppColors.textPrimary,
+                  color: AppColors.financeInk,
                 ),
               ),
               if (phone != null)

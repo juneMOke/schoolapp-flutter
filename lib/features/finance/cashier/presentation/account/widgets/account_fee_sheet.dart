@@ -71,7 +71,7 @@ class AccountFeeSheet extends StatelessWidget {
           Text(
             fee.name,
             style: AppTypography.titleMedium.copyWith(
-              color: AppColors.textPrimary,
+              color: AppColors.financeInk,
               fontWeight: FontWeight.w700,
             ),
           ),

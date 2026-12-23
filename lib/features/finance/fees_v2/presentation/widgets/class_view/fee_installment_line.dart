@@ -59,7 +59,7 @@ class FeeInstallmentLine extends StatelessWidget {
           ],
         ],
       ),
-      style: AppTypography.bodyMedium.copyWith(color: AppColors.textPrimary),
+      style: AppTypography.bodyMedium.copyWith(color: AppColors.financeBodyInk),
     );
     final share = Text(
       l10n.finFeesPercent(percent),
@@ -68,7 +68,7 @@ class FeeInstallmentLine extends StatelessWidget {
     final money = Text(
       amount,
       style: AppTypography.labelLarge.copyWith(
-        color: AppColors.textPrimary,
+        color: AppColors.financeInk,
         fontWeight: FontWeight.w700,
         fontFeatures: const [FontFeature.tabularFigures()],
       ),

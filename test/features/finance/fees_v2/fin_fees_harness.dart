@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
@@ -86,7 +87,7 @@ class FinFeesHarness {
         home: Scaffold(
           body: BlocProvider<AcademicYearContextBloc>.value(
             value: year,
-            child: const FinFeesPage(),
+            child: const TightTextTheme(child: FinFeesPage()),
           ),
         ),
       ),

@@ -126,7 +126,9 @@ class FinJournalFilters extends StatelessWidget {
     required ValueChanged<String?> onSelected,
   }) => EteeloSelectInput<String>(
     label: label,
-    value: value,
+    // Sans filtre, « Toutes » s'écrit en gris, comme une invite.
+    value: value == _all ? null : value,
+    placeholder: items.first.label,
     items: items,
     onChanged: (v) => onSelected(v == null || v == _all ? null : v),
   );

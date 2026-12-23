@@ -84,7 +84,7 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = selected ? AppColors.blancCasse : AppColors.textPrimary;
+    final ink = selected ? AppColors.blancCasse : AppColors.financeInk;
     final n = count;
     return Semantics(
       button: true,
@@ -93,11 +93,11 @@ class _Chip extends StatelessWidget {
       label: n == null ? label : '$label, ${formatCount(n)}',
       excludeSemantics: true,
       child: Material(
-        color: selected ? AppColors.bleuProfond : AppColors.surfaceRaised,
+        color: selected ? AppColors.bleuArdoise : AppColors.surfaceRaised,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.brPill,
           side: BorderSide(
-            color: selected ? AppColors.bleuProfond : AppColors.border,
+            color: selected ? AppColors.bleuArdoise : AppColors.border,
           ),
         ),
         child: InkWell(
@@ -118,7 +118,9 @@ class _Chip extends StatelessWidget {
                   ],
                   Text(
                     label,
-                    style: AppTypography.labelLarge.copyWith(color: ink),
+                    style: AppTypography.calendarRowTitleSmall.copyWith(
+                      color: ink,
+                    ),
                   ),
                   if (n != null) ...[
                     const SizedBox(width: AppSpacing.sm),

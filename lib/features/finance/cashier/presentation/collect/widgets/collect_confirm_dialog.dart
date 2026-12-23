@@ -138,7 +138,7 @@ class _ConfirmDialogState extends State<_ConfirmDialog> {
       Text(
         total,
         style: AppTypography.headlineMedium.copyWith(
-          color: AppColors.textPrimary,
+          color: AppColors.financeInk,
           fontWeight: FontWeight.w800,
         ),
       ),
@@ -229,7 +229,7 @@ class _Section extends StatelessWidget {
             Text(
               title,
               style: AppTypography.labelLarge.copyWith(
-                color: AppColors.textPrimary,
+                color: AppColors.financeInk,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -255,7 +255,7 @@ class _Row extends StatelessWidget {
     this.caption,
     this.captionInk,
     required this.amount,
-    this.amountInk = AppColors.textPrimary,
+    this.amountInk = AppColors.financeInk,
   });
 
   @override
@@ -277,7 +277,7 @@ class _Row extends StatelessWidget {
             Text(
               label,
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textPrimary,
+                color: AppColors.financeInk,
               ),
             ),
             if (caption case final c?)

@@ -68,12 +68,17 @@ class AccountInstallmentRow extends StatelessWidget {
     );
     final labelText = Text.rich(
       TextSpan(
-        style: AppTypography.bodySmall.copyWith(color: AppColors.textPrimary),
+        style: AppTypography.bodySmall.copyWith(
+          color: AppColors.financeBodyInk,
+        ),
         children: [
           TextSpan(text: '$label · '),
           TextSpan(
             text: when,
-            style: const TextStyle(fontWeight: FontWeight.w700),
+            style: const TextStyle(
+              color: AppColors.financeInk,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ],
       ),
@@ -124,7 +129,7 @@ class AccountInstallmentRow extends StatelessWidget {
           Text(
             AccountText.money(installment.expectedCents, installment.currency),
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textPrimary,
+              color: AppColors.financeInk,
               fontWeight: FontWeight.w700,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),

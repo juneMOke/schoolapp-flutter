@@ -48,7 +48,7 @@ class ComparePanel extends StatelessWidget {
     const body = TextStyle(
       fontFamily: 'Inter',
       fontSize: AppDimensions.finFeesTableText,
-      color: AppColors.textPrimary,
+      color: AppColors.financeInk,
       fontFeatures: [FontFeature.tabularFigures()],
     );
     Widget cell(String text, {TextStyle? style, bool right = true}) => Padding(
@@ -193,7 +193,7 @@ class _LevelHead extends StatelessWidget {
             name,
             textAlign: TextAlign.right,
             style: style.copyWith(
-              color: current ? AppColors.kubaBannerOn : AppColors.textPrimary,
+              color: current ? AppColors.kubaBannerOn : AppColors.financeInk,
             ),
           ),
         ),

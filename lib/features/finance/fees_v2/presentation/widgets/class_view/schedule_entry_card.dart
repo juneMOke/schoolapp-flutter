@@ -72,7 +72,7 @@ class ScheduleEntryCard extends StatelessWidget {
           final amount = Text(
             FinFeesText.money(entry.amount),
             style: AppTypography.labelLarge.copyWith(
-              color: AppColors.textPrimary,
+              color: AppColors.financeInk,
               fontWeight: FontWeight.w700,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
@@ -119,7 +119,7 @@ class ScheduleEntryCard extends StatelessWidget {
                     Text(
                       entry.fee.item.name,
                       style: AppTypography.labelLarge.copyWith(
-                        color: AppColors.textPrimary,
+                        color: AppColors.financeInk,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

@@ -200,7 +200,7 @@ class _ReceiptSheetCorrectionState extends State<ReceiptSheetCorrection> {
                     labelStyle: AppTypography.labelLarge.copyWith(
                       color: _reason == r
                           ? AppColors.blancCasse
-                          : AppColors.textPrimary,
+                          : AppColors.financeInk,
                     ),
                     materialTapTargetSize: MaterialTapTargetSize.padded,
                     shape: const StadiumBorder(),

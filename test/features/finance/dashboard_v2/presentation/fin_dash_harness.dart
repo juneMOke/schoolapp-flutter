@@ -7,6 +7,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
@@ -130,7 +131,7 @@ class FinDashHarness {
           BlocProvider.value(value: dashboard),
           BlocProvider.value(value: journal),
         ],
-        child: child,
+        child: TightTextTheme(child: child),
       ),
     ),
   );

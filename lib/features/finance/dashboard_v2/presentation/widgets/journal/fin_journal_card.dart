@@ -21,8 +21,8 @@ class FinLineName extends StatelessWidget {
     return Text(
       line.displayName,
       style: AppTypography.labelLarge.copyWith(
-        color: cancelled ? AppColors.textMuted : AppColors.textPrimary,
-        fontWeight: FontWeight.w700,
+        color: cancelled ? AppColors.textMuted : AppColors.financeInk,
+        fontWeight: FontWeight.w600,
         decoration: cancelled ? TextDecoration.lineThrough : null,
       ),
     );
@@ -62,10 +62,8 @@ class FinReceiptNumber extends StatelessWidget {
 
   const FinReceiptNumber({super.key, required this.line});
 
-  static final TextStyle style = AppTypography.bodyMedium.copyWith(
-    color: AppColors.bleuProfond,
-    fontWeight: FontWeight.w600,
-    letterSpacing: AppDimensions.finDashReceiptTracking,
+  static final TextStyle style = AppTypography.calendarRowTitleSmall.copyWith(
+    color: AppColors.bleuArdoise,
     fontFeatures: const [FontFeature.tabularFigures()],
   );
 

@@ -29,7 +29,7 @@ class FeeCurrencySwitch extends StatelessWidget {
         Text(
           label,
           style: AppTypography.labelFormMedium.copyWith(
-            color: AppColors.textPrimary,
+            color: AppColors.financeInk,
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -59,7 +59,7 @@ class FeeCurrencySwitch extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, AppDimensions.minTouchTarget),
           backgroundColor: on ? AppColors.bleuProfond : AppColors.surfaceRaised,
-          foregroundColor: on ? AppColors.kubaBannerOn : AppColors.textPrimary,
+          foregroundColor: on ? AppColors.kubaBannerOn : AppColors.financeInk,
           side: BorderSide(
             color: on ? AppColors.bleuProfond : AppColors.border,
           ),

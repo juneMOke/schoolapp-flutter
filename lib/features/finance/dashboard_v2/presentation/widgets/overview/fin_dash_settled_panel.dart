@@ -81,7 +81,7 @@ class _Card extends StatelessWidget {
       color: AppColors.textSecondary,
     );
     final figure = AppTypography.titleSmall.copyWith(
-      color: AppColors.textPrimary,
+      color: AppColors.financeInk,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
     Widget line(String label, String value, {bool total = false}) => Padding(
@@ -93,13 +93,16 @@ class _Card extends StatelessWidget {
             child: Text(
               label,
               style: total
-                  ? AppTypography.titleSmall.copyWith(color: ink)
+                  ? AppTypography.titleSmall.copyWith(
+                      color: AppColors.financeInk,
+                    )
                   : muted,
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
           // Un montant n'est jamais coupé : il se réduit plutôt, au besoin.
           Flexible(
+            fit: FlexFit.tight,
             child: FittedBox(
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerEnd,
@@ -129,7 +132,7 @@ class _Card extends StatelessWidget {
         children: [
           Text(
             l10n.finDashSettledFixedIn(word),
-            style: AppTypography.labelLarge.copyWith(color: ink),
+            style: AppTypography.titleSmall.copyWith(color: ink),
           ),
           const SizedBox(height: AppSpacing.xs),
           line(

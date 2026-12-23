@@ -61,7 +61,7 @@ class AccountDueRow extends StatelessWidget {
                     Text(
                       title,
                       style: AppTypography.bodyMedium.copyWith(
-                        color: AppColors.textPrimary,
+                        color: AppColors.financeInk,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -80,7 +80,7 @@ class AccountDueRow extends StatelessWidget {
                 child: Text(
                   amount,
                   style: AppTypography.titleSmall.copyWith(
-                    color: late ? AppColors.error : AppColors.textPrimary,
+                    color: late ? AppColors.error : AppColors.financeInk,
                     fontWeight: FontWeight.w700,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),

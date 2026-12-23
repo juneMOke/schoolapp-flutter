@@ -79,7 +79,7 @@ class _Option extends StatelessWidget {
         ? AppColors.textOnDark
         : onTap == null
         ? AppColors.textMuted
-        : AppColors.textPrimary;
+        : AppColors.financeInk;
     return Semantics(
       button: true,
       selected: selected,

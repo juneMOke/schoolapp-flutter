@@ -78,7 +78,7 @@ class CollectHeader extends StatelessWidget {
                       surname: student.surname,
                       firstName: student.firstName,
                     ),
-                    style: AppTypography.displayMedium.copyWith(
+                    style: AppTypography.serifTitle.copyWith(
                       color: AppColors.kubaBannerOn,
                       fontSize: narrow
                           ? AppDimensions.feBannerTitleCompact

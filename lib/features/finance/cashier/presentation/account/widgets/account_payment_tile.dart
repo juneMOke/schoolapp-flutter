@@ -40,7 +40,7 @@ class AccountPaymentTile extends StatelessWidget {
     final amountText = Text(
       amount,
       style: AppTypography.titleSmall.copyWith(
-        color: cancelled ? AppColors.textMuted : AppColors.vertSavane,
+        color: cancelled ? AppColors.textMuted : AppColors.financePaidInk,
         fontWeight: FontWeight.w700,
         decoration: cancelled ? TextDecoration.lineThrough : null,
         fontFeatures: const [FontFeature.tabularFigures()],
@@ -105,7 +105,7 @@ class AccountPaymentTile extends StatelessWidget {
                       ? l10n.finBillAccountReceiptPending
                       : l10n.finBillAccountReceipt(payment.receiptNumber!),
                   style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.textPrimary,
+                    color: AppColors.financeInk,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

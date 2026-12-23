@@ -176,7 +176,7 @@ class _Line extends StatelessWidget {
                 Text(
                   strong,
                   style: AppTypography.titleSmall.copyWith(
-                    color: AppColors.textPrimary,
+                    color: AppColors.financeInk,
                   ),
                 ),
               ],

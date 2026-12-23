@@ -151,7 +151,7 @@ class _Cancelled extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final c = cancellation;
     final reason = receiptReasonText(c.reasonCode, c.reason, l10n);
-    final body = AppTypography.bodySmall.copyWith(color: AppColors.textPrimary);
+    final body = AppTypography.bodySmall.copyWith(color: AppColors.financeInk);
     return ReceiptSheetCard(
       color: AppColors.finDashCancelSoft,
       border: AppColors.finDashCancel,
@@ -231,7 +231,7 @@ class _Student extends StatelessWidget {
               Text(
                 m.studentName,
                 style: AppTypography.titleMedium.copyWith(
-                  color: AppColors.textPrimary,
+                  color: AppColors.financeInk,
                 ),
               ),
               if (place.isNotEmpty)

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/pages/fin_dash_page.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/pages/fin_dash_scope.dart';
 
@@ -8,5 +9,5 @@ class FinDashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      const FinDashScope(child: FinDashPage());
+      const TightTextTheme(child: FinDashScope(child: FinDashPage()));
 }

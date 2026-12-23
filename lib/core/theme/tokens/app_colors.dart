@@ -1385,13 +1385,33 @@ class AppColors {
     Color(0xFF6B4E9B),
   ];
 
+  // ── Finances v2 ────────────────────────────────────────────────────────────
+
+  /// L'encre des noms, libellés et montants des écrans Finances v2 ; le noir
+  /// chaud y reste aux titres de panneau et aux libellés de champ.
+  static const financeInk = bleuProfond;
+
+  /// L'encre du texte courant d'une ligne : date, classe, échéance.
+  static const financeBodyInk = Color(0xFF33424D);
+
+  /// Ce qui est payé, ce qui reste dû.
+  static const financePaidInk = gestureOk;
+  static const financeDueInk = error;
+
+  /// L'habillage de leurs tables.
+  static const financeTableHeader = Color(0xFFF4DFD2);
+  static const financeTableHeaderInk = Color(0xFF8A3A17);
+
+  /// #FCFBF8 sur blanc, en voile : la ligne laisse voir le cadre dessous.
+  static const financeTableZebra = Color(0x089B7A16);
+
   // ── Finances v2 · tableau de bord ──────────────────────────────────────────
 
   /// Une caisse = une couleur, du bandeau au journal : dollars en ardoise,
   /// francs en savane ; le mobile money (compte séparé) en violet.
   static const finDashUsd = bleuArdoise;
   static const finDashCdf = vertSavane;
-  static const finDashMm = Color(0xFF7B5EA7);
+  static const finDashMm = Color(0xFF6B4FA0);
   static const finDashMmSoft = Color(0xFFF1ECF8);
 
   /// Les annulations, sous l'axe du rythme et dans le journal.
@@ -1443,7 +1463,13 @@ class AppColors {
     Color(0xFF8E2350),
   ];
 
-  /// Les étiquettes « soldé » / « acompte » d'une ligne.
+  /// Les étiquettes « soldé » / « acompte » d'une rubrique.
+  static const finDashFeePaidInk = Color(0xFF2F5A3B);
+  static const finDashFeePaidFill = Color(0xFFE7F2EC);
+  static const finDashFeePartialInk = Color(0xFF8A5800);
+  static const finDashFeePartialFill = Color(0xFFFBF3E3);
+
+  /// L'encre et le fond des statuts et des médaillons d'or.
   static const finDashPaidInk = vertSavane;
   static const finDashPaidFill = Color(0xFFEAF3EC);
   static const finDashPartialInk = Color(0xFFA66A00);

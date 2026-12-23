@@ -57,7 +57,7 @@ class FinJournalTable extends StatelessWidget {
   );
 
   Widget _cards(BuildContext context) {
-    final tone = ListingTones.tableLight;
+    final tone = ListingTones.financeTable;
     return DecoratedBox(
       decoration: tone.frame,
       child: Column(
@@ -93,7 +93,7 @@ class FinJournalTable extends StatelessWidget {
     return EteeloColumnTable(
       minWidth: AppDimensions.finDashJournalMinWidth,
       widths: widths,
-      tone: ListingTones.tableLight,
+      tone: ListingTones.financeTable,
       endAligned: const {4},
       headers: [
         l10n.finDashColStudent,
@@ -134,8 +134,8 @@ class FinJournalTable extends StatelessWidget {
             children: [
               Text(
                 FinDashLabels.shortDay(line.paidAt),
-                style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textPrimary,
+                style: AppTypography.calendarRowTitleSmall.copyWith(
+                  color: AppColors.financeBodyInk,
                 ),
               ),
               FinLineTime(line: line),

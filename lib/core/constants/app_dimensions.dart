@@ -3112,9 +3112,6 @@ class AppDimensions {
   /// Le téléphone devant « Airtel Money », l'horloge devant l'heure.
   static const double finDashMethodIcon = 12.0;
 
-  /// L'interlettrage d'un numéro de reçu (« FA-2026-0139 »).
-  static const double finDashReceiptTracking = 0.6;
-
   /// La colonne du montant des derniers encaissements, alignée à droite.
   static const double finDashLatestAmountWidth = 120.0;
 

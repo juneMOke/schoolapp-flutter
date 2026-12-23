@@ -71,7 +71,7 @@ class FeeEditorDelete extends StatelessWidget {
             Text(
               l10n.finFeesEditorDeleteMessage,
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textPrimary,
+                color: AppColors.financeInk,
               ),
             ),
             const SizedBox(height: AppSpacing.xs),

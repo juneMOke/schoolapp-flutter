@@ -28,7 +28,7 @@ class CollectGroupBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = late ? AppColors.error : AppColors.textPrimary;
+    final ink = late ? AppColors.error : AppColors.financeInk;
     final amounts = [
       for (final m in total.entries) MoneyFormat.compact(m),
     ].join(' · ');

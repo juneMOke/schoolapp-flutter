@@ -44,14 +44,14 @@ class FinFeePill extends StatelessWidget {
     final paid = item.statusAfter == FinFeeStatusAfter.paid;
     final partial = item.statusAfter == FinFeeStatusAfter.partial;
     final ink = paid
-        ? AppColors.finDashPaidInk
+        ? AppColors.finDashFeePaidInk
         : partial
-        ? AppColors.finDashPartialInk
+        ? AppColors.finDashFeePartialInk
         : AppColors.textSecondary;
     final fill = paid
-        ? AppColors.finDashPaidFill
+        ? AppColors.finDashFeePaidFill
         : partial
-        ? AppColors.finDashPartialFill
+        ? AppColors.finDashFeePartialFill
         : AppColors.surfaceAlt;
     final text = paid
         ? l10n.finDashFeePaid(name)

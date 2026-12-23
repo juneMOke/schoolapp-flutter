@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/pages/class_timetable_page.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page.dart';
@@ -226,7 +227,10 @@ class ShellScreen extends StatelessWidget {
         );
       // Finances v2 · frais et échéances
       case MenuConstants.finFeesId:
-        return const FinFeesPage(key: ValueKey(MenuConstants.finFeesId));
+        return const TightTextTheme(
+          key: ValueKey(MenuConstants.finFeesId),
+          child: FinFeesPage(),
+        );
       // Key distinct par sous-menu : même raison que pour EnrollmentFeatureScope
       // ci-dessus — les 4 cas partagent ClassesFeatureScope (voire ClassesListPage,
       // même type, seul l'intent diffère) au même emplacement du switch ; sans Key,

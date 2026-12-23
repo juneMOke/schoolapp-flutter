@@ -73,7 +73,7 @@ class CollectSummary extends StatelessWidget {
                   Text(
                     l10n.finCollectSummary,
                     style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.insOcre,
+                      color: AppColors.orDoux,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -176,7 +176,7 @@ class CollectSummary extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textPrimary,
+              color: AppColors.financeInk,
             ),
           ),
         ),

@@ -44,7 +44,7 @@ class AccountRefundPanel extends StatelessWidget {
                   Text(
                     l10n.finBillAccountRefundTitle(amount),
                     style: AppTypography.titleMedium.copyWith(
-                      color: AppColors.textPrimary,
+                      color: AppColors.financeInk,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xs),
