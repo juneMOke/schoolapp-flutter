@@ -152,7 +152,7 @@ void main() {
         ],
       ]);
 
-      expect(board.stepOf('P1')!.progress, 1);
+      expect(board.stepOf('P1')!.progress.complete, isTrue);
       expect(board.defaultStep?.id, 'P2');
     });
 

@@ -34458,6 +34458,24 @@ abstract class AppLocalizations {
   /// **'No sheet to print: no course is graded on this grid.'**
   String get coteFicheNoCourse;
 
+  /// No description provided for @coteFicheStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole class · {etape}'**
+  String coteFicheStage(String etape);
+
+  /// No description provided for @coteFicheNoExam.
+  ///
+  /// In en, this message translates to:
+  /// **'No sheet to print: no course of the class has an exam in this period.'**
+  String get coteFicheNoExam;
+
+  /// No description provided for @coteFicheNoStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'No sheet to print: this class has no active student.'**
+  String get coteFicheNoStudent;
+
   /// No description provided for @coteFicheFailed.
   ///
   /// In en, this message translates to:

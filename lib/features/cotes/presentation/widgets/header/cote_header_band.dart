@@ -16,6 +16,7 @@ import 'package:school_app_flutter/features/classes/presentation/widgets/classes
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_save_cubit.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_selection.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_units.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_step_board.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_step_labels.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_closed_banner.dart';
@@ -259,7 +260,7 @@ class _Title extends StatelessWidget {
 }
 
 class _Progress extends StatelessWidget {
-  final double value;
+  final CoteCourseProgress value;
   final TextStyle style;
 
   const _Progress({required this.value, required this.style});
@@ -277,7 +278,7 @@ class _Progress extends StatelessWidget {
               AppDimensions.coteBandGaugeHeight,
             ),
             child: LinearProgressIndicator(
-              value: value,
+              value: value.fraction,
               minHeight: AppDimensions.coteBandGaugeHeight,
               color: AppColors.orDoux,
               backgroundColor: AppColors.resultsFriseTrack,
@@ -290,7 +291,7 @@ class _Progress extends StatelessWidget {
             TextSpan(
               children: [
                 TextSpan(
-                  text: l10n.coteBandPercent(CoteStepLabels.percent(value)),
+                  text: l10n.coteBandPercent('${value.percent}'),
                   style: const TextStyle(
                     color: AppColors.kubaBannerOn,
                     fontWeight: FontWeight.w700,

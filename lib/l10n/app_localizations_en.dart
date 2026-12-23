@@ -22412,6 +22412,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'No sheet to print: no course is graded on this grid.';
 
   @override
+  String coteFicheStage(String etape) {
+    return 'Whole class · $etape';
+  }
+
+  @override
+  String get coteFicheNoExam =>
+      'No sheet to print: no course of the class has an exam in this period.';
+
+  @override
+  String get coteFicheNoStudent =>
+      'No sheet to print: this class has no active student.';
+
+  @override
   String get coteFicheFailed =>
       'The summary sheet could not be retrieved. Try again.';
 

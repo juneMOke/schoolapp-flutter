@@ -51,10 +51,8 @@ class CoteStepFrise extends StatelessWidget {
     return ResultsBannerStep(
       key: s.id,
       code: CoteStepLabels.code(l10n, classe, s),
-      footer: open
-          ? l10n.coteBandPercent(CoteStepLabels.percent(s.progress))
-          : status,
-      progress: s.progress,
+      footer: open ? l10n.coteBandPercent('${s.progress.percent}') : status,
+      progress: s.progress.fraction,
       icon: CoteStepLabels.icon(s.status),
       iconInk: switch (s.status) {
         CoteStepStatus.closed => AppColors.resultsBannerSaved,

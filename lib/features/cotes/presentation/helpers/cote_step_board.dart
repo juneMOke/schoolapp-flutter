@@ -14,8 +14,8 @@ class CoteStep {
   final CoteCourseUnit unit;
   final CotePeriode periode;
 
-  /// Les cases renseignées sur les cases attendues, de 0 à 1 (S3).
-  final double progress;
+  /// Les cases renseignées sur les cases attendues (S3).
+  final CoteCourseProgress progress;
   final CoteStepStatus status;
 
   /// L'écran laisse la choisir. À part du statut : une étape à venir se saisit
@@ -42,7 +42,7 @@ class CoteStep {
 class CoteStepGroup {
   final CotePeriode periode;
   final List<CoteStep> steps;
-  final double progress;
+  final CoteCourseProgress progress;
 
   const CoteStepGroup({
     required this.periode,
@@ -60,7 +60,7 @@ class CoteStepGroup {
   /// La première étape ouverte et incomplète du groupe (I2), sinon la
   /// première qui se choisit.
   CoteStep? get defaultStep =>
-      steps.where((s) => s.writable && s.progress < 1).firstOrNull ??
+      steps.where((s) => s.writable && !s.progress.complete).firstOrNull ??
       steps.where((s) => s.selectable).firstOrNull;
 }
 
@@ -108,7 +108,7 @@ class CoteStepBoard {
         CoteStepGroup(
           periode: periode,
           steps: steps,
-          progress: _weighted(steps, (s) => _expected(eleves, cours, s.unit)),
+          progress: CoteCourseProgress.sum(steps.map((s) => s.progress)),
         ),
       );
     }
@@ -121,7 +121,7 @@ class CoteStepBoard {
   static Map<String, ({CoteStepStatus status, bool selectable})> _statusOf(
     CoteClasse classe,
     List<CoteCourseUnit> units,
-    Map<String, double> progress,
+    Map<String, CoteCourseProgress> progress,
   ) {
     final served = {
       for (final p in classe.periodes) ...{
@@ -133,7 +133,7 @@ class CoteStepBoard {
     var virginOffered = false;
     final result = <String, ({CoteStepStatus status, bool selectable})>{};
     for (final u in units) {
-      final started = progress[u.id]! > 0;
+      final started = progress[u.id]!.started;
       final avancement = served[u.id];
       if (u.inputs.every((c) => c.locked)) {
         result[u.id] = (status: CoteStepStatus.closed, selectable: true);
@@ -157,26 +157,6 @@ class CoteStepBoard {
     return result;
   }
 
-  static int _expected(
-    List<CoteEleve> eleves,
-    List<CoteCours> cours,
-    CoteCourseUnit unit,
-  ) => CoteCourseProgress.expectedOf(eleves: eleves, cours: cours, unit: unit);
-
-  static double _weighted(
-    List<CoteStep> steps,
-    int Function(CoteStep step) expected,
-  ) {
-    var done = 0.0;
-    var total = 0;
-    for (final s in steps) {
-      final n = expected(s);
-      done += s.progress * n;
-      total += n;
-    }
-    return total == 0 ? 0 : done / total;
-  }
-
   CoteStep? stepOf(String? id) =>
       id == null ? null : steps.where((s) => s.id == id).firstOrNull;
 
@@ -187,7 +167,7 @@ class CoteStepBoard {
   /// dernière ouverte, puis la dernière close.
   CoteStep? get defaultStep {
     final all = steps;
-    return all.where((s) => s.writable && s.progress < 1).firstOrNull ??
+    return all.where((s) => s.writable && !s.progress.complete).firstOrNull ??
         all.where((s) => s.writable).lastOrNull ??
         all.where((s) => s.selectable).lastOrNull;
   }

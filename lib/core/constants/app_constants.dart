@@ -634,6 +634,12 @@ class AppConstants {
   static const String fichesCentralisatricesClasseEndpoint =
       '/api/v1/academics/classes/{classroomId}/fiches-centralisatrices.pdf';
 
+  /// La fiche centralisatrice d'une étape (pièce `FC`) : élèves × cours, total
+  /// et %. Exactement un paramètre : `sousPeriodeId`, ou `periodeScolaireId`
+  /// pour l'examen de cette période.
+  static const String ficheEtapeEndpoint =
+      '/api/v1/academics/classes/{classroomId}/fiche-etape.pdf';
+
   /// Les bulletins d'une classe (`classroomId`, puis `sousPeriodeId` ou
   /// `periodeScolaireId`) : un par élève, scellé si `editiqueDocumentId` est
   /// posé. `academics.result.read`.

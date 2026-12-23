@@ -12,16 +12,19 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_step_board.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_step_labels.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/fiche_centralisatrice_cubit.dart';
 import 'package:school_app_flutter/features/resultats/presentation/bloc/resultats_error_type.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Choisit une fiche centralisatrice (vierge ou remplie, un cours ou toute la
-/// classe), la fait composer par le serveur, puis l'ouvre dans la visionneuse.
+/// Choisit une fiche centralisatrice (l'étape affichée pour toute la classe ;
+/// ou vierge ou remplie, un cours ou tous), la fait composer par le serveur, puis l'ouvre dans la visionneuse.
 Future<void> showCoteFicheDialog(
   BuildContext context, {
   required String classroomId,
   required CoteClasse classe,
+  CoteStep? step,
   bool unsent = false,
 }) async {
   final size = MediaQuery.sizeOf(context);
@@ -37,6 +40,7 @@ Future<void> showCoteFicheDialog(
         child: _FicheContent(
           classroomId: classroomId,
           classe: classe,
+          step: step,
           unsent: unsent,
         ),
       ),
@@ -54,6 +58,9 @@ class _FicheContent extends StatefulWidget {
   final String classroomId;
   final CoteClasse classe;
 
+  /// L'étape affichée ; `null` : aucune à imprimer.
+  final CoteStep? step;
+
   /// Des notes attendent encore d'être envoyées : la fiche remplie ne les
   /// contiendra pas.
   final bool unsent;
@@ -61,6 +68,7 @@ class _FicheContent extends StatefulWidget {
   const _FicheContent({
     required this.classroomId,
     required this.classe,
+    required this.step,
     required this.unsent,
   });
 
@@ -71,18 +79,16 @@ class _FicheContent extends StatefulWidget {
 class _FicheContentState extends State<_FicheContent> {
   bool _vierge = true;
 
-  void _request(String? coursId) =>
-      context.read<FicheCentralisatriceCubit>().request(
-        FicheRequest(
-          classroomId: widget.classroomId,
-          coursId: coursId,
-          vierge: _vierge,
-        ),
-      );
+  FicheRequest _fiche(String? coursId) => FicheRequest(
+    classroomId: widget.classroomId,
+    coursId: coursId,
+    vierge: _vierge,
+  );
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final step = widget.step;
     return BlocConsumer<FicheCentralisatriceCubit, FicheCentralisatriceState>(
       listenWhen: (previous, current) =>
           current.document != null && previous.document != current.document,
@@ -95,6 +101,20 @@ class _FicheContentState extends State<_FicheContent> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (step != null) ...[
+              _tile(
+                state,
+                FicheRequest.etape(
+                  classroomId: widget.classroomId,
+                  etape: (colonneId: step.id, examen: step.isExam),
+                ),
+                l10n.coteFicheStage(
+                  CoteStepLabels.long(l10n, widget.classe, step),
+                ),
+                Icons.grid_on_outlined,
+              ),
+              const Divider(height: AppSpacing.lg, color: AppColors.border),
+            ],
             SegmentedTabFilter<bool>(
               expand: true,
               selected: _vierge,
@@ -110,7 +130,7 @@ class _FicheContentState extends State<_FicheContent> {
                 ),
               ],
             ),
-            if (widget.unsent && !_vierge) ...[
+            if (widget.unsent && (step != null || !_vierge)) ...[
               const SizedBox(height: AppSpacing.md),
               Text(
                 l10n.coteFichesUnsent,
@@ -123,21 +143,22 @@ class _FicheContentState extends State<_FicheContent> {
               const SizedBox(height: AppSpacing.md),
               Text(
                 // Un refus de droit ne s'arrange pas en réessayant.
-                state.noCourse
-                    ? l10n.coteFicheNoCourse
-                    : switch (state.error) {
-                        ResultatsErrorType.forbidden =>
-                          l10n.resultatsDocumentForbidden,
-                        ResultatsErrorType.busy => l10n.resultatsDocumentBusy,
-                        _ => l10n.coteFicheFailed,
-                      },
+                switch ((state.refusal, state.error)) {
+                  (FicheRefusal.noCourse, _) => l10n.coteFicheNoCourse,
+                  (FicheRefusal.noExam, _) => l10n.coteFicheNoExam,
+                  (FicheRefusal.noStudent, _) => l10n.coteFicheNoStudent,
+                  (_, ResultatsErrorType.forbidden) =>
+                    l10n.resultatsDocumentForbidden,
+                  (_, ResultatsErrorType.busy) => l10n.resultatsDocumentBusy,
+                  _ => l10n.coteFicheFailed,
+                },
                 style: AppTypography.bodySmall.copyWith(color: AppColors.error),
               ),
             ],
             const SizedBox(height: AppSpacing.md),
             _tile(
               state,
-              null,
+              _fiche(null),
               _vierge ? l10n.coteFichesClassBlank : l10n.coteFichesClassFilled,
               Icons.library_books_outlined,
             ),
@@ -145,7 +166,7 @@ class _FicheContentState extends State<_FicheContent> {
             for (final cours in widget.classe.allCours)
               _tile(
                 state,
-                cours.coursId,
+                _fiche(cours.coursId),
                 cours.branche,
                 Icons.description_outlined,
               ),
@@ -157,12 +178,12 @@ class _FicheContentState extends State<_FicheContent> {
 
   Widget _tile(
     FicheCentralisatriceState state,
-    String? coursId,
+    FicheRequest request,
     String label,
     IconData icon,
   ) {
     final busy = state.busy;
-    final mine = busy != null && busy.coursId == coursId;
+    final mine = busy == request;
     return ListTile(
       minTileHeight: AppDimensions.minTouchTarget,
       contentPadding: EdgeInsets.zero,
@@ -175,7 +196,7 @@ class _FicheContentState extends State<_FicheContent> {
             )
           : const Icon(Icons.chevron_right_rounded),
       enabled: busy == null,
-      onTap: () => _request(coursId),
+      onTap: () => context.read<FicheCentralisatriceCubit>().request(request),
     );
   }
 }

@@ -22541,6 +22541,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune fiche à imprimer : aucun cours n\'est noté sur cette grille.';
 
   @override
+  String coteFicheStage(String etape) {
+    return 'Toute la classe · $etape';
+  }
+
+  @override
+  String get coteFicheNoExam =>
+      'Aucune fiche à imprimer : aucun cours de la classe n\'a d\'examen sur cette période.';
+
+  @override
+  String get coteFicheNoStudent =>
+      'Aucune fiche à imprimer : cette classe n\'a aucun élève actif.';
+
+  @override
   String get coteFicheFailed =>
       'La fiche centralisatrice n\'a pas pu être obtenue. Réessayez.';
 

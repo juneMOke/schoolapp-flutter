@@ -191,19 +191,34 @@ void main() {
 
   test('le % saisi compte les cases : une étape à deux notes en attend 2', () {
     final unit = CoteCourseUnit.of(yearColumns(_cpl)).first;
-    double progress(List<CoteCell> cells) => CoteCourseProgress.ofUnit(
-      eleves: _cpl.eleves,
-      cours: const [_math],
-      unit: unit,
-      cells: CoteCellTable.of(cells),
-    );
+    CoteCourseProgress progress(List<CoteCell> cells) =>
+        CoteCourseProgress.ofUnit(
+          eleves: _cpl.eleves,
+          cours: const [_math],
+          unit: unit,
+          cells: CoteCellTable.of(cells),
+        );
     final expected = _cpl.eleves.length * 2;
 
-    expect(progress([_cell('e1', 'P1', 80)]), 1 / expected);
-    expect(
-      progress([_cell('e1', 'P1', 80), _cell('e1', 'E1', 60)]),
-      2 / expected,
-    );
+    expect(progress([_cell('e1', 'P1', 80)]).filled, 1);
+    expect(progress(const []).expected, expected);
+    expect(progress([_cell('e1', 'P1', 80), _cell('e1', 'E1', 60)]).filled, 2);
+  });
+
+  test('100 % veut dire complet, 0 % veut dire rien', () {
+    const cases = {
+      (0, 88): 0,
+      (1, 300): 1,
+      (80, 88): 91,
+      (299, 300): 99,
+      (88, 88): 100,
+      (1, 2): 50,
+      (1, 8): 13,
+    };
+    for (final MapEntry(key: (filled, expected), value: percent)
+        in cases.entries) {
+      expect(CoteCourseProgress(filled, expected).percent, percent);
+    }
   });
 
   for (final entry in _formats.entries) {

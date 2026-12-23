@@ -31,13 +31,10 @@ abstract final class CoteStepLabels {
     };
   }
 
-  /// « 91 » : le % saisi, arrondi à l'unité.
-  static String percent(double fraction) => (fraction * 100).round().toString();
-
   /// « 91 % saisi » ; l'examen rappelle son barème (A7).
   static String saisi(AppLocalizations l10n, CoteStep s) => s.isExam
-      ? l10n.coteStepSaisiExam(percent(s.progress))
-      : l10n.coteStepSaisi(percent(s.progress));
+      ? l10n.coteStepSaisiExam('${s.progress.percent}')
+      : l10n.coteStepSaisi('${s.progress.percent}');
 
   /// « T2 », « S1 ».
   static String groupCode(

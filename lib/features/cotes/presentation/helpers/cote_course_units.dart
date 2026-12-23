@@ -194,32 +194,48 @@ class CoteCourseSummary {
 /// Où en est une étape sur toute la classe : les cases renseignées sur les
 /// cases attendues, cours par cours, comme sur la fiche de l'étape. Une étape
 /// à deux notes attend deux cases ; un cours sans examen n'attend rien.
-abstract final class CoteCourseProgress {
-  static int expectedOf({
-    required List<CoteEleve> eleves,
-    required List<CoteCours> cours,
-    required CoteCourseUnit unit,
-  }) =>
-      eleves.length * cours.fold(0, (sum, c) => sum + unit.inputsOf(c).length);
+class CoteCourseProgress {
+  final int filled;
+  final int expected;
 
-  /// De 0 à 1.
-  static double ofUnit({
+  const CoteCourseProgress(this.filled, this.expected);
+
+  factory CoteCourseProgress.ofUnit({
     required List<CoteEleve> eleves,
     required List<CoteCours> cours,
     required CoteCourseUnit unit,
     required CoteCellTable cells,
   }) {
-    final expected = expectedOf(eleves: eleves, cours: cours, unit: unit);
-    if (expected == 0) return 0;
-    var filled = 0;
+    var filled = 0, expected = 0;
     for (final c in cours) {
       for (final column in unit.inputsOf(c)) {
+        expected += eleves.length;
         for (final e in eleves) {
           final cell = cells.cell(e.studentId, c.coursId, column.id);
           if (cell?.isFilled ?? false) filled++;
         }
       }
     }
-    return filled / expected;
+    return CoteCourseProgress(filled, expected);
+  }
+
+  factory CoteCourseProgress.sum(Iterable<CoteCourseProgress> parts) =>
+      CoteCourseProgress(
+        parts.fold(0, (sum, p) => sum + p.filled),
+        parts.fold(0, (sum, p) => sum + p.expected),
+      );
+
+  /// De 0 à 1.
+  double get fraction => expected == 0 ? 0 : filled / expected;
+
+  bool get started => filled > 0;
+  bool get complete => expected > 0 && filled == expected;
+
+  /// Le % affiché, le même que sur la fiche (contrat lot 1, §1) : au plus
+  /// proche, mais 100 veut dire complet et 0 veut dire rien.
+  int get percent {
+    if (filled == 0 || expected == 0) return 0;
+    if (filled >= expected) return 100;
+    return roundedPercent(filled, expected)!.clamp(1, 99);
   }
 }

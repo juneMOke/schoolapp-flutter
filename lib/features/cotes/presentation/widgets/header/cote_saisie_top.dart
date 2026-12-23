@@ -76,7 +76,7 @@ class CoteSaisieTop extends StatelessWidget {
             opened: opened,
             onStep: onStep,
             onFiche: coteFichesAllowed(context)
-                ? () => openCoteFiches(context)
+                ? () => openCoteFiches(context, step: opened?.step)
                 : null,
           );
         },

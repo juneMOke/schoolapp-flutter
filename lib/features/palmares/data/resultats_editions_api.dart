@@ -114,6 +114,16 @@ class ResultatsEditionsApi {
     'fiche-centralisatrice.pdf',
   );
 
+  Future<PrintableDocument> ficheEtape(
+    String classroomId, {
+    required String colonneId,
+    required bool examen,
+  }) => pdfAt(
+    AppConstants.ficheEtapeEndpoint.replaceFirst('{classroomId}', classroomId),
+    {examen ? 'periodeScolaireId' : 'sousPeriodeId': colonneId},
+    'fiche-etape.pdf',
+  );
+
   Future<PrintableDocument> fichesClasse(
     String classroomId, {
     required bool vierge,
