@@ -6,6 +6,7 @@ import 'package:school_app_flutter/features/classes/domain/entities/classroom_me
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 
 import '../fixtures/class_results_fixtures.dart';
+import '../fixtures/class_results_rich.dart';
 
 void main() {
   group('page de la classe (§3)', () {
@@ -63,6 +64,22 @@ void main() {
       expect(s.evolution, isNull);
       expect(s.identite.family, 'KABONGO');
       expect(page.classes, hasLength(1));
+    });
+
+    test('v2 : classes du niveau, enseignant et écart au niveau', () {
+      final rich = richClassResults();
+      expect(rich.classesNiveau.map((c) => c.classe), ['7e A', '7e B']);
+      expect(rich.classesNiveau.last.moyenne, 61.0);
+      expect(rich.cours.first.enseignant, 'Enseignant 0');
+      expect(rich.cours.first.ecartNiveau, -2.0);
+      expect(rich.cours.last.enseignant, isNull);
+      expect(rich.cours.last.moyenneNiveau, isNull);
+    });
+
+    test('une copie d’avant la v2 se lit encore', () {
+      expect(page.classesNiveau, isEmpty);
+      expect(page.cours.single.moyenneNiveau, isNull);
+      expect(page.cours.single.elevesNotes, 0);
     });
 
     test('frise, cours et répartition', () {

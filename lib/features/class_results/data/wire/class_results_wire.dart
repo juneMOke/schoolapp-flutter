@@ -25,6 +25,10 @@ abstract final class ClassResultsWire {
       cours: [for (final c in _R.list(json['cours'])) _course(c)],
       parcours: [for (final s in _R.list(json['parcours'])) _step(s)],
       eleves: [for (final e in _R.list(json['eleves'])) _student(e)],
+      // Absent d'une copie rangée avant la v2 : pas de moyenne en pastille.
+      classesNiveau: [
+        for (final c in _R.list(json['classesNiveau'])) _levelClass(c),
+      ],
     );
   }
 
@@ -110,6 +114,26 @@ abstract final class ClassResultsWire {
       max: _R.number(json['max']),
       moyenneClasse: _R.number(json['moyenneClasse']),
       sousLaMoitie: _R.intOr(json['sousLaMoitie'], 0),
+      brancheId: _R.textOrNull(json['brancheId']),
+      enseignant: _R.textOrNull(_R.mapOrNull(json['enseignant'])?['nom']),
+      tauxReussite: _R.number(json['tauxReussite']),
+      elevesNotes: _R.intOr(json['elevesNotes'], 0),
+      moyenneNiveau: _R.number(json['moyenneNiveau']),
+      ecartNiveau: _R.number(json['ecartNiveau']),
+    );
+  }
+
+  static ClassResultsLevelClass _levelClass(Object? raw) {
+    final json = _R.map(raw);
+    return ClassResultsLevelClass(
+      classroomId: _R.text(json['classroomId']),
+      classe: _R.textOrNull(json['classe']) ?? '',
+      moyenne: _R.number(json['moyenne']),
+      elevesClasses: _R.intOr(json['elevesClasses'], 0),
+      effectif: _R.intOr(json['effectif'], 0),
+      provisoire: json['provisoire'] is bool
+          ? json['provisoire'] as bool
+          : null,
     );
   }
 

@@ -286,6 +286,14 @@ Map<String, dynamic> richClassResultsJson({
           'max': 40,
           'moyenneClasse': 53.0 + j,
           'sousLaMoitie': j % 4,
+          'brancheId': 'br-${c.$1}',
+          'enseignant': j == 7
+              ? null
+              : {'teacherId': 't-$j', 'nom': 'Enseignant $j'},
+          'tauxReussite': 100.0 - 10 * (j % 4),
+          'elevesNotes': 10,
+          'moyenneNiveau': j == 7 ? null : 55.0,
+          'ecartNiveau': j == 7 ? null : j - 2.0,
         },
     ],
     'parcours': [
@@ -300,6 +308,20 @@ Map<String, dynamic> richClassResultsJson({
         {'cibleKey': k, 'code': 'P${k.split(':').last}', 'statut': s},
     ],
     'eleves': students,
+    'classesNiveau': [
+      for (final (id, name, m) in [
+        (classroomId, '7e A', vide ? null : 57.12),
+        (otherClassroomId, '7e B', 61.0),
+      ])
+        {
+          'classroomId': id,
+          'classe': name,
+          'moyenne': m,
+          'elevesClasses': 10,
+          'effectif': 11,
+          'provisoire': true,
+        },
+    ],
   };
 }
 
