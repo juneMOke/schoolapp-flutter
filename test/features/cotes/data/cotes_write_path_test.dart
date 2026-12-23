@@ -206,6 +206,18 @@ void main() {
       expect(saved.countedValue, 0);
     });
 
+    test('renvoyée à l\'identique : la vérification rendue reste', () async {
+      await save(_key('P1'), 0);
+      api.byColumn = {
+        'P1': {'outcome': 'APPLIED', 'valeur': 0, 'verifiee': true},
+      };
+      await handler.dispatch(entry());
+
+      final saved = await cell('P1');
+      expect((saved.serverCote, saved.serverVerifiee), (0, true));
+      expect(await write.takeSuperseded('c1'), isEmpty);
+    });
+
     test('sans note posée, rien à confirmer', () async {
       await confirm();
 

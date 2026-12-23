@@ -66,7 +66,9 @@ class CoteResultDto {
   final String? reason;
   final double? valeur;
   final CoteStatut? statut;
-  final bool verifiee;
+
+  /// `null` : un serveur d'avant Résultats v2, qui ne rend pas l'état retenu.
+  final bool? verifiee;
   final int? updatedAtMs;
 
   const CoteResultDto({
@@ -77,7 +79,7 @@ class CoteResultDto {
     this.reason,
     this.valeur,
     this.statut,
-    this.verifiee = false,
+    this.verifiee,
     this.updatedAtMs,
   });
 
@@ -104,7 +106,7 @@ class CoteResultDto {
       reason: raw['reason'] as String?,
       valeur: valeur is num ? valeur.toDouble() : null,
       statut: CoteStatut.tryParse(raw['statut']),
-      verifiee: raw['verifiee'] == true,
+      verifiee: raw['verifiee'] as bool?,
       updatedAtMs: EpochIsoHelper.tryToEpochMs(raw['updatedAt']),
     );
   }

@@ -168,7 +168,6 @@ class CotesBatchOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
       if (result.outcome == CoteOutcome.rejected) {
         await _local.markRejected(line: line, reason: result.reason);
       } else {
-        // Accepté : la ligne envoyée fait foi, le serveur n'a rien à ajouter.
         final superseded = result.outcome == CoteOutcome.superseded;
         // Une confirmation garde l'heure de la note : le serveur peut la dire
         // dépassée alors que la note est la même. Rien à signaler alors.
@@ -176,11 +175,14 @@ class CotesBatchOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
             line.verifiee &&
             result.valeur == line.valeur &&
             result.statut == line.statut;
+        // Accepté : la note envoyée est celle du serveur, même si la réponse
+        // l'omet. Seule sa vérification se lit toujours dans la réponse : une
+        // note renvoyée à l'identique garde la sienne.
         await _local.applyServerValue(
           line: line,
           valeur: superseded ? result.valeur : line.valeur,
           statut: superseded ? result.statut : line.statut,
-          verifiee: superseded ? result.verifiee : line.verifiee,
+          verifiee: result.verifiee ?? (!superseded && line.verifiee),
           serverUpdatedAtMs: result.updatedAtMs,
           superseded: superseded && !sameNote,
           nowMs: nowMs,
