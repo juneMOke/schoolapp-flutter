@@ -36738,8 +36738,38 @@ abstract class AppLocalizations {
   /// No description provided for @finDashCancelEffect.
   ///
   /// In en, this message translates to:
-  /// **'The amount leaves the till and the student\'s account is credited back. The cancellation shows on the dashboard (Cancelled receipts).'**
+  /// **'The student\'s account is credited back. The cancellation shows on the dashboard (Cancelled receipts).'**
   String get finDashCancelEffect;
+
+  /// No description provided for @finDashRefundQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the money given back to the parent?'**
+  String get finDashRefundQuestion;
+
+  /// No description provided for @finDashRefundYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, the money is given back'**
+  String get finDashRefundYes;
+
+  /// No description provided for @finDashRefundNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, nothing is given back'**
+  String get finDashRefundNo;
+
+  /// No description provided for @finDashRefundYesEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount leaves the till today.'**
+  String get finDashRefundYesEffect;
+
+  /// No description provided for @finDashRefundNoEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'No money leaves the drawer. The payment is taken out of the till, unless its day is already closed.'**
+  String get finDashRefundNoEffect;
 
   /// No description provided for @finDashCancelEffectMm.
   ///

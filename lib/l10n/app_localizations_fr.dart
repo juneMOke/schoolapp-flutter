@@ -24105,7 +24105,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get finDashCancelEffect =>
-      'Le montant sort de la caisse et le compte de l\'élève est recrédité. L\'annulation apparaît dans le tableau de bord (Reçus annulés).';
+      'Le compte de l\'élève est recrédité. L\'annulation apparaît dans le tableau de bord (Reçus annulés).';
+
+  @override
+  String get finDashRefundQuestion => 'L\'argent est-il rendu au parent ?';
+
+  @override
+  String get finDashRefundYes => 'Oui, l\'argent est rendu';
+
+  @override
+  String get finDashRefundNo => 'Non, rien n\'est rendu';
+
+  @override
+  String get finDashRefundYesEffect =>
+      'Le montant sort de la caisse aujourd\'hui.';
+
+  @override
+  String get finDashRefundNoEffect =>
+      'Aucun argent ne sort du tiroir. L\'encaissement est retiré de la caisse, sauf si sa journée est déjà close.';
 
   @override
   String get finDashCancelEffectMm =>

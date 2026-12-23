@@ -23967,7 +23967,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finDashCancelEffect =>
-      'The amount leaves the till and the student\'s account is credited back. The cancellation shows on the dashboard (Cancelled receipts).';
+      'The student\'s account is credited back. The cancellation shows on the dashboard (Cancelled receipts).';
+
+  @override
+  String get finDashRefundQuestion => 'Is the money given back to the parent?';
+
+  @override
+  String get finDashRefundYes => 'Yes, the money is given back';
+
+  @override
+  String get finDashRefundNo => 'No, nothing is given back';
+
+  @override
+  String get finDashRefundYesEffect => 'The amount leaves the till today.';
+
+  @override
+  String get finDashRefundNoEffect =>
+      'No money leaves the drawer. The payment is taken out of the till, unless its day is already closed.';
 
   @override
   String get finDashCancelEffectMm =>
