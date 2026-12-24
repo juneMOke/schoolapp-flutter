@@ -217,6 +217,11 @@ class AccueilModulesFactory {
           subMenuId: MenuConstants.boutiqueAchatsId,
           title: l10n.subMenuBoutiqueTill,
         ),
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.boutiqueStockId,
+          title: l10n.boutiqueStockMenu,
+        ),
       ],
     );
   }

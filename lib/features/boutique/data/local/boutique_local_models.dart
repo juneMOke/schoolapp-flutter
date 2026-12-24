@@ -42,6 +42,24 @@ class BoutiqueArticleLocalModel {
     this.alertThreshold = BoutiqueArticle.defaultAlertThreshold,
   });
 
+  /// Le même article, retiré de la vente.
+  BoutiqueArticleLocalModel retired() => BoutiqueArticleLocalModel(
+    id: id,
+    academicYearId: academicYearId,
+    code: code,
+    label: label,
+    family: family,
+    pricingMode: pricingMode,
+    unitPriceInCents: unitPriceInCents,
+    levelPrices: levelPrices,
+    currency: currency,
+    productId: productId,
+    active: false,
+    stockTracked: stockTracked,
+    sizeScheme: sizeScheme,
+    alertThreshold: alertThreshold,
+  );
+
   Map<String, Object?> toMap({required String schoolId}) => {
     'id': id,
     'school_id': schoolId,

@@ -63,6 +63,37 @@ class AppDimensions {
   static const boutiquePosFloatAt = 0.6;
   static const boutiquePosFloatScale = 0.9;
 
+  // Boutique v2, page Articles et stock (maquette bq-stock).
+  static const boutiqueStockTitle = 30.0;
+  static const boutiqueStockTileMin = 98.0;
+  static const boutiqueStockCardMin = 350.0;
+  static const boutiqueStockCardFilet = 5.0;
+  static const boutiqueStockMedallion = 46.0;
+  static const boutiqueStockGlyph = 22.0;
+  static const boutiqueStockGauge = 4.0;
+  static const boutiqueStockGaugeFloors = 4;
+  static const boutiqueStockCellPad = 5.0;
+  static const boutiqueStockCellLift = 2.0;
+  static const boutiqueStockIconTurn = -0.0167;
+  static const boutiqueStockIconGrow = 1.06;
+  static const boutiqueStockButton = 34.0;
+  static const boutiqueStockChip = 34.0;
+  static const boutiqueStockField = 40.0;
+  static const boutiqueStockFieldWidth = 74.0;
+  static const boutiqueStockCountWidth = 90.0;
+  static const boutiqueStockGridField = 108.0;
+  static const boutiqueStockGridColumn = 150.0;
+  static const boutiqueStockPriceWidth = 200.0;
+  static const boutiqueStockLevelTile = 126.0;
+  static const boutiqueStockCodeWidth = 112.0;
+  static const boutiqueStockGesturePopin = 560.0;
+  static const boutiqueStockSheetPopin = 600.0;
+  static const boutiqueStockEditorPopin = 620.0;
+  static const boutiqueStockTimelineDot = 36.0;
+  static const boutiqueStockBarButton = 40.0;
+  static const boutiqueStockDropBlock = 6.0;
+  static const boutiqueStockFieldRing = 2.0;
+
   /// Colonne du montant et des gestes d'une fiche de vente, sur grand écran.
   static const saleDetailSideColumnWidth = 380.0;
 

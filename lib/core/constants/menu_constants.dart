@@ -117,6 +117,10 @@ class MenuConstants {
   /// garde son ancien nom (« achats ») : c'est l'adresse des favoris.
   static const String boutiqueAchatsId = 'boutique-achats';
 
+  /// Le catalogue, le stock par taille, la grille des prix et les mouvements
+  /// (v2).
+  static const String boutiqueStockId = 'bq-stock';
+
   /// L'ancien historique des ventes, retiré : son adresse ne sert plus qu'à
   /// rediriger un favori vers le tableau de bord.
   static const String boutiqueLegacyHistoryId = 'boutique-historique';

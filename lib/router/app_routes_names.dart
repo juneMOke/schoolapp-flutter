@@ -153,6 +153,8 @@ class AppRoutesNames {
       '/boutique/${MenuConstants.boutiqueAchatsId}';
   static const String boutiqueDashboard =
       '/boutique/${MenuConstants.boutiqueDashboardId}';
+  static const String boutiqueStock =
+      '/boutique/${MenuConstants.boutiqueStockId}';
   static const String boutiqueLegacyHistory =
       '/boutique/${MenuConstants.boutiqueLegacyHistoryId}';
 

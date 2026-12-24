@@ -92,6 +92,7 @@ const Map<String, String> _constants = {
   'recouvrementControlId': 'recouvrement-controle',
   'boutiqueDashboardId': 'boutique-tableau-de-bord',
   'boutiqueAchatsId': 'boutique-achats',
+  'boutiqueStockId': 'bq-stock',
   'expenseDashboardId': 'depenses-tableau-de-bord',
   'expenseRegisterId': 'depenses-frais-fonctionnement',
   'expenseQueueId': 'depenses-validations',

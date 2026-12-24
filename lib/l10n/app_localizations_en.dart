@@ -39448,4 +39448,963 @@ class AppLocalizationsEn extends AppLocalizations {
   String shopAnomalyPrices(String applied, String expected) {
     return 'sold $applied, expected $expected';
   }
+
+  @override
+  String get boutiqueStockMenu => 'Items and stock';
+
+  @override
+  String get boutiqueStockOvertitle => 'Shop · items and stock';
+
+  @override
+  String get boutiqueStockTitle => 'Items and stock';
+
+  @override
+  String get boutiqueStockSubtitle =>
+      'The catalog, its prices per level and the stock size by size. Each sale takes out the item handed over; each delivery and each count is written here.';
+
+  @override
+  String get boutiqueStockLoading => 'Loading the catalog and the stock';
+
+  @override
+  String get boutiqueStockActionCatalog => 'Price catalog';
+
+  @override
+  String get boutiqueStockActionNew => 'New item';
+
+  @override
+  String get boutiqueStockActionInventory => 'Stock count';
+
+  @override
+  String get boutiqueStockActionReception => 'Stock delivery';
+
+  @override
+  String get boutiqueStockActionPrices => 'Edit prices';
+
+  @override
+  String get boutiqueStockNeedsNetwork =>
+      'Offline: this action needs a connection.';
+
+  @override
+  String get boutiqueStockOfflineNote =>
+      'Offline. Deliveries and counts are kept and will be sent when the network returns. Prices and items cannot be edited.';
+
+  @override
+  String get boutiqueStockCatalogPreparing => 'Preparing…';
+
+  @override
+  String get boutiqueStockTabArticles => 'Items and stock';
+
+  @override
+  String get boutiqueStockTabArticlesShort => 'Items';
+
+  @override
+  String get boutiqueStockTabPrices => 'Price grid';
+
+  @override
+  String get boutiqueStockTabPricesShort => 'Prices';
+
+  @override
+  String get boutiqueStockTabMovements => 'Movements';
+
+  @override
+  String get boutiqueStockTabsA11y => 'Page tabs';
+
+  @override
+  String get boutiqueStockTileAvailable => 'Items in stock';
+
+  @override
+  String boutiqueStockTileAvailableDetail(int tracked, int untracked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tracked,
+      locale: localeName,
+      other: '$tracked tracked items',
+      one: '$tracked tracked item',
+    );
+    return '$_temp0 · $untracked untracked';
+  }
+
+  @override
+  String get boutiqueStockTileOut => 'Out of stock';
+
+  @override
+  String get boutiqueStockTileOutDetail => 'sizes or items with 0 available';
+
+  @override
+  String get boutiqueStockTileLow => 'Low stock';
+
+  @override
+  String get boutiqueStockTileLowDetail => 'at or below the alert threshold';
+
+  @override
+  String get boutiqueStockTileReserved => 'Reserved, to hand over';
+
+  @override
+  String get boutiqueStockTileReservedDetail => 'paid, not handed over yet';
+
+  @override
+  String get boutiqueStockSearchHint => 'Search for an item, a code…';
+
+  @override
+  String get boutiqueStockSearchClear => 'Clear the search';
+
+  @override
+  String get boutiqueStockCards => 'Cards';
+
+  @override
+  String get boutiqueStockList => 'List';
+
+  @override
+  String get boutiqueStockAllFamilies => 'All families';
+
+  @override
+  String boutiqueStockFilterRemove(String filter) {
+    return 'Remove the $filter filter';
+  }
+
+  @override
+  String get boutiqueStockPerLevel => 'by level';
+
+  @override
+  String get boutiqueStockUniquePrice => 'single price';
+
+  @override
+  String get boutiqueStockNoPrice => 'no price';
+
+  @override
+  String boutiqueStockReserved(int count) {
+    return '$count reserved';
+  }
+
+  @override
+  String boutiqueStockOuts(int count) {
+    return '$count out of stock';
+  }
+
+  @override
+  String boutiqueStockLows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sizes low',
+      one: '$count size low',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boutiqueStockLowSingle => 'Low stock';
+
+  @override
+  String get boutiqueStockOutSingle => 'Out of stock';
+
+  @override
+  String get boutiqueStockCorrect => 'Stock is fine';
+
+  @override
+  String boutiqueStockAlertUnder(int threshold) {
+    return 'alert under $threshold';
+  }
+
+  @override
+  String boutiqueStockCellReserved(int count) {
+    return '$count res.';
+  }
+
+  @override
+  String get boutiqueStockUntracked => 'Not tracked';
+
+  @override
+  String get boutiqueStockUntrackedNote =>
+      'Not tracked: sold without leaving stock.';
+
+  @override
+  String get boutiqueStockUntrackedActe =>
+      'Not tracked: an administrative document, sold without leaving stock.';
+
+  @override
+  String get boutiqueStockUntrackedActivity =>
+      'Not tracked: an activity, sold without leaving stock.';
+
+  @override
+  String boutiqueStockAvailableWord(int count) {
+    return 'available';
+  }
+
+  @override
+  String boutiqueStockAvailableShort(int count) {
+    return '$count avail.';
+  }
+
+  @override
+  String get boutiqueStockNeverCounted => 'Not counted yet';
+
+  @override
+  String get boutiqueStockNeverCountedNote =>
+      'Sold without stock control until it is received or counted.';
+
+  @override
+  String get boutiqueStockRetired => 'Withdrawn from sale';
+
+  @override
+  String get boutiqueStockReceive => 'Delivery';
+
+  @override
+  String get boutiqueStockCount => 'Count';
+
+  @override
+  String boutiqueStockOpenSheet(String article) {
+    return 'Open $article';
+  }
+
+  @override
+  String boutiqueStockReceiveOf(String article) {
+    return 'Delivery of $article';
+  }
+
+  @override
+  String boutiqueStockCountOf(String article) {
+    return 'Count $article';
+  }
+
+  @override
+  String get boutiqueStockColArticle => 'Item';
+
+  @override
+  String get boutiqueStockColPrice => 'Price';
+
+  @override
+  String get boutiqueStockColSizes => 'Stock by size';
+
+  @override
+  String get boutiqueStockColAvailable => 'Available';
+
+  @override
+  String get boutiqueStockColActions => 'Actions';
+
+  @override
+  String get boutiqueStockEmptyTitle => 'No item in the catalog';
+
+  @override
+  String get boutiqueStockEmptyMessage =>
+      'Add a first item, then record its delivery to open the stock.';
+
+  @override
+  String get boutiqueStockEmptyReadOnly =>
+      'Management has not added any item for this year yet.';
+
+  @override
+  String get boutiqueStockNoMatchTitle => 'No item matches';
+
+  @override
+  String get boutiqueStockNoMatchMessage =>
+      'Check the spelling or change the family.';
+
+  @override
+  String get boutiqueStockNothingTitle => 'Nothing to report here';
+
+  @override
+  String get boutiqueStockNothingMessage =>
+      'No item in this selection is affected.';
+
+  @override
+  String get boutiqueStockShowAll => 'Show all';
+
+  @override
+  String boutiqueStockCarryAction(String year) {
+    return 'Bring back the $year catalog';
+  }
+
+  @override
+  String boutiqueStockCarryDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items brought back',
+      one: '1 item brought back',
+      zero: 'No item brought back',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueStockCarryMessage(String year) {
+    return 'Items and their prices return for $year. Stock follows each item.';
+  }
+
+  @override
+  String boutiqueStockCarryMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prices are left to enter: their levels changed.',
+      one: '$count price is left to enter: its level changed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boutiqueStockCarrySkipped => 'Left aside:';
+
+  @override
+  String get boutiqueStockCarrySkipAlready => 'already in the catalog';
+
+  @override
+  String get boutiqueStockCarrySkipCode => 'code already used';
+
+  @override
+  String get boutiqueStockCarrySkipLevels => 'no level matches';
+
+  @override
+  String get boutiqueStockCarrySkipOther => 'not brought back';
+
+  @override
+  String get boutiqueStockClose => 'Close';
+
+  @override
+  String get boutiqueStockCancel => 'Cancel';
+
+  @override
+  String get boutiqueStockPopinOvertitle => 'Items and stock';
+
+  @override
+  String get boutiqueStockReceptionIntro =>
+      'What comes from the supplier, size by size. Items \"to hand over\" can then be handed over.';
+
+  @override
+  String get boutiqueStockChooseArticle => 'Choose an item…';
+
+  @override
+  String get boutiqueStockQuantities => 'Quantities received';
+
+  @override
+  String boutiqueStockQuantityHint(int available, int reserved) {
+    return 'avail. $available · $reserved res.';
+  }
+
+  @override
+  String boutiqueStockExpectedCounted(int expected, int counted) {
+    return 'expected $expected, counted $counted';
+  }
+
+  @override
+  String boutiqueStockQuantityHintPlain(int available) {
+    return 'avail. $available';
+  }
+
+  @override
+  String get boutiqueStockNoSize => 'Quantity';
+
+  @override
+  String get boutiqueStockSupplier => 'Supplier';
+
+  @override
+  String get boutiqueStockSupplierHint => 'Supplier name';
+
+  @override
+  String get boutiqueStockSupplierKnown => 'Already used';
+
+  @override
+  String boutiqueStockReceptionStamp(String date, String name) {
+    return 'Recorded on $date by $name. The supplier is paid in Expenses.';
+  }
+
+  @override
+  String boutiqueStockReceptionSave(int count) {
+    return 'Save +$count';
+  }
+
+  @override
+  String get boutiqueStockReceptionSaveEmpty => 'Save';
+
+  @override
+  String get boutiqueStockReceptionDone => 'Delivery recorded';
+
+  @override
+  String get boutiqueStockInventoryIntro =>
+      'Count what is on the shelf and compare it with the expected stock (received, minus handed over). Every gap needs a reason.';
+
+  @override
+  String get boutiqueStockOpeningIntro =>
+      'First count: what you enter becomes the opening stock. Count every size, including 0.';
+
+  @override
+  String get boutiqueStockCountedArticle => 'Item counted';
+
+  @override
+  String get boutiqueStockCounting => 'Count';
+
+  @override
+  String get boutiqueStockOpeningTitle => 'Opening stock';
+
+  @override
+  String get boutiqueStockExpected => 'exp.';
+
+  @override
+  String get boutiqueStockCounted => 'counted';
+
+  @override
+  String get boutiqueStockMatches => 'matches';
+
+  @override
+  String get boutiqueStockReason => 'Reason for the gap (required)';
+
+  @override
+  String get boutiqueStockReasonDamaged => 'Broken or damaged item';
+
+  @override
+  String get boutiqueStockReasonLost => 'Loss or theft';
+
+  @override
+  String get boutiqueStockReasonError => 'Earlier counting error';
+
+  @override
+  String get boutiqueStockReasonUnsold => 'Handed over without a recorded sale';
+
+  @override
+  String get boutiqueStockGapDirection =>
+      'Only management can record a gap. Count again, or ask them to confirm this count.';
+
+  @override
+  String get boutiqueStockOpeningDirection =>
+      'This item was never counted. Only management sets the opening stock.';
+
+  @override
+  String get boutiqueStockInventorySave => 'Confirm the count';
+
+  @override
+  String get boutiqueStockInventoryOk => 'Count matches';
+
+  @override
+  String get boutiqueStockInventoryGap => 'Count recorded with a gap';
+
+  @override
+  String get boutiqueStockOpeningDone => 'Opening stock recorded';
+
+  @override
+  String get boutiqueStockQueuedSub => 'Will be sent when the network returns';
+
+  @override
+  String get boutiqueStockGestureFailed =>
+      'This action could not be kept on the tablet. Try again.';
+
+  @override
+  String boutiqueStockSheetOvertitle(String family) {
+    return 'Item · $family';
+  }
+
+  @override
+  String get boutiqueStockSheetTracked => 'Stock tracked, by size';
+
+  @override
+  String get boutiqueStockSheetTrackedNoSize => 'Stock tracked';
+
+  @override
+  String boutiqueStockSheetSold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sold since the start of the year',
+      one: '1 sold since the start of the year',
+      zero: 'no sale since the start of the year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boutiqueStockSheetPrices => 'Prices by level';
+
+  @override
+  String get boutiqueStockSheetPrice => 'Single price';
+
+  @override
+  String get boutiqueStockSheetPriceNote => 'size never changes the price';
+
+  @override
+  String boutiqueStockSheetStock(int threshold) {
+    return 'Stock · alert threshold $threshold';
+  }
+
+  @override
+  String get boutiqueStockSheetReceived => 'received';
+
+  @override
+  String get boutiqueStockSheetOnHand => 'on shelf';
+
+  @override
+  String get boutiqueStockSheetReserved => 'reserved';
+
+  @override
+  String get boutiqueStockSheetNoReceived =>
+      'Total received and sales need a connection.';
+
+  @override
+  String get boutiqueStockSheetLocked => 'Edit the item: management';
+
+  @override
+  String get boutiqueStockEdit => 'Edit';
+
+  @override
+  String get boutiqueStockEditorNew => 'New item';
+
+  @override
+  String boutiqueStockEditorEdit(String label) {
+    return 'Edit · $label';
+  }
+
+  @override
+  String get boutiqueStockEditorNewIntro =>
+      'The price always comes from the grid: the till never types it.';
+
+  @override
+  String get boutiqueStockEditorEditIntro =>
+      'Past sales keep their price, frozen at the time of sale.';
+
+  @override
+  String get boutiqueStockLabel => 'Name';
+
+  @override
+  String get boutiqueStockLabelHint => 'e.g. Navy shorts';
+
+  @override
+  String get boutiqueStockCode => 'Code';
+
+  @override
+  String get boutiqueStockCodeAuto => 'auto';
+
+  @override
+  String get boutiqueStockFamily => 'Family';
+
+  @override
+  String get boutiqueStockPrice => 'Price';
+
+  @override
+  String get boutiqueStockPriceUnique => 'Single price';
+
+  @override
+  String get boutiqueStockPriceLevels => 'By level';
+
+  @override
+  String boutiqueStockPriceIn(String currency) {
+    return 'Price ($currency)';
+  }
+
+  @override
+  String get boutiqueStockSameForAll => 'Same price for all';
+
+  @override
+  String get boutiqueStockApply => 'Apply';
+
+  @override
+  String get boutiqueStockPriceKept => 'The new price applies to future sales.';
+
+  @override
+  String boutiqueStockPriceKeptSales(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count sales already made keep theirs.',
+      one: 'The sale already made keeps its own.',
+    );
+    return 'The new price applies to future sales. $_temp0';
+  }
+
+  @override
+  String get boutiqueStockStock => 'Stock';
+
+  @override
+  String get boutiqueStockTracked => 'Track stock';
+
+  @override
+  String get boutiqueStockSizesNone => 'No size';
+
+  @override
+  String get boutiqueStockSizesAge => 'By age';
+
+  @override
+  String get boutiqueStockSizesLetter => 'S to XL';
+
+  @override
+  String get boutiqueStockThreshold => 'Alert threshold';
+
+  @override
+  String get boutiqueStockSettingsLocked =>
+      'Stock was already received or counted: tracking and sizes no longer change, to keep the accounts right.';
+
+  @override
+  String get boutiqueStockThresholdHint =>
+      'At this number or below, the item shows as \"low stock\".';
+
+  @override
+  String get boutiqueStockSettingsShared =>
+      'These settings apply to every year of this item.';
+
+  @override
+  String get boutiqueStockQuantitiesElsewhere =>
+      'Quantities are not edited here: they change through a delivery or a count.';
+
+  @override
+  String get boutiqueStockRetire => 'Withdraw from sale';
+
+  @override
+  String get boutiqueStockRestore => 'Put back on sale';
+
+  @override
+  String get boutiqueStockCreate => 'Create the item';
+
+  @override
+  String get boutiqueStockSave => 'Save';
+
+  @override
+  String boutiqueStockMissing(String what) {
+    return 'Missing: $what';
+  }
+
+  @override
+  String get boutiqueStockMissingLabel => 'the name';
+
+  @override
+  String get boutiqueStockMissingPrice => 'the price';
+
+  @override
+  String get boutiqueStockCreated => 'Item created';
+
+  @override
+  String get boutiqueStockUpdated => 'Item updated';
+
+  @override
+  String get boutiqueStockRetiredDone => 'Item withdrawn from sale';
+
+  @override
+  String get boutiqueStockRestoredDone => 'Item back on sale';
+
+  @override
+  String get boutiqueStockGridRead =>
+      'Read only: only management edits prices. Prices apply automatically at the till according to the student\'s level.';
+
+  @override
+  String get boutiqueStockGridReadDirection =>
+      'Prices apply automatically at the till according to the student\'s level.';
+
+  @override
+  String get boutiqueStockGridEditing => 'Editing prices.';
+
+  @override
+  String get boutiqueStockGridEditingHint =>
+      'Type the new price in the cell; Enter goes down to the next level, Tab moves to the next item. Nothing is saved before you check.';
+
+  @override
+  String boutiqueStockGridCycleMeta(int levels, int articles) {
+    String _temp0 = intl.Intl.pluralLogic(
+      levels,
+      locale: localeName,
+      other: '$levels levels',
+      one: '$levels level',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      articles,
+      locale: localeName,
+      other: '$articles items',
+      one: '$articles item',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get boutiqueStockGridLevel => 'Level';
+
+  @override
+  String boutiqueStockGridCell(String article, String level) {
+    return 'Price of $article, $level';
+  }
+
+  @override
+  String get boutiqueStockGridNone =>
+      'No item on sale: the grid opens with the first item.';
+
+  @override
+  String get boutiqueStockShortcut => 'Shortcut';
+
+  @override
+  String get boutiqueStockSamePrice => 'same price';
+
+  @override
+  String boutiqueStockPriceEverywhere(String price) {
+    return '$price everywhere';
+  }
+
+  @override
+  String boutiqueStockChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prices changed',
+      one: '1 price changed',
+      zero: 'No change yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boutiqueStockInvalidPrices => 'A price is empty or unreadable.';
+
+  @override
+  String get boutiqueStockQuit => 'Leave';
+
+  @override
+  String get boutiqueStockReview => 'Check and save';
+
+  @override
+  String get boutiqueStockReviewTitle => 'Check the new prices';
+
+  @override
+  String get boutiqueStockReviewIntro => 'They apply from the next sale.';
+
+  @override
+  String get boutiqueStockReviewAll => 'All levels';
+
+  @override
+  String get boutiqueStockReviewStale =>
+      'Another device changed these prices meanwhile. Here is their current value: check, then save.';
+
+  @override
+  String get boutiqueStockBack => 'Back to the grid';
+
+  @override
+  String boutiqueStockSavePrices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $count prices',
+      one: 'Save $count price',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueStockPricesSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prices saved',
+      one: '$count price saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boutiqueStockLeaveTitle => 'What about the changes?';
+
+  @override
+  String boutiqueStockLeaveMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changed prices are not saved.',
+      one: '$count changed price is not saved.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boutiqueStockLeaveInvalid => 'A price being typed is not saved.';
+
+  @override
+  String get boutiqueStockLeaveDiscard => 'Discard the changes';
+
+  @override
+  String get boutiqueStockLeaveStay => 'Keep editing';
+
+  @override
+  String get boutiqueStockMovementsTitle => 'Stock movements';
+
+  @override
+  String get boutiqueStockMovementsSubtitle =>
+      'Deliveries, counts, item and price changes. Outgoing stock is hand-overs, shown in the sales journal.';
+
+  @override
+  String boutiqueStockMovementsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count movements',
+      one: '$count movement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boutiqueStockMovementsMore => 'Show more';
+
+  @override
+  String get boutiqueStockMovementsEmptyTitle => 'No movement this year';
+
+  @override
+  String get boutiqueStockMovementsEmptyMessage =>
+      'The first delivery or count will be written here.';
+
+  @override
+  String get boutiqueStockKindReception => 'Delivery';
+
+  @override
+  String get boutiqueStockKindInventory => 'Count';
+
+  @override
+  String get boutiqueStockKindOpening => 'Opening stock';
+
+  @override
+  String get boutiqueStockKindCreated => 'Creation';
+
+  @override
+  String get boutiqueStockKindUpdated => 'Change';
+
+  @override
+  String get boutiqueStockKindPrices => 'Price change';
+
+  @override
+  String get boutiqueStockKindRetired => 'Withdrawn from sale';
+
+  @override
+  String get boutiqueStockKindRestored => 'Back on sale';
+
+  @override
+  String get boutiqueStockKindOther => 'Other movement';
+
+  @override
+  String boutiqueStockCountedUnits(int count) {
+    return '$count counted';
+  }
+
+  @override
+  String get boutiqueStockAgeUnit => '(years)';
+
+  @override
+  String get boutiqueStockAnomaly =>
+      'Count to check: the stock had moved meanwhile.';
+
+  @override
+  String boutiqueStockLocalPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stock actions are waiting for the network',
+      one: '$count stock action is waiting for the network',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueStockLocalRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stock actions refused by the server',
+      one: '$count stock action refused by the server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boutiqueStockLocalRefusedHint =>
+      'The stock shown does not include them. Repeat the action once the cause is fixed.';
+
+  @override
+  String get boutiqueStockRefOpeningRequired =>
+      'a first count by management is needed';
+
+  @override
+  String get boutiqueStockRefAlreadyOpened =>
+      'the opening stock was already set';
+
+  @override
+  String get boutiqueStockRefReason => 'the reason for the gap was missing';
+
+  @override
+  String get boutiqueStockRefSize => 'a size no longer exists for this item';
+
+  @override
+  String get boutiqueStockRefUntracked => 'this item is no longer tracked';
+
+  @override
+  String get boutiqueStockRefForbidden => 'the gap needs management';
+
+  @override
+  String get boutiqueStockRefUnknownArticle =>
+      'this item no longer exists on the server';
+
+  @override
+  String get boutiqueStockRefOther => 'the server did not accept it';
+
+  @override
+  String get boutiqueStockErrNetwork =>
+      'The server did not answer. Your entry is kept: try again.';
+
+  @override
+  String get boutiqueStockErrSession =>
+      'Your session expired. Sign in again: your entry stays here while the window is open.';
+
+  @override
+  String get boutiqueStockErrForbidden =>
+      'Your account does not have this right. Ask management.';
+
+  @override
+  String get boutiqueStockErrServer =>
+      'The server could not save. Your entry is kept: try again.';
+
+  @override
+  String boutiqueStockErrIncident(String code) {
+    return 'Code: $code';
+  }
+
+  @override
+  String get boutiqueStockErrCodeTaken =>
+      'This code is already used by another item.';
+
+  @override
+  String get boutiqueStockErrLocked =>
+      'Stock was received or counted: tracking and sizes no longer change.';
+
+  @override
+  String get boutiqueStockErrInvalid =>
+      'The server refused these values. Check the code, prices and sizes.';
+
+  @override
+  String get boutiqueStockErrBusy =>
+      'Another document is being prepared. Try again in a moment.';
+
+  @override
+  String get boutiqueStockErrCatalog =>
+      'The catalog could not be prepared. Try again.';
+
+  @override
+  String get boutiqueStockRetry => 'Try again';
+
+  @override
+  String get boutiqueStockReconnect => 'Sign in again';
+
+  @override
+  String get boutiqueStockNetworkTitle => 'No connection';
+
+  @override
+  String get boutiqueStockNetworkMessage =>
+      'This list comes from the server. Check the network, then try again.';
+
+  @override
+  String get boutiqueStockSessionTitle => 'Session expired';
+
+  @override
+  String get boutiqueStockSessionMessage => 'Sign in again to continue.';
+
+  @override
+  String get boutiqueStockForbiddenTitle => 'Access denied';
+
+  @override
+  String get boutiqueStockForbiddenMessage =>
+      'Your account cannot view items and stock. Contact the administrator.';
+
+  @override
+  String get boutiqueStockServerTitle => 'The stock could not be read';
+
+  @override
+  String get boutiqueStockServerMessage =>
+      'Something went wrong. Try again; if it returns, give the code to the administrator.';
 }

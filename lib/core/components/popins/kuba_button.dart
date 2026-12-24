@@ -5,10 +5,11 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 
-/// Les trois rôles d'un bouton de popin.
-enum KubaButtonTone { primary, secondary, danger, outline }
+/// Les rôles d'un bouton de popin.
+enum KubaButtonTone { primary, secondary, danger, outline, caution }
 
-/// Le bouton pilule de la maquette : terre cuite, bleu, rouge ou contour. [busy] :
+/// Le bouton pilule de la maquette : terre cuite, bleu, rouge, contour, ou
+/// contour ocre pour un geste à peser. [busy] :
 /// la roue remplace l'icône et le geste est retenu, la couleur reste.
 class KubaButton extends StatelessWidget {
   final String label;
@@ -32,14 +33,20 @@ class KubaButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final outline = tone == KubaButtonTone.outline;
+    final outline =
+        tone == KubaButtonTone.outline || tone == KubaButtonTone.caution;
     final fill = switch (tone) {
       KubaButtonTone.primary => AppColors.terreCuite,
       KubaButtonTone.secondary => AppColors.bleuArdoise,
       KubaButtonTone.danger => AppColors.finCollectLateInk,
-      KubaButtonTone.outline => AppColors.surfaceRaised,
+      KubaButtonTone.outline ||
+      KubaButtonTone.caution => AppColors.surfaceRaised,
     };
-    final ink = outline ? AppColors.financeInk : AppColors.textOnDark;
+    final ink = switch (tone) {
+      KubaButtonTone.outline => AppColors.financeInk,
+      KubaButtonTone.caution => AppColors.boutiqueActesOchre,
+      _ => AppColors.textOnDark,
+    };
     return FilledButton(
       onPressed: busy ? null : onPressed,
       style: FilledButton.styleFrom(
@@ -56,7 +63,11 @@ class KubaButton extends StatelessWidget {
         visualDensity: VisualDensity.standard,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
         side: outline
-            ? const BorderSide(color: AppColors.finCollectFieldBorder)
+            ? BorderSide(
+                color: tone == KubaButtonTone.caution
+                    ? AppColors.orDoux
+                    : AppColors.finCollectFieldBorder,
+              )
             : null,
         shape: const StadiumBorder(),
         textStyle: AppTypography.labelLarge.copyWith(

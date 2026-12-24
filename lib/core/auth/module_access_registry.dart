@@ -449,7 +449,7 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // fermerait l'écran à qui a le droit de consulter la caisse du jour sans
     // tenir le guichet.
     //
-    // `boutique.catalog.read` n'y figure PAS, et c'est délibéré : sans elle le
+    // `boutique.catalog.read` n'est PAS exigé de la caisse, et c'est délibéré : sans elle le
     // serveur caviarde la section `boutiqueArticles` du référentiel à `null`,
     // et l'écran doit dire « catalogue non communiqué » — pas rester
     // inatteignable. Un écran fermé n'apprend rien ; un écran qui nomme le
@@ -459,6 +459,9 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // n'inventerait qu'une permission que le serveur ne connaît pas.
     MenuConstants.boutiqueDashboardId: ModuleAccess([Perm.boutiqueSaleRead]),
     MenuConstants.boutiqueAchatsId: ModuleAccess([Perm.boutiqueSaleRead]),
+    // Cette page EST le catalogue : sans le droit de le lire, elle n'aurait
+    // rien à montrer.
+    MenuConstants.boutiqueStockId: ModuleAccess([Perm.boutiqueCatalogRead]),
   },
   MenuConstants.expenseMenuId: {
     // Les deux écrans lisent la MÊME liste locale : même droit. Écrire et

@@ -7,3 +7,6 @@ String articleSizeText(AppLocalizations l10n, String size) {
   final age = ArticleSizes.ageOf(size);
   return age == null ? size : l10n.boutiqueSizeAge(age);
 }
+
+/// La taille sans son unité, là où la place manque : « 6 », « XL ».
+String articleSizeShort(String size) => '${ArticleSizes.ageOf(size) ?? size}';

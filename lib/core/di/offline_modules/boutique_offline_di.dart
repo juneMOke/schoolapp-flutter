@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/di/offline_modules/boutique_stock_page_di.dart';
 import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
 import 'package:school_app_flutter/features/boutique/data/repositories/boutique_stock_repository_impl.dart';
 import 'package:school_app_flutter/features/boutique/domain/repositories/boutique_stock_repository.dart';
@@ -213,6 +214,7 @@ void registerBoutiqueOffline(GetIt getIt) {
 
   _registerDashboard(getIt);
   _registerStock(getIt);
+  registerBoutiqueStockPage(getIt);
 
   getIt.registerFactoryParam<PosStudentCubit, String, void>(
     (academicYearId, _) => PosStudentCubit(

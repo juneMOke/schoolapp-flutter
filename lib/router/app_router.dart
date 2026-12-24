@@ -21,6 +21,7 @@ import 'package:school_app_flutter/features/auth/presentation/pages/forgot_passw
 import 'package:school_app_flutter/features/auth/presentation/pages/forgot_password_otp_page.dart';
 import 'package:school_app_flutter/features/auth/presentation/pages/login_page.dart';
 import 'package:school_app_flutter/features/auth/presentation/pages/reset_password_page.dart';
+import 'package:school_app_flutter/features/boutique/presentation/stock/pages/boutique_stock_page.dart';
 import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_dashboard_page.dart';
 import 'package:school_app_flutter/features/boutique/presentation/pos/pages/boutique_pos_page.dart';
 import 'package:school_app_flutter/features/classes/presentation/context/classes_list_intent.dart';
@@ -597,6 +598,13 @@ class AppRouter {
       path: AppRoutesNames.boutiqueDashboard,
       builder: (context, state) => const BoutiqueDashboardPage(),
       routes: [BoutiqueSaleRoutes.sale()],
+    ),
+    GoRoute(
+      path: AppRoutesNames.boutiqueStock,
+      // Précédent du navigateur : les prix en cours de saisie posent la
+      // question.
+      onExit: RouteExitGuard.onExit,
+      builder: (context, state) => const BoutiqueStockPage(),
     ),
     // L'historique a laissé place au tableau de bord : un favori sur l'ancienne
     // adresse y mène au lieu d'une page introuvable.

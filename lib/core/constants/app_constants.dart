@@ -1551,6 +1551,24 @@ class AppConstants {
   static const String boutiqueSalesReportEndpoint =
       '/api/v1/boutique/sales.pdf';
 
+  /// Boutique v2, page Articles et stock (contrat §4) : articles, grille des
+  /// prix, reprise d'une année, fiche, mouvements, fournisseurs, catalogue PDF.
+  static const String boutiqueArticlesEndpoint = '/api/v1/boutique/articles';
+  static const String boutiqueArticleEndpoint =
+      '/api/v1/boutique/articles/{id}';
+  static const String boutiqueArticleSheetEndpoint =
+      '/api/v1/boutique/articles/{id}/sheet';
+  static const String boutiquePricesEndpoint = '/api/v1/boutique/prices';
+  static const String boutiqueCarryOverEndpoint =
+      '/api/v1/boutique/catalog/carry-over';
+  static const String boutiqueCatalogPdfEndpoint =
+      '/api/v1/boutique/catalog.pdf';
+  static const String boutiqueStockMovementsEndpoint =
+      '/api/v1/boutique/stock/movements';
+  static const String boutiqueStockSuppliersEndpoint =
+      '/api/v1/boutique/stock/suppliers';
+  static const int boutiqueStockMovementsPageSize = 30;
+
   /// Délai de réception du rapport des ventes — celui des autres rapports :
   /// le délai de guichet du client expirerait pendant le rendu d'une année.
   static const Duration boutiqueSalesReportTimeout = Duration(seconds: 60);

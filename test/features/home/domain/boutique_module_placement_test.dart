@@ -17,7 +17,7 @@ void main() {
   final l10n = AppLocalizationsFr();
   final tousDroits = Perm.values.map((p) => p.wire).toList();
 
-  test('la boutique a son PROPRE menu : tableau de bord, puis caisse', () {
+  test('la boutique a son PROPRE menu : tableau de bord, caisse, stock', () {
     final menus = MenuFactory.createMenuItems(l10n, permissions: tousDroits);
     final boutique = menus.firstWhere(
       (menu) => menu.id == MenuConstants.boutiqueMenuId,
@@ -26,6 +26,7 @@ void main() {
     expect(boutique.subMenus.map((sub) => sub.id), [
       MenuConstants.boutiqueDashboardId,
       MenuConstants.boutiqueAchatsId,
+      MenuConstants.boutiqueStockId,
     ]);
   });
 
@@ -52,6 +53,7 @@ void main() {
     expect(boutique.subModules.map((sub) => sub.target.subMenuId), [
       MenuConstants.boutiqueDashboardId,
       MenuConstants.boutiqueAchatsId,
+      MenuConstants.boutiqueStockId,
     ]);
     final finances = modules.firstWhere(
       (module) => module.id == MenuConstants.financesMenuId,
@@ -62,18 +64,25 @@ void main() {
     );
   });
 
-  test('sans droit de caisse, le menu ENTIER disparaît', () {
-    // Un menu qui s'ouvre sur le vide invite à cliquer pour rien.
-    final menus = MenuFactory.createMenuItems(
-      l10n,
-      permissions: tousDroits
-          .where((wire) => wire != Perm.boutiqueSaleRead.wire)
-          .toList(),
-    );
+  test(
+    'sans droit sur les ventes ni le catalogue, le menu ENTIER disparaît',
+    () {
+      // Un menu qui s'ouvre sur le vide invite à cliquer pour rien.
+      final menus = MenuFactory.createMenuItems(
+        l10n,
+        permissions: tousDroits
+            .where(
+              (wire) =>
+                  wire != Perm.boutiqueSaleRead.wire &&
+                  wire != Perm.boutiqueCatalogRead.wire,
+            )
+            .toList(),
+      );
 
-    expect(
-      menus.map((menu) => menu.id),
-      isNot(contains(MenuConstants.boutiqueMenuId)),
-    );
-  });
+      expect(
+        menus.map((menu) => menu.id),
+        isNot(contains(MenuConstants.boutiqueMenuId)),
+      );
+    },
+  );
 }
