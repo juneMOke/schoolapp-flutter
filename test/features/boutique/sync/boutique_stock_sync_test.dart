@@ -480,9 +480,15 @@ void main() {
       expect((await stock.levels('E1'))[key]!.onHand, 10);
     });
 
-    test('deux gestes d’un produit partent dans l’ordre', () async {
+    test('un inventaire attend le comptage de départ', () async {
       await gesture(StockGestureKind.opening, 8);
-      await gesture(StockGestureKind.reception, 2, id: 'g2', at: now + 1);
+      await gesture(
+        StockGestureKind.inventory,
+        8,
+        expected: 8,
+        id: 'g2',
+        at: now + 1,
+      );
       final sent = await gestureHandler.dispatch(
         await entry(BoutiqueStockDao.gestureAggregate),
       );
