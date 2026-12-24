@@ -10,7 +10,10 @@ import 'package:school_app_flutter/features/boutique/domain/stock_page/local_sto
 enum StockTile {
   outOfStock('rupture'),
   low('bas'),
-  reserved('reserve');
+  reserved('reserve'),
+
+  /// Ruptures et stock bas ensemble : ce qu'ouvre le tableau de bord.
+  watch('a-surveiller');
 
   final String key;
 
@@ -78,6 +81,8 @@ class StockShelf extends Equatable {
   /// décide s'il est listé, les deux ne peuvent donc pas se contredire (A8).
   int tileCount(BoutiqueArticle a, StockTile tile) => switch (tile) {
     StockTile.reserved => stock.reservedOf(a),
+    StockTile.watch =>
+      tileCount(a, StockTile.outOfStock) + tileCount(a, StockTile.low),
     StockTile.outOfStock =>
       a.active ? stock.countOf(a, StockState.outOfStock) : 0,
     StockTile.low => a.active ? stock.countOf(a, StockState.low) : 0,

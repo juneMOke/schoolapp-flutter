@@ -49,6 +49,13 @@ class BannerTile extends StatefulWidget {
   /// Se resserre à l'appui et se prend au clavier ; faux par défaut.
   final bool pressable;
 
+  /// La flèche dans la ligne du libellé, toujours visible, et l'icône à la
+  /// couleur du filet (Boutique) ; faux par défaut.
+  final bool headArrow;
+
+  /// Lignes laissées au libellé avant l'ellipse.
+  final int labelLines;
+
   const BannerTile({
     super.key,
     required this.icon,
@@ -62,6 +69,8 @@ class BannerTile extends StatefulWidget {
     this.onTap,
     this.restArrow = false,
     this.pressable = false,
+    this.headArrow = false,
+    this.labelLines = 1,
   });
 
   @override
@@ -98,18 +107,26 @@ class _BannerTileState extends State<BannerTile> {
               Icon(
                 widget.icon,
                 size: AppDimensions.detailMiniIconSize,
-                color: AppColors.kubaBannerOnMuted,
+                color: widget.headArrow
+                    ? widget.accent
+                    : AppColors.kubaBannerOnMuted,
               ),
               const SizedBox(width: AppSpacing.tight),
               Expanded(
                 child: Text(
                   widget.label,
-                  maxLines: 1,
+                  maxLines: widget.labelLines,
                   overflow: TextOverflow.ellipsis,
                   style: muted,
                 ),
               ),
               if (widget.tag case final tag?) BannerTileTagPill(tag: tag),
+              if (widget.headArrow && widget.onTap != null)
+                const Icon(
+                  Icons.arrow_forward_rounded,
+                  size: AppDimensions.detailMiniIconSize,
+                  color: AppColors.kubaBannerOnMuted,
+                ),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -145,7 +162,7 @@ class _BannerTileState extends State<BannerTile> {
                   ],
                 ),
               ),
-              if (widget.onTap != null)
+              if (widget.onTap != null && !widget.headArrow)
                 AnimatedOpacity(
                   opacity: arrow ? 1 : 0,
                   duration: still ? Duration.zero : AppMotion.medium,

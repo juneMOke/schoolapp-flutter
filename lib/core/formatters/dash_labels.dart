@@ -72,4 +72,11 @@ abstract final class DashLabels {
     final w = SchoolTime.wallClock(instant);
     return '${_two(w.hour)}:${_two(w.minute)}';
   }
+
+  /// Un tender porte « unités reçues pour une unité du frais » (avenant A2) :
+  /// des dollars reçus pour un frais en francs portent le taux inverse
+  /// (1/2850). La fiche dit toujours « 1 $ = 2 850 FC ».
+  static String rate(num rate) => MoneyFormat.amountOnly(
+    Money(((rate > 0 && rate < 1 ? 1 / rate : rate) * 100).round(), 'CDF'),
+  );
 }

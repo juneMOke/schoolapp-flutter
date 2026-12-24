@@ -79,6 +79,21 @@ class TodoPointCard extends StatelessWidget {
               ],
             ),
           ),
+          if (lively && action == null && p.onTap != null)
+            Container(
+              width: AppSpacing.xxl,
+              height: AppSpacing.xxl,
+              margin: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
+              decoration: const BoxDecoration(
+                color: AppColors.finDashUsdWash,
+                borderRadius: AppRadius.brSm,
+              ),
+              child: const Icon(
+                Icons.arrow_forward_rounded,
+                size: AppDimensions.detailMiniIconSize,
+                color: AppColors.bleuArdoise,
+              ),
+            ),
           if (action != null) ...[
             const SizedBox(width: AppSpacing.sm),
             // Sur téléphone, l'action se replie sur deux lignes plutôt que de

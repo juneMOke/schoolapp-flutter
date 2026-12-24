@@ -4326,36 +4326,6 @@
       }
     }
   },
-  "boutiqueTenderCurrency": "Le client règle {due} en",
-  "@boutiqueTenderCurrency": {
-    "description": "La question se pose par devise du panier : c'est le sous-total dû dans cette unité qui sert de point de départ.",
-    "placeholders": {
-      "due": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueTenderReceivedLabel": "Reçu au comptoir",
-  "@boutiqueTenderReceivedLabel": {
-    "description": "Pré-rempli par la conversion et modifiable : le client tend un billet rond, l'écart repart en monnaie rendue."
-  },
-  "boutiqueTenderShortfall": "Il manque · {amount}",
-  "@boutiqueTenderShortfall": {
-    "description": "Le client a posé moins que le dû. Une vente est comptant intégral : on le dit au comptoir plutôt que d'écrire une vente à moitié payée.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueTenderChangeDue": "Monnaie à rendre · {amount}",
-  "@boutiqueTenderChangeDue": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "facturationCreatePaymentTenderCurrency": "Le parent règle en",
   "@facturationCreatePaymentTenderCurrency": {
     "description": "La question se pose sur le frais coché, parce que c'est la devise de CE frais qui sert de point de départ."
@@ -5860,11 +5830,6 @@
     }
   },
   "documentsBlockedEnrollmentUnreadableNotice": "Dossier illisible sur cette tablette : l'attestation n'est pas disponible ici.",
-  "boutiqueEyebrow": "Boutique ▸ Achats",
-  "boutiqueTitle": "Caisse",
-  "boutiqueSubtitle": "Vente au comptant d'articles de l'école. Aucune dette, aucun reste.",
-  "boutiqueSearchPlaceholder": "Chercher un article ou un code…",
-  "boutiqueFilterAll": "Toutes",
   "boutiqueFamilyUniforme": "Uniforme",
   "boutiqueFamilyFournitures": "Fournitures",
   "boutiqueFamilyActivites": "Activités",
@@ -5877,104 +5842,19 @@
       }
     }
   },
-  "boutiqueInCartBadge": "{count} au panier",
-  "@boutiqueInCartBadge": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueLevelBadge": "par niveau",
-  "boutiquePriceRange": "{min} – {max}",
-  "@boutiquePriceRange": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueGridReminder": "Les prix viennent toujours de la grille du catalogue. À la caisse, on désigne un élève ou un niveau — jamais un montant.",
-  "boutiqueCartTitle": "Panier",
-  "boutiqueCartEmpty": "Panier vide. Touchez un article pour l'ajouter.",
-  "boutiqueCartClear": "Vider le panier",
-  "boutiqueTotalLabel": "Total à encaisser",
-  "boutiqueCollectAction": "Encaisser en espèces",
-  "boutiquePriceUnresolved": "Prix à résoudre",
-  "boutiqueLevelRequired": "Niveau requis…",
-  "boutiqueBeneficiaryPlaceholder": "Bénéficiaire",
-  "boutiqueSizeLabel": "Taille",
   "boutiqueSizeAge": "{age} ans",
   "@boutiqueSizeAge": {"placeholders": {"age": {"type": "int"}}},
   "boutiqueStepperMore": "Ajouter un",
   "boutiqueStepperLess": "Retirer un",
-  "boutiqueLineMeta": "{unitPrice} × {quantity}",
-  "@boutiqueLineMeta": {
-    "placeholders": {
-      "unitPrice": {
-        "type": "String"
-      },
-      "quantity": {
-        "type": "int"
-      }
-    }
-  },
   "boutiquePayerSection": "Payeur",
-  "boutiquePayerKnownBadge": "Payeur connu",
   "boutiquePayerPhoneLabel": "Téléphone",
   "boutiquePayerLastNameLabel": "Nom",
   "boutiquePayerMiddleNameLabel": "Post-nom",
   "boutiquePayerFirstNameLabel": "Prénom",
-  "boutiquePayerOptionalNotice": "Ces informations sont facultatives : une vente peut être encaissée sans nommer le payeur. Renseignées, elles figurent sur le reçu.",
-  "boutiquePayerUnknownNotice": "Numéro inconnu — ce payeur sera enregistré au répertoire avec la vente.",
-  "boutiqueBlockersPrefix": "À compléter :",
-  "boutiqueBlockerEmptyCart": "Panier vide",
-  "boutiqueBlockerPhoneIncomplete": "Téléphone incomplet",
-  "boutiqueBlockerLinesWithoutLevel": "{count, plural, one{{count} ligne sans niveau} other{{count} lignes sans niveau}}",
-  "@boutiqueBlockerLinesWithoutLevel": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBlockerMixedCurrency": "Devises mélangées",
   "boutiqueEmptyCatalogTitle": "Aucun article au catalogue",
   "boutiqueEmptyCatalogMessage": "La boutique n'a pas encore d'article. Créez-en un dans le catalogue pour pouvoir encaisser une vente.",
   "boutiqueWithheldCatalogTitle": "Catalogue non communiqué",
   "boutiqueWithheldCatalogMessage": "Votre compte n'a pas le droit de lire le catalogue de la boutique. Demandez-le à la direction : sans lui, aucun article ne peut être vendu depuis ce poste.",
-  "boutiqueNoMatchTitle": "Aucun article ne correspond",
-  "boutiqueNoMatchMessage": "Rien pour « {query} » dans « {family} ». Élargissez la recherche.",
-  "@boutiqueNoMatchMessage": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      },
-      "family": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueNoMatchMessageAll": "Rien pour « {query} ». Élargissez la recherche.",
-  "@boutiqueNoMatchMessageAll": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueResetFilters": "Réinitialiser les filtres",
-  "boutiqueUnsellableNotice": "{count, plural, one{{count} article de ce catalogue n'est pas vendable depuis cette version de l'application.} other{{count} articles de ce catalogue ne sont pas vendables depuis cette version de l'application.}}",
-  "@boutiqueUnsellableNotice": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "boutiqueErrorNetworkTitle": "Pas de connexion",
   "boutiqueErrorNetwork": "Le catalogue n'a pas pu être lu. Le panier en cours est conservé : une coupure ne fait pas perdre une vente en composition.",
   "boutiqueErrorUnauthorizedTitle": "Session expirée",
@@ -5993,22 +5873,6 @@
       }
     }
   },
-  "boutiqueBeneficiaryEyebrow": "Bénéficiaire de la ligne",
-  "boutiqueBeneficiaryTitle": "Désigner un élève",
-  "boutiqueBeneficiaryHint": "Le niveau de l'élève résout le prix automatiquement — vous ne saisissez jamais de montant.",
-  "boutiqueBeneficiarySearchLabel": "Nom, post-nom ou prénom",
-  "boutiqueBeneficiarySearchPlaceholder": "ex. Dylan Ndombo",
-  "boutiqueBeneficiaryTooShort": "Tapez au moins 2 lettres, ou passez par « Par niveau ».",
-  "boutiqueBeneficiaryNoResult": "Aucun élève ne correspond à « {query} ». Vérifiez l'orthographe ou cherchez par niveau.",
-  "@boutiqueBeneficiaryNoResult": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiaryPickLevel": "Choisissez un niveau pour voir ses élèves.",
-  "boutiqueBeneficiaryLevelEmpty": "Aucun élève inscrit à ce niveau.",
   "boutiqueBeneficiaryNotSynced": "Inscription pas encore synchronisée — vendez au niveau, sans bénéficiaire : le prix est le même.",
   "boutiqueBeneficiaryNoLevel": "Cette inscription ne porte pas de niveau — vendez au niveau, sans bénéficiaire.",
   "boutiqueBeneficiaryLoadFailed": "La liste des élèves n'a pas pu être lue.",
@@ -6021,37 +5885,6 @@
     }
   },
   "boutiquePayerUse": "Utiliser",
-  "boutiqueConfirmEyebrow": "Encaissement comptant",
-  "boutiqueConfirmTitle": "Confirmer la vente",
-  "boutiqueSaleDateLabel": "Date de la vente",
-  "boutiqueSaleDateBackdated": "Vente antidatée — la date figurera sur le ticket.",
-  "boutiqueConfirmDate": "Date",
-  "boutiqueConfirmPayer": "Payeur",
-  "boutiqueConfirmPhone": "Téléphone",
-  "boutiqueConfirmArticles": "Articles",
-  "boutiqueConfirmMethod": "Moyen",
-  "boutiqueConfirmMethodCash": "Espèces",
-  "boutiqueConfirmAmountReceived": "Montant reçu",
-  "boutiqueConfirmNotice": "Le total est payé en une fois : pas de paiement partiel, pas de créance boutique.",
-  "boutiqueConfirmNewPayerPrefix": "Ce payeur est nouveau : son numéro et son identité entrent au répertoire avec la vente.",
-  "boutiqueConfirmOfflineSuffix": "Hors ligne : la vente est enregistrée, et le ticket s'imprimera depuis sa fiche une fois le reçu scellé à la synchronisation.",
-  "boutiqueConfirmCancel": "Annuler",
-  "boutiqueConfirmAction": "Encaisser {total}",
-  "@boutiqueConfirmAction": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSaleRecorded": "Vente encaissée · {total}",
-  "@boutiqueSaleRecorded": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
   "boutiqueSaleFailed": "La vente n'a pas pu être enregistrée. Rien n'a été encaissé — réessayez.",
   "editiqueViewerSaleReceiptTitle": "Reçu de vente",
   "documentsHintSaleReceipt": "Reçu d'une vente de la boutique. Il ne concerne ni le minerval ni les frais scolaires, et se retrouve depuis la caisse — pas depuis le dossier d'un élève.",
@@ -6064,115 +5897,12 @@
   "boutiqueTicketSizePrefix": "T.",
   "boutiqueTicketUnitSuffix": "/u",
   "boutiqueTicketNoRefundNotice": "Aucun remboursement après remise de l'article.",
-  "boutiqueReceiptBannerTitle": "Vente encaissée · {total}",
-  "@boutiqueReceiptBannerTitle": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueReceiptBannerAwaiting": "Reçu en cours de scellement : le ticket s'imprime dès son numéro.",
-  "boutiqueReceiptBannerDeferred": "Reçu pas encore scellé : le ticket s'imprimera depuis la fiche de la vente, après la synchronisation.",
-  "boutiqueReceiptBannerSealed": "{reference} · scellé",
-  "@boutiqueReceiptBannerSealed": {
-    "placeholders": {
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueReceiptPrint": "Imprimer",
-  "boutiqueReceiptNewSale": "Nouvelle vente",
   "boutiqueReceiptPrintFailed": "Le ticket n'a pas pu être imprimé. La vente est enregistrée — vous pouvez réessayer.",
   "boutiqueReceiptPrinted": "Ticket imprimé.",
-  "boutiqueOpenCart": "Voir le panier",
   "boutiqueOpenCartWithCount": "Voir le panier, {count, plural, one{{count} article} other{{count} articles}}",
-  "boutiqueCartPageEyebrow": "Boutique ▸ Panier",
-  "boutiqueBackToCatalog": "Retour au catalogue",
-  "boutiqueAddToCart": "Ajouter au panier",
-  "boutiqueAddOneMore": "Ajouter un {article}",
-  "boutiqueRemoveOne": "Retirer un {article}",
-  "boutiqueSuccessTitle": "Vente encaissée",
-  "boutiqueSuccessMessage": "Le client a payé {total} en espèces. Remettez-lui son ticket.",
-  "boutiqueSuccessDone": "Terminer",
-  "@boutiqueAddOneMore": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueRemoveOne": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueSuccessMessage": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueHistoryArticleCount": "{count, plural, one{{count} article} other{{count} articles}}",
-  "boutiqueHistoryPendingBadge": "En attente",
-  "boutiqueHistoryPayerUnknown": "Payeur non renseigné",
-  "boutiqueHistorySaleTime": "{time} · {reference}",
-  "@boutiqueHistoryArticleCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@boutiqueHistorySaleTime": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      },
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
   "boutiqueHistoryErrorServerTitle": "Vente illisible",
   "boutiqueHistoryErrorServer": "La vente n'a pas pu être relue sur ce poste. Réessayez ; elle n'est pas perdue — elle est écrite en base, c'est sa relecture qui a échoué.",
   "boutiqueHistoryErrorNetwork": "Une vente se relit en local et n'a pas besoin du réseau. Réessayez ; si elle ne revient pas, c'est la base locale qui est en cause.",
-  "boutiqueDashboardEyebrow": "Boutique ▸ Tableau de bord",
-  "boutiqueDashboardTitle": "Tableau de bord",
-  "boutiqueDashboardSubtitleDay": "Ventes au comptant du {day}",
-  "@boutiqueDashboardSubtitleDay": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardSubtitleToday": "Ventes au comptant d'aujourd'hui · {day}",
-  "@boutiqueDashboardSubtitleToday": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardSubtitleRange": "Ventes au comptant sur {days} jours · du {from} au {to}",
-  "@boutiqueDashboardSubtitleRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      },
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
   "dashboardPeriodToday": "Aujourd'hui",
   "dashboardPeriodWeek": "Cette semaine",
   "dashboardPeriodMonth": "Ce mois",
@@ -6181,414 +5911,10 @@
   "dashboardRangeFieldFrom": "Du",
   "dashboardRangeFieldTo": "Au",
   "dashboardPeriodA11y": "Période du tableau de bord",
-  "boutiqueDashboardOpenTill": "Ouvrir la caisse",
-  "boutiqueDashboardCachedBadge": "Hors ligne — chiffres du {date}",
-  "@boutiqueDashboardCachedBadge": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardProvisionalNotice": "{count, plural, =0{Aucun ticket provisoire} one{1 ticket provisoire en attente de synchronisation} other{{count} tickets provisoires en attente de synchronisation}} — encaissés sur ce poste pour {amounts}. Ils ne sont pas encore comptés ici : ils le seront une fois reçus par le serveur, avec leur reçu scellé.",
-  "@boutiqueDashboardProvisionalNotice": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "amounts": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardTopRank": "{rank}. {label}",
-  "@boutiqueDashboardTopRank": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardQuoted": "« {text} »",
-  "@boutiqueDashboardQuoted": {
-    "placeholders": {
-      "text": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardRefresh": "Actualiser",
-  "boutiqueDashboardKpiRevenue": "Recettes",
-  "boutiqueDashboardKpiSales": "Ventes",
-  "boutiqueDashboardKpiAverageBasket": "Panier moyen",
-  "boutiqueDashboardKpiArticles": "Articles vendus",
-  "boutiqueDashboardKpiPrevious": "vs {amounts} la période précédente",
-  "@boutiqueDashboardKpiPrevious": {
-    "placeholders": {
-      "amounts": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardKpiDelta": "{delta} vs période précédente",
-  "@boutiqueDashboardKpiDelta": {
-    "placeholders": {
-      "delta": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardKpiNoComparable": "Pas de période comparable avant la rentrée",
-  "boutiqueDashboardKpiNone": "—",
-  "boutiqueDashboardChartHourly": "Recettes heure par heure",
-  "boutiqueDashboardChartDaily": "Recettes jour par jour",
-  "boutiqueDashboardChartMonthly": "Recettes mois par mois",
-  "boutiqueDashboardChartSubtitle": "Ce qui a été vendu, au jour de la vente",
-  "boutiqueDashboardChartA11y": "{title} : {count} barres, maximum {amount} ({label})",
-  "@boutiqueDashboardChartA11y": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      },
-      "amount": {
-        "type": "String"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardHourLabel": "{hour} h",
-  "@boutiqueDashboardHourLabel": {
-    "placeholders": {
-      "hour": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardCurrencyA11y": "Devise affichée",
-  "boutiqueDashboardFamiliesTitle": "Par famille",
-  "boutiqueDashboardFamiliesSubtitle": "Ce que pèse chaque famille du catalogue",
-  "boutiqueDashboardFamilyMeta": "{percent} % du total · {count, plural, =0{aucun article} one{1 article} other{{count} articles}}",
-  "@boutiqueDashboardFamilyMeta": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardFamilyUnknown": "Autre",
-  "boutiqueDashboardTopTitle": "Articles les plus vendus",
-  "boutiqueDashboardTopSubtitle": "Classés par quantité · touchez un article pour voir les élèves",
-  "boutiqueDashboardTopQuantity": "× {count}",
-  "@boutiqueDashboardTopQuantity": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardTopA11y": "Voir les élèves ayant reçu {article}",
-  "@boutiqueDashboardTopA11y": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardFooterNote": "Les ventes boutique sont réglées comptant : elles n'entrent ni dans l'attendu ni dans le taux de recouvrement, et n'apparaissent pas sur le relevé de l'élève.",
-  "boutiqueDashboardEmptyTitleToday": "Aucune vente aujourd'hui",
-  "boutiqueDashboardEmptyTitleDay": "Aucune vente le {day}",
-  "@boutiqueDashboardEmptyTitleDay": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardEmptyTitleRange": "Aucune vente sur {days} jours",
-  "@boutiqueDashboardEmptyTitleRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardEmptyWiden": "Rien d'encaissé sur cette période. Élargissez la période ou ouvrez la caisse pour enregistrer une vente.",
-  "boutiqueDashboardEmptyFirst": "Les ventes apparaîtront ici dès le premier reçu.",
   "boutiqueDashboardErrorServerTitle": "Chiffres indisponibles",
   "boutiqueDashboardErrorServer": "Le serveur n'a pas pu calculer les chiffres de la boutique. Réessayez ; aucune vente n'est perdue.",
   "boutiqueDashboardErrorNetwork": "Les chiffres de la boutique se calculent sur le serveur, et aucune photo n'est encore gardée sur ce poste. Réessayez une fois la connexion revenue.",
-  "boutiqueBeneficiariesTitle": "Élèves concernés",
-  "boutiqueBeneficiariesSubtitleAll": "Bénéficiaires des achats · {count, plural, =0{aucun élève} one{1 élève} other{{count} élèves}}",
-  "@boutiqueBeneficiariesSubtitleAll": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesSubtitleArticle": "Ont reçu « {article} » · {count, plural, =0{aucun élève} one{1 élève} other{{count} élèves}}",
-  "@boutiqueBeneficiariesSubtitleArticle": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesSearchLabel": "Élève",
-  "boutiqueBeneficiariesSearchHint": "Chercher un élève…",
-  "boutiqueBeneficiariesArticleLabel": "Article",
-  "boutiqueBeneficiariesClassLabel": "Classe",
-  "boutiqueBeneficiariesAllArticles": "Tous les articles",
-  "boutiqueBeneficiariesAllClasses": "Toutes les classes",
-  "boutiqueBeneficiariesNoClass": "Sans classe",
-  "boutiqueBeneficiariesLastPurchase": "{classLabel} · dernier achat {date}",
-  "@boutiqueBeneficiariesLastPurchase": {
-    "placeholders": {
-      "classLabel": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesArticleChip": "{quantity}× {label}",
-  "@boutiqueBeneficiariesArticleChip": {
-    "placeholders": {
-      "quantity": {
-        "type": "int"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesSizes": "T. {sizes}",
-  "@boutiqueBeneficiariesSizes": {
-    "placeholders": {
-      "sizes": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesShowAll": "Voir les {count} élèves",
-  "@boutiqueBeneficiariesShowAll": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesCollapse": "Réduire",
-  "boutiqueBeneficiariesLoadMore": "Charger la suite",
-  "boutiqueBeneficiariesLoadMoreOffline": "Connexion perdue : la suite de la liste n'a pas pu être chargée.",
-  "boutiqueBeneficiariesLoadMoreForbidden": "Vous n'avez plus accès à cette liste : la suite n'a pas été chargée.",
-  "boutiqueBeneficiariesLoadMoreUnauthorized": "Session expirée : reconnectez-vous pour charger la suite.",
-  "boutiqueBeneficiariesLoadMoreFailed": "La suite de la liste n'a pas pu être chargée.",
-  "boutiqueBeneficiariesWalkIn": "{count, plural, =0{Aucun achat sans élève désigné.} one{1 achat sans élève désigné (niveau choisi à la caisse) n'est pas listé ici.} other{{count} achats sans élève désigné (niveau choisi à la caisse) ne sont pas listés ici.}}",
-  "@boutiqueBeneficiariesWalkIn": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesPartial": "Hors ligne : recherche faite sur les {count} élèves gardés sur ce poste, la liste complète reviendra avec le réseau.",
-  "@boutiqueBeneficiariesPartial": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesEmptyTitle": "Aucun élève ne correspond",
-  "boutiqueBeneficiariesEmptyFiltered": "Aucun élève ne correspond sur cette période : {filters}.",
-  "@boutiqueBeneficiariesEmptyFiltered": {
-    "placeholders": {
-      "filters": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesEmptyNone": "Aucun achat de la période ne désigne un élève.",
-  "boutiqueBeneficiariesReset": "Réinitialiser les filtres",
-  "boutiqueLatestSalesColumnDate": "Date",
-  "boutiqueLatestSalesColumnReceipt": "Reçu",
-  "boutiqueLatestSalesColumnAmount": "Montant",
-  "boutiqueLatestSalesOpen": "Revoir la vente",
-  "boutiqueBeneficiariesColumnStudent": "Élève",
-  "boutiqueBeneficiariesColumnArticles": "Articles reçus",
-  "boutiqueBeneficiariesColumnLastPurchase": "Dernier achat",
-  "boutiqueBeneficiariesColumnAmount": "Montant",
-  "boutiqueSalesTitle": "Ventes de la période",
-  "boutiqueSalesSubtitle": "{count, plural, =0{Aucune vente} one{{count} vente} other{{count} ventes}} — touchez-en une pour la revoir ou la réimprimer",
-  "@boutiqueSalesSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesFilterLabel": "Filtrer par",
-  "boutiqueSalesFilterSemantics": "Critère de filtre des ventes",
-  "boutiqueSalesFilterFamily": "Type d'article",
-  "boutiqueSalesFilterClass": "Classe",
-  "boutiqueSalesAllFamilies": "Tous les types",
-  "boutiqueSalesAllClasses": "Toutes les classes",
-  "boutiqueSalesColumnStudents": "Élève(s)",
-  "boutiqueSalesPayer": "Payeur : {name}",
-  "@boutiqueSalesPayer": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSalesAnonymous": "Vente anonyme",
-  "boutiqueSalesStudentUnknown": "Élève introuvable",
-  "boutiqueSalesNoClass": "Sans classe",
-  "boutiqueSalesReceiptPending": "Reçu non émis",
-  "boutiqueSalesCount": "{count, plural, one{{count} vente} other{{count} ventes}}",
-  "@boutiqueSalesCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesUnit": "ventes",
-  "boutiqueSalesEmptyTitle": "Aucune vente",
-  "boutiqueSalesEmptyNone": "Aucune vente sur cette période.",
-  "boutiqueSalesEmptyFiltered": "Aucune vente de la période pour « {filter} ».",
-  "@boutiqueSalesEmptyFiltered": {
-    "placeholders": {
-      "filter": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSalesReset": "Retirer le filtre",
-  "boutiqueSalesProvisionalNote": "{count, plural, one{{count} vente pas encore envoyée n'apparaît ni ici ni dans le PDF.} other{{count} ventes pas encore envoyées n'apparaissent ni ici ni dans le PDF.}}",
-  "@boutiqueSalesProvisionalNote": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesReportDownload": "Télécharger le PDF",
-  "boutiqueSalesReportTooltip": "Toutes les ventes de la période, filtre compris, en PDF",
-  "boutiqueSalesReportPreparing": "Préparation…",
-  "boutiqueSalesReportWaiting": "Patientez…",
-  "boutiqueSalesReportTitle": "Ventes de la boutique",
-  "boutiqueSalesReportBusy": "Un rapport est déjà en préparation. Réessayez dans {seconds} s.",
-  "@boutiqueSalesReportBusy": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesReportForbidden": "Vous n'avez pas accès aux ventes de la boutique.",
-  "boutiqueSalesReportTooLarge": "{lines} ventes, au-delà des {cap} du rapport : resserrez la période ou ajoutez un filtre.",
-  "@boutiqueSalesReportTooLarge": {
-    "placeholders": {
-      "lines": {
-        "type": "int"
-      },
-      "cap": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesReportFailed": "Le rapport des ventes n'a pas pu être préparé.",
-  "boutiqueLatestSalesNewSale": "Nouvelle vente",
-  "boutiqueClearEyebrow": "Boutique ▸ Panier",
-  "boutiqueClearTitle": "Vider le panier ?",
-  "boutiqueClearMessage": "Les lignes composées et l'identité du payeur seront effacées. Rien n'a encore été encaissé — il n'y a donc rien à annuler côté argent.",
-  "boutiqueClearLinesSummary": "{count, plural, one{{count} article} other{{count} articles}} au panier",
-  "boutiqueClearPayerSummary": "Payeur saisi : {payer}",
-  "boutiqueClearCancel": "Garder le panier",
-  "boutiqueClearConfirm": "Vider",
-  "@boutiqueClearLinesSummary": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@boutiqueClearPayerSummary": {
-    "placeholders": {
-      "payer": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSuccessEyebrow": "Boutique ▸ Encaissement",
-  "boutiqueSaleDetailEyebrow": "Boutique ▸ Vente",
-  "boutiqueSaleDetailTitle": "Détail de la vente",
-  "boutiqueSaleDetailBack": "Retour au tableau de bord",
-  "boutiqueSaleDetailPayer": "Payeur",
-  "boutiqueSaleDetailPhone": "Téléphone",
-  "boutiqueSaleDetailSoldAt": "Encaissée le",
-  "boutiqueSaleDetailCollectedBy": "Encaissé par",
-  "boutiqueSaleDetailCollectedByUnknown": "Caissier non renseigné",
-  "boutiqueSaleDetailReceipt": "Reçu",
-  "boutiqueSaleDetailLines": "Articles vendus",
-  "boutiqueSaleDetailStudents": "Élèves servis",
-  "boutiqueSaleDetailStudentUnknown": "Élève introuvable sur cette tablette",
-  "boutiqueSaleDetailStudentNoClass": "Classe inconnue",
-  "boutiqueSaleDetailBeneficiary": "pour {name}",
-  "boutiqueSaleDetailSizePrefix": "Taille {size}",
-  "boutiqueSaleDetailPrintTicket": "Imprimer le ticket",
-  "boutiqueSaleDetailReprintTicket": "Réimprimer le ticket",
-  "boutiqueSaleDetailTicketPrintedAt": "Ticket imprimé le {date}",
-  "boutiqueSaleDetailTicketAwaitingNumber": "Le ticket s'imprimera dès que le reçu aura son numéro.",
-  "boutiqueSaleDetailTicketNeverPrinted": "Ticket jamais imprimé depuis cette tablette.",
-  "boutiqueSaleDetailOpenReceipt": "Ouvrir le reçu scellé",
-  "boutiqueSaleDetailReceiptPending": "Le reçu sera scellé à la synchronisation : le ticket s'imprime avec son numéro.",
-  "boutiqueSaleDetailClaimReceipt": "Réclamer le reçu scellé",
-  "boutiqueSaleDetailClaimReceiptFailed": "Le reçu n'a pas pu être réclamé. Le ticket fait foi, et la réclamation peut être refaite sans risque.",
-  "boutiqueSaleDetailReceiptNumberMissing": "Le reçu est scellé mais son numéro n'a pas été communiqué : la référence ci-dessus reste provisoire. Réclamez-le pour obtenir le numéro définitif.",
   "boutiqueSaleDetailReceiptTitle": "Reçu de vente",
-  "boutiqueSaleDetailNotFoundTitle": "Vente introuvable",
-  "boutiqueSaleDetailNotFound": "Cette vente n'est plus dans la base locale de cet établissement. Rien n'est perdu côté serveur si elle y était déjà partie.",
-  "boutiqueSaleDetailPendingNotice": "Cette vente n'est pas encore partie au serveur. Elle partira à la prochaine synchronisation, sans intervention.",
-  "@boutiqueSaleDetailBeneficiary": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueSaleDetailSizePrefix": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueSaleDetailTicketPrintedAt": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "@boutiqueOpenCartWithCount": {
     "placeholders": {
       "count": {
@@ -8777,10 +8103,6 @@
   "evalSaisieDiscardMessage": "Les notes saisies et non enregistrées seront perdues.",
   "@evalSaisieDiscardMessage": {
     "description": "Confirmation d'abandon : notes non enregistrées."
-  },
-  "boutiqueCartDiscardMessage": "Le panier en cours sera vidé.",
-  "@boutiqueCartDiscardMessage": {
-    "description": "Confirmation d'abandon : panier boutique non encaissé."
   },
   "communicationEditorDiscardMessage": "Le communiqué en cours de rédaction n'est pas enregistré. Vos modifications seront perdues.",
   "@communicationEditorDiscardMessage": {
@@ -17878,8 +17200,6 @@
   "@boutiquePosAdd": {"placeholders": {"n": {"type": "int"}}},
   "boutiquePosAdded": "{n, plural, one{{n} {article} ajouté} other{{n} {article} ajoutés}} au panier · {total}",
   "@boutiquePosAdded": {"placeholders": {"article": {"type": "String"}, "n": {"type": "int"}, "total": {"type": "String"}}},
-  "boutiquePosRemoved": "{article} retiré du panier · {total}",
-  "@boutiquePosRemoved": {"placeholders": {"article": {"type": "String"}, "total": {"type": "String"}}},
   "boutiquePosCancel": "Annuler",
   "boutiquePosCart": "Panier",
   "boutiquePosClear": "Vider",
@@ -18449,17 +17769,6 @@
       }
     }
   },
-  "shopAnomalyPrices": "vendu {applied}, attendu {expected}",
-  "@shopAnomalyPrices": {
-    "placeholders": {
-      "applied": {
-        "type": "String"
-      },
-      "expected": {
-        "type": "String"
-      }
-    }
-  },
   "boutiqueStockMenu": "Articles et stock",
   "boutiqueStockOvertitle": "Boutique · articles et stock",
   "boutiqueStockTitle": "Articles et stock",
@@ -18745,5 +18054,13 @@
   "boutiqueStockForbiddenTitle": "Accès refusé",
   "boutiqueStockForbiddenMessage": "Votre compte ne peut pas consulter les articles et le stock. Contactez l'administrateur.",
   "boutiqueStockServerTitle": "Le stock n'a pas pu être lu",
-  "boutiqueStockServerMessage": "Une erreur est survenue. Réessayez ; si elle revient, donnez le code à l'administrateur."
+  "boutiqueStockServerMessage": "Une erreur est survenue. Réessayez ; si elle revient, donnez le code à l'administrateur.",
+  "shopDashShare": "{n} %",
+  "@shopDashShare": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

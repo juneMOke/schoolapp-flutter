@@ -409,9 +409,6 @@ class AppColors {
   // du `warning`, mais le TEXTE prend un ambre foncé : #D68910 sur fond clair
   // tombe sous 4,5:1, et la mention « Prix à résoudre » doit se lire — la
   // couleur seule n'est jamais suffisante (spec §18).
-  static const boutiqueUnresolvedSurface = Color(0xFFFBF1DF);
-  static const boutiqueUnresolvedBorder = Color(0xFFD68910);
-  static const boutiqueUnresolvedText = Color(0xFF8A5A08);
 
   // Relationship colours
   static const relationshipFather = Color(0xFF1976D2);

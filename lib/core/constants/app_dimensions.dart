@@ -33,10 +33,6 @@ class AppDimensions {
   /// Le même plafond sur un écran de 1920 et plus (cf. `PageContentWidth`).
   static const wideContentMaxWidthXL = 1760.0;
 
-  /// Colonne du panier à côté du catalogue, sur grand écran : la largeur d'un
-  /// téléphone confortable — celle pour laquelle le panneau est dessiné.
-  static const boutiqueCartColumnWidth = 420.0;
-
   /// Boutique v2 : le compteur − n + (maquette 38, 48 au doigt).
   static const boutiqueStepperButton = 38.0;
   static const boutiqueStepperIcon = 18.0;
@@ -62,6 +58,31 @@ class AppDimensions {
   // Panier flottant : part du panier du bandeau sortie de l'écran, échelle.
   static const boutiquePosFloatAt = 0.6;
   static const boutiquePosFloatScale = 0.9;
+
+  // Boutique v2, tableau de bord : bandeau, familles, tailles, journal, fiche.
+  static const shopDashIntroWidth = 660.0;
+  static const shopDashFamilyBadge = 26.0;
+  static const shopDashRank = 24.0;
+  static const shopDashSizeBars = 108.0;
+  static const shopDashSizeBarMin = 2.0;
+  static const shopDashSizeBarRadius = 4.0;
+  static const shopJournalMinWidth = 760.0;
+  static const List<double?> shopJournalSaleWidths = [
+    null,
+    124.0,
+    120.0,
+    null,
+    130.0,
+    60.0,
+  ];
+  static const List<double?> shopJournalStudentWidths = [
+    null,
+    null,
+    170.0,
+    60.0,
+  ];
+  static const shopSalePopin = 640.0;
+  static const shopSalePairMin = 480.0;
 
   // Boutique v2, page Articles et stock (maquette bq-stock).
   static const boutiqueStockTitle = 30.0;
@@ -176,19 +197,9 @@ class AppDimensions {
   static const evalCreationModalMaxWidth = 500.0;
   static const coursReleveModalMaxWidth = 520.0;
   static const enrollmentDuplicateDialogMaxWidth = 480.0;
-  static const boutiqueDialogMaxWidth = 420.0;
-
-  /// Icône (ou indicateur d'attente) du bandeau d'état du reçu de vente.
-  static const boutiqueReceiptBannerIcon = 16.0;
 
   // Fiche d'une vente (boutique) : cartes, gestes, bandeau du montant.
-  static const boutiqueSaleCardRadius = 14.0;
   static const boutiqueSaleActionHeight = 52.0;
-  static const boutiqueSaleActionIconSize = 20.0;
-  static const boutiqueSaleSpinnerSize = 18.0;
-  static const boutiqueSaleNoticeIconSize = 17.0;
-  static const boutiqueSaleBannerIconSize = 40.0;
-  static const boutiqueSaleInfoRowPaddingV = 6.0;
   static const boutiqueBeneficiaryDialogMaxWidth = 520.0;
   // Part de la hauteur d'écran qu'une modale de détail peut occuper.
   static const dialogMaxHeightRatio = 0.88;
@@ -317,10 +328,6 @@ class AppDimensions {
   /// Commande répétée ligne après ligne, à la souris : la hauteur d'un
   /// segment de bureau. Au doigt, [minTouchTarget] (`TapTargetHeight`).
   static const pointerControlHeight = 40.0;
-
-  /// Colonne du panier de la caisse boutique : sous cette hauteur, le pied
-  /// (total, manques, « Encaisser ») ne tient plus épinglé — tout défile.
-  static const boutiqueCartPinnedFooterMinHeight = 420.0;
 
   /// Sélecteur d'imprimante thermique du ticket provisoire. Étroit à dessein :
   /// il ne porte qu'un nom et une adresse MAC par ligne, et s'ouvre par-dessus
@@ -791,7 +798,6 @@ class AppDimensions {
   // Boutique — sélecteur de niveau d'une ligne de panier walk-in. Il partage
   // la rangée avec la puce bénéficiaire et le compteur : assez large pour un
   // libellé de niveau, assez court pour que la rangée ne se replie pas.
-  static const boutiqueCartLevelSelectorWidth = 168.0;
 
   // ── Tableau de bord Inscriptions (refonte) ───────────────────────────────
   // « 1 px CSS = 1 dp Flutter » : les valeurs ci-dessous reprennent la spec du
@@ -1407,11 +1413,6 @@ class AppDimensions {
   /// la ligne photo du Résumé.
   static const photoSlotActionGap = 6.0;
   static const photoRecapPaddingH = 14.0;
-
-  /// L'avatar du bénéficiaire en boutique : la puce du panier, la liste de
-  /// choix.
-  static const boutiqueBeneficiaryChipAvatar = 22.0;
-  static const boutiqueBeneficiaryListAvatar = 34.0;
 
   /// Le sujet d'une évaluation (spec Évaluation §4 bis, S2-S4) : numéro de
   /// ligne du programme et badge de question, boutons d'action d'une

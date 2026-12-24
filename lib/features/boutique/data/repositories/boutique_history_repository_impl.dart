@@ -3,13 +3,12 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_sale_beneficiary_dao.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_sale_history_dao.dart';
-import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/boutique_sale_row.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/sale_beneficiary.dart';
 import 'package:school_app_flutter/features/boutique/data/local/sold_at_bound.dart';
 import 'package:school_app_flutter/core/entities/dashboard_window.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/provisional_sales.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/recorded_sale.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/sale_detail.dart';
-import 'package:school_app_flutter/features/boutique/domain/entities/sale_history_entry.dart';
 import 'package:school_app_flutter/features/boutique/domain/repositories/boutique_history_repository.dart';
 
 /// Lecture locale de la caisse.
@@ -126,27 +125,6 @@ class BoutiqueHistoryRepositoryImpl implements BoutiqueHistoryRepository {
       // Avalé, délibérément : le ticket EST sorti. Faire remonter l'échec
       // d'une trace d'affichage afficherait une erreur après une impression
       // réussie, et laisserait croire que le papier n'est pas valable.
-    }
-  }
-
-  @override
-  Future<Either<Failure, List<SaleHistoryEntry>>> latestSales({
-    required String academicYearId,
-    required DashboardWindow window,
-    required int limit,
-  }) async {
-    try {
-      return Right(
-        await _dao.salesBetween(
-          schoolId: _currentUser.schoolId ?? '',
-          academicYearId: academicYearId,
-          fromBound: SoldAtBound.of(window.startInstant),
-          toBound: SoldAtBound.of(window.endInstantExclusive),
-          limit: limit,
-        ),
-      );
-    } catch (e) {
-      return Left(StorageFailure('Dernières ventes boutique illisibles : $e'));
     }
   }
 

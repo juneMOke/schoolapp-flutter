@@ -25,6 +25,9 @@ class KubaPopin extends StatelessWidget {
 
   /// Sous le titre, dans la tête (l'élève, le montant).
   final List<Widget> head;
+
+  /// Une ligne sur toute la largeur de l'en-tête, sous le bouton de fermeture.
+  final Widget? headFoot;
   final Widget body;
   final List<Widget> actions;
   final double width;
@@ -46,6 +49,7 @@ class KubaPopin extends StatelessWidget {
     required this.overtitle,
     required this.title,
     this.head = const [],
+    this.headFoot,
     required this.body,
     this.actions = const [],
     this.width = AppDimensions.finCollectPopinWidth,
@@ -144,34 +148,42 @@ class KubaPopin extends StatelessWidget {
       horizontal: AppDimensions.finCollectHeadSide,
       vertical: AppDimensions.finCollectHeadPadding,
     ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              KubaBannerOvertitle(overtitle, caps: false),
-              Text(
-                title,
-                style: AppTypography.serifTitle.copyWith(
-                  color: AppColors.kubaBannerOn,
-                  fontSize: AppDimensions.finCollectName,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              ...head,
-            ],
+    child: headFoot == null
+        ? _titles(context)
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.md,
+            children: [_titles(context), headFoot!],
           ),
+  );
+
+  Widget _titles(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            KubaBannerOvertitle(overtitle, caps: false),
+            Text(
+              title,
+              style: AppTypography.serifTitle.copyWith(
+                color: AppColors.kubaBannerOn,
+                fontSize: AppDimensions.finCollectName,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            ...head,
+          ],
         ),
-        const SizedBox(width: AppSpacing.sm),
-        KubaClose(
-          bordered: false,
-          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-          onPressed: locked ? null : () => Navigator.of(context).pop(),
-        ),
-      ],
-    ),
+      ),
+      const SizedBox(width: AppSpacing.sm),
+      KubaClose(
+        bordered: false,
+        tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+        onPressed: locked ? null : () => Navigator.of(context).pop(),
+      ),
+    ],
   );
 
   Widget _foot(BuildContext context) => Padding(

@@ -23,6 +23,9 @@ class StatusChips<T> extends StatelessWidget {
   final ValueChanged<T> onSelected;
   final String semanticsLabel;
 
+  /// Le plein d'un statut choisi ; bleu ardoise par défaut.
+  final Map<T, Color> fills;
+
   const StatusChips({
     super.key,
     required this.options,
@@ -30,6 +33,7 @@ class StatusChips<T> extends StatelessWidget {
     required this.counts,
     required this.onSelected,
     required this.semanticsLabel,
+    this.fills = const {},
   });
 
   @override
@@ -47,6 +51,7 @@ class StatusChips<T> extends StatelessWidget {
             count: counts[o.value],
             selected: o.value == selected,
             alarm: o.alarm,
+            fill: fills[o.value] ?? AppColors.bleuArdoise,
             onTap: () => onSelected(o.value),
           ),
       ],
@@ -60,6 +65,7 @@ class _Chip extends StatelessWidget {
   final int? count;
   final bool selected;
   final bool alarm;
+  final Color fill;
   final VoidCallback onTap;
 
   const _Chip({
@@ -68,6 +74,7 @@ class _Chip extends StatelessWidget {
     required this.count,
     required this.selected,
     required this.alarm,
+    required this.fill,
     required this.onTap,
   });
 
@@ -82,12 +89,10 @@ class _Chip extends StatelessWidget {
       label: n == null ? label : '$label, ${formatCount(n)}',
       excludeSemantics: true,
       child: Material(
-        color: selected ? AppColors.bleuArdoise : AppColors.surfaceRaised,
+        color: selected ? fill : AppColors.surfaceRaised,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.brPill,
-          side: BorderSide(
-            color: selected ? AppColors.bleuArdoise : AppColors.border,
-          ),
+          side: BorderSide(color: selected ? fill : AppColors.border),
         ),
         child: InkWell(
           customBorder: const StadiumBorder(),

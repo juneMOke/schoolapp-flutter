@@ -6888,24 +6888,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String boutiqueTenderCurrency(String due) {
-    return 'Le client règle $due en';
-  }
-
-  @override
-  String get boutiqueTenderReceivedLabel => 'Reçu au comptoir';
-
-  @override
-  String boutiqueTenderShortfall(String amount) {
-    return 'Il manque · $amount';
-  }
-
-  @override
-  String boutiqueTenderChangeDue(String amount) {
-    return 'Monnaie à rendre · $amount';
-  }
-
-  @override
   String get facturationCreatePaymentTenderCurrency => 'Le parent règle en';
 
   @override
@@ -9723,22 +9705,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Dossier illisible sur cette tablette : l\'attestation n\'est pas disponible ici.';
 
   @override
-  String get boutiqueEyebrow => 'Boutique ▸ Achats';
-
-  @override
-  String get boutiqueTitle => 'Caisse';
-
-  @override
-  String get boutiqueSubtitle =>
-      'Vente au comptant d\'articles de l\'école. Aucune dette, aucun reste.';
-
-  @override
-  String get boutiqueSearchPlaceholder => 'Chercher un article ou un code…';
-
-  @override
-  String get boutiqueFilterAll => 'Toutes';
-
-  @override
   String get boutiqueFamilyUniforme => 'Uniforme';
 
   @override
@@ -9762,51 +9728,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String boutiqueInCartBadge(int count) {
-    return '$count au panier';
-  }
-
-  @override
-  String get boutiqueLevelBadge => 'par niveau';
-
-  @override
-  String boutiquePriceRange(String min, String max) {
-    return '$min – $max';
-  }
-
-  @override
-  String get boutiqueGridReminder =>
-      'Les prix viennent toujours de la grille du catalogue. À la caisse, on désigne un élève ou un niveau — jamais un montant.';
-
-  @override
-  String get boutiqueCartTitle => 'Panier';
-
-  @override
-  String get boutiqueCartEmpty =>
-      'Panier vide. Touchez un article pour l\'ajouter.';
-
-  @override
-  String get boutiqueCartClear => 'Vider le panier';
-
-  @override
-  String get boutiqueTotalLabel => 'Total à encaisser';
-
-  @override
-  String get boutiqueCollectAction => 'Encaisser en espèces';
-
-  @override
-  String get boutiquePriceUnresolved => 'Prix à résoudre';
-
-  @override
-  String get boutiqueLevelRequired => 'Niveau requis…';
-
-  @override
-  String get boutiqueBeneficiaryPlaceholder => 'Bénéficiaire';
-
-  @override
-  String get boutiqueSizeLabel => 'Taille';
-
-  @override
   String boutiqueSizeAge(int age) {
     return '$age ans';
   }
@@ -9818,15 +9739,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get boutiqueStepperLess => 'Retirer un';
 
   @override
-  String boutiqueLineMeta(String unitPrice, int quantity) {
-    return '$unitPrice × $quantity';
-  }
-
-  @override
   String get boutiquePayerSection => 'Payeur';
-
-  @override
-  String get boutiquePayerKnownBadge => 'Payeur connu';
 
   @override
   String get boutiquePayerPhoneLabel => 'Téléphone';
@@ -9841,37 +9754,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get boutiquePayerFirstNameLabel => 'Prénom';
 
   @override
-  String get boutiquePayerOptionalNotice =>
-      'Ces informations sont facultatives : une vente peut être encaissée sans nommer le payeur. Renseignées, elles figurent sur le reçu.';
-
-  @override
-  String get boutiquePayerUnknownNotice =>
-      'Numéro inconnu — ce payeur sera enregistré au répertoire avec la vente.';
-
-  @override
-  String get boutiqueBlockersPrefix => 'À compléter :';
-
-  @override
-  String get boutiqueBlockerEmptyCart => 'Panier vide';
-
-  @override
-  String get boutiqueBlockerPhoneIncomplete => 'Téléphone incomplet';
-
-  @override
-  String boutiqueBlockerLinesWithoutLevel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count lignes sans niveau',
-      one: '$count ligne sans niveau',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get boutiqueBlockerMixedCurrency => 'Devises mélangées';
-
-  @override
   String get boutiqueEmptyCatalogTitle => 'Aucun article au catalogue';
 
   @override
@@ -9884,35 +9766,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get boutiqueWithheldCatalogMessage =>
       'Votre compte n\'a pas le droit de lire le catalogue de la boutique. Demandez-le à la direction : sans lui, aucun article ne peut être vendu depuis ce poste.';
-
-  @override
-  String get boutiqueNoMatchTitle => 'Aucun article ne correspond';
-
-  @override
-  String boutiqueNoMatchMessage(String query, String family) {
-    return 'Rien pour « $query » dans « $family ». Élargissez la recherche.';
-  }
-
-  @override
-  String boutiqueNoMatchMessageAll(String query) {
-    return 'Rien pour « $query ». Élargissez la recherche.';
-  }
-
-  @override
-  String get boutiqueResetFilters => 'Réinitialiser les filtres';
-
-  @override
-  String boutiqueUnsellableNotice(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count articles de ce catalogue ne sont pas vendables depuis cette version de l\'application.',
-      one:
-          '$count article de ce catalogue n\'est pas vendable depuis cette version de l\'application.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get boutiqueErrorNetworkTitle => 'Pas de connexion';
@@ -9954,39 +9807,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get boutiqueBeneficiaryEyebrow => 'Bénéficiaire de la ligne';
-
-  @override
-  String get boutiqueBeneficiaryTitle => 'Désigner un élève';
-
-  @override
-  String get boutiqueBeneficiaryHint =>
-      'Le niveau de l\'élève résout le prix automatiquement — vous ne saisissez jamais de montant.';
-
-  @override
-  String get boutiqueBeneficiarySearchLabel => 'Nom, post-nom ou prénom';
-
-  @override
-  String get boutiqueBeneficiarySearchPlaceholder => 'ex. Dylan Ndombo';
-
-  @override
-  String get boutiqueBeneficiaryTooShort =>
-      'Tapez au moins 2 lettres, ou passez par « Par niveau ».';
-
-  @override
-  String boutiqueBeneficiaryNoResult(String query) {
-    return 'Aucun élève ne correspond à « $query ». Vérifiez l\'orthographe ou cherchez par niveau.';
-  }
-
-  @override
-  String get boutiqueBeneficiaryPickLevel =>
-      'Choisissez un niveau pour voir ses élèves.';
-
-  @override
-  String get boutiqueBeneficiaryLevelEmpty =>
-      'Aucun élève inscrit à ce niveau.';
-
-  @override
   String get boutiqueBeneficiaryNotSynced =>
       'Inscription pas encore synchronisée — vendez au niveau, sans bénéficiaire : le prix est le même.';
 
@@ -10011,65 +9831,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get boutiquePayerUse => 'Utiliser';
-
-  @override
-  String get boutiqueConfirmEyebrow => 'Encaissement comptant';
-
-  @override
-  String get boutiqueConfirmTitle => 'Confirmer la vente';
-
-  @override
-  String get boutiqueSaleDateLabel => 'Date de la vente';
-
-  @override
-  String get boutiqueSaleDateBackdated =>
-      'Vente antidatée — la date figurera sur le ticket.';
-
-  @override
-  String get boutiqueConfirmDate => 'Date';
-
-  @override
-  String get boutiqueConfirmPayer => 'Payeur';
-
-  @override
-  String get boutiqueConfirmPhone => 'Téléphone';
-
-  @override
-  String get boutiqueConfirmArticles => 'Articles';
-
-  @override
-  String get boutiqueConfirmMethod => 'Moyen';
-
-  @override
-  String get boutiqueConfirmMethodCash => 'Espèces';
-
-  @override
-  String get boutiqueConfirmAmountReceived => 'Montant reçu';
-
-  @override
-  String get boutiqueConfirmNotice =>
-      'Le total est payé en une fois : pas de paiement partiel, pas de créance boutique.';
-
-  @override
-  String get boutiqueConfirmNewPayerPrefix =>
-      'Ce payeur est nouveau : son numéro et son identité entrent au répertoire avec la vente.';
-
-  @override
-  String get boutiqueConfirmOfflineSuffix =>
-      'Hors ligne : la vente est enregistrée, et le ticket s\'imprimera depuis sa fiche une fois le reçu scellé à la synchronisation.';
-
-  @override
-  String get boutiqueConfirmCancel => 'Annuler';
-
-  @override
-  String boutiqueConfirmAction(String total) {
-    return 'Encaisser $total';
-  }
-
-  @override
-  String boutiqueSaleRecorded(String total) {
-    return 'Vente encaissée · $total';
-  }
 
   @override
   String get boutiqueSaleFailed =>
@@ -10112,38 +9873,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun remboursement après remise de l\'article.';
 
   @override
-  String boutiqueReceiptBannerTitle(String total) {
-    return 'Vente encaissée · $total';
-  }
-
-  @override
-  String get boutiqueReceiptBannerAwaiting =>
-      'Reçu en cours de scellement : le ticket s\'imprime dès son numéro.';
-
-  @override
-  String get boutiqueReceiptBannerDeferred =>
-      'Reçu pas encore scellé : le ticket s\'imprimera depuis la fiche de la vente, après la synchronisation.';
-
-  @override
-  String boutiqueReceiptBannerSealed(String reference) {
-    return '$reference · scellé';
-  }
-
-  @override
-  String get boutiqueReceiptPrint => 'Imprimer';
-
-  @override
-  String get boutiqueReceiptNewSale => 'Nouvelle vente';
-
-  @override
   String get boutiqueReceiptPrintFailed =>
       'Le ticket n\'a pas pu être imprimé. La vente est enregistrée — vous pouvez réessayer.';
 
   @override
   String get boutiqueReceiptPrinted => 'Ticket imprimé.';
-
-  @override
-  String get boutiqueOpenCart => 'Voir le panier';
 
   @override
   String boutiqueOpenCartWithCount(int count) {
@@ -10157,58 +9891,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get boutiqueCartPageEyebrow => 'Boutique ▸ Panier';
-
-  @override
-  String get boutiqueBackToCatalog => 'Retour au catalogue';
-
-  @override
-  String get boutiqueAddToCart => 'Ajouter au panier';
-
-  @override
-  String boutiqueAddOneMore(String article) {
-    return 'Ajouter un $article';
-  }
-
-  @override
-  String boutiqueRemoveOne(String article) {
-    return 'Retirer un $article';
-  }
-
-  @override
-  String get boutiqueSuccessTitle => 'Vente encaissée';
-
-  @override
-  String boutiqueSuccessMessage(String total) {
-    return 'Le client a payé $total en espèces. Remettez-lui son ticket.';
-  }
-
-  @override
-  String get boutiqueSuccessDone => 'Terminer';
-
-  @override
-  String boutiqueHistoryArticleCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count articles',
-      one: '$count article',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get boutiqueHistoryPendingBadge => 'En attente';
-
-  @override
-  String get boutiqueHistoryPayerUnknown => 'Payeur non renseigné';
-
-  @override
-  String boutiqueHistorySaleTime(String time, String reference) {
-    return '$time · $reference';
-  }
-
-  @override
   String get boutiqueHistoryErrorServerTitle => 'Vente illisible';
 
   @override
@@ -10218,27 +9900,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get boutiqueHistoryErrorNetwork =>
       'Une vente se relit en local et n\'a pas besoin du réseau. Réessayez ; si elle ne revient pas, c\'est la base locale qui est en cause.';
-
-  @override
-  String get boutiqueDashboardEyebrow => 'Boutique ▸ Tableau de bord';
-
-  @override
-  String get boutiqueDashboardTitle => 'Tableau de bord';
-
-  @override
-  String boutiqueDashboardSubtitleDay(String day) {
-    return 'Ventes au comptant du $day';
-  }
-
-  @override
-  String boutiqueDashboardSubtitleToday(String day) {
-    return 'Ventes au comptant d\'aujourd\'hui · $day';
-  }
-
-  @override
-  String boutiqueDashboardSubtitleRange(int days, String from, String to) {
-    return 'Ventes au comptant sur $days jours · du $from au $to';
-  }
 
   @override
   String get dashboardPeriodToday => 'Aujourd\'hui';
@@ -10265,163 +9926,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dashboardPeriodA11y => 'Période du tableau de bord';
 
   @override
-  String get boutiqueDashboardOpenTill => 'Ouvrir la caisse';
-
-  @override
-  String boutiqueDashboardCachedBadge(String date) {
-    return 'Hors ligne — chiffres du $date';
-  }
-
-  @override
-  String boutiqueDashboardProvisionalNotice(int count, String amounts) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tickets provisoires en attente de synchronisation',
-      one: '1 ticket provisoire en attente de synchronisation',
-      zero: 'Aucun ticket provisoire',
-    );
-    return '$_temp0 — encaissés sur ce poste pour $amounts. Ils ne sont pas encore comptés ici : ils le seront une fois reçus par le serveur, avec leur reçu scellé.';
-  }
-
-  @override
-  String boutiqueDashboardTopRank(int rank, String label) {
-    return '$rank. $label';
-  }
-
-  @override
-  String boutiqueDashboardQuoted(String text) {
-    return '« $text »';
-  }
-
-  @override
-  String get boutiqueDashboardRefresh => 'Actualiser';
-
-  @override
-  String get boutiqueDashboardKpiRevenue => 'Recettes';
-
-  @override
-  String get boutiqueDashboardKpiSales => 'Ventes';
-
-  @override
-  String get boutiqueDashboardKpiAverageBasket => 'Panier moyen';
-
-  @override
-  String get boutiqueDashboardKpiArticles => 'Articles vendus';
-
-  @override
-  String boutiqueDashboardKpiPrevious(String amounts) {
-    return 'vs $amounts la période précédente';
-  }
-
-  @override
-  String boutiqueDashboardKpiDelta(String delta) {
-    return '$delta vs période précédente';
-  }
-
-  @override
-  String get boutiqueDashboardKpiNoComparable =>
-      'Pas de période comparable avant la rentrée';
-
-  @override
-  String get boutiqueDashboardKpiNone => '—';
-
-  @override
-  String get boutiqueDashboardChartHourly => 'Recettes heure par heure';
-
-  @override
-  String get boutiqueDashboardChartDaily => 'Recettes jour par jour';
-
-  @override
-  String get boutiqueDashboardChartMonthly => 'Recettes mois par mois';
-
-  @override
-  String get boutiqueDashboardChartSubtitle =>
-      'Ce qui a été vendu, au jour de la vente';
-
-  @override
-  String boutiqueDashboardChartA11y(
-    String title,
-    int count,
-    String amount,
-    String label,
-  ) {
-    return '$title : $count barres, maximum $amount ($label)';
-  }
-
-  @override
-  String boutiqueDashboardHourLabel(int hour) {
-    return '$hour h';
-  }
-
-  @override
-  String get boutiqueDashboardCurrencyA11y => 'Devise affichée';
-
-  @override
-  String get boutiqueDashboardFamiliesTitle => 'Par famille';
-
-  @override
-  String get boutiqueDashboardFamiliesSubtitle =>
-      'Ce que pèse chaque famille du catalogue';
-
-  @override
-  String boutiqueDashboardFamilyMeta(int percent, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count articles',
-      one: '1 article',
-      zero: 'aucun article',
-    );
-    return '$percent % du total · $_temp0';
-  }
-
-  @override
-  String get boutiqueDashboardFamilyUnknown => 'Autre';
-
-  @override
-  String get boutiqueDashboardTopTitle => 'Articles les plus vendus';
-
-  @override
-  String get boutiqueDashboardTopSubtitle =>
-      'Classés par quantité · touchez un article pour voir les élèves';
-
-  @override
-  String boutiqueDashboardTopQuantity(int count) {
-    return '× $count';
-  }
-
-  @override
-  String boutiqueDashboardTopA11y(String article) {
-    return 'Voir les élèves ayant reçu $article';
-  }
-
-  @override
-  String get boutiqueDashboardFooterNote =>
-      'Les ventes boutique sont réglées comptant : elles n\'entrent ni dans l\'attendu ni dans le taux de recouvrement, et n\'apparaissent pas sur le relevé de l\'élève.';
-
-  @override
-  String get boutiqueDashboardEmptyTitleToday => 'Aucune vente aujourd\'hui';
-
-  @override
-  String boutiqueDashboardEmptyTitleDay(String day) {
-    return 'Aucune vente le $day';
-  }
-
-  @override
-  String boutiqueDashboardEmptyTitleRange(int days) {
-    return 'Aucune vente sur $days jours';
-  }
-
-  @override
-  String get boutiqueDashboardEmptyWiden =>
-      'Rien d\'encaissé sur cette période. Élargissez la période ou ouvrez la caisse pour enregistrer une vente.';
-
-  @override
-  String get boutiqueDashboardEmptyFirst =>
-      'Les ventes apparaîtront ici dès le premier reçu.';
-
-  @override
   String get boutiqueDashboardErrorServerTitle => 'Chiffres indisponibles';
 
   @override
@@ -10433,418 +9937,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les chiffres de la boutique se calculent sur le serveur, et aucune photo n\'est encore gardée sur ce poste. Réessayez une fois la connexion revenue.';
 
   @override
-  String get boutiqueBeneficiariesTitle => 'Élèves concernés';
-
-  @override
-  String boutiqueBeneficiariesSubtitleAll(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves',
-      one: '1 élève',
-      zero: 'aucun élève',
-    );
-    return 'Bénéficiaires des achats · $_temp0';
-  }
-
-  @override
-  String boutiqueBeneficiariesSubtitleArticle(String article, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves',
-      one: '1 élève',
-      zero: 'aucun élève',
-    );
-    return 'Ont reçu « $article » · $_temp0';
-  }
-
-  @override
-  String get boutiqueBeneficiariesSearchLabel => 'Élève';
-
-  @override
-  String get boutiqueBeneficiariesSearchHint => 'Chercher un élève…';
-
-  @override
-  String get boutiqueBeneficiariesArticleLabel => 'Article';
-
-  @override
-  String get boutiqueBeneficiariesClassLabel => 'Classe';
-
-  @override
-  String get boutiqueBeneficiariesAllArticles => 'Tous les articles';
-
-  @override
-  String get boutiqueBeneficiariesAllClasses => 'Toutes les classes';
-
-  @override
-  String get boutiqueBeneficiariesNoClass => 'Sans classe';
-
-  @override
-  String boutiqueBeneficiariesLastPurchase(String classLabel, String date) {
-    return '$classLabel · dernier achat $date';
-  }
-
-  @override
-  String boutiqueBeneficiariesArticleChip(int quantity, String label) {
-    return '$quantity× $label';
-  }
-
-  @override
-  String boutiqueBeneficiariesSizes(String sizes) {
-    return 'T. $sizes';
-  }
-
-  @override
-  String boutiqueBeneficiariesShowAll(int count) {
-    return 'Voir les $count élèves';
-  }
-
-  @override
-  String get boutiqueBeneficiariesCollapse => 'Réduire';
-
-  @override
-  String get boutiqueBeneficiariesLoadMore => 'Charger la suite';
-
-  @override
-  String get boutiqueBeneficiariesLoadMoreOffline =>
-      'Connexion perdue : la suite de la liste n\'a pas pu être chargée.';
-
-  @override
-  String get boutiqueBeneficiariesLoadMoreForbidden =>
-      'Vous n\'avez plus accès à cette liste : la suite n\'a pas été chargée.';
-
-  @override
-  String get boutiqueBeneficiariesLoadMoreUnauthorized =>
-      'Session expirée : reconnectez-vous pour charger la suite.';
-
-  @override
-  String get boutiqueBeneficiariesLoadMoreFailed =>
-      'La suite de la liste n\'a pas pu être chargée.';
-
-  @override
-  String boutiqueBeneficiariesWalkIn(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count achats sans élève désigné (niveau choisi à la caisse) ne sont pas listés ici.',
-      one:
-          '1 achat sans élève désigné (niveau choisi à la caisse) n\'est pas listé ici.',
-      zero: 'Aucun achat sans élève désigné.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String boutiqueBeneficiariesPartial(int count) {
-    return 'Hors ligne : recherche faite sur les $count élèves gardés sur ce poste, la liste complète reviendra avec le réseau.';
-  }
-
-  @override
-  String get boutiqueBeneficiariesEmptyTitle => 'Aucun élève ne correspond';
-
-  @override
-  String boutiqueBeneficiariesEmptyFiltered(String filters) {
-    return 'Aucun élève ne correspond sur cette période : $filters.';
-  }
-
-  @override
-  String get boutiqueBeneficiariesEmptyNone =>
-      'Aucun achat de la période ne désigne un élève.';
-
-  @override
-  String get boutiqueBeneficiariesReset => 'Réinitialiser les filtres';
-
-  @override
-  String get boutiqueLatestSalesColumnDate => 'Date';
-
-  @override
-  String get boutiqueLatestSalesColumnReceipt => 'Reçu';
-
-  @override
-  String get boutiqueLatestSalesColumnAmount => 'Montant';
-
-  @override
-  String get boutiqueLatestSalesOpen => 'Revoir la vente';
-
-  @override
-  String get boutiqueBeneficiariesColumnStudent => 'Élève';
-
-  @override
-  String get boutiqueBeneficiariesColumnArticles => 'Articles reçus';
-
-  @override
-  String get boutiqueBeneficiariesColumnLastPurchase => 'Dernier achat';
-
-  @override
-  String get boutiqueBeneficiariesColumnAmount => 'Montant';
-
-  @override
-  String get boutiqueSalesTitle => 'Ventes de la période';
-
-  @override
-  String boutiqueSalesSubtitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ventes',
-      one: '$count vente',
-      zero: 'Aucune vente',
-    );
-    return '$_temp0 — touchez-en une pour la revoir ou la réimprimer';
-  }
-
-  @override
-  String get boutiqueSalesFilterLabel => 'Filtrer par';
-
-  @override
-  String get boutiqueSalesFilterSemantics => 'Critère de filtre des ventes';
-
-  @override
-  String get boutiqueSalesFilterFamily => 'Type d\'article';
-
-  @override
-  String get boutiqueSalesFilterClass => 'Classe';
-
-  @override
-  String get boutiqueSalesAllFamilies => 'Tous les types';
-
-  @override
-  String get boutiqueSalesAllClasses => 'Toutes les classes';
-
-  @override
-  String get boutiqueSalesColumnStudents => 'Élève(s)';
-
-  @override
-  String boutiqueSalesPayer(String name) {
-    return 'Payeur : $name';
-  }
-
-  @override
-  String get boutiqueSalesAnonymous => 'Vente anonyme';
-
-  @override
-  String get boutiqueSalesStudentUnknown => 'Élève introuvable';
-
-  @override
-  String get boutiqueSalesNoClass => 'Sans classe';
-
-  @override
-  String get boutiqueSalesReceiptPending => 'Reçu non émis';
-
-  @override
-  String boutiqueSalesCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ventes',
-      one: '$count vente',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get boutiqueSalesUnit => 'ventes';
-
-  @override
-  String get boutiqueSalesEmptyTitle => 'Aucune vente';
-
-  @override
-  String get boutiqueSalesEmptyNone => 'Aucune vente sur cette période.';
-
-  @override
-  String boutiqueSalesEmptyFiltered(String filter) {
-    return 'Aucune vente de la période pour « $filter ».';
-  }
-
-  @override
-  String get boutiqueSalesReset => 'Retirer le filtre';
-
-  @override
-  String boutiqueSalesProvisionalNote(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count ventes pas encore envoyées n\'apparaissent ni ici ni dans le PDF.',
-      one: '$count vente pas encore envoyée n\'apparaît ni ici ni dans le PDF.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get boutiqueSalesReportDownload => 'Télécharger le PDF';
-
-  @override
-  String get boutiqueSalesReportTooltip =>
-      'Toutes les ventes de la période, filtre compris, en PDF';
-
-  @override
-  String get boutiqueSalesReportPreparing => 'Préparation…';
-
-  @override
-  String get boutiqueSalesReportWaiting => 'Patientez…';
-
-  @override
-  String get boutiqueSalesReportTitle => 'Ventes de la boutique';
-
-  @override
-  String boutiqueSalesReportBusy(int seconds) {
-    return 'Un rapport est déjà en préparation. Réessayez dans $seconds s.';
-  }
-
-  @override
-  String get boutiqueSalesReportForbidden =>
-      'Vous n\'avez pas accès aux ventes de la boutique.';
-
-  @override
-  String boutiqueSalesReportTooLarge(int lines, int cap) {
-    return '$lines ventes, au-delà des $cap du rapport : resserrez la période ou ajoutez un filtre.';
-  }
-
-  @override
-  String get boutiqueSalesReportFailed =>
-      'Le rapport des ventes n\'a pas pu être préparé.';
-
-  @override
-  String get boutiqueLatestSalesNewSale => 'Nouvelle vente';
-
-  @override
-  String get boutiqueClearEyebrow => 'Boutique ▸ Panier';
-
-  @override
-  String get boutiqueClearTitle => 'Vider le panier ?';
-
-  @override
-  String get boutiqueClearMessage =>
-      'Les lignes composées et l\'identité du payeur seront effacées. Rien n\'a encore été encaissé — il n\'y a donc rien à annuler côté argent.';
-
-  @override
-  String boutiqueClearLinesSummary(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count articles',
-      one: '$count article',
-    );
-    return '$_temp0 au panier';
-  }
-
-  @override
-  String boutiqueClearPayerSummary(String payer) {
-    return 'Payeur saisi : $payer';
-  }
-
-  @override
-  String get boutiqueClearCancel => 'Garder le panier';
-
-  @override
-  String get boutiqueClearConfirm => 'Vider';
-
-  @override
-  String get boutiqueSuccessEyebrow => 'Boutique ▸ Encaissement';
-
-  @override
-  String get boutiqueSaleDetailEyebrow => 'Boutique ▸ Vente';
-
-  @override
-  String get boutiqueSaleDetailTitle => 'Détail de la vente';
-
-  @override
-  String get boutiqueSaleDetailBack => 'Retour au tableau de bord';
-
-  @override
-  String get boutiqueSaleDetailPayer => 'Payeur';
-
-  @override
-  String get boutiqueSaleDetailPhone => 'Téléphone';
-
-  @override
-  String get boutiqueSaleDetailSoldAt => 'Encaissée le';
-
-  @override
-  String get boutiqueSaleDetailCollectedBy => 'Encaissé par';
-
-  @override
-  String get boutiqueSaleDetailCollectedByUnknown => 'Caissier non renseigné';
-
-  @override
-  String get boutiqueSaleDetailReceipt => 'Reçu';
-
-  @override
-  String get boutiqueSaleDetailLines => 'Articles vendus';
-
-  @override
-  String get boutiqueSaleDetailStudents => 'Élèves servis';
-
-  @override
-  String get boutiqueSaleDetailStudentUnknown =>
-      'Élève introuvable sur cette tablette';
-
-  @override
-  String get boutiqueSaleDetailStudentNoClass => 'Classe inconnue';
-
-  @override
-  String boutiqueSaleDetailBeneficiary(String name) {
-    return 'pour $name';
-  }
-
-  @override
-  String boutiqueSaleDetailSizePrefix(String size) {
-    return 'Taille $size';
-  }
-
-  @override
-  String get boutiqueSaleDetailPrintTicket => 'Imprimer le ticket';
-
-  @override
-  String get boutiqueSaleDetailReprintTicket => 'Réimprimer le ticket';
-
-  @override
-  String boutiqueSaleDetailTicketPrintedAt(String date) {
-    return 'Ticket imprimé le $date';
-  }
-
-  @override
-  String get boutiqueSaleDetailTicketAwaitingNumber =>
-      'Le ticket s\'imprimera dès que le reçu aura son numéro.';
-
-  @override
-  String get boutiqueSaleDetailTicketNeverPrinted =>
-      'Ticket jamais imprimé depuis cette tablette.';
-
-  @override
-  String get boutiqueSaleDetailOpenReceipt => 'Ouvrir le reçu scellé';
-
-  @override
-  String get boutiqueSaleDetailReceiptPending =>
-      'Le reçu sera scellé à la synchronisation : le ticket s\'imprime avec son numéro.';
-
-  @override
-  String get boutiqueSaleDetailClaimReceipt => 'Réclamer le reçu scellé';
-
-  @override
-  String get boutiqueSaleDetailClaimReceiptFailed =>
-      'Le reçu n\'a pas pu être réclamé. Le ticket fait foi, et la réclamation peut être refaite sans risque.';
-
-  @override
-  String get boutiqueSaleDetailReceiptNumberMissing =>
-      'Le reçu est scellé mais son numéro n\'a pas été communiqué : la référence ci-dessus reste provisoire. Réclamez-le pour obtenir le numéro définitif.';
-
-  @override
   String get boutiqueSaleDetailReceiptTitle => 'Reçu de vente';
-
-  @override
-  String get boutiqueSaleDetailNotFoundTitle => 'Vente introuvable';
-
-  @override
-  String get boutiqueSaleDetailNotFound =>
-      'Cette vente n\'est plus dans la base locale de cet établissement. Rien n\'est perdu côté serveur si elle y était déjà partie.';
-
-  @override
-  String get boutiqueSaleDetailPendingNotice =>
-      'Cette vente n\'est pas encore partie au serveur. Elle partira à la prochaine synchronisation, sans intervention.';
 
   @override
   String get enrollmentDuplicateDialogEyebrow => 'Vérification';
@@ -13586,9 +12679,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get evalSaisieDiscardMessage =>
       'Les notes saisies et non enregistrées seront perdues.';
-
-  @override
-  String get boutiqueCartDiscardMessage => 'Le panier en cours sera vidé.';
 
   @override
   String get communicationEditorDiscardMessage =>
@@ -38856,11 +37946,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String boutiquePosRemoved(String article, String total) {
-    return '$article retiré du panier · $total';
-  }
-
-  @override
   String get boutiquePosCancel => 'Annuler';
 
   @override
@@ -39726,11 +38811,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'other': 'Écart à vérifier',
     });
     return '$_temp0';
-  }
-
-  @override
-  String shopAnomalyPrices(String applied, String expected) {
-    return 'vendu $applied, attendu $expected';
   }
 
   @override
@@ -40715,4 +39795,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get boutiqueStockServerMessage =>
       'Une erreur est survenue. Réessayez ; si elle revient, donnez le code à l\'administrateur.';
+
+  @override
+  String shopDashShare(int n) {
+    return '$n %';
+  }
 }

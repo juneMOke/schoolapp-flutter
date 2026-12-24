@@ -224,7 +224,7 @@ class _PosViewState extends State<_PosView> {
     if (!mounted) return;
     _cubit.closeDone();
     if (exit == PosDoneExit.journal) {
-      openBoutiqueDashboard(context);
+      openBoutiqueJournal(context);
     } else {
       _body.currentState?.backToTop();
     }

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/boutique_sale_row.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/sale_beneficiary.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/recorded_sale.dart';
 
 /// Une vente ouverte depuis l'historique : son contenu, et ce qu'on peut encore

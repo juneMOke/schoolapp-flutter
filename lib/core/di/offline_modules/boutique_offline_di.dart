@@ -1,5 +1,11 @@
 import 'package:school_app_flutter/core/di/offline_modules/boutique_stock_page_di.dart';
 import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
+import 'package:school_app_flutter/features/boutique/data/dash/shop_dash_cache_dao.dart';
+import 'package:school_app_flutter/features/boutique/data/dash/shop_dashboard_repository_impl.dart';
+import 'package:school_app_flutter/features/boutique/data/dash/shop_sale_device_dao.dart';
+import 'package:school_app_flutter/features/boutique/domain/dash/shop_dashboard_repository.dart';
+import 'package:school_app_flutter/features/boutique/presentation/dash/bloc/shop_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/boutique/presentation/dash/bloc/shop_journal_cubit.dart';
 import 'package:school_app_flutter/features/boutique/data/repositories/boutique_stock_repository_impl.dart';
 import 'package:school_app_flutter/features/boutique/domain/repositories/boutique_stock_repository.dart';
 import 'package:school_app_flutter/features/boutique/domain/usecases/boutique_stock_use_cases.dart';
@@ -9,23 +15,8 @@ import 'package:school_app_flutter/features/boutique/data/local/boutique_stock_d
 import 'package:school_app_flutter/features/boutique/data/sync/boutique_lot_outbox_handler.dart';
 import 'package:school_app_flutter/features/boutique/data/sync/boutique_stock_level_pull_handler.dart';
 import 'package:school_app_flutter/core/money/cash_register_lock.dart';
-import 'package:school_app_flutter/features/boutique/presentation/bloc/dashboard/boutique_beneficiaries_cubit.dart';
-import 'package:school_app_flutter/features/boutique/presentation/bloc/dashboard/boutique_dashboard_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:school_app_flutter/features/boutique/data/dashboard/boutique_dashboard_api.dart';
-import 'package:school_app_flutter/features/boutique/data/dashboard/boutique_dashboard_cache_dao.dart';
-import 'package:school_app_flutter/features/boutique/data/dashboard/dashboard_period_store.dart';
-import 'package:school_app_flutter/features/boutique/data/repositories/boutique_dashboard_repository_impl.dart';
-import 'package:school_app_flutter/features/boutique/domain/repositories/boutique_dashboard_repository.dart';
-import 'package:school_app_flutter/features/boutique/domain/repositories/dashboard_period_preference.dart';
-import 'package:school_app_flutter/features/boutique/domain/usecases/get_boutique_beneficiaries_use_case.dart';
-import 'package:school_app_flutter/features/boutique/data/repositories/boutique_sales_repository_impl.dart';
-import 'package:school_app_flutter/features/boutique/domain/repositories/boutique_sales_repository.dart';
-import 'package:school_app_flutter/features/boutique/domain/usecases/get_boutique_sales_use_case.dart';
-import 'package:school_app_flutter/features/boutique/presentation/bloc/dashboard/boutique_sales_cubit.dart';
-import 'package:school_app_flutter/features/boutique/presentation/bloc/dashboard/boutique_sales_report_cubit.dart';
 import 'package:school_app_flutter/features/boutique/domain/usecases/get_boutique_provisional_sales_use_case.dart';
-import 'package:school_app_flutter/features/boutique/domain/usecases/get_boutique_stats_use_case.dart';
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
@@ -331,76 +322,32 @@ void _registerStock(GetIt getIt) {
     );
 }
 
-/// Le tableau de bord : chiffres **serveur** (avec photo hors ligne datée),
-/// ventes de la période et leur rapport (**serveur**, sans photo), et tickets
-/// provisoires (**locaux**).
+/// Le tableau de bord, son journal et la fiche d'une vente : calculés par le
+/// serveur, la dernière photo datée sans réseau.
 void _registerDashboard(GetIt getIt) {
-  getIt.registerLazySingleton<BoutiqueDashboardApi>(
-    () => BoutiqueDashboardApi(getIt<Dio>()),
-  );
-  getIt.registerLazySingleton<BoutiqueDashboardCacheDao>(
-    () => BoutiqueDashboardCacheDao(getIt<Database>()),
-  );
-  getIt.registerLazySingleton<BoutiqueDashboardRepository>(
-    () => BoutiqueDashboardRepositoryImpl(
-      api: getIt<BoutiqueDashboardApi>(),
-      cache: getIt<BoutiqueDashboardCacheDao>(),
+  getIt.registerLazySingleton<ShopDashboardRepository>(
+    () => ShopDashboardRepositoryImpl(
+      dio: getIt<Dio>(),
+      extras: getIt<Map<String, dynamic>>(),
+      cache: ShopDashCacheDao(getIt<Database>()),
+      device: ShopSaleDeviceDao(getIt<Database>()),
+      stock: getIt<BoutiqueStockRepository>(),
       currentUser: getIt<CurrentUserContext>(),
       connectivity: getIt<ConnectivityService>(),
-      requiredAuth: getIt<Map<String, dynamic>>(),
     ),
-  );
-  getIt.registerLazySingleton<DashboardPeriodPreference>(
-    () => DashboardPeriodStore(
-      storage: getIt<FlutterSecureStorage>(),
-      currentUser: getIt<CurrentUserContext>(),
-    ),
-  );
-  getIt.registerFactory<GetBoutiqueStatsUseCase>(
-    () => GetBoutiqueStatsUseCase(getIt<BoutiqueDashboardRepository>()),
-  );
-  getIt.registerFactory<GetBoutiqueBeneficiariesUseCase>(
-    () => GetBoutiqueBeneficiariesUseCase(getIt<BoutiqueDashboardRepository>()),
-  );
-  getIt.registerLazySingleton<BoutiqueSalesRepository>(
-    () => BoutiqueSalesRepositoryImpl(
-      api: getIt<BoutiqueDashboardApi>(),
-      connectivity: getIt<ConnectivityService>(),
-      requiredAuth: getIt<Map<String, dynamic>>(),
-    ),
-  );
-  getIt.registerFactory<GetBoutiqueSalesUseCase>(
-    () => GetBoutiqueSalesUseCase(getIt<BoutiqueSalesRepository>()),
-  );
-  getIt.registerFactory<GetBoutiqueSalesReportUseCase>(
-    () => GetBoutiqueSalesReportUseCase(getIt<BoutiqueSalesRepository>()),
   );
   getIt.registerFactory<GetBoutiqueProvisionalSalesUseCase>(
     () =>
         GetBoutiqueProvisionalSalesUseCase(getIt<BoutiqueHistoryRepository>()),
   );
-  // `registerFactory`, jamais singleton : la période et les filtres
-  // appartiennent à l'écran ouvert.
-  getIt.registerFactory<BoutiqueDashboardBloc>(
-    () => BoutiqueDashboardBloc(
-      getStats: getIt<GetBoutiqueStatsUseCase>(),
-      getProvisional: getIt<GetBoutiqueProvisionalSalesUseCase>(),
-      preference: getIt<DashboardPeriodPreference>(),
+  getIt.registerFactory<ShopDashboardCubit>(
+    () => ShopDashboardCubit(
+      getIt<ShopDashboardRepository>(),
+      getIt<GetBoutiqueProvisionalSalesUseCase>(),
     ),
   );
-  getIt.registerFactory<BoutiqueBeneficiariesCubit>(
-    () => BoutiqueBeneficiariesCubit(
-      getBeneficiaries: getIt<GetBoutiqueBeneficiariesUseCase>(),
-      getCatalog: getIt<GetBoutiqueCatalogUseCase>(),
-    ),
-  );
-  getIt.registerFactory<BoutiqueSalesCubit>(
-    () => BoutiqueSalesCubit(getSales: getIt<GetBoutiqueSalesUseCase>()),
-  );
-  getIt.registerFactory<BoutiqueSalesReportCubit>(
-    () => BoutiqueSalesReportCubit(
-      getReport: getIt<GetBoutiqueSalesReportUseCase>(),
-    ),
+  getIt.registerFactory<ShopJournalCubit>(
+    () => ShopJournalCubit(getIt<ShopDashboardRepository>()),
   );
 }
 

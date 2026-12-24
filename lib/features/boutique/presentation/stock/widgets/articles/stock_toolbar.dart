@@ -136,5 +136,6 @@ class _StockToolbarState extends State<StockToolbar> {
         StockTile.outOfStock => l10n.boutiqueStockTileOut,
         StockTile.low => l10n.boutiqueStockTileLow,
         StockTile.reserved => l10n.boutiqueStockTileReserved,
+        StockTile.watch => l10n.shopDashTileStock,
       };
 }

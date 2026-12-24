@@ -1,7 +1,5 @@
 import 'package:school_app_flutter/core/formatters/dash_labels.dart';
 import 'package:school_app_flutter/core/formatters/long_date_format.dart';
-import 'package:school_app_flutter/core/money/money.dart';
-import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dash_blocks.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dash_window.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dashboard.dart';
@@ -101,10 +99,5 @@ abstract final class FinDashLabels {
 
   /// « 2 850 » : les francs d'un dollar.
   ///
-  /// Un tender porte « unités reçues pour une unité du frais » (avenant A2) :
-  /// des dollars reçus pour un frais en francs portent le taux inverse
-  /// (1/2850). La fiche dit toujours « 1 $ = 2 850 FC ».
-  static String rate(num rate) => MoneyFormat.amountOnly(
-    Money(((rate > 0 && rate < 1 ? 1 / rate : rate) * 100).round(), 'CDF'),
-  );
+  static String rate(num rate) => DashLabels.rate(rate);
 }
