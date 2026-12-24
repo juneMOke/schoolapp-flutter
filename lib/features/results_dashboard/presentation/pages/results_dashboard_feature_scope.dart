@@ -9,6 +9,7 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_closing_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_classrooms_refresh.dart';
 
 /// Portée BLoC du tableau de bord Résultats (AGENTS.md §11) : la page, la
 /// clôture, le palmarès (par classe et de l'école), l'année et les classes
@@ -61,6 +62,6 @@ class _ResultsDashboardFeatureScopeState
       BlocProvider<AcademicYearContextBloc>.value(value: _year),
       BlocProvider<ClassroomOfflineBloc>.value(value: _classrooms),
     ],
-    child: widget.child,
+    child: ResultsClassroomsRefresh(child: widget.child),
   );
 }

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_preview_cubit.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
@@ -107,6 +108,7 @@ class BulletinsScreenHarness {
     getIt.registerFactory(() => BulletinsRemiseCubit(repo));
     getIt.registerFactory(() => BulletinDocumentCubit(repo, results));
     getIt.registerFactory(() => BulletinPreviewCubit(repo, results));
+    getIt.registerLazySingleton(PullCompletionBus.new);
     getIt.registerFactory<AcademicYearContextBloc>(() => year);
     getIt.registerFactory<ClassroomOfflineBloc>(() => classrooms);
     whenListen(

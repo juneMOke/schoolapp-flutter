@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_view_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/cloture_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_classrooms_refresh.dart';
 
 /// Portée BLoC des bulletins (AGENTS.md §11) : les étapes et la liste, la
 /// case choisie (résultats, préparation), la vue (filtre, sélection), la
@@ -82,6 +83,6 @@ class _BulletinsFeatureScopeState extends State<BulletinsFeatureScope> {
       BlocProvider<AcademicYearContextBloc>.value(value: _year),
       BlocProvider<ClassroomOfflineBloc>.value(value: _classrooms),
     ],
-    child: widget.child,
+    child: ResultsClassroomsRefresh(child: widget.child),
   );
 }

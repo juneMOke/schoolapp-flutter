@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_proclamation_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_tab_cubits.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_view_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_classrooms_refresh.dart';
 
 /// Portée BLoC du palmarès (AGENTS.md §11) : la proclamation, l'onglet
 /// ouvert, la feuille de cotes, les prix, le détail d'un élève, les
@@ -62,6 +63,6 @@ class _PalmaresHomeScopeState extends State<PalmaresHomeScope> {
       BlocProvider<AcademicYearContextBloc>.value(value: _year),
       BlocProvider<ClassroomOfflineBloc>.value(value: _classrooms),
     ],
-    child: widget.child,
+    child: ResultsClassroomsRefresh(child: widget.child),
   );
 }
