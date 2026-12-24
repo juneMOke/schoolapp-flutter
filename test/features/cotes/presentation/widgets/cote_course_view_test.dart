@@ -300,6 +300,18 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('la rangée des cours reste dans son cadre', (tester) async {
+    await _pump(tester, size: const Size(600, 960));
+
+    final strip = tester.widget<SingleChildScrollView>(
+      find.descendant(
+        of: find.byType(CoteCourseStrip),
+        matching: find.byType(SingleChildScrollView),
+      ),
+    );
+    expect(strip.clipBehavior, isNot(Clip.none));
+  });
+
   testWidgets('un élève à la fois : Entrée montre le suivant et y met le '
       'curseur', (tester) async {
     await _pump(tester, size: const Size(360, 740));

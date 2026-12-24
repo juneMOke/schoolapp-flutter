@@ -99,7 +99,8 @@ class ClassCourseRow extends StatelessWidget {
         children: [
           Text(
             course.libelle,
-            maxLines: wide ? 1 : 2,
+            // « Langues congolaises — … » : seule la fin distingue les cours.
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.titleSmall.copyWith(
               color: AppColors.bleuProfond,

@@ -153,8 +153,8 @@ class _CoteCourseStripState extends State<CoteCourseStrip> {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
+    // Coupée à son cadre : sur tablette, elle passait par-dessus le menu.
     scrollDirection: Axis.horizontal,
-    clipBehavior: Clip.none,
     child: Row(
       children: [
         for (final (i, item) in [
