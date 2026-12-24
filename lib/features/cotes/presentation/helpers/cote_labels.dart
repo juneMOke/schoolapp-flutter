@@ -150,6 +150,14 @@ abstract final class CoteLabels {
         : l10n.coteColumnNamedOf(intitule.libelle, group);
   }
 
+  static String _stepLong(
+    AppLocalizations l10n,
+    CoteClasse classe,
+    int numero,
+  ) => classe.unite.parEtape
+      ? l10n.coteEtapeLong(numero)
+      : l10n.coteColumnPeriodLong(numero);
+
   /// L'info-bulle et le lecteur d'écran : « 2e période », « Examen · Semestre 1 ».
   static String columnLong(
     AppLocalizations l10n,
@@ -157,14 +165,14 @@ abstract final class CoteLabels {
     CoteColumn column,
   ) => switch (column.kind) {
     CoteColumnKind.periode when column.evalId != null => l10n.coteColumnTeLong(
-      column.intitule?.libelle ?? l10n.coteColumnPeriodLong(column.numero),
+      column.intitule?.libelle ?? _stepLong(l10n, classe, column.numero),
     ),
     CoteColumnKind.periode =>
-      column.intitule?.libelle ?? l10n.coteColumnPeriodLong(column.numero),
+      column.intitule?.libelle ?? _stepLong(l10n, classe, column.numero),
     CoteColumnKind.evalEtape =>
       column.intitule?.libelle ?? l10n.coteColumnEvalEtapeLong(column.numero),
     CoteColumnKind.etape => l10n.coteColumnEtapeLong(
-      column.intitule?.libelle ?? l10n.coteColumnPeriodLong(column.numero),
+      column.intitule?.libelle ?? _stepLong(l10n, classe, column.numero),
     ),
     CoteColumnKind.examen => switch (column.intitule) {
       final intitule? => l10n.coteColumnNamedLong(

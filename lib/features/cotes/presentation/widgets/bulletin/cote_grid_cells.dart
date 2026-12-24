@@ -145,6 +145,8 @@ class _LockedCell extends StatelessWidget {
         final cell = state.cells.cell(grid.studentId, cours.coursId, column.id);
         final value = cell?.displayedValue;
         final rejected = cell?.isRejected ?? false;
+        final score = value == null ? null : toCentis(value);
+        final max = column.maxFor(cours) * 100;
         return CoteStaticCell(
           text: CoteLabels.shown(l10n, cell),
           height: grid.heights.cell,
@@ -160,9 +162,11 @@ class _LockedCell extends StatelessWidget {
               ? AppColors.error
               : value == null
               ? AppColors.textMuted
-              : column.isExamen
-              ? AppColors.coteExamInk
-              : AppColors.bleuProfond,
+              : coteScoreInk(score, max) ??
+                    (column.isExamen
+                        ? AppColors.coteExamInk
+                        : AppColors.bleuProfond),
+          mark: rejected ? null : coteScoreMark(score, max),
           weight: FontWeight.w600,
           tooltip: rejected
               ? CoteLabels.rejection(l10n, cell?.rejectionReason)

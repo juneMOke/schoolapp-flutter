@@ -62,6 +62,24 @@ void main() {
     expect(find.text('E4'), findsWidgets);
   });
 
+  for (final view in const ['', 'vue=statistiques', 'vue=cloture']) {
+    testWidgets('CPL : jamais « période » à l’écran — $view', (tester) async {
+      await h.tearDown();
+      h = ResultsDashboardHarness()..setUp(dashboard: cplDashboard);
+      await h.pump(tester, size: const Size(1440, 4000), query: view);
+      expect(tester.takeException(), isNull);
+      expect(find.textContaining('étape'), findsWidgets);
+      expect(
+        // « 5ème période » vient des données d'essai du remplissage et de la
+        // clôture, qui sont celles d'une école en périodes.
+        find.textContaining(
+          RegExp('(?<!5e |5ème )période', caseSensitive: false),
+        ),
+        findsNothing,
+      );
+    });
+  }
+
   testWidgets('rythme mixte : une frise par rythme, l’année seule', (
     tester,
   ) async {
@@ -251,6 +269,55 @@ void main() {
     await tester.tap(find.text('Déclarer sans examen'));
     await tester.pumpAndSettle();
     verify(() => h.repository.declareWithoutExam(exam, motif: '')).called(1);
+    // La préparation est relue.
+    verify(() => h.repository.closureBoard(any())).called(greaterThan(1));
+  });
+
+  testWidgets('un « sans examen » s’annule', (tester) async {
+    final json = (resultsJson('closure')! as Map).cast<String, Object?>();
+    final line = ((json['lignes']! as List).first as Map)
+        .cast<String, Object?>();
+    when(() => h.repository.closureBoard(any())).thenAnswer(
+      (_) async => Right(
+        ResultsClosureWire.board({
+          ...json,
+          'lignes': [
+            {
+              ...line,
+              'examensDispenses': [
+                {
+                  'classroomId': 'c1',
+                  'classe': '6e B',
+                  'cours': [
+                    {
+                      'coursId': 'k1',
+                      'libelle': 'Dessin',
+                      'periodeScolaireId': 'p3',
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        }),
+      ),
+    );
+    const exam = ResultsMissingExam(
+      coursId: 'k1',
+      libelle: 'Dessin',
+      periodeScolaireId: 'p3',
+    );
+    when(
+      () => h.repository.restoreExam(exam),
+    ).thenAnswer((_) async => const Right(unit));
+    await h.pump(tester, size: const Size(1440, 4000), query: 'vue=cloture');
+    expect(find.text('Cours déclarés sans examen'), findsOneWidget);
+    await tester.tap(find.text('Remettre l’examen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Remettre l’examen de Dessin'), findsOneWidget);
+    await tester.tap(find.text('Remettre l’examen').last);
+    await tester.pumpAndSettle();
+    verify(() => h.repository.restoreExam(exam)).called(1);
     // La préparation est relue.
     verify(() => h.repository.closureBoard(any())).called(greaterThan(1));
   });

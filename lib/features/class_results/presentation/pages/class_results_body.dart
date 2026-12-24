@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_text.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/class_results_content.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/banner/results_hero_plain.dart';
@@ -192,52 +193,55 @@ class _ClassResultsBodyState extends State<ClassResultsBody> {
         ],
       );
     }
-    return ResultsBoardText(
-      child: BlocBuilder<ClassResultsViewCubit, ClassResultsFilters>(
-        builder: (context, filters) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (results?.cachedAt case final at?) ...[
-              ResultsOfflineNote(at: at),
-              const SizedBox(height: AppDimensions.rdTilePad),
-            ],
-            ClassHero(
-              results: results,
-              catalog: catalog,
-              classroomId: state.classroomId!,
-              finder: StudentFinderField(
-                academicYearId: state.academicYearId,
-                catalog: catalog,
-                allowed: PermissionGate.allowsAccess(
-                  context,
-                  const ModuleAccess([Perm.classroomRead]),
-                ),
-                onPick: _pick,
-              ),
-              tab: filters.tab,
-              onTab: context.read<ClassResultsViewCubit>().tab,
-              onClassroom: _classroom,
-              onCible: _cible,
-            ),
-            gap,
-            if (failure != null)
-              _error(context, failure)
-            else if (results == null)
-              const ClassResultsLoading()
-            else
-              ClassResultsContent(
+    return ResultsUnitScope(
+      stages: results?.frise.isFlat ?? false,
+      child: ResultsBoardText(
+        child: BlocBuilder<ClassResultsViewCubit, ClassResultsFilters>(
+          builder: (context, filters) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (results?.cachedAt case final at?) ...[
+                ResultsOfflineNote(at: at),
+                const SizedBox(height: AppDimensions.rdTilePad),
+              ],
+              ClassHero(
                 results: results,
-                filters: filters,
-                generation: state.generation,
-                onStudent: _student,
-                onEntry: _allowed(context, Perm.academicsGradeEnter)
-                    ? _openEntry
-                    : null,
-                onFilling: _allowed(context, Perm.academicsStatsRead)
-                    ? _openFilling
-                    : null,
+                catalog: catalog,
+                classroomId: state.classroomId!,
+                finder: StudentFinderField(
+                  academicYearId: state.academicYearId,
+                  catalog: catalog,
+                  allowed: PermissionGate.allowsAccess(
+                    context,
+                    const ModuleAccess([Perm.classroomRead]),
+                  ),
+                  onPick: _pick,
+                ),
+                tab: filters.tab,
+                onTab: context.read<ClassResultsViewCubit>().tab,
+                onClassroom: _classroom,
+                onCible: _cible,
               ),
-          ],
+              gap,
+              if (failure != null)
+                _error(context, failure)
+              else if (results == null)
+                const ClassResultsLoading()
+              else
+                ClassResultsContent(
+                  results: results,
+                  filters: filters,
+                  generation: state.generation,
+                  onStudent: _student,
+                  onEntry: _allowed(context, Perm.academicsGradeEnter)
+                      ? _openEntry
+                      : null,
+                  onFilling: _allowed(context, Perm.academicsStatsRead)
+                      ? _openFilling
+                      : null,
+                ),
+            ],
+          ),
         ),
       ),
     );

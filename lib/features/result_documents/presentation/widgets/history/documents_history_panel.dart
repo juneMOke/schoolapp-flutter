@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/widgets/preview/documents_notice.dart';
 import 'dart:async';
 
@@ -135,7 +136,7 @@ class _DocumentsHistoryPanelState extends State<DocumentsHistoryPanel> {
     );
     final search = ClassSearchField(
       controller: _search,
-      hint: l10n.docSearch,
+      hint: l10n.docSearch(ResultsUnitScope.of(context)),
       onChanged: _typed,
       onSubmitted: _submit,
     );
@@ -228,7 +229,11 @@ class _DocumentsHistoryPanelState extends State<DocumentsHistoryPanel> {
         line,
         padded(
           DocumentsNotice(
-            text: DocumentsLook.failure(l10n, failure),
+            text: DocumentsLook.failure(
+              l10n,
+              failure,
+              ResultsUnitScope.of(context),
+            ),
             action: widget.onRetry,
             actionLabel: l10n.docRetry,
           ),

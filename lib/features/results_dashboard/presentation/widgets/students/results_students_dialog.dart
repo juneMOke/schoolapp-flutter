@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_dashboard_skeletons.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -89,7 +90,9 @@ class ResultsStudentsDialog extends StatelessWidget {
             child: EteeloEmptyResult(
               medallionIcon: Icons.people_outline,
               label: l10n.rtbStudentsEmptyTitle,
-              description: l10n.rtbStudentsEmptyMessage,
+              description: l10n.rtbStudentsEmptyMessage(
+                ResultsUnitScope.of(context),
+              ),
             ),
           ),
           _ => _List(state: state, showDelta: showDelta, seuil: seuil),

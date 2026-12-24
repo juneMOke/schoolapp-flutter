@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -75,6 +76,7 @@ class ResultsRemindView extends StatelessWidget {
                   l10n.rdRemindText(
                     value.stage.code ?? value.stage.label ?? '—',
                     value.classe.name,
+                    ResultsUnitScope.of(context),
                   ),
                   strong: [?value.stage.code, value.classe.name],
                   italic: l10n.rdRemindYourCourses,
@@ -101,7 +103,7 @@ class ResultsRemindView extends StatelessWidget {
           Semantics(
             liveRegion: true,
             child: Text(
-              _message(l10n, failure),
+              _message(l10n, failure, ResultsUnitScope.of(context)),
               style: AppTypography.resultsBannerControl.copyWith(
                 color: AppColors.rdLateInk,
               ),
@@ -142,13 +144,13 @@ class ResultsRemindView extends StatelessWidget {
     return TextSpan(children: spans);
   }
 
-  static String _message(AppLocalizations l10n, Failure failure) {
+  static String _message(AppLocalizations l10n, Failure failure, String unit) {
     if (failure is NetworkFailure) return l10n.rdRemindOffline;
     final code = failure is ApiErrorDetails ? failure.detailCode : null;
     return switch (code) {
       'NOTHING_MISSING' => l10n.rdRemindNothing,
       // Un seul bulletin scellé ferme déjà la saisie de la classe.
-      'STAGE_CLOSED' => l10n.rdRemindClosed,
+      'STAGE_CLOSED' => l10n.rdRemindClosed(unit),
       'NO_TEACHER' => l10n.rdNoTeacher,
       'REMINDER_UNAVAILABLE' => l10n.rdRemindUnavailable,
       _ => l10n.rdRemindFailed,

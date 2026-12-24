@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -130,7 +131,7 @@ class _DocumentsGenerateTabState extends State<DocumentsGenerateTab> {
       return EteeloEmptyResult(
         medallionIcon: Icons.print_disabled_outlined,
         label: l10n.docNothingTitle,
-        description: l10n.docNothingNote,
+        description: l10n.docNothingNote(ResultsUnitScope.of(context)),
         fullWidthCard: true,
       );
     }

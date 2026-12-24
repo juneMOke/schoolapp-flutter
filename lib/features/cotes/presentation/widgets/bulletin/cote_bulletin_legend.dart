@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -36,7 +37,7 @@ class CoteBulletinLegend extends StatelessWidget {
     this.hasChanged = false,
   });
 
-  List<Widget> _items(AppLocalizations l10n) => [
+  List<Widget> _items(AppLocalizations l10n, String unit) => [
     _Item(
       l10n.coteLegendEmpty,
       surface: AppColors.coteEmptySurface,
@@ -44,7 +45,7 @@ class CoteBulletinLegend extends StatelessWidget {
       dashed: true,
     ),
     _Item(
-      l10n.coteLegendPeriod,
+      l10n.coteLegendPeriod(unit),
       surface: AppColors.surfaceRaised,
       border: AppColors.coteCellBorder,
     ),
@@ -86,6 +87,18 @@ class CoteBulletinLegend extends StatelessWidget {
         surface: AppColors.coteChangedSurface,
         border: AppColors.coteChangedBorder,
       ),
+    // Souligné comme la note qu'il décrit : le rouge seul ne suffit pas.
+    _Item(
+      l10n.coteLegendBelowHalf,
+      surface: AppColors.error,
+      border: AppColors.error,
+      underlined: true,
+    ),
+    _Item(
+      l10n.coteLegendHalfOrMore,
+      surface: AppColors.vertSavane,
+      border: AppColors.vertSavane,
+    ),
   ];
 
   @override
@@ -105,7 +118,7 @@ class CoteBulletinLegend extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final items = _items(l10n);
+          final items = _items(l10n, ResultsUnitScope.of(context));
           final key = CoteEnterKey(
             enterMove: enterMove,
             onToggle: onToggleEnter,
@@ -155,12 +168,14 @@ class _Item extends StatelessWidget {
   final Color surface;
   final Color border;
   final bool dashed;
+  final bool underlined;
 
   const _Item(
     this.label, {
     required this.surface,
     required this.border,
     this.dashed = false,
+    this.underlined = false,
   });
 
   static const _radius = BorderRadius.all(
@@ -201,6 +216,7 @@ class _Item extends StatelessWidget {
             style: AppTypography.coteGridScale.copyWith(
               color: AppColors.textSecondary,
               fontWeight: FontWeight.w400,
+              decoration: underlined ? TextDecoration.underline : null,
             ),
           ),
         ),

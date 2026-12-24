@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -30,7 +31,9 @@ class ResultsHeroFrise extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     container: true,
     explicitChildNodes: true,
-    label: AppLocalizations.of(context)!.rdFriseLabel,
+    label: AppLocalizations.of(context)!.rdFriseLabel(
+      ResultsUnitScope.word(stages: ResultsFrise.allStages(frises)),
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

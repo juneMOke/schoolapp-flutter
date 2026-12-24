@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_dashboard_skeletons.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -38,7 +39,10 @@ class ClassSheetDialog extends StatefulWidget {
           BlocProvider.value(value: sheet),
           BlocProvider.value(value: documents),
         ],
-        child: const ResultsBoardText(child: ClassSheetDialog()),
+        child: ResultsUnitScope(
+          stages: results.state.results?.frise.isFlat ?? false,
+          child: const ResultsBoardText(child: ClassSheetDialog()),
+        ),
       ),
       blurred: true,
       overShell: true,

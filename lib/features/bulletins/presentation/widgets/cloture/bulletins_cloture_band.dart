@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -55,7 +56,11 @@ class BulletinsClotureBand extends StatelessWidget {
     } else {
       AppSnackBar.showError(
         context,
-        ResultsWithoutExamDialog.message(l10n, failure),
+        ResultsWithoutExamDialog.message(
+          l10n,
+          failure,
+          unit: ResultsUnitScope.of(context),
+        ),
       );
     }
   }

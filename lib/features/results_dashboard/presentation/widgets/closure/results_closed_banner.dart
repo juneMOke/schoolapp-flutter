@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -59,7 +60,7 @@ class ResultsClosedBanner extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                TextSpan(text: l10n.rdClosedText),
+                TextSpan(text: l10n.rdClosedText(ResultsUnitScope.of(context))),
               ],
             ),
           ),

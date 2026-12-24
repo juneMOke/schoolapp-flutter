@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -224,7 +225,9 @@ class ResultsFillMissing extends StatelessWidget {
     if (missing.isEmpty) {
       final ready = classe.state == ResultsFillState.ready;
       return Text(
-        ready ? l10n.rdAllEntered : l10n.rdNothingExpected,
+        ready
+            ? l10n.rdAllEntered
+            : l10n.rdNothingExpected(ResultsUnitScope.of(context)),
         maxLines: maxLines,
         overflow: TextOverflow.ellipsis,
         style: base.copyWith(color: ready ? AppColors.rdReadyInk : null),

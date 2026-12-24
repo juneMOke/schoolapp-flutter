@@ -238,7 +238,25 @@ List<CoteGridRow> coteGridRows(
   return rows;
 }
 
-/// Le seuil du vert (maquette v2).
+/// Un score sous la moitié du maximum. Comparé sur les points, pas sur un
+/// pourcentage arrondi : 9,9/20 échoue. Sans maximum, rien à juger.
+bool coteScoreFails(int obtained, int max) => max > 0 && obtained * 2 < max;
+
+/// L'encre d'une note : rouge sous la moitié du maximum, vert dès la moitié.
+/// `null` sans note ou sans maximum : rien à juger.
+Color? coteScoreInk(int? obtained, int max) {
+  if (obtained == null || max <= 0) return null;
+  return coteScoreFails(obtained, max) ? AppColors.error : AppColors.vertSavane;
+}
+
+/// Une note sous la moitié est aussi soulignée, comme au bulletin papier : le
+/// rouge seul ne se lit ni par un daltonien ni sur une impression en gris.
+TextDecoration? coteScoreMark(int? obtained, int max) =>
+    obtained != null && coteScoreFails(obtained, max)
+    ? TextDecoration.underline
+    : null;
+
+/// Le seuil du vert d'un pourcentage (maquette v2).
 const _goodPercent = 70;
 
 /// L'encre d'un pourcentage : rouge sous la moitié, bleu dès la moitié, vert

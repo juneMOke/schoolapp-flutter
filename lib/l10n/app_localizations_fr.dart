@@ -22249,8 +22249,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get coteFicheNoExam =>
-      'Aucune fiche à imprimer : aucun cours de la classe n\'a d\'examen sur cette période.';
+  String coteFicheNoExam(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Aucune fiche à imprimer : aucun cours de la classe n\'a d\'examen sur cette étape.',
+      'other':
+          'Aucune fiche à imprimer : aucun cours de la classe n\'a d\'examen sur cette période.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get coteFicheNoStudent =>
@@ -22474,7 +22481,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteLegendEmpty => 'À saisir';
 
   @override
-  String get coteLegendPeriod => 'Note de période';
+  String coteLegendPeriod(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Note d’étape',
+      'other': 'Note de période',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get coteLegendExam => 'Examen';
@@ -22547,19 +22560,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteFooterTotalStage => 'Total étape';
 
   @override
-  String coteFooterGroupRule(int count) {
+  String coteFooterGroupRule(int count, String unit) {
     String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étapes',
+      one: '1 étape',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count périodes',
       one: '1 période',
     );
-    return '= $_temp0 + examen.';
+    String _temp2 = intl.Intl.selectLogic(unit, {
+      'etape': '= $_temp0 + examen.',
+      'other': '= $_temp1 + examen.',
+    });
+    return '$_temp2';
   }
 
   @override
-  String coteFooterRule(String group) {
-    return 'Total $group = périodes + examen. Pourcentage = total obtenu ÷ maxima × 100.';
+  String coteFooterRule(String group, String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Total $group = étapes + examen. Pourcentage = total obtenu ÷ maxima × 100.',
+      'other':
+          'Total $group = périodes + examen. Pourcentage = total obtenu ÷ maxima × 100.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -30453,8 +30482,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rtbProvisionalTitle => 'Provisoire.';
 
   @override
-  String get rtbProvisionalSomeOpen =>
-      'Des périodes ne sont pas encore clôturées';
+  String rtbProvisionalSomeOpen(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Des étapes ne sont pas encore clôturées',
+      'other': 'Des périodes ne sont pas encore clôturées',
+    });
+    return '$_temp0';
+  }
 
   @override
   String rtbProvisionalCurrent(String label) {
@@ -30487,8 +30521,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rtbCloseDialogAfter => 'Après la clôture :';
 
   @override
-  String get rtbCloseDialogReady =>
-      'Toutes les classes ont leurs notes : la période est prête.';
+  String rtbCloseDialogReady(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Toutes les classes ont leurs notes : l’étape est prête.',
+      'other': 'Toutes les classes ont leurs notes : la période est prête.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbCancel => 'Annuler';
@@ -30551,7 +30590,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rtbClosureAllReady => 'Toutes les classes sont prêtes.';
 
   @override
-  String get rtbReopenImpossible => 'Cette période ne peut pas être rouverte.';
+  String rtbReopenImpossible(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Cette étape ne peut pas être rouverte.',
+      'other': 'Cette période ne peut pas être rouverte.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String rtbReopenCode(String code) {
@@ -30609,18 +30654,41 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rtbClosingPreviousOpen =>
-      'La période précédente n\'est pas clôturée : clôturez-la d\'abord.';
+  String rtbClosingPreviousOpen(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'L’étape précédente n\'est pas clôturée : clôturez-la d\'abord.',
+      'other':
+          'La période précédente n\'est pas clôturée : clôturez-la d\'abord.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rtbClosingNotStarted => 'Cette période n\'a pas encore commencé.';
+  String rtbClosingNotStarted(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Cette étape n\'a pas encore commencé.',
+      'other': 'Cette période n\'a pas encore commencé.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rtbClosingAlreadyClosed => 'Cette période est déjà clôturée.';
+  String rtbClosingAlreadyClosed(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Cette étape est déjà clôturée.',
+      'other': 'Cette période est déjà clôturée.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rtbClosingForbidden =>
-      'Vous n\'avez pas le droit de clôturer une période.';
+  String rtbClosingForbidden(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Vous n\'avez pas le droit de clôturer une étape.',
+      'other': 'Vous n\'avez pas le droit de clôturer une période.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbClosingUncertain =>
@@ -30685,23 +30753,46 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rtbReopenNotLast =>
-      'Seule la dernière période clôturée peut être rouverte.';
+  String rtbReopenNotLast(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Seule la dernière étape clôturée peut être rouverte.',
+      'other': 'Seule la dernière période clôturée peut être rouverte.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rtbReopenPublished =>
-      'Un bulletin de cette période a été publié aux parents : elle ne peut plus être rouverte.';
+  String rtbReopenPublished(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Un bulletin de cette étape a été publié aux parents : elle ne peut plus être rouverte.',
+      'other':
+          'Un bulletin de cette période a été publié aux parents : elle ne peut plus être rouverte.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rtbReopenForbidden =>
-      'Vous n\'avez pas le droit de rouvrir une période.';
+  String rtbReopenForbidden(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Vous n\'avez pas le droit de rouvrir une étape.',
+      'other': 'Vous n\'avez pas le droit de rouvrir une période.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbReopenNetwork =>
       'Pas de réponse du serveur. Réessayez : rien ne sera fait deux fois.';
 
   @override
-  String get rtbClosureAllClosedTitle => 'Toutes les périodes sont clôturées';
+  String rtbClosureAllClosedTitle(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Toutes les étapes sont clôturées',
+      'other': 'Toutes les périodes sont clôturées',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbClosureAllClosedText =>
@@ -30713,14 +30804,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rtbClosureTitleMany => 'Clôture des périodes';
+  String rtbClosureTitleMany(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Clôture des étapes',
+      'other': 'Clôture des périodes',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbStudentsEmptyTitle => 'Aucun élève';
 
   @override
-  String get rtbStudentsEmptyMessage =>
-      'Personne dans cette liste pour la période choisie.';
+  String rtbStudentsEmptyMessage(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Personne dans cette liste pour l’étape choisie.',
+      'other': 'Personne dans cette liste pour la période choisie.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbStudentsMore => 'Afficher la suite';
@@ -30729,7 +30831,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rtbStudentsLoading => 'Chargement…';
 
   @override
-  String get rtbPalmaresNotClosedTitle => 'Période pas encore clôturée';
+  String rtbPalmaresNotClosedTitle(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Étape pas encore clôturée',
+      'other': 'Période pas encore clôturée',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbEmptyTitle => 'Aucun résultat pour l\'instant';
@@ -35647,7 +35755,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rdDocuments => 'Documents';
 
   @override
-  String get rdFriseLabel => 'Périodes de l’année';
+  String rdFriseLabel(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Étapes de l’année',
+      'other': 'Périodes de l’année',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rdYear => 'Année';
@@ -35682,8 +35796,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rdClosingReservedTitle => 'Clôture réservée à la direction';
 
   @override
-  String get rdClosingReservedText =>
-      'Seule la direction clôture et rouvre les périodes.';
+  String rdClosingReservedText(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Seule la direction clôture et rouvre les étapes.',
+      'other': 'Seule la direction clôture et rouvre les périodes.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rdRemindYourCourses => 'vos cours';
@@ -35733,10 +35852,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rdByClass => 'Par classe';
 
   @override
-  String get rdRateByPeriod => 'Taux de réussite par période';
+  String rdRateByPeriod(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Taux de réussite par étape',
+      'other': 'Taux de réussite par période',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rdCurveSoon => 'La courbe apparaîtra avec la deuxième période.';
+  String rdCurveSoon(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'La courbe apparaîtra avec la deuxième étape.',
+      'other': 'La courbe apparaîtra avec la deuxième période.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rdClassesTitle => 'Les classes qui réussissent le mieux';
@@ -35824,7 +35955,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rdAlertNoCompare => 'Pas encore de période à comparer.';
+  String rdAlertNoCompare(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Pas encore d’étape à comparer.',
+      'other': 'Pas encore de période à comparer.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rdAlertClasses => 'Classes sous la moyenne';
@@ -35936,8 +36073,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rdCloseSubtitle =>
-      'Réservé à la direction. Une fois clôturée, la période ne bouge plus : notes verrouillées, rangs figés, bulletins et palmarès disponibles.';
+  String rdCloseSubtitle(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Réservé à la direction. Une fois clôturée, l’étape ne bouge plus : notes verrouillées, rangs figés, bulletins et palmarès disponibles.',
+      'other':
+          'Réservé à la direction. Une fois clôturée, la période ne bouge plus : notes verrouillées, rangs figés, bulletins et palmarès disponibles.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rdLateToggle => 'À compléter';
@@ -35998,8 +36142,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rdClosedText =>
-      'Les bulletins et le palmarès de cette période sont prêts à être générés.';
+  String rdClosedText(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Les bulletins et le palmarès de cette étape sont prêts à être générés.',
+      'other':
+          'Les bulletins et le palmarès de cette période sont prêts à être générés.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String rdMakeReports(String code) {
@@ -36038,8 +36189,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rdCloseUnlock =>
-      'seule la direction peut rouvrir la période, avec un motif.';
+  String rdCloseUnlock(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'seule la direction peut rouvrir l’étape, avec un motif.',
+      'other': 'seule la direction peut rouvrir la période, avec un motif.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String rdCloseIncomplete(int count) {
@@ -36102,11 +36258,24 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rdPalmaresSubtitle =>
-      'Les 10 premiers de l’école sur la dernière période clôturée. Rangs définitifs.';
+  String rdPalmaresSubtitle(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Les 10 premiers de l’école sur la dernière étape clôturée. Rangs définitifs.',
+      'other':
+          'Les 10 premiers de l’école sur la dernière période clôturée. Rangs définitifs.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rdNoClosedYet => 'Aucune période clôturée pour l’instant.';
+  String rdNoClosedYet(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Aucune étape clôturée pour l’instant.',
+      'other': 'Aucune période clôturée pour l’instant.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String rdExamsMissing(int count) {
@@ -36142,7 +36311,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rdNoExamReason => 'Motif (facultatif)';
 
   @override
-  String get rdNoExamHint => 'Ex. : cours sans épreuve ce trimestre';
+  String rdNoExamHint(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Ex. : cours sans épreuve cette étape',
+      'other': 'Ex. : cours sans épreuve ce trimestre',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rdNoExamConfirm => 'Déclarer sans examen';
@@ -36157,8 +36332,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des notes d’examen existent déjà pour ce cours.';
 
   @override
-  String get rdNoExamClosed =>
-      'La période est déjà clôturée pour cette classe.';
+  String rdNoExamClosed(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'L’étape est déjà clôturée pour cette classe.',
+      'other': 'La période est déjà clôturée pour cette classe.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rdNoExamNone => 'Ce cours n’a pas d’examen dans le barème.';
@@ -36176,10 +36356,46 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous n’avez pas le droit de faire cette déclaration.';
 
   @override
+  String get coteLegendBelowHalf => 'En rouge : sous la moitié';
+
+  @override
+  String get coteLegendHalfOrMore => 'En vert : la moitié ou plus';
+
+  @override
+  String get rdExamsWaived => 'Cours déclarés sans examen';
+
+  @override
+  String get rdExamRestore => 'Remettre l’examen';
+
+  @override
+  String rdExamRestoreTitle(String course) {
+    return 'Remettre l’examen de $course';
+  }
+
+  @override
+  String rdExamRestoreText(String course, String name) {
+    return 'L’examen de $course compte de nouveau pour toute la classe $name, points et maximum. Ses notes sont à saisir avant la clôture.';
+  }
+
+  @override
+  String get rdExamRestoreConfirm => 'Remettre l’examen';
+
+  @override
+  String rdExamRestored(String course) {
+    return 'L’examen de $course compte de nouveau.';
+  }
+
+  @override
   String get rdNoExamFailed => 'La déclaration n’a pas été enregistrée.';
 
   @override
-  String get rdTileClosed => 'Périodes clôturées';
+  String rdTileClosed(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Étapes clôturées',
+      'other': 'Périodes clôturées',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rdTileYearOver => 'année terminée';
@@ -36432,7 +36648,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rdNothingExpected => 'Rien à saisir pour cette période';
+  String rdNothingExpected(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Rien à saisir pour cette étape',
+      'other': 'Rien à saisir pour cette période',
+    });
+    return '$_temp0';
+  }
 
   @override
   String rdReminded(String date) {
@@ -36546,8 +36768,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rdRemindMessage => 'Message';
 
   @override
-  String rdRemindText(String code, String classe) {
-    return 'Bonjour, il manque des notes de $code en $classe pour : vos cours. Merci de les saisir avant la clôture de la période. — La direction';
+  String rdRemindText(String code, String classe, String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Bonjour, il manque des notes de $code en $classe pour : vos cours. Merci de les saisir avant la clôture de l’étape. — La direction',
+      'other':
+          'Bonjour, il manque des notes de $code en $classe pour : vos cours. Merci de les saisir avant la clôture de la période. — La direction',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -36627,14 +36855,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il ne manque plus aucune note dans cette classe.';
 
   @override
-  String get rdRemindClosed =>
-      'La période est clôturée : il n’y a plus rien à relancer.';
+  String rdRemindClosed(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'L’étape est clôturée : il n’y a plus rien à relancer.',
+      'other': 'La période est clôturée : il n’y a plus rien à relancer.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rdRemindUnavailable => 'La relance n’est pas encore disponible.';
 
   @override
-  String get rdAllClosedTitle => 'Toutes les périodes sont clôturées';
+  String rdAllClosedTitle(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Toutes les étapes sont clôturées',
+      'other': 'Toutes les périodes sont clôturées',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rdAllClosedText => 'Plus aucune note à saisir pour cette année.';
@@ -36643,8 +36882,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rdNoClassTitle => 'Aucune classe';
 
   @override
-  String get rdNoClassText =>
-      'Aucune classe dans ce périmètre pour cette période.';
+  String rdNoClassText(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Aucune classe dans ce périmètre pour cette étape.',
+      'other': 'Aucune classe dans ce périmètre pour cette période.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String rcvEyebrow(String niveau) {
@@ -36729,8 +36973,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rcvTabs => 'Vues de la classe';
 
   @override
-  String rcvExamPartial(int saisis, int total) {
-    return 'L’examen n’est saisi que pour $saisis cours sur $total : les autres cours comptent sur leurs périodes seulement.';
+  String rcvExamPartial(int saisis, int total, String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'L’examen n’est saisi que pour $saisis cours sur $total : les autres cours comptent sur leurs étapes seulement.',
+      'other':
+          'L’examen n’est saisi que pour $saisis cours sur $total : les autres cours comptent sur leurs périodes seulement.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -36778,10 +37028,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rcvNoComparisonYear => 'Pas de comparaison pour l’année';
 
   @override
-  String get rcvFirstStep => 'Première période de l’année';
+  String rcvFirstStep(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Première étape de l’année',
+      'other': 'Première période de l’année',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rcvYearWhole => 'Les périodes se comparent entre elles';
+  String rcvYearWhole(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Les étapes se comparent entre elles',
+      'other': 'Les périodes se comparent entre elles',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rcvNoRise => 'Aucune progression';
@@ -36965,7 +37227,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rcvSheetPeriods => 'Par période';
+  String rcvSheetPeriods(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Par étape',
+      'other': 'Par période',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rcvSheetPeriodsHint => 'barre : l’élève · trait : la classe';
@@ -37227,15 +37495,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Imprimable avec le filigrane « Provisoire ». Les rangs peuvent encore bouger.';
 
   @override
-  String rpvPeriodsClosed(int closed, int total) {
+  String rpvPeriodsClosed(int closed, int total, String unit) {
     String _temp0 = intl.Intl.pluralLogic(
+      closed,
+      locale: localeName,
+      other: '$closed étapes clôturées',
+      one: '1 étape clôturée',
+      zero: '0 étape clôturée',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
       closed,
       locale: localeName,
       other: '$closed périodes clôturées',
       one: '1 période clôturée',
       zero: '0 période clôturée',
     );
-    return '$_temp0 sur $total';
+    String _temp2 = intl.Intl.selectLogic(unit, {
+      'etape': '$_temp0 sur $total',
+      'other': '$_temp1 sur $total',
+    });
+    return '$_temp2';
   }
 
   @override
@@ -37507,13 +37786,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get docTileOutdatedNote => 'provisoires, période clôturée';
+  String docTileOutdatedNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'provisoires, étape clôturée',
+      'other': 'provisoires, période clôturée',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get docTileUpToDate => 'tout est à jour';
 
   @override
-  String get docTileClosed => 'Périodes clôturées';
+  String docTileClosed(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Étapes clôturées',
+      'other': 'Périodes clôturées',
+    });
+    return '$_temp0';
+  }
 
   @override
   String docTileOf(int total) {
@@ -37563,7 +37854,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get docReadyBulletinsNote => 'Toute l’école · période clôturée';
+  String docReadyBulletinsNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Toute l’école · étape clôturée',
+      'other': 'Toute l’école · période clôturée',
+    });
+    return '$_temp0';
+  }
 
   @override
   String docReadyPalmares(String term) {
@@ -37579,7 +37876,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get docReadyFicheNote => 'Période en cours · provisoire';
+  String docReadyFicheNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Étape en cours · provisoire',
+      'other': 'Période en cours · provisoire',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get docStepWhat => 'Quel document ?';
@@ -37588,7 +37891,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get docStepWho => 'Pour qui ?';
 
   @override
-  String get docStepWhen => 'Pour quelle période ?';
+  String docStepWhen(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Pour quelle étape ?',
+      'other': 'Pour quelle période ?',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get docWhoPrizes =>
@@ -37614,12 +37923,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get docWhenNote => 'La frise du bandeau suit votre choix.';
 
   @override
-  String get docWhenFiche =>
-      'Une fiche centralisatrice porte sur une étape : une période ou un trimestre.';
+  String docWhenFiche(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Une fiche centralisatrice porte sur une étape.',
+      'other':
+          'Une fiche centralisatrice porte sur une étape : une période ou un trimestre.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get docWhenEvolution =>
-      'La fiche d’évolution reprend toutes les périodes déjà ouvertes : pas de choix ici.';
+  String docWhenEvolution(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'La fiche d’évolution reprend toutes les étapes déjà ouvertes : pas de choix ici.',
+      'other':
+          'La fiche d’évolution reprend toutes les périodes déjà ouvertes : pas de choix ici.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get docScopeSchool => 'Toute l’école';
@@ -37684,8 +38006,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get docKindEvolution => 'Fiches d’évolution';
 
   @override
-  String get docKindEvolutionNote =>
-      'Une page par élève : ses pourcentages période par période.';
+  String docKindEvolutionNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Une page par élève : ses pourcentages étape par étape.',
+      'other': 'Une page par élève : ses pourcentages période par période.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get docKindPrix => 'Prix';
@@ -37896,8 +38223,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get docErrorNotStarted => 'Cette étape n’a pas encore commencé.';
 
   @override
-  String get docErrorNotOffered =>
-      'Ce choix n’est pas proposé pour ce document. Changez la période ou le périmètre.';
+  String docErrorNotOffered(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Ce choix n’est pas proposé pour ce document. Changez l’étape ou le périmètre.',
+      'other':
+          'Ce choix n’est pas proposé pour ce document. Changez la période ou le périmètre.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get docErrorNotFound =>
@@ -37930,7 +38264,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get docFilterLabel => 'Filtrer par document';
 
   @override
-  String get docSearch => 'Classe, niveau, période…';
+  String docSearch(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Classe, niveau, étape…',
+      'other': 'Classe, niveau, période…',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get docOutdated => 'À régénérer';
@@ -38036,8 +38376,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get docProvisionalMark => 'Provisoire · avec filigrane';
 
   @override
-  String get docOutdatedNote =>
-      'La période a été clôturée, ou ses résultats ont changé, depuis cette génération. Régénérez ce document pour en avoir la version à jour.';
+  String docOutdatedNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'L’étape a été clôturée, ou ses résultats ont changé, depuis cette génération. Régénérez ce document pour en avoir la version à jour.',
+      'other':
+          'La période a été clôturée, ou ses résultats ont changé, depuis cette génération. Régénérez ce document pour en avoir la version à jour.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get docExpiredNote =>
@@ -38071,8 +38418,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get docNothingTitle => 'Rien à imprimer pour l’instant';
 
   @override
-  String get docNothingNote =>
-      'Les documents seront proposés dès que la première période aura commencé.';
+  String docNothingNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Les documents seront proposés dès que la première étape aura commencé.',
+      'other':
+          'Les documents seront proposés dès que la première période aura commencé.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get docForbidden =>

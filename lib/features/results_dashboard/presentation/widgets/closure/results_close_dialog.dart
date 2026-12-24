@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
@@ -83,13 +84,13 @@ class _ResultsCloseDialogState extends State<ResultsCloseDialog> {
           const SizedBox(height: AppSpacing.md),
           bullet(l10n.rdCloseLocked(code)),
           bullet(l10n.rdCloseFrozen(code)),
-          bullet(l10n.rdCloseUnlock),
+          bullet(l10n.rdCloseUnlock(ResultsUnitScope.of(context))),
           const SizedBox(height: AppDimensions.rdTilePad),
           if (_needsAck)
             _warning(l10n, line, code)
           else
             Text(
-              l10n.rtbCloseDialogReady,
+              l10n.rtbCloseDialogReady(ResultsUnitScope.of(context)),
               style: text.copyWith(color: AppColors.rdReadyInk),
             ),
         ],

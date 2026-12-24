@@ -9,8 +9,8 @@ const coteCellRadius = BorderRadius.all(
   Radius.circular(AppDimensions.coteCellRadius),
 );
 
-/// Six apparences. Le chiffre reste bleu nuit quelle que soit la note — ce sont
-/// les pourcentages qui disent la moitié ; une frappe hors barème passe au rouge.
+/// Six apparences. Le chiffre prend l'encre de sa note (`coteScoreInk`) ; une
+/// frappe hors barème garde son rouge d'erreur, cadre et fond compris.
 class CoteCellLook {
   final Color surface;
   final Color border;
@@ -33,6 +33,7 @@ class CoteCellLook {
     required bool changed,
     required bool empty,
     bool large = false,
+    Color? scoreInk,
   }) {
     final exam = column.isExamen;
     if (cell?.isInvalid ?? false) {
@@ -44,18 +45,18 @@ class CoteCellLook {
       );
     }
     if (focused) {
-      return const CoteCellLook(
+      return CoteCellLook(
         surface: AppColors.surfaceRaised,
         border: AppColors.bleuArdoise,
-        ink: AppColors.bleuProfond,
+        ink: scoreInk ?? AppColors.bleuProfond,
         borderWidth: AppDimensions.coteCellStrongBorder,
       );
     }
     if (changed) {
-      return const CoteCellLook(
+      return CoteCellLook(
         surface: AppColors.coteChangedSurface,
         border: AppColors.coteChangedBorder,
-        ink: AppColors.bleuProfond,
+        ink: scoreInk ?? AppColors.bleuProfond,
         borderWidth: AppDimensions.coteCellStrongBorder,
       );
     }
@@ -74,14 +75,14 @@ class CoteCellLook {
       return CoteCellLook(
         surface: surface,
         border: border,
-        ink: AppColors.textSecondary,
+        ink: scoreInk ?? AppColors.textSecondary,
         dashed: true,
       );
     }
     return CoteCellLook(
       surface: surface,
       border: border,
-      ink: exam ? AppColors.coteExamInk : AppColors.bleuProfond,
+      ink: scoreInk ?? (exam ? AppColors.coteExamInk : AppColors.bleuProfond),
     );
   }
 }

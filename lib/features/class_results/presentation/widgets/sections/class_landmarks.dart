@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_student_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_hover_lift.dart';
@@ -30,8 +31,14 @@ class ClassLandmarks extends StatelessWidget {
     final header = results.entete;
     final since = header.comparaison?.code;
     final (none, noneDetail) = header.cibleCode == null
-        ? (l10n.rcvNoComparisonYear, l10n.rcvYearWhole)
-        : (l10n.rcvNoComparison, l10n.rcvFirstStep);
+        ? (
+            l10n.rcvNoComparisonYear,
+            l10n.rcvYearWhole(ResultsUnitScope.of(context)),
+          )
+        : (
+            l10n.rcvNoComparison,
+            l10n.rcvFirstStep(ResultsUnitScope.of(context)),
+          );
     String points(double v) {
       final p = ResultsFormat.deltaPoints(v);
       return l10n.rtbDeltaPts(p > 0 ? '+$p' : '$p');

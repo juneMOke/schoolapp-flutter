@@ -8,6 +8,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_state.dart';
+import 'package:school_app_flutter/features/classes/domain/entities/offline/offline_classroom.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_controls.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
@@ -71,7 +76,9 @@ void main() {
       ),
     );
     when(() => year.state).thenReturn(state);
-    when(() => classrooms.state).thenReturn(const ClassroomOfflineState());
+    when(() => classrooms.state).thenReturn(
+      const ClassroomOfflineState(classroomsStatus: ClassroomStatus.success),
+    );
   });
 
   Future<void> pumpPage(WidgetTester tester) async {
@@ -190,6 +197,53 @@ void main() {
       expect((bloc.state as CoteSaisieReady).scope.portee, CotePortee.groupe);
       expect(address(), contains('portee=groupe'));
     });
+  });
+
+  testWidgets('sans classe dans l\'adresse, la première qui a un barème '
+      's\'ouvre', (tester) async {
+    when(() => year.state).thenReturn(
+      const AcademicYearContextState(
+        status: AcademicYearContextLoadStatus.success,
+        context: AcademicYearContext(
+          academicYear: AcademicYear(id: 'y', name: '2026', current: true),
+          schoolLevelGroups: [
+            SchoolLevelGroupBundle(
+              group: SchoolLevelGroup(id: 'g', name: 'Primaire', code: 'P'),
+              levels: [
+                SchoolLevel(
+                  id: 'l',
+                  name: '1ère',
+                  code: '1',
+                  displayOrder: 1,
+                  splitIntoClassrooms: true,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+    OfflineClassroom room(String id, String name, {String? grille}) =>
+        OfflineClassroom(
+          id: id,
+          academicYearId: 'y',
+          schoolLevelGroupId: 'g',
+          schoolLevelId: 'l',
+          name: name,
+          grilleId: grille,
+        );
+    when(() => classrooms.state).thenReturn(
+      ClassroomOfflineState(
+        classrooms: [
+          room('c0', '1ère A'),
+          room('c1', '1ère B', grille: 'gr'),
+        ],
+      ),
+    );
+    await pumpRouted(tester, location: '/saisie');
+
+    expect(bloc.classroomId, 'c1');
+    expect(address(), contains('classe=c1'));
   });
 
   group('la liste des élèves dans l\'adresse', () {

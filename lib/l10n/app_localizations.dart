@@ -34151,8 +34151,8 @@ abstract class AppLocalizations {
   /// No description provided for @coteFicheNoExam.
   ///
   /// In en, this message translates to:
-  /// **'No sheet to print: no course of the class has an exam in this period.'**
-  String get coteFicheNoExam;
+  /// **'{unit, select, etape{No sheet to print: no course of the class has an exam in this stage.} other{No sheet to print: no course of the class has an exam in this period.}}'**
+  String coteFicheNoExam(String unit);
 
   /// No description provided for @coteFicheNoStudent.
   ///
@@ -34451,8 +34451,8 @@ abstract class AppLocalizations {
   /// No description provided for @coteLegendPeriod.
   ///
   /// In en, this message translates to:
-  /// **'Period grade'**
-  String get coteLegendPeriod;
+  /// **'{unit, select, etape{Stage grade} other{Period grade}}'**
+  String coteLegendPeriod(String unit);
 
   /// No description provided for @coteLegendExam.
   ///
@@ -34583,14 +34583,14 @@ abstract class AppLocalizations {
   /// No description provided for @coteFooterGroupRule.
   ///
   /// In en, this message translates to:
-  /// **'= {count, plural, =1{1 period} other{{count} periods}} + exam.'**
-  String coteFooterGroupRule(int count);
+  /// **'{unit, select, etape{= {count, plural, =1{1 stage} other{{count} stages}} + exam.} other{= {count, plural, =1{1 period} other{{count} periods}} + exam.}}'**
+  String coteFooterGroupRule(int count, String unit);
 
   /// No description provided for @coteFooterRule.
   ///
   /// In en, this message translates to:
-  /// **'Total {group} = periods + exam. Percentage = total obtained ÷ maximum × 100.'**
-  String coteFooterRule(String group);
+  /// **'{unit, select, etape{Total {group} = stages + exam. Percentage = total obtained ÷ maximum × 100.} other{Total {group} = periods + exam. Percentage = total obtained ÷ maximum × 100.}}'**
+  String coteFooterRule(String group, String unit);
 
   /// No description provided for @coteFooterProvisional.
   ///
@@ -45930,8 +45930,8 @@ abstract class AppLocalizations {
   /// No description provided for @rtbProvisionalSomeOpen.
   ///
   /// In en, this message translates to:
-  /// **'Some periods are not closed yet'**
-  String get rtbProvisionalSomeOpen;
+  /// **'{unit, select, etape{Some stages are not closed yet} other{Some periods are not closed yet}}'**
+  String rtbProvisionalSomeOpen(String unit);
 
   /// No description provided for @rtbProvisionalCurrent.
   ///
@@ -45972,8 +45972,8 @@ abstract class AppLocalizations {
   /// No description provided for @rtbCloseDialogReady.
   ///
   /// In en, this message translates to:
-  /// **'Every class has its marks: the period is ready.'**
-  String get rtbCloseDialogReady;
+  /// **'{unit, select, etape{Every class has its marks: the stage is ready.} other{Every class has its marks: the period is ready.}}'**
+  String rtbCloseDialogReady(String unit);
 
   /// No description provided for @rtbCancel.
   ///
@@ -46080,8 +46080,8 @@ abstract class AppLocalizations {
   /// No description provided for @rtbReopenImpossible.
   ///
   /// In en, this message translates to:
-  /// **'This period cannot be reopened.'**
-  String get rtbReopenImpossible;
+  /// **'{unit, select, etape{This stage cannot be reopened.} other{This period cannot be reopened.}}'**
+  String rtbReopenImpossible(String unit);
 
   /// No description provided for @rtbReopenCode.
   ///
@@ -46134,26 +46134,26 @@ abstract class AppLocalizations {
   /// No description provided for @rtbClosingPreviousOpen.
   ///
   /// In en, this message translates to:
-  /// **'The previous period is not closed: close it first.'**
-  String get rtbClosingPreviousOpen;
+  /// **'{unit, select, etape{The previous stage is not closed: close it first.} other{The previous period is not closed: close it first.}}'**
+  String rtbClosingPreviousOpen(String unit);
 
   /// No description provided for @rtbClosingNotStarted.
   ///
   /// In en, this message translates to:
-  /// **'This period has not started yet.'**
-  String get rtbClosingNotStarted;
+  /// **'{unit, select, etape{This stage has not started yet.} other{This period has not started yet.}}'**
+  String rtbClosingNotStarted(String unit);
 
   /// No description provided for @rtbClosingAlreadyClosed.
   ///
   /// In en, this message translates to:
-  /// **'This period is already closed.'**
-  String get rtbClosingAlreadyClosed;
+  /// **'{unit, select, etape{This stage is already closed.} other{This period is already closed.}}'**
+  String rtbClosingAlreadyClosed(String unit);
 
   /// No description provided for @rtbClosingForbidden.
   ///
   /// In en, this message translates to:
-  /// **'You are not allowed to close a period.'**
-  String get rtbClosingForbidden;
+  /// **'{unit, select, etape{You are not allowed to close a stage.} other{You are not allowed to close a period.}}'**
+  String rtbClosingForbidden(String unit);
 
   /// No description provided for @rtbClosingUncertain.
   ///
@@ -46230,20 +46230,20 @@ abstract class AppLocalizations {
   /// No description provided for @rtbReopenNotLast.
   ///
   /// In en, this message translates to:
-  /// **'Only the last closed period can be reopened.'**
-  String get rtbReopenNotLast;
+  /// **'{unit, select, etape{Only the last closed stage can be reopened.} other{Only the last closed period can be reopened.}}'**
+  String rtbReopenNotLast(String unit);
 
   /// No description provided for @rtbReopenPublished.
   ///
   /// In en, this message translates to:
-  /// **'A report card of this period was published to parents: it can no longer be reopened.'**
-  String get rtbReopenPublished;
+  /// **'{unit, select, etape{A report card of this stage was published to parents: it can no longer be reopened.} other{A report card of this period was published to parents: it can no longer be reopened.}}'**
+  String rtbReopenPublished(String unit);
 
   /// No description provided for @rtbReopenForbidden.
   ///
   /// In en, this message translates to:
-  /// **'You are not allowed to reopen a period.'**
-  String get rtbReopenForbidden;
+  /// **'{unit, select, etape{You are not allowed to reopen a stage.} other{You are not allowed to reopen a period.}}'**
+  String rtbReopenForbidden(String unit);
 
   /// No description provided for @rtbReopenNetwork.
   ///
@@ -46254,8 +46254,8 @@ abstract class AppLocalizations {
   /// No description provided for @rtbClosureAllClosedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Every period is closed'**
-  String get rtbClosureAllClosedTitle;
+  /// **'{unit, select, etape{Every stage is closed} other{Every period is closed}}'**
+  String rtbClosureAllClosedTitle(String unit);
 
   /// No description provided for @rtbClosureAllClosedText.
   ///
@@ -46272,8 +46272,8 @@ abstract class AppLocalizations {
   /// No description provided for @rtbClosureTitleMany.
   ///
   /// In en, this message translates to:
-  /// **'Closing periods'**
-  String get rtbClosureTitleMany;
+  /// **'{unit, select, etape{Closing stages} other{Closing periods}}'**
+  String rtbClosureTitleMany(String unit);
 
   /// No description provided for @rtbStudentsEmptyTitle.
   ///
@@ -46284,8 +46284,8 @@ abstract class AppLocalizations {
   /// No description provided for @rtbStudentsEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'Nobody in this list for the chosen period.'**
-  String get rtbStudentsEmptyMessage;
+  /// **'{unit, select, etape{Nobody in this list for the chosen stage.} other{Nobody in this list for the chosen period.}}'**
+  String rtbStudentsEmptyMessage(String unit);
 
   /// No description provided for @rtbStudentsMore.
   ///
@@ -46302,8 +46302,8 @@ abstract class AppLocalizations {
   /// No description provided for @rtbPalmaresNotClosedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Period not closed yet'**
-  String get rtbPalmaresNotClosedTitle;
+  /// **'{unit, select, etape{Stage not closed yet} other{Period not closed yet}}'**
+  String rtbPalmaresNotClosedTitle(String unit);
 
   /// No description provided for @rtbEmptyTitle.
   ///
@@ -53614,8 +53614,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdFriseLabel.
   ///
   /// In en, this message translates to:
-  /// **'Periods of the year'**
-  String get rdFriseLabel;
+  /// **'{unit, select, etape{Stages of the year} other{Periods of the year}}'**
+  String rdFriseLabel(String unit);
 
   /// No description provided for @rdYear.
   ///
@@ -53668,8 +53668,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdClosingReservedText.
   ///
   /// In en, this message translates to:
-  /// **'Only management closes and reopens periods.'**
-  String get rdClosingReservedText;
+  /// **'{unit, select, etape{Only management closes and reopens stages.} other{Only management closes and reopens periods.}}'**
+  String rdClosingReservedText(String unit);
 
   /// No description provided for @rdRemindYourCourses.
   ///
@@ -53752,14 +53752,14 @@ abstract class AppLocalizations {
   /// No description provided for @rdRateByPeriod.
   ///
   /// In en, this message translates to:
-  /// **'Pass rate by period'**
-  String get rdRateByPeriod;
+  /// **'{unit, select, etape{Pass rate by stage} other{Pass rate by period}}'**
+  String rdRateByPeriod(String unit);
 
   /// No description provided for @rdCurveSoon.
   ///
   /// In en, this message translates to:
-  /// **'The curve will appear with the second period.'**
-  String get rdCurveSoon;
+  /// **'{unit, select, etape{The curve will appear with the second stage.} other{The curve will appear with the second period.}}'**
+  String rdCurveSoon(String unit);
 
   /// No description provided for @rdClassesTitle.
   ///
@@ -53884,8 +53884,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdAlertNoCompare.
   ///
   /// In en, this message translates to:
-  /// **'No earlier period to compare yet.'**
-  String get rdAlertNoCompare;
+  /// **'{unit, select, etape{No earlier stage to compare yet.} other{No earlier period to compare yet.}}'**
+  String rdAlertNoCompare(String unit);
 
   /// No description provided for @rdAlertClasses.
   ///
@@ -54028,8 +54028,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdCloseSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'For the head office only. Once closed, the period no longer changes: marks locked, ranks final, reports and honours list available.'**
-  String get rdCloseSubtitle;
+  /// **'{unit, select, etape{For the head office only. Once closed, the stage no longer changes: marks locked, ranks final, reports and honours list available.} other{For the head office only. Once closed, the period no longer changes: marks locked, ranks final, reports and honours list available.}}'**
+  String rdCloseSubtitle(String unit);
 
   /// No description provided for @rdLateToggle.
   ///
@@ -54088,8 +54088,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdClosedText.
   ///
   /// In en, this message translates to:
-  /// **'The reports and honours list for this period are ready to be generated.'**
-  String get rdClosedText;
+  /// **'{unit, select, etape{The reports and honours list for this stage are ready to be generated.} other{The reports and honours list for this period are ready to be generated.}}'**
+  String rdClosedText(String unit);
 
   /// No description provided for @rdMakeReports.
   ///
@@ -54130,8 +54130,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdCloseUnlock.
   ///
   /// In en, this message translates to:
-  /// **'only the head office can reopen the period, with a reason.'**
-  String get rdCloseUnlock;
+  /// **'{unit, select, etape{only the head office can reopen the stage, with a reason.} other{only the head office can reopen the period, with a reason.}}'**
+  String rdCloseUnlock(String unit);
 
   /// No description provided for @rdCloseIncomplete.
   ///
@@ -54178,14 +54178,14 @@ abstract class AppLocalizations {
   /// No description provided for @rdPalmaresSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'The school’s top 10 for the last closed period. Final ranks.'**
-  String get rdPalmaresSubtitle;
+  /// **'{unit, select, etape{The school’s top 10 for the last closed stage. Final ranks.} other{The school’s top 10 for the last closed period. Final ranks.}}'**
+  String rdPalmaresSubtitle(String unit);
 
   /// No description provided for @rdNoClosedYet.
   ///
   /// In en, this message translates to:
-  /// **'No closed period yet.'**
-  String get rdNoClosedYet;
+  /// **'{unit, select, etape{No closed stage yet.} other{No closed period yet.}}'**
+  String rdNoClosedYet(String unit);
 
   /// No description provided for @rdExamsMissing.
   ///
@@ -54226,8 +54226,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdNoExamHint.
   ///
   /// In en, this message translates to:
-  /// **'E.g. no exam for this course this term'**
-  String get rdNoExamHint;
+  /// **'{unit, select, etape{E.g. no exam for this course this stage} other{E.g. no exam for this course this term}}'**
+  String rdNoExamHint(String unit);
 
   /// No description provided for @rdNoExamConfirm.
   ///
@@ -54250,8 +54250,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdNoExamClosed.
   ///
   /// In en, this message translates to:
-  /// **'The period is already closed for this class.'**
-  String get rdNoExamClosed;
+  /// **'{unit, select, etape{The stage is already closed for this class.} other{The period is already closed for this class.}}'**
+  String rdNoExamClosed(String unit);
 
   /// No description provided for @rdNoExamNone.
   ///
@@ -54277,6 +54277,54 @@ abstract class AppLocalizations {
   /// **'You are not allowed to make this declaration.'**
   String get rdNoExamForbidden;
 
+  /// No description provided for @coteLegendBelowHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'In red: below half'**
+  String get coteLegendBelowHalf;
+
+  /// No description provided for @coteLegendHalfOrMore.
+  ///
+  /// In en, this message translates to:
+  /// **'In green: half or more'**
+  String get coteLegendHalfOrMore;
+
+  /// No description provided for @rdExamsWaived.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses declared without exam'**
+  String get rdExamsWaived;
+
+  /// No description provided for @rdExamRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the exam'**
+  String get rdExamRestore;
+
+  /// No description provided for @rdExamRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the {course} exam'**
+  String rdExamRestoreTitle(String course);
+
+  /// No description provided for @rdExamRestoreText.
+  ///
+  /// In en, this message translates to:
+  /// **'The {course} exam counts again for the whole class {name}, points and maximum. Its marks must be entered before closing.'**
+  String rdExamRestoreText(String course, String name);
+
+  /// No description provided for @rdExamRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the exam'**
+  String get rdExamRestoreConfirm;
+
+  /// No description provided for @rdExamRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'The {course} exam counts again.'**
+  String rdExamRestored(String course);
+
   /// No description provided for @rdNoExamFailed.
   ///
   /// In en, this message translates to:
@@ -54286,8 +54334,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdTileClosed.
   ///
   /// In en, this message translates to:
-  /// **'Closed periods'**
-  String get rdTileClosed;
+  /// **'{unit, select, etape{Closed stages} other{Closed periods}}'**
+  String rdTileClosed(String unit);
 
   /// No description provided for @rdTileYearOver.
   ///
@@ -54598,8 +54646,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdNothingExpected.
   ///
   /// In en, this message translates to:
-  /// **'Nothing to enter for this period'**
-  String get rdNothingExpected;
+  /// **'{unit, select, etape{Nothing to enter for this stage} other{Nothing to enter for this period}}'**
+  String rdNothingExpected(String unit);
 
   /// No description provided for @rdReminded.
   ///
@@ -54730,8 +54778,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdRemindText.
   ///
   /// In en, this message translates to:
-  /// **'Hello, some {code} marks are missing in {classe} for: your courses. Please enter them before the period closes. — The management'**
-  String rdRemindText(String code, String classe);
+  /// **'{unit, select, etape{Hello, some {code} marks are missing in {classe} for: your courses. Please enter them before the stage closes. — The management} other{Hello, some {code} marks are missing in {classe} for: your courses. Please enter them before the period closes. — The management}}'**
+  String rdRemindText(String code, String classe, String unit);
 
   /// No description provided for @rdRemindSend.
   ///
@@ -54802,8 +54850,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdRemindClosed.
   ///
   /// In en, this message translates to:
-  /// **'The period is closed: there is nothing left to remind.'**
-  String get rdRemindClosed;
+  /// **'{unit, select, etape{The stage is closed: there is nothing left to remind.} other{The period is closed: there is nothing left to remind.}}'**
+  String rdRemindClosed(String unit);
 
   /// No description provided for @rdRemindUnavailable.
   ///
@@ -54814,8 +54862,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdAllClosedTitle.
   ///
   /// In en, this message translates to:
-  /// **'All periods are closed'**
-  String get rdAllClosedTitle;
+  /// **'{unit, select, etape{All stages are closed} other{All periods are closed}}'**
+  String rdAllClosedTitle(String unit);
 
   /// No description provided for @rdAllClosedText.
   ///
@@ -54832,8 +54880,8 @@ abstract class AppLocalizations {
   /// No description provided for @rdNoClassText.
   ///
   /// In en, this message translates to:
-  /// **'No class in this scope for this period.'**
-  String get rdNoClassText;
+  /// **'{unit, select, etape{No class in this scope for this stage.} other{No class in this scope for this period.}}'**
+  String rdNoClassText(String unit);
 
   /// No description provided for @rcvEyebrow.
   ///
@@ -54916,8 +54964,8 @@ abstract class AppLocalizations {
   /// No description provided for @rcvExamPartial.
   ///
   /// In en, this message translates to:
-  /// **'The exam is entered for only {saisis} of {total} courses: the others count on their periods only.'**
-  String rcvExamPartial(int saisis, int total);
+  /// **'{unit, select, etape{The exam is entered for only {saisis} of {total} courses: the others count on their stages only.} other{The exam is entered for only {saisis} of {total} courses: the others count on their periods only.}}'**
+  String rcvExamPartial(int saisis, int total, String unit);
 
   /// No description provided for @rcvOngoing.
   ///
@@ -54982,14 +55030,14 @@ abstract class AppLocalizations {
   /// No description provided for @rcvFirstStep.
   ///
   /// In en, this message translates to:
-  /// **'First period of the year'**
-  String get rcvFirstStep;
+  /// **'{unit, select, etape{First stage of the year} other{First period of the year}}'**
+  String rcvFirstStep(String unit);
 
   /// No description provided for @rcvYearWhole.
   ///
   /// In en, this message translates to:
-  /// **'Periods are compared with each other'**
-  String get rcvYearWhole;
+  /// **'{unit, select, etape{Stages are compared with each other} other{Periods are compared with each other}}'**
+  String rcvYearWhole(String unit);
 
   /// No description provided for @rcvNoRise.
   ///
@@ -55252,8 +55300,8 @@ abstract class AppLocalizations {
   /// No description provided for @rcvSheetPeriods.
   ///
   /// In en, this message translates to:
-  /// **'By period'**
-  String get rcvSheetPeriods;
+  /// **'{unit, select, etape{By stage} other{By period}}'**
+  String rcvSheetPeriods(String unit);
 
   /// No description provided for @rcvSheetPeriodsHint.
   ///
@@ -55618,8 +55666,8 @@ abstract class AppLocalizations {
   /// No description provided for @rpvPeriodsClosed.
   ///
   /// In en, this message translates to:
-  /// **'{closed, plural, =1{1 period closed} other{{closed} periods closed}} out of {total}'**
-  String rpvPeriodsClosed(int closed, int total);
+  /// **'{unit, select, etape{{closed, plural, =1{1 stage closed} other{{closed} stages closed}} out of {total}} other{{closed, plural, =1{1 period closed} other{{closed} periods closed}} out of {total}}}'**
+  String rpvPeriodsClosed(int closed, int total, String unit);
 
   /// No description provided for @rpvExamIn.
   ///
@@ -55972,8 +56020,8 @@ abstract class AppLocalizations {
   /// No description provided for @docTileOutdatedNote.
   ///
   /// In en, this message translates to:
-  /// **'provisional, period closed'**
-  String get docTileOutdatedNote;
+  /// **'{unit, select, etape{provisional, stage closed} other{provisional, period closed}}'**
+  String docTileOutdatedNote(String unit);
 
   /// No description provided for @docTileUpToDate.
   ///
@@ -55984,8 +56032,8 @@ abstract class AppLocalizations {
   /// No description provided for @docTileClosed.
   ///
   /// In en, this message translates to:
-  /// **'Closed periods'**
-  String get docTileClosed;
+  /// **'{unit, select, etape{Closed stages} other{Closed periods}}'**
+  String docTileClosed(String unit);
 
   /// No description provided for @docTileOf.
   ///
@@ -56056,8 +56104,8 @@ abstract class AppLocalizations {
   /// No description provided for @docReadyBulletinsNote.
   ///
   /// In en, this message translates to:
-  /// **'Whole school · period closed'**
-  String get docReadyBulletinsNote;
+  /// **'{unit, select, etape{Whole school · stage closed} other{Whole school · period closed}}'**
+  String docReadyBulletinsNote(String unit);
 
   /// No description provided for @docReadyPalmares.
   ///
@@ -56080,8 +56128,8 @@ abstract class AppLocalizations {
   /// No description provided for @docReadyFicheNote.
   ///
   /// In en, this message translates to:
-  /// **'Current period · provisional'**
-  String get docReadyFicheNote;
+  /// **'{unit, select, etape{Current stage · provisional} other{Current period · provisional}}'**
+  String docReadyFicheNote(String unit);
 
   /// No description provided for @docStepWhat.
   ///
@@ -56098,8 +56146,8 @@ abstract class AppLocalizations {
   /// No description provided for @docStepWhen.
   ///
   /// In en, this message translates to:
-  /// **'For which period?'**
-  String get docStepWhen;
+  /// **'{unit, select, etape{For which stage?} other{For which period?}}'**
+  String docStepWhen(String unit);
 
   /// No description provided for @docWhoPrizes.
   ///
@@ -56128,14 +56176,14 @@ abstract class AppLocalizations {
   /// No description provided for @docWhenFiche.
   ///
   /// In en, this message translates to:
-  /// **'A summary sheet covers one step: a period or a term.'**
-  String get docWhenFiche;
+  /// **'{unit, select, etape{A summary sheet covers one stage.} other{A summary sheet covers one step: a period or a term.}}'**
+  String docWhenFiche(String unit);
 
   /// No description provided for @docWhenEvolution.
   ///
   /// In en, this message translates to:
-  /// **'The progress sheet covers every period already open: nothing to choose here.'**
-  String get docWhenEvolution;
+  /// **'{unit, select, etape{The progress sheet covers every stage already open: nothing to choose here.} other{The progress sheet covers every period already open: nothing to choose here.}}'**
+  String docWhenEvolution(String unit);
 
   /// No description provided for @docScopeSchool.
   ///
@@ -56254,8 +56302,8 @@ abstract class AppLocalizations {
   /// No description provided for @docKindEvolutionNote.
   ///
   /// In en, this message translates to:
-  /// **'One page per student: percentages period by period.'**
-  String get docKindEvolutionNote;
+  /// **'{unit, select, etape{One page per student: percentages stage by stage.} other{One page per student: percentages period by period.}}'**
+  String docKindEvolutionNote(String unit);
 
   /// No description provided for @docKindPrix.
   ///
@@ -56524,8 +56572,8 @@ abstract class AppLocalizations {
   /// No description provided for @docErrorNotOffered.
   ///
   /// In en, this message translates to:
-  /// **'This choice is not available for this document. Change the period or the scope.'**
-  String get docErrorNotOffered;
+  /// **'{unit, select, etape{This choice is not available for this document. Change the stage or the scope.} other{This choice is not available for this document. Change the period or the scope.}}'**
+  String docErrorNotOffered(String unit);
 
   /// No description provided for @docErrorNotFound.
   ///
@@ -56578,8 +56626,8 @@ abstract class AppLocalizations {
   /// No description provided for @docSearch.
   ///
   /// In en, this message translates to:
-  /// **'Class, level, period…'**
-  String get docSearch;
+  /// **'{unit, select, etape{Class, level, stage…} other{Class, level, period…}}'**
+  String docSearch(String unit);
 
   /// No description provided for @docOutdated.
   ///
@@ -56734,8 +56782,8 @@ abstract class AppLocalizations {
   /// No description provided for @docOutdatedNote.
   ///
   /// In en, this message translates to:
-  /// **'The period was closed, or its results changed, since this generation. Regenerate this document to get the current version.'**
-  String get docOutdatedNote;
+  /// **'{unit, select, etape{The stage was closed, or its results changed, since this generation. Regenerate this document to get the current version.} other{The period was closed, or its results changed, since this generation. Regenerate this document to get the current version.}}'**
+  String docOutdatedNote(String unit);
 
   /// No description provided for @docExpiredNote.
   ///
@@ -56782,8 +56830,8 @@ abstract class AppLocalizations {
   /// No description provided for @docNothingNote.
   ///
   /// In en, this message translates to:
-  /// **'Documents will be available once the first period has started.'**
-  String get docNothingNote;
+  /// **'{unit, select, etape{Documents will be available once the first stage has started.} other{Documents will be available once the first period has started.}}'**
+  String docNothingNote(String unit);
 
   /// No description provided for @docForbidden.
   ///

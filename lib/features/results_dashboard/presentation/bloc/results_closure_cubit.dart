@@ -177,6 +177,15 @@ class ResultsClosureCubit extends Cubit<ResultsClosureState> {
     return result.fold((failure) => failure, (_) => null);
   }
 
+  /// Annule un « sans examen », puis relit la préparation. Rend l'échec, ou
+  /// `null`.
+  Future<Failure?> restoreExam(ResultsMissingExam exam) async {
+    final result = await _repository.restoreExam(exam);
+    if (isClosed) return null;
+    await refresh();
+    return result.fold((failure) => failure, (_) => null);
+  }
+
   /// La modale se referme : l'issue d'une réouverture ratée s'efface.
   void clearReopen() => emit(state.copyWith(reopen: ResultsReopenStatus.idle));
 

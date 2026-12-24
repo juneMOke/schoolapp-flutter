@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
@@ -315,14 +316,20 @@ class _CoteCourseRowViewState extends State<CoteCourseRowView> {
   }
 
   Widget _result(CoteCourseSheetData data, CoteEleve eleve) {
-    final centis = data.row(eleve).centis;
+    final row = data.row(eleve);
+    final centis = row.centis;
+    final ink = centis == null
+        ? AppColors.textMutedAa
+        : coteScoreInk(centis, row.maxCentis) ?? AppColors.textPrimary;
     return SizedBox(
       width: widget.widths.result,
       child: Text(
         centis == null ? '—' : formatCentis(centis),
         textAlign: TextAlign.center,
         style: AppTypography.labelLarge.copyWith(
-          color: centis == null ? AppColors.textMutedAa : AppColors.textPrimary,
+          color: ink,
+          decoration: coteScoreMark(centis, row.maxCentis),
+          decorationColor: ink,
           fontWeight: FontWeight.w700,
           fontFeatures: const [FontFeature.tabularFigures()],
         ),

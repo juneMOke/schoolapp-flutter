@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/widgets/generate/documents_grid.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
@@ -60,7 +61,11 @@ class DocumentsKindGrid extends StatelessWidget {
           ),
           if (compact)
             Text(
-              DocumentsLook.note(AppLocalizations.of(context)!, selected),
+              DocumentsLook.note(
+                AppLocalizations.of(context)!,
+                selected,
+                ResultsUnitScope.of(context),
+              ),
               style: AppTypography.rdCardNote.copyWith(
                 color: AppColors.textSecondary,
                 height: 1.25,
@@ -92,7 +97,7 @@ class DocumentsKindCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final ink = DocumentsLook.ink(kind);
     final label = DocumentsLook.label(l10n, kind);
-    final note = DocumentsLook.note(l10n, kind);
+    final note = DocumentsLook.note(l10n, kind, ResultsUnitScope.of(context));
     const radius = BorderRadius.all(
       Radius.circular(AppDimensions.docKindRadius),
     );

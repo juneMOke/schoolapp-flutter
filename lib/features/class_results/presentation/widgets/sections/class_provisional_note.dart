@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -30,7 +31,12 @@ class ClassProvisionalNote extends StatelessWidget {
     final unreturned = header.unreturnedExam;
     final lines = [
       if (open != null) l10n.rcvOngoing(open.libelle ?? header.cibleLibelle),
-      if (exam != null) l10n.rcvExamPartial(exam.saisis ?? 0, exam.total ?? 0),
+      if (exam != null)
+        l10n.rcvExamPartial(
+          exam.saisis ?? 0,
+          exam.total ?? 0,
+          ResultsUnitScope.of(context),
+        ),
       if (ahead != null) l10n.rclMotifStepsAhead(ahead.nombre ?? 0),
       if (unreturned != null)
         l10n.rclMotifUnreturned(

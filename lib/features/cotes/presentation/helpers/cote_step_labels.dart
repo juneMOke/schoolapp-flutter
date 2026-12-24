@@ -26,7 +26,10 @@ abstract final class CoteStepLabels {
         CoteLabels.groupLibelle(l10n, s.periode),
       ),
       CoteColumnKind.periode when head.evalId == null =>
-        head.intitule?.libelle ?? l10n.coteStepPeriodLong(head.numero),
+        head.intitule?.libelle ??
+            (classe.unite.parEtape
+                ? l10n.coteEtapeLong(head.numero)
+                : l10n.coteStepPeriodLong(head.numero)),
       _ => CoteLabels.unitLong(l10n, classe, head),
     };
   }

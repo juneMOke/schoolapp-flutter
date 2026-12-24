@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/result_documents/domain/entities/result_document_choice.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_documents_link.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_text.dart';
@@ -23,6 +24,7 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/widge
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/filling/results_filling_tab.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_offline_note.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/stats/results_stats_tab.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
@@ -73,71 +75,77 @@ class _ResultsDashboardContentState extends State<ResultsDashboardContent> {
       const ModuleAccess([Perm.academicsResultRead]),
     );
     final question = dashboard.entete.question;
-    return ResultsBoardText(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (dashboard.cachedAt != null) ...[
-            ResultsOfflineNote(at: dashboard.cachedAt!),
-            const SizedBox(height: AppDimensions.rdTilePad),
-          ],
-          ResultsHero(
-            dashboard: dashboard,
-            tab: tab,
-            onTab: select,
-            onCible: (key) {
-              select(ResultsTab.stats);
-              widget.onAsk(question.withCible(key));
-            },
-            onPalmares: canRead
-                ? () => openPalmaresPage(context, question)
-                : null,
-            onDocuments: canRead ? () => openDocumentsPage(context) : null,
-            onClose: canClose ? () => select(ResultsTab.closing) : null,
-          ),
-          const SizedBox(height: AppDimensions.rdHeroGap),
-          if (dashboard.entete.vide)
-            _empty(context)
-          else
-            EtStepSwitcher(
-              stepKey: tab,
-              forward: _forward,
-              child: switch (tab) {
-                ResultsTab.filling => ResultsFillingTab(
-                  academicYearId: widget.state.academicYearId!,
-                  question: widget.state.question.scope == question.scope
-                      ? question
-                      : widget.state.question,
-                  catalog: widget.catalog,
-                  onAsk: widget.onAsk,
-                ),
-                ResultsTab.stats => ResultsStatsTab(
-                  dashboard: dashboard,
-                  catalog: widget.catalog,
-                  onAsk: widget.onAsk,
-                  onPalmares: canRead
-                      ? () => openPalmaresPage(context, question)
-                      : null,
-                ),
-                ResultsTab.closing => ResultsClosingTab(
-                  academicYearId: widget.state.academicYearId!,
-                  dashboard: dashboard,
-                  onPalmares: canRead
-                      ? (key) => openPalmaresPage(
-                          context,
-                          ResultsQuestion(cibleKey: key),
-                        )
-                      : null,
-                  onReports: canRead
-                      ? (key) => openDocumentsPage(
-                          context,
-                          choice: ResultDocumentChoice(cibleKey: key),
-                        )
-                      : null,
-                ),
+    // Le bandeau et la clôture parlent de toute l'école.
+    return ResultsUnitScope(
+      stages: ResultsFrise.allStages(
+        dashboard.ecole?.frises ?? dashboard.frises,
+      ),
+      child: ResultsBoardText(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (dashboard.cachedAt != null) ...[
+              ResultsOfflineNote(at: dashboard.cachedAt!),
+              const SizedBox(height: AppDimensions.rdTilePad),
+            ],
+            ResultsHero(
+              dashboard: dashboard,
+              tab: tab,
+              onTab: select,
+              onCible: (key) {
+                select(ResultsTab.stats);
+                widget.onAsk(question.withCible(key));
               },
+              onPalmares: canRead
+                  ? () => openPalmaresPage(context, question)
+                  : null,
+              onDocuments: canRead ? () => openDocumentsPage(context) : null,
+              onClose: canClose ? () => select(ResultsTab.closing) : null,
             ),
-        ],
+            const SizedBox(height: AppDimensions.rdHeroGap),
+            if (dashboard.entete.vide)
+              _empty(context)
+            else
+              EtStepSwitcher(
+                stepKey: tab,
+                forward: _forward,
+                child: switch (tab) {
+                  ResultsTab.filling => ResultsFillingTab(
+                    academicYearId: widget.state.academicYearId!,
+                    question: widget.state.question.scope == question.scope
+                        ? question
+                        : widget.state.question,
+                    catalog: widget.catalog,
+                    onAsk: widget.onAsk,
+                  ),
+                  ResultsTab.stats => ResultsStatsTab(
+                    dashboard: dashboard,
+                    catalog: widget.catalog,
+                    onAsk: widget.onAsk,
+                    onPalmares: canRead
+                        ? () => openPalmaresPage(context, question)
+                        : null,
+                  ),
+                  ResultsTab.closing => ResultsClosingTab(
+                    academicYearId: widget.state.academicYearId!,
+                    dashboard: dashboard,
+                    onPalmares: canRead
+                        ? (key) => openPalmaresPage(
+                            context,
+                            ResultsQuestion(cibleKey: key),
+                          )
+                        : null,
+                    onReports: canRead
+                        ? (key) => openDocumentsPage(
+                            context,
+                            choice: ResultDocumentChoice(cibleKey: key),
+                          )
+                        : null,
+                  ),
+                },
+              ),
+          ],
+        ),
       ),
     );
   }

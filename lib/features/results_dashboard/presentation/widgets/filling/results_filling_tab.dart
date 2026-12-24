@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
@@ -218,7 +219,7 @@ class _ResultsFillingTabState extends State<ResultsFillingTab> {
     if (filling.allClosed) {
       return EteeloEmptyResult(
         medallionIcon: Icons.lock_outline_rounded,
-        label: l10n.rdAllClosedTitle,
+        label: l10n.rdAllClosedTitle(ResultsUnitScope.of(context)),
         description: l10n.rdAllClosedText,
         fullWidthCard: true,
       );
@@ -239,7 +240,7 @@ class _ResultsFillingTabState extends State<ResultsFillingTab> {
       return EteeloEmptyResult(
         medallionIcon: Icons.groups_outlined,
         label: l10n.rdNoClassTitle,
-        description: l10n.rdNoClassText,
+        description: l10n.rdNoClassText(ResultsUnitScope.of(context)),
         fullWidthCard: true,
       );
     }

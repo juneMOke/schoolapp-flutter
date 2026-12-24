@@ -14,6 +14,9 @@ class CoteStaticCell extends StatelessWidget {
   final Color ink;
   final FontWeight weight;
 
+  /// Le soulignement d'une note sous la moitié.
+  final TextDecoration? mark;
+
   /// Le filet plein d'une note close.
   final Color? border;
   final String? tooltip;
@@ -29,6 +32,7 @@ class CoteStaticCell extends StatelessWidget {
     this.background = AppColors.papier,
     this.ink = AppColors.textSecondary,
     this.weight = FontWeight.w500,
+    this.mark,
     this.border,
     this.tooltip,
     this.semanticLabel,
@@ -54,6 +58,8 @@ class CoteStaticCell extends StatelessWidget {
           style: AppTypography.coteGridNote.copyWith(
             color: ink,
             fontWeight: weight,
+            decoration: mark,
+            decorationColor: ink,
           ),
         ),
       ),

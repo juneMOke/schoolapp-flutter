@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/widgets/generate/documents_grid.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
@@ -96,7 +97,7 @@ class _Card extends StatelessWidget {
     final (title, note) = switch (suggestion.reason) {
       DocumentSuggestionReason.closedPeriod => (
         l10n.docReadyBulletins(label),
-        l10n.docReadyBulletinsNote,
+        l10n.docReadyBulletinsNote(ResultsUnitScope.of(context)),
       ),
       DocumentSuggestionReason.onePagePerClass => (
         l10n.docReadyPalmares(label),
@@ -104,7 +105,7 @@ class _Card extends StatelessWidget {
       ),
       DocumentSuggestionReason.currentPeriod => (
         l10n.docReadyFiche(label),
-        l10n.docReadyFicheNote,
+        l10n.docReadyFicheNote(ResultsUnitScope.of(context)),
       ),
     };
     const radius = BorderRadius.all(

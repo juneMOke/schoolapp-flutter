@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_text.dart';
 import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_dashboard_skeletons.dart';
@@ -58,7 +59,7 @@ class ResultsMissingDialog extends StatefulWidget {
     (_) => BlocProvider<ResultsClassFillingCubit>(
       create: (_) =>
           cubit()..load(dialog.classroomId, cibleKey: dialog.cibleKey),
-      child: ResultsBoardText(child: dialog),
+      child: ResultsUnitScope.carry(context, ResultsBoardText(child: dialog)),
     ),
     blurred: true,
     overShell: true,
@@ -181,7 +182,7 @@ class _ResultsMissingDialogState extends State<ResultsMissingDialog> {
     if (todo.isEmpty) {
       return ResultsFillNote(
         text: value.byCourse.isEmpty
-            ? l10n.rdNothingExpected
+            ? l10n.rdNothingExpected(ResultsUnitScope.of(context))
             : l10n.rdEveryoneHasMarks,
       );
     }

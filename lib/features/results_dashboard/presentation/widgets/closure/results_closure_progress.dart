@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -42,7 +43,11 @@ class ResultsClosureProgress extends StatelessWidget {
         AppColors.rtbUpInk,
         AppColors.rtbClosedSoft,
       ),
-      _ => (_failure(l10n, state), AppColors.rtbDownInk, AppColors.rtbDownSoft),
+      _ => (
+        _failure(l10n, state, ResultsUnitScope.of(context)),
+        AppColors.rtbDownInk,
+        AppColors.rtbDownSoft,
+      ),
     };
     final refused = task?.refused ?? const <ResultsClassResult>[];
     return Semantics(
@@ -101,17 +106,20 @@ class ResultsClosureProgress extends StatelessWidget {
     );
   }
 
-  static String _failure(AppLocalizations l10n, SchoolClosingState state) =>
-      switch (state.failure) {
-        SchoolClosingFailure.previewStale => l10n.rtbClosingStale(
-          state.elevesSansNote ?? 0,
-        ),
-        SchoolClosingFailure.previousOpen => l10n.rtbClosingPreviousOpen,
-        SchoolClosingFailure.notStarted => l10n.rtbClosingNotStarted,
-        SchoolClosingFailure.alreadyClosed => l10n.rtbClosingAlreadyClosed,
-        SchoolClosingFailure.forbidden => l10n.rtbClosingForbidden,
-        SchoolClosingFailure.uncertain => l10n.rtbClosingUncertain,
-        SchoolClosingFailure.taskFailed => l10n.rtbClosingTaskFailed,
-        _ => state.serverMessage ?? l10n.rtbClosingRefused,
-      };
+  static String _failure(
+    AppLocalizations l10n,
+    SchoolClosingState state,
+    String unit,
+  ) => switch (state.failure) {
+    SchoolClosingFailure.previewStale => l10n.rtbClosingStale(
+      state.elevesSansNote ?? 0,
+    ),
+    SchoolClosingFailure.previousOpen => l10n.rtbClosingPreviousOpen(unit),
+    SchoolClosingFailure.notStarted => l10n.rtbClosingNotStarted(unit),
+    SchoolClosingFailure.alreadyClosed => l10n.rtbClosingAlreadyClosed(unit),
+    SchoolClosingFailure.forbidden => l10n.rtbClosingForbidden(unit),
+    SchoolClosingFailure.uncertain => l10n.rtbClosingUncertain,
+    SchoolClosingFailure.taskFailed => l10n.rtbClosingTaskFailed,
+    _ => state.serverMessage ?? l10n.rtbClosingRefused,
+  };
 }

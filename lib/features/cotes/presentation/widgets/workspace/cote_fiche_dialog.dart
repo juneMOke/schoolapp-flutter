@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_dialog_body.dart';
 import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
@@ -145,7 +146,9 @@ class _FicheContentState extends State<_FicheContent> {
                 // Un refus de droit ne s'arrange pas en réessayant.
                 switch ((state.refusal, state.error)) {
                   (FicheRefusal.noCourse, _) => l10n.coteFicheNoCourse,
-                  (FicheRefusal.noExam, _) => l10n.coteFicheNoExam,
+                  (FicheRefusal.noExam, _) => l10n.coteFicheNoExam(
+                    ResultsUnitScope.word(stages: widget.classe.unite.parEtape),
+                  ),
                   (FicheRefusal.noStudent, _) => l10n.coteFicheNoStudent,
                   (FicheRefusal.noGrid, _) => l10n.coteFicheNoGrid,
                   (_, ResultatsErrorType.forbidden) =>

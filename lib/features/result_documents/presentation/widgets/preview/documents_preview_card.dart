@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -71,7 +72,11 @@ class DocumentsPreviewCard extends StatelessWidget {
               children: [
                 if (failure != null)
                   DocumentsNotice(
-                    text: DocumentsLook.failure(l10n, failure),
+                    text: DocumentsLook.failure(
+                      l10n,
+                      failure,
+                      ResultsUnitScope.of(context),
+                    ),
                     action: failure is UnauthorizedFailure ? null : onRetry,
                     actionLabel: l10n.docRetry,
                   )

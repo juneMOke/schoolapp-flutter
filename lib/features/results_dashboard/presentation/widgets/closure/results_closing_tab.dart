@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
@@ -39,7 +40,9 @@ class ResultsClosingTab extends StatelessWidget {
           EteeloEmptyResult(
             medallionIcon: Icons.lock_outline_rounded,
             label: l10n.rdClosingReservedTitle,
-            description: l10n.rdClosingReservedText,
+            description: l10n.rdClosingReservedText(
+              ResultsUnitScope.of(context),
+            ),
             fullWidthCard: true,
           )
         else

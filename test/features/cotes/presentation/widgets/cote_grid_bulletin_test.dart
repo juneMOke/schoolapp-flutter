@@ -157,7 +157,7 @@ void main() {
     expect(find.text('19,5'), findsAtLeastNWidgets(3));
   });
 
-  testWidgets('une note ne se colore ni ne se souligne : le % le fait', (
+  testWidgets('une note sous la moitié : rouge et soulignée, sinon verte', (
     tester,
   ) async {
     await _pump(tester);
@@ -167,8 +167,10 @@ void main() {
         )
         .style;
     // 4/10 et 15,5/20.
-    expect(style('4')?.color, style('15,5')?.color);
-    expect(style('4')?.decoration, isNot(TextDecoration.underline));
+    expect(style('4')?.color, AppColors.error);
+    expect(style('4')?.decoration, TextDecoration.underline);
+    expect(style('15,5')?.color, AppColors.vertSavane);
+    expect(style('15,5')?.decoration, isNot(TextDecoration.underline));
     Color? percent(String text) =>
         tester.widget<Text>(find.text(text).first).style?.color;
     expect(percent('40 %'), AppColors.error);

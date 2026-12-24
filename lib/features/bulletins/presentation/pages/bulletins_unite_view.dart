@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/scellement.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/widgets/panels/bulletins_resume_note.dart';
 import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
@@ -131,10 +132,13 @@ class BulletinsUniteView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BulletinsClotureBand(
-          unites: unites,
-          classe: classe,
-          canDeclare: rights.seal,
+        ResultsUnitScope(
+          stages: unites.parEtape,
+          child: BulletinsClotureBand(
+            unites: unites,
+            classe: classe,
+            canDeclare: rights.seal,
+          ),
         ),
         if (_sealed && state.horsLigne && recueLe != null)
           Padding(

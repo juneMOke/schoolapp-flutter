@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_dashboard_skeletons.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -96,12 +97,14 @@ class _ResultsClosingPalmaresState extends State<ResultsClosingPalmares> {
             title: last == null
                 ? l10n.rtbPalmares
                 : l10n.rdPalmaresTitle(last.libelle),
-            subtitle: last == null ? null : l10n.rdPalmaresSubtitle,
+            subtitle: last == null
+                ? null
+                : l10n.rdPalmaresSubtitle(ResultsUnitScope.of(context)),
             action: narrow ? null : button,
             below: narrow ? button : null,
           ),
           if (last == null)
-            _text(l10n.rdNoClosedYet)
+            _text(l10n.rdNoClosedYet(ResultsUnitScope.of(context)))
           else
             BlocBuilder<SchoolLeadersCubit, SchoolLeadersState>(
               buildWhen: (p, c) =>
@@ -112,7 +115,7 @@ class _ResultsClosingPalmaresState extends State<ResultsClosingPalmares> {
                   onRetry: _load,
                 ),
                 SchoolLeadersStatus.notClosed => _text(
-                  l10n.rtbPalmaresNotClosedTitle,
+                  l10n.rtbPalmaresNotClosedTitle(ResultsUnitScope.of(context)),
                 ),
                 SchoolLeadersStatus.ready =>
                   state.leaders!.isEmpty

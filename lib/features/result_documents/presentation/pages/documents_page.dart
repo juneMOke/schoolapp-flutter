@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/pages/documents_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,8 +35,13 @@ class ResultDocumentsHomePage extends StatelessWidget {
   const ResultDocumentsHomePage({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const DocumentsScope(child: DocumentsView());
+  Widget build(BuildContext context) => DocumentsScope(
+    child: BlocSelector<DocumentsFriseCubit, DocumentsFriseState, bool>(
+      selector: (state) => ResultsFrise.allStages(state.frises ?? const []),
+      builder: (context, stages) =>
+          ResultsUnitScope(stages: stages, child: const DocumentsView()),
+    ),
+  );
 }
 
 /// La vue, sous des blocs fournis par l'appelant (la page, ou un test).
@@ -104,7 +111,11 @@ class _DocumentsViewState extends State<DocumentsView> {
     if (state.failure != null || document == null) {
       AppSnackBar.showError(
         context,
-        DocumentsLook.failure(l10n, state.failure),
+        DocumentsLook.failure(
+          l10n,
+          state.failure,
+          ResultsUnitScope.of(context),
+        ),
       );
       return;
     }

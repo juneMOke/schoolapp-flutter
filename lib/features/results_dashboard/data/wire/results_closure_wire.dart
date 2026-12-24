@@ -75,25 +75,26 @@ abstract final class ResultsClosureWire {
               refus: _refusal(reopen['refus']),
               bulletinsRemis: _R.intOr(reopen['bulletinsRemis'], 0),
             ),
-      examensManquants: [
-        for (final e in _R.list(json['examensManquants']))
-          ResultsMissingExams(
-            classroomId: _R.text(_R.map(e)['classroomId']),
-            classe: _R.textOrNull(_R.map(e)['classe']) ?? '',
-            cours: [
-              for (final c in _R.list(_R.map(e)['cours']))
-                ResultsMissingExam(
-                  coursId: _R.text(_R.map(c)['coursId']),
-                  libelle: _R.textOrNull(_R.map(c)['libelle']) ?? '—',
-                  periodeScolaireId: _R.textOrNull(
-                    _R.map(c)['periodeScolaireId'],
-                  ),
-                ),
-            ],
-          ),
-      ],
+      examensManquants: _exams(json['examensManquants']),
+      examensDispenses: _exams(json['examensDispenses']),
     );
   }
+
+  static List<ResultsMissingExams> _exams(Object? raw) => [
+    for (final e in _R.list(raw))
+      ResultsMissingExams(
+        classroomId: _R.text(_R.map(e)['classroomId']),
+        classe: _R.textOrNull(_R.map(e)['classe']) ?? '',
+        cours: [
+          for (final c in _R.list(_R.map(e)['cours']))
+            ResultsMissingExam(
+              coursId: _R.text(_R.map(c)['coursId']),
+              libelle: _R.textOrNull(_R.map(c)['libelle']) ?? '—',
+              periodeScolaireId: _R.textOrNull(_R.map(c)['periodeScolaireId']),
+            ),
+        ],
+      ),
+  ];
 
   static ResultsRefusal? _refusal(Object? raw) {
     final json = _R.mapOrNull(raw);

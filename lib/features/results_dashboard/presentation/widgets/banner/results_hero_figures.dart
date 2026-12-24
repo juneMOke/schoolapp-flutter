@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/banner/results_hero_tiles.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
@@ -14,10 +15,15 @@ class ResultsHeroFigures extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ResultsHeroTiles(tiles: _tiles(AppLocalizations.of(context)!));
+    return ResultsHeroTiles(
+      tiles: _tiles(
+        AppLocalizations.of(context)!,
+        ResultsUnitScope.of(context),
+      ),
+    );
   }
 
-  List<Widget> _tiles(AppLocalizations l10n) {
+  List<Widget> _tiles(AppLocalizations l10n, String unit) {
     final header = dashboard.entete;
     final school = dashboard.ecole;
     final fill = school?.remplissage;
@@ -51,7 +57,7 @@ class ResultsHeroFigures extends StatelessWidget {
       ),
       if (fill == null && school != null)
         ResultsHeroTile(
-          label: l10n.rdTileClosed,
+          label: l10n.rdTileClosed(unit),
           value: closed.toDouble(),
           unit: '/ ${cases.length}',
           percent: cases.isEmpty ? null : 100 * closed / cases.length,

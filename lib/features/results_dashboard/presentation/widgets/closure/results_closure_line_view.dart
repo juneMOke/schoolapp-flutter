@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_missing_exams_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -32,6 +33,10 @@ class ResultsClosureLineView extends StatelessWidget {
   final void Function(ResultsMissingExams classe, ResultsMissingExam exam)?
   onWithoutExam;
 
+  /// Annule cette déclaration ; `null` sans le droit de clôturer.
+  final void Function(ResultsMissingExams classe, ResultsMissingExam exam)?
+  onRestoreExam;
+
   const ResultsClosureLineView({
     super.key,
     required this.line,
@@ -42,6 +47,7 @@ class ResultsClosureLineView extends StatelessWidget {
     this.onClose,
     this.onReopen,
     this.onWithoutExam,
+    this.onRestoreExam,
   });
 
   String _message(AppLocalizations l10n) {
@@ -95,6 +101,14 @@ class ResultsClosureLineView extends StatelessWidget {
           ),
           const SizedBox(height: AppDimensions.rdTabPad),
         ],
+        if (line.examensDispenses.isNotEmpty) ...[
+          ResultsMissingExamsPanel(
+            declared: true,
+            classes: line.examensDispenses,
+            onDeclare: running ? null : onRestoreExam,
+          ),
+          const SizedBox(height: AppDimensions.rdTabPad),
+        ],
         if (mine && closing.status != SchoolClosingStatus.idle && !clean) ...[
           ResultsClosureProgress(state: closing),
           const SizedBox(height: AppDimensions.rdTabPad),
@@ -121,7 +135,8 @@ class ResultsClosureLineView extends StatelessWidget {
         // Un bouton éteint dit pourquoi, même au doigt.
         if (blocked)
           Text(
-            reopenable.refus?.message ?? l10n.rtbReopenImpossible,
+            reopenable.refus?.message ??
+                l10n.rtbReopenImpossible(ResultsUnitScope.of(context)),
             style: text.copyWith(color: AppColors.textMutedAa),
           ),
       ],

@@ -82,6 +82,9 @@ abstract class ResultsDashboardRepository {
     String? motif,
   });
 
+  /// Annule cette déclaration : l'examen compte de nouveau. Rejouable.
+  Future<Either<Failure, Unit>> restoreExam(ResultsMissingExam exam);
+
   Future<Either<Failure, SchoolLeaders>> leaders(
     String academicYearId,
     String cibleKey,

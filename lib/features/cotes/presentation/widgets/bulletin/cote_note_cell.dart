@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -267,6 +268,8 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
 
   Widget _frame(AppLocalizations l10n, CoteCell? cell, bool changed) {
     final max = widget.column.maxFor(widget.cours);
+    final value = cell?.displayedValue;
+    final score = value == null ? null : toCentis(value);
     final look = CoteCellLook.of(
       cell: cell,
       column: widget.column,
@@ -274,6 +277,7 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
       changed: changed,
       empty: _controller.text.isEmpty,
       large: widget.largeStyle != null,
+      scoreInk: coteScoreInk(score, max * 100),
     );
     // Le survol ne touche ni l'erreur ni le focus, qui parlent déjà.
     final edge = _hovered && !(cell?.isInvalid ?? false)
@@ -303,6 +307,10 @@ class _CoteNoteCellState extends State<CoteNoteCell> {
                       : AppTypography.coteGridNote))
               .copyWith(
                 color: look.ink,
+                decoration: cell?.isInvalid ?? false
+                    ? null
+                    : coteScoreMark(score, max * 100),
+                decorationColor: look.ink,
                 fontWeight: widget.largeStyle != null
                     ? FontWeight.w700
                     : look.dashed

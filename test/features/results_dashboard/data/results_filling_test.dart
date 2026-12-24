@@ -199,6 +199,21 @@ void main() {
       expect(body, {'gesteId': 'g', 'classroomId': 'c', 'cibleKey': 'k'});
     });
 
+    test('« sans examen » s\'annule par la même route', () async {
+      when(() => api.withoutExam(any(), any())).thenAnswer((_) async {});
+      await repository.restoreExam(
+        const ResultsMissingExam(
+          coursId: 'k1',
+          libelle: 'Dessin',
+          periodeScolaireId: 'p3',
+        ),
+      );
+      expect(
+        verify(() => api.withoutExam('k1', captureAny())).captured.single,
+        {'periodeScolaireId': 'p3', 'sansExamen': false},
+      );
+    });
+
     test(
       '« sans examen » : la période du serveur, le motif s\'il existe',
       () async {

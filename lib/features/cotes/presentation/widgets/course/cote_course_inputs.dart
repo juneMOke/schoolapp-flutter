@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/cotes/domain/services/cote_input.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -45,6 +47,10 @@ class CoteCourseInput extends StatelessWidget {
         cours.coursId,
         column.id,
       );
+      final value = cell?.displayedValue;
+      final score = value == null ? null : toCentis(value);
+      final max = column.maxFor(cours) * 100;
+      final ink = coteScoreInk(score, max) ?? AppColors.bleuProfond;
       return Tooltip(
         message: l10n.coteCellLocked,
         child: Row(
@@ -56,7 +62,9 @@ class CoteCourseInput extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: style.copyWith(
-                  color: AppColors.bleuProfond,
+                  color: ink,
+                  decoration: coteScoreMark(score, max),
+                  decorationColor: ink,
                   fontWeight: FontWeight.w700,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),

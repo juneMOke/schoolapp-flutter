@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_restore_exam_dialog.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_without_exam_dialog.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
@@ -163,14 +165,22 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
       widget.onChanged();
     } else {
       AppSnackBar.showError(context, switch (failure) {
-        ResultsReopenFailure.notLast => l10n.rtbReopenNotLast,
-        ResultsReopenFailure.published => l10n.rtbReopenPublished,
+        ResultsReopenFailure.notLast => l10n.rtbReopenNotLast(
+          ResultsUnitScope.of(context),
+        ),
+        ResultsReopenFailure.published => l10n.rtbReopenPublished(
+          ResultsUnitScope.of(context),
+        ),
         ResultsReopenFailure.motifRequired => l10n.rtbReopenMotifShort(
           AppConstants.resultsDashboardReopenMotifMin,
         ),
-        ResultsReopenFailure.forbidden => l10n.rtbReopenForbidden,
+        ResultsReopenFailure.forbidden => l10n.rtbReopenForbidden(
+          ResultsUnitScope.of(context),
+        ),
         ResultsReopenFailure.network => l10n.rtbReopenNetwork,
-        _ => cubit.state.reopenMessage ?? l10n.rtbReopenImpossible,
+        _ =>
+          cubit.state.reopenMessage ??
+              l10n.rtbReopenImpossible(ResultsUnitScope.of(context)),
       });
     }
     cubit.clearReopen();
@@ -196,7 +206,39 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
     } else {
       AppSnackBar.showError(
         context,
-        ResultsWithoutExamDialog.message(l10n, failure),
+        ResultsWithoutExamDialog.message(
+          l10n,
+          failure,
+          unit: ResultsUnitScope.of(context),
+        ),
+      );
+    }
+  }
+
+  /// L'examen d'un cours déclaré « sans examen » compte de nouveau.
+  Future<void> _restoreExam(
+    ResultsMissingExams classe,
+    ResultsMissingExam exam,
+  ) async {
+    final confirmed = await ResultsRestoreExamDialog.show(
+      context,
+      ResultsRestoreExamDialog(classe: classe.classe, course: exam.libelle),
+    );
+    if (!mounted || confirmed != true) return;
+    final failure = await context.read<ResultsClosureCubit>().restoreExam(exam);
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    if (failure == null) {
+      AppSnackBar.showSuccess(context, l10n.rdExamRestored(exam.libelle));
+      widget.onChanged();
+    } else {
+      AppSnackBar.showError(
+        context,
+        ResultsWithoutExamDialog.message(
+          l10n,
+          failure,
+          unit: ResultsUnitScope.of(context),
+        ),
       );
     }
   }
@@ -305,13 +347,15 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
                   soft: AppColors.rdLockSoft,
                   line: AppColors.rdLockLine,
                   title: allClosed
-                      ? l10n.rtbClosureAllClosedTitle
+                      ? l10n.rtbClosureAllClosedTitle(
+                          ResultsUnitScope.of(context),
+                        )
                       : single?.libelle != null
                       ? _title(l10n, single!)
-                      : l10n.rtbClosureTitleMany,
+                      : l10n.rtbClosureTitleMany(ResultsUnitScope.of(context)),
                   subtitle: allClosed
                       ? l10n.rtbClosureAllClosedText
-                      : l10n.rdCloseSubtitle,
+                      : l10n.rdCloseSubtitle(ResultsUnitScope.of(context)),
                 ),
                 switch (state.status) {
                   ResultsClosureStatus.failure when board == null =>
@@ -337,6 +381,9 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
                             onClass: (c) => _missing(line, c),
                             onWithoutExam: widget.canClose
                                 ? _withoutExam
+                                : null,
+                            onRestoreExam: widget.canClose
+                                ? _restoreExam
                                 : null,
                             caption: lines.length > 1
                                 ? line.cycles.map((c) => c.libelle).join(' · ')

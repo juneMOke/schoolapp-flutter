@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -41,7 +42,7 @@ class DocumentsDetailDialog extends StatelessWidget {
           when d.status == ResultDocumentStatus.failed =>
         message,
       ResultDocument(value: ResultDocumentValue.outdated) =>
-        l10n.docOutdatedNote,
+        l10n.docOutdatedNote(ResultsUnitScope.of(context)),
       ResultDocument(fromScreen: true) => l10n.docScreenNote,
       ResultDocument(
         filesAvailable: false,
@@ -175,7 +176,11 @@ class DocumentsDetailDialog extends StatelessWidget {
     final rows = [
       (l10n.docDetailStatus, status, ink),
       (l10n.docDetailBy, l10n.docDetailByValue(author, day), null),
-      (l10n.docDetailContent, DocumentsLook.note(l10n, d.choice.kind), null),
+      (
+        l10n.docDetailContent,
+        DocumentsLook.note(l10n, d.choice.kind, ResultsUnitScope.of(context)),
+        null,
+      ),
       if (d.partial case final part?) (l10n.docDetailPart, part, null),
       (
         l10n.docDetailFrom,

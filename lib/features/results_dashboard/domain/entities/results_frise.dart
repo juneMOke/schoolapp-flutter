@@ -170,6 +170,10 @@ class ResultsFrise extends Equatable {
     this.annee,
   });
 
+  /// Toutes les frises sont en étapes : l'école ne connaît pas de période.
+  static bool allStages(List<ResultsFrise> frises) =>
+      frises.isNotEmpty && frises.every((f) => f.isFlat);
+
   /// Les étapes à plat : un groupe sans clé.
   bool get isFlat => rythme == ResultsRythme.etape;
 

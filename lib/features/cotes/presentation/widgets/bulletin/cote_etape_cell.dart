@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
@@ -40,11 +41,15 @@ class CoteEtapeCell extends StatelessWidget {
           cells: state.cells,
         );
         final partielle = etape?.partielle ?? false;
+        final max = column.maxFor(cours) * 100;
         return CoteStaticCell(
           text: etape == null ? '—' : formatCentis(etape.centis),
           height: grid.heights.cell,
           background: AppColors.bleuArdoiseSoft,
-          ink: etape == null ? AppColors.textMuted : AppColors.bleuProfond,
+          ink: etape == null
+              ? AppColors.textMuted
+              : coteScoreInk(etape.centis, max) ?? AppColors.bleuProfond,
+          mark: coteScoreMark(etape?.centis, max),
           weight: FontWeight.w700,
           dashedBorder: partielle ? AppColors.bleuArdoise : null,
           tooltip: partielle ? l10n.coteCellEtapePartielle : null,

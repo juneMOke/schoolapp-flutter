@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
@@ -34,10 +35,13 @@ class ResultsWithoutExamDialog extends StatefulWidget {
   /// Pourquoi la déclaration n'a pas été enregistrée.
   static String message(
     AppLocalizations l10n,
-    Failure failure,
-  ) => switch (failure) {
+    Failure failure, {
+    required String unit,
+  }) => switch (failure) {
     ApiValidationFailure(detailCode: 'EXAM_HAS_NOTES') => l10n.rdNoExamHasNotes,
-    ApiValidationFailure(detailCode: 'PERIODE_CLOSE') => l10n.rdNoExamClosed,
+    ApiValidationFailure(detailCode: 'PERIODE_CLOSE') => l10n.rdNoExamClosed(
+      unit,
+    ),
     ApiValidationFailure(detailCode: 'NO_EXAM') => l10n.rdNoExamNone,
     ApiValidationFailure(detailCode: 'CLASS_CLOSURE_RUNNING') =>
       l10n.rdNoExamRunning,
@@ -91,7 +95,7 @@ class _ResultsWithoutExamDialogState extends State<ResultsWithoutExamDialog> {
           EteeloTextInput(
             controller: _reason,
             label: l10n.rdNoExamReason,
-            placeholder: l10n.rdNoExamHint,
+            placeholder: l10n.rdNoExamHint(ResultsUnitScope.of(context)),
             keyboardType: EteeloTextInputType.multiline,
             minLines: 2,
             maxLines: 4,

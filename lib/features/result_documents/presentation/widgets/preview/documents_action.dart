@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -54,14 +55,17 @@ class DocumentsAction extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.md,
-        children: [?_outcome(l10n), _existing(context, l10n, existing)],
+        children: [
+          ?_outcome(l10n, ResultsUnitScope.of(context)),
+          _existing(context, l10n, existing),
+        ],
       );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
-        ?_outcome(l10n),
+        ?_outcome(l10n, ResultsUnitScope.of(context)),
         DocumentsCta(
           icon: Icons.print_outlined,
           label: preview.preview == null
@@ -86,7 +90,7 @@ class DocumentsAction extends StatelessWidget {
   /// L'issue de la dernière génération, à dire au-dessus du bouton. Celle
   /// d'un autre choix porte son nom ; celle d'un autre poste ne se dit que si
   /// elle retenait la nôtre.
-  Widget? _outcome(AppLocalizations l10n) {
+  Widget? _outcome(AppLocalizations l10n, String unit) {
     final g = generation;
     final d = g.document;
     if (g.status == DocumentGenerationStatus.idle) return null;
@@ -114,7 +118,11 @@ class DocumentsAction extends StatelessWidget {
     }
     final reason = switch (d?.errorCode) {
       ResultDocument.interruptedCode => l10n.docErrorInterrupted,
-      null when g.failure != null => DocumentsLook.failure(l10n, g.failure),
+      null when g.failure != null => DocumentsLook.failure(
+        l10n,
+        g.failure,
+        unit,
+      ),
       _ => l10n.docErrorAny,
     };
     return DocumentsNotice(

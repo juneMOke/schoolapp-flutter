@@ -145,6 +145,10 @@ class ResultsClosureLine extends Equatable {
   /// Vide si l'examen n'est pas exigé pour l'école.
   final List<ResultsMissingExams> examensManquants;
 
+  /// Les cours déclarés « sans examen » sur la cible, dans les classes pas
+  /// encore scellées : la déclaration s'y annule. Vide d'un serveur plus ancien.
+  final List<ResultsMissingExams> examensDispenses;
+
   const ResultsClosureLine({
     this.cibleKey,
     this.code,
@@ -163,6 +167,7 @@ class ResultsClosureLine extends Equatable {
     this.tacheEnCoursId,
     this.rouvrable,
     this.examensManquants = const [],
+    this.examensDispenses = const [],
   });
 
   /// Toutes les cibles de ce rythme sont closes : rien à préparer.
@@ -204,6 +209,7 @@ class ResultsClosureLine extends Equatable {
     tacheEnCoursId,
     rouvrable,
     examensManquants,
+    examensDispenses,
   ];
 }
 

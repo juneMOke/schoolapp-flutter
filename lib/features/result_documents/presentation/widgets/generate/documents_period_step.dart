@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
@@ -36,10 +37,14 @@ class DocumentsPeriodStep extends StatelessWidget {
     final kind = choice.kind;
     return DocumentsStepCard(
       number: 3,
-      title: l10n.docStepWhen,
+      title: l10n.docStepWhen(ResultsUnitScope.of(context)),
       note: switch (kind) {
-        ResultDocumentKind.fiche => l10n.docWhenFiche,
-        ResultDocumentKind.evolution => l10n.docWhenEvolution,
+        ResultDocumentKind.fiche => l10n.docWhenFiche(
+          ResultsUnitScope.of(context),
+        ),
+        ResultDocumentKind.evolution => l10n.docWhenEvolution(
+          ResultsUnitScope.of(context),
+        ),
         _ => l10n.docWhenNote,
       },
       child: Column(

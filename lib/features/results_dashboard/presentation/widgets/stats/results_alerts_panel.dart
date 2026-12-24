@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/stats/results_weak_courses_tile.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/stats/results_alert_tile.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
@@ -128,7 +129,7 @@ class ResultsAlertsPanel extends StatelessWidget {
         count: drop,
         title: l10n.rdAlertDrop,
         text: drop == null || since == null
-            ? l10n.rdAlertNoCompare
+            ? l10n.rdAlertNoCompare(ResultsUnitScope.of(context))
             : drop == 0
             ? l10n.rdAlertNobody(since)
             : l10n.rdAlertDropText(since),

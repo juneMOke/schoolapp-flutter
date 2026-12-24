@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/results/results_motif.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_proclamation.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
@@ -45,7 +46,13 @@ class PalmaresReadiness {
         if (cases.isNotEmpty)
           (
             done: periodsDone,
-            text: l10n.rpvPeriodsClosed(closed, cases.length),
+            text: l10n.rpvPeriodsClosed(
+              closed,
+              cases.length,
+              ResultsUnitScope.word(
+                stages: ResultsFrise.allStages(proclamation.frises),
+              ),
+            ),
           ),
         for (final m in exams)
           (

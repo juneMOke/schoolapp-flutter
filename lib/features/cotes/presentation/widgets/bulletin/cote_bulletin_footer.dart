@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/layout/leading_trailing_row.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -98,6 +99,7 @@ class CoteBulletinFooter extends StatelessWidget {
   /// « Total trimestre = 2 périodes + examen. Provisoire : calculé sur 12
   /// notes saisies sur 24. »
   Widget _rule(AppLocalizations l10n, CoteSaisieReady state) {
+    final unit = ResultsUnitScope.word(stages: state.classe.unite.parEtape);
     final calc = state.current;
     final total = CoteLabels.footerTotal(l10n, state.classe, state.scope);
     final periods = {
@@ -107,8 +109,9 @@ class CoteBulletinFooter extends StatelessWidget {
     final rule = total == null
         ? l10n.coteFooterRule(
             CoteLabels.firstGroupShort(l10n, state.classe, state.columns),
+            unit,
           )
-        : l10n.coteFooterGroupRule(periods);
+        : l10n.coteFooterGroupRule(periods, unit);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

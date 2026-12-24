@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -46,7 +47,10 @@ class ResultsBoardDialog extends StatelessWidget {
   static Future<V?> show<V>(BuildContext context, WidgetBuilder builder) =>
       etShowPopin<V>(
         context,
-        (c) => ResultsBoardText(child: builder(c)),
+        (c) => ResultsUnitScope.carry(
+          context,
+          ResultsBoardText(child: Builder(builder: builder)),
+        ),
         blurred: true,
         overShell: true,
       );

@@ -15,20 +15,28 @@ class ResultsMissingExamsPanel extends StatelessWidget {
   final void Function(ResultsMissingExams classe, ResultsMissingExam exam)?
   onDeclare;
 
+  /// Les cours déjà déclarés « sans examen » : le geste annule.
+  final bool declared;
+
   const ResultsMissingExamsPanel({
     super.key,
     required this.classes,
     this.onDeclare,
+    this.declared = false,
   });
+
+  Color get _ink => declared ? AppColors.textSecondary : AppColors.rdAlmostInk;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.rdWarnSurface,
+        color: declared ? AppColors.rdSheet : AppColors.rdWarnSurface,
         borderRadius: AppRadius.brMd,
-        border: Border.all(color: AppColors.rdWarnLine),
+        border: Border.all(
+          color: declared ? AppColors.border : AppColors.rdWarnLine,
+        ),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppDimensions.rdTilePad),
@@ -36,10 +44,10 @@ class ResultsMissingExamsPanel extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l10n.rdExamsMissing(classes.length),
-              style: AppTypography.resultsBannerControl.copyWith(
-                color: AppColors.rdAlmostInk,
-              ),
+              declared
+                  ? l10n.rdExamsWaived
+                  : l10n.rdExamsMissing(classes.length),
+              style: AppTypography.resultsBannerControl.copyWith(color: _ink),
             ),
             for (final classe in classes) _classe(context, l10n, classe),
           ],
@@ -53,9 +61,7 @@ class ResultsMissingExamsPanel extends StatelessWidget {
     AppLocalizations l10n,
     ResultsMissingExams classe,
   ) {
-    final text = AppTypography.rdCardNote.copyWith(
-      color: AppColors.rdAlmostInk,
-    );
+    final text = AppTypography.rdCardNote.copyWith(color: _ink);
     final declare = onDeclare;
     if (declare == null ||
         classe.cours.every((c) => c.periodeScolaireId == null)) {
@@ -95,7 +101,9 @@ class ResultsMissingExamsPanel extends StatelessWidget {
                     ),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  child: Text(l10n.rdNoExamAction),
+                  child: Text(
+                    declared ? l10n.rdExamRestore : l10n.rdNoExamAction,
+                  ),
                 ),
             ],
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/result_documents/domain/entities/result_document.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/helpers/documents_address.dart';
@@ -114,10 +115,10 @@ class DocumentsHero extends StatelessWidget {
             ? ''
             : h.outdated == 0
             ? l10n.docTileUpToDate
-            : l10n.docTileOutdatedNote,
+            : l10n.docTileOutdatedNote(ResultsUnitScope.of(context)),
       ),
       ResultsHeroTile(
-        label: l10n.docTileClosed,
+        label: l10n.docTileClosed(ResultsUnitScope.of(context)),
         value: closed.toDouble(),
         unit: l10n.docTileOf(cases.length),
         percent: cases.isEmpty ? 0 : closed * 100 / cases.length,

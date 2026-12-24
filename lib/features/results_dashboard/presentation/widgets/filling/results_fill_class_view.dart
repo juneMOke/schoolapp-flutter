@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/filling/results_fill_sibling.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_dashboard_skeletons.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -300,7 +301,9 @@ class ResultsFillClassView extends StatelessWidget {
             line: AppColors.rdTileAverage,
           ),
           if (value.byCourse.isEmpty)
-            ResultsFillNote(text: l10n.rdNothingExpected)
+            ResultsFillNote(
+              text: l10n.rdNothingExpected(ResultsUnitScope.of(context)),
+            )
           else
             ResultsFillCourses(
               key: ValueKey(value.classe.classroomId),
@@ -325,7 +328,7 @@ class ResultsFillClassView extends StatelessWidget {
           if (value.byStudent.isEmpty)
             ResultsFillNote(
               text: value.byCourse.isEmpty
-                  ? l10n.rdNothingExpected
+                  ? l10n.rdNothingExpected(ResultsUnitScope.of(context))
                   : l10n.rdEveryoneHasMarks,
             )
           else

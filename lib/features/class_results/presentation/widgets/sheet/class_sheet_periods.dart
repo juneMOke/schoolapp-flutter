@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -27,7 +28,7 @@ class ClassSheetPeriods extends StatelessWidget {
         if (p.pourcentage != null || p.moyenneClasse != null) p,
     ];
     return ClassSheetCard(
-      title: l10n.rcvSheetPeriods,
+      title: l10n.rcvSheetPeriods(ResultsUnitScope.of(context)),
       hint: l10n.rcvSheetPeriodsHint,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,

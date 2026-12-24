@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_rate_tone.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -89,11 +90,11 @@ class ResultsRateShares extends StatelessWidget {
           ...rows,
           const SizedBox(height: AppSpacing.md),
         ],
-        Text(l10n.rdRateByPeriod, style: head),
+        Text(l10n.rdRateByPeriod(ResultsUnitScope.of(context)), style: head),
         const SizedBox(height: AppSpacing.tight),
         if (evolution.unePeriodeSeulement || series.isEmpty)
           Text(
-            l10n.rdCurveSoon,
+            l10n.rdCurveSoon(ResultsUnitScope.of(context)),
             style: AppTypography.resultsBannerText.copyWith(
               color: AppColors.textMutedAa,
             ),

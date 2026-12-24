@@ -1,3 +1,4 @@
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -111,6 +112,22 @@ void main() {
 
     test('une branche d\'un seul cours, repliée, montre sa somme', () {
       expect(_shape(coteGridRows(rubriques, collapsed: {'c'})), 'DBcc.B');
+    });
+  });
+
+  group('la note : rouge soulignée sous la moitié, verte dès la moitié', () {
+    test('le seuil se juge sur les points', () {
+      expect(coteScoreInk(999, 2000), AppColors.error);
+      expect(coteScoreMark(999, 2000), TextDecoration.underline);
+      expect(coteScoreInk(1000, 2000), AppColors.vertSavane);
+      expect(coteScoreMark(1000, 2000), isNull);
+    });
+
+    test('sans note ni maximum, rien à juger', () {
+      expect(coteScoreInk(null, 2000), isNull);
+      expect(coteScoreMark(null, 2000), isNull);
+      expect(coteScoreInk(0, 0), isNull);
+      expect(coteScoreMark(0, 0), isNull);
     });
   });
 

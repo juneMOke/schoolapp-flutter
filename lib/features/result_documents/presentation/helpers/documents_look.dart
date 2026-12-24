@@ -46,16 +46,19 @@ abstract final class DocumentsLook {
         ResultDocumentKind.prix => l10n.docKindPrix,
       };
 
-  static String note(AppLocalizations l10n, ResultDocumentKind kind) =>
-      switch (kind) {
-        ResultDocumentKind.bulletins => l10n.docKindBulletinsNote,
-        ResultDocumentKind.fiche => l10n.docKindFicheNote,
-        ResultDocumentKind.palmares => l10n.docKindPalmaresNote,
-        ResultDocumentKind.cotes => l10n.docKindCotesNote,
-        ResultDocumentKind.classement => l10n.docKindClassementNote,
-        ResultDocumentKind.evolution => l10n.docKindEvolutionNote,
-        ResultDocumentKind.prix => l10n.docKindPrixNote,
-      };
+  static String note(
+    AppLocalizations l10n,
+    ResultDocumentKind kind,
+    String unit,
+  ) => switch (kind) {
+    ResultDocumentKind.bulletins => l10n.docKindBulletinsNote,
+    ResultDocumentKind.fiche => l10n.docKindFicheNote,
+    ResultDocumentKind.palmares => l10n.docKindPalmaresNote,
+    ResultDocumentKind.cotes => l10n.docKindCotesNote,
+    ResultDocumentKind.classement => l10n.docKindClassementNote,
+    ResultDocumentKind.evolution => l10n.docKindEvolutionNote(unit),
+    ResultDocumentKind.prix => l10n.docKindPrixNote,
+  };
 
   static String scope(AppLocalizations l10n, ResultDocumentScope scope) =>
       switch (scope) {
@@ -74,7 +77,7 @@ abstract final class DocumentsLook {
   ].join(' · ');
 
   /// Un refus ou un échec, dit en mots simples.
-  static String failure(AppLocalizations l10n, Failure? failure) =>
+  static String failure(AppLocalizations l10n, Failure? failure, String unit) =>
       switch (failure) {
         NetworkFailure() => l10n.docErrorOffline,
         UnauthorizedFailure() => l10n.docErrorForbidden,
@@ -85,7 +88,8 @@ abstract final class DocumentsLook {
         ApiValidationFailure(:final detailCode) => switch (detailCode) {
           'NO_STUDENT' => l10n.docErrorNoStudent,
           'TARGET_NOT_STARTED' => l10n.docErrorNotStarted,
-          'SCOPE_NOT_OFFERED' || 'CIBLE_NOT_OFFERED' => l10n.docErrorNotOffered,
+          'SCOPE_NOT_OFFERED' ||
+          'CIBLE_NOT_OFFERED' => l10n.docErrorNotOffered(unit),
           'STUDENT_NOT_IN_CLASSROOM' => l10n.docErrorNotFound,
           _ => l10n.docErrorAny,
         },
