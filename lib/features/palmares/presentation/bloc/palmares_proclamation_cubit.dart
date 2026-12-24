@@ -137,7 +137,11 @@ class PalmaresProclamationCubit extends Cubit<PalmaresProclamationState> {
         state.status == PalmaresLoadStatus.success;
     if (settled &&
         state.academicYearId == academicYearId &&
-        (state.question == question || state.answered == question)) {
+        (state.question == question ||
+            // Pendant un chargement, les chiffres affichés sont encore ceux
+            // de la question d'avant : ils ne répondent à rien.
+            (state.status == PalmaresLoadStatus.success &&
+                state.answered == question))) {
       return Future.value();
     }
     return load(academicYearId, question);

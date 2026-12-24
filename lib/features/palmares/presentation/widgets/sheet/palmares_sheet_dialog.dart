@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_mention_look.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -197,6 +200,9 @@ class _PalmaresSheetDialogState extends State<PalmaresSheetDialog> {
         failure: failure,
         sheet: true,
         onRetry: () => unawaited(context.read<PalmaresSheetCubit>().retry()),
+        onReconnect: () =>
+            context.read<AuthBloc>().add(const AuthLogoutRequested()),
+        onContactAdmin: resultatsContactSupport,
       );
     }
     if (grid == null) return const EteeloBarRowsSkeleton(rows: 8);

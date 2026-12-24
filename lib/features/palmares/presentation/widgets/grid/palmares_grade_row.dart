@@ -121,7 +121,7 @@ class PalmaresGradeRow extends StatelessWidget {
           Text(
             pct == null
                 ? PalmaresFormat.dash
-                : l10n.palmaresPercentValue(pct.round().toString()),
+                : l10n.palmaresPercentValue(PalmaresFormat.unit(pct)),
             style: figures(
               PalmaresTones.isBelow(pct)
                   ? AppColors.rpvRedInk

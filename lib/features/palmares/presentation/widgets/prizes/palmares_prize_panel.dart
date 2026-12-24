@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:dartz/dartz.dart';
@@ -134,7 +137,13 @@ class PalmaresPrizeBody<T> extends StatelessWidget {
       );
     }
     if (failure != null) {
-      return ClassResultsErrorState(failure: failure, onRetry: onRetry);
+      return ClassResultsErrorState(
+        failure: failure,
+        onRetry: onRetry,
+        onReconnect: () =>
+            context.read<AuthBloc>().add(const AuthLogoutRequested()),
+        onContactAdmin: resultatsContactSupport,
+      );
     }
     final value = this.value;
     return value == null

@@ -52,7 +52,7 @@ class PalmaresGradeCell extends StatelessWidget {
     final ink = below ? AppColors.rpvRedInk : AppColors.textPrimary;
     final pct = cell.pourcentage == null
         ? PalmaresFormat.dash
-        : l10n.palmaresPercentValue(cell.pourcentage!.round().toString());
+        : l10n.palmaresPercentValue(PalmaresFormat.unit(cell.pourcentage));
     final both = mode == PalmaresCellMode.both;
     final dot = Semantics(
       label: l10n.rplGridBestNote,

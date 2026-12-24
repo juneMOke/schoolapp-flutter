@@ -66,10 +66,17 @@ class _PalmaresCeremonyState extends State<PalmaresCeremony> {
   int _index = 0;
   final _focus = FocusNode();
 
+  /// Un défilement par écran : pendant le fondu, l'ancien et le nouveau
+  /// vivent ensemble.
+  final _scrolls = <int, ScrollController>{};
+
   static const _mark = '\u0000';
 
   @override
   void dispose() {
+    for (final scroll in _scrolls.values) {
+      scroll.dispose();
+    }
     _focus.dispose();
     super.dispose();
   }
@@ -86,6 +93,28 @@ class _PalmaresCeremonyState extends State<PalmaresCeremony> {
     final slides = _slides;
     if (slides == null) return;
     setState(() => _index = (_index + step).clamp(0, slides.length - 1));
+    // Au bout, le bouton touché s'éteint : le clavier revient à la scène.
+    if (_index == 0 || _index == slides.length - 1) _focus.requestFocus();
+  }
+
+  /// Une longue mention dépasse l'écran : ↑ et ↓ la font défiler.
+  void _scroll(int way) {
+    final scroll = _scrolls[_index];
+    if (scroll == null || !scroll.hasClients) return;
+    final position = scroll.position;
+    final target = (position.pixels + way * position.viewportDimension / 2)
+        .clamp(0.0, position.maxScrollExtent);
+    if (resultsMotion(context)) {
+      unawaited(
+        scroll.animateTo(
+          target,
+          duration: AppMotion.layout,
+          curve: AppMotion.outCurve,
+        ),
+      );
+    } else {
+      scroll.jumpTo(target);
+    }
   }
 
   void _quit() => Navigator.of(context).maybePop();
@@ -98,9 +127,16 @@ class _PalmaresCeremonyState extends State<PalmaresCeremony> {
     } else if (_slides == null) {
       return KeyEventResult.ignored;
     } else if (key == LogicalKeyboardKey.space ||
-        key == LogicalKeyboardKey.arrowRight ||
         key == LogicalKeyboardKey.enter) {
+      // Sur un bouton, ces touches l'actionnent.
+      if (!_focus.hasPrimaryFocus) return KeyEventResult.ignored;
       _move(1);
+    } else if (key == LogicalKeyboardKey.arrowRight) {
+      _move(1);
+    } else if (key == LogicalKeyboardKey.arrowDown) {
+      _scroll(1);
+    } else if (key == LogicalKeyboardKey.arrowUp) {
+      _scroll(-1);
     } else if (key == LogicalKeyboardKey.arrowLeft) {
       _move(-1);
     } else {
@@ -184,6 +220,7 @@ class _PalmaresCeremonyState extends State<PalmaresCeremony> {
             key: ValueKey(_index),
             child: PalmaresCeremonySlideView(
               slide: slide,
+              controller: _scrolls.putIfAbsent(_index, ScrollController.new),
               block: widget.block,
               period: widget.period,
             ),

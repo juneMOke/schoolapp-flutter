@@ -109,8 +109,6 @@ Map<String, dynamic> _header(
             'code': 'EXAMEN_INCOMPLET',
             'cibleKey': cible,
             'libelle': '2ème trimestre',
-            'saisis': 5,
-            'total': 8,
             'classes': [
               {'classroomId': roomA, 'classe': '7e A', 'saisis': 5, 'total': 8},
             ],

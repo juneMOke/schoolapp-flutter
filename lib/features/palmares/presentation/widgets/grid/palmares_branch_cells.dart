@@ -29,7 +29,7 @@ class PalmaresBranchFooter extends StatelessWidget {
         ? PalmaresFormat.score(branche.moyennePoints)
         : branche.moyenneClasse == null
         ? PalmaresFormat.dash
-        : l10n.palmaresPercentValue(branche.moyenneClasse!.round().toString());
+        : l10n.palmaresPercentValue(PalmaresFormat.unit(branche.moyenneClasse));
     final below = branche.sousLaMoitie;
     final pct = branche.moyenneClasse;
     return Column(
@@ -49,7 +49,7 @@ class PalmaresBranchFooter extends StatelessWidget {
         ),
         if (mode == PalmaresCellMode.both && pct != null)
           Text(
-            l10n.palmaresPercentValue(pct.round().toString()),
+            l10n.palmaresPercentValue(PalmaresFormat.unit(pct)),
             maxLines: 1,
             style: AppTypography.labelSmall.copyWith(
               color: AppColors.textMuted,

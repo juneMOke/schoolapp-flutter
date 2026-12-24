@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_page_address.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_view_cubit.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_tab_cubits.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -106,6 +109,24 @@ class _PalmaresHomeViewState extends State<PalmaresHomeView> {
     unawaited(PalmaresLocation.ask(context, PalmaresLocation.opening(context)));
   }
 
+  /// Rafraîchir relit le bandeau et l'onglet ouvert ; les autres onglets se
+  /// reliront à leur ouverture.
+  Future<void> _refresh() async {
+    final tab = context.read<PalmaresViewCubit>().state.tab;
+    final grid = context.read<PalmaresGridCubit>();
+    final leaders = context.read<PalmaresLeadersCubit>();
+    final branches = context.read<PalmaresBranchesCubit>();
+    final reads = <Future<void>>[
+      context.read<PalmaresProclamationCubit>().retry(),
+    ];
+    void read(PalmaresTab of, PalmaresFetchCubit<Object?, Object?> cubit) =>
+        tab == of ? reads.add(cubit.retry()) : cubit.forget();
+    read(PalmaresTab.grid, grid);
+    read(PalmaresTab.prizes, leaders);
+    read(PalmaresTab.prizes, branches);
+    await Future.wait(reads);
+  }
+
   /// Une pièce reçue s'ouvre une fois ; un refus se dit sans quitter la page.
   Future<void> _onPrinted(BuildContext context, PalmaresPrintState s) async {
     final l10n = AppLocalizations.of(context)!;
@@ -152,7 +173,7 @@ class _PalmaresHomeViewState extends State<PalmaresHomeView> {
       ],
       child: PalmaresLocation(
         child: PageRefreshScope(
-          onRefresh: context.read<PalmaresProclamationCubit>().retry,
+          onRefresh: _refresh,
           child: AppPageBackground(
             width: PageContentWidth.wide,
             scrollable: true,

@@ -69,10 +69,13 @@ void main() {
     await repo.classResults(academicYearId: 'y1', classroomId: 'k7a');
   }
 
-  test('sans cible, la question part sans cibleKey (défaut serveur)', () async {
+  test('sans cible, on demande la dernière étape scellée', () async {
     await primeCopy();
     verify(
-      () => api.classResults({'classroomId': 'k7a'}, etag: null),
+      () => api.classResults({
+        'classroomId': 'k7a',
+        'defaut': 'DERNIERE_SCELLEE',
+      }, etag: null),
     ).called(1);
   });
 
@@ -164,7 +167,12 @@ void main() {
       when(() => connectivity.isOnline()).thenAnswer((_) async => false);
       final offline = await repo.sheet(classroomId: 'k7a', studentId: 's1');
       expect(offline.fold((f) => f, (_) => null), isA<NetworkFailure>());
-      verifyNever(() => api.sheet('s1', {'classroomId': 'k7a'}));
+      verifyNever(
+        () => api.sheet('s1', {
+          'classroomId': 'k7a',
+          'defaut': 'DERNIERE_SCELLEE',
+        }),
+      );
     },
   );
 
@@ -202,7 +210,10 @@ void main() {
     );
     expect(result.isRight(), isTrue);
     verify(
-      () => api.classResults({'classroomId': 'k7a'}, etag: null),
+      () => api.classResults({
+        'classroomId': 'k7a',
+        'defaut': 'DERNIERE_SCELLEE',
+      }, etag: null),
     ).called(1);
   });
 }

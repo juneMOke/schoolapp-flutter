@@ -21,12 +21,14 @@ class PalmaresCeremonySlideView extends StatelessWidget {
   final PalmaresSlide slide;
   final PalmaresClassBlock block;
   final String period;
+  final ScrollController? controller;
 
   const PalmaresCeremonySlideView({
     super.key,
     required this.slide,
     required this.block,
     required this.period,
+    this.controller,
   });
 
   @override
@@ -76,6 +78,7 @@ class PalmaresCeremonySlideView extends StatelessWidget {
     };
     return Center(
       child: SingleChildScrollView(
+        controller: controller,
         child: Semantics(
           container: true,
           liveRegion: true,

@@ -217,7 +217,7 @@ class _PalmaresGradeTableState extends State<PalmaresGradeTable> {
                   entete.moyenneClasse == null
                       ? PalmaresFormat.dash
                       : l10n.palmaresPercentValue(
-                          entete.moyenneClasse!.round().toString(),
+                          PalmaresFormat.unit(entete.moyenneClasse),
                         ),
                   style: PalmaresGradeRow.figures(
                     AppColors.bleuProfond,

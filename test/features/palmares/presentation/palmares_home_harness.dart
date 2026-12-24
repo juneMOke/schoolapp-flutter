@@ -43,6 +43,7 @@ class FakePalmaresRepository implements PalmaresRepository {
   /// Les questions de la proclamation, dans l'ordre.
   final asked = <ResultsQuestion>[];
   Map<String, dynamic> proclamationAnswer = demoProclamation();
+  Map<String, dynamic> leadersAnswer = demoLeaders();
   Failure? proclamationFailure;
   Failure? branchesFailure;
 
@@ -79,7 +80,7 @@ class FakePalmaresRepository implements PalmaresRepository {
     ResultsQuestion q,
   ) async {
     calls.add('leaders:${q.scope.wire}');
-    return Right(PalmaresV1Wire.leaders(demoLeaders()));
+    return Right(PalmaresV1Wire.leaders(leadersAnswer));
   }
 
   @override

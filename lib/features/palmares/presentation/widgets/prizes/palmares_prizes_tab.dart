@@ -165,7 +165,9 @@ class _PalmaresPrizesTabState extends State<PalmaresPrizesTab> {
                     )
                   : ResultsTopStudents(
                       students: [
-                        for (final s in leaders.principale.take(10))
+                        // Le serveur borne la liste et garde les ex æquo du
+                        // dernier rang : ne pas la couper ici.
+                        for (final s in leaders.principale)
                           palmaresStudentOf(s),
                       ],
                       showClass: true,

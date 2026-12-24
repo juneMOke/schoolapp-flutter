@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
@@ -79,10 +80,10 @@ class ClassResultsRepositoryImpl implements ClassResultsRepository {
 
     final Response<Object?> response;
     try {
-      response = await _api.classResults({
-        'classroomId': classroomId,
-        'cibleKey': ?cibleKey,
-      }, etag: copy?.etag);
+      response = await _api.classResults(
+        _query(classroomId, cibleKey),
+        etag: copy?.etag,
+      );
     } on DioException catch (e) {
       if (e.error is NetworkFailure || e.response == null) {
         return fromCopy(_offlineFailure);
@@ -174,6 +175,7 @@ class ClassResultsRepositoryImpl implements ClassResultsRepository {
   static Map<String, dynamic> _query(String classroomId, String? cibleKey) => {
     'classroomId': classroomId,
     'cibleKey': ?cibleKey,
+    if (cibleKey == null) 'defaut': ResultsQuestion.defaultCible,
   };
 
   /// Sans réseau, on ne tente rien : la tablette attendrait le délai HTTP.

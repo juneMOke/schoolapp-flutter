@@ -1,4 +1,4 @@
-import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
+import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_format.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -27,7 +27,7 @@ class PalmaresPrizeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final percent = '${ResultsFormat.whole(winner.pourcentage)}%';
+    final percent = '${PalmaresFormat.unit(winner.pourcentage)}%';
     final scaled = MediaQuery.textScalerOf(context).scale(1) > 1;
     return ResultsLift(
       radius: AppDimensions.rdTilePad,

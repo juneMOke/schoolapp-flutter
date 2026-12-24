@@ -43,6 +43,10 @@ class ResultsQuestion extends Equatable {
     this.scopeId,
   });
 
+  /// Sans cible, l'étape à ouvrir est la dernière scellée (règles communes
+  /// §5) ; sans ce mot, le serveur garde son défaut v1.
+  static const defaultCible = 'DERNIERE_SCELLEE';
+
   /// La question sans cible : la page s'ouvre sur ce que le serveur propose.
   static const ResultsQuestion opening = ResultsQuestion();
 
@@ -66,6 +70,7 @@ class ResultsQuestion extends Equatable {
   Map<String, dynamic> toQuery(String academicYearId) => {
     'academicYearId': academicYearId,
     'cibleKey': ?cibleKey,
+    if (cibleKey == null) 'defaut': defaultCible,
     'scope': scope.wire,
     if (scope != ResultsScope.school) 'scopeId': ?scopeId,
   };

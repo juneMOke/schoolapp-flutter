@@ -47,7 +47,7 @@ void main() {
   testWidgets('un lien au niveau ouvre sa première classe, sur son temps', (
     tester,
   ) async {
-    await h.pump(tester, query: 'perimetre=LEVEL&id=$level7&cible=$cible');
+    await h.pump(tester, query: 'perimetre=niveau&id=$level7&cible=$cible');
     expect(h.repository.asked.single.scopeId, roomA);
     expect(h.repository.asked.single.cibleKey, cible);
     expect(h.address, {'classe': roomA, 'cible': cible});
