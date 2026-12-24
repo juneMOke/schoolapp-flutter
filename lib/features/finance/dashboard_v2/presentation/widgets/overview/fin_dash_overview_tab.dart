@@ -23,7 +23,7 @@ import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/wi
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_rhythm_panel.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_settled_panel.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_to_process_panel.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_two_up.dart';
+import 'package:school_app_flutter/core/components/dashboard/dashboard_two_up.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/states/fin_dash_empty_state.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/states/fin_dash_results_error_state.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -121,7 +121,7 @@ class _FinDashOverviewTabState extends State<FinDashOverviewTab> {
             width: width,
             onBar: (c, p) => actions.onDay(c, p.date, d.step),
           ),
-          FinDashTwoUp(
+          DashboardTwoUp(
             width: width,
             children: [
               for (final c in const ['USD', 'CDF'])
@@ -133,7 +133,7 @@ class _FinDashOverviewTabState extends State<FinDashOverviewTab> {
                 ),
             ],
           ),
-          FinDashTwoUp(
+          DashboardTwoUp(
             width: width,
             children: [
               if (d.feesSettled.isNotEmpty)
@@ -210,7 +210,7 @@ class _Skeleton extends StatelessWidget {
       children: [
         box(AppDimensions.finDashTileMinHeight * 1.6),
         const SizedBox(height: AppSpacing.sectionGap),
-        FinDashTwoUp(
+        DashboardTwoUp(
           width: width,
           children: [
             box(AppDimensions.finDashRhythmHeight),

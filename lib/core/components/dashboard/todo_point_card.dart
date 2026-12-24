@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_hover_lift.dart';
+import 'package:school_app_flutter/core/components/motion/et_pressable.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -7,7 +9,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
 /// Un point « À traiter » (R4) : liseré et médaillon de sa gravité, titre,
 /// explication, et le lien vers la liste qui le compte.
-class FinDashPoint {
+class TodoPoint {
   final IconData icon;
   final Color tone;
   final Color toneSoft;
@@ -16,7 +18,7 @@ class FinDashPoint {
   final String? actionLabel;
   final VoidCallback? onTap;
 
-  const FinDashPoint({
+  const TodoPoint({
     required this.icon,
     required this.tone,
     required this.toneSoft,
@@ -27,10 +29,13 @@ class FinDashPoint {
   });
 }
 
-class FinDashPointCard extends StatelessWidget {
-  final FinDashPoint point;
+class TodoPointCard extends StatelessWidget {
+  final TodoPoint point;
 
-  const FinDashPointCard({super.key, required this.point});
+  /// Se soulève au survol et se resserre à l'appui ; faux par défaut.
+  final bool lively;
+
+  const TodoPointCard({super.key, required this.point, this.lively = false});
 
   @override
   Widget build(BuildContext context) {
@@ -104,37 +109,49 @@ class FinDashPointCard extends StatelessWidget {
         ],
       ),
     );
-    return Semantics(
-      button: p.onTap != null,
-      label: [p.title, p.body, ?action].join('. '),
-      excludeSemantics: true,
-      child: Material(
-        color: AppColors.surfaceRaised,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadius.brMd,
-          side: BorderSide(color: AppColors.border),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: p.onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: AppDimensions.minTouchTarget,
-            ),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                border: BorderDirectional(
-                  start: BorderSide(
-                    color: p.tone,
-                    width: AppDimensions.finDashPointAccent,
-                  ),
+    final card = Material(
+      color: AppColors.surfaceRaised,
+      shape: const RoundedRectangleBorder(
+        borderRadius: AppRadius.brMd,
+        side: BorderSide(color: AppColors.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: lively ? null : p.onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AppDimensions.minTouchTarget,
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: BorderDirectional(
+                start: BorderSide(
+                  color: p.tone,
+                  width: AppDimensions.finDashPointAccent,
                 ),
               ),
-              child: content,
             ),
+            child: content,
           ),
         ),
       ),
+    );
+    final live = lively && p.onTap != null;
+    return Semantics(
+      button: p.onTap != null,
+      onTap: live ? p.onTap : null,
+      label: [p.title, p.body, ?action].join('. '),
+      excludeSemantics: true,
+      child: live
+          ? EtHoverLift(
+              borderRadius: AppRadius.brMd,
+              builder: (context, _) => EtPressable(
+                onTap: p.onTap,
+                borderRadius: AppRadius.brMd,
+                child: card,
+              ),
+            )
+          : card,
     );
   }
 }

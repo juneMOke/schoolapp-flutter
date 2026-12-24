@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:school_app_flutter/core/components/motion/et_count_up.dart';
+import 'package:school_app_flutter/core/components/motion/et_pressable.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -8,36 +9,36 @@ import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/banner/fin_dash_tile_parts.dart';
+import 'package:school_app_flutter/core/components/dashboard/banner_tile_parts.dart';
 
 /// Une ligne chiffrée d'une tuile : la valeur, comptée depuis 0 (M1).
-class FinDashTileValue {
+class BannerTileValue {
   final num value;
   final String Function(num value) format;
 
-  const FinDashTileValue(this.value, this.format);
+  const BannerTileValue(this.value, this.format);
 }
 
 /// Une étiquette de tuile (« compte séparé », « indicatif »).
-class FinDashTileTag {
+class BannerTileTag {
   final String text;
   final Color fill;
   final Color ink;
 
-  const FinDashTileTag(this.text, {required this.fill, required this.ink});
+  const BannerTileTag(this.text, {required this.fill, required this.ink});
 }
 
 /// Une tuile du bandeau sombre (D1) : filet de couleur, libellé, montants
 /// (un par ligne, jamais additionnés), détail et tendance. Cliquable, elle
 /// se soulève au survol et sa flèche glisse (M2).
-class FinDashTile extends StatefulWidget {
+class BannerTile extends StatefulWidget {
   final IconData icon;
   final String label;
   final Color accent;
-  final List<FinDashTileValue> values;
+  final List<BannerTileValue> values;
   final String? detail;
   final Widget? trend;
-  final FinDashTileTag? tag;
+  final BannerTileTag? tag;
   final VoidCallback? onTap;
   final String semanticsLabel;
 
@@ -45,7 +46,10 @@ class FinDashTile extends StatefulWidget {
   /// sinon elle n'apparaît qu'au survol, et jamais au doigt (M2).
   final bool restArrow;
 
-  const FinDashTile({
+  /// Se resserre à l'appui et se prend au clavier ; faux par défaut.
+  final bool pressable;
+
+  const BannerTile({
     super.key,
     required this.icon,
     required this.label,
@@ -57,13 +61,14 @@ class FinDashTile extends StatefulWidget {
     this.tag,
     this.onTap,
     this.restArrow = false,
+    this.pressable = false,
   });
 
   @override
-  State<FinDashTile> createState() => _FinDashTileState();
+  State<BannerTile> createState() => _BannerTileState();
 }
 
-class _FinDashTileState extends State<FinDashTile> {
+class _BannerTileState extends State<BannerTile> {
   bool _hover = false;
 
   @override
@@ -104,7 +109,7 @@ class _FinDashTileState extends State<FinDashTile> {
                   style: muted,
                 ),
               ),
-              if (widget.tag case final tag?) FinDashTileTagPill(tag: tag),
+              if (widget.tag case final tag?) BannerTileTagPill(tag: tag),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -205,8 +210,10 @@ class _FinDashTileState extends State<FinDashTile> {
       ),
     );
 
+    final pressable = widget.pressable && widget.onTap != null;
     return Semantics(
       button: widget.onTap != null,
+      onTap: pressable ? widget.onTap : null,
       label: widget.semanticsLabel,
       excludeSemantics: true,
       child: MouseRegion(
@@ -215,11 +222,17 @@ class _FinDashTileState extends State<FinDashTile> {
         cursor: widget.onTap == null
             ? MouseCursor.defer
             : SystemMouseCursors.click,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.onTap,
-          child: tile,
-        ),
+        child: pressable
+            ? EtPressable(
+                onTap: widget.onTap,
+                borderRadius: AppRadius.brMd,
+                child: tile,
+              )
+            : GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: widget.onTap,
+                child: tile,
+              ),
       ),
     );
   }

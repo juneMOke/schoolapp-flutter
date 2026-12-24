@@ -1501,6 +1501,19 @@ class AppConstants {
   static const String syncBoutiqueStockGesturesEndpoint =
       '/api/v1/sync/boutique/stock-gestures';
 
+  /// Boutique v2 (contrat §4), en ligne : tableau de bord, journal et ses
+  /// exports, fiche (`{id}`), et l'annulation d'une vente.
+  static const String shopDashboardEndpoint = '/api/v1/boutique/v2/dashboard';
+  static const String shopSalesEndpoint = '/api/v1/boutique/v2/sales';
+  static const String shopSalesPdfEndpoint = '/api/v1/boutique/v2/sales.pdf';
+  static const String shopSalesXlsxEndpoint = '/api/v1/boutique/v2/sales.xlsx';
+  static const String shopAnomaliesEndpoint = '/api/v1/boutique/v2/anomalies';
+  static String shopSaleEndpoint(String saleId) => '$shopSalesEndpoint/$saleId';
+  static String shopSaleCancelEndpoint(String saleId) =>
+      '/api/v1/boutique/sales/$saleId/cancel';
+  static const int shopJournalPageSize = 15;
+  static const Duration shopExportTimeout = Duration(seconds: 60);
+
   /// Réclame (ou réimprime) le reçu de vente scellé — rend les **octets** du
   /// PDF et pose l'en-tête `X-Document-Id`.
   ///
@@ -2426,5 +2439,5 @@ class AppConstants {
 
   /// Pause après la dernière frappe de la recherche du journal (100 %
   /// serveur) avant de relire.
-  static const Duration finDashSearchDebounce = Duration(milliseconds: 400);
+  static const Duration journalSearchDebounce = Duration(milliseconds: 400);
 }

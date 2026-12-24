@@ -39070,4 +39070,666 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get boutiquePosNewSale => 'Nouvelle vente';
+
+  @override
+  String get shopDashTitle => 'Boutique de l’école';
+
+  @override
+  String get shopDashOvertitle => 'Boutique · tableau de bord';
+
+  @override
+  String get shopDashIntro =>
+      'Uniformes, fournitures, activités et actes : ce qui entre en caisse, ce qui reste à remettre aux élèves et ce qui manque en stock.';
+
+  @override
+  String get shopDashNewSale => 'Nouvelle vente';
+
+  @override
+  String get shopDashPeriodYear => 'Cette année';
+
+  @override
+  String shopDashSince(String day) {
+    return 'depuis le $day';
+  }
+
+  @override
+  String shopDashCaption(String detail) {
+    return '· $detail';
+  }
+
+  @override
+  String get shopDashTileRevenue => 'Recettes encaissées';
+
+  @override
+  String shopDashTileRevenueSub(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ventes',
+      one: '1 vente',
+      zero: '0 vente',
+    );
+    return '$_temp0 · chaque caisse dans sa devise';
+  }
+
+  @override
+  String get shopDashTileArticles => 'Articles vendus';
+
+  @override
+  String shopDashTileArticlesSub(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pour $n élèves',
+      one: 'pour 1 élève',
+      zero: 'pour 0 élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopDashTileToDeliver => 'À remettre';
+
+  @override
+  String shopDashTileToDeliverSub(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ventes payées, toutes années',
+      one: '1 vente payée, toutes années',
+      zero: 'aucune vente en attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopDashTileStock => 'Stock à surveiller';
+
+  @override
+  String shopDashOutCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ruptures',
+      one: '1 rupture',
+      zero: '0 rupture',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shopDashTileStockSub(String out, String low) {
+    return '$out · $low stock bas';
+  }
+
+  @override
+  String get shopDashViewsA11y => 'Vues du tableau de bord de la boutique';
+
+  @override
+  String get shopDashJournal => 'Journal des ventes';
+
+  @override
+  String get shopDashTodoSubtitle =>
+      'Ce qui demande un geste, du plus urgent au moins urgent.';
+
+  @override
+  String get shopDashTodoNone =>
+      'Rien à traiter : tout est remis, rien ne manque.';
+
+  @override
+  String shopDashOverdueTitle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ventes à remettre depuis plus de 7 jours',
+      one: '1 vente à remettre depuis plus de 7 jours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopDashOverdueBody =>
+      'Le parent a payé ; l’article attend le réassort.';
+
+  @override
+  String shopDashOutTitle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n références en rupture',
+      one: '1 référence en rupture',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shopDashCancelledTitle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ventes annulées sur la période',
+      one: '1 vente annulée sur la période',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shopDashGapsTitle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n écarts d’inventaire',
+      one: '1 écart d’inventaire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopDashGapsBody =>
+      'Le comptage ne correspond pas au stock attendu.';
+
+  @override
+  String shopDashAnomaliesTitle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n anomalies à vérifier',
+      one: '1 anomalie à vérifier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopDashAnomaliesBody =>
+      'Prix, taux ou quantité différents de ce que le serveur attendait.';
+
+  @override
+  String get shopDashRhythmTitle => 'Rythme des recettes';
+
+  @override
+  String shopDashRhythmDay(String detail) {
+    return '$detail · une barre par jour · en rouge sous l’axe : les ventes annulées';
+  }
+
+  @override
+  String shopDashRhythmWeek(String detail) {
+    return '$detail · une barre par semaine · en rouge sous l’axe : les ventes annulées';
+  }
+
+  @override
+  String get shopDashLastSevenDays => '7 derniers jours';
+
+  @override
+  String get shopDashSeeSales => 'Cliquer pour voir les ventes';
+
+  @override
+  String get shopDashNoSale => 'Aucune vente sur la période.';
+
+  @override
+  String get shopDashFamilies => 'Par famille';
+
+  @override
+  String get shopDashFamiliesSub =>
+      'Articles vendus · cliquer pour voir les ventes';
+
+  @override
+  String get shopDashTop => 'Articles les plus vendus';
+
+  @override
+  String get shopDashTopSub => 'En quantité · cliquer pour voir les ventes';
+
+  @override
+  String get shopDashSizes => 'Tailles les plus demandées';
+
+  @override
+  String get shopDashSizesSub => 'Pour préparer la prochaine commande';
+
+  @override
+  String get shopDashSizesAges => 'Uniformes, par âge';
+
+  @override
+  String get shopDashSizesLetters => 'Tenue de sport, S à XL';
+
+  @override
+  String shopDashSizeCount(String size, int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n articles',
+      one: '1 article',
+      zero: 'aucun article',
+    );
+    return '$size : $_temp0';
+  }
+
+  @override
+  String get shopDashEmptyTitle => 'Aucune vente pour l’instant';
+
+  @override
+  String get shopDashEmptyBody =>
+      'La boutique n’a encore rien encaissé. La première vente se fait au point de vente.';
+
+  @override
+  String shopDashEmptyPeriodTitle(String period) {
+    return 'Aucune vente · $period';
+  }
+
+  @override
+  String get shopDashEmptyPeriodBody =>
+      'La boutique n’a rien encaissé sur cette période.';
+
+  @override
+  String get shopDashOpenTill => 'Ouvrir le point de vente';
+
+  @override
+  String get shopDashErrorNetwork =>
+      'Le tableau de bord de la boutique se lit sur le serveur. Vérifiez la connexion puis réessayez.';
+
+  @override
+  String get shopDashErrorSession =>
+      'Votre session a expiré. Reconnectez-vous pour voir la boutique.';
+
+  @override
+  String get shopDashErrorForbidden =>
+      'Votre compte n’a pas les droits pour consulter la boutique. Demandez l’accès à l’administrateur de votre école.';
+
+  @override
+  String shopDashOffline(String at) {
+    return 'Hors ligne · chiffres du $at';
+  }
+
+  @override
+  String shopDashUnsent(int count, String n, String amounts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ventes de cet appareil ne sont pas encore envoyées',
+      one: '1 vente de cet appareil n’est pas encore envoyée',
+    );
+    return '$_temp0 : $amounts, non compris dans ces chiffres.';
+  }
+
+  @override
+  String shopJournalSubtitle(
+    String detail,
+    int count,
+    String n,
+    String amounts,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n ventes',
+      one: '1 vente',
+      zero: '0 vente',
+    );
+    return '$detail · $_temp0 · $amounts encaissés';
+  }
+
+  @override
+  String shopJournalSubtitleStudents(String detail, int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '$detail · $_temp0';
+  }
+
+  @override
+  String get shopJournalReport => 'Rapport des ventes';
+
+  @override
+  String get shopJournalBusy => 'Préparation…';
+
+  @override
+  String get shopJournalReportDone => 'Rapport prêt';
+
+  @override
+  String shopJournalSaved(String name) {
+    return 'Fichier enregistré : $name';
+  }
+
+  @override
+  String get shopJournalSaveFailed =>
+      'Le fichier n’a pas pu être préparé. Réessayez.';
+
+  @override
+  String shopJournalTooLarge(int lines, int cap) {
+    return '$lines ventes : le fichier s’arrête à $cap. Resserrez la période ou les filtres.';
+  }
+
+  @override
+  String get shopJournalStatusA11y => 'Statut des ventes';
+
+  @override
+  String get shopJournalAll => 'Toutes';
+
+  @override
+  String get shopJournalDelivered => 'Remises';
+
+  @override
+  String get shopJournalToDeliver => 'À remettre';
+
+  @override
+  String get shopJournalCancelled => 'Annulées';
+
+  @override
+  String get shopJournalViewA11y => 'Présentation du journal';
+
+  @override
+  String get shopJournalBySale => 'Par vente';
+
+  @override
+  String get shopJournalByStudent => 'Par élève';
+
+  @override
+  String get shopJournalSearchHint => 'Payeur, élève, n° de vente…';
+
+  @override
+  String get shopJournalFamily => 'Famille';
+
+  @override
+  String get shopJournalClear => 'Retirer les filtres';
+
+  @override
+  String get shopJournalClearChip => 'Retirer ce filtre';
+
+  @override
+  String get shopJournalChipOverdue => 'Depuis plus de 7 jours';
+
+  @override
+  String get shopJournalChipAll => 'Toutes les années';
+
+  @override
+  String get shopJournalChipArticle => 'Article choisi';
+
+  @override
+  String get shopJournalColPayer => 'Payeur';
+
+  @override
+  String get shopJournalColSoldAt => 'Vendu le';
+
+  @override
+  String get shopJournalColSale => 'Vente';
+
+  @override
+  String get shopJournalColItems => 'Articles';
+
+  @override
+  String get shopJournalColAmount => 'Montant';
+
+  @override
+  String get shopJournalColDelivery => 'Remise';
+
+  @override
+  String get shopJournalWalkIn => 'Client de passage';
+
+  @override
+  String shopJournalFor(String names) {
+    return 'pour $names';
+  }
+
+  @override
+  String get shopJournalNoNumber => 'sans numéro';
+
+  @override
+  String get shopJournalTagDelivered => 'Remis';
+
+  @override
+  String get shopJournalTagAllDelivered => 'Tout remis';
+
+  @override
+  String get shopJournalTagCancelled => 'Annulée';
+
+  @override
+  String shopJournalTagLeft(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n à remettre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shopJournalOpen(String number) {
+    return 'Voir la vente $number';
+  }
+
+  @override
+  String shopJournalOpenLast(String name) {
+    return 'Voir la dernière vente de $name';
+  }
+
+  @override
+  String shopJournalRange(String from, String to, String total, String view) {
+    String _temp0 = intl.Intl.selectLogic(view, {
+      'STUDENT': 'élèves',
+      'other': 'ventes',
+    });
+    return '$from–$to sur $total $_temp0';
+  }
+
+  @override
+  String get shopJournalEmpty => 'Aucune vente ne correspond';
+
+  @override
+  String get shopJournalEmptyHint =>
+      'Changez le statut, un filtre ou la recherche.';
+
+  @override
+  String get shopJournalLoading => 'Chargement du journal des ventes';
+
+  @override
+  String get shopSaleOvertitle => 'Boutique · vente';
+
+  @override
+  String shopSaleTitle(String number) {
+    return 'Reçu $number';
+  }
+
+  @override
+  String get shopSaleTitlePending => 'Vente sans numéro de reçu';
+
+  @override
+  String shopSaleAt(String day, String time) {
+    return '$day à $time';
+  }
+
+  @override
+  String get shopSaleCollected => 'Encaissé · espèces';
+
+  @override
+  String shopSaleItems(String n) {
+    return 'Articles · $n';
+  }
+
+  @override
+  String get shopSaleDeliver => 'Remettre';
+
+  @override
+  String shopSaleDeliverN(String n) {
+    return 'Remettre $n';
+  }
+
+  @override
+  String shopSaleDeliveredOn(String day) {
+    return 'Remis le $day';
+  }
+
+  @override
+  String get shopSaleWaiting => 'À remettre · attend le réassort';
+
+  @override
+  String get shopSaleDeliverDone => 'Article remis';
+
+  @override
+  String shopSaleDeliverDoneSub(String article) {
+    return '$article sort du stock.';
+  }
+
+  @override
+  String get shopSaleDeliverFailed =>
+      'L’article n’a pas pu être remis. Réessayez.';
+
+  @override
+  String get shopSaleDeliverAbsent =>
+      'Cette vente n’est pas encore sur cet appareil : synchronisez, puis remettez l’article.';
+
+  @override
+  String get shopSalePayment => 'Paiement';
+
+  @override
+  String get shopSaleMode => 'Mode';
+
+  @override
+  String get shopSaleModeCash => 'Espèces, comptant';
+
+  @override
+  String get shopSaleTill => 'Caisse';
+
+  @override
+  String get shopSaleListPrice => 'Prix grille';
+
+  @override
+  String shopSaleListPriceValue(String amount, String rate) {
+    return '$amount au taux de $rate FC';
+  }
+
+  @override
+  String get shopSalePayer => 'Payeur';
+
+  @override
+  String get shopSaleName => 'Nom';
+
+  @override
+  String get shopSalePhone => 'Téléphone';
+
+  @override
+  String get shopSaleTicket => 'Ticket';
+
+  @override
+  String get shopSaleTicketAbsent =>
+      'Le ticket s’imprime depuis l’appareil qui a fait la vente, une fois son numéro reçu. Ouvrez le reçu A4.';
+
+  @override
+  String get shopSaleReceipt => 'Reçu A4';
+
+  @override
+  String get shopSaleReceiptFailed =>
+      'Le reçu n’a pas pu être obtenu. Réessayez avec le réseau.';
+
+  @override
+  String get shopSaleCancelHint =>
+      'Seule la Direction peut annuler une vente, le jour même, avec un motif.';
+
+  @override
+  String get shopSaleCancelOffline =>
+      'Sans réseau, une vente ne peut pas être annulée.';
+
+  @override
+  String get shopSaleCancelNotToday =>
+      'Une vente ne s’annule que le jour même.';
+
+  @override
+  String get shopSaleCancelCashClosed =>
+      'La caisse de cette journée est clôturée : la vente ne s’annule plus.';
+
+  @override
+  String get shopSaleCancelAlready => 'Cette vente est déjà annulée.';
+
+  @override
+  String get shopSaleCancel => 'Annuler la vente';
+
+  @override
+  String get shopSaleCancelTitle => 'Annuler cette vente';
+
+  @override
+  String shopSaleCancelBody(String amounts) {
+    return 'La vente n’est pas supprimée : elle reste au journal, barrée. $amounts ressortent de la caisse et les articles déjà remis reviennent en stock. Pensez à récupérer les articles auprès du parent.';
+  }
+
+  @override
+  String get shopSaleCancelReason => 'Motif (obligatoire)';
+
+  @override
+  String get shopSaleCancelNote => 'Précision (facultatif)';
+
+  @override
+  String get shopSaleCancelBack => 'Revenir';
+
+  @override
+  String get shopSaleCancelConfirm => 'Confirmer l’annulation';
+
+  @override
+  String get shopSaleCancelDone => 'Vente annulée';
+
+  @override
+  String get shopSaleCancelFailed =>
+      'La vente n’a pas pu être annulée. Vérifiez le réseau puis réessayez.';
+
+  @override
+  String shopSaleCancelledBy(String date, String name) {
+    return 'Vente annulée le $date par $name';
+  }
+
+  @override
+  String shopSaleCancelledOn(String date) {
+    return 'Vente annulée le $date';
+  }
+
+  @override
+  String shopSaleReason(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'WRONG_ARTICLE': 'Erreur d’article',
+      'WRONG_QUANTITY': 'Erreur de quantité',
+      'WRONG_STUDENT': 'Mauvais élève',
+      'PAYER_WITHDREW': 'Le parent renonce',
+      'DUPLICATE': 'Doublon',
+      'other': 'Autre motif',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get shopAnomalyTitle => 'Anomalies à vérifier';
+
+  @override
+  String get shopAnomalyNone => 'Aucune anomalie sur la période.';
+
+  @override
+  String shopAnomalySource(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'SALE': 'Vente',
+      'DELIVERY': 'Remise',
+      'COUNT': 'Inventaire',
+      'other': 'Boutique',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shopAnomalyType(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'PRICE_DIVERGENCE': 'Prix différent du catalogue',
+      'CATALOG_UNRESOLVABLE': 'Prix introuvable au catalogue',
+      'RATE_DIVERGENCE': 'Taux différent de celui de l’école',
+      'TENDER_UNDECLARED': 'Montant reçu non déclaré',
+      'SOLD_AT_OUT_OF_YEAR': 'Date hors de l’année scolaire',
+      'SIZE_UNKNOWN': 'Taille inconnue du stock',
+      'DELIVERED_BEYOND_DUE': 'Remise au-delà de ce qui était dû',
+      'DELIVERED_AFTER_CANCELLATION': 'Remise après annulation',
+      'COUNT_DIFFERS_FROM_SERVER': 'Comptage différent du calcul du serveur',
+      'other': 'Écart à vérifier',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shopAnomalyPrices(String applied, String expected) {
+    return 'vendu $applied, attendu $expected';
+  }
 }

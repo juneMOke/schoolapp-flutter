@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/formatters/dash_labels.dart';
 import 'package:school_app_flutter/core/components/charts/eteelo_split_bar.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -43,7 +44,7 @@ class FinDashHighlightsPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final b in FinDashLabels.byCurrency(
+          for (final b in DashLabels.byCurrency(
             h.bestDays,
             (b) => b.amount.currency,
           ))
@@ -63,7 +64,7 @@ class FinDashHighlightsPanel extends StatelessWidget {
               tone: AppColors.finDashPartialInk,
               label: l10n.finDashAverageReceipt,
               strong: [
-                for (final m in FinDashLabels.byCurrency(
+                for (final m in DashLabels.byCurrency(
                   h.averageReceipt,
                   (m) => m.currency,
                 ))

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/controls/debounced_search_field.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_journal_page.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_labels.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/journal/fin_journal_search.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une option d'un filtre : sa valeur sur le fil, son libellé.
@@ -35,7 +35,9 @@ class FinJournalFilters extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final classroom = filter.classroomId;
     final feeItem = filter.feeItemId ?? filter.feeCode;
-    final search = FinJournalSearch(
+    final search = DebouncedSearchField(
+      label: l10n.finDashSearchLabel,
+      hint: l10n.finDashSearchHint,
       query: filter.query,
       onChanged: (q) => onChanged(filter.copyWith(query: q)),
     );

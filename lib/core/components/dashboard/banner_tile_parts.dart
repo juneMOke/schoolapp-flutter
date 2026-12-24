@@ -4,13 +4,13 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/banner/fin_dash_tile.dart';
+import 'package:school_app_flutter/core/components/dashboard/banner_tile.dart';
 
 /// L'étiquette d'une tuile (« compte séparé », « indicatif »).
-class FinDashTileTagPill extends StatelessWidget {
-  final FinDashTileTag tag;
+class BannerTileTagPill extends StatelessWidget {
+  final BannerTileTag tag;
 
-  const FinDashTileTagPill({super.key, required this.tag});
+  const BannerTileTagPill({super.key, required this.tag});
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
@@ -29,15 +29,11 @@ class FinDashTileTagPill extends StatelessWidget {
 }
 
 /// La tendance d'une caisse (« ↗ +19 % ») sur le bandeau.
-class FinDashTrendPill extends StatelessWidget {
+class BannerTrendPill extends StatelessWidget {
   final int percent;
   final String text;
 
-  const FinDashTrendPill({
-    super.key,
-    required this.percent,
-    required this.text,
-  });
+  const BannerTrendPill({super.key, required this.percent, required this.text});
 
   @override
   Widget build(BuildContext context) {

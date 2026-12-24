@@ -17944,5 +17944,520 @@
   "boutiquePosTicketLater": "à remettre :",
   "boutiquePosJournal": "Voir au journal",
   "boutiquePosPrint": "Imprimer",
-  "boutiquePosNewSale": "Nouvelle vente"
+  "boutiquePosNewSale": "Nouvelle vente",
+  "shopDashTitle": "Boutique de l’école",
+  "shopDashOvertitle": "Boutique · tableau de bord",
+  "shopDashIntro": "Uniformes, fournitures, activités et actes : ce qui entre en caisse, ce qui reste à remettre aux élèves et ce qui manque en stock.",
+  "shopDashNewSale": "Nouvelle vente",
+  "shopDashPeriodYear": "Cette année",
+  "shopDashSince": "depuis le {day}",
+  "@shopDashSince": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashCaption": "· {detail}",
+  "@shopDashCaption": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileRevenue": "Recettes encaissées",
+  "shopDashTileRevenueSub": "{count, plural, =0{0 vente} =1{1 vente} other{{n} ventes}} · chaque caisse dans sa devise",
+  "@shopDashTileRevenueSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileArticles": "Articles vendus",
+  "shopDashTileArticlesSub": "{count, plural, =0{pour 0 élève} =1{pour 1 élève} other{pour {n} élèves}}",
+  "@shopDashTileArticlesSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileToDeliver": "À remettre",
+  "shopDashTileToDeliverSub": "{count, plural, =0{aucune vente en attente} =1{1 vente payée, toutes années} other{{n} ventes payées, toutes années}}",
+  "@shopDashTileToDeliverSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileStock": "Stock à surveiller",
+  "shopDashOutCount": "{count, plural, =0{0 rupture} =1{1 rupture} other{{n} ruptures}}",
+  "@shopDashOutCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileStockSub": "{out} · {low} stock bas",
+  "@shopDashTileStockSub": {
+    "placeholders": {
+      "out": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashViewsA11y": "Vues du tableau de bord de la boutique",
+  "shopDashJournal": "Journal des ventes",
+  "shopDashTodoSubtitle": "Ce qui demande un geste, du plus urgent au moins urgent.",
+  "shopDashTodoNone": "Rien à traiter : tout est remis, rien ne manque.",
+  "shopDashOverdueTitle": "{count, plural, =1{1 vente à remettre depuis plus de 7 jours} other{{n} ventes à remettre depuis plus de 7 jours}}",
+  "@shopDashOverdueTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashOverdueBody": "Le parent a payé ; l’article attend le réassort.",
+  "shopDashOutTitle": "{count, plural, =1{1 référence en rupture} other{{n} références en rupture}}",
+  "@shopDashOutTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashCancelledTitle": "{count, plural, =1{1 vente annulée sur la période} other{{n} ventes annulées sur la période}}",
+  "@shopDashCancelledTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashGapsTitle": "{count, plural, =1{1 écart d’inventaire} other{{n} écarts d’inventaire}}",
+  "@shopDashGapsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashGapsBody": "Le comptage ne correspond pas au stock attendu.",
+  "shopDashAnomaliesTitle": "{count, plural, =1{1 anomalie à vérifier} other{{n} anomalies à vérifier}}",
+  "@shopDashAnomaliesTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashAnomaliesBody": "Prix, taux ou quantité différents de ce que le serveur attendait.",
+  "shopDashRhythmTitle": "Rythme des recettes",
+  "shopDashRhythmDay": "{detail} · une barre par jour · en rouge sous l’axe : les ventes annulées",
+  "@shopDashRhythmDay": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashRhythmWeek": "{detail} · une barre par semaine · en rouge sous l’axe : les ventes annulées",
+  "@shopDashRhythmWeek": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashLastSevenDays": "7 derniers jours",
+  "shopDashSeeSales": "Cliquer pour voir les ventes",
+  "shopDashNoSale": "Aucune vente sur la période.",
+  "shopDashFamilies": "Par famille",
+  "shopDashFamiliesSub": "Articles vendus · cliquer pour voir les ventes",
+  "shopDashTop": "Articles les plus vendus",
+  "shopDashTopSub": "En quantité · cliquer pour voir les ventes",
+  "shopDashSizes": "Tailles les plus demandées",
+  "shopDashSizesSub": "Pour préparer la prochaine commande",
+  "shopDashSizesAges": "Uniformes, par âge",
+  "shopDashSizesLetters": "Tenue de sport, S à XL",
+  "shopDashSizeCount": "{size} : {count, plural, =0{aucun article} =1{1 article} other{{n} articles}}",
+  "@shopDashSizeCount": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashEmptyTitle": "Aucune vente pour l’instant",
+  "shopDashEmptyBody": "La boutique n’a encore rien encaissé. La première vente se fait au point de vente.",
+  "shopDashEmptyPeriodTitle": "Aucune vente · {period}",
+  "@shopDashEmptyPeriodTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashEmptyPeriodBody": "La boutique n’a rien encaissé sur cette période.",
+  "shopDashOpenTill": "Ouvrir le point de vente",
+  "shopDashErrorNetwork": "Le tableau de bord de la boutique se lit sur le serveur. Vérifiez la connexion puis réessayez.",
+  "shopDashErrorSession": "Votre session a expiré. Reconnectez-vous pour voir la boutique.",
+  "shopDashErrorForbidden": "Votre compte n’a pas les droits pour consulter la boutique. Demandez l’accès à l’administrateur de votre école.",
+  "shopDashOffline": "Hors ligne · chiffres du {at}",
+  "@shopDashOffline": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashUnsent": "{count, plural, =1{1 vente de cet appareil n’est pas encore envoyée} other{{n} ventes de cet appareil ne sont pas encore envoyées}} : {amounts}, non compris dans ces chiffres.",
+  "@shopDashUnsent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalSubtitle": "{detail} · {count, plural, =0{0 vente} =1{1 vente} other{{n} ventes}} · {amounts} encaissés",
+  "@shopJournalSubtitle": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalSubtitleStudents": "{detail} · {count, plural, =0{0 élève} =1{1 élève} other{{n} élèves}}",
+  "@shopJournalSubtitleStudents": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalReport": "Rapport des ventes",
+  "shopJournalBusy": "Préparation…",
+  "shopJournalReportDone": "Rapport prêt",
+  "shopJournalSaved": "Fichier enregistré : {name}",
+  "@shopJournalSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalSaveFailed": "Le fichier n’a pas pu être préparé. Réessayez.",
+  "shopJournalTooLarge": "{lines} ventes : le fichier s’arrête à {cap}. Resserrez la période ou les filtres.",
+  "@shopJournalTooLarge": {
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "shopJournalStatusA11y": "Statut des ventes",
+  "shopJournalAll": "Toutes",
+  "shopJournalDelivered": "Remises",
+  "shopJournalToDeliver": "À remettre",
+  "shopJournalCancelled": "Annulées",
+  "shopJournalViewA11y": "Présentation du journal",
+  "shopJournalBySale": "Par vente",
+  "shopJournalByStudent": "Par élève",
+  "shopJournalSearchHint": "Payeur, élève, n° de vente…",
+  "shopJournalFamily": "Famille",
+  "shopJournalClear": "Retirer les filtres",
+  "shopJournalClearChip": "Retirer ce filtre",
+  "shopJournalChipOverdue": "Depuis plus de 7 jours",
+  "shopJournalChipAll": "Toutes les années",
+  "shopJournalChipArticle": "Article choisi",
+  "shopJournalColPayer": "Payeur",
+  "shopJournalColSoldAt": "Vendu le",
+  "shopJournalColSale": "Vente",
+  "shopJournalColItems": "Articles",
+  "shopJournalColAmount": "Montant",
+  "shopJournalColDelivery": "Remise",
+  "shopJournalWalkIn": "Client de passage",
+  "shopJournalFor": "pour {names}",
+  "@shopJournalFor": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalNoNumber": "sans numéro",
+  "shopJournalTagDelivered": "Remis",
+  "shopJournalTagAllDelivered": "Tout remis",
+  "shopJournalTagCancelled": "Annulée",
+  "shopJournalTagLeft": "{count, plural, other{{n} à remettre}}",
+  "@shopJournalTagLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalOpen": "Voir la vente {number}",
+  "@shopJournalOpen": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalOpenLast": "Voir la dernière vente de {name}",
+  "@shopJournalOpenLast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalRange": "{from}–{to} sur {total} {view, select, STUDENT{élèves} other{ventes}}",
+  "@shopJournalRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalEmpty": "Aucune vente ne correspond",
+  "shopJournalEmptyHint": "Changez le statut, un filtre ou la recherche.",
+  "shopJournalLoading": "Chargement du journal des ventes",
+  "shopSaleOvertitle": "Boutique · vente",
+  "shopSaleTitle": "Reçu {number}",
+  "@shopSaleTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleTitlePending": "Vente sans numéro de reçu",
+  "shopSaleAt": "{day} à {time}",
+  "@shopSaleAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleCollected": "Encaissé · espèces",
+  "shopSaleItems": "Articles · {n}",
+  "@shopSaleItems": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleDeliver": "Remettre",
+  "shopSaleDeliverN": "Remettre {n}",
+  "@shopSaleDeliverN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleDeliveredOn": "Remis le {day}",
+  "@shopSaleDeliveredOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleWaiting": "À remettre · attend le réassort",
+  "shopSaleDeliverDone": "Article remis",
+  "shopSaleDeliverDoneSub": "{article} sort du stock.",
+  "@shopSaleDeliverDoneSub": {
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleDeliverFailed": "L’article n’a pas pu être remis. Réessayez.",
+  "shopSaleDeliverAbsent": "Cette vente n’est pas encore sur cet appareil : synchronisez, puis remettez l’article.",
+  "shopSalePayment": "Paiement",
+  "shopSaleMode": "Mode",
+  "shopSaleModeCash": "Espèces, comptant",
+  "shopSaleTill": "Caisse",
+  "shopSaleListPrice": "Prix grille",
+  "shopSaleListPriceValue": "{amount} au taux de {rate} FC",
+  "@shopSaleListPriceValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSalePayer": "Payeur",
+  "shopSaleName": "Nom",
+  "shopSalePhone": "Téléphone",
+  "shopSaleTicket": "Ticket",
+  "shopSaleTicketAbsent": "Le ticket s’imprime depuis l’appareil qui a fait la vente, une fois son numéro reçu. Ouvrez le reçu A4.",
+  "shopSaleReceipt": "Reçu A4",
+  "shopSaleReceiptFailed": "Le reçu n’a pas pu être obtenu. Réessayez avec le réseau.",
+  "shopSaleCancelHint": "Seule la Direction peut annuler une vente, le jour même, avec un motif.",
+  "shopSaleCancelOffline": "Sans réseau, une vente ne peut pas être annulée.",
+  "shopSaleCancelNotToday": "Une vente ne s’annule que le jour même.",
+  "shopSaleCancelCashClosed": "La caisse de cette journée est clôturée : la vente ne s’annule plus.",
+  "shopSaleCancelAlready": "Cette vente est déjà annulée.",
+  "shopSaleCancel": "Annuler la vente",
+  "shopSaleCancelTitle": "Annuler cette vente",
+  "shopSaleCancelBody": "La vente n’est pas supprimée : elle reste au journal, barrée. {amounts} ressortent de la caisse et les articles déjà remis reviennent en stock. Pensez à récupérer les articles auprès du parent.",
+  "@shopSaleCancelBody": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleCancelReason": "Motif (obligatoire)",
+  "shopSaleCancelNote": "Précision (facultatif)",
+  "shopSaleCancelBack": "Revenir",
+  "shopSaleCancelConfirm": "Confirmer l’annulation",
+  "shopSaleCancelDone": "Vente annulée",
+  "shopSaleCancelFailed": "La vente n’a pas pu être annulée. Vérifiez le réseau puis réessayez.",
+  "shopSaleCancelledBy": "Vente annulée le {date} par {name}",
+  "@shopSaleCancelledBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleCancelledOn": "Vente annulée le {date}",
+  "@shopSaleCancelledOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleReason": "{code, select, WRONG_ARTICLE{Erreur d’article} WRONG_QUANTITY{Erreur de quantité} WRONG_STUDENT{Mauvais élève} PAYER_WITHDREW{Le parent renonce} DUPLICATE{Doublon} other{Autre motif}}",
+  "@shopSaleReason": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "shopAnomalyTitle": "Anomalies à vérifier",
+  "shopAnomalyNone": "Aucune anomalie sur la période.",
+  "shopAnomalySource": "{source, select, SALE{Vente} DELIVERY{Remise} COUNT{Inventaire} other{Boutique}}",
+  "@shopAnomalySource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "shopAnomalyType": "{type, select, PRICE_DIVERGENCE{Prix différent du catalogue} CATALOG_UNRESOLVABLE{Prix introuvable au catalogue} RATE_DIVERGENCE{Taux différent de celui de l’école} TENDER_UNDECLARED{Montant reçu non déclaré} SOLD_AT_OUT_OF_YEAR{Date hors de l’année scolaire} SIZE_UNKNOWN{Taille inconnue du stock} DELIVERED_BEYOND_DUE{Remise au-delà de ce qui était dû} DELIVERED_AFTER_CANCELLATION{Remise après annulation} COUNT_DIFFERS_FROM_SERVER{Comptage différent du calcul du serveur} other{Écart à vérifier}}",
+  "@shopAnomalyType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "shopAnomalyPrices": "vendu {applied}, attendu {expected}",
+  "@shopAnomalyPrices": {
+    "placeholders": {
+      "applied": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  }
 }

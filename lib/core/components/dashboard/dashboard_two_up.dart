@@ -4,12 +4,12 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 
 /// Deux blocs côte à côte dès [AppBreakpoints.sideBySideMin] reçus (Q7),
 /// l'un sous l'autre en dessous.
-class FinDashTwoUp extends StatelessWidget {
+class DashboardTwoUp extends StatelessWidget {
   final double width;
   final List<Widget> children;
   final double gap;
 
-  const FinDashTwoUp({
+  const DashboardTwoUp({
     super.key,
     required this.width,
     required this.children,
