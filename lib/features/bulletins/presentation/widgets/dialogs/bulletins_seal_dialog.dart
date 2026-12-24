@@ -51,6 +51,8 @@ class _BulletinsSealDialogState extends State<BulletinsSealDialog> {
       height: 1.6,
       letterSpacing: 0,
     );
+    final numbered = widget.preparation?.numerotes ?? widget.total;
+    final exams = widget.preparation?.examensManquants ?? const [];
     Widget bullet(String value) => Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -85,10 +87,23 @@ class _BulletinsSealDialogState extends State<BulletinsSealDialog> {
           ),
           const SizedBox(height: AppSpacing.md),
           bullet(l10n.bulletinsSealFrozen(widget.classe, widget.etape)),
-          bullet(l10n.bulletinsSealNumbered(widget.total)),
+          bullet(
+            numbered == 0
+                ? l10n.bulletinsSealKeepNumbers
+                : l10n.bulletinsSealNumbered(numbered),
+          ),
           bullet(l10n.bulletinsSealReopen),
           const SizedBox(height: AppSpacing.md),
-          if (_needsAck) _warning(l10n) else _ready(l10n),
+          if (exams.isNotEmpty) ...[
+            Text(
+              l10n.bulletinsSealExams(exams.map((e) => e.libelle).join(', ')),
+              style: AppTypography.resultsBannerText.copyWith(
+                color: AppColors.rdLateInk,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          if (_needsAck) _warning(l10n) else if (exams.isEmpty) _ready(l10n),
         ],
       ),
     );
@@ -175,6 +190,8 @@ class _BulletinsSealDialogState extends State<BulletinsSealDialog> {
                 ].join(' ; '),
                 style: note,
               ),
+              if (p.notesAZero > 0)
+                Text(l10n.bulletinsSealZeros(p.notesAZero), style: note),
             ],
             MergeSemantics(
               child: InkWell(

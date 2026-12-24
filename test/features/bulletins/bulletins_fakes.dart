@@ -216,6 +216,7 @@ final pdf = PrintableDocument(
 class FakeResultatsRepository implements ResultatsRepository {
   Either<Failure, List<PeriodeScolaire>> periodes;
   int calls = 0;
+  Completer<void>? gate;
 
   FakeResultatsRepository(this.periodes);
 
@@ -224,7 +225,9 @@ class FakeResultatsRepository implements ResultatsRepository {
     String classroomId,
   ) async {
     calls++;
-    return periodes;
+    final answer = periodes;
+    await gate?.future;
+    return answer;
   }
 
   @override
@@ -252,6 +255,10 @@ class FakeBulletinsRepository implements BulletinsRepository {
 
   /// Retient la liste d'une classe jusqu'à ce que la porte s'ouvre.
   final Map<String, Completer<void>> listGates = {};
+
+  /// Retient un lancement, ou le PDF d'un bulletin.
+  Completer<void>? launchGate;
+  final Map<String, Completer<void>> pdfGates = {};
 
   /// Une liste propre à une classe, à la place de [list].
   final Map<String, List<BulletinScelle>> listByClass = {};
@@ -299,6 +306,7 @@ class FakeBulletinsRepository implements BulletinsRepository {
   @override
   Future<Either<Failure, ClotureTask>> cloturer(BulletinCible cible) async {
     closed.add(cible);
+    await launchGate?.future;
     return launch;
   }
 
@@ -319,6 +327,7 @@ class FakeBulletinsRepository implements BulletinsRepository {
     BulletinScelle bulletin,
   ) async {
     opened.add(bulletin.id);
+    await pdfGates[bulletin.id]?.future;
     if (document.isRight()) held.add(bulletin.id);
     return document;
   }

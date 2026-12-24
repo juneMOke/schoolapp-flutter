@@ -57,7 +57,7 @@ class BulletinsListPanel extends StatelessWidget {
           BulletinsFilter.remis,
           l10n.bulletinsFilterDelivered(n(BulletinsFilter.remis)),
         ),
-      ] else
+      ] else if (rows.every((r) => r.verifie))
         (
           BulletinsFilter.incomplets,
           l10n.bulletinsFilterIncomplete(n(BulletinsFilter.incomplets)),

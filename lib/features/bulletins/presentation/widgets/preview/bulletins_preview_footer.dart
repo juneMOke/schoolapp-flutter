@@ -37,6 +37,9 @@ class BulletinsPreviewFooter extends StatelessWidget {
           final l10n = AppLocalizations.of(context)!;
           final b = row.bulletin;
           final busy = remise.busy != null;
+          final refus = b == null || !remise.ids.contains(b.id)
+              ? null
+              : BulletinsFeedback.refusOf(l10n, remise, b.id);
           final buttons = [
             if (canDeliver && b != null && BulletinsUniteView.deliverable(b))
               ResultsBoardButton(
@@ -63,13 +66,13 @@ class BulletinsPreviewFooter extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (remise.error != null)
+                if (refus != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                     child: Semantics(
                       liveRegion: true,
                       child: Text(
-                        BulletinsFeedback.remiseError(l10n, remise),
+                        refus,
                         style: AppTypography.resultsBannerText.copyWith(
                           color: AppColors.rdLateInk,
                         ),

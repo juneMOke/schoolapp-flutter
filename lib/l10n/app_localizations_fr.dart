@@ -38068,4 +38068,78 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get docForbidden =>
       'Votre compte ne permet pas de voir les documents des résultats. Adressez-vous à la direction si vous en avez besoin.';
+
+  @override
+  String get bulletinsPartial =>
+      'Le scellement s\'est arrêté avant la fin : des élèves n\'ont pas encore leur bulletin.';
+
+  @override
+  String bulletinsPartialCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves n\'ont pas encore leur bulletin.',
+      one: '1 élève n\'a pas encore son bulletin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsPartialResume => 'Reprendre le scellement';
+
+  @override
+  String get bulletinsNextNotStarted => 'Elle n\'a pas encore commencé.';
+
+  @override
+  String get bulletinsPrepNotStarted =>
+      'Cette étape n\'a pas encore commencé : il n\'y a rien à sceller pour l\'instant.';
+
+  @override
+  String get bulletinsRowProvisional => 'Provisoire';
+
+  @override
+  String get bulletinsPreviewUnknown => 'En attente du scellement de l\'étape.';
+
+  @override
+  String bulletinsSealZeros(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes manquantes compteront 0.',
+      one: '1 note manquante comptera 0.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsSealExams(String cours) {
+    return 'Personne n\'a de note d\'examen en $cours. Le scellement sera refusé tant que l\'examen n\'est pas saisi, ou le cours déclaré « sans examen ».';
+  }
+
+  @override
+  String get bulletinsSealKeepNumbers =>
+      'les bulletins **gardent leur numéro**, avec une nouvelle date et un nouveau code QR ;';
+
+  @override
+  String docRunningThis(String document) {
+    return 'En cours : $document.';
+  }
+
+  @override
+  String docOutcomeOther(String document, String reason) {
+    return '$document : $reason';
+  }
+
+  @override
+  String docDoneOther(String document) {
+    return 'Prêt : $document';
+  }
+
+  @override
+  String get docOtherFinished =>
+      'L’autre génération est finie : la vôtre peut partir.';
+
+  @override
+  String get docRegenerateBusy =>
+      'Une génération est déjà en cours. Régénérez ce document quand elle sera finie.';
 }

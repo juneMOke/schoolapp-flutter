@@ -63,11 +63,15 @@ class BulletinsPrepPanel extends StatelessWidget {
             soft: AppColors.rdAlertClay,
             line: AppColors.rdAlertClayLine,
             title: l10n.bulletinsPrepTitle(BulletinsFormat.unite(l10n, unite)),
-            subtitle: ready
+            subtitle: unite.etat == BulletinUniteEtat.aVenir
+                ? l10n.bulletinsPrepNotStarted
+                : ready
                 ? l10n.bulletinsPrepSubtitleReady
                 : l10n.bulletinsPrepSubtitle,
           ),
-          if (p == null)
+          if (unite.etat == BulletinUniteEtat.aVenir)
+            const SizedBox.shrink()
+          else if (p == null)
             error ?? const EteeloBarRowsSkeleton(rows: 3)
           else
             LayoutBuilder(

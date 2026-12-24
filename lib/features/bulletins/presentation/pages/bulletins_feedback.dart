@@ -48,6 +48,19 @@ abstract final class BulletinsFeedback {
       ? l10n.bulletinsRemiseForbidden
       : l10n.bulletinsRemiseFailed;
 
+  /// Pourquoi le geste n'a rien changé à ce bulletin ; `null` : il a abouti.
+  static String? refusOf(
+    AppLocalizations l10n,
+    BulletinsRemiseState state,
+    String bulletinId,
+  ) => state.error != null
+      ? remiseError(l10n, state)
+      : switch (state.refusDe(bulletinId)) {
+          RemiseLigneStatut.notToday => l10n.bulletinsRemiseNotToday(1),
+          RemiseLigneStatut.rejected => l10n.bulletinsRemiseRefused(1),
+          _ => null,
+        };
+
   static void onRemise(BuildContext context, BulletinsRemiseState state) {
     final l10n = AppLocalizations.of(context)!;
     final resultat = state.resultat;

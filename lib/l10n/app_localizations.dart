@@ -56784,6 +56784,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account cannot view result documents. Contact the management if you need them.'**
   String get docForbidden;
+
+  /// No description provided for @bulletinsPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealing stopped before the end: some students do not have their report card yet.'**
+  String get bulletinsPartial;
+
+  /// No description provided for @bulletinsPartialCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student does not have a report card yet.} other{{count} students do not have their report card yet.}}'**
+  String bulletinsPartialCount(int count);
+
+  /// No description provided for @bulletinsPartialResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume sealing'**
+  String get bulletinsPartialResume;
+
+  /// No description provided for @bulletinsNextNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'It has not started yet.'**
+  String get bulletinsNextNotStarted;
+
+  /// No description provided for @bulletinsPrepNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'This stage has not started yet: there is nothing to seal for now.'**
+  String get bulletinsPrepNotStarted;
+
+  /// No description provided for @bulletinsRowProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional'**
+  String get bulletinsRowProvisional;
+
+  /// No description provided for @bulletinsPreviewUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the stage to be sealed.'**
+  String get bulletinsPreviewUnknown;
+
+  /// No description provided for @bulletinsSealZeros.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 missing mark will count as 0.} other{{count} missing marks will count as 0.}}'**
+  String bulletinsSealZeros(int count);
+
+  /// No description provided for @bulletinsSealExams.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has an exam mark in {cours}. Sealing will be refused until the exam is entered, or the course is declared “no exam”.'**
+  String bulletinsSealExams(String cours);
+
+  /// No description provided for @bulletinsSealKeepNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'the report cards **keep their number**, with a new date and a new QR code;'**
+  String get bulletinsSealKeepNumbers;
+
+  /// No description provided for @docRunningThis.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress: {document}.'**
+  String docRunningThis(String document);
+
+  /// No description provided for @docOutcomeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{document}: {reason}'**
+  String docOutcomeOther(String document, String reason);
+
+  /// No description provided for @docDoneOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready: {document}'**
+  String docDoneOther(String document);
+
+  /// No description provided for @docOtherFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'The other generation is finished: yours can start.'**
+  String get docOtherFinished;
+
+  /// No description provided for @docRegenerateBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'A generation is already in progress. Regenerate this document once it is finished.'**
+  String get docRegenerateBusy;
 }
 
 class _AppLocalizationsDelegate

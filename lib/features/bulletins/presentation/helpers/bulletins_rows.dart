@@ -31,6 +31,10 @@ class BulletinRow {
   final int manquantes;
   final bool aucuneNote;
 
+  /// On sait ce qui lui manque : sans préparation lue, un provisoire n'est
+  /// dit ni complet ni incomplet.
+  final bool verifie;
+
   const BulletinRow({
     required this.key,
     required this.nom,
@@ -44,6 +48,7 @@ class BulletinRow {
     this.coursManquants = const [],
     this.manquantes = 0,
     this.aucuneNote = false,
+    this.verifie = true,
   });
 
   bool get scelle => bulletin != null;
@@ -60,6 +65,13 @@ class BulletinRow {
 /// Les lignes de la liste, dans l'ordre du palmarès (place, puis les non
 /// classés par nom), et ce qu'en garde chaque filtre.
 abstract final class BulletinsRows {
+  /// La ligne de [key], l'id du bulletin ou celui de l'élève : au scellement,
+  /// la clé d'une ligne passe de l'un à l'autre.
+  static BulletinRow? find(List<BulletinRow> rows, String? key) => key == null
+      ? null
+      : rows.where((r) => r.key == key).firstOrNull ??
+            rows.where((r) => r.studentId == key).firstOrNull;
+
   /// Les lignes de la case choisie, scellée ou non.
   static List<BulletinRow> of(
     BulletinsState state,
@@ -125,7 +137,8 @@ abstract final class BulletinsRows {
       place: e.nonClasse ? null : e.place,
       pourcentage: e.nonClasse ? null : e.pourcentage,
       mention: e.mention,
-      manquantes: p?.cours.length ?? 0,
+      verifie: preparation != null,
+      manquantes: p?.cases ?? 0,
       aucuneNote: p?.sansNote ?? false,
       exAequo: e.exAequo,
       coursManquants: [

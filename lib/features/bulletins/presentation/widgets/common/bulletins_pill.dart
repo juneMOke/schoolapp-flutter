@@ -59,6 +59,8 @@ class BulletinsPill extends StatelessWidget {
                   ),
                 )
               : BulletinsPill.pending(label: l10n.bulletinsRemisePending)
+        : !row.verifie
+        ? BulletinsPill.pending(label: l10n.bulletinsRowProvisional)
         : row.aucuneNote
         ? BulletinsPill.alert(
             icon: Icons.error_outline_rounded,

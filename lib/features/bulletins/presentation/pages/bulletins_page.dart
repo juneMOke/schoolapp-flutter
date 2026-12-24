@@ -172,6 +172,22 @@ class _BulletinsPageState extends State<BulletinsPage>
     }
   }
 
+  /// Ctrl+P : le bulletin ouvert, sinon la classe, sous les mêmes conditions
+  /// que les boutons. Rien sous une fenêtre.
+  void _printShortcut() {
+    if (_previewOpen ||
+        _rows.isEmpty ||
+        context.read<BulletinPrintCubit>().state.busy != null) {
+      return;
+    }
+    final open = BulletinsRows.find(_rows, _rowKey);
+    if (open != null) {
+      printRow(open);
+    } else if (!context.read<ClotureCubit>().state.busy) {
+      printClass();
+    }
+  }
+
   @override
   void printSelection(List<BulletinRow> rows) {
     final ids = [for (final r in rows) ?r.studentId];
@@ -295,16 +311,35 @@ class _BulletinsPageState extends State<BulletinsPage>
   void _syncDocument(List<BulletinRow> rows) {
     _rows = rows;
     if (!mounted) return;
+    // Au scellement, la clé d'une ligne passe de l'élève au bulletin ; et une
+    // ligne peut disparaître de la liste relue.
+    final previewed = context.read<BulletinPreviewCubit>().state.key;
+    if (_previewOpen && previewed != null && rows.isNotEmpty) {
+      final row = BulletinsRows.find(rows, previewed);
+      if (row == null) {
+        context.read<BulletinPreviewCubit>().clear();
+      } else if (row.key != previewed) {
+        previewRow(row);
+      }
+    }
     if (_pendingPreview case final pending? when rows.isNotEmpty) {
       _pendingPreview = null;
-      final row = rows.where((r) => r.key == pending).firstOrNull;
+      final row = BulletinsRows.find(rows, pending);
       row == null ? _write() : previewRow(row);
     }
     final key = _rowKey;
     if (key == null) return;
-    if (context.read<BulletinDocumentCubit>().state.key == key) return;
-    final row = rows.where((r) => r.key == key).firstOrNull;
-    if (row != null) _loadDocument(row);
+    final row = BulletinsRows.find(rows, key);
+    final unite = context.read<BulletinsCubit>().state.selected;
+    if (row == null || unite == null) return;
+    if (row.key != key) {
+      _rowKey = row.key;
+      _write();
+    }
+    if (context.read<BulletinDocumentCubit>().covers(row, unite.cibleKey)) {
+      return;
+    }
+    _loadDocument(row);
   }
 
   // ── Les écoutes ─────────────────────────────────────────────────────────
@@ -410,12 +445,15 @@ class _BulletinsPageState extends State<BulletinsPage>
       child: PageActionShortcut(
         action: PageAction.refresh,
         onInvoke: () {
+          // Un provisoire ouvert se recalcule ; une pièce scellée revient de
+          // la tablette.
+          context.read<BulletinDocumentCubit>().forget();
           unawaited(context.read<BulletinsCubit>().reload());
           unawaited(context.read<BulletinsCibleCubit>().reload());
         },
         child: PageActionShortcut(
           action: PageAction.print,
-          onInvoke: printClass,
+          onInvoke: _printShortcut,
           child: BulletinsBody(gestures: this, onRows: _syncDocument),
         ),
       ),

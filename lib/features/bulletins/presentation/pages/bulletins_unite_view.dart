@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/scellement.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/widgets/panels/bulletins_resume_note.dart';
 import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/widgets/cloture/bulletins_cloture_band.dart';
 import 'package:flutter/material.dart';
@@ -151,6 +154,7 @@ class BulletinsUniteView extends StatelessWidget {
                   unite: unite,
                   bulletins: state.bulletins,
                   onDashboard: gestures.openDashboard,
+                  resume: _resume(),
                 )
               : _prepare(context),
         ),
@@ -162,6 +166,20 @@ class BulletinsUniteView extends StatelessWidget {
               child: _list(context),
             ),
       ],
+    );
+  }
+
+  /// La reprise d'une étape scellée en partie ; `null` : tout est scellé.
+  Widget? _resume() {
+    final missing = cible.preparation?.total;
+    if (unite.scellement != Scellement.partiel || missing == 0) return null;
+    return BlocBuilder<ClotureCubit, ClotureState>(
+      buildWhen: (p, c) => p.busy != c.busy,
+      builder: (context, cloture) => BulletinsResumeNote(
+        missing: missing,
+        sealing: cloture.busy,
+        onResume: rights.seal ? gestures.seal : null,
+      ),
     );
   }
 
@@ -179,7 +197,12 @@ class BulletinsUniteView extends StatelessWidget {
         error: cible.prepStatus == BulletinsCibleStatus.failure
             ? ResultatsResultsErrorState(
                 type: cible.prepError,
-                onRetry: context.read<BulletinsCibleCubit>().reload,
+                // Une étape scellée d'un autre poste refuse sa préparation :
+                // son état se relit aussi.
+                onRetry: () {
+                  unawaited(context.read<BulletinsCubit>().reload());
+                  unawaited(context.read<BulletinsCibleCubit>().reload());
+                },
                 onReconnect: () =>
                     context.read<AuthBloc>().add(const AuthLogoutRequested()),
                 onContactAdmin: resultatsContactSupport,

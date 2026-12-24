@@ -112,7 +112,7 @@ class BulletinsHeroFigures extends StatelessWidget {
         color: AppColors.rdTileEntry,
         detail: exam
             ? l10n.bulletinsMissingExam
-            : l10n.bulletinsMissingCourses(p?.parCours.length ?? 0),
+            : l10n.bulletinsMissingCourses(p?.coursIncomplets ?? 0),
       ),
       ResultsHeroTile(
         label: l10n.bulletinsStep,

@@ -21,11 +21,15 @@ class BulletinsSealedPanel extends StatelessWidget {
   final List<BulletinScelle> bulletins;
   final VoidCallback onDashboard;
 
+  /// Une étape scellée en partie : ce qui manque, et sa reprise.
+  final Widget? resume;
+
   const BulletinsSealedPanel({
     super.key,
     required this.unite,
     required this.bulletins,
     required this.onDashboard,
+    this.resume,
   });
 
   /// La plage « N° premier à dernier », dans l'ordre des numéros.
@@ -58,6 +62,11 @@ class BulletinsSealedPanel extends StatelessWidget {
               bulletins.length,
             ),
           ),
+          if (resume case final note?)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppDimensions.rdTilePad),
+              child: note,
+            ),
           LayoutBuilder(
             builder: (context, constraints) =>
                 constraints.maxWidth < AppBreakpoints.bulletinsTableMin
@@ -131,67 +140,55 @@ class BulletinsSealedPanel extends StatelessWidget {
     );
   }
 
-  Widget _help(AppLocalizations l10n) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: AppColors.bulHelpSurface,
+  /// Toute la note mène au tableau de bord : le lien seul, dans le texte,
+  /// serait trop petit au doigt et hors d'atteinte du clavier.
+  Widget _help(AppLocalizations l10n) => Material(
+    color: AppColors.bulHelpSurface,
+    borderRadius: AppRadius.brMd,
+    child: InkWell(
+      onTap: onDashboard,
       borderRadius: AppRadius.brMd,
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppDimensions.rdFriseGap,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 1),
-            child: Icon(
-              Icons.info_outline_rounded,
-              size: AppSpacing.lg,
-              color: AppColors.textSecondary,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppDimensions.rdFriseGap,
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.only(top: 1),
+              child: Icon(
+                Icons.info_outline_rounded,
+                size: AppSpacing.lg,
+                color: AppColors.textSecondary,
+              ),
             ),
-          ),
-          const SizedBox(width: AppDimensions.rdTabGap),
-          Expanded(
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: l10n.bulletinsSealedHelpLead),
-                  WidgetSpan(
-                    alignment: PlaceholderAlignment.baseline,
-                    baseline: TextBaseline.alphabetic,
-                    child: Semantics(
-                      link: true,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: onDashboard,
-                        child: MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          // Le paragraphe agrandit déjà ce texte.
-                          child: Text(
-                            l10n.bulletinsSealedHelpLink,
-                            textScaler: TextScaler.noScaling,
-                            style: AppTypography.rdCardNote.copyWith(
-                              color: AppColors.bleuArdoise,
-                              fontWeight: FontWeight.w700,
-                              decoration: TextDecoration.underline,
-                            ),
-                          ),
-                        ),
+            const SizedBox(width: AppDimensions.rdTabGap),
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(text: l10n.bulletinsSealedHelpLead),
+                    TextSpan(
+                      text: l10n.bulletinsSealedHelpLink,
+                      style: const TextStyle(
+                        color: AppColors.bleuArdoise,
+                        fontWeight: FontWeight.w700,
+                        decoration: TextDecoration.underline,
                       ),
                     ),
-                  ),
-                  ...BulletinsRichText.spans(l10n.bulletinsSealedHelpTail),
-                ],
-              ),
-              style: AppTypography.rdCardNote.copyWith(
-                color: AppColors.textSecondary,
-                height: 1.5,
+                    ...BulletinsRichText.spans(l10n.bulletinsSealedHelpTail),
+                  ],
+                ),
+                style: AppTypography.rdCardNote.copyWith(
+                  color: AppColors.textSecondary,
+                  height: 1.5,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
   );

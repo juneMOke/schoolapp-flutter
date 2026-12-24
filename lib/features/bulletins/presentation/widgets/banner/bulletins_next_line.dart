@@ -25,7 +25,13 @@ class BulletinsNextLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final started = next.etat != BulletinUniteEtat.aVenir;
     final missing = next.bulletinsIncomplets ?? 0;
+    final detail = !started
+        ? l10n.bulletinsNextNotStarted
+        : missing > 0
+        ? l10n.bulletinsNextIncomplete(missing)
+        : l10n.bulletinsNextReady;
     final text = Text.rich(
       TextSpan(
         children: [
@@ -38,10 +44,7 @@ class BulletinsNextLine extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
-          TextSpan(
-            text:
-                ' ${missing > 0 ? l10n.bulletinsNextIncomplete(missing) : l10n.bulletinsNextReady}',
-          ),
+          TextSpan(text: ' $detail'),
         ],
       ),
       style: AppTypography.resultsBannerText.copyWith(
@@ -54,12 +57,15 @@ class BulletinsNextLine extends StatelessWidget {
       size: AppSpacing.lg,
       color: AppColors.resultsBannerWarning,
     );
-    final action = ResultsBannerButton(
-      icon: Icons.arrow_forward_rounded,
-      label: l10n.bulletinsNextPrepare,
-      iconAtEnd: true,
-      onPressed: onPrepare,
-    );
+    // Rien ne se prépare avant que l'étape commence.
+    final action = !started
+        ? null
+        : ResultsBannerButton(
+            icon: Icons.arrow_forward_rounded,
+            label: l10n.bulletinsNextPrepare,
+            iconAtEnd: true,
+            onPressed: onPrepare,
+          );
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.rdFriseSelectedVeil,
@@ -77,15 +83,17 @@ class BulletinsNextLine extends StatelessWidget {
               ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: AppSpacing.sm,
-                  children: [icon, text, action],
+                  children: [icon, text, ?action],
                 )
               : Row(
                   children: [
                     icon,
                     const SizedBox(width: AppDimensions.rdFriseGap),
                     Expanded(child: text),
-                    const SizedBox(width: AppSpacing.md),
-                    action,
+                    if (action != null) ...[
+                      const SizedBox(width: AppSpacing.md),
+                      action,
+                    ],
                   ],
                 ),
         ),

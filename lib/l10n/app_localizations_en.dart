@@ -37803,4 +37803,78 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get docForbidden =>
       'Your account cannot view result documents. Contact the management if you need them.';
+
+  @override
+  String get bulletinsPartial =>
+      'Sealing stopped before the end: some students do not have their report card yet.';
+
+  @override
+  String bulletinsPartialCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students do not have their report card yet.',
+      one: '1 student does not have a report card yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsPartialResume => 'Resume sealing';
+
+  @override
+  String get bulletinsNextNotStarted => 'It has not started yet.';
+
+  @override
+  String get bulletinsPrepNotStarted =>
+      'This stage has not started yet: there is nothing to seal for now.';
+
+  @override
+  String get bulletinsRowProvisional => 'Provisional';
+
+  @override
+  String get bulletinsPreviewUnknown => 'Waiting for the stage to be sealed.';
+
+  @override
+  String bulletinsSealZeros(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missing marks will count as 0.',
+      one: '1 missing mark will count as 0.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsSealExams(String cours) {
+    return 'Nobody has an exam mark in $cours. Sealing will be refused until the exam is entered, or the course is declared “no exam”.';
+  }
+
+  @override
+  String get bulletinsSealKeepNumbers =>
+      'the report cards **keep their number**, with a new date and a new QR code;';
+
+  @override
+  String docRunningThis(String document) {
+    return 'In progress: $document.';
+  }
+
+  @override
+  String docOutcomeOther(String document, String reason) {
+    return '$document: $reason';
+  }
+
+  @override
+  String docDoneOther(String document) {
+    return 'Ready: $document';
+  }
+
+  @override
+  String get docOtherFinished =>
+      'The other generation is finished: yours can start.';
+
+  @override
+  String get docRegenerateBusy =>
+      'A generation is already in progress. Regenerate this document once it is finished.';
 }

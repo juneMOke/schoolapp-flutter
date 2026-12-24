@@ -83,6 +83,7 @@ abstract final class BulletinsWire {
               for (final c in _list(raw['cours']))
                 if (c is Map) ?_string(c['ligneBaremeId']),
             }.toList(),
+            cases: _list(raw['cours']).whereType<Map>().length,
           ),
     ];
     return BulletinsPreparation(
@@ -93,6 +94,13 @@ abstract final class BulletinsWire {
       examen: json['examen'] == true,
       parCours: parCours,
       parEleve: parEleve,
+      aNumeroter: json['bulletinsANumeroter'] is num
+          ? _count(json['bulletinsANumeroter'])
+          : null,
+      notesAZero: _count(json['notesAZero']),
+      examensManquants: BulletinExamenManquant.of({
+        'cours': json['examensManquants'],
+      }),
     );
   }
 

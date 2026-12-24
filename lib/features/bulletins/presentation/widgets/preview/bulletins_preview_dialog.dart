@@ -106,8 +106,8 @@ class _BulletinsPreviewDialogState extends State<BulletinsPreviewDialog> {
     final cible = context.watch<BulletinsCibleCubit>().state;
     final rows = BulletinsRows.of(state, cible);
     final unite = state.selected;
-    final index = rows.indexWhere((r) => r.key == preview.key);
-    final row = index < 0 ? null : rows[index];
+    final row = BulletinsRows.find(rows, preview.key);
+    final index = row == null ? -1 : rows.indexOf(row);
     final seuil = cible.results?.entete.seuil ?? 50;
     final etape = unite == null ? '' : BulletinsFormat.unite(l10n, unite);
     final previous = index > 0 ? () => _go(rows[index - 1], back: true) : null;

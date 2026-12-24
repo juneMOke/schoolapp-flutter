@@ -26,6 +26,7 @@ class BulletinsPreviewSeal extends StatelessWidget {
         if (b.rectificatif case final n?) l10n.bulletinsPreviewRectified(n),
       ].join(' · ');
     }
+    if (!row.verifie) return l10n.bulletinsPreviewUnknown;
     if (row.aucuneNote) return l10n.bulletinsPreviewNoGrade;
     if (row.manquantes == 0) return l10n.bulletinsPreviewComplete;
     return row.coursManquants.isEmpty

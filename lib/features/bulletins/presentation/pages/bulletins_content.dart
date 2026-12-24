@@ -66,9 +66,7 @@ class BulletinsContent extends StatelessWidget {
             ? BulletinsRows.of(state, cible)
             : const <BulletinRow>[];
         WidgetsBinding.instance.addPostFrameCallback((_) => onRows(rows));
-        final open = rows
-            .where((r) => r.key == gestures.openRowKey)
-            .firstOrNull;
+        final open = BulletinsRows.find(rows, gestures.openRowKey);
         if (unite != null && open != null) {
           return _document(context, unite, rows, open, cible);
         }

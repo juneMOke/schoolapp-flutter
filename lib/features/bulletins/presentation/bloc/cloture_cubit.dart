@@ -108,9 +108,12 @@ class ClotureCubit extends Cubit<ClotureState> {
   Future<void> cloturer(BulletinCible cible) async {
     if (state.busy) return;
     _stop();
+    final generation = _generation;
     emit(ClotureState(status: ClotureStatus.starting, cible: cible));
     final result = await _repository.cloturer(cible);
-    if (isClosed) return;
+    // La classe a été quittée pendant le lancement : sa clôture ne s'affiche
+    // pas sous une autre. Au retour, l'état relu s'y rattache.
+    if (isClosed || generation != _generation) return;
     result.fold(
       (failure) => emit(
         ClotureState(
@@ -175,10 +178,9 @@ class ClotureCubit extends Cubit<ClotureState> {
     );
   }
 
-  /// Le bandeau d'issue disparaît quand on change de classe. Une tâche en
+  /// Le bandeau disparaît quand on change de classe. Une tâche lancée ou en
   /// cours n'est plus suivie, mais continue sur le serveur.
   void dismiss() {
-    if (state.status == ClotureStatus.starting) return;
     _stop();
     emit(const ClotureState());
   }
