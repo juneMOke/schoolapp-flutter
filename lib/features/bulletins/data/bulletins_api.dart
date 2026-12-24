@@ -75,6 +75,20 @@ class BulletinsApi {
         options: Options(extra: _extras),
       );
 
+  Future<Response<Object?>> cours(String bulletinId) => _dio.get<Object?>(
+    AppConstants.bulletinCoursEndpoint.replaceFirst('{id}', bulletinId),
+    options: Options(extra: _extras),
+  );
+
+  Future<Response<Object?>> sansExamen(
+    String coursId,
+    Map<String, dynamic> body,
+  ) => _dio.put<Object?>(
+    AppConstants.courseWithoutExamEndpoint.replaceFirst('{coursId}', coursId),
+    data: body,
+    options: Options(extra: _extras),
+  );
+
   Future<Response<Object?>> editions(String bulletinId) => _dio.get<Object?>(
     AppConstants.bulletinEditionsEndpoint.replaceFirst('{id}', bulletinId),
     options: Options(extra: _extras),

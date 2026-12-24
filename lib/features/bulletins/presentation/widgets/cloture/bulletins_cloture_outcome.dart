@@ -77,6 +77,7 @@ class BulletinsClotureOutcome extends StatelessWidget {
     ClotureFailure.stalled => l10n.bulletinsCloseStalled,
     ClotureFailure.busy => l10n.bulletinsCloseBusy,
     ClotureFailure.uncertain => l10n.bulletinsCloseUncertain,
+    ClotureFailure.examRequired => l10n.bulletinsCloseExamRequired,
     ClotureFailure.forbidden => l10n.bulletinsCloseForbidden,
     _ => state.serverMessage ?? l10n.bulletinsCloseRefused,
   };

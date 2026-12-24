@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_preview_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -31,6 +32,7 @@ class _BulletinsFeatureScopeState extends State<BulletinsFeatureScope> {
   late final BulletinsViewCubit _view;
   late final BulletinsRemiseCubit _remise;
   late final BulletinDocumentCubit _document;
+  late final BulletinPreviewCubit _preview;
   late final AcademicYearContextBloc _year;
   late final ClassroomOfflineBloc _classrooms;
 
@@ -45,6 +47,7 @@ class _BulletinsFeatureScopeState extends State<BulletinsFeatureScope> {
     _view = getIt<BulletinsViewCubit>();
     _remise = getIt<BulletinsRemiseCubit>();
     _document = getIt<BulletinDocumentCubit>();
+    _preview = getIt<BulletinPreviewCubit>();
     _year = getIt<AcademicYearContextBloc>()
       ..add(const AcademicYearContextRequested());
     _classrooms = getIt<ClassroomOfflineBloc>();
@@ -59,6 +62,7 @@ class _BulletinsFeatureScopeState extends State<BulletinsFeatureScope> {
     _view.close();
     _remise.close();
     _document.close();
+    _preview.close();
     _year.close();
     _classrooms.close();
     super.dispose();
@@ -74,6 +78,7 @@ class _BulletinsFeatureScopeState extends State<BulletinsFeatureScope> {
       BlocProvider<BulletinsViewCubit>.value(value: _view),
       BlocProvider<BulletinsRemiseCubit>.value(value: _remise),
       BlocProvider<BulletinDocumentCubit>.value(value: _document),
+      BlocProvider<BulletinPreviewCubit>.value(value: _preview),
       BlocProvider<AcademicYearContextBloc>.value(value: _year),
       BlocProvider<ClassroomOfflineBloc>.value(value: _classrooms),
     ],

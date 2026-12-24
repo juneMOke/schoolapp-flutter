@@ -30,7 +30,8 @@ void main() {
           'numeroBulletin': 'ETL-BU-2627-008241',
           'editiqueDocumentId': 'd2',
           'remisLe': '2027-04-10',
-          'publieLe': '2027-04-09T08:00:00Z',
+          'visibleParents': true,
+          'exAequo': true,
           'rectificatif': 1,
           'remplace': {
             'rectificatif': null,
@@ -43,7 +44,7 @@ void main() {
           'eleve': {'nom': 'Sumbu'},
           'numeroBulletin': 'ETL-BU-2627-008242',
           'editiqueDocumentId': 'd3',
-          'publieLe': '2027-04-09T08:00:00Z',
+          'visibleParents': true,
         },
         {
           'id': 'b3',
@@ -56,10 +57,10 @@ void main() {
       expect(list[0].numeroImprime, 'ETL-BU-2627-008241-R1');
       expect(list[0].remisLe, DateTime(2027, 4, 10));
       expect(list[0].remplace?.documentId, 'd1');
-      // Remis et publié compte « Remis » (contrat §1.1).
-      expect(list[0].remise, BulletinRemise.remis);
-      expect(list[1].remise, BulletinRemise.envoye);
-      expect(list[2].remise, BulletinRemise.nonRemis);
+      // La visibilité au portail se lit à part de la remise.
+      expect(list.map((b) => b.remis), [true, false, false]);
+      expect(list.map((b) => b.visibleParents), [true, true, false]);
+      expect(list.map((b) => b.exAequo), [true, false, false]);
       expect(list[2].numeroImprime, 'ETL-BU-2627-008243');
     });
 
@@ -183,10 +184,7 @@ void main() {
         BulletinsRows.filter(rows, BulletinsFilter.nonRemis),
         hasLength(4),
       );
-      expect(
-        BulletinsRows.filter(rows, BulletinsFilter.remisOuEnvoyes),
-        isEmpty,
-      );
+      expect(BulletinsRows.filter(rows, BulletinsFilter.remis), isEmpty);
     });
 
     test('provisoires : places de Résultats par classe, ce qui manque', () {
@@ -382,10 +380,10 @@ void main() {
   });
 
   test('un bulletin scellé sans remise : non remis', () {
-    expect(bulletin('1').remise, BulletinRemise.nonRemis);
+    expect(bulletin('1').remis, isFalse);
     expect(
-      BulletinScelle(id: 'x', nom: 'A', remisLe: DateTime(2027)).remise,
-      BulletinRemise.remis,
+      BulletinScelle(id: 'x', nom: 'A', remisLe: DateTime(2027)).remis,
+      isTrue,
     );
   });
 }

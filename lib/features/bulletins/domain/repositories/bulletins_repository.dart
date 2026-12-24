@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cours.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_edition.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_remise_resultat.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_preparation.dart';
@@ -59,6 +60,15 @@ abstract interface class BulletinsRepository {
   Future<Either<Failure, RemiseResultat>> annulerRemises(
     List<String> bulletinIds,
   );
+
+  /// Les cours d'un bulletin scellé (l'aperçu). En ligne seulement.
+  Future<Either<Failure, List<BulletinCours>>> cours(String bulletinId);
+
+  /// Déclare un cours « sans examen » pour la classe et le trimestre.
+  Future<Either<Failure, Unit>> declarerSansExamen(
+    BulletinExamenManquant examen, {
+    String motif = '',
+  });
 
   /// Les pièces d'un bulletin, la plus récente d'abord.
   Future<Either<Failure, List<BulletinEdition>>> editions(String bulletinId);

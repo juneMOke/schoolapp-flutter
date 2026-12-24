@@ -489,4 +489,8 @@ class AppBreakpoints {
   static const double resultsRateThreeColumnsMin = 900.0;
   static const double resultsPodiumMin = 280.0;
   static const double resultsRankRowMin = 440.0;
+
+  /// Bulletins v2 : la liste passe en tableau, puis montre les numéros.
+  static const double bulletinsTableMin = 700;
+  static const double bulletinsNumberMin = 940;
 }

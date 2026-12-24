@@ -1116,16 +1116,6 @@ class AppColors {
   static const bulletinNextSoft = terreCuiteSoft;
   static const bulletinNextInk = terreCuiteDark;
 
-  /// « Pas encore ».
-  static const bulletinLaterSoft = papier;
-  static const bulletinLaterInk = textSecondary;
-
-  /// Les trois premières places en plein, les autres en voile, les non
-  /// classés en gris.
-  static const bulletinPodium = bleuProfond;
-  static const bulletinRankSoft = bleuArdoiseSoft;
-  static const bulletinUnrankedSoft = border;
-
   // ── Résultats ▸ Tableau de bord ────────────────────────────────────────────────
   /// « Clôturée » : le voile du vert savane (statut, pastille d'écart en hausse).
   static const rtbClosedSoft = Color(0xFFE6F0E8);

@@ -1,93 +1,158 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:school_app_flutter/core/constants/menu_constants.dart';
-import 'package:school_app_flutter/router/app_routes_names.dart';
-import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_unite.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_format.dart';
-import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_remise_look.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/widgets/common/bulletins_pill.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/widgets/common/bulletins_rich_text.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// « Bulletins scellés » (spec B10) : la remise aux familles (remis,
-/// envoyés aux parents, non remis), la plage des numéros, et ce qu'on fait
-/// pour corriger une note.
+/// « Bulletins scellés » (R7) : la remise aux familles, la plage des numéros,
+/// et comment on corrige une note.
 class BulletinsSealedPanel extends StatelessWidget {
   final BulletinUnite unite;
   final List<BulletinScelle> bulletins;
+  final VoidCallback onDashboard;
 
   const BulletinsSealedPanel({
     super.key,
     required this.unite,
     required this.bulletins,
+    required this.onDashboard,
   });
 
   /// La plage « N° premier à dernier », dans l'ordre des numéros.
   static (String, String)? range(List<BulletinScelle> bulletins) {
     final numbers = bulletins.map((b) => b.numero).whereType<String>().toList()
       ..sort();
-    if (numbers.isEmpty) return null;
-    return (numbers.first, numbers.last);
+    return numbers.isEmpty ? null : (numbers.first, numbers.last);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    int count(BulletinRemise r) => bulletins.where((b) => b.remise == r).length;
-    final counts = {for (final r in BulletinRemise.values) r: count(r)};
     final date = unite.scelleLe ?? bulletins.firstOrNull?.scelleLe;
+    final delivery = _delivery(l10n);
+    final help = _help(l10n);
+    return ResultsBoardCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ResultsBoardHead(
+            icon: Icons.lock_outline_rounded,
+            ink: AppColors.vertSavane,
+            soft: AppColors.rtbClosedSoft,
+            line: AppColors.rdReadyLine,
+            title: l10n.bulletinsSealedTitle(
+              BulletinsFormat.unite(l10n, unite),
+            ),
+            subtitle: l10n.bulletinsSealedSubtitle(
+              BulletinsFormat.day(date),
+              bulletins.length,
+            ),
+          ),
+          LayoutBuilder(
+            builder: (context, constraints) =>
+                constraints.maxWidth < AppBreakpoints.bulletinsTableMin
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: AppDimensions.rdTabPad,
+                    children: [delivery, help],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppDimensions.rdTabPad,
+                    children: [
+                      Expanded(
+                        flex: 6,
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: AppSpacing.tight),
+                          child: delivery,
+                        ),
+                      ),
+                      Expanded(flex: 5, child: help),
+                    ],
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _delivery(AppLocalizations l10n) {
+    final total = bulletins.length;
+    final delivered = bulletins.where((b) => b.remis).length;
+    final visible = bulletins.where((b) => b.visibleParents).length;
     final span = range(bulletins);
-    final left = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Wrap(
-          spacing: AppDimensions.spacingS,
-          runSpacing: AppDimensions.spacingS,
+          spacing: AppDimensions.rdFriseGap,
+          runSpacing: AppSpacing.sm,
           children: [
-            for (final r in BulletinRemise.values)
-              ResultsPop(
-                child: _RemiseChip(remise: r, count: counts[r]!),
-              ),
+            BulletinsPill.delivered(
+              label: '${l10n.bulletinsRemiseDelivered} · $delivered',
+            ),
+            BulletinsPill.visible(label: '${l10n.bulletinsVisible} · $visible'),
+            BulletinsPill.pending(
+              label: '${l10n.bulletinsRemisePending} · ${total - delivered}',
+            ),
           ],
         ),
-        const SizedBox(height: AppDimensions.spacingM),
-        _StackedBar(counts: counts, total: bulletins.length),
+        const SizedBox(height: AppDimensions.rdFriseGap),
+        ResultsGauge(
+          percent: total == 0 ? null : 100 * delivered / total,
+          color: AppColors.rdReady,
+          track: AppColors.rdNeutralSoft,
+          height: AppDimensions.buGauge,
+          roundEnd: true,
+        ),
         if (span != null) ...[
-          const SizedBox(height: AppDimensions.spacingS),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             span.$1 == span.$2
                 ? l10n.bulletinsSealedNumber(span.$1)
                 : l10n.bulletinsSealedRange(span.$1, span.$2),
-            style: AppTextStyles.codeMuted.copyWith(
+            style: AppTypography.rdCardNote.copyWith(
               color: AppColors.textSecondary,
+              height: 1.3,
             ),
           ),
         ],
       ],
     );
-    final right = Container(
-      padding: const EdgeInsets.all(AppDimensions.spacingM),
-      decoration: BoxDecoration(
-        color: AppColors.bulHelpSurface,
-        borderRadius: BorderRadius.circular(AppDimensions.rtbCellRadius),
+  }
+
+  Widget _help(AppLocalizations l10n) => DecoratedBox(
+    decoration: const BoxDecoration(
+      color: AppColors.bulHelpSurface,
+      borderRadius: AppRadius.brMd,
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppDimensions.rdFriseGap,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.info_outline,
-            size: AppDimensions.detailMiniIconSize,
-            color: AppColors.bleuArdoise,
+          const Padding(
+            padding: EdgeInsets.only(top: 1),
+            child: Icon(
+              Icons.info_outline_rounded,
+              size: AppSpacing.lg,
+              color: AppColors.textSecondary,
+            ),
           ),
-          const SizedBox(width: AppDimensions.spacingS),
+          const SizedBox(width: AppDimensions.rdTabGap),
           Expanded(
             child: Text.rich(
               TextSpan(
@@ -98,20 +163,16 @@ class BulletinsSealedPanel extends StatelessWidget {
                     baseline: TextBaseline.alphabetic,
                     child: Semantics(
                       link: true,
-                      child: Material(
-                        type: MaterialType.transparency,
-                        child: InkWell(
-                          onTap: () => context.go(
-                            AppRoutesNames.homeSubMenuPath(
-                              MenuConstants.resultatsTableauId,
-                            ),
-                          ),
-                          // Le texte d'un WidgetSpan est déjà agrandi par son
-                          // paragraphe : ne pas l'agrandir une seconde fois.
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: onDashboard,
+                        child: MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          // Le paragraphe agrandit déjà ce texte.
                           child: Text(
                             l10n.bulletinsSealedHelpLink,
                             textScaler: TextScaler.noScaling,
-                            style: AppTextStyles.caption.copyWith(
+                            style: AppTypography.rdCardNote.copyWith(
                               color: AppColors.bleuArdoise,
                               fontWeight: FontWeight.w700,
                               decoration: TextDecoration.underline,
@@ -121,141 +182,17 @@ class BulletinsSealedPanel extends StatelessWidget {
                       ),
                     ),
                   ),
-                  TextSpan(text: l10n.bulletinsSealedHelpTail),
+                  ...BulletinsRichText.spans(l10n.bulletinsSealedHelpTail),
                 ],
               ),
-              style: AppTextStyles.caption.copyWith(
+              style: AppTypography.rdCardNote.copyWith(
                 color: AppColors.textSecondary,
+                height: 1.5,
               ),
             ),
           ),
         ],
       ),
-    );
-    return ResultsPanel(
-      icon: Icons.lock_outline,
-      tone: AppColors.vertSavane,
-      toneSoft: AppColors.rtbClosedSoft,
-      title: l10n.bulletinsSealedTitle(BulletinsFormat.unite(l10n, unite)),
-      subtitle: l10n.bulletinsSealedSubtitle(
-        BulletinsFormat.day(date),
-        bulletins.length,
-      ),
-      child: LayoutBuilder(
-        builder: (context, constraints) =>
-            constraints.maxWidth < AppBreakpoints.classResultsCardsMax
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  left,
-                  const SizedBox(height: AppDimensions.spacingM),
-                  right,
-                ],
-              )
-            : Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(flex: 3, child: left),
-                  const SizedBox(width: AppDimensions.spacingXL),
-                  Expanded(flex: 2, child: right),
-                ],
-              ),
-      ),
-    );
-  }
-}
-
-class _RemiseChip extends StatelessWidget {
-  final BulletinRemise remise;
-  final int count;
-
-  const _RemiseChip({required this.remise, required this.count});
-
-  @override
-  Widget build(BuildContext context) {
-    final look = BulletinsRemiseLook.of(AppLocalizations.of(context)!, remise);
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppDimensions.chipPaddingH,
-        vertical: AppDimensions.bulletinsChipPaddingV,
-      ),
-      decoration: BoxDecoration(
-        color: look.soft,
-        borderRadius: AppRadius.brPill,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            look.icon,
-            size: AppDimensions.detailMiniIconSize,
-            color: look.ink,
-          ),
-          const SizedBox(width: AppDimensions.spacingXS),
-          Flexible(
-            child: Text(
-              '${look.label} · $count',
-              style: AppTextStyles.caption.copyWith(
-                color: look.ink,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// La barre empilée remis | envoyés | non remis, qui pousse à l'arrivée.
-class _StackedBar extends StatelessWidget {
-  final Map<BulletinRemise, int> counts;
-  final int total;
-
-  const _StackedBar({required this.counts, required this.total});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    if (total == 0) return const SizedBox.shrink();
-    Widget bar(double t) => ClipRRect(
-      borderRadius: AppRadius.brPill,
-      child: SizedBox(
-        height: AppDimensions.bulletinsGauge,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final r in BulletinRemise.values)
-              if (counts[r]! > 0)
-                Expanded(
-                  flex: counts[r]!,
-                  child: r == BulletinRemise.nonRemis
-                      ? const SizedBox.shrink()
-                      : FractionallySizedBox(
-                          alignment: Alignment.centerLeft,
-                          widthFactor: t,
-                          child: ColoredBox(
-                            color: BulletinsRemiseLook.of(l10n, r).bar,
-                          ),
-                        ),
-                ),
-          ],
-        ),
-      ),
-    );
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: AppColors.rtbGaugeTrack,
-        borderRadius: AppRadius.brPill,
-      ),
-      child: resultsMotion(context)
-          ? TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: 1),
-              duration: AppMotion.entranceSlow,
-              curve: AppMotion.outCurve,
-              builder: (context, t, _) => bar(t),
-            )
-          : bar(1),
-    );
-  }
+    ),
+  );
 }

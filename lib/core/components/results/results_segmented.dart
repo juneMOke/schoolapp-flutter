@@ -21,6 +21,12 @@ class ResultsSegmented<T> extends StatelessWidget {
   /// Un rail dessiné plus fin que sa cible de 48 dp (téléphone, maquette).
   final bool slim;
 
+  /// Chaque choix prend la largeur de son libellé, au lieu de parts égales.
+  final bool proportional;
+
+  /// La bascule prend toute la largeur (téléphone).
+  final bool expand;
+
   const ResultsSegmented({
     super.key,
     required this.value,
@@ -28,6 +34,8 @@ class ResultsSegmented<T> extends StatelessWidget {
     required this.onChanged,
     this.labelMaxLines = 1,
     this.slim = false,
+    this.proportional = false,
+    this.expand = false,
   });
 
   @override
@@ -68,28 +76,32 @@ class ResultsSegmented<T> extends StatelessWidget {
   static const _slimOverflow =
       (AppDimensions.minTouchTarget - AppDimensions.resultsSlimRail) / 2;
 
-  Widget _options() =>
-      // IntrinsicWidth : la largeur naturelle des choix, réduite seulement
-      // quand la place manque (sans lui, Flexible étire la bascule).
-      IntrinsicWidth(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Flexible : au téléphone (texte ×1,3), les choix se partagent la
-            // largeur plutôt que de déborder.
-            for (final (v, label) in options)
-              Flexible(
-                child: _Segment(
-                  label: label,
-                  maxLines: labelMaxLines,
-                  selected: v == value,
-                  slim: slim,
-                  onTap: () => onChanged(v),
-                ),
-              ),
-          ],
-        ),
-      );
+  Widget _options() {
+    final row = Row(
+      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+      children: [
+        // Flexible : au téléphone (texte ×1,3), les choix se partagent la
+        // largeur plutôt que de déborder.
+        for (final (v, label) in options)
+          Flexible(
+            flex: proportional ? label.length + _labelPadding : 1,
+            child: _Segment(
+              label: label,
+              maxLines: labelMaxLines,
+              selected: v == value,
+              slim: slim,
+              onTap: () => onChanged(v),
+            ),
+          ),
+      ],
+    );
+    // IntrinsicWidth : la largeur naturelle des choix, réduite seulement
+    // quand la place manque (sans lui, Flexible étire la bascule).
+    return expand ? row : IntrinsicWidth(child: row);
+  }
+
+  /// La marge d'un choix, comptée en caractères.
+  static const _labelPadding = 4;
 }
 
 class _Segment extends StatelessWidget {

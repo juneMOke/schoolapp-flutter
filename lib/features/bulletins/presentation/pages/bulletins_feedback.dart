@@ -40,6 +40,14 @@ abstract final class BulletinsFeedback {
     );
   }
 
+  /// Pourquoi une remise n'a pas été enregistrée.
+  static String remiseError(
+    AppLocalizations l10n,
+    BulletinsRemiseState state,
+  ) => state.error == ResultatsErrorType.forbidden
+      ? l10n.bulletinsRemiseForbidden
+      : l10n.bulletinsRemiseFailed;
+
   static void onRemise(BuildContext context, BulletinsRemiseState state) {
     final l10n = AppLocalizations.of(context)!;
     final resultat = state.resultat;
@@ -59,9 +67,7 @@ abstract final class BulletinsFeedback {
             annuler
                 ? l10n.bulletinsRemiseCancelled(faites)
                 : l10n.bulletinsRemiseDone(faites),
-          state.error == ResultatsErrorType.forbidden
-              ? l10n.bulletinsRemiseForbidden
-              : l10n.bulletinsRemiseFailed,
+          remiseError(l10n, state),
         ].join(' '),
       );
       return;

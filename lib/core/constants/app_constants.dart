@@ -654,6 +654,10 @@ class AppConstants {
   static const String bulletinPdfEndpoint =
       '/api/v1/academics/bulletins/{id}/pdf';
 
+  /// Les cours d'un bulletin scellé, chiffres figés (l'aperçu).
+  static const String bulletinCoursEndpoint =
+      '/api/v1/academics/bulletins/{id}/cours';
+
   /// Toutes les pièces d'une étape ou d'une période, assemblées (pas de
   /// nouveau numéro).
   static const String bulletinsClassePdfEndpoint =

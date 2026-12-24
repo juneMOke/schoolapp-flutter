@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_preview_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/widgets/preview/bulletins_preview_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -48,6 +50,10 @@ class _BulletinsPageState extends State<BulletinsPage>
   /// Le bulletin ouvert : l'id du bulletin scellé, ou celui de l'élève.
   String? _rowKey;
 
+  /// L'aperçu demandé par l'adresse, tant que ses lignes ne sont pas là.
+  String? _pendingPreview;
+  bool _previewOpen = false;
+
   /// Les lignes de la case affichée (toutes, avant filtre).
   List<BulletinRow> _rows = const [];
 
@@ -63,6 +69,7 @@ class _BulletinsPageState extends State<BulletinsPage>
     final address = BulletinsAddress.of(_router);
     if (address == null) return;
     _rowKey = address.rowKey;
+    _pendingPreview = address.previewKey;
     unawaited(
       context.read<BulletinsCubit>().open(
         address.classroomId,
@@ -86,6 +93,8 @@ class _BulletinsPageState extends State<BulletinsPage>
           state.classroomId,
           state.selectedId,
           rowKey: _rowKey,
+          previewKey:
+              _pendingPreview ?? context.read<BulletinPreviewCubit>().state.key,
         ),
       ),
     );
@@ -136,6 +145,11 @@ class _BulletinsPageState extends State<BulletinsPage>
   @override
   void openEntry() => context.go(
     AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsSaisieId),
+  );
+
+  @override
+  void openDashboard() => context.go(
+    AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsTableauId),
   );
 
   BulletinPrintRequest? _classRequest({List<String>? studentIds}) {
@@ -209,6 +223,42 @@ class _BulletinsPageState extends State<BulletinsPage>
       unawaited(context.read<BulletinsRemiseCubit>().annuler(bulletinIds));
 
   @override
+  void previewRow(BulletinRow row) {
+    _pendingPreview = null;
+    final state = context.read<BulletinsCubit>().state;
+    final unite = state.selected;
+    final classroomId = state.classroomId;
+    if (unite == null || classroomId == null) return;
+    unawaited(
+      context.read<BulletinPreviewCubit>().open(
+        row,
+        classroomId: classroomId,
+        cibleKey: unite.cibleKey,
+      ),
+    );
+    _write();
+    if (!_previewOpen) unawaited(_showPreview(classroomId));
+  }
+
+  Future<void> _showPreview(String classroomId) async {
+    _previewOpen = true;
+    final open = await BulletinsPreviewDialog.show(
+      context,
+      classe: BulletinsBody.classLabel(context, classroomId),
+      gestures: this,
+      rights: BulletinsBody.rightsOf(context),
+    );
+    _previewOpen = false;
+    if (!mounted) return;
+    context.read<BulletinPreviewCubit>().clear();
+    if (open != null) {
+      openRow(open);
+    } else {
+      _write();
+    }
+  }
+
+  @override
   void openRow(BulletinRow row) {
     setState(() => _rowKey = row.key);
     _write();
@@ -244,8 +294,14 @@ class _BulletinsPageState extends State<BulletinsPage>
   /// Un bulletin pris à l'adresse s'ouvre quand ses lignes sont là.
   void _syncDocument(List<BulletinRow> rows) {
     _rows = rows;
+    if (!mounted) return;
+    if (_pendingPreview case final pending? when rows.isNotEmpty) {
+      _pendingPreview = null;
+      final row = rows.where((r) => r.key == pending).firstOrNull;
+      row == null ? _write() : previewRow(row);
+    }
     final key = _rowKey;
-    if (!mounted || key == null) return;
+    if (key == null) return;
     if (context.read<BulletinDocumentCubit>().state.key == key) return;
     final row = rows.where((r) => r.key == key).firstOrNull;
     if (row != null) _loadDocument(row);
@@ -315,8 +371,10 @@ class _BulletinsPageState extends State<BulletinsPage>
         BlocListener<BulletinsCubit, BulletinsState>(
           listenWhen: (p, c) =>
               p.classroomId != c.classroomId || p.selectedId != c.selectedId,
-          listener: (context, _) =>
-              context.read<BulletinDocumentCubit>().forget(),
+          listener: (context, _) {
+            context.read<BulletinDocumentCubit>().forget();
+            context.read<BulletinPreviewCubit>().clear();
+          },
         ),
         BlocListener<BulletinsCubit, BulletinsState>(
           listenWhen: (p, c) => p.unites != c.unites,

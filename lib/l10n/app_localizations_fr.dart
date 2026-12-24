@@ -30571,18 +30571,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bulletinsMenu => 'Bulletins';
 
   @override
-  String get bulletinsEyebrow => 'Résultats';
-
-  @override
-  String get bulletinsTitle => 'Bulletins';
-
-  @override
   String bulletinsStageLabel(int n) {
     return 'Étape $n';
   }
-
-  @override
-  String get bulletinsBadgeSealed => 'Scellés';
 
   @override
   String bulletinsDone(String label, int count) {
@@ -30648,9 +30639,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulletinsColStudent => 'Élève';
-
-  @override
-  String get bulletinsColPercent => '%';
 
   @override
   String get bulletinsColNumber => 'N° de bulletin';
@@ -32530,20 +32518,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le geste n\'a pas pu être enregistré sur cet appareil.';
 
   @override
-  String bulletinsPageSubtitle(String year, String day) {
-    return 'Année scolaire $year · au $day · bulletin officiel annuel, rempli étape par étape';
-  }
-
-  @override
-  String bulletinsPageSubtitleNoDay(String year) {
-    return 'Année scolaire $year · bulletin officiel annuel, rempli étape par étape';
-  }
-
-  @override
-  String get bulletinsPageSubtitleNoYear =>
-      'Bulletin officiel annuel, rempli étape par étape';
-
-  @override
   String bulletinsBandTitle(String classe, String etape) {
     return 'Bulletins · Classe $classe · $etape';
   }
@@ -32566,18 +32540,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String bulletinsBadgeSealedOn(String date) {
-    return 'Scellés le $date';
-  }
-
-  @override
-  String get bulletinsBadgeReady => 'Prêts à sceller';
-
-  @override
-  String get bulletinsBadgeProvisional => 'Provisoires';
-
-  @override
-  String get bulletinsPrintShort => 'Imprimer';
+  String get bulletinsPrintShort => 'Imprimer la classe';
 
   @override
   String bulletinsPeriodOrdinal(int n) {
@@ -32705,12 +32668,11 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$count bulletins incomplets.',
       one: '1 bulletin incomplet.',
     );
-    return '$_temp0 Les étapes suivantes attendent son scellement.';
+    return '$_temp0';
   }
 
   @override
-  String get bulletinsNextReady =>
-      'Tous ses bulletins sont complets. Les étapes suivantes attendent son scellement.';
+  String get bulletinsNextReady => 'Tous ses bulletins sont complets.';
 
   @override
   String get bulletinsNextPrepare => 'Préparer le scellement';
@@ -32726,10 +32688,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulletinsPrepSubtitleReady => 'Toutes les notes sont saisies.';
-
-  @override
-  String get bulletinsPrepUnavailable =>
-      'Ce qui manque n\'a pas pu être lu. Le scellement reste possible ; réessayez pour voir le détail.';
 
   @override
   String bulletinsPrepCompleteOf(int count) {
@@ -32868,9 +32826,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bulletinsRemiseSent => 'Envoyé aux parents';
-
-  @override
   String get bulletinsRemisePending => 'Non remis';
 
   @override
@@ -32913,18 +32868,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bulletinsFilterDelivered(int count) {
-    return 'Remis ou envoyés $count';
+    return 'Remis $count';
   }
 
   @override
-  String get bulletinsFilterEmpty => 'Aucun bulletin dans ce filtre.';
-
-  @override
-  String get bulletinsEmptyClassTitle => 'Aucun élève dans cette classe';
-
-  @override
-  String get bulletinsEmptyClassBody =>
-      'Vérifiez la classe choisie ou la composition des classes.';
+  String get bulletinsFilterEmpty =>
+      'Aucun bulletin ne correspond à ce filtre.';
 
   @override
   String get bulletinsColState => 'Remise';
@@ -32991,20 +32940,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bulletinsSealAfter => 'Après le scellement :';
 
   @override
-  String get bulletinsSealNumbered =>
-      'chaque élève reçoit un bulletin numéroté, scellé par l\'école ;';
+  String bulletinsSealNumbered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '**$count bulletins** reçoivent',
+      one: '**1 bulletin** reçoit',
+    );
+    return '$_temp0 un **numéro**, une date et un code QR de vérification ;';
+  }
 
   @override
-  String get bulletinsSealFrozen =>
-      'les notes de cette étape ne se modifient plus ;';
-
-  @override
-  String get bulletinsSealQr =>
-      'chaque bulletin porte un code QR qui permet d\'en vérifier l\'authenticité ;';
+  String bulletinsSealFrozen(String classe, String etape) {
+    return 'les notes de la classe $classe ($etape) sont **verrouillées**, et les rangs figés ;';
+  }
 
   @override
   String get bulletinsSealReopen =>
-      'pour corriger une note, la direction rouvre l\'étape : le nouveau scellement produit un bulletin rectificatif.';
+      'pour corriger ensuite, la direction rouvre l\'étape au tableau de bord : un **bulletin rectificatif** remplacera l\'ancien.';
 
   @override
   String bulletinsSealIncomplete(int count) {
@@ -33030,14 +32983,6 @@ class AppLocalizationsFr extends AppLocalizations {
       one: 'Sceller le bulletin',
     );
     return '$_temp0';
-  }
-
-  @override
-  String get bulletinsCancel => 'Annuler';
-
-  @override
-  String bulletinsBackToClass(String classe) {
-    return 'Classe $classe';
   }
 
   @override
@@ -33184,12 +33129,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulletinsSealedHelpTail =>
-      ' ; le nouveau scellement produit un bulletin rectificatif (N° suivi de « -R1 »).';
-
-  @override
-  String bulletinsRemiseSentOn(String date) {
-    return 'Envoyé le $date';
-  }
+      ' ; le nouveau scellement produit un **bulletin rectificatif** (N° suivi de « -R1 »).';
 
   @override
   String bulletinsFilledTo(String kind, String etape) {
@@ -38084,4 +38024,211 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rcvSheetUnranked =>
       'Aucune note pour cet élève : il n’est pas classé.';
+
+  @override
+  String bulletinsHeroEyebrow(String niveau) {
+    return 'Résultats · Bulletins · $niveau';
+  }
+
+  @override
+  String bulletinsStatusSealed(String date) {
+    return 'scellés le $date';
+  }
+
+  @override
+  String get bulletinsStatusProvisional => 'bulletins provisoires';
+
+  @override
+  String bulletinsStatusToday(String date) {
+    return 'au $date';
+  }
+
+  @override
+  String get bulletinsStepsGroup => 'Étapes de l\'année';
+
+  @override
+  String get bulletinsHanded => 'en main propre';
+
+  @override
+  String get bulletinsVisible => 'Visible par les parents';
+
+  @override
+  String get bulletinsVisibleDetail => 'sur le portail';
+
+  @override
+  String get bulletinsToHand => 'à remettre';
+
+  @override
+  String get bulletinsSealedOnLabel => 'Scellés le';
+
+  @override
+  String bulletinsNumbered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bulletins numérotés',
+      one: '1 bulletin numéroté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsComplete => 'Bulletins complets';
+
+  @override
+  String get bulletinsCompleteDetail => 'toutes notes saisies';
+
+  @override
+  String get bulletinsIncomplete => 'Incomplets';
+
+  @override
+  String bulletinsIncompleteUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'élèves',
+      one: 'élève',
+      zero: 'élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsIncompleteDetail => 'notes manquantes';
+
+  @override
+  String get bulletinsMissing => 'Notes manquantes';
+
+  @override
+  String bulletinsMissingUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'notes',
+      one: 'note',
+      zero: 'note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsMissingExam => 'dont l\'examen';
+
+  @override
+  String bulletinsMissingCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dans $count cours',
+      one: 'dans 1 cours',
+      zero: 'aucun cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsStep => 'Étape';
+
+  @override
+  String get bulletinsStepNext => 'la prochaine à sceller';
+
+  @override
+  String get bulletinsStepLater => 'pas encore à sceller';
+
+  @override
+  String get bulletinsColDetail => 'Détail';
+
+  @override
+  String get bulletinsColStatus => 'État';
+
+  @override
+  String get bulletinsNumberPending => 'attribué au scellement';
+
+  @override
+  String bulletinsRank(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '${n}e',
+      one: '1er',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsRankTied(String rang) {
+    return '$rang ex';
+  }
+
+  @override
+  String get bulletinsUnrankedShort => 'NC';
+
+  @override
+  String bulletinsPreviewEyebrow(String classe, String etape) {
+    return 'Bulletin · Classe $classe · $etape';
+  }
+
+  @override
+  String bulletinsPreviewSealed(String date) {
+    return 'Scellé le $date';
+  }
+
+  @override
+  String get bulletinsPreviewVisible => 'visible par les parents';
+
+  @override
+  String bulletinsPreviewRectified(int n) {
+    return 'rectificatif R$n';
+  }
+
+  @override
+  String get bulletinsPreviewProvisional => 'Provisoire · non scellé';
+
+  @override
+  String get bulletinsPreviewComplete =>
+      'Complet, en attente du scellement de l\'étape.';
+
+  @override
+  String bulletinsPreviewMissing(String cours) {
+    return 'Il manque : $cours.';
+  }
+
+  @override
+  String get bulletinsPreviewNoGrade =>
+      'Aucune note saisie : l\'élève ne sera pas classé.';
+
+  @override
+  String get bulletinsPreviewSays => 'Ce que dit le bulletin';
+
+  @override
+  String get bulletinsPreviewNoCourse => 'Aucun cours compté sur cette étape.';
+
+  @override
+  String get bulletinsPreviewOpen => 'Voir le bulletin';
+
+  @override
+  String bulletinsDocumentBack(String classe) {
+    return 'Bulletins · Classe $classe';
+  }
+
+  @override
+  String get bulletinsDocumentProvisional => 'Provisoire : non scellé';
+
+  @override
+  String bulletinsRectifiedLead(int n) {
+    return 'Bulletin rectificatif R$n';
+  }
+
+  @override
+  String bulletinsRectifiedBody(String date, String numero, String ancien) {
+    return ', scellé le $date après réouverture de l\'étape. Il remplace le bulletin N° $numero du $ancien, conservé dans l\'historique avec la mention « Remplacé ».';
+  }
+
+  @override
+  String get bulletinsSealReadyNote =>
+      'Toutes les notes sont saisies : les bulletins sont prêts.';
+
+  @override
+  String get bulletinsCloseExamRequired =>
+      'Personne n\'a de note d\'examen dans ces cours : saisissez-les, ou déclarez le cours « sans examen », puis scellez.';
 }

@@ -33,13 +33,15 @@ class ResultsBoardButton extends StatelessWidget {
         horizontal: primary ? AppDimensions.rdPanelPad : AppSpacing.lg,
       ),
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      // La densité du poste retirerait 8 px à la hauteur voulue.
+      visualDensity: VisualDensity.standard,
       shape: const StadiumBorder(),
       textStyle: AppTypography.labelLarge.copyWith(fontWeight: FontWeight.w600),
       foregroundColor: primary
           ? AppColors.surfaceRaised
           : AppColors.bleuArdoise,
       backgroundColor: primary ? AppColors.terreCuite : AppColors.surfaceRaised,
-      disabledBackgroundColor: primary ? AppColors.rdNeutralCell : null,
+      disabledBackgroundColor: primary ? AppColors.rdMedallionBorder : null,
       side: primary
           ? BorderSide.none
           : const BorderSide(color: AppColors.bleuArdoise),
@@ -47,7 +49,12 @@ class ResultsBoardButton extends StatelessWidget {
     return OutlinedButton.icon(
       onPressed: onPressed,
       icon: Icon(icon, size: AppDimensions.rdTabIcon),
-      label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      label: Text(
+        label,
+        maxLines: 2,
+        textAlign: TextAlign.center,
+        overflow: TextOverflow.ellipsis,
+      ),
       style: style,
     );
   }

@@ -28,8 +28,12 @@ class BulletinScelle extends Equatable {
   /// Kinshasa du serveur).
   final DateTime? remisLe;
 
-  /// Envoyé aux parents par l'application (publication).
-  final DateTime? publieLe;
+  /// Un tuteur **peut** voir ce bulletin au portail ; rien ne dit qu'il l'a
+  /// ouvert. Se recoupe avec [remisLe].
+  final bool visibleParents;
+
+  /// Un autre bulletin de l'étape a la même place et le même pourcentage.
+  final bool exAequo;
 
   /// Le rang R de la pièce en vigueur (R1 = 2e édition) ; `null` : 1re.
   final int? rectificatif;
@@ -50,7 +54,8 @@ class BulletinScelle extends Equatable {
     this.scelleLe,
     this.empreinte,
     this.remisLe,
-    this.publieLe,
+    this.visibleParents = false,
+    this.exAequo = false,
     this.rectificatif,
     this.remplace,
   });
@@ -66,12 +71,7 @@ class BulletinScelle extends Equatable {
     return r == null ? n : '$n-R$r';
   }
 
-  /// Remis en main propre prime sur l'envoi par l'application (contrat §1.3).
-  BulletinRemise get remise => remisLe != null
-      ? BulletinRemise.remis
-      : publieLe != null
-      ? BulletinRemise.envoye
-      : BulletinRemise.nonRemis;
+  bool get remis => remisLe != null;
 
   /// « NOM POST-NOM Prénom ».
   String get nomComplet => [
@@ -94,14 +94,12 @@ class BulletinScelle extends Equatable {
     scelleLe,
     empreinte,
     remisLe,
-    publieLe,
+    visibleParents,
+    exAequo,
     rectificatif,
     remplace,
   ];
 }
-
-/// Où en est la remise d'un bulletin scellé (spec B14).
-enum BulletinRemise { remis, envoye, nonRemis }
 
 /// La pièce qu'un rectificatif remplace (son numéro est le même).
 class BulletinRemplace extends Equatable {

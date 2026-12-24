@@ -2,23 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_page_header.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_print_cubit.dart';
-import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cible_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_cubit.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletins_state.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_rows.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/pages/bulletins_content.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/header/class_results_pickers.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_state.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
-import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les gestes de la page, que le corps et ses panneaux déclenchent.
 abstract interface class BulletinsGestures {
@@ -32,6 +27,10 @@ abstract interface class BulletinsGestures {
   void printRow(BulletinRow row);
   void deliver(List<String> bulletinIds);
   void cancelDelivery(List<String> bulletinIds);
+  void openDashboard();
+
+  /// Ouvre l'aperçu d'un élève, ou l'y fait passer.
+  void previewRow(BulletinRow row);
   void openRow(BulletinRow row);
   void closeRow();
   void retryDocument(BulletinRow row);
@@ -54,6 +53,15 @@ class BulletinsBody extends StatefulWidget {
     required this.gestures,
     required this.onRows,
   });
+
+  static BulletinsRights rightsOf(BuildContext context) => (
+    seal: PermissionGate.allowsAccess(context, kBulletinsClotureAccess),
+    deliver: PermissionGate.allowsAccess(context, kBulletinsRemiseAccess),
+    enter: PermissionGate.allowsAccess(
+      context,
+      const ModuleAccess([Perm.academicsGradeEnter]),
+    ),
+  );
 
   /// Le nom de la classe, tel que la liste Classe l'affiche.
   static String classLabel(BuildContext context, String classroomId) {
@@ -87,15 +95,7 @@ class _BulletinsBodyState extends State<BulletinsBody> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final rights = (
-      seal: PermissionGate.allowsAccess(context, kBulletinsClotureAccess),
-      deliver: PermissionGate.allowsAccess(context, kBulletinsRemiseAccess),
-      enter: PermissionGate.allowsAccess(
-        context,
-        const ModuleAccess([Perm.academicsGradeEnter]),
-      ),
-    );
+    final rights = BulletinsBody.rightsOf(context);
     return AppPageBackground(
       width: PageContentWidth.wide,
       scrollable: true,
@@ -107,57 +107,18 @@ class _BulletinsBodyState extends State<BulletinsBody> {
           final year = context.watch<AcademicYearContextBloc>().state.context;
           final catalog = ResultsScopeCatalog.of(year, rooms.classrooms);
           _defaultClassroom(catalog);
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              BlocBuilder<BulletinsCibleCubit, BulletinsCibleState>(
-                buildWhen: (p, c) =>
-                    p.results?.entete.aujourdhui !=
-                    c.results?.entete.aujourdhui,
-                builder: (context, cible) {
-                  final today = DateTime.tryParse(
-                    cible.results?.entete.aujourdhui ?? '',
-                  );
-                  return EteeloPageHeader(
-                    eyebrow: l10n.bulletinsEyebrow,
-                    title: l10n.bulletinsTitle,
-                    subtitle: year == null
-                        ? l10n.bulletinsPageSubtitleNoYear
-                        : today == null
-                        ? l10n.bulletinsPageSubtitleNoDay(
-                            year.academicYear.name,
-                          )
-                        : l10n.bulletinsPageSubtitle(
-                            year.academicYear.name,
-                            MaterialLocalizations.of(
-                              context,
-                            ).formatFullDate(today),
-                          ),
-                  );
-                },
+          return BlocBuilder<BulletinsCubit, BulletinsState>(
+            builder: (context, state) => BulletinsContent(
+              state: state,
+              rooms: rooms,
+              catalog: catalog,
+              gestures: widget.gestures,
+              rights: rights,
+              printing: context.select<BulletinPrintCubit, bool>(
+                (c) => c.state.busy != null,
               ),
-              const SizedBox(height: AppDimensions.spacingL),
-              BlocBuilder<BulletinsCubit, BulletinsState>(
-                builder: (context, state) => BulletinsContent(
-                  state: state,
-                  rooms: rooms,
-                  catalog: catalog,
-                  pickers: ClassResultsScopePickers.of(
-                    context,
-                    catalog: catalog,
-                    classroomId: state.classroomId,
-                    onClassroom: widget.gestures.classroom,
-                  ),
-                  gestures: widget.gestures,
-                  rights: rights,
-                  printing: context.select<BulletinPrintCubit, bool>(
-                    (c) => c.state.busy != null,
-                  ),
-                  onRows: widget.onRows,
-                ),
-              ),
-              const SizedBox(height: AppDimensions.spacingXL),
-            ],
+              onRows: widget.onRows,
+            ),
           );
         },
       ),

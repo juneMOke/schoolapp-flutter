@@ -2385,32 +2385,8 @@ class AppDimensions {
   /// La barre de progression d'une clôture (aussi au tableau de bord).
   static const bulletinsProgressBar = 8.0;
 
-  /// La ligne d'étapes : une case de période, une case de trimestre (plus
-  /// large), l'étiquette « À sceller » qui chevauche le bord.
-  static const bulletinsStepWidth = 118.0;
-  static const bulletinsStepExamWidth = 150.0;
-  static const bulletinsStepHeight = 74.0;
-  static const bulletinsStepTagHeight = 16.0;
-
-  /// Le rembourrage d'une case d'étape, la hauteur d'une puce, l'icône
-  /// d'une ligne de la fenêtre de scellement.
-  static const bulletinsStepPadding = 10.0;
-  static const bulletinsChipPaddingV = 6.0;
-  static const bulletinsSealLineIcon = 20.0;
-  static const bulletinsStepSelectedBorder = 2.0;
-
-  /// Le grand nombre de « Avant de sceller ».
-  static const bulletinsBigNumber = 36.0;
-  static const bulletinsGauge = 8.0;
-
-  /// La liste : colonnes du tableau.
-  static const bulletinsColCheck = 48.0;
   static const bulletinsColPlace = 64.0;
-  static const bulletinsColPercent = 72.0;
   static const bulletinsColNumber = 190.0;
-  static const bulletinsColRemise = 200.0;
-  static const bulletinsColAction = 120.0;
-  static const bulletinsRowMinHeight = 58.0;
 
   /// La page d'un bulletin : la hauteur de l'aperçu du document.
   static const bulletinsDocumentMinHeight = 520.0;
@@ -3573,4 +3549,33 @@ class AppDimensions {
   static const double rcvSheetLine = 48.0;
   static const double rcvSheetCourse = 25.0;
   static const double rcvSheetCourseName = 128.0;
+
+  // ── Résultats ▸ Bulletins v2 (`bu2`) ──────────────────────────────────────
+  static const double buStep = 112.0;
+  static const double buStepExam = 148.0;
+  static const double buStepHeight = 72.0;
+  static const double buStepTag = 14.0;
+  static const double buStepTagInset = 9.0;
+  static const double buStepLift = 3.0;
+  static const double buStepIcon = 14.0;
+  static const double buSealSpread = 14.0;
+  static const double buSealScale = 1.18;
+  static const double buPill = 20.0;
+  static const double buPillIcon = 12.0;
+  static const double buGauge = 10.0;
+  static const double buBigNumber = 34.0;
+  static const double buStudentName = 170.0;
+  static const double buRow = 55.0;
+  static const double buHead = 44.0;
+  static const double buPlace = 58.0;
+  static const double buPercent = 60.0;
+  static const double buNumber = 178.0;
+  static const double buAvatar = 32.0;
+  static const double buCheck = 18.0;
+  static const double buCheckBox = 34.0;
+  static const double buPreview = 640.0;
+  static const double buPreviewSeal = 40.0;
+  static const double buPreviewCourse = 160.0;
+  static const double buSealDialog = 580.0;
+  static const double buNavButton = 38.0;
 }

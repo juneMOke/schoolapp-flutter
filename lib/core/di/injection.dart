@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_preview_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:school_app_flutter/features/enrollment/data/datasources/enrollment_directory_api.dart';
 import 'package:school_app_flutter/features/enrollment/data/repositories/enrollment_directory_repository_impl.dart';
@@ -1512,6 +1513,12 @@ Future<void> configureDependencies({
   getIt.registerFactory<BulletinsViewCubit>(BulletinsViewCubit.new);
   getIt.registerFactory<BulletinsRemiseCubit>(
     () => BulletinsRemiseCubit(getIt<BulletinsRepository>()),
+  );
+  getIt.registerFactory<BulletinPreviewCubit>(
+    () => BulletinPreviewCubit(
+      getIt<BulletinsRepository>(),
+      getIt<ClassResultsRepository>(),
+    ),
   );
   getIt.registerFactory<BulletinDocumentCubit>(
     () => BulletinDocumentCubit(

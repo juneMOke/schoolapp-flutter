@@ -45979,29 +45979,11 @@ abstract class AppLocalizations {
   /// **'Report cards'**
   String get bulletinsMenu;
 
-  /// No description provided for @bulletinsEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Results'**
-  String get bulletinsEyebrow;
-
-  /// No description provided for @bulletinsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Report cards'**
-  String get bulletinsTitle;
-
   /// No description provided for @bulletinsStageLabel.
   ///
   /// In en, this message translates to:
   /// **'Stage {n}'**
   String bulletinsStageLabel(int n);
-
-  /// No description provided for @bulletinsBadgeSealed.
-  ///
-  /// In en, this message translates to:
-  /// **'Sealed'**
-  String get bulletinsBadgeSealed;
 
   /// No description provided for @bulletinsDone.
   ///
@@ -46074,12 +46056,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Student'**
   String get bulletinsColStudent;
-
-  /// No description provided for @bulletinsColPercent.
-  ///
-  /// In en, this message translates to:
-  /// **'%'**
-  String get bulletinsColPercent;
 
   /// No description provided for @bulletinsColNumber.
   ///
@@ -48805,24 +48781,6 @@ abstract class AppLocalizations {
   /// **'The action could not be saved on this device.'**
   String get recoveryFollowUpErrorStorage;
 
-  /// No description provided for @bulletinsPageSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'School year {year} · as of {day} · one official yearly report card, filled in step by step'**
-  String bulletinsPageSubtitle(String year, String day);
-
-  /// No description provided for @bulletinsPageSubtitleNoDay.
-  ///
-  /// In en, this message translates to:
-  /// **'School year {year} · one official yearly report card, filled in step by step'**
-  String bulletinsPageSubtitleNoDay(String year);
-
-  /// No description provided for @bulletinsPageSubtitleNoYear.
-  ///
-  /// In en, this message translates to:
-  /// **'One official yearly report card, filled in step by step'**
-  String get bulletinsPageSubtitleNoYear;
-
   /// No description provided for @bulletinsBandTitle.
   ///
   /// In en, this message translates to:
@@ -48841,28 +48799,10 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{no students} =1{1 student} other{{count} students}}'**
   String bulletinsBandStudents(int count);
 
-  /// No description provided for @bulletinsBadgeSealedOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Sealed on {date}'**
-  String bulletinsBadgeSealedOn(String date);
-
-  /// No description provided for @bulletinsBadgeReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready to seal'**
-  String get bulletinsBadgeReady;
-
-  /// No description provided for @bulletinsBadgeProvisional.
-  ///
-  /// In en, this message translates to:
-  /// **'Provisional'**
-  String get bulletinsBadgeProvisional;
-
   /// No description provided for @bulletinsPrintShort.
   ///
   /// In en, this message translates to:
-  /// **'Print'**
+  /// **'Print the class'**
   String get bulletinsPrintShort;
 
   /// No description provided for @bulletinsPeriodOrdinal.
@@ -48982,13 +48922,13 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsNextIncomplete.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 incomplete report card.} other{{count} incomplete report cards.}} The following steps wait for it to be sealed.'**
+  /// **'{count, plural, =1{1 incomplete report card.} other{{count} incomplete report cards.}}'**
   String bulletinsNextIncomplete(int count);
 
   /// No description provided for @bulletinsNextReady.
   ///
   /// In en, this message translates to:
-  /// **'All its report cards are complete. The following steps wait for it to be sealed.'**
+  /// **'All its report cards are complete.'**
   String get bulletinsNextReady;
 
   /// No description provided for @bulletinsNextPrepare.
@@ -49014,12 +48954,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All grades are entered.'**
   String get bulletinsPrepSubtitleReady;
-
-  /// No description provided for @bulletinsPrepUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'What is missing could not be read. Sealing is still possible; try again to see the details.'**
-  String get bulletinsPrepUnavailable;
 
   /// No description provided for @bulletinsPrepCompleteOf.
   ///
@@ -49141,12 +49075,6 @@ abstract class AppLocalizations {
   /// **'Handed over on {date}'**
   String bulletinsRemiseDeliveredOn(String date);
 
-  /// No description provided for @bulletinsRemiseSent.
-  ///
-  /// In en, this message translates to:
-  /// **'Sent to parents'**
-  String get bulletinsRemiseSent;
-
   /// No description provided for @bulletinsRemisePending.
   ///
   /// In en, this message translates to:
@@ -49186,26 +49114,14 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsFilterDelivered.
   ///
   /// In en, this message translates to:
-  /// **'Handed over or sent {count}'**
+  /// **'Handed over {count}'**
   String bulletinsFilterDelivered(int count);
 
   /// No description provided for @bulletinsFilterEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No report card in this filter.'**
+  /// **'No report card matches this filter.'**
   String get bulletinsFilterEmpty;
-
-  /// No description provided for @bulletinsEmptyClassTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No student in this class'**
-  String get bulletinsEmptyClassTitle;
-
-  /// No description provided for @bulletinsEmptyClassBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Check the selected class or how classes are made up.'**
-  String get bulletinsEmptyClassBody;
 
   /// No description provided for @bulletinsColState.
   ///
@@ -49294,25 +49210,19 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsSealNumbered.
   ///
   /// In en, this message translates to:
-  /// **'each student gets a numbered report card, sealed by the school;'**
-  String get bulletinsSealNumbered;
+  /// **'{count, plural, =1{**1 report card** gets} other{**{count} report cards** get}} a **number**, a date and a verification QR code;'**
+  String bulletinsSealNumbered(int count);
 
   /// No description provided for @bulletinsSealFrozen.
   ///
   /// In en, this message translates to:
-  /// **'the grades of this step can no longer be changed;'**
-  String get bulletinsSealFrozen;
-
-  /// No description provided for @bulletinsSealQr.
-  ///
-  /// In en, this message translates to:
-  /// **'each report card carries a QR code to check that it is genuine;'**
-  String get bulletinsSealQr;
+  /// **'the grades of class {classe} ({etape}) are **locked**, and the ranks frozen;'**
+  String bulletinsSealFrozen(String classe, String etape);
 
   /// No description provided for @bulletinsSealReopen.
   ///
   /// In en, this message translates to:
-  /// **'to correct a grade, the management reopens the step: the new sealing produces a corrected report card.'**
+  /// **'to correct afterwards, management reopens the step on the dashboard: a **corrected report card** replaces the old one.'**
   String get bulletinsSealReopen;
 
   /// No description provided for @bulletinsSealIncomplete.
@@ -49332,18 +49242,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Seal the report card} other{Seal the {count} report cards}}'**
   String bulletinsSealConfirm(int count);
-
-  /// No description provided for @bulletinsCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get bulletinsCancel;
-
-  /// No description provided for @bulletinsBackToClass.
-  ///
-  /// In en, this message translates to:
-  /// **'Class {classe}'**
-  String bulletinsBackToClass(String classe);
 
   /// No description provided for @bulletinsPrevious.
   ///
@@ -49504,14 +49402,8 @@ abstract class AppLocalizations {
   /// No description provided for @bulletinsSealedHelpTail.
   ///
   /// In en, this message translates to:
-  /// **'; the new sealing produces a corrected report card (No. followed by “-R1”).'**
+  /// **' ; the new sealing produces a **corrected report card** (number followed by \"-R1\").'**
   String get bulletinsSealedHelpTail;
-
-  /// No description provided for @bulletinsRemiseSentOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Sent on {date}'**
-  String bulletinsRemiseSentOn(String date);
 
   /// No description provided for @bulletinsFilledTo.
   ///
@@ -56728,6 +56620,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No marks for this student: they are not ranked.'**
   String get rcvSheetUnranked;
+
+  /// No description provided for @bulletinsHeroEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Results · Report cards · {niveau}'**
+  String bulletinsHeroEyebrow(String niveau);
+
+  /// No description provided for @bulletinsStatusSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'sealed on {date}'**
+  String bulletinsStatusSealed(String date);
+
+  /// No description provided for @bulletinsStatusProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'provisional report cards'**
+  String get bulletinsStatusProvisional;
+
+  /// No description provided for @bulletinsStatusToday.
+  ///
+  /// In en, this message translates to:
+  /// **'as of {date}'**
+  String bulletinsStatusToday(String date);
+
+  /// No description provided for @bulletinsStepsGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps of the year'**
+  String get bulletinsStepsGroup;
+
+  /// No description provided for @bulletinsHanded.
+  ///
+  /// In en, this message translates to:
+  /// **'in person'**
+  String get bulletinsHanded;
+
+  /// No description provided for @bulletinsVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible to parents'**
+  String get bulletinsVisible;
+
+  /// No description provided for @bulletinsVisibleDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'on the portal'**
+  String get bulletinsVisibleDetail;
+
+  /// No description provided for @bulletinsToHand.
+  ///
+  /// In en, this message translates to:
+  /// **'to hand over'**
+  String get bulletinsToHand;
+
+  /// No description provided for @bulletinsSealedOnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed on'**
+  String get bulletinsSealedOnLabel;
+
+  /// No description provided for @bulletinsNumbered.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 numbered report card} other{{count} numbered report cards}}'**
+  String bulletinsNumbered(int count);
+
+  /// No description provided for @bulletinsComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete report cards'**
+  String get bulletinsComplete;
+
+  /// No description provided for @bulletinsCompleteDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'all grades entered'**
+  String get bulletinsCompleteDetail;
+
+  /// No description provided for @bulletinsIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete'**
+  String get bulletinsIncomplete;
+
+  /// No description provided for @bulletinsIncompleteUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{student} other{students}}'**
+  String bulletinsIncompleteUnit(int count);
+
+  /// No description provided for @bulletinsIncompleteDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'missing grades'**
+  String get bulletinsIncompleteDetail;
+
+  /// No description provided for @bulletinsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing grades'**
+  String get bulletinsMissing;
+
+  /// No description provided for @bulletinsMissingUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{grade} other{grades}}'**
+  String bulletinsMissingUnit(int count);
+
+  /// No description provided for @bulletinsMissingExam.
+  ///
+  /// In en, this message translates to:
+  /// **'exam included'**
+  String get bulletinsMissingExam;
+
+  /// No description provided for @bulletinsMissingCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no course} =1{in 1 course} other{in {count} courses}}'**
+  String bulletinsMissingCourses(int count);
+
+  /// No description provided for @bulletinsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get bulletinsStep;
+
+  /// No description provided for @bulletinsStepNext.
+  ///
+  /// In en, this message translates to:
+  /// **'next to seal'**
+  String get bulletinsStepNext;
+
+  /// No description provided for @bulletinsStepLater.
+  ///
+  /// In en, this message translates to:
+  /// **'not to be sealed yet'**
+  String get bulletinsStepLater;
+
+  /// No description provided for @bulletinsColDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get bulletinsColDetail;
+
+  /// No description provided for @bulletinsColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get bulletinsColStatus;
+
+  /// No description provided for @bulletinsNumberPending.
+  ///
+  /// In en, this message translates to:
+  /// **'given when sealed'**
+  String get bulletinsNumberPending;
+
+  /// No description provided for @bulletinsRank.
+  ///
+  /// In en, this message translates to:
+  /// **'#{n}'**
+  String bulletinsRank(int n);
+
+  /// No description provided for @bulletinsRankTied.
+  ///
+  /// In en, this message translates to:
+  /// **'{rang} tied'**
+  String bulletinsRankTied(String rang);
+
+  /// No description provided for @bulletinsUnrankedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'NR'**
+  String get bulletinsUnrankedShort;
+
+  /// No description provided for @bulletinsPreviewEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Report card · Class {classe} · {etape}'**
+  String bulletinsPreviewEyebrow(String classe, String etape);
+
+  /// No description provided for @bulletinsPreviewSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed on {date}'**
+  String bulletinsPreviewSealed(String date);
+
+  /// No description provided for @bulletinsPreviewVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'visible to parents'**
+  String get bulletinsPreviewVisible;
+
+  /// No description provided for @bulletinsPreviewRectified.
+  ///
+  /// In en, this message translates to:
+  /// **'correction R{n}'**
+  String bulletinsPreviewRectified(int n);
+
+  /// No description provided for @bulletinsPreviewProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional · not sealed'**
+  String get bulletinsPreviewProvisional;
+
+  /// No description provided for @bulletinsPreviewComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete, waiting for the step to be sealed.'**
+  String get bulletinsPreviewComplete;
+
+  /// No description provided for @bulletinsPreviewMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {cours}.'**
+  String bulletinsPreviewMissing(String cours);
+
+  /// No description provided for @bulletinsPreviewNoGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'No grade entered: the student will not be ranked.'**
+  String get bulletinsPreviewNoGrade;
+
+  /// No description provided for @bulletinsPreviewSays.
+  ///
+  /// In en, this message translates to:
+  /// **'What the report card says'**
+  String get bulletinsPreviewSays;
+
+  /// No description provided for @bulletinsPreviewNoCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'No course counted for this step.'**
+  String get bulletinsPreviewNoCourse;
+
+  /// No description provided for @bulletinsPreviewOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View report card'**
+  String get bulletinsPreviewOpen;
+
+  /// No description provided for @bulletinsDocumentBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards · Class {classe}'**
+  String bulletinsDocumentBack(String classe);
+
+  /// No description provided for @bulletinsDocumentProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional: not sealed'**
+  String get bulletinsDocumentProvisional;
+
+  /// No description provided for @bulletinsRectifiedLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected report card R{n}'**
+  String bulletinsRectifiedLead(int n);
+
+  /// No description provided for @bulletinsRectifiedBody.
+  ///
+  /// In en, this message translates to:
+  /// **', sealed on {date} after the step was reopened. It replaces report card no. {numero} of {ancien}, kept in the history as \"Replaced\".'**
+  String bulletinsRectifiedBody(String date, String numero, String ancien);
+
+  /// No description provided for @bulletinsSealReadyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'All grades are entered: the report cards are ready.'**
+  String get bulletinsSealReadyNote;
+
+  /// No description provided for @bulletinsCloseExamRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'No student has an exam grade in these courses: enter them, or declare the course \"without exam\", then seal.'**
+  String get bulletinsCloseExamRequired;
 }
 
 class _AppLocalizationsDelegate

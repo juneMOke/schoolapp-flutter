@@ -440,6 +440,13 @@ class AppTypography {
   );
 
   /// Les mentions sous un nom ou un chiffre (maquette : 11,5).
+  static const resultsStepTag = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 10,
+    height: 1.4,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
   static const rdMicro = TextStyle(
     fontFamily: 'Inter',
     fontSize: 11.5,

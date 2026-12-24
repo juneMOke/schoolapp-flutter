@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'dart:typed_data';
 
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cours.dart';
 import 'package:dartz/dartz.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
@@ -381,6 +382,34 @@ class FakeBulletinsRepository implements BulletinsRepository {
               RemiseLigne(bulletinId: id, statut: RemiseLigneStatut.applied),
           ]),
         );
+  }
+
+  /// Les cours d'un bulletin scellé (l'aperçu).
+  Either<Failure, List<BulletinCours>> coursOf = const Right([
+    BulletinCours(libelle: 'Mathématiques', pourcentage: 80),
+    BulletinCours(libelle: 'Français', pourcentage: 45),
+    BulletinCours(libelle: 'Dessin'),
+  ]);
+  final List<String> coursAsked = [];
+
+  @override
+  Future<Either<Failure, List<BulletinCours>>> cours(String bulletinId) async {
+    coursAsked.add(bulletinId);
+    return coursOf;
+  }
+
+  /// Les cours déclarés « sans examen », et la réponse du serveur.
+  final List<(String, String)> declared = [];
+  Failure? declareFailure;
+
+  @override
+  Future<Either<Failure, Unit>> declarerSansExamen(
+    BulletinExamenManquant examen, {
+    String motif = '',
+  }) async {
+    declared.add((examen.coursId, motif));
+    final failure = declareFailure;
+    return failure == null ? const Right(unit) : Left(failure);
   }
 
   @override

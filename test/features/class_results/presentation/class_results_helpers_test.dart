@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/features/class_results/data/wire/class_results_wire.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results.dart';
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_address.dart';
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_filters.dart';
 import 'package:school_app_flutter/features/class_results/presentation/helpers/class_results_landmarks.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/ranking/class_ranking_cells.dart';
 
 import '../fixtures/class_results_rich.dart';
 
@@ -100,8 +100,8 @@ void main() {
   });
 
   test('sous le seuil, on arrondit vers le bas', () {
-    expect(ClassRankingCells.whole(49.96, 50), '49');
-    expect(ClassRankingCells.whole(50.6, 50), '51');
-    expect(ClassRankingCells.whole(null, 50), '—');
+    expect(ResultsFormat.rate(49.96, 50), '49');
+    expect(ResultsFormat.rate(50.6, 50), '51');
+    expect(ResultsFormat.rate(null, 50), '—');
   });
 }
