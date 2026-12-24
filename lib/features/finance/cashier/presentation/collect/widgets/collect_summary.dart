@@ -12,9 +12,9 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_given.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_kuba_head.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_head.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_resize.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_summary_line.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -74,7 +74,7 @@ class CollectSummary extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              CollectKubaHead(
+              KubaHead(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppDimensions.finCollectHeadPadding,
                   vertical: AppDimensions.finCollectGap,
@@ -161,7 +161,7 @@ class CollectSummary extends StatelessWidget {
         EtShine(
           enabled: blocked == null,
           borderRadius: AppRadius.brPill,
-          child: CollectButton(
+          child: KubaButton(
             label: correcting
                 ? l10n.paymentCorrectionSubmit
                 : l10n.finCollectSubmit,

@@ -402,6 +402,9 @@ class AppColors {
   static const boutiqueActivitesAccent = terreCuite; // #B85C2C
   static const boutiqueActesAccent = Color(0xFF7B4B94);
 
+  /// Boutique v2 : les actes passent à l'ocre (l'aubergine reste à la paie).
+  static const boutiqueActesOchre = Color(0xFF946420);
+
   // Ligne dont le prix n'est pas résolu. Le fond et la bordure portent l'ambre
   // du `warning`, mais le TEXTE prend un ambre foncé : #D68910 sur fond clair
   // tombe sous 4,5:1, et la mention « Prix à résoudre » doit se lire — la

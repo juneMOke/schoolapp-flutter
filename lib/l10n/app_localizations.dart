@@ -15557,6 +15557,24 @@ abstract class AppLocalizations {
   /// **'Size'**
   String get boutiqueSizeLabel;
 
+  /// No description provided for @boutiqueSizeAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} yrs'**
+  String boutiqueSizeAge(int age);
+
+  /// No description provided for @boutiqueStepperMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one'**
+  String get boutiqueStepperMore;
+
+  /// No description provided for @boutiqueStepperLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove one'**
+  String get boutiqueStepperLess;
+
   /// No description provided for @boutiqueLineMeta.
   ///
   /// In en, this message translates to:

@@ -9742,6 +9742,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueSizeLabel => 'Size';
 
   @override
+  String boutiqueSizeAge(int age) {
+    return '$age yrs';
+  }
+
+  @override
+  String get boutiqueStepperMore => 'Add one';
+
+  @override
+  String get boutiqueStepperLess => 'Remove one';
+
+  @override
   String boutiqueLineMeta(String unitPrice, int quantity) {
     return '$unitPrice × $quantity';
   }

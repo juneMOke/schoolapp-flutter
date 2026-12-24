@@ -19,14 +19,14 @@ abstract final class BoutiqueFamilyStyle {
     ArticleFamily.uniforme => AppColors.boutiqueUniformeAccent,
     ArticleFamily.fournitures => AppColors.boutiqueFournituresAccent,
     ArticleFamily.activites => AppColors.boutiqueActivitesAccent,
-    ArticleFamily.actes => AppColors.boutiqueActesAccent,
+    ArticleFamily.actes => AppColors.boutiqueActesOchre,
     null => AppColors.textMuted,
   };
 
   static IconData iconOf(ArticleFamily? family) => switch (family) {
     ArticleFamily.uniforme => Icons.checkroom_outlined,
     ArticleFamily.fournitures => Icons.menu_book_outlined,
-    ArticleFamily.activites => Icons.directions_walk_outlined,
+    ArticleFamily.activites => Icons.confirmation_number_outlined,
     ArticleFamily.actes => Icons.description_outlined,
     null => Icons.inventory_2_outlined,
   };

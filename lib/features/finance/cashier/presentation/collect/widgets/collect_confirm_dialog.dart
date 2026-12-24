@@ -8,9 +8,9 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_recorder.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_confirm_sections.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_popin.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que l'écriture a donné : refusée, ou écrite (avec le n° de reçu s'il
@@ -31,7 +31,7 @@ Future<bool> showCollectConfirmDialog(
   required Future<CollectWritten> Function() onCollect,
   bool correcting = false,
 }) async =>
-    await showCollectPopin<bool>(
+    await showKubaPopin<bool>(
       context,
       _ConfirmDialog(
         studentName: studentName,
@@ -104,7 +104,7 @@ class _ConfirmDialogState extends State<_ConfirmDialog> {
     final written = _written;
     final correcting = widget.correcting;
     final locked = _writing || written != null;
-    return CollectPopin(
+    return KubaPopin(
       overtitle: correcting
           ? l10n.paymentCorrectionCorrectEyebrow
           : l10n.finCollectConfirmOvertitle,
@@ -149,12 +149,12 @@ class _ConfirmDialogState extends State<_ConfirmDialog> {
               onDone: () => Navigator.of(context).pop(true),
             ),
       actions: [
-        CollectButton(
+        KubaButton(
           label: l10n.finCollectEdit,
-          tone: CollectButtonTone.outline,
+          tone: KubaButtonTone.outline,
           onPressed: locked ? null : () => Navigator.of(context).pop(false),
         ),
-        CollectButton(
+        KubaButton(
           label: locked
               ? l10n.finDashSaving
               : correcting

@@ -37,6 +37,11 @@ class AppDimensions {
   /// téléphone confortable — celle pour laquelle le panneau est dessiné.
   static const boutiqueCartColumnWidth = 420.0;
 
+  /// Boutique v2 : le compteur − n + (maquette 38, 48 au doigt).
+  static const boutiqueStepperButton = 38.0;
+  static const boutiqueStepperIcon = 18.0;
+  static const boutiqueStepperValue = 38.0;
+
   /// Colonne du montant et des gestes d'une fiche de vente, sur grand écran.
   static const saleDetailSideColumnWidth = 380.0;
 

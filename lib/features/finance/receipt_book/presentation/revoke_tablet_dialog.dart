@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_popin.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/domain/school_tablet.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -26,7 +26,7 @@ class RevokeTabletDialog extends StatefulWidget {
     BuildContext context,
     SchoolTablet tablet, {
     required bool isOwn,
-  }) => showCollectPopin<String>(
+  }) => showKubaPopin<String>(
     context,
     RevokeTabletDialog(tablet: tablet, isOwn: isOwn),
   );
@@ -53,12 +53,12 @@ class _RevokeTabletDialogState extends State<RevokeTabletDialog> {
       builder: (context, value, _) {
         final ready = value.text.trim().isNotEmpty;
         void submit() => Navigator.of(context).pop(value.text.trim());
-        return CollectPopin(
+        return KubaPopin(
           danger: true,
           overtitle: l10n.schoolTabletsTitle,
           title: l10n.schoolTabletRevokeTitle(tablet.code, tablet.label),
           onSubmit: ready ? submit : null,
-          body: CollectPopinCard(
+          body: KubaPopinCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
@@ -92,13 +92,13 @@ class _RevokeTabletDialogState extends State<RevokeTabletDialog> {
             ),
           ),
           actions: [
-            CollectButton(
-              tone: CollectButtonTone.outline,
+            KubaButton(
+              tone: KubaButtonTone.outline,
               label: l10n.schoolTabletRevokeCancel,
               onPressed: () => Navigator.of(context).pop(),
             ),
-            CollectButton(
-              tone: CollectButtonTone.danger,
+            KubaButton(
+              tone: KubaButtonTone.danger,
               label: l10n.schoolTabletRevokeAction,
               icon: Icons.block_rounded,
               onPressed: ready ? submit : null,

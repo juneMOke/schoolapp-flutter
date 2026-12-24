@@ -13,6 +13,9 @@ class StockLevelDto {
   final int onHand;
   final int reserved;
   final int overdrawn;
+
+  /// Le serveur ne sert une ligne que d'un produit ouvert (compté ou reçu) :
+  /// sa présence suffit, aucun champ ne le dit.
   final bool opened;
   final String? countedAt;
   final int version;
@@ -23,7 +26,7 @@ class StockLevelDto {
     this.onHand = 0,
     this.reserved = 0,
     this.overdrawn = 0,
-    this.opened = false,
+    this.opened = true,
     this.countedAt,
     this.version = 0,
   });
@@ -41,7 +44,7 @@ class StockLevelDto {
       onHand: onHand,
       reserved: raw.integer('reserved') ?? 0,
       overdrawn: raw.integer('overdrawn') ?? 0,
-      opened: raw.flag('opened') ?? false,
+      opened: raw.flag('opened') ?? true,
       countedAt: raw.instant('countedAt'),
       version: raw.integer('version') ?? 0,
     );

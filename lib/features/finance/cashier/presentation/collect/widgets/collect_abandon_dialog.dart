@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_popin.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Abandonner cet encaissement ? » (R11, M11, maquette 22). Rend `true`
@@ -14,7 +14,7 @@ Future<bool> showCollectAbandonDialog(
   BuildContext context, {
   bool correcting = false,
 }) async =>
-    await showCollectPopin<bool>(
+    await showKubaPopin<bool>(
       context,
       _AbandonDialog(correcting: correcting),
     ) ??
@@ -28,7 +28,7 @@ class _AbandonDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return CollectPopin(
+    return KubaPopin(
       overtitle: correcting
           ? l10n.finCorrectInProgress
           : l10n.finCollectInProgress,
@@ -37,7 +37,7 @@ class _AbandonDialog extends StatelessWidget {
           : l10n.finCollectAbandonTitle,
       danger: true,
       width: AppDimensions.finCollectAbandonWidth,
-      body: CollectPopinCard(
+      body: KubaPopinCard(
         child: Text(
           correcting ? l10n.finCorrectAbandonBody : l10n.finCollectAbandonBody,
           style: AppTypography.bodyMedium.copyWith(
@@ -46,17 +46,17 @@ class _AbandonDialog extends StatelessWidget {
         ),
       ),
       actions: [
-        CollectButton(
+        KubaButton(
           label: correcting
               ? l10n.finCorrectAbandonStay
               : l10n.finCollectAbandonStay,
-          tone: CollectButtonTone.outline,
+          tone: KubaButtonTone.outline,
           onPressed: () => Navigator.of(context).pop(false),
         ),
-        CollectButton(
+        KubaButton(
           label: l10n.finCollectAbandonLeave,
           icon: Icons.cancel_outlined,
-          tone: CollectButtonTone.danger,
+          tone: KubaButtonTone.danger,
           onPressed: () => Navigator.of(context).pop(true),
         ),
       ],

@@ -3,28 +3,28 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
+import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 
-/// Les trois rôles d'un bouton de l'encaissement.
-enum CollectButtonTone { primary, danger, outline }
+/// Les trois rôles d'un bouton de popin.
+enum KubaButtonTone { primary, danger, outline }
 
 /// Le bouton pilule de la maquette : terre cuite, rouge ou contour. [busy] :
 /// la roue remplace l'icône et le geste est retenu, la couleur reste.
-class CollectButton extends StatelessWidget {
+class KubaButton extends StatelessWidget {
   final String label;
   final IconData? icon;
-  final CollectButtonTone tone;
+  final KubaButtonTone tone;
   final bool busy;
 
   /// La hauteur de la maquette ; jamais sous 48 au doigt.
   final double height;
   final VoidCallback? onPressed;
 
-  const CollectButton({
+  const KubaButton({
     super.key,
     required this.label,
     this.icon,
-    this.tone = CollectButtonTone.primary,
+    this.tone = KubaButtonTone.primary,
     this.busy = false,
     this.height = AppDimensions.finCollectPopinButton,
     required this.onPressed,
@@ -32,11 +32,11 @@ class CollectButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final outline = tone == CollectButtonTone.outline;
+    final outline = tone == KubaButtonTone.outline;
     final fill = switch (tone) {
-      CollectButtonTone.primary => AppColors.terreCuite,
-      CollectButtonTone.danger => AppColors.finCollectLateInk,
-      CollectButtonTone.outline => AppColors.surfaceRaised,
+      KubaButtonTone.primary => AppColors.terreCuite,
+      KubaButtonTone.danger => AppColors.finCollectLateInk,
+      KubaButtonTone.outline => AppColors.surfaceRaised,
     };
     final ink = outline ? AppColors.financeInk : AppColors.textOnDark;
     return FilledButton(
@@ -49,7 +49,7 @@ class CollectButton extends StatelessWidget {
         minimumSize: Size(
           0,
           height < AppDimensions.minTouchTarget
-              ? CollectLook.target(context, height)
+              ? pointerTarget(context, height)
               : height,
         ),
         visualDensity: VisualDensity.standard,

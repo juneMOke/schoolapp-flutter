@@ -8,18 +8,18 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_kuba_head.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_head.dart';
 
-/// Ouvre une popin de l'encaissement : page floutée, au-dessus du menu,
+/// Ouvre une popin au motif kuba : page floutée, au-dessus du menu,
 /// montée de 14 px (feuille depuis le bas au téléphone).
-Future<T?> showCollectPopin<T>(BuildContext context, Widget popin) =>
+Future<T?> showKubaPopin<T>(BuildContext context, Widget popin) =>
     etShowPopin<T>(context, (_) => popin, blurred: true, overShell: true);
 
-/// La forme des popins de l'encaissement (maquettes 20 et 22) : tête kuba au
+/// La forme des popins v2 (Finances, Boutique) : tête kuba au
 /// filet or, corps gris clair, pied blanc. Carte centrée ; feuille posée en
 /// bas sous 760. Sur une fenêtre basse, tout défile ensemble.
-class CollectPopin extends StatelessWidget {
+class KubaPopin extends StatelessWidget {
   final String overtitle;
   final String title;
 
@@ -37,18 +37,23 @@ class CollectPopin extends StatelessWidget {
   /// Posé par-dessus toute la carte (le tampon « Paiement encaissé »).
   final Widget? overlay;
 
-  const CollectPopin({
+  /// Remplace la rangée d'[actions] quand le pied dit plus que des boutons
+  /// (sous-total d'un ajout au panier) ; `null` par défaut.
+  final Widget? foot;
+
+  const KubaPopin({
     super.key,
     required this.overtitle,
     required this.title,
     this.head = const [],
     required this.body,
-    required this.actions,
+    this.actions = const [],
     this.width = AppDimensions.finCollectPopinWidth,
     this.danger = false,
     this.locked = false,
     this.onSubmit,
     this.overlay,
+    this.foot,
   });
 
   @override
@@ -129,7 +134,7 @@ class CollectPopin extends StatelessWidget {
     },
   );
 
-  Widget _head(BuildContext context) => CollectKubaHead(
+  Widget _head(BuildContext context) => KubaHead(
     filet: true,
     danger: danger,
     padding: const EdgeInsets.symmetric(
@@ -146,9 +151,10 @@ class CollectPopin extends StatelessWidget {
               KubaBannerOvertitle(overtitle, caps: false),
               Text(
                 title,
-                style: CollectLook.serif(
-                  AppColors.kubaBannerOn,
-                  AppDimensions.finCollectName,
+                style: AppTypography.serifTitle.copyWith(
+                  color: AppColors.kubaBannerOn,
+                  fontSize: AppDimensions.finCollectName,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               ...head,
@@ -156,7 +162,7 @@ class CollectPopin extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
-        CollectKubaClose(
+        KubaClose(
           bordered: false,
           tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
           onPressed: locked ? null : () => Navigator.of(context).pop(),
@@ -172,21 +178,23 @@ class CollectPopin extends StatelessWidget {
       AppDimensions.finCollectHeadPadding,
       AppSpacing.md + MediaQuery.paddingOf(context).bottom,
     ),
-    child: Wrap(
-      alignment: WrapAlignment.end,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.sm,
-      children: actions,
-    ),
+    child:
+        foot ??
+        Wrap(
+          alignment: WrapAlignment.end,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: actions,
+        ),
   );
 }
 
 /// Une carte blanche dans le corps d'une popin.
-class CollectPopinCard extends StatelessWidget {
+class KubaPopinCard extends StatelessWidget {
   final Widget child;
 
-  const CollectPopinCard({super.key, required this.child});
+  const KubaPopinCard({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) => Container(

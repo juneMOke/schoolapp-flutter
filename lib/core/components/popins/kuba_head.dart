@@ -3,9 +3,9 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/widgets/kuba_pattern_layer.dart';
 
-/// Le fond bleu à motif kuba de l'encaissement : bandeau, tête du
+/// Le fond bleu à motif kuba des popins v2 : bandeau, tête du
 /// récapitulatif et des popins ; un filet or en haut avec [filet].
-class CollectKubaHead extends StatelessWidget {
+class KubaHead extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
   final bool filet;
@@ -13,7 +13,7 @@ class CollectKubaHead extends StatelessWidget {
   /// Le bandeau d'un geste qui perd quelque chose : il finit en rouge.
   final bool danger;
 
-  const CollectKubaHead({
+  const KubaHead({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.symmetric(
@@ -64,12 +64,12 @@ class CollectKubaHead extends StatelessWidget {
 }
 
 /// Le bouton carré × posé sur un fond kuba.
-class CollectKubaClose extends StatelessWidget {
+class KubaClose extends StatelessWidget {
   final String tooltip;
   final VoidCallback? onPressed;
   final bool bordered;
 
-  const CollectKubaClose({
+  const KubaClose({
     super.key,
     required this.tooltip,
     required this.onPressed,

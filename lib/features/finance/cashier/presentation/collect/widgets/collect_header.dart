@@ -14,7 +14,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_kuba_head.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_head.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le bandeau de l'encaissement (maquette 16) : ×, l'élève, sa classe et le
@@ -59,11 +59,11 @@ class CollectHeader extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: AppRadius.brCard,
-          child: CollectKubaHead(
+          child: KubaHead(
             filet: true,
             child: Row(
               children: [
-                CollectKubaClose(
+                KubaClose(
                   tooltip: correctedDay == null
                       ? l10n.finCollectClose
                       : l10n.finCorrectClose,

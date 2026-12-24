@@ -5907,6 +5907,10 @@
   "boutiqueLevelRequired": "Niveau requis…",
   "boutiqueBeneficiaryPlaceholder": "Bénéficiaire",
   "boutiqueSizeLabel": "Taille",
+  "boutiqueSizeAge": "{age} ans",
+  "@boutiqueSizeAge": {"placeholders": {"age": {"type": "int"}}},
+  "boutiqueStepperMore": "Ajouter un",
+  "boutiqueStepperLess": "Retirer un",
   "boutiqueLineMeta": "{unitPrice} × {quantity}",
   "@boutiqueLineMeta": {
     "placeholders": {
