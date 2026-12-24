@@ -107,7 +107,7 @@ class _ClassResultsBodyState extends State<ClassResultsBody> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (context.read<ClassResultsCubit>().state.classroomId != null) return;
-      _classroom(catalog.classrooms.first.id);
+      _classroom(catalog.firstClassroom()!.id);
     });
   }
 

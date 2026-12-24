@@ -54019,6 +54019,12 @@ abstract class AppLocalizations {
   /// **'Close the {period}'**
   String rdCloseThe(String period);
 
+  /// No description provided for @rdCloseTheStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Close {stage}'**
+  String rdCloseTheStage(String stage);
+
   /// No description provided for @rdCloseSubtitle.
   ///
   /// In en, this message translates to:

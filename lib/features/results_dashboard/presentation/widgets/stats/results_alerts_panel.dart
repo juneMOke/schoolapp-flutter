@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/stats/results_courses_dialog.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/stats/results_weak_courses_tile.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/stats/results_alert_tile.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -97,7 +97,6 @@ class ResultsAlertsPanel extends StatelessWidget {
     final since = watch.depuis ?? dashboard.chiffresCles.comparaison?.code;
     final weak = watch.classesSousMoyenne;
     final average = ResultsFormat.whole(weak?.moyenne);
-    final courses = watch.coursFaibles;
     return [
       ResultsAlertTile(
         compact: compact,
@@ -164,21 +163,7 @@ class ResultsAlertsPanel extends StatelessWidget {
               ? null
               : () => showWeakClasses(context, dashboard),
         ),
-      ResultsAlertTile(
-        compact: compact,
-        icon: Icons.menu_book_outlined,
-        ink: AppColors.bleuArdoise,
-        fill: AppColors.rdAlertBlue,
-        line: AppColors.rdAlertBlueLine,
-        title: l10n.rdAlertCourses,
-        // Vide à l'école et au cycle : la liste, elle, se demande à part.
-        text: courses
-            .take(3)
-            .map((c) => '${c.libelle} ${ResultsFormat.whole(c.moyenne)} %')
-            .join(' · '),
-        link: l10n.rdSeeCourses,
-        onTap: () => showResultsCourses(context, dashboard),
-      ),
+      ResultsWeakCoursesTile(dashboard: dashboard, compact: compact),
     ];
   }
 }

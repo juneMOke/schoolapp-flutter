@@ -116,6 +116,7 @@ class CoteCourseSheet extends StatelessWidget {
     builder: (context, constraints) {
       final widths = CoteCourseRowWidths.of(
         context,
+        data: data,
         width: constraints.maxWidth,
         reminder: layout == CoteSheetLayout.gridWide,
       );

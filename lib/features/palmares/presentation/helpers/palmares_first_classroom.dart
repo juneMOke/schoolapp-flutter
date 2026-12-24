@@ -16,9 +16,8 @@ String? palmaresFirstClassroom(
     },
     _ => const <String?>{},
   };
-  return (catalog.classrooms
-              .where((room) => levels.contains(room.parentId))
-              .firstOrNull ??
-          catalog.classrooms.firstOrNull)
-      ?.id;
+  final inScope = catalog.classrooms.where(
+    (room) => levels.contains(room.parentId),
+  );
+  return (catalog.firstClassroom(inScope) ?? catalog.firstClassroom())?.id;
 }

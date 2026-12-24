@@ -134,6 +134,19 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('à l’école, la carte demande elle-même les cours faibles', (
+    tester,
+  ) async {
+    await h.pump(
+      tester,
+      size: const Size(1440, 3200),
+      query: 'vue=statistiques',
+    );
+    await tester.pumpAndSettle();
+    // Un cours sans moyenne n'a rien à dire.
+    expect(find.text('Latin 41 % · Chimie 48 %'), findsOneWidget);
+  });
+
   testWidgets('Palmarès ouvre sa page sur la même période (I12)', (
     tester,
   ) async {

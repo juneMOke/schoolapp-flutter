@@ -253,7 +253,7 @@ class _ResultsFillingTabState extends State<ResultsFillingTab> {
         ResultsFillSummary(filling: filling, scopeLabel: _scopeLabel(l10n)),
         const SizedBox(height: AppSpacing.xs),
         _legend(l10n, filling),
-        for (final level in filling.levels)
+        for (final level in _shown(filling))
           Padding(
             padding: const EdgeInsets.only(bottom: AppDimensions.rdFriseGap),
             child: ResultsFillLevel(
@@ -293,6 +293,13 @@ class _ResultsFillingTabState extends State<ResultsFillingTab> {
     ),
   );
 
+  /// Une maternelle n'a pas de barème : « 0 / 0 classe prête » n'apprend rien.
+  /// Si aucun niveau n'a de classe à noter, on les montre tous.
+  static List<ResultsLevelFill> _shown(ResultsFilling filling) {
+    final graded = filling.levels.where((l) => l.classes > 0).toList();
+    return graded.isEmpty ? filling.levels : graded;
+  }
+
   String _scopeLabel(AppLocalizations l10n) {
     final path = widget.catalog.pathOf(widget.question);
     String? of(List<ResultsScopeItem> items, String? id) =>
@@ -303,7 +310,7 @@ class _ResultsFillingTabState extends State<ResultsFillingTab> {
   }
 
   Widget _legend(AppLocalizations l10n, ResultsFilling filling) {
-    final allOpen = filling.levels.every(_isOpen);
+    final allOpen = _shown(filling).every(_isOpen);
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.textMutedAa,
       fontWeight: FontWeight.w400,

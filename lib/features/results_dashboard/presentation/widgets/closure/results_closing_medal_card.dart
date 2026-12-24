@@ -89,7 +89,7 @@ class ResultsClosingMedalCard extends StatelessWidget {
           ),
         ),
         Text(
-          [student.classe, student.niveau].whereType<String>().join(' · '),
+          {student.classe, student.niveau}.whereType<String>().join(' · '),
           textAlign: align,
           style: AppTypography.bodySmall.copyWith(
             color: AppColors.textSecondary,

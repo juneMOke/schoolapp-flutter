@@ -205,9 +205,11 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
   static String _title(AppLocalizations l10n, ResultsClosureLine line) {
     final label = line.libelle;
     if (label == null) return l10n.rtbCloseCode(line.code ?? '');
-    return const {'PERIODE', 'ETAPE'}.contains(line.uniteCloture)
-        ? l10n.rdCloseThe(label)
-        : l10n.rtbClosureTitle(label);
+    return switch (line.uniteCloture) {
+      'PERIODE' => l10n.rdCloseThe(label),
+      'ETAPE' => l10n.rdCloseTheStage(label),
+      _ => l10n.rtbClosureTitle(label),
+    };
   }
 
   /// « Ce qui manque » d'une classe, sur l'étape à clore.

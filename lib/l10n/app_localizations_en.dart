@@ -35701,6 +35701,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String rdCloseTheStage(String stage) {
+    return 'Close $stage';
+  }
+
+  @override
   String get rdCloseSubtitle =>
       'For the head office only. Once closed, the period no longer changes: marks locked, ranks final, reports and honours list available.';
 
@@ -35990,10 +35995,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdMissing(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count missing marks',
+      other: '$countString missing marks',
       one: '1 missing mark',
       zero: 'no missing mark',
     );

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_min_width_scroll.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
@@ -270,6 +271,19 @@ void main() {
     expect(find.byType(CoteCourseList), findsOneWidget);
     expect(find.byType(CoteCourseBar), findsWidgets);
     expect(find.byType(CoteCourseRowView), findsNWidgets(2));
+  });
+
+  testWidgets('deux notes par étape : la grille tient sans défiler de côté', (
+    tester,
+  ) async {
+    // 1112 : la largeur de contenu d'un poste 1440, menu ouvert.
+    await _pump(tester, size: const Size(1112, 900));
+
+    final scroll = tester.widget<EteeloMinWidthScroll>(
+      find.byType(EteeloMinWidthScroll),
+    );
+    final room = tester.getSize(find.byType(EteeloMinWidthScroll)).width;
+    expect(scroll.minWidth, lessThanOrEqualTo(room));
   });
 
   testWidgets('un élève à la fois : Entrée montre le suivant et y met le '

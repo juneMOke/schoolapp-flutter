@@ -39,23 +39,26 @@ class CoteCourseRowWidths {
 
   factory CoteCourseRowWidths.of(
     BuildContext context, {
+    required CoteCourseSheetData data,
     required double width,
     required bool reminder,
   }) {
     final scale = MediaQuery.textScalerOf(context).scale(1);
-    return CoteCourseRowWidths._(
+    CoteCourseRowWidths withState(double state) => CoteCourseRowWidths._(
       number: AppDimensions.coteCourseNumber * scale,
       input: AppDimensions.coteCourseCellWidth * scale,
       result: AppDimensions.coteCourseResult * scale,
       statuts: AppDimensions.coteCourseStatuts * scale,
-      state:
-          (width >= AppDimensions.coteCourseStateWideMin * scale
-              ? AppDimensions.coteCourseStateWide
-              : AppDimensions.coteCourseStatus) *
-          scale,
+      state: state * scale,
       reminder: reminder ? AppDimensions.coteCourseReminder * scale : 0,
       stickyHeight: AppDimensions.coteBarHeight * scale,
     );
+    // Avec deux notes par étape, l'état large pousserait la grille hors cadre.
+    final wide = withState(AppDimensions.coteCourseStateWide);
+    return width >= AppDimensions.coteCourseStateWideMin * scale &&
+            wide.minWidth(data) <= width
+        ? wide
+        : withState(AppDimensions.coteCourseStatus);
   }
 
   /// En deçà, la grille défile de côté.

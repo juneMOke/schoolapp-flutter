@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/components/results/banner/results_banner_controls.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -54,7 +55,9 @@ class CoteClosedBanner extends StatelessWidget {
       icon: Icons.arrow_forward_rounded,
       iconAtEnd: true,
       label: l10n.coteClosedBannerAction,
-      onPressed: () => context.go(AppRoutesNames.resultatsTableau),
+      onPressed: () => context.go(
+        AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsTableauId),
+      ),
     );
     return Semantics(
       liveRegion: true,

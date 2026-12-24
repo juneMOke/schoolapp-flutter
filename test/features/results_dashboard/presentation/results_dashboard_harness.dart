@@ -1,6 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_school.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -145,6 +146,13 @@ class ResultsDashboardHarness {
         size: any(named: 'size'),
       ),
     ).thenAnswer((_) async => Right(studentsPage()));
+    when(() => repository.courses(any(), any())).thenAnswer(
+      (_) async => const Right([
+        ResultsCourseAverage(brancheId: 'b1', libelle: 'Latin', moyenne: 41),
+        ResultsCourseAverage(brancheId: 'b2', libelle: 'Vide'),
+        ResultsCourseAverage(brancheId: 'b3', libelle: 'Chimie', moyenne: 48),
+      ]),
+    );
     when(
       () => repository.leaders(any(), any()),
     ).thenAnswer((_) async => Right(schoolLeaders()));

@@ -89,7 +89,7 @@ class _BulletinsBodyState extends State<BulletinsBody> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (context.read<BulletinsCubit>().state.classroomId != null) return;
-      widget.gestures.classroom(catalog.classrooms.first.id);
+      widget.gestures.classroom(catalog.firstClassroom()!.id);
     });
   }
 
