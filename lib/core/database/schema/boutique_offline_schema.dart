@@ -42,7 +42,12 @@ const TableSchema refBoutiqueArticlesTable = TableSchema(
       pricing_mode TEXT NOT NULL,
       unit_price_in_cents INTEGER,
       currency TEXT NOT NULL,
-      updated_at INTEGER NOT NULL DEFAULT 0
+      updated_at INTEGER NOT NULL DEFAULT 0,
+      product_id TEXT,
+      active INTEGER NOT NULL DEFAULT 1,
+      stock_tracked INTEGER NOT NULL DEFAULT 0,
+      size_scheme TEXT NOT NULL DEFAULT 'NONE',
+      alert_threshold INTEGER NOT NULL DEFAULT 5
     )
   ''',
   createIndexSql: [
@@ -124,7 +129,11 @@ const TableSchema boutiqueSalesTable = TableSchema(
       synced_at INTEGER,
       server_updated_at TEXT,
       updated_at INTEGER NOT NULL DEFAULT 0,
-      ticket_printed_at INTEGER
+      ticket_printed_at INTEGER,
+      cancelled_at TEXT,
+      cancelled_by_name TEXT,
+      cancellation_reason_code TEXT,
+      cancellation_note TEXT
     )
   ''',
   createIndexSql: [
@@ -151,6 +160,9 @@ const TableSchema boutiqueSalesTable = TableSchema(
 /// **jamais zéro** : `null` dit « le catalogue ne disait plus rien » (grille
 /// rééditée, devise changée, bénéficiaire réinscrit ailleurs), zéro dirait
 /// « il disait gratuit ».
+///
+/// `delivered_quantity` : ce qui est remis à ce jour. `NULL` = tout, la règle
+/// des ventes d'avant la v2.
 const TableSchema boutiqueSaleLinesTable = TableSchema(
   name: 'boutique_sale_lines',
   createTableSql: '''
@@ -169,7 +181,8 @@ const TableSchema boutiqueSaleLinesTable = TableSchema(
       line_total_in_cents INTEGER NOT NULL,
       currency TEXT NOT NULL,
       catalog_price_in_cents INTEGER,
-      position INTEGER NOT NULL DEFAULT 0
+      position INTEGER NOT NULL DEFAULT 0,
+      delivered_quantity INTEGER
     )
   ''',
   createIndexSql: [
@@ -215,7 +228,8 @@ const TableSchema boutiqueSaleTendersTable = TableSchema(
       amount_in_cents INTEGER NOT NULL,
       currency TEXT NOT NULL,
       rate_micros INTEGER NOT NULL DEFAULT 1000000,
-      pivot_currency TEXT NOT NULL
+      pivot_currency TEXT NOT NULL,
+      rounding_in_cents INTEGER NOT NULL DEFAULT 0
     )
   ''',
   createIndexSql: [
@@ -224,6 +238,95 @@ const TableSchema boutiqueSaleTendersTable = TableSchema(
   ],
 );
 
+/// `boutique_stock_levels` — le stock servi par le serveur, par produit et
+/// taille (Boutique v2, contrat §2).
+///
+/// Rattaché au PRODUIT, pas à l'article : le stock suit d'une année à l'autre.
+/// `size` vaut `''` sans taille, car une clé primaire SQLite tient deux `NULL`
+/// pour différents. Ce qui attend dans la file ne s'écrit jamais ici : la
+/// lecture le rejoue par-dessus.
+const TableSchema boutiqueStockLevelsTable = TableSchema(
+  name: 'boutique_stock_levels',
+  createTableSql: '''
+    CREATE TABLE boutique_stock_levels (
+      school_id TEXT NOT NULL,
+      product_id TEXT NOT NULL,
+      size TEXT NOT NULL DEFAULT '',
+      on_hand INTEGER NOT NULL DEFAULT 0,
+      reserved INTEGER NOT NULL DEFAULT 0,
+      overdrawn INTEGER NOT NULL DEFAULT 0,
+      opened INTEGER NOT NULL DEFAULT 0,
+      counted_at TEXT,
+      version INTEGER NOT NULL DEFAULT 0,
+      updated_at INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (school_id, product_id, size)
+    )
+  ''',
+);
+
+/// `boutique_stock_gestures` — réceptions et comptages saisis sur ce poste.
+///
+/// `sizes_json` : `[{size, quantity | expected, counted}]`, lu et écrit d'un
+/// bloc. Un geste refusé reste ici avec sa raison.
+const TableSchema boutiqueStockGesturesTable = TableSchema(
+  name: 'boutique_stock_gestures',
+  createTableSql: '''
+    CREATE TABLE boutique_stock_gestures (
+      id TEXT PRIMARY KEY,
+      school_id TEXT NOT NULL,
+      product_id TEXT NOT NULL,
+      article_id TEXT NOT NULL,
+      article_label TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      supplier TEXT,
+      reason_code TEXT,
+      recorded_at TEXT NOT NULL,
+      author_name TEXT,
+      sizes_json TEXT NOT NULL,
+      sync_status TEXT NOT NULL DEFAULT 'PENDING_SYNC',
+      sync_error TEXT,
+      created_at INTEGER NOT NULL
+    )
+  ''',
+  createIndexSql: [
+    'CREATE INDEX idx_boutique_stock_gestures_sync '
+        'ON boutique_stock_gestures(school_id, sync_status)',
+  ],
+);
+
+/// `boutique_sale_deliveries` — les remises faites après la vente, une ligne
+/// par article remis.
+const TableSchema boutiqueSaleDeliveriesTable = TableSchema(
+  name: 'boutique_sale_deliveries',
+  createTableSql: '''
+    CREATE TABLE boutique_sale_deliveries (
+      id TEXT PRIMARY KEY,
+      school_id TEXT NOT NULL,
+      sale_id TEXT NOT NULL,
+      line_id TEXT NOT NULL,
+      quantity INTEGER NOT NULL,
+      delivered_at TEXT NOT NULL,
+      delivered_by_name TEXT,
+      sync_status TEXT NOT NULL DEFAULT 'PENDING_SYNC',
+      sync_error TEXT,
+      created_at INTEGER NOT NULL
+    )
+  ''',
+  createIndexSql: [
+    'CREATE INDEX idx_boutique_sale_deliveries_sale '
+        'ON boutique_sale_deliveries(sale_id)',
+    'CREATE INDEX idx_boutique_sale_deliveries_sync '
+        'ON boutique_sale_deliveries(school_id, sync_status)',
+  ],
+);
+
+/// Les tables neuves de la Boutique v2 (palier v210).
+const List<TableSchema> boutiqueV2Tables = [
+  boutiqueStockLevelsTable,
+  boutiqueStockGesturesTable,
+  boutiqueSaleDeliveriesTable,
+];
+
 /// Tables de la caisse boutique.
 const List<TableSchema> boutiqueOfflineTables = [
   refBoutiqueArticlesTable,
@@ -231,4 +334,5 @@ const List<TableSchema> boutiqueOfflineTables = [
   boutiqueSalesTable,
   boutiqueSaleLinesTable,
   boutiqueSaleTendersTable,
+  ...boutiqueV2Tables,
 ];

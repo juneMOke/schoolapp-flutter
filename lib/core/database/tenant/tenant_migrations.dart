@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recovery_follow_up_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
@@ -383,6 +384,58 @@ Future<void> migrateTenantDatabase(
   }
   if (upTo(209)) {
     await _resultatsV2ReglesCommunes(db);
+  }
+  if (upTo(210)) {
+    await _boutiqueV2(db);
+  }
+}
+
+/// v210 — Boutique v2 (contrat `BOUTIQUE_V2_CONTRAT_BACK`) : le stock par
+/// produit et taille, les gestes de stock et les remises du poste, et ce que
+/// l'article, la vente, la ligne et le perçu portent de plus.
+///
+/// Le référentiel et les ventes oublient leur curseur : ils se re-tirent en
+/// entier, et les champs neufs arrivent sur les lignes déjà connues.
+Future<void> _boutiqueV2(DatabaseExecutor db) async {
+  await _createTables(db, boutiqueV2Tables);
+  const articles = 'ref_boutique_articles';
+  await _addColumnIfTable(db, articles, 'product_id');
+  for (final (column, type) in const [
+    ('active', 'INTEGER NOT NULL DEFAULT 1'),
+    ('stock_tracked', 'INTEGER NOT NULL DEFAULT 0'),
+    ('size_scheme', "TEXT NOT NULL DEFAULT 'NONE'"),
+    ('alert_threshold', 'INTEGER NOT NULL DEFAULT 5'),
+  ]) {
+    await _addColumnIfTable(db, articles, column, type: type);
+  }
+  for (final column in const [
+    'cancelled_at',
+    'cancelled_by_name',
+    'cancellation_reason_code',
+    'cancellation_note',
+  ]) {
+    await _addColumnIfTable(db, 'boutique_sales', column);
+  }
+  await _addColumnIfTable(
+    db,
+    'boutique_sale_lines',
+    'delivered_quantity',
+    type: 'INTEGER',
+  );
+  await _addColumnIfTable(
+    db,
+    'boutique_sale_tenders',
+    'rounding_in_cents',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      "DELETE FROM sync_meta WHERE resource LIKE 'boutique_sales%' "
+      "OR resource LIKE 'enrollment_referential%'",
+    );
   }
 }
 

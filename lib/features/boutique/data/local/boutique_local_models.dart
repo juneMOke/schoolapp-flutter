@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/features/boutique/domain/entities/article_family.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/article_size.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_article.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/pricing_mode.dart';
 
@@ -18,6 +19,11 @@ class BoutiqueArticleLocalModel {
   final int? unitPriceInCents;
   final Map<String, int> levelPrices;
   final String currency;
+  final String? productId;
+  final bool active;
+  final bool stockTracked;
+  final String? sizeScheme;
+  final int alertThreshold;
 
   const BoutiqueArticleLocalModel({
     required this.id,
@@ -29,6 +35,11 @@ class BoutiqueArticleLocalModel {
     this.unitPriceInCents,
     this.levelPrices = const {},
     required this.currency,
+    this.productId,
+    this.active = true,
+    this.stockTracked = false,
+    this.sizeScheme,
+    this.alertThreshold = BoutiqueArticle.defaultAlertThreshold,
   });
 
   Map<String, Object?> toMap({required String schoolId}) => {
@@ -41,6 +52,11 @@ class BoutiqueArticleLocalModel {
     'pricing_mode': pricingMode,
     'unit_price_in_cents': unitPriceInCents,
     'currency': currency,
+    'product_id': productId,
+    'active': active ? 1 : 0,
+    'stock_tracked': stockTracked ? 1 : 0,
+    'size_scheme': sizeScheme ?? SizeScheme.none.wire,
+    'alert_threshold': alertThreshold,
     'updated_at': DateTime.now().millisecondsSinceEpoch,
   };
 
@@ -57,6 +73,13 @@ class BoutiqueArticleLocalModel {
     unitPriceInCents: (map['unit_price_in_cents'] as num?)?.toInt(),
     levelPrices: levelPrices,
     currency: map['currency'] as String,
+    productId: map['product_id'] as String?,
+    active: (map['active'] as num?) != 0,
+    stockTracked: (map['stock_tracked'] as num?) == 1,
+    sizeScheme: map['size_scheme'] as String?,
+    alertThreshold:
+        (map['alert_threshold'] as num?)?.toInt() ??
+        BoutiqueArticle.defaultAlertThreshold,
   );
 
   /// Vers le domaine — **dans le repository**, jamais dans un BLoC.
@@ -76,5 +99,10 @@ class BoutiqueArticleLocalModel {
     unitPriceInCents: unitPriceInCents,
     levelPrices: levelPrices,
     currency: currency,
+    productId: productId,
+    active: active,
+    stockTracked: stockTracked,
+    sizeScheme: SizeScheme.fromWire(sizeScheme),
+    alertThreshold: alertThreshold,
   );
 }

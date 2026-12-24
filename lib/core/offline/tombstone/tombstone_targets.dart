@@ -280,6 +280,7 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
     children: {
       'boutique_sale_lines': 'sale_id',
       'boutique_sale_tenders': 'sale_id',
+      'boutique_sale_deliveries': 'sale_id',
     },
   ),
 

@@ -13,6 +13,7 @@ import 'package:school_app_flutter/core/offline/sync_engine.dart'
     show Clock, systemClock;
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_local_models.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/boutique_article.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_reconciliation_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_referential_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_seed_dao.dart';
@@ -873,6 +874,12 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
                 price.schoolLevelId: price.priceInCents,
             },
             currency: article.currency,
+            productId: article.productId,
+            active: article.active,
+            stockTracked: article.stockTracked,
+            sizeScheme: article.sizeScheme,
+            alertThreshold:
+                article.alertThreshold ?? BoutiqueArticle.defaultAlertThreshold,
           ),
     ];
     final yearIds = <String>{

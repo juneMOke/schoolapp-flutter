@@ -73,6 +73,11 @@ class BoutiqueSaleDeltaDto {
 
   final String serverUpdatedAt;
 
+  final String? cancelledAt;
+  final String? cancelledByName;
+  final String? cancellationReasonCode;
+  final String? cancellationNote;
+
   const BoutiqueSaleDeltaDto({
     required this.id,
     required this.academicYearId,
@@ -92,6 +97,10 @@ class BoutiqueSaleDeltaDto {
     this.lines = const [],
     this.tenders = const [],
     required this.serverUpdatedAt,
+    this.cancelledAt,
+    this.cancelledByName,
+    this.cancellationReasonCode,
+    this.cancellationNote,
   });
 
   factory BoutiqueSaleDeltaDto.fromJson(Map<String, dynamic> j) =>
@@ -131,6 +140,10 @@ class BoutiqueSaleDeltaDto {
               BoutiqueSaleTenderDeltaDto.fromJson(tender),
         ],
         serverUpdatedAt: j['serverUpdatedAt'] as String,
+        cancelledAt: j['cancelledAt'] as String?,
+        cancelledByName: j['cancelledByName'] as String?,
+        cancellationReasonCode: j['cancellationReasonCode'] as String?,
+        cancellationNote: j['cancellationNote'] as String?,
       );
 }
 
@@ -156,12 +169,15 @@ class BoutiqueSaleTenderDeltaDto {
   /// La devise du **catalogue** que cette entrée règle. `null` vaut [currency].
   final String? pivotCurrency;
 
+  final int roundingInCents;
+
   const BoutiqueSaleTenderDeltaDto({
     required this.id,
     required this.amountInCents,
     required this.currency,
     this.rate,
     this.pivotCurrency,
+    this.roundingInCents = 0,
   });
 
   /// Lecture **tolérante** : un poste qui refuserait une ligne d'encaissement
@@ -174,6 +190,7 @@ class BoutiqueSaleTenderDeltaDto {
         currency: (j['currency'] as String?) ?? '',
         rate: (j['rate'] as num?)?.toDouble(),
         pivotCurrency: j['pivotCurrency'] as String?,
+        roundingInCents: (j['roundingInCents'] as num?)?.toInt() ?? 0,
       );
 
   /// Le taux en micro-unités, tel que la base le porte. Un taux absent, nul ou
@@ -200,6 +217,9 @@ class BoutiqueSaleLineDeltaDto {
   /// La devise de CETTE ligne, telle que la caisse l'a encaissée.
   final String currency;
 
+  /// `null` : serveur d'avant la v2, la ligne est réputée remise.
+  final int? deliveredQuantity;
+
   const BoutiqueSaleLineDeltaDto({
     required this.id,
     required this.articleId,
@@ -211,6 +231,7 @@ class BoutiqueSaleLineDeltaDto {
     required this.unitPriceInCents,
     required this.lineTotalInCents,
     required this.currency,
+    this.deliveredQuantity,
   });
 
   factory BoutiqueSaleLineDeltaDto.fromJson(Map<String, dynamic> j) =>
@@ -225,6 +246,7 @@ class BoutiqueSaleLineDeltaDto {
         unitPriceInCents: (j['unitPriceInCents'] as num).toInt(),
         lineTotalInCents: (j['lineTotalInCents'] as num).toInt(),
         currency: (j['currency'] as String?) ?? '',
+        deliveredQuantity: (j['deliveredQuantity'] as num?)?.toInt(),
       );
 }
 

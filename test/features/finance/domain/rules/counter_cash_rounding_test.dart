@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:school_app_flutter/features/finance/domain/rules/counter_cash_rounding.dart';
+import 'package:school_app_flutter/core/money/counter_cash_rounding.dart';
 
 int fc(int francs) => francs * 100;
 

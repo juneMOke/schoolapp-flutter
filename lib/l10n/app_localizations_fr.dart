@@ -7904,6 +7904,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncAggregatePayment => 'Paiement';
 
   @override
+  String get syncAggregateBoutiqueSale => 'Vente boutique';
+
+  @override
+  String get syncAggregateBoutiqueDelivery => 'Remise d\'articles';
+
+  @override
+  String get syncAggregateBoutiqueStock => 'Mouvement de stock';
+
+  @override
   String get syncAggregateSaleReceipt => 'Reçu de vente';
 
   @override

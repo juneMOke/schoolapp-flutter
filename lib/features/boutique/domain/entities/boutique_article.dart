@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/article_family.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/article_size.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/pricing_mode.dart';
 
 /// Un article vendable du catalogue de l'école, tel que la caisse le connaît
@@ -36,6 +37,19 @@ class BoutiqueArticle extends Equatable {
 
   final String currency;
 
+  /// L'identité stable d'une année à l'autre : le stock s'y rattache. `null`
+  /// tant qu'un serveur d'avant la v2 ne l'a pas servie.
+  final String? productId;
+
+  /// Faux : l'article est retiré de la vente.
+  final bool active;
+
+  final bool stockTracked;
+  final SizeScheme sizeScheme;
+
+  /// Stock bas quand le disponible est à ce seuil ou en dessous.
+  final int alertThreshold;
+
   const BoutiqueArticle({
     required this.id,
     required this.academicYearId,
@@ -46,7 +60,18 @@ class BoutiqueArticle extends Equatable {
     this.unitPriceInCents,
     this.levelPrices = const {},
     required this.currency,
+    this.productId,
+    this.active = true,
+    this.stockTracked = false,
+    this.sizeScheme = SizeScheme.none,
+    this.alertThreshold = defaultAlertThreshold,
   });
+
+  static const int defaultAlertThreshold = 5;
+
+  /// La clé de stock de l'article : le produit, à défaut l'article lui-même
+  /// (la reprise du serveur pose `productId = id`).
+  String get stockProductId => productId ?? id;
 
   /// Vrai si la vente doit désigner un niveau — par un bénéficiaire, dont le
   /// niveau se déduit, ou par un niveau choisi au guichet.
@@ -95,5 +120,10 @@ class BoutiqueArticle extends Equatable {
     unitPriceInCents,
     levelPrices,
     currency,
+    productId,
+    active,
+    stockTracked,
+    sizeScheme,
+    alertThreshold,
   ];
 }

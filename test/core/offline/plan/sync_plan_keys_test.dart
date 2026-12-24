@@ -112,6 +112,7 @@ const List<String> _kDeclaredPlanKeys = [
   SyncPlanKeys.financeRecoveryMarks,
   SyncPlanKeys.financePaymentPromises,
   SyncPlanKeys.financeRefundDues,
+  SyncPlanKeys.boutiqueStockLevels,
 ];
 
 /// Les douze ressources dont la clé de curseur réelle porte un suffixe.
@@ -172,6 +173,8 @@ const Set<String> _kSuffixedCursorResources = {
   'payment_promises',
   // Finances v2 : `refund_dues@<schoolId>`.
   'refund_dues',
+  // Boutique v2 : `boutique_stock_levels@<schoolId>`.
+  'boutique_stock_levels',
 };
 
 void main() {
@@ -298,38 +301,36 @@ void main() {
 
   // ── Le compte : vingt et une clés, vingt-deux ressources ──────────────────
 
-  test(
-    'cinquante-trois clés de plan pour cinquante-quatre ressources de handler',
-    () {
-      // Vingt et une depuis le registre des disparitions (V121), second flux de
-      // socle : sans lui, une base locale garde indéfiniment ce que le serveur a
-      // retiré. Vingt-deux avec le registre des dépenses (`expense.expenses`).
-      // Vingt-cinq avec les trois flux du fichier du personnel (`hr.*`),
-      // vingt-sept avec les deux du Pointage, trente-deux avec les cinq de la
-      // Paie, trente-trois avec les clôtures de mois de l'appel, trente-quatre
-      // avec la photo de l'élève, trente-cinq avec les chapitres du programme,
-      // trente-six avec la désactivation des élèves, trente-sept avec le journal
-      // de classe, trente-huit avec les justifications des parents, trente-neuf
-      // avec la priorité des arriérés (Paie v2), quarante avec les cotes saisies,
-      // quarante et une avec les clôtures de caisse (Trésorerie), quarante-quatre
-      // avec les trois flux du calendrier scolaire, quarante-cinq avec les
-      // grilles horaires, quarante-huit avec le programme, les en-têtes et les
-      // cases de l'emploi du temps par classe, cinquante et une avec les
-      // marques « à renvoyer » et les promesses de paiement (Recouvrement v3),
-      // cinquante-deux avec le journal du dossier (Dossier v2),
-      // cinquante-trois avec les remboursements à faire (Finances v2).
-      expect(kSyncPlanAliases.length, 53);
-      expect(registeredResources.length, 54);
+  test('cinquante-quatre clés de plan pour cinquante-cinq ressources de handler', () {
+    // Vingt et une depuis le registre des disparitions (V121), second flux de
+    // socle : sans lui, une base locale garde indéfiniment ce que le serveur a
+    // retiré. Vingt-deux avec le registre des dépenses (`expense.expenses`).
+    // Vingt-cinq avec les trois flux du fichier du personnel (`hr.*`),
+    // vingt-sept avec les deux du Pointage, trente-deux avec les cinq de la
+    // Paie, trente-trois avec les clôtures de mois de l'appel, trente-quatre
+    // avec la photo de l'élève, trente-cinq avec les chapitres du programme,
+    // trente-six avec la désactivation des élèves, trente-sept avec le journal
+    // de classe, trente-huit avec les justifications des parents, trente-neuf
+    // avec la priorité des arriérés (Paie v2), quarante avec les cotes saisies,
+    // quarante et une avec les clôtures de caisse (Trésorerie), quarante-quatre
+    // avec les trois flux du calendrier scolaire, quarante-cinq avec les
+    // grilles horaires, quarante-huit avec le programme, les en-têtes et les
+    // cases de l'emploi du temps par classe, cinquante et une avec les
+    // marques « à renvoyer » et les promesses de paiement (Recouvrement v3),
+    // cinquante-deux avec le journal du dossier (Dossier v2),
+    // cinquante-trois avec les remboursements à faire (Finances v2),
+    // cinquante-quatre avec le stock de la boutique (Boutique v2).
+    expect(kSyncPlanAliases.length, 54);
+    expect(registeredResources.length, 55);
 
-      final aliased = [
-        for (final resources in kSyncPlanAliases.values) ...resources,
-      ];
-      expect(aliased.length, 54);
-      // Vingt et une ressources aliasées ET autant de handlers : les deux
-      // ensembles coïncident donc exactement (F-I1a + F-I1b + ce compte).
-      expect(aliased.toSet(), registeredResources.toSet());
-    },
-  );
+    final aliased = [
+      for (final resources in kSyncPlanAliases.values) ...resources,
+    ];
+    expect(aliased.length, 55);
+    // Vingt et une ressources aliasées ET autant de handlers : les deux
+    // ensembles coïncident donc exactement (F-I1a + F-I1b + ce compte).
+    expect(aliased.toSet(), registeredResources.toSet());
+  });
 
   test('la seule clé qui porte deux ressources est enrollment.snapshots', () {
     final multi = {
@@ -343,12 +344,12 @@ void main() {
   });
 
   test(
-    'les cinquante-trois constantes déclarées sont exactement les clés de la table',
+    'les cinquante-quatre constantes déclarées sont exactement les clés de la table',
     () {
-      expect(_kDeclaredPlanKeys.length, 53);
+      expect(_kDeclaredPlanKeys.length, 54);
       expect(
         _kDeclaredPlanKeys.toSet().length,
-        53,
+        54,
         reason: 'deux constantes de SyncPlanKeys portent la même chaîne',
       );
       expect(_kDeclaredPlanKeys.toSet(), kSyncPlanAliases.keys.toSet());

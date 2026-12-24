@@ -1262,7 +1262,12 @@ class AppConstants {
   // v209 (2026-12-23) : Résultats v2, règles communes — statut et confirmation
   // d'une cote (`cote_saisie`, `ref_cote_cours`), `ref_cours.sans_examen` ; les
   // flux des cours et des cotes sont relus une fois. Palier d'école.
-  static const int offlineDbSchemaVersion = 209;
+  // v210 (2026-12-24) : Boutique v2 — `boutique_stock_levels`,
+  // `boutique_stock_gestures`, `boutique_sale_deliveries` ; stock, tailles et
+  // retrait sur l'article, annulation sur la vente, remis sur la ligne,
+  // arrondi sur le perçu. Le référentiel et les ventes se re-tirent en entier.
+  // Palier d'école.
+  static const int offlineDbSchemaVersion = 210;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1486,6 +1491,15 @@ class AppConstants {
   /// `boutiqueArticles` de [syncReferentialEndpoint], caviardée par
   /// `boutique.catalog.read`.
   static const String syncBoutiqueSalesEndpoint = '/api/v1/sync/boutique/sales';
+
+  /// Boutique v2 (contrat §3) : le stock descendu par produit et taille, les
+  /// remises et les gestes de stock montés par lots, un résultat chacun.
+  static const String syncBoutiqueStockLevelsEndpoint =
+      '/api/v1/sync/boutique/stock-levels';
+  static const String syncBoutiqueDeliveriesEndpoint =
+      '/api/v1/sync/boutique/deliveries';
+  static const String syncBoutiqueStockGesturesEndpoint =
+      '/api/v1/sync/boutique/stock-gestures';
 
   /// Réclame (ou réimprime) le reçu de vente scellé — rend les **octets** du
   /// PDF et pose l'en-tête `X-Document-Id`.

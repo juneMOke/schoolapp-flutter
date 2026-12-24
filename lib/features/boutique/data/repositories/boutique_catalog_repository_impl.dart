@@ -51,7 +51,12 @@ class BoutiqueCatalogRepositoryImpl implements BoutiqueCatalogRepository {
       );
       return Right(
         BoutiqueCatalog(
-          articles: [for (final row in rows) row.toEntity()],
+          // Le référentiel v2 descend aussi les articles retirés de la vente :
+          // la caisse ne les propose pas.
+          articles: [
+            for (final row in rows)
+              if (row.active) row.toEntity(),
+          ],
           withheld: false,
         ),
       );

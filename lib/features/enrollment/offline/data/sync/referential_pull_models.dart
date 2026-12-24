@@ -498,9 +498,14 @@ class ReferentialYearBundleDto {
         feeTariffs: j['feeTariffs'] == null
             ? null
             : pullList(j['feeTariffs'], RefFeeTariffDto.fromJson),
-        boutiqueArticles: j['boutiqueArticles'] == null
-            ? null
-            : pullList(j['boutiqueArticles'], RefBoutiqueArticleDto.fromJson),
+        // `boutiqueCatalog` (Boutique v2) porte le stock, les tailles et les
+        // articles retirés ; un serveur d'avant ne sert que `boutiqueArticles`.
+        // Les deux absents ou `null` : section non communiquée.
+        boutiqueArticles: switch (j['boutiqueCatalog'] ??
+            j['boutiqueArticles']) {
+          null => null,
+          final raw => pullList(raw, RefBoutiqueArticleDto.fromJson),
+        },
         feeItems: j['feeItems'] == null
             ? null
             : pullList(j['feeItems'], RefFeeItemDto.fromJson),
@@ -536,6 +541,13 @@ class RefBoutiqueArticleDto {
 
   final String currency;
 
+  /// Les champs de la Boutique v2, absents de `boutiqueArticles`.
+  final String? productId;
+  final bool active;
+  final bool stockTracked;
+  final String? sizeScheme;
+  final int? alertThreshold;
+
   const RefBoutiqueArticleDto({
     required this.id,
     required this.academicYearId,
@@ -546,6 +558,11 @@ class RefBoutiqueArticleDto {
     this.unitPriceInCents,
     this.levelPrices = const [],
     required this.currency,
+    this.productId,
+    this.active = true,
+    this.stockTracked = false,
+    this.sizeScheme,
+    this.alertThreshold,
   });
 
   factory RefBoutiqueArticleDto.fromJson(Map<String, dynamic> j) =>
@@ -562,6 +579,11 @@ class RefBoutiqueArticleDto {
           RefBoutiqueLevelPriceDto.fromJson,
         ),
         currency: (j['currency'] as String?) ?? 'USD',
+        productId: j['productId'] as String?,
+        active: j['active'] != false,
+        stockTracked: j['stockTracked'] == true,
+        sizeScheme: j['sizeScheme'] as String?,
+        alertThreshold: (j['alertThreshold'] as num?)?.toInt(),
       );
 }
 

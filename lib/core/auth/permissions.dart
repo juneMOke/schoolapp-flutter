@@ -101,6 +101,13 @@ enum Perm {
   boutiqueSaleRead('boutique.sale.read'),
   boutiqueSaleWrite('boutique.sale.write'),
 
+  /// Réception, et inventaire conforme (Boutique v2).
+  boutiqueStockWrite('boutique.stock.write'),
+
+  /// Inventaire avec écart, et comptage de départ : la direction.
+  boutiqueStockAdjust('boutique.stock.adjust'),
+  boutiqueSaleCancel('boutique.sale.cancel'),
+
   // ── Dépenses ──────────────────────────────────────────────────────────────
   // Le registre des frais de fonctionnement. Retirer n'est pas saisir : une
   // école peut confier la saisie sans confier le retrait — même frontière que

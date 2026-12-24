@@ -1,6 +1,6 @@
 import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
-import 'package:school_app_flutter/features/finance/domain/rules/counter_cash_rounding.dart';
+import 'package:school_app_flutter/core/money/counter_cash_rounding.dart';
 
 /// Un frais en dollars réglé en francs (cas A et A bis).
 class FrancsForDollars {

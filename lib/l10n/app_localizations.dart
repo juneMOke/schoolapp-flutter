@@ -12396,6 +12396,24 @@ abstract class AppLocalizations {
   /// **'Payment'**
   String get syncAggregatePayment;
 
+  /// No description provided for @syncAggregateBoutiqueSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop sale'**
+  String get syncAggregateBoutiqueSale;
+
+  /// No description provided for @syncAggregateBoutiqueDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Item handover'**
+  String get syncAggregateBoutiqueDelivery;
+
+  /// No description provided for @syncAggregateBoutiqueStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock movement'**
+  String get syncAggregateBoutiqueStock;
+
   /// No description provided for @syncAggregateSaleReceipt.
   ///
   /// In en, this message translates to:

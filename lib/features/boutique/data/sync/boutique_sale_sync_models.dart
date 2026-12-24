@@ -8,7 +8,9 @@
 /// `INCONSISTENT_TOTAL` — sur une vente déjà encaissée.
 library;
 
+import 'package:school_app_flutter/core/helpers/json_fields.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
+import 'package:school_app_flutter/features/boutique/data/sync/boutique_stock_sync_models.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/documents/domain/receipt_emission_day.dart';
 import 'package:school_app_flutter/features/documents/domain/receipt_verification_url.dart';
@@ -67,6 +69,33 @@ class BoutiqueSaleInput {
   /// Clampée sur l'horloge serveur, et jamais un curseur de synchro.
   final String soldAt;
 
+  /// `2` : la vente porte ses lignes identifiées, ses remises et ses arrondis
+  /// (Boutique v2, contrat §3.1). `null` : vente figée par une version d'avant,
+  /// envoyée selon les règles v1.
+  final int? saleContract;
+
+  /// L'heure de CET envoi : le serveur en déduit l'heure de la vente malgré
+  /// une horloge décalée. Posée à chaque tentative, jamais figée.
+  final String? sentAt;
+
+  static const int contractV2 = 2;
+
+  bool get isV2 => (saleContract ?? 0) >= contractV2;
+
+  BoutiqueSaleInput withSentAt(String value) => BoutiqueSaleInput(
+    id: id,
+    academicYearId: academicYearId,
+    payerLastName: payerLastName,
+    payerFirstName: payerFirstName,
+    payerMiddleName: payerMiddleName,
+    payerPhoneNumber: payerPhoneNumber,
+    amounts: amounts,
+    tenders: tenders,
+    soldAt: soldAt,
+    saleContract: saleContract,
+    sentAt: value,
+  );
+
   const BoutiqueSaleInput({
     required this.id,
     required this.academicYearId,
@@ -77,6 +106,8 @@ class BoutiqueSaleInput {
     required this.amounts,
     this.tenders = const [],
     required this.soldAt,
+    this.saleContract,
+    this.sentAt,
   });
 
   /// ⚠️ **Aucun `payerName` sur le fil** : le nom composé est *dérivé serveur*
@@ -117,9 +148,12 @@ class BoutiqueSaleInput {
             // micro-unités sont une convention LOCALE, elles ne voyagent pas.
             'rate': tender.rateMicros / ExchangeRate.scale,
             'pivotCurrency': tender.pivotCurrency,
+            if (isV2) 'roundingInCents': tender.roundingInCents,
           },
       ],
     'soldAt': soldAt,
+    'saleContract': ?saleContract,
+    'sentAt': ?sentAt,
   };
 
   factory BoutiqueSaleInput.fromJson(Map<String, dynamic> j) =>
@@ -133,6 +167,8 @@ class BoutiqueSaleInput {
         amounts: _amountsOf(j),
         tenders: _tendersOf(j),
         soldAt: j['soldAt'] as String,
+        saleContract: (j['saleContract'] as num?)?.toInt(),
+        sentAt: j['sentAt'] as String?,
       );
 
   /// Relit les lignes d'encaissement, **sans jamais échouer**.
@@ -159,6 +195,7 @@ class BoutiqueSaleInput {
                 (entry['pivotCurrency'] as String?) ??
                 (entry['currency'] as String?) ??
                 '',
+            roundingInCents: (entry['roundingInCents'] as num?)?.toInt() ?? 0,
           ),
     ];
   }
@@ -189,6 +226,11 @@ class BoutiqueSaleInput {
 
 /// Une ligne du panier.
 class BoutiqueSaleLineInput {
+  /// Donné par la tablette en v2 : les remises ultérieures visent la ligne.
+  final String? id;
+
+  final int? deliveredQuantity;
+
   final String articleId;
 
   /// L'enfant, ou `null` en walk-in.
@@ -227,6 +269,8 @@ class BoutiqueSaleLineInput {
   final String currency;
 
   const BoutiqueSaleLineInput({
+    this.id,
+    this.deliveredQuantity,
     required this.articleId,
     this.beneficiaryStudentId,
     this.schoolLevelId,
@@ -246,10 +290,14 @@ class BoutiqueSaleLineInput {
     'unitPriceInCents': unitPriceInCents,
     'lineTotalInCents': lineTotalInCents,
     'currency': currency,
+    'id': ?id,
+    'deliveredQuantity': ?deliveredQuantity,
   };
 
   factory BoutiqueSaleLineInput.fromJson(Map<String, dynamic> j) =>
       BoutiqueSaleLineInput(
+        id: j['id'] as String?,
+        deliveredQuantity: (j['deliveredQuantity'] as num?)?.toInt(),
         articleId: j['articleId'] as String,
         beneficiaryStudentId: j['beneficiaryStudentId'] as String?,
         schoolLevelId: j['schoolLevelId'] as String?,
@@ -279,6 +327,15 @@ class BoutiqueSaleRequest {
     required this.lines,
     required this.authorId,
   });
+
+  /// Prête à partir : une vente v2 dit l'heure de cet envoi.
+  BoutiqueSaleRequest readyToSend(int nowMs) => sale.isV2
+      ? BoutiqueSaleRequest(
+          sale: sale.withSentAt(boutiqueWireInstant(nowMs)),
+          lines: lines,
+          authorId: authorId,
+        )
+      : this;
 
   Map<String, dynamic> toJson() => {
     'sale': sale.toJson(),
@@ -386,6 +443,15 @@ class BoutiqueSaleResponse {
 
   final List<PriceDivergenceSignal> divergences;
 
+  /// L'heure retenue par le serveur (v2).
+  final String? soldAt;
+
+  /// Ce que le serveur tient pour remis, par ligne (v2).
+  final Map<String, int> deliveredByLine;
+
+  /// Le stock des produits de la vente, après elle (v2).
+  final List<StockLevelDto> stockLevels;
+
   const BoutiqueSaleResponse({
     this.saleId,
     this.receiptDocumentId,
@@ -393,6 +459,9 @@ class BoutiqueSaleResponse {
     this.currency,
     this.documents = const [],
     this.divergences = const [],
+    this.soldAt,
+    this.deliveredByLine = const {},
+    this.stockLevels = const [],
   });
 
   /// Vrai si le serveur annonce un reçu scellé.
@@ -431,6 +500,23 @@ class BoutiqueSaleResponse {
           if (signal is Map<String, dynamic>)
             PriceDivergenceSignal.fromJson(signal),
       ],
+      soldAt: saleMap.instant('soldAt') ?? j.instant('soldAt'),
+      deliveredByLine: _deliveredOf(saleMap['lines'] ?? j['lines']),
+      stockLevels: StockLevelDto.listOf(
+        j['stockLevels'] ?? saleMap['stockLevels'],
+      ),
     );
+  }
+
+  static Map<String, int> _deliveredOf(Object? raw) {
+    if (raw is! List) return const {};
+    final delivered = <String, int>{};
+    for (final line in raw) {
+      if (line is! Map) continue;
+      final id = line.text('id');
+      final quantity = line.integer('deliveredQuantity');
+      if (id != null && quantity != null) delivered[id] = quantity;
+    }
+    return delivered;
   }
 }

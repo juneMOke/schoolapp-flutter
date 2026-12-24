@@ -115,6 +115,36 @@ const ModuleAccess kBoutiqueCollectAccess = ModuleAccess([
   Perm.editiqueWrite,
 ], requiresAll: true);
 
+/// Remettre un article déjà payé (`POST /sync/boutique/deliveries`). Aucune
+/// pièce n'est scellée : le droit de vendre suffit.
+const ModuleAccess kBoutiqueDeliverAccess = ModuleAccess([
+  Perm.boutiqueSaleWrite,
+]);
+
+/// Réceptionner, ou confirmer un inventaire sans écart.
+const ModuleAccess kBoutiqueStockWriteAccess = ModuleAccess([
+  Perm.boutiqueStockWrite,
+]);
+
+/// Inventaire avec écart et comptage de départ : même point d'entrée, avec le
+/// droit de corriger en plus. La direction seule : hors de
+/// [kGuardedWriteActions], comme [kBoutiqueSaleCancelAccess] et
+/// [kBoutiqueCatalogWriteAccess].
+const ModuleAccess kBoutiqueStockAdjustAccess = ModuleAccess([
+  Perm.boutiqueStockWrite,
+  Perm.boutiqueStockAdjust,
+], requiresAll: true);
+
+/// Annuler une vente du jour.
+const ModuleAccess kBoutiqueSaleCancelAccess = ModuleAccess([
+  Perm.boutiqueSaleCancel,
+]);
+
+/// Créer, modifier, tarifer ou retirer un article, et reprendre un catalogue.
+const ModuleAccess kBoutiqueCatalogWriteAccess = ModuleAccess([
+  Perm.boutiqueCatalogWrite,
+]);
+
 /// Enregistrer un appel — le geste de celui qui constate (`POST /sync/attendance`).
 const ModuleAccess kAttendanceRecordAccess = ModuleAccess([
   Perm.attendanceWrite,
@@ -335,6 +365,8 @@ const Map<String, ModuleAccess> kGuardedWriteActions = {
   'valider une inscription': kEnrollmentSubmitAccess,
   'encaisser un paiement': kPaymentCollectAccess,
   'encaisser une vente boutique': kBoutiqueCollectAccess,
+  'remettre un article payé': kBoutiqueDeliverAccess,
+  'réceptionner un article': kBoutiqueStockWriteAccess,
   'émettre une pièce': ModuleAccess([Perm.editiqueWrite]),
   'clôturer une étape (bulletins)': kBulletinsClotureAccess,
   'marquer un bulletin comme remis': kBulletinsRemiseAccess,

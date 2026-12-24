@@ -7864,6 +7864,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncAggregatePayment => 'Payment';
 
   @override
+  String get syncAggregateBoutiqueSale => 'Shop sale';
+
+  @override
+  String get syncAggregateBoutiqueDelivery => 'Item handover';
+
+  @override
+  String get syncAggregateBoutiqueStock => 'Stock movement';
+
+  @override
   String get syncAggregateSaleReceipt => 'Sale receipt';
 
   @override

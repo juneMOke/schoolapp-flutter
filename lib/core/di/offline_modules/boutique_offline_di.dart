@@ -1,3 +1,12 @@
+import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
+import 'package:school_app_flutter/features/boutique/data/repositories/boutique_stock_repository_impl.dart';
+import 'package:school_app_flutter/features/boutique/domain/repositories/boutique_stock_repository.dart';
+import 'package:school_app_flutter/features/boutique/domain/usecases/boutique_stock_use_cases.dart';
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/features/boutique/data/local/boutique_delivery_dao.dart';
+import 'package:school_app_flutter/features/boutique/data/local/boutique_stock_dao.dart';
+import 'package:school_app_flutter/features/boutique/data/sync/boutique_lot_outbox_handler.dart';
+import 'package:school_app_flutter/features/boutique/data/sync/boutique_stock_level_pull_handler.dart';
 import 'package:school_app_flutter/core/money/cash_register_lock.dart';
 import 'package:school_app_flutter/features/boutique/presentation/bloc/dashboard/boutique_beneficiaries_cubit.dart';
 import 'package:school_app_flutter/features/boutique/presentation/bloc/dashboard/boutique_dashboard_bloc.dart';
@@ -193,6 +202,7 @@ void registerBoutiqueOffline(GetIt getIt) {
   );
 
   _registerDashboard(getIt);
+  _registerStock(getIt);
 
   getIt.registerFactoryParam<BeneficiaryPickerCubit, String, void>(
     (academicYearId, _) => BeneficiaryPickerCubit(
@@ -252,6 +262,61 @@ void registerBoutiqueOffline(GetIt getIt) {
       currentUser: getIt<CurrentUserContext>(),
     ),
   );
+}
+
+/// Le stock et les remises (Boutique v2) : un flux qui descend, deux envois.
+void _registerStock(GetIt getIt) {
+  getIt.registerLazySingleton<BoutiqueStockDao>(
+    () => BoutiqueStockDao(getIt<Database>()),
+  );
+  getIt.registerLazySingleton<BoutiqueDeliveryDao>(
+    () => BoutiqueDeliveryDao(getIt<Database>()),
+  );
+  getIt.registerLazySingleton<BoutiqueStockRepository>(
+    () => BoutiqueStockRepositoryImpl(
+      stock: getIt<BoutiqueStockDao>(),
+      deliveries: getIt<BoutiqueDeliveryDao>(),
+      currentUser: getIt<CurrentUserContext>(),
+      ids: getIt<IdGenerator>(),
+      flush: () => getIt<SyncEngine>().flush(),
+    ),
+  );
+  getIt.registerFactory<GetBoutiqueStockUseCase>(
+    () => GetBoutiqueStockUseCase(getIt<BoutiqueStockRepository>()),
+  );
+  getIt.registerFactory<RecordStockGestureUseCase>(
+    () => RecordStockGestureUseCase(getIt<BoutiqueStockRepository>()),
+  );
+  getIt.registerFactory<DeliverSaleItemsUseCase>(
+    () => DeliverSaleItemsUseCase(getIt<BoutiqueStockRepository>()),
+  );
+  getIt<PullCoordinator>().registerHandler(
+    BoutiqueStockLevelPullHandler(
+      dio: getIt<Dio>(),
+      runner: KeysetPullRunner(getIt<SyncMetaDao>()),
+      dao: getIt<BoutiqueStockDao>(),
+      currentUser: getIt<CurrentUserContext>(),
+      extras: getIt<Map<String, dynamic>>(),
+    ),
+  );
+  final outbox = OutboxDao(getIt<Database>());
+  getIt<SyncEngine>()
+    ..registerHandler(
+      BoutiqueStockGestureOutboxHandler(
+        dao: getIt<BoutiqueStockDao>(),
+        dio: getIt<Dio>(),
+        outbox: outbox,
+        extras: getIt<Map<String, dynamic>>(),
+      ),
+    )
+    ..registerHandler(
+      BoutiqueDeliveryOutboxHandler(
+        dao: getIt<BoutiqueDeliveryDao>(),
+        dio: getIt<Dio>(),
+        outbox: outbox,
+        extras: getIt<Map<String, dynamic>>(),
+      ),
+    );
 }
 
 /// Le tableau de bord : chiffres **serveur** (avec photo hors ligne datée),
