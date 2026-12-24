@@ -140,7 +140,24 @@ class PosCubit extends Cubit<PosState> {
   void setQuantity(String key, int quantity) =>
       _setCart(state.cart.setQuantity(key, quantity));
 
-  void removeLine(String key) => _setCart(state.cart.removeLine(key));
+  /// La ligne sort de l'écran ; [removeLine] la retire une fois sortie.
+  bool startRemoving(String key) {
+    if (isClosed || state.collecting) return false;
+    emit(state.copyWith(leaving: {...state.leaving, key}));
+    return true;
+  }
+
+  void removeLine(String key) {
+    // La page a pu se fermer pendant la sortie.
+    if (isClosed) {
+      unawaited(
+        _store.write(state.cart.removeLine(key), academicYearId: _yearId),
+      );
+      return;
+    }
+    emit(state.copyWith(leaving: {...state.leaving}..remove(key)));
+    _setCart(state.cart.removeLine(key));
+  }
 
   void assignStudent(String key, CartBeneficiary student) =>
       _setCart(state.cart.setBeneficiary(key, student));
@@ -175,7 +192,12 @@ class PosCubit extends Cubit<PosState> {
   Future<void> collect({String? cashierName}) async {
     final checkout = state.checkout;
     final due = checkout.due;
-    if (state.collecting || due == null || !checkout.canCollect) return;
+    if (state.collecting ||
+        state.leaving.isNotEmpty ||
+        due == null ||
+        !checkout.canCollect) {
+      return;
+    }
     emit(state.copyWith(collecting: true, saleFailure: () => null));
     final result = await _record(
       cart: state.cart,

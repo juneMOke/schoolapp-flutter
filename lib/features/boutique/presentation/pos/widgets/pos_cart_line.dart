@@ -34,6 +34,9 @@ class PosCartLine extends StatefulWidget {
   final VoidCallback onClearStudent;
   final ValueChanged<String?> onLevel;
   final ValueChanged<int> onQuantity;
+
+  /// La sortie commence ; `false` : la vente s'écrit, la ligne reste.
+  final bool Function() onLeave;
   final VoidCallback onRemove;
 
   const PosCartLine({
@@ -46,6 +49,7 @@ class PosCartLine extends StatefulWidget {
     required this.onClearStudent,
     required this.onLevel,
     required this.onQuantity,
+    required this.onLeave,
     required this.onRemove,
   });
 
@@ -57,7 +61,7 @@ class _PosCartLineState extends State<PosCartLine> {
   bool _leaving = false;
 
   Future<void> _remove() async {
-    if (_leaving) return;
+    if (_leaving || !widget.onLeave()) return;
     if (!etReduceMotion(context)) {
       setState(() => _leaving = true);
       await Future<void>.delayed(AppMotion.rowLeave);

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
@@ -63,6 +65,7 @@ LocalEnrollmentListItem _student(int i, String classroom, String level) =>
 class PosPageHarness {
   final pos = PosHarness();
   final _year = _MockYear();
+  final _years = StreamController<AcademicYearContextState>.broadcast();
   final _auth = _MockAuth();
   final _search = _MockSearch();
   final _detail = _MockDetail();
@@ -74,7 +77,7 @@ class PosPageHarness {
   }) {
     whenListen(
       _year,
-      const Stream<AcademicYearContextState>.empty(),
+      _years.stream,
       initialState: const AcademicYearContextState(
         status: AcademicYearContextLoadStatus.success,
         context: AcademicYearContext(
@@ -141,6 +144,15 @@ class PosPageHarness {
         () => SaleTicketComposer(db),
       ),
     );
+  }
+
+  /// Le retour du réseau redemande l'année : elle repasse par `loading`.
+  Future<void> reloadYear(WidgetTester tester) async {
+    _years.add(
+      _year.state.copyWith(status: AcademicYearContextLoadStatus.loading),
+    );
+    await tester.pump();
+    await tester.pump();
   }
 
   static void _set<T extends Object>(void Function() register) {

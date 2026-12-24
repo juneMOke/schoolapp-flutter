@@ -59,7 +59,10 @@ class _ShopSaleFootState extends State<ShopSaleFoot> {
         icon: Icons.print_outlined,
         tone: KubaButtonTone.outline,
         busy: _busy == _Paper.ticket,
-        onPressed: () => _run(_Paper.ticket, () => widget.onTicket(context)),
+        // Annulée, la vente n'a plus de ticket valable.
+        onPressed: widget.sheet.isCancelled
+            ? null
+            : () => _run(_Paper.ticket, () => widget.onTicket(context)),
       ),
       // Le reçu scellé vit sur le serveur.
       KubaButton(

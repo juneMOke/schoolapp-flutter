@@ -19,6 +19,20 @@ class ShopSaleDeviceDao {
 
   const ShopSaleDeviceDao(this._db);
 
+  /// Les remises encore en file, par ligne : la vente elle-même peut manquer
+  /// à l'appareil (année passée, autre guichet).
+  Future<Map<String, int>> queued(String saleId) async {
+    final rows = await _db.rawQuery(
+      'SELECT line_id, SUM(quantity) AS q FROM boutique_sale_deliveries '
+      "WHERE sale_id = ? AND sync_status = 'PENDING_SYNC' GROUP BY line_id",
+      [saleId],
+    );
+    return {
+      for (final row in rows)
+        row['line_id'] as String: (row['q'] as num).toInt(),
+    };
+  }
+
   /// `null` : la vente n'est pas sur l'appareil.
   Future<ShopSaleOnDevice?> read({
     required String schoolId,
@@ -121,7 +135,7 @@ class ShopSaleDeviceDao {
       lineTotalInCents: (l['line_total_in_cents'] as num).toInt(),
       currency: l['currency'] as String,
       // Le rayon le dira : c'est le stock local qui l'autorise.
-      deliverable: false,
+      deliverableQuantity: 0,
       deliveredAt:
           _instant(l['last_delivery']) ?? (delivered > 0 ? soldAt : null),
     );

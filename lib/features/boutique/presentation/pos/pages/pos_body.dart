@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_flash_halo.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
@@ -172,7 +173,7 @@ class PosBodyState extends State<PosBody> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PosBanner(
-          today: DateTime.now(),
+          today: SchoolTime.today(DateTime.now()),
           cashierName: widget.cashierName,
           cartButton: PosCartButton(
             key: _bannerCart,

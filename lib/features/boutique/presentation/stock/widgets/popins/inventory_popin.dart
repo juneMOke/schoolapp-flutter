@@ -48,6 +48,7 @@ class InventoryPopin extends StatelessWidget {
           ],
           width: AppDimensions.boutiqueStockGesturePopin,
           locked: locked,
+          unsaved: cubit.unsaved,
           onSubmit: cubit.canSave ? cubit.save : null,
           overlay: s.status != StockGestureStatus.saved
               ? null
@@ -103,7 +104,7 @@ class InventoryPopin extends StatelessWidget {
             KubaButton(
               label: l10n.boutiqueStockCancel,
               tone: KubaButtonTone.outline,
-              onPressed: locked ? null : () => Navigator.of(context).pop(),
+              onPressed: locked ? null : () => Navigator.of(context).maybePop(),
             ),
             KubaButton(
               label: l10n.boutiqueStockInventorySave,

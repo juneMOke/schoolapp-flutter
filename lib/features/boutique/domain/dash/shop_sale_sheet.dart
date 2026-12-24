@@ -46,8 +46,8 @@ class ShopSheetLine extends Equatable {
   final int lineTotalInCents;
   final String currency;
 
-  /// Il reste à remettre et le rayon en a.
-  final bool deliverable;
+  /// Ce qui peut être remis maintenant : le reste dû, borné par le rayon.
+  final int deliverableQuantity;
   final DateTime? deliveredAt;
 
   const ShopSheetLine({
@@ -63,13 +63,13 @@ class ShopSheetLine extends Equatable {
     required this.unitPriceInCents,
     required this.lineTotalInCents,
     required this.currency,
-    required this.deliverable,
+    required this.deliverableQuantity,
     required this.deliveredAt,
   });
 
   ShopSheetLine copyWith({
     int? remaining,
-    bool? deliverable,
+    int? deliverableQuantity,
     DateTime? deliveredAt,
   }) => ShopSheetLine(
     id: id,
@@ -84,9 +84,11 @@ class ShopSheetLine extends Equatable {
     unitPriceInCents: unitPriceInCents,
     lineTotalInCents: lineTotalInCents,
     currency: currency,
-    deliverable: deliverable ?? this.deliverable,
+    deliverableQuantity: deliverableQuantity ?? this.deliverableQuantity,
     deliveredAt: deliveredAt ?? this.deliveredAt,
   );
+
+  bool get deliverable => deliverableQuantity > 0;
 
   @override
   List<Object?> get props => [
@@ -102,7 +104,7 @@ class ShopSheetLine extends Equatable {
     unitPriceInCents,
     lineTotalInCents,
     currency,
-    deliverable,
+    deliverableQuantity,
     deliveredAt,
   ];
 }

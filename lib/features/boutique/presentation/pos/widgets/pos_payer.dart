@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -188,6 +190,9 @@ class _PosPayerState extends State<PosPayer> {
   ) => EteeloTextInput(
     controller: controller,
     label: label,
+    inputFormatters: [
+      LengthLimitingTextInputFormatter(AppConstants.shopNameMaxLength),
+    ],
     capitalization: EteeloTextCapitalization.upper,
     onChanged: (text) => _change(next(text)),
   );

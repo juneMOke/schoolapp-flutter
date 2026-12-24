@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:school_app_flutter/core/components/popins/kuba_popin_messages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -69,7 +70,7 @@ class _PosViewState extends State<_PosView> {
   /// La feuille panier ouverte ; se termine quand elle a fini de sortir.
   Future<void>? _sheet;
 
-  PosCubit get _cubit => context.read<PosCubit>();
+  late final PosCubit _cubit = context.read<PosCubit>();
 
   @override
   void initState() {
@@ -212,11 +213,13 @@ class _PosViewState extends State<_PosView> {
       BlocProvider(
         create: (_) => getIt<SaleReceiptWatchCubit>()..watch(done.sale),
         child: TightTextTheme(
-          child: PosDonePopin(
-            done: done,
-            ticketOf: (sale) => posTicketOf(l10n, sale, widget.levelLabels),
-            onPrint: (context, sale) =>
-                posPrintTicket(context, sale, widget.levelLabels),
+          child: KubaPopinMessages(
+            child: PosDonePopin(
+              done: done,
+              ticketOf: (sale) => posTicketOf(l10n, sale, widget.levelLabels),
+              onPrint: (context, sale) =>
+                  posPrintTicket(context, sale, widget.levelLabels),
+            ),
           ),
         ),
       ),

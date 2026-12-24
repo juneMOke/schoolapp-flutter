@@ -167,7 +167,7 @@ class ShopSaleLines extends StatelessWidget {
       return KubaButton(
         label: line.remaining == 1
             ? l10n.shopSaleDeliver
-            : l10n.shopSaleDeliverN(formatCount(line.remaining)),
+            : l10n.shopSaleDeliverN(formatCount(line.deliverableQuantity)),
         icon: Icons.back_hand_outlined,
         tone: KubaButtonTone.secondary,
         busy: delivering == line.id,

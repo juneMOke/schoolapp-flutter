@@ -83,6 +83,8 @@ class CartCheckout extends Equatable {
           count: cart.unresolvedLines,
         ),
       if (settlement == null) const CartBlocker(CartBlockerKind.missingRate),
+      if (settlement?.tenders.any((t) => t.amountInCents == 0) ?? false)
+        const CartBlocker(CartBlockerKind.tooSmallForFrancs),
       if ((balanceCents ?? 0) < 0)
         const CartBlocker(CartBlockerKind.insufficientCash),
       if (cart.payer.phoneStatus == PayerPhoneStatus.incomplete)

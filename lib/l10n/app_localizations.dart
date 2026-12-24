@@ -56162,6 +56162,36 @@ abstract class AppLocalizations {
   /// **'An article priced in francs is paid in francs.'**
   String get boutiquePosFrancsOnly;
 
+  /// No description provided for @boutiquePosClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty the cart?'**
+  String get boutiquePosClearTitle;
+
+  /// No description provided for @boutiquePosClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{articles}, the students and the payer will be cleared.'**
+  String boutiquePosClearBody(String articles);
+
+  /// No description provided for @boutiquePosClearKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the cart'**
+  String get boutiquePosClearKeep;
+
+  /// No description provided for @boutiquePosStudentMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More students match. Refine the name or pick a class.'**
+  String get boutiquePosStudentMore;
+
+  /// No description provided for @boutiquePosTooSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'an amount large enough for francs (under 250 FC: take dollars)'**
+  String get boutiquePosTooSmall;
+
   /// No description provided for @boutiquePosNoRate.
   ///
   /// In en, this message translates to:

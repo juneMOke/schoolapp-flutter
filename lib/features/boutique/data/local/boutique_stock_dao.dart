@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
+import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/boutique/data/sync/boutique_stock_sync_models.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/stock_gesture.dart';
@@ -65,40 +66,61 @@ class BoutiqueStockDao {
     (txn) => applyLevelsIn(txn, levels, schoolId: schoolId, nowMs: nowMs),
   );
 
+  /// L'écart entre l'horloge du serveur et celle de l'appareil. Les comptages
+  /// descendent à l'heure du serveur : sans lui, une tablette mal réglée
+  /// croirait déjà comptée une vente faite après.
+  Future<void> saveClockSkew({required int serverMs, required int nowMs}) {
+    final skew = serverMs - nowMs;
+    return SyncMetaDao(_db).setCursor(
+      _clockSkew,
+      cursor: '${skew.abs() < _skewTolerance ? 0 : skew}',
+      syncedAt: nowMs,
+    );
+  }
+
+  static const _clockSkew = 'boutique_clock_skew';
+
+  /// En deçà, c'est le temps de la réponse, pas une horloge fausse.
+  static const _skewTolerance = 60000;
+
   /// Le stock tel que ce poste doit le montrer maintenant.
-  Future<Map<StockKey, StockLevel>> levels(String schoolId) =>
-      _db.transaction((txn) async {
-        final rows = await txn.query(
-          'boutique_stock_levels',
-          where: 'school_id = ?',
-          whereArgs: [schoolId],
-        );
-        final server = {
-          for (final row in rows)
-            (row['product_id'] as String, _size(row['size'])): StockLevel(
-              productId: row['product_id'] as String,
-              size: _size(row['size']),
-              onHand: (row['on_hand'] as num).toInt(),
-              reserved: (row['reserved'] as num).toInt(),
-              overdrawn: (row['overdrawn'] as num).toInt(),
-              opened: row['opened'] == 1,
-              countedAt: row['counted_at'] as String?,
-            ),
-        };
-        return replayPendingStock(server, [
-          ...await _pendingGestures(txn, schoolId),
-          ...await _pendingSales(txn, schoolId),
-          ...await _pendingDeliveries(txn, schoolId),
-        ]);
-      });
+  Future<Map<StockKey, StockLevel>> levels(String schoolId) => _db.transaction((
+    txn,
+  ) async {
+    final rows = await txn.query(
+      'boutique_stock_levels',
+      where: 'school_id = ?',
+      whereArgs: [schoolId],
+    );
+    final server = {
+      for (final row in rows)
+        (row['product_id'] as String, _size(row['size'])): StockLevel(
+          productId: row['product_id'] as String,
+          size: _size(row['size']),
+          onHand: (row['on_hand'] as num).toInt(),
+          reserved: (row['reserved'] as num).toInt(),
+          overdrawn: (row['overdrawn'] as num).toInt(),
+          opened: row['opened'] == 1,
+          countedAt: row['counted_at'] as String?,
+        ),
+    };
+    final skew =
+        int.tryParse(await SyncMetaDao(txn).getCursor(_clockSkew) ?? '') ?? 0;
+    return replayPendingStock(server, [
+      ...await _pendingGestures(txn, schoolId, skew),
+      ...await _pendingSales(txn, schoolId, skew),
+      ...await _pendingDeliveries(txn, schoolId, skew),
+    ]);
+  });
 
   /// Une vente refusée garde son effet : l'article est bien sorti.
   static Future<List<PendingStockFact>> _pendingSales(
     DatabaseExecutor on,
     String schoolId,
+    int skew,
   ) async {
     final rows = await on.rawQuery(
-      'SELECT COALESCE(a.product_id, a.id) AS product_id, l.size AS size, '
+      'SELECT COALESCE(a.product_id, a.id) AS product_id, $_shelfSize AS size, '
       'l.quantity AS quantity, '
       'COALESCE(l.delivered_quantity, l.quantity) - COALESCE((SELECT '
       'SUM(d.quantity) FROM boutique_sale_deliveries d WHERE d.line_id = l.id '
@@ -114,7 +136,7 @@ class BoutiqueStockDao {
       for (final row in rows)
         PendingSale(
           (row['product_id'] as String, _size(row['size'])),
-          _ms(row['at']),
+          _ms(row['at']) + skew,
           quantity: (row['quantity'] as num).toInt(),
           delivered: (row['delivered'] as num).toInt(),
         ),
@@ -124,9 +146,10 @@ class BoutiqueStockDao {
   static Future<List<PendingStockFact>> _pendingDeliveries(
     DatabaseExecutor on,
     String schoolId,
+    int skew,
   ) async {
     final rows = await on.rawQuery(
-      'SELECT COALESCE(a.product_id, a.id) AS product_id, l.size AS size, '
+      'SELECT COALESCE(a.product_id, a.id) AS product_id, $_shelfSize AS size, '
       'd.quantity AS quantity, d.delivered_at AS at '
       'FROM boutique_sale_deliveries d '
       'JOIN boutique_sale_lines l ON l.id = d.line_id '
@@ -139,7 +162,7 @@ class BoutiqueStockDao {
       for (final row in rows)
         PendingDelivery(
           (row['product_id'] as String, _size(row['size'])),
-          _ms(row['at']),
+          _ms(row['at']) + skew,
           (row['quantity'] as num).toInt(),
         ),
     ];
@@ -148,6 +171,7 @@ class BoutiqueStockDao {
   static Future<List<PendingStockFact>> _pendingGestures(
     DatabaseExecutor on,
     String schoolId,
+    int skew,
   ) async {
     final rows = await on.query(
       'boutique_stock_gestures',
@@ -161,13 +185,13 @@ class BoutiqueStockDao {
           if (row['kind'] == StockGestureKind.reception.wire)
             PendingReception(
               (row['product_id'] as String, size.size),
-              _ms(row['recorded_at']),
+              _ms(row['recorded_at']) + skew,
               size.quantity,
             )
           else
             PendingCount(
               (row['product_id'] as String, size.size),
-              _ms(row['recorded_at']),
+              _ms(row['recorded_at']) + skew,
               size.quantity,
             ),
     ];
@@ -256,6 +280,11 @@ class BoutiqueStockDao {
     where: 'id = ?',
     whereArgs: [id],
   );
+
+  /// Une vente v1 a pu garder une taille libre : sans barème, le serveur la
+  /// range sans taille.
+  static const _shelfSize =
+      "CASE WHEN a.size_scheme = 'NONE' THEN NULL ELSE l.size END";
 
   static String? _size(Object? raw) =>
       raw is String && raw.isNotEmpty ? raw : null;

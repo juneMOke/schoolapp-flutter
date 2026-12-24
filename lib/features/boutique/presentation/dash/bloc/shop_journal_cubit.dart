@@ -30,18 +30,23 @@ class ShopJournalState extends Equatable {
   final bool loading;
   final Failure? failure;
 
+  /// La page affichée répond à une autre fenêtre ou à d'autres critères : ses
+  /// totaux se liraient sous un libellé qui n'est pas le leur.
+  final bool stale;
+
   const ShopJournalState({
     this.query,
     this.page,
     this.loading = false,
     this.failure,
+    this.stale = false,
   });
 
   /// La page affichée répond à la question en cours : l'export la reprend.
   bool get fresh => !loading && failure == null && page != null;
 
   @override
-  List<Object?> get props => [query, page, loading, failure];
+  List<Object?> get props => [query, page, loading, failure, stale];
 }
 
 /// Le journal des ventes : recherche, filtres et pages calculés par le
@@ -73,6 +78,11 @@ class ShopJournalCubit extends Cubit<ShopJournalState> {
         query: query,
         page: sameView ? state.page : null,
         loading: true,
+        stale:
+            state.stale ||
+            query.window != state.query?.window ||
+            query.filter != state.query?.filter ||
+            query.academicYearId != state.query?.academicYearId,
       ),
     );
     final result = await _repository.journal(

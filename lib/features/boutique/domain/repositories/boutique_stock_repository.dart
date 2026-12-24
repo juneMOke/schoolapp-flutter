@@ -20,5 +20,6 @@ abstract class BoutiqueStockRepository {
     required String saleId,
     required Map<String, int> quantities,
     String? authorName,
+    bool served = false,
   });
 }

@@ -56,6 +56,22 @@ class ArticleEditorState extends Equatable {
   /// Les ventes déjà faites, quand le serveur les a dites.
   final int? saleCount;
 
+  /// Ce qui se saisit, sans l'envoi ni les ventes lues.
+  List<Object?> get typed => [
+    label,
+    code,
+    family,
+    pricingMode,
+    unitPrice,
+    {
+      for (final MapEntry(:key, :value) in levelPrices.entries)
+        if (value.isNotEmpty) key: value,
+    }.toString(),
+    stockTracked,
+    sizeScheme,
+    alertThreshold,
+  ];
+
   const ArticleEditorState({
     this.label = '',
     this.code = '',

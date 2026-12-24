@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/provisional_sales.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/formatters/dash_labels.dart';
 import 'package:school_app_flutter/core/formatters/long_date_format.dart';
@@ -121,4 +122,14 @@ abstract final class ShopDashLabels {
 
   /// « ETL-RV-2627-000181 » → « 000181 ».
   static String shortNumber(String number) => number.split('-').last;
+
+  /// Les ventes pas encore envoyées ; `null` : aucune.
+  static String? unsent(ProvisionalSales sales, AppLocalizations l10n) =>
+      sales.isEmpty
+      ? null
+      : l10n.shopDashUnsent(
+          sales.saleCount,
+          formatCount(sales.saleCount),
+          collected(sales.amounts.entries.toList()),
+        );
 }

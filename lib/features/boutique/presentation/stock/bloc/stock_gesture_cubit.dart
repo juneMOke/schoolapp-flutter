@@ -26,6 +26,9 @@ class StockGestureCubit extends Cubit<StockGestureState> {
     );
   }
 
+  /// Des quantités sont tapées : fermer les perdrait.
+  bool get unsaved => state.typed.isNotEmpty;
+
   Future<void> loadSuppliers() async {
     if (!request.reception) return;
     final names = await _repository.suppliers();

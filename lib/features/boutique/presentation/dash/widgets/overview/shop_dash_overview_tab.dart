@@ -8,7 +8,6 @@ import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dar
 import 'package:school_app_flutter/core/components/states/dashboard_offline_note.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -124,14 +123,8 @@ class _ShopDashOverviewTabState extends State<ShopDashOverviewTab> {
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        if (!state.unsent.isEmpty) ...[
-          DashboardOfflineNote(
-            message: l10n.shopDashUnsent(
-              state.unsent.saleCount,
-              formatCount(state.unsent.saleCount),
-              ShopDashLabels.collected(state.unsent.amounts.entries.toList()),
-            ),
-          ),
+        if (ShopDashLabels.unsent(state.unsent, l10n) case final note?) ...[
+          DashboardOfflineNote(message: note),
           const SizedBox(height: AppSpacing.md),
         ],
         for (final (i, panel) in panels.indexed) ...[

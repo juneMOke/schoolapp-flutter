@@ -38015,6 +38015,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get boutiquePosFrancsOnly => 'Un article en francs se paie en francs.';
 
   @override
+  String get boutiquePosClearTitle => 'Vider le panier ?';
+
+  @override
+  String boutiquePosClearBody(String articles) {
+    return '$articles, les élèves et le payeur seront effacés.';
+  }
+
+  @override
+  String get boutiquePosClearKeep => 'Garder le panier';
+
+  @override
+  String get boutiquePosStudentMore =>
+      'D’autres élèves correspondent. Précisez le nom ou choisissez une classe.';
+
+  @override
+  String get boutiquePosTooSmall =>
+      'un montant assez grand pour des francs (moins de 250 FC : encaissez en dollars)';
+
+  @override
   String get boutiquePosNoRate => 'Taux du jour non saisi';
 
   @override

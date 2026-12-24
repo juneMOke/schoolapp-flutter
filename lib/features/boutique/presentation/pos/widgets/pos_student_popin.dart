@@ -148,6 +148,7 @@ class _PosStudentPopinState extends State<PosStudentPopin> {
               ),
               onTap: () => Navigator.of(context).pop(student.beneficiary),
             ),
+          if (state.hasMore) _message(l10n.boutiquePosStudentMore),
         ],
       ),
     );

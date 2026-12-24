@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/boutique/presentation/pos/widgets/pos_clear_popin.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/components/motion/et_feedback.dart';
@@ -120,7 +121,11 @@ class PosCartPanel extends StatelessWidget {
             ),
             if (!cart.isEmpty)
               TextButton(
-                onPressed: cubit.clearCart,
+                onPressed: () async {
+                  if (await confirmClearCart(context, cart.articleCount)) {
+                    cubit.clearCart();
+                  }
+                },
                 style: TextButton.styleFrom(
                   foregroundColor: AppColors.textSecondary,
                 ),
@@ -158,6 +163,7 @@ class PosCartPanel extends StatelessWidget {
               onClearStudent: () => cubit.clearStudent(line.key),
               onLevel: (level) => cubit.setLevel(line.key, level),
               onQuantity: (value) => cubit.setQuantity(line.key, value),
+              onLeave: () => cubit.startRemoving(line.key),
               onRemove: () => cubit.removeLine(line.key),
             ),
           ),
@@ -189,7 +195,9 @@ class PosCartPanel extends StatelessWidget {
             label: due == null || emptyCart
                 ? l10n.boutiquePosCollectPlain
                 : l10n.boutiquePosCollect(PosText.due(checkout)),
-            onPressed: checkout.canCollect ? onCollect : null,
+            onPressed: checkout.canCollect && state.leaving.isEmpty
+                ? onCollect
+                : null,
           ),
         ),
         if (failure != null)

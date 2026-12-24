@@ -48,6 +48,22 @@ void main() {
     expect(await read(), cart);
   });
 
+  test('un panier déjà vendu ne revient pas', () async {
+    final asked = <List<String>>[];
+    store = SecureBoutiqueCartStore(
+      storage: const FlutterSecureStorage(),
+      currentUser: user,
+      alreadySold: (keys) async {
+        asked.add(keys);
+        return true;
+      },
+    );
+    await store.write(cart, academicYearId: 'ay-1');
+
+    expect((await read()).isEmpty, isTrue);
+    expect(asked.single, ['k0', 'k1']);
+  });
+
   test('ni pour une autre année, ni pour une autre école', () async {
     await store.write(cart, academicYearId: 'ay-1');
 

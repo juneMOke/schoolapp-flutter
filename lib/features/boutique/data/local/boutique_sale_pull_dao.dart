@@ -89,10 +89,16 @@ class BoutiqueSalePullDao {
           'synced_at': nowMs,
           'server_updated_at': sale.serverUpdatedAt,
           'updated_at': nowMs,
-          'cancelled_at': sale.cancelledAt,
-          'cancelled_by_name': sale.cancelledByName,
-          'cancellation_reason_code': sale.cancellationReasonCode,
-          'cancellation_note': sale.cancellationNote,
+          // Une page lue juste avant l'annulation ne la défait pas : une
+          // vente annulée le reste.
+          ...sale.cancelledAt == null && kept.cancellation != null
+              ? kept.cancellation!
+              : {
+                  'cancelled_at': sale.cancelledAt,
+                  'cancelled_by_name': sale.cancelledByName,
+                  'cancellation_reason_code': sale.cancellationReasonCode,
+                  'cancellation_note': sale.cancellationNote,
+                },
         }, conflictAlgorithm: ConflictAlgorithm.replace);
 
         // Les lignes sont REMPLACÉES, jamais fusionnées : le serveur fait
@@ -127,7 +133,11 @@ class BoutiqueSalePullDao {
             'line_total_in_cents': line.lineTotalInCents,
             'currency': line.currency,
             'position': index,
-            'delivered_quantity': _delivered(line, pendingDeliveries),
+            'delivered_quantity': _delivered(
+              line,
+              pendingDeliveries,
+              kept.delivered[line.id] ?? 0,
+            ),
           }, conflictAlgorithm: ConflictAlgorithm.replace);
         }
 
@@ -177,10 +187,16 @@ class BoutiqueSalePullDao {
   static int? _delivered(
     BoutiqueSaleLineDeltaDto line,
     Map<String, int> pending,
+    int local,
   ) {
     final served = line.deliveredQuantity;
     if (served == null) return null;
-    return math.min(line.quantity, served + (pending[line.id] ?? 0));
+    // Une remise ne se reprend pas : une page lue avant son accusé ne la
+    // défait pas non plus.
+    return math.min(
+      line.quantity,
+      math.max(local, served + (pending[line.id] ?? 0)),
+    );
   }
 
   static Future<Map<String, int>> _pendingDeliveries(
@@ -198,6 +214,13 @@ class BoutiqueSalePullDao {
     };
   }
 
+  static const _cancellationColumns = [
+    'cancelled_at',
+    'cancelled_by_name',
+    'cancellation_reason_code',
+    'cancellation_note',
+  ];
+
   static Future<_LocalOnly> _localOnly(Transaction txn, String saleId) async {
     final rows = await txn.query(
       'boutique_sales',
@@ -207,6 +230,7 @@ class BoutiqueSalePullDao {
         'receipt_emitted_on',
         'receipt_verification_url',
         'ticket_printed_at',
+        ..._cancellationColumns,
       ],
       where: 'id = ?',
       whereArgs: [saleId],
@@ -218,6 +242,12 @@ class BoutiqueSalePullDao {
       where: 'sale_id = ? AND beneficiary_name IS NOT NULL',
       whereArgs: [saleId],
     );
+    final delivered = await txn.query(
+      'boutique_sale_lines',
+      columns: const ['id', 'delivered_quantity'],
+      where: 'sale_id = ? AND delivered_quantity IS NOT NULL',
+      whereArgs: [saleId],
+    );
     final row = rows.isEmpty ? null : rows.first;
     return _LocalOnly(
       receiptDocumentId: row?['receipt_document_id'] as String?,
@@ -225,6 +255,13 @@ class BoutiqueSalePullDao {
       receiptEmittedOn: row?['receipt_emitted_on'] as String?,
       receiptVerificationUrl: row?['receipt_verification_url'] as String?,
       ticketPrintedAt: row?['ticket_printed_at'] as int?,
+      cancellation: row?['cancelled_at'] == null
+          ? null
+          : {for (final column in _cancellationColumns) column: row![column]},
+      delivered: {
+        for (final line in delivered)
+          line['id'] as String: (line['delivered_quantity'] as num).toInt(),
+      },
       beneficiaryNames: {
         for (final line in lines)
           (line['id'] as String, line['beneficiary_student_id'] as String?):
@@ -240,6 +277,10 @@ class _LocalOnly {
   final String? receiptEmittedOn;
   final String? receiptVerificationUrl;
   final int? ticketPrintedAt;
+  final Map<String, Object?>? cancellation;
+
+  /// Déjà remis selon ce poste, par ligne.
+  final Map<String, int> delivered;
 
   /// Clé (ligne, élève) : un nom ne survit que si la ligne désigne encore le
   /// même enfant.
@@ -251,6 +292,8 @@ class _LocalOnly {
     this.receiptEmittedOn,
     this.receiptVerificationUrl,
     this.ticketPrintedAt,
+    this.cancellation,
+    this.delivered = const {},
     this.beneficiaryNames = const {},
   });
 }

@@ -4,6 +4,8 @@ import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
 import 'package:school_app_flutter/core/offline/pull_handler.dart';
+import 'package:school_app_flutter/core/offline/sync_engine.dart'
+    show Clock, systemClock;
 import 'package:school_app_flutter/features/boutique/data/local/boutique_stock_dao.dart';
 import 'package:school_app_flutter/features/boutique/data/sync/boutique_stock_sync_models.dart';
 
@@ -16,6 +18,7 @@ class BoutiqueStockLevelPullHandler implements PullHandler {
   final BoutiqueStockDao _dao;
   final CurrentUserContext _currentUser;
   final Map<String, dynamic> _extras;
+  final Clock _now;
 
   const BoutiqueStockLevelPullHandler({
     required Dio dio,
@@ -23,11 +26,13 @@ class BoutiqueStockLevelPullHandler implements PullHandler {
     required BoutiqueStockDao dao,
     required CurrentUserContext currentUser,
     required Map<String, dynamic> extras,
+    Clock now = systemClock,
   }) : _dio = dio,
        _runner = runner,
        _dao = dao,
        _currentUser = currentUser,
-       _extras = extras;
+       _extras = extras,
+       _now = now;
 
   static const int pageLimit = 500;
 
@@ -65,6 +70,10 @@ class BoutiqueStockLevelPullHandler implements PullHandler {
       apply: (items, syncedAt) =>
           _dao.applyPulled(items, schoolId: schoolId, nowMs: syncedAt),
     );
+    final serverMs = result.fold((_) => null, (o) => o.serverTimeMs);
+    if (serverMs != null) {
+      await _dao.saveClockSkew(serverMs: serverMs, nowMs: _now());
+    }
     return result.fold(
       (failure) => PullOutcome.error(failure.toString()),
       (outcome) => outcome.notModified

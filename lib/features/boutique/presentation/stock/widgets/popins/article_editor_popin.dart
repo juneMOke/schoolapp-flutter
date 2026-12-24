@@ -43,6 +43,7 @@ class ArticleEditorPopin extends StatelessWidget {
           ],
           width: AppDimensions.boutiqueStockEditorPopin,
           locked: locked,
+          unsaved: cubit.unsaved,
           onSubmit: cubit.canSave ? cubit.save : null,
           overlay: !s.done
               ? null
@@ -130,7 +131,7 @@ class ArticleEditorPopin extends StatelessWidget {
             KubaButton(
               label: l10n.boutiqueStockCancel,
               tone: KubaButtonTone.outline,
-              onPressed: locked ? null : () => Navigator.of(context).pop(),
+              onPressed: locked ? null : () => Navigator.of(context).maybePop(),
             ),
             missing.isEmpty
                 ? save

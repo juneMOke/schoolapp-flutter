@@ -115,6 +115,7 @@ void registerBoutiqueOffline(GetIt getIt) {
     () => SecureBoutiqueCartStore(
       storage: getIt<FlutterSecureStorage>(),
       currentUser: getIt<CurrentUserContext>(),
+      alreadySold: (keys) => getIt<BoutiqueSaleWriteDao>().anySold(keys),
     ),
   );
   getIt.registerFactory<PosCubit>(

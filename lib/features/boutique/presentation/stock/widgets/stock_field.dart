@@ -85,7 +85,13 @@ class _StockFieldState extends State<StockField> {
       _focus.addListener(_selectAll);
     }
     // « 10 $ partout », ou un prix unique tapé sur un autre niveau.
-    if (widget.value != _text.text) _text.text = widget.value;
+    if (widget.value != _text.text) {
+      // Le curseur reste en fin : « 05 » devient « 5 », puis « 51 ».
+      _text.value = TextEditingValue(
+        text: widget.value,
+        selection: TextSelection.collapsed(offset: widget.value.length),
+      );
+    }
   }
 
   @override

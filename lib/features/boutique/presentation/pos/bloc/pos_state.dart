@@ -43,6 +43,9 @@ class PosState extends Equatable {
   final Set<String> freshLines;
   final int additions;
 
+  /// Les lignes retirées qui finissent de sortir : encaisser attend.
+  final Set<String> leaving;
+
   const PosState({
     this.status = PosStatus.loading,
     this.catalog = const BoutiqueCatalog(articles: [], withheld: false),
@@ -58,6 +61,7 @@ class PosState extends Equatable {
     this.done,
     this.freshLines = const {},
     this.additions = 0,
+    this.leaving = const {},
   });
 
   CartCheckout get checkout => CartCheckout.of(cart, usdToCdf: rate);
@@ -103,6 +107,7 @@ class PosState extends Equatable {
     PosDone? Function()? done,
     Set<String>? freshLines,
     int? additions,
+    Set<String>? leaving,
   }) => PosState(
     status: status ?? this.status,
     catalog: catalog ?? this.catalog,
@@ -118,6 +123,7 @@ class PosState extends Equatable {
     done: done == null ? this.done : done(),
     freshLines: freshLines ?? this.freshLines,
     additions: additions ?? this.additions,
+    leaving: leaving ?? this.leaving,
   );
 
   @override
@@ -136,5 +142,6 @@ class PosState extends Equatable {
     done,
     freshLines,
     additions,
+    leaving,
   ];
 }

@@ -195,6 +195,7 @@ class ShopDashHarness {
         saleId: any(named: 'saleId'),
         quantities: any(named: 'quantities'),
         authorName: any(named: 'authorName'),
+        served: any(named: 'served'),
       ),
     ).thenAnswer((_) async {
       repo.sheetWire = saleWire(remaining: 0);

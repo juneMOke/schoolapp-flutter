@@ -115,6 +115,7 @@ abstract final class PosText {
                 blocker.count,
               ),
               CartBlockerKind.missingRate => l10n.boutiquePosNoRate,
+              CartBlockerKind.tooSmallForFrancs => l10n.boutiquePosTooSmall,
               CartBlockerKind.insufficientCash => l10n.boutiquePosMissingCash,
               CartBlockerKind.incompletePhone => l10n.boutiquePosMissingPhone,
             },

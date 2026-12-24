@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/popins/kuba_popin_messages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -61,11 +62,13 @@ Future<ShopSaleOutcome> openShopSale(
       context,
       BlocProvider.value(
         value: cubit,
-        child: ShopSalePopin(
-          canDeliver: canDeliver,
-          canCancel: canCancel,
-          onTicket: (context) => _ticket(context, saleId, labels),
-          onReceipt: _receipt,
+        child: KubaPopinMessages(
+          child: ShopSalePopin(
+            canDeliver: canDeliver,
+            canCancel: canCancel,
+            onTicket: (context) => _ticket(context, saleId, labels),
+            onReceipt: _receipt,
+          ),
         ),
       ),
     );

@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/boutique/data/local/boutique_deliver
 import 'package:school_app_flutter/features/boutique/data/local/boutique_sale_write_dao.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_stock_dao.dart';
 import 'package:school_app_flutter/features/boutique/data/sync/boutique_stock_sync_models.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/stock_gesture.dart';
 
 /// L'envoi d'un lot de la boutique : même transport et même lecture des
 /// refus pour les remises et pour les gestes de stock. Le serveur répond 200
@@ -45,6 +46,9 @@ abstract class BoutiqueLotOutboxHandler
   /// Les types d'entrée plus anciens du même agrégat à laisser passer devant.
   Set<String> get waitsFor;
 
+  /// L'écriture d'un collègue déconnecté peut-elle attendre sans nous retenir ?
+  bool passesOthers(Map<String, dynamic> payload) => false;
+
   Future<void> onApplied(BoutiqueLotResult result, String schoolId, int nowMs);
 
   Future<void> onRejected(String id, String reason);
@@ -70,6 +74,7 @@ abstract class BoutiqueLotOutboxHandler
       entryId: entry.id,
       aggregateId: entry.aggregateId,
       types: waitsFor,
+      ownAuthorOnly: passesOthers(payload),
     )) {
       return const OutboxDispatchResult.blocked(_waiting);
     }
@@ -172,6 +177,13 @@ class BoutiqueStockGestureOutboxHandler extends BoutiqueLotOutboxHandler {
   @override
   Set<String> get waitsFor => const {BoutiqueStockDao.gestureAggregate};
 
+  /// Le serveur range chaque geste à son heure. Seul l'inventaire a besoin du
+  /// comptage de départ, peut-être fait par un autre.
+  @override
+  bool passesOthers(Map<String, dynamic> payload) =>
+      (payload['gesture'] as Map<String, dynamic>)['kind'] !=
+      StockGestureKind.inventory.wire;
+
   @override
   ModuleAccess? writeAccessFor(OutboxEntry entry) {
     try {
@@ -226,10 +238,7 @@ class BoutiqueDeliveryOutboxHandler extends BoutiqueLotOutboxHandler {
   String get endpoint => AppConstants.syncBoutiqueDeliveriesEndpoint;
 
   @override
-  Set<String> get waitsFor => const {
-    BoutiqueSaleWriteDao.aggregateType,
-    BoutiqueDeliveryDao.aggregateType,
-  };
+  Set<String> get waitsFor => const {BoutiqueSaleWriteDao.aggregateType};
 
   @override
   ModuleAccess? writeAccessFor(OutboxEntry entry) => kBoutiqueDeliverAccess;

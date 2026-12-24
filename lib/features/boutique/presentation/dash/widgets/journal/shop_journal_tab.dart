@@ -26,6 +26,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class ShopJournalActions {
   final ValueChanged<ShopJournalFilter> onFilter;
   final VoidCallback onPlainWindow;
+
+  /// Retire les critères et les jours ensemble.
+  final VoidCallback onClear;
   final ValueChanged<int> onPage;
   final ValueChanged<String> onOpen;
 
@@ -36,6 +39,7 @@ class ShopJournalActions {
   const ShopJournalActions({
     required this.onFilter,
     required this.onPlainWindow,
+    required this.onClear,
     required this.onPage,
     required this.onOpen,
     required this.onExport,
@@ -50,6 +54,9 @@ class ShopJournalTab extends StatefulWidget {
   final ShopDashWindow window;
   final String? articleLabel;
   final ShopRowFlash? flash;
+
+  /// Les ventes de cet appareil que le journal ne connaît pas encore.
+  final String? unsentNote;
   final ShopJournalActions actions;
 
   const ShopJournalTab({
@@ -58,6 +65,7 @@ class ShopJournalTab extends StatefulWidget {
     required this.window,
     required this.articleLabel,
     required this.flash,
+    required this.unsentNote,
     required this.actions,
   });
 
@@ -92,7 +100,7 @@ class _ShopJournalTabState extends State<ShopJournalTab> {
       builder: (context, state) {
         final page = state.page;
         final pieces = <Widget>[
-          _statusAndView(l10n, page),
+          _statusAndView(l10n, state.stale ? null : page),
           ShopJournalFilters(
             filter: filter,
             window: widget.window,
@@ -104,6 +112,10 @@ class _ShopJournalTabState extends State<ShopJournalTab> {
             key: _listTop,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (widget.unsentNote case final note?) ...[
+                DashboardOfflineNote(message: note),
+                const SizedBox(height: AppSpacing.md),
+              ],
               if (page != null && page.fromCache) ...[
                 DashboardOfflineNote(
                   message: l10n.shopDashOffline(
@@ -115,10 +127,11 @@ class _ShopJournalTabState extends State<ShopJournalTab> {
               ShopJournalResults(
                 state: state,
                 filter: filter,
+                hasDays: widget.window.hasDays,
                 flash: widget.flash,
                 onOpen: actions.onOpen,
                 onPage: _page,
-                onFilter: actions.onFilter,
+                onClear: actions.onClear,
                 onRetry: actions.onRetry,
               ),
             ],
@@ -129,7 +142,7 @@ class _ShopJournalTabState extends State<ShopJournalTab> {
           tone: AppColors.terreCuite,
           toneSoft: AppColors.finDashCancelSoft,
           title: l10n.shopDashJournal,
-          subtitle: page == null ? null : _subtitle(l10n, page),
+          subtitle: page == null || state.stale ? null : _subtitle(l10n, page),
           action: _exports(l10n, state),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

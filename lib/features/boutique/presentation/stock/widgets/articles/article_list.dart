@@ -19,7 +19,7 @@ class ArticleList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stacked = pageWidth < AppBreakpoints.detailCompactMax;
+    final stacked = pageWidth < AppBreakpoints.dataTableCardsMax;
     final lines = rows(stacked);
     return Container(
       clipBehavior: Clip.antiAlias,

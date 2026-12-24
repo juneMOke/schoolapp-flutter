@@ -80,7 +80,7 @@ class BoutiqueStockContent extends StatelessWidget {
               ? null
               : BoutiqueStockTabs(
                   selected: tab,
-                  short: width < AppBreakpoints.dataTableCardsMax,
+                  short: width < AppBreakpoints.detailCompactMax,
                   movements: moves.total,
                   onSelected: onTab,
                 ),

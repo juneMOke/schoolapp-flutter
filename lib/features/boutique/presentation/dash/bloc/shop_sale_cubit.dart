@@ -100,8 +100,9 @@ class ShopSaleCubit extends Cubit<ShopSaleState> {
     );
     final result = await _deliver(
       saleId: saleId,
-      quantities: {line.id: line.remaining},
+      quantities: {line.id: line.deliverableQuantity},
       authorName: authorName,
+      served: !sheet.fromDevice,
     );
     if (isClosed) return;
     await result.fold(

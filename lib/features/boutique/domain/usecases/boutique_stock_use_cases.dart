@@ -32,9 +32,11 @@ class DeliverSaleItemsUseCase {
     required String saleId,
     required Map<String, int> quantities,
     String? authorName,
+    bool served = false,
   }) => _repository.deliver(
     saleId: saleId,
     quantities: quantities,
     authorName: authorName,
+    served: served,
   );
 }

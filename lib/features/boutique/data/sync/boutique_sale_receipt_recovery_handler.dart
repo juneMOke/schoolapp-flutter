@@ -73,6 +73,8 @@ class BoutiqueSaleReceiptRecoveryHandler
 
   static OutboxDispatchResult _refused(Failure failure) {
     final code = failure is ApiErrorDetails ? failure.detailCode : null;
+    // Annulée avant son reçu : il n'y en aura jamais, rien à signaler.
+    if (code == 'SALE_CANCELLED') return const OutboxDispatchResult.acked();
     final reason = code == null
         ? failure.message
         : '$code — ${failure.message}';

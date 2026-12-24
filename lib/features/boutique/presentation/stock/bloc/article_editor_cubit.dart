@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/article_family.dart';
@@ -28,6 +29,15 @@ class ArticleEditorCubit extends Cubit<ArticleEditorState> {
             ? const ArticleEditorState()
             : ArticleEditorState.of(request.article!),
       );
+
+  /// La fiche diffère de ce qui est enregistré.
+  bool get unsaved => !listEquals(
+    state.typed,
+    (request.article == null
+            ? const ArticleEditorState()
+            : ArticleEditorState.of(request.article!))
+        .typed,
+  );
 
   bool get isNew => request.article == null;
 

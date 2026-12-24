@@ -20,20 +20,22 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class ShopJournalResults extends StatelessWidget {
   final ShopJournalState state;
   final ShopJournalFilter filter;
+  final bool hasDays;
   final ShopRowFlash? flash;
   final ValueChanged<String> onOpen;
   final ValueChanged<int> onPage;
-  final ValueChanged<ShopJournalFilter> onFilter;
+  final VoidCallback onClear;
   final VoidCallback onRetry;
 
   const ShopJournalResults({
     super.key,
     required this.state,
     required this.filter,
+    required this.hasDays,
     required this.flash,
     required this.onOpen,
     required this.onPage,
-    required this.onFilter,
+    required this.onClear,
     required this.onRetry,
   });
 
@@ -56,11 +58,8 @@ class ShopJournalResults extends StatelessWidget {
         description: l10n.shopJournalEmptyHint,
         medallionIcon: Icons.receipt_long_outlined,
         fullWidthCard: true,
-        primaryAction: filter.hasCriteria
-            ? TextButton(
-                onPressed: () => onFilter(filter.cleared()),
-                child: Text(l10n.shopJournalClear),
-              )
+        primaryAction: filter.hasCriteria || hasDays
+            ? TextButton(onPressed: onClear, child: Text(l10n.shopJournalClear))
             : null,
       );
     }

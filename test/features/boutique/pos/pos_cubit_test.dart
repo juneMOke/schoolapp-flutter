@@ -107,6 +107,27 @@ void main() {
     expect(pos.store.saved.isEmpty, isTrue);
   });
 
+  test('une ligne qui sort retient l\'encaissement', () async {
+    final cubit = pos.cubit();
+    await cubit.open('ay-1');
+    cubit.add(journalArticle, quantities: const {null: 1});
+    cubit.add(poloArticle, quantities: const {'AGE_6': 1});
+    final key = cubit.state.cart.lines.first.key;
+    expect(cubit.startRemoving(key), isTrue);
+    await cubit.collect();
+    verifyNever(
+      () => pos.record(
+        cart: any(named: 'cart'),
+        academicYearId: any(named: 'academicYearId'),
+        expectedDue: any(named: 'expectedDue'),
+        cashierName: any(named: 'cashierName'),
+      ),
+    );
+    cubit.removeLine(key);
+    expect(cubit.state.leaving, isEmpty);
+    expect(cubit.state.cart.lines, hasLength(1));
+  });
+
   test('page quittée pendant l\'écriture : le panier rangé se vide', () async {
     final answer = Completer<void>();
     pos.saleWaits(answer.future);

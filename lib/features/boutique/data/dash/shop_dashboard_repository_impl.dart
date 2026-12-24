@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:school_app_flutter/features/boutique/domain/entities/stock_level.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
@@ -181,7 +182,12 @@ class ShopDashboardRepositoryImpl implements ShopDashboardRepository {
       });
       final failure = served.fold((f) => f, (_) => null);
       if (failure is! NetworkFailure) {
-        return served.map((sheet) => _withPending(sheet, device?.sheet));
+        final queued = device == null
+            ? await _device.queued(saleId)
+            : const <String, int>{};
+        return served.map(
+          (sheet) => _withPending(sheet, device?.sheet, queued),
+        );
       }
     }
     return device == null
@@ -199,9 +205,22 @@ class ShopDashboardRepositoryImpl implements ShopDashboardRepository {
 
   /// Une remise faite ici et pas encore partie : le serveur ne la connaît pas,
   /// la reproposer la ferait deux fois.
-  ShopSaleSheet _withPending(ShopSaleSheet served, ShopSaleSheet? device) {
-    if (device == null) return served;
-    final local = {for (final line in device.lines) line.id: line};
+  ShopSaleSheet _withPending(
+    ShopSaleSheet served,
+    ShopSaleSheet? device,
+    Map<String, int> queued,
+  ) {
+    final local = {
+      for (final line in device?.lines ?? const <ShopSheetLine>[])
+        line.id: (remaining: line.remaining, deliveredAt: line.deliveredAt),
+      if (device == null)
+        for (final line in served.lines)
+          if (queued[line.id] case final count?)
+            line.id: (
+              remaining: (line.remaining - count).clamp(0, line.remaining),
+              deliveredAt: line.deliveredAt,
+            ),
+    };
     return served.copyWith(
       lines: [
         for (final line in served.lines)
@@ -209,7 +228,10 @@ class ShopDashboardRepositoryImpl implements ShopDashboardRepository {
               when mine.remaining < line.remaining)
             line.copyWith(
               remaining: mine.remaining,
-              deliverable: line.deliverable && mine.remaining > 0,
+              // Le rayon du serveur compte encore ce qui part d'ici.
+              deliverableQuantity:
+                  (line.deliverableQuantity - line.remaining + mine.remaining)
+                      .clamp(0, mine.remaining),
               deliveredAt: mine.deliveredAt,
             )
           else
@@ -217,6 +239,12 @@ class ShopDashboardRepositoryImpl implements ShopDashboardRepository {
       ],
     );
   }
+
+  /// Un article jamais compté se remet, comme au serveur.
+  static int _shelfOf(StockLevel? level, int remaining) =>
+      level == null || !level.opened
+      ? remaining
+      : level.onHand.clamp(0, remaining);
 
   /// Sans réseau, c'est le rayon connu de l'appareil qui permet de remettre.
   Future<ShopSaleSheet> _withShelf(ShopSaleOnDevice device) async {
@@ -228,11 +256,10 @@ class ShopDashboardRepositoryImpl implements ShopDashboardRepository {
       lines: [
         for (final line in sheet.lines)
           line.copyWith(
-            deliverable:
-                line.remaining > 0 &&
-                (stock.levels[(device.products[line.id], line.size)]?.onHand ??
-                        0) >
-                    0,
+            deliverableQuantity: _shelfOf(
+              stock.levels[(device.products[line.id], line.size)],
+              line.remaining,
+            ),
           ),
       ],
     );

@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/boutique/presentation/dash/helpers/shop_dash_labels.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/provisional_sales.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -103,10 +106,22 @@ class _ShopDashBodyState extends State<ShopDashBody> {
           window: _a.window,
           articleLabel: _articleLabel(),
           flash: _flash,
+          unsentNote: ShopDashLabels.unsent(
+            context.select<ShopDashboardCubit, ProvisionalSales>(
+              (c) => c.state.unsent,
+            ),
+            AppLocalizations.of(context)!,
+          ),
           actions: ShopJournalActions(
             onFilter: (f) => widget.onAddress(_a.copyWith(filter: f)),
             onPlainWindow: () => widget.onAddress(
               _a.copyWith(window: ShopDashWindow(_a.dashPeriod)),
+            ),
+            onClear: () => widget.onAddress(
+              _a.copyWith(
+                filter: _a.filter.cleared(),
+                window: ShopDashWindow(_a.dashPeriod),
+              ),
             ),
             onPage: (p) => widget.onAddress(_a.copyWith(page: p)),
             onOpen: (id) => unawaited(_openSale(id)),

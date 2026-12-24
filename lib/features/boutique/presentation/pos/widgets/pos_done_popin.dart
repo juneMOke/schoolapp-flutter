@@ -56,8 +56,11 @@ class _PosDonePopinState extends State<PosDonePopin> {
   Future<void> _print() async {
     if (_printing) return;
     setState(() => _printing = true);
-    await widget.onPrint(context, _sale);
-    if (mounted) setState(() => _printing = false);
+    try {
+      await widget.onPrint(context, _sale);
+    } finally {
+      if (mounted) setState(() => _printing = false);
+    }
   }
 
   void _leave(PosDoneExit exit) => Navigator.of(context).pop(exit);

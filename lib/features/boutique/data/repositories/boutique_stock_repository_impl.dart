@@ -79,6 +79,7 @@ class BoutiqueStockRepositoryImpl implements BoutiqueStockRepository {
     required String saleId,
     required Map<String, int> quantities,
     String? authorName,
+    bool served = false,
   }) => _write(
     (schoolId, authorId) => _deliveries.record(
       saleId: saleId,
@@ -88,6 +89,7 @@ class BoutiqueStockRepositoryImpl implements BoutiqueStockRepository {
       authorId: authorId,
       authorName: authorName,
       nowMs: _now(),
+      served: served,
     ),
   );
 

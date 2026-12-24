@@ -17,14 +17,20 @@ class SecureBoutiqueCartStore implements BoutiqueCartStore {
   final FlutterSecureStorage _storage;
   final CurrentUserContext _currentUser;
 
+  /// Ces lignes ont-elles déjà été vendues ? L'app a pu s'arrêter entre la
+  /// vente et l'effacement du panier.
+  final Future<bool> Function(List<String> lineKeys)? _alreadySold;
+
   /// Les écritures se suivent : la dernière demandée est la dernière posée.
   Future<void> _tail = Future.value();
 
   SecureBoutiqueCartStore({
     required FlutterSecureStorage storage,
     required CurrentUserContext currentUser,
+    Future<bool> Function(List<String> lineKeys)? alreadySold,
   }) : _storage = storage,
-       _currentUser = currentUser;
+       _currentUser = currentUser,
+       _alreadySold = alreadySold;
 
   String get _key => '$_prefix.${_currentUser.ownerKey}';
 
@@ -43,6 +49,12 @@ class SecureBoutiqueCartStore implements BoutiqueCartStore {
       final byId = {for (final article in articles) article.id: article};
       final lines = json['lines'];
       final payer = json['payer'];
+      final keys = [
+        if (lines is List)
+          for (final line in lines)
+            if (line is Map) ?line.text('key'),
+      ];
+      if (await _alreadySold?.call(keys) ?? false) return const BoutiqueCart();
       return BoutiqueCart(
         francsChosen: json.flag('francs') ?? false,
         lines: lines is List

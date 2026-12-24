@@ -125,7 +125,12 @@ abstract final class ShopJournalWire {
       unitPriceInCents: ShopWire.count(line, 'unitPriceInCents'),
       lineTotalInCents: ShopWire.count(line, 'lineTotalInCents'),
       currency: Money.parse(0, line['currency'] as String).currency,
-      deliverable: line['deliverable'] == true,
+      // Un serveur d'avant ce champ dit seulement « le rayon en a ».
+      deliverableQuantity: line['deliverable'] != true
+          ? 0
+          : line['deliverableQuantity'] == null
+          ? ShopWire.count(line, 'remaining')
+          : ShopWire.count(line, 'deliverableQuantity'),
       deliveredAt: deliveries.isEmpty
           ? null
           : ShopWire.instant(deliveries.last['deliveredAt']),

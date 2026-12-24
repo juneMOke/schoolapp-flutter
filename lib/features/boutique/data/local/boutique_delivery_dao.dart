@@ -19,6 +19,9 @@ class BoutiqueDeliveryDao {
   /// Remet [quantities] (par ligne) et rend ce qui l'a vraiment été : jamais
   /// plus que le reste, rien sur une vente annulée ou inconnue. Un second appui
   /// ne remet donc pas deux fois.
+  ///
+  /// [served] : les quantités viennent d'une fiche lue au serveur. Une vente
+  /// que ce poste n'a pas (année passée, autre guichet) se remet quand même.
   Future<Map<String, int>> record({
     required String saleId,
     required Map<String, int> quantities,
@@ -27,15 +30,27 @@ class BoutiqueDeliveryDao {
     required String authorId,
     required String? authorName,
     required int nowMs,
+    bool served = false,
   }) => _db.transaction((txn) async {
-    final lines = await txn.rawQuery(
-      'SELECT l.id AS id, l.quantity - COALESCE(l.delivered_quantity, '
-      'l.quantity) AS remaining FROM boutique_sale_lines l '
-      'JOIN boutique_sales s ON s.id = l.sale_id '
-      'WHERE s.id = ? AND s.school_id = ? AND s.cancelled_at IS NULL '
-      'ORDER BY l.position ASC',
-      [saleId, schoolId],
+    final known = await txn.query(
+      'boutique_sales',
+      columns: const ['id'],
+      where: 'id = ?',
+      whereArgs: [saleId],
     );
+    final lines = known.isEmpty && served
+        ? [
+            for (final e in quantities.entries)
+              <String, Object?>{'id': e.key, 'remaining': e.value},
+          ]
+        : await txn.rawQuery(
+            'SELECT l.id AS id, l.quantity - COALESCE(l.delivered_quantity, '
+            'l.quantity) AS remaining FROM boutique_sale_lines l '
+            'JOIN boutique_sales s ON s.id = l.sale_id '
+            'WHERE s.id = ? AND s.school_id = ? AND s.cancelled_at IS NULL '
+            'ORDER BY l.position ASC',
+            [saleId, schoolId],
+          );
     final at = boutiqueWireInstant(nowMs);
     final delivered = <String, int>{};
     final wire = <Map<String, dynamic>>[];
@@ -96,6 +111,20 @@ class BoutiqueDeliveryDao {
       schoolId: schoolId,
       nowMs: nowMs,
     );
+    // Refusée puis relancée : son refus avait rendu l'article « à remettre ».
+    final revived = await txn.query(
+      'boutique_sale_deliveries',
+      columns: const ['line_id', 'quantity'],
+      where: "id = ? AND sync_status = 'SYNC_ERROR'",
+      whereArgs: [result.id],
+    );
+    for (final row in revived) {
+      await txn.rawUpdate(
+        'UPDATE boutique_sale_lines SET delivered_quantity = MIN(quantity, '
+        'delivered_quantity + ?) WHERE id = ?',
+        [row['quantity'], row['line_id']],
+      );
+    }
     await txn.update(
       'boutique_sale_deliveries',
       {'sync_status': 'SYNCED', 'sync_error': null},

@@ -137,6 +137,36 @@ void main() {
     });
   }
 
+  testWidgets('le retour du réseau garde la caisse et sa fenêtre', (
+    tester,
+  ) async {
+    final page = harness(cart: cart());
+    await page.pump(tester, window: _phone);
+    await tester.tap(find.text('Voir le panier'));
+    await tester.pumpAndSettle();
+    await page.reloadYear(tester);
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.text('Vider'), findsOneWidget);
+    verify(() => page.pos.catalog(any())).called(1);
+  });
+
+  testWidgets('« Vider » demande avant d\'effacer', (tester) async {
+    await harness(cart: cart()).pump(tester, window: _wide);
+    await tester.tap(find.text('Vider'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Garder le panier'));
+    await tester.pumpAndSettle();
+    expect(find.text('Panier vide'), findsNothing);
+
+    await tester.tap(find.text('Vider'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Vider').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Panier vide'), findsWidgets);
+  });
+
   testWidgets('sans le droit d\'encaisser, le bouton cède la place', (
     tester,
   ) async {

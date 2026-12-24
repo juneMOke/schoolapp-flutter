@@ -226,6 +226,25 @@ void main() {
       expect(sheet.status, SaleStatus.delivered);
     });
 
+    test('même une vente absente de l\'appareil ne se remet pas deux '
+        'fois', () async {
+      await db.insert('boutique_sale_deliveries', {
+        'id': 'd1',
+        'school_id': 'E1',
+        'sale_id': saleId,
+        'line_id': 'L1',
+        'quantity': 1,
+        'delivered_at': '2026-09-06T10:00:00Z',
+        'created_at': 1,
+      });
+      answer(() async => ok(wire(saleWire())));
+      final sheet = (await repo.sale(
+        saleId,
+      )).getOrElse(() => throw StateError('échec'));
+      expect(sheet.lines.first.remaining, 0);
+      expect(sheet.lines.first.deliverable, isFalse);
+    });
+
     test('sans réseau : la vente de l\'appareil et son rayon', () async {
       await localSale();
       online(false);

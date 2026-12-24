@@ -77,6 +77,7 @@ void main() {
         saleId: saleId,
         quantities: {'L1': 1},
         authorName: any(named: 'authorName'),
+        served: any(named: 'served'),
       ),
     ).called(1);
     expect(find.byType(ShopSalePopin), findsOneWidget);

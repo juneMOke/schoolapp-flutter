@@ -20,6 +20,19 @@ class BoutiqueSaleWriteDao {
 
   const BoutiqueSaleWriteDao(this._db);
 
+  /// L'une de ces lignes de panier est déjà dans une vente.
+  Future<bool> anySold(List<String> lineIds) async {
+    if (lineIds.isEmpty) return false;
+    final rows = await _db.query(
+      'boutique_sale_lines',
+      columns: const ['id'],
+      where: 'id IN (${List.filled(lineIds.length, '?').join(', ')})',
+      whereArgs: lineIds,
+      limit: 1,
+    );
+    return rows.isNotEmpty;
+  }
+
   /// Type d'agrégat de l'outbox. Le handler s'y abonne.
   static const String aggregateType = 'BOUTIQUE_SALE';
 
@@ -42,7 +55,8 @@ class BoutiqueSaleWriteDao {
         await txn.insert(
           'boutique_sale_lines',
           line.toMap(),
-          conflictAlgorithm: ConflictAlgorithm.replace,
+          // Une ligne déjà vendue refuse la vente entière.
+          conflictAlgorithm: ConflictAlgorithm.abort,
         );
       }
       // Les lignes d'encaissement dans la MÊME transaction que la vente et son

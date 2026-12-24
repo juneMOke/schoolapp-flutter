@@ -2429,6 +2429,9 @@ class AppConstants {
 
   /// Pause après la dernière frappe de la recherche du journal (100 %
   /// serveur) avant de relire.
+  /// Nom d'un payeur, d'un fournisseur : la limite du serveur.
+  static const int shopNameMaxLength = 120;
+
   /// Précision d'une annulation de vente : la limite du serveur.
   static const int shopCancelNoteMaxLength = 300;
   static const Duration journalSearchDebounce = Duration(milliseconds: 400);

@@ -55,23 +55,26 @@ class PosStudentState extends Equatable {
       {for (final student in students) ?student.group}.toList()..sort();
 
   /// Par classe si une classe est choisie, sinon par nom ou classe (R6).
-  List<PosStudent> get matches => waitsForInput
+  /// Une classe se montre entière ; une recherche s'arrête à [maxResults].
+  List<PosStudent> get matches =>
+      group != null ? _found.toList() : _found.take(maxResults).toList();
+
+  bool get hasMore => group == null && _found.length > maxResults;
+
+  Iterable<PosStudent> get _found => waitsForInput
       ? const []
-      : students
-            .where(
-              (s) => group != null
-                  ? s.group == group &&
-                        SearchNormalizationHelper.contains(
-                          s.beneficiary.fullName,
-                          query,
-                        )
-                  : SearchNormalizationHelper.contains(
-                      '${s.beneficiary.fullName} ${s.group ?? ''}',
+      : students.where(
+          (s) => group != null
+              ? s.group == group &&
+                    SearchNormalizationHelper.contains(
+                      s.beneficiary.fullName,
                       query,
-                    ),
-            )
-            .take(maxResults)
-            .toList();
+                    )
+              : SearchNormalizationHelper.contains(
+                  '${s.beneficiary.fullName} ${s.group ?? ''}',
+                  query,
+                ),
+        );
 
   @override
   List<Object?> get props => [status, students, query, group];

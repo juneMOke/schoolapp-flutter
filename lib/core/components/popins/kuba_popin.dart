@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_overtitle.dart';
 import 'package:school_app_flutter/core/components/keyboard/eteelo_submit_shortcut.dart';
 import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/navigation/discard_changes_confirmation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -44,6 +47,9 @@ class KubaPopin extends StatelessWidget {
   /// (sous-total d'un ajout au panier) ; `null` par défaut.
   final Widget? foot;
 
+  /// Une saisie serait perdue : fermer (×, retour) la demande d'abord.
+  final bool unsaved;
+
   const KubaPopin({
     super.key,
     required this.overtitle,
@@ -58,7 +64,15 @@ class KubaPopin extends StatelessWidget {
     this.onSubmit,
     this.overlay,
     this.foot,
+    this.unsaved = false,
   });
+
+  Future<void> _askThenClose(BuildContext context) async {
+    final navigator = Navigator.of(context);
+    if (await confirmDiscardChanges(context) && navigator.mounted) {
+      navigator.pop();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +83,10 @@ class KubaPopin extends StatelessWidget {
         ? const BorderRadius.vertical(top: radius)
         : const BorderRadius.all(radius);
     return PopScope(
-      canPop: !locked,
+      canPop: !locked && !unsaved,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && unsaved && !locked) unawaited(_askThenClose(context));
+      },
       child: Padding(
         // Le clavier pousse la popin au lieu de la couvrir.
         padding: MediaQuery.viewInsetsOf(context),
@@ -181,7 +198,11 @@ class KubaPopin extends StatelessWidget {
       KubaClose(
         bordered: false,
         tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-        onPressed: locked ? null : () => Navigator.of(context).pop(),
+        onPressed: locked
+            ? null
+            : unsaved
+            ? () => _askThenClose(context)
+            : () => Navigator.of(context).pop(),
       ),
     ],
   );

@@ -237,6 +237,31 @@ void main() {
     );
   });
 
+  test('horloge de l’appareil en retard : une vente d’après le comptage '
+      'sort bien du rayon', () async {
+    // Le serveur a une heure d'avance ; le comptage date d'il y a un quart
+    // d'heure, la vente d'il y a une seconde.
+    const hour = 3600000;
+    await stock.saveClockSkew(serverMs: now + hour, nowMs: now);
+    await stock.applyPulled(
+      [
+        StockLevelDto(
+          productId: 'P',
+          size: 'AGE_6',
+          onHand: 10,
+          reserved: 0,
+          opened: true,
+          version: 1,
+          countedAt: boutiqueWireInstant(now + hour - 900000),
+        ),
+      ],
+      schoolId: 'E1',
+      nowMs: now,
+    );
+    await sale(quantity: 1);
+    expect((await stock.levels('E1'))[key]!.onHand, 9);
+  });
+
   group('remises', () {
     test('jamais plus que le reste ; un second appui ne remet rien', () async {
       await sale();
@@ -302,6 +327,39 @@ void main() {
         expect(line['delivered_quantity'], 1);
       },
     );
+
+    test('une vente absente de l’appareil se remet depuis la fiche', () async {
+      expect(await deliver(2), isEmpty);
+      final written = await deliveries.record(
+        saleId: 'V',
+        quantities: {'L': 2},
+        newId: () => 'd${seq++}',
+        schoolId: 'E1',
+        authorId: 'u1',
+        authorName: null,
+        nowMs: now,
+        served: true,
+      );
+      expect(written, {'L': 2});
+      expect(await db.query('outbox'), hasLength(1));
+    });
+
+    test('refusée puis acceptée : l’article est de nouveau remis', () async {
+      await sale(status: 'SYNCED');
+      await deliver(1);
+      await deliveries.markFailed('d0', 'X');
+      expect(
+        (await db.query('boutique_sale_lines')).single['delivered_quantity'],
+        1,
+      );
+      const accepted = BoutiqueLotResult(id: 'd0', applied: true);
+      await deliveries.applyAck(accepted, schoolId: 'E1', nowMs: now);
+      await deliveries.applyAck(accepted, schoolId: 'E1', nowMs: now);
+      expect(
+        (await db.query('boutique_sale_lines')).single['delivered_quantity'],
+        2,
+      );
+    });
 
     test('une descente de la vente garde la remise encore en file', () async {
       await sale(status: 'SYNCED');

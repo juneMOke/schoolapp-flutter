@@ -25,7 +25,7 @@ void main() {
   };
 
   Future<void> check(WidgetTester tester, Size window, double scale) async {
-    final short = window.width < 640;
+    final short = window.width < 760;
     await h.pump(tester, window: window, textScale: scale);
     expect(tester.takeException(), isNull, reason: 'cartes');
     await tapText(tester, 'Liste');

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
@@ -56,6 +58,9 @@ class _ReceptionSupplierState extends State<ReceptionSupplier> {
             controller: _name,
             label: l10n.boutiqueStockSupplier,
             placeholder: l10n.boutiqueStockSupplierHint,
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(AppConstants.shopNameMaxLength),
+            ],
             required: true,
             onChanged: widget.cubit.setSupplier,
           ),

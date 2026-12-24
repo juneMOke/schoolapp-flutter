@@ -155,6 +155,7 @@ class FakeStockRepository
     required String saleId,
     required Map<String, int> quantities,
     String? authorName,
+    bool served = false,
   }) => throw UnimplementedError();
 }
 

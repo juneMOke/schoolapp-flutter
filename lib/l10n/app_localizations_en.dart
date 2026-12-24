@@ -37742,6 +37742,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'An article priced in francs is paid in francs.';
 
   @override
+  String get boutiquePosClearTitle => 'Empty the cart?';
+
+  @override
+  String boutiquePosClearBody(String articles) {
+    return '$articles, the students and the payer will be cleared.';
+  }
+
+  @override
+  String get boutiquePosClearKeep => 'Keep the cart';
+
+  @override
+  String get boutiquePosStudentMore =>
+      'More students match. Refine the name or pick a class.';
+
+  @override
+  String get boutiquePosTooSmall =>
+      'an amount large enough for francs (under 250 FC: take dollars)';
+
+  @override
   String get boutiquePosNoRate => 'No rate entered for today';
 
   @override

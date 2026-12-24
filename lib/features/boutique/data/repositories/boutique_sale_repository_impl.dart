@@ -149,7 +149,9 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
           );
         }
 
-        final lineId = _ids.newId();
+        // La clé du panier devient l'identifiant vendu : un panier revenu
+        // après une coupure se reconnaît comme déjà encaissé.
+        final lineId = line.key;
         lines.add(
           BoutiqueSaleLineLocalModel(
             id: lineId,
