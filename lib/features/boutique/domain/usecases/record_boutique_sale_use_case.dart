@@ -1,8 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/cash_register_lock.dart';
-import 'package:school_app_flutter/core/money/currency_code.dart';
-import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/recorded_sale.dart';
 import 'package:school_app_flutter/features/boutique/domain/repositories/boutique_sale_repository.dart';
@@ -21,12 +20,13 @@ class RecordBoutiqueSaleUseCase {
   Future<Either<Failure, RecordedSale>> call({
     required BoutiqueCart cart,
     required String academicYearId,
-    required Money expectedDue,
+    required MoneyBag expectedDue,
     String? cashierName,
   }) async {
-    final guard = await guardCashRegisters(_lock, [
-      if (cart.paysInFrancs) CurrencyCode.cdf else CurrencyCode.usd,
-    ]);
+    final guard = await guardCashRegisters(
+      _lock,
+      expectedDue.withoutZeros.currencies.toList(),
+    );
     return guard.fold(
       (failure) async => Left(failure),
       (_) => _repository.recordSale(

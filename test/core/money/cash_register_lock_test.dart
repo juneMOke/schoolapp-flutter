@@ -212,7 +212,7 @@ void main() {
       final result = await useCase(
         cart: cart,
         academicYearId: 'ay-1',
-        expectedDue: const Money(5000, 'USD'),
+        expectedDue: MoneyBag.from(const Money(5000, 'USD')),
       );
       expect(
         result.fold((f) => f, (_) => null),
@@ -221,13 +221,37 @@ void main() {
       verifyZeroInteractions(repo);
     });
 
+    test(
+      'payée dans les deux monnaies, elle pèse sur les deux caisses',
+      () async {
+        for (final closed in ['USD', 'CDF']) {
+          final result =
+              await RecordBoutiqueSaleUseCase(
+                _MockSales(),
+                lock: _Lock({closed}),
+              )(
+                cart: cart.withPayMode(CartPayMode.both).withDollars(2000),
+                academicYearId: 'ay-1',
+                expectedDue: MoneyBag.of(const [
+                  Money(2000, 'USD'),
+                  Money(8550000, 'CDF'),
+                ]),
+              );
+          expect(
+            result.fold((f) => f, (_) => null),
+            CashRegisterClosedFailure(closed),
+          );
+        }
+      },
+    );
+
     test('un polo en dollars réglé en francs pèse sur la caisse CDF', () async {
       final repo = _MockSales();
       final result =
           await RecordBoutiqueSaleUseCase(repo, lock: const _Lock({'CDF'}))(
-            cart: cart.withFrancs(true),
+            cart: cart.withPayMode(CartPayMode.francs),
             academicYearId: 'ay-1',
-            expectedDue: const Money(14250000, 'CDF'),
+            expectedDue: MoneyBag.from(const Money(14250000, 'CDF')),
           );
       expect(
         result.fold((f) => f, (_) => null),

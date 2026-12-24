@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/boutique/domain/rules/cart_checkout.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/recorded_sale.dart';
@@ -15,7 +15,7 @@ abstract class BoutiqueSaleRepository {
   Future<Either<Failure, RecordedSale>> recordSale({
     required BoutiqueCart cart,
     required String academicYearId,
-    required Money expectedDue,
+    required MoneyBag expectedDue,
     String? cashierName,
   });
 }

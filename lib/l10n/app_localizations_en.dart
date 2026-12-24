@@ -37738,8 +37738,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiquePosFrancs => 'Francs';
 
   @override
-  String get boutiquePosFrancsOnly =>
-      'An article priced in francs is paid in francs.';
+  String get boutiquePosFrancsOnly => 'The price in francs is paid in francs.';
+
+  @override
+  String get boutiquePosBoth => 'Both';
+
+  @override
+  String get boutiquePosGivenDollars => 'Given in dollars';
+
+  @override
+  String get boutiquePosRestFrancs => 'Rest in francs';
+
+  @override
+  String get boutiquePosMissingDollars => 'the amount given in dollars';
+
+  @override
+  String get boutiquePosDollarsCoverAll =>
+      'the dollars given cover the full price: choose “Dollars”';
 
   @override
   String get boutiquePosClearTitle => 'Empty the cart?';

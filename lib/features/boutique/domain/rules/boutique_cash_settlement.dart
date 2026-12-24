@@ -9,36 +9,47 @@ const String _cdf = 'CDF';
 
 /// Ce qui entre dans le tiroir pour un panier, en espèces.
 ///
-/// La part en dollars payée en francs s'arrondit une seule fois, au 500 FC le
-/// plus proche, égalité au-dessus. Un article tarifé en francs se paie en
+/// La part en dollars se règle en dollars, en francs, ou des deux façons. Ce qui
+/// s'en paie en francs s'arrondit une seule fois, au 500 FC le plus proche,
+/// égalité au-dessus. Un article tarifé en francs se paie en
 /// francs, sans arrondi.
 class BoutiqueCashSettlement extends Equatable {
   final List<TenderDraft> tenders;
 
   const BoutiqueCashSettlement(this.tenders);
 
-  /// `null` : le panier contient des dollars à régler en francs, et aucun taux
-  /// n'est connu.
+  /// [dollarsInCents] : ce qui se règle en dollars, sur la part en dollars ; le
+  /// reste passe en francs. `null` : tout en dollars.
+  ///
+  /// Rend `null` quand des francs sont à convertir sans taux connu.
   static BoutiqueCashSettlement? of({
     required MoneyBag due,
-    required bool payInFrancs,
+    required int? dollarsInCents,
     required ExchangeRate? usdToCdf,
   }) {
     final tenders = <TenderDraft>[];
+    void own(int cents, String currency) {
+      if (cents == 0) return;
+      tenders.add(
+        TenderDraft(
+          amountInCents: cents,
+          currency: currency,
+          pivotCurrency: currency,
+        ),
+      );
+    }
+
     for (final amount in due.entries) {
-      if (amount.amountInCents == 0) continue;
-      if (!payInFrancs || amount.currency != _usd) {
-        tenders.add(
-          TenderDraft(
-            amountInCents: amount.amountInCents,
-            currency: amount.currency,
-            pivotCurrency: amount.currency,
-          ),
-        );
+      final cents = amount.amountInCents;
+      if (amount.currency != _usd) {
+        own(cents, amount.currency);
         continue;
       }
+      final dollars = (dollarsInCents ?? cents).clamp(0, cents);
+      own(dollars, _usd);
+      if (dollars == cents) continue;
       if (usdToCdf == null || usdToCdf.rateMicros <= 0) return null;
-      final exact = ExchangeRates.convertCents(amount.amountInCents, usdToCdf);
+      final exact = ExchangeRates.convertCents(cents - dollars, usdToCdf);
       final kept = CounterCashRounding.nearestCdfStep(exact);
       tenders.add(
         TenderDraft(

@@ -56,7 +56,7 @@ class SecureBoutiqueCartStore implements BoutiqueCartStore {
       ];
       if (await _alreadySold?.call(keys) ?? false) return const BoutiqueCart();
       return BoutiqueCart(
-        francsChosen: json.flag('francs') ?? false,
+        payMode: CartPayMode.fromName(json.text('pay')),
         lines: lines is List
             ? [for (final line in lines) ?_line(line, byId)]
             : const [],
@@ -120,7 +120,7 @@ class SecureBoutiqueCartStore implements BoutiqueCartStore {
 
   static Map<String, Object?> _toJson(BoutiqueCart cart, String year) => {
     'year': year,
-    'francs': cart.francsChosen,
+    'pay': cart.payMode.name,
     'payer': {
       'lastName': cart.payer.lastName,
       'middleName': cart.payer.middleName,

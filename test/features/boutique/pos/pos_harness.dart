@@ -3,7 +3,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
-import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_sale_local_models.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_article.dart';
@@ -51,7 +51,7 @@ class MemoryCartStore implements BoutiqueCartStore {
 
 void registerPosFallbacks() {
   registerFallbackValue(const BoutiqueCart());
-  registerFallbackValue(const Money(0, 'USD'));
+  registerFallbackValue(MoneyBag.empty);
 }
 
 /// La vente que rend l'enregistrement simulé.

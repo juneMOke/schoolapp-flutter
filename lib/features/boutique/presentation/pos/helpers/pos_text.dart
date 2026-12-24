@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/article_size.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_article.dart';
@@ -98,10 +99,14 @@ abstract final class PosText {
     return left < 0 ? 0 : left;
   }
 
+  /// « 10 $ + 14 500 FC » : les dollars d'abord, jamais additionnés.
+  static String bag(MoneyBag amounts) =>
+      amounts.entries.reversed.map(MoneyFormat.compact).join(' + ');
+
   /// « 43 000 FC », ou « — » sans taux.
   static String due(CartCheckout checkout) {
     final due = checkout.due;
-    return due == null ? none : MoneyFormat.compact(due);
+    return due == null ? none : bag(due);
   }
 
   /// « Il manque : … » (R11).
@@ -116,6 +121,9 @@ abstract final class PosText {
               ),
               CartBlockerKind.missingRate => l10n.boutiquePosNoRate,
               CartBlockerKind.tooSmallForFrancs => l10n.boutiquePosTooSmall,
+              CartBlockerKind.missingDollars => l10n.boutiquePosMissingDollars,
+              CartBlockerKind.dollarsCoverAll =>
+                l10n.boutiquePosDollarsCoverAll,
               CartBlockerKind.insufficientCash => l10n.boutiquePosMissingCash,
               CartBlockerKind.incompletePhone => l10n.boutiquePosMissingPhone,
             },

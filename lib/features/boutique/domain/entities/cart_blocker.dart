@@ -37,6 +37,13 @@ enum CartBlockerKind {
   /// Des dollars si peu nombreux que l'arrondi à 500 FC les ramène à zéro.
   tooSmallForFrancs,
 
+  /// Le client paie dans les deux monnaies, et la part en dollars manque.
+  missingDollars,
+
+  /// Les dollars donnés couvrent déjà toute la part en dollars : il ne reste
+  /// rien à régler en francs.
+  dollarsCoverAll,
+
   /// Le montant reçu saisi ne couvre pas ce qui est dû (R8).
   insufficientCash,
 }

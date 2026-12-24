@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/cart_payer.dart';
 import 'package:school_app_flutter/features/boutique/presentation/pos/bloc/pos_cubit.dart';
@@ -45,7 +46,7 @@ void main() {
     ]);
     await cubit.refresh();
 
-    expect(cubit.state.checkout.due, const Money(700, 'USD'));
+    expect(cubit.state.checkout.due, MoneyBag.from(const Money(700, 'USD')));
   });
 
   test('une relecture ratée ne ferme pas une caisse ouverte', () async {
@@ -87,7 +88,7 @@ void main() {
     final cubit = pos.cubit();
     await cubit.open('ay-1');
     cubit.add(journalArticle, quantities: const {null: 1});
-    cubit.setReceived(2000);
+    cubit.setReceived('USD', 2000);
 
     final first = cubit.collect();
     final second = cubit.collect();
@@ -98,11 +99,11 @@ void main() {
       () => pos.record(
         cart: any(named: 'cart'),
         academicYearId: 'ay-1',
-        expectedDue: const Money(500, 'USD'),
+        expectedDue: MoneyBag.from(const Money(500, 'USD')),
         cashierName: any(named: 'cashierName'),
       ),
     ).called(1);
-    expect(cubit.state.done?.changeCents, 1500);
+    expect(cubit.state.done?.change, MoneyBag.from(const Money(1500, 'USD')));
     expect(cubit.state.cart.isEmpty, isTrue);
     expect(pos.store.saved.isEmpty, isTrue);
   });

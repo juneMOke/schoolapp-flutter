@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/article_family.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_article.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
@@ -145,16 +146,16 @@ void main() {
     test('un montant reçu insuffisant bloque, l\'absent non', () {
       final cart = _with(_ecusson());
 
-      expect(_blockers(cart.withReceived(900)), [
+      expect(_blockers(cart.withReceived('USD', 900)), [
         CartBlockerKind.insufficientCash,
       ]);
-      final paid = CartCheckout.of(cart.withReceived(1500));
+      final paid = CartCheckout.of(cart.withReceived('USD', 1500));
       expect(paid.canCollect, isTrue);
-      expect(paid.changeCents, 500);
+      expect(paid.change, MoneyBag.from(const Money(500, 'USD')));
     });
 
     test('des francs sans taux du jour bloquent (Q4)', () {
-      final cart = _with(_ecusson()).withFrancs(true);
+      final cart = _with(_ecusson()).withPayMode(CartPayMode.francs);
 
       expect(_blockers(cart), [CartBlockerKind.missingRate]);
       expect(_blockers(cart, rate: _rate), isEmpty);
@@ -163,23 +164,65 @@ void main() {
 
   group('francs', () {
     test('15 \$ à 2 850 : 43 000 FC, arrondis une fois', () {
-      final cart = _with(_polo(), student: _david).withFrancs(true);
+      final cart = _with(
+        _polo(),
+        student: _david,
+      ).withPayMode(CartPayMode.francs);
 
       expect(
         CartCheckout.of(cart, usdToCdf: _rate).due,
-        const Money(4300000, 'CDF'),
+        MoneyBag.from(const Money(4300000, 'CDF')),
       );
     });
 
-    test('un article en francs impose les francs à tout le panier', () {
+    test('un article en francs se paie en francs, le reste en dollars', () {
       final cart = _with(
         _ecusson(currency: 'CDF', id: 'art-fc'),
         cart: _with(_ecusson()),
       );
+      final checkout = CartCheckout.of(cart);
 
-      expect(cart.francsForced, isTrue);
-      expect(cart.withFrancs(false).paysInFrancs, isTrue);
-      expect(CartCheckout.of(cart, usdToCdf: _rate).due?.currency, 'CDF');
+      expect(
+        checkout.due,
+        MoneyBag.of(const [Money(1000, 'USD'), Money(1000, 'CDF')]),
+      );
+      expect(checkout.receivable, ['USD', 'CDF']);
+      expect(checkout.canCollect, isTrue);
+    });
+  });
+
+  group('les deux monnaies', () {
+    final split = _with(
+      _polo(),
+      student: _david,
+    ).withPayMode(CartPayMode.both).withPayer(_payeurComplet);
+
+    test('10 \$ donnés sur 15 : le reste en francs, la monnaie en francs', () {
+      final checkout = CartCheckout.of(
+        split.withDollars(1000).withReceived('CDF', 2000000),
+        usdToCdf: _rate,
+      );
+
+      expect(
+        checkout.due,
+        MoneyBag.of(const [Money(1000, 'USD'), Money(1450000, 'CDF')]),
+      );
+      expect(checkout.receivable, ['CDF']);
+      expect(checkout.change, MoneyBag.from(const Money(550000, 'CDF')));
+      expect(checkout.canCollect, isTrue);
+    });
+
+    test('sans part en dollars, ou avec trop, rien ne s\'encaisse', () {
+      expect(_blockers(split, rate: _rate), [CartBlockerKind.missingDollars]);
+      expect(_blockers(split.withDollars(1500), rate: _rate), [
+        CartBlockerKind.dollarsCoverAll,
+      ]);
+      expect(_blockers(split.withDollars(1000)), [CartBlockerKind.missingRate]);
+    });
+
+    test('la vente suivante ne se partage pas d\'office', () {
+      expect(split.withDollars(1000).cleared().payMode, CartPayMode.dollars);
+      expect(split.withDollars(1000).cleared().dollarsCents, isNull);
     });
   });
 
@@ -234,10 +277,10 @@ void main() {
   test('vider le panier emporte le payeur et garde la devise', () {
     final cart = _with(
       _ecusson(),
-    ).withPayer(_payeurComplet).withFrancs(true).cleared();
+    ).withPayer(_payeurComplet).withPayMode(CartPayMode.francs).cleared();
 
     expect(cart.isEmpty, isTrue);
     expect(cart.payer, const CartPayer());
-    expect(cart.francsChosen, isTrue);
+    expect(cart.payMode, CartPayMode.francs);
   });
 }

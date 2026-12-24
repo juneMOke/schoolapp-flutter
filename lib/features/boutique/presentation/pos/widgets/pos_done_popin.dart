@@ -5,7 +5,6 @@ import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -82,7 +81,7 @@ class _PosDonePopinState extends State<PosDonePopin> {
         overlay: _confirming
             ? EtConfirmOverlay(
                 label: l10n.boutiquePosDone,
-                sub: MoneyFormat.compact(widget.done.paid),
+                sub: PosText.bag(widget.done.paid),
                 onDone: () {
                   if (mounted) setState(() => _confirming = false);
                 },
@@ -154,15 +153,15 @@ class _PosDonePopinState extends State<PosDonePopin> {
       const SizedBox(height: AppSpacing.sm),
       Text.rich(
         TextSpan(
-          text: MoneyFormat.compact(done.paid),
+          text: PosText.bag(done.paid),
           style: AppTypography.headlineMedium.copyWith(
             color: AppColors.kubaBannerOn,
             fontWeight: FontWeight.w700,
           ),
           children: [
             TextSpan(
-              text: done.changeCents > 0
-                  ? '  ${l10n.boutiquePosDoneChange(PosText.money(done.changeCents, done.paid.currency))}'
+              text: done.change.isNotEmpty
+                  ? '  ${l10n.boutiquePosDoneChange(PosText.bag(done.change))}'
                   : '  ${l10n.boutiquePosDoneCash}',
               style: AppTypography.bodySmall.copyWith(
                 color: AppColors.kubaBannerOnMuted,

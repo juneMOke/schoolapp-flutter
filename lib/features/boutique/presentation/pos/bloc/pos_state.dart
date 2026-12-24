@@ -5,19 +5,19 @@ enum PosStatus { loading, ready, failure }
 /// La vente qui vient d'être écrite, telle que « Vente encaissée » la montre.
 class PosDone extends Equatable {
   final RecordedSale sale;
-  final Money paid;
-  final int changeCents;
+  final MoneyBag paid;
+  final MoneyBag change;
   final int laterCount;
 
   const PosDone({
     required this.sale,
     required this.paid,
-    required this.changeCents,
+    required this.change,
     required this.laterCount,
   });
 
   @override
-  List<Object?> get props => [sale, paid, changeCents, laterCount];
+  List<Object?> get props => [sale, paid, change, laterCount];
 }
 
 class PosState extends Equatable {

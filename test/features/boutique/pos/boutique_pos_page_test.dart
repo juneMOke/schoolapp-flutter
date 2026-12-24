@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
 import 'package:school_app_flutter/features/boutique/presentation/pos/widgets/pos_bottom_bar.dart';
 import 'package:school_app_flutter/features/documents/presentation/ticket/ticket_paper.dart';
@@ -122,7 +123,7 @@ void main() {
         () => page.pos.record(
           cart: any(named: 'cart'),
           academicYearId: 'ay-1',
-          expectedDue: const Money(500, 'USD'),
+          expectedDue: MoneyBag.from(const Money(500, 'USD')),
           cashierName: any(named: 'cashierName'),
         ),
       ).called(1);
@@ -134,6 +135,66 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('Vente encaissée'), findsNothing);
       expect(find.text('Panier vide'), findsWidgets);
+    });
+  }
+
+  for (final (window, scale) in [(_wide, 1.0), (_phone, 1.3)]) {
+    testWidgets('payer en deux monnaies, à $window ×$scale', (tester) async {
+      final page = harness(
+        cart: const BoutiqueCart().add(
+          journalArticle,
+          quantities: const {null: 1},
+          keyOf: () => 'k0',
+        ),
+      );
+      await page.pump(tester, window: window, textScale: scale);
+      if (window == _phone) {
+        await tester.tap(find.text('Voir le panier'));
+        await tester.pumpAndSettle();
+      }
+      Future<void> tap(String label) async {
+        await tester.ensureVisible(find.text(label));
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+      }
+
+      await tap('Les deux');
+      expect(find.textContaining('donné en dollars'), findsOneWidget);
+      await tester.enterText(
+        find.descendant(
+          of: find.byKey(const ValueKey('dollars')),
+          matching: find.byType(TextField),
+        ),
+        '2',
+      );
+      await tester.pumpAndSettle();
+      // 3 \$ à 2 850 : 8 550 FC, soit 8 500 FC au 500 FC le plus proche.
+      const due = '2\u00a0\$ + 8\u00a0500\u00a0FC';
+      await tester.ensureVisible(find.text('Encaisser $due'));
+      await tester.tap(find.text('Encaisser $due'));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(seconds: 2));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(seconds: 2));
+
+      verify(
+        () => page.pos.record(
+          cart: any(named: 'cart'),
+          academicYearId: 'ay-1',
+          expectedDue: MoneyBag.of(const [
+            Money(200, 'USD'),
+            Money(850000, 'CDF'),
+          ]),
+          cashierName: any(named: 'cashierName'),
+        ),
+      ).called(1);
+      expect(find.textContaining(due), findsWidgets);
+      expect(tester.takeException(), isNull);
+      await tester.pump(const Duration(seconds: 2));
     });
   }
 

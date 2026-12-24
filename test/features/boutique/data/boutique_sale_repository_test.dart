@@ -5,6 +5,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_sale_write_dao.dart';
@@ -94,7 +95,7 @@ void main() {
     final result = await repoWith().recordSale(
       cart: _readyCart(),
       academicYearId: 'ay-1',
-      expectedDue: const Money(3000, 'USD'),
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
     );
 
     expect(result.isRight(), isTrue);
@@ -112,7 +113,7 @@ void main() {
       await repoWith().recordSale(
         cart: _readyCart(),
         academicYearId: 'ay-1',
-        expectedDue: const Money(3000, 'USD'),
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
       );
 
       final payload =
@@ -140,7 +141,7 @@ void main() {
     await repoWith().recordSale(
       cart: _readyCart(),
       academicYearId: 'ay-1',
-      expectedDue: const Money(3000, 'USD'),
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
     );
 
     final payload =
@@ -159,7 +160,7 @@ void main() {
     await repoWith().recordSale(
       cart: _readyCart(),
       academicYearId: 'ay-1',
-      expectedDue: const Money(3000, 'USD'),
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
     );
 
     final sale = (await db.query('boutique_sales')).single;
@@ -172,7 +173,7 @@ void main() {
     await repoWith().recordSale(
       cart: _readyCart(),
       academicYearId: 'ay-1',
-      expectedDue: const Money(3000, 'USD'),
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
     );
 
     final sale = (await db.query('boutique_sales')).single;
@@ -185,7 +186,7 @@ void main() {
     await repoWith().recordSale(
       cart: _readyCart(),
       academicYearId: 'ay-1',
-      expectedDue: const Money(3000, 'USD'),
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
     );
 
     final line = (await db.query('boutique_sale_lines')).single;
@@ -203,7 +204,7 @@ void main() {
         ),
       ),
       academicYearId: 'ay-1',
-      expectedDue: const Money(3000, 'USD'),
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
     );
 
     final line = (await db.query('boutique_sale_lines')).single;
@@ -221,7 +222,7 @@ void main() {
       final result = await repoWith(flush: () async => flushes++).recordSale(
         cart: _readyCart(),
         academicYearId: 'ay-1',
-        expectedDue: const Money(3000, 'USD'),
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
       );
 
       expect(result.isRight(), isTrue);
@@ -235,7 +236,7 @@ void main() {
           ).recordSale(
             cart: _readyCart(),
             academicYearId: 'ay-1',
-            expectedDue: const Money(3000, 'USD'),
+            expectedDue: MoneyBag.from(const Money(3000, 'USD')),
           );
 
       expect(result.isRight(), isTrue);
@@ -247,7 +248,7 @@ void main() {
       await repoWith(flush: () async => flushes++).recordSale(
         cart: const BoutiqueCart(),
         academicYearId: 'ay-1',
-        expectedDue: const Money(3000, 'USD'),
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
       );
 
       expect(flushes, 0);
@@ -258,7 +259,7 @@ void main() {
     final result = await repoWith().recordSale(
       cart: _readyCart(),
       academicYearId: 'ay-1',
-      expectedDue: const Money(2900, 'USD'),
+      expectedDue: MoneyBag.from(const Money(2900, 'USD')),
     );
 
     expect(result.fold((f) => f, (_) => null), isA<SaleAmountChangedFailure>());
@@ -271,7 +272,7 @@ void main() {
       final result = await repoWith().recordSale(
         cart: const BoutiqueCart(),
         academicYearId: 'ay-1',
-        expectedDue: const Money(3000, 'USD'),
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
       );
 
       expect(result.isLeft(), isTrue);
@@ -283,7 +284,7 @@ void main() {
       final result = await repoWith(schoolId: null).recordSale(
         cart: _readyCart(),
         academicYearId: 'ay-1',
-        expectedDue: const Money(3000, 'USD'),
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
       );
 
       expect(result.isLeft(), isTrue);
@@ -297,7 +298,7 @@ void main() {
       final result = await repoWith(uid: null).recordSale(
         cart: _readyCart(),
         academicYearId: 'ay-1',
-        expectedDue: const Money(3000, 'USD'),
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
       );
 
       expect(result.isLeft(), isTrue);
@@ -314,7 +315,7 @@ void main() {
       final result = await repoWith().recordSale(
         cart: _readyCart(),
         academicYearId: 'ay-1',
-        expectedDue: const Money(3000, 'USD'),
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
       );
 
       expect(result.isRight(), isTrue);
@@ -326,7 +327,7 @@ void main() {
     await repoWith().recordSale(
       cart: _readyCart(),
       academicYearId: 'ay-1',
-      expectedDue: const Money(3000, 'USD'),
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
     );
 
     expect(

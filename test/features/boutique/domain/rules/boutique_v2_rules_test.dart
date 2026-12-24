@@ -93,7 +93,7 @@ void main() {
     test('15 \$ à 2 850 : 43 000 FC, arrondi de +250 FC déclaré', () {
       final tender = BoutiqueCashSettlement.of(
         due: due,
-        payInFrancs: true,
+        dollarsInCents: 0,
         usdToCdf: rate,
       )!.tenders.single;
       expect(tender.amountInCents, 4300000);
@@ -104,15 +104,28 @@ void main() {
     test('en dollars : le montant exact, sans taux', () {
       final tender = BoutiqueCashSettlement.of(
         due: due,
-        payInFrancs: false,
+        dollarsInCents: null,
         usdToCdf: null,
       )!.tenders.single;
       expect((tender.amountInCents, tender.roundingInCents), (1500, 0));
     });
 
+    test('10 \$ donnés sur 15 : le reste en francs, un seul arrondi', () {
+      final tenders = BoutiqueCashSettlement.of(
+        due: due,
+        dollarsInCents: 1000,
+        usdToCdf: rate,
+      )!.tenders;
+      expect(
+        [for (final t in tenders) (t.amountInCents, t.currency)],
+        [(1000, 'USD'), (1450000, 'CDF')], // 5 \$ = 14 250 FC, au 500 FC
+      );
+      expect(tenders.last.roundingInCents, 25000);
+    });
+
     test('en francs sans taux du jour : bloqué', () {
       expect(
-        BoutiqueCashSettlement.of(due: due, payInFrancs: true, usdToCdf: null),
+        BoutiqueCashSettlement.of(due: due, dollarsInCents: 0, usdToCdf: null),
         isNull,
       );
     });
@@ -120,7 +133,7 @@ void main() {
     test('la part tarifée en francs ne s’arrondit pas', () {
       final settled = BoutiqueCashSettlement.of(
         due: MoneyBag.of(const [Money(1500, 'USD'), Money(123400, 'CDF')]),
-        payInFrancs: true,
+        dollarsInCents: 0,
         usdToCdf: rate,
       )!;
       final own = settled.tenders.singleWhere((t) => t.pivotCurrency == 'CDF');

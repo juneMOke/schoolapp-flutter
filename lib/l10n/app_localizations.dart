@@ -56159,8 +56159,38 @@ abstract class AppLocalizations {
   /// No description provided for @boutiquePosFrancsOnly.
   ///
   /// In en, this message translates to:
-  /// **'An article priced in francs is paid in francs.'**
+  /// **'The price in francs is paid in francs.'**
   String get boutiquePosFrancsOnly;
+
+  /// No description provided for @boutiquePosBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get boutiquePosBoth;
+
+  /// No description provided for @boutiquePosGivenDollars.
+  ///
+  /// In en, this message translates to:
+  /// **'Given in dollars'**
+  String get boutiquePosGivenDollars;
+
+  /// No description provided for @boutiquePosRestFrancs.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest in francs'**
+  String get boutiquePosRestFrancs;
+
+  /// No description provided for @boutiquePosMissingDollars.
+  ///
+  /// In en, this message translates to:
+  /// **'the amount given in dollars'**
+  String get boutiquePosMissingDollars;
+
+  /// No description provided for @boutiquePosDollarsCoverAll.
+  ///
+  /// In en, this message translates to:
+  /// **'the dollars given cover the full price: choose “Dollars”'**
+  String get boutiquePosDollarsCoverAll;
 
   /// No description provided for @boutiquePosClearTitle.
   ///

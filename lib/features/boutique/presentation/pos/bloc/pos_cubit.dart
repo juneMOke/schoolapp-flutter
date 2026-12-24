@@ -6,7 +6,7 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
-import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/article_family.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_article.dart';
@@ -167,9 +167,13 @@ class PosCubit extends Cubit<PosState> {
   void setLevel(String key, String? levelId) =>
       _setCart(state.cart.setDeclaredLevel(key, levelId));
 
-  void payInFrancs(bool francs) => _setCart(state.cart.withFrancs(francs));
+  void setPayMode(CartPayMode mode) => _setCart(state.cart.withPayMode(mode));
 
-  void setReceived(int? cents) => _setCart(state.cart.withReceived(cents));
+  /// La part réglée en dollars, quand le client paie dans les deux monnaies.
+  void setDollars(int? cents) => _setCart(state.cart.withDollars(cents));
+
+  void setReceived(String currency, int? cents) =>
+      _setCart(state.cart.withReceived(currency, cents));
 
   void clearCart() {
     _setCart(state.cart.cleared());
@@ -232,7 +236,7 @@ class PosCubit extends Cubit<PosState> {
         done: () => PosDone(
           sale: sale,
           paid: due,
-          changeCents: checkout.changeCents,
+          change: checkout.change,
           laterCount: sale.lines.fold(0, (sum, l) => sum + l.remaining),
         ),
       ),

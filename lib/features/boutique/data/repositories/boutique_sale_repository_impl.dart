@@ -8,7 +8,7 @@ import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
-import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
 import 'package:school_app_flutter/core/money/tender_composition.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart'
@@ -79,7 +79,7 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
   Future<Either<Failure, RecordedSale>> recordSale({
     required BoutiqueCart cart,
     required String academicYearId,
-    required Money expectedDue,
+    required MoneyBag expectedDue,
     String? cashierName,
   }) async {
     final collectedAt = _wallClock();

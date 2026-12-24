@@ -59,7 +59,8 @@ class PosCartPanel extends StatelessWidget {
             children: [
               PosPayment(
                 checkout: checkout,
-                onFrancs: cubit.payInFrancs,
+                onMode: cubit.setPayMode,
+                onDollars: cubit.setDollars,
                 onReceived: cubit.setReceived,
               ),
               const Divider(height: AppSpacing.xl, color: AppColors.border),

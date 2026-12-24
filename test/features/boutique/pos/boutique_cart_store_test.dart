@@ -13,7 +13,7 @@ void main() {
   late SecureBoutiqueCartStore store;
 
   final cart = BoutiqueCart(
-    francsChosen: true,
+    payMode: CartPayMode.francs,
     payer: const CartPayer(lastName: 'NDOMBO', phoneNumber: '+243810220145'),
     lines: [
       CartLine(
@@ -43,7 +43,7 @@ void main() {
       );
 
   test('le panier se retrouve entier, le montant reçu excepté', () async {
-    await store.write(cart.withReceived(1000), academicYearId: 'ay-1');
+    await store.write(cart.withReceived('CDF', 1000), academicYearId: 'ay-1');
 
     expect(await read(), cart);
   });

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
 import 'package:school_app_flutter/core/money/local/exchange_rate_dao.dart';
@@ -62,12 +63,18 @@ void main() {
   late BoutiqueSaleWriteDao dao;
   late _MockDevice device;
 
-  BoutiqueCart cart({bool francs = false, int? received}) => BoutiqueCart(
-    payer: _payeur,
-    lines: const [CartLine(key: 'k0', article: _polo)],
-    francsChosen: francs,
-    receivedCents: received,
-  );
+  BoutiqueCart cart({bool francs = false, int? received, int? dollars}) =>
+      BoutiqueCart(
+        payer: _payeur,
+        lines: const [CartLine(key: 'k0', article: _polo)],
+        payMode: dollars != null
+            ? CartPayMode.both
+            : francs
+            ? CartPayMode.francs
+            : CartPayMode.dollars,
+        dollarsCents: dollars,
+        receivedCents: {'CDF': ?received},
+      );
 
   BoutiqueSaleRepositoryImpl repo() => BoutiqueSaleRepositoryImpl(
     dao: dao,
@@ -118,7 +125,7 @@ void main() {
       final recorded = await repo().recordSale(
         cart: cart(),
         academicYearId: 'ay-1',
-        expectedDue: const Money(5000, 'USD'),
+        expectedDue: MoneyBag.from(const Money(5000, 'USD')),
       );
       final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
 
@@ -142,7 +149,7 @@ void main() {
     await repo().recordSale(
       cart: cart(),
       academicYearId: 'ay-1',
-      expectedDue: const Money(5000, 'USD'),
+      expectedDue: MoneyBag.from(const Money(5000, 'USD')),
     );
 
     final sale = await pushedSale();
@@ -160,7 +167,7 @@ void main() {
       final recorded = await repo().recordSale(
         cart: cart(francs: true),
         academicYearId: 'ay-1',
-        expectedDue: const Money(14000000, 'CDF'),
+        expectedDue: MoneyBag.from(const Money(14000000, 'CDF')),
       );
       final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
 
@@ -183,7 +190,7 @@ void main() {
     await repo().recordSale(
       cart: cart(francs: true),
       academicYearId: 'ay-1',
-      expectedDue: const Money(14000000, 'CDF'),
+      expectedDue: MoneyBag.from(const Money(14000000, 'CDF')),
     );
 
     final tender = ((await pushedSale())['tenders'] as List).single;
@@ -204,7 +211,7 @@ void main() {
       final recorded = await repo().recordSale(
         cart: cart(francs: true, received: 15000000),
         academicYearId: 'ay-1',
-        expectedDue: const Money(14000000, 'CDF'),
+        expectedDue: MoneyBag.from(const Money(14000000, 'CDF')),
       );
       final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
 
@@ -218,11 +225,38 @@ void main() {
     final recorded = await repo().recordSale(
       cart: cart(francs: true, received: 13900000),
       academicYearId: 'ay-1',
-      expectedDue: const Money(14000000, 'CDF'),
+      expectedDue: MoneyBag.from(const Money(14000000, 'CDF')),
     );
 
     expect(recorded.isLeft(), isTrue);
     expect(await db.query('boutique_sales'), isEmpty);
+  });
+
+  test('20 \$ donnés, le reste en francs : deux lignes au tiroir', () async {
+    final recorded = await repo().recordSale(
+      cart: cart(dollars: 2000),
+      academicYearId: 'ay-1',
+      // 30,00 \$ à 2 800 : 84 000 FC.
+      expectedDue: MoneyBag.of(const [
+        Money(2000, 'USD'),
+        Money(8400000, 'CDF'),
+      ]),
+    );
+    final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
+
+    expect(
+      {
+        for (final row in await tendersOf(saleId))
+          (row['currency'], row['pivot_currency']): row['amount_in_cents'],
+      },
+      {('USD', 'USD'): 2000, ('CDF', 'USD'): 8400000},
+    );
+    final sale = await pushedSale();
+    expect(sale['tenders'], hasLength(2));
+    expect((sale['amounts'] as List).single, {
+      'amountInCents': 5000,
+      'currency': 'USD',
+    });
   });
 
   test('sans taux du jour, une vente en francs est refusée (Q4)', () async {
@@ -231,7 +265,7 @@ void main() {
     final recorded = await repo().recordSale(
       cart: cart(francs: true),
       academicYearId: 'ay-1',
-      expectedDue: const Money(14000000, 'CDF'),
+      expectedDue: MoneyBag.from(const Money(14000000, 'CDF')),
     );
 
     expect(recorded.isLeft(), isTrue);
@@ -242,7 +276,7 @@ void main() {
     final recorded = await repo().recordSale(
       cart: cart(francs: true),
       academicYearId: 'ay-1',
-      expectedDue: const Money(14000000, 'CDF'),
+      expectedDue: MoneyBag.from(const Money(14000000, 'CDF')),
     );
     final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
 

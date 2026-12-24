@@ -6,24 +6,42 @@ import 'package:school_app_flutter/features/boutique/domain/entities/boutique_ar
 import 'package:school_app_flutter/features/boutique/domain/entities/cart_line.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/cart_payer.dart';
 
+/// Comment le client règle la part en dollars : en dollars, en francs, ou une
+/// partie en dollars et le reste en francs.
+enum CartPayMode {
+  dollars,
+  francs,
+  both;
+
+  static CartPayMode fromName(String? name) => values.firstWhere(
+    (mode) => mode.name == name,
+    orElse: () => CartPayMode.dollars,
+  );
+}
+
 /// Le panier d'une vente au comptoir, en espèces. Immuable : chaque geste rend
 /// un nouveau panier.
 class BoutiqueCart extends Equatable {
   final List<CartLine> lines;
   final CartPayer payer;
 
-  /// Le client règle en francs (R7) : toute la vente, jamais une partie.
-  final bool francsChosen;
+  /// Un article tarifé en francs se paie en francs dans tous les cas.
+  final CartPayMode payMode;
 
-  /// Ce que le client tend, en centimes de la devise payée. `null` : non
-  /// saisi, il est facultatif (R8).
-  final int? receivedCents;
+  /// Ce que le client règle en dollars quand il paie dans les deux monnaies,
+  /// en centimes ; `null` : pas encore saisi.
+  final int? dollarsCents;
+
+  /// Ce que le client tend, en centimes, par devise. Absent : non saisi, il
+  /// est facultatif (R8).
+  final Map<String, int> receivedCents;
 
   const BoutiqueCart({
     this.lines = const [],
     this.payer = const CartPayer(),
-    this.francsChosen = false,
-    this.receivedCents,
+    this.payMode = CartPayMode.dollars,
+    this.dollarsCents,
+    this.receivedCents = const {},
   });
 
   bool get isEmpty => lines.isEmpty;
@@ -45,12 +63,13 @@ class BoutiqueCart extends Equatable {
     (line) => Money.parse(line.lineTotalInCents ?? 0, line.article.currency),
   );
 
-  /// Un article tarifé en francs se paie en francs, et entraîne le panier.
-  bool get francsForced => lines.any(
+  /// La part du panier dont la monnaie se choisit.
+  int get dollarsDueCents =>
+      totals.amountIn(CurrencyCode.usd)?.amountInCents ?? 0;
+
+  bool get hasFrancPrices => lines.any(
     (line) => CurrencyCode.normalize(line.article.currency) == CurrencyCode.cdf,
   );
-
-  bool get paysInFrancs => francsChosen || francsForced;
 
   int quantityOfArticle(String articleId) => lines
       .where((line) => line.article.id == articleId)
@@ -137,31 +156,43 @@ class BoutiqueCart extends Equatable {
 
   BoutiqueCart withPayer(CartPayer payer) => _copy(payer: payer);
 
-  /// Changer de devise vide le montant reçu (R7).
-  BoutiqueCart withFrancs(bool francs) =>
-      BoutiqueCart(lines: lines, payer: payer, francsChosen: francs);
+  /// Changer de monnaie vide les montants saisis (R7).
+  BoutiqueCart withPayMode(CartPayMode mode) =>
+      BoutiqueCart(lines: lines, payer: payer, payMode: mode);
 
-  BoutiqueCart withReceived(int? cents) => BoutiqueCart(
+  BoutiqueCart withDollars(int? cents) => BoutiqueCart(
     lines: lines,
     payer: payer,
-    francsChosen: francsChosen,
-    receivedCents: cents,
+    payMode: payMode,
+    dollarsCents: cents,
+    receivedCents: receivedCents,
   );
 
-  /// Repart vide ; la devise reste (R12).
-  BoutiqueCart cleared() => BoutiqueCart(francsChosen: francsChosen);
+  BoutiqueCart withReceived(String currency, int? cents) => BoutiqueCart(
+    lines: lines,
+    payer: payer,
+    payMode: payMode,
+    dollarsCents: dollarsCents,
+    receivedCents: {
+      for (final MapEntry(:key, :value) in receivedCents.entries)
+        if (key != currency) key: value,
+      currency: ?cents,
+    },
+  );
 
-  BoutiqueCart _copy({List<CartLine>? lines, CartPayer? payer}) {
-    final next = BoutiqueCart(
-      lines: lines ?? this.lines,
-      payer: payer ?? this.payer,
-      francsChosen: francsChosen,
-      receivedCents: receivedCents,
-    );
-    // Un article en francs vient de changer la devise payée : le montant reçu
-    // était saisi dans l'autre.
-    return next.paysInFrancs == paysInFrancs ? next : next.withReceived(null);
-  }
+  /// Repart vide ; la devise reste (R12). « Les deux » non : le client suivant
+  /// ne paie pas ainsi d'office.
+  BoutiqueCart cleared() => BoutiqueCart(
+    payMode: payMode == CartPayMode.both ? CartPayMode.dollars : payMode,
+  );
+
+  BoutiqueCart _copy({List<CartLine>? lines, CartPayer? payer}) => BoutiqueCart(
+    lines: lines ?? this.lines,
+    payer: payer ?? this.payer,
+    payMode: payMode,
+    dollarsCents: dollarsCents,
+    receivedCents: receivedCents,
+  );
 
   BoutiqueCart _mapLine(String key, CartLine Function(CartLine) transform) =>
       _copy(
@@ -172,5 +203,11 @@ class BoutiqueCart extends Equatable {
       );
 
   @override
-  List<Object?> get props => [lines, payer, francsChosen, receivedCents];
+  List<Object?> get props => [
+    lines,
+    payer,
+    payMode,
+    dollarsCents,
+    receivedCents,
+  ];
 }

@@ -38012,7 +38012,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get boutiquePosFrancs => 'Francs';
 
   @override
-  String get boutiquePosFrancsOnly => 'Un article en francs se paie en francs.';
+  String get boutiquePosFrancsOnly => 'Le prix en francs se paie en francs.';
+
+  @override
+  String get boutiquePosBoth => 'Les deux';
+
+  @override
+  String get boutiquePosGivenDollars => 'Donné en dollars';
+
+  @override
+  String get boutiquePosRestFrancs => 'Reste en francs';
+
+  @override
+  String get boutiquePosMissingDollars => 'le montant donné en dollars';
+
+  @override
+  String get boutiquePosDollarsCoverAll =>
+      'les dollars donnés couvrent tout le prix : choisissez « Dollars »';
 
   @override
   String get boutiquePosClearTitle => 'Vider le panier ?';
