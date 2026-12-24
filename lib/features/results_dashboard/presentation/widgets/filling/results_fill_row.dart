@@ -42,7 +42,7 @@ class _ResultsFillRowState extends State<ResultsFillRow> {
       children: [
         Text(
           c.name,
-          maxLines: 1,
+          maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTypography.rdClassName.copyWith(
             color: AppColors.bleuProfond,

@@ -1,5 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/banners/kuba_banner.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_skeleton.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
 import 'package:school_app_flutter/features/results_dashboard/data/wire/results_closure_wire.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
@@ -132,6 +134,23 @@ void main() {
       ),
     ).called(1);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('au premier chargement, le bandeau prend toute la largeur', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(child: ResultsDashboardSkeleton()),
+        ),
+      ),
+    );
+    expect(
+      tester.getSize(find.byType(KubaBanner)).width,
+      tester.getSize(find.byType(ResultsDashboardSkeleton)).width,
+    );
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('à l’école, la carte demande elle-même les cours faibles', (

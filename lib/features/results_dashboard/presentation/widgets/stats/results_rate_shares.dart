@@ -147,6 +147,7 @@ class ResultsRateShares extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(width: AppSpacing.sm),
               Expanded(
                 flex: 16,
                 child: ResultsGauge(

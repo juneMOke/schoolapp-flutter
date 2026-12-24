@@ -23,7 +23,10 @@ class ResultsHeroPlain extends StatelessWidget {
         stripe: false,
         goldFilet: true,
         side: AppDimensions.rdSide,
-        child: SizedBox(height: AppDimensions.rdHeroLoading),
+        child: SizedBox(
+          width: double.infinity,
+          height: AppDimensions.rdHeroLoading,
+        ),
       );
     }
     final l10n = AppLocalizations.of(context)!;

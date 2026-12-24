@@ -60,7 +60,7 @@ class ResultsClosureClassCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         item.classe,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppTypography.titleSmall.copyWith(
                           color: AppColors.bleuProfond,
@@ -68,6 +68,7 @@ class ResultsClosureClassCard extends StatelessWidget {
                         ),
                       ),
                     ),
+                    const SizedBox(width: AppSpacing.xs),
                     Text(
                       ready
                           ? look.label

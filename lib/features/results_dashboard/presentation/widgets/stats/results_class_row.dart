@@ -37,18 +37,20 @@ class ResultsClassRow extends StatelessWidget {
       children: [
         Text(
           classe.classe,
-          maxLines: 1,
+          // « 5ème Année Primaire » et « … B » ne diffèrent que par la fin.
+          maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTypography.rdClassName.copyWith(
             color: AppColors.bleuProfond,
           ),
         ),
-        Text(
-          classe.niveau,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: muted,
-        ),
+        if (classe.niveau != classe.classe)
+          Text(
+            classe.niveau,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: muted,
+          ),
       ],
     );
     final gauge = Stack(
