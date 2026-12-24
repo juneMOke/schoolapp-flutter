@@ -21,6 +21,9 @@ class ResultsSheetStudent extends StatelessWidget {
   final int seuil;
   final List<Widget> pills;
 
+  /// Au lieu de l'anneau : le chiffre et les points du palmarès.
+  final Widget? trailing;
+
   const ResultsSheetStudent({
     super.key,
     required this.avatar,
@@ -29,6 +32,7 @@ class ResultsSheetStudent extends StatelessWidget {
     required this.percent,
     required this.seuil,
     required this.pills,
+    this.trailing,
   });
 
   @override
@@ -77,7 +81,10 @@ class ResultsSheetStudent extends StatelessWidget {
             ],
           ),
         ),
-        if (percent case final percent?) ...[
+        if (trailing != null) ...[
+          const SizedBox(width: AppSpacing.md),
+          trailing!,
+        ] else if (percent case final percent?) ...[
           const SizedBox(width: AppSpacing.md),
           SizedBox.square(
             dimension: AppDimensions.rcvSheetRing,

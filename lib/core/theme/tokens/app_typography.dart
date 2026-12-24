@@ -477,6 +477,23 @@ class AppTypography {
     height: 1.25,
     letterSpacing: 0,
   );
+
+  /// L'écran d'un élève à la cérémonie : son rang, puis son nom.
+  static const TextStyle rpvCeremonyPlace = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 80,
+    fontWeight: FontWeight.w700,
+    height: 1.1,
+    letterSpacing: 0,
+  );
+  static const TextStyle rpvCeremonyName = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 76,
+    fontWeight: FontWeight.w600,
+    height: 1.15,
+    letterSpacing: 0,
+  );
+
   static const rdClassName = TextStyle(
     fontFamily: 'Lora',
     fontSize: 16,

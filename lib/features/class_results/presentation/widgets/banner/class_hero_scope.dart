@@ -21,12 +21,17 @@ class ClassHeroScope extends StatelessWidget {
   final List<ClassResultsLevelClass> levelClasses;
   final ValueChanged<String> onClassroom;
 
+  /// Au palmarès, une pastille dit l'état de sa classe — cadenas définitif,
+  /// horloge provisoire — au lieu de sa moyenne.
+  final bool showStates;
+
   const ClassHeroScope({
     super.key,
     required this.catalog,
     required this.classroomId,
     required this.levelClasses,
     required this.onClassroom,
+    this.showStates = false,
   });
 
   void _openFirst(Iterable<ResultsScopeItem> levels) {
@@ -71,14 +76,24 @@ class ClassHeroScope extends StatelessWidget {
         if (id != levelId) _openFirst(levels.where((l) => l.id == id));
       },
     );
-    final averages = {for (final c in levelClasses) c.classroomId: c.moyenne};
+    final byId = {for (final c in levelClasses) c.classroomId: c};
     final chips = [
       for (final c in catalog.classroomsOf(levelId))
         ResultsBannerChip(
           label: c.label,
-          detail: averages[c.id] == null
+          detail: showStates || byId[c.id]?.moyenne == null
               ? null
-              : l10n.rclPercent(ResultsFormat.whole(averages[c.id])),
+              : l10n.rclPercent(ResultsFormat.whole(byId[c.id]!.moyenne)),
+          leading: !showStates
+              ? null
+              : switch (byId[c.id]?.provisoire) {
+                  false => Icons.lock_outline_rounded,
+                  true => Icons.schedule_rounded,
+                  null => null,
+                },
+          leadingLabel: byId[c.id]?.provisoire == true
+              ? l10n.rplStatusProvisional
+              : l10n.rplStatusFinal,
           selected: c.id == classroomId,
           onTap: () => onClassroom(c.id),
         ),

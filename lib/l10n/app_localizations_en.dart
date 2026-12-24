@@ -21831,43 +21831,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coteLegendPartielle => 'Partial step';
 
   @override
-  String get palmaresEyebrow => 'Results';
-
-  @override
   String get palmaresTitle => 'Ranking';
-
-  @override
-  String get palmaresOpen => 'Show the ranking';
 
   @override
   String get palmaresMenu => 'Ranking';
 
   @override
-  String get palmaresScopeYear => 'Year';
-
-  @override
-  String get palmaresScopeLabel => 'Ranking scope';
-
-  @override
   String get palmaresColStudent => 'Student';
-
-  @override
-  String get palmaresColSex => 'Sex';
 
   @override
   String get palmaresColTotal => 'Total';
 
   @override
   String get palmaresColPercent => '%';
-
-  @override
-  String get palmaresColPlace => 'Place';
-
-  @override
-  String get palmaresSexMale => 'M';
-
-  @override
-  String get palmaresSexFemale => 'F';
 
   @override
   String palmaresPlaceTied(int place) {
@@ -21880,70 +21856,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String palmaresPercentValue(String value) {
     return '$value %';
-  }
-
-  @override
-  String palmaresMaxTotal(String max) {
-    return 'Max $max';
-  }
-
-  @override
-  String palmaresSummary(int effectif, int classes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      effectif,
-      locale: localeName,
-      other: '$effectif students',
-      one: '1 student',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      classes,
-      locale: localeName,
-      other: '$classes ranked',
-      one: '1 ranked',
-      zero: 'none ranked',
-    );
-    return '$_temp0 · $_temp1';
-  }
-
-  @override
-  String palmaresPartLine(String partie, String branches) {
-    return '$partie: $branches';
-  }
-
-  @override
-  String get palmaresPrint => 'Print the ranking';
-
-  @override
-  String get palmaresPrintFailed =>
-      'The ranking PDF could not be retrieved. Try again.';
-
-  @override
-  String get palmaresIdleTitle => 'Choose a class';
-
-  @override
-  String get palmaresIdleDescription =>
-      'The ranking orders students over the year, a period or a step, subject by subject.';
-
-  @override
-  String get palmaresEmptyTitle => 'No active student';
-
-  @override
-  String get palmaresEmptyDescription =>
-      'This class has no active student to rank.';
-
-  @override
-  String get palmaresNoGridTitle => 'No grading grid';
-
-  @override
-  String get palmaresNoGridDescription =>
-      'This class has no grid yet: no ranking can be computed.';
-
-  @override
-  String get palmaresChangeClass => 'Change class';
-
-  @override
-  String palmaresSelectionSummary(String classe, String portee) {
-    return '$classe · $portee';
   }
 
   @override
@@ -21979,201 +21891,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get palmaresKpiAverage => 'Class average';
-
-  @override
-  String palmaresKpiAverageRange(String low, String high) {
-    return 'From $low to $high %';
-  }
-
-  @override
-  String get palmaresKpiPassed => 'Pass (50 % and above)';
-
-  @override
-  String palmaresKpiPassedValue(int passed, int ranked) {
-    return '$passed / $ranked';
-  }
-
-  @override
-  String palmaresKpiPassedFailed(int failed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      failed,
-      locale: localeName,
-      other: '$failed students below 50 %',
-      one: '1 student below 50 %',
-      zero: 'None below 50 %',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get palmaresKpiEffectif => 'Class size';
-
-  @override
-  String palmaresKpiEffectifSub(int girls, int boys, int notRanked) {
-    String _temp0 = intl.Intl.pluralLogic(
-      girls,
-      locale: localeName,
-      other: '$girls girls',
-      one: '1 girl',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      boys,
-      locale: localeName,
-      other: '$boys boys',
-      one: '1 boy',
-    );
-    String _temp2 = intl.Intl.pluralLogic(
-      notRanked,
-      locale: localeName,
-      other: '$notRanked not ranked',
-      one: '1 not ranked',
-      zero: 'all ranked',
-    );
-    return '$_temp0 · $_temp1 · $_temp2';
-  }
-
-  @override
-  String get palmaresKpiBest => 'Best percentage';
-
-  @override
-  String palmaresKpiAverageOf(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'of the $count ranked students',
-      one: 'of the ranked student',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String palmaresKpiAverageSpread(String low, String high) {
-    return 'Spread: $low – $high %';
-  }
-
-  @override
-  String palmaresKpiPassedIn(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count students pass',
-      one: '1 student passes',
-      zero: 'None pass',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String palmaresKpiGirls(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count girls',
-      one: '1 girl',
-      zero: 'No girls',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String palmaresKpiBoys(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count boys',
-      one: '1 boy',
-      zero: 'No boys',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String palmaresKpiRanked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ranked',
-      one: '1 ranked',
-      zero: 'None ranked',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String palmaresKpiNotRanked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count not ranked',
-      one: '1 not ranked',
-      zero: 'All ranked',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get palmaresBranchesBestLegend => 'Best mark';
-
-  @override
-  String get palmaresBranchesHalfLegend => '50 %';
-
-  @override
-  String palmaresBranchesBarSemantics(
-    String branche,
-    String average,
-    String best,
-  ) {
-    return '$branche: average $average %, best mark $best %';
-  }
-
-  @override
-  String get palmaresBranchesTitle => 'Subjects of the class';
-
-  @override
-  String get palmaresBranchesSubtitle =>
-      'Class average per subject, as a % of the points. Tap a bar to rank by that subject.';
-
-  @override
-  String palmaresBranchesStrong(String branche, String value) {
-    return 'Strongest: $branche · $value %';
-  }
-
-  @override
-  String palmaresBranchesWeak(String branche, String value) {
-    return 'Weakest: $branche · $value %';
-  }
-
-  @override
-  String palmaresBranchesBelow(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count subjects average below 50 %',
-      one: '1 subject averages below 50 %',
-      zero: 'No subject averages below 50 %',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get palmaresBranchesAverage => 'Class average';
-
-  @override
-  String get palmaresDistributionTitle => 'Spread of percentages';
-
-  @override
-  String get palmaresDistributionSubtitle => 'Ranked students, in 20 % bands';
-
-  @override
-  String palmaresDistributionBin(int low, int high) {
-    return '$low–$high';
-  }
-
-  @override
-  String get palmaresLeadersTitle => 'Top of the class';
-
-  @override
   String palmaresOrdinal(int place) {
     String _temp0 = intl.Intl.pluralLogic(
       place,
@@ -22193,17 +21910,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get palmaresGridModeBoth => 'Both';
 
   @override
-  String palmaresGridSortedBy(String branche) {
-    return 'Ranked by $branche. Tap it again to go back to the ranking.';
-  }
-
-  @override
   String palmaresGridSortAction(String branche) {
     return 'Rank by $branche';
   }
-
-  @override
-  String get palmaresGridLow => 'Below 50 %';
 
   @override
   String get palmaresGridPlace => 'Rank';
@@ -22215,11 +21924,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get palmaresGridNotRankedShort => 'NR';
-
-  @override
-  String palmaresGridCode(String code, String branche) {
-    return '$code: $branche';
-  }
 
   @override
   String get coteFicheShort => 'Sheet';
@@ -30555,34 +30259,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rtbFriseUpcoming => 'upcoming';
-
-  @override
-  String rtbFriseRate(String rate) {
-    return '$rate% pass';
-  }
-
-  @override
-  String rtbFriseRateCurrent(String rate) {
-    return '$rate% pass · in progress';
-  }
-
-  @override
-  String get rtbWholePeriods => 'All its periods';
-
-  @override
-  String get rtbPickerTrimester => 'Term';
-
-  @override
-  String get rtbPickerSemester => 'Semester';
-
-  @override
-  String get rtbPickerStep => 'Step';
-
-  @override
-  String get rtbPickerPeriod => 'Period';
-
-  @override
   String get rtbPickerCycle => 'Cycle';
 
   @override
@@ -30609,27 +30285,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String rtbHeaderTitle(String scope, String cible) {
-    return '$scope · $cible';
-  }
-
-  @override
-  String rtbHeaderRankedProvisional(int ranked, int total) {
-    return '$ranked ranked pupils out of $total · provisional results';
-  }
-
-  @override
-  String rtbHeaderRankedFinal(int ranked, int total) {
-    return '$ranked ranked pupils out of $total · final results';
-  }
-
-  @override
-  String get rtbCrumbSchool => 'School';
-
-  @override
-  String get rtbCrumbLabel => 'Scope';
-
-  @override
   String get rtbProvisionalTitle => 'Provisional.';
 
   @override
@@ -30651,121 +30306,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rtbFigureAverage => 'Average';
-
-  @override
-  String get rtbFigurePassRate => 'Pass rate';
-
-  @override
-  String rtbFigurePassRateNote(int seuil) {
-    return 'Ranked pupils at $seuil% or more';
-  }
-
-  @override
-  String get rtbFigureRanked => 'Ranked pupils';
-
-  @override
-  String rtbFigureOutOf(int total) {
-    return '/ $total';
-  }
-
-  @override
-  String rtbFigureUnranked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count unranked, no marks',
-      one: '1 unranked, no marks',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rtbFigureAllRanked => 'All ranked';
-
-  @override
   String get rtbFigureEntry => 'Marks entered';
-
-  @override
-  String rtbFigureEntryIn(String code) {
-    return 'Marks entered in $code';
-  }
-
-  @override
-  String get rtbFigureYearClosed => 'Year closed';
-
-  @override
-  String rtbFigureLateClasses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count classes behind',
-      one: '1 class behind',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rtbFigureAllClasses => 'All classes';
-
-  @override
-  String rtbTooltipLine(String label, String value) {
-    return '$label: $value%';
-  }
-
-  @override
-  String get rtbEvolutionDashed => 'Dashed: period in progress, provisional';
-
-  @override
-  String get rtbMetricAverage => 'Average';
-
-  @override
-  String get rtbMetricPassRate => 'Pass rate';
-
-  @override
-  String get rtbSortNatural => 'In order';
-
-  @override
-  String get rtbSortBest => 'Best first';
-
-  @override
-  String rtbDetailPassRate(String rate) {
-    return '$rate% pass rate';
-  }
-
-  @override
-  String rtbDetailRankedRate(int ranked, String rate) {
-    return '$ranked ranked pupils · $rate% pass rate';
-  }
-
-  @override
-  String get rtbDetailBest => 'The best';
-
-  @override
-  String rtbHistogramBar(String tranche, int count) {
-    return 'Band $tranche: $count pupils';
-  }
-
-  @override
-  String rtbNearPassCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pupils',
-      one: '1 pupil',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rtbNearPassText(String min, String max) {
-    return ' between $min and $max%: the closest to passing, to support first.';
-  }
-
-  @override
-  String rtbPlace(int place) {
-    return '#$place';
-  }
 
   @override
   String rtbPodiumPlace(String place) {
@@ -30779,106 +30320,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String rtbPlaceTied(int place) {
-    return '#$place tie';
-  }
-
-  @override
-  String get rtbUnranked => 'Unranked';
-
-  @override
-  String get rtbBestEmpty => 'No ranked pupil yet.';
-
-  @override
-  String rtbWatchBelow(int seuil) {
-    return 'Pupils below $seuil%';
-  }
-
-  @override
-  String rtbWatchBelowText(String percent, String cible) {
-    return '$percent% of ranked pupils · $cible.';
-  }
-
-  @override
-  String get rtbSeeStudents => 'See the pupils';
-
-  @override
-  String get rtbWatchDropping => 'Down 10 points or more';
-
-  @override
-  String rtbWatchDroppingNone(String since) {
-    return 'Nobody since $since.';
-  }
-
-  @override
-  String rtbWatchDroppingText(String since) {
-    return 'Compared with $since.';
-  }
-
-  @override
-  String get rtbWatchWeakCourses => 'Weakest courses';
-
-  @override
-  String rtbWatchCourse(String label, String value) {
-    return '$label $value%';
-  }
-
-  @override
-  String get rtbWatchLate => 'Classes behind on entry';
-
-  @override
-  String rtbWatchLateIn(String code) {
-    return 'Classes behind on entry ($code)';
-  }
-
-  @override
-  String get rtbSeeClosure => 'See closing';
-
-  @override
-  String rtbCloseDialogTitle(String libelle) {
-    return 'Close: $libelle';
-  }
-
-  @override
   String get rtbCloseDialogAfter => 'After closing:';
-
-  @override
-  String get rtbCloseDialogNoEntry =>
-      'no more mark entry or correction, in every class;';
-
-  @override
-  String get rtbCloseDialogRanksFrozen => 'averages and ranks are frozen;';
-
-  @override
-  String get rtbCloseDialogBulletins =>
-      'report cards and rankings become available;';
-
-  @override
-  String get rtbCloseDialogReopen =>
-      'only the management can reopen the period, with a reason.';
-
-  @override
-  String rtbCloseDialogAck(int count, String code) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'Close anyway: $count pupils without marks will be unranked in $code.',
-      one: 'Close anyway: 1 pupil without marks will be unranked in $code.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rtbCloseDialogMissingCourses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count courses without marks',
-      one: '1 course without marks',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get rtbCloseDialogReady =>
@@ -30888,35 +30330,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rtbCancel => 'Cancel';
 
   @override
-  String get rtbTrackToClose => 'to close';
-
-  @override
   String rtbPrepReady(int ready, int total) {
     return '$ready / $total classes ready';
-  }
-
-  @override
-  String rtbPrepCourses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count courses without marks',
-      one: '1 course without marks',
-      zero: 'no course without marks',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rtbPrepStudents(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pupils without marks',
-      one: '1 pupil without marks',
-      zero: 'no pupil without marks',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -30924,22 +30339,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rtbPrepAllReady => 'Every class is ready';
-
-  @override
-  String get rtbPrepLateClasses => 'Classes behind';
-
-  @override
-  String rtbPrepLateToggle(int count) {
-    return 'Behind ($count)';
-  }
-
-  @override
-  String rtbPrepAllToggle(int count) {
-    return 'All ($count)';
-  }
-
-  @override
-  String get rtbPrepClassReady => 'Ready';
 
   @override
   String get rtbErrorNetworkTitle => 'No connection';
@@ -30981,11 +30380,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rtbClosureRefused => 'Closing is not possible for now.';
-
-  @override
-  String rtbClosureCanCloseAnyway(String code) {
-    return 'You can close now: pupils without marks will be unranked for $code.';
-  }
 
   @override
   String get rtbClosureAllReady => 'Every class is ready.';
@@ -31098,10 +30492,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rtbReopenHint =>
-      'The report cards of this period are suspended and grade entry resumes: grades can be corrected. At the next sealing, a report card that changes becomes a corrected one (No. followed by “-R1”); an unchanged one keeps its number.';
-
-  @override
   String rtbReopenDelivered(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -31116,12 +30506,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rtbReopenMotif => 'Reason';
-
-  @override
-  String get rtbReopenHelper => 'The reason stays in the closing history.';
-
-  @override
-  String get rtbReopenMotifRequired => 'Give the reason for reopening.';
 
   @override
   String rtbReopenMotifShort(int min) {
@@ -31162,37 +30546,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rtbClosureTitleMany => 'Closing periods';
 
   @override
-  String get rtbClosureSubtitle =>
-      'Reserved for the management, for the whole school. Once closed, the period no longer moves: marks locked, ranks frozen, report cards and rankings available.';
-
-  @override
   String get rtbStudentsEmptyTitle => 'No pupil';
 
   @override
   String get rtbStudentsEmptyMessage =>
       'Nobody in this list for the chosen period.';
-
-  @override
-  String rtbStudentsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pupils',
-      one: '1 pupil',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rtbStudentsCountVersus(int count, String versus) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pupils, compared with $versus',
-      one: '1 pupil, compared with $versus',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get rtbStudentsMore => 'Show more';
@@ -31201,173 +30559,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rtbStudentsLoading => 'Loading…';
 
   @override
-  String get rtbLeadersPrintBusy =>
-      'The server is already composing a document. Try again in a moment.';
-
-  @override
-  String get rtbLeadersPrintForbidden =>
-      'You are not allowed to print these rankings.';
-
-  @override
-  String get rtbLeadersPrintFailed =>
-      'The rankings could not be printed. Try again.';
-
-  @override
-  String get rtbLeadersTitle => 'School rankings';
-
-  @override
   String get rtbPalmaresNotClosedTitle => 'Period not closed yet';
-
-  @override
-  String get rtbPalmaresNotClosedMessage =>
-      'Rankings are drawn up on a closed period. Choose a closed period.';
-
-  @override
-  String get rtbLeadersEmptyTitle => 'No ranked pupil';
-
-  @override
-  String get rtbLeadersEmptyMessage => 'Nobody is ranked for this period.';
-
-  @override
-  String get rtbLeadersSchoolTitle => 'The school\'s top 10';
-
-  @override
-  String get rtbLeadersSchoolSubtitle =>
-      'All classes together. Same average, same rank.';
-
-  @override
-  String get rtbLeadersPrint => 'Print the school rankings';
-
-  @override
-  String rtbLeadersCycleTitle(String cycle) {
-    return 'Cycle: $cycle';
-  }
-
-  @override
-  String get rtbLeadersCycleSubtitle => 'The top 5.';
-
-  @override
-  String get rtbLeadersLevelSubtitle => 'The top 3.';
-
-  @override
-  String get rtbBackToDashboard => 'Back to the dashboard';
-
-  @override
-  String get rtbPalmaresNoClosedTitle => 'No closed period';
-
-  @override
-  String get rtbPalmaresNoClosedMessage =>
-      'Rankings are drawn up on a closed period. Close the first period from the dashboard to see them here.';
-
-  @override
-  String get rtbPalmaresTitle => 'Rankings';
-
-  @override
-  String get rtbPalmaresByClass => 'By class';
-
-  @override
-  String get rtbPalmaresSchoolBest => 'School\'s best pupils';
-
-  @override
-  String get rtbPalmaresClosedPeriod => 'Closed period';
-
-  @override
-  String get rtbPalmaresPickClass => 'Choose a class';
-
-  @override
-  String get rtbPalmaresPickClassTitle => 'Choose a class';
-
-  @override
-  String get rtbPalmaresPickClassMessage =>
-      'The chosen class\'s rankings show here, on the closed period.';
-
-  @override
-  String get rtbDetailByLevel => 'By level';
-
-  @override
-  String get rtbDetailByClass => 'By class';
-
-  @override
-  String get rtbDetailByCourse => 'By course';
-
-  @override
-  String get rtbEvolutionTitle => 'Change in averages';
-
-  @override
-  String get rtbEvolutionSubtitle =>
-      'Average per period, compared with the scopes above. Hover or tap a period to read the values.';
-
-  @override
-  String get rtbEvolutionSingle =>
-      'Only one period entered so far: the curve will appear with the second period.';
-
-  @override
-  String rtbDetailCourseSubtitle(String cible) {
-    return 'Each course · $cible.';
-  }
-
-  @override
-  String get rtbDetailDrillSubtitle => 'Tap a row to go one level down.';
-
-  @override
-  String get rtbDetailEmpty => 'Nothing to detail for this scope.';
-
-  @override
-  String get rtbDistributionTitle => 'Distribution of pupils';
-
-  @override
-  String rtbDistributionSubtitle(int count) {
-    return '$count ranked pupils, by average band. Tap a bar to see the pupils.';
-  }
-
-  @override
-  String rtbStudentsBucketTitle(String tranche, String scope) {
-    return 'Average $tranche% · $scope';
-  }
-
-  @override
-  String rtbBestTitle(String scope) {
-    return 'Best pupils · $scope';
-  }
-
-  @override
-  String rtbBestSubtitleProvisional(String cible) {
-    return '$cible · provisional ranks. Same average, same rank; unranked pupils do not appear.';
-  }
-
-  @override
-  String rtbBestSubtitleFinal(String cible) {
-    return '$cible · final ranks. Same average, same rank; unranked pupils do not appear.';
-  }
-
-  @override
-  String get rtbBestFullRanking => 'Full rankings';
-
-  @override
-  String get rtbWatchTitle => 'To watch';
-
-  @override
-  String rtbWatchSubtitle(String scope) {
-    return 'What needs action, for $scope.';
-  }
-
-  @override
-  String rtbStudentsDroppingTitle(String since, String scope) {
-    return 'Down since $since · $scope';
-  }
-
-  @override
-  String rtbStudentsBelowTitle(int seuil, String scope) {
-    return 'Pupils below $seuil% · $scope';
-  }
-
-  @override
-  String get rtbPageSubtitleNoYear => 'Loading the school year';
-
-  @override
-  String rtbPageSubtitle(String year, String today, int seuil) {
-    return 'School year $year · as of $today · pass mark $seuil%';
-  }
 
   @override
   String get rtbEmptyTitle => 'No results yet';
@@ -31556,9 +30748,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rclPickLevel => 'Level';
 
   @override
-  String get rclPickClass => 'Class';
-
-  @override
   String get rclChooseClassTitle => 'Choose a class';
 
   @override
@@ -31568,19 +30757,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String rclHeaderTitle(String classe, String cible) {
     return 'Class $classe · $cible';
-  }
-
-  @override
-  String get rclProvisionalTitle => 'Provisional.';
-
-  @override
-  String rclMotifNotClosed(String libelle) {
-    return '$libelle is still being entered.';
-  }
-
-  @override
-  String rclMotifExamIncomplete(String libelle, int saisis, int total) {
-    return '$libelle: $saisis of $total subjects entered. Subjects without an exam grade count on their periods only, never as 0.';
   }
 
   @override
@@ -31604,9 +30780,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$libelle: $_temp0';
   }
-
-  @override
-  String get rclOpenEntry => 'Open grade entry';
 
   @override
   String get rclFigureAverage => 'Class average';
@@ -31777,9 +30950,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rclProvisionalClose => 'Averages and ranks may still change.';
-
-  @override
   String get rclColExam => 'Exam';
 
   @override
@@ -31792,17 +30962,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rclOpenEntryFull => 'Open grade entry';
 
   @override
-  String rclWholeOf(String libelle) {
-    return 'All of $libelle';
-  }
-
-  @override
   String get rclBelowThreshold => 'Below the pass mark';
-
-  @override
-  String rclMotifClasses(String classes) {
-    return 'Classes concerned: $classes.';
-  }
 
   @override
   String rclDocumentOf(String document, String student) {
@@ -31820,67 +30980,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String rplHeaderCounts(int classes, int ranked, int unranked) {
-    String _temp0 = intl.Intl.pluralLogic(
-      classes,
-      locale: localeName,
-      other: '$classes classes',
-      one: '1 class',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      ranked,
-      locale: localeName,
-      other: '$ranked ranked students',
-      one: '1 ranked student',
-      zero: 'no ranked student',
-    );
-    String _temp2 = intl.Intl.pluralLogic(
-      unranked,
-      locale: localeName,
-      other: '$unranked unranked',
-      one: '1 unranked',
-      zero: 'none unranked',
-    );
-    return '$_temp0 · $_temp1, $_temp2';
-  }
-
-  @override
-  String rplPageSubtitle(String year, String date, int seuil) {
-    return 'School year $year · as of $date · proclamation list · pass mark $seuil%';
-  }
-
-  @override
   String get rplStatusFinal => 'Final prize list';
 
   @override
   String get rplStatusProvisional => 'Provisional prize list';
-
-  @override
-  String get rplProvisionalTitle => 'Provisional prize list.';
-
-  @override
-  String get rplCeremony => 'Ceremony mode';
-
-  @override
-  String get rplPrintAll => 'Print the prize list';
-
-  @override
-  String get rplExcel => 'Excel';
-
-  @override
-  String get rplTabByClass => 'By class';
-
-  @override
-  String get rplTabGrid => 'Grade grid';
-
-  @override
-  String get rplTabLeaders => 'Top students';
-
-  @override
-  String get rplTabBranches => 'By subject';
-
-  @override
-  String get rplGoTo => 'Go to:';
 
   @override
   String rplClassTitle(String classe) {
@@ -31893,40 +30996,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String rplBlockAverage(String value) {
-    return 'Class average $value%';
-  }
-
-  @override
-  String rplBlockPassed(int passed, int ranked) {
-    String _temp0 = intl.Intl.pluralLogic(
-      passed,
-      locale: localeName,
-      other: '$passed passes',
-      one: '1 pass',
-      zero: 'no pass',
-    );
-    return '$_temp0 out of $ranked ranked students';
-  }
-
-  @override
-  String rplBlockUnranked(int count) {
-    return '$count unranked';
-  }
-
-  @override
-  String get rplBlockCeremony => 'Ceremony';
-
-  @override
   String get rplBlockPrint => 'Print';
-
-  @override
-  String get rplBlockEmpty => 'No ranked student for this step.';
-
-  @override
-  String rplMentionFrom(int value) {
-    return 'from $value%';
-  }
 
   @override
   String rplPlaceTied(String ordinal) {
@@ -31948,30 +31018,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rplUnrankedTitle => 'Unranked';
 
   @override
-  String rplUnrankedList(String names) {
-    return ' (no grade): $names';
-  }
-
-  @override
-  String get rplEmptyScopeTitle => 'No student in this scope';
-
-  @override
-  String get rplEmptyScopeMessage =>
-      'Check the chosen scope or the class lists.';
-
-  @override
-  String get rplEmptyRankedTitle => 'No ranked student for this step';
-
-  @override
-  String rplEmptyRankedMessage(String selection) {
-    return 'No grade has been entered yet for $selection.';
-  }
-
-  @override
   String get rplOpenEntry => 'Open grade entry';
-
-  @override
-  String get rplLoading => 'Loading the prize list…';
 
   @override
   String get rplDocumentReference => 'Prize list';
@@ -31980,9 +31027,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String rplDocumentReferenceNumber(String number) {
     return 'Prize list no. $number';
   }
-
-  @override
-  String get rplGridClassroom => 'Class';
 
   @override
   String rplGridSortedChip(String branche) {
@@ -32017,7 +31061,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rplGridHint =>
-      'Tap a subject to rank the students in that subject';
+      'Tap a subject to rank the students in that subject.';
 
   @override
   String get rplGridBelowLegend => 'in red: below half';
@@ -32032,84 +31076,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rplGridTotalSub => 'points';
-
-  @override
-  String rplBranchLaureateTied(String percent) {
-    return '$percent · tied';
-  }
-
-  @override
-  String get rplLeadersTitle => 'Top 10';
-
-  @override
-  String rplLeadersTitleOf(String scope) {
-    return 'Top 10 · $scope';
-  }
-
-  @override
-  String rplLeadersSubtitle(String cible) {
-    return '$cible, all classes together.';
-  }
-
-  @override
-  String rplLeadersCycle(String cycle) {
-    return 'Cycle $cycle';
-  }
-
-  @override
-  String get rplLeadersTopFive => 'The top 5.';
-
-  @override
-  String get rplLeadersTopThree => 'The top 3.';
-
-  @override
-  String rplLeadersDocumentTitle(String scope) {
-    return 'Top students · $scope';
-  }
-
-  @override
-  String get rplBranchesTitle => 'Subject winners';
-
-  @override
-  String get rplBranchesSubtitle =>
-      'Average and best grade of each subject. Tap a subject to see its ranking.';
-
-  @override
-  String get rplBranchesOrderBulletin => 'Report card order';
-
-  @override
-  String get rplBranchesOrderBest => 'Strongest';
-
-  @override
-  String get rplBranchesOrderWeakest => 'Weakest';
-
-  @override
-  String get rplBranchesPickLevelTitle => 'Choose a level';
-
-  @override
-  String get rplBranchesPickLevelMessage =>
-      'The subject ranking is read for a class or a level.';
-
-  @override
-  String get rplBranchesShowGrid => 'See the grade grid';
-
-  @override
-  String rplBranchOutOf(String max) {
-    return 'out of $max';
-  }
-
-  @override
-  String rplBranchBelow(int count) {
-    return '$count below half';
-  }
-
-  @override
-  String rplBranchShowAll(int count) {
-    return 'See all $count students';
-  }
-
-  @override
-  String get rplBranchShowTop => 'See the top 10';
 
   @override
   String rplCeremonyHeader(String classe) {
@@ -37960,4 +36926,268 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bulletinsCloseExamRequired =>
       'No student has an exam grade in these courses: enter them, or declare the course \"without exam\", then seal.';
+
+  @override
+  String rpvEyebrow(String level) {
+    return 'Results · Honours list · $level';
+  }
+
+  @override
+  String rpvTitle(String step) {
+    return 'Honours list · $step';
+  }
+
+  @override
+  String rpvStatus(String classe, String year, String day, int seuil) {
+    return 'Class $classe · school year $year · as of $day · pass mark $seuil%';
+  }
+
+  @override
+  String get rpvLaunch => 'Start the ceremony';
+
+  @override
+  String get rpvLocked =>
+      'The ceremony starts once the honours list is final: ranks may still change.';
+
+  @override
+  String get rpvFinalText =>
+      'Ranks no longer change: ready to proclaim and print.';
+
+  @override
+  String get rpvProvisionalText =>
+      'Prints with the “Provisional” watermark. Ranks may still change.';
+
+  @override
+  String rpvPeriodsClosed(int closed, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      closed,
+      locale: localeName,
+      other: '$closed periods closed',
+      one: '1 period closed',
+    );
+    return '$_temp0 out of $total';
+  }
+
+  @override
+  String rpvExamIn(int done, int total) {
+    return 'Exam entered in $done of $total courses';
+  }
+
+  @override
+  String rpvExamInOf(int done, int total, String step) {
+    return 'Exam entered in $done of $total courses ($step)';
+  }
+
+  @override
+  String get rpvExamsDone => 'Exams complete';
+
+  @override
+  String rpvToClose(String step) {
+    return '$step to be closed';
+  }
+
+  @override
+  String get rpvCompleteExam => 'Complete the exam';
+
+  @override
+  String get rpvSeeClosing => 'View closing';
+
+  @override
+  String get rpvFigProclaim => 'Students to proclaim';
+
+  @override
+  String rpvFigPassed(int seuil) {
+    return 'at $seuil% or more';
+  }
+
+  @override
+  String get rpvFigDistinction => 'Distinction or higher';
+
+  @override
+  String rpvFigDistinctionDetail(int top, int great) {
+    return '$top highest · $great high';
+  }
+
+  @override
+  String get rpvFigPrinted => 'printed, not read out';
+
+  @override
+  String get rpvFigNoGrade => 'no grade';
+
+  @override
+  String rpvFigStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'students',
+      one: 'student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rpvTabs => 'Honours list views';
+
+  @override
+  String get rpvTabPrizes => 'Prizes';
+
+  @override
+  String get rpvTabGrid => 'Grade sheet';
+
+  @override
+  String get rpvTabGridShort => 'Grades';
+
+  @override
+  String rpvListTitle(String classe) {
+    return 'Proclamation · Class $classe';
+  }
+
+  @override
+  String rpvListText(String place, int ranked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ranked,
+      locale: localeName,
+      other: '$ranked ranked students',
+      one: '1 ranked student',
+    );
+    return '$place · $_temp0 · in reading order, by honours';
+  }
+
+  @override
+  String rpvBelowText(String students) {
+    return '$students · printed, not read out at the ceremony';
+  }
+
+  @override
+  String get rpvUnranked => 'Unranked (no grade):';
+
+  @override
+  String get rpvWatermark => 'PROVISIONAL';
+
+  @override
+  String rpvRow(String name, String place, String percent) {
+    return '$name, $place, $percent. View details';
+  }
+
+  @override
+  String rpvPrizeRow(
+    String branch,
+    String name,
+    String classe,
+    String percent,
+  ) {
+    return '$branch: $name, $classe, $percent. View details';
+  }
+
+  @override
+  String rpvSheetEyebrow(String classe, String step) {
+    return 'Honours list · Class $classe · $step';
+  }
+
+  @override
+  String rpvPlaceOf(String place, int count) {
+    return '$place of $count';
+  }
+
+  @override
+  String rpvPoints(String points) {
+    return '$points points';
+  }
+
+  @override
+  String get rpvColBranch => 'Subject';
+
+  @override
+  String get rpvColPoints => 'Points';
+
+  @override
+  String get rpvColTotal => 'Total';
+
+  @override
+  String rpvSheetExam(String periods, String step) {
+    return '$periods + Exam · $step. The exam counts double.';
+  }
+
+  @override
+  String rpvSheetExamPartial(String periods, String step, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses entered',
+      one: '1 course entered',
+    );
+    return '$periods + Exam · $step ($_temp0). The exam counts double.';
+  }
+
+  @override
+  String get rpvAwardedFor => 'Prizes awarded for';
+
+  @override
+  String get rpvWholeSchool => 'Whole school';
+
+  @override
+  String rpvExcellence(String scope) {
+    return 'Prize for excellence · $scope';
+  }
+
+  @override
+  String rpvExcellenceText(String step) {
+    return 'The top 10, all classes together · $step.';
+  }
+
+  @override
+  String rpvExcellenceTextProvisional(String step) {
+    return 'The top 10, all classes together · $step · provisional.';
+  }
+
+  @override
+  String rpvBranchPrizes(String scope) {
+    return 'Prize by subject · $scope';
+  }
+
+  @override
+  String get rpvBranchPrizesText =>
+      'The winner of each course, with their grade.';
+
+  @override
+  String get rpvBranchPrizesTextProvisional =>
+      'The winner of each course, with their grade · provisional.';
+
+  @override
+  String get rpvBranchPrizesNone => 'No grade yet: no winner.';
+
+  @override
+  String get rpvBranchPrizesLevel =>
+      'Courses differ from one level to another: subject prizes are awarded level by level.';
+
+  @override
+  String rpvBranchPrizesSeeLevel(String level) {
+    return 'View prizes · $level';
+  }
+
+  @override
+  String get rpvPrizesNotOffered => 'This term does not exist everywhere';
+
+  @override
+  String get rpvPrizesNotOfferedText =>
+      'Not all cycles split the year the same way. Choose the whole year, or a narrower scope.';
+
+  @override
+  String get rpvEmptyTitle => 'No ranked student';
+
+  @override
+  String rpvEmptyText(String step) {
+    return 'No grade has been entered yet for $step. The honours list is drawn up from the grades.';
+  }
+
+  @override
+  String rpvCeremonyText(String place, int ranked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ranked,
+      locale: localeName,
+      other: '$ranked ranked students',
+      one: '1 ranked student',
+    );
+    return '$place · $_temp0';
+  }
 }

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/class_results/data/wire/class_results_wire.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results_header.dart';
 import 'package:school_app_flutter/features/palmares/data/palmares_scope_wire.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_proclamation.dart';
@@ -21,6 +22,11 @@ abstract final class PalmaresV1Wire {
         for (final f in _R.list(json['frises'])) ResultsDashboardWire.frise(f),
       ],
       blocs: [for (final b in _R.list(json['blocs'])) ?_block(b)],
+      classesNiveau: [
+        for (final c in _R.list(json['classesNiveau']))
+          if (_R.textOrNull(_R.mapOrNull(c)?['classroomId']) != null)
+            ClassResultsWire.levelClass(c),
+      ],
     );
   }
 

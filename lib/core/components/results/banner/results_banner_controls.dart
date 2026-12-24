@@ -164,6 +164,12 @@ class ResultsBannerChip extends StatelessWidget {
   final String label;
   final String? detail;
   final IconData? badge;
+
+  /// Une icône avant le libellé (l'état d'une classe au palmarès).
+  final IconData? leading;
+
+  /// Ce que [leading] veut dire, pour le lecteur d'écran.
+  final String? leadingLabel;
   final bool selected;
   final VoidCallback onTap;
 
@@ -174,6 +180,8 @@ class ResultsBannerChip extends StatelessWidget {
     required this.onTap,
     this.detail,
     this.badge,
+    this.leading,
+    this.leadingLabel,
   });
 
   @override
@@ -212,6 +220,15 @@ class ResultsBannerChip extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  if (leading != null) ...[
+                    Icon(
+                      leading,
+                      size: AppDimensions.rdStateIcon,
+                      color: ink,
+                      semanticLabel: leadingLabel,
+                    ),
+                    const SizedBox(width: AppSpacing.tight),
+                  ],
                   Flexible(
                     child: Text(
                       label,

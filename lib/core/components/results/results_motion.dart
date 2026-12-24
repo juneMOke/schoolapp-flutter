@@ -191,10 +191,14 @@ class ResultsLift extends StatelessWidget {
   final Widget child;
   final double radius;
 
+  /// De combien la carte se soulève.
+  final double rise;
+
   const ResultsLift({
     super.key,
     required this.child,
     this.radius = AppDimensions.rtbGroupRadius,
+    this.rise = AppDimensions.rtbHoverLift,
   });
 
   @override
@@ -206,11 +210,7 @@ class ResultsLift extends StatelessWidget {
         return AnimatedContainer(
           duration: motion ? AppMotion.fast : Duration.zero,
           curve: AppMotion.outCurve,
-          transform: Matrix4.translationValues(
-            0,
-            up ? -AppDimensions.rtbHoverLift : 0,
-            0,
-          ),
+          transform: Matrix4.translationValues(0, up ? -rise : 0, 0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(radius),
             boxShadow: [

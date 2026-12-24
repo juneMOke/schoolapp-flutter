@@ -1,33 +1,46 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
+import 'dart:async';
 import 'package:flutter/services.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_proclamation.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_ceremony_script.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/ceremony/palmares_ceremony_bars.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/ceremony/palmares_ceremony_settings_view.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/ceremony/palmares_ceremony_slide_view.dart';
+import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Ouvre la cérémonie d'une classe en plein écran (P17). Elle garde la
-/// classe chargée : une coupure de réseau ne l'interrompt pas.
+/// Ouvre la cérémonie d'une classe en plein écran (R9, M7), en fondu. Elle
+/// garde la classe chargée : une coupure de réseau ne l'interrompt pas.
 void openPalmaresCeremony(
   BuildContext context,
   PalmaresProclamation proclamation,
   PalmaresClassBlock block,
 ) {
+  // Tant que les rangs peuvent bouger, on ne proclame pas (Q4).
+  if (proclamation.entete.provisoire) return;
   FocusManager.instance.primaryFocus?.unfocus();
+  final school = context.read<SchoolIdentityCubit?>();
+  final motion = resultsMotion(context);
+  final page = PalmaresCeremony(
+    block: block,
+    period: proclamation.entete.base.cibleLibelle,
+  );
   unawaited(
     Navigator.of(context, rootNavigator: true).push(
-      MaterialPageRoute<void>(
+      PageRouteBuilder<void>(
         fullscreenDialog: true,
-        builder: (_) => PalmaresCeremony(
-          block: block,
-          period: proclamation.entete.base.cibleLibelle,
-        ),
+        transitionDuration: motion ? AppMotion.medium : Duration.zero,
+        reverseTransitionDuration: motion ? AppMotion.medium : Duration.zero,
+        pageBuilder: (_, _, _) => school == null
+            ? page
+            : BlocProvider.value(value: school, child: page),
+        transitionsBuilder: (_, animation, _, child) =>
+            FadeTransition(opacity: animation, child: child),
       ),
     ),
   );
@@ -52,6 +65,8 @@ class _PalmaresCeremonyState extends State<PalmaresCeremony> {
   List<PalmaresSlide>? _slides;
   int _index = 0;
   final _focus = FocusNode();
+
+  static const _mark = '\u0000';
 
   @override
   void dispose() {
@@ -98,139 +113,83 @@ class _PalmaresCeremonyState extends State<PalmaresCeremony> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final slides = _slides;
-    final motion = !(MediaQuery.maybeOf(context)?.disableAnimations ?? false);
-    final ink = AppColors.textOnDark;
     return Focus(
       focusNode: _focus,
       autofocus: true,
       onKeyEvent: _onKey,
       child: Scaffold(
-        backgroundColor: AppColors.bleuProfond,
-        body: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(AppDimensions.spacingM),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        [
-                          l10n.rplCeremonyHeader(widget.block.classe),
-                          widget.period,
-                          if (widget.block.provisoire)
-                            l10n.rplStatusProvisional,
-                        ].join(' · '),
-                        style: AppTypography.labelLarge.copyWith(color: ink),
-                      ),
-                    ),
-                    TextButton.icon(
-                      onPressed: _quit,
-                      icon: Icon(Icons.close, color: ink),
-                      label: Text(
-                        l10n.rplCeremonyQuit,
-                        style: AppTypography.labelLarge.copyWith(color: ink),
-                      ),
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size(
-                          0,
-                          AppDimensions.minTouchTarget,
-                        ),
-                      ),
-                    ),
-                  ],
+        backgroundColor: AppColors.rpvCeremonyEdge,
+        body: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: RadialGradient(
+              center: Alignment(0, -0.4),
+              radius: 1,
+              colors: [AppColors.rpvCeremonyCenter, AppColors.rpvCeremonyEdge],
+            ),
+          ),
+          child: SafeArea(
+            child: Column(
+              children: [
+                PalmaresCeremonyTop(
+                  // Tout en capitales, sauf le nom de la classe (« 7e A »).
+                  title: [
+                    l10n
+                        .rplCeremonyHeader(_mark)
+                        .toUpperCase()
+                        .replaceFirst(_mark, widget.block.classe),
+                    widget.period.toUpperCase(),
+                  ].join(' · '),
+                  position: slides == null
+                      ? null
+                      : '${_index + 1} / ${slides.length}',
+                  onQuit: _quit,
                 ),
-              ),
-              if (slides != null)
-                // La barre de progression avance (spec §4.10).
-                TweenAnimationBuilder<double>(
-                  tween: Tween(end: (_index + 1) / slides.length),
-                  duration: motion ? AppMotion.standard : Duration.zero,
-                  curve: AppMotion.outCurve,
-                  builder: (context, value, _) => LinearProgressIndicator(
-                    value: value,
-                    color: AppColors.orDoux,
-                    backgroundColor: AppColors.stateHoverOnDark,
+                Expanded(
+                  child: slides == null
+                      ? PalmaresCeremonySettingsView(
+                          block: widget.block,
+                          period: widget.period,
+                          settings: _settings,
+                          onChanged: (s) => setState(() => _settings = s),
+                          onStart: _start,
+                        )
+                      : _stage(slides[_index]),
+                ),
+                if (slides != null)
+                  PalmaresCeremonyBottom(
+                    progress: (_index + 1) / slides.length,
+                    onBack: _index == 0 ? null : () => _move(-1),
+                    onNext: _index == slides.length - 1 ? null : () => _move(1),
                   ),
-                ),
-              Expanded(
-                child: slides == null
-                    ? PalmaresCeremonySettingsView(
-                        block: widget.block,
-                        settings: _settings,
-                        onChanged: (s) => setState(() => _settings = s),
-                        onStart: _start,
-                      )
-                    : LayoutBuilder(
-                        builder: (context, c) => GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTapUp: (d) => _move(
-                            d.localPosition.dx < c.maxWidth / 3 ? -1 : 1,
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(
-                              AppDimensions.spacingL,
-                            ),
-                            child: AnimatedSwitcher(
-                              duration: motion
-                                  ? AppMotion.entranceSlow
-                                  : Duration.zero,
-                              transitionBuilder: (child, a) => FadeTransition(
-                                opacity: a,
-                                child: ScaleTransition(
-                                  scale: Tween(
-                                    begin: 0.96,
-                                    end: 1.0,
-                                  ).animate(a),
-                                  child: child,
-                                ),
-                              ),
-                              child: PalmaresCeremonySlideView(
-                                key: ValueKey(_index),
-                                slide: slides[_index],
-                                block: widget.block,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-              ),
-              if (slides != null) _controls(l10n, slides),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _controls(AppLocalizations l10n, List<PalmaresSlide> slides) {
-    final ink = AppColors.textOnDark;
-    final slide = slides[_index];
-    return Padding(
-      padding: const EdgeInsets.all(AppDimensions.spacingS),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: _index == 0 ? null : () => _move(-1),
-            tooltip: l10n.rplCeremonyBack,
-            icon: Icon(Icons.chevron_left, color: ink),
-          ),
-          Expanded(
-            child: Text(
-              slide is PalmaresStudentSlide
-                  ? '${slide.index} / ${slide.total}'
-                  : l10n.rplCeremonyKeys,
-              textAlign: TextAlign.center,
-              style: AppTypography.labelMedium.copyWith(color: ink),
+  /// Toucher l'écran avance ; son premier tiers revient.
+  Widget _stage(PalmaresSlide slide) => LayoutBuilder(
+    builder: (context, c) => GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapUp: (d) => _move(d.localPosition.dx < c.maxWidth / 3 ? -1 : 1),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+        child: AnimatedSwitcher(
+          duration: resultsMotion(context)
+              ? AppMotion.blockRise
+              : Duration.zero,
+          child: SizedBox.expand(
+            key: ValueKey(_index),
+            child: PalmaresCeremonySlideView(
+              slide: slide,
+              block: widget.block,
+              period: widget.period,
             ),
           ),
-          IconButton(
-            onPressed: _index == slides.length - 1 ? null : () => _move(1),
-            tooltip: l10n.rplCeremonyNext,
-            icon: Icon(Icons.chevron_right, color: ink),
-          ),
-        ],
+        ),
       ),
-    );
-  }
+    ),
+  );
 }

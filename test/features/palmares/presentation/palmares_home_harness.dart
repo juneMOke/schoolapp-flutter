@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/theme/app_theme.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group.dart';
+import 'package:school_app_flutter/features/enrollment/domain/entities/school_level.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
@@ -23,17 +27,24 @@ import 'package:school_app_flutter/features/palmares/domain/entities/palmares_ra
 import 'package:school_app_flutter/features/palmares/domain/repositories/palmares_repository.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_print_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_proclamation_cubit.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_sheet_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_tab_cubits.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_view_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_home_page.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-import '../palmares_v1_fixtures.dart';
+import 'palmares_demo.dart';
 
 /// Un dépôt qui répond les exemples du contrat et compte les appels.
 class FakePalmaresRepository implements PalmaresRepository {
   final calls = <String>[];
+
+  /// Les questions de la proclamation, dans l'ordre.
+  final asked = <ResultsQuestion>[];
+  Map<String, dynamic> proclamationAnswer = demoProclamation();
+  Failure? proclamationFailure;
+  Failure? branchesFailure;
 
   @override
   Future<Either<Failure, PalmaresProclamation>> proclamation(
@@ -41,13 +52,15 @@ class FakePalmaresRepository implements PalmaresRepository {
     ResultsQuestion q,
   ) async {
     calls.add('proclamation');
-    return Right(PalmaresV1Wire.proclamation(proclamationJson()));
+    asked.add(q);
+    if (proclamationFailure case final failure?) return Left(failure);
+    return Right(PalmaresV1Wire.proclamation(proclamationAnswer));
   }
 
   @override
   Future<Either<Failure, Palmares>> grid(PalmaresQuery query) async {
     calls.add('grid');
-    return Right(PalmaresWire.parse(gridJson()));
+    return Right(PalmaresWire.parse(demoGrid(classroomId: query.classroomId)));
   }
 
   @override
@@ -55,8 +68,9 @@ class FakePalmaresRepository implements PalmaresRepository {
     String y,
     ResultsQuestion q,
   ) async {
-    calls.add('branches');
-    return Right(PalmaresV1Wire.branches(branchesJson()));
+    calls.add('branches:${q.scope.wire}');
+    if (branchesFailure case final failure?) return Left(failure);
+    return Right(PalmaresV1Wire.branches(demoBranches()));
   }
 
   @override
@@ -64,8 +78,8 @@ class FakePalmaresRepository implements PalmaresRepository {
     String y,
     ResultsQuestion q,
   ) async {
-    calls.add('leaders');
-    return Right(PalmaresV1Wire.leaders(leadersJson()));
+    calls.add('leaders:${q.scope.wire}');
+    return Right(PalmaresV1Wire.leaders(demoLeaders()));
   }
 
   @override
@@ -80,6 +94,15 @@ class FakePalmaresRepository implements PalmaresRepository {
     PalmaresGridDisplay affichage,
   ) async {
     calls.add('gridPdf:${affichage.wire}');
+    return const Left(NetworkFailure('hors ligne'));
+  }
+
+  @override
+  Future<Either<Failure, PrintableDocument>> branchesPdf(
+    String y,
+    ResultsQuestion q,
+  ) async {
+    calls.add('branchesPdf:${q.scope.wire}');
     return const Left(NetworkFailure('hors ligne'));
   }
 
@@ -121,6 +144,7 @@ class PalmaresHomeHarness {
     getIt.registerFactory(PalmaresViewCubit.new);
     getIt.registerFactory(PalmaresPrintCubit.new);
     getIt.registerFactory(() => PalmaresGridCubit(repository));
+    getIt.registerFactory(() => PalmaresSheetCubit(repository));
     getIt.registerFactory(() => PalmaresBranchesCubit(repository));
     getIt.registerFactory(() => PalmaresLeadersCubit(repository));
     getIt.registerFactory<AcademicYearContextBloc>(() => year);
@@ -128,30 +152,52 @@ class PalmaresHomeHarness {
     whenListen(
       year,
       const Stream<AcademicYearContextState>.empty(),
-      initialState: const AcademicYearContextState(
+      initialState: AcademicYearContextState(
         status: AcademicYearContextLoadStatus.success,
         context: AcademicYearContext(
-          academicYear: AcademicYear(
+          academicYear: const AcademicYear(
             id: 'y1',
             name: '2026-2027',
             current: true,
           ),
-          schoolLevelGroups: [],
+          schoolLevelGroups: [
+            SchoolLevelGroupBundle(
+              group: SchoolLevelGroup(
+                id: cycle2,
+                name: 'Cycle secondaire',
+                code: 'SEC',
+              ),
+              levels: [
+                SchoolLevel(
+                  id: level7,
+                  name: '7ème (CTEB)',
+                  code: '7E',
+                  displayOrder: 7,
+                  splitIntoClassrooms: true,
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
     whenListen(
       classrooms,
       const Stream<ClassroomOfflineState>.empty(),
-      initialState: const ClassroomOfflineState(
+      initialState: ClassroomOfflineState(
         classroomsStatus: ClassroomStatus.success,
         classrooms: [
-          OfflineClassroom(
-            id: 'k7a',
-            academicYearId: 'y1',
-            schoolLevelId: 'l7',
-            name: '7e A',
-          ),
+          for (final (id, name) in [
+            (roomA, '7e A'),
+            (roomB, '7e B'),
+            (roomC, '7e C'),
+          ])
+            OfflineClassroom(
+              id: id,
+              academicYearId: 'y1',
+              schoolLevelId: level7,
+              name: name,
+            ),
         ],
       ),
     );
@@ -171,6 +217,7 @@ class PalmaresHomeHarness {
     Size size = const Size(1440, 3200),
     double textScale = 1.0,
     bool reduceMotion = false,
+    bool rail = false,
   }) async {
     tester.view.physicalSize = size;
     if (reduceMotion) {
@@ -191,12 +238,19 @@ class PalmaresHomeHarness {
       routes: [
         GoRoute(
           path: palmaresPath,
-          builder: (_, _) => const Scaffold(body: PalmaresHomePage()),
+          builder: (_, _) => Scaffold(
+            // La place du menu replié, à gauche de la page.
+            body: Padding(
+              padding: EdgeInsets.only(left: rail ? 84 : 0),
+              child: const PalmaresHomePage(),
+            ),
+          ),
         ),
       ],
     );
     await tester.pumpWidget(
       MaterialApp.router(
+        theme: AppTheme.light,
         locale: const Locale('fr'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

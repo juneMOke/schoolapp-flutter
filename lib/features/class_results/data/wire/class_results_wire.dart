@@ -27,7 +27,7 @@ abstract final class ClassResultsWire {
       eleves: [for (final e in _R.list(json['eleves'])) _student(e)],
       // Absent d'une copie rangée avant la v2 : pas de moyenne en pastille.
       classesNiveau: [
-        for (final c in _R.list(json['classesNiveau'])) _levelClass(c),
+        for (final c in _R.list(json['classesNiveau'])) levelClass(c),
       ],
     );
   }
@@ -123,7 +123,7 @@ abstract final class ClassResultsWire {
     );
   }
 
-  static ClassResultsLevelClass _levelClass(Object? raw) {
+  static ClassResultsLevelClass levelClass(Object? raw) {
     final json = _R.map(raw);
     return ClassResultsLevelClass(
       classroomId: _R.text(json['classroomId']),

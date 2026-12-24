@@ -33680,23 +33680,11 @@ abstract class AppLocalizations {
   /// **'Partial step'**
   String get coteLegendPartielle;
 
-  /// No description provided for @palmaresEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Results'**
-  String get palmaresEyebrow;
-
   /// No description provided for @palmaresTitle.
   ///
   /// In en, this message translates to:
   /// **'Ranking'**
   String get palmaresTitle;
-
-  /// No description provided for @palmaresOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Show the ranking'**
-  String get palmaresOpen;
 
   /// No description provided for @palmaresMenu.
   ///
@@ -33704,29 +33692,11 @@ abstract class AppLocalizations {
   /// **'Ranking'**
   String get palmaresMenu;
 
-  /// No description provided for @palmaresScopeYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Year'**
-  String get palmaresScopeYear;
-
-  /// No description provided for @palmaresScopeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Ranking scope'**
-  String get palmaresScopeLabel;
-
   /// No description provided for @palmaresColStudent.
   ///
   /// In en, this message translates to:
   /// **'Student'**
   String get palmaresColStudent;
-
-  /// No description provided for @palmaresColSex.
-  ///
-  /// In en, this message translates to:
-  /// **'Sex'**
-  String get palmaresColSex;
 
   /// No description provided for @palmaresColTotal.
   ///
@@ -33739,24 +33709,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'%'**
   String get palmaresColPercent;
-
-  /// No description provided for @palmaresColPlace.
-  ///
-  /// In en, this message translates to:
-  /// **'Place'**
-  String get palmaresColPlace;
-
-  /// No description provided for @palmaresSexMale.
-  ///
-  /// In en, this message translates to:
-  /// **'M'**
-  String get palmaresSexMale;
-
-  /// No description provided for @palmaresSexFemale.
-  ///
-  /// In en, this message translates to:
-  /// **'F'**
-  String get palmaresSexFemale;
 
   /// No description provided for @palmaresPlaceTied.
   ///
@@ -33775,84 +33727,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value} %'**
   String palmaresPercentValue(String value);
-
-  /// No description provided for @palmaresMaxTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Max {max}'**
-  String palmaresMaxTotal(String max);
-
-  /// No description provided for @palmaresSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'{effectif, plural, =1{1 student} other{{effectif} students}} · {classes, plural, =0{none ranked} =1{1 ranked} other{{classes} ranked}}'**
-  String palmaresSummary(int effectif, int classes);
-
-  /// No description provided for @palmaresPartLine.
-  ///
-  /// In en, this message translates to:
-  /// **'{partie}: {branches}'**
-  String palmaresPartLine(String partie, String branches);
-
-  /// No description provided for @palmaresPrint.
-  ///
-  /// In en, this message translates to:
-  /// **'Print the ranking'**
-  String get palmaresPrint;
-
-  /// No description provided for @palmaresPrintFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The ranking PDF could not be retrieved. Try again.'**
-  String get palmaresPrintFailed;
-
-  /// No description provided for @palmaresIdleTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a class'**
-  String get palmaresIdleTitle;
-
-  /// No description provided for @palmaresIdleDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'The ranking orders students over the year, a period or a step, subject by subject.'**
-  String get palmaresIdleDescription;
-
-  /// No description provided for @palmaresEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No active student'**
-  String get palmaresEmptyTitle;
-
-  /// No description provided for @palmaresEmptyDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'This class has no active student to rank.'**
-  String get palmaresEmptyDescription;
-
-  /// No description provided for @palmaresNoGridTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No grading grid'**
-  String get palmaresNoGridTitle;
-
-  /// No description provided for @palmaresNoGridDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'This class has no grid yet: no ranking can be computed.'**
-  String get palmaresNoGridDescription;
-
-  /// No description provided for @palmaresChangeClass.
-  ///
-  /// In en, this message translates to:
-  /// **'Change class'**
-  String get palmaresChangeClass;
-
-  /// No description provided for @palmaresSelectionSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'{classe} · {portee}'**
-  String palmaresSelectionSummary(String classe, String portee);
 
   /// No description provided for @coteViewLabel.
   ///
@@ -33914,178 +33788,6 @@ abstract class AppLocalizations {
   /// **'{exam} {group}'**
   String coteCourseUnitExam(String exam, String group);
 
-  /// No description provided for @palmaresKpiAverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Class average'**
-  String get palmaresKpiAverage;
-
-  /// No description provided for @palmaresKpiAverageRange.
-  ///
-  /// In en, this message translates to:
-  /// **'From {low} to {high} %'**
-  String palmaresKpiAverageRange(String low, String high);
-
-  /// No description provided for @palmaresKpiPassed.
-  ///
-  /// In en, this message translates to:
-  /// **'Pass (50 % and above)'**
-  String get palmaresKpiPassed;
-
-  /// No description provided for @palmaresKpiPassedValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{passed} / {ranked}'**
-  String palmaresKpiPassedValue(int passed, int ranked);
-
-  /// No description provided for @palmaresKpiPassedFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'{failed, plural, =0{None below 50 %} =1{1 student below 50 %} other{{failed} students below 50 %}}'**
-  String palmaresKpiPassedFailed(int failed);
-
-  /// No description provided for @palmaresKpiEffectif.
-  ///
-  /// In en, this message translates to:
-  /// **'Class size'**
-  String get palmaresKpiEffectif;
-
-  /// No description provided for @palmaresKpiEffectifSub.
-  ///
-  /// In en, this message translates to:
-  /// **'{girls, plural, =1{1 girl} other{{girls} girls}} · {boys, plural, =1{1 boy} other{{boys} boys}} · {notRanked, plural, =0{all ranked} =1{1 not ranked} other{{notRanked} not ranked}}'**
-  String palmaresKpiEffectifSub(int girls, int boys, int notRanked);
-
-  /// No description provided for @palmaresKpiBest.
-  ///
-  /// In en, this message translates to:
-  /// **'Best percentage'**
-  String get palmaresKpiBest;
-
-  /// No description provided for @palmaresKpiAverageOf.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{of the ranked student} other{of the {count} ranked students}}'**
-  String palmaresKpiAverageOf(int count);
-
-  /// No description provided for @palmaresKpiAverageSpread.
-  ///
-  /// In en, this message translates to:
-  /// **'Spread: {low} – {high} %'**
-  String palmaresKpiAverageSpread(String low, String high);
-
-  /// No description provided for @palmaresKpiPassedIn.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{None pass} =1{1 student passes} other{{count} students pass}}'**
-  String palmaresKpiPassedIn(int count);
-
-  /// No description provided for @palmaresKpiGirls.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No girls} =1{1 girl} other{{count} girls}}'**
-  String palmaresKpiGirls(int count);
-
-  /// No description provided for @palmaresKpiBoys.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No boys} =1{1 boy} other{{count} boys}}'**
-  String palmaresKpiBoys(int count);
-
-  /// No description provided for @palmaresKpiRanked.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{None ranked} =1{1 ranked} other{{count} ranked}}'**
-  String palmaresKpiRanked(int count);
-
-  /// No description provided for @palmaresKpiNotRanked.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{All ranked} =1{1 not ranked} other{{count} not ranked}}'**
-  String palmaresKpiNotRanked(int count);
-
-  /// No description provided for @palmaresBranchesBestLegend.
-  ///
-  /// In en, this message translates to:
-  /// **'Best mark'**
-  String get palmaresBranchesBestLegend;
-
-  /// No description provided for @palmaresBranchesHalfLegend.
-  ///
-  /// In en, this message translates to:
-  /// **'50 %'**
-  String get palmaresBranchesHalfLegend;
-
-  /// No description provided for @palmaresBranchesBarSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'{branche}: average {average} %, best mark {best} %'**
-  String palmaresBranchesBarSemantics(
-    String branche,
-    String average,
-    String best,
-  );
-
-  /// No description provided for @palmaresBranchesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Subjects of the class'**
-  String get palmaresBranchesTitle;
-
-  /// No description provided for @palmaresBranchesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Class average per subject, as a % of the points. Tap a bar to rank by that subject.'**
-  String get palmaresBranchesSubtitle;
-
-  /// No description provided for @palmaresBranchesStrong.
-  ///
-  /// In en, this message translates to:
-  /// **'Strongest: {branche} · {value} %'**
-  String palmaresBranchesStrong(String branche, String value);
-
-  /// No description provided for @palmaresBranchesWeak.
-  ///
-  /// In en, this message translates to:
-  /// **'Weakest: {branche} · {value} %'**
-  String palmaresBranchesWeak(String branche, String value);
-
-  /// No description provided for @palmaresBranchesBelow.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No subject averages below 50 %} =1{1 subject averages below 50 %} other{{count} subjects average below 50 %}}'**
-  String palmaresBranchesBelow(int count);
-
-  /// No description provided for @palmaresBranchesAverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Class average'**
-  String get palmaresBranchesAverage;
-
-  /// No description provided for @palmaresDistributionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Spread of percentages'**
-  String get palmaresDistributionTitle;
-
-  /// No description provided for @palmaresDistributionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Ranked students, in 20 % bands'**
-  String get palmaresDistributionSubtitle;
-
-  /// No description provided for @palmaresDistributionBin.
-  ///
-  /// In en, this message translates to:
-  /// **'{low}–{high}'**
-  String palmaresDistributionBin(int low, int high);
-
-  /// No description provided for @palmaresLeadersTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Top of the class'**
-  String get palmaresLeadersTitle;
-
   /// No description provided for @palmaresOrdinal.
   ///
   /// In en, this message translates to:
@@ -34110,23 +33812,11 @@ abstract class AppLocalizations {
   /// **'Both'**
   String get palmaresGridModeBoth;
 
-  /// No description provided for @palmaresGridSortedBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Ranked by {branche}. Tap it again to go back to the ranking.'**
-  String palmaresGridSortedBy(String branche);
-
   /// No description provided for @palmaresGridSortAction.
   ///
   /// In en, this message translates to:
   /// **'Rank by {branche}'**
   String palmaresGridSortAction(String branche);
-
-  /// No description provided for @palmaresGridLow.
-  ///
-  /// In en, this message translates to:
-  /// **'Below 50 %'**
-  String get palmaresGridLow;
 
   /// No description provided for @palmaresGridPlace.
   ///
@@ -34145,12 +33835,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'NR'**
   String get palmaresGridNotRankedShort;
-
-  /// No description provided for @palmaresGridCode.
-  ///
-  /// In en, this message translates to:
-  /// **'{code}: {branche}'**
-  String palmaresGridCode(String code, String branche);
 
   /// No description provided for @coteFicheShort.
   ///
@@ -46189,54 +45873,6 @@ abstract class AppLocalizations {
   /// **'{delta} vs {versus}'**
   String rtbVersus(String delta, String versus);
 
-  /// No description provided for @rtbFriseUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'upcoming'**
-  String get rtbFriseUpcoming;
-
-  /// No description provided for @rtbFriseRate.
-  ///
-  /// In en, this message translates to:
-  /// **'{rate}% pass'**
-  String rtbFriseRate(String rate);
-
-  /// No description provided for @rtbFriseRateCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'{rate}% pass · in progress'**
-  String rtbFriseRateCurrent(String rate);
-
-  /// No description provided for @rtbWholePeriods.
-  ///
-  /// In en, this message translates to:
-  /// **'All its periods'**
-  String get rtbWholePeriods;
-
-  /// No description provided for @rtbPickerTrimester.
-  ///
-  /// In en, this message translates to:
-  /// **'Term'**
-  String get rtbPickerTrimester;
-
-  /// No description provided for @rtbPickerSemester.
-  ///
-  /// In en, this message translates to:
-  /// **'Semester'**
-  String get rtbPickerSemester;
-
-  /// No description provided for @rtbPickerStep.
-  ///
-  /// In en, this message translates to:
-  /// **'Step'**
-  String get rtbPickerStep;
-
-  /// No description provided for @rtbPickerPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Period'**
-  String get rtbPickerPeriod;
-
   /// No description provided for @rtbPickerCycle.
   ///
   /// In en, this message translates to:
@@ -46285,36 +45921,6 @@ abstract class AppLocalizations {
   /// **'Close {code}'**
   String rtbCloseCode(String code);
 
-  /// No description provided for @rtbHeaderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{scope} · {cible}'**
-  String rtbHeaderTitle(String scope, String cible);
-
-  /// No description provided for @rtbHeaderRankedProvisional.
-  ///
-  /// In en, this message translates to:
-  /// **'{ranked} ranked pupils out of {total} · provisional results'**
-  String rtbHeaderRankedProvisional(int ranked, int total);
-
-  /// No description provided for @rtbHeaderRankedFinal.
-  ///
-  /// In en, this message translates to:
-  /// **'{ranked} ranked pupils out of {total} · final results'**
-  String rtbHeaderRankedFinal(int ranked, int total);
-
-  /// No description provided for @rtbCrumbSchool.
-  ///
-  /// In en, this message translates to:
-  /// **'School'**
-  String get rtbCrumbSchool;
-
-  /// No description provided for @rtbCrumbLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Scope'**
-  String get rtbCrumbLabel;
-
   /// No description provided for @rtbProvisionalTitle.
   ///
   /// In en, this message translates to:
@@ -46345,155 +45951,11 @@ abstract class AppLocalizations {
   /// **'{lead}. Averages and ranks will move until closing.'**
   String rtbProvisionalBody(String lead);
 
-  /// No description provided for @rtbFigureAverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Average'**
-  String get rtbFigureAverage;
-
-  /// No description provided for @rtbFigurePassRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Pass rate'**
-  String get rtbFigurePassRate;
-
-  /// No description provided for @rtbFigurePassRateNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Ranked pupils at {seuil}% or more'**
-  String rtbFigurePassRateNote(int seuil);
-
-  /// No description provided for @rtbFigureRanked.
-  ///
-  /// In en, this message translates to:
-  /// **'Ranked pupils'**
-  String get rtbFigureRanked;
-
-  /// No description provided for @rtbFigureOutOf.
-  ///
-  /// In en, this message translates to:
-  /// **'/ {total}'**
-  String rtbFigureOutOf(int total);
-
-  /// No description provided for @rtbFigureUnranked.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 unranked, no marks} other{{count} unranked, no marks}}'**
-  String rtbFigureUnranked(int count);
-
-  /// No description provided for @rtbFigureAllRanked.
-  ///
-  /// In en, this message translates to:
-  /// **'All ranked'**
-  String get rtbFigureAllRanked;
-
   /// No description provided for @rtbFigureEntry.
   ///
   /// In en, this message translates to:
   /// **'Marks entered'**
   String get rtbFigureEntry;
-
-  /// No description provided for @rtbFigureEntryIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Marks entered in {code}'**
-  String rtbFigureEntryIn(String code);
-
-  /// No description provided for @rtbFigureYearClosed.
-  ///
-  /// In en, this message translates to:
-  /// **'Year closed'**
-  String get rtbFigureYearClosed;
-
-  /// No description provided for @rtbFigureLateClasses.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 class behind} other{{count} classes behind}}'**
-  String rtbFigureLateClasses(int count);
-
-  /// No description provided for @rtbFigureAllClasses.
-  ///
-  /// In en, this message translates to:
-  /// **'All classes'**
-  String get rtbFigureAllClasses;
-
-  /// No description provided for @rtbTooltipLine.
-  ///
-  /// In en, this message translates to:
-  /// **'{label}: {value}%'**
-  String rtbTooltipLine(String label, String value);
-
-  /// No description provided for @rtbEvolutionDashed.
-  ///
-  /// In en, this message translates to:
-  /// **'Dashed: period in progress, provisional'**
-  String get rtbEvolutionDashed;
-
-  /// No description provided for @rtbMetricAverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Average'**
-  String get rtbMetricAverage;
-
-  /// No description provided for @rtbMetricPassRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Pass rate'**
-  String get rtbMetricPassRate;
-
-  /// No description provided for @rtbSortNatural.
-  ///
-  /// In en, this message translates to:
-  /// **'In order'**
-  String get rtbSortNatural;
-
-  /// No description provided for @rtbSortBest.
-  ///
-  /// In en, this message translates to:
-  /// **'Best first'**
-  String get rtbSortBest;
-
-  /// No description provided for @rtbDetailPassRate.
-  ///
-  /// In en, this message translates to:
-  /// **'{rate}% pass rate'**
-  String rtbDetailPassRate(String rate);
-
-  /// No description provided for @rtbDetailRankedRate.
-  ///
-  /// In en, this message translates to:
-  /// **'{ranked} ranked pupils · {rate}% pass rate'**
-  String rtbDetailRankedRate(int ranked, String rate);
-
-  /// No description provided for @rtbDetailBest.
-  ///
-  /// In en, this message translates to:
-  /// **'The best'**
-  String get rtbDetailBest;
-
-  /// No description provided for @rtbHistogramBar.
-  ///
-  /// In en, this message translates to:
-  /// **'Band {tranche}: {count} pupils'**
-  String rtbHistogramBar(String tranche, int count);
-
-  /// No description provided for @rtbNearPassCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 pupil} other{{count} pupils}}'**
-  String rtbNearPassCount(int count);
-
-  /// No description provided for @rtbNearPassText.
-  ///
-  /// In en, this message translates to:
-  /// **' between {min} and {max}%: the closest to passing, to support first.'**
-  String rtbNearPassText(String min, String max);
-
-  /// No description provided for @rtbPlace.
-  ///
-  /// In en, this message translates to:
-  /// **'#{place}'**
-  String rtbPlace(int place);
 
   /// Pastille de rang sur le podium des meilleurs élèves.
   ///
@@ -46501,137 +45963,11 @@ abstract class AppLocalizations {
   /// **'{place, select, 1{1st} 2{2nd} 3{3rd} other{{place}th}}'**
   String rtbPodiumPlace(String place);
 
-  /// No description provided for @rtbPlaceTied.
-  ///
-  /// In en, this message translates to:
-  /// **'#{place} tie'**
-  String rtbPlaceTied(int place);
-
-  /// No description provided for @rtbUnranked.
-  ///
-  /// In en, this message translates to:
-  /// **'Unranked'**
-  String get rtbUnranked;
-
-  /// No description provided for @rtbBestEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No ranked pupil yet.'**
-  String get rtbBestEmpty;
-
-  /// No description provided for @rtbWatchBelow.
-  ///
-  /// In en, this message translates to:
-  /// **'Pupils below {seuil}%'**
-  String rtbWatchBelow(int seuil);
-
-  /// No description provided for @rtbWatchBelowText.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}% of ranked pupils · {cible}.'**
-  String rtbWatchBelowText(String percent, String cible);
-
-  /// No description provided for @rtbSeeStudents.
-  ///
-  /// In en, this message translates to:
-  /// **'See the pupils'**
-  String get rtbSeeStudents;
-
-  /// No description provided for @rtbWatchDropping.
-  ///
-  /// In en, this message translates to:
-  /// **'Down 10 points or more'**
-  String get rtbWatchDropping;
-
-  /// No description provided for @rtbWatchDroppingNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Nobody since {since}.'**
-  String rtbWatchDroppingNone(String since);
-
-  /// No description provided for @rtbWatchDroppingText.
-  ///
-  /// In en, this message translates to:
-  /// **'Compared with {since}.'**
-  String rtbWatchDroppingText(String since);
-
-  /// No description provided for @rtbWatchWeakCourses.
-  ///
-  /// In en, this message translates to:
-  /// **'Weakest courses'**
-  String get rtbWatchWeakCourses;
-
-  /// No description provided for @rtbWatchCourse.
-  ///
-  /// In en, this message translates to:
-  /// **'{label} {value}%'**
-  String rtbWatchCourse(String label, String value);
-
-  /// No description provided for @rtbWatchLate.
-  ///
-  /// In en, this message translates to:
-  /// **'Classes behind on entry'**
-  String get rtbWatchLate;
-
-  /// No description provided for @rtbWatchLateIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Classes behind on entry ({code})'**
-  String rtbWatchLateIn(String code);
-
-  /// No description provided for @rtbSeeClosure.
-  ///
-  /// In en, this message translates to:
-  /// **'See closing'**
-  String get rtbSeeClosure;
-
-  /// No description provided for @rtbCloseDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Close: {libelle}'**
-  String rtbCloseDialogTitle(String libelle);
-
   /// No description provided for @rtbCloseDialogAfter.
   ///
   /// In en, this message translates to:
   /// **'After closing:'**
   String get rtbCloseDialogAfter;
-
-  /// No description provided for @rtbCloseDialogNoEntry.
-  ///
-  /// In en, this message translates to:
-  /// **'no more mark entry or correction, in every class;'**
-  String get rtbCloseDialogNoEntry;
-
-  /// No description provided for @rtbCloseDialogRanksFrozen.
-  ///
-  /// In en, this message translates to:
-  /// **'averages and ranks are frozen;'**
-  String get rtbCloseDialogRanksFrozen;
-
-  /// No description provided for @rtbCloseDialogBulletins.
-  ///
-  /// In en, this message translates to:
-  /// **'report cards and rankings become available;'**
-  String get rtbCloseDialogBulletins;
-
-  /// No description provided for @rtbCloseDialogReopen.
-  ///
-  /// In en, this message translates to:
-  /// **'only the management can reopen the period, with a reason.'**
-  String get rtbCloseDialogReopen;
-
-  /// No description provided for @rtbCloseDialogAck.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Close anyway: 1 pupil without marks will be unranked in {code}.} other{Close anyway: {count} pupils without marks will be unranked in {code}.}}'**
-  String rtbCloseDialogAck(int count, String code);
-
-  /// No description provided for @rtbCloseDialogMissingCourses.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 course without marks} other{{count} courses without marks}}'**
-  String rtbCloseDialogMissingCourses(int count);
 
   /// No description provided for @rtbCloseDialogReady.
   ///
@@ -46645,29 +45981,11 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get rtbCancel;
 
-  /// No description provided for @rtbTrackToClose.
-  ///
-  /// In en, this message translates to:
-  /// **'to close'**
-  String get rtbTrackToClose;
-
   /// No description provided for @rtbPrepReady.
   ///
   /// In en, this message translates to:
   /// **'{ready} / {total} classes ready'**
   String rtbPrepReady(int ready, int total);
-
-  /// No description provided for @rtbPrepCourses.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{no course without marks} =1{1 course without marks} other{{count} courses without marks}}'**
-  String rtbPrepCourses(int count);
-
-  /// No description provided for @rtbPrepStudents.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{no pupil without marks} =1{1 pupil without marks} other{{count} pupils without marks}}'**
-  String rtbPrepStudents(int count);
 
   /// No description provided for @rtbPrepAllClasses.
   ///
@@ -46680,30 +45998,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every class is ready'**
   String get rtbPrepAllReady;
-
-  /// No description provided for @rtbPrepLateClasses.
-  ///
-  /// In en, this message translates to:
-  /// **'Classes behind'**
-  String get rtbPrepLateClasses;
-
-  /// No description provided for @rtbPrepLateToggle.
-  ///
-  /// In en, this message translates to:
-  /// **'Behind ({count})'**
-  String rtbPrepLateToggle(int count);
-
-  /// No description provided for @rtbPrepAllToggle.
-  ///
-  /// In en, this message translates to:
-  /// **'All ({count})'**
-  String rtbPrepAllToggle(int count);
-
-  /// No description provided for @rtbPrepClassReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready'**
-  String get rtbPrepClassReady;
 
   /// No description provided for @rtbErrorNetworkTitle.
   ///
@@ -46776,12 +46070,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Closing is not possible for now.'**
   String get rtbClosureRefused;
-
-  /// No description provided for @rtbClosureCanCloseAnyway.
-  ///
-  /// In en, this message translates to:
-  /// **'You can close now: pupils without marks will be unranked for {code}.'**
-  String rtbClosureCanCloseAnyway(String code);
 
   /// No description provided for @rtbClosureAllReady.
   ///
@@ -46915,12 +46203,6 @@ abstract class AppLocalizations {
   /// **'Reopen {code}'**
   String rtbReopenTitle(String code);
 
-  /// No description provided for @rtbReopenHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The report cards of this period are suspended and grade entry resumes: grades can be corrected. At the next sealing, a report card that changes becomes a corrected one (No. followed by “-R1”); an unchanged one keeps its number.'**
-  String get rtbReopenHint;
-
   /// No description provided for @rtbReopenDelivered.
   ///
   /// In en, this message translates to:
@@ -46932,18 +46214,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reason'**
   String get rtbReopenMotif;
-
-  /// No description provided for @rtbReopenHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'The reason stays in the closing history.'**
-  String get rtbReopenHelper;
-
-  /// No description provided for @rtbReopenMotifRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Give the reason for reopening.'**
-  String get rtbReopenMotifRequired;
 
   /// No description provided for @rtbReopenMotifShort.
   ///
@@ -47005,12 +46275,6 @@ abstract class AppLocalizations {
   /// **'Closing periods'**
   String get rtbClosureTitleMany;
 
-  /// No description provided for @rtbClosureSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reserved for the management, for the whole school. Once closed, the period no longer moves: marks locked, ranks frozen, report cards and rankings available.'**
-  String get rtbClosureSubtitle;
-
   /// No description provided for @rtbStudentsEmptyTitle.
   ///
   /// In en, this message translates to:
@@ -47022,18 +46286,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nobody in this list for the chosen period.'**
   String get rtbStudentsEmptyMessage;
-
-  /// No description provided for @rtbStudentsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 pupil} other{{count} pupils}}'**
-  String rtbStudentsCount(int count);
-
-  /// No description provided for @rtbStudentsCountVersus.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 pupil, compared with {versus}} other{{count} pupils, compared with {versus}}}'**
-  String rtbStudentsCountVersus(int count, String versus);
 
   /// No description provided for @rtbStudentsMore.
   ///
@@ -47047,281 +46299,11 @@ abstract class AppLocalizations {
   /// **'Loading…'**
   String get rtbStudentsLoading;
 
-  /// No description provided for @rtbLeadersPrintBusy.
-  ///
-  /// In en, this message translates to:
-  /// **'The server is already composing a document. Try again in a moment.'**
-  String get rtbLeadersPrintBusy;
-
-  /// No description provided for @rtbLeadersPrintForbidden.
-  ///
-  /// In en, this message translates to:
-  /// **'You are not allowed to print these rankings.'**
-  String get rtbLeadersPrintForbidden;
-
-  /// No description provided for @rtbLeadersPrintFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The rankings could not be printed. Try again.'**
-  String get rtbLeadersPrintFailed;
-
-  /// No description provided for @rtbLeadersTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'School rankings'**
-  String get rtbLeadersTitle;
-
   /// No description provided for @rtbPalmaresNotClosedTitle.
   ///
   /// In en, this message translates to:
   /// **'Period not closed yet'**
   String get rtbPalmaresNotClosedTitle;
-
-  /// No description provided for @rtbPalmaresNotClosedMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Rankings are drawn up on a closed period. Choose a closed period.'**
-  String get rtbPalmaresNotClosedMessage;
-
-  /// No description provided for @rtbLeadersEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No ranked pupil'**
-  String get rtbLeadersEmptyTitle;
-
-  /// No description provided for @rtbLeadersEmptyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Nobody is ranked for this period.'**
-  String get rtbLeadersEmptyMessage;
-
-  /// No description provided for @rtbLeadersSchoolTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The school\'s top 10'**
-  String get rtbLeadersSchoolTitle;
-
-  /// No description provided for @rtbLeadersSchoolSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'All classes together. Same average, same rank.'**
-  String get rtbLeadersSchoolSubtitle;
-
-  /// No description provided for @rtbLeadersPrint.
-  ///
-  /// In en, this message translates to:
-  /// **'Print the school rankings'**
-  String get rtbLeadersPrint;
-
-  /// No description provided for @rtbLeadersCycleTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cycle: {cycle}'**
-  String rtbLeadersCycleTitle(String cycle);
-
-  /// No description provided for @rtbLeadersCycleSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The top 5.'**
-  String get rtbLeadersCycleSubtitle;
-
-  /// No description provided for @rtbLeadersLevelSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The top 3.'**
-  String get rtbLeadersLevelSubtitle;
-
-  /// No description provided for @rtbBackToDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to the dashboard'**
-  String get rtbBackToDashboard;
-
-  /// No description provided for @rtbPalmaresNoClosedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No closed period'**
-  String get rtbPalmaresNoClosedTitle;
-
-  /// No description provided for @rtbPalmaresNoClosedMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Rankings are drawn up on a closed period. Close the first period from the dashboard to see them here.'**
-  String get rtbPalmaresNoClosedMessage;
-
-  /// No description provided for @rtbPalmaresTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Rankings'**
-  String get rtbPalmaresTitle;
-
-  /// No description provided for @rtbPalmaresByClass.
-  ///
-  /// In en, this message translates to:
-  /// **'By class'**
-  String get rtbPalmaresByClass;
-
-  /// No description provided for @rtbPalmaresSchoolBest.
-  ///
-  /// In en, this message translates to:
-  /// **'School\'s best pupils'**
-  String get rtbPalmaresSchoolBest;
-
-  /// No description provided for @rtbPalmaresClosedPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Closed period'**
-  String get rtbPalmaresClosedPeriod;
-
-  /// No description provided for @rtbPalmaresPickClass.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a class'**
-  String get rtbPalmaresPickClass;
-
-  /// No description provided for @rtbPalmaresPickClassTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a class'**
-  String get rtbPalmaresPickClassTitle;
-
-  /// No description provided for @rtbPalmaresPickClassMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The chosen class\'s rankings show here, on the closed period.'**
-  String get rtbPalmaresPickClassMessage;
-
-  /// No description provided for @rtbDetailByLevel.
-  ///
-  /// In en, this message translates to:
-  /// **'By level'**
-  String get rtbDetailByLevel;
-
-  /// No description provided for @rtbDetailByClass.
-  ///
-  /// In en, this message translates to:
-  /// **'By class'**
-  String get rtbDetailByClass;
-
-  /// No description provided for @rtbDetailByCourse.
-  ///
-  /// In en, this message translates to:
-  /// **'By course'**
-  String get rtbDetailByCourse;
-
-  /// No description provided for @rtbEvolutionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Change in averages'**
-  String get rtbEvolutionTitle;
-
-  /// No description provided for @rtbEvolutionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Average per period, compared with the scopes above. Hover or tap a period to read the values.'**
-  String get rtbEvolutionSubtitle;
-
-  /// No description provided for @rtbEvolutionSingle.
-  ///
-  /// In en, this message translates to:
-  /// **'Only one period entered so far: the curve will appear with the second period.'**
-  String get rtbEvolutionSingle;
-
-  /// No description provided for @rtbDetailCourseSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Each course · {cible}.'**
-  String rtbDetailCourseSubtitle(String cible);
-
-  /// No description provided for @rtbDetailDrillSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a row to go one level down.'**
-  String get rtbDetailDrillSubtitle;
-
-  /// No description provided for @rtbDetailEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing to detail for this scope.'**
-  String get rtbDetailEmpty;
-
-  /// No description provided for @rtbDistributionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribution of pupils'**
-  String get rtbDistributionTitle;
-
-  /// No description provided for @rtbDistributionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} ranked pupils, by average band. Tap a bar to see the pupils.'**
-  String rtbDistributionSubtitle(int count);
-
-  /// No description provided for @rtbStudentsBucketTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Average {tranche}% · {scope}'**
-  String rtbStudentsBucketTitle(String tranche, String scope);
-
-  /// No description provided for @rtbBestTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Best pupils · {scope}'**
-  String rtbBestTitle(String scope);
-
-  /// No description provided for @rtbBestSubtitleProvisional.
-  ///
-  /// In en, this message translates to:
-  /// **'{cible} · provisional ranks. Same average, same rank; unranked pupils do not appear.'**
-  String rtbBestSubtitleProvisional(String cible);
-
-  /// No description provided for @rtbBestSubtitleFinal.
-  ///
-  /// In en, this message translates to:
-  /// **'{cible} · final ranks. Same average, same rank; unranked pupils do not appear.'**
-  String rtbBestSubtitleFinal(String cible);
-
-  /// No description provided for @rtbBestFullRanking.
-  ///
-  /// In en, this message translates to:
-  /// **'Full rankings'**
-  String get rtbBestFullRanking;
-
-  /// No description provided for @rtbWatchTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'To watch'**
-  String get rtbWatchTitle;
-
-  /// No description provided for @rtbWatchSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What needs action, for {scope}.'**
-  String rtbWatchSubtitle(String scope);
-
-  /// No description provided for @rtbStudentsDroppingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Down since {since} · {scope}'**
-  String rtbStudentsDroppingTitle(String since, String scope);
-
-  /// No description provided for @rtbStudentsBelowTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pupils below {seuil}% · {scope}'**
-  String rtbStudentsBelowTitle(int seuil, String scope);
-
-  /// No description provided for @rtbPageSubtitleNoYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading the school year'**
-  String get rtbPageSubtitleNoYear;
-
-  /// No description provided for @rtbPageSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'School year {year} · as of {today} · pass mark {seuil}%'**
-  String rtbPageSubtitle(String year, String today, int seuil);
 
   /// No description provided for @rtbEmptyTitle.
   ///
@@ -47581,12 +46563,6 @@ abstract class AppLocalizations {
   /// **'Level'**
   String get rclPickLevel;
 
-  /// No description provided for @rclPickClass.
-  ///
-  /// In en, this message translates to:
-  /// **'Class'**
-  String get rclPickClass;
-
   /// No description provided for @rclChooseClassTitle.
   ///
   /// In en, this message translates to:
@@ -47605,24 +46581,6 @@ abstract class AppLocalizations {
   /// **'Class {classe} · {cible}'**
   String rclHeaderTitle(String classe, String cible);
 
-  /// No description provided for @rclProvisionalTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Provisional.'**
-  String get rclProvisionalTitle;
-
-  /// No description provided for @rclMotifNotClosed.
-  ///
-  /// In en, this message translates to:
-  /// **'{libelle} is still being entered.'**
-  String rclMotifNotClosed(String libelle);
-
-  /// No description provided for @rclMotifExamIncomplete.
-  ///
-  /// In en, this message translates to:
-  /// **'{libelle}: {saisis} of {total} subjects entered. Subjects without an exam grade count on their periods only, never as 0.'**
-  String rclMotifExamIncomplete(String libelle, int saisis, int total);
-
   /// No description provided for @rclMotifStepsAhead.
   ///
   /// In en, this message translates to:
@@ -47634,12 +46592,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{libelle}: {count, plural, =1{1 subject not returned, counted as 0} other{{count} subjects not returned, counted as 0}}'**
   String rclMotifUnreturned(String libelle, int count);
-
-  /// No description provided for @rclOpenEntry.
-  ///
-  /// In en, this message translates to:
-  /// **'Open grade entry'**
-  String get rclOpenEntry;
 
   /// No description provided for @rclFigureAverage.
   ///
@@ -47935,12 +46887,6 @@ abstract class AppLocalizations {
   /// **'{value}%'**
   String rclPercent(String value);
 
-  /// No description provided for @rclProvisionalClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Averages and ranks may still change.'**
-  String get rclProvisionalClose;
-
   /// No description provided for @rclColExam.
   ///
   /// In en, this message translates to:
@@ -47965,23 +46911,11 @@ abstract class AppLocalizations {
   /// **'Open grade entry'**
   String get rclOpenEntryFull;
 
-  /// No description provided for @rclWholeOf.
-  ///
-  /// In en, this message translates to:
-  /// **'All of {libelle}'**
-  String rclWholeOf(String libelle);
-
   /// No description provided for @rclBelowThreshold.
   ///
   /// In en, this message translates to:
   /// **'Below the pass mark'**
   String get rclBelowThreshold;
-
-  /// No description provided for @rclMotifClasses.
-  ///
-  /// In en, this message translates to:
-  /// **'Classes concerned: {classes}.'**
-  String rclMotifClasses(String classes);
 
   /// No description provided for @rclDocumentOf.
   ///
@@ -48001,18 +46935,6 @@ abstract class AppLocalizations {
   /// **'Prize list · {scope} · {cible}'**
   String rplHeaderTitle(String scope, String cible);
 
-  /// No description provided for @rplHeaderCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {ranked, plural, =0{no ranked student} =1{1 ranked student} other{{ranked} ranked students}}, {unranked, plural, =0{none unranked} =1{1 unranked} other{{unranked} unranked}}'**
-  String rplHeaderCounts(int classes, int ranked, int unranked);
-
-  /// No description provided for @rplPageSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'School year {year} · as of {date} · proclamation list · pass mark {seuil}%'**
-  String rplPageSubtitle(String year, String date, int seuil);
-
   /// No description provided for @rplStatusFinal.
   ///
   /// In en, this message translates to:
@@ -48024,60 +46946,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Provisional prize list'**
   String get rplStatusProvisional;
-
-  /// No description provided for @rplProvisionalTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Provisional prize list.'**
-  String get rplProvisionalTitle;
-
-  /// No description provided for @rplCeremony.
-  ///
-  /// In en, this message translates to:
-  /// **'Ceremony mode'**
-  String get rplCeremony;
-
-  /// No description provided for @rplPrintAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Print the prize list'**
-  String get rplPrintAll;
-
-  /// No description provided for @rplExcel.
-  ///
-  /// In en, this message translates to:
-  /// **'Excel'**
-  String get rplExcel;
-
-  /// No description provided for @rplTabByClass.
-  ///
-  /// In en, this message translates to:
-  /// **'By class'**
-  String get rplTabByClass;
-
-  /// No description provided for @rplTabGrid.
-  ///
-  /// In en, this message translates to:
-  /// **'Grade grid'**
-  String get rplTabGrid;
-
-  /// No description provided for @rplTabLeaders.
-  ///
-  /// In en, this message translates to:
-  /// **'Top students'**
-  String get rplTabLeaders;
-
-  /// No description provided for @rplTabBranches.
-  ///
-  /// In en, this message translates to:
-  /// **'By subject'**
-  String get rplTabBranches;
-
-  /// No description provided for @rplGoTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Go to:'**
-  String get rplGoTo;
 
   /// No description provided for @rplClassTitle.
   ///
@@ -48091,47 +46959,11 @@ abstract class AppLocalizations {
   /// **'Class {classe} · {niveau}'**
   String rplBlockTitle(String classe, String niveau);
 
-  /// No description provided for @rplBlockAverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Class average {value}%'**
-  String rplBlockAverage(String value);
-
-  /// No description provided for @rplBlockPassed.
-  ///
-  /// In en, this message translates to:
-  /// **'{passed, plural, =0{no pass} =1{1 pass} other{{passed} passes}} out of {ranked} ranked students'**
-  String rplBlockPassed(int passed, int ranked);
-
-  /// No description provided for @rplBlockUnranked.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} unranked'**
-  String rplBlockUnranked(int count);
-
-  /// No description provided for @rplBlockCeremony.
-  ///
-  /// In en, this message translates to:
-  /// **'Ceremony'**
-  String get rplBlockCeremony;
-
   /// No description provided for @rplBlockPrint.
   ///
   /// In en, this message translates to:
   /// **'Print'**
   String get rplBlockPrint;
-
-  /// No description provided for @rplBlockEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No ranked student for this step.'**
-  String get rplBlockEmpty;
-
-  /// No description provided for @rplMentionFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'from {value}%'**
-  String rplMentionFrom(int value);
 
   /// No description provided for @rplPlaceTied.
   ///
@@ -48163,47 +46995,11 @@ abstract class AppLocalizations {
   /// **'Unranked'**
   String get rplUnrankedTitle;
 
-  /// No description provided for @rplUnrankedList.
-  ///
-  /// In en, this message translates to:
-  /// **' (no grade): {names}'**
-  String rplUnrankedList(String names);
-
-  /// No description provided for @rplEmptyScopeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No student in this scope'**
-  String get rplEmptyScopeTitle;
-
-  /// No description provided for @rplEmptyScopeMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Check the chosen scope or the class lists.'**
-  String get rplEmptyScopeMessage;
-
-  /// No description provided for @rplEmptyRankedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No ranked student for this step'**
-  String get rplEmptyRankedTitle;
-
-  /// No description provided for @rplEmptyRankedMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No grade has been entered yet for {selection}.'**
-  String rplEmptyRankedMessage(String selection);
-
   /// No description provided for @rplOpenEntry.
   ///
   /// In en, this message translates to:
   /// **'Open grade entry'**
   String get rplOpenEntry;
-
-  /// No description provided for @rplLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading the prize list…'**
-  String get rplLoading;
 
   /// No description provided for @rplDocumentReference.
   ///
@@ -48216,12 +47012,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prize list no. {number}'**
   String rplDocumentReferenceNumber(String number);
-
-  /// No description provided for @rplGridClassroom.
-  ///
-  /// In en, this message translates to:
-  /// **'Class'**
-  String get rplGridClassroom;
 
   /// No description provided for @rplGridSortedChip.
   ///
@@ -48274,7 +47064,7 @@ abstract class AppLocalizations {
   /// No description provided for @rplGridHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap a subject to rank the students in that subject'**
+  /// **'Tap a subject to rank the students in that subject.'**
   String get rplGridHint;
 
   /// No description provided for @rplGridBelowLegend.
@@ -48300,126 +47090,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'points'**
   String get rplGridTotalSub;
-
-  /// No description provided for @rplBranchLaureateTied.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent} · tied'**
-  String rplBranchLaureateTied(String percent);
-
-  /// No description provided for @rplLeadersTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Top 10'**
-  String get rplLeadersTitle;
-
-  /// No description provided for @rplLeadersTitleOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Top 10 · {scope}'**
-  String rplLeadersTitleOf(String scope);
-
-  /// No description provided for @rplLeadersSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{cible}, all classes together.'**
-  String rplLeadersSubtitle(String cible);
-
-  /// No description provided for @rplLeadersCycle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cycle {cycle}'**
-  String rplLeadersCycle(String cycle);
-
-  /// No description provided for @rplLeadersTopFive.
-  ///
-  /// In en, this message translates to:
-  /// **'The top 5.'**
-  String get rplLeadersTopFive;
-
-  /// No description provided for @rplLeadersTopThree.
-  ///
-  /// In en, this message translates to:
-  /// **'The top 3.'**
-  String get rplLeadersTopThree;
-
-  /// No description provided for @rplLeadersDocumentTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Top students · {scope}'**
-  String rplLeadersDocumentTitle(String scope);
-
-  /// No description provided for @rplBranchesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Subject winners'**
-  String get rplBranchesTitle;
-
-  /// No description provided for @rplBranchesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Average and best grade of each subject. Tap a subject to see its ranking.'**
-  String get rplBranchesSubtitle;
-
-  /// No description provided for @rplBranchesOrderBulletin.
-  ///
-  /// In en, this message translates to:
-  /// **'Report card order'**
-  String get rplBranchesOrderBulletin;
-
-  /// No description provided for @rplBranchesOrderBest.
-  ///
-  /// In en, this message translates to:
-  /// **'Strongest'**
-  String get rplBranchesOrderBest;
-
-  /// No description provided for @rplBranchesOrderWeakest.
-  ///
-  /// In en, this message translates to:
-  /// **'Weakest'**
-  String get rplBranchesOrderWeakest;
-
-  /// No description provided for @rplBranchesPickLevelTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a level'**
-  String get rplBranchesPickLevelTitle;
-
-  /// No description provided for @rplBranchesPickLevelMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The subject ranking is read for a class or a level.'**
-  String get rplBranchesPickLevelMessage;
-
-  /// No description provided for @rplBranchesShowGrid.
-  ///
-  /// In en, this message translates to:
-  /// **'See the grade grid'**
-  String get rplBranchesShowGrid;
-
-  /// No description provided for @rplBranchOutOf.
-  ///
-  /// In en, this message translates to:
-  /// **'out of {max}'**
-  String rplBranchOutOf(String max);
-
-  /// No description provided for @rplBranchBelow.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} below half'**
-  String rplBranchBelow(int count);
-
-  /// No description provided for @rplBranchShowAll.
-  ///
-  /// In en, this message translates to:
-  /// **'See all {count} students'**
-  String rplBranchShowAll(int count);
-
-  /// No description provided for @rplBranchShowTop.
-  ///
-  /// In en, this message translates to:
-  /// **'See the top 10'**
-  String get rplBranchShowTop;
 
   /// No description provided for @rplCeremonyHeader.
   ///
@@ -56896,6 +55566,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No student has an exam grade in these courses: enter them, or declare the course \"without exam\", then seal.'**
   String get bulletinsCloseExamRequired;
+
+  /// No description provided for @rpvEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Results · Honours list · {level}'**
+  String rpvEyebrow(String level);
+
+  /// No description provided for @rpvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Honours list · {step}'**
+  String rpvTitle(String step);
+
+  /// No description provided for @rpvStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {classe} · school year {year} · as of {day} · pass mark {seuil}%'**
+  String rpvStatus(String classe, String year, String day, int seuil);
+
+  /// No description provided for @rpvLaunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the ceremony'**
+  String get rpvLaunch;
+
+  /// No description provided for @rpvLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The ceremony starts once the honours list is final: ranks may still change.'**
+  String get rpvLocked;
+
+  /// No description provided for @rpvFinalText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranks no longer change: ready to proclaim and print.'**
+  String get rpvFinalText;
+
+  /// No description provided for @rpvProvisionalText.
+  ///
+  /// In en, this message translates to:
+  /// **'Prints with the “Provisional” watermark. Ranks may still change.'**
+  String get rpvProvisionalText;
+
+  /// No description provided for @rpvPeriodsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'{closed, plural, =1{1 period closed} other{{closed} periods closed}} out of {total}'**
+  String rpvPeriodsClosed(int closed, int total);
+
+  /// No description provided for @rpvExamIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam entered in {done} of {total} courses'**
+  String rpvExamIn(int done, int total);
+
+  /// No description provided for @rpvExamInOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam entered in {done} of {total} courses ({step})'**
+  String rpvExamInOf(int done, int total, String step);
+
+  /// No description provided for @rpvExamsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Exams complete'**
+  String get rpvExamsDone;
+
+  /// No description provided for @rpvToClose.
+  ///
+  /// In en, this message translates to:
+  /// **'{step} to be closed'**
+  String rpvToClose(String step);
+
+  /// No description provided for @rpvCompleteExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the exam'**
+  String get rpvCompleteExam;
+
+  /// No description provided for @rpvSeeClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'View closing'**
+  String get rpvSeeClosing;
+
+  /// No description provided for @rpvFigProclaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Students to proclaim'**
+  String get rpvFigProclaim;
+
+  /// No description provided for @rpvFigPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'at {seuil}% or more'**
+  String rpvFigPassed(int seuil);
+
+  /// No description provided for @rpvFigDistinction.
+  ///
+  /// In en, this message translates to:
+  /// **'Distinction or higher'**
+  String get rpvFigDistinction;
+
+  /// No description provided for @rpvFigDistinctionDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{top} highest · {great} high'**
+  String rpvFigDistinctionDetail(int top, int great);
+
+  /// No description provided for @rpvFigPrinted.
+  ///
+  /// In en, this message translates to:
+  /// **'printed, not read out'**
+  String get rpvFigPrinted;
+
+  /// No description provided for @rpvFigNoGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'no grade'**
+  String get rpvFigNoGrade;
+
+  /// No description provided for @rpvFigStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{student} other{students}}'**
+  String rpvFigStudents(int count);
+
+  /// No description provided for @rpvTabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Honours list views'**
+  String get rpvTabs;
+
+  /// No description provided for @rpvTabPrizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizes'**
+  String get rpvTabPrizes;
+
+  /// No description provided for @rpvTabGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade sheet'**
+  String get rpvTabGrid;
+
+  /// No description provided for @rpvTabGridShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades'**
+  String get rpvTabGridShort;
+
+  /// No description provided for @rpvListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Proclamation · Class {classe}'**
+  String rpvListTitle(String classe);
+
+  /// No description provided for @rpvListText.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · {ranked, plural, =1{1 ranked student} other{{ranked} ranked students}} · in reading order, by honours'**
+  String rpvListText(String place, int ranked);
+
+  /// No description provided for @rpvBelowText.
+  ///
+  /// In en, this message translates to:
+  /// **'{students} · printed, not read out at the ceremony'**
+  String rpvBelowText(String students);
+
+  /// No description provided for @rpvUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unranked (no grade):'**
+  String get rpvUnranked;
+
+  /// No description provided for @rpvWatermark.
+  ///
+  /// In en, this message translates to:
+  /// **'PROVISIONAL'**
+  String get rpvWatermark;
+
+  /// No description provided for @rpvRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {place}, {percent}. View details'**
+  String rpvRow(String name, String place, String percent);
+
+  /// No description provided for @rpvPrizeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{branch}: {name}, {classe}, {percent}. View details'**
+  String rpvPrizeRow(String branch, String name, String classe, String percent);
+
+  /// No description provided for @rpvSheetEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Honours list · Class {classe} · {step}'**
+  String rpvSheetEyebrow(String classe, String step);
+
+  /// No description provided for @rpvPlaceOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} of {count}'**
+  String rpvPlaceOf(String place, int count);
+
+  /// No description provided for @rpvPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points'**
+  String rpvPoints(String points);
+
+  /// No description provided for @rpvColBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get rpvColBranch;
+
+  /// No description provided for @rpvColPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get rpvColPoints;
+
+  /// No description provided for @rpvColTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get rpvColTotal;
+
+  /// No description provided for @rpvSheetExam.
+  ///
+  /// In en, this message translates to:
+  /// **'{periods} + Exam · {step}. The exam counts double.'**
+  String rpvSheetExam(String periods, String step);
+
+  /// No description provided for @rpvSheetExamPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{periods} + Exam · {step} ({count, plural, =1{1 course entered} other{{count} courses entered}}). The exam counts double.'**
+  String rpvSheetExamPartial(String periods, String step, int count);
+
+  /// No description provided for @rpvAwardedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizes awarded for'**
+  String get rpvAwardedFor;
+
+  /// No description provided for @rpvWholeSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole school'**
+  String get rpvWholeSchool;
+
+  /// No description provided for @rpvExcellence.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize for excellence · {scope}'**
+  String rpvExcellence(String scope);
+
+  /// No description provided for @rpvExcellenceText.
+  ///
+  /// In en, this message translates to:
+  /// **'The top 10, all classes together · {step}.'**
+  String rpvExcellenceText(String step);
+
+  /// No description provided for @rpvExcellenceTextProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'The top 10, all classes together · {step} · provisional.'**
+  String rpvExcellenceTextProvisional(String step);
+
+  /// No description provided for @rpvBranchPrizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize by subject · {scope}'**
+  String rpvBranchPrizes(String scope);
+
+  /// No description provided for @rpvBranchPrizesText.
+  ///
+  /// In en, this message translates to:
+  /// **'The winner of each course, with their grade.'**
+  String get rpvBranchPrizesText;
+
+  /// No description provided for @rpvBranchPrizesTextProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'The winner of each course, with their grade · provisional.'**
+  String get rpvBranchPrizesTextProvisional;
+
+  /// No description provided for @rpvBranchPrizesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No grade yet: no winner.'**
+  String get rpvBranchPrizesNone;
+
+  /// No description provided for @rpvBranchPrizesLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses differ from one level to another: subject prizes are awarded level by level.'**
+  String get rpvBranchPrizesLevel;
+
+  /// No description provided for @rpvBranchPrizesSeeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'View prizes · {level}'**
+  String rpvBranchPrizesSeeLevel(String level);
+
+  /// No description provided for @rpvPrizesNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'This term does not exist everywhere'**
+  String get rpvPrizesNotOffered;
+
+  /// No description provided for @rpvPrizesNotOfferedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Not all cycles split the year the same way. Choose the whole year, or a narrower scope.'**
+  String get rpvPrizesNotOfferedText;
+
+  /// No description provided for @rpvEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No ranked student'**
+  String get rpvEmptyTitle;
+
+  /// No description provided for @rpvEmptyText.
+  ///
+  /// In en, this message translates to:
+  /// **'No grade has been entered yet for {step}. The honours list is drawn up from the grades.'**
+  String rpvEmptyText(String step);
+
+  /// No description provided for @rpvCeremonyText.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · {ranked, plural, =1{1 ranked student} other{{ranked} ranked students}}'**
+  String rpvCeremonyText(String place, int ranked);
 }
 
 class _AppLocalizationsDelegate

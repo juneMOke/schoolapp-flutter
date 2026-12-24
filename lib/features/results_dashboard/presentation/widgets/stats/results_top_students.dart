@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/stats/results_podium_step.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -18,14 +19,52 @@ class ResultsTopStudents extends StatelessWidget {
   final bool showClass;
   final int seuil;
 
+  /// Toucher un élève ouvre son détail ; `null` : la liste ne s'ouvre pas.
+  final ValueChanged<ResultsStudent>? onStudent;
+
+  /// Les colonnes de la suite du podium quand la place est large.
+  final int wideColumns;
+
   const ResultsTopStudents({
     super.key,
     required this.students,
     required this.showClass,
     required this.seuil,
+    this.onStudent,
+    this.wideColumns = 2,
   });
 
   static const _podium = 3;
+
+  Widget _tap(BuildContext context, ResultsStudent s, Widget child) {
+    final open = onStudent;
+    if (open == null) return child;
+    final l10n = AppLocalizations.of(context)!;
+    return Semantics(
+      button: true,
+      excludeSemantics: true,
+      onTap: () => open(s),
+      label: l10n.rpvRow(
+        s.fullName,
+        s.place == null ? '—' : l10n.palmaresOrdinal(s.place!),
+        l10n.rclPercent(ResultsFormat.whole(s.pourcentage)),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: AppRadius.brLg,
+          onTap: () => open(s),
+          child: child,
+        ),
+      ),
+    );
+  }
+
+  Widget _next(BuildContext context, ResultsStudent s, {int? medal}) => _tap(
+    context,
+    s,
+    _Next(student: s, medal: medal, showClass: showClass, seuil: seuil),
+  );
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -35,6 +74,10 @@ class ResultsTopStudents extends StatelessWidget {
           constraints.maxWidth >= AppBreakpoints.resultsRankRowMin * scale;
       final podium =
           constraints.maxWidth >= AppBreakpoints.resultsPodiumMin * scale;
+      final columns =
+          constraints.maxWidth >= AppBreakpoints.palmaresPrizeFourMin * scale
+          ? wideColumns
+          : 2;
       final first = students.take(_podium).toList();
       final rest = students.skip(_podium).toList();
       return Column(
@@ -61,11 +104,15 @@ class ResultsTopStudents extends StatelessWidget {
                         ),
                         child: ResultsCascade(
                           index: i,
-                          child: ResultsPodiumStep(
-                            student: first[rank],
-                            medal: rank + 1,
-                            showClass: showClass,
-                            compact: !wide,
+                          child: _tap(
+                            context,
+                            first[rank],
+                            ResultsPodiumStep(
+                              student: first[rank],
+                              medal: rank + 1,
+                              showClass: showClass,
+                              compact: !wide,
+                            ),
                           ),
                         ),
                       ),
@@ -75,41 +122,25 @@ class ResultsTopStudents extends StatelessWidget {
               ),
             )
           else
-            for (final (i, s) in first.indexed)
-              _Next(
-                student: s,
-                medal: i + 1,
-                showClass: showClass,
-                seuil: seuil,
-              ),
+            for (final (i, s) in first.indexed) _next(context, s, medal: i + 1),
           if (rest.isNotEmpty) ...[
             if (podium) const SizedBox(height: AppSpacing.lg),
             if (wide)
-              for (var i = 0; i < rest.length; i += 2)
+              for (var i = 0; i < rest.length; i += columns)
                 Row(
                   children: [
-                    Expanded(
-                      child: _Next(
-                        student: rest[i],
-                        showClass: showClass,
-                        seuil: seuil,
+                    for (var j = i; j < i + columns; j++) ...[
+                      if (j > i) const SizedBox(width: AppSpacing.lg),
+                      Expanded(
+                        child: j < rest.length
+                            ? _next(context, rest[j])
+                            : const SizedBox.shrink(),
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.lg),
-                    Expanded(
-                      child: i + 1 < rest.length
-                          ? _Next(
-                              student: rest[i + 1],
-                              showClass: showClass,
-                              seuil: seuil,
-                            )
-                          : const SizedBox.shrink(),
-                    ),
+                    ],
                   ],
                 )
             else
-              for (final s in rest)
-                _Next(student: s, showClass: showClass, seuil: seuil),
+              for (final s in rest) _next(context, s),
           ],
         ],
       );

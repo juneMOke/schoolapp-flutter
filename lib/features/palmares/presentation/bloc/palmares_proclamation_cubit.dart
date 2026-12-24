@@ -38,6 +38,15 @@ class PalmaresProclamationState extends Equatable {
   ResultsQuestion get answered =>
       proclamation?.entete.base.question ?? question;
 
+  /// La classe de la page ; `null` tant qu'aucune n'est choisie.
+  String? get classroomId =>
+      question.scope == ResultsScope.classroom ? question.scopeId : null;
+
+  /// La cible à garder d'une classe à l'autre : celle des chiffres affichés.
+  String? get shownCible => status == PalmaresLoadStatus.success
+      ? proclamation?.entete.base.cibleKey
+      : question.cibleKey;
+
   @override
   List<Object?> get props => [
     status,
@@ -75,8 +84,11 @@ class PalmaresProclamationCubit extends Cubit<PalmaresProclamationState> {
         academicYearId: academicYearId,
         question: asked,
         corrected: corrected,
-        // Les blocs précédents restent le temps du chargement.
-        proclamation: state.academicYearId == academicYearId
+        // La même classe garde sa liste le temps du chargement ; une autre
+        // classe n'est jamais montrée sous le nom de la première.
+        proclamation:
+            state.academicYearId == academicYearId &&
+                state.answered.scopeId == asked.scopeId
             ? state.proclamation
             : null,
         generation: state.generation,

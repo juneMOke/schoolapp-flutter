@@ -2338,41 +2338,12 @@ class AppDimensions {
   /// La grille du palmarès : la place et l'élève figés à gauche, une colonne
   /// par branche (son abrégé), puis le total et le pourcentage. Les hauteurs
   /// sont communes aux deux côtés : rien à synchroniser au défilement.
-  static const palmaresGridPlace = 64.0;
-  static const palmaresGridStudent = 220.0;
-  static const palmaresGridStudentPhone = 150.0;
+  static const palmaresGridPlace = 58.0;
+  static const palmaresGridStudent = 227.0;
   static const palmaresGridBranch = 64.0;
-  static const palmaresGridTotal = 92.0;
-  static const palmaresGridPercent = 84.0;
-  static const palmaresGridHeader = 56.0;
-  static const palmaresGridRow = 52.0;
+  static const palmaresGridTotal = 74.0;
+  static const palmaresGridRow = 51.0;
   static const palmaresGridRule = 1.0;
-  static const palmaresGridBadgeWidth = 44.0;
-  static const palmaresGridBadgeHeight = 26.0;
-
-  /// Les chiffres du palmarès : anneaux (moyenne, réussite), barres de
-  /// l'effectif, petit histogramme de la répartition.
-  static const palmaresRing = 96.0;
-  static const palmaresRingStroke = 11.0;
-  static const palmaresKpiMinWidth = 240.0;
-  static const palmaresKpiBar = 12.0;
-  static const palmaresMiniChart = 74.0;
-  static const palmaresMiniBarFloor = 3.0;
-
-  /// Les branches de la classe : barres sur 0-100 %, trait des 50 %, point
-  /// de la meilleure note.
-  static const palmaresBranchChart = 190.0;
-  static const palmaresBranchBarMax = 34.0;
-  static const palmaresBranchMinWidth = 32.0;
-  static const palmaresBestDot = 10.0;
-  static const palmaresHalfLine = 2.0;
-  static const palmaresHalfDash = 6.0;
-  static const palmaresLegendSwatch = 12.0;
-
-  /// La tête de classe : les cinq premiers.
-  static const palmaresLeaders = 5;
-  static const palmaresLeaderBadge = 52.0;
-  static const palmaresSkeletonRows = 8;
 
   /// La fenêtre des fiches centralisatrices.
   static const coteFicheDialogPinnedMin = 220.0;
@@ -2393,7 +2364,6 @@ class AppDimensions {
   static const bulletinsDocumentHeightShare = 0.82;
 
   // ── Résultats ▸ Tableau de bord ──────────────────────────────────────────
-  static const rtbContentMax = 1180.0;
   static const rtbBannerRadius = 22.0;
   static const rtbPanelRadius = 20.0;
   static const rtbPanelPaddingH = 22.0;
@@ -2402,165 +2372,93 @@ class AppDimensions {
   static const rtbPanelShadowBlur = 22.0;
   static const rtbPanelShadowY = 6.0;
   static const rtbGroupRadius = 16.0;
-  static const rtbGroupPadding = 8.0;
   static const rtbCellRadius = 12.0;
-  static const rtbCellMinHeight = 76.0;
-  static const rtbCellMinWidth = 104.0;
   static const rtbCellLift = 2.0;
   static const rtbGauge = 4.0;
   static const rtbStatusIcon = 12.0;
-  static const rtbPickerMinWidth = 180.0;
-  static const rtbPickerHeight = 56.0;
   static const rtbPillHeight = 44.0;
   static const rtbDivider = 1.0;
-  static const rtbKeyFigureBar = 4.0;
-  static const rtbKeyFigureValue = 34.0;
-  static const rtbKeyFigureValueCompact = 28.0;
-  static const rtbChartHeight = 260.0;
-  static const rtbChartHeightCompact = 190.0;
-  static const rtbChartAxis = 36.0;
-  static const rtbChartLine = 3.0;
   static const rtbChartLineParent = 2.0;
-  static const rtbChartDot = 4.5;
-  static const rtbChartMin = 0.0;
-  static const rtbChartMax = 100.0;
-  static const rtbChartDash = 5.0;
-  static const rtbLegendDot = 8.0;
-  static const rtbLegendBorder = 1.5;
   static const rtbSegmentRadius = 12.0;
   static const rtbSegmentInset = 4.0;
   static const rtbSegmentShadowBlur = 4.0;
   static const rtbSegmentShadowY = 1.0;
 
-  /// Le libellé d'une ligne de détail, à gauche de sa jauge (maquette).
-  static const rtbDetailLabelWidth = 170.0;
-
-  /// En deçà, la jauge d'une ligne de détail passe sous son libellé.
-  static const rtbDetailInlineMin = 520.0;
-  static const rtbRankBar = 10.0;
-  static const rtbRankBarWidth = 170.0;
   static const rtbRankMarker = 2.0;
-  static const rtbBestDot = 8.0;
-  static const rtbHistogramHeight = 150.0;
-  static const rtbHistogramBarRadius = 6.0;
-  static const rtbHistogramMinBar = 3.0;
-  static const rtbPodiumAvatar = 52.0;
   static const rtbPodiumBadge = 22.0;
-  static const rtbPodiumStep = 18.0;
-  static const rtbPodiumMinHeight = 150.0;
-  static const rtbRankColumn = 34.0;
-  static const rtbBestRankColumn = 44.0;
 
-  /// En deçà, l'écart d'une ligne du classement passe sous le pourcentage.
-  static const rtbBestRowStackMax = 420.0;
   static const rtbPodiumScore = 26.0;
 
-  /// En deçà, l'écart d'une ligne d'élève passe sous son pourcentage.
-  static const rtbStudentRowStackMax = 340.0;
-  static const rtbWatchIcon = 36.0;
-
-  /// Au-delà, le nombre et le bouton d'une ligne « À surveiller » se placent
-  /// à droite, sur la ligne du titre (maquette).
-  static const rtbWatchInlineMin = 560.0;
-  static const rtbRing = 86.0;
   static const rtbRingStroke = 9.0;
-
-  /// Le pourcentage au centre de l'anneau de préparation (maquette).
-  static const rtbRingLabel = 18.0;
 
   /// Une carte soulevée au survol : hauteur, flou et décalage de l'ombre.
   static const rtbHoverLift = 3.0;
   static const rtbHoverShadowBlur = 16.0;
   static const rtbHoverShadowY = 6.0;
 
-  /// Le chevron d'une ligne de classement glisse de tant au survol.
-  static const rtbChevronSlide = 3.0;
-  static const rtbChevronSize = 24.0;
-
-  /// Le panneau de l'anneau sur poste : assez large pour « 11 / 18 classes
-  /// prêtes » sur une ligne.
-  static const rtbPrepPanelWidth = 300.0;
-
-  /// Interligne des comptes à côté de l'anneau.
-  static const rtbPrepLineHeight = 1.6;
-
-  /// La jauge d'une carte de classe en retard.
-  static const rtbClassGauge = 5.0;
-  static const rtbTrackDot = 32.0;
-  static const rtbTrackLine = 3.0;
-
-  /// La place d'une pastille de la frise de clôture et de son libellé.
-  static const rtbTrackSlot = 72.0;
-
-  /// Le rail le plus court entre deux pastilles avant de faire défiler.
-  static const rtbTrackRailMin = 24.0;
-
-  /// Le halo de la période à clore.
-  static const rtbTrackHalo = 4.0;
-  static const rtbLateCardWidth = 140.0;
-  static const rtbLateCardsPerRow = 3;
   static const rtbChipRadius = 999.0;
-  static const rtbModalMaxWidth = 560.0;
-  static const rtbLeadersMax = 10;
-  static const rtbLeadersCompactColumns = 1;
-  static const rtbLateCardsPreview = 6;
 
   // ── Résultats par classe (spec rcl v1) ──
   static const rclRankBadge = 30.0;
-  static const rclAvatar = 36.0;
-  static const rclPlaceColumn = 52.0;
-  static const rclStudentColumnMin = 200.0;
 
   // ── Palmarès (spec rpl v1) ──
-  /// « 6e ex æquo » tient sur une ligne au texte ×1.
-  static const rplPlaceColumn = 120.0;
 
-  /// Avatar d'une ligne de proclamation (maquette : 30).
-  static const rplLineAvatar = 30.0;
-
-  /// Pastille de couleur d'un en-tête de groupe de mention.
-  static const rplGroupDot = 9.0;
-
-  /// Filet sous un en-tête de groupe de mention.
-  static const rplGroupRule = 1.5;
-
-  /// Médaillon de l'en-tête d'un bloc de classe.
-  static const rplClassMedallion = 34.0;
-  static const rplClassMedallionIcon = 18.0;
   static const rplGoldDot = 7.0;
 
   /// Domaine sur trois lignes au plus (« Mathématiques, sciences &
   /// technologie »).
-  static const rplGridPartHeader = 52.0;
-
-  /// Une colonne de branche : le nom en entier tient sur deux lignes.
-  static const rplGridBranch = 80.0;
+  static const rplGridPartHeader = 40.0;
 
   /// Le filet bleu profond sous l'en-tête de la grille (maquette).
   static const rplGridHeaderRule = 2.0;
 
   /// L'en-tête d'une branche : nom sur deux lignes et maximum dessous.
-  static const rplGridHeader = 66.0;
+  static const rplGridHeader = 60.0;
 
-  /// Par branche : la barre de moyenne, la colonne du % et la médaille.
-  static const rplBranchBar = 8.0;
-  static const rplBranchPercent = 56.0;
-  static const rplBranchMedal = 18.0;
-
-  /// Le filet bleu à gauche d'une ligne de branche ouverte.
-  static const rplBranchOpenRule = 3.0;
-  static const rplGridFooter = 62.0;
+  static const rplGridFooter = 66.0;
   static const rplGridPlacePhone = 46.0;
   static const rplGridStudentPhone = 118.0;
-  static const rplGridMention = 150.0;
-  static const rplCeremonyMaxWidth = 720.0;
-  static const rplCeremonyPlace = 96.0;
+  static const rplGridMention = 168.0;
+  // Palmarès v2 (spec du 23/12/2026).
+  static const double rpvState = 44.0;
+  static const double rpvStateIcon = 22.0;
+  static const double rpvCheck = 18.0;
+  static const double rpvCheckIcon = 12.0;
+  static const double rpvMedallion = 42.0;
+  static const double rpvMedallionIcon = 20.0;
+  static const double rpvRibbonEdge = 4.0;
+  static const double rpvRibbon = 26.0;
+  static const double rpvPlace = 112.0;
+  static const double rpvPlaceCompact = 62.0;
+  static const double rpvRow = 57.0;
+  static const double rpvRowCompact = 48.5;
+  static const double rpvSlide = 14.0;
+  static const double rpvWatermark = 120.0;
+  static const double rpvWatermarkSpacing = 8.0;
+  static const double rpvWatermarkAngle = -0.32;
+  static const double rpvLockFall = 26.0;
+  static const double rpvSheetWidth = 640.0;
+  static const double rpvSheetRow = 35.0;
+  static const double rpvSheetHead = 33.0;
+  static const double rpvSheetTotal = 40.0;
+  static const double rpvSheetBar = 140.0;
+  static const double rpvSheetPoints = 90.0;
+  static const double rpvSheetPercent = 58.0;
+  static const double rpvPrizeAvatar = 40.0;
+  static const double rpvPrizeCard = 68.0;
+  static const double rpvPrizeLift = 4.0;
+  static const double rpvCeremonyIcon = 44.0;
+  static const double rpvCeremonyTrack = 4.0;
+  static const double rpvGridBranch = 74.0;
+  static const double rpvGridPercent = 64.0;
+  static const double rpvUnrankedRow = 32.0;
+  static const double rpvCeremonyStart = 52.0;
+  static const double rpvCeremonyFigure = 126.0;
 
   /// Cérémonie : montée d'un élément (en dp), son grossissement de départ,
   /// et le flou de la lueur dorée des places 1 à 3 (au plus fort).
   static const rplCeremonyRise = 18.0;
   static const rplCeremonyRiseScale = 0.94;
-  static const rplCeremonyGlowBlur = 28.0;
   static const rclSparkWidth = 64.0;
   static const rclSparkHeight = 18.0;
   static const rclSparkDot = 2.5;
@@ -2571,16 +2469,12 @@ class AppDimensions {
 
   static const rclHeatHoverScale = 1.06;
   static const rclFinderPanelMaxHeight = 420.0;
-  static const rclProgressLine = 2.0;
 
   /// Le repère de la moitié sur une jauge : largeur et débord.
   static const rtbGaugeMarker = 1.5;
   static const rtbGaugeMarkerOverhang = 3.0;
 
-  /// Le pointillé d'une case à venir.
-  static const rtbDashStroke = 1.2;
   static const rtbDash = 5.0;
-  static const rtbDashGap = 4.0;
 
   /// L'anneau des saisies du ruban : diamètre et trait.
   static const rtbRingSmall = 40.0;
@@ -2595,13 +2489,6 @@ class AppDimensions {
 
   /// La montée d'une ligne qui arrive en cascade.
   static const rtbCascadeRise = 8.0;
-
-  /// La mini-répartition du ruban.
-  static const rtbMiniBarsHeight = 24.0;
-  static const rtbMiniBarWidth = 10.0;
-  static const rtbMiniBarGap = 4.0;
-  static const rtbMiniBarLabel = 9.0;
-  static const rtbMiniBarRadius = 2.0;
 
   /// La bascule Par cours / Par élève : rail, tuile d'icône, icône.
   static const coteModeInset = 4.0;
@@ -3429,7 +3316,6 @@ class AppDimensions {
   static const double rdRowEyeIcon = 17.0;
   static const double rdRowEdge = 3.0;
   static const double rdStateIcon = 13.0;
-  static const double rdDot = 8.0;
   static const double rdDotSmall = 7.0;
   static const double rdClassEdge = 5.0;
   static const double rdDialogWidth = 680.0;
@@ -3445,15 +3331,12 @@ class AppDimensions {
   static const double rdCourseEdge = 3.0;
   static const double rdChipAvatar = 20.0;
   static const double rdStudentAvatar = 34.0;
-  static const double rdTabSlide = 28.0;
-  static const double rdPulseSpread = 6.0;
   static const double rdGlowAlpha = 0.4;
   static const double rdFigureMin = 84.0;
   static const double rdStatMedallion = 38.0;
   static const double rdStatColumnGap = 26.0;
   static const double rdRateWidth = 266.0;
   static const double rdRateStroke = 24.0;
-  static const double rdRateFigureDrop = 62.0;
   static const double rdRateTick = 28.0;
   static const double rdTileStat = 88.0;
   static const double rdSplitHeight = 32.0;
@@ -3508,7 +3391,7 @@ class AppDimensions {
   // Résultats ▸ Résultats par classe v2 : mesures relevées sur la maquette.
   static const double rcvFinder = 276.0;
   static const double rcvFinderHeight = 44.0;
-  static const double rcvSelect = 150.0;
+  static const double rcvSelect = 156.0;
   static const double rcvLandmark = 78.0;
   static const double rcvLandmarkAvatar = 44.0;
   static const double rcvFilterChip = 34.0;

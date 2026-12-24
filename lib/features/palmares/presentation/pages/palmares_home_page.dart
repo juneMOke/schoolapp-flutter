@@ -2,13 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_sheet_cubit.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/sheet/palmares_sheet_dialog.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_page_header.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_event.dart';
@@ -17,13 +20,13 @@ import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_home_body.dart';
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_home_scope.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_location.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Résultats ▸ Palmarès — **la liste de proclamation de chaque classe**, à
-/// lire, imprimer et proclamer. Tout est calculé par le serveur (règle 14),
-/// sur la question de l'adresse : périmètre, période, onglet.
+/// Résultats ▸ Palmarès — **la liste officielle d'une classe**, prête à
+/// proclamer, à imprimer et à remettre, avec ses prix et sa feuille de cotes.
+/// Tout est calculé par le serveur (règle 14), sur la question de l'adresse :
+/// classe, temps, onglet, élève ouvert.
 class PalmaresHomePage extends StatelessWidget {
   const PalmaresHomePage({super.key});
 
@@ -42,6 +45,47 @@ class PalmaresHomeView extends StatefulWidget {
 
 class _PalmaresHomeViewState extends State<PalmaresHomeView> {
   bool _asked = false;
+  bool _sheetOpen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Une adresse qui porte déjà un élève : la question est posée avant que
+    // les écouteurs ne vivent.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_openSheet());
+    });
+  }
+
+  /// La fenêtre suit la question : un élève l'ouvre, plus d'élève la ferme.
+  Future<void> _openSheet() async {
+    final sheet = context.read<PalmaresSheetCubit>();
+    if (_sheetOpen || sheet.state.question == null) return;
+    _sheetOpen = true;
+    await PalmaresSheetDialog.show(context);
+    _sheetOpen = false;
+    if (!sheet.isClosed && sheet.state.question != null) sheet.clear();
+  }
+
+  /// L'élève ouvert suit le temps de la page : la cible par défaut n'est
+  /// connue qu'à la réponse.
+  void _followCible(BuildContext context, PalmaresProclamationState state) {
+    final sheet = context.read<PalmaresSheetCubit>();
+    final question = sheet.state.question;
+    final cible = state.proclamation?.entete.base.cibleKey;
+    if (question == null || cible == null || question.cibleKey == cible) return;
+    unawaited(
+      sheet.open((
+        classroomId: question.classroomId,
+        studentId: question.studentId,
+        cibleKey: cible,
+      )),
+    );
+  }
+
+  Future<void> _contactAdmin() async {
+    await launchUrl(Uri(scheme: 'mailto', path: AppConstants.supportEmail));
+  }
 
   @override
   void didChangeDependencies() {
@@ -60,12 +104,6 @@ class _PalmaresHomeViewState extends State<PalmaresHomeView> {
       OfflineClassroomsRequested(academicYearId: year),
     );
     unawaited(PalmaresLocation.ask(context, PalmaresLocation.opening(context)));
-  }
-
-  static String _today(BuildContext context, String? raw) {
-    if (raw == null) return '—';
-    final day = DateTime.tryParse(raw);
-    return day == null ? raw : ResultsFormat.day(context, day);
   }
 
   /// Une pièce reçue s'ouvre une fois ; un refus se dit sans quitter la page.
@@ -92,13 +130,20 @@ class _PalmaresHomeViewState extends State<PalmaresHomeView> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     return MultiBlocListener(
       listeners: [
         BlocListener<AcademicYearContextBloc, AcademicYearContextState>(
           listenWhen: (p, c) =>
               p.context?.academicYear.id != c.context?.academicYear.id,
           listener: _onYear,
+        ),
+        BlocListener<PalmaresProclamationCubit, PalmaresProclamationState>(
+          listenWhen: (p, c) => c.status == PalmaresLoadStatus.success,
+          listener: _followCible,
+        ),
+        BlocListener<PalmaresSheetCubit, PalmaresSheetState>(
+          listenWhen: (p, c) => p.question == null && c.question != null,
+          listener: (_, _) => unawaited(_openSheet()),
         ),
         BlocListener<PalmaresPrintCubit, PalmaresPrintState>(
           listenWhen: (p, c) => p.ticket != c.ticket,
@@ -114,29 +159,7 @@ class _PalmaresHomeViewState extends State<PalmaresHomeView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                BlocBuilder<
-                  PalmaresProclamationCubit,
-                  PalmaresProclamationState
-                >(
-                  buildWhen: (p, c) =>
-                      p.proclamation?.entete != c.proclamation?.entete,
-                  builder: (context, state) {
-                    final header = state.proclamation?.entete.base;
-                    return EteeloPageHeader(
-                      eyebrow: l10n.menuResultats,
-                      title: l10n.palmaresTitle,
-                      subtitle: header == null
-                          ? l10n.rtbPageSubtitleNoYear
-                          : l10n.rplPageSubtitle(
-                              header.anneeScolaire,
-                              _today(context, header.aujourdhui),
-                              header.seuil,
-                            ),
-                    );
-                  },
-                ),
-                const SizedBox(height: AppDimensions.spacingL),
-                const PalmaresHomeBody(),
+                PalmaresHomeBody(onContactAdmin: _contactAdmin),
                 const SizedBox(height: AppDimensions.spacingXL),
               ],
             ),

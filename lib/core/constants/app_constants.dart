@@ -617,6 +617,11 @@ class AppConstants {
       '/api/v1/academics/palmares/branches';
 
   /// Les meilleurs élèves du périmètre, cibles provisoires comprises.
+  /// Les prix par branche (pièce `PA`), classe ou niveau, sous
+  /// `academics.stats.read`, numérotée à CHAQUE appel.
+  static const String palmaresBranchesPdfEndpoint =
+      '/api/v1/academics/palmares/branches.pdf';
+
   /// `academics.stats.read`.
   static const String palmaresLeadersEndpoint =
       '/api/v1/academics/palmares/meilleurs';

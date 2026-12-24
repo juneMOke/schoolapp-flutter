@@ -97,6 +97,7 @@ import 'package:school_app_flutter/features/palmares/presentation/bloc/fiche_cen
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_print_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_proclamation_cubit.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_sheet_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_tab_cubits.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_view_cubit.dart';
 import 'package:school_app_flutter/features/resultats/data/datasources/resultats_remote_data_source.dart';
@@ -1444,6 +1445,9 @@ Future<void> configureDependencies({
   getIt.registerFactory<PalmaresPrintCubit>(PalmaresPrintCubit.new);
   getIt.registerFactory<PalmaresGridCubit>(
     () => PalmaresGridCubit(getIt<PalmaresRepository>()),
+  );
+  getIt.registerFactory<PalmaresSheetCubit>(
+    () => PalmaresSheetCubit(getIt<PalmaresRepository>()),
   );
   getIt.registerFactory<PalmaresBranchesCubit>(
     () => PalmaresBranchesCubit(getIt<PalmaresRepository>()),

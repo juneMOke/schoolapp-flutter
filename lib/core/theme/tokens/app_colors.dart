@@ -1650,4 +1650,30 @@ class AppColors {
   static const rcvRiseWash = Color(0xFFE4F2E9);
   static const rcvDropWash = Color(0xFFFBE5E1);
   static const rcvNearWash = Color(0xFFF9ECD2);
+
+  // Palmarès v2 : les rubans de mention (trait, encre, fond).
+  static const rpvGold = Color(0xFFC9A050);
+  static const rpvGoldInk = Color(0xFF7A5410);
+  static const rpvGoldSoft = Color(0xFFFAEED8);
+  static const rpvGreen = Color(0xFF4C8A5F);
+  static const rpvGreenInk = Color(0xFF1F5A38);
+  static const rpvGreenSoft = Color(0xFFE5F0E9);
+  static const rpvBlue = Color(0xFF2E6488);
+  static const rpvBlueInk = Color(0xFF1C4E70);
+  static const rpvBlueSoft = Color(0xFFDEEDF4);
+  static const rpvSlate = Color(0xFF8796A5);
+  static const rpvSlateInk = Color(0xFF46525C);
+  static const rpvSlateSoft = Color(0xFFEDEFF3);
+  static const rpvRed = Color(0xFFD8736C);
+  static const rpvRedInk = Color(0xFFA93226);
+  static const rpvRedSoft = Color(0xFFFBE4E2);
+  static const rpvHeadWash = Color(0xFFFDF8EE);
+  static const rpvTotalWash = Color(0xFFFAF7F0);
+  static const rpvWatermark = Color(0x0DB85C2C);
+  static const rpvCellBelow = Color(0xFFFBF1F1);
+  static const rpvRowWash = Color(0xFFFAFCFE);
+  static const rpvUnrankedWash = Color(0xFFFAFAF8);
+  static const rpvFootWash = Color(0xFFECF3F6);
+  static const rpvCeremonyCenter = Color(0xFF1A4668);
+  static const rpvCeremonyEdge = Color(0xFF0A2136);
 }

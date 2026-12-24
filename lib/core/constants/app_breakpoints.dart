@@ -461,8 +461,18 @@ class AppBreakpoints {
   /// 118, sans le genre).
   static const double palmaresCompactMax = 700.0;
 
-  /// Palmarès : la colonne Mention de la grille n'apparaît qu'au-delà.
-  static const double palmaresMentionColumnMin = 1240.0;
+  /// Largeur de la carte sous laquelle la feuille de cotes resserre Place
+  /// et Élève : à 620 (tablette, menu replié) les noms restent entiers.
+  static const double palmaresGridCompactMax = 520.0;
+
+  /// Palmarès v2 : l'état et ce qui bloque sur une ligne, puis sur deux.
+  static const double palmaresStateRowMin = 860.0;
+  static const double palmaresStateChecksMin = 520.0;
+
+  /// Les prix par branche et la suite de l'excellence : quatre colonnes,
+  /// puis deux.
+  static const double palmaresPrizeFourMin = 900.0;
+  static const double palmaresPrizeTwoMin = 500.0;
 
   // Première inscription v2 : seuils de largeur du panneau de résultats.
   /// Tête de résultats : sous cette largeur de panneau, Excel et PDF passent
