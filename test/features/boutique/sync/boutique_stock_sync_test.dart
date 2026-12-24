@@ -399,6 +399,15 @@ void main() {
   });
 
   group('gestes de stock', () {
+    test('une réception ne s’arrête pas derrière un geste retenu', () async {
+      await gesture(StockGestureKind.opening, 2);
+      await gesture(StockGestureKind.reception, 5, id: 'g2', at: now + 1);
+      final last = (await db.query('outbox', orderBy: 'rowid DESC')).first;
+      answer(result('g2', onHand: 5));
+      final sent = await gestureHandler.dispatch(OutboxEntry.fromMap(last));
+      expect(sent.outcome, OutboxDispatchOutcome.acked);
+    });
+
     test(
       'envoie un geste, daté de l’envoi, et prend le niveau rendu',
       () async {

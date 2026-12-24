@@ -114,6 +114,7 @@ class ShopDashboardRepositoryImpl implements ShopDashboardRepository {
           saleId: ShopWire.text(json['saleId']),
           appliedInCents: (json['clientPriceInCents'] as num?)?.toInt(),
           expectedInCents: (json['serverPriceInCents'] as num?)?.toInt(),
+          currency: ShopWire.text(json['currency']),
           detail: ShopWire.text(json['detail']),
         ),
     ];

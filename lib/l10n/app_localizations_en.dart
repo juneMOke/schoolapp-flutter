@@ -38523,6 +38523,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopAnomalyTitle => 'Anomalies to check';
 
   @override
+  String shopAnomalyPrices(String applied, String expected) {
+    return 'Sold at $applied, catalogue $expected';
+  }
+
+  @override
   String get shopAnomalyNone => 'No anomaly in the period.';
 
   @override

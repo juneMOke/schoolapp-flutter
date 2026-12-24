@@ -38802,6 +38802,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shopAnomalyTitle => 'Anomalies à vérifier';
 
   @override
+  String shopAnomalyPrices(String applied, String expected) {
+    return 'Vendu $applied, catalogue $expected';
+  }
+
+  @override
   String get shopAnomalyNone => 'Aucune anomalie sur la période.';
 
   @override

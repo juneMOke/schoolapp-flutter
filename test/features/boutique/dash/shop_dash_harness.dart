@@ -100,6 +100,7 @@ class FakeShopRepository implements ShopDashboardRepository {
       saleId: saleId,
       appliedInCents: 1400,
       expectedInCents: 1500,
+      currency: 'USD',
       detail: 'Polo Lacoste',
     ),
     ShopAnomaly(
@@ -110,6 +111,7 @@ class FakeShopRepository implements ShopDashboardRepository {
       saleId: null,
       appliedInCents: null,
       expectedInCents: null,
+      currency: 'USD',
       detail: null,
     ),
   ]);

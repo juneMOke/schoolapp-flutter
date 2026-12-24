@@ -10,6 +10,9 @@ class ShopAnomaly extends Equatable {
   final String? saleId;
   final int? appliedInCents;
   final int? expectedInCents;
+
+  /// Celle des deux prix ; `null` sans prix.
+  final String? currency;
   final String? detail;
 
   const ShopAnomaly({
@@ -20,6 +23,7 @@ class ShopAnomaly extends Equatable {
     required this.saleId,
     required this.appliedInCents,
     required this.expectedInCents,
+    required this.currency,
     required this.detail,
   });
 
@@ -32,6 +36,7 @@ class ShopAnomaly extends Equatable {
     saleId,
     appliedInCents,
     expectedInCents,
+    currency,
     detail,
   ];
 }

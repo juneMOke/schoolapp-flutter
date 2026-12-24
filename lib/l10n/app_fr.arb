@@ -17758,6 +17758,8 @@
     }
   },
   "shopAnomalyTitle": "Anomalies à vérifier",
+  "shopAnomalyPrices": "Vendu {applied}, catalogue {expected}",
+  "@shopAnomalyPrices": {"placeholders": {"applied": {"type": "String"}, "expected": {"type": "String"}}},
   "shopAnomalyNone": "Aucune anomalie sur la période.",
   "shopAnomalySource": "{source, select, SALE{Vente} DELIVERY{Remise} COUNT{Inventaire} other{Boutique}}",
   "@shopAnomalySource": {

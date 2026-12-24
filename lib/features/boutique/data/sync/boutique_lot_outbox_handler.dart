@@ -44,10 +44,7 @@ abstract class BoutiqueLotOutboxHandler
   List<String> idsOf(Map<String, dynamic> payload);
 
   /// Les types d'entrée plus anciens du même agrégat à laisser passer devant.
-  Set<String> get waitsFor;
-
-  /// L'écriture d'un collègue déconnecté peut-elle attendre sans nous retenir ?
-  bool passesOthers(Map<String, dynamic> payload) => false;
+  Set<String> waitsFor(Map<String, dynamic> payload);
 
   Future<void> onApplied(BoutiqueLotResult result, String schoolId, int nowMs);
 
@@ -73,8 +70,7 @@ abstract class BoutiqueLotOutboxHandler
     if (await _outbox.hasOlderPending(
       entryId: entry.id,
       aggregateId: entry.aggregateId,
-      types: waitsFor,
-      ownAuthorOnly: passesOthers(payload),
+      types: waitsFor(payload),
     )) {
       return const OutboxDispatchResult.blocked(_waiting);
     }
@@ -174,15 +170,14 @@ class BoutiqueStockGestureOutboxHandler extends BoutiqueLotOutboxHandler {
   @override
   String get endpoint => AppConstants.syncBoutiqueStockGesturesEndpoint;
 
+  /// Le serveur range chaque geste à son heure : seul l'inventaire attend, car
+  /// il a besoin du comptage de départ.
   @override
-  Set<String> get waitsFor => const {BoutiqueStockDao.gestureAggregate};
-
-  /// Le serveur range chaque geste à son heure. Seul l'inventaire a besoin du
-  /// comptage de départ, peut-être fait par un autre.
-  @override
-  bool passesOthers(Map<String, dynamic> payload) =>
-      (payload['gesture'] as Map<String, dynamic>)['kind'] !=
-      StockGestureKind.inventory.wire;
+  Set<String> waitsFor(Map<String, dynamic> payload) =>
+      (payload['gesture'] as Map<String, dynamic>)['kind'] ==
+          StockGestureKind.inventory.wire
+      ? const {BoutiqueStockDao.gestureAggregate}
+      : const {};
 
   @override
   ModuleAccess? writeAccessFor(OutboxEntry entry) {
@@ -238,7 +233,9 @@ class BoutiqueDeliveryOutboxHandler extends BoutiqueLotOutboxHandler {
   String get endpoint => AppConstants.syncBoutiqueDeliveriesEndpoint;
 
   @override
-  Set<String> get waitsFor => const {BoutiqueSaleWriteDao.aggregateType};
+  Set<String> waitsFor(Map<String, dynamic> payload) => const {
+    BoutiqueSaleWriteDao.aggregateType,
+  };
 
   @override
   ModuleAccess? writeAccessFor(OutboxEntry entry) => kBoutiqueDeliverAccess;

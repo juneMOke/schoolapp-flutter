@@ -62,7 +62,6 @@ class OutboxDao {
     required String entryId,
     required String? aggregateId,
     required Set<String> types,
-    bool ownAuthorOnly = false,
   }) async {
     if (types.isEmpty) return false;
     final marks = List.filled(types.length, '?').join(', ');
@@ -79,7 +78,7 @@ class OutboxDao {
     for (final row in rows) {
       final heldForPermission =
           row['reason'] == kOutboxAwaitingPermissionReason;
-      if (!heldForPermission && !ownAuthorOnly) return true;
+      if (!heldForPermission) return true;
       final mine = outboxAuthorUidOf(row['mine'] as String? ?? '');
       final older = outboxAuthorUidOf(row['older'] as String? ?? '');
       if (mine == older) return true;

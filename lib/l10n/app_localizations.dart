@@ -57241,6 +57241,12 @@ abstract class AppLocalizations {
   /// **'Anomalies to check'**
   String get shopAnomalyTitle;
 
+  /// No description provided for @shopAnomalyPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold at {applied}, catalogue {expected}'**
+  String shopAnomalyPrices(String applied, String expected);
+
   /// No description provided for @shopAnomalyNone.
   ///
   /// In en, this message translates to:

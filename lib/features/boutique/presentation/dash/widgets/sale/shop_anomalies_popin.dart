@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/money/money_format.dart';
+import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -92,6 +94,18 @@ class ShopAnomaliesPopin extends StatelessWidget {
                       ].join(' · '),
                       style: muted,
                     ),
+                    if ((a.appliedInCents, a.expectedInCents, a.currency) case (
+                      final applied?,
+                      final expected?,
+                      final currency?,
+                    ))
+                      Text(
+                        l10n.shopAnomalyPrices(
+                          MoneyFormat.compact(Money(applied, currency)),
+                          MoneyFormat.compact(Money(expected, currency)),
+                        ),
+                        style: muted,
+                      ),
                     if (a.detail case final detail? when detail.isNotEmpty)
                       Text(detail, style: muted),
                   ],
