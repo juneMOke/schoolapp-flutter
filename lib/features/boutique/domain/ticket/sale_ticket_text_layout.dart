@@ -109,6 +109,16 @@ abstract final class SaleTicketTextLayout {
           ),
         );
       }
+      if (line.later > 0) {
+        sheet.emphasised(
+          () => lines.addAll(
+            TicketTextPrimitives.wrapped(
+              '${labels.laterPrefix} ${line.later}',
+              width,
+            ),
+          ),
+        );
+      }
     }
     lines.add(rule);
 

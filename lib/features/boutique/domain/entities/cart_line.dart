@@ -102,30 +102,28 @@ class CartLine extends Equatable {
   bool get needsLevel =>
       BoutiquePriceResolver.needsLevel(article, levelId: effectiveLevelId);
 
-  /// Vrai si la ligne peut absorber un ajout du même article.
-  ///
-  /// Une ligne « nue » — sans bénéficiaire, sans niveau, sans taille — est la
-  /// seule à pouvoir s'incrémenter : toute autre porte une intention que le
-  /// second exemplaire ne partage pas forcément.
-  bool get isBare =>
-      beneficiary == null && declaredLevelId == null && size == null;
+  /// Même article, même taille, même destinataire : un ajout s'y fond (R4).
+  bool matches(CartLine other) =>
+      article.id == other.article.id &&
+      size == other.size &&
+      beneficiary?.studentId == other.beneficiary?.studentId &&
+      declaredLevelId == other.declaredLevelId;
 
   CartLine copyWith({
+    BoutiqueArticle? article,
     CartBeneficiary? beneficiary,
     bool clearBeneficiary = false,
     String? declaredLevelId,
     bool clearDeclaredLevel = false,
-    String? size,
-    bool clearSize = false,
     int? quantity,
   }) => CartLine(
     key: key,
-    article: article,
+    article: article ?? this.article,
     beneficiary: clearBeneficiary ? null : (beneficiary ?? this.beneficiary),
     declaredLevelId: clearDeclaredLevel
         ? null
         : (declaredLevelId ?? this.declaredLevelId),
-    size: clearSize ? null : (size ?? this.size),
+    size: size,
     quantity: quantity ?? this.quantity,
   );
 

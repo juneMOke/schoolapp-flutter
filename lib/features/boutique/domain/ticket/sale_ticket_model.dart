@@ -25,6 +25,9 @@ class SaleTicketLine extends Equatable {
   /// L'enfant à qui l'article est destiné, `null` en walk-in.
   final String? beneficiaryName;
 
+  /// Payé, pas encore remis : le ticket fait foi au réassort.
+  final int later;
+
   const SaleTicketLine({
     required this.label,
     required this.quantity,
@@ -34,6 +37,7 @@ class SaleTicketLine extends Equatable {
     this.levelLabel,
     this.size,
     this.beneficiaryName,
+    this.later = 0,
   });
 
   @override
@@ -46,6 +50,7 @@ class SaleTicketLine extends Equatable {
     levelLabel,
     size,
     beneficiaryName,
+    later,
   ];
 }
 
@@ -77,6 +82,9 @@ class SaleTicketLabels extends Equatable {
 
   /// Abréviation de taille : « T. ».
   final String sizePrefix;
+
+  /// « à remettre : », devant la quantité qui reste due.
+  final String laterPrefix;
 
   /// Suffixe de prix unitaire : « /u ».
   final String unitSuffix;
@@ -114,6 +122,7 @@ class SaleTicketLabels extends Equatable {
     required this.articlesLabel,
     required this.beneficiaryPrefix,
     required this.sizePrefix,
+    required this.laterPrefix,
     required this.unitSuffix,
     required this.totalLabel,
     required this.amountReceivedLabel,
@@ -141,6 +150,7 @@ class SaleTicketLabels extends Equatable {
     articlesLabel,
     beneficiaryPrefix,
     sizePrefix,
+    laterPrefix,
     unitSuffix,
     totalLabel,
     amountReceivedLabel,

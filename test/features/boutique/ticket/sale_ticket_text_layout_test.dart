@@ -18,6 +18,7 @@ const _labels = SaleTicketLabels(
   articlesLabel: 'Articles',
   beneficiaryPrefix: 'pour',
   sizePrefix: 'T.',
+  laterPrefix: 'à remettre :',
   unitSuffix: '/u',
   totalLabel: 'Total',
   amountReceivedLabel: 'Montant reçu',

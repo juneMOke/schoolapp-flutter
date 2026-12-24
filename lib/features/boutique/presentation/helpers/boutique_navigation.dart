@@ -12,7 +12,27 @@ import 'package:school_app_flutter/router/app_routes_names.dart';
 /// hors coquille, et un `context.go` y affichait la page nue — ni barre
 /// latérale ni retour, le retour Android fermait l'application. Hors coquille
 /// (tableau de bord ouvert par sa route), par la route de la caisse.
-void openBoutiqueTill(BuildContext context) {
+void openBoutiqueTill(BuildContext context) => _openSubMenu(
+  context,
+  subMenuId: MenuConstants.boutiqueAchatsId,
+  title: AppLocalizations.of(context)!.subMenuBoutiqueTill,
+  route: AppRoutesNames.boutiqueAchats,
+);
+
+/// Le tableau de bord, où vit le journal des ventes.
+void openBoutiqueDashboard(BuildContext context) => _openSubMenu(
+  context,
+  subMenuId: MenuConstants.boutiqueDashboardId,
+  title: AppLocalizations.of(context)!.boutiqueDashboardTitle,
+  route: AppRoutesNames.boutiqueDashboard,
+);
+
+void _openSubMenu(
+  BuildContext context, {
+  required String subMenuId,
+  required String title,
+  required String route,
+}) {
   NavigationBloc? navigation;
   try {
     navigation = context.read<NavigationBloc>();
@@ -23,13 +43,13 @@ void openBoutiqueTill(BuildContext context) {
     navigation.add(
       SubMenuItemSelected(
         menuId: MenuConstants.boutiqueMenuId,
-        subMenuId: MenuConstants.boutiqueAchatsId,
-        title: AppLocalizations.of(context)!.subMenuBoutiqueTill,
+        subMenuId: subMenuId,
+        title: title,
       ),
     );
     return;
   }
-  GoRouter.maybeOf(context)?.go(AppRoutesNames.boutiqueAchats);
+  GoRouter.maybeOf(context)?.go(route);
 }
 
 /// Ouvre la fiche de [saleId] par-dessus le tableau de bord, à son adresse

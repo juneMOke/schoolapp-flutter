@@ -42,6 +42,27 @@ class AppDimensions {
   static const boutiqueStepperIcon = 18.0;
   static const boutiqueStepperValue = 38.0;
 
+  // Point de vente v2 : cartes du catalogue, panier latéral, pastilles.
+  static const boutiquePosCardMinNarrow = 150.0;
+  static const boutiquePosCardMinWide = 190.0;
+  static const boutiquePosCardIconBox = 36.0;
+  static const boutiquePosCardIcon = 19.0;
+  static const boutiquePosCardBar = 4.0;
+  static const boutiquePosCountBadge = 26.0;
+  static const boutiquePosCartWidth = 400.0;
+  static const boutiquePosCardTint = 0.06;
+  static const boutiquePosCardIconTint = 0.10;
+  static const boutiquePosCardSkeleton = 138.0;
+  static const boutiquePosCartIconBox = 32.0;
+  static const boutiquePosCartBadge = 20.0;
+  static const boutiquePosAddWidth = 560.0;
+  static const boutiquePosPairMin = 300.0;
+  static const boutiquePosTicketWidth = 302.0;
+
+  // Panier flottant : part du panier du bandeau sortie de l'écran, échelle.
+  static const boutiquePosFloatAt = 0.6;
+  static const boutiquePosFloatScale = 0.9;
+
   /// Colonne du montant et des gestes d'une fiche de vente, sur grand écran.
   static const saleDetailSideColumnWidth = 380.0;
 

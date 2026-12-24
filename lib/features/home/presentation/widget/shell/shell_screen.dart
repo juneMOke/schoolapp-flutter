@@ -12,7 +12,7 @@ import 'package:school_app_flutter/features/attendances/presentation/pages/atten
 import 'package:school_app_flutter/features/attendances/presentation/register/pages/class_presence_page.dart';
 import 'package:school_app_flutter/features/attendances/presentation/justifications/pages/justification_queue_page.dart';
 import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_dashboard_page.dart';
-import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_page.dart';
+import 'package:school_app_flutter/features/boutique/presentation/pos/pages/boutique_pos_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_coordinator_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_feature_scope.dart';
 import 'package:school_app_flutter/features/classes/presentation/context/classes_list_intent.dart';
@@ -139,7 +139,7 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.ticketPrinterId:
         return const TicketPrinterSettingsPage();
       case MenuConstants.boutiqueAchatsId:
-        return const BoutiquePage();
+        return const BoutiquePosPage();
 
       case MenuConstants.boutiqueDashboardId:
         return const BoutiqueDashboardPage();

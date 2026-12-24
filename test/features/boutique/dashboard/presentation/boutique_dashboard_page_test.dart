@@ -718,6 +718,6 @@ void main() {
             as SubMenuItemSelected;
     expect(event.menuId, MenuConstants.boutiqueMenuId);
     expect(event.subMenuId, MenuConstants.boutiqueAchatsId);
-    expect(event.title, 'Caisse');
+    expect(event.title, 'Point de vente');
   });
 }

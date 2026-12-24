@@ -69,8 +69,10 @@ import 'package:school_app_flutter/features/boutique/domain/usecases/find_boutiq
 import 'package:school_app_flutter/features/boutique/data/repositories/boutique_catalog_repository_impl.dart';
 import 'package:school_app_flutter/features/boutique/domain/repositories/boutique_catalog_repository.dart';
 import 'package:school_app_flutter/features/boutique/domain/usecases/get_boutique_catalog_use_case.dart';
-import 'package:school_app_flutter/features/boutique/presentation/bloc/beneficiary_picker_cubit.dart';
-import 'package:school_app_flutter/features/boutique/presentation/bloc/boutique_bloc.dart';
+import 'package:school_app_flutter/features/boutique/presentation/pos/bloc/pos_student_cubit.dart';
+import 'package:school_app_flutter/features/boutique/data/local/boutique_cart_store_impl.dart';
+import 'package:school_app_flutter/features/boutique/domain/repositories/boutique_cart_store.dart';
+import 'package:school_app_flutter/features/boutique/presentation/pos/bloc/pos_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/search_local_enrollments_use_case.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 
@@ -116,15 +118,22 @@ void registerBoutiqueOffline(GetIt getIt) {
   getIt.registerFactory<GetBoutiqueCatalogUseCase>(
     () => GetBoutiqueCatalogUseCase(getIt<BoutiqueCatalogRepository>()),
   );
-  // `registerFactory`, jamais singleton : le panier vit dans l'état du bloc, et
-  // un bloc partagé ferait réapparaître la vente d'un autre écran.
-  getIt.registerFactory<BoutiqueBloc>(
-    () => BoutiqueBloc(
-      getCatalog: getIt<GetBoutiqueCatalogUseCase>(),
+  // Un seul magasin : il met en file les écritures du panier gardé.
+  getIt.registerLazySingleton<BoutiqueCartStore>(
+    () => SecureBoutiqueCartStore(
+      storage: getIt<FlutterSecureStorage>(),
+      currentUser: getIt<CurrentUserContext>(),
+    ),
+  );
+  getIt.registerFactory<PosCubit>(
+    () => PosCubit(
+      catalog: getIt<GetBoutiqueCatalogUseCase>(),
+      stock: getIt<GetBoutiqueStockUseCase>(),
       findPayer: getIt<FindBoutiquePayerUseCase>(),
-      recordSale: getIt<RecordBoutiqueSaleUseCase>(),
-      ids: getIt<IdGenerator>(),
+      record: getIt<RecordBoutiqueSaleUseCase>(),
       rates: getIt<ExchangeRateReader>(),
+      store: getIt<BoutiqueCartStore>(),
+      ids: getIt<IdGenerator>(),
     ),
   );
   // L'année est un PARAMÈTRE, pas une dépendance : elle vient du contexte
@@ -144,6 +153,7 @@ void registerBoutiqueOffline(GetIt getIt) {
       ids: getIt<IdGenerator>(),
       device: getIt<DeviceIdentityService>(),
       rates: getIt<ExchangeRateReader>(),
+      stock: getIt<BoutiqueStockDao>(),
       flush: () => getIt<SyncEngine>().flush(),
     ),
   );
@@ -204,8 +214,8 @@ void registerBoutiqueOffline(GetIt getIt) {
   _registerDashboard(getIt);
   _registerStock(getIt);
 
-  getIt.registerFactoryParam<BeneficiaryPickerCubit, String, void>(
-    (academicYearId, _) => BeneficiaryPickerCubit(
+  getIt.registerFactoryParam<PosStudentCubit, String, void>(
+    (academicYearId, _) => PosStudentCubit(
       search: getIt<SearchLocalEnrollmentsUseCase>(),
       academicYearId: academicYearId,
     ),

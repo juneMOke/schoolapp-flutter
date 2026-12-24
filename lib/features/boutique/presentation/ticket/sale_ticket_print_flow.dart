@@ -9,6 +9,7 @@ import 'package:school_app_flutter/features/boutique/data/ticket/sale_ticket_com
 import 'package:school_app_flutter/features/boutique/domain/entities/recorded_sale.dart';
 import 'package:school_app_flutter/features/boutique/domain/ticket/sale_ticket_text_layout.dart';
 import 'package:school_app_flutter/features/boutique/presentation/ticket/sale_ticket_labels_factory.dart';
+import 'package:school_app_flutter/features/boutique/presentation/v2/article_size_text.dart';
 import 'package:school_app_flutter/features/documents/data/printing/thermal_printer_permission.dart';
 import 'package:school_app_flutter/features/documents/data/ticket/esc_pos_ticket_renderer.dart';
 import 'package:school_app_flutter/features/documents/data/ticket/pdf_ticket_renderer.dart';
@@ -62,6 +63,7 @@ Future<bool> printSaleTicket(
     sale,
     labels: labels,
     levelLabels: levelLabels,
+    sizeText: (size) => articleSizeText(l10n, size),
   );
   final model = built.fold((_) => null, (model) => model);
   if (model == null) {

@@ -1069,7 +1069,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuBoutique => 'Shop';
 
   @override
-  String get subMenuBoutiqueTill => 'Till';
+  String get subMenuBoutiqueTill => 'Point of sale';
 
   @override
   String get subMenuOrganization => 'Class\ncomposition';
@@ -38345,4 +38345,450 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get docRegenerateBusy =>
       'A generation is already in progress. Regenerate this document once it is finished.';
+
+  @override
+  String get boutiquePosOvertitle => 'Shop · point of sale';
+
+  @override
+  String get boutiquePosTitle => 'Point of sale';
+
+  @override
+  String get boutiquePosSubtitle =>
+      'Pick the articles, attach each one to its student, collect cash. The receipt comes out right away.';
+
+  @override
+  String boutiquePosSaleMark(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Sale of $dateString · time set at checkout';
+  }
+
+  @override
+  String boutiquePosSaleMarkBy(String cashier, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Sale of $dateString · time set at checkout · $cashier';
+  }
+
+  @override
+  String get boutiquePosCartEmpty => 'Empty cart';
+
+  @override
+  String boutiquePosCartCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n articles',
+      one: '$n article',
+    );
+    return 'Cart · $_temp0';
+  }
+
+  @override
+  String boutiquePosArticles(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n articles',
+      one: '$n article',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiquePosUnpriced(int n) {
+    return '+ $n priced by student';
+  }
+
+  @override
+  String get boutiquePosSeeCart => 'See the cart';
+
+  @override
+  String get boutiquePosSearch => 'Search an article…';
+
+  @override
+  String get boutiquePosSearchClear => 'Clear the search';
+
+  @override
+  String get boutiquePosAll => 'All';
+
+  @override
+  String get boutiquePosByLevel => 'by level';
+
+  @override
+  String boutiquePosInStock(int n) {
+    return '$n in stock';
+  }
+
+  @override
+  String boutiquePosInStockLow(int n) {
+    return '$n in stock · low';
+  }
+
+  @override
+  String boutiquePosInStockGaps(int n) {
+    return '$n in stock · sizes missing';
+  }
+
+  @override
+  String get boutiquePosOut => 'Out of stock';
+
+  @override
+  String get boutiquePosUntracked => 'Not stocked';
+
+  @override
+  String get boutiquePosUncounted => 'Stock not counted';
+
+  @override
+  String get boutiquePosNoMatchTitle => 'No article';
+
+  @override
+  String get boutiquePosNoMatch => 'No article matches this search.';
+
+  @override
+  String boutiquePosUniquePrice(String price) {
+    return 'Single price $price';
+  }
+
+  @override
+  String boutiquePosLevelPrice(String range) {
+    return 'Price by level: $range · size does not change the price';
+  }
+
+  @override
+  String boutiquePosLevelPriceNoSize(String range) {
+    return 'Price by level: $range';
+  }
+
+  @override
+  String boutiquePosFamilyByAge(String family) {
+    return '$family · sizes by age';
+  }
+
+  @override
+  String boutiquePosFamilyByLetter(String family) {
+    return '$family · sizes S to XL';
+  }
+
+  @override
+  String get boutiquePosQuantityBySize => 'Quantity by size';
+
+  @override
+  String get boutiquePosQuantity => 'Quantity';
+
+  @override
+  String get boutiquePosNothingSelected => 'Nothing selected';
+
+  @override
+  String boutiquePosSelected(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n articles selected',
+      one: '$n article selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiquePosAvailable(int n) {
+    return '$n available';
+  }
+
+  @override
+  String boutiquePosAvailableLater(int later, int n) {
+    return '$n available · $later to hand over';
+  }
+
+  @override
+  String get boutiquePosOutSellable => 'Out of stock · sellable, to hand over';
+
+  @override
+  String boutiquePosInCart(int n) {
+    return '$n in the cart';
+  }
+
+  @override
+  String boutiquePosAddLater(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n articles will be paid now and handed over',
+      one: '$n article will be paid now and handed over',
+    );
+    return '$_temp0 at restocking. Tell the parent.';
+  }
+
+  @override
+  String get boutiquePosForWhom => 'For which student?';
+
+  @override
+  String get boutiquePosOptionalHere => 'optional here';
+
+  @override
+  String get boutiquePosChooseStudent => 'Choose the student';
+
+  @override
+  String get boutiquePosChooseStudentPrice =>
+      'Choose the student (sets the price)';
+
+  @override
+  String get boutiquePosStudentLater =>
+      'You can also set it line by line in the cart.';
+
+  @override
+  String boutiquePosTimesPrice(int n, String price, String total) {
+    return '$n × $price = $total';
+  }
+
+  @override
+  String boutiquePosTimesLevel(int n) {
+    return '$n × price by level';
+  }
+
+  @override
+  String boutiquePosAfterAdd(String total) {
+    return 'Cart after adding: $total';
+  }
+
+  @override
+  String get boutiquePosPriceWithStudent => '(price set with the student)';
+
+  @override
+  String boutiquePosAdd(int n) {
+    return 'Add $n to the cart';
+  }
+
+  @override
+  String boutiquePosAdded(String article, int n, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n $article added',
+      one: '$n $article added',
+    );
+    return '$_temp0 to the cart · $total';
+  }
+
+  @override
+  String boutiquePosRemoved(String article, String total) {
+    return '$article removed from the cart · $total';
+  }
+
+  @override
+  String get boutiquePosCancel => 'Cancel';
+
+  @override
+  String get boutiquePosCart => 'Cart';
+
+  @override
+  String get boutiquePosClear => 'Clear';
+
+  @override
+  String get boutiquePosCartHint =>
+      'Tap an article to add it. Each article is attached to its student.';
+
+  @override
+  String boutiquePosLinePrice(int n, String price) {
+    return '$price × $n';
+  }
+
+  @override
+  String get boutiquePosLineByLevel => 'Price by level';
+
+  @override
+  String boutiquePosLineLater(int n) {
+    return '$n to hand over';
+  }
+
+  @override
+  String get boutiquePosStudent => 'Student';
+
+  @override
+  String boutiquePosStudentRemove(String student) {
+    return 'Remove $student';
+  }
+
+  @override
+  String get boutiquePosOrLevel => 'or level…';
+
+  @override
+  String get boutiquePosNoLevel => 'No level';
+
+  @override
+  String boutiquePosRemoveLine(String article) {
+    return 'Remove $article';
+  }
+
+  @override
+  String boutiquePosLater(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n articles to hand over',
+      one: '$n article to hand over',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boutiquePosLaterNote =>
+      ': the sale is paid now, the article is handed over at restocking. Tell the parent.';
+
+  @override
+  String get boutiquePosDollars => 'Dollars';
+
+  @override
+  String get boutiquePosFrancs => 'Francs';
+
+  @override
+  String get boutiquePosFrancsOnly =>
+      'An article priced in francs is paid in francs.';
+
+  @override
+  String get boutiquePosNoRate => 'No rate entered for today';
+
+  @override
+  String get boutiquePosDue => 'To collect';
+
+  @override
+  String boutiquePosGridPrice(String price) {
+    return 'list price $price';
+  }
+
+  @override
+  String boutiquePosDayRate(String rate) {
+    return 'rate of the day $rate';
+  }
+
+  @override
+  String boutiquePosRounding(String delta) {
+    return 'rounded to 500 FC: $delta';
+  }
+
+  @override
+  String get boutiquePosReceived => 'Amount received (optional)';
+
+  @override
+  String get boutiquePosChange => 'Change to give';
+
+  @override
+  String get boutiquePosShort => 'Missing';
+
+  @override
+  String get boutiquePosNamePayer => 'Name the payer (optional)';
+
+  @override
+  String get boutiquePosWalkIn => 'Walk-in customer, no name';
+
+  @override
+  String get boutiquePosPayerNote =>
+      'The receipt is in the payer\'s name; students are attached to each line.';
+
+  @override
+  String boutiquePosCollect(String amount) {
+    return 'Collect $amount';
+  }
+
+  @override
+  String get boutiquePosCollectPlain => 'Collect';
+
+  @override
+  String boutiquePosMissing(String list) {
+    return 'Missing: $list';
+  }
+
+  @override
+  String boutiquePosMissingLines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lines without student or level',
+      one: '$n line without student or level',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get boutiquePosMissingCash => 'Amount received too low';
+
+  @override
+  String get boutiquePosMissingPhone => 'Payer phone incomplete';
+
+  @override
+  String get boutiquePosNoRight => 'Your account cannot collect a sale.';
+
+  @override
+  String get boutiquePosAmountChanged =>
+      'The amount to collect has just changed. Check it before collecting.';
+
+  @override
+  String get boutiquePosStudentHint =>
+      'The student\'s level sets the price of articles priced by level.';
+
+  @override
+  String get boutiquePosStudentSearch => 'Last, middle or first name, or class';
+
+  @override
+  String get boutiquePosStudentStart =>
+      'Type at least two letters or pick a class.';
+
+  @override
+  String get boutiquePosStudentNone => 'No student matches.';
+
+  @override
+  String get boutiquePosDone => 'Sale collected';
+
+  @override
+  String boutiquePosDoneReceipt(DateTime date, String number, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Receipt $number · $dateString at $timeString';
+  }
+
+  @override
+  String boutiquePosDonePending(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Receipt awaiting its number · $dateString at $timeString';
+  }
+
+  @override
+  String get boutiquePosDoneCash => 'cash';
+
+  @override
+  String boutiquePosDoneChange(String change) {
+    return 'cash · change given $change';
+  }
+
+  @override
+  String get boutiquePosDoneLater =>
+      'The receipt is proof: the article is handed over at restocking, from Shop › Sales journal.';
+
+  @override
+  String get boutiquePosTicketPending => 'awaiting number';
+
+  @override
+  String get boutiquePosTicketLater => 'to hand over:';
+
+  @override
+  String get boutiquePosJournal => 'See in the journal';
+
+  @override
+  String get boutiquePosPrint => 'Print';
+
+  @override
+  String get boutiquePosNewSale => 'New sale';
 }

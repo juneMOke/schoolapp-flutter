@@ -23,6 +23,7 @@ SaleTicketLabels saleTicketLabelsOf(AppLocalizations l10n) => SaleTicketLabels(
   articlesLabel: l10n.boutiqueTicketArticlesLabel,
   beneficiaryPrefix: l10n.boutiqueTicketBeneficiaryPrefix,
   sizePrefix: l10n.boutiqueTicketSizePrefix,
+  laterPrefix: l10n.boutiquePosTicketLater,
   unitSuffix: l10n.boutiqueTicketUnitSuffix,
   totalLabel: l10n.boutiqueTicketTotalLabel,
   amountReceivedLabel: l10n.ticketAmountReceivedLabel,

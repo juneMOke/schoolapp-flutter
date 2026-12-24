@@ -126,8 +126,11 @@ class KubaPopin extends StatelessWidget {
             content
           else
             Flexible(child: SingleChildScrollView(child: content)),
-          const Divider(height: 1, color: AppColors.border),
-          _foot(context),
+          // Sans action ni pied, la popin se ferme sur son corps.
+          if (foot != null || actions.isNotEmpty) ...[
+            const Divider(height: 1, color: AppColors.border),
+            _foot(context),
+          ],
         ],
       );
       return low ? SingleChildScrollView(child: column) : column;

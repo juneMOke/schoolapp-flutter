@@ -289,6 +289,8 @@ class _FakeComposer implements SaleTicketComposer {
     RecordedSale recorded, {
     required SaleTicketLabels labels,
     required Map<String, String> levelLabels,
+    String Function(String size)? sizeText,
+    String? pendingNumber,
   }) async {
     if (awaitingNumber) return const Left(ReceiptAwaitingNumberFailure());
     return Right(

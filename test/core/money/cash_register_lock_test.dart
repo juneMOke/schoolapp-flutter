@@ -203,17 +203,17 @@ void main() {
       lines: [CartLine(key: 'k0', article: polo)],
     );
 
-    test('la devise posée est celle du catalogue', () {
-      expect(tenderedCurrenciesOf(cart), {'USD'});
-    });
-
     test('la vente elle-même est refusée sans rien écrire', () async {
       final repo = _MockSales();
       final useCase = RecordBoutiqueSaleUseCase(
         repo,
         lock: const _Lock({'USD'}),
       );
-      final result = await useCase(cart: cart, academicYearId: 'ay-1');
+      final result = await useCase(
+        cart: cart,
+        academicYearId: 'ay-1',
+        expectedDue: const Money(5000, 'USD'),
+      );
       expect(
         result.fold((f) => f, (_) => null),
         const CashRegisterClosedFailure('USD'),
@@ -221,10 +221,19 @@ void main() {
       verifyZeroInteractions(repo);
     });
 
-    test('un polo en dollars réglé en francs pèse sur la caisse CDF', () {
-      expect(tenderedCurrenciesOf(cart.withTenderCurrency('USD', 'CDF')), {
-        'CDF',
-      });
+    test('un polo en dollars réglé en francs pèse sur la caisse CDF', () async {
+      final repo = _MockSales();
+      final result =
+          await RecordBoutiqueSaleUseCase(repo, lock: const _Lock({'CDF'}))(
+            cart: cart.withFrancs(true),
+            academicYearId: 'ay-1',
+            expectedDue: const Money(14250000, 'CDF'),
+          );
+      expect(
+        result.fold((f) => f, (_) => null),
+        const CashRegisterClosedFailure('CDF'),
+      );
+      verifyZeroInteractions(repo);
     });
   });
 }

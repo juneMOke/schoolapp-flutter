@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
+import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
 import 'package:school_app_flutter/core/money/local/exchange_rate_dao.dart';
@@ -16,7 +17,6 @@ import 'package:school_app_flutter/features/boutique/domain/entities/boutique_ar
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/cart_line.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/cart_payer.dart';
-import 'package:school_app_flutter/features/boutique/domain/entities/cart_tender.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/pricing_mode.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:uuid/uuid.dart';
@@ -62,10 +62,11 @@ void main() {
   late BoutiqueSaleWriteDao dao;
   late _MockDevice device;
 
-  BoutiqueCart cart({CartTender? tender}) => BoutiqueCart(
+  BoutiqueCart cart({bool francs = false, int? received}) => BoutiqueCart(
     payer: _payeur,
     lines: const [CartLine(key: 'k0', article: _polo)],
-    tenders: tender == null ? const {} : {'USD': tender},
+    francsChosen: francs,
+    receivedCents: received,
   );
 
   BoutiqueSaleRepositoryImpl repo() => BoutiqueSaleRepositoryImpl(
@@ -117,6 +118,7 @@ void main() {
       final recorded = await repo().recordSale(
         cart: cart(),
         academicYearId: 'ay-1',
+        expectedDue: const Money(5000, 'USD'),
       );
       final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
 
@@ -137,7 +139,11 @@ void main() {
   /// guichet. Déclarer l'identité est ce qui transforme la ligne en observation.
   test('l\'identité part sur le FIL — se taire la ferait écrire au serveur, '
       'et elle ne vaudrait plus constat', () async {
-    await repo().recordSale(cart: cart(), academicYearId: 'ay-1');
+    await repo().recordSale(
+      cart: cart(),
+      academicYearId: 'ay-1',
+      expectedDue: const Money(5000, 'USD'),
+    );
 
     final sale = await pushedSale();
     final tender = (sale['tenders'] as List).single as Map<String, dynamic>;
@@ -152,8 +158,9 @@ void main() {
     'réglé en francs : le tiroir garde des FRANCS, la vente reste en dollars',
     () async {
       final recorded = await repo().recordSale(
-        cart: cart(tender: const CartTender(currency: 'CDF')),
+        cart: cart(francs: true),
         academicYearId: 'ay-1',
+        expectedDue: const Money(14000000, 'CDF'),
       );
       final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
 
@@ -174,8 +181,9 @@ void main() {
 
   test('le fil porte le taux en DÉCIMAL, jamais en micro-unités', () async {
     await repo().recordSale(
-      cart: cart(tender: const CartTender(currency: 'CDF')),
+      cart: cart(francs: true),
       academicYearId: 'ay-1',
+      expectedDue: const Money(14000000, 'CDF'),
     );
 
     final tender = ((await pushedSale())['tenders'] as List).single;
@@ -184,6 +192,7 @@ void main() {
       'currency': 'CDF',
       'rate': 2800.0,
       'pivotCurrency': 'USD',
+      'roundingInCents': 0,
     });
   });
 
@@ -193,10 +202,9 @@ void main() {
       // 150 000 FC posés pour 140 000 dus (50,00 \$ à 2 800). Le tiroir garde
       // 140 000 : la monnaie rendue n'est pas de la recette.
       final recorded = await repo().recordSale(
-        cart: cart(
-          tender: const CartTender(currency: 'CDF', tenderedCents: 15000000),
-        ),
+        cart: cart(francs: true, received: 15000000),
         academicYearId: 'ay-1',
+        expectedDue: const Money(14000000, 'CDF'),
       );
       final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
 
@@ -205,44 +213,36 @@ void main() {
     },
   );
 
-  test(
-    'un billet posé EN DESSOUS du dû ne fabrique pas une vente à moitié payée',
-    () async {
-      // Une vente est comptant intégral — il n'existe aucune colonne de reste
-      // sur `boutique_sales`. Le tiroir garde donc le prix du panier converti,
-      // jamais le montant incomplet : c'est l'écran qui dit ce qui manque.
-      final recorded = await repo().recordSale(
-        cart: cart(
-          tender: const CartTender(currency: 'CDF', tenderedCents: 13900000),
-        ),
-        academicYearId: 'ay-1',
-      );
-      final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
+  test('un billet posé EN DESSOUS du dû : rien ne se vend', () async {
+    // Une vente est comptant intégral : aucune colonne de reste ne l'attend.
+    final recorded = await repo().recordSale(
+      cart: cart(francs: true, received: 13900000),
+      academicYearId: 'ay-1',
+      expectedDue: const Money(14000000, 'CDF'),
+    );
 
-      final rows = await tendersOf(saleId);
-      expect(rows.single['amount_in_cents'], 14000000);
-    },
-  );
+    expect(recorded.isLeft(), isTrue);
+    expect(await db.query('boutique_sales'), isEmpty);
+  });
 
-  test('sans taux paramétré, régler en francs n’a aucun effet', () async {
+  test('sans taux du jour, une vente en francs est refusée (Q4)', () async {
     await db.delete('ref_exchange_rates');
 
     final recorded = await repo().recordSale(
-      cart: cart(tender: const CartTender(currency: 'CDF')),
+      cart: cart(francs: true),
       academicYearId: 'ay-1',
+      expectedDue: const Money(14000000, 'CDF'),
     );
-    final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
 
-    // Aucun taux ⇒ aucune conversion inventée : le tiroir prend des dollars.
-    final rows = await tendersOf(saleId);
-    expect(rows.single['currency'], 'USD');
-    expect(rows.single['rate_micros'], ExchangeRate.scale);
+    expect(recorded.isLeft(), isTrue);
+    expect(await db.query('boutique_sales'), isEmpty);
   });
 
   test('la vente et ses lignes d’encaissement sont écrites ensemble', () async {
     final recorded = await repo().recordSale(
-      cart: cart(tender: const CartTender(currency: 'CDF')),
+      cart: cart(francs: true),
       academicYearId: 'ay-1',
+      expectedDue: const Money(14000000, 'CDF'),
     );
     final saleId = recorded.getOrElse(() => throw 'attendu Right').sale.id;
 

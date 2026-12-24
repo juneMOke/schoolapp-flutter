@@ -1733,7 +1733,7 @@ abstract class AppLocalizations {
   /// Shop till counter sub-menu title
   ///
   /// In en, this message translates to:
-  /// **'Till'**
+  /// **'Point of sale'**
   String get subMenuBoutiqueTill;
 
   /// Organization sub-menu title
@@ -57120,6 +57120,600 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A generation is already in progress. Regenerate this document once it is finished.'**
   String get docRegenerateBusy;
+
+  /// No description provided for @boutiquePosOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop · point of sale'**
+  String get boutiquePosOvertitle;
+
+  /// No description provided for @boutiquePosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Point of sale'**
+  String get boutiquePosTitle;
+
+  /// No description provided for @boutiquePosSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the articles, attach each one to its student, collect cash. The receipt comes out right away.'**
+  String get boutiquePosSubtitle;
+
+  /// No description provided for @boutiquePosSaleMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale of {date} · time set at checkout'**
+  String boutiquePosSaleMark(DateTime date);
+
+  /// No description provided for @boutiquePosSaleMarkBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale of {date} · time set at checkout · {cashier}'**
+  String boutiquePosSaleMarkBy(String cashier, DateTime date);
+
+  /// No description provided for @boutiquePosCartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty cart'**
+  String get boutiquePosCartEmpty;
+
+  /// No description provided for @boutiquePosCartCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart · {n, plural, one{{n} article} other{{n} articles}}'**
+  String boutiquePosCartCount(int n);
+
+  /// No description provided for @boutiquePosArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} article} other{{n} articles}}'**
+  String boutiquePosArticles(int n);
+
+  /// No description provided for @boutiquePosUnpriced.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {n} priced by student'**
+  String boutiquePosUnpriced(int n);
+
+  /// No description provided for @boutiquePosSeeCart.
+  ///
+  /// In en, this message translates to:
+  /// **'See the cart'**
+  String get boutiquePosSeeCart;
+
+  /// No description provided for @boutiquePosSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search an article…'**
+  String get boutiquePosSearch;
+
+  /// No description provided for @boutiquePosSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get boutiquePosSearchClear;
+
+  /// No description provided for @boutiquePosAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get boutiquePosAll;
+
+  /// No description provided for @boutiquePosByLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'by level'**
+  String get boutiquePosByLevel;
+
+  /// No description provided for @boutiquePosInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} in stock'**
+  String boutiquePosInStock(int n);
+
+  /// No description provided for @boutiquePosInStockLow.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} in stock · low'**
+  String boutiquePosInStockLow(int n);
+
+  /// No description provided for @boutiquePosInStockGaps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} in stock · sizes missing'**
+  String boutiquePosInStockGaps(int n);
+
+  /// No description provided for @boutiquePosOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get boutiquePosOut;
+
+  /// No description provided for @boutiquePosUntracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not stocked'**
+  String get boutiquePosUntracked;
+
+  /// No description provided for @boutiquePosUncounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock not counted'**
+  String get boutiquePosUncounted;
+
+  /// No description provided for @boutiquePosNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No article'**
+  String get boutiquePosNoMatchTitle;
+
+  /// No description provided for @boutiquePosNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No article matches this search.'**
+  String get boutiquePosNoMatch;
+
+  /// No description provided for @boutiquePosUniquePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Single price {price}'**
+  String boutiquePosUniquePrice(String price);
+
+  /// No description provided for @boutiquePosLevelPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price by level: {range} · size does not change the price'**
+  String boutiquePosLevelPrice(String range);
+
+  /// No description provided for @boutiquePosLevelPriceNoSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Price by level: {range}'**
+  String boutiquePosLevelPriceNoSize(String range);
+
+  /// No description provided for @boutiquePosFamilyByAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{family} · sizes by age'**
+  String boutiquePosFamilyByAge(String family);
+
+  /// No description provided for @boutiquePosFamilyByLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'{family} · sizes S to XL'**
+  String boutiquePosFamilyByLetter(String family);
+
+  /// No description provided for @boutiquePosQuantityBySize.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity by size'**
+  String get boutiquePosQuantityBySize;
+
+  /// No description provided for @boutiquePosQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get boutiquePosQuantity;
+
+  /// No description provided for @boutiquePosNothingSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing selected'**
+  String get boutiquePosNothingSelected;
+
+  /// No description provided for @boutiquePosSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} article selected} other{{n} articles selected}}'**
+  String boutiquePosSelected(int n);
+
+  /// No description provided for @boutiquePosAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} available'**
+  String boutiquePosAvailable(int n);
+
+  /// No description provided for @boutiquePosAvailableLater.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} available · {later} to hand over'**
+  String boutiquePosAvailableLater(int later, int n);
+
+  /// No description provided for @boutiquePosOutSellable.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock · sellable, to hand over'**
+  String get boutiquePosOutSellable;
+
+  /// No description provided for @boutiquePosInCart.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} in the cart'**
+  String boutiquePosInCart(int n);
+
+  /// No description provided for @boutiquePosAddLater.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} article will be paid now and handed over} other{{n} articles will be paid now and handed over}} at restocking. Tell the parent.'**
+  String boutiquePosAddLater(int n);
+
+  /// No description provided for @boutiquePosForWhom.
+  ///
+  /// In en, this message translates to:
+  /// **'For which student?'**
+  String get boutiquePosForWhom;
+
+  /// No description provided for @boutiquePosOptionalHere.
+  ///
+  /// In en, this message translates to:
+  /// **'optional here'**
+  String get boutiquePosOptionalHere;
+
+  /// No description provided for @boutiquePosChooseStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the student'**
+  String get boutiquePosChooseStudent;
+
+  /// No description provided for @boutiquePosChooseStudentPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the student (sets the price)'**
+  String get boutiquePosChooseStudentPrice;
+
+  /// No description provided for @boutiquePosStudentLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also set it line by line in the cart.'**
+  String get boutiquePosStudentLater;
+
+  /// No description provided for @boutiquePosTimesPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} × {price} = {total}'**
+  String boutiquePosTimesPrice(int n, String price, String total);
+
+  /// No description provided for @boutiquePosTimesLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} × price by level'**
+  String boutiquePosTimesLevel(int n);
+
+  /// No description provided for @boutiquePosAfterAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart after adding: {total}'**
+  String boutiquePosAfterAdd(String total);
+
+  /// No description provided for @boutiquePosPriceWithStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'(price set with the student)'**
+  String get boutiquePosPriceWithStudent;
+
+  /// No description provided for @boutiquePosAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {n} to the cart'**
+  String boutiquePosAdd(int n);
+
+  /// No description provided for @boutiquePosAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} {article} added} other{{n} {article} added}} to the cart · {total}'**
+  String boutiquePosAdded(String article, int n, String total);
+
+  /// No description provided for @boutiquePosRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{article} removed from the cart · {total}'**
+  String boutiquePosRemoved(String article, String total);
+
+  /// No description provided for @boutiquePosCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get boutiquePosCancel;
+
+  /// No description provided for @boutiquePosCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get boutiquePosCart;
+
+  /// No description provided for @boutiquePosClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get boutiquePosClear;
+
+  /// No description provided for @boutiquePosCartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an article to add it. Each article is attached to its student.'**
+  String get boutiquePosCartHint;
+
+  /// No description provided for @boutiquePosLinePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} × {n}'**
+  String boutiquePosLinePrice(int n, String price);
+
+  /// No description provided for @boutiquePosLineByLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price by level'**
+  String get boutiquePosLineByLevel;
+
+  /// No description provided for @boutiquePosLineLater.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to hand over'**
+  String boutiquePosLineLater(int n);
+
+  /// No description provided for @boutiquePosStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get boutiquePosStudent;
+
+  /// No description provided for @boutiquePosStudentRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {student}'**
+  String boutiquePosStudentRemove(String student);
+
+  /// No description provided for @boutiquePosOrLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'or level…'**
+  String get boutiquePosOrLevel;
+
+  /// No description provided for @boutiquePosNoLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'No level'**
+  String get boutiquePosNoLevel;
+
+  /// No description provided for @boutiquePosRemoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {article}'**
+  String boutiquePosRemoveLine(String article);
+
+  /// No description provided for @boutiquePosLater.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} article to hand over} other{{n} articles to hand over}}'**
+  String boutiquePosLater(int n);
+
+  /// No description provided for @boutiquePosLaterNote.
+  ///
+  /// In en, this message translates to:
+  /// **': the sale is paid now, the article is handed over at restocking. Tell the parent.'**
+  String get boutiquePosLaterNote;
+
+  /// No description provided for @boutiquePosDollars.
+  ///
+  /// In en, this message translates to:
+  /// **'Dollars'**
+  String get boutiquePosDollars;
+
+  /// No description provided for @boutiquePosFrancs.
+  ///
+  /// In en, this message translates to:
+  /// **'Francs'**
+  String get boutiquePosFrancs;
+
+  /// No description provided for @boutiquePosFrancsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'An article priced in francs is paid in francs.'**
+  String get boutiquePosFrancsOnly;
+
+  /// No description provided for @boutiquePosNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'No rate entered for today'**
+  String get boutiquePosNoRate;
+
+  /// No description provided for @boutiquePosDue.
+  ///
+  /// In en, this message translates to:
+  /// **'To collect'**
+  String get boutiquePosDue;
+
+  /// No description provided for @boutiquePosGridPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'list price {price}'**
+  String boutiquePosGridPrice(String price);
+
+  /// No description provided for @boutiquePosDayRate.
+  ///
+  /// In en, this message translates to:
+  /// **'rate of the day {rate}'**
+  String boutiquePosDayRate(String rate);
+
+  /// No description provided for @boutiquePosRounding.
+  ///
+  /// In en, this message translates to:
+  /// **'rounded to 500 FC: {delta}'**
+  String boutiquePosRounding(String delta);
+
+  /// No description provided for @boutiquePosReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received (optional)'**
+  String get boutiquePosReceived;
+
+  /// No description provided for @boutiquePosChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to give'**
+  String get boutiquePosChange;
+
+  /// No description provided for @boutiquePosShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get boutiquePosShort;
+
+  /// No description provided for @boutiquePosNamePayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the payer (optional)'**
+  String get boutiquePosNamePayer;
+
+  /// No description provided for @boutiquePosWalkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in customer, no name'**
+  String get boutiquePosWalkIn;
+
+  /// No description provided for @boutiquePosPayerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt is in the payer\'s name; students are attached to each line.'**
+  String get boutiquePosPayerNote;
+
+  /// No description provided for @boutiquePosCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect {amount}'**
+  String boutiquePosCollect(String amount);
+
+  /// No description provided for @boutiquePosCollectPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get boutiquePosCollectPlain;
+
+  /// No description provided for @boutiquePosMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {list}'**
+  String boutiquePosMissing(String list);
+
+  /// No description provided for @boutiquePosMissingLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} line without student or level} other{{n} lines without student or level}}'**
+  String boutiquePosMissingLines(int n);
+
+  /// No description provided for @boutiquePosMissingCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received too low'**
+  String get boutiquePosMissingCash;
+
+  /// No description provided for @boutiquePosMissingPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Payer phone incomplete'**
+  String get boutiquePosMissingPhone;
+
+  /// No description provided for @boutiquePosNoRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot collect a sale.'**
+  String get boutiquePosNoRight;
+
+  /// No description provided for @boutiquePosAmountChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount to collect has just changed. Check it before collecting.'**
+  String get boutiquePosAmountChanged;
+
+  /// No description provided for @boutiquePosStudentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The student\'s level sets the price of articles priced by level.'**
+  String get boutiquePosStudentHint;
+
+  /// No description provided for @boutiquePosStudentSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Last, middle or first name, or class'**
+  String get boutiquePosStudentSearch;
+
+  /// No description provided for @boutiquePosStudentStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least two letters or pick a class.'**
+  String get boutiquePosStudentStart;
+
+  /// No description provided for @boutiquePosStudentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches.'**
+  String get boutiquePosStudentNone;
+
+  /// No description provided for @boutiquePosDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale collected'**
+  String get boutiquePosDone;
+
+  /// No description provided for @boutiquePosDoneReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number} · {date} at {time}'**
+  String boutiquePosDoneReceipt(DateTime date, String number, DateTime time);
+
+  /// No description provided for @boutiquePosDonePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt awaiting its number · {date} at {time}'**
+  String boutiquePosDonePending(DateTime date, DateTime time);
+
+  /// No description provided for @boutiquePosDoneCash.
+  ///
+  /// In en, this message translates to:
+  /// **'cash'**
+  String get boutiquePosDoneCash;
+
+  /// No description provided for @boutiquePosDoneChange.
+  ///
+  /// In en, this message translates to:
+  /// **'cash · change given {change}'**
+  String boutiquePosDoneChange(String change);
+
+  /// No description provided for @boutiquePosDoneLater.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt is proof: the article is handed over at restocking, from Shop › Sales journal.'**
+  String get boutiquePosDoneLater;
+
+  /// No description provided for @boutiquePosTicketPending.
+  ///
+  /// In en, this message translates to:
+  /// **'awaiting number'**
+  String get boutiquePosTicketPending;
+
+  /// No description provided for @boutiquePosTicketLater.
+  ///
+  /// In en, this message translates to:
+  /// **'to hand over:'**
+  String get boutiquePosTicketLater;
+
+  /// No description provided for @boutiquePosJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'See in the journal'**
+  String get boutiquePosJournal;
+
+  /// No description provided for @boutiquePosPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get boutiquePosPrint;
+
+  /// No description provided for @boutiquePosNewSale.
+  ///
+  /// In en, this message translates to:
+  /// **'New sale'**
+  String get boutiquePosNewSale;
 }
 
 class _AppLocalizationsDelegate

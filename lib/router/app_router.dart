@@ -22,7 +22,7 @@ import 'package:school_app_flutter/features/auth/presentation/pages/forgot_passw
 import 'package:school_app_flutter/features/auth/presentation/pages/login_page.dart';
 import 'package:school_app_flutter/features/auth/presentation/pages/reset_password_page.dart';
 import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_dashboard_page.dart';
-import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_page.dart';
+import 'package:school_app_flutter/features/boutique/presentation/pos/pages/boutique_pos_page.dart';
 import 'package:school_app_flutter/features/classes/presentation/context/classes_list_intent.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_feature_scope.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_list_page.dart';
@@ -591,9 +591,7 @@ class AppRouter {
     // du module (I-4) commencerait à se défaire par le partage d'un scope.
     GoRoute(
       path: AppRoutesNames.boutiqueAchats,
-      // Précédent du navigateur : le panier en cours pose la question.
-      onExit: RouteExitGuard.onExit,
-      builder: (context, state) => const BoutiquePage(),
+      builder: (context, state) => const BoutiquePosPage(),
     ),
     GoRoute(
       path: AppRoutesNames.boutiqueDashboard,
