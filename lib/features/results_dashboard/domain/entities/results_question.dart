@@ -50,6 +50,10 @@ class ResultsQuestion extends Equatable {
   /// La question sans cible : la page s'ouvre sur ce que le serveur propose.
   static const ResultsQuestion opening = ResultsQuestion();
 
+  /// L'année entière de l'école : la seule cible commune quand ses cycles
+  /// mêlent trimestres, semestres ou étapes.
+  static const ResultsQuestion schoolYear = ResultsQuestion(cibleKey: 'ANNEE');
+
   /// Bien formée : un id hors école, aucun à l'école. Une adresse retouchée
   /// à la main qui ne l'est pas retombe sur l'école.
   bool get isWellFormed =>

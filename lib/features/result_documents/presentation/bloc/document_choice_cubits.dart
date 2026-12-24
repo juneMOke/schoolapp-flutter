@@ -5,8 +5,10 @@ import 'package:school_app_flutter/features/classes/domain/entities/classroom_me
 import 'package:school_app_flutter/features/classes/domain/repositories/offline/classroom_offline_repository.dart';
 import 'package:school_app_flutter/features/palmares/domain/repositories/palmares_repository.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/helpers/documents_address.dart';
+import 'package:school_app_flutter/features/result_documents/presentation/helpers/documents_mixed_frises.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_fallback.dart';
 
 /// L'onglet ouvert et les trois choix : ce que l'adresse retient.
 class DocumentsViewCubit extends Cubit<DocumentsAddress> {
@@ -62,10 +64,23 @@ class DocumentsFriseCubit extends Cubit<DocumentsFriseState> {
         frises: same ? state.frises : null,
       ),
     );
-    final result = await _repository.proclamation(
+    var result = await _repository.proclamation(
       academicYearId,
       ResultsQuestion.opening,
     );
+    // Rythmes mixtes : à l'école, le serveur n'offre que l'année. Elle rend
+    // la frise de chaque rythme, ce que cette page demande.
+    final mixed = result.fold(
+      (f) => ResultsFallback.of(f, ResultsQuestion.opening) != null,
+      (_) => false,
+    );
+    if (mixed) {
+      if (isClosed || ticket != _ticket) return;
+      result = await _repository.proclamation(
+        academicYearId,
+        ResultsQuestion.schoolYear,
+      );
+    }
     if (isClosed || ticket != _ticket) return;
     emit(
       result.fold(
@@ -78,7 +93,7 @@ class DocumentsFriseCubit extends Cubit<DocumentsFriseState> {
         (value) => DocumentsFriseState(
           academicYearId: academicYearId,
           yearLabel: value.entete.base.anneeScolaire,
-          frises: value.frises,
+          frises: mixed ? documentMixedFrises(value.frises) : value.frises,
         ),
       ),
     );
