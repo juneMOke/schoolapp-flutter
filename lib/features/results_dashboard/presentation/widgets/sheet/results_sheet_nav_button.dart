@@ -5,12 +5,12 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 
 /// Un bouton carré de l'en-tête de la fiche : ‹ › ×.
-class ClassSheetNavButton extends StatelessWidget {
+class ResultsSheetNavButton extends StatelessWidget {
   final IconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
 
-  const ClassSheetNavButton({
+  const ResultsSheetNavButton({
     super.key,
     required this.icon,
     required this.tooltip,

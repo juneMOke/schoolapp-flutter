@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -6,7 +7,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results_sheet.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/ranking/class_ranking_cells.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_tile.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_rate_tone.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -85,7 +85,7 @@ class ClassSheetPeriods extends StatelessWidget {
                     ],
                   ),
                   child: Text(
-                    ClassRankingCells.whole(value, seuil),
+                    ResultsFormat.rate(value, seuil),
                     style: AppTypography.labelMedium.copyWith(
                       color: AppColors.bleuProfond,
                       fontWeight: FontWeight.w700,

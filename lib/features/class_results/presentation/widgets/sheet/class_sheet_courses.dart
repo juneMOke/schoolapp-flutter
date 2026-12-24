@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results_sheet.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_threshold_bar.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/ranking/class_ranking_cells.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_tile.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_rate_tone.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -124,7 +124,7 @@ class ClassSheetStrengths extends StatelessWidget {
                 const SizedBox(width: AppSpacing.xs),
                 Text(
                   l10n.rclPercent(
-                    ClassRankingCells.whole(c.pourcentage, sheet.entete.seuil),
+                    ResultsFormat.rate(c.pourcentage, sheet.entete.seuil),
                   ),
                   style: AppTypography.resultsBannerControl.copyWith(
                     color: ink,
@@ -194,7 +194,7 @@ class ClassSheetCourses extends StatelessWidget {
                     child: Text(
                       c.pourcentage == null
                           ? '—'
-                          : '${ClassRankingCells.whole(c.pourcentage, seuil)}%',
+                          : '${ResultsFormat.rate(c.pourcentage, seuil)}%',
                       textAlign: TextAlign.end,
                       style: AppTypography.resultsBannerControl.copyWith(
                         fontWeight: FontWeight.w700,

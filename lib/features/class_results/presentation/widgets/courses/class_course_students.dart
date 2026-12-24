@@ -1,4 +1,4 @@
-import 'package:school_app_flutter/features/class_results/presentation/widgets/ranking/class_ranking_cells.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
@@ -123,7 +123,7 @@ class _Chip extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.xs + 1),
                 Text(
-                  '${ClassRankingCells.whole(value, seuil)}%',
+                  '${ResultsFormat.rate(value, seuil)}%',
                   style: AppTypography.labelMedium.copyWith(
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0,

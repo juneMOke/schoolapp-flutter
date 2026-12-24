@@ -1,5 +1,3 @@
-import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_student.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_nav_button.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -7,18 +5,17 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/kuba_pattern_layer.dart';
-import 'package:school_app_flutter/features/class_results/domain/entities/class_results.dart';
-import 'package:school_app_flutter/features/class_results/domain/entities/class_results_header.dart';
-import 'package:school_app_flutter/features/class_results/domain/entities/class_results_sheet.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sheet/results_sheet_nav_button.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// L'en-tête sombre de la fiche : la classe et le temps, « 2 / 11 » et ses
-/// flèches, puis l'élève, son rang, sa mention et l'anneau de sa moyenne.
-/// La ligne du classement le remplit avant que la fiche n'arrive.
-class ClassSheetHead extends StatelessWidget {
-  final ClassResultsHeader? header;
-  final ClassResultsStudent? student;
-  final ClassResultsSheet? sheet;
+/// L'en-tête sombre d'une fiche : ce qu'elle montre, « 2 / 11 » et ses
+/// flèches, puis l'élève, qui glisse dans le sens du parcours.
+class ResultsSheetHead extends StatelessWidget {
+  final String eyebrow;
+
+  /// L'élève affiché ; `null` : pas encore connu.
+  final Object? studentKey;
+  final Widget? student;
   final int index;
   final int count;
   final bool back;
@@ -26,11 +23,11 @@ class ClassSheetHead extends StatelessWidget {
   final VoidCallback? onPrevious;
   final VoidCallback? onNext;
 
-  const ClassSheetHead({
+  const ResultsSheetHead({
     super.key,
-    required this.header,
+    required this.eyebrow,
+    required this.studentKey,
     required this.student,
-    required this.sheet,
     required this.index,
     required this.count,
     required this.back,
@@ -42,8 +39,6 @@ class ClassSheetHead extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final header = this.header;
-    final identity = student?.identite ?? sheet?.eleve.identite;
     return DecoratedBox(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -85,12 +80,7 @@ class ClassSheetHead extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        header == null
-                            ? ''
-                            : l10n.rcvSheetEyebrow(
-                                header.classe,
-                                header.cibleLibelle,
-                              ),
+                        eyebrow,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppTypography.labelMedium.copyWith(
@@ -107,19 +97,19 @@ class ClassSheetHead extends StatelessWidget {
                         ),
                       ),
                     const SizedBox(width: AppSpacing.sm),
-                    ClassSheetNavButton(
+                    ResultsSheetNavButton(
                       icon: Icons.chevron_left_rounded,
                       tooltip: l10n.rclSheetPrevious,
                       onPressed: onPrevious,
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    ClassSheetNavButton(
+                    ResultsSheetNavButton(
                       icon: Icons.chevron_right_rounded,
                       tooltip: l10n.rclSheetNext,
                       onPressed: onNext,
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    ClassSheetNavButton(
+                    ResultsSheetNavButton(
                       icon: Icons.close_rounded,
                       tooltip: l10n.rdClose,
                       onPressed: () => Navigator.of(context).maybePop(),
@@ -127,17 +117,12 @@ class ClassSheetHead extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: AppSpacing.md),
-                if (identity != null)
+                if (student != null)
                   ResultsSlideIn(
-                    key: ValueKey(identity.studentId),
+                    key: ValueKey(studentKey),
                     fromStart: back,
                     enabled: moved,
-                    child: ClassSheetStudent(
-                      identity: identity,
-                      header: header,
-                      student: student,
-                      sheet: sheet,
-                    ),
+                    child: student!,
                   ),
               ],
             ),

@@ -1,23 +1,22 @@
-import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_head.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_body.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_footer.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_dashboard_skeletons.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results_sheet.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_cubit.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_documents_cubit.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_sheet_cubit.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_view_cubit.dart';
+import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_body.dart';
+import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_footer.dart';
+import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_student.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/states/class_results_error_state.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_text.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sheet/results_sheet_frame.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/sheet/results_sheet_head.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La fiche d'un élève (R10), en fenêtre — une feuille du bas au téléphone.
 /// ‹ › et ← → suivent l'ordre de la liste affichée ; l'adresse garde
@@ -74,21 +73,11 @@ class _ClassSheetDialogState extends State<ClassSheetDialog> {
     );
   }
 
-  /// L'adresse n'a plus d'élève. Fermée à la main, la fenêtre s'en va déjà :
-  /// la refermer emporterait la page. Un document ouvert par-dessus part avec.
-  void _close(BuildContext context) {
-    final route = ModalRoute.of(context);
-    if (route == null || !route.isActive) return;
-    Navigator.of(context)
-      ..popUntil((r) => r == route)
-      ..pop();
-  }
-
   @override
   Widget build(BuildContext context) =>
       BlocListener<ClassResultsSheetCubit, ClassResultsSheetState>(
         listenWhen: (p, c) => p.question != null && c.question == null,
-        listener: (context, _) => _close(context),
+        listener: (context, _) => ResultsSheetFrame.close(context),
         child: BlocBuilder<ClassResultsSheetCubit, ClassResultsSheetState>(
           // Vidée, la fiche garde son contenu le temps de se fermer.
           buildWhen: (_, c) => c.question != null,
@@ -113,72 +102,41 @@ class _ClassSheetDialogState extends State<ClassSheetDialog> {
     // La fiche d'un autre élève reste affichée pendant le chargement du
     // suivant : elle ne passe jamais sous son nom.
     final sheet = loaded?.eleve.identite.studentId == id ? loaded : null;
-    final size = MediaQuery.sizeOf(context);
-    final bottom = size.width < AppBreakpoints.detailCompactMax;
-    const corner = Radius.circular(AppDimensions.rdDialogRadius);
-    return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
-            _go(order, index, -1),
-        const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
-            _go(order, index, 1),
-      },
-      child: Focus(
-        autofocus: true,
-        child: SafeArea(
-          bottom: false,
-          child: Align(
-            alignment: bottom ? Alignment.bottomCenter : Alignment.center,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: bottom
-                    ? double.infinity
-                    : AppDimensions.rcvSheetWidth,
-                maxHeight: size.height - AppDimensions.rdDialogMargin,
+    final header = page?.entete ?? sheet?.entete;
+    final identity = row?.identite ?? sheet?.eleve.identite;
+    final previous = index > 0 ? () => _go(order, index, -1) : null;
+    final next = index >= 0 && index < order.length - 1
+        ? () => _go(order, index, 1)
+        : null;
+    return ResultsSheetFrame(
+      width: AppDimensions.rcvSheetWidth,
+      bodyKey: id,
+      onPrevious: previous,
+      onNext: next,
+      head: ResultsSheetHead(
+        eyebrow: header == null
+            ? ''
+            : AppLocalizations.of(
+                context,
+              )!.rcvSheetEyebrow(header.classe, header.cibleLibelle),
+        studentKey: id,
+        student: identity == null
+            ? null
+            : ClassSheetStudent(
+                identity: identity,
+                header: header,
+                student: row,
+                sheet: sheet,
               ),
-              child: Material(
-                color: AppColors.rdSheet,
-                clipBehavior: Clip.antiAlias,
-                borderRadius: bottom
-                    ? const BorderRadius.vertical(top: corner)
-                    : const BorderRadius.all(corner),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ClassSheetHead(
-                      header: page?.entete ?? sheet?.entete,
-                      student: row,
-                      sheet: sheet,
-                      index: index,
-                      count: order.length,
-                      back: _back,
-                      moved: _moved,
-                      onPrevious: index > 0
-                          ? () => _go(order, index, -1)
-                          : null,
-                      onNext: index >= 0 && index < order.length - 1
-                          ? () => _go(order, index, 1)
-                          : null,
-                    ),
-                    Flexible(
-                      child: SingleChildScrollView(
-                        key: ValueKey(id),
-                        padding: EdgeInsets.all(
-                          bottom ? AppSpacing.md : AppDimensions.rdTabPad,
-                        ),
-                        child: _content(context, state, sheet),
-                      ),
-                    ),
-                    if (sheet != null) ClassSheetFooter(sheet: sheet),
-                    SizedBox(height: MediaQuery.paddingOf(context).bottom),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
+        index: index,
+        count: order.length,
+        back: _back,
+        moved: _moved,
+        onPrevious: previous,
+        onNext: next,
       ),
+      body: _content(context, state, sheet),
+      footer: sheet == null ? null : ClassSheetFooter(sheet: sheet),
     );
   }
 

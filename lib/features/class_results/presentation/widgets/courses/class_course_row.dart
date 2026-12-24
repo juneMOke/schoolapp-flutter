@@ -1,5 +1,4 @@
 import 'package:school_app_flutter/features/class_results/presentation/widgets/courses/class_course_students.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/ranking/class_ranking_cells.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_disclosure.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
@@ -119,7 +118,7 @@ class ClassCourseRow extends StatelessWidget {
       final average = Text(
         course.moyenneClasse == null
             ? '—'
-            : '${ClassRankingCells.whole(course.moyenneClasse, _seuil)}%',
+            : '${ResultsFormat.rate(course.moyenneClasse, _seuil)}%',
         style: AppTypography.rdFriseValue.copyWith(
           fontSize: AppTypography.titleMedium.fontSize! + 1,
           color: course.moyenneClasse == null ? AppColors.textMutedAa : tone,

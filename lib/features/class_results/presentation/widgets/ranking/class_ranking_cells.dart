@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_rank_move.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_threshold_bar.dart';
 import 'package:flutter/material.dart';
@@ -33,11 +34,6 @@ class ClassRankingCells extends StatelessWidget {
 
   int get _seuil => results.entete.seuil;
 
-  /// Arrondi à l'unité — vers le bas sous le seuil : 49,6 ne se lit pas
-  /// « 50 » en rouge.
-  static String whole(double? value, int seuil) =>
-      value == null ? '—' : '${value < seuil ? value.floor() : value.round()}';
-
   /// L'encre d'une colonne de période : vert, bleu, rouge.
   static Color scoreInk(double? value, int seuil) => value == null
       ? AppColors.textMutedAa
@@ -56,7 +52,9 @@ class ClassRankingCells extends StatelessWidget {
       fontFeatures: const [FontFeature.tabularFigures()],
     );
     final percent = Text(
-      s.pourcentage == null ? '—' : '${whole(s.pourcentage, _seuil)}%',
+      s.pourcentage == null
+          ? '—'
+          : '${ResultsFormat.rate(s.pourcentage, _seuil)}%',
       maxLines: 1,
       textAlign: TextAlign.end,
       style: AppTypography.rdFriseValue.copyWith(
@@ -103,7 +101,7 @@ class ClassRankingCells extends StatelessWidget {
             SizedBox(
               width: layout.sized(AppDimensions.rcvScore),
               child: Text(
-                whole(s.colonnes[c.cle], _seuil),
+                ResultsFormat.rate(s.colonnes[c.cle], _seuil),
                 textAlign: TextAlign.end,
                 style: figure.copyWith(
                   color: scoreInk(s.colonnes[c.cle], _seuil),

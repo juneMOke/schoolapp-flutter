@@ -11,7 +11,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results_sheet.dart';
-import 'package:school_app_flutter/features/class_results/presentation/widgets/ranking/class_ranking_cells.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -45,9 +44,7 @@ class ClassSheetBody extends StatelessWidget {
         label: l10n.rcvSheetAverage,
         value: eleve.pourcentage == null
             ? '—'
-            : l10n.rclPercent(
-                ClassRankingCells.whole(eleve.pourcentage, seuil),
-              ),
+            : l10n.rclPercent(ResultsFormat.rate(eleve.pourcentage, seuil)),
         ink: eleve.pourcentage == null
             ? AppColors.textSecondary
             : resultsRateInk(eleve.pourcentage!, seuil),

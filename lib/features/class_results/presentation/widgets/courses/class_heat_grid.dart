@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -160,7 +161,7 @@ class ClassHeatGrid extends StatelessWidget {
           SizedBox(
             width: column,
             child: Text(
-              ClassRankingCells.whole(s.pourcentage, seuil),
+              ResultsFormat.rate(s.pourcentage, seuil),
               textAlign: TextAlign.center,
               style: AppTypography.resultsBannerControl.copyWith(
                 fontWeight: FontWeight.w700,
@@ -198,7 +199,7 @@ class ClassHeatCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final (fill, ink) = ClassResultsFormat.heat(value);
-    final text = ClassRankingCells.whole(value, seuil);
+    final text = ResultsFormat.rate(value, seuil);
     final scale = MediaQuery.textScalerOf(context).scale(1);
     final label = l10n.rclHeatCellLabel(
       student,

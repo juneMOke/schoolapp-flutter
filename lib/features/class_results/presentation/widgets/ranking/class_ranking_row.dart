@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/ranking/class_ranking_cells.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -48,7 +49,7 @@ class _ClassRankingRowState extends State<ClassRankingRow> {
               s.identite.fullName,
               s.place!,
               header.elevesClasses,
-              ClassRankingCells.whole(s.pourcentage, header.seuil),
+              ResultsFormat.rate(s.pourcentage, header.seuil),
             ),
       child: Material(
         color: _hover

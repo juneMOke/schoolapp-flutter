@@ -11,6 +11,11 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// pourcentages d'élèves (meilleurs, palmarès) gardent 2 décimales : deux
 /// élèves affichés « 62 % » pourraient sinon avoir deux rangs différents.
 abstract final class ResultsFormat {
+  /// Arrondi à l'unité — vers le bas sous le seuil : 49,6 ne se lit pas
+  /// « 50 » en rouge.
+  static String rate(double? value, int seuil) =>
+      value == null ? '—' : '${value < seuil ? value.floor() : value.round()}';
+
   /// « 62 » ; « — » sans valeur (non classé, pas de donnée).
   static String whole(double? value) =>
       value == null ? '—' : value.round().toString();
