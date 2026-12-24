@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
@@ -54,7 +56,8 @@ class CoteCourseBar extends StatelessWidget {
           ink: AppColors.bleuArdoise,
           value: ResultsCount(
             value: average,
-            format: (v) => l10n.coteBandPercent('${v.round()}'),
+            format: (v) =>
+                l10n.coteBandPercent('${v < 50 ? v.floor() : v.round()}'),
             style: _valueStyle.copyWith(color: AppColors.bleuArdoise),
           ),
         ),
@@ -129,8 +132,11 @@ class CoteCourseBar extends StatelessWidget {
             return Row(
               children: [
                 ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppDimensions.coteBarTitleMax,
+                  constraints: BoxConstraints(
+                    maxWidth: max(
+                      AppDimensions.coteBarTitleMax,
+                      constraints.maxWidth * AppDimensions.coteBarTitleShare,
+                    ),
                   ),
                   child: head,
                 ),

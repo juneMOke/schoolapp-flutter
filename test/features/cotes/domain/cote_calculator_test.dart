@@ -224,6 +224,13 @@ void main() {
       expect(pct(1, 8).pctHundredths, 1250);
     });
 
+    test('un résultat sous la moitié se tronque, jamais « 50 % » en échec', () {
+      expect(gradePercent(4950, 10000), 49);
+      expect(gradePercent(5000, 10000), 50);
+      expect(gradePercent(6950, 10000), 70);
+      expect(gradePercent(0, 0), isNull);
+    });
+
     test('un élève sans note n\'est pas classé', () {
       final ranking = calculator.rank({
         'a': pct(80, 100),

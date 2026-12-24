@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_cour
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_card.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_inputs.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_row.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_labelled_input.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_row_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_statut_buttons.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -160,12 +161,16 @@ class _CoteCourseOneState extends State<CoteCourseOne> {
           const SizedBox(height: AppSpacing.lg),
           for (final (i, column) in data.inputs.indexed) ...[
             if (i > 0) const SizedBox(height: AppSpacing.sm),
-            CoteCourseInput(
+            CoteLabelledInput(
               data: data,
               column: column,
-              eleve: eleve,
-              height: AppDimensions.coteOneCell,
-              style: AppTypography.coteOneNote,
+              child: CoteCourseInput(
+                data: data,
+                column: column,
+                eleve: eleve,
+                height: AppDimensions.coteOneCell,
+                style: AppTypography.coteOneNote,
+              ),
             ),
           ],
           if (!data.locked) ...[

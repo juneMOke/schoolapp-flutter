@@ -82,7 +82,7 @@ class CoteGridTotalZone extends StatelessWidget {
       child: CoteTotalValue(
         obtained: formatCentis(total),
         max: formatCentis(scope),
-        percent: roundedPercent(total, filled),
+        percent: gradePercent(total, filled),
         obtainedInk: row.tone.ink,
         percentInk: cotePercentInk(total, filled),
         band: true,

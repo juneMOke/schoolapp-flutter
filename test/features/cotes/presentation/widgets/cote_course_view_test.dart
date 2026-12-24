@@ -26,6 +26,7 @@ import 'package:school_app_flutter/features/cotes/presentation/widgets/course/co
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_view.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_workspace.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_labelled_input.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../bloc/fake_cotes_repository.dart';
@@ -284,6 +285,19 @@ void main() {
     );
     final room = tester.getSize(find.byType(EteeloMinWidthScroll)).width;
     expect(scroll.minWidth, lessThanOrEqualTo(room));
+  });
+
+  testWidgets('hors tableau, chaque case d’une étape à deux notes se nomme', (
+    tester,
+  ) async {
+    await _pump(tester, size: const Size(600, 960));
+    expect(find.byType(CoteLabelledInput), findsNWidgets(2));
+    expect(find.text('Évaluation d\'étape'), findsOneWidget);
+
+    await tester.tap(find.text('Toute la liste'));
+    await tester.pump();
+    expect(find.text('Évaluation d\'étape'), findsNWidgets(2));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('un élève à la fois : Entrée montre le suivant et y met le '

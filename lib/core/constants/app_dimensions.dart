@@ -2580,6 +2580,9 @@ class AppDimensions {
   static const coteBarHeight = 72.0;
   static const coteBarHeightPhone = 104.0;
   static const coteBarTitleMax = 220.0;
+
+  /// Sur un grand écran, la part de la barre laissée au nom du cours.
+  static const coteBarTitleShare = 0.3;
   static const coteBarMark = 38.0;
   static const coteMark = 30.0;
   static const coteMarkStroke = 4.0;

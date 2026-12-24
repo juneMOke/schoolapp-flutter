@@ -120,7 +120,14 @@ class ClassHeroScope extends StatelessWidget {
     }
     final scale = MediaQuery.textScalerOf(context).scale(1);
     Widget sized(Widget child) =>
-        SizedBox(width: AppDimensions.rcvSelect * scale, child: child);
+        // Le nom du cycle se lit en entier tant qu'il tient.
+        ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: AppDimensions.rcvSelect * scale,
+            maxWidth: AppDimensions.resultsBannerSelectMax * scale,
+          ),
+          child: IntrinsicWidth(child: child),
+        );
     return Wrap(
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.sm,

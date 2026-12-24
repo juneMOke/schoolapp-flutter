@@ -18,7 +18,7 @@ class CoteCoursCalc extends Equatable {
   });
 
   /// Pourcentage entier sur les maxima remplis ; `null` si rien n'est rempli.
-  int? get pct => roundedPercent(total, maxFilled);
+  int? get pct => gradePercent(total, maxFilled);
 
   @override
   List<Object?> get props => [total, maxFilled, maxScope];
@@ -46,7 +46,7 @@ class CoteEleveCalc extends Equatable {
     required this.cours,
   });
 
-  int? get pct => roundedPercent(total, maxFilled);
+  int? get pct => gradePercent(total, maxFilled);
 
   /// En centièmes de pour-cent : la grandeur que compare le rang.
   int? get pctHundredths => maxFilled == 0
@@ -97,6 +97,12 @@ class CoteProgress extends Equatable {
 /// Arrondi au plus proche, .5 vers le haut ; `null` sans maximum.
 int? roundedPercent(int total, int max) =>
     max == 0 ? null : (2 * total * 100 + max) ~/ (2 * max);
+
+/// Le pourcentage d'un résultat, comme aux autres pages : sous la moitié il se
+/// tronque, pour que 49,5 ne s'affiche pas « 50 % » en rouge.
+int? gradePercent(int total, int max) => max > 0 && total * 2 < max
+    ? total * 100 ~/ max
+    : roundedPercent(total, max);
 
 /// Le calcul de l'écran : fonctions pures, sans dépendance Flutter. Le serveur
 /// refait le sien et fait foi pour le bulletin.

@@ -7,6 +7,7 @@ import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.da
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_sheet_data.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_inputs.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_course_row.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_labelled_input.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_row_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/course/cote_statut_buttons.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -49,15 +50,20 @@ class CoteCourseCard extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             for (final column in data.inputs) ...[
               Expanded(
-                child: CoteCourseInput(
+                child: CoteLabelledInput(
                   data: data,
                   column: column,
-                  eleve: eleve,
-                  height: AppDimensions.coteCourseCellHeightPhone,
-                  stickyHeight: stickyHeight,
+                  child: CoteCourseInput(
+                    data: data,
+                    column: column,
+                    eleve: eleve,
+                    height: AppDimensions.coteCourseCellHeightPhone,
+                    stickyHeight: stickyHeight,
+                  ),
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
