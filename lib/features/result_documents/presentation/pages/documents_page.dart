@@ -81,6 +81,8 @@ class _DocumentsViewState extends State<DocumentsView> {
   Future<void> _refresh() async {
     final year = context.read<DocumentsFriseCubit>().state.academicYearId;
     if (year == null) return;
+    // Une issue déjà lue ne masque pas ce qui a changé depuis.
+    context.read<DocumentGenerationCubit>().dismiss();
     await Future.wait([
       context.read<DocumentsFriseCubit>().load(year),
       context.read<DocumentHistoryCubit>().refresh(),
@@ -91,9 +93,9 @@ class _DocumentsViewState extends State<DocumentsView> {
   /// Une génération trouvée en cours (retour sur la page, autre poste).
   void _onHistory(BuildContext context, DocumentHistoryState state) {
     final id = state.page?.runningId;
-    if (id != null) {
-      unawaited(context.read<DocumentGenerationCubit>().follow(id));
-    }
+    final generation = context.read<DocumentGenerationCubit>();
+    if (id != null) unawaited(generation.follow(id));
+    generation.settled([for (final d in state.items) d.id]);
   }
 
   Future<void> _onOpened(BuildContext context, DocumentOpenState state) async {

@@ -52,16 +52,20 @@ class DocumentsPeriodStep extends StatelessWidget {
               AppDimensions.docPeriodHeight,
         ),
         children: [
-          for (final f in frises) ...[
-            if (frises.length > 1)
-              Text(
-                f.cycles.map((c) => c.libelle).join(' · '),
-                style: AppTypography.labelMedium.copyWith(
-                  color: AppColors.textSecondary,
+          // À rythmes mêlés, des prix n'ont que l'année : une seule pastille.
+          if (choices.yearOnly(choice))
+            ?_year(l10n, frises.first, AppDimensions.docPeriodTerm)
+          else
+            for (final f in frises) ...[
+              if (frises.length > 1)
+                Text(
+                  f.cycles.map((c) => c.libelle).join(' · '),
+                  style: AppTypography.labelMedium.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
-              ),
-            if (kind.asksPeriod) ..._rows(context, l10n, f) else _open(f),
-          ],
+              if (kind.asksPeriod) ..._rows(context, l10n, f) else _open(f),
+            ],
         ],
       ),
     );
@@ -129,16 +133,21 @@ class DocumentsPeriodStep extends StatelessWidget {
               width: AppDimensions.docPeriodCell,
             ),
         ]),
-      if (choice.kind.offersYear && f.annee != null)
-        _pill(
-          l10n,
-          label: l10n.rdYear,
-          cibleKey: f.annee!.cibleKey,
-          statut: f.annee!.statut,
-          enabled: f.annee!.selectionnable,
-          width: term,
-        ),
+      ?_year(l10n, f, term),
     ];
+  }
+
+  Widget? _year(AppLocalizations l10n, ResultsFrise f, double width) {
+    final year = f.annee;
+    if (!choice.kind.offersYear || year == null) return null;
+    return _pill(
+      l10n,
+      label: l10n.rdYear,
+      cibleKey: year.cibleKey,
+      statut: year.statut,
+      enabled: year.selectionnable,
+      width: width,
+    );
   }
 
   Widget _pill(

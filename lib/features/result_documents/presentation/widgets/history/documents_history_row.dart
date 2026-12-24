@@ -23,6 +23,9 @@ class DocumentsHistoryRow extends StatelessWidget {
 
   /// La ligne qui vient d'arriver flashe en or.
   final bool flash;
+
+  /// Son PDF arrive : l'œil laisse place à l'attente.
+  final bool opening;
   final VoidCallback onOpen;
 
   const DocumentsHistoryRow({
@@ -30,6 +33,7 @@ class DocumentsHistoryRow extends StatelessWidget {
     required this.document,
     required this.table,
     required this.flash,
+    this.opening = false,
     required this.onOpen,
   });
 
@@ -170,11 +174,19 @@ class DocumentsHistoryRow extends StatelessWidget {
           color: AppColors.rdEye,
           borderRadius: BorderRadius.circular(AppDimensions.rdMedallionRadius),
         ),
-        child: const Icon(
-          Icons.visibility_outlined,
-          size: AppDimensions.rdMedallionIcon,
-          color: AppColors.bleuArdoise,
-        ),
+        child: opening
+            ? const Padding(
+                padding: EdgeInsets.all(AppSpacing.sm),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: AppColors.bleuArdoise,
+                ),
+              )
+            : const Icon(
+                Icons.visibility_outlined,
+                size: AppDimensions.rdMedallionIcon,
+                color: AppColors.bleuArdoise,
+              ),
       ),
     );
   }

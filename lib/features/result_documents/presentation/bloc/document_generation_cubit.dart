@@ -127,7 +127,19 @@ class DocumentGenerationCubit extends Cubit<DocumentGenerationState> {
 
   /// Suit une génération que le serveur dit en cours. Sans effet si l'écran
   /// en lance ou en suit déjà une.
-  Future<void> follow(String id) => state.busy ? Future.value() : _attach(id);
+  ///
+  /// Si c'est la demande dont on ignorait le sort, elle retrouve son choix.
+  Future<void> follow(String id) {
+    if (state.busy) return Future.value();
+    final ours = _uncertain;
+    return _attach(id, choice: ours?.id == id ? ours?.choice : null);
+  }
+
+  /// Des documents déjà faits : la demande dont on ignorait le sort en est.
+  /// La refaire doit alors rendre un document neuf, pas celui-là.
+  void settled(Iterable<String> ids) {
+    if (ids.contains(_uncertain?.id)) _uncertain = null;
+  }
 
   void dismiss() {
     if (state.busy) return;
@@ -186,6 +198,7 @@ class DocumentGenerationCubit extends Cubit<DocumentGenerationState> {
     bool already = false,
   }) {
     if (isClosed || generation != _generation) return;
+    if (document.id == _uncertain?.id) _uncertain = null;
     if (document.status == ResultDocumentStatus.running) {
       emit(
         DocumentGenerationState(

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/result_documents/presentation/widgets/preview/documents_notice.dart';
 import 'dart:async';
 
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
@@ -30,6 +31,9 @@ class DocumentsHistoryPanel extends StatefulWidget {
   /// Les documents proposés au filtre (les prix demandent un droit).
   final List<ResultDocumentKind> kinds;
   final String? flashId;
+
+  /// Le document qui s'ouvre : sa ligne le montre.
+  final String? openingId;
   final ValueChanged<ResultDocumentsFilter> onFilter;
   final VoidCallback onMore;
   final VoidCallback onRetry;
@@ -42,6 +46,7 @@ class DocumentsHistoryPanel extends StatefulWidget {
     required this.hasMore,
     required this.kinds,
     required this.flashId,
+    required this.openingId,
     required this.onFilter,
     required this.onMore,
     required this.onRetry,
@@ -213,7 +218,19 @@ class _DocumentsHistoryPanelState extends State<DocumentsHistoryPanel> {
             document: d,
             table: table,
             flash: d.id == widget.flashId,
+            opening: d.id == widget.openingId,
             onOpen: () => widget.onOpen(d),
+          ),
+        ),
+      ],
+      // Les lignes lues restent : on dit que la suite, ou la relecture, manque.
+      if (s.failure case final failure?) ...[
+        line,
+        padded(
+          DocumentsNotice(
+            text: DocumentsLook.failure(l10n, failure),
+            action: widget.onRetry,
+            actionLabel: l10n.docRetry,
           ),
         ),
       ],

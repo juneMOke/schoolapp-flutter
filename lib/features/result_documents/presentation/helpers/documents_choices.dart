@@ -57,6 +57,16 @@ class DocumentsChoices {
   String? _cycleOf(String? levelId) =>
       catalog.levels.where((l) => l.id == levelId).firstOrNull?.parentId;
 
+  /// Les cycles qui ont une classe ; tous, tant que les classes ne sont pas
+  /// lues.
+  List<ResultsScopeItem> get cycles {
+    final filled = [
+      for (final c in catalog.cycles)
+        if (levelsOf(c.id).isNotEmpty) c,
+    ];
+    return filled.isEmpty ? catalog.cycles : filled;
+  }
+
   /// Les niveaux d'un cycle qui ont une classe.
   List<ResultsScopeItem> levelsOf(String? cycleId) {
     final filled = {for (final c in catalog.classrooms) c.parentId};
@@ -77,14 +87,20 @@ class DocumentsChoices {
     return own.isEmpty ? frises : own;
   }
 
+  /// Les prix classent tout le périmètre ensemble : à rythmes mêlés, seule
+  /// l'année est commune (contrat §1).
+  bool yearOnly(ResultDocumentChoice choice) =>
+      choice.kind == ResultDocumentKind.prix && frisesOf(choice).length > 1;
+
   /// Une clé que ce document accepte, dans ce périmètre.
   bool offers(ResultDocumentChoice choice, String key) => frisesOf(choice).any(
     (f) =>
-        f.groupes.any(
-          (g) =>
-              (g.cibleKey == key && g.selectionnable) ||
-              g.cases.any((c) => c.cibleKey == key && c.selectionnable),
-        ) ||
+        (!yearOnly(choice) &&
+            f.groupes.any(
+              (g) =>
+                  (g.cibleKey == key && g.selectionnable) ||
+                  g.cases.any((c) => c.cibleKey == key && c.selectionnable),
+            )) ||
         (choice.kind.offersYear &&
             f.annee?.cibleKey == key &&
             f.annee!.selectionnable),
@@ -108,6 +124,13 @@ class DocumentsChoices {
   /// Le dernier trimestre dont les périodes sont closes, sinon la dernière
   /// période close, sinon celle en cours.
   String? defaultCible(ResultDocumentChoice choice) {
+    if (yearOnly(choice)) {
+      return frisesOf(choice)
+          .map((f) => f.annee)
+          .where((a) => a != null && a.selectionnable)
+          .firstOrNull
+          ?.cibleKey;
+    }
     for (final f in frisesOf(choice)) {
       final key =
           _lastTerm(f)?.cibleKey ??
@@ -162,7 +185,10 @@ class DocumentsChoices {
     ResultDocumentScope scope,
   ) {
     final path = pathOf(choice);
-    final cycle = path.cycleId ?? catalog.cycles.firstOrNull?.id;
+    final open = cycles;
+    final cycle = open.any((c) => c.id == path.cycleId)
+        ? path.cycleId
+        : open.firstOrNull?.id;
     final level = path.levelId ?? levelsOf(cycle).firstOrNull?.id;
     final room =
         path.classroomId ?? catalog.classroomsOf(level).firstOrNull?.id;

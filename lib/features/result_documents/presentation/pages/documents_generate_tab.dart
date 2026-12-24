@@ -34,7 +34,10 @@ class DocumentsGenerateTab extends StatefulWidget {
   final ResultDocumentChoice choice;
   final ValueChanged<ResultDocumentChoice> onChoice;
   final VoidCallback onHistory;
-  final GlobalKey iconKey;
+
+  /// D'où part l'envol. Chaque onglet a sa clé : pendant une bascule rapide,
+  /// l'ancien et le nouveau vivent ensemble.
+  final ValueChanged<GlobalKey> onIcon;
 
   const DocumentsGenerateTab({
     super.key,
@@ -43,7 +46,7 @@ class DocumentsGenerateTab extends StatefulWidget {
     required this.choice,
     required this.onChoice,
     required this.onHistory,
-    required this.iconKey,
+    required this.onIcon,
   });
 
   @override
@@ -52,10 +55,12 @@ class DocumentsGenerateTab extends StatefulWidget {
 
 class _DocumentsGenerateTabState extends State<DocumentsGenerateTab> {
   final _row = GlobalKey();
+  final _icon = GlobalKey();
 
   @override
   void initState() {
     super.initState();
+    widget.onIcon(_icon);
     _ask();
   }
 
@@ -200,9 +205,10 @@ class _DocumentsGenerateTabState extends State<DocumentsGenerateTab> {
                   children: [
                     Expanded(child: steps),
                     const SizedBox(width: AppSpacing.lg + 1),
-                    SizedBox(
+                    DocumentsSticky(
+                      columnKey: _row,
                       width: AppDimensions.docPreviewWidth,
-                      child: DocumentsSticky(columnKey: _row, child: preview),
+                      child: preview,
                     ),
                   ],
                 ),
@@ -221,7 +227,7 @@ class _DocumentsGenerateTabState extends State<DocumentsGenerateTab> {
                 state: state,
                 onChanged: widget.onChoice,
                 onRetry: context.read<DocumentPreviewCubit>().reload,
-                iconKey: widget.iconKey,
+                iconKey: _icon,
                 action: _action(state),
               ),
             ),

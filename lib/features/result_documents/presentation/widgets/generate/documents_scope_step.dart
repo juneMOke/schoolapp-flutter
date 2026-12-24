@@ -108,7 +108,7 @@ class DocumentsScopeStep extends StatelessWidget {
           label: l10n.rtbPickerCycle,
           placeholder: l10n.rtbPickerCycle,
           value: path.cycleId,
-          items: items(catalog.cycles),
+          items: items(choices.cycles),
           onChanged: (id) {
             if (id == path.cycleId) return;
             onChanged(

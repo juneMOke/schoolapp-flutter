@@ -44,31 +44,24 @@ class DocumentsAction extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final g = generation;
     if (g.busy) return _running(l10n, g);
-    // L'issue ne vaut que pour ce qui a été demandé : un autre choix rend le
-    // bouton.
-    final own = g.choice == choice;
+    final own = _own;
     if (own && g.status == DocumentGenerationStatus.done && !g.blocked) {
       return _done(context, l10n, g);
     }
     final ready = preview.answers(choice);
     final existing = ready ? preview.preview?.existingId : null;
-    if (existing != null) return _existing(context, l10n, existing);
-    final failed = own && g.status == DocumentGenerationStatus.failure;
+    if (existing != null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [?_outcome(l10n), _existing(context, l10n, existing)],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
-        if (failed)
-          DocumentsNotice(
-            text: switch (g.document?.errorCode) {
-              ResultDocument.interruptedCode => l10n.docErrorInterrupted,
-              null when g.failure != null => DocumentsLook.failure(
-                l10n,
-                g.failure,
-              ),
-              _ => l10n.docErrorAny,
-            },
-          ),
+        ?_outcome(l10n),
         DocumentsCta(
           icon: Icons.print_outlined,
           label: preview.preview == null
@@ -77,6 +70,55 @@ class DocumentsAction extends StatelessWidget {
           onPressed: ready && preview.preview!.pages > 0 ? onGenerate : null,
         ),
       ],
+    );
+  }
+
+  /// La génération suivie est celle du choix à l'écran.
+  bool get _own => (generation.choice ?? generation.document?.choice) == choice;
+
+  /// Ce que la génération produit : « Bulletins · 2ème trimestre · 7e A ».
+  String _name(AppLocalizations l10n) {
+    final d = generation.document;
+    if (d != null) return '${DocumentsLook.title(l10n, d)} · ${d.scopeLabel}';
+    return DocumentsLook.label(l10n, (generation.choice ?? choice).kind);
+  }
+
+  /// L'issue de la dernière génération, à dire au-dessus du bouton. Celle
+  /// d'un autre choix porte son nom ; celle d'un autre poste ne se dit que si
+  /// elle retenait la nôtre.
+  Widget? _outcome(AppLocalizations l10n) {
+    final g = generation;
+    final d = g.document;
+    if (g.status == DocumentGenerationStatus.idle) return null;
+    if (g.blocked && d != null) {
+      return Semantics(
+        liveRegion: true,
+        child: Text(
+          l10n.docOtherFinished,
+          style: AppTypography.rdCardNote.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+      );
+    }
+    if (g.choice == null && !(d?.mine ?? false)) return null;
+    if (g.status == DocumentGenerationStatus.done) {
+      if (_own || d == null) return null;
+      return _ready(
+        l10n,
+        title: l10n.docDoneOther(_name(l10n)),
+        see: l10n.docSee(d.pages),
+        id: d.id,
+        primary: false,
+      );
+    }
+    final reason = switch (d?.errorCode) {
+      ResultDocument.interruptedCode => l10n.docErrorInterrupted,
+      null when g.failure != null => DocumentsLook.failure(l10n, g.failure),
+      _ => l10n.docErrorAny,
+    };
+    return DocumentsNotice(
+      text: _own ? reason : l10n.docOutcomeOther(_name(l10n), reason),
     );
   }
 
@@ -90,11 +132,11 @@ class DocumentsAction extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.sm,
         children: [
-          if (other && d != null)
+          if (other && d != null || !_own)
             Text(
-              l10n.docRunningOther(
-                '${DocumentsLook.title(l10n, d)} · ${d.scopeLabel}',
-              ),
+              other && d != null
+                  ? l10n.docRunningOther(_name(l10n))
+                  : l10n.docRunningThis(_name(l10n)),
               style: AppTypography.rdCardNote.copyWith(
                 color: AppColors.textSecondary,
               ),
@@ -161,6 +203,7 @@ class DocumentsAction extends StatelessWidget {
     required String title,
     required String see,
     required String id,
+    bool primary = true,
   }) => Container(
     padding: const EdgeInsets.all(AppSpacing.md),
     decoration: BoxDecoration(
@@ -199,7 +242,7 @@ class DocumentsAction extends StatelessWidget {
         ResultsBoardButton(
           icon: Icons.visibility_outlined,
           label: see,
-          primary: true,
+          primary: primary,
           onPressed: opening ? null : () => onOpen(id),
         ),
         const SizedBox(height: AppSpacing.sm),

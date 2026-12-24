@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'dart:async';
 
 import 'package:school_app_flutter/features/result_documents/presentation/pages/documents_generate_tab.dart';
@@ -53,7 +54,7 @@ class DocumentsBody extends StatefulWidget {
 
 class _DocumentsBodyState extends State<DocumentsBody> {
   final _tabsKey = GlobalKey();
-  final _iconKey = GlobalKey();
+  GlobalKey? _iconKey;
 
   /// La ligne qui vient d'être ajoutée à l'historique.
   String? _flashId;
@@ -61,11 +62,17 @@ class _DocumentsBodyState extends State<DocumentsBody> {
   void _apply(DocumentsAddress address) =>
       context.read<DocumentsViewCubit>().apply(address);
 
-  void _choose(ResultDocumentChoice choice) =>
-      _apply(context.read<DocumentsViewCubit>().state.copyWith(choice: choice));
+  /// Un autre choix : l'issue de la génération d'avant a été lue.
+  void _choose(ResultDocumentChoice choice) {
+    context.read<DocumentGenerationCubit>().dismiss();
+    _apply(context.read<DocumentsViewCubit>().state.copyWith(choice: choice));
+  }
 
-  void _tab(DocumentsTab tab) =>
-      _apply(context.read<DocumentsViewCubit>().state.copyWith(tab: tab));
+  void _tab(DocumentsTab tab) {
+    // La ligne neuve ne brille qu'une fois.
+    if (tab != DocumentsTab.history) _flashId = null;
+    _apply(context.read<DocumentsViewCubit>().state.copyWith(tab: tab));
+  }
 
   String? get _year =>
       context.read<AcademicYearContextBloc>().state.context?.academicYear.id;
@@ -78,15 +85,19 @@ class _DocumentsBodyState extends State<DocumentsBody> {
     if (state.status != DocumentGenerationStatus.done ||
         document == null ||
         state.already ||
-        state.blocked) {
+        state.blocked ||
+        // La génération d'un autre poste, suivie à l'ouverture.
+        (state.choice == null && !document.mine)) {
       return;
     }
     setState(() => _flashId = document.id);
-    if (context.read<DocumentsViewCubit>().state.tab == DocumentsTab.generate) {
+    final icon = _iconKey;
+    if (icon != null &&
+        context.read<DocumentsViewCubit>().state.tab == DocumentsTab.generate) {
       flyDocument(
         context,
         kind: document.choice.kind,
-        from: _iconKey,
+        from: icon,
         to: _tabsKey,
       );
     }
@@ -101,6 +112,13 @@ class _DocumentsBodyState extends State<DocumentsBody> {
       case DocumentsDetailAction.regenerate:
         final year = _year;
         if (year == null) return;
+        if (context.read<DocumentGenerationCubit>().state.busy) {
+          AppSnackBar.showWarning(
+            context,
+            AppLocalizations.of(context)!.docRegenerateBusy,
+          );
+          return;
+        }
         _apply(DocumentsAddress(choice: document.choice));
         unawaited(
           context.read<DocumentGenerationCubit>().generate(
@@ -132,6 +150,9 @@ class _DocumentsBodyState extends State<DocumentsBody> {
     );
     final frises = frise.frises;
     final failure = frise.failure;
+    final opening = context.select<DocumentOpenCubit, String?>(
+      (c) => c.state.busyId,
+    );
     const gap = SizedBox(height: AppDimensions.rdHeroGap);
     if (frises == null) {
       if (failure == null) return const ResultsDashboardSkeleton();
@@ -173,6 +194,7 @@ class _DocumentsBodyState extends State<DocumentsBody> {
               cibleKey: choice.cibleKey,
               onCible: (key) {
                 if (choice.kind.asksPeriod && choices.offers(choice, key)) {
+                  context.read<DocumentGenerationCubit>().dismiss();
                   _apply(DocumentsAddress(choice: choice.withCible(key)));
                 }
               },
@@ -192,13 +214,14 @@ class _DocumentsBodyState extends State<DocumentsBody> {
                       choice: choice,
                       onChoice: _choose,
                       onHistory: () => _tab(DocumentsTab.history),
-                      iconKey: _iconKey,
+                      onIcon: (key) => _iconKey = key,
                     )
                   : DocumentsHistoryPanel(
                       state: history,
                       hasMore: context.read<DocumentHistoryCubit>().hasMore,
                       kinds: choices.kinds,
                       flashId: _flashId,
+                      openingId: opening,
                       onFilter: context.read<DocumentHistoryCubit>().filter,
                       onMore: context.read<DocumentHistoryCubit>().loadMore,
                       onRetry: context.read<DocumentHistoryCubit>().refresh,

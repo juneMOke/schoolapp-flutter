@@ -7,11 +7,16 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 /// descend avec la page sans dépasser [columnKey], la rangée qui la porte.
 class DocumentsSticky extends StatefulWidget {
   final GlobalKey columnKey;
+
+  /// La largeur se pose ici, **sous** le décalage : une boîte autour de la
+  /// colonne refuserait les appuis sur la partie descendue.
+  final double width;
   final Widget child;
 
   const DocumentsSticky({
     super.key,
     required this.columnKey,
+    required this.width,
     required this.child,
   });
 
@@ -43,7 +48,7 @@ class _DocumentsStickyState extends State<DocumentsSticky> {
     final scrollable = Scrollable.maybeOf(context);
     return AnimatedBuilder(
       animation: scrollable?.position ?? const AlwaysStoppedAnimation(0),
-      child: KeyedSubtree(key: _child, child: widget.child),
+      child: SizedBox(key: _child, width: widget.width, child: widget.child),
       builder: (context, child) => Transform.translate(
         offset: Offset(0, _shift(scrollable)),
         child: child,
