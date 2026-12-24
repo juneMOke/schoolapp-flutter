@@ -17,7 +17,7 @@ class ResultsClosingTab extends StatelessWidget {
   final String academicYearId;
   final ResultsDashboard dashboard;
   final ValueChanged<String>? onPalmares;
-  final VoidCallback? onReports;
+  final ValueChanged<String>? onReports;
 
   const ResultsClosingTab({
     super.key,

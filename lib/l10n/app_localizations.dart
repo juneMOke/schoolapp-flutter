@@ -55902,6 +55902,888 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{place} · {ranked, plural, =1{1 ranked student} other{{ranked} ranked students}}'**
   String rpvCeremonyText(String place, int ranked);
+
+  /// No description provided for @docEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Results · Documents · school year {year}'**
+  String docEyebrow(String year);
+
+  /// No description provided for @docMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get docMenu;
+
+  /// No description provided for @docTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents to print'**
+  String get docTitle;
+
+  /// No description provided for @docIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards, summary sheets, honours lists, mark sheets, rankings, progress sheets and prizes: print and find everything here.'**
+  String get docIntro;
+
+  /// No description provided for @docTileGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated documents'**
+  String get docTileGenerated;
+
+  /// No description provided for @docTileThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'this year'**
+  String get docTileThisYear;
+
+  /// No description provided for @docTileLast.
+  ///
+  /// In en, this message translates to:
+  /// **'latest: {date}'**
+  String docTileLast(String date);
+
+  /// No description provided for @docTileNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none yet'**
+  String get docTileNone;
+
+  /// No description provided for @docTileOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'To regenerate'**
+  String get docTileOutdated;
+
+  /// No description provided for @docTileDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{document} other{documents}}'**
+  String docTileDocuments(int count);
+
+  /// No description provided for @docTileOutdatedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'provisional, period closed'**
+  String get docTileOutdatedNote;
+
+  /// No description provided for @docTileUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'everything is up to date'**
+  String get docTileUpToDate;
+
+  /// No description provided for @docTileClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed periods'**
+  String get docTileClosed;
+
+  /// No description provided for @docTileOf.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {total}'**
+  String docTileOf(int total);
+
+  /// No description provided for @docTileCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{period} being entered'**
+  String docTileCurrent(String period);
+
+  /// No description provided for @docTileYearClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'year closed'**
+  String get docTileYearClosed;
+
+  /// No description provided for @docTileNoCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'no period being entered'**
+  String get docTileNoCurrent;
+
+  /// No description provided for @docTabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents page views'**
+  String get docTabs;
+
+  /// No description provided for @docTabGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate'**
+  String get docTabGenerate;
+
+  /// No description provided for @docTabHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Already generated'**
+  String get docTabHistory;
+
+  /// No description provided for @docTabHistoryShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get docTabHistoryShort;
+
+  /// No description provided for @docTabHistoryBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Already generated, 1 to regenerate} other{Already generated, {count} to regenerate}}'**
+  String docTabHistoryBadge(int count);
+
+  /// No description provided for @docReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to print'**
+  String get docReady;
+
+  /// No description provided for @docReadyBulletins.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards for {period}'**
+  String docReadyBulletins(String period);
+
+  /// No description provided for @docReadyBulletinsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole school · period closed'**
+  String get docReadyBulletinsNote;
+
+  /// No description provided for @docReadyPalmares.
+  ///
+  /// In en, this message translates to:
+  /// **'Honours list, {term}'**
+  String docReadyPalmares(String term);
+
+  /// No description provided for @docReadyPalmaresNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole school · one page per class'**
+  String get docReadyPalmaresNote;
+
+  /// No description provided for @docReadyFiche.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary sheets for {period}'**
+  String docReadyFiche(String period);
+
+  /// No description provided for @docReadyFicheNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Current period · provisional'**
+  String get docReadyFicheNote;
+
+  /// No description provided for @docStepWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Which document?'**
+  String get docStepWhat;
+
+  /// No description provided for @docStepWho.
+  ///
+  /// In en, this message translates to:
+  /// **'For whom?'**
+  String get docStepWho;
+
+  /// No description provided for @docStepWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'For which period?'**
+  String get docStepWhen;
+
+  /// No description provided for @docWhoPrizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizes are awarded for a level, a cycle or the school.'**
+  String get docWhoPrizes;
+
+  /// No description provided for @docWhoSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The only class of the school.} other{All {count} classes of the school, across every cycle.}}'**
+  String docWhoSchool(int count);
+
+  /// No description provided for @docWhoSchoolTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} classes of the school, across both cycles.'**
+  String docWhoSchoolTwo(int count);
+
+  /// No description provided for @docWhenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The timeline above follows your choice.'**
+  String get docWhenNote;
+
+  /// No description provided for @docWhenFiche.
+  ///
+  /// In en, this message translates to:
+  /// **'A summary sheet covers one step: a period or a term.'**
+  String get docWhenFiche;
+
+  /// No description provided for @docWhenEvolution.
+  ///
+  /// In en, this message translates to:
+  /// **'The progress sheet covers every period already open: nothing to choose here.'**
+  String get docWhenEvolution;
+
+  /// No description provided for @docScopeSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole school'**
+  String get docScopeSchool;
+
+  /// No description provided for @docScopeCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'A cycle'**
+  String get docScopeCycle;
+
+  /// No description provided for @docScopeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'A level'**
+  String get docScopeLevel;
+
+  /// No description provided for @docScopeClassroom.
+  ///
+  /// In en, this message translates to:
+  /// **'A class'**
+  String get docScopeClassroom;
+
+  /// No description provided for @docScopeStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'A student'**
+  String get docScopeStudent;
+
+  /// No description provided for @docPickStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get docPickStudent;
+
+  /// No description provided for @docPickStudentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a student'**
+  String get docPickStudentHint;
+
+  /// No description provided for @docNoStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this class.'**
+  String get docNoStudent;
+
+  /// No description provided for @docKindBulletins.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards'**
+  String get docKindBulletins;
+
+  /// No description provided for @docKindBulletinsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One page per student: marks by subject, total, rank, distinction.'**
+  String get docKindBulletinsNote;
+
+  /// No description provided for @docKindFiche.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary sheet'**
+  String get docKindFiche;
+
+  /// No description provided for @docKindFicheNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A class’s marks for one step, student by student, subject by subject.'**
+  String get docKindFicheNote;
+
+  /// No description provided for @docKindPalmares.
+  ///
+  /// In en, this message translates to:
+  /// **'Honours list'**
+  String get docKindPalmares;
+
+  /// No description provided for @docKindPalmaresNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The proclamation list, by distinction, one page per class.'**
+  String get docKindPalmaresNote;
+
+  /// No description provided for @docKindCotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark sheet'**
+  String get docKindCotes;
+
+  /// No description provided for @docKindCotesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The official grid of marks, total and percentage.'**
+  String get docKindCotesNote;
+
+  /// No description provided for @docKindClassement.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get docKindClassement;
+
+  /// No description provided for @docKindClassementNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank, average and distinction of every student.'**
+  String get docKindClassementNote;
+
+  /// No description provided for @docKindEvolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress sheets'**
+  String get docKindEvolution;
+
+  /// No description provided for @docKindEvolutionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One page per student: percentages period by period.'**
+  String get docKindEvolutionNote;
+
+  /// No description provided for @docKindPrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizes'**
+  String get docKindPrix;
+
+  /// No description provided for @docKindPrixNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellence and subject prizes, for a level, a cycle or the school.'**
+  String get docKindPrixNote;
+
+  /// No description provided for @docPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get docPreview;
+
+  /// No description provided for @docYearCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'current year'**
+  String get docYearCurrent;
+
+  /// No description provided for @docYear.
+  ///
+  /// In en, this message translates to:
+  /// **'year'**
+  String get docYear;
+
+  /// No description provided for @docUnitClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{class} other{classes}}'**
+  String docUnitClasses(int count);
+
+  /// No description provided for @docUnitStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{student} other{students}}'**
+  String docUnitStudents(int count);
+
+  /// No description provided for @docUnitPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{page} other{pages}}'**
+  String docUnitPages(int count);
+
+  /// No description provided for @docFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Final'**
+  String get docFinal;
+
+  /// No description provided for @docFinalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranks are frozen: official document.'**
+  String get docFinalNote;
+
+  /// No description provided for @docProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional'**
+  String get docProvisional;
+
+  /// No description provided for @docProvisionalSome.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class of {total} provisional} other{{count} classes of {total} provisional}}'**
+  String docProvisionalSome(int count, int total);
+
+  /// No description provided for @docProvisionalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed with the “Provisoire” watermark.'**
+  String get docProvisionalNote;
+
+  /// No description provided for @docClassFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'final'**
+  String get docClassFinal;
+
+  /// No description provided for @docClassExam.
+  ///
+  /// In en, this message translates to:
+  /// **'{step} exam: {done} of {total} courses'**
+  String docClassExam(String step, int done, int total);
+
+  /// No description provided for @docClassExamAny.
+  ///
+  /// In en, this message translates to:
+  /// **'exam: {done} of {total} courses'**
+  String docClassExamAny(int done, int total);
+
+  /// No description provided for @docClassOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{step} not closed yet'**
+  String docClassOpen(String step);
+
+  /// No description provided for @docClassAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'steps still ahead'**
+  String get docClassAhead;
+
+  /// No description provided for @docClassToSeal.
+  ///
+  /// In en, this message translates to:
+  /// **'marks closed, to be sealed'**
+  String get docClassToSeal;
+
+  /// No description provided for @docIgnored.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class is left out: other schedule, no course or no student.} other{{count} classes are left out: other schedule, no course or no student.}}'**
+  String docIgnored(int count);
+
+  /// No description provided for @docOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Student order'**
+  String get docOrder;
+
+  /// No description provided for @docOrderRank.
+  ///
+  /// In en, this message translates to:
+  /// **'By rank'**
+  String get docOrderRank;
+
+  /// No description provided for @docOrderAlpha.
+  ///
+  /// In en, this message translates to:
+  /// **'Alphabetical'**
+  String get docOrderAlpha;
+
+  /// No description provided for @docFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get docFile;
+
+  /// No description provided for @docFileSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'A single file'**
+  String get docFileSingle;
+
+  /// No description provided for @docFilePerClass.
+  ///
+  /// In en, this message translates to:
+  /// **'One per class'**
+  String get docFilePerClass;
+
+  /// No description provided for @docGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Generate the document} other{Generate {count} pages}}'**
+  String docGenerate(int count);
+
+  /// No description provided for @docGenerateAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate the document'**
+  String get docGenerateAny;
+
+  /// No description provided for @docAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Already generated on {date}'**
+  String docAlready(String date);
+
+  /// No description provided for @docReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen the document'**
+  String get docReopen;
+
+  /// No description provided for @docRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating…'**
+  String get docRunning;
+
+  /// No description provided for @docRunningCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} classes'**
+  String docRunningCount(int done, int total);
+
+  /// No description provided for @docRunningOther.
+  ///
+  /// In en, this message translates to:
+  /// **'A generation is already running in the school: {document}. Yours can start afterwards.'**
+  String docRunningOther(String document);
+
+  /// No description provided for @docRunningLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost: the generation continues on the server.'**
+  String get docRunningLost;
+
+  /// No description provided for @docDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready · added to generated documents'**
+  String get docDone;
+
+  /// No description provided for @docDoneAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'This final document already existed.'**
+  String get docDoneAlready;
+
+  /// No description provided for @docSee.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{View the document} =1{View the page} other{View the {count} pages}}'**
+  String docSee(int count);
+
+  /// No description provided for @docSeeHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View history'**
+  String get docSeeHistory;
+
+  /// No description provided for @docRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get docRetry;
+
+  /// No description provided for @docErrorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection: documents are generated online.'**
+  String get docErrorOffline;
+
+  /// No description provided for @docErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot print this document.'**
+  String get docErrorForbidden;
+
+  /// No description provided for @docErrorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another generation is running in the school. Try again once it is done.'**
+  String get docErrorBusy;
+
+  /// No description provided for @docErrorNoStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'No student to print for this choice.'**
+  String get docErrorNoStudent;
+
+  /// No description provided for @docErrorNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'This step has not started yet.'**
+  String get docErrorNotStarted;
+
+  /// No description provided for @docErrorNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'This choice is not available for this document. Change the period or the scope.'**
+  String get docErrorNotOffered;
+
+  /// No description provided for @docErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This choice no longer exists. Change the class or the student.'**
+  String get docErrorNotFound;
+
+  /// No description provided for @docErrorInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'The generation was interrupted. Start it again.'**
+  String get docErrorInterrupted;
+
+  /// No description provided for @docErrorExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is no longer kept: a provisional document is kept for 24 hours. Regenerate it.'**
+  String get docErrorExpired;
+
+  /// No description provided for @docErrorOpenBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is preparing another document. Try again in a moment.'**
+  String get docErrorOpenBusy;
+
+  /// No description provided for @docErrorAny.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be prepared. Try again.'**
+  String get docErrorAny;
+
+  /// No description provided for @docFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All documents'**
+  String get docFilterAll;
+
+  /// No description provided for @docFilterOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'To regenerate ({count})'**
+  String docFilterOutdated(int count);
+
+  /// No description provided for @docFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by document'**
+  String get docFilterLabel;
+
+  /// No description provided for @docSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Class, level, period…'**
+  String get docSearch;
+
+  /// No description provided for @docOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'To regenerate'**
+  String get docOutdated;
+
+  /// No description provided for @docFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get docFailed;
+
+  /// No description provided for @docInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get docInProgress;
+
+  /// No description provided for @docRowSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {pages, plural, =1{1 page} other{{pages} pages}}'**
+  String docRowSize(int classes, int pages);
+
+  /// No description provided for @docRowSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · Excel'**
+  String docRowSheet(int classes);
+
+  /// No description provided for @docYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get docYou;
+
+  /// No description provided for @docOpenDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'View details of {document}'**
+  String docOpenDetail(String document);
+
+  /// No description provided for @docHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No document matches.'**
+  String get docHistoryEmpty;
+
+  /// No description provided for @docHistoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No document generated this year.'**
+  String get docHistoryNone;
+
+  /// No description provided for @docClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get docClearFilters;
+
+  /// No description provided for @docShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get docShowMore;
+
+  /// No description provided for @docDetailEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated document · {date}'**
+  String docDetailEyebrow(String date);
+
+  /// No description provided for @docDetailClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get docDetailClasses;
+
+  /// No description provided for @docDetailStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get docDetailStudents;
+
+  /// No description provided for @docDetailPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages'**
+  String get docDetailPages;
+
+  /// No description provided for @docDetailStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get docDetailStatus;
+
+  /// No description provided for @docDetailBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated by'**
+  String get docDetailBy;
+
+  /// No description provided for @docDetailByValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{author}, on {date}'**
+  String docDetailByValue(String author, String date);
+
+  /// No description provided for @docDetailContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get docDetailContent;
+
+  /// No description provided for @docDetailFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get docDetailFrom;
+
+  /// No description provided for @docDetailFromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get docDetailFromHere;
+
+  /// No description provided for @docDetailFromScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Another results screen'**
+  String get docDetailFromScreen;
+
+  /// No description provided for @docDetailPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Part'**
+  String get docDetailPart;
+
+  /// No description provided for @docDetailReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Redone since'**
+  String get docDetailReplaced;
+
+  /// No description provided for @docProvisionalMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional · watermarked'**
+  String get docProvisionalMark;
+
+  /// No description provided for @docOutdatedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The period was closed, or its results changed, since this generation. Regenerate this document to get the current version.'**
+  String get docOutdatedNote;
+
+  /// No description provided for @docExpiredNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is no longer kept: a provisional document is kept for 24 hours.'**
+  String get docExpiredNote;
+
+  /// No description provided for @docScreenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed from another screen: its file is not kept here.'**
+  String get docScreenNote;
+
+  /// No description provided for @docRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get docRegenerate;
+
+  /// No description provided for @docOpenOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the original screen'**
+  String get docOpenOrigin;
+
+  /// No description provided for @docFilesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One file per class'**
+  String get docFilesTitle;
+
+  /// No description provided for @docFilesPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
+  String docFilesPages(int count);
+
+  /// No description provided for @docNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to print yet'**
+  String get docNothingTitle;
+
+  /// No description provided for @docNothingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents will be available once the first period has started.'**
+  String get docNothingNote;
+
+  /// No description provided for @docForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot view result documents. Contact the management if you need them.'**
+  String get docForbidden;
 }
 
 class _AppLocalizationsDelegate

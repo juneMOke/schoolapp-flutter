@@ -546,6 +546,11 @@ class MenuFactory {
           title: l10n.bulletinsMenu,
           route: AppRoutesNames.resultatsBulletins,
         ),
+        SubMenuItem(
+          id: MenuConstants.resultatsDocumentsId,
+          title: l10n.docMenu,
+          route: AppRoutesNames.resultatsDocuments,
+        ),
       ],
     );
   }

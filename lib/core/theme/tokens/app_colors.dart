@@ -1676,4 +1676,17 @@ class AppColors {
   static const rpvFootWash = Color(0xFFECF3F6);
   static const rpvCeremonyCenter = Color(0xFF1A4668);
   static const rpvCeremonyEdge = Color(0xFF0A2136);
+
+  // ── Résultats ▸ Documents v2 : une encre par document ────────────────────
+  static const docBulletins = bleuArdoise;
+  static const docFiche = coteDomainPrune;
+  static const docPalmares = terreCuite;
+  static const docCotes = rdAlmostInk;
+  static const docClassement = info;
+  static const docEvolution = Color(0xFF3F6B4B);
+  static const docPrix = Color(0xFFAE7630);
+  static const docOutdatedGauge = Color(0xFFF1A79A);
+  static const docCta = [Color(0xFFC46C37), Color(0xFFB4562A)];
+  static const docCtaShadow = Color(0x40B85C2B);
+  static const docCardLine = Color(0xFFE6EAEE);
 }

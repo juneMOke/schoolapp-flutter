@@ -47,9 +47,9 @@ class ResultsClosureSection extends StatefulWidget {
   /// Une clôture ou une réouverture a changé les chiffres.
   final VoidCallback onChanged;
 
-  /// Le palmarès et les bulletins, une fois la période close.
+  /// Le palmarès et les bulletins de la période, une fois close.
   final ValueChanged<String>? onPalmares;
-  final VoidCallback? onReports;
+  final ValueChanged<String>? onReports;
 
   const ResultsClosureSection({
     super.key,
@@ -357,7 +357,11 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
                                     widget.onPalmares == null
                                 ? null
                                 : () => widget.onPalmares!(closing.cibleKey!),
-                            onReports: widget.onReports,
+                            onReports:
+                                closing.cibleKey == null ||
+                                    widget.onReports == null
+                                ? null
+                                : () => widget.onReports!(closing.cibleKey!),
                           ),
                         ],
                         if (board.historique.isNotEmpty) ...[

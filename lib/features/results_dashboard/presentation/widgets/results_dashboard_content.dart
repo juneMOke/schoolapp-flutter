@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/features/result_documents/domain/entities/result_document_choice.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_documents_link.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_text.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
@@ -71,9 +73,6 @@ class _ResultsDashboardContentState extends State<ResultsDashboardContent> {
       const ModuleAccess([Perm.academicsResultRead]),
     );
     final question = dashboard.entete.question;
-    void openReports() => context.go(
-      AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsBulletinsId),
-    );
     return ResultsBoardText(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -93,9 +92,7 @@ class _ResultsDashboardContentState extends State<ResultsDashboardContent> {
             onPalmares: canRead
                 ? () => openPalmaresPage(context, question)
                 : null,
-            // La page Documents du module n'existe pas encore : les bulletins,
-            // seuls documents imprimables d'ici là.
-            onDocuments: canRead ? openReports : null,
+            onDocuments: canRead ? () => openDocumentsPage(context) : null,
             onClose: canClose ? () => select(ResultsTab.closing) : null,
           ),
           const SizedBox(height: AppDimensions.rdHeroGap),
@@ -131,7 +128,12 @@ class _ResultsDashboardContentState extends State<ResultsDashboardContent> {
                           ResultsQuestion(cibleKey: key),
                         )
                       : null,
-                  onReports: canRead ? openReports : null,
+                  onReports: canRead
+                      ? (key) => openDocumentsPage(
+                          context,
+                          choice: ResultDocumentChoice(cibleKey: key),
+                        )
+                      : null,
                 ),
               },
             ),

@@ -26,6 +26,10 @@ class ResultsBoardDialog extends StatelessWidget {
   /// capitales, titre sans empattement.
   final bool gesture;
 
+  /// Un médaillon avant le titre, et une lueur de sa couleur à droite.
+  final Widget? leading;
+  final Color? tint;
+
   const ResultsBoardDialog({
     super.key,
     required this.eyebrow,
@@ -35,6 +39,8 @@ class ResultsBoardDialog extends StatelessWidget {
     this.footer,
     this.width = AppDimensions.rdListWidth,
     this.gesture = false,
+    this.leading,
+    this.tint,
   });
 
   static Future<V?> show<V>(BuildContext context, WidgetBuilder builder) =>
@@ -116,6 +122,8 @@ class ResultsBoardDialog extends StatelessWidget {
     child: Stack(
       children: [
         const KubaPatternLayer(),
+        if (tint case final tint?)
+          Positioned.fill(child: ResultsHeadTint(color: tint)),
         const Positioned(
           top: 0,
           left: 0,
@@ -136,8 +144,14 @@ class ResultsBoardDialog extends StatelessWidget {
             vertical: AppDimensions.rdTabPad,
           ),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: leading == null
+                ? CrossAxisAlignment.start
+                : CrossAxisAlignment.center,
             children: [
+              if (leading != null) ...[
+                leading!,
+                const SizedBox(width: AppDimensions.rdTilePad),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,6 +220,24 @@ class ResultsBoardListCard extends StatelessWidget {
         side: BorderSide(color: AppColors.rdNeutralCell),
       ),
       child: child,
+    ),
+  );
+}
+
+/// La lueur d'un en-tête sombre, dans son coin haut droit.
+class ResultsHeadTint extends StatelessWidget {
+  final Color color;
+
+  const ResultsHeadTint({super.key, required this.color});
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      gradient: RadialGradient(
+        center: Alignment.topRight,
+        radius: 1.1,
+        colors: [color.withValues(alpha: 0.55), color.withValues(alpha: 0)],
+      ),
     ),
   );
 }

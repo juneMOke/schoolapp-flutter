@@ -503,4 +503,11 @@ class AppBreakpoints {
   /// Bulletins v2 : la liste passe en tableau, puis montre les numéros.
   static const double bulletinsTableMin = 700;
   static const double bulletinsNumberMin = 940;
+
+  /// Documents v2 : l'aperçu passe à droite des étapes, et les documents sur
+  /// trois colonnes ; l'historique passe en colonnes.
+  static const double documentsPreviewSideMin = 640;
+  static const double documentsKindMin = 180;
+  static const double documentsSuggestionMin = 260;
+  static const double documentsTableMin = 760;
 }

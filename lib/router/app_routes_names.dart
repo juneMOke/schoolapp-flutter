@@ -266,6 +266,8 @@ class AppRoutesNames {
       '/resultats/${MenuConstants.resultatsPalmaresId}';
   static const String resultatsBulletins =
       '/resultats/${MenuConstants.resultatsBulletinsId}';
+  static const String resultatsDocuments =
+      '/resultats/${MenuConstants.resultatsDocumentsId}';
 
   static const String documentsStudents =
       '/documents/${MenuConstants.documentsStudentId}';

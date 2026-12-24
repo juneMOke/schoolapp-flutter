@@ -1,3 +1,11 @@
+import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_open_cubit.dart';
+import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_history_cubit.dart';
+import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_generation_cubit.dart';
+import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_preview_cubit.dart';
+import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_choice_cubits.dart';
+import 'package:school_app_flutter/features/result_documents/domain/repositories/result_documents_repository.dart';
+import 'package:school_app_flutter/features/result_documents/data/result_documents_repository_impl.dart';
+import 'package:school_app_flutter/features/result_documents/data/result_documents_api.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_preview_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:school_app_flutter/features/enrollment/data/datasources/enrollment_directory_api.dart';
@@ -1529,6 +1537,39 @@ Future<void> configureDependencies({
       getIt<BulletinsRepository>(),
       getIt<ClassResultsRepository>(),
     ),
+  );
+
+  // ── Résultats ▸ Documents ───────────────────────────────────────────────────
+  getIt.registerLazySingleton<ResultDocumentsApi>(
+    () => ResultDocumentsApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+  );
+  getIt.registerLazySingleton<ResultDocumentsRepository>(
+    () => ResultDocumentsRepositoryImpl(
+      api: getIt<ResultDocumentsApi>(),
+      connectivity: getIt<ConnectivityService>(),
+    ),
+  );
+  getIt.registerFactory<DocumentsViewCubit>(DocumentsViewCubit.new);
+  getIt.registerFactory<DocumentsFriseCubit>(
+    () => DocumentsFriseCubit(getIt<PalmaresRepository>()),
+  );
+  getIt.registerFactory<DocumentsRosterCubit>(
+    () => DocumentsRosterCubit(getIt<ClassroomOfflineRepository>()),
+  );
+  getIt.registerFactory<DocumentPreviewCubit>(
+    () => DocumentPreviewCubit(getIt<ResultDocumentsRepository>()),
+  );
+  getIt.registerFactory<DocumentGenerationCubit>(
+    () => DocumentGenerationCubit(
+      getIt<ResultDocumentsRepository>(),
+      getIt<IdGenerator>(),
+    ),
+  );
+  getIt.registerFactory<DocumentHistoryCubit>(
+    () => DocumentHistoryCubit(getIt<ResultDocumentsRepository>()),
+  );
+  getIt.registerFactory<DocumentOpenCubit>(
+    () => DocumentOpenCubit(getIt<ResultDocumentsRepository>()),
   );
 
   // ── Modules offline (branches A/B) ──────────────────────────────────────────

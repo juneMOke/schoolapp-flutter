@@ -37452,4 +37452,620 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$place · $_temp0';
   }
+
+  @override
+  String docEyebrow(String year) {
+    return 'Résultats · Documents · année scolaire $year';
+  }
+
+  @override
+  String get docMenu => 'Documents';
+
+  @override
+  String get docTitle => 'Documents à imprimer';
+
+  @override
+  String get docIntro =>
+      'Bulletins, fiches centralisatrices, palmarès, feuilles de cotes, classements, fiches d’évolution et prix : tout s’imprime et se retrouve ici.';
+
+  @override
+  String get docTileGenerated => 'Documents générés';
+
+  @override
+  String get docTileThisYear => 'cette année';
+
+  @override
+  String docTileLast(String date) {
+    return 'dernier : $date';
+  }
+
+  @override
+  String get docTileNone => 'aucun pour l’instant';
+
+  @override
+  String get docTileOutdated => 'À régénérer';
+
+  @override
+  String docTileDocuments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'documents',
+      one: 'document',
+      zero: 'document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docTileOutdatedNote => 'provisoires, période clôturée';
+
+  @override
+  String get docTileUpToDate => 'tout est à jour';
+
+  @override
+  String get docTileClosed => 'Périodes clôturées';
+
+  @override
+  String docTileOf(int total) {
+    return '/ $total';
+  }
+
+  @override
+  String docTileCurrent(String period) {
+    return '$period en cours de saisie';
+  }
+
+  @override
+  String get docTileYearClosed => 'année clôturée';
+
+  @override
+  String get docTileNoCurrent => 'aucune saisie en cours';
+
+  @override
+  String get docTabs => 'Vues de la page Documents';
+
+  @override
+  String get docTabGenerate => 'Générer';
+
+  @override
+  String get docTabHistory => 'Déjà générés';
+
+  @override
+  String get docTabHistoryShort => 'Générés';
+
+  @override
+  String docTabHistoryBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Déjà générés, $count à régénérer',
+      one: 'Déjà générés, 1 à régénérer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docReady => 'Prêt à imprimer';
+
+  @override
+  String docReadyBulletins(String period) {
+    return 'Bulletins de $period';
+  }
+
+  @override
+  String get docReadyBulletinsNote => 'Toute l’école · période clôturée';
+
+  @override
+  String docReadyPalmares(String term) {
+    return 'Palmarès du $term';
+  }
+
+  @override
+  String get docReadyPalmaresNote => 'Toute l’école · une page par classe';
+
+  @override
+  String docReadyFiche(String period) {
+    return 'Fiches centralisatrices de $period';
+  }
+
+  @override
+  String get docReadyFicheNote => 'Période en cours · provisoire';
+
+  @override
+  String get docStepWhat => 'Quel document ?';
+
+  @override
+  String get docStepWho => 'Pour qui ?';
+
+  @override
+  String get docStepWhen => 'Pour quelle période ?';
+
+  @override
+  String get docWhoPrizes =>
+      'Les prix se décernent pour un niveau, un cycle ou l’école.';
+
+  @override
+  String docWhoSchool(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les $count classes de l’école, de tous les cycles.',
+      one: 'La seule classe de l’école.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docWhoSchoolTwo(int count) {
+    return 'Les $count classes de l’école, des deux cycles.';
+  }
+
+  @override
+  String get docWhenNote => 'La frise du bandeau suit votre choix.';
+
+  @override
+  String get docWhenFiche =>
+      'Une fiche centralisatrice porte sur une étape : une période ou un trimestre.';
+
+  @override
+  String get docWhenEvolution =>
+      'La fiche d’évolution reprend toutes les périodes déjà ouvertes : pas de choix ici.';
+
+  @override
+  String get docScopeSchool => 'Toute l’école';
+
+  @override
+  String get docScopeCycle => 'Un cycle';
+
+  @override
+  String get docScopeLevel => 'Un niveau';
+
+  @override
+  String get docScopeClassroom => 'Une classe';
+
+  @override
+  String get docScopeStudent => 'Un élève';
+
+  @override
+  String get docPickStudent => 'Élève';
+
+  @override
+  String get docPickStudentHint => 'Choisir un élève';
+
+  @override
+  String get docNoStudent => 'Aucun élève dans cette classe.';
+
+  @override
+  String get docKindBulletins => 'Bulletins';
+
+  @override
+  String get docKindBulletinsNote =>
+      'Une page par élève : points par branche, total, place, mention.';
+
+  @override
+  String get docKindFiche => 'Fiche centralisatrice';
+
+  @override
+  String get docKindFicheNote =>
+      'Les notes d’une classe pour une étape, élève par élève, branche par branche.';
+
+  @override
+  String get docKindPalmares => 'Palmarès';
+
+  @override
+  String get docKindPalmaresNote =>
+      'La liste de proclamation, par mention, une page par classe.';
+
+  @override
+  String get docKindCotes => 'Feuille de cotes';
+
+  @override
+  String get docKindCotesNote =>
+      'La grille officielle des points, total et pourcentage.';
+
+  @override
+  String get docKindClassement => 'Classement';
+
+  @override
+  String get docKindClassementNote =>
+      'Rang, moyenne et mention de chaque élève.';
+
+  @override
+  String get docKindEvolution => 'Fiches d’évolution';
+
+  @override
+  String get docKindEvolutionNote =>
+      'Une page par élève : ses pourcentages période par période.';
+
+  @override
+  String get docKindPrix => 'Prix';
+
+  @override
+  String get docKindPrixNote =>
+      'Prix d’excellence et prix par branche, pour un niveau, un cycle ou l’école.';
+
+  @override
+  String get docPreview => 'Aperçu';
+
+  @override
+  String get docYearCurrent => 'année en cours';
+
+  @override
+  String get docYear => 'année';
+
+  @override
+  String docUnitClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'classes',
+      one: 'classe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docUnitStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'élèves',
+      one: 'élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docUnitPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pages',
+      one: 'page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docFinal => 'Définitif';
+
+  @override
+  String get docFinalNote => 'Rangs figés : document officiel.';
+
+  @override
+  String get docProvisional => 'Provisoire';
+
+  @override
+  String docProvisionalSome(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes sur $total provisoires',
+      one: '1 classe sur $total provisoire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docProvisionalNote => 'Imprimé avec le filigrane « Provisoire ».';
+
+  @override
+  String get docClassFinal => 'définitif';
+
+  @override
+  String docClassExam(String step, int done, int total) {
+    return 'examen $step : $done cours sur $total';
+  }
+
+  @override
+  String docClassExamAny(int done, int total) {
+    return 'examen : $done cours sur $total';
+  }
+
+  @override
+  String docClassOpen(String step) {
+    return '$step pas encore clôturé';
+  }
+
+  @override
+  String get docClassAhead => 'étapes encore à venir';
+
+  @override
+  String get docClassToSeal => 'notes closes, à sceller';
+
+  @override
+  String docIgnored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count classes ne sont pas comprises : autre rythme, sans cours ou sans élève.',
+      one:
+          '1 classe n’est pas comprise : autre rythme, sans cours ou sans élève.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docOrder => 'Ordre des élèves';
+
+  @override
+  String get docOrderRank => 'Par rang';
+
+  @override
+  String get docOrderAlpha => 'Alphabétique';
+
+  @override
+  String get docFile => 'Fichier';
+
+  @override
+  String get docFileSingle => 'Un seul fichier';
+
+  @override
+  String get docFilePerClass => 'Un par classe';
+
+  @override
+  String docGenerate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Générer $count pages',
+      one: 'Générer le document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docGenerateAny => 'Générer le document';
+
+  @override
+  String docAlready(String date) {
+    return 'Déjà généré le $date';
+  }
+
+  @override
+  String get docReopen => 'Rouvrir le document';
+
+  @override
+  String get docRunning => 'Génération…';
+
+  @override
+  String docRunningCount(int done, int total) {
+    return '$done / $total classes';
+  }
+
+  @override
+  String docRunningOther(String document) {
+    return 'Une génération est déjà en cours dans l’école : $document. La vôtre pourra partir ensuite.';
+  }
+
+  @override
+  String get docRunningLost =>
+      'Connexion perdue : la génération continue sur le serveur.';
+
+  @override
+  String get docDone => 'Prêt · ajouté aux documents générés';
+
+  @override
+  String get docDoneAlready => 'Ce document définitif existait déjà.';
+
+  @override
+  String docSee(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir les $count pages',
+      one: 'Voir la page',
+      zero: 'Voir le document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docSeeHistory => 'Voir l’historique';
+
+  @override
+  String get docRetry => 'Réessayer';
+
+  @override
+  String get docErrorOffline =>
+      'Pas de connexion : les documents se génèrent en ligne.';
+
+  @override
+  String get docErrorForbidden =>
+      'Votre compte ne permet pas d’imprimer ce document.';
+
+  @override
+  String get docErrorBusy =>
+      'Une autre génération est en cours dans l’école. Réessayez quand elle sera finie.';
+
+  @override
+  String get docErrorNoStudent => 'Aucun élève à imprimer pour ce choix.';
+
+  @override
+  String get docErrorNotStarted => 'Cette étape n’a pas encore commencé.';
+
+  @override
+  String get docErrorNotOffered =>
+      'Ce choix n’est pas proposé pour ce document. Changez la période ou le périmètre.';
+
+  @override
+  String get docErrorNotFound =>
+      'Ce choix n’existe plus. Changez la classe ou l’élève.';
+
+  @override
+  String get docErrorInterrupted =>
+      'La génération a été interrompue. Relancez-la.';
+
+  @override
+  String get docErrorExpired =>
+      'Ce fichier n’est plus gardé : un document provisoire se garde 24 heures. Régénérez-le.';
+
+  @override
+  String get docErrorOpenBusy =>
+      'Le serveur prépare un autre document. Réessayez dans un instant.';
+
+  @override
+  String get docErrorAny => 'Le document n’a pas pu être préparé. Réessayez.';
+
+  @override
+  String get docFilterAll => 'Tous les documents';
+
+  @override
+  String docFilterOutdated(int count) {
+    return 'À régénérer ($count)';
+  }
+
+  @override
+  String get docFilterLabel => 'Filtrer par document';
+
+  @override
+  String get docSearch => 'Classe, niveau, période…';
+
+  @override
+  String get docOutdated => 'À régénérer';
+
+  @override
+  String get docFailed => 'Échec';
+
+  @override
+  String get docInProgress => 'En cours';
+
+  @override
+  String docRowSize(int classes, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '1 page',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String docRowSheet(int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    return '$_temp0 · Excel';
+  }
+
+  @override
+  String get docYou => 'Vous';
+
+  @override
+  String docOpenDetail(String document) {
+    return 'Voir le détail de $document';
+  }
+
+  @override
+  String get docHistoryEmpty => 'Aucun document ne correspond.';
+
+  @override
+  String get docHistoryNone => 'Aucun document généré cette année.';
+
+  @override
+  String get docClearFilters => 'Effacer les filtres';
+
+  @override
+  String get docShowMore => 'Afficher la suite';
+
+  @override
+  String docDetailEyebrow(String date) {
+    return 'Document généré · $date';
+  }
+
+  @override
+  String get docDetailClasses => 'Classes';
+
+  @override
+  String get docDetailStudents => 'Élèves';
+
+  @override
+  String get docDetailPages => 'Pages';
+
+  @override
+  String get docDetailStatus => 'Statut';
+
+  @override
+  String get docDetailBy => 'Généré par';
+
+  @override
+  String docDetailByValue(String author, String date) {
+    return '$author, le $date';
+  }
+
+  @override
+  String get docDetailContent => 'Contenu';
+
+  @override
+  String get docDetailFrom => 'Depuis';
+
+  @override
+  String get docDetailFromHere => 'Documents';
+
+  @override
+  String get docDetailFromScreen => 'Un autre écran des résultats';
+
+  @override
+  String get docDetailPart => 'Partie';
+
+  @override
+  String get docDetailReplaced => 'Refait depuis';
+
+  @override
+  String get docProvisionalMark => 'Provisoire · avec filigrane';
+
+  @override
+  String get docOutdatedNote =>
+      'La période a été clôturée, ou ses résultats ont changé, depuis cette génération. Régénérez ce document pour en avoir la version à jour.';
+
+  @override
+  String get docExpiredNote =>
+      'Le fichier n’est plus gardé : un document provisoire se garde 24 heures.';
+
+  @override
+  String get docScreenNote =>
+      'Imprimé depuis un autre écran : son fichier n’est pas gardé ici.';
+
+  @override
+  String get docRegenerate => 'Régénérer';
+
+  @override
+  String get docOpenOrigin => 'Ouvrir l’écran d’origine';
+
+  @override
+  String get docFilesTitle => 'Un fichier par classe';
+
+  @override
+  String docFilesPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docNothingTitle => 'Rien à imprimer pour l’instant';
+
+  @override
+  String get docNothingNote =>
+      'Les documents seront proposés dès que la première période aura commencé.';
+
+  @override
+  String get docForbidden =>
+      'Votre compte ne permet pas de voir les documents des résultats. Adressez-vous à la direction si vous en avez besoin.';
 }

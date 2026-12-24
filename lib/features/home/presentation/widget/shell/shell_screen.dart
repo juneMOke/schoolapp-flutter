@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/result_documents/presentation/pages/documents_page.dart';
 import 'package:flutter/widgets.dart';
 import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
@@ -292,6 +293,8 @@ class ShellScreen extends StatelessWidget {
         return const PalmaresHomePage();
       case MenuConstants.resultatsBulletinsId:
         return const BulletinsFeatureScope(child: BulletinsPage());
+      case MenuConstants.resultatsDocumentsId:
+        return const ResultDocumentsHomePage();
       // Même page que la route hors coquille `/configuration/settings`, qui
       // reste servie pour le lien profond. Elle ne monte ni Scaffold ni AppBar
       // — elle peint son propre `AppPageBackground` — donc elle s'insère ici

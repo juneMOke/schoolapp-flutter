@@ -10,8 +10,7 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/helpe
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/banner/results_hero_frame.dart';
 
-/// Les quatre chiffres d'un bandeau : une rangée, ou deux par deux au
-/// téléphone.
+/// Les chiffres d'un bandeau : une rangée, ou deux par deux au téléphone.
 class ResultsHeroTiles extends StatelessWidget {
   final List<Widget> tiles;
 
@@ -28,21 +27,24 @@ class ResultsHeroTiles extends StatelessWidget {
             if (i > from)
               SizedBox(width: twoByTwo ? AppSpacing.sm : AppSpacing.md),
             Expanded(
-              child: EtRiseIn(
-                delay: AppMotion.panelStep * (i + 4),
-                child: tiles[i],
-              ),
+              child: i < tiles.length
+                  ? EtRiseIn(
+                      delay: AppMotion.panelStep * (i + 4),
+                      child: tiles[i],
+                    )
+                  : const SizedBox.shrink(),
             ),
           ],
         ],
       ),
     );
-    if (!twoByTwo) return row(0, 4);
+    if (!twoByTwo) return row(0, tiles.length);
     return Column(
       children: [
-        row(0, 2),
-        const SizedBox(height: AppSpacing.sm),
-        row(2, 4),
+        for (var i = 0; i < tiles.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: AppSpacing.sm),
+          row(i, i + 2),
+        ],
       ],
     );
   }

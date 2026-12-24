@@ -37190,4 +37190,617 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$place · $_temp0';
   }
+
+  @override
+  String docEyebrow(String year) {
+    return 'Results · Documents · school year $year';
+  }
+
+  @override
+  String get docMenu => 'Documents';
+
+  @override
+  String get docTitle => 'Documents to print';
+
+  @override
+  String get docIntro =>
+      'Report cards, summary sheets, honours lists, mark sheets, rankings, progress sheets and prizes: print and find everything here.';
+
+  @override
+  String get docTileGenerated => 'Generated documents';
+
+  @override
+  String get docTileThisYear => 'this year';
+
+  @override
+  String docTileLast(String date) {
+    return 'latest: $date';
+  }
+
+  @override
+  String get docTileNone => 'none yet';
+
+  @override
+  String get docTileOutdated => 'To regenerate';
+
+  @override
+  String docTileDocuments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'documents',
+      one: 'document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docTileOutdatedNote => 'provisional, period closed';
+
+  @override
+  String get docTileUpToDate => 'everything is up to date';
+
+  @override
+  String get docTileClosed => 'Closed periods';
+
+  @override
+  String docTileOf(int total) {
+    return '/ $total';
+  }
+
+  @override
+  String docTileCurrent(String period) {
+    return '$period being entered';
+  }
+
+  @override
+  String get docTileYearClosed => 'year closed';
+
+  @override
+  String get docTileNoCurrent => 'no period being entered';
+
+  @override
+  String get docTabs => 'Documents page views';
+
+  @override
+  String get docTabGenerate => 'Generate';
+
+  @override
+  String get docTabHistory => 'Already generated';
+
+  @override
+  String get docTabHistoryShort => 'Generated';
+
+  @override
+  String docTabHistoryBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Already generated, $count to regenerate',
+      one: 'Already generated, 1 to regenerate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docReady => 'Ready to print';
+
+  @override
+  String docReadyBulletins(String period) {
+    return 'Report cards for $period';
+  }
+
+  @override
+  String get docReadyBulletinsNote => 'Whole school · period closed';
+
+  @override
+  String docReadyPalmares(String term) {
+    return 'Honours list, $term';
+  }
+
+  @override
+  String get docReadyPalmaresNote => 'Whole school · one page per class';
+
+  @override
+  String docReadyFiche(String period) {
+    return 'Summary sheets for $period';
+  }
+
+  @override
+  String get docReadyFicheNote => 'Current period · provisional';
+
+  @override
+  String get docStepWhat => 'Which document?';
+
+  @override
+  String get docStepWho => 'For whom?';
+
+  @override
+  String get docStepWhen => 'For which period?';
+
+  @override
+  String get docWhoPrizes =>
+      'Prizes are awarded for a level, a cycle or the school.';
+
+  @override
+  String docWhoSchool(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count classes of the school, across every cycle.',
+      one: 'The only class of the school.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docWhoSchoolTwo(int count) {
+    return 'All $count classes of the school, across both cycles.';
+  }
+
+  @override
+  String get docWhenNote => 'The timeline above follows your choice.';
+
+  @override
+  String get docWhenFiche =>
+      'A summary sheet covers one step: a period or a term.';
+
+  @override
+  String get docWhenEvolution =>
+      'The progress sheet covers every period already open: nothing to choose here.';
+
+  @override
+  String get docScopeSchool => 'Whole school';
+
+  @override
+  String get docScopeCycle => 'A cycle';
+
+  @override
+  String get docScopeLevel => 'A level';
+
+  @override
+  String get docScopeClassroom => 'A class';
+
+  @override
+  String get docScopeStudent => 'A student';
+
+  @override
+  String get docPickStudent => 'Student';
+
+  @override
+  String get docPickStudentHint => 'Choose a student';
+
+  @override
+  String get docNoStudent => 'No student in this class.';
+
+  @override
+  String get docKindBulletins => 'Report cards';
+
+  @override
+  String get docKindBulletinsNote =>
+      'One page per student: marks by subject, total, rank, distinction.';
+
+  @override
+  String get docKindFiche => 'Summary sheet';
+
+  @override
+  String get docKindFicheNote =>
+      'A class’s marks for one step, student by student, subject by subject.';
+
+  @override
+  String get docKindPalmares => 'Honours list';
+
+  @override
+  String get docKindPalmaresNote =>
+      'The proclamation list, by distinction, one page per class.';
+
+  @override
+  String get docKindCotes => 'Mark sheet';
+
+  @override
+  String get docKindCotesNote =>
+      'The official grid of marks, total and percentage.';
+
+  @override
+  String get docKindClassement => 'Ranking';
+
+  @override
+  String get docKindClassementNote =>
+      'Rank, average and distinction of every student.';
+
+  @override
+  String get docKindEvolution => 'Progress sheets';
+
+  @override
+  String get docKindEvolutionNote =>
+      'One page per student: percentages period by period.';
+
+  @override
+  String get docKindPrix => 'Prizes';
+
+  @override
+  String get docKindPrixNote =>
+      'Excellence and subject prizes, for a level, a cycle or the school.';
+
+  @override
+  String get docPreview => 'Preview';
+
+  @override
+  String get docYearCurrent => 'current year';
+
+  @override
+  String get docYear => 'year';
+
+  @override
+  String docUnitClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'classes',
+      one: 'class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docUnitStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'students',
+      one: 'student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docUnitPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pages',
+      one: 'page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docFinal => 'Final';
+
+  @override
+  String get docFinalNote => 'Ranks are frozen: official document.';
+
+  @override
+  String get docProvisional => 'Provisional';
+
+  @override
+  String docProvisionalSome(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes of $total provisional',
+      one: '1 class of $total provisional',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docProvisionalNote => 'Printed with the “Provisoire” watermark.';
+
+  @override
+  String get docClassFinal => 'final';
+
+  @override
+  String docClassExam(String step, int done, int total) {
+    return '$step exam: $done of $total courses';
+  }
+
+  @override
+  String docClassExamAny(int done, int total) {
+    return 'exam: $done of $total courses';
+  }
+
+  @override
+  String docClassOpen(String step) {
+    return '$step not closed yet';
+  }
+
+  @override
+  String get docClassAhead => 'steps still ahead';
+
+  @override
+  String get docClassToSeal => 'marks closed, to be sealed';
+
+  @override
+  String docIgnored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count classes are left out: other schedule, no course or no student.',
+      one: '1 class is left out: other schedule, no course or no student.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docOrder => 'Student order';
+
+  @override
+  String get docOrderRank => 'By rank';
+
+  @override
+  String get docOrderAlpha => 'Alphabetical';
+
+  @override
+  String get docFile => 'File';
+
+  @override
+  String get docFileSingle => 'A single file';
+
+  @override
+  String get docFilePerClass => 'One per class';
+
+  @override
+  String docGenerate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Generate $count pages',
+      one: 'Generate the document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docGenerateAny => 'Generate the document';
+
+  @override
+  String docAlready(String date) {
+    return 'Already generated on $date';
+  }
+
+  @override
+  String get docReopen => 'Reopen the document';
+
+  @override
+  String get docRunning => 'Generating…';
+
+  @override
+  String docRunningCount(int done, int total) {
+    return '$done / $total classes';
+  }
+
+  @override
+  String docRunningOther(String document) {
+    return 'A generation is already running in the school: $document. Yours can start afterwards.';
+  }
+
+  @override
+  String get docRunningLost =>
+      'Connection lost: the generation continues on the server.';
+
+  @override
+  String get docDone => 'Ready · added to generated documents';
+
+  @override
+  String get docDoneAlready => 'This final document already existed.';
+
+  @override
+  String docSee(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'View the $count pages',
+      one: 'View the page',
+      zero: 'View the document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docSeeHistory => 'View history';
+
+  @override
+  String get docRetry => 'Try again';
+
+  @override
+  String get docErrorOffline =>
+      'No connection: documents are generated online.';
+
+  @override
+  String get docErrorForbidden => 'Your account cannot print this document.';
+
+  @override
+  String get docErrorBusy =>
+      'Another generation is running in the school. Try again once it is done.';
+
+  @override
+  String get docErrorNoStudent => 'No student to print for this choice.';
+
+  @override
+  String get docErrorNotStarted => 'This step has not started yet.';
+
+  @override
+  String get docErrorNotOffered =>
+      'This choice is not available for this document. Change the period or the scope.';
+
+  @override
+  String get docErrorNotFound =>
+      'This choice no longer exists. Change the class or the student.';
+
+  @override
+  String get docErrorInterrupted =>
+      'The generation was interrupted. Start it again.';
+
+  @override
+  String get docErrorExpired =>
+      'This file is no longer kept: a provisional document is kept for 24 hours. Regenerate it.';
+
+  @override
+  String get docErrorOpenBusy =>
+      'The server is preparing another document. Try again in a moment.';
+
+  @override
+  String get docErrorAny => 'The document could not be prepared. Try again.';
+
+  @override
+  String get docFilterAll => 'All documents';
+
+  @override
+  String docFilterOutdated(int count) {
+    return 'To regenerate ($count)';
+  }
+
+  @override
+  String get docFilterLabel => 'Filter by document';
+
+  @override
+  String get docSearch => 'Class, level, period…';
+
+  @override
+  String get docOutdated => 'To regenerate';
+
+  @override
+  String get docFailed => 'Failed';
+
+  @override
+  String get docInProgress => 'In progress';
+
+  @override
+  String docRowSize(int classes, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 class',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '1 page',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String docRowSheet(int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 class',
+    );
+    return '$_temp0 · Excel';
+  }
+
+  @override
+  String get docYou => 'You';
+
+  @override
+  String docOpenDetail(String document) {
+    return 'View details of $document';
+  }
+
+  @override
+  String get docHistoryEmpty => 'No document matches.';
+
+  @override
+  String get docHistoryNone => 'No document generated this year.';
+
+  @override
+  String get docClearFilters => 'Clear filters';
+
+  @override
+  String get docShowMore => 'Show more';
+
+  @override
+  String docDetailEyebrow(String date) {
+    return 'Generated document · $date';
+  }
+
+  @override
+  String get docDetailClasses => 'Classes';
+
+  @override
+  String get docDetailStudents => 'Students';
+
+  @override
+  String get docDetailPages => 'Pages';
+
+  @override
+  String get docDetailStatus => 'Status';
+
+  @override
+  String get docDetailBy => 'Generated by';
+
+  @override
+  String docDetailByValue(String author, String date) {
+    return '$author, on $date';
+  }
+
+  @override
+  String get docDetailContent => 'Content';
+
+  @override
+  String get docDetailFrom => 'From';
+
+  @override
+  String get docDetailFromHere => 'Documents';
+
+  @override
+  String get docDetailFromScreen => 'Another results screen';
+
+  @override
+  String get docDetailPart => 'Part';
+
+  @override
+  String get docDetailReplaced => 'Redone since';
+
+  @override
+  String get docProvisionalMark => 'Provisional · watermarked';
+
+  @override
+  String get docOutdatedNote =>
+      'The period was closed, or its results changed, since this generation. Regenerate this document to get the current version.';
+
+  @override
+  String get docExpiredNote =>
+      'The file is no longer kept: a provisional document is kept for 24 hours.';
+
+  @override
+  String get docScreenNote =>
+      'Printed from another screen: its file is not kept here.';
+
+  @override
+  String get docRegenerate => 'Regenerate';
+
+  @override
+  String get docOpenOrigin => 'Open the original screen';
+
+  @override
+  String get docFilesTitle => 'One file per class';
+
+  @override
+  String docFilesPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docNothingTitle => 'Nothing to print yet';
+
+  @override
+  String get docNothingNote =>
+      'Documents will be available once the first period has started.';
+
+  @override
+  String get docForbidden =>
+      'Your account cannot view result documents. Contact the management if you need them.';
 }

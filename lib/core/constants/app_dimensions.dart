@@ -3461,4 +3461,46 @@ class AppDimensions {
   static const double buPreviewCourse = 160.0;
   static const double buSealDialog = 580.0;
   static const double buNavButton = 38.0;
+
+  // ── Résultats ▸ Documents v2 ──────────────────────────────────────────────
+  static const double docCardRadius = 22.0;
+  static const double docStepPad = 20.0;
+  static const double docStepBadge = 30.0;
+  static const double docKindRadius = 16.0;
+  static const double docKindIconBox = 34.0;
+  static const double docKindCheck = 20.0;
+  static const double docCellGap = 10.0;
+  static const double docSuggestionIcon = 40.0;
+  static const double docSuggestionHeight = 68.0;
+  static const double docScopeRow = 36.0;
+  static const double docSelectCycle = 190.0;
+  static const double docSelectLevel = 200.0;
+  static const double docSelectClassroom = 150.0;
+  static const double docPeriodHeight = 36.0;
+  static const double docPeriodTerm = 160.0;
+  static const double docPeriodTermCompact = 130.0;
+  static const double docPeriodCell = 64.0;
+  static const double docPreviewWidth = 358.0;
+  static const double docPreviewTile = 62.0;
+  static const double docStateBox = 30.0;
+  static const double docStateDetailMax = 220.0;
+  static const double docStateClass = 50.0;
+  static const double docCtaHeight = 50.0;
+  static const double docCtaRadius = 14.0;
+  static const double docCtaLift = 2.0;
+  static const double docCtaPressed = 0.98;
+  static const double docProgressBar = 10.0;
+  static const double docProgressStripe = 14.0;
+  static const double docRowIcon = 40.0;
+  static const double docRowHeight = 65.0;
+  static const double docRowEye = 36.0;
+  static const double docRowDate = 150.0;
+  static const double docRowPill = 120.0;
+  static const double docFilterWidth = 220.0;
+  static const double docSearchWidth = 260.0;
+  static const double docDetailWidth = 560.0;
+  static const double docDetailIcon = 52.0;
+  static const double docDetailLabel = 84.0;
+  static const double docFlightSize = 40.0;
+  static const double docStickyTop = 13.0;
 }

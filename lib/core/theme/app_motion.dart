@@ -270,4 +270,10 @@ class AppMotion {
 
   /// « Enregistrement… » reste lisible avant le tampon « Versement annulé ».
   static const Duration finReceiptSaving = Duration(milliseconds: 500);
+
+  /// Documents v2 (§6.2, M4) : la rayure de la barre, l'envol vers l'onglet
+  /// et la ligne qui flashe.
+  static const Duration docStripe = Duration(milliseconds: 600);
+  static const Duration docFlight = Duration(milliseconds: 900);
+  static const Duration docRowFlash = Duration(milliseconds: 2400);
 }

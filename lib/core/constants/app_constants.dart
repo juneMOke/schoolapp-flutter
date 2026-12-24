@@ -693,6 +693,24 @@ class AppConstants {
   static const String bulletinsClasseProvisoirePdfEndpoint =
       '/api/v1/academics/bulletins/classe-provisoire.pdf';
 
+  /// Résultats ▸ Documents : l'historique (GET) et la génération (POST), son
+  /// aperçu, son suivi et ses fichiers.
+  static const String resultDocumentsEndpoint = '/api/v1/academics/documents';
+  static const String resultDocumentsPreviewEndpoint =
+      '/api/v1/academics/documents/apercu';
+  static const String resultDocumentEndpoint =
+      '/api/v1/academics/documents/{id}';
+  static const String resultDocumentFileEndpoint =
+      '/api/v1/academics/documents/{id}/fichiers/{rang}.pdf';
+
+  /// Les lignes d'historique lues à la fois.
+  static const int resultDocumentsPageSize = 20;
+
+  /// Pause après la dernière frappe de la recherche avant de relire la liste.
+  static const Duration resultDocumentsSearchDebounce = Duration(
+    milliseconds: 350,
+  );
+
   /// Au plus 100 bulletins par lot (remise, sélection imprimée).
   static const int bulletinsBatchMax = 100;
 
