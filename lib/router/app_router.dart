@@ -43,7 +43,7 @@ import 'package:school_app_flutter/features/enrollment/presentation/pages/enroll
 import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_page.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_dashboard_page.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/pages/expense_overview_page.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_feature_scope.dart';
 import 'package:school_app_flutter/features/expense/queue_v2/presentation/pages/expense_queue_v2_page.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/pages/salaries_page.dart';
@@ -621,7 +621,7 @@ class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutesNames.expenseDashboard,
-          builder: (context, state) => const ExpenseDashboardPage(),
+          builder: (context, state) => const ExpenseOverviewPage(),
         ),
         GoRoute(
           path: AppRoutesNames.expenseRegister,

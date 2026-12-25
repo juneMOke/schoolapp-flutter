@@ -34,9 +34,11 @@ class ExpenseRegisterHandoff extends Equatable {
 class ExpenseRegisterMemory {
   final String? Function() _owner;
   String? _seenOwner;
-  ExpenseRegisterPeriod _period = ExpenseRegisterPeriod.initial;
+  ExpenseRegisterPeriod? _period;
   ExpenseRegisterHandoff? _handoff;
   bool _visaTab = false;
+  bool _cumulative = false;
+  bool _newRequest = false;
   SalariesQuestion _salaries = const SalariesQuestion();
 
   ExpenseRegisterMemory({String? Function()? owner})
@@ -46,9 +48,38 @@ class ExpenseRegisterMemory {
 
   static String? _nobody() => null;
 
-  ExpenseRegisterPeriod get period {
+  ExpenseRegisterPeriod get period => periodOr(ExpenseRegisterPeriod.initial);
+
+  /// La période choisie dans la session, sinon [fallback] : le Registre
+  /// s'ouvre sur le mois, le Tableau de bord sur l'année.
+  ExpenseRegisterPeriod periodOr(ExpenseRegisterPeriod fallback) {
     _followOwner();
-    return _period;
+    return _period ?? fallback;
+  }
+
+  /// La lecture « Cumulé » du Tableau de bord, gardée pendant la session.
+  bool get cumulative {
+    _followOwner();
+    return _cumulative;
+  }
+
+  set cumulative(bool value) {
+    _followOwner();
+    _cumulative = value;
+  }
+
+  /// « Nouvelle demande » depuis le Tableau de bord : le Registre s'ouvre sur
+  /// son formulaire, une seule fois.
+  void askNewRequest() {
+    _followOwner();
+    _newRequest = true;
+  }
+
+  bool takeNewRequest() {
+    _followOwner();
+    final asked = _newRequest;
+    _newRequest = false;
+    return asked;
   }
 
   set period(ExpenseRegisterPeriod value) {
@@ -94,7 +125,9 @@ class ExpenseRegisterMemory {
     final owner = _owner();
     if (owner == _seenOwner) return;
     _seenOwner = owner;
-    _period = ExpenseRegisterPeriod.initial;
+    _period = null;
+    _cumulative = false;
+    _newRequest = false;
     _handoff = null;
     _visaTab = false;
     _salaries = const SalariesQuestion();

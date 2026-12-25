@@ -78,7 +78,14 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
       if (values.values.any((v) => v != null)) _applyLocation(values);
     }
     _text.text = _cubit.state.filter.text;
-    _cubit.load();
+    _open();
+  }
+
+  Future<void> _open() async {
+    final asked = _cubit.takeNewRequest();
+    await _cubit.load();
+    // Les rubriques d'abord : le formulaire les propose.
+    if (asked && mounted) await _actions.create();
   }
 
   @override

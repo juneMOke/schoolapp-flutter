@@ -41544,4 +41544,503 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depSalSettledOne => 'soldé';
+
+  @override
+  String depTdbOver(String year) {
+    return 'Dépenses · année scolaire $year';
+  }
+
+  @override
+  String get depTdbOverPlain => 'Dépenses · tableau de bord';
+
+  @override
+  String get depTdbTitle => 'Argent dépensé';
+
+  @override
+  String get depTdbSubtitle =>
+      'Ce qui est sorti de l\'école, ce qui reste à payer et ce qui attend une décision.';
+
+  @override
+  String depTdbRate(String rate) {
+    return 'Taux du jour $rate';
+  }
+
+  @override
+  String get depTdbTileOut => 'Décaissé';
+
+  @override
+  String depTdbTileOutDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sorties',
+      one: '1 sortie',
+      zero: 'aucune sortie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbOfSalaries(String amount) {
+    return 'dont salaires $amount';
+  }
+
+  @override
+  String get depTdbNoSalaries => 'hors salaires';
+
+  @override
+  String get depTdbTileToPay => 'Approuvé, reste à payer';
+
+  @override
+  String depTdbTileToPayDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dépenses à ce jour',
+      one: '1 dépense à ce jour',
+      zero: 'aucune dépense à ce jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbOldest(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'la plus ancienne depuis $days jours',
+      one: 'la plus ancienne depuis 1 jour',
+      zero: 'la plus ancienne depuis aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depTdbTilePending => 'En attente de décision';
+
+  @override
+  String get depTdbOffTotals => 'hors totaux';
+
+  @override
+  String depTdbTilePendingDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demandes à ce jour',
+      one: '1 demande à ce jour',
+      zero: 'aucune demande à ce jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depTdbTileVisa => 'Déclarations à viser';
+
+  @override
+  String depTdbTileVisaDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count déclarations de la caisse',
+      one: '1 déclaration de la caisse',
+      zero: 'aucune déclaration de la caisse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbFlagged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count signalées',
+      one: '1 signalée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depTdbTodo => 'À traiter';
+
+  @override
+  String get depTdbTodoHint =>
+      'Ce qui attend un geste : une décision, un paiement, une vérification.';
+
+  @override
+  String get depTdbTodoNone =>
+      'Rien n\'attend : les demandes sont tranchées et les dépenses approuvées sont payées.';
+
+  @override
+  String depTdbPendingLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demandes en attente depuis 7 jours ou plus',
+      one: '1 demande en attente depuis 7 jours ou plus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbPendingLateBody(int days, String amounts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+    );
+    return 'La plus ancienne attend depuis $_temp0 · $amounts.';
+  }
+
+  @override
+  String depTdbToVisa(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count déclarations de la caisse à viser',
+      one: '1 déclaration de la caisse à viser',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbToVisaBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+      zero: 'ce jour',
+    );
+    return 'Déjà payées, en attente du visa de la direction · la plus ancienne date de $_temp0.';
+  }
+
+  @override
+  String depTdbFlaggedPoint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count déclarations signalées par la direction',
+      one: '1 déclaration signalée par la direction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbFlaggedBody(String amounts) {
+    return 'Déjà payées par la caisse : $amounts.';
+  }
+
+  @override
+  String depTdbApprovedLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dépenses approuvées non payées depuis 7 jours ou plus',
+      one: '1 dépense approuvée non payée depuis 7 jours ou plus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbApprovedLateBody(String amounts) {
+    return 'Le fournisseur attend son argent : $amounts.';
+  }
+
+  @override
+  String depTdbSalariesDue(String amounts) {
+    return 'Salaires : $amounts restent à verser';
+  }
+
+  @override
+  String depTdbSalariesDueBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count agents pas encore soldés.',
+      one: '1 agent pas encore soldé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbNoFunds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paiements malgré un solde insuffisant',
+      one: '1 paiement malgré un solde insuffisant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depTdbNoFundsBody =>
+      'La source est passée sous zéro : vérifiez le comptage et l\'apport prévu.';
+
+  @override
+  String depTdbSelfApproved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dépenses auto-approuvées par la direction',
+      one: '1 dépense auto-approuvée par la direction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbSelfApprovedBody(String amounts) {
+    return 'Demandées et approuvées par la même personne : $amounts.';
+  }
+
+  @override
+  String depTdbMisc(int percent, String currency) {
+    return '« Divers » pèse $percent % des dépenses $currency';
+  }
+
+  @override
+  String depTdbMiscBody(String amounts) {
+    return 'Au-delà de 15 %, on ne sait plus où part l\'argent : reclassez ces $amounts.';
+  }
+
+  @override
+  String depTdbUnusual(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count montants inhabituels sur la période',
+      one: '1 montant inhabituel sur la période',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbUnusualBody(String amounts) {
+    return 'Plus de trois fois la dépense habituelle du poste : $amounts.';
+  }
+
+  @override
+  String get depTdbActToVisa => 'À viser';
+
+  @override
+  String get depTdbActSee => 'Voir';
+
+  @override
+  String get depTdbActReclass => 'Reclasser';
+
+  @override
+  String get depTdbActCheck => 'Vérifier';
+
+  @override
+  String get depTdbEvolution => 'Évolution des dépenses';
+
+  @override
+  String get depTdbEvolutionYear =>
+      'Mois par mois · décaissé, engagé par-dessus, année précédente en pointillé';
+
+  @override
+  String get depTdbEvolutionDays =>
+      'Jour par jour · décaissé, engagé par-dessus';
+
+  @override
+  String get depTdbEvolutionWeeks =>
+      'Par tranches de sept jours · décaissé, engagé par-dessus';
+
+  @override
+  String get depTdbEvolutionCumul =>
+      'Frais de fonctionnement cumulés, contre l\'année précédente · écart calculé à date égale';
+
+  @override
+  String get depTdbMonthly => 'Par mois';
+
+  @override
+  String get depTdbCumul => 'Cumulé';
+
+  @override
+  String get depTdbInCdf => 'En francs';
+
+  @override
+  String get depTdbInUsd => 'En dollars';
+
+  @override
+  String depTdbInOther(String currency) {
+    return 'En $currency';
+  }
+
+  @override
+  String get depTdbOut => 'décaissé';
+
+  @override
+  String get depTdbRunning => 'fonctionnement';
+
+  @override
+  String depTdbVsYear(String year) {
+    return 'vs $year à la même date';
+  }
+
+  @override
+  String get depTdbVsPeriod => 'vs période précédente';
+
+  @override
+  String get depTdbNothingToCompare => 'rien à comparer';
+
+  @override
+  String depTdbLegendCommitted(String amount) {
+    return 'Engagé $amount';
+  }
+
+  @override
+  String get depTdbPrevious => 'année précédente';
+
+  @override
+  String depTdbTipOut(String amount) {
+    return 'Décaissé $amount';
+  }
+
+  @override
+  String get depTdbTipNone => 'Aucune dépense';
+
+  @override
+  String get depTdbTipFuture => 'Mois à venir';
+
+  @override
+  String depTdbTipPrevious(String year, String amount) {
+    return '$year : $amount';
+  }
+
+  @override
+  String get depTdbTipOpen => 'Toucher pour voir les sorties';
+
+  @override
+  String get depTdbNote =>
+      'Le décaissé est compté au jour du paiement, pas à la journée de caisse : un paiement du dimanche ou après la clôture peut différer d\'un jour des rapports de caisse.';
+
+  @override
+  String get depTdbNotePayroll =>
+      'La paie de l\'année précédente n\'est pas dans l\'historique : la comparaison porte sur les frais de fonctionnement seuls.';
+
+  @override
+  String depTdbFamilies(String currency) {
+    return 'Par famille · $currency';
+  }
+
+  @override
+  String get depTdbFamiliesHint =>
+      'Familles de charges SYSCOHADA · ouvrez une famille pour ses rubriques, touchez une rubrique pour l\'ouvrir';
+
+  @override
+  String get depTdbFamiliesHintSalaries =>
+      'Familles de charges SYSCOHADA, salaires compris · ouvrez une famille pour ses rubriques, touchez une rubrique pour l\'ouvrir';
+
+  @override
+  String depTdbAccounts(String accounts) {
+    return 'comptes $accounts';
+  }
+
+  @override
+  String depTdbFamiliesNone(String currency) {
+    return 'Rien de décaissé $currency sur la période.';
+  }
+
+  @override
+  String depTdbMiscBadge(int percent) {
+    return 'Divers $percent %';
+  }
+
+  @override
+  String depTdbPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get depTdbSources => 'Par source de fonds';
+
+  @override
+  String get depTdbSourcesHint =>
+      'D\'où l\'argent est sorti : la caisse, la banque ou le compte mobile money';
+
+  @override
+  String get depTdbSourceDistinct => 'compte distinct de la caisse';
+
+  @override
+  String get depTdbMarks => 'Repères';
+
+  @override
+  String get depTdbMarksHint => 'Pour situer la période en un coup d\'œil';
+
+  @override
+  String get depTdbByDeclaration => 'Par déclaration';
+
+  @override
+  String get depTdbByValidation => 'Par validation';
+
+  @override
+  String depTdbCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dépenses',
+      one: '1 dépense',
+      zero: '0 dépense',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depTdbVisaed => 'Déclarations visées sur la période';
+
+  @override
+  String get depTdbRequestDelay =>
+      'Délai moyen entre la demande et la décision';
+
+  @override
+  String get depTdbPaymentDelay =>
+      'Délai moyen entre l\'approbation et le paiement';
+
+  @override
+  String get depTdbSameDay => 'le jour même';
+
+  @override
+  String depTdbDelayDays(String value, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'jours',
+      one: 'jour',
+      zero: 'jour',
+    );
+    return '$value $_temp0';
+  }
+
+  @override
+  String get depTdbSalaries => 'Salaires';
+
+  @override
+  String depTdbOthers(String currency) {
+    return 'Autres dépenses $currency';
+  }
+
+  @override
+  String get depTdbEmpty => 'Aucune dépense enregistrée';
+
+  @override
+  String get depTdbEmptyHint =>
+      'Ni frais de fonctionnement, ni salaires versés pour l\'instant. Les sorties apparaîtront ici dès le premier paiement.';
+
+  @override
+  String get depTdbNewRequest => 'Nouvelle demande';
+
+  @override
+  String get depTdbLoading => 'Chargement du tableau de bord des dépenses';
+
+  @override
+  String depTdbOffline(String date) {
+    return 'Hors ligne : chiffres calculés le $date. Rien de plus récent n\'y est ajouté.';
+  }
+
+  @override
+  String depTdbKept(String date) {
+    return 'Actualisation impossible : chiffres calculés le $date.';
+  }
 }

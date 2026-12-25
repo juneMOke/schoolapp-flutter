@@ -3636,4 +3636,20 @@ class AppDimensions {
   static const double depOrderDialogWidth = 780.0;
   static const double depAgentDialogWidth = 620.0;
   static const double depFlowDialogWidth = 520.0;
+
+  // Dépenses ▸ Tableau de bord v2.
+  static const double depTdbChartHeight = 190.0;
+  static const double depTdbAxisWidth = 44.0;
+  static const double depTdbChartHeadroom = 22.0;
+  static const double depTdbLabelRow = 26.0;
+  static const double depTdbBarFill = 0.56;
+  static const double depTdbGhostFill = 0.78;
+  static const double depTdbBarRadius = 3.0;
+  static const double depTdbValueLabelMin = 34.0;
+  static const double depTdbTooltipWidth = 214.0;
+  static const double depTdbLine = 2.5;
+  static const double depTdbDot = 4.0;
+  static const double depTdbShareBar = 7.0;
+  static const double depTdbSplitBar = 10.0;
+  static const double depTdbSkeletonPanel = 220.0;
 }

@@ -1573,6 +1573,11 @@ class AppConstants {
   static const String expenseDashboardEndpoint =
       '/api/v1/expense-stats/dashboard';
 
+  /// Dépenses ▸ Tableau de bord v2 : salaires compris, points à traiter,
+  /// familles et sources. En ligne, sous `expense.read`.
+  static const String expenseOverviewEndpoint =
+      '/api/v1/expense-stats/overview';
+
   /// Déclarer une dépense, photo du bon comprise (multipart `declaration` +
   /// `voucher`, v3).
   static const String syncExpenseDeclarationsEndpoint =

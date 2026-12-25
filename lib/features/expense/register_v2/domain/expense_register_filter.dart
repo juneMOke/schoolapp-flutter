@@ -32,11 +32,16 @@ class ExpenseRegisterFilter extends Equatable {
   final ExpenseVisaFilter? visa;
   final String text;
 
+  /// La caisse, la banque ou le compte mobile money : posée seulement par un
+  /// renvoi du Tableau de bord.
+  final ExpenseFundingSource? source;
+
   const ExpenseRegisterFilter({
     this.typeIds = const {},
     this.status,
     this.visa,
     this.text = '',
+    this.source,
   });
 
   static const none = ExpenseRegisterFilter();
@@ -44,13 +49,18 @@ class ExpenseRegisterFilter extends Equatable {
   bool get hasText => text.trim().isNotEmpty;
 
   bool get isActive =>
-      typeIds.isNotEmpty || status != null || visa != null || hasText;
+      typeIds.isNotEmpty ||
+      status != null ||
+      visa != null ||
+      source != null ||
+      hasText;
 
   ExpenseRegisterFilter withTypes(Set<String> value) => ExpenseRegisterFilter(
     typeIds: value,
     status: status,
     visa: visa,
     text: text,
+    source: source,
   );
 
   ExpenseRegisterFilter toggleType(String id) => withTypes(
@@ -68,6 +78,7 @@ class ExpenseRegisterFilter extends Equatable {
         status: value,
         visa: visa,
         text: text,
+        source: source,
       );
 
   ExpenseRegisterFilter withVisa(ExpenseVisaFilter? value) =>
@@ -76,13 +87,22 @@ class ExpenseRegisterFilter extends Equatable {
         status: status,
         visa: value,
         text: text,
+        source: source,
       );
+
+  ExpenseRegisterFilter withoutSource() => ExpenseRegisterFilter(
+    typeIds: typeIds,
+    status: status,
+    visa: visa,
+    text: text,
+  );
 
   ExpenseRegisterFilter withText(String value) => ExpenseRegisterFilter(
     typeIds: typeIds,
     status: status,
     visa: visa,
     text: value,
+    source: source,
   );
 
   /// La tuile qui correspond exactement au statut et au visa choisis (R2).
@@ -102,6 +122,7 @@ class ExpenseRegisterFilter extends Equatable {
     return ExpenseRegisterFilter(
       typeIds: typeIds,
       text: text,
+      source: source,
       status: off
           ? null
           : switch (tile) {
@@ -127,6 +148,7 @@ class ExpenseRegisterFilter extends Equatable {
     final outside = expense.isWithdrawn || expense.isDeclarationToRegularize;
     if (status != null && (outside || expense.status != status)) return false;
     if (visa != null && (outside || !visa!.matches(expense))) return false;
+    if (source != null && expense.fundingSource != source) return false;
     if (!hasText) return true;
     return SearchNormalizationHelper.contains(
       [
@@ -144,5 +166,5 @@ class ExpenseRegisterFilter extends Equatable {
   }
 
   @override
-  List<Object?> get props => [typeIds, status, visa, text];
+  List<Object?> get props => [typeIds, status, visa, text, source];
 }

@@ -39,6 +39,12 @@ class ExpenseTileFace extends StatefulWidget {
   final String label;
   final List<ExpenseTileFigure> figures;
   final String detail;
+
+  /// Une réserve sur le chiffre : « hors totaux ».
+  final String? tag;
+
+  /// Ce qui alarme, à la suite du détail : « 7 signalées ».
+  final String? alert;
   final bool active;
   final VoidCallback? onTap;
 
@@ -49,6 +55,8 @@ class ExpenseTileFace extends StatefulWidget {
     required this.label,
     required this.figures,
     required this.detail,
+    this.tag,
+    this.alert,
     this.active = false,
     this.onTap,
   });
@@ -124,11 +132,35 @@ class _ExpenseTileFaceState extends State<ExpenseTileFace> {
                     ),
                     const SizedBox(width: AppSpacing.tight),
                     Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: muted.copyWith(color: AppColors.kubaBannerOn),
+                      child: Wrap(
+                        spacing: AppSpacing.tight,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            label,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: muted.copyWith(
+                              color: AppColors.kubaBannerOn,
+                            ),
+                          ),
+                          if (widget.tag case final tag?)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.tight,
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: AppRadius.brPill,
+                                border: Border.all(color: edge),
+                              ),
+                              child: Text(
+                                tag,
+                                style: AppTypography.labelSmall.copyWith(
+                                  color: edge,
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                     if (widget.active || widget.onTap != null)
@@ -165,7 +197,22 @@ class _ExpenseTileFaceState extends State<ExpenseTileFace> {
                     ),
                   ),
                 const SizedBox(height: AppSpacing.xs),
-                Text(widget.detail, style: muted),
+                Text.rich(
+                  TextSpan(
+                    text: widget.detail,
+                    children: [
+                      if (widget.alert case final alert?)
+                        TextSpan(
+                          text: ' · $alert',
+                          style: const TextStyle(
+                            color: AppColors.depTilePending,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                    ],
+                  ),
+                  style: muted,
+                ),
               ],
             ),
           ),
@@ -185,7 +232,7 @@ class _ExpenseTileFaceState extends State<ExpenseTileFace> {
             [
               for (final figure in widget.figures) figure.format(figure.value),
             ].join(' + '),
-            widget.detail,
+            [widget.detail, ?widget.tag, ?widget.alert].join(' · '),
           ),
           child: ExcludeSemantics(child: face),
         ),

@@ -86,6 +86,9 @@ class ExpenseRegisterV2Cubit extends Cubit<ExpenseRegisterV2State>
     ),
   );
 
+  /// « Nouvelle demande » demandée depuis le Tableau de bord, une fois.
+  bool takeNewRequest() => _memory.takeNewRequest();
+
   /// Choisir une période retire la pastille du renvoi (I1) ; « toutes dates »
   /// n'est pas retenue : elle n'appartient qu'au renvoi.
   void setPeriod(ExpenseRegisterPeriod period) {

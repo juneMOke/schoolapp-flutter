@@ -59,6 +59,11 @@ class ExpenseFilterChips extends StatelessWidget {
             ExpenseRegisterLabels.visa(l10n, visa),
             () => onFilter(filter.withVisa(null)),
           ),
+        if (filter.source case final source?)
+          chip(
+            expenseFundingLabel(l10n, source),
+            () => onFilter(filter.withoutSource()),
+          ),
         TextButton.icon(
           onPressed: onClearAll,
           style: TextButton.styleFrom(foregroundColor: AppColors.bleuArdoise),

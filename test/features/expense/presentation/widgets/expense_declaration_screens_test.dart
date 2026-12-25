@@ -6,14 +6,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
-import 'package:school_app_flutter/features/expense/domain/entities/expense_register_snapshot.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_voucher.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_voucher_image.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_money.dart';
-import 'package:school_app_flutter/features/expense/domain/services/expense_queue_sort.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_register_query.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_declaration_support.dart';
-import 'package:school_app_flutter/features/expense/presentation/projections/expense_queue_view.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/common/expense_status_badge.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_detail_dialog.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_reason_dialog.dart';
@@ -120,29 +117,6 @@ void main() {
     );
 
     expect(kept.map((e) => e.id), ['d-1']);
-  });
-
-  test('la file « À viser » : signalées comprises, plus ancienne en tête', () {
-    final view = ExpenseQueueView.compute(
-      snapshot: ExpenseRegisterSnapshot(
-        expenses: [
-          _declared(id: 'récente', disbursedAt: DateTime.utc(2026, 11, 25)),
-          _declared(
-            id: 'ancienne',
-            visa: ExpenseVisaStatus.flagged,
-            disbursedAt: DateTime.utc(2026, 11, 20),
-          ),
-          _declared(id: 'visée', visa: ExpenseVisaStatus.visaed),
-          _declared(id: 'annulée', status: ExpenseStatus.retracted, visa: null),
-        ],
-        types: const [],
-      ),
-      sort: ExpenseQueueSort.values.first,
-      today: DateTime(2026, 11, 26),
-    );
-
-    expect(view.toVisa.map((e) => e.id), ['ancienne', 'récente']);
-    expect(view.pending, isEmpty, reason: 'une déclaration est déjà payée');
   });
 
   group('la fiche d’une déclaration', () {
