@@ -88,7 +88,10 @@ class ResultsDashboardApi {
     final response = await _dio.post<Object?>(
       AppConstants.resultsDashboardReopenEndpoint,
       data: body,
-      options: Options(extra: _extras),
+      options: Options(
+        extra: _extras,
+        receiveTimeout: AppConstants.resultsReopenTimeout,
+      ),
     );
     return response.data;
   }

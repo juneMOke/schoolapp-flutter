@@ -212,5 +212,59 @@ void main() {
       expect(cubit.state.reopenFailure, ResultsReopenFailure.published);
       expect(cubit.state.board, isNotNull);
     });
+
+    group('réponse perdue', () {
+      late _Repo repo;
+      setUp(() {
+        repo = _Repo();
+        when(
+          () => repo.reopen(
+            academicYearId: any(named: 'academicYearId'),
+            cibleKey: any(named: 'cibleKey'),
+            motif: any(named: 'motif'),
+            gesteId: any(named: 'gesteId'),
+          ),
+        ).thenAnswer((_) async => const Left(NetworkFailure('coupé')));
+      });
+
+      Future<bool> reopen(ResultsClosureCubit cubit, String key) =>
+          cubit.reopen(
+            cibleKey: key,
+            code: 'P4',
+            motif: 'Erreur de saisie',
+            gesteId: 'g-3',
+          );
+
+      test('le serveur a rouvert quand même : c\'est fait', () async {
+        when(
+          () => repo.closureBoard('ay-1'),
+        ).thenAnswer((_) async => Right(closureBoard()));
+        final cubit = ResultsClosureCubit(repo);
+        await cubit.load('ay-1');
+        when(
+          () => repo.closureBoard('ay-1'),
+        ).thenAnswer((_) async => const Right(ResultsClosureBoard()));
+
+        expect(await reopen(cubit, 'TRIMESTER:SOUS_PERIODE:4'), isTrue);
+        expect(cubit.state.reopen, ResultsReopenStatus.done);
+        expect(cubit.state.board, const ResultsClosureBoard());
+      });
+
+      test('toujours close : l\'échec se dit, la page reste', () async {
+        when(
+          () => repo.closureBoard('ay-1'),
+        ).thenAnswer((_) async => Right(closureBoard()));
+        final cubit = ResultsClosureCubit(repo);
+        await cubit.load('ay-1');
+        final key = cubit.state.board!.lignes
+            .firstWhere((l) => l.rouvrable != null)
+            .rouvrable!
+            .cibleKey;
+
+        expect(await reopen(cubit, key), isFalse);
+        expect(cubit.state.reopenFailure, ResultsReopenFailure.network);
+        expect(cubit.state.board, isNotNull);
+      });
+    });
   });
 }

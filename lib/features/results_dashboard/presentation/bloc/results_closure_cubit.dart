@@ -140,6 +140,14 @@ class ResultsClosureCubit extends Cubit<ResultsClosureState> {
       gesteId: gesteId,
     );
     if (isClosed) return false;
+    if (result.fold(
+      (f) => reopenFailureOf(f) == ResultsReopenFailure.network,
+      (_) => false,
+    )) {
+      final done = await _reopenedAnyway(year, cibleKey, code);
+      if (isClosed) return false;
+      if (done) return true;
+    }
     return result.fold(
       (failure) {
         emit(
@@ -162,6 +170,31 @@ class ResultsClosureCubit extends Cubit<ResultsClosureState> {
         return true;
       },
     );
+  }
+
+  /// La réponse s'est perdue, mais le serveur a pu rouvrir : son état le dit.
+  /// Sans quoi l'écran garderait close une cible qui ne l'est plus.
+  Future<bool> _reopenedAnyway(
+    String year,
+    String cibleKey,
+    String code,
+  ) async {
+    final reread = await _repository.closureBoard(year);
+    if (isClosed) return false;
+    return reread.fold((_) => false, (board) {
+      if (board.lignes.any((l) => l.rouvrable?.cibleKey == cibleKey)) {
+        return false;
+      }
+      emit(
+        state.copyWith(
+          status: ResultsClosureStatus.success,
+          board: board,
+          reopen: ResultsReopenStatus.done,
+          reopenedCode: code,
+        ),
+      );
+      return true;
+    });
   }
 
   /// Déclare un cours « sans examen », puis relit la préparation. Rend l'échec,

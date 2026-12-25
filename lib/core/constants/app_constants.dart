@@ -800,6 +800,11 @@ class AppConstants {
 
   /// Le motif d'une réouverture : 5 caractères au moins après trim.
   static const int resultsDashboardReopenMotifMin = 5;
+
+  /// Rouvrir une cible défait les bulletins de toute l'école, en une seule
+  /// transaction : 15 s mesurées pour 19 classes sur un poste de
+  /// développement, au-delà des 12 s de l'application.
+  static const Duration resultsReopenTimeout = Duration(seconds: 60);
   static const int resultsDashboardReopenMotifMax = 500;
 
   // ─── Schedule (emploi du temps) ────────────────────────────────────────────
