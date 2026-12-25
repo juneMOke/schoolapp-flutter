@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_resize.dart';
 import 'package:school_app_flutter/core/components/results/banner/results_banner_controls.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -133,12 +134,8 @@ class _ResultsClassScopeState extends State<ResultsClassScope> {
           open: _open,
           onTap: () => setState(() => _open = !_open),
         ),
-        AnimatedSize(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : AppMotion.layout,
-          curve: AppMotion.outCurve,
-          alignment: Alignment.topCenter,
+        EtResize(
+          duration: AppMotion.layout,
           child: _open
               ? Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.sm),

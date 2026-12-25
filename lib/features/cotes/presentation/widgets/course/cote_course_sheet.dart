@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_resize.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/components/results/results_segmented.dart';
 import 'package:school_app_flutter/core/components/results/results_sticky.dart';
@@ -65,10 +66,8 @@ class CoteCourseSheet extends StatelessWidget {
     ),
   );
 
-  Widget _complete() => AnimatedSize(
+  Widget _complete() => EtResize(
     duration: AppMotion.layout,
-    curve: AppMotion.outCurve,
-    alignment: Alignment.topCenter,
     child: data.complete && !data.locked
         ? Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),

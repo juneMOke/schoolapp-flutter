@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_resize.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
-import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -33,11 +33,8 @@ class BulletinsSelectionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final motion = resultsMotion(context);
-    return AnimatedSize(
-      duration: motion ? AppMotion.selectionBar : Duration.zero,
-      curve: AppMotion.outCurve,
-      alignment: Alignment.topCenter,
+    return EtResize(
+      duration: AppMotion.selectionBar,
       child: count == 0
           ? const SizedBox(width: double.infinity)
           : EtRiseIn(child: _bar(context)),
