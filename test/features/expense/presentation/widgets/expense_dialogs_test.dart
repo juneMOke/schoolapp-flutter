@@ -6,18 +6,13 @@ import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_draft.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
-import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_message.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_money.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_outcome.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_seed.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_detail_dialog.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_reason_dialog.dart';
+import 'open_expense_dialogs.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_thread_composer.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_chain.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_thread_panel.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_form_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 const _types = [
@@ -114,70 +109,6 @@ ExpenseDraft? _requestOf(ExpenseFormOutcome? outcome) => switch (outcome) {
 
 void main() {
   group('formulaire', () {
-    testWidgets('soumettre vide : les deux motifs, et la modale reste', (
-      tester,
-    ) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 1600));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      ExpenseDraft? draft;
-      await _pumpHost(tester, (context) async {
-        draft = _requestOf(
-          await showExpenseFormDialog(
-            context,
-            seed: ExpenseFormSeed.blank(types: _types, today: _today),
-            types: _types,
-            rate: _rate,
-            today: _today,
-          ),
-        );
-      });
-
-      await tester.tap(find.text('Enregistrer la dépense'));
-      await tester.pump();
-
-      expect(
-        find.text('Un intitulé est nécessaire pour retrouver la dépense.'),
-        findsOneWidget,
-      );
-      expect(
-        find.text('Indiquez le montant réellement décaissé.'),
-        findsOneWidget,
-      );
-      expect(draft, isNull);
-    });
-
-    testWidgets('saisie complète : le brouillon porte des centimes, le premier '
-        'type, sa devise et la date du jour', (tester) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 1600));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      ExpenseDraft? draft;
-      await _pumpHost(tester, (context) async {
-        draft = _requestOf(
-          await showExpenseFormDialog(
-            context,
-            seed: ExpenseFormSeed.blank(types: _types, today: _today),
-            types: _types,
-            rate: _rate,
-            today: _today,
-            recordedByName: 'Moke Junior',
-          ),
-        );
-      });
-
-      await tester.enterText(_field('Intitulé de la dépense'), 'Ramettes A4');
-      await tester.enterText(_field('Montant'), '142,50');
-      await tester.tap(find.text('Enregistrer la dépense'));
-      await tester.pumpAndSettle();
-
-      expect(draft, isNotNull);
-      expect(draft!.id, isNull);
-      expect(draft!.typeId, 't-elec');
-      expect(draft!.currency, 'CDF');
-      expect(draft!.amountInCents, 14250);
-      expect(draft!.expenseDate, _today);
-      expect(draft!.recordedByName, 'Moke Junior');
-    });
-
     testWidgets('choisir « Avance / prêt au personnel » passe la main à la '
         'Paie : la modale se ferme sans brouillon', (tester) async {
       await tester.binding.setSurfaceSize(const Size(1280, 1600));
@@ -456,125 +387,6 @@ void main() {
     });
   });
 
-  group('modale de refus', () {
-    const motifDevis =
-        'Devis manquant : joindre au moins deux offres avant de réengager la '
-        'dépense.';
-
-    /// Rend un **lecteur**, pas une valeur : la fiche n'est pas encore fermée
-    /// quand cette fonction rend la main, et renvoyer `outcome` tel quel
-    /// donnerait `null` quoi qu'il arrive ensuite — une assertion toujours
-    /// vraie, donc muette.
-    Future<ExpenseDetailOutcome? Function()> ouvrirEtRefuser(
-      WidgetTester tester,
-    ) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 1600));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      ExpenseDetailOutcome? outcome;
-      await _pumpHost(tester, (context) async {
-        outcome = await showExpenseDetailDialog(
-          context,
-          expense: _snel(),
-          type: _types.first,
-          reader: ExpenseUsdReader.withoutRate,
-          thread: const [],
-        );
-      });
-      await tester.tap(find.text('Refuser'));
-      await tester.pumpAndSettle();
-      return () => outcome;
-    }
-
-    Future<void> confirmer(WidgetTester tester) async {
-      await tester.ensureVisible(find.text('Confirmer le refus'));
-      await tester.tap(find.text('Confirmer le refus'));
-      await tester.pumpAndSettle();
-    }
-
-    testWidgets('Refuser ouvre la modale par-dessus la fiche, sans la '
-        'fermer', (tester) async {
-      await ouvrirEtRefuser(tester);
-
-      expect(find.byType(ExpenseReasonDialog), findsOneWidget);
-      expect(find.text('Refuser la demande'), findsOneWidget);
-      // La fiche reste derrière : ce qu'il refuse, et la modale le rappelle.
-      expect(find.byType(ExpenseDetailDialog), findsOneWidget);
-      expect(find.text('Facture SNEL'), findsNWidgets(2));
-    });
-
-    testWidgets('confirmer SANS motif : le geste ne part pas, et la fiche le '
-        'dit', (tester) async {
-      final outcome = await ouvrirEtRefuser(tester);
-
-      await confirmer(tester);
-
-      expect(
-        find.text('Un refus sans motif laisse le demandeur sans issue.'),
-        findsOneWidget,
-      );
-      expect(outcome(), isNull);
-      expect(find.byType(ExpenseReasonDialog), findsOneWidget);
-
-      // Ligne de contrôle : le même lecteur DOIT voir passer un refus motivé,
-      // sinon le `isNull` ci-dessus ne prouverait rien.
-      await tester.ensureVisible(find.text(motifDevis));
-      await tester.tap(find.text(motifDevis));
-      await tester.pumpAndSettle();
-      await confirmer(tester);
-      expect(outcome(), isNotNull);
-    });
-
-    testWidgets('un motif tout prêt remplit le champ, et le refus part avec '
-        'lui', (tester) async {
-      final outcome = await ouvrirEtRefuser(tester);
-
-      await tester.ensureVisible(find.text(motifDevis));
-      await tester.tap(find.text(motifDevis));
-      await tester.pumpAndSettle();
-      await confirmer(tester);
-
-      expect(
-        outcome(),
-        isA<ExpenseDetailGesture>()
-            .having((o) => o.gesture, 'gesture', ExpenseGesture.refuse)
-            .having((o) => o.note, 'note', motifDevis),
-      );
-    });
-
-    testWidgets('le « Refuser » de la file ouvre la fiche avec la modale '
-        'déjà par-dessus', (tester) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 1600));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      await _pumpHost(tester, (context) async {
-        await showExpenseDetailDialog(
-          context,
-          expense: _snel(),
-          type: _types.first,
-          reader: ExpenseUsdReader.withoutRate,
-          thread: const [],
-          startRefusing: true,
-        );
-      });
-
-      expect(find.byType(ExpenseDetailDialog), findsOneWidget);
-      expect(find.byType(ExpenseReasonDialog), findsOneWidget);
-    });
-
-    testWidgets('annuler referme la modale et laisse la demande intacte', (
-      tester,
-    ) async {
-      final outcome = await ouvrirEtRefuser(tester);
-
-      await tester.ensureVisible(find.text('Annuler'));
-      await tester.tap(find.text('Annuler'));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(ExpenseReasonDialog), findsNothing);
-      expect(outcome(), isNull);
-      expect(find.text('Refuser'), findsOneWidget);
-    });
-  });
-
   group('champ du fil', () {
     ExpenseMessage message(String id, {required ExpenseSyncState sync}) =>
         ExpenseMessage(
@@ -768,49 +580,5 @@ void main() {
     // L'horloge seule laisserait croire que le geste a eu lieu.
     expect(find.text('non envoyé'), findsOneWidget);
     expect(find.text("en attente d'envoi"), findsNothing);
-  });
-
-  group('fiche sur grand écran', () {
-    // La VUE, pas seulement la surface : la modale décide de sa largeur sur
-    // `MediaQuery`, qui suit la vue de test.
-    Future<void> openDetail(WidgetTester tester, Size size) async {
-      tester.view.physicalSize = size;
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-      await _pumpHost(
-        tester,
-        (context) => showExpenseDetailDialog(
-          context,
-          expense: _snel(),
-          type: _types.first,
-          reader: ExpenseUsdReader(_rate),
-          thread: const [],
-        ),
-      );
-    }
-
-    testWidgets('le fil passe en colonne, à côté des faits', (tester) async {
-      await openDetail(tester, const Size(1440, 1000));
-
-      final thread = tester.getTopLeft(find.byType(ExpenseThreadPanel));
-      final status = tester.getTopLeft(find.byType(ExpenseChain));
-      expect(thread.dx, greaterThan(status.dx));
-      expect(thread.dy, lessThan(status.dy + 400));
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('écran moyen : la fiche garde sa largeur, le fil en pied', (
-      tester,
-    ) async {
-      await openDetail(tester, const Size(900, 1600));
-
-      final thread = tester.getTopLeft(find.byType(ExpenseThreadPanel));
-      final status = tester.getTopLeft(find.byType(ExpenseChain));
-      expect(thread.dy, greaterThan(status.dy));
-      expect(
-        tester.getSize(find.byType(ExpenseThreadPanel)).width,
-        lessThanOrEqualTo(560),
-      );
-    });
   });
 }

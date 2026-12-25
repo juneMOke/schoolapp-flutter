@@ -23,6 +23,7 @@ abstract final class ExpensePayFlow {
     Expense expense, {
     required ExpenseType? type,
     Future<CapturedDocument?> Function(BuildContext context)? captureInvoice,
+    Future<bool> Function(ExpensePaymentRequest request)? onConfirm,
     DateTime Function() now = DateTime.now,
   }) async {
     final l10n = AppLocalizations.of(context)!;
@@ -43,6 +44,7 @@ abstract final class ExpensePayFlow {
         advanceMonths: months,
         monthLabel: (month) => PresenceLabels.month(material, month),
         captureInvoice: captureInvoice,
+        onConfirm: onConfirm,
       ),
     );
   }

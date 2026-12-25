@@ -61794,6 +61794,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not refresh: figures computed on {date}.'**
   String depTdbKept(String date);
+
+  /// No description provided for @depStampVisaed.
+  ///
+  /// In en, this message translates to:
+  /// **'Endorsed'**
+  String get depStampVisaed;
+
+  /// No description provided for @depStampFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged'**
+  String get depStampFlagged;
+
+  /// No description provided for @depRowMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} message} other{{count} messages}}'**
+  String depRowMessages(int count);
+
+  /// No description provided for @depRegOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: requests and declarations are saved here and will be sent when the network returns. Decisions and endorsements need it.'**
+  String get depRegOffline;
+
+  /// No description provided for @depValOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: these queues are the device\'s copy. Deciding, endorsing and flagging need the network.'**
+  String get depValOffline;
+
+  /// No description provided for @depSheetAdvanceKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get depSheetAdvanceKind;
+
+  /// No description provided for @depSheetAdvanceOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance, withheld at once'**
+  String get depSheetAdvanceOnce;
+
+  /// No description provided for @depSheetAdvanceLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan, withheld in {count} installments'**
+  String depSheetAdvanceLoan(int count);
+
+  /// No description provided for @depSheetAdvanceReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get depSheetAdvanceReason;
+
+  /// No description provided for @depSheetAdvanceFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First withholding'**
+  String get depSheetAdvanceFirst;
 }
 
 class _AppLocalizationsDelegate

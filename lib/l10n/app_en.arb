@@ -18674,5 +18674,17 @@
   "depTdbOffline": "Offline: figures computed on {date}. Nothing more recent is added.",
   "@depTdbOffline": {"placeholders": {"date": {"type": "String"}}},
   "depTdbKept": "Could not refresh: figures computed on {date}.",
-  "@depTdbKept": {"placeholders": {"date": {"type": "String"}}}
+  "@depTdbKept": {"placeholders": {"date": {"type": "String"}}},
+  "depStampVisaed": "Endorsed",
+  "depStampFlagged": "Flagged",
+  "depRowMessages": "{count, plural, one{{count} message} other{{count} messages}}",
+  "depRegOffline": "Offline: requests and declarations are saved here and will be sent when the network returns. Decisions and endorsements need it.",
+  "depValOffline": "Offline: these queues are the device's copy. Deciding, endorsing and flagging need the network.",
+  "depSheetAdvanceKind": "Type",
+  "depSheetAdvanceOnce": "Advance, withheld at once",
+  "depSheetAdvanceLoan": "Loan, withheld in {count} installments",
+  "depSheetAdvanceReason": "Reason",
+  "depSheetAdvanceFirst": "First withholding",
+  "@depRowMessages": {"placeholders": {"count": {"type": "int"}}},
+  "@depSheetAdvanceLoan": {"placeholders": {"count": {"type": "int"}}}
 }

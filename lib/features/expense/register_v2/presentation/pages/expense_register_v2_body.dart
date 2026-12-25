@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/states/dashboard_offline_note.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
@@ -86,6 +87,12 @@ class ExpenseRegisterV2Body extends StatelessWidget {
       return [ExpenseResultsErrorState(failure: failure, onRetry: onRetry)];
     }
     return [
+      if (!scope.online) ...[
+        DashboardOfflineNote(
+          message: AppLocalizations.of(context)!.depRegOffline,
+        ),
+        const SizedBox(height: AppSpacing.md),
+      ],
       ExpenseFilterBar(
         state: state,
         controller: controller,

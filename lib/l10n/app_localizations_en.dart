@@ -41732,4 +41732,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String depTdbKept(String date) {
     return 'Could not refresh: figures computed on $date.';
   }
+
+  @override
+  String get depStampVisaed => 'Endorsed';
+
+  @override
+  String get depStampFlagged => 'Flagged';
+
+  @override
+  String depRowMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '$count message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depRegOffline =>
+      'Offline: requests and declarations are saved here and will be sent when the network returns. Decisions and endorsements need it.';
+
+  @override
+  String get depValOffline =>
+      'Offline: these queues are the device\'s copy. Deciding, endorsing and flagging need the network.';
+
+  @override
+  String get depSheetAdvanceKind => 'Type';
+
+  @override
+  String get depSheetAdvanceOnce => 'Advance, withheld at once';
+
+  @override
+  String depSheetAdvanceLoan(int count) {
+    return 'Loan, withheld in $count installments';
+  }
+
+  @override
+  String get depSheetAdvanceReason => 'Reason';
+
+  @override
+  String get depSheetAdvanceFirst => 'First withholding';
 }

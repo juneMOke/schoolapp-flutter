@@ -264,6 +264,9 @@ class _ExpenseRowV2State extends State<ExpenseRowV2> {
                 ),
               if (_e.supplier case final supplier?)
                 TextSpan(text: ' · $supplier'),
+              if (widget.scope.messageCounts[_e.id] case final count?
+                  when count > 0)
+                TextSpan(text: ' · ${l10n.depRowMessages(count)}'),
             ],
           ),
           maxLines: maxLines,

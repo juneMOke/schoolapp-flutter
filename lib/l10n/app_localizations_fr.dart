@@ -42043,4 +42043,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String depTdbKept(String date) {
     return 'Actualisation impossible : chiffres calculés le $date.';
   }
+
+  @override
+  String get depStampVisaed => 'Visée';
+
+  @override
+  String get depStampFlagged => 'Signalée';
+
+  @override
+  String depRowMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '$count message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depRegOffline =>
+      'Hors ligne : une demande ou une déclaration s\'enregistre ici et partira au retour du réseau. Décider et viser l\'attendent.';
+
+  @override
+  String get depValOffline =>
+      'Hors ligne : les files sont celles de l\'appareil. Décider, viser et signaler demandent le réseau.';
+
+  @override
+  String get depSheetAdvanceKind => 'Nature';
+
+  @override
+  String get depSheetAdvanceOnce => 'Avance, retenue en une fois';
+
+  @override
+  String depSheetAdvanceLoan(int count) {
+    return 'Prêt, retenu en $count fois';
+  }
+
+  @override
+  String get depSheetAdvanceReason => 'Motif';
+
+  @override
+  String get depSheetAdvanceFirst => 'Première retenue';
 }

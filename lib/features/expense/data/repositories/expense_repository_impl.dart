@@ -111,6 +111,7 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
           usdToCdf: rate,
           anchor: SchoolYearAnchor.fromStartDate(yearStart),
           yearStart: yearStart,
+          messageCounts: await _messages.countsForSchool(schoolId),
         ),
       );
     } catch (e) {

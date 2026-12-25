@@ -18678,5 +18678,15 @@
   "depTdbNewRequest": "Nouvelle demande",
   "depTdbLoading": "Chargement du tableau de bord des dépenses",
   "depTdbOffline": "Hors ligne : chiffres calculés le {date}. Rien de plus récent n'y est ajouté.",
-  "depTdbKept": "Actualisation impossible : chiffres calculés le {date}."
+  "depTdbKept": "Actualisation impossible : chiffres calculés le {date}.",
+  "depStampVisaed": "Visée",
+  "depStampFlagged": "Signalée",
+  "depRowMessages": "{count, plural, one{{count} message} other{{count} messages}}",
+  "depRegOffline": "Hors ligne : une demande ou une déclaration s'enregistre ici et partira au retour du réseau. Décider et viser l'attendent.",
+  "depValOffline": "Hors ligne : les files sont celles de l'appareil. Décider, viser et signaler demandent le réseau.",
+  "depSheetAdvanceKind": "Nature",
+  "depSheetAdvanceOnce": "Avance, retenue en une fois",
+  "depSheetAdvanceLoan": "Prêt, retenu en {count} fois",
+  "depSheetAdvanceReason": "Motif",
+  "depSheetAdvanceFirst": "Première retenue"
 }

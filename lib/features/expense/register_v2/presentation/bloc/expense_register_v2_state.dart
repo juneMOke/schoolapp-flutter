@@ -85,6 +85,7 @@ class ExpenseRegisterV2State extends Equatable {
               usdToCdf: snapshot.usdToCdf,
               anchor: snapshot.anchor,
               yearStart: snapshot.yearStart,
+              messageCounts: snapshot.messageCounts,
             ),
       period: period,
       filter: filter,

@@ -173,6 +173,7 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
                   onOpen: _actions.open,
                   onAct: _act,
                   onDuplicate: _actions.duplicate,
+                  messageCounts: state.snapshot.messageCounts,
                   flashId: _flashId,
                   flashTrigger: _flashes,
                 ),

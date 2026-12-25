@@ -1,3 +1,7 @@
+import 'dart:async';
+import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_staff_advance.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -67,6 +71,7 @@ ExpenseSheet _sheet(
   bool online = true,
   bool refusing = false,
   ExpenseDeclarationSupport? declaration,
+  Future<bool> Function(ExpenseGesture gesture, String note)? onDecide,
 }) => ExpenseSheet(
   expense: expense,
   type: _type,
@@ -75,6 +80,7 @@ ExpenseSheet _sheet(
   accountId: 'u2',
   onComment: (_) async => (sent: true, thread: null),
   startRefusing: refusing,
+  onDecide: onDecide,
   declaration: declaration,
   support: ExpenseSheetSupport(
     online: online,
@@ -207,5 +213,75 @@ void main() {
     await open(tester, _sheet(cases['payee']!));
     expect(find.text('Imprimer'), findsOneWidget);
     expect(find.text('Supprimer'), findsNothing);
+  });
+
+  testWidgets('approuver attend le serveur, puis tamponne et ferme', (
+    tester,
+  ) async {
+    final answer = Completer<bool>();
+    ExpenseGesture? asked;
+    await open(
+      tester,
+      _sheet(
+        _expense(ExpenseStatus.pending),
+        onDecide: (gesture, _) {
+          asked = gesture;
+          return answer.future;
+        },
+      ),
+    );
+    await tester.tap(find.text('Approuver'));
+    await tester.pump();
+    expect(asked, ExpenseGesture.approve);
+    expect(find.byType(EtConfirmOverlay), findsNothing);
+    answer.complete(true);
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(EtConfirmOverlay), findsOneWidget);
+    await tester.pump(AppMotion.confirm);
+    await tester.pumpAndSettle();
+    expect(find.byType(ExpenseSheet), findsNothing);
+  });
+
+  testWidgets('décision refusée par le serveur : fermée sans tampon', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      _sheet(_expense(ExpenseStatus.pending), onDecide: (_, _) async => false),
+    );
+    await tester.tap(find.text('Approuver'));
+    await tester.pumpAndSettle();
+    expect(find.byType(EtConfirmOverlay), findsNothing);
+    expect(find.byType(ExpenseSheet), findsNothing);
+  });
+
+  testWidgets('une avance montre sa nature, son motif et sa retenue', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      _sheet(
+        Expense(
+          id: 'a1',
+          typeId: 't1',
+          title: 'Avance',
+          amountInCents: 5000,
+          currency: 'USD',
+          status: ExpenseStatus.pending,
+          expenseDate: DateTime(2026, 9, 3),
+          clientUpdatedAt: DateTime.utc(2026, 9, 3),
+          staffAdvance: const ExpenseStaffAdvance(
+            staffMemberId: 's1',
+            kind: ExpenseStaffAdvanceKind.loan,
+            installments: 3,
+            reason: 'MEDICAL',
+            firstMonth: '2026-10',
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Prêt, retenu en 3 fois'), findsOneWidget);
+    expect(find.textContaining('octobre 2026'), findsOneWidget);
   });
 }

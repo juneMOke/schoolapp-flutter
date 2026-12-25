@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/expense/domain/entities/expense_staff_advance.dart';
+import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_labels.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -28,6 +31,8 @@ class ExpenseSheetDetails extends StatelessWidget {
     final description = expense.description;
     final supplier = expense.supplier;
     final paidOn = expense.paidOn;
+    final advance = expense.staffAdvance;
+    final reason = SalaryAdvanceReason.fromWire(advance?.reason);
     final anyway = expense.insufficientFundsReason;
     final rows = <(String, String)>[
       (l10n.expenseDetailType, type?.label ?? l10n.expenseTypeUnknown),
@@ -43,6 +48,24 @@ class ExpenseSheetDetails extends StatelessWidget {
       (l10n.expenseDetailDate, dates.formatFullDate(expense.expenseDate)),
       if (expense.isPaid && paidOn != null)
         (l10n.expenseDetailPaidOn, dates.formatFullDate(paidOn)),
+      if (advance != null) ...[
+        (
+          l10n.depSheetAdvanceKind,
+          advance.kind == ExpenseStaffAdvanceKind.loan
+              ? l10n.depSheetAdvanceLoan(advance.installments)
+              : l10n.depSheetAdvanceOnce,
+        ),
+        if (reason != null)
+          (
+            l10n.depSheetAdvanceReason,
+            [
+              PayrollLabels.reason(l10n, reason),
+              ?advance.reasonDetail,
+            ].join(' · '),
+          ),
+        if (advance.firstMonth case final month?)
+          (l10n.depSheetAdvanceFirst, PayrollLabels.month(context, month)),
+      ],
       if (anyway != null) (l10n.depSheetPaidAnyway, anyway),
     ];
     return ExpenseSheetCard(

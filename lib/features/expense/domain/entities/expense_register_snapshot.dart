@@ -27,12 +27,16 @@ class ExpenseRegisterSnapshot extends Equatable {
   /// datée.
   final DateTime? yearStart;
 
+  /// Combien de messages porte le fil de chaque dépense.
+  final Map<String, int> messageCounts;
+
   const ExpenseRegisterSnapshot({
     required this.types,
     required this.expenses,
     this.usdToCdf,
     this.anchor = SchoolYearAnchor.september,
     this.yearStart,
+    this.messageCounts = const {},
   });
 
   static const ExpenseRegisterSnapshot empty = ExpenseRegisterSnapshot(
@@ -52,5 +56,12 @@ class ExpenseRegisterSnapshot extends Equatable {
   ];
 
   @override
-  List<Object?> get props => [types, expenses, usdToCdf, anchor, yearStart];
+  List<Object?> get props => [
+    types,
+    expenses,
+    usdToCdf,
+    anchor,
+    yearStart,
+    messageCounts,
+  ];
 }

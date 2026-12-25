@@ -4,7 +4,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_reason_dialog.dart';
+import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_reason_chip.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_sheet_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 

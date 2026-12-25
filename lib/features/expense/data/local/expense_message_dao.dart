@@ -41,6 +41,16 @@ class ExpenseMessageDao {
     return rows.map(ExpenseMessageLocalModel.fromMap).toList(growable: false);
   }
 
+  /// La taille de chaque fil de l'école, en une seule lecture.
+  Future<Map<String, int>> countsForSchool(String schoolId) async {
+    final rows = await _db.rawQuery(
+      'SELECT expense_id, COUNT(*) AS n FROM $table '
+      'WHERE school_id = ? GROUP BY expense_id',
+      [schoolId],
+    );
+    return {for (final r in rows) r['expense_id'] as String: r['n'] as int};
+  }
+
   /// Ajoute un message et remonte la fraîcheur du fil, dans une seule
   /// transaction : un message sans fraîcheur laisserait la liste muette, une
   /// fraîcheur sans message annoncerait un fil vide.

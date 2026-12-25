@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permission_policy.dart';
@@ -18,10 +17,9 @@ import 'package:school_app_flutter/features/expense/presentation/helpers/expense
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_declaration_support.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_outcome.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_seed.dart';
-import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_cubit.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_host.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_money_text.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_form_dialog.dart';
+import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_voucher_capture.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_pay_flow.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_v2_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -32,10 +30,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class ExpenseDeclarationActions {
   final BuildContext context;
 
-  /// L'écran qui déclare ; `null` : le registre v1.
-  final ExpenseRegisterHost? host;
+  /// L'écran qui déclare.
+  final ExpenseRegisterHost host;
 
-  const ExpenseDeclarationActions(this.context, {this.host});
+  const ExpenseDeclarationActions(this.context, {required this.host});
 
   List<String>? get _permissions =>
       PermissionGate.maybeBlocOf(context)?.state.permissions;
@@ -68,9 +66,7 @@ class ExpenseDeclarationActions {
   /// Écrit la déclaration et l'annonce ; rend la dépense écrite, ou `null`.
   Future<Expense?> declare(ExpenseDeclarationDraft draft) async {
     final l10n = AppLocalizations.of(context)!;
-    final result = await (host ?? context.read<ExpenseRegisterCubit>()).declare(
-      draft,
-    );
+    final result = await host.declare(draft);
     if (!context.mounted) return null;
     return result.fold(
       (_) {
@@ -137,33 +133,20 @@ class ExpenseDeclarationActions {
               capturedAt: DateTime.now(),
             ),
     );
-    final form = host == null
-        ? showExpenseFormDialog(
-            context,
-            seed: ExpenseFormSeed.duplicate(expense, today: DateTime.now()),
-            types: types,
-            rate: rate,
-            today: DateTime.now(),
-            recordedByName: recordedByName,
-            captureVoucher: voucherCapture,
-            visaOnDeclare: visaOnDeclare,
-            redeclaration: redeclaration,
-          )
-        : ExpenseFormV2Dialog.show(
-            context,
-            ExpenseFormV2Dialog(
-              seed: ExpenseFormSeed.duplicate(expense, today: DateTime.now()),
-              types: types,
-              rate: rate,
-              today: DateTime.now(),
-              recordedByName: recordedByName,
-              captureVoucher: voucherCapture,
-              visaOnDeclare: visaOnDeclare,
-              redeclaration: redeclaration,
-              cashBalance: (currency) =>
-                  ExpensePayFlow.balanceOf(context, currency),
-            ),
-          );
+    final form = ExpenseFormV2Dialog.show(
+      context,
+      ExpenseFormV2Dialog(
+        seed: ExpenseFormSeed.duplicate(expense, today: DateTime.now()),
+        types: types,
+        rate: rate,
+        today: DateTime.now(),
+        recordedByName: recordedByName,
+        captureVoucher: voucherCapture,
+        visaOnDeclare: visaOnDeclare,
+        redeclaration: redeclaration,
+        cashBalance: (currency) => ExpensePayFlow.balanceOf(context, currency),
+      ),
+    );
     final outcome = await form;
     if (!context.mounted) return;
     if (outcome is ExpenseFormDeclaration) await declare(outcome.draft);

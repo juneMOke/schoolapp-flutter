@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/states/dashboard_offline_note.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -72,6 +73,12 @@ class ExpenseQueueV2Body extends StatelessWidget {
       onVisa: cubit.setVisa,
     );
     return [
+      if (!scope.online) ...[
+        DashboardOfflineNote(
+          message: AppLocalizations.of(context)!.depValOffline,
+        ),
+        gap,
+      ],
       if (!scope.canDecide) ...[_note(context, requests), gap],
       if (!requests) ...[toolbar, gap],
       KeyedSubtree(

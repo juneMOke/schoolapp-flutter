@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/payment/expense_pay_slip_note.dart';
+import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_stamped_body.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
@@ -5,9 +8,7 @@ import 'package:school_app_flutter/core/components/dialogs/eteelo_dialog_body.da
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_advance_payment.dart';
@@ -39,6 +40,10 @@ class ExpensePayDialog extends StatefulWidget {
   final Future<CapturedDocument?> Function(BuildContext context)?
   captureInvoice;
 
+  /// Écrit le paiement, popin ouverte : `true` ⇒ tampon, puis fermeture.
+  /// `null` : la popin rend la demande sans rien écrire.
+  final Future<bool> Function(ExpensePaymentRequest request)? onConfirm;
+
   const ExpensePayDialog({
     super.key,
     required this.expense,
@@ -47,6 +52,7 @@ class ExpensePayDialog extends StatefulWidget {
     required this.monthLabel,
     this.advanceMonths = const [],
     this.captureInvoice,
+    this.onConfirm,
   });
 
   static Future<ExpensePaymentRequest?> show(
@@ -71,6 +77,10 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
   bool _acknowledged = false;
   bool _touched = false;
   CapturedDocument? _invoice;
+  bool _busy = false;
+
+  /// Payée : ce que la popin rendra, une fois le tampon posé.
+  ExpensePaymentRequest? _paid;
 
   @override
   void initState() {
@@ -113,77 +123,104 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
     if (mounted && taken != null) setState(() => _invoice = taken);
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     final short = _missing != null;
     if ((short && (!_anyway || !_reasonAccepted)) || !_advanceProven) {
       setState(() => _touched = true);
       return;
     }
-    Navigator.of(context).pop(
-      ExpensePaymentRequest(
-        choice: ExpensePaymentChoice(
-          source: _source,
-          insufficientFundsReason: short ? _reason.text.trim() : null,
-        ),
-        advance: _isAdvance
-            ? ExpenseAdvancePayment(
-                firstMonth: _month,
-                debtAcknowledged: _cash && _acknowledged,
-                reference: _cash ? null : _reference.text.trim(),
-              )
-            : null,
-        invoice: _invoice,
+    final request = ExpensePaymentRequest(
+      choice: ExpensePaymentChoice(
+        source: _source,
+        insufficientFundsReason: short ? _reason.text.trim() : null,
       ),
+      advance: _isAdvance
+          ? ExpenseAdvancePayment(
+              firstMonth: _month,
+              debtAcknowledged: _cash && _acknowledged,
+              reference: _cash ? null : _reference.text.trim(),
+            )
+          : null,
+      invoice: _invoice,
     );
+    final confirm = widget.onConfirm;
+    if (confirm == null) {
+      Navigator.of(context).pop(request);
+      return;
+    }
+    setState(() => _busy = true);
+    final written = await confirm(request);
+    if (!mounted) return;
+    // Refusé : l'écran l'explique, la popin n'a plus rien à retenir.
+    if (!written) {
+      Navigator.of(context).pop(request);
+      return;
+    }
+    setState(() => _paid = request);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return EteeloAdaptiveDialog(
-      maxWidth: AppDimensions.depPayMaxWidth,
-      clipBehavior: Clip.antiAlias,
-      insetPadding: const EdgeInsets.all(AppSpacing.lg),
-      child: EteeloDialogBody(
-        header: ExpensePayHeader(
-          expense: widget.expense,
-          typeLabel: widget.typeLabel,
-        ),
-        body: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            AppSpacing.md,
-            AppSpacing.md,
-            0,
-          ),
-          child: _body(l10n),
-        ),
-        footer: [
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: SizedBox(
-              width: double.infinity,
-              child: Wrap(
-                alignment: WrapAlignment.end,
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  EteeloButton.ghost(
-                    label: l10n.expenseFormCancel,
-                    onPressed: () => Navigator.of(context).pop(),
-                    fullWidth: false,
-                  ),
-                  EteeloButton.primary(
-                    label: l10n.depPayConfirm,
-                    icon: Icons.check_circle_outline,
-                    onPressed: _advanceProven ? _submit : null,
-                    fullWidth: false,
-                  ),
-                ],
-              ),
+    // Une fois l'écriture partie, la popin rend toujours sa demande : la
+    // facture jointe en dépend.
+    return PopScope(
+      canPop: !_busy,
+      child: EteeloAdaptiveDialog(
+        maxWidth: AppDimensions.depPayMaxWidth,
+        clipBehavior: Clip.antiAlias,
+        insetPadding: const EdgeInsets.all(AppSpacing.lg),
+        child: ExpenseStampedBody(
+          stamp: _paid == null
+              ? null
+              : EtConfirmOverlay(
+                  label: l10n.expenseStatusPaid,
+                  sub: widget.expense.slipNumber,
+                  onDone: () => Navigator.of(context).pop(_paid),
+                ),
+          child: EteeloDialogBody(
+            header: ExpensePayHeader(
+              expense: widget.expense,
+              typeLabel: widget.typeLabel,
             ),
+            body: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSpacing.md,
+                0,
+              ),
+              child: _body(l10n),
+            ),
+            footer: [
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: [
+                      EteeloButton.ghost(
+                        label: l10n.expenseFormCancel,
+                        onPressed: () => Navigator.of(context).pop(),
+                        fullWidth: false,
+                      ),
+                      EteeloButton.primary(
+                        label: l10n.depPayConfirm,
+                        icon: Icons.check_circle_outline,
+                        onPressed: _advanceProven && !_busy ? _submit : null,
+                        isLoading: _busy,
+                        fullWidth: false,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -238,42 +275,7 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
             onCapture: _capture,
           ),
         ExpenseSheetCard(
-          child: _SlipNote(expense: widget.expense, cash: _cash),
-        ),
-      ],
-    );
-  }
-}
-
-/// Le bon de sortie : il passe à « payé », et se signe quand l'argent sort
-/// en espèces.
-class _SlipNote extends StatelessWidget {
-  final Expense expense;
-  final bool cash;
-
-  const _SlipNote({required this.expense, required this.cash});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final number = expense.slipNumber;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Icon(
-          Icons.receipt_long_outlined,
-          size: AppDimensions.depRowActionIcon,
-          color: AppColors.terreCuite,
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: Text(
-            [
-              number == null ? l10n.depPaySlipPending : l10n.depPaySlip(number),
-              if (cash) l10n.depPaySlipSign,
-            ].join(' '),
-            style: AppTypography.bodySmall,
-          ),
+          child: ExpensePaySlipNote(expense: widget.expense, cash: _cash),
         ),
       ],
     );

@@ -32,6 +32,9 @@ class ExpenseRowScope {
   final void Function(Expense expense, ExpenseRowAct act) onAct;
   final void Function(Expense expense) onDuplicate;
 
+  /// La taille du fil de chaque dépense.
+  final Map<String, int> messageCounts;
+
   /// La dépense qui vient de bouger, éclairée une fois.
   final String? flashId;
   final Object? flashTrigger;
@@ -44,6 +47,7 @@ class ExpenseRowScope {
     required this.onOpen,
     required this.onAct,
     required this.onDuplicate,
+    this.messageCounts = const {},
     this.flashId,
     this.flashTrigger,
   });

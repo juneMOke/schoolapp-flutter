@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -38,6 +40,7 @@ void main() {
     List<String> months = const [],
     Size size = const Size(1148, 1200),
     double scale = 1,
+    Future<bool> Function(ExpensePaymentRequest request)? onConfirm,
   }) => pumpExpenseDialog<ExpensePaymentRequest>(
     tester,
     (context) => ExpensePayDialog.show(
@@ -49,6 +52,7 @@ void main() {
         monthLabel: (m) => m,
         advanceMonths: months,
         captureInvoice: (_) async => null,
+        onConfirm: onConfirm,
       ),
     ),
     size: size,
@@ -137,5 +141,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(result()!.advance!.firstMonth, '2026-10');
     expect(result()!.advance!.debtAcknowledged, isTrue);
+  });
+
+  testWidgets('payée : le tampon, puis la popin rend sa demande', (
+    tester,
+  ) async {
+    var written = 0;
+    final result = await open(
+      tester,
+      onConfirm: (_) async {
+        written++;
+        return true;
+      },
+    );
+    await tester.tap(confirm);
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(EtConfirmOverlay), findsOneWidget);
+    expect(result(), isNull);
+    await tester.pump(AppMotion.confirm);
+    await tester.pumpAndSettle();
+    expect(find.byType(ExpensePayDialog), findsNothing);
+    expect(result(), isNotNull);
+    expect(written, 1);
+  });
+
+  testWidgets('écriture refusée : pas de tampon, la popin se ferme', (
+    tester,
+  ) async {
+    final result = await open(tester, onConfirm: (_) async => false);
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    expect(find.byType(EtConfirmOverlay), findsNothing);
+    expect(result(), isNotNull);
   });
 }
