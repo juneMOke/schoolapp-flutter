@@ -8,8 +8,13 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 /// réseau (exports, listes, clôture).
 class DashboardOfflineNote extends StatelessWidget {
   final String message;
+  final IconData icon;
 
-  const DashboardOfflineNote({super.key, required this.message});
+  const DashboardOfflineNote({
+    super.key,
+    required this.message,
+    this.icon = Icons.cloud_off_outlined,
+  });
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -26,8 +31,8 @@ class DashboardOfflineNote extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.cloud_off_outlined,
+          Icon(
+            icon,
             size: AppDimensions.spacingM + AppDimensions.spacingXS,
             color: AppColors.textSecondary,
           ),

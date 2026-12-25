@@ -60,6 +60,11 @@ class ResultsFillingCubit extends Cubit<ResultsFillingState> {
 
   Future<void> load(String academicYearId, ResultsQuestion question) async {
     final ticket = ++_ticket;
+    // Relire le même périmètre garde ses chiffres : la copie n'y ajoute rien.
+    final shown =
+        state.academicYearId == academicYearId &&
+        state.question == question &&
+        state.filling != null;
     emit(
       ResultsFillingState(
         loading: true,
@@ -69,6 +74,20 @@ class ResultsFillingCubit extends Cubit<ResultsFillingState> {
         filling: state.academicYearId == academicYearId ? state.filling : null,
       ),
     );
+    if (!shown) {
+      final copy = await _repository.lastFilling(academicYearId, question);
+      if (isClosed || ticket != _ticket) return;
+      if (copy != null) {
+        emit(
+          ResultsFillingState(
+            loading: true,
+            academicYearId: academicYearId,
+            question: question,
+            filling: copy,
+          ),
+        );
+      }
+    }
     var result = await _repository.filling(academicYearId, question);
     // Rythmes mixtes à l'école : le serveur nomme le cycle à montrer. Une
     // fois, jamais en boucle.

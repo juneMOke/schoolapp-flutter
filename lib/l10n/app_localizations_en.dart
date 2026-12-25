@@ -22577,7 +22577,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coteIdleDescription =>
-      'Period and exam grades open as a report card, one student at a time.';
+      'Its grades and exams open by course or one student at a time.';
 
   @override
   String get coteEmptyStudentsTitle => 'No student enrolled in this class';
@@ -30681,6 +30681,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rtbEmptyAction => 'Open mark entry';
+
+  @override
+  String rtbUpdatingCopy(String date) {
+    return 'Figures from $date, updating…';
+  }
 
   @override
   String rtbOfflineCopy(String date) {

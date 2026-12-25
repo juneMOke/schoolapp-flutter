@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/repositories/results_dashboard_repository.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
@@ -12,7 +13,14 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/
 import 'package:school_app_flutter/features/results_dashboard/data/wire/results_dashboard_wire.dart';
 import '../fixtures/results_fixtures.dart';
 
-class _Repo extends Mock implements ResultsDashboardRepository {}
+class _Repo extends Mock implements ResultsDashboardRepository {
+  /// La copie gardée sur l'appareil : aucune par défaut.
+  ResultsDashboard? copy;
+
+  @override
+  Future<ResultsDashboard?> lastDashboard(String year, ResultsQuestion q) =>
+      Future.value(copy);
+}
 
 ApiValidationFailure _refusal(String code, [Map<String, dynamic>? details]) =>
     ApiValidationFailure(
@@ -109,6 +117,48 @@ void main() {
         );
       },
     );
+
+    test(
+      'la copie s’affiche d’abord, datée, puis le serveur la remplace',
+      () async {
+        final at = DateTime(2027, 4, 15, 9, 12);
+        repo.copy = schoolDashboard().cached(at);
+        when(
+          () => repo.dashboard('ay-1', ResultsQuestion.opening),
+        ).thenAnswer((_) async => Right(schoolDashboard()));
+        final cubit = ResultsDashboardCubit(repo);
+        final seen = <(ResultsDashboardStatus, DateTime?, bool)>[];
+        final sub = cubit.stream.listen(
+          (s) =>
+              seen.add((s.status, s.dashboard?.cachedAt, s.dashboard != null)),
+        );
+        await cubit.load('ay-1', ResultsQuestion.opening);
+        await Future<void>.delayed(Duration.zero);
+        await sub.cancel();
+
+        expect(seen, [
+          (ResultsDashboardStatus.loading, null, false),
+          (ResultsDashboardStatus.loading, at, true),
+          (ResultsDashboardStatus.success, null, true),
+        ]);
+
+        // Actualiser ne remplace jamais des chiffres frais par une copie.
+        cubit.stream.listen((s) => expect(s.dashboard?.cachedAt, isNull));
+        await cubit.retry();
+      },
+    );
+
+    test('un refus du serveur efface la copie montrée en attendant', () async {
+      repo.copy = schoolDashboard().cached(DateTime(2027));
+      when(
+        () => repo.dashboard(any(), any()),
+      ).thenAnswer((_) async => const Left(ServerFailure('panne')));
+      final cubit = ResultsDashboardCubit(repo);
+      await cubit.load('ay-1', ResultsQuestion.opening);
+
+      expect(cubit.state.status, ResultsDashboardStatus.failure);
+      expect(cubit.state.dashboard, isNull);
+    });
 
     test('jamais en boucle : un second refus est une erreur', () async {
       when(() => repo.dashboard(any(), any())).thenAnswer(

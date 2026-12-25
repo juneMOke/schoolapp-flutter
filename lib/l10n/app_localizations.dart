@@ -34762,7 +34762,7 @@ abstract class AppLocalizations {
   /// No description provided for @coteIdleDescription.
   ///
   /// In en, this message translates to:
-  /// **'Period and exam grades open as a report card, one student at a time.'**
+  /// **'Its grades and exams open by course or one student at a time.'**
   String get coteIdleDescription;
 
   /// No description provided for @coteEmptyStudentsTitle.
@@ -46322,6 +46322,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open mark entry'**
   String get rtbEmptyAction;
+
+  /// No description provided for @rtbUpdatingCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Figures from {date}, updating…'**
+  String rtbUpdatingCopy(String date);
 
   /// No description provided for @rtbOfflineCopy.
   ///

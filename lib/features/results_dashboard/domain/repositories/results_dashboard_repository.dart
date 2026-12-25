@@ -17,6 +17,19 @@ abstract class ResultsDashboardRepository {
     ResultsQuestion question,
   );
 
+  /// La dernière réponse gardée sur l'appareil pour cette question, datée, à
+  /// montrer en attendant [dashboard]. `null` sans copie.
+  Future<ResultsDashboard?> lastDashboard(
+    String academicYearId,
+    ResultsQuestion question,
+  );
+
+  /// Comme [lastDashboard], pour [filling].
+  Future<ResultsFilling?> lastFilling(
+    String academicYearId,
+    ResultsQuestion question,
+  );
+
   /// La saisie des notes de l'étape de [question] ; sans cible, la prochaine à
   /// clôturer.
   Future<Either<Failure, ResultsFilling>> filling(

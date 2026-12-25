@@ -67,6 +67,11 @@ class ResultsDashboardCubit extends Cubit<ResultsDashboardState> {
   }) async {
     final ticket = ++_ticket;
     final asked = question.isWellFormed ? question : ResultsQuestion.opening;
+    // Relire la même question garde ses chiffres : la copie n'y ajoute rien.
+    final shown =
+        state.academicYearId == academicYearId &&
+        state.dashboard != null &&
+        (state.question == asked || state.dashboard!.entete.question == asked);
     emit(
       ResultsDashboardState(
         status: ResultsDashboardStatus.loading,
@@ -81,6 +86,22 @@ class ResultsDashboardCubit extends Cubit<ResultsDashboardState> {
         generation: state.generation,
       ),
     );
+    if (!shown) {
+      final copy = await _repository.lastDashboard(academicYearId, asked);
+      if (isClosed || ticket != _ticket) return;
+      if (copy != null) {
+        emit(
+          ResultsDashboardState(
+            status: ResultsDashboardStatus.loading,
+            academicYearId: academicYearId,
+            question: asked,
+            corrected: corrected,
+            dashboard: copy,
+            generation: state.generation,
+          ),
+        );
+      }
+    }
     final result = await _repository.dashboard(academicYearId, asked);
     if (isClosed || ticket != _ticket) return;
     final fallback = result.fold(

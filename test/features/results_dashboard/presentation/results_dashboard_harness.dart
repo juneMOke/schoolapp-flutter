@@ -126,6 +126,12 @@ class ResultsDashboardHarness {
       ),
     );
     when(
+      () => repository.lastDashboard(any(), any()),
+    ).thenAnswer((_) async => null);
+    when(
+      () => repository.lastFilling(any(), any()),
+    ).thenAnswer((_) async => null);
+    when(
       () => repository.dashboard(any(), any()),
     ).thenAnswer((_) async => Right((dashboard ?? schoolDashboard)()));
     when(

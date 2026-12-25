@@ -70,6 +70,30 @@ class ResultsDashboardRepositoryImpl implements ResultsDashboardRepository {
   );
 
   @override
+  Future<ResultsDashboard?> lastDashboard(
+    String academicYearId,
+    ResultsQuestion question,
+  ) => _copied.last(
+    academicYearId: academicYearId,
+    question: question,
+    view: ResultsCachedView.dashboard,
+    decode: ResultsDashboardWire.dashboard,
+    dated: (value, at) => value.cached(at),
+  );
+
+  @override
+  Future<ResultsFilling?> lastFilling(
+    String academicYearId,
+    ResultsQuestion question,
+  ) => _copied.last(
+    academicYearId: academicYearId,
+    question: question,
+    view: ResultsCachedView.filling,
+    decode: ResultsFillingWire.filling,
+    dated: (value, at) => value.cached(at),
+  );
+
+  @override
   Future<Either<Failure, ResultsClassFilling>> classFilling(
     String classroomId, {
     String? cibleKey,

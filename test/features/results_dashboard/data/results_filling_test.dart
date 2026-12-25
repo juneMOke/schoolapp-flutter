@@ -163,6 +163,16 @@ void main() {
       expect(page.fold((f) => f, (_) => null), isA<NetworkFailure>());
     });
 
+    test('la copie se lit sans demander au serveur', () async {
+      expect(await repository.lastFilling('ay', ResultsQuestion.opening), null);
+      answer(_reply(resultsJson('filling'), etag: '"v1"'));
+      await repository.filling('ay', ResultsQuestion.opening);
+
+      final copy = await repository.lastFilling('ay', ResultsQuestion.opening);
+      expect(copy?.cachedAt, at);
+      verify(() => api.filling(any(), etag: any(named: 'etag'))).called(1);
+    });
+
     test('un 304 reprend la copie, sans la dater comme hors ligne', () async {
       answer(_reply(resultsJson('filling'), etag: '"v1"'));
       await repository.filling('ay', ResultsQuestion.opening);

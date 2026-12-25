@@ -22712,7 +22712,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteIdleDescription =>
-      'Les notes de période et d\'examen s\'ouvrent en vue bulletin, élève par élève.';
+      'Ses notes et ses examens s\'ouvrent par cours ou élève par élève.';
 
   @override
   String get coteEmptyStudentsTitle => 'Aucun élève inscrit dans cette classe';
@@ -30848,6 +30848,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rtbEmptyAction => 'Ouvrir la saisie des notes';
+
+  @override
+  String rtbUpdatingCopy(String date) {
+    return 'Chiffres du $date, mise à jour en cours…';
+  }
 
   @override
   String rtbOfflineCopy(String date) {

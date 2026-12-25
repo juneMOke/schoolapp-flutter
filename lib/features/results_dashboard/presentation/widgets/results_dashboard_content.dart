@@ -85,7 +85,10 @@ class _ResultsDashboardContentState extends State<ResultsDashboardContent> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (dashboard.cachedAt != null) ...[
-              ResultsOfflineNote(at: dashboard.cachedAt!),
+              ResultsOfflineNote(
+                at: dashboard.cachedAt!,
+                updating: widget.state.status == ResultsDashboardStatus.loading,
+              ),
               const SizedBox(height: AppDimensions.rdTilePad),
             ],
             ResultsHero(

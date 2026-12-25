@@ -260,7 +260,7 @@ class _ResultsFillingTabState extends State<ResultsFillingTab> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (filling.cachedAt != null) ...[
-          ResultsOfflineNote(at: filling.cachedAt!),
+          ResultsOfflineNote(at: filling.cachedAt!, updating: state.loading),
           const SizedBox(height: AppDimensions.rdTilePad),
         ],
         ResultsFillSummary(filling: filling, scopeLabel: _scopeLabel(l10n)),

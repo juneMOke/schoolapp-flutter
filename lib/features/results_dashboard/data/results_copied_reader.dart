@@ -29,6 +29,27 @@ class ResultsCopiedReader {
   static const offline = NetworkFailure('Aucune connexion.');
   static const _unreadable = ServerFailure('Tableau de bord illisible.');
 
+  /// La copie seule, datée : elle s'affiche tout de suite, le temps que
+  /// [read] rende la réponse du serveur.
+  Future<T?> last<T>({
+    required String academicYearId,
+    required ResultsQuestion question,
+    required ResultsCachedView view,
+    required T Function(Object? raw) decode,
+    required T Function(T value, DateTime at) dated,
+  }) async {
+    try {
+      final copy = await _cache.read(
+        academicYearId: academicYearId,
+        question: question,
+        view: view,
+      );
+      return copy == null ? null : dated(decode(copy.payload), copy.fetchedAt);
+    } catch (_) {
+      return null; // Illisible : la page attend le serveur, comme sans copie.
+    }
+  }
+
   Future<Either<Failure, T>> read<T>({
     required String academicYearId,
     required ResultsQuestion question,
