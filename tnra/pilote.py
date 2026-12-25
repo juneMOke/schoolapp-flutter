@@ -198,8 +198,15 @@ class Appli:
 
     def capture(self, nom):
         """Compare l'écran à sa capture de référence, ou la propose."""
-        self.charge()
-        image = self._photo_stable()
+        # Une lecture peut partir juste après une autre : on ne garde la photo
+        # que si rien ne chargeait non plus après l'avoir prise.
+        for _ in range(5):
+            self.charge()
+            image = self._photo_stable()
+            if self.ordre("skeletons") == "0":
+                break
+        else:
+            self.verifie(False, f"« {nom} » n'a jamais fini de charger.")
         cache = ImageDraw.Draw(image)
         for x, y, w, h, t in self.lignes():
             if MOUVANT.search(t):
