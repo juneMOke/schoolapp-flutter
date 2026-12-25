@@ -55,6 +55,7 @@ class ShopSaleBody extends StatelessWidget {
         if (cancelOpen && !sheet.isCancelled)
           ShopSaleCancelBox(
             amounts: sheet.collected,
+            changeGiven: sheet.changeGiven,
             reason: reason,
             note: note,
             enabled: !state.busy,

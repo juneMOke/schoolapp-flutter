@@ -115,7 +115,11 @@ class ShopJournalTable extends StatelessWidget {
       spacing: AppSpacing.xs,
       children: [_items(r, l10n), _pill(r)],
     ),
-    ShopAmounts(amounts: r.collected, struck: r.isCancelled),
+    ShopAmounts(
+      amounts: r.collected,
+      struck: r.isCancelled,
+      changeGiven: r.changeGiven,
+    ),
     _eye(r, l10n),
   ];
 
@@ -232,6 +236,7 @@ class ShopJournalTable extends StatelessWidget {
                 child: ShopAmounts(
                   amounts: row.collected,
                   struck: row.isCancelled,
+                  changeGiven: row.changeGiven,
                 ),
               ),
             ),

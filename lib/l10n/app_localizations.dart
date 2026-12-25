@@ -57217,6 +57217,18 @@ abstract class AppLocalizations {
   /// **'The sale is not deleted: it stays in the journal, struck through. {amounts} leave the till and items already handed over return to stock. Remember to get the items back from the parent.'**
   String shopSaleCancelBody(String amounts);
 
+  /// No description provided for @shopSaleCancelChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Also take back the change given to the parent: {amount}, which return to the till.'**
+  String shopSaleCancelChange(String amount);
+
+  /// No description provided for @shopJournalChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {amount}'**
+  String shopJournalChange(String amount);
+
   /// No description provided for @shopSaleCancelReason.
   ///
   /// In en, this message translates to:

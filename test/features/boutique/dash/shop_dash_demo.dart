@@ -156,6 +156,7 @@ Wire journalWire({bool empty = false, bool byStudent = false}) => {
             'students': <Wire>[],
             'lines': [_item('Livre de lecture', null, 1, 0)],
             'collected': [usd(2200), cdf(4200000)],
+            'changeGiven': [cdf(50000)],
           },
           {
             'saleId': cancelledSaleId,

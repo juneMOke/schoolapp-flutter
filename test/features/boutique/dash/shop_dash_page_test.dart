@@ -104,6 +104,30 @@ void main() {
     expect(h.repo.periods.length, 2);
   });
 
+  testWidgets('la monnaie rendue : au journal, et à reprendre si on annule', (
+    t,
+  ) async {
+    h.repo.sheetWire = {
+      ...saleWire(),
+      'collected': [usd(200)],
+      'tenders': [
+        {...usd(200), 'pivotCurrency': 'CDF', 'rate': 0.000350877193},
+      ],
+      'changeGiven': [cdf(50000)],
+    };
+    await h.pump(t);
+    await openJournal(t);
+    expect(find.text('Rendu 500\u00a0FC'), findsOneWidget);
+    await openSheet(t);
+    expect(find.text('500\u00a0FC'), findsOneWidget);
+    await tapOn(t, find.text('Annuler la vente'));
+    expect(
+      find.textContaining('la monnaie rendue : 500\u00a0FC'),
+      findsOneWidget,
+    );
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('annulation refusée : la fiche reste et dit pourquoi', (t) async {
     h.repo.cancelFailure = SaleCancelFailure(SaleCancelRefusal.cashDayClosed);
     await h.pump(t);

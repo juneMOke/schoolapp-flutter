@@ -38776,6 +38776,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String shopSaleCancelChange(String amount) {
+    return 'Reprenez aussi au parent la monnaie rendue : $amount, qui rentrent en caisse.';
+  }
+
+  @override
+  String shopJournalChange(String amount) {
+    return 'Rendu $amount';
+  }
+
+  @override
   String get shopSaleCancelReason => 'Motif (obligatoire)';
 
   @override

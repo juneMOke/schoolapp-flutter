@@ -38496,6 +38496,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String shopSaleCancelChange(String amount) {
+    return 'Also take back the change given to the parent: $amount, which return to the till.';
+  }
+
+  @override
+  String shopJournalChange(String amount) {
+    return 'Change $amount';
+  }
+
+  @override
   String get shopSaleCancelReason => 'Reason (required)';
 
   @override

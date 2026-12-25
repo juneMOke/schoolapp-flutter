@@ -133,6 +133,9 @@ class ShopSaleRow extends ShopJournalRow {
   final List<ShopJournalItem> items;
   final List<Money> collected;
 
+  /// La monnaie rendue en francs ; [collected] reste le brut reçu.
+  final Money? changeGiven;
+
   const ShopSaleRow({
     required this.saleId,
     required this.soldAt,
@@ -142,6 +145,7 @@ class ShopSaleRow extends ShopJournalRow {
     required this.students,
     required this.items,
     required this.collected,
+    this.changeGiven,
   });
 
   bool get isCancelled => status == SaleStatus.cancelled;
@@ -156,6 +160,7 @@ class ShopSaleRow extends ShopJournalRow {
     students,
     items,
     collected,
+    changeGiven,
   ];
 }
 

@@ -17685,6 +17685,10 @@
       }
     }
   },
+  "shopSaleCancelChange": "Also take back the change given to the parent: {amount}, which return to the till.",
+  "@shopSaleCancelChange": {"placeholders": {"amount": {"type": "String"}}},
+  "shopJournalChange": "Change {amount}",
+  "@shopJournalChange": {"placeholders": {"amount": {"type": "String"}}},
   "shopSaleCancelReason": "Reason (required)",
   "shopSaleCancelNote": "Details (optional)",
   "shopSaleCancelBack": "Go back",

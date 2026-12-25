@@ -17730,6 +17730,10 @@
       }
     }
   },
+  "shopSaleCancelChange": "Reprenez aussi au parent la monnaie rendue : {amount}, qui rentrent en caisse.",
+  "@shopSaleCancelChange": {"placeholders": {"amount": {"type": "String"}}},
+  "shopJournalChange": "Rendu {amount}",
+  "@shopJournalChange": {"placeholders": {"amount": {"type": "String"}}},
   "shopSaleCancelReason": "Motif (obligatoire)",
   "shopSaleCancelNote": "Précision (facultatif)",
   "shopSaleCancelBack": "Revenir",

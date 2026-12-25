@@ -51,8 +51,15 @@ abstract final class ShopJournalWire {
       ],
       items: items,
       collected: ShopWire.amounts(json['collected']),
+      changeGiven: _change(json),
     );
   }
+
+  static Money? _change(Json json) =>
+      switch (ShopChangeGiven.fromWire(json['changeGiven'])) {
+        final cents? => Money(cents, CurrencyCode.cdf),
+        null => null,
+      };
 
   static ShopStudentRow _student(Json json) => ShopStudentRow(
     studentId: json['studentId'] as String,
@@ -104,10 +111,7 @@ abstract final class ShopJournalWire {
             rate: double.tryParse('${t['rate']}') ?? 1,
           ),
       ],
-      changeGiven: switch (ShopChangeGiven.fromWire(json['changeGiven'])) {
-        final cents? => Money(cents, CurrencyCode.cdf),
-        null => null,
-      },
+      changeGiven: _change(json),
       cancellation: cancellation is Json
           ? ShopJournalWire.cancellation(cancellation)
           : null,

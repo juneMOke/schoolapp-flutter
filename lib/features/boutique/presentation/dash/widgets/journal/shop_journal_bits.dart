@@ -99,7 +99,15 @@ class ShopAmounts extends StatelessWidget {
   final List<Money> amounts;
   final bool struck;
 
-  const ShopAmounts({super.key, required this.amounts, required this.struck});
+  /// La monnaie rendue en francs, sous ce qui a été reçu.
+  final Money? changeGiven;
+
+  const ShopAmounts({
+    super.key,
+    required this.amounts,
+    required this.struck,
+    this.changeGiven,
+  });
 
   @override
   Widget build(BuildContext context) => Column(
@@ -121,6 +129,19 @@ class ShopAmounts extends StatelessWidget {
               fontWeight: FontWeight.w700,
               decoration: struck ? TextDecoration.lineThrough : null,
               fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+      if (changeGiven case final change?)
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            AppLocalizations.of(
+              context,
+            )!.shopJournalChange(MoneyFormat.compact(change)),
+            style: AppTypography.labelMedium.copyWith(
+              color: AppColors.textMutedAa,
+              decoration: struck ? TextDecoration.lineThrough : null,
             ),
           ),
         ),

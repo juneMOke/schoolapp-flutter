@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -18,6 +19,9 @@ import 'package:flutter/services.dart';
 /// « Annuler cette vente » : ses effets, le motif obligatoire, une précision.
 class ShopSaleCancelBox extends StatelessWidget {
   final List<Money> amounts;
+
+  /// La monnaie rendue, à reprendre au parent.
+  final Money? changeGiven;
   final SaleCancelReason? reason;
   final TextEditingController note;
   final bool enabled;
@@ -26,6 +30,7 @@ class ShopSaleCancelBox extends StatelessWidget {
   const ShopSaleCancelBox({
     super.key,
     required this.amounts,
+    required this.changeGiven,
     required this.reason,
     required this.note,
     required this.enabled,
@@ -50,6 +55,14 @@ class ShopSaleCancelBox extends StatelessWidget {
               color: AppColors.financeBodyInk,
             ),
           ),
+          if (changeGiven case final change?)
+            Text(
+              l10n.shopSaleCancelChange(MoneyFormat.compact(change)),
+              style: AppTypography.finance.copyWith(
+                color: AppColors.financeBodyInk,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           Text(
             l10n.shopSaleCancelReason,
             style: AppTypography.labelMedium.copyWith(
