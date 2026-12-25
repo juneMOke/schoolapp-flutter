@@ -90,7 +90,8 @@ class ResultsClosureLineView extends StatelessWidget {
           ResultsClosureTrack(cases: cases, currentKey: line.cibleKey),
           const SizedBox(height: AppDimensions.rdPanelPad),
         ],
-        if (!line.allClosed) ...[
+        // Pas commencée : le refus, en bas, le dit seul.
+        if (!line.allClosed && !line.notStarted) ...[
           ResultsClosurePrep(line: line, onClass: onClass),
           const SizedBox(height: AppDimensions.rdTabPad),
         ],

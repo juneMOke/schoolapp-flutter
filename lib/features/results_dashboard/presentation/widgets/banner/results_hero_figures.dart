@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/components/results/results_unit_scope.da
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/banner/results_hero_tiles.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les quatre chiffres de l'école (R3), quel que soit le filtre des onglets :
@@ -27,7 +28,19 @@ class ResultsHeroFigures extends StatelessWidget {
     final header = dashboard.entete;
     final school = dashboard.ecole;
     final fill = school?.remplissage;
-    final empty = header.vide;
+    // Aucune classe comptée : l'étape suivante n'a pas commencé.
+    final none = fill != null && fill.classes == 0;
+    final empty = header.vide || none;
+    final upcoming =
+        none &&
+        (school?.frises ?? dashboard.frises)
+            .expand((f) => f.cases)
+            .any(
+              (c) =>
+                  c.cibleKey == fill.cibleKey &&
+                  c.statut == ResultsStatut.aVenir,
+            );
+    final bare = upcoming ? l10n.rdStateUpcoming : '';
     final time = dashboard.caseOf(header.cibleKey)?.code ?? header.cibleLibelle;
     final scope = school?.cycleLibelle ?? l10n.rdWholeSchool;
     String of(String Function(String) label, String bare, String code) =>
@@ -74,7 +87,7 @@ class ResultsHeroFigures extends StatelessWidget {
               : 100 * fill.ready / fill.classes,
           color: AppColors.orDoux,
           detail: empty || fill == null
-              ? ''
+              ? bare
               : l10n.rdToComplete(fill.classes - fill.ready),
         ),
       if (fill == null && school != null)
@@ -93,7 +106,7 @@ class ResultsHeroFigures extends StatelessWidget {
           unit: '%',
           percent: empty ? null : fill?.percent?.toDouble(),
           color: AppColors.rdTileEntry,
-          detail: empty || fill == null ? '' : l10n.rdMissing(fill.missing),
+          detail: empty || fill == null ? bare : l10n.rdMissing(fill.missing),
         ),
     ];
   }

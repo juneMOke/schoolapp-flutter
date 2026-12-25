@@ -244,6 +244,18 @@ class _ResultsFillingTabState extends State<ResultsFillingTab> {
         fullWidthCard: true,
       );
     }
+    // Aucune classe comptée, l'étape est à venir : « 0 / 0 » n'apprend rien.
+    if (filling.classes == 0 &&
+        filling.levels.any(
+          (l) => l.lines.any((c) => c.state == ResultsFillState.upcoming),
+        )) {
+      return EteeloEmptyResult(
+        medallionIcon: Icons.schedule_rounded,
+        label: l10n.rdStateUpcoming,
+        description: l10n.rtbClosingNotStarted(ResultsUnitScope.of(context)),
+        fullWidthCard: true,
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

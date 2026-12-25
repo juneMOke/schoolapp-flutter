@@ -173,6 +173,12 @@ class ResultsClosureLine extends Equatable {
   /// Toutes les cibles de ce rythme sont closes : rien à préparer.
   bool get allClosed => cibleKey == null;
 
+  /// L'étape n'a commencé dans aucune classe. Sans case attendue, le serveur
+  /// la dit remplie à 100 % et toutes les classes prêtes : rien à montrer.
+  bool get notStarted =>
+      classesDetail.isNotEmpty &&
+      classesDetail.every((c) => c.etat == ResultsFillState.upcoming);
+
   List<ResultsClassReadiness> get lateClasses => [
     for (final c in classesDetail)
       if (!c.prete && !c.scellee) c,
