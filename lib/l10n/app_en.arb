@@ -5772,9 +5772,6 @@
     }
   },
   "subMenuTicketPrinter": "Ticket printer",
-  "ticketPrinterSubtitle": "Where this tablet's tickets print, and how many copies.",
-  "ticketPrinterPermissionTitle": "Bluetooth permission",
-  "ticketPrinterPermissionGranted": "Nearby devices is granted: the app can reach the printer.",
   "ticketPrinterPermissionMissing": "The Nearby devices permission is missing ({permissions}): without it, no ticket reaches the printer.",
   "@ticketPrinterPermissionMissing": {
     "placeholders": {
@@ -5786,6 +5783,37 @@
   "ticketPrinterPermissionAllow": "Allow",
   "ticketPrinterPermissionOpenSettings": "Open Android settings",
   "ticketPrinterPermissionManagedHint": "Tablet managed by a device management console: grant these permissions in the app's policy (\"Automatically granted\"); Android will not ask for them.",
+  "finPrinterOvertitle": "Finance · printing",
+  "finPrinterSubtitle": "Where this device prints its tickets, how many copies, and under which number.",
+  "finPrinterSystem": "The computer's",
+  "finPrinterSystemDetail": "chosen when printing",
+  "finPrinterReadyDetail": "tickets go there without asking",
+  "finPrinterTodoDetail": "to set up below",
+  "finPrinterToAllow": "Needs permission",
+  "finPrinterBluetoothOff": "Bluetooth is off",
+  "finPrinterNonePaired": "None paired",
+  "finPrinterUnreadable": "List unavailable",
+  "finPrinterToChoose": "To be chosen",
+  "finPrinterCopiesDevice": "set on this device",
+  "finPrinterCopiesDefault": "default setting",
+  "finPrinterTill": "Till {code}",
+  "@finPrinterTill": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "finPrinterNotEnrolled": "Not registered",
+  "finPrinterRevoked": "Revoked",
+  "finPrinterProvisional": "provisional numbers",
+  "finPrinterPanelHint": "This counter's printer, among the paired ones.",
+  "finPrinterSystemPanelHint": "The one this computer offers.",
+  "finPrinterReload": "Refresh the list",
+  "finPrinterTestNothing": "Nothing came out? Check that the printer is on and has paper.",
+  "finPrinterCopiesPanelHint": "Saved as soon as you change the number.",
+  "finPrinterBookPanelHint": "The till code and the official number of each receipt.",
+  "finPrinterRegistryPanelHint": "Registered tills, each with its code.",
   "ticketPrinterTitle": "Printer",
   "ticketPrinterChoose": "Choose this desk's printer: tickets will go to it without a question.",
   "ticketPrinterGone": "The saved printer ({printer}) is no longer paired. Choose another one.",
@@ -5799,7 +5827,6 @@
   "ticketPrinterPairHint": "No printer is paired: pair it in Android's Bluetooth settings, then come back here.",
   "ticketPrinterBluetoothOffHint": "Bluetooth is off: turn it on to see the printers.",
   "ticketPrinterUnreachableHint": "The printer list could not be read.",
-  "ticketPrinterWaitPermission": "Printers will show once the permission is granted.",
   "ticketPrinterTestPrint": "Print a test ticket",
   "ticketPrinterTestSent": "Test ticket sent to {printer}.",
   "@ticketPrinterTestSent": {
@@ -12962,7 +12989,12 @@
   "finDashReasonDetail": "Give the reason",
   "finDashReasonDetailHint": "E.g. the parent paid for another child",
   "finDashReasonDetailRequired": "Give the reason to continue.",
-  "finDashCancelEffect": "The amount leaves the till and the student's account is credited back. The cancellation shows on the dashboard (Cancelled receipts).",
+  "finDashCancelEffect": "The student's account is credited back. The cancellation shows on the dashboard (Cancelled receipts).",
+  "finDashRefundQuestion": "Is the money given back to the parent?",
+  "finDashRefundYes": "Yes, the money is given back",
+  "finDashRefundNo": "No, nothing is given back",
+  "finDashRefundYesEffect": "The amount leaves the till today.",
+  "finDashRefundNoEffect": "No money leaves the drawer. The payment is taken out of the till, unless its day is already closed.",
   "finDashCancelEffectMm": "The student's account is credited back; the till is not touched, the money is on the mobile money account.",
   "finDashCorrectEffect": "The collection screen opens on this payment. It is cancelled and replaced once you confirm the right one.",
   "finDashBack": "Back",

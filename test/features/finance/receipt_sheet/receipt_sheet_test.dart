@@ -109,6 +109,12 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> answer(WidgetTester tester, String label) async {
+    await tester.ensureVisible(find.text(label));
+    await tester.tap(find.text(label));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('montre le versement, sa répartition et l impression', (
     tester,
   ) async {
@@ -141,10 +147,13 @@ void main() {
     await tester.ensureVisible(find.text('Erreur de devise'));
     await tester.tap(find.text('Erreur de devise'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(
-      find.widgetWithText(FilledButton, 'Annuler le versement'),
-    );
-    await tester.tap(find.widgetWithText(FilledButton, 'Annuler le versement'));
+    final confirm = find.widgetWithText(FilledButton, 'Annuler le versement');
+    // Sans réponse sur l'argent, le geste ne part pas.
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+    await answer(tester, "Non, rien n'est rendu");
+    expect(find.textContaining('Aucun argent ne sort'), findsOneWidget);
+    await tester.ensureVisible(confirm);
+    await tester.tap(confirm);
     await tester.pump();
     final draft =
         verify(() => correction.submit(captureAny())).captured.single
@@ -152,6 +161,58 @@ void main() {
     expect(draft.reason, PaymentCorrectionReason.wrongCurrency);
     expect(draft.cashMoved, isFalse);
   });
+
+  testWidgets('annuler en rendant l argent : la sortie de caisse part', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.ensureVisible(find.text('Annuler le versement'));
+    await tester.tap(find.text('Annuler le versement'));
+    await tester.pumpAndSettle();
+    await answer(tester, 'Erreur de montant');
+    await answer(tester, "Oui, l'argent est rendu");
+    expect(
+      find.textContaining("Le montant sort de la caisse aujourd'hui."),
+      findsOneWidget,
+    );
+    final confirm = find.widgetWithText(FilledButton, 'Annuler le versement');
+    await tester.ensureVisible(confirm);
+    await tester.tap(confirm);
+    await tester.pump();
+    final draft =
+        verify(() => correction.submit(captureAny())).captured.single
+            as PaymentCorrectionDraft;
+    expect(draft.cashMoved, isTrue);
+  });
+
+  for (final method in [ReceiptMethod.mobileMoney, ReceiptMethod.other]) {
+    testWidgets('annuler hors espèces ($method) : pas de question, rien ne '
+        'bouge en caisse', (tester) async {
+      await pump(
+        tester,
+        model: ReceiptSheetModel(
+          paymentId: 'p3',
+          amount: const Money(8500000, 'CDF'),
+          paidAt: DateTime(2026, 9, 5, 9, 12),
+          studentName: 'KALONJI Ntumba Nathalie',
+          method: method,
+        ),
+      );
+      await tester.ensureVisible(find.text('Annuler le versement'));
+      await tester.tap(find.text('Annuler le versement'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('est-il rendu'), findsNothing);
+      await answer(tester, 'Saisi deux fois');
+      final confirm = find.widgetWithText(FilledButton, 'Annuler le versement');
+      await tester.ensureVisible(confirm);
+      await tester.tap(confirm);
+      await tester.pump();
+      final draft =
+          verify(() => correction.submit(captureAny())).captured.single
+              as PaymentCorrectionDraft;
+      expect(draft.cashMoved, isFalse);
+    });
+  }
 
   testWidgets('corriger : le motif choisi part avec la correction', (
     tester,
@@ -165,6 +226,7 @@ void main() {
     await tester.ensureVisible(find.text('Corriger'));
     await tester.tap(find.text('Corriger'));
     await tester.pumpAndSettle();
+    expect(find.textContaining('est-il rendu'), findsNothing);
     await tester.ensureVisible(find.text('Saisi deux fois'));
     await tester.tap(find.text('Saisi deux fois'));
     await tester.pumpAndSettle();
@@ -248,6 +310,7 @@ void main() {
     await tester.ensureVisible(find.text('Autre'));
     await tester.tap(find.text('Autre'));
     await tester.pumpAndSettle();
+    await answer(tester, "Non, rien n'est rendu");
     final confirm = find.widgetWithText(FilledButton, 'Annuler le versement');
     expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
     await tester.enterText(find.byType(TextField), 'Reçu imprimé deux fois');

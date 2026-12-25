@@ -59,7 +59,7 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
 
   void _close() => Navigator.of(context).maybePop();
 
-  void _cancel(PaymentCorrectionReason reason, String? detail) {
+  void _cancel(PaymentCorrectionReason reason, String? detail, bool refunded) {
     _reason = reason;
     _detail = detail == null || detail.isEmpty ? null : detail;
     _submittedAt = DateTime.now();
@@ -68,9 +68,9 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
         paymentId: _model.paymentId,
         reason: reason,
         reasonDetail: _detail,
-        // La v2 n'offre plus « argent rendu » : l'entrée est défaite, aucune
-        // somme ne change de main au guichet (contrat §3.4).
-        cashMoved: false,
+        // La caissière l'a dit : rendu ⇒ sortie de caisse aujourd'hui ; sinon
+        // l'entrée est défaite, si sa journée n'est pas close.
+        cashMoved: refunded,
       ),
     );
   }
@@ -174,6 +174,7 @@ class _ReceiptSheetState extends State<ReceiptSheet> {
               notCash:
                   m.method != ReceiptMethod.cash && widget.onCorrect != null,
               mobileMoney: m.method == ReceiptMethod.mobileMoney,
+              cash: m.method == ReceiptMethod.cash,
               submitting: correction.isSubmitting || _saving,
               error: correction.phase == PaymentCorrectionPhase.failed
                   ? l10n.finDashCancelFailed(correction.failure?.message ?? '')
