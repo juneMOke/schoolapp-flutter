@@ -22,9 +22,10 @@ void main() {
       'cancelled_by_name',
       'cancellation_reason_code',
       'cancellation_note',
+      'change_given_in_cents',
     ],
     'boutique_sale_lines': ['delivered_quantity'],
-    'boutique_sale_tenders': ['rounding_in_cents'],
+    'boutique_sale_tenders': ['rounding_in_cents', 'rate_text'],
   };
   const created = [
     'boutique_stock_levels',

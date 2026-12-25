@@ -137,9 +137,14 @@ class ShopSaleBody extends StatelessWidget {
                 MoneyFormat.compact(
                   Money(_listPrice(tender.pivotCurrency), tender.pivotCurrency),
                 ),
-                DashLabels.rate(tender.rate),
+                DashLabels.rate(tender.francsPerDollar),
               ),
             ),
+        if (sheet.changeGiven case final change?)
+          ShopSaleField(
+            l10n.ticketChangeGivenLabel,
+            MoneyFormat.compact(change),
+          ),
       ],
     );
     final payer = ShopSaleCard(

@@ -84,6 +84,7 @@ class BoutiqueSalePullDao {
               sale.receiptVerificationUrl ??
               (samePiece ? kept.receiptVerificationUrl : null),
           'ticket_printed_at': kept.ticketPrintedAt,
+          'change_given_in_cents': sale.changeGivenInCents,
           'sync_status': 'SYNCED',
           'sync_error': null,
           'synced_at': nowMs,
@@ -172,6 +173,7 @@ class BoutiqueSalePullDao {
                 // confondent.
                 'pivot_currency': tender.pivotCurrency ?? tender.currency,
                 'rounding_in_cents': tender.roundingInCents,
+                'rate_text': tender.rateText,
               },
               conflictAlgorithm: ConflictAlgorithm.replace,
             );

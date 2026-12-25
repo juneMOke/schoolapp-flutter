@@ -56156,11 +56156,17 @@ abstract class AppLocalizations {
   /// **'Francs'**
   String get boutiquePosFrancs;
 
-  /// No description provided for @boutiquePosFrancsOnly.
+  /// No description provided for @boutiquePosDollarPrices.
   ///
   /// In en, this message translates to:
-  /// **'The price in francs is paid in francs.'**
-  String get boutiquePosFrancsOnly;
+  /// **'Dollar prices, paid in'**
+  String get boutiquePosDollarPrices;
+
+  /// No description provided for @boutiquePosFrancPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Franc prices, paid in'**
+  String get boutiquePosFrancPrices;
 
   /// No description provided for @boutiquePosBoth.
   ///

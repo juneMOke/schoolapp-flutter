@@ -3,7 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/article_family.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/boutique_article.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/pricing_mode.dart';
 import 'package:school_app_flutter/features/boutique/presentation/pos/widgets/pos_bottom_bar.dart';
 import 'package:school_app_flutter/features/documents/presentation/ticket/ticket_paper.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -193,6 +196,65 @@ void main() {
         ),
       ).called(1);
       expect(find.textContaining(due), findsWidgets);
+      expect(tester.takeException(), isNull);
+      await tester.pump(const Duration(seconds: 2));
+    });
+  }
+
+  for (final (window, scale) in [(_wide, 1.0), (_phone, 1.3)]) {
+    testWidgets('payer en dollars un prix en francs, à $window ×$scale', (
+      tester,
+    ) async {
+      final page = harness(
+        cart: const BoutiqueCart().add(
+          const BoutiqueArticle(
+            id: 'cahier',
+            academicYearId: 'ay-1',
+            code: 'CAHIER',
+            label: 'Cahier',
+            family: ArticleFamily.fournitures,
+            pricingMode: PricingMode.prixUnique,
+            unitPriceInCents: 500000,
+            currency: 'CDF',
+          ),
+          quantities: const {null: 1},
+          keyOf: () => 'k0',
+        ),
+      );
+      await page.pump(tester, window: window, textScale: scale);
+      if (window == _phone) {
+        await tester.tap(find.text('Voir le panier'));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('Les deux'), findsNothing);
+      await tester.ensureVisible(find.text('Dollars'));
+      await tester.tap(find.text('Dollars'));
+      await tester.pumpAndSettle();
+
+      // 5 000 FC à 2 850 : 2 \$ reçus, 500 FC rendus.
+      expect(find.text('500\u00a0FC'), findsOneWidget);
+      await tester.ensureVisible(_collect('2'));
+      await tester.tap(_collect('2'));
+      for (var i = 0; i < 2; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump(const Duration(seconds: 2));
+      }
+
+      verify(
+        () => page.pos.record(
+          cart: any(named: 'cart'),
+          academicYearId: 'ay-1',
+          expectedDue: MoneyBag.from(const Money(200, 'USD')),
+          expectedFrancChangeCents: 50000,
+          cashierName: any(named: 'cashierName'),
+        ),
+      ).called(1);
+      expect(
+        find.textContaining('500\u00a0FC', findRichText: true),
+        findsWidgets,
+      );
       expect(tester.takeException(), isNull);
       await tester.pump(const Duration(seconds: 2));
     });

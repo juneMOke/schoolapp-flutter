@@ -428,6 +428,13 @@ Future<void> _boutiqueV2(DatabaseExecutor db) async {
     'rounding_in_cents',
     type: 'INTEGER NOT NULL DEFAULT 0',
   );
+  await _addColumnIfTable(db, 'boutique_sale_tenders', 'rate_text');
+  await _addColumnIfTable(
+    db,
+    'boutique_sales',
+    'change_given_in_cents',
+    type: 'INTEGER',
+  );
   final hasSyncMeta = (await db.rawQuery(
     'PRAGMA table_info(sync_meta)',
   )).isNotEmpty;

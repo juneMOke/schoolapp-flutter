@@ -169,6 +169,10 @@ class PosCubit extends Cubit<PosState> {
 
   void setPayMode(CartPayMode mode) => _setCart(state.cart.withPayMode(mode));
 
+  /// Les prix en francs se paient en dollars, ou en francs.
+  void payFrancsInDollars(bool value) =>
+      _setCart(state.cart.withFrancsInDollars(value));
+
   /// La part réglée en dollars, quand le client paie dans les deux monnaies.
   void setDollars(int? cents) => _setCart(state.cart.withDollars(cents));
 
@@ -207,6 +211,7 @@ class PosCubit extends Cubit<PosState> {
       cart: state.cart,
       academicYearId: _yearId,
       expectedDue: due,
+      expectedFrancChangeCents: checkout.francChangeCents,
       cashierName: cashierName,
     );
     final sale = result.fold((_) => null, (sale) => sale);

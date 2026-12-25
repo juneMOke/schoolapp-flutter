@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/boutique/data/sync/shop_change_given.dart';
+import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/boutique/data/dash/shop_dash_wire.dart';
 import 'package:school_app_flutter/features/boutique/domain/dash/shop_journal.dart';
@@ -102,6 +104,10 @@ abstract final class ShopJournalWire {
             rate: double.tryParse('${t['rate']}') ?? 1,
           ),
       ],
+      changeGiven: switch (ShopChangeGiven.fromWire(json['changeGiven'])) {
+        final cents? => Money(cents, CurrencyCode.cdf),
+        null => null,
+      },
       cancellation: cancellation is Json
           ? ShopJournalWire.cancellation(cancellation)
           : null,

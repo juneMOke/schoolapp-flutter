@@ -38012,7 +38012,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get boutiquePosFrancs => 'Francs';
 
   @override
-  String get boutiquePosFrancsOnly => 'Le prix en francs se paie en francs.';
+  String get boutiquePosDollarPrices => 'Prix en dollars, payés en';
+
+  @override
+  String get boutiquePosFrancPrices => 'Prix en francs, payés en';
 
   @override
   String get boutiquePosBoth => 'Les deux';

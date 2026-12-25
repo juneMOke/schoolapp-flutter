@@ -30,6 +30,7 @@ const _labels = SaleTicketLabels(
   totalLabel: 'Total',
   amountReceivedLabel: 'Montant reçu',
   rateLabel: 'Taux',
+  changeGivenLabel: 'Monnaie rendue',
   remainingLabel: 'Reste à payer',
   noRefundNotice: 'Aucun remboursement.',
   signatureLabel: 'Signature du caissier',

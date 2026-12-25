@@ -60,6 +60,10 @@ class BoutiqueSaleLocalModel extends Equatable {
   final String? cancelledByName;
   final String? cancellationReasonCode;
   final String? cancellationNote;
+
+  /// La monnaie rendue en francs, en centimes, pour des prix en francs payés
+  /// en dollars ; `null` sinon.
+  final int? changeGivenInCents;
   final int updatedAt;
 
   const BoutiqueSaleLocalModel({
@@ -85,6 +89,7 @@ class BoutiqueSaleLocalModel extends Equatable {
     this.cancelledByName,
     this.cancellationReasonCode,
     this.cancellationNote,
+    this.changeGivenInCents,
   });
 
   bool get isCancelled => cancelledAt != null;
@@ -112,6 +117,7 @@ class BoutiqueSaleLocalModel extends Equatable {
     'cancelled_by_name': cancelledByName,
     'cancellation_reason_code': cancellationReasonCode,
     'cancellation_note': cancellationNote,
+    'change_given_in_cents': changeGivenInCents,
   };
 
   factory BoutiqueSaleLocalModel.fromMap(Map<String, Object?> map) =>
@@ -138,6 +144,7 @@ class BoutiqueSaleLocalModel extends Equatable {
         cancelledByName: map['cancelled_by_name'] as String?,
         cancellationReasonCode: map['cancellation_reason_code'] as String?,
         cancellationNote: map['cancellation_note'] as String?,
+        changeGivenInCents: (map['change_given_in_cents'] as num?)?.toInt(),
       );
 
   /// **Tous** les champs, et c'est la seule liste tenable : une égalité partielle
@@ -168,6 +175,7 @@ class BoutiqueSaleLocalModel extends Equatable {
     cancelledByName,
     cancellationReasonCode,
     cancellationNote,
+    changeGivenInCents,
   ];
 }
 
@@ -351,7 +359,12 @@ class BoutiqueSaleTenderLocalModel {
   /// La devise du **catalogue** que cette ligne règle.
   final String pivotCurrency;
 
-  /// `perçu − exact`, en centimes de la devise reçue (arrondi au 500 FC).
+  /// Le taux exact quand six décimales ne le tiennent pas (un prix en francs
+  /// payé en dollars) ; `null` sinon.
+  final String? rateText;
+
+  /// L'arrondi au 500 FC, toujours en centimes de francs : `perçu − exact`, ou
+  /// `rendu exact − rendu` pour un prix en francs payé en dollars.
   final int roundingInCents;
 
   const BoutiqueSaleTenderLocalModel({
@@ -362,6 +375,7 @@ class BoutiqueSaleTenderLocalModel {
     this.rateMicros = ExchangeRate.scale,
     required this.pivotCurrency,
     this.roundingInCents = 0,
+    this.rateText,
   });
 
   factory BoutiqueSaleTenderLocalModel.fromMap(Map<String, Object?> map) =>
@@ -373,6 +387,7 @@ class BoutiqueSaleTenderLocalModel {
         rateMicros: (map['rate_micros'] as num?)?.toInt() ?? ExchangeRate.scale,
         pivotCurrency: (map['pivot_currency'] as String?) ?? '',
         roundingInCents: (map['rounding_in_cents'] as num?)?.toInt() ?? 0,
+        rateText: map['rate_text'] as String?,
       );
 
   Map<String, Object?> toMap() => <String, Object?>{
@@ -383,6 +398,7 @@ class BoutiqueSaleTenderLocalModel {
     'rate_micros': rateMicros,
     'pivot_currency': pivotCurrency,
     'rounding_in_cents': roundingInCents,
+    'rate_text': rateText,
   };
 
   /// La ligne telle que le contrat la pousse.
@@ -392,5 +408,6 @@ class BoutiqueSaleTenderLocalModel {
     rateMicros: rateMicros,
     pivotCurrency: pivotCurrency,
     roundingInCents: roundingInCents,
+    rateText: rateText,
   );
 }

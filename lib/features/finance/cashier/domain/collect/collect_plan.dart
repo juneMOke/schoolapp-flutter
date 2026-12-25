@@ -4,7 +4,7 @@ import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/charge_cascade_allocation.dart';
-import 'package:school_app_flutter/features/finance/domain/rules/counter_conversion.dart';
+import 'package:school_app_flutter/core/money/counter_conversion.dart';
 
 /// La part d'une tranche dans ce que le frais reçoit.
 class CollectShare {

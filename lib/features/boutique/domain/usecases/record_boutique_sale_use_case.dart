@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/cash_register_lock.dart';
+import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/recorded_sale.dart';
@@ -21,11 +22,16 @@ class RecordBoutiqueSaleUseCase {
     required BoutiqueCart cart,
     required String academicYearId,
     required MoneyBag expectedDue,
+    int expectedFrancChangeCents = 0,
     String? cashierName,
   }) async {
     final guard = await guardCashRegisters(
       _lock,
-      expectedDue.withoutZeros.currencies.toList(),
+      {
+        ...expectedDue.withoutZeros.currencies,
+        // La monnaie sort de la caisse en francs.
+        if (expectedFrancChangeCents > 0) CurrencyCode.cdf,
+      }.toList(),
     );
     return guard.fold(
       (failure) async => Left(failure),
@@ -33,6 +39,7 @@ class RecordBoutiqueSaleUseCase {
         cart: cart,
         academicYearId: academicYearId,
         expectedDue: expectedDue,
+        expectedFrancChangeCents: expectedFrancChangeCents,
         cashierName: cashierName,
       ),
     );

@@ -133,7 +133,8 @@ const TableSchema boutiqueSalesTable = TableSchema(
       cancelled_at TEXT,
       cancelled_by_name TEXT,
       cancellation_reason_code TEXT,
-      cancellation_note TEXT
+      cancellation_note TEXT,
+      change_given_in_cents INTEGER
     )
   ''',
   createIndexSql: [
@@ -199,6 +200,9 @@ const TableSchema boutiqueSaleLinesTable = TableSchema(
 ///
 /// Append-only immuable → **PAS de `version`**, comme les lignes du panier.
 ///
+/// `rate_text` : le taux exact d'un prix en francs réglé en dollars
+/// (`0.000350877193`), que `rate_micros` arrondit ; `NULL` sinon.
+///
 /// ## Les deux axes, et pourquoi ils ne se confondent pas
 ///
 /// La ligne de panier répond à « qu'est-ce qui a été vendu, et à quel prix »,
@@ -229,7 +233,8 @@ const TableSchema boutiqueSaleTendersTable = TableSchema(
       currency TEXT NOT NULL,
       rate_micros INTEGER NOT NULL DEFAULT 1000000,
       pivot_currency TEXT NOT NULL,
-      rounding_in_cents INTEGER NOT NULL DEFAULT 0
+      rounding_in_cents INTEGER NOT NULL DEFAULT 0,
+      rate_text TEXT
     )
   ''',
   createIndexSql: [

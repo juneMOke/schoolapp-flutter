@@ -150,6 +150,7 @@ class PosHarness {
       cart: any(named: 'cart'),
       academicYearId: any(named: 'academicYearId'),
       expectedDue: any(named: 'expectedDue'),
+      expectedFrancChangeCents: any(named: 'expectedFrancChangeCents'),
       cashierName: any(named: 'cashierName'),
     ),
   ).thenAnswer((_) => answer());

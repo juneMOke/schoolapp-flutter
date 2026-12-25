@@ -13,6 +13,7 @@ import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_sale_write_dao.dart';
 import 'package:school_app_flutter/features/boutique/data/repositories/boutique_sale_repository_impl.dart';
+import 'package:school_app_flutter/features/boutique/data/sync/boutique_sale_sync_models.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/article_family.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_article.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
@@ -257,6 +258,52 @@ void main() {
       'amountInCents': 5000,
       'currency': 'USD',
     });
+  });
+
+  test('un prix en francs payé en dollars : la monnaie part avec', () async {
+    const cahier = BoutiqueArticle(
+      id: 'art-cahier',
+      academicYearId: 'ay-1',
+      code: 'CAH',
+      label: 'Cahier',
+      family: ArticleFamily.fournitures,
+      pricingMode: PricingMode.prixUnique,
+      unitPriceInCents: 500000,
+      currency: 'CDF',
+    );
+    Future<bool> sell(int change) async => (await repo().recordSale(
+      cart: const BoutiqueCart(
+        lines: [CartLine(key: 'k0', article: cahier)],
+        francsInDollars: true,
+      ),
+      academicYearId: 'ay-1',
+      expectedDue: MoneyBag.from(const Money(200, 'USD')),
+      expectedFrancChangeCents: change,
+    )).isRight();
+
+    // À 2 800, 2 \$ valent 5 600 FC : 600 FC à rendre, 500 rendus.
+    expect(await sell(0), isFalse, reason: 'la monnaie affichée a changé');
+    expect(await sell(50000), isTrue);
+
+    final sale = (await db.query('boutique_sales')).single;
+    expect(sale['change_given_in_cents'], 50000);
+    final row = (await tendersOf(sale['id'] as String)).single;
+    expect((row['amount_in_cents'], row['currency']), (200, 'USD'));
+    expect(row['rate_text'], '0.000357142857');
+
+    final wire = await pushedSale();
+    expect(wire['changeGiven'], [
+      {'amountInCents': 50000, 'currency': 'CDF'},
+    ]);
+    expect((wire['tenders'] as List).single, {
+      'amountInCents': 200,
+      'currency': 'USD',
+      'rate': '0.000357142857',
+      'pivotCurrency': 'CDF',
+      'roundingInCents': 10000,
+    });
+    final frozen = BoutiqueSaleInput.fromJson(wire);
+    expect(frozen.toJson(), wire, reason: 'relu de la file, renvoyé tel quel');
   });
 
   test('sans taux du jour, une vente en francs est refusée (Q4)', () async {

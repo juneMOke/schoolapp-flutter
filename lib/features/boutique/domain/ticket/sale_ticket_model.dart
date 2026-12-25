@@ -96,6 +96,9 @@ class SaleTicketLabels extends Equatable {
   final String amountReceivedLabel;
   final String rateLabel;
 
+  /// « Monnaie rendue » : des prix en francs payés en dollars.
+  final String changeGivenLabel;
+
   /// « Reste à payer » — **toujours imprimé**, et toujours à zéro : c'est la
   /// preuve visuelle du comptant intégral (invariant I-5).
   final String remainingLabel;
@@ -127,6 +130,7 @@ class SaleTicketLabels extends Equatable {
     required this.totalLabel,
     required this.amountReceivedLabel,
     required this.rateLabel,
+    required this.changeGivenLabel,
     required this.remainingLabel,
     required this.noRefundNotice,
     required this.signatureLabel,
@@ -155,6 +159,7 @@ class SaleTicketLabels extends Equatable {
     totalLabel,
     amountReceivedLabel,
     rateLabel,
+    changeGivenLabel,
     remainingLabel,
     noRefundNotice,
     signatureLabel,
@@ -203,6 +208,9 @@ class SaleTicketModel extends Equatable {
   /// Ce qui est entré dans le tiroir, une ligne par règlement (devise posée,
   /// taux gelé, devise de catalogue réglée). C'est le « Montant reçu ».
   final List<TicketTenderLine> tenders;
+
+  /// La monnaie rendue en francs, en centimes ; 0 : aucune.
+  final int changeGivenInCents;
   final SaleTicketLabels labels;
 
   const SaleTicketModel({
@@ -216,6 +224,7 @@ class SaleTicketModel extends Equatable {
     this.payerPhoneNumber,
     required this.lines,
     required this.tenders,
+    this.changeGivenInCents = 0,
     required this.labels,
   });
 
@@ -246,6 +255,7 @@ class SaleTicketModel extends Equatable {
     payerPhoneNumber,
     lines,
     tenders,
+    changeGivenInCents,
     labels,
   ];
 }

@@ -126,6 +126,9 @@ class ShopSheetTender extends Equatable {
 
   bool get isConverted => amount.currency != pivotCurrency;
 
+  /// Combien de francs pour un dollar, dans les deux sens de conversion.
+  double get francsPerDollar => rate < 1 && rate > 0 ? 1 / rate : rate;
+
   @override
   List<Object?> get props => [amount, pivotCurrency, rate];
 }
@@ -159,6 +162,9 @@ class ShopSaleSheet extends Equatable {
   final List<ShopSheetLine> lines;
   final List<Money> collected;
   final List<ShopSheetTender> tenders;
+
+  /// La monnaie rendue en francs ; [collected] reste le brut reçu.
+  final Money? changeGiven;
   final SaleCancellation? cancellation;
   final bool cancellable;
   final SaleCancelRefusal? cancelRefusal;
@@ -177,6 +183,7 @@ class ShopSaleSheet extends Equatable {
     required this.lines,
     required this.collected,
     required this.tenders,
+    this.changeGiven,
     required this.cancellation,
     required this.cancellable,
     required this.cancelRefusal,
@@ -199,6 +206,7 @@ class ShopSaleSheet extends Equatable {
     lines: lines ?? this.lines,
     collected: collected,
     tenders: tenders,
+    changeGiven: changeGiven,
     cancellation: cancellation ?? this.cancellation,
     cancellable: cancellable ?? this.cancellable,
     cancelRefusal: cancelRefusal ?? this.cancelRefusal,
@@ -228,6 +236,7 @@ class ShopSaleSheet extends Equatable {
     lines,
     collected,
     tenders,
+    changeGiven,
     cancellation,
     cancellable,
     cancelRefusal,

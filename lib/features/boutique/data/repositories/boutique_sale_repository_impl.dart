@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
+import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
 import 'package:school_app_flutter/core/money/tender_composition.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart'
@@ -80,6 +81,7 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
     required BoutiqueCart cart,
     required String academicYearId,
     required MoneyBag expectedDue,
+    int expectedFrancChangeCents = 0,
     String? cashierName,
   }) async {
     final collectedAt = _wallClock();
@@ -97,7 +99,8 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
         ValidationFailure('Le panier n\'est pas prêt à être encaissé.'),
       );
     }
-    if (checkout.due != expectedDue) {
+    if (checkout.due != expectedDue ||
+        checkout.francChangeCents != expectedFrancChangeCents) {
       return const Left(SaleAmountChangedFailure());
     }
     final schoolId = _currentUser.schoolId;
@@ -219,21 +222,35 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
         soldAt: soldAt,
         deviceId: deviceId,
         updatedAt: nowMs,
+        changeGivenInCents: settlement.changeCdfCents > 0
+            ? settlement.changeCdfCents
+            : null,
       );
 
       final tenders = settlement.tenders;
       // Le couple perçu/vendu se vérifie hors arrondi : celui-ci est déclaré à
-      // part, et dépasserait la tolérance de conversion.
+      // part, et dépasserait la tolérance de conversion. Un prix en francs
+      // payé en dollars n'y passe pas : son rendu se rapproche par construction
+      // (`CounterConversion`, vecteurs partagés avec le serveur).
+      bool inDollars(String pivot, String currency) =>
+          pivot == CurrencyCode.cdf && currency == CurrencyCode.usd;
       final violation = TenderComposition.check(
-        allocations: amounts.entries,
+        allocations: amounts.entries.where(
+          (m) => !tenders.any(
+            (t) =>
+                t.pivotCurrency == m.currency &&
+                inDollars(t.pivotCurrency, t.currency),
+          ),
+        ),
         tenders: [
           for (final tender in tenders)
-            TenderDraft(
-              amountInCents: tender.amountInCents - tender.roundingInCents,
-              currency: tender.currency,
-              rateMicros: tender.rateMicros,
-              pivotCurrency: tender.pivotCurrency,
-            ),
+            if (!inDollars(tender.pivotCurrency, tender.currency))
+              TenderDraft(
+                amountInCents: tender.amountInCents - tender.roundingInCents,
+                currency: tender.currency,
+                rateMicros: tender.rateMicros,
+                pivotCurrency: tender.pivotCurrency,
+              ),
         ],
       );
       if (violation != null) {
@@ -250,6 +267,7 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
           payerPhoneNumber: phone,
           amounts: amounts,
           tenders: tenders,
+          changeGivenInCents: sale.changeGivenInCents,
           soldAt: soldAt,
           saleContract: BoutiqueSaleInput.contractV2,
         ),
@@ -272,6 +290,7 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
               amountInCents: tender.amountInCents,
               currency: tender.currency,
               rateMicros: tender.rateMicros,
+              rateText: tender.rateText,
               pivotCurrency: tender.pivotCurrency,
               roundingInCents: tender.roundingInCents,
             ),

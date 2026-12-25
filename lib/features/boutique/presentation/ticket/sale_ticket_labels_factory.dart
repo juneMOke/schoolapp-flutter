@@ -28,6 +28,7 @@ SaleTicketLabels saleTicketLabelsOf(AppLocalizations l10n) => SaleTicketLabels(
   totalLabel: l10n.boutiqueTicketTotalLabel,
   amountReceivedLabel: l10n.ticketAmountReceivedLabel,
   rateLabel: l10n.ticketRateLabel,
+  changeGivenLabel: l10n.ticketChangeGivenLabel,
   remainingLabel: l10n.boutiqueTicketRemainingLabel,
   noRefundNotice: l10n.boutiqueTicketNoRefundNotice,
   signatureLabel: l10n.ticketSignatureLabel,

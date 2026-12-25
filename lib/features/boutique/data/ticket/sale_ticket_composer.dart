@@ -85,6 +85,7 @@ class SaleTicketComposer {
           tenders: tenders.isEmpty
               ? TicketTenderLine.identityFrom(recorded.lines.totals)
               : tenders,
+          changeGivenInCents: sale.changeGivenInCents ?? 0,
           labels: labels,
         ),
       );
@@ -150,7 +151,9 @@ class SaleTicketComposer {
         amountInCents: tender.amountInCents,
         currency: tender.currency,
         rateMicros: tender.rateMicros,
+        rateText: tender.rateText,
         pivotCurrency: tender.pivotCurrency,
+        roundingInCents: tender.roundingInCents,
       );
 
   /// Rend `null` plutôt qu'une chaîne vide ou blanche.

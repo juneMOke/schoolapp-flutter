@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/features/boutique/domain/ticket/sale_ticket_model.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_line.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_money_sections.dart';
@@ -136,6 +138,8 @@ abstract final class SaleTicketTextLayout {
       amountReceivedLabel: labels.amountReceivedLabel,
       rateLabel: labels.rateLabel,
       tenders: model.tenders,
+      changeGivenLabel: labels.changeGivenLabel,
+      changeGiven: [Money(model.changeGivenInCents, CurrencyCode.cdf)],
     );
     // ⚠️ TOUJOURS imprimé, et toujours à zéro : la preuve visuelle du comptant
     // intégral (invariant I-5), une ligne par devise du panier.

@@ -22,7 +22,7 @@ class CartCheckout extends Equatable {
   /// `null` : des dollars à régler en francs, sans taux du jour.
   final BoutiqueCashSettlement? settlement;
 
-  /// Le taux appliqué, quand des dollars se règlent en francs.
+  /// Le taux appliqué, quand une part se règle dans l'autre monnaie.
   final ExchangeRate? rate;
 
   const CartCheckout._(this.cart, this.settlement, this.rate);
@@ -36,6 +36,7 @@ class CartCheckout extends Equatable {
         CartPayMode.both => cart.dollarsCents ?? 0,
       },
       usdToCdf: usdToCdf,
+      francsInDollars: cart.francsInDollars,
     );
     final converts =
         settlement?.tenders.any((t) => t.currency != t.pivotCurrency) ?? false;
@@ -91,8 +92,12 @@ class CartCheckout extends Equatable {
         : received - amount.amountInCents;
   }
 
+  /// La monnaie en francs d'un prix en francs payé en dollars entiers.
+  int get francChangeCents => settlement?.changeCdfCents ?? 0;
+
   /// La monnaie à rendre, par devise ; vide quand il n'y en a pas.
   MoneyBag get change => MoneyBag.of([
+    if (francChangeCents > 0) Money(francChangeCents, CurrencyCode.cdf),
     for (final currency in receivable)
       if (balanceIn(currency) case final cents? when cents > 0)
         Money(cents, currency),

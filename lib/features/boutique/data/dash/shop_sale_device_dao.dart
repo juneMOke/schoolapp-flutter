@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/money/exchange_rate.dart';
+import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_stock_dao.dart';
@@ -91,9 +93,18 @@ class ShopSaleDeviceDao {
               t['currency'] as String,
             ),
             pivotCurrency: t['pivot_currency'] as String,
-            rate: (t['rate_micros'] as num) / 1000000,
+            rate:
+                double.tryParse('${t['rate_text']}') ??
+                (t['rate_micros'] as num) / ExchangeRate.scale,
           ),
       ],
+      changeGiven: switch (sale['change_given_in_cents']) {
+        final num cents when cents > 0 => Money(
+          cents.toInt(),
+          CurrencyCode.cdf,
+        ),
+        _ => null,
+      },
       cancellation: cancelledAt == null
           ? null
           : SaleCancellation(

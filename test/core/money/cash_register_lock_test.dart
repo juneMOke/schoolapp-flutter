@@ -245,6 +245,23 @@ void main() {
       },
     );
 
+    test('la monnaie rendue en francs pèse sur la caisse CDF', () async {
+      final result =
+          await RecordBoutiqueSaleUseCase(
+            _MockSales(),
+            lock: const _Lock({'CDF'}),
+          )(
+            cart: cart,
+            academicYearId: 'ay-1',
+            expectedDue: MoneyBag.from(const Money(200, 'USD')),
+            expectedFrancChangeCents: 50000,
+          );
+      expect(
+        result.fold((f) => f, (_) => null),
+        const CashRegisterClosedFailure('CDF'),
+      );
+    });
+
     test('un polo en dollars réglé en francs pèse sur la caisse CDF', () async {
       final repo = _MockSales();
       final result =

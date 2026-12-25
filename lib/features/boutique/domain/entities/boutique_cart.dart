@@ -25,8 +25,11 @@ class BoutiqueCart extends Equatable {
   final List<CartLine> lines;
   final CartPayer payer;
 
-  /// Un article tarifé en francs se paie en francs dans tous les cas.
   final CartPayMode payMode;
+
+  /// Les articles tarifés en francs se paient en dollars, la monnaie rendue en
+  /// francs ; sinon en francs.
+  final bool francsInDollars;
 
   /// Ce que le client règle en dollars quand il paie dans les deux monnaies,
   /// en centimes ; `null` : pas encore saisi.
@@ -40,6 +43,7 @@ class BoutiqueCart extends Equatable {
     this.lines = const [],
     this.payer = const CartPayer(),
     this.payMode = CartPayMode.dollars,
+    this.francsInDollars = false,
     this.dollarsCents,
     this.receivedCents = const {},
   });
@@ -67,9 +71,8 @@ class BoutiqueCart extends Equatable {
   int get dollarsDueCents =>
       totals.amountIn(CurrencyCode.usd)?.amountInCents ?? 0;
 
-  bool get hasFrancPrices => lines.any(
-    (line) => CurrencyCode.normalize(line.article.currency) == CurrencyCode.cdf,
-  );
+  int get francsDueCents =>
+      totals.amountIn(CurrencyCode.cdf)?.amountInCents ?? 0;
 
   int quantityOfArticle(String articleId) => lines
       .where((line) => line.article.id == articleId)
@@ -157,13 +160,27 @@ class BoutiqueCart extends Equatable {
   BoutiqueCart withPayer(CartPayer payer) => _copy(payer: payer);
 
   /// Changer de monnaie vide les montants saisis (R7).
-  BoutiqueCart withPayMode(CartPayMode mode) =>
-      BoutiqueCart(lines: lines, payer: payer, payMode: mode);
+  BoutiqueCart withPayMode(CartPayMode mode) => BoutiqueCart(
+    lines: lines,
+    payer: payer,
+    payMode: mode,
+    francsInDollars: francsInDollars,
+  );
+
+  /// La monnaie des prix en francs ; vide le montant reçu, comme l'autre.
+  BoutiqueCart withFrancsInDollars(bool value) => BoutiqueCart(
+    lines: lines,
+    payer: payer,
+    payMode: payMode,
+    dollarsCents: dollarsCents,
+    francsInDollars: value,
+  );
 
   BoutiqueCart withDollars(int? cents) => BoutiqueCart(
     lines: lines,
     payer: payer,
     payMode: payMode,
+    francsInDollars: francsInDollars,
     dollarsCents: cents,
     receivedCents: receivedCents,
   );
@@ -172,6 +189,7 @@ class BoutiqueCart extends Equatable {
     lines: lines,
     payer: payer,
     payMode: payMode,
+    francsInDollars: francsInDollars,
     dollarsCents: dollarsCents,
     receivedCents: {
       for (final MapEntry(:key, :value) in receivedCents.entries)
@@ -190,6 +208,7 @@ class BoutiqueCart extends Equatable {
     lines: lines ?? this.lines,
     payer: payer ?? this.payer,
     payMode: payMode,
+    francsInDollars: francsInDollars,
     dollarsCents: dollarsCents,
     receivedCents: receivedCents,
   );
@@ -207,6 +226,7 @@ class BoutiqueCart extends Equatable {
     lines,
     payer,
     payMode,
+    francsInDollars,
     dollarsCents,
     receivedCents,
   ];

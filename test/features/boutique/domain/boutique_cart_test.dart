@@ -22,17 +22,20 @@ BoutiqueArticle _polo({String currency = 'USD'}) => BoutiqueArticle(
   currency: currency,
 );
 
-BoutiqueArticle _ecusson({String currency = 'USD', String id = 'art-ecu'}) =>
-    BoutiqueArticle(
-      id: id,
-      academicYearId: 'ay-1',
-      code: 'ECUS',
-      label: 'Écusson brodé',
-      family: ArticleFamily.uniforme,
-      pricingMode: PricingMode.prixUnique,
-      unitPriceInCents: 1000,
-      currency: currency,
-    );
+BoutiqueArticle _ecusson({
+  String currency = 'USD',
+  String id = 'art-ecu',
+  int price = 1000,
+}) => BoutiqueArticle(
+  id: id,
+  academicYearId: 'ay-1',
+  code: 'ECUS',
+  label: 'Écusson brodé',
+  family: ArticleFamily.uniforme,
+  pricingMode: PricingMode.prixUnique,
+  unitPriceInCents: price,
+  currency: currency,
+);
 
 const _david = CartBeneficiary(
   studentId: 'elv-1',
@@ -188,6 +191,47 @@ void main() {
       );
       expect(checkout.receivable, ['USD', 'CDF']);
       expect(checkout.canCollect, isTrue);
+    });
+  });
+
+  group('un prix en francs payé en dollars', () {
+    final cart = _with(
+      _ecusson(currency: 'CDF', id: 'art-fc', price: 500000),
+    ).withFrancsInDollars(true);
+
+    test('5 000 FC à 2 850 : 2 \$ reçus, 500 FC rendus', () {
+      final checkout = CartCheckout.of(cart, usdToCdf: _rate);
+      final tender = checkout.settlement!.tenders.single;
+
+      expect(checkout.due, MoneyBag.from(const Money(200, 'USD')));
+      expect(checkout.change, MoneyBag.from(const Money(50000, 'CDF')));
+      expect(tender.rateText, '0.000350877193');
+      expect((tender.pivotCurrency, tender.roundingInCents), ('CDF', 20000));
+    });
+
+    test('un billet plus gros : les dollars en trop, et les francs', () {
+      final checkout = CartCheckout.of(
+        cart.withReceived('USD', 500),
+        usdToCdf: _rate,
+      );
+
+      expect(
+        checkout.change,
+        MoneyBag.of(const [Money(300, 'USD'), Money(50000, 'CDF')]),
+      );
+    });
+
+    test('sans taux du jour, rien ne s\'encaisse', () {
+      expect(_blockers(cart), [CartBlockerKind.missingRate]);
+    });
+
+    test('avec un prix en dollars, les dollars s\'ajoutent', () {
+      final both = _with(_ecusson(), cart: cart);
+
+      expect(
+        CartCheckout.of(both, usdToCdf: _rate).due,
+        MoneyBag.from(const Money(1200, 'USD')),
+      );
     });
   });
 

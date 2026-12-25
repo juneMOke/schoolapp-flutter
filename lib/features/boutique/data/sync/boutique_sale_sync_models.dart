@@ -8,6 +8,9 @@
 /// `INCONSISTENT_TOTAL` — sur une vente déjà encaissée.
 library;
 
+import 'package:school_app_flutter/features/boutique/data/sync/shop_change_given.dart';
+import 'package:school_app_flutter/core/money/currency_code.dart';
+import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/helpers/json_fields.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/features/boutique/data/sync/boutique_stock_sync_models.dart';
@@ -65,6 +68,9 @@ class BoutiqueSaleInput {
   /// sur une journée où le tiroir n'a vu que des francs.
   final List<TenderDraft> tenders;
 
+  /// La monnaie rendue en francs, en centimes ; `null` : aucune.
+  final int? changeGivenInCents;
+
   /// Heure **métier** de la vente, potentiellement bien antérieure au push.
   /// Clampée sur l'horloge serveur, et jamais un curseur de synchro.
   final String soldAt;
@@ -91,6 +97,7 @@ class BoutiqueSaleInput {
     payerPhoneNumber: payerPhoneNumber,
     amounts: amounts,
     tenders: tenders,
+    changeGivenInCents: changeGivenInCents,
     soldAt: soldAt,
     saleContract: saleContract,
     sentAt: value,
@@ -105,6 +112,7 @@ class BoutiqueSaleInput {
     this.payerPhoneNumber,
     required this.amounts,
     this.tenders = const [],
+    this.changeGivenInCents,
     required this.soldAt,
     this.saleContract,
     this.sentAt,
@@ -146,10 +154,15 @@ class BoutiqueSaleInput {
             'currency': tender.currency,
             // Le taux en décimal, comme le `numeric(18,6)` du serveur : les
             // micro-unités sont une convention LOCALE, elles ne voyagent pas.
-            'rate': tender.rateMicros / ExchangeRate.scale,
+            // Le taux inverse part en chaîne, à douze décimales.
+            'rate': tender.rateText ?? tender.rateMicros / ExchangeRate.scale,
             'pivotCurrency': tender.pivotCurrency,
             if (isV2) 'roundingInCents': tender.roundingInCents,
           },
+      ],
+    if (changeGivenInCents case final cents?)
+      'changeGiven': [
+        {'amountInCents': cents, 'currency': CurrencyCode.cdf},
       ],
     'soldAt': soldAt,
     'saleContract': ?saleContract,
@@ -166,6 +179,7 @@ class BoutiqueSaleInput {
         payerPhoneNumber: j['payerPhoneNumber'] as String?,
         amounts: _amountsOf(j),
         tenders: _tendersOf(j),
+        changeGivenInCents: ShopChangeGiven.fromWire(j['changeGiven']),
         soldAt: j['soldAt'] as String,
         saleContract: (j['saleContract'] as num?)?.toInt(),
         sentAt: j['sentAt'] as String?,
@@ -188,9 +202,9 @@ class BoutiqueSaleInput {
             amountInCents: (entry['amountInCents'] as num?)?.toInt() ?? 0,
             currency: (entry['currency'] as String?) ?? '',
             rateMicros:
-                (((entry['rate'] as num?)?.toDouble() ?? 1) *
-                        ExchangeRate.scale)
-                    .round(),
+                DecimalRate.fromWire(entry['rate'])?.roundedMicros ??
+                ExchangeRate.scale,
+            rateText: ShopChangeGiven.exactRate(entry['rate']),
             pivotCurrency:
                 (entry['pivotCurrency'] as String?) ??
                 (entry['currency'] as String?) ??
