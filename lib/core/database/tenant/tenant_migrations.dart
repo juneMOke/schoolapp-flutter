@@ -485,6 +485,8 @@ Future<void> _resultatsV2ReglesCommunes(DatabaseExecutor db) async {
 /// connues resteraient sans numéro de bon ni date de dépôt.
 Future<void> _expensesV2(DatabaseExecutor db) async {
   await _createTables(db, const [expenseOverviewCacheTable]);
+  // Le lot d'un versement de salaire (§4) ; aucune reprise.
+  await _addColumnIfTable(db, 'payroll_disbursements', 'batch_id');
   for (final column in const [
     'family_code',
     'family_label',

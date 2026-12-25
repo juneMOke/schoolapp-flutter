@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/salaries_v2/domain/salaries_question.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_filter.dart';
 import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_period.dart';
@@ -35,6 +36,8 @@ class ExpenseRegisterMemory {
   String? _seenOwner;
   ExpenseRegisterPeriod _period = ExpenseRegisterPeriod.initial;
   ExpenseRegisterHandoff? _handoff;
+  bool _visaTab = false;
+  SalariesQuestion _salaries = const SalariesQuestion();
 
   ExpenseRegisterMemory({String? Function()? owner})
     : _owner = owner ?? _nobody {
@@ -51,6 +54,28 @@ class ExpenseRegisterMemory {
   set period(ExpenseRegisterPeriod value) {
     _followOwner();
     _period = value;
+  }
+
+  /// Validations rouvre sur l'onglet quitté.
+  bool get visaTab {
+    _followOwner();
+    return _visaTab;
+  }
+
+  set visaTab(bool value) {
+    _followOwner();
+    _visaTab = value;
+  }
+
+  /// Dépenses salariales rouvre sur l'onglet et la période quittés.
+  SalariesQuestion get salaries {
+    _followOwner();
+    return _salaries;
+  }
+
+  set salaries(SalariesQuestion value) {
+    _followOwner();
+    _salaries = value;
   }
 
   void handOff(ExpenseRegisterHandoff value) {
@@ -71,5 +96,7 @@ class ExpenseRegisterMemory {
     _seenOwner = owner;
     _period = ExpenseRegisterPeriod.initial;
     _handoff = null;
+    _visaTab = false;
+    _salaries = const SalariesQuestion();
   }
 }

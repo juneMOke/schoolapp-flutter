@@ -106,8 +106,10 @@ class DisbursePayrollUseCase {
             ? PayrollRule.invalidReference
             : null,
       PayoutMode.bank =>
-        (draft.bankName?.trim() ?? '').isEmpty || reference.isEmpty
+        (draft.bankName?.trim() ?? '').isEmpty
             ? PayrollRule.bankDetailsRequired
+            : reference.length < minReferenceLength
+            ? PayrollRule.invalidReference
             : null,
     };
   }
