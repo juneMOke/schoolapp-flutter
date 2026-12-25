@@ -26,7 +26,7 @@ abstract final class ExpensePayFlow {
     DateTime Function() now = DateTime.now,
   }) async {
     final l10n = AppLocalizations.of(context)!;
-    final balance = _balance(context, expense);
+    final balance = balanceOf(context, expense.currency);
     // Caviardée (sans `hr.pay.read`), l'avance se reconnaît à son type.
     final isAdvance =
         expense.staffAdvance != null ||
@@ -47,7 +47,8 @@ abstract final class ExpensePayFlow {
     );
   }
 
-  static Future<int?> _balance(BuildContext context, Expense expense) {
+  /// Le solde de la caisse, si la session peut le lire et si on le sait.
+  static Future<int?> balanceOf(BuildContext context, String currency) {
     final allowed = canAccessSubMenu(
       MenuConstants.treasuryDashboardId,
       PermissionGate.maybeBlocOf(context)?.state.permissions,
@@ -55,7 +56,7 @@ abstract final class ExpensePayFlow {
     if (!allowed || !GetIt.instance.isRegistered<ExpenseCashBalance>()) {
       return Future.value();
     }
-    return GetIt.instance<ExpenseCashBalance>().of(expense.currency);
+    return GetIt.instance<ExpenseCashBalance>().of(currency);
   }
 
   /// La paie en cours ne reçoit la retenue que tant qu'elle est en brouillon ;

@@ -56,6 +56,7 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
   ExpenseRegisterActions get _actions => ExpenseRegisterActions(
     context,
     host: _cubit,
+    online: () => context.read<NetworkStatusCubit>().state,
     onMoved: (id) => setState(() {
       _flashId = id;
       _flashes++;

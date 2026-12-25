@@ -282,7 +282,7 @@ void main() {
       );
 
       expect(find.text('En attente'), findsOneWidget);
-      expect(find.text('Marquer payée'), findsNothing);
+      expect(find.text('Constater le paiement'), findsNothing);
       // Une demande non réglée ne montre pas de date de règlement (A2).
       expect(find.text('Payée le'), findsNothing);
     });

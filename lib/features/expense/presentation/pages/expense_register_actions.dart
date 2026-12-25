@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
@@ -8,6 +9,7 @@ import 'package:school_app_flutter/features/expense/domain/entities/expense.dart
 import 'package:school_app_flutter/features/expense/domain/entities/expense_staff_advance.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_gesture_receipts.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_cubit.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_host.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_outcome.dart';
@@ -23,6 +25,9 @@ import 'package:school_app_flutter/features/expense/presentation/widgets/detail/
 import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_thread_composer.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_form_dialog.dart';
 import 'package:school_app_flutter/features/expense/presentation/bridge/expense_staff_advance_bridge.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_sheet_support_factory.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_v2_dialog.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/sheet/expense_sheet.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les gestes du registre, orchestrés : modale, écriture, accusé (spec §9).
@@ -39,7 +44,18 @@ class ExpenseRegisterActions {
   /// Une dépense vient de bouger ici : l'écran l'éclaire.
   final ValueChanged<String>? onMoved;
 
-  const ExpenseRegisterActions(this.context, {this.host, this.onMoved});
+  /// Le poste joint-il le serveur, au moment où on le demande : décider
+  /// l'exige, imprimer le bon aussi.
+  final bool Function() online;
+
+  const ExpenseRegisterActions(
+    this.context, {
+    this.host,
+    this.onMoved,
+    this.online = _always,
+  });
+
+  static bool _always() => true;
 
   ExpenseRegisterHost get _cubit =>
       host ?? context.read<ExpenseRegisterCubit>();
@@ -91,18 +107,42 @@ class ExpenseRegisterActions {
         : ExpenseStaffAdvanceBridge.typeOf(cubit.snapshot.activeTypes);
     var bridged = false;
     final declaration = ExpenseDeclarationActions(context, host: host);
-    final outcome = await showExpenseFormDialog(
-      context,
-      seed: seed,
-      types: [..._formTypes(seed.typeId), ?advanceType],
-      rate: cubit.snapshot.usdToCdf,
-      today: DateTime.now(),
-      recordedByName: _agentName(),
-      staffAdvanceTypeId: advanceType?.id,
-      onStaffAdvance: () => bridged = true,
-      captureVoucher: seed.isEdit ? null : declaration.voucherCapture,
-      visaOnDeclare: declaration.visaOnDeclare,
-    );
+    final form = host == null
+        ? showExpenseFormDialog(
+            context,
+            seed: seed,
+            types: [..._formTypes(seed.typeId), ?advanceType],
+            rate: cubit.snapshot.usdToCdf,
+            today: DateTime.now(),
+            recordedByName: _agentName(),
+            staffAdvanceTypeId: advanceType?.id,
+            onStaffAdvance: () => bridged = true,
+            captureVoucher: seed.isEdit ? null : declaration.voucherCapture,
+            visaOnDeclare: declaration.visaOnDeclare,
+          )
+        : ExpenseFormV2Dialog.show(
+            context,
+            ExpenseFormV2Dialog(
+              seed: seed,
+              types: [..._formTypes(seed.typeId), ?advanceType],
+              rate: cubit.snapshot.usdToCdf,
+              today: DateTime.now(),
+              recordedByName: _agentName(),
+              staffAdvanceTypeId: advanceType?.id,
+              onStaffAdvance: () => bridged = true,
+              captureVoucher: seed.isEdit ? null : declaration.voucherCapture,
+              captureSupporting: ExpenseAttachments.captureFor(
+                context,
+                (l10n) => l10n.depFormSupporting,
+              ),
+              visaOnDeclare: declaration.visaOnDeclare,
+              // « Corriger et renvoyer » tait l'accusé de la correction.
+              resending: seed.isEdit && !announce,
+              cashBalance: (currency) =>
+                  ExpensePayFlow.balanceOf(context, currency),
+            ),
+          );
+    final outcome = await form;
     if (!context.mounted) return null;
     if (bridged) {
       final written = await bridge?.request(context) ?? false;
@@ -121,6 +161,21 @@ class ExpenseRegisterActions {
     if (draft == null || !context.mounted) return null;
     final result = await cubit.save(draft);
     if (!context.mounted) return null;
+    // La pièce suit la demande, et ne la retient pas : son échec se dit seul.
+    final supporting = outcome is ExpenseFormRequest
+        ? outcome.supporting
+        : null;
+    final written = result.fold((_) => null, (saved) => saved);
+    var attached = true;
+    if (supporting != null && written != null) {
+      attached = await ExpenseAttachments.attach(
+        context,
+        expenseId: written.id,
+        kind: ExpenseAttachmentKind.supporting,
+        document: supporting,
+      );
+      if (!context.mounted) return written;
+    }
     return result.fold(
       (_) {
         AppSnackBar.showError(context, l10n.expenseWriteFailed);
@@ -129,7 +184,7 @@ class ExpenseRegisterActions {
       (saved) {
         _notifyLocalWrite();
         onMoved?.call(saved.id);
-        if (announce) {
+        if (announce && attached) {
           AppSnackBar.showSuccess(
             context,
             seed.isEdit
@@ -149,21 +204,44 @@ class ExpenseRegisterActions {
     final thread = (await cubit.thread(expense.id)).fold((_) => null, (m) => m);
     if (!context.mounted) return;
     final snapshot = cubit.snapshot;
-    final outcome = await showExpenseDetailDialog(
-      context,
-      expense: expense,
-      type: snapshot.typesById[expense.typeId],
-      reader: snapshot.usdReader,
-      thread: thread,
-      startRefusing: startRefusing,
-      accountId: _agentId(),
-      // Commenter est le seul geste qui ne ferme pas la fiche : on commente
-      // en lisant. Il écrit puis relit le fil, et la fiche le réaffiche.
-      onComment: (body) => _comment(expense, body),
-      declaration: expense.isDeclaration
-          ? ExpenseDeclarationActions(context, host: host).support
-          : null,
-    );
+    final declaration = expense.isDeclaration
+        ? ExpenseDeclarationActions(context, host: host).support
+        : null;
+    // Commenter est le seul geste qui ne ferme pas la fiche : on commente en
+    // lisant. Il écrit puis relit le fil, et la fiche le réaffiche.
+    Future<ExpenseCommentResult> onComment(String body) =>
+        _comment(expense, body);
+    final sheet = host == null
+        ? showExpenseDetailDialog(
+            context,
+            expense: expense,
+            type: snapshot.typesById[expense.typeId],
+            reader: snapshot.usdReader,
+            thread: thread,
+            startRefusing: startRefusing,
+            accountId: _agentId(),
+            onComment: onComment,
+            declaration: declaration,
+          )
+        : ExpenseSheet.show(
+            context,
+            ExpenseSheet(
+              expense: expense,
+              type: snapshot.typesById[expense.typeId],
+              reader: snapshot.usdReader,
+              thread: thread,
+              startRefusing: startRefusing,
+              accountId: _agentId(),
+              onComment: onComment,
+              declaration: declaration,
+              support: ExpenseSheetSupportFactory.of(
+                context,
+                online: online(),
+                onAttached: _notifyLocalWrite,
+              ),
+            ),
+          );
+    final outcome = await sheet;
     if (outcome == null || !context.mounted) return;
     // Un pull a pu redescendre la ligne pendant que la fiche était ouverte :
     // on repart de ce que le registre porte maintenant.
@@ -243,6 +321,11 @@ class ExpenseRegisterActions {
   }) async {
     final cubit = _cubit;
     final l10n = AppLocalizations.of(context)!;
+    final decides = host != null && gesture.decides;
+    if (decides && !online()) {
+      AppSnackBar.showError(context, l10n.depRegNeedsNetwork);
+      return;
+    }
     if (gesture == ExpenseGesture.reopen &&
         expense.isDeclaration &&
         !await ExpenseDeclarationActions(
@@ -274,6 +357,9 @@ class ExpenseRegisterActions {
       payment: payment?.choice,
     );
     if (!context.mounted) return;
+    if (decides && result.isRight()) {
+      return _announceDecision(expense, gesture);
+    }
     // La facture suit le paiement, jamais l'inverse : elle ne le retient pas.
     final invoice = payment?.invoice;
     var attached = true;
@@ -310,6 +396,41 @@ class ExpenseRegisterActions {
         );
       },
     );
+  }
+
+  /// Une décision s'annonce sur la réponse du serveur, pas sur l'écriture
+  /// locale. Sans réponse à temps, elle est « en cours d'envoi » — jamais
+  /// « refusée ».
+  Future<void> _announceDecision(
+    Expense expense,
+    ExpenseGesture gesture,
+  ) async {
+    final cubit = _cubit;
+    final l10n = AppLocalizations.of(context)!;
+    _notifyLocalWrite();
+    onMoved?.call(expense.id);
+    final di = GetIt.instance;
+    final receipt = di.isRegistered<ExpenseGestureReceipts>()
+        ? await di<ExpenseGestureReceipts>().ofLatest(expense.id)
+        : ExpenseReceipt.accepted;
+    if (receipt == ExpenseReceipt.refused) await cubit.refresh();
+    if (!context.mounted) return;
+    switch (receipt) {
+      case ExpenseReceipt.accepted:
+        AppSnackBar.showSuccess(
+          context,
+          expenseGestureToast(
+            l10n,
+            gesture,
+            _name(expense),
+            declaration: expense.isDeclaration,
+          ),
+        );
+      case ExpenseReceipt.sending:
+        AppSnackBar.showInfo(context, l10n.depAckSending(_name(expense)));
+      case ExpenseReceipt.refused:
+        AppSnackBar.showError(context, l10n.depAckRefused(_name(expense)));
+    }
   }
 
   Future<void> withdraw(Expense expense) async {

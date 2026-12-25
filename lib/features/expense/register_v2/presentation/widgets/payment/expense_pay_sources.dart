@@ -146,7 +146,7 @@ class _SourceCard extends StatelessWidget {
               ),
               if (balance != null) ...[
                 Text(
-                  MoneyFormat.format(Money(balance, amount.currency)),
+                  MoneyFormat.compact(Money(balance, amount.currency)),
                   style: AppTypography.labelLarge.copyWith(
                     color: short ? AppColors.error : AppColors.textPrimary,
                   ),

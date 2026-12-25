@@ -22,6 +22,8 @@ import 'package:school_app_flutter/features/expense/presentation/bloc/expense_re
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_host.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_money_text.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_form_dialog.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_pay_flow.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_v2_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que le registre fait **en plus** pour déclarer (v3) : savoir si la
@@ -122,29 +124,47 @@ class ExpenseDeclarationActions {
     final mime = DocumentMimeType.values
         .where((m) => m.value == image?.contentType)
         .firstOrNull;
-    final outcome = await showExpenseFormDialog(
-      context,
-      seed: ExpenseFormSeed.duplicate(expense, today: DateTime.now()),
-      types: types,
-      rate: rate,
-      today: DateTime.now(),
-      recordedByName: recordedByName,
-      captureVoucher: voucherCapture,
-      visaOnDeclare: visaOnDeclare,
-      redeclaration: ExpenseRedeclaration(
-        expenseId: expense.id,
-        disbursedAt: disbursedAt,
-        voucher: image == null || mime == null
-            ? null
-            : CapturedDocument(
-                bytes: image.bytes,
-                mimeType: mime,
-                source: DocumentCaptureSource.import,
-                sha256Hex: '',
-                capturedAt: DateTime.now(),
-              ),
-      ),
+    final redeclaration = ExpenseRedeclaration(
+      expenseId: expense.id,
+      disbursedAt: disbursedAt,
+      voucher: image == null || mime == null
+          ? null
+          : CapturedDocument(
+              bytes: image.bytes,
+              mimeType: mime,
+              source: DocumentCaptureSource.import,
+              sha256Hex: '',
+              capturedAt: DateTime.now(),
+            ),
     );
+    final form = host == null
+        ? showExpenseFormDialog(
+            context,
+            seed: ExpenseFormSeed.duplicate(expense, today: DateTime.now()),
+            types: types,
+            rate: rate,
+            today: DateTime.now(),
+            recordedByName: recordedByName,
+            captureVoucher: voucherCapture,
+            visaOnDeclare: visaOnDeclare,
+            redeclaration: redeclaration,
+          )
+        : ExpenseFormV2Dialog.show(
+            context,
+            ExpenseFormV2Dialog(
+              seed: ExpenseFormSeed.duplicate(expense, today: DateTime.now()),
+              types: types,
+              rate: rate,
+              today: DateTime.now(),
+              recordedByName: recordedByName,
+              captureVoucher: voucherCapture,
+              visaOnDeclare: visaOnDeclare,
+              redeclaration: redeclaration,
+              cashBalance: (currency) =>
+                  ExpensePayFlow.balanceOf(context, currency),
+            ),
+          );
+    final outcome = await form;
     if (!context.mounted) return;
     if (outcome is ExpenseFormDeclaration) await declare(outcome.draft);
   }

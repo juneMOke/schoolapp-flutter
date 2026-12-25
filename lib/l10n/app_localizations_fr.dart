@@ -11060,7 +11060,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expenseGestureRefuse => 'Refuser';
 
   @override
-  String get expenseGesturePay => 'Marquer payée';
+  String get expenseGesturePay => 'Constater le paiement';
 
   @override
   String get expenseGestureRetract => 'Retirer';
@@ -40419,4 +40419,122 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depSheetPaidAnyway => 'Payée malgré un solde insuffisant';
+
+  @override
+  String depAckSending(String name) {
+    return '$name : décision en cours d\'envoi. Elle partira dès que le serveur répondra.';
+  }
+
+  @override
+  String depAckRefused(String name) {
+    return 'Le serveur n\'a pas accepté la décision sur $name. Ouvrez la fiche pour voir où elle en est.';
+  }
+
+  @override
+  String get depFormNew => 'Nouvelle dépense';
+
+  @override
+  String get depFormEdit => 'Modifier la demande';
+
+  @override
+  String get depFormResend => 'Corriger et renvoyer';
+
+  @override
+  String get depFormRequestTitle => 'Demander une dépense de fonctionnement';
+
+  @override
+  String get depFormDeclareTitle => 'Déclarer une dépense déjà payée';
+
+  @override
+  String get depFormRequestHint =>
+      'Ce que l\'école doit décaisser : un intitulé, un type, un montant. La demande partira en attente de validation.';
+
+  @override
+  String get depFormDeclareHint =>
+      'L\'argent est déjà sorti : la dépense sera enregistrée comme payée, puis visée par la direction.';
+
+  @override
+  String get depFormAuthorize =>
+      'Le promoteur décide avant que l\'argent sorte.';
+
+  @override
+  String get depFormPaid => 'L\'argent est sorti avec son accord : il visera.';
+
+  @override
+  String get depFormSupporting => 'Pièce justificative';
+
+  @override
+  String get depFormSupportingHint =>
+      'Facultative : un devis ou une facture aide le validateur.';
+
+  @override
+  String get depFormAttach => 'Joindre';
+
+  @override
+  String get depFormVoucherHint =>
+      'Obligatoire : la direction vise la dépense sur cette photo.';
+
+  @override
+  String get depFormJustification =>
+      'Justification à l\'attention du validateur';
+
+  @override
+  String get depFormJustificationHint =>
+      'Pourquoi cette dépense, pour quand, référence de devis ou de facture…';
+
+  @override
+  String get depFormPrecision => 'Précisez cette dépense diverse';
+
+  @override
+  String get depFormPrecisionRequired =>
+      '« Divers » demande une précision : de quoi s\'agit-il ?';
+
+  @override
+  String get depFormFamily => 'Famille';
+
+  @override
+  String get depFormCategory => 'Rubrique';
+
+  @override
+  String get depFormFunding => 'Source de fonds envisagée';
+
+  @override
+  String get depFormFundingPaid => 'D\'où l\'argent est sorti';
+
+  @override
+  String get depFormTitleRequired =>
+      'Un intitulé est nécessaire pour retrouver la demande.';
+
+  @override
+  String get depFormAmountRequired => 'Indiquez le montant demandé.';
+
+  @override
+  String get depFormAmountPaidRequired => 'Indiquez le montant sorti.';
+
+  @override
+  String get depFormDeposit =>
+      'Un dépôt en banque sort toujours de la caisse. Il n\'entre dans aucun total de dépenses.';
+
+  @override
+  String get depFormAdvance =>
+      'Une avance se saisit avec l\'agent et ses retenues : la suite s\'ouvre dans la Paie.';
+
+  @override
+  String get depFormSubmit => 'Déposer la demande';
+
+  @override
+  String get depFormDeclare => 'Déclarer la dépense';
+
+  @override
+  String get depFormResendSubmit => 'Renvoyer la demande';
+
+  @override
+  String depFormBalance(String amount) {
+    return 'Caisse : $amount disponibles';
+  }
+
+  @override
+  String depFormBalanceShort(String amount) {
+    return 'Caisse : $amount disponibles, moins que ce montant';
+  }
 }

@@ -103,6 +103,12 @@ enum ExpenseGesture {
   /// commentaire, lui, ne la touche pas.
   bool get changesState => target != null || visaTarget != null;
 
+  /// Trancher, viser, signaler : la direction, et le réseau exigé (v2).
+  bool get decides => switch (this) {
+    approve || refuse || visa || flag => true,
+    _ => false,
+  };
+
   /// Un refus sans motif laisse le demandeur sans issue : l'écran l'interdit,
   /// et le serveur aussi (`422 REASON_REQUIRED`).
   bool get requiresNote =>

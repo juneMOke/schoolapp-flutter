@@ -16,6 +16,9 @@ class ExpenseAttachmentPicker extends StatelessWidget {
   final String addLabel;
   final String replaceLabel;
   final CapturedDocument? document;
+
+  /// Une pièce obligatoire manquante.
+  final String? error;
   final VoidCallback onCapture;
 
   const ExpenseAttachmentPicker({
@@ -26,12 +29,15 @@ class ExpenseAttachmentPicker extends StatelessWidget {
     required this.replaceLabel,
     required this.document,
     required this.onCapture,
+    this.error,
   });
 
   @override
   Widget build(BuildContext context) {
     final document = this.document;
+    final error = this.error;
     return ExpenseSheetCard(
+      alert: error != null,
       child: Wrap(
         alignment: WrapAlignment.spaceBetween,
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -52,9 +58,11 @@ class ExpenseAttachmentPicker extends StatelessWidget {
                     children: [
                       Text(title, style: AppTypography.labelLarge),
                       Text(
-                        hint,
+                        error ?? hint,
                         style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.textSecondary,
+                          color: error != null
+                              ? AppColors.error
+                              : AppColors.textSecondary,
                         ),
                       ),
                     ],

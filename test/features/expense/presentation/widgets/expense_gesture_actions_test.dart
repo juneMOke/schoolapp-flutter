@@ -117,7 +117,7 @@ void main() {
         permissions: economat,
         on: expense(status: ExpenseStatus.approved),
       );
-      expect(find.text('Marquer payée'), findsNothing);
+      expect(find.text('Constater le paiement'), findsNothing);
       expect(find.text('Annuler la décision'), findsNothing);
 
       await pump(
@@ -125,7 +125,7 @@ void main() {
         permissions: direction,
         on: expense(status: ExpenseStatus.approved),
       );
-      expect(find.text('Marquer payée'), findsOneWidget);
+      expect(find.text('Constater le paiement'), findsOneWidget);
       expect(find.text('Annuler la décision'), findsOneWidget);
     });
 

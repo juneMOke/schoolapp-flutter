@@ -17461,7 +17461,7 @@ abstract class AppLocalizations {
   /// No description provided for @expenseGesturePay.
   ///
   /// In en, this message translates to:
-  /// **'Mark as paid'**
+  /// **'Record the payment'**
   String get expenseGesturePay;
 
   /// No description provided for @expenseGestureRetract.
@@ -59634,6 +59634,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid despite insufficient funds'**
   String get depSheetPaidAnyway;
+
+  /// No description provided for @depAckSending.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: decision being sent. It will go through as soon as the server answers.'**
+  String depAckSending(String name);
+
+  /// No description provided for @depAckRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not accept the decision on {name}. Open it to see where it stands.'**
+  String depAckRefused(String name);
+
+  /// No description provided for @depFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New expense'**
+  String get depFormNew;
+
+  /// No description provided for @depFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the request'**
+  String get depFormEdit;
+
+  /// No description provided for @depFormResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct and resend'**
+  String get depFormResend;
+
+  /// No description provided for @depFormRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request an operating expense'**
+  String get depFormRequestTitle;
+
+  /// No description provided for @depFormDeclareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Declare an expense already paid'**
+  String get depFormDeclareTitle;
+
+  /// No description provided for @depFormRequestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What the school has to pay out: a title, a type, an amount. The request will wait for approval.'**
+  String get depFormRequestHint;
+
+  /// No description provided for @depFormDeclareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The money is already out: the expense will be recorded as paid, then endorsed by management.'**
+  String get depFormDeclareHint;
+
+  /// No description provided for @depFormAuthorize.
+  ///
+  /// In en, this message translates to:
+  /// **'The promoter decides before the money goes out.'**
+  String get depFormAuthorize;
+
+  /// No description provided for @depFormPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'The money went out with their agreement: they will endorse it.'**
+  String get depFormPaid;
+
+  /// No description provided for @depFormSupporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting document'**
+  String get depFormSupporting;
+
+  /// No description provided for @depFormSupportingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: a quote or an invoice helps the approver.'**
+  String get depFormSupportingHint;
+
+  /// No description provided for @depFormAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach'**
+  String get depFormAttach;
+
+  /// No description provided for @depFormVoucherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Required: management endorses the expense from this photo.'**
+  String get depFormVoucherHint;
+
+  /// No description provided for @depFormJustification.
+  ///
+  /// In en, this message translates to:
+  /// **'Justification for the approver'**
+  String get depFormJustification;
+
+  /// No description provided for @depFormJustificationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this expense, by when, quote or invoice reference…'**
+  String get depFormJustificationHint;
+
+  /// No description provided for @depFormPrecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Specify this miscellaneous expense'**
+  String get depFormPrecision;
+
+  /// No description provided for @depFormPrecisionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Miscellaneous\" needs details: what is it for?'**
+  String get depFormPrecisionRequired;
+
+  /// No description provided for @depFormFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get depFormFamily;
+
+  /// No description provided for @depFormCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get depFormCategory;
+
+  /// No description provided for @depFormFunding.
+  ///
+  /// In en, this message translates to:
+  /// **'Intended source of funds'**
+  String get depFormFunding;
+
+  /// No description provided for @depFormFundingPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the money came from'**
+  String get depFormFundingPaid;
+
+  /// No description provided for @depFormTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A title is needed to find the request again.'**
+  String get depFormTitleRequired;
+
+  /// No description provided for @depFormAmountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount requested.'**
+  String get depFormAmountRequired;
+
+  /// No description provided for @depFormAmountPaidRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount paid out.'**
+  String get depFormAmountPaidRequired;
+
+  /// No description provided for @depFormDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'A bank deposit always leaves from the cash register. It is not counted in any expense total.'**
+  String get depFormDeposit;
+
+  /// No description provided for @depFormAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'An advance is entered with the employee and its deductions: the next step opens in Payroll.'**
+  String get depFormAdvance;
+
+  /// No description provided for @depFormSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit the request'**
+  String get depFormSubmit;
+
+  /// No description provided for @depFormDeclare.
+  ///
+  /// In en, this message translates to:
+  /// **'Declare the expense'**
+  String get depFormDeclare;
+
+  /// No description provided for @depFormResendSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend the request'**
+  String get depFormResendSubmit;
+
+  /// No description provided for @depFormBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash register: {amount} available'**
+  String depFormBalance(String amount);
+
+  /// No description provided for @depFormBalanceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash register: {amount} available, less than this amount'**
+  String depFormBalanceShort(String amount);
 }
 
 class _AppLocalizationsDelegate

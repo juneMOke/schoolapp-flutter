@@ -264,7 +264,7 @@ void main() {
 
       expect(find.text('Approuvées, en attente de paiement'), findsOneWidget);
       expect(find.textContaining('Mbala Thérèse'), findsOneWidget);
-      expect(find.text('Marquer payée'), findsOneWidget);
+      expect(find.text('Constater le paiement'), findsOneWidget);
     });
 
     testWidgets('décideur inconnu : la carte le DIT, elle n\'invente pas un '
@@ -289,7 +289,7 @@ void main() {
         permissions: lecture,
       );
 
-      expect(find.text('Marquer payée'), findsNothing);
+      expect(find.text('Constater le paiement'), findsNothing);
       expect(find.text('Ouvrir la demande'), findsOneWidget);
     });
   });

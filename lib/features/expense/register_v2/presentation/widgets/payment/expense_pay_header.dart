@@ -42,7 +42,7 @@ class ExpensePayHeader extends StatelessWidget {
       ),
       uppercaseEyebrow: false,
       title: expense.title,
-      titleMaxLines: 2,
+      titleMaxLines: 3,
       onClose: () => Navigator.of(context).pop(),
       bottom: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +58,7 @@ class ExpensePayHeader extends StatelessWidget {
             spacing: AppSpacing.sm,
             children: [
               Text(
-                MoneyFormat.format(expense.money),
+                MoneyFormat.compact(expense.money),
                 style: AppTypography.headlineMedium.copyWith(
                   color: AppColors.textOnDark,
                   fontWeight: FontWeight.w700,

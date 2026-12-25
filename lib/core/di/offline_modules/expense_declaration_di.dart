@@ -23,6 +23,10 @@ import 'package:school_app_flutter/features/expense/data/sync/expense_declaratio
 import 'package:school_app_flutter/features/expense/data/sync/expense_declaration_outbox_handler.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_declaration_repository.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/declare_expense_use_case.dart';
+import 'package:school_app_flutter/features/expense/register_v2/data/expense_slip_api.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_slip_source.dart';
+import 'package:school_app_flutter/features/expense/data/sync/expense_gesture_receipts_impl.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_gesture_receipts.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/features/expense/data/repositories/expense_voucher_repository_impl.dart';
 import 'package:school_app_flutter/features/expense/data/voucher/expense_voucher_api.dart';
@@ -109,6 +113,12 @@ void registerExpenseDeclaration(GetIt getIt) {
 /// Les pièces facultatives (v2 §2.4) : même magasin chiffré que la photo du
 /// bon, leur propre entrée d'outbox.
 void registerExpenseAttachments(GetIt getIt) {
+  getIt.registerLazySingleton<ExpenseGestureReceipts>(
+    () => ExpenseGestureReceiptsImpl(getIt<Database>(), getIt<SyncEngine>()),
+  );
+  getIt.registerLazySingleton<ExpenseSlipSource>(
+    () => ExpenseSlipApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+  );
   getIt.registerLazySingleton<ExpenseAttachmentDao>(
     () => ExpenseAttachmentDao(getIt<Database>()),
   );

@@ -10986,7 +10986,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseGestureRefuse => 'Refuse';
 
   @override
-  String get expenseGesturePay => 'Mark as paid';
+  String get expenseGesturePay => 'Record the payment';
 
   @override
   String get expenseGestureRetract => 'Withdraw';
@@ -40112,4 +40112,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get depSheetPaidAnyway => 'Paid despite insufficient funds';
+
+  @override
+  String depAckSending(String name) {
+    return '$name: decision being sent. It will go through as soon as the server answers.';
+  }
+
+  @override
+  String depAckRefused(String name) {
+    return 'The server did not accept the decision on $name. Open it to see where it stands.';
+  }
+
+  @override
+  String get depFormNew => 'New expense';
+
+  @override
+  String get depFormEdit => 'Edit the request';
+
+  @override
+  String get depFormResend => 'Correct and resend';
+
+  @override
+  String get depFormRequestTitle => 'Request an operating expense';
+
+  @override
+  String get depFormDeclareTitle => 'Declare an expense already paid';
+
+  @override
+  String get depFormRequestHint =>
+      'What the school has to pay out: a title, a type, an amount. The request will wait for approval.';
+
+  @override
+  String get depFormDeclareHint =>
+      'The money is already out: the expense will be recorded as paid, then endorsed by management.';
+
+  @override
+  String get depFormAuthorize =>
+      'The promoter decides before the money goes out.';
+
+  @override
+  String get depFormPaid =>
+      'The money went out with their agreement: they will endorse it.';
+
+  @override
+  String get depFormSupporting => 'Supporting document';
+
+  @override
+  String get depFormSupportingHint =>
+      'Optional: a quote or an invoice helps the approver.';
+
+  @override
+  String get depFormAttach => 'Attach';
+
+  @override
+  String get depFormVoucherHint =>
+      'Required: management endorses the expense from this photo.';
+
+  @override
+  String get depFormJustification => 'Justification for the approver';
+
+  @override
+  String get depFormJustificationHint =>
+      'Why this expense, by when, quote or invoice reference…';
+
+  @override
+  String get depFormPrecision => 'Specify this miscellaneous expense';
+
+  @override
+  String get depFormPrecisionRequired =>
+      '\"Miscellaneous\" needs details: what is it for?';
+
+  @override
+  String get depFormFamily => 'Family';
+
+  @override
+  String get depFormCategory => 'Category';
+
+  @override
+  String get depFormFunding => 'Intended source of funds';
+
+  @override
+  String get depFormFundingPaid => 'Where the money came from';
+
+  @override
+  String get depFormTitleRequired =>
+      'A title is needed to find the request again.';
+
+  @override
+  String get depFormAmountRequired => 'Enter the amount requested.';
+
+  @override
+  String get depFormAmountPaidRequired => 'Enter the amount paid out.';
+
+  @override
+  String get depFormDeposit =>
+      'A bank deposit always leaves from the cash register. It is not counted in any expense total.';
+
+  @override
+  String get depFormAdvance =>
+      'An advance is entered with the employee and its deductions: the next step opens in Payroll.';
+
+  @override
+  String get depFormSubmit => 'Submit the request';
+
+  @override
+  String get depFormDeclare => 'Declare the expense';
+
+  @override
+  String get depFormResendSubmit => 'Resend the request';
+
+  @override
+  String depFormBalance(String amount) {
+    return 'Cash register: $amount available';
+  }
+
+  @override
+  String depFormBalanceShort(String amount) {
+    return 'Cash register: $amount available, less than this amount';
+  }
 }

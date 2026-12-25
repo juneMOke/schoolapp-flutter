@@ -57,6 +57,9 @@ class ExpenseDetailActions extends StatelessWidget {
   /// duplique pas (B5).
   final bool isStaffAdvance;
 
+  /// Hors ligne, décider est désactivé, avec son pourquoi (v2).
+  final bool canDecide;
+
   const ExpenseDetailActions({
     super.key,
     required this.expense,
@@ -70,6 +73,7 @@ class ExpenseDetailActions extends StatelessWidget {
     this.voucherSeen = false,
     this.cancelAllowed = true,
     this.canRedeclare = false,
+    this.canDecide = true,
   });
 
   /// L'ordre du pied, de la reprise à la décision : ce que le demandeur peut
@@ -187,10 +191,13 @@ class ExpenseDetailActions extends StatelessWidget {
                   declaration: declaration,
                   leading: _leading.contains(gesture),
                   // « Viser » attend la photo : désactivé, avec son pourquoi.
-                  tooltip: gesture == ExpenseGesture.visa && !voucherSeen
+                  tooltip: !canDecide && gesture.decides
+                      ? l10n.depRegNeedsNetwork
+                      : gesture == ExpenseGesture.visa && !voucherSeen
                       ? l10n.expenseVisaNeedsVoucher
                       : null,
                   onPressed: switch (gesture) {
+                    _ when !canDecide && gesture.decides => null,
                     ExpenseGesture.refuse => onRefuse,
                     ExpenseGesture.flag => onFlag,
                     ExpenseGesture.visa when !voucherSeen => null,

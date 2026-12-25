@@ -142,6 +142,7 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
     final l10n = AppLocalizations.of(context)!;
     return EteeloAdaptiveDialog(
       maxWidth: AppDimensions.depPayMaxWidth,
+      clipBehavior: Clip.antiAlias,
       insetPadding: const EdgeInsets.all(AppSpacing.lg),
       child: EteeloDialogBody(
         header: ExpensePayHeader(
@@ -160,23 +161,26 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
         footer: [
           Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
-            child: Wrap(
-              alignment: WrapAlignment.end,
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: [
-                EteeloButton.ghost(
-                  label: l10n.expenseFormCancel,
-                  onPressed: () => Navigator.of(context).pop(),
-                  fullWidth: false,
-                ),
-                EteeloButton.primary(
-                  label: l10n.depPayConfirm,
-                  icon: Icons.check_circle_outline,
-                  onPressed: _advanceProven ? _submit : null,
-                  fullWidth: false,
-                ),
-              ],
+            child: SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  EteeloButton.ghost(
+                    label: l10n.expenseFormCancel,
+                    onPressed: () => Navigator.of(context).pop(),
+                    fullWidth: false,
+                  ),
+                  EteeloButton.primary(
+                    label: l10n.depPayConfirm,
+                    icon: Icons.check_circle_outline,
+                    onPressed: _advanceProven ? _submit : null,
+                    fullWidth: false,
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -203,8 +207,8 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
         if (missing != null)
           ExpensePayShortfall(
             source: l10n.depPaySourceCash,
-            available: MoneyFormat.format(Money(_balance!, currency)),
-            missing: MoneyFormat.format(Money(missing, currency)),
+            available: MoneyFormat.compact(Money(_balance!, currency)),
+            missing: MoneyFormat.compact(Money(missing, currency)),
             anyway: _anyway,
             reason: _reason,
             touched: _touched,
