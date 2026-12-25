@@ -1,0 +1,195 @@
+import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_count_up.dart';
+import 'package:school_app_flutter/core/components/motion/et_pressable.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_tiles.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_register_labels.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// Un chiffre d'une tuile ; le premier est en grand.
+class ExpenseTileFigure {
+  final int value;
+  final String Function(int value) format;
+
+  const ExpenseTileFigure(this.value, this.format);
+
+  static List<ExpenseTileFigure> amounts(Map<String, ExpenseTally>? sums) => [
+    for (final currency in ExpenseTiles.currencies)
+      ExpenseTileFigure(
+        sums?[currency]?.amountInCents ?? 0,
+        (v) => ExpenseRegisterLabels.amount(v, currency),
+      ),
+  ];
+
+  static List<ExpenseTileFigure> count(int value) => [
+    ExpenseTileFigure(value, (v) => '$v'),
+  ];
+}
+
+/// La face d'une tuile du bandeau. Active : fond plus clair, bord or, coche ;
+/// au repos, une flèche si elle mène quelque part.
+class ExpenseTileFace extends StatefulWidget {
+  final IconData icon;
+  final Color edge;
+  final String label;
+  final List<ExpenseTileFigure> figures;
+  final String detail;
+  final bool active;
+  final VoidCallback? onTap;
+
+  const ExpenseTileFace({
+    super.key,
+    required this.icon,
+    required this.edge,
+    required this.label,
+    required this.figures,
+    required this.detail,
+    this.active = false,
+    this.onTap,
+  });
+
+  @override
+  State<ExpenseTileFace> createState() => _ExpenseTileFaceState();
+}
+
+class _ExpenseTileFaceState extends State<ExpenseTileFace> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final still = MediaQuery.disableAnimationsOf(context);
+    final label = widget.label;
+    final edge = widget.edge;
+    final muted = AppTypography.bodySmall.copyWith(
+      color: AppColors.kubaBannerOnMuted,
+    );
+    final lifted = _hover && !still && widget.onTap != null;
+
+    final face = AnimatedContainer(
+      duration: still ? Duration.zero : AppMotion.standard,
+      curve: AppMotion.outCurve,
+      transform: Matrix4.translationValues(
+        0,
+        lifted ? -AppDimensions.depTileHoverRise : 0,
+        0,
+      ),
+      constraints: const BoxConstraints(
+        minHeight: AppDimensions.depTileMinHeight,
+      ),
+      decoration: BoxDecoration(
+        color: widget.active
+            ? AppColors.depTileActive
+            : lifted
+            ? AppColors.kubaBannerTileHover
+            : AppColors.kubaBannerTile,
+        borderRadius: AppRadius.brMd,
+        border: Border.all(
+          color: widget.active
+              ? AppColors.orDoux
+              : AppColors.calendarBannerTileBorder,
+        ),
+      ),
+      child: Stack(
+        children: [
+          PositionedDirectional(
+            start: 0,
+            top: AppSpacing.sm,
+            bottom: AppSpacing.sm,
+            child: Container(
+              width: AppDimensions.depTileEdge,
+              decoration: BoxDecoration(
+                color: edge,
+                borderRadius: AppRadius.brPill,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      widget.icon,
+                      size: AppDimensions.detailMiniIconSize,
+                      color: edge,
+                    ),
+                    const SizedBox(width: AppSpacing.tight),
+                    Expanded(
+                      child: Text(
+                        label,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: muted.copyWith(color: AppColors.kubaBannerOn),
+                      ),
+                    ),
+                    if (widget.active || widget.onTap != null)
+                      Icon(
+                        widget.active
+                            ? Icons.check_rounded
+                            : Icons.arrow_forward_rounded,
+                        size: AppDimensions.detailMiniIconSize,
+                        color: widget.active
+                            ? AppColors.orDoux
+                            : AppColors.kubaBannerOnMuted,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                for (final (i, figure) in widget.figures.indexed)
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: EtCountUp(
+                      value: figure.value,
+                      format: (v) => figure.format(v.round()),
+                      style:
+                          (i == 0
+                                  ? AppTypography.titleLarge
+                                  : AppTypography.titleSmall)
+                              .copyWith(
+                                color: AppColors.kubaBannerOn,
+                                fontWeight: FontWeight.w700,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                    ),
+                  ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(widget.detail, style: muted),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    return Semantics(
+      selected: widget.active,
+      child: MouseRegion(
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
+        child: EtPressable(
+          onTap: widget.onTap,
+          borderRadius: AppRadius.brMd,
+          semanticLabel: l10n.depRegTileA11y(
+            label,
+            [
+              for (final figure in widget.figures) figure.format(figure.value),
+            ].join(' + '),
+            widget.detail,
+          ),
+          child: ExcludeSemantics(child: face),
+        ),
+      ),
+    );
+  }
+}

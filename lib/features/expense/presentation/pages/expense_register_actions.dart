@@ -114,7 +114,7 @@ class ExpenseRegisterActions {
             types: [..._formTypes(seed.typeId), ?advanceType],
             rate: cubit.snapshot.usdToCdf,
             today: DateTime.now(),
-            recordedByName: _agentName(),
+            recordedByName: agentName,
             staffAdvanceTypeId: advanceType?.id,
             onStaffAdvance: () => bridged = true,
             captureVoucher: seed.isEdit ? null : declaration.voucherCapture,
@@ -127,7 +127,7 @@ class ExpenseRegisterActions {
               types: [..._formTypes(seed.typeId), ?advanceType],
               rate: cubit.snapshot.usdToCdf,
               today: DateTime.now(),
-              recordedByName: _agentName(),
+              recordedByName: agentName,
               staffAdvanceTypeId: advanceType?.id,
               onStaffAdvance: () => bridged = true,
               captureVoucher: seed.isEdit ? null : declaration.voucherCapture,
@@ -149,7 +149,7 @@ class ExpenseRegisterActions {
       if (!written) return null;
       // La demande est écrite par la Paie : le registre la relit.
       await cubit.refresh();
-      if (context.mounted) _notifyLocalWrite();
+      if (context.mounted) notifyLocalWrite();
       return null;
     }
     final draft = switch (outcome) {
@@ -182,7 +182,7 @@ class ExpenseRegisterActions {
         return null;
       },
       (saved) {
-        _notifyLocalWrite();
+        notifyLocalWrite();
         onMoved?.call(saved.id);
         if (announce && attached) {
           AppSnackBar.showSuccess(
@@ -237,7 +237,7 @@ class ExpenseRegisterActions {
               support: ExpenseSheetSupportFactory.of(
                 context,
                 online: online(),
-                onAttached: _notifyLocalWrite,
+                onAttached: notifyLocalWrite,
               ),
             ),
           );
@@ -263,7 +263,7 @@ class ExpenseRegisterActions {
               latest,
               types: _formTypes(latest.typeId),
               rate: snapshot.usdToCdf,
-              recordedByName: _agentName(),
+              recordedByName: agentName,
             );
         }
       // « Corriger et renvoyer » est DEUX gestes dans l'ordre (F32) : le
@@ -287,10 +287,10 @@ class ExpenseRegisterActions {
       expense,
       ExpenseGesture.comment,
       note: body,
-      actorName: _agentName(),
+      actorName: agentName,
     );
     if (written.isLeft()) return (sent: false, thread: null);
-    if (context.mounted) _notifyLocalWrite();
+    if (context.mounted) notifyLocalWrite();
     // Le message est écrit : une relecture manquée ne le défait pas, et
     // annoncer « non envoyé » ferait retaper un message que le fil porte déjà.
     final thread = (await cubit.thread(expense.id)).fold((_) => null, (m) => m);
@@ -352,7 +352,7 @@ class ExpenseRegisterActions {
       expense,
       gesture,
       note: note,
-      actorName: _agentName(),
+      actorName: agentName,
       advancePayment: payment?.advance,
       payment: payment?.choice,
     );
@@ -380,7 +380,7 @@ class ExpenseRegisterActions {
             : l10n.expenseWriteFailed,
       ),
       (_) {
-        _notifyLocalWrite();
+        notifyLocalWrite();
         onMoved?.call(expense.id);
         // L'échec de la pièce est déjà affiché : l'accusé du geste
         // l'effacerait.
@@ -407,7 +407,7 @@ class ExpenseRegisterActions {
   ) async {
     final cubit = _cubit;
     final l10n = AppLocalizations.of(context)!;
-    _notifyLocalWrite();
+    notifyLocalWrite();
     onMoved?.call(expense.id);
     final di = GetIt.instance;
     final receipt = di.isRegistered<ExpenseGestureReceipts>()
@@ -446,7 +446,7 @@ class ExpenseRegisterActions {
             : l10n.expenseWriteFailed,
       ),
       (_) {
-        _notifyLocalWrite();
+        notifyLocalWrite();
         onMoved?.call(expense.id);
         AppSnackBar.showSuccess(
           context,
@@ -469,7 +469,7 @@ class ExpenseRegisterActions {
     result.fold(
       (_) => AppSnackBar.showError(context, l10n.expenseWriteFailed),
       (_) {
-        _notifyLocalWrite();
+        notifyLocalWrite();
         onMoved?.call(expense.id);
         AppSnackBar.showSuccess(
           context,
@@ -513,7 +513,7 @@ class ExpenseRegisterActions {
   }
 
   /// L'agent est pris de la session, jamais saisi.
-  String? _agentName() {
+  String? get agentName {
     final user = PermissionGate.maybeBlocOf(context)?.state.user;
     if (user == null) return null;
     final name = '${user.lastName} ${user.firstName}'.trim();
@@ -522,7 +522,7 @@ class ExpenseRegisterActions {
 
   /// Pousse sans attendre le prochain battement ; un harnais sans pastille de
   /// synchro n'a rien à pousser.
-  void _notifyLocalWrite() {
+  void notifyLocalWrite() {
     try {
       context.read<SyncStatusCubit>().notifyLocalWrite();
     } on ProviderNotFoundException {

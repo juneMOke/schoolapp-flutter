@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_disclosure.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
-import 'package:school_app_flutter/core/components/tables/eteelo_table_footer.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -16,6 +13,7 @@ import 'package:school_app_flutter/features/expense/register_v2/presentation/wid
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/list/expense_row_scope.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/list/expense_row_v2.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/list/expense_days_panel.dart';
 
 /// Bloc D : les jours repliables, dix par page.
 class ExpenseDayList extends StatelessWidget {
@@ -35,95 +33,17 @@ class ExpenseDayList extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final total = state.view.days.length;
-    final days = state.days;
-    final from = state.page * ExpenseRegisterV2View.daysPerPage;
-    return DecoratedBox(
-      decoration: ResultsPanel.decoration(),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppDimensions.rtbPanelRadius),
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final wide = box.maxWidth >= AppBreakpoints.detailCompactMax;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _head(l10n, total),
-                for (final (i, day) in days.indexed)
-                  EtRiseIn(
-                    key: ValueKey(day.day),
-                    delay: AppMotion.groupStagger * i,
-                    duration: AppMotion.slideIn,
-                    offset: const Offset(0, AppDimensions.finBillRise),
-                    child: _day(day, wide),
-                  ),
-                if (state.view.pageCount > 1)
-                  Padding(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    child: EteeloTableFooter(
-                      range: l10n.depRegDaysRange(
-                        from + 1,
-                        from + days.length,
-                        total,
-                      ),
-                      currentPage: state.page + 1,
-                      totalPages: state.view.pageCount,
-                      onPageSelected: (p) => onPage(p - 1),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _head(AppLocalizations l10n, int total) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-    decoration: const BoxDecoration(
-      color: AppColors.surfaceAlt,
-      border: Border(bottom: BorderSide(color: AppColors.border)),
-    ),
-    child: Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(
-                text: '${l10n.depRegDays(total)}   ',
-                style: AppTypography.labelMedium.copyWith(
-                  color: AppColors.financeInk,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              TextSpan(text: l10n.depRegDaysHint),
-            ],
-          ),
-          style: AppTypography.bodySmall.copyWith(color: AppColors.textMutedAa),
-        ),
-        TextButton.icon(
-          onPressed: onToggleAll,
-          style: TextButton.styleFrom(
-            minimumSize: const Size(0, AppDimensions.minTouchTarget),
-            foregroundColor: AppColors.bleuArdoise,
-          ),
-          icon: Icon(
-            state.everyDayOpen
-                ? Icons.unfold_less_rounded
-                : Icons.unfold_more_rounded,
-            size: AppDimensions.kubaBannerActionIcon,
-          ),
-          label: Text(
-            state.everyDayOpen ? l10n.depRegCollapseAll : l10n.depRegExpandAll,
-          ),
-        ),
-      ],
-    ),
+  Widget build(BuildContext context) => ExpenseDaysPanel(
+    total: state.view.days.length,
+    hint: AppLocalizations.of(context)!.depRegDaysHint,
+    everyDayOpen: state.everyDayOpen,
+    onToggleAll: onToggleAll,
+    page: state.page,
+    pageCount: state.view.pageCount,
+    daysPerPage: ExpenseRegisterV2View.daysPerPage,
+    onPage: onPage,
+    days: [for (final day in state.days) day.day],
+    dayBuilder: (i, wide) => _day(state.days[i], wide),
   );
 
   Widget _day(ExpenseRegisterDay day, bool wide) {

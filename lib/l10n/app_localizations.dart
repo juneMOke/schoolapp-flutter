@@ -59832,6 +59832,1398 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cash register: {amount} available, less than this amount'**
   String depFormBalanceShort(String amount);
+
+  /// No description provided for @depValOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses · approvals'**
+  String get depValOvertitle;
+
+  /// No description provided for @depValTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approvals'**
+  String get depValTitle;
+
+  /// No description provided for @depValSubtitleRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests to decide, oldest first: approve, or refuse with a reason.'**
+  String get depValSubtitleRequests;
+
+  /// No description provided for @depValSubtitleVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses already paid by the cash desk with the manager\'s agreement: they sign them off, or flag them with a reason.'**
+  String get depValSubtitleVisa;
+
+  /// No description provided for @depValTabRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get depValTabRequests;
+
+  /// No description provided for @depValTabVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'To sign off'**
+  String get depValTabVisa;
+
+  /// No description provided for @depValPendingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no request} =1{1 request} other{{count} requests}} · nothing is committed before a decision'**
+  String depValPendingDetail(int count);
+
+  /// No description provided for @depValOffExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 of them off expenses} other{{count} of them off expenses}}'**
+  String depValOffExpense(int count);
+
+  /// No description provided for @depValLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get depValLate;
+
+  /// No description provided for @depValLateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none late'**
+  String get depValLateNone;
+
+  /// No description provided for @depValLateDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting for {days} days or more'**
+  String depValLateDetail(int days);
+
+  /// No description provided for @depValReminded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminded'**
+  String get depValReminded;
+
+  /// No description provided for @depValRemindedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'no reminder'**
+  String get depValRemindedNone;
+
+  /// No description provided for @depValRemindedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'the requester is waiting for an answer'**
+  String get depValRemindedDetail;
+
+  /// No description provided for @depValToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved, to pay'**
+  String get depValToPay;
+
+  /// No description provided for @depValToPayDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no expense} =1{1 expense} other{{count} expenses}} · see in the register'**
+  String depValToPayDetail(int count);
+
+  /// No description provided for @depValToVisaDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no declaration} =1{1 declaration} other{{count} declarations}} · already paid by the cash desk'**
+  String depValToVisaDetail(int count);
+
+  /// No description provided for @depValOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'The oldest'**
+  String get depValOldest;
+
+  /// No description provided for @depValDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{today} =1{1 day} other{{days} days}}'**
+  String depValDays(int days);
+
+  /// No description provided for @depValOldestDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'since the payment'**
+  String get depValOldestDetail;
+
+  /// No description provided for @depValOldestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing waiting'**
+  String get depValOldestNone;
+
+  /// No description provided for @depValVisaed30.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed off in 30 days'**
+  String get depValVisaed30;
+
+  /// No description provided for @depValFlaggedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'an issue to settle with the cash desk'**
+  String get depValFlaggedDetail;
+
+  /// No description provided for @depValFlaggedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing flagged'**
+  String get depValFlaggedNone;
+
+  /// No description provided for @depValLast30.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get depValLast30;
+
+  /// No description provided for @depValAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get depValAll;
+
+  /// No description provided for @depValSortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get depValSortOldest;
+
+  /// No description provided for @depValHintRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'by request day'**
+  String get depValHintRequests;
+
+  /// No description provided for @depValHintVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'by payment day'**
+  String get depValHintVisa;
+
+  /// No description provided for @depValHintOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'the oldest opens first'**
+  String get depValHintOldest;
+
+  /// No description provided for @depValLateCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} late'**
+  String depValLateCount(int count);
+
+  /// No description provided for @depValSelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the day'**
+  String get depValSelectDay;
+
+  /// No description provided for @depValUnselectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Unselect the day'**
+  String get depValUnselectDay;
+
+  /// No description provided for @depValSelectOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {name}'**
+  String depValSelectOne(String name);
+
+  /// No description provided for @depValYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String depValYou(String name);
+
+  /// No description provided for @depValRemindedTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{reminded once} other{reminded {count} times}}'**
+  String depValRemindedTimes(int count);
+
+  /// No description provided for @depValEditMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit my request'**
+  String get depValEditMine;
+
+  /// No description provided for @depValRetractMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw my request'**
+  String get depValRetractMine;
+
+  /// No description provided for @depValReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot decide.'**
+  String get depValReadOnly;
+
+  /// No description provided for @depValReadOnlyMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot decide. On your own requests ({count}), you can still edit, withdraw or remind.'**
+  String depValReadOnlyMine(int count);
+
+  /// No description provided for @depValVisaReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the manager signs off or flags a declaration.'**
+  String get depValVisaReadOnly;
+
+  /// No description provided for @depValBatchReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Refusal reason · 1 request} other{Shared refusal reason · {count} requests}}'**
+  String depValBatchReason(int count);
+
+  /// No description provided for @depValDoneApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get depValDoneApproved;
+
+  /// No description provided for @depValDoneRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get depValDoneRefused;
+
+  /// No description provided for @depValDoneRetracted.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get depValDoneRetracted;
+
+  /// No description provided for @depValDeclaredSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Declared by {name} the same day'**
+  String depValDeclaredSameDay(String name);
+
+  /// No description provided for @depValDeclaredLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Declared by {name} {days, plural, =1{1 day} other{{days} days}} after the payment'**
+  String depValDeclaredLate(String name, int days);
+
+  /// No description provided for @depValAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{today} =1{1 day ago} other{{days} days ago}}'**
+  String depValAgo(int days);
+
+  /// No description provided for @depValNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo of the voucher'**
+  String get depValNoPhoto;
+
+  /// No description provided for @depValPhotoWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the voucher photo first'**
+  String get depValPhotoWait;
+
+  /// No description provided for @depValVisaedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed off · {name} on {date}'**
+  String depValVisaedBy(String name, String date);
+
+  /// No description provided for @depValFlaggedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} · {name} on {date}'**
+  String depValFlaggedBy(String reason, String name, String date);
+
+  /// No description provided for @depValFlagReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice attached'**
+  String get depValFlagReceipt;
+
+  /// No description provided for @depValFlagAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount higher than agreed'**
+  String get depValFlagAmount;
+
+  /// No description provided for @depValFlagUnagreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense not agreed with the manager'**
+  String get depValFlagUnagreed;
+
+  /// No description provided for @depValFlagSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier to check'**
+  String get depValFlagSupplier;
+
+  /// No description provided for @depValFlagMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what is wrong: the cashier will see it in the thread.'**
+  String get depValFlagMissing;
+
+  /// No description provided for @depValFlagConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag the expense'**
+  String get depValFlagConfirm;
+
+  /// No description provided for @depValEmptyToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'No request is waiting for a decision: everything submitted has been decided. {count, plural, =1{1 approved expense remains} other{{count} approved expenses remain}} to be paid.'**
+  String depValEmptyToPay(int count);
+
+  /// No description provided for @depValEmptyVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is signed off'**
+  String get depValEmptyVisa;
+
+  /// No description provided for @depValEmptyVisaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense declared by the cash desk is waiting to be signed off.'**
+  String get depValEmptyVisaHint;
+
+  /// No description provided for @depValEmptyFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'No flagged declaration'**
+  String get depValEmptyFlagged;
+
+  /// No description provided for @depValEmptyVisaed.
+  ///
+  /// In en, this message translates to:
+  /// **'No declaration signed off'**
+  String get depValEmptyVisaed;
+
+  /// No description provided for @depValEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show here for now.'**
+  String get depValEmptyHint;
+
+  /// No description provided for @depValLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the queue'**
+  String get depValLoading;
+
+  /// No description provided for @depValBatchApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 request approved} other{{count} requests approved}} · {amounts}'**
+  String depValBatchApproved(int count, String amounts);
+
+  /// No description provided for @depValBatchRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 request refused} other{{count} requests refused}} · {amounts}'**
+  String depValBatchRefused(int count, String amounts);
+
+  /// No description provided for @depValBatchSending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 decision is being sent} other{{count} decisions are being sent}}'**
+  String depValBatchSending(int count);
+
+  /// No description provided for @depSalOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses · payroll'**
+  String get depSalOvertitle;
+
+  /// No description provided for @depSalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaries to pay out'**
+  String get depSalTitle;
+
+  /// No description provided for @depSalSubOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'One order per validated payroll: each staff member receives their net pay, in one or more payments, until settled.'**
+  String get depSalSubOrders;
+
+  /// No description provided for @depSalSubFlows.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything paid out for salaries and advances, by channel: cash from the till, mobile money, bank transfer.'**
+  String get depSalSubFlows;
+
+  /// No description provided for @depSalSubAdvances.
+  ///
+  /// In en, this message translates to:
+  /// **'What payroll takes out of the till, and the reconciliation of each month.'**
+  String get depSalSubAdvances;
+
+  /// No description provided for @depSalLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll book'**
+  String get depSalLedger;
+
+  /// No description provided for @depSalTabOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment orders'**
+  String get depSalTabOrders;
+
+  /// No description provided for @depSalTabFlows.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get depSalTabFlows;
+
+  /// No description provided for @depSalTabAdvances.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances and till'**
+  String get depSalTabAdvances;
+
+  /// No description provided for @depSalTabOrdersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get depSalTabOrdersShort;
+
+  /// No description provided for @depSalTabFlowsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get depSalTabFlowsShort;
+
+  /// No description provided for @depSalTabAdvancesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances'**
+  String get depSalTabAdvancesShort;
+
+  /// No description provided for @depSalToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay out'**
+  String get depSalToPay;
+
+  /// No description provided for @depSalOpenOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{no open order} one{1 open order} other{{n} open orders}}'**
+  String depSalOpenOrders(int n);
+
+  /// No description provided for @depSalPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 priority} other{{n} priorities}}'**
+  String depSalPriority(int n);
+
+  /// No description provided for @depSalUnsettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff not settled'**
+  String get depSalUnsettled;
+
+  /// No description provided for @depSalUnsettledOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'oldest: {month}'**
+  String depSalUnsettledOldest(String month);
+
+  /// No description provided for @depSalUnsettledNone.
+  ///
+  /// In en, this message translates to:
+  /// **'nobody is waiting for their pay'**
+  String get depSalUnsettledNone;
+
+  /// No description provided for @depSalPaidThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out this month'**
+  String get depSalPaidThisMonth;
+
+  /// No description provided for @depSalPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{0 payments} one{1 payment} other{{n} payments}}'**
+  String depSalPayments(int n);
+
+  /// No description provided for @depSalPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Being prepared by HR'**
+  String get depSalPreparing;
+
+  /// No description provided for @depSalPreparingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'not an order yet · not due'**
+  String get depSalPreparingDetail;
+
+  /// No description provided for @depSalOutThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{0 payouts this month} one{1 payout this month} other{{n} payouts this month}}'**
+  String depSalOutThisMonth(int n);
+
+  /// No description provided for @depSalTotalThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Total this month'**
+  String get depSalTotalThisMonth;
+
+  /// No description provided for @depSalTotalDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'salaries and advances'**
+  String get depSalTotalDetail;
+
+  /// No description provided for @depSalCashToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the till today'**
+  String get depSalCashToday;
+
+  /// No description provided for @depSalCashTodayDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'salaries and advances in cash'**
+  String get depSalCashTodayDetail;
+
+  /// No description provided for @depSalAdvancesOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing advances'**
+  String get depSalAdvancesOngoing;
+
+  /// No description provided for @depSalAdvancesDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{no advance to withhold} one{1 advance to withhold from pay} other{{n} advances to withhold from pay}}'**
+  String depSalAdvancesDetail(int n);
+
+  /// No description provided for @depSalReconciled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciled months'**
+  String get depSalReconciled;
+
+  /// No description provided for @depSalReconciledValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total}'**
+  String depSalReconciledValue(int done, int total);
+
+  /// No description provided for @depSalReconciledDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'net ordered = paid out'**
+  String get depSalReconciledDetail;
+
+  /// No description provided for @depSalRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay out'**
+  String get depSalRemaining;
+
+  /// No description provided for @depSalRemainingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'on validated orders'**
+  String get depSalRemainingDetail;
+
+  /// No description provided for @depSalStatusAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for HR'**
+  String get depSalStatusAwaiting;
+
+  /// No description provided for @depSalStatusOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get depSalStatusOngoing;
+
+  /// No description provided for @depSalStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out'**
+  String get depSalStatusPaid;
+
+  /// No description provided for @depSalOrderRef.
+  ///
+  /// In en, this message translates to:
+  /// **'{reference} · {n, plural, one{1 staff member} other{{n} staff members}}'**
+  String depSalOrderRef(String reference, int n);
+
+  /// No description provided for @depSalNetOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'net ordered'**
+  String get depSalNetOrdered;
+
+  /// No description provided for @depSalNetPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'being prepared · not due'**
+  String get depSalNetPreparing;
+
+  /// No description provided for @depSalSettledCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total} settled'**
+  String depSalSettledCount(int done, int total);
+
+  /// No description provided for @depSalLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String depSalLeft(String amount);
+
+  /// No description provided for @depSalAllPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'everything is paid'**
+  String get depSalAllPaid;
+
+  /// No description provided for @depSalShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode} {percent}%'**
+  String depSalShare(String mode, int percent);
+
+  /// No description provided for @depSalPayOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay out'**
+  String get depSalPayOut;
+
+  /// No description provided for @depSalOpenOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the order'**
+  String get depSalOpenOrder;
+
+  /// No description provided for @depSalFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts come from the payroll book and cannot be changed here: corrections go through returning the payroll, before validation.'**
+  String get depSalFooter;
+
+  /// No description provided for @depSalEmptyOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment order'**
+  String get depSalEmptyOrders;
+
+  /// No description provided for @depSalEmptyOrdersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An order is created when management validates the payroll book in HR · Payroll.'**
+  String get depSalEmptyOrdersHint;
+
+  /// No description provided for @depSalOpenPayroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Open payroll'**
+  String get depSalOpenPayroll;
+
+  /// No description provided for @depSalRegularize.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 payment refused by the server: the money is out, it must be settled in the payroll book.} other{{n} payments refused by the server: the money is out, they must be settled in the payroll book.}}'**
+  String depSalRegularize(int n);
+
+  /// No description provided for @depSalLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading salaries'**
+  String get depSalLoading;
+
+  /// No description provided for @depSalOrderEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'{reference} · {month}'**
+  String depSalOrderEyebrow(String reference, String month);
+
+  /// No description provided for @depSalOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary payment order'**
+  String get depSalOrderTitle;
+
+  /// No description provided for @depSalOrderFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From the payroll book validated on {date} by {name}'**
+  String depSalOrderFrom(String date, String name);
+
+  /// No description provided for @depSalOrderIndicative.
+  ///
+  /// In en, this message translates to:
+  /// **'The payroll book is not validated yet: indicative amounts, nothing to pay out.'**
+  String get depSalOrderIndicative;
+
+  /// No description provided for @depSalOrderPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out {amount}'**
+  String depSalOrderPaid(String amount);
+
+  /// No description provided for @depSalPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}%'**
+  String depSalPercent(int n);
+
+  /// No description provided for @depSalCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · {n}'**
+  String depSalCounter(String label, int n);
+
+  /// No description provided for @depSalCounterUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get depSalCounterUnpaid;
+
+  /// No description provided for @depSalCounterPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid'**
+  String get depSalCounterPartial;
+
+  /// No description provided for @depSalCounterDeferred.
+  ///
+  /// In en, this message translates to:
+  /// **'Deferred'**
+  String get depSalCounterDeferred;
+
+  /// No description provided for @depSalCounterSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get depSalCounterSettled;
+
+  /// No description provided for @depSalLeftToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'left to pay'**
+  String get depSalLeftToPay;
+
+  /// No description provided for @depSalNetSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'net settled'**
+  String get depSalNetSettled;
+
+  /// No description provided for @depSalNotDue.
+  ///
+  /// In en, this message translates to:
+  /// **'indicative · not due'**
+  String get depSalNotDue;
+
+  /// No description provided for @depSalBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay as a batch'**
+  String get depSalBatch;
+
+  /// No description provided for @depSalBatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'one reference for everyone on the same channel · never in cash'**
+  String get depSalBatchHint;
+
+  /// No description provided for @depSalBatchWho.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 staff member will receive their decided share of the month, {amount}: {names}} other{{n} staff members will receive their decided share of the month, {amount}: {names}}}'**
+  String depSalBatchWho(int n, String amount, String names);
+
+  /// No description provided for @depSalBatchMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out of the batch, details missing: {names}'**
+  String depSalBatchMissing(String names);
+
+  /// No description provided for @depSalBatchRefMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch reference at the operator (e.g. MP2611-8842)'**
+  String get depSalBatchRefMobile;
+
+  /// No description provided for @depSalBatchRefBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Grouped transfer reference (e.g. VIR-2611-04)'**
+  String get depSalBatchRefBank;
+
+  /// No description provided for @depSalBatchPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the batch'**
+  String get depSalBatchPay;
+
+  /// No description provided for @depSalRefShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The reference must have at least 6 characters.'**
+  String get depSalRefShort;
+
+  /// No description provided for @depSalFilterToSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'To settle'**
+  String get depSalFilterToSettle;
+
+  /// No description provided for @depSalFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get depSalFilterAll;
+
+  /// No description provided for @depSalAllModes.
+  ///
+  /// In en, this message translates to:
+  /// **'All channels'**
+  String get depSalAllModes;
+
+  /// No description provided for @depSalSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a staff member…'**
+  String get depSalSearch;
+
+  /// No description provided for @depSalPriorityArrear.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority arrears'**
+  String get depSalPriorityArrear;
+
+  /// No description provided for @depSalPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get depSalPay;
+
+  /// No description provided for @depSalPayAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String depSalPayAmount(String amount);
+
+  /// No description provided for @depSalAfterValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'After validation'**
+  String get depSalAfterValidation;
+
+  /// No description provided for @depSalNoneMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff member matches'**
+  String get depSalNoneMatch;
+
+  /// No description provided for @depSalNoneMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the filters or the search.'**
+  String get depSalNoneMatchHint;
+
+  /// No description provided for @depSalClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get depSalClose;
+
+  /// No description provided for @depSalOpenAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff member sheet'**
+  String get depSalOpenAgent;
+
+  /// No description provided for @depSalPayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary payment · {month}'**
+  String depSalPayTitle(String month);
+
+  /// No description provided for @depSalPayHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment history · {n}'**
+  String depSalPayHistory(int n);
+
+  /// No description provided for @depSalPayHistoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing paid for this month: the salary is fully due.'**
+  String get depSalPayHistoryNone;
+
+  /// No description provided for @depSalPayNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New payment'**
+  String get depSalPayNew;
+
+  /// No description provided for @depSalPaySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Record {amount}'**
+  String depSalPaySave(String amount);
+
+  /// No description provided for @depSalStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · {amount}'**
+  String depSalStamp(String amount);
+
+  /// No description provided for @depSalPaidLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid · {name} · {left} left'**
+  String depSalPaidLeft(String amount, String name, String left);
+
+  /// No description provided for @depSalPaidDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid · {name} · salary settled'**
+  String depSalPaidDone(String amount, String name);
+
+  /// No description provided for @depSalBatchDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch {reference} · {n, plural, one{1 staff member paid} other{{n} staff members paid}} by {mode} · {amount}'**
+  String depSalBatchDone(String reference, int n, String mode, String amount);
+
+  /// No description provided for @depSalBatchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 payment in the batch was not recorded: {names}} other{{n} payments in the batch were not recorded: {names}}}'**
+  String depSalBatchFailed(int n, String names);
+
+  /// No description provided for @depSalPayFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not recorded. Try again.'**
+  String get depSalPayFailed;
+
+  /// No description provided for @depSalAgentEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff · {job}'**
+  String depSalAgentEyebrow(String job);
+
+  /// No description provided for @depSalAgentPaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by {how}'**
+  String depSalAgentPaidBy(String how);
+
+  /// No description provided for @depSalAgentNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net for {month}'**
+  String depSalAgentNet(String month);
+
+  /// No description provided for @depSalAgentReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Already received'**
+  String get depSalAgentReceived;
+
+  /// No description provided for @depSalAgentLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get depSalAgentLeft;
+
+  /// No description provided for @depSalAgentPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get depSalAgentPayments;
+
+  /// No description provided for @depSalAgentNoPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment yet.'**
+  String get depSalAgentNoPayment;
+
+  /// No description provided for @depSalAgentAdvances.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances and loans'**
+  String get depSalAgentAdvances;
+
+  /// No description provided for @depSalAgentNoAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'No advance.'**
+  String get depSalAgentNoAdvance;
+
+  /// No description provided for @depSalReference.
+  ///
+  /// In en, this message translates to:
+  /// **'ref. {reference}'**
+  String depSalReference(String reference);
+
+  /// No description provided for @depSalSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'signed for'**
+  String get depSalSigned;
+
+  /// No description provided for @depSalFlowSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary · {month}'**
+  String depSalFlowSalary(String month);
+
+  /// No description provided for @depSalFlowAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance · {reason}'**
+  String depSalFlowAdvance(String reason);
+
+  /// No description provided for @depSalKindAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get depSalKindAll;
+
+  /// No description provided for @depSalKindSalaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaries'**
+  String get depSalKindSalaries;
+
+  /// No description provided for @depSalKindAdvances.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances'**
+  String get depSalKindAdvances;
+
+  /// No description provided for @depSalFlowCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{0 payouts} one{1 payout} other{{n} payouts}}'**
+  String depSalFlowCount(int n);
+
+  /// No description provided for @depSalFlowDayCash.
+  ///
+  /// In en, this message translates to:
+  /// **'of which cash {amount}'**
+  String depSalFlowDayCash(String amount);
+
+  /// No description provided for @depSalProofCashSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the till · signed for'**
+  String get depSalProofCashSalary;
+
+  /// No description provided for @depSalProofCashAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the till · advance receipt signed'**
+  String get depSalProofCashAdvance;
+
+  /// No description provided for @depSalProofOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Not from the till'**
+  String get depSalProofOutside;
+
+  /// No description provided for @depSalEmptyFlows.
+  ///
+  /// In en, this message translates to:
+  /// **'No payout'**
+  String get depSalEmptyFlows;
+
+  /// No description provided for @depSalEmptyFlowsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was paid for salaries or advances in this period, with these filters.'**
+  String get depSalEmptyFlowsHint;
+
+  /// No description provided for @depSalClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the filters'**
+  String get depSalClearFilters;
+
+  /// No description provided for @depSalOpenFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout details'**
+  String get depSalOpenFlow;
+
+  /// No description provided for @depSalFlowNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get depSalFlowNature;
+
+  /// No description provided for @depSalFlowDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get depSalFlowDate;
+
+  /// No description provided for @depSalFlowMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel'**
+  String get depSalFlowMode;
+
+  /// No description provided for @depSalFlowWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient'**
+  String get depSalFlowWho;
+
+  /// No description provided for @depSalFlowRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get depSalFlowRef;
+
+  /// No description provided for @depSalFlowBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch'**
+  String get depSalFlowBatch;
+
+  /// No description provided for @depSalFlowBatchOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{alone in its batch} other{batch of {n} payments}}'**
+  String depSalFlowBatchOf(int n);
+
+  /// No description provided for @depSalFlowProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof'**
+  String get depSalFlowProof;
+
+  /// No description provided for @depSalFlowTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Till'**
+  String get depSalFlowTill;
+
+  /// No description provided for @depSalProofSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed for by the staff member'**
+  String get depSalProofSigned;
+
+  /// No description provided for @depSalProofAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance receipt signed'**
+  String get depSalProofAdvance;
+
+  /// No description provided for @depSalTillOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the school till'**
+  String get depSalTillOut;
+
+  /// No description provided for @depSalCashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s till · {date}'**
+  String depSalCashTitle(String date);
+
+  /// No description provided for @depSalCashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What salaries and advances actually take out of the school till today.'**
+  String get depSalCashHint;
+
+  /// No description provided for @depSalCashSalaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaries in cash'**
+  String get depSalCashSalaries;
+
+  /// No description provided for @depSalCashSalariesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'net pay signed for'**
+  String get depSalCashSalariesHint;
+
+  /// No description provided for @depSalCashAdvances.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances in cash'**
+  String get depSalCashAdvances;
+
+  /// No description provided for @depSalCashAdvancesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'granted today'**
+  String get depSalCashAdvancesHint;
+
+  /// No description provided for @depSalCashOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the till'**
+  String get depSalCashOut;
+
+  /// No description provided for @depSalCashOutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'to compare with the count'**
+  String get depSalCashOutHint;
+
+  /// No description provided for @depSalCashRepay.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance repayment: 0 in the till. An advance leaves on the day it is granted; its repayment is withheld from pay and reduces the net. Counting it as income too would distort the till.'**
+  String get depSalCashRepay;
+
+  /// No description provided for @depSalRecTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciliation by month'**
+  String get depSalRecTitle;
+
+  /// No description provided for @depSalRecHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross − advances − other deductions = net ordered; whatever is not paid out is a balance, never a silent gap.'**
+  String get depSalRecHint;
+
+  /// No description provided for @depSalRecDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciled'**
+  String get depSalRecDone;
+
+  /// No description provided for @depSalRecGross.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross'**
+  String get depSalRecGross;
+
+  /// No description provided for @depSalRecAdvances.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances withheld'**
+  String get depSalRecAdvances;
+
+  /// No description provided for @depSalRecOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other deductions'**
+  String get depSalRecOther;
+
+  /// No description provided for @depSalRecNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net ordered'**
+  String get depSalRecNet;
+
+  /// No description provided for @depSalRecPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out'**
+  String get depSalRecPaid;
+
+  /// No description provided for @depSalRecLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left to pay out'**
+  String depSalRecLeft(String amount);
+
+  /// No description provided for @depSalRecGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Gap to check in the payroll book'**
+  String get depSalRecGap;
+
+  /// No description provided for @depSalAdvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances flow'**
+  String get depSalAdvTitle;
+
+  /// No description provided for @depSalAdvHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each advance: paid out on the day it is granted, then withheld from validated payrolls. The balance is what remains to withhold.'**
+  String get depSalAdvHint;
+
+  /// No description provided for @depSalAdvOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} · paid out on {date} · {mode}'**
+  String depSalAdvOut(String reason, String date, String mode);
+
+  /// No description provided for @depSalAdvNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing withheld yet'**
+  String get depSalAdvNotYet;
+
+  /// No description provided for @depSalAdvWithheld.
+  ///
+  /// In en, this message translates to:
+  /// **'withheld from {months}'**
+  String depSalAdvWithheld(String months);
+
+  /// No description provided for @depSalAdvCarried.
+  ///
+  /// In en, this message translates to:
+  /// **'carried over'**
+  String get depSalAdvCarried;
+
+  /// No description provided for @depSalAdvSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'settled'**
+  String get depSalAdvSettled;
+
+  /// No description provided for @depSalAdvEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No advance'**
+  String get depSalAdvEmpty;
+
+  /// No description provided for @depSalAdvEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An advance granted to a staff member will appear here until its last deduction.'**
+  String get depSalAdvEmptyHint;
+
+  /// No description provided for @subMenuExpenseSalaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary expenses'**
+  String get subMenuExpenseSalaries;
+
+  /// No description provided for @depSalSettledOne.
+  ///
+  /// In en, this message translates to:
+  /// **'settled'**
+  String get depSalSettledOne;
 }
 
 class _AppLocalizationsDelegate

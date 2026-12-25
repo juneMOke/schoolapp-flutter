@@ -16,11 +16,25 @@ class ExpenseSheetReason extends StatefulWidget {
   final VoidCallback onCancel;
   final ValueChanged<String> onConfirm;
 
+  /// Les mots d'un autre écran que la fiche ; `null` : ceux de la fiche.
+  final String? title;
+  final String? hint;
+  final String? missing;
+  final String? confirm;
+  final List<String>? suggestions;
+  final String initial;
+
   const ExpenseSheetReason({
     super.key,
     required this.gesture,
     required this.onCancel,
     required this.onConfirm,
+    this.title,
+    this.hint,
+    this.missing,
+    this.confirm,
+    this.suggestions,
+    this.initial = '',
   });
 
   @override
@@ -28,7 +42,9 @@ class ExpenseSheetReason extends StatefulWidget {
 }
 
 class _ExpenseSheetReasonState extends State<ExpenseSheetReason> {
-  final TextEditingController _reason = TextEditingController();
+  late final TextEditingController _reason = TextEditingController(
+    text: widget.initial,
+  );
   bool _missing = false;
 
   @override
@@ -55,21 +71,25 @@ class _ExpenseSheetReasonState extends State<ExpenseSheetReason> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final refuse = widget.gesture == ExpenseGesture.refuse;
-    final suggestions = refuse
-        ? [
-            l10n.expenseRefusalSuggestionQuote,
-            l10n.expenseRefusalSuggestionAmount,
-            l10n.expenseRefusalSuggestionDuplicate,
-          ]
-        : [
-            l10n.expenseFlagSuggestionQuote,
-            l10n.expenseFlagSuggestionVoucher,
-            l10n.expenseFlagSuggestionApproval,
-          ];
+    final suggestions =
+        widget.suggestions ??
+        (refuse
+            ? [
+                l10n.expenseRefusalSuggestionQuote,
+                l10n.expenseRefusalSuggestionAmount,
+                l10n.expenseRefusalSuggestionDuplicate,
+              ]
+            : [
+                l10n.expenseFlagSuggestionQuote,
+                l10n.expenseFlagSuggestionVoucher,
+                l10n.expenseFlagSuggestionApproval,
+              ]);
     return ExpenseSheetCard(
       alert: true,
       icon: refuse ? Icons.cancel_outlined : Icons.warning_amber_rounded,
-      title: refuse ? l10n.expenseRefusalTitle : l10n.expenseFlagTitle,
+      title:
+          widget.title ??
+          (refuse ? l10n.expenseRefusalTitle : l10n.expenseFlagTitle),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -78,14 +98,18 @@ class _ExpenseSheetReasonState extends State<ExpenseSheetReason> {
             label: refuse
                 ? l10n.expenseRefusalReasonLabel
                 : l10n.expenseFlagReasonLabel,
-            placeholder: refuse
-                ? l10n.expenseRefusalReasonHint
-                : l10n.expenseFlagReasonHint,
+            placeholder:
+                widget.hint ??
+                (refuse
+                    ? l10n.expenseRefusalReasonHint
+                    : l10n.expenseFlagReasonHint),
             required: true,
             autofocus: true,
             minLines: 2,
             maxLines: 4,
-            errorText: _missing ? l10n.depPayReasonRequired : null,
+            errorText: _missing
+                ? widget.missing ?? l10n.depPayReasonRequired
+                : null,
             onChanged: (_) {
               if (_missing) setState(() => _missing = false);
             },
@@ -115,10 +139,12 @@ class _ExpenseSheetReasonState extends State<ExpenseSheetReason> {
                 onPressed: widget.onCancel,
                 fullWidth: false,
               ),
-              EteeloButton.primary(
-                label: refuse
-                    ? l10n.expenseRefusalConfirm
-                    : l10n.expenseFlagConfirm,
+              EteeloButton.danger(
+                label:
+                    widget.confirm ??
+                    (refuse
+                        ? l10n.expenseRefusalConfirm
+                        : l10n.expenseFlagConfirm),
                 icon: refuse
                     ? Icons.cancel_outlined
                     : Icons.warning_amber_rounded,

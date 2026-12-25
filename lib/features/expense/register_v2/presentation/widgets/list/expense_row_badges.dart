@@ -47,17 +47,22 @@ class ExpenseRowBadges extends StatelessWidget {
           ),
         ExpenseSyncBadge(expense: expense),
         if (age != null && !expense.isWithdrawn)
-          _Age(age: age, reminders: expense.reminderCount),
+          ExpenseAgeLabel(age: age, reminders: expense.reminderCount),
       ],
     );
   }
 }
 
-class _Age extends StatelessWidget {
+/// L'attente d'une dépense : grise, or dès 3 jours, rouge dès 7.
+class ExpenseAgeLabel extends StatelessWidget {
   final ExpenseAge age;
   final int reminders;
 
-  const _Age({required this.age, required this.reminders});
+  const ExpenseAgeLabel({
+    super.key,
+    required this.age,
+    required this.reminders,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -45,7 +45,7 @@ class ExpenseRowActionsV2 extends StatelessWidget {
         for (final act in scope.actsOn(expense))
           PermissionGate.access(
             expenseGestureAccess(act.gesture),
-            child: _Button(
+            child: ExpenseRowButton(
               icon: _look(act).$1,
               color: _look(act).$2,
               tooltip: act.needsNetwork && !scope.online
@@ -59,14 +59,14 @@ class ExpenseRowActionsV2 extends StatelessWidget {
         if (!compact && scope.canDuplicate(expense))
           PermissionGate.access(
             kExpenseWriteAccess,
-            child: _Button(
+            child: ExpenseRowButton(
               icon: Icons.copy_outlined,
               color: AppColors.bleuArdoise,
               tooltip: l10n.expenseActionDuplicate,
               onPressed: () => scope.onDuplicate(expense),
             ),
           ),
-        _Button(
+        ExpenseRowButton(
           icon: Icons.visibility_outlined,
           color: AppColors.bleuArdoise,
           fill: AppColors.depFilterOn,
@@ -79,14 +79,15 @@ class ExpenseRowActionsV2 extends StatelessWidget {
 }
 
 /// Face de 34, cible de 48.
-class _Button extends StatelessWidget {
+class ExpenseRowButton extends StatelessWidget {
   final IconData icon;
   final Color color;
   final Color fill;
   final String tooltip;
   final VoidCallback? onPressed;
 
-  const _Button({
+  const ExpenseRowButton({
+    super.key,
     required this.icon,
     required this.color,
     required this.tooltip,

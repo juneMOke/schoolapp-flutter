@@ -3618,4 +3618,21 @@ class AppDimensions {
   static const double depSheetBar = 4.0;
   static const double depSheetLabelWidth = 150.0;
   static const double depPaySourceStack = 420.0;
+  // Validations : une ligne tranchée tient sa teinte avant de glisser.
+  static const double depLeaveHold = 0.35;
+  static const double depLeaveVeil = 0.92;
+  static const double depVisaCardMin = 440.0;
+  static const double depQueueAgeWidth = 168.0;
+
+  /// Sous cette largeur, « Signaler » tient en une icône sur la carte à viser.
+  static const double depVisaActionsMin = 300.0;
+
+  /// Dépenses salariales : une carte d'ordre par colonne d'au moins 340, la
+  /// barre des modes, les fenêtres.
+  static const double depOrderCardMin = 340.0;
+  static const double depSalaryBar = 6.0;
+  static const double depOrderProgressWidth = 260.0;
+  static const double depOrderDialogWidth = 780.0;
+  static const double depAgentDialogWidth = 620.0;
+  static const double depFlowDialogWidth = 520.0;
 }

@@ -35,7 +35,7 @@ import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_re
 import 'package:school_app_flutter/features/enrollment/presentation/pages/re_registrations_page.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_dashboard_page.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_feature_scope.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_queue_page.dart';
+import 'package:school_app_flutter/features/expense/queue_v2/presentation/pages/expense_queue_v2_page.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/pages/expense_register_v2_page.dart';
 import 'package:school_app_flutter/features/treasury/presentation/pages/cash_closing_page.dart';
 import 'package:school_app_flutter/features/treasury/presentation/pages/cash_registers_page.dart';
@@ -167,7 +167,7 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.expenseQueueId:
         return const ExpenseFeatureScope(
           key: ValueKey(MenuConstants.expenseQueueId),
-          child: ExpenseQueuePage(),
+          child: ExpenseQueueV2Page(),
         );
       case MenuConstants.treasuryDashboardId:
         return const TreasuryDashboardPage();

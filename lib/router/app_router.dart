@@ -45,7 +45,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_page.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_dashboard_page.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_feature_scope.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_queue_page.dart';
+import 'package:school_app_flutter/features/expense/queue_v2/presentation/pages/expense_queue_v2_page.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/pages/expense_register_v2_page.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/navigation/cashier_account_transition.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/pages/cashier_account_page.dart';
@@ -628,7 +628,7 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutesNames.expenseQueue,
-          builder: (context, state) => const ExpenseQueuePage(),
+          builder: (context, state) => const ExpenseQueueV2Page(),
         ),
       ],
     ),

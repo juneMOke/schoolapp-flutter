@@ -40537,4 +40537,1011 @@ class AppLocalizationsFr extends AppLocalizations {
   String depFormBalanceShort(String amount) {
     return 'Caisse : $amount disponibles, moins que ce montant';
   }
+
+  @override
+  String get depValOvertitle => 'Dépenses · validations';
+
+  @override
+  String get depValTitle => 'Validations';
+
+  @override
+  String get depValSubtitleRequests =>
+      'Les demandes à trancher, de la plus ancienne à la plus récente : approuver, ou refuser avec un motif.';
+
+  @override
+  String get depValSubtitleVisa =>
+      'Les dépenses déjà payées par la caisse avec l\'accord du promoteur : il les vise, ou les signale avec un motif.';
+
+  @override
+  String get depValTabRequests => 'Demandes';
+
+  @override
+  String get depValTabVisa => 'À viser';
+
+  @override
+  String depValPendingDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demandes',
+      one: '1 demande',
+      zero: 'aucune demande',
+    );
+    return '$_temp0 · rien n\'est engagé avant décision';
+  }
+
+  @override
+  String depValOffExpense(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dont $count hors dépenses',
+      one: 'dont 1 hors dépenses',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depValLate => 'En retard';
+
+  @override
+  String get depValLateNone => 'aucun retard';
+
+  @override
+  String depValLateDetail(int days) {
+    return 'attendent depuis $days jours ou plus';
+  }
+
+  @override
+  String get depValReminded => 'Relancées';
+
+  @override
+  String get depValRemindedNone => 'aucune relance';
+
+  @override
+  String get depValRemindedDetail => 'le demandeur attend une réponse';
+
+  @override
+  String get depValToPay => 'Approuvées, à payer';
+
+  @override
+  String depValToPayDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dépenses',
+      one: '1 dépense',
+      zero: 'aucune dépense',
+    );
+    return '$_temp0 · voir dans le registre';
+  }
+
+  @override
+  String depValToVisaDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count déclarations',
+      one: '1 déclaration',
+      zero: 'aucune déclaration',
+    );
+    return '$_temp0 · déjà payées par la caisse';
+  }
+
+  @override
+  String get depValOldest => 'La plus ancienne';
+
+  @override
+  String depValDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+      zero: 'aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depValOldestDetail => 'depuis le décaissement';
+
+  @override
+  String get depValOldestNone => 'rien en attente';
+
+  @override
+  String get depValVisaed30 => 'Visées sur 30 jours';
+
+  @override
+  String get depValFlaggedDetail => 'un problème à régler avec la caisse';
+
+  @override
+  String get depValFlaggedNone => 'aucun signalement';
+
+  @override
+  String get depValLast30 => '30 derniers jours';
+
+  @override
+  String get depValAll => 'Tout';
+
+  @override
+  String get depValSortOldest => 'Plus anciennes';
+
+  @override
+  String get depValHintRequests => 'classées par jour de demande';
+
+  @override
+  String get depValHintVisa => 'classées par jour de décaissement';
+
+  @override
+  String get depValHintOldest => 'le plus ancien s\'ouvre en premier';
+
+  @override
+  String depValLateCount(int count) {
+    return '$count en retard';
+  }
+
+  @override
+  String get depValSelectDay => 'Sélectionner le jour';
+
+  @override
+  String get depValUnselectDay => 'Désélectionner le jour';
+
+  @override
+  String depValSelectOne(String name) {
+    return 'Sélectionner $name';
+  }
+
+  @override
+  String depValYou(String name) {
+    return '$name (vous)';
+  }
+
+  @override
+  String depValRemindedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'relancée $count fois',
+      one: 'relancée 1 fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depValEditMine => 'Modifier ma demande';
+
+  @override
+  String get depValRetractMine => 'Retirer ma demande';
+
+  @override
+  String get depValReadOnly => 'Votre rôle ne permet pas de décider.';
+
+  @override
+  String depValReadOnlyMine(int count) {
+    return 'Votre rôle ne permet pas de décider. Sur vos propres demandes ($count), vous pouvez encore modifier, retirer ou relancer.';
+  }
+
+  @override
+  String get depValVisaReadOnly =>
+      'Seul le promoteur vise ou signale une déclaration.';
+
+  @override
+  String depValBatchReason(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Motif commun du refus · $count demandes',
+      one: 'Motif du refus · 1 demande',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depValDoneApproved => 'Approuvée';
+
+  @override
+  String get depValDoneRefused => 'Refusée';
+
+  @override
+  String get depValDoneRetracted => 'Retirée';
+
+  @override
+  String depValDeclaredSameDay(String name) {
+    return 'Déclarée par $name le jour même';
+  }
+
+  @override
+  String depValDeclaredLate(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+    );
+    return 'Déclarée par $name $_temp0 après le décaissement';
+  }
+
+  @override
+  String depValAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'il y a $days jours',
+      one: 'il y a 1 jour',
+      zero: 'aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depValNoPhoto => 'Pas de photo du bon';
+
+  @override
+  String get depValPhotoWait => 'Affichez d\'abord la photo du bon';
+
+  @override
+  String depValVisaedBy(String name, String date) {
+    return 'Visée · $name le $date';
+  }
+
+  @override
+  String depValFlaggedBy(String reason, String name, String date) {
+    return '$reason · $name le $date';
+  }
+
+  @override
+  String get depValFlagReceipt => 'Pas de facture jointe';
+
+  @override
+  String get depValFlagAmount => 'Montant plus élevé que convenu';
+
+  @override
+  String get depValFlagUnagreed => 'Dépense non convenue avec le promoteur';
+
+  @override
+  String get depValFlagSupplier => 'Fournisseur à vérifier';
+
+  @override
+  String get depValFlagMissing =>
+      'Indiquez ce qui pose problème : la caissière le verra dans le fil.';
+
+  @override
+  String get depValFlagConfirm => 'Signaler la dépense';
+
+  @override
+  String depValEmptyToPay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dépenses approuvées restent',
+      one: '1 dépense approuvée reste',
+    );
+    return 'Aucune demande n\'attend de décision : tout ce qui a été déposé a été tranché. $_temp0 à payer.';
+  }
+
+  @override
+  String get depValEmptyVisa => 'Tout est visé';
+
+  @override
+  String get depValEmptyVisaHint =>
+      'Aucune dépense déclarée par la caisse n\'attend de visa.';
+
+  @override
+  String get depValEmptyFlagged => 'Aucune déclaration signalée';
+
+  @override
+  String get depValEmptyVisaed => 'Aucune déclaration visée';
+
+  @override
+  String get depValEmptyHint => 'Rien à afficher ici pour l\'instant.';
+
+  @override
+  String get depValLoading => 'Chargement de la file';
+
+  @override
+  String depValBatchApproved(int count, String amounts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demandes approuvées',
+      one: '1 demande approuvée',
+    );
+    return '$_temp0 · $amounts';
+  }
+
+  @override
+  String depValBatchRefused(int count, String amounts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demandes refusées',
+      one: '1 demande refusée',
+    );
+    return '$_temp0 · $amounts';
+  }
+
+  @override
+  String depValBatchSending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count décisions sont en cours d\'envoi',
+      one: '1 décision est en cours d\'envoi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depSalOvertitle => 'Dépenses · salaires';
+
+  @override
+  String get depSalTitle => 'Salaires à verser';
+
+  @override
+  String get depSalSubOrders =>
+      'Un ordre par Livre de paie validé : chaque agent reçoit son net, en une ou plusieurs fois, jusqu\'au solde.';
+
+  @override
+  String get depSalSubFlows =>
+      'Tout ce qui est sorti pour les salaires et les avances, par mode : espèces à la caisse, mobile money, virement.';
+
+  @override
+  String get depSalSubAdvances =>
+      'Ce que la paie retire de la caisse, et le rapprochement de chaque mois.';
+
+  @override
+  String get depSalLedger => 'Livre de paie';
+
+  @override
+  String get depSalTabOrders => 'Ordres de paiement';
+
+  @override
+  String get depSalTabFlows => 'Décaissements';
+
+  @override
+  String get depSalTabAdvances => 'Avances et caisse';
+
+  @override
+  String get depSalTabOrdersShort => 'Ordres';
+
+  @override
+  String get depSalTabFlowsShort => 'Sorties';
+
+  @override
+  String get depSalTabAdvancesShort => 'Avances';
+
+  @override
+  String get depSalToPay => 'À décaisser';
+
+  @override
+  String depSalOpenOrders(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ordres ouverts',
+      one: '1 ordre ouvert',
+      zero: 'aucun ordre ouvert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depSalPriority(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n prioritaires',
+      one: '1 prioritaire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depSalUnsettled => 'Agents non soldés';
+
+  @override
+  String depSalUnsettledOldest(String month) {
+    return 'le plus ancien : $month';
+  }
+
+  @override
+  String get depSalUnsettledNone => 'personne n\'attend son salaire';
+
+  @override
+  String get depSalPaidThisMonth => 'Décaissé ce mois';
+
+  @override
+  String depSalPayments(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n versements',
+      one: '1 versement',
+      zero: '0 versement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depSalPreparing => 'En préparation R.H.';
+
+  @override
+  String get depSalPreparingDetail => 'pas encore un ordre · non dû';
+
+  @override
+  String depSalOutThisMonth(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sorties ce mois',
+      one: '1 sortie ce mois',
+      zero: '0 sortie ce mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depSalTotalThisMonth => 'Total ce mois';
+
+  @override
+  String get depSalTotalDetail => 'salaires et avances';
+
+  @override
+  String get depSalCashToday => 'Sortie de caisse aujourd\'hui';
+
+  @override
+  String get depSalCashTodayDetail => 'salaires et avances en espèces';
+
+  @override
+  String get depSalAdvancesOngoing => 'Avances en cours';
+
+  @override
+  String depSalAdvancesDetail(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n avances à retenir sur paie',
+      one: '1 avance à retenir sur paie',
+      zero: 'aucune avance à retenir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depSalReconciled => 'Mois rapprochés';
+
+  @override
+  String depSalReconciledValue(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get depSalReconciledDetail => 'net ordonné = décaissé';
+
+  @override
+  String get depSalRemaining => 'Reste à décaisser';
+
+  @override
+  String get depSalRemainingDetail => 'sur les ordres validés';
+
+  @override
+  String get depSalStatusAwaiting => 'Attente R.H.';
+
+  @override
+  String get depSalStatusOngoing => 'En cours';
+
+  @override
+  String get depSalStatusPaid => 'Décaissé';
+
+  @override
+  String depSalOrderRef(String reference, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n agents',
+      one: '1 agent',
+    );
+    return '$reference · $_temp0';
+  }
+
+  @override
+  String get depSalNetOrdered => 'net ordonné';
+
+  @override
+  String get depSalNetPreparing => 'en préparation · non dû';
+
+  @override
+  String depSalSettledCount(int done, int total) {
+    return '$done/$total soldés';
+  }
+
+  @override
+  String depSalLeft(String amount) {
+    return 'reste $amount';
+  }
+
+  @override
+  String get depSalAllPaid => 'tout est versé';
+
+  @override
+  String depSalShare(String mode, int percent) {
+    return '$mode $percent %';
+  }
+
+  @override
+  String get depSalPayOut => 'Décaisser';
+
+  @override
+  String get depSalOpenOrder => 'Ouvrir l\'ordre';
+
+  @override
+  String get depSalFooter =>
+      'Les montants viennent du Livre de paie et ne se modifient pas ici : une correction passe par un renvoi de la paie, avant validation.';
+
+  @override
+  String get depSalEmptyOrders => 'Aucun ordre de paiement';
+
+  @override
+  String get depSalEmptyOrdersHint =>
+      'Un ordre naît quand la direction valide le Livre de paie dans R.H. · Paie.';
+
+  @override
+  String get depSalOpenPayroll => 'Ouvrir la paie';
+
+  @override
+  String depSalRegularize(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n versements refusés par le serveur : l\'argent est sorti, ils restent à régulariser dans le Livre de paie.',
+      one:
+          '1 versement refusé par le serveur : l\'argent est sorti, il reste à régulariser dans le Livre de paie.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depSalLoading => 'Chargement des salaires';
+
+  @override
+  String depSalOrderEyebrow(String reference, String month) {
+    return '$reference · $month';
+  }
+
+  @override
+  String get depSalOrderTitle => 'Ordre de paiement des salaires';
+
+  @override
+  String depSalOrderFrom(String date, String name) {
+    return 'Issu du Livre de paie validé le $date par $name';
+  }
+
+  @override
+  String get depSalOrderIndicative =>
+      'Le Livre de paie n\'est pas encore validé : montants indicatifs, rien à décaisser.';
+
+  @override
+  String depSalOrderPaid(String amount) {
+    return 'Décaissé $amount';
+  }
+
+  @override
+  String depSalPercent(int n) {
+    return '$n %';
+  }
+
+  @override
+  String depSalCounter(String label, int n) {
+    return '$label · $n';
+  }
+
+  @override
+  String get depSalCounterUnpaid => 'Non payé';
+
+  @override
+  String get depSalCounterPartial => 'Partiellement payé';
+
+  @override
+  String get depSalCounterDeferred => 'Différé';
+
+  @override
+  String get depSalCounterSettled => 'Soldé';
+
+  @override
+  String get depSalLeftToPay => 'reste à payer';
+
+  @override
+  String get depSalNetSettled => 'net réglé';
+
+  @override
+  String get depSalNotDue => 'indicatif · non dû';
+
+  @override
+  String get depSalBatch => 'Verser en lot';
+
+  @override
+  String get depSalBatchHint =>
+      'une seule référence pour tous les agents d\'un même mode · jamais en espèces';
+
+  @override
+  String depSalBatchWho(int n, String amount, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n agents recevront leur part décidée du mois, soit $amount : $names',
+      one: '1 agent recevra sa part décidée du mois, soit $amount : $names',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depSalBatchMissing(String names) {
+    return 'Hors du lot, coordonnées à compléter : $names';
+  }
+
+  @override
+  String get depSalBatchRefMobile =>
+      'Référence du lot chez l\'opérateur (ex. MP2611-8842)';
+
+  @override
+  String get depSalBatchRefBank =>
+      'Référence du virement groupé (ex. VIR-2611-04)';
+
+  @override
+  String get depSalBatchPay => 'Verser le lot';
+
+  @override
+  String get depSalRefShort =>
+      'La référence doit compter au moins 6 caractères.';
+
+  @override
+  String get depSalFilterToSettle => 'À régler';
+
+  @override
+  String get depSalFilterAll => 'Tous';
+
+  @override
+  String get depSalAllModes => 'Tous modes';
+
+  @override
+  String get depSalSearch => 'Rechercher un agent…';
+
+  @override
+  String get depSalPriorityArrear => 'Arriéré prioritaire';
+
+  @override
+  String get depSalPay => 'Verser';
+
+  @override
+  String depSalPayAmount(String amount) {
+    return 'Verser $amount';
+  }
+
+  @override
+  String get depSalAfterValidation => 'Après validation';
+
+  @override
+  String get depSalNoneMatch => 'Aucun agent ne correspond';
+
+  @override
+  String get depSalNoneMatchHint => 'Changez les filtres ou la recherche.';
+
+  @override
+  String get depSalClose => 'Fermer';
+
+  @override
+  String get depSalOpenAgent => 'Fiche de l\'agent';
+
+  @override
+  String depSalPayTitle(String month) {
+    return 'Règlement du salaire · $month';
+  }
+
+  @override
+  String depSalPayHistory(int n) {
+    return 'Historique des versements · $n';
+  }
+
+  @override
+  String get depSalPayHistoryNone =>
+      'Aucun franc versé pour ce mois : le salaire est entièrement dû.';
+
+  @override
+  String get depSalPayNew => 'Nouveau versement';
+
+  @override
+  String depSalPaySave(String amount) {
+    return 'Enregistrer $amount';
+  }
+
+  @override
+  String depSalStamp(String amount) {
+    return 'Versé · $amount';
+  }
+
+  @override
+  String depSalPaidLeft(String amount, String name, String left) {
+    return '$amount versés · $name · reste $left';
+  }
+
+  @override
+  String depSalPaidDone(String amount, String name) {
+    return '$amount versés · $name · salaire soldé';
+  }
+
+  @override
+  String depSalBatchDone(String reference, int n, String mode, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n agents payés',
+      one: '1 agent payé',
+    );
+    return 'Lot $reference · $_temp0 par $mode · $amount';
+  }
+
+  @override
+  String depSalBatchFailed(int n, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n versements du lot n\'ont pas été enregistrés : $names',
+      one: '1 versement du lot n\'a pas été enregistré : $names',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depSalPayFailed =>
+      'Le versement n\'a pas été enregistré. Réessayez.';
+
+  @override
+  String depSalAgentEyebrow(String job) {
+    return 'Agent · $job';
+  }
+
+  @override
+  String depSalAgentPaidBy(String how) {
+    return 'Payé par $how';
+  }
+
+  @override
+  String depSalAgentNet(String month) {
+    return 'Net de $month';
+  }
+
+  @override
+  String get depSalAgentReceived => 'Déjà perçu';
+
+  @override
+  String get depSalAgentLeft => 'Reste à verser';
+
+  @override
+  String get depSalAgentPayments => 'Versements';
+
+  @override
+  String get depSalAgentNoPayment => 'Aucun versement pour l\'instant.';
+
+  @override
+  String get depSalAgentAdvances => 'Avances et prêts';
+
+  @override
+  String get depSalAgentNoAdvance => 'Aucune avance.';
+
+  @override
+  String depSalReference(String reference) {
+    return 'réf. $reference';
+  }
+
+  @override
+  String get depSalSigned => 'émargement signé';
+
+  @override
+  String depSalFlowSalary(String month) {
+    return 'Salaire · $month';
+  }
+
+  @override
+  String depSalFlowAdvance(String reason) {
+    return 'Avance · $reason';
+  }
+
+  @override
+  String get depSalKindAll => 'Tout';
+
+  @override
+  String get depSalKindSalaries => 'Salaires';
+
+  @override
+  String get depSalKindAdvances => 'Avances';
+
+  @override
+  String depSalFlowCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sorties',
+      one: '1 sortie',
+      zero: '0 sortie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depSalFlowDayCash(String amount) {
+    return 'dont espèces $amount';
+  }
+
+  @override
+  String get depSalProofCashSalary => 'Sortie de caisse · émargement signé';
+
+  @override
+  String get depSalProofCashAdvance =>
+      'Sortie de caisse · reçu d\'avance signé';
+
+  @override
+  String get depSalProofOutside => 'Hors caisse';
+
+  @override
+  String get depSalEmptyFlows => 'Aucun décaissement';
+
+  @override
+  String get depSalEmptyFlowsHint =>
+      'Rien n\'est sorti pour les salaires ou les avances sur cette période, avec ces filtres.';
+
+  @override
+  String get depSalClearFilters => 'Effacer les filtres';
+
+  @override
+  String get depSalOpenFlow => 'Détail du décaissement';
+
+  @override
+  String get depSalFlowNature => 'Nature';
+
+  @override
+  String get depSalFlowDate => 'Date';
+
+  @override
+  String get depSalFlowMode => 'Mode';
+
+  @override
+  String get depSalFlowWho => 'Bénéficiaire';
+
+  @override
+  String get depSalFlowRef => 'Référence';
+
+  @override
+  String get depSalFlowBatch => 'Lot';
+
+  @override
+  String depSalFlowBatchOf(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'lot de $n versements',
+      one: 'versé seul dans son lot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depSalFlowProof => 'Preuve';
+
+  @override
+  String get depSalFlowTill => 'Caisse';
+
+  @override
+  String get depSalProofSigned => 'Émargement signé par l\'agent';
+
+  @override
+  String get depSalProofAdvance => 'Reçu d\'avance signé';
+
+  @override
+  String get depSalTillOut => 'Sortie de la caisse de l\'école';
+
+  @override
+  String depSalCashTitle(String date) {
+    return 'Caisse du jour · $date';
+  }
+
+  @override
+  String get depSalCashHint =>
+      'Ce que les salaires et les avances retirent réellement de la caisse de l\'école aujourd\'hui.';
+
+  @override
+  String get depSalCashSalaries => 'Salaires en espèces';
+
+  @override
+  String get depSalCashSalariesHint => 'nets versés contre émargement';
+
+  @override
+  String get depSalCashAdvances => 'Avances en espèces';
+
+  @override
+  String get depSalCashAdvancesHint => 'accordées aujourd\'hui';
+
+  @override
+  String get depSalCashOut => 'Sortie de caisse';
+
+  @override
+  String get depSalCashOutHint => 'à rapprocher du comptage';
+
+  @override
+  String get depSalCashRepay =>
+      'Remboursement d\'une avance : 0 en caisse. L\'avance sort le jour où elle est accordée ; son remboursement est retenu sur le salaire et réduit le net. Le compter aussi comme une entrée fausserait la caisse.';
+
+  @override
+  String get depSalRecTitle => 'Rapprochement par mois';
+
+  @override
+  String get depSalRecHint =>
+      'Brut − avances − autres retenues = net ordonné ; ce qui n\'est pas décaissé est un reste, jamais un écart silencieux.';
+
+  @override
+  String get depSalRecDone => 'Rapproché';
+
+  @override
+  String get depSalRecGross => 'Brut';
+
+  @override
+  String get depSalRecAdvances => 'Avances retenues';
+
+  @override
+  String get depSalRecOther => 'Autres retenues';
+
+  @override
+  String get depSalRecNet => 'Net ordonné';
+
+  @override
+  String get depSalRecPaid => 'Décaissé';
+
+  @override
+  String depSalRecLeft(String amount) {
+    return 'Reste à décaisser $amount';
+  }
+
+  @override
+  String get depSalRecGap => 'Écart à vérifier dans le Livre de paie';
+
+  @override
+  String get depSalAdvTitle => 'Flux des avances';
+
+  @override
+  String get depSalAdvHint =>
+      'Chaque avance : sa sortie le jour de l\'octroi, puis ses retenues sur les paies validées. Le solde est ce qui reste à retenir.';
+
+  @override
+  String depSalAdvOut(String reason, String date, String mode) {
+    return '$reason · sortie le $date · $mode';
+  }
+
+  @override
+  String get depSalAdvNotYet => 'pas encore retenu';
+
+  @override
+  String depSalAdvWithheld(String months) {
+    return 'retenu sur $months';
+  }
+
+  @override
+  String get depSalAdvCarried => 'report en cours';
+
+  @override
+  String get depSalAdvSettled => 'soldée';
+
+  @override
+  String get depSalAdvEmpty => 'Aucune avance';
+
+  @override
+  String get depSalAdvEmptyHint =>
+      'Une avance accordée à un agent apparaîtra ici jusqu\'à sa dernière retenue.';
+
+  @override
+  String get subMenuExpenseSalaries => 'Dépenses salariales';
+
+  @override
+  String get depSalSettledOne => 'soldé';
 }
