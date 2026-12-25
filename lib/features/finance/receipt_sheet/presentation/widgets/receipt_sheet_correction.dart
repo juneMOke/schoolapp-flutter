@@ -23,12 +23,22 @@ class ReceiptSheetCorrection extends StatefulWidget {
   final bool canCorrect;
   final bool mobileMoney;
 
+  /// Versement en espèces : l'annuler demande si l'argent est rendu.
+  final bool cash;
+
   /// Un versement hors espèces ne se ressaisit pas d'ici : le guichet n'encaisse
   /// que des espèces, le remplaçant entrerait dans la caisse.
   final bool notCash;
   final bool submitting;
   final String? error;
-  final void Function(PaymentCorrectionReason reason, String? detail) onCancel;
+
+  /// `refunded` : l'argent est rendu au parent.
+  final void Function(
+    PaymentCorrectionReason reason,
+    String? detail,
+    bool refunded,
+  )
+  onCancel;
 
   /// « Annuler et ressaisir » : le motif choisi part avec la correction.
   final void Function(PaymentCorrectionReason reason, String? detail) onCorrect;
@@ -38,6 +48,7 @@ class ReceiptSheetCorrection extends StatefulWidget {
     required this.available,
     required this.canCorrect,
     required this.mobileMoney,
+    required this.cash,
     this.notCash = false,
     required this.submitting,
     required this.onCancel,
@@ -119,12 +130,13 @@ class _ReceiptSheetCorrectionState extends State<ReceiptSheetCorrection> {
               child: ReceiptSheetReasons(
                 cancel: _gesture == ReceiptGesture.cancel,
                 mobileMoney: widget.mobileMoney,
+                cash: widget.cash,
                 submitting: widget.submitting,
                 error: widget.error,
                 onBack: () => _open(ReceiptGesture.none),
                 onConfirm: _gesture == ReceiptGesture.cancel
                     ? widget.onCancel
-                    : widget.onCorrect,
+                    : (reason, detail, _) => widget.onCorrect(reason, detail),
               ),
             ),
         ],

@@ -9,22 +9,36 @@ import 'package:school_app_flutter/features/finance/offline/domain/entities/paym
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/helpers/receipt_reason_labels.dart';
 import 'package:school_app_flutter/core/components/documents/reader/reader_button.dart';
 import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet_card.dart';
+import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet_choice_chip.dart';
+import 'package:school_app_flutter/features/finance/receipt_sheet/presentation/widgets/receipt_sheet_refund.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Pourquoi annuler ce versement ? » / « Qu'est-ce qui est faux ? » : la
-/// liste unique de motifs, l'effet du geste, puis sa confirmation.
+/// liste unique de motifs, l'argent rendu ou non (annulation), l'effet du geste, puis sa confirmation.
 class ReceiptSheetReasons extends StatefulWidget {
   final bool cancel;
   final bool mobileMoney;
+
+  /// Versement en espèces : l'annuler demande si l'argent est rendu.
+  final bool cash;
   final bool submitting;
   final String? error;
   final VoidCallback onBack;
-  final void Function(PaymentCorrectionReason reason, String? detail) onConfirm;
+
+  /// `refunded` : l'argent est rendu au parent ; toujours `false` hors
+  /// annulation d'un versement en espèces.
+  final void Function(
+    PaymentCorrectionReason reason,
+    String? detail,
+    bool refunded,
+  )
+  onConfirm;
 
   const ReceiptSheetReasons({
     super.key,
     required this.cancel,
     required this.mobileMoney,
+    required this.cash,
     required this.submitting,
     required this.onBack,
     required this.onConfirm,
@@ -37,6 +51,7 @@ class ReceiptSheetReasons extends StatefulWidget {
 
 class _ReceiptSheetReasonsState extends State<ReceiptSheetReasons> {
   PaymentCorrectionReason? _reason;
+  bool? _refunded;
   final _detail = TextEditingController();
 
   @override
@@ -45,8 +60,11 @@ class _ReceiptSheetReasonsState extends State<ReceiptSheetReasons> {
     super.dispose();
   }
 
+  bool get _asksRefund => widget.cancel && widget.cash;
+
   bool get _ready =>
       _reason != null &&
+      (!_asksRefund || _refunded != null) &&
       (!_reason!.requiresDetail || _detail.text.trim().isNotEmpty);
 
   @override
@@ -84,9 +102,19 @@ class _ReceiptSheetReasonsState extends State<ReceiptSheetReasons> {
             container: true,
             child: Wrap(
               spacing: AppSpacing.tight,
-              runSpacing: _touch ? 0 : AppSpacing.tight,
+              runSpacing: isMousePlatform(context) ? AppSpacing.tight : 0,
               children: [
-                for (final r in PaymentCorrectionReason.unified) _chip(r, l10n),
+                for (final r in PaymentCorrectionReason.unified)
+                  ReceiptChoiceChip(
+                    label: receiptReasonLabel(r, l10n),
+                    selected: _reason == r,
+                    tone: cancel
+                        ? AppColors.finDashCancel
+                        : AppColors.bleuProfond,
+                    onSelected: widget.submitting
+                        ? null
+                        : () => setState(() => _reason = r),
+                  ),
               ],
             ),
           ),
@@ -100,13 +128,17 @@ class _ReceiptSheetReasonsState extends State<ReceiptSheetReasons> {
               onChanged: (_) => setState(() {}),
             ),
           ],
+          if (_asksRefund) ...[
+            const SizedBox(height: AppSpacing.sm),
+            ReceiptSheetRefund(
+              refunded: _refunded,
+              enabled: !widget.submitting,
+              onChanged: (value) => setState(() => _refunded = value),
+            ),
+          ],
           const SizedBox(height: AppSpacing.tight),
           Text(
-            cancel
-                ? (widget.mobileMoney
-                      ? l10n.finDashCancelEffectMm
-                      : l10n.finDashCancelEffect)
-                : l10n.finDashCorrectEffect,
+            _effect(l10n),
             style: small.copyWith(color: AppColors.textSecondary),
           ),
           if (widget.error case final error?)
@@ -133,7 +165,11 @@ class _ReceiptSheetReasonsState extends State<ReceiptSheetReasons> {
                 height: AppDimensions.finReceiptSmallButton,
                 onPressed: !_ready || widget.submitting
                     ? null
-                    : () => widget.onConfirm(_reason!, _detail.text.trim()),
+                    : () => widget.onConfirm(
+                        _reason!,
+                        _detail.text.trim(),
+                        _asksRefund && _refunded!,
+                      ),
               ),
             ],
           ),
@@ -142,32 +178,17 @@ class _ReceiptSheetReasonsState extends State<ReceiptSheetReasons> {
     );
   }
 
-  /// Au doigt, une puce réserve 48 dp ; à la souris, les rangées se serrent.
-  bool get _touch => !isMousePlatform(context);
-
-  Widget _chip(PaymentCorrectionReason r, AppLocalizations l10n) {
-    final selected = _reason == r;
-    final tone = widget.cancel
-        ? AppColors.finDashCancel
-        : AppColors.bleuProfond;
-    return ChoiceChip(
-      label: Text(receiptReasonLabel(r, l10n)),
-      selected: selected,
-      showCheckmark: false,
-      selectedColor: tone,
-      backgroundColor: AppColors.surfaceRaised,
-      side: BorderSide(color: selected ? tone : AppColors.finReceiptBorder),
-      labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-      labelStyle: AppTypography.labelSmall.copyWith(
-        fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-        color: selected ? AppColors.blancCasse : AppColors.financeBodyInk,
-      ),
-      materialTapTargetSize: _touch
-          ? MaterialTapTargetSize.padded
-          : MaterialTapTargetSize.shrinkWrap,
-      visualDensity: VisualDensity.standard,
-      shape: const StadiumBorder(),
-      onSelected: widget.submitting ? null : (_) => setState(() => _reason = r),
-    );
+  /// Ce que le geste fait au compte de l'élève, puis à la caisse.
+  String _effect(AppLocalizations l10n) {
+    if (!widget.cancel) return l10n.finDashCorrectEffect;
+    if (widget.mobileMoney) return l10n.finDashCancelEffectMm;
+    final cash = widget.cash
+        ? switch (_refunded) {
+            true => l10n.finDashRefundYesEffect,
+            false => l10n.finDashRefundNoEffect,
+            null => null,
+          }
+        : l10n.paymentCorrectionCashEffectNotCash;
+    return [?cash, l10n.finDashCancelEffect].join(' ');
   }
 }

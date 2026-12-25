@@ -15101,24 +15101,6 @@ abstract class AppLocalizations {
   /// **'Ticket printer'**
   String get subMenuTicketPrinter;
 
-  /// No description provided for @ticketPrinterSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Where this tablet\'s tickets print, and how many copies.'**
-  String get ticketPrinterSubtitle;
-
-  /// No description provided for @ticketPrinterPermissionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Bluetooth permission'**
-  String get ticketPrinterPermissionTitle;
-
-  /// No description provided for @ticketPrinterPermissionGranted.
-  ///
-  /// In en, this message translates to:
-  /// **'Nearby devices is granted: the app can reach the printer.'**
-  String get ticketPrinterPermissionGranted;
-
   /// No description provided for @ticketPrinterPermissionMissing.
   ///
   /// In en, this message translates to:
@@ -15142,6 +15124,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tablet managed by a device management console: grant these permissions in the app\'s policy (\"Automatically granted\"); Android will not ask for them.'**
   String get ticketPrinterPermissionManagedHint;
+
+  /// No description provided for @finPrinterOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance · printing'**
+  String get finPrinterOvertitle;
+
+  /// No description provided for @finPrinterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where this device prints its tickets, how many copies, and under which number.'**
+  String get finPrinterSubtitle;
+
+  /// No description provided for @finPrinterSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer\'s'**
+  String get finPrinterSystem;
+
+  /// No description provided for @finPrinterSystemDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'chosen when printing'**
+  String get finPrinterSystemDetail;
+
+  /// No description provided for @finPrinterReadyDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'tickets go there without asking'**
+  String get finPrinterReadyDetail;
+
+  /// No description provided for @finPrinterTodoDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'to set up below'**
+  String get finPrinterTodoDetail;
+
+  /// No description provided for @finPrinterToAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs permission'**
+  String get finPrinterToAllow;
+
+  /// No description provided for @finPrinterBluetoothOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth is off'**
+  String get finPrinterBluetoothOff;
+
+  /// No description provided for @finPrinterNonePaired.
+  ///
+  /// In en, this message translates to:
+  /// **'None paired'**
+  String get finPrinterNonePaired;
+
+  /// No description provided for @finPrinterUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'List unavailable'**
+  String get finPrinterUnreadable;
+
+  /// No description provided for @finPrinterToChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'To be chosen'**
+  String get finPrinterToChoose;
+
+  /// No description provided for @finPrinterCopiesDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'set on this device'**
+  String get finPrinterCopiesDevice;
+
+  /// No description provided for @finPrinterCopiesDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'default setting'**
+  String get finPrinterCopiesDefault;
+
+  /// No description provided for @finPrinterTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Till {code}'**
+  String finPrinterTill(String code);
+
+  /// No description provided for @finPrinterNotEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not registered'**
+  String get finPrinterNotEnrolled;
+
+  /// No description provided for @finPrinterRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get finPrinterRevoked;
+
+  /// No description provided for @finPrinterProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'provisional numbers'**
+  String get finPrinterProvisional;
+
+  /// No description provided for @finPrinterPanelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This counter\'s printer, among the paired ones.'**
+  String get finPrinterPanelHint;
+
+  /// No description provided for @finPrinterSystemPanelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The one this computer offers.'**
+  String get finPrinterSystemPanelHint;
+
+  /// No description provided for @finPrinterReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh the list'**
+  String get finPrinterReload;
+
+  /// No description provided for @finPrinterTestNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing came out? Check that the printer is on and has paper.'**
+  String get finPrinterTestNothing;
+
+  /// No description provided for @finPrinterCopiesPanelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as soon as you change the number.'**
+  String get finPrinterCopiesPanelHint;
+
+  /// No description provided for @finPrinterBookPanelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The till code and the official number of each receipt.'**
+  String get finPrinterBookPanelHint;
+
+  /// No description provided for @finPrinterRegistryPanelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered tills, each with its code.'**
+  String get finPrinterRegistryPanelHint;
 
   /// No description provided for @ticketPrinterTitle.
   ///
@@ -15178,12 +15304,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The printer list could not be read.'**
   String get ticketPrinterUnreachableHint;
-
-  /// No description provided for @ticketPrinterWaitPermission.
-  ///
-  /// In en, this message translates to:
-  /// **'Printers will show once the permission is granted.'**
-  String get ticketPrinterWaitPermission;
 
   /// No description provided for @ticketPrinterTestPrint.
   ///
@@ -36398,8 +36518,38 @@ abstract class AppLocalizations {
   /// No description provided for @finDashCancelEffect.
   ///
   /// In en, this message translates to:
-  /// **'The amount leaves the till and the student\'s account is credited back. The cancellation shows on the dashboard (Cancelled receipts).'**
+  /// **'The student\'s account is credited back. The cancellation shows on the dashboard (Cancelled receipts).'**
   String get finDashCancelEffect;
+
+  /// No description provided for @finDashRefundQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the money given back to the parent?'**
+  String get finDashRefundQuestion;
+
+  /// No description provided for @finDashRefundYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, the money is given back'**
+  String get finDashRefundYes;
+
+  /// No description provided for @finDashRefundNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, nothing is given back'**
+  String get finDashRefundNo;
+
+  /// No description provided for @finDashRefundYesEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount leaves the till today.'**
+  String get finDashRefundYesEffect;
+
+  /// No description provided for @finDashRefundNoEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'No money leaves the drawer. The payment is taken out of the till, unless its day is already closed.'**
+  String get finDashRefundNoEffect;
 
   /// No description provided for @finDashCancelEffectMm.
   ///
