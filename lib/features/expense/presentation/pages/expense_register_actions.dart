@@ -9,10 +9,14 @@ import 'package:school_app_flutter/features/expense/domain/entities/expense_staf
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_cubit.dart';
+import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_host.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_outcome.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_seed.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_declaration_actions.dart';
-import 'package:school_app_flutter/features/expense/presentation/helpers/expense_advance_pay_flow.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_attachment.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_attachment_capture.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_payment_request.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_pay_flow.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_labels.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_money_text.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_detail_dialog.dart';
@@ -29,12 +33,19 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class ExpenseRegisterActions {
   final BuildContext context;
 
-  const ExpenseRegisterActions(this.context);
+  /// L'écran qui pose les gestes ; `null` : le registre v1.
+  final ExpenseRegisterHost? host;
 
-  ExpenseRegisterCubit get _cubit => context.read<ExpenseRegisterCubit>();
+  /// Une dépense vient de bouger ici : l'écran l'éclaire.
+  final ValueChanged<String>? onMoved;
+
+  const ExpenseRegisterActions(this.context, {this.host, this.onMoved});
+
+  ExpenseRegisterHost get _cubit =>
+      host ?? context.read<ExpenseRegisterCubit>();
 
   Future<void> create() {
-    final snapshot = _cubit.state.snapshot;
+    final snapshot = _cubit.snapshot;
     return _openForm(
       ExpenseFormSeed.blank(
         types: [
@@ -53,7 +64,7 @@ class ExpenseRegisterActions {
   /// de bloc R.H. et se paierait sans retenue. Caviardée, elle se reconnaît
   /// à son type.
   Future<void> duplicate(Expense expense) async {
-    final type = _cubit.state.snapshot.typesById[expense.typeId];
+    final type = _cubit.snapshot.typesById[expense.typeId];
     if (expense.staffAdvance != null ||
         type?.code == ExpenseStaffAdvance.typeCode) {
       return;
@@ -77,14 +88,14 @@ class ExpenseRegisterActions {
         : ExpenseStaffAdvanceBridge.offeredIn(context);
     final advanceType = bridge == null
         ? null
-        : ExpenseStaffAdvanceBridge.typeOf(cubit.state.snapshot.activeTypes);
+        : ExpenseStaffAdvanceBridge.typeOf(cubit.snapshot.activeTypes);
     var bridged = false;
-    final declaration = ExpenseDeclarationActions(context);
+    final declaration = ExpenseDeclarationActions(context, host: host);
     final outcome = await showExpenseFormDialog(
       context,
       seed: seed,
       types: [..._formTypes(seed.typeId), ?advanceType],
-      rate: cubit.state.snapshot.usdToCdf,
+      rate: cubit.snapshot.usdToCdf,
       today: DateTime.now(),
       recordedByName: _agentName(),
       staffAdvanceTypeId: advanceType?.id,
@@ -117,6 +128,7 @@ class ExpenseRegisterActions {
       },
       (saved) {
         _notifyLocalWrite();
+        onMoved?.call(saved.id);
         if (announce) {
           AppSnackBar.showSuccess(
             context,
@@ -130,31 +142,32 @@ class ExpenseRegisterActions {
     );
   }
 
-  Future<void> open(Expense expense) async {
+  Future<void> open(Expense expense, {bool startRefusing = false}) async {
     final cubit = _cubit;
     // Le fil se lit avant d'ouvrir : une lecture locale est immédiate, et la
     // fiche n'a donc ni squelette ni erreur à porter. `null` = illisible.
     final thread = (await cubit.thread(expense.id)).fold((_) => null, (m) => m);
     if (!context.mounted) return;
-    final snapshot = cubit.state.snapshot;
+    final snapshot = cubit.snapshot;
     final outcome = await showExpenseDetailDialog(
       context,
       expense: expense,
       type: snapshot.typesById[expense.typeId],
       reader: snapshot.usdReader,
       thread: thread,
+      startRefusing: startRefusing,
       accountId: _agentId(),
       // Commenter est le seul geste qui ne ferme pas la fiche : on commente
       // en lisant. Il écrit puis relit le fil, et la fiche le réaffiche.
       onComment: (body) => _comment(expense, body),
       declaration: expense.isDeclaration
-          ? ExpenseDeclarationActions(context).support
+          ? ExpenseDeclarationActions(context, host: host).support
           : null,
     );
     if (outcome == null || !context.mounted) return;
     // Un pull a pu redescendre la ligne pendant que la fiche était ouverte :
     // on repart de ce que le registre porte maintenant.
-    final latest = cubit.state.snapshot.expenses.firstWhere(
+    final latest = cubit.snapshot.expenses.firstWhere(
       (e) => e.id == expense.id,
       orElse: () => expense,
     );
@@ -168,7 +181,7 @@ class ExpenseRegisterActions {
           case ExpenseDetailChoice.edit:
             await edit(latest);
           case ExpenseDetailChoice.redeclare:
-            await ExpenseDeclarationActions(context).redeclare(
+            await ExpenseDeclarationActions(context, host: host).redeclare(
               latest,
               types: _formTypes(latest.typeId),
               rate: snapshot.usdToCdf,
@@ -179,7 +192,7 @@ class ExpenseRegisterActions {
       // contenu, puis le renvoi. La poussée de contenu ne transitionne
       // jamais — c'est le renvoi qui réengage la demande.
       case ExpenseDetailGesture(gesture: ExpenseGesture.resubmit):
-        await _correctAndResend(latest);
+        await correctAndResend(latest);
       case ExpenseDetailGesture(:final gesture, :final note):
         await applyGesture(latest, gesture, note: note);
     }
@@ -206,7 +219,7 @@ class ExpenseRegisterActions {
     return (sent: true, thread: thread);
   }
 
-  Future<void> _correctAndResend(Expense expense) async {
+  Future<void> correctAndResend(Expense expense) async {
     final saved = await _openForm(
       ExpenseFormSeed.edit(expense),
       announce: false,
@@ -232,25 +245,47 @@ class ExpenseRegisterActions {
     final l10n = AppLocalizations.of(context)!;
     if (gesture == ExpenseGesture.reopen &&
         expense.isDeclaration &&
-        !await ExpenseDeclarationActions(context).confirmCancellable(expense)) {
+        !await ExpenseDeclarationActions(
+          context,
+          host: host,
+        ).confirmCancellable(expense)) {
       return;
     }
     if (!context.mounted) return;
-    final advance = await ExpenseAdvancePayFlow.run(
-      context,
-      expense,
-      gesture,
-      type: _cubit.state.snapshot.typesById[expense.typeId],
-    );
-    if (!advance.proceed || !context.mounted) return;
+    ExpensePaymentRequest? payment;
+    if (gesture == ExpenseGesture.pay) {
+      payment = await ExpensePayFlow.run(
+        context,
+        expense,
+        type: _cubit.snapshot.typesById[expense.typeId],
+        captureInvoice: ExpenseAttachments.captureFor(
+          context,
+          (l10n) => l10n.depPayInvoice,
+        ),
+      );
+      if (payment == null || !context.mounted) return;
+    }
     final result = await cubit.applyGesture(
       expense,
       gesture,
       note: note,
       actorName: _agentName(),
-      advancePayment: advance.payment,
+      advancePayment: payment?.advance,
+      payment: payment?.choice,
     );
     if (!context.mounted) return;
+    // La facture suit le paiement, jamais l'inverse : elle ne le retient pas.
+    final invoice = payment?.invoice;
+    var attached = true;
+    if (invoice != null && result.isRight()) {
+      attached = await ExpenseAttachments.attach(
+        context,
+        expenseId: expense.id,
+        kind: ExpenseAttachmentKind.invoice,
+        document: invoice,
+      );
+      if (!context.mounted) return;
+    }
     result.fold(
       (failure) => AppSnackBar.showError(
         context,
@@ -260,6 +295,10 @@ class ExpenseRegisterActions {
       ),
       (_) {
         _notifyLocalWrite();
+        onMoved?.call(expense.id);
+        // L'échec de la pièce est déjà affiché : l'accusé du geste
+        // l'effacerait.
+        if (!attached) return;
         AppSnackBar.showSuccess(
           context,
           expenseGestureToast(
@@ -279,9 +318,15 @@ class ExpenseRegisterActions {
     final result = await cubit.withdraw(expense);
     if (!context.mounted) return;
     result.fold(
-      (_) => AppSnackBar.showError(context, l10n.expenseWriteFailed),
+      (failure) => AppSnackBar.showError(
+        context,
+        failure is ConflictFailure
+            ? l10n.depRegPaidLocked
+            : l10n.expenseWriteFailed,
+      ),
       (_) {
         _notifyLocalWrite();
+        onMoved?.call(expense.id);
         AppSnackBar.showSuccess(
           context,
           l10n.expenseToastWithdrawn(_name(expense)),
@@ -294,7 +339,7 @@ class ExpenseRegisterActions {
   }
 
   Future<void> _restore(
-    ExpenseRegisterCubit cubit,
+    ExpenseRegisterHost cubit,
     Expense expense,
     AppLocalizations l10n,
   ) async {
@@ -304,6 +349,7 @@ class ExpenseRegisterActions {
       (_) => AppSnackBar.showError(context, l10n.expenseWriteFailed),
       (_) {
         _notifyLocalWrite();
+        onMoved?.call(expense.id);
         AppSnackBar.showSuccess(
           context,
           l10n.expenseToastRestored(_name(expense)),
@@ -318,7 +364,7 @@ class ExpenseRegisterActions {
   /// dépose que depuis la Paie, avec son bloc R.H. (B5) ; corrigée ici, elle
   /// garde son type — en changer laisserait le bloc sur une dépense ordinaire.
   List<ExpenseType> _formTypes(String currentTypeId) {
-    final types = _cubit.state.snapshot.types;
+    final types = _cubit.snapshot.types;
     for (final type in types) {
       if (type.id == currentTypeId &&
           type.code == ExpenseStaffAdvance.typeCode) {

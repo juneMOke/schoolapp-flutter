@@ -48,6 +48,13 @@ abstract final class ExpenseErrorCodes {
   /// relancer, modifier le contenu).
   static const String notRequestOwner = 'NOT_REQUEST_OWNER';
 
+  /// **422** (v2) — une dépense payée ne se supprime plus, quelle que soit la
+  /// source : on annule d'abord le paiement.
+  static const String expensePaidLocked = 'EXPENSE_PAID_LOCKED';
+
+  /// **409** (v2) — une pièce arrive avant sa dépense : à rejouer.
+  static const String expenseNotYetSynced = 'EXPENSE_NOT_YET_SYNCED';
+
   // ── Avance au personnel (Paie v2, B5-B7) ────────────────────────────────
 
   /// **403** — déposer ou modifier une avance sans `hr.pay.read` : on ne
@@ -109,6 +116,7 @@ abstract final class ExpenseErrorCodes {
     selfApprovalForbidden,
     notRequestOwner,
     staffAdvancePaid,
+    expensePaidLocked,
     staffAdvanceDetailsRequired,
     invalidStaffAdvance,
     advanceMonthLocked,

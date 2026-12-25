@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_payment_choice.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
@@ -102,12 +103,14 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
         quote: CurrencyCode.cdf,
         moment: _now(),
       );
+      final yearStart = await _yearStart();
       return Right(
         ExpenseRegisterSnapshot(
           types: [for (final t in types) t.toEntity()],
           expenses: [for (final r in rows) ?r.toEntity()],
           usdToCdf: rate,
-          anchor: SchoolYearAnchor.fromStartDate(await _yearStart()),
+          anchor: SchoolYearAnchor.fromStartDate(yearStart),
+          yearStart: yearStart,
         ),
       );
     } catch (e) {
@@ -157,12 +160,19 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
     String note = '',
     String? actorName,
     ExpenseAdvancePayment? advancePayment,
+    ExpensePaymentChoice? payment,
   }) async {
     final schoolId = _currentUser.schoolId ?? '';
     if (schoolId.isEmpty) return const Left(StorageFailure('Aucune école'));
     final actorId = _currentUser.uid;
     if (actorId == null) return const Left(_noAgent);
-    final body = note.trim();
+    // Le motif de « Payer quand même » s'écrit aussi au fil (contrat §2.3).
+    final paid = gesture == ExpenseGesture.pay ? payment : null;
+    final shortfall = paid?.insufficientFundsReason?.trim();
+    if (shortfall != null && !ExpensePaymentChoice.acceptsReason(shortfall)) {
+      return const Left(_noReason);
+    }
+    final body = shortfall ?? note.trim();
     // Le miroir local des deux refus que le serveur oppose (`REASON_REQUIRED`,
     // et un commentaire vide qui n'est pas un commentaire). Les attraper ici
     // évite de fabriquer un geste qui mourrait terminal à l'accusé.
@@ -192,7 +202,10 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
           : null;
       if (gesture == ExpenseGesture.pay && isAdvance) {
         if (advance == null ||
-            !ExpenseAdvanceRules.proves(advance, current.fundingSource)) {
+            !ExpenseAdvanceRules.proves(
+              advance,
+              paid?.source ?? current.fundingSource,
+            )) {
           return const Left(ExpenseAdvanceRules.proofRequired);
         }
         // La paie choisie a pu se fermer depuis l'ouverture de la modale
@@ -248,6 +261,11 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
             reason: body,
             mode: current.mode,
           ),
+          // La caisse suit la source du paiement, pas celle de la demande.
+          if (paid != null) ...{
+            'funding_source': paid.source.wireValue,
+            'insufficient_funds_reason': shortfall,
+          },
           // La première retenue est connue de la tablette dès le paiement :
           // la Paie projette l'avance sans attendre l'accusé.
           if (advance != null && staffAdvance != null)
@@ -277,6 +295,8 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
                   : null,
               authorId: actorId,
               advance: advance,
+              fundingSource: paid?.source.wireValue,
+              insufficientFundsReason: shortfall,
             ).toJson(),
           ),
           // Sans école, l'entrée deviendrait inéligible au flush scopé.
@@ -366,6 +386,12 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
     try {
       final row = await _reader.find(expenseId);
       if (row == null) return const Left(NotFoundFailure('Dépense inconnue'));
+      // L'argent est sorti : elle ne s'efface plus, quelle que soit la source
+      // (le serveur répondrait `EXPENSE_PAID_LOCKED`). Relu en base, pas sur
+      // l'écran : elle a pu être payée depuis.
+      if (deleted && row.status == ExpenseStatus.paid.wireValue) {
+        return const Left(ConflictFailure('Dépense payée'));
+      }
       final now = _now();
       final changedAt = now.toUtc().toIso8601String();
       final nowMs = now.millisecondsSinceEpoch;

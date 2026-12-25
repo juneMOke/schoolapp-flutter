@@ -46,6 +46,11 @@ class ExpenseGesturePayload {
   /// Le décaissement d'une avance au personnel (T13) : lu par `/pay` seul.
   final ExpenseAdvancePayment? advance;
 
+  /// La source réelle du paiement et le motif de « Payer quand même » (v2),
+  /// lus par `/payment` seul ; `null` : celle de la demande reste.
+  final String? fundingSource;
+  final String? insufficientFundsReason;
+
   const ExpenseGesturePayload({
     required this.expenseId,
     required this.gesture,
@@ -55,6 +60,8 @@ class ExpenseGesturePayload {
     this.expectedClientUpdatedAt,
     this.authorId,
     this.advance,
+    this.fundingSource,
+    this.insufficientFundsReason,
   });
 
   /// La route du geste, identifiant compris.
@@ -83,7 +90,11 @@ class ExpenseGesturePayload {
     'decidedAt': decidedAt,
     'message': {'id': messageId, 'body': body},
     'expectedClientUpdatedAt': ?expectedClientUpdatedAt,
-    if (gesture == ExpenseGesture.pay) 'advance': ?advance?.toJson(),
+    if (gesture == ExpenseGesture.pay) ...{
+      'advance': ?advance?.toJson(),
+      'fundingSource': ?fundingSource,
+      'insufficientFundsReason': ?insufficientFundsReason,
+    },
     kOutboxAuthorIdKey: ?authorId,
   };
 
@@ -96,6 +107,8 @@ class ExpenseGesturePayload {
     'decidedAt': decidedAt,
     'expectedClientUpdatedAt': ?expectedClientUpdatedAt,
     'advance': ?advance?.toJson(),
+    'fundingSource': ?fundingSource,
+    'insufficientFundsReason': ?insufficientFundsReason,
     kOutboxAuthorIdKey: ?authorId,
   };
 
@@ -115,5 +128,7 @@ class ExpenseGesturePayload {
         expectedClientUpdatedAt: j['expectedClientUpdatedAt'] as String?,
         authorId: j[kOutboxAuthorIdKey] as String?,
         advance: ExpenseAdvancePayment.tryParse(j['advance']),
+        fundingSource: j['fundingSource'] as String?,
+        insufficientFundsReason: j['insufficientFundsReason'] as String?,
       );
 }

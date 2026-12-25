@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/features/expense/register_v2/data/treasury_cash_balance.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_cash_balance.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/money/cash_closure_reader.dart';
 import 'package:school_app_flutter/core/money/cash_register_lock.dart';
@@ -95,6 +97,11 @@ void registerTreasury(GetIt getIt) {
     () => TreasuryDashboardRepositoryImpl(
       TreasuryDashboardApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
     ),
+  );
+
+  // Le solde que « Constater le paiement » compare au montant.
+  getIt.registerLazySingleton<ExpenseCashBalance>(
+    () => TreasuryCashBalance(getIt<TreasuryDashboardRepository>()),
   );
 
   // ── Écrans : cubits en fabrique, jamais singleton ──

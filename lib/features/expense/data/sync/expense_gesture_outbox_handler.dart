@@ -116,6 +116,7 @@ class ExpenseGestureOutboxHandler
       final ack = await _send(payload);
       await _dao.applyGestureAck(
         ack.expense,
+        settledMessageId: payload.messageId,
         schoolId: entry.schoolId ?? '',
         nowMs: _now(),
       );
@@ -190,6 +191,7 @@ class ExpenseGestureOutboxHandler
       if (canonical != null) {
         await _dao.applyGestureAck(
           canonical,
+          settledMessageId: payload.messageId,
           schoolId: entry.schoolId ?? '',
           nowMs: _now(),
         );

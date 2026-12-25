@@ -220,6 +220,13 @@ class RefExpenseTypeDto {
   final String defaultCurrency;
   final bool active;
 
+  /// La famille de charges (Dépenses v2 §1.4), absente d'un serveur v1.
+  final String? familyCode;
+  final String? familyLabel;
+  final String? familyShortLabel;
+  final String? familyAccounts;
+  final int familySortOrder;
+
   const RefExpenseTypeDto({
     required this.id,
     required this.code,
@@ -230,6 +237,11 @@ class RefExpenseTypeDto {
     required this.softColor,
     required this.defaultCurrency,
     this.active = true,
+    this.familyCode,
+    this.familyLabel,
+    this.familyShortLabel,
+    this.familyAccounts,
+    this.familySortOrder = 0,
   });
 
   /// L'élément, ou `null` s'il ne se lit pas.
@@ -245,6 +257,12 @@ class RefExpenseTypeDto {
     if (id.isEmpty || label.isEmpty) return null;
     final shortLabel = text('shortLabel');
     final active = raw['active'];
+    String? optional(String key) {
+      final value = text(key);
+      return value.isEmpty ? null : value;
+    }
+
+    final familyOrder = raw['familySortOrder'];
     return RefExpenseTypeDto(
       id: id,
       code: text('code').toUpperCase(),
@@ -259,6 +277,11 @@ class RefExpenseTypeDto {
       // Sans drapeau, le type est encore proposé : le repli sûr, qui ne masque
       // rien.
       active: active is bool ? active : true,
+      familyCode: optional('familyCode')?.toUpperCase(),
+      familyLabel: optional('familyLabel'),
+      familyShortLabel: optional('familyShortLabel'),
+      familyAccounts: optional('familyAccounts'),
+      familySortOrder: familyOrder is num ? familyOrder.toInt() : 0,
     );
   }
 

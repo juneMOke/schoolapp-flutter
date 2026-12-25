@@ -1267,7 +1267,11 @@ class AppConstants {
   // retrait sur l'article, annulation sur la vente, remis sur la ligne,
   // arrondi sur le perçu. Le référentiel et les ventes se re-tirent en entier.
   // Palier d'école.
-  static const int offlineDbSchemaVersion = 210;
+  // v211 (2026-12-25) : Dépenses v2 — famille des types, dépôt, bon de sortie,
+  // fonds insuffisants, auto-approbation et pièces des dépenses, photo du
+  // tableau de bord. Additif ; dépenses et référentiel se re-tirent en entier.
+  // Palier d'école.
+  static const int offlineDbSchemaVersion = 211;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1578,6 +1582,17 @@ class AppConstants {
   /// jamais ; `404` sans photo).
   static const String expenseVoucherEndpoint =
       '/api/v1/expenses/{expenseId}/voucher';
+
+  /// Dépenses v2 §2.4 — les pièces facultatives (devis, facture) : l'envoi
+  /// (multipart `id`, `kind`, `authorId`, `file`) et la relecture.
+  static const String syncExpenseAttachmentsEndpoint =
+      '/api/v1/sync/expenses/{expenseId}/attachments';
+  static const String expenseAttachmentEndpoint =
+      '/api/v1/expenses/{expenseId}/attachments/{attachmentId}';
+
+  /// Dépenses v2 §2.1 — le bon de sortie, scellé par le serveur.
+  static const String expenseDisbursementSlipEndpoint =
+      '/api/v1/expenses/{expenseId}/disbursement-slip.pdf';
 
   /// Retrait (`deleted: true`) ou restauration (`deleted: false`) d'une
   /// dépense — le « Annuler » du toast. Exige `expense.delete` : saisir ne

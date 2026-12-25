@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/data/local/expense_declaration_row.dart';
+import 'package:school_app_flutter/features/expense/data/local/expense_follow_up_row.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_day.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_staff_advance.dart';
@@ -52,6 +53,9 @@ class ExpenseLocalModel {
   /// Les colonnes de la déclaration (v89), vides en mode autorisation.
   final ExpenseDeclarationRow declaration;
 
+  /// Les colonnes de la v2 (v211).
+  final ExpenseFollowUpRow followUp;
+
   const ExpenseLocalModel({
     required this.id,
     required this.schoolId,
@@ -86,6 +90,7 @@ class ExpenseLocalModel {
     this.syncErrorCode,
     this.updatedAt = 0,
     this.declaration = ExpenseDeclarationRow.none,
+    this.followUp = ExpenseFollowUpRow.none,
   });
 
   factory ExpenseLocalModel.fromMap(Map<String, Object?> map) =>
@@ -123,6 +128,7 @@ class ExpenseLocalModel {
         syncErrorCode: map['sync_error_code'] as String?,
         updatedAt: (map['updated_at'] as num?)?.toInt() ?? 0,
         declaration: ExpenseDeclarationRow.fromMap(map),
+        followUp: ExpenseFollowUpRow.fromMap(map),
       );
 
   /// Ligne locale d'une saisie : tout ce que le serveur attribue reste tel
@@ -171,6 +177,13 @@ class ExpenseLocalModel {
     // Le mode est figé, et le visa ne se saisit pas : une écriture de
     // contenu reprend la déclaration telle que la base la porte.
     declaration: previous?.declaration ?? ExpenseDeclarationRow.none,
+    // Une demande neuve est déposée maintenant ; la modifier ne la fait pas
+    // attendre moins longtemps.
+    followUp:
+        previous?.followUp ??
+        ExpenseFollowUpRow(
+          submittedAt: expense.clientUpdatedAt.toUtc().toIso8601String(),
+        ),
   );
 
   Map<String, Object?> toMap() => <String, Object?>{
@@ -207,6 +220,7 @@ class ExpenseLocalModel {
     'sync_error_code': syncErrorCode,
     'updated_at': updatedAt,
     ...declaration.toMap(),
+    ...followUp.toMap(),
   };
 
   /// Ce qu'une saisie réécrit sur une ligne **existante** : le contenu et
@@ -279,6 +293,11 @@ class ExpenseLocalModel {
       cashDay: declaration.cashDate,
       afterClosure: declaration.afterClosure,
       voucher: declaration.voucher,
+      submittedAt: followUp.submittedInstant,
+      slipNumber: followUp.slipNumber,
+      insufficientFundsReason: followUp.insufficientFundsReason,
+      selfApproved: followUp.selfApproved,
+      attachments: followUp.attachmentList,
     );
   }
 }

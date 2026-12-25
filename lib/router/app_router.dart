@@ -46,7 +46,7 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_dashboard_page.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_feature_scope.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_queue_page.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_register_page.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/pages/expense_register_v2_page.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/navigation/cashier_account_transition.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/pages/cashier_account_page.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/pages/cashier_collect_page.dart';
@@ -624,7 +624,7 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutesNames.expenseRegister,
-          builder: (context, state) => const ExpenseRegisterPage(),
+          builder: (context, state) => const ExpenseRegisterV2Page(),
         ),
         GoRoute(
           path: AppRoutesNames.expenseQueue,

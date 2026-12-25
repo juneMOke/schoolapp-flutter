@@ -1,0 +1,75 @@
+import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_filter.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_period.dart';
+
+/// Un renvoi vers le Registre depuis le tableau de bord ou Validations : ce
+/// qu'il ouvre, et la pastille qui le dit (R1).
+class ExpenseRegisterHandoff extends Equatable {
+  final ExpenseRegisterPeriod period;
+  final ExpenseRegisterFilter filter;
+
+  /// La pastille « {libellé} » ; `null` = un simple filtre, sans pastille.
+  final String? label;
+
+  /// Une liste précise de dépenses ; `null` = pas de restriction.
+  final Set<String>? ids;
+
+  const ExpenseRegisterHandoff({
+    required this.period,
+    this.filter = ExpenseRegisterFilter.none,
+    this.label,
+    this.ids,
+  });
+
+  @override
+  List<Object?> get props => [period, filter, label, ids];
+}
+
+/// Ce que le module retient pendant la session : la période, partagée avec le
+/// tableau de bord, et un renvoi en attente, consommé une seule fois.
+///
+/// Scopé à son propriétaire (le compte et l'école) : sous un autre, il repart
+/// de zéro.
+class ExpenseRegisterMemory {
+  final String? Function() _owner;
+  String? _seenOwner;
+  ExpenseRegisterPeriod _period = ExpenseRegisterPeriod.initial;
+  ExpenseRegisterHandoff? _handoff;
+
+  ExpenseRegisterMemory({String? Function()? owner})
+    : _owner = owner ?? _nobody {
+    _seenOwner = _owner();
+  }
+
+  static String? _nobody() => null;
+
+  ExpenseRegisterPeriod get period {
+    _followOwner();
+    return _period;
+  }
+
+  set period(ExpenseRegisterPeriod value) {
+    _followOwner();
+    _period = value;
+  }
+
+  void handOff(ExpenseRegisterHandoff value) {
+    _followOwner();
+    _handoff = value;
+  }
+
+  ExpenseRegisterHandoff? takeHandoff() {
+    _followOwner();
+    final value = _handoff;
+    _handoff = null;
+    return value;
+  }
+
+  void _followOwner() {
+    final owner = _owner();
+    if (owner == _seenOwner) return;
+    _seenOwner = owner;
+    _period = ExpenseRegisterPeriod.initial;
+    _handoff = null;
+  }
+}

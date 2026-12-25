@@ -117,8 +117,9 @@ class ExpenseDetailActions extends StatelessWidget {
           // REGISTRE ; la reprise par son demandeur s'appelle « Retirer »
           // (F25).
           // Une déclaration ne se supprime pas : l'argent est sorti. Elle
-          // s'annule (sous la garde de la clôture) ou se redéclare.
-          if (allowShortcuts && !declaration)
+          // s'annule (sous la garde de la clôture) ou se redéclare. Une
+          // demande payée non plus, quelle que soit la source des fonds.
+          if (allowShortcuts && !declaration && !expense.isPaid)
             PermissionGate.access(
               kExpenseWithdrawAccess,
               child: TextButton.icon(

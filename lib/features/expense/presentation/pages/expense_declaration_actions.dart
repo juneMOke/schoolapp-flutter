@@ -19,6 +19,7 @@ import 'package:school_app_flutter/features/expense/presentation/helpers/expense
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_outcome.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_seed.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_cubit.dart';
+import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_host.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_money_text.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_form_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -29,7 +30,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class ExpenseDeclarationActions {
   final BuildContext context;
 
-  const ExpenseDeclarationActions(this.context);
+  /// L'écran qui déclare ; `null` : le registre v1.
+  final ExpenseRegisterHost? host;
+
+  const ExpenseDeclarationActions(this.context, {this.host});
 
   List<String>? get _permissions =>
       PermissionGate.maybeBlocOf(context)?.state.permissions;
@@ -62,7 +66,9 @@ class ExpenseDeclarationActions {
   /// Écrit la déclaration et l'annonce ; rend la dépense écrite, ou `null`.
   Future<Expense?> declare(ExpenseDeclarationDraft draft) async {
     final l10n = AppLocalizations.of(context)!;
-    final result = await context.read<ExpenseRegisterCubit>().declare(draft);
+    final result = await (host ?? context.read<ExpenseRegisterCubit>()).declare(
+      draft,
+    );
     if (!context.mounted) return null;
     return result.fold(
       (_) {

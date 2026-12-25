@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_payment_choice.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_advance_payment.dart';
@@ -33,6 +34,7 @@ class _RecordingGesture implements ApplyExpenseGestureUseCase {
     String note = '',
     String? actorName,
     ExpenseAdvancePayment? advancePayment,
+    ExpensePaymentChoice? payment,
   }) async {
     calls.add((id: expense.id, gesture: gesture, note: note));
     if (refuses.contains(expense.id)) {

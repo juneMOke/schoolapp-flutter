@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_payment_choice.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_advance_payment.dart';
@@ -19,6 +20,7 @@ import 'package:school_app_flutter/features/expense/domain/usecases/load_expense
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_period_memory.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_state.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_snapshot_source.dart';
+import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_host.dart';
 
 /// Le registre « Frais de fonctionnement » : lecture locale, filtres en
 /// mémoire, et les quatre gestes d'écriture.
@@ -26,7 +28,8 @@ import 'package:school_app_flutter/features/expense/presentation/bloc/expense_sn
 /// Chaque geste réussit **localement** d'abord ; le cubit relit ensuite le
 /// registre en silence. Un refus serveur arrivera plus tard, dans l'accusé,
 /// et la relecture de fin de flush le fera apparaître sur la ligne (A4).
-class ExpenseRegisterCubit extends Cubit<ExpenseRegisterState> {
+class ExpenseRegisterCubit extends Cubit<ExpenseRegisterState>
+    implements ExpenseRegisterHost {
   final ExpenseSnapshotSource _source;
   final ExpensePeriodMemory _memory;
   final SaveExpenseUseCase _save;
@@ -68,6 +71,9 @@ class ExpenseRegisterCubit extends Cubit<ExpenseRegisterState> {
          ),
        );
 
+  @override
+  ExpenseRegisterSnapshot get snapshot => state.snapshot;
+
   Future<void> load() async {
     emit(state.copyWith(status: ExpenseLoadStatus.loading, clearFailure: true));
     final result = await _source.read();
@@ -84,6 +90,7 @@ class ExpenseRegisterCubit extends Cubit<ExpenseRegisterState> {
   /// Relecture **silencieuse** : elle ne passe jamais par le squelette, et un
   /// échec garde l'écran tel quel — une lecture de confort ne remonte jamais
   /// d'erreur par-dessus des données déjà affichées.
+  @override
   Future<void> refresh() async {
     if (isClosed) return;
     final result = await _source.read();
@@ -151,11 +158,13 @@ class ExpenseRegisterCubit extends Cubit<ExpenseRegisterState> {
 
   // ── Gestes ────────────────────────────────────────────────────────────
 
+  @override
   Future<Either<Failure, Expense>> save(ExpenseDraft draft) =>
       _thenRefresh(_save(draft));
 
   /// Déclarer une dépense déjà payée (v3) : la base d'abord, la relecture
   /// ensuite, comme toute écriture.
+  @override
   Future<Either<Failure, Expense>> declare(ExpenseDeclarationDraft draft) {
     final declare = _declare;
     if (declare == null) {
@@ -173,12 +182,14 @@ class ExpenseRegisterCubit extends Cubit<ExpenseRegisterState> {
   /// refus local (l'état a bougé sous l'écran, le motif manque) revient en
   /// `Left` et l'écran le dit ; un refus serveur viendra plus tard, dans
   /// l'accusé.
+  @override
   Future<Either<Failure, Unit>> applyGesture(
     Expense expense,
     ExpenseGesture gesture, {
     String note = '',
     String? actorName,
     ExpenseAdvancePayment? advancePayment,
+    ExpensePaymentChoice? payment,
   }) => _thenRefresh(
     _gesture(
       expense,
@@ -186,12 +197,15 @@ class ExpenseRegisterCubit extends Cubit<ExpenseRegisterState> {
       note: note,
       actorName: actorName,
       advancePayment: advancePayment,
+      payment: payment,
     ),
   );
 
+  @override
   Future<Either<Failure, Unit>> withdraw(Expense expense) =>
       _thenRefresh(_withdraw(expense));
 
+  @override
   Future<Either<Failure, Unit>> restore(Expense expense) =>
       _thenRefresh(_restore(expense));
 
@@ -200,6 +214,7 @@ class ExpenseRegisterCubit extends Cubit<ExpenseRegisterState> {
   /// Une lecture, donc aucun état émis et aucune relecture du registre : le fil
   /// ne vit pas dans l'instantané — il est trop long pour y dormir, et il n'est
   /// regardé qu'une fiche à la fois.
+  @override
   Future<Either<Failure, List<ExpenseMessage>>> thread(String expenseId) =>
       _thread(expenseId);
 

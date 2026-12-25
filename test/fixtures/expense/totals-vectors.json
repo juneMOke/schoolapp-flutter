@@ -1,0 +1,1369 @@
+{
+  "timezone": "Africa/Kinshasa",
+  "tiles": [
+    {
+      "name": "aucune dépense : toutes les tuiles à zéro, dans les deux devises",
+      "window": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "expenses": [],
+      "expected": {
+        "DISBURSED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "une dépense par statut ; refusée et retirée ne comptent nulle part",
+      "window": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "expenses": [
+        {
+          "id": "a",
+          "typeCode": "ELECTRICITE",
+          "status": "PENDING",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 100,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        },
+        {
+          "id": "b",
+          "typeCode": "ELECTRICITE",
+          "status": "APPROVED",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 200,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        },
+        {
+          "id": "c",
+          "typeCode": "ELECTRICITE",
+          "status": "PAID",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 400,
+          "expenseDate": "2026-09-10",
+          "paidAt": "2026-09-12T10:00:00Z",
+          "paidOn": "2026-09-12",
+          "deleted": false
+        },
+        {
+          "id": "d",
+          "typeCode": "ELECTRICITE",
+          "status": "REFUSED",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 800,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        },
+        {
+          "id": "e",
+          "typeCode": "ELECTRICITE",
+          "status": "RETRACTED",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 1600,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        }
+      ],
+      "expected": {
+        "DISBURSED": {
+          "ids": [
+            "c"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 400,
+              "count": 1
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [
+            "b"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 200,
+              "count": 1
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [
+            "a"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 100,
+              "count": 1
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "francs et dollars côte à côte, jamais additionnés",
+      "window": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "expenses": [
+        {
+          "id": "a",
+          "typeCode": "ELECTRICITE",
+          "status": "APPROVED",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 48050000,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        },
+        {
+          "id": "b",
+          "typeCode": "ELECTRICITE",
+          "status": "APPROVED",
+          "visaStatus": null,
+          "currency": "USD",
+          "amountInCents": 234800,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        }
+      ],
+      "expected": {
+        "DISBURSED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [
+            "a",
+            "b"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 48050000,
+              "count": 1
+            },
+            "USD": {
+              "amount": 234800,
+              "count": 1
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "payée : rangée à son paiement, pas à sa date de dépense",
+      "window": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "expenses": [
+        {
+          "id": "a",
+          "typeCode": "ELECTRICITE",
+          "status": "PAID",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 100,
+          "expenseDate": "2026-08-30",
+          "paidAt": "2026-09-02T09:00:00Z",
+          "paidOn": "2026-09-02",
+          "deleted": false
+        },
+        {
+          "id": "b",
+          "typeCode": "ELECTRICITE",
+          "status": "PAID",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 200,
+          "expenseDate": "2026-09-30",
+          "paidAt": "2026-10-01T09:00:00Z",
+          "paidOn": "2026-10-01",
+          "deleted": false
+        }
+      ],
+      "expected": {
+        "DISBURSED": {
+          "ids": [
+            "a"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 100,
+              "count": 1
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "payée le 31 août à 23 h 30 UTC : déjà le 1er septembre à Kinshasa",
+      "window": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "expenses": [
+        {
+          "id": "a",
+          "typeCode": "ELECTRICITE",
+          "status": "PAID",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 100,
+          "expenseDate": "2026-08-31",
+          "paidAt": "2026-08-31T23:30:00Z",
+          "paidOn": "2026-09-01",
+          "deleted": false
+        }
+      ],
+      "expected": {
+        "DISBURSED": {
+          "ids": [
+            "a"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 100,
+              "count": 1
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "payée le 30 septembre à 23 h 00 UTC : déjà octobre à Kinshasa",
+      "window": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "expenses": [
+        {
+          "id": "a",
+          "typeCode": "ELECTRICITE",
+          "status": "PAID",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 100,
+          "expenseDate": "2026-09-30",
+          "paidAt": "2026-09-30T23:00:00Z",
+          "paidOn": "2026-10-01",
+          "deleted": false
+        }
+      ],
+      "expected": {
+        "DISBURSED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bornes de la période incluses",
+      "window": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "expenses": [
+        {
+          "id": "a",
+          "typeCode": "ELECTRICITE",
+          "status": "PENDING",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 1,
+          "expenseDate": "2026-08-31",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        },
+        {
+          "id": "b",
+          "typeCode": "ELECTRICITE",
+          "status": "PENDING",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 2,
+          "expenseDate": "2026-09-01",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        },
+        {
+          "id": "c",
+          "typeCode": "ELECTRICITE",
+          "status": "PENDING",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 4,
+          "expenseDate": "2026-09-30",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        },
+        {
+          "id": "d",
+          "typeCode": "ELECTRICITE",
+          "status": "PENDING",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 8,
+          "expenseDate": "2026-10-01",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        }
+      ],
+      "expected": {
+        "DISBURSED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [
+            "b",
+            "c"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 6,
+              "count": 2
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "à ce jour (sans période) : toutes les dates comptent",
+      "window": null,
+      "expenses": [
+        {
+          "id": "a",
+          "typeCode": "ELECTRICITE",
+          "status": "APPROVED",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 1,
+          "expenseDate": "2025-11-02",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        },
+        {
+          "id": "b",
+          "typeCode": "ELECTRICITE",
+          "status": "APPROVED",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 2,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        }
+      ],
+      "expected": {
+        "DISBURSED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [
+            "a",
+            "b"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 3,
+              "count": 2
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "avance et dépôt en banque : listés, jamais additionnés",
+      "window": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "expenses": [
+        {
+          "id": "a",
+          "typeCode": "ELECTRICITE",
+          "status": "PENDING",
+          "visaStatus": null,
+          "currency": "USD",
+          "amountInCents": 100,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        },
+        {
+          "id": "b",
+          "typeCode": "STAFF_ADVANCE",
+          "status": "PENDING",
+          "visaStatus": null,
+          "currency": "USD",
+          "amountInCents": 5000,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        },
+        {
+          "id": "c",
+          "typeCode": "BANK_DEPOSIT",
+          "status": "PAID",
+          "visaStatus": null,
+          "currency": "USD",
+          "amountInCents": 7000,
+          "expenseDate": "2026-09-10",
+          "paidAt": "2026-09-12T10:00:00Z",
+          "paidOn": "2026-09-12",
+          "deleted": false
+        },
+        {
+          "id": "d",
+          "typeCode": "DIVERS",
+          "status": "PAID",
+          "visaStatus": null,
+          "currency": "USD",
+          "amountInCents": 300,
+          "expenseDate": "2026-09-10",
+          "paidAt": "2026-09-12T10:00:00Z",
+          "paidOn": "2026-09-12",
+          "deleted": false
+        }
+      ],
+      "expected": {
+        "DISBURSED": {
+          "ids": [
+            "c",
+            "d"
+          ],
+          "offExpenseCount": 1,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 300,
+              "count": 1
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [
+            "a",
+            "b"
+          ],
+          "offExpenseCount": 1,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 100,
+              "count": 1
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "supprimée : dans aucune liste ni aucun total",
+      "window": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "expenses": [
+        {
+          "id": "a",
+          "typeCode": "ELECTRICITE",
+          "status": "APPROVED",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 100,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": true
+        },
+        {
+          "id": "b",
+          "typeCode": "ELECTRICITE",
+          "status": "APPROVED",
+          "visaStatus": null,
+          "currency": "CDF",
+          "amountInCents": 200,
+          "expenseDate": "2026-09-10",
+          "paidAt": null,
+          "paidOn": null,
+          "deleted": false
+        }
+      ],
+      "expected": {
+        "DISBURSED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [
+            "b"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 200,
+              "count": 1
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "déclarations : à viser et signalées comptent aussi au décaissé, visée au décaissé seul",
+      "window": {
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      },
+      "expenses": [
+        {
+          "id": "a",
+          "typeCode": "ELECTRICITE",
+          "status": "PAID",
+          "visaStatus": "PENDING",
+          "currency": "CDF",
+          "amountInCents": 1,
+          "expenseDate": "2026-09-10",
+          "paidAt": "2026-09-12T10:00:00Z",
+          "paidOn": "2026-09-12",
+          "deleted": false
+        },
+        {
+          "id": "b",
+          "typeCode": "ELECTRICITE",
+          "status": "PAID",
+          "visaStatus": "FLAGGED",
+          "currency": "CDF",
+          "amountInCents": 2,
+          "expenseDate": "2026-09-10",
+          "paidAt": "2026-09-12T10:00:00Z",
+          "paidOn": "2026-09-12",
+          "deleted": false
+        },
+        {
+          "id": "c",
+          "typeCode": "ELECTRICITE",
+          "status": "PAID",
+          "visaStatus": "VISAED",
+          "currency": "CDF",
+          "amountInCents": 4,
+          "expenseDate": "2026-09-10",
+          "paidAt": "2026-09-12T10:00:00Z",
+          "paidOn": "2026-09-12",
+          "deleted": false
+        }
+      ],
+      "expected": {
+        "DISBURSED": {
+          "ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 7,
+              "count": 3
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_PAY": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "PENDING": {
+          "ids": [],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 0,
+              "count": 0
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "TO_VISA": {
+          "ids": [
+            "a"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 1,
+              "count": 1
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        },
+        "FLAGGED": {
+          "ids": [
+            "b"
+          ],
+          "offExpenseCount": 0,
+          "currencies": {
+            "CDF": {
+              "amount": 2,
+              "count": 1
+            },
+            "USD": {
+              "amount": 0,
+              "count": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "ages": [
+    {
+      "name": "déposée aujourd'hui",
+      "since": "2026-09-10T08:00:00Z",
+      "today": "2026-09-10",
+      "expected": {
+        "days": 0,
+        "wait": "RECENT"
+      }
+    },
+    {
+      "name": "2 jours : récente",
+      "since": "2026-09-10T08:00:00Z",
+      "today": "2026-09-12",
+      "expected": {
+        "days": 2,
+        "wait": "RECENT"
+      }
+    },
+    {
+      "name": "3 jours : à signaler",
+      "since": "2026-09-10T08:00:00Z",
+      "today": "2026-09-13",
+      "expected": {
+        "days": 3,
+        "wait": "NOTICE"
+      }
+    },
+    {
+      "name": "6 jours : encore à signaler",
+      "since": "2026-09-10T08:00:00Z",
+      "today": "2026-09-16",
+      "expected": {
+        "days": 6,
+        "wait": "NOTICE"
+      }
+    },
+    {
+      "name": "7 jours : en retard",
+      "since": "2026-09-10T08:00:00Z",
+      "today": "2026-09-17",
+      "expected": {
+        "days": 7,
+        "wait": "LATE"
+      }
+    },
+    {
+      "name": "déposée à 23 h 30 UTC : le lendemain à Kinshasa",
+      "since": "2026-09-10T23:30:00Z",
+      "today": "2026-09-17",
+      "expected": {
+        "days": 6,
+        "wait": "NOTICE"
+      }
+    },
+    {
+      "name": "horloge du poste en avance : jamais négatif",
+      "since": "2026-09-12T08:00:00Z",
+      "today": "2026-09-10",
+      "expected": {
+        "days": 0,
+        "wait": "RECENT"
+      }
+    }
+  ],
+  "schoolYears": [
+    {
+      "name": "rentrée le 3 septembre : l'année part du 1er",
+      "yearStartDate": "2026-09-03",
+      "expected": {
+        "from": "2026-09-01",
+        "to": "2027-08-31",
+        "contains": {
+          "2026-08-31": false,
+          "2026-09-01": true,
+          "2027-08-31": true,
+          "2027-09-01": false
+        }
+      }
+    },
+    {
+      "name": "rentrée le 1er septembre",
+      "yearStartDate": "2026-09-01",
+      "expected": {
+        "from": "2026-09-01",
+        "to": "2027-08-31",
+        "contains": {
+          "2026-08-31": false,
+          "2026-09-01": true
+        }
+      }
+    },
+    {
+      "name": "l'année d'avant encore courante au 1er septembre : ce jour n'y tombe pas",
+      "yearStartDate": "2025-09-01",
+      "expected": {
+        "from": "2025-09-01",
+        "to": "2026-08-31",
+        "contains": {
+          "2026-08-31": true,
+          "2026-09-01": false
+        }
+      }
+    },
+    {
+      "name": "rentrée en août",
+      "yearStartDate": "2026-08-31",
+      "expected": {
+        "from": "2026-08-01",
+        "to": "2027-07-31",
+        "contains": {
+          "2026-08-01": true,
+          "2027-07-31": true,
+          "2027-08-01": false
+        }
+      }
+    },
+    {
+      "name": "fin en février d'une année bissextile",
+      "yearStartDate": "2027-03-08",
+      "expected": {
+        "from": "2027-03-01",
+        "to": "2028-02-29",
+        "contains": {
+          "2028-02-29": true,
+          "2028-03-01": false
+        }
+      }
+    }
+  ]
+}

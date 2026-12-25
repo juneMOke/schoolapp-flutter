@@ -1,5 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
+import 'package:school_app_flutter/features/expense/presentation/bloc/expense_writes.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_handoff.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/bloc/expense_register_v2_cubit.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
@@ -145,6 +149,26 @@ void registerExpenseOffline(GetIt getIt) {
       declare: getIt<DeclareExpenseUseCase>(),
     ),
   );
+  getIt.registerLazySingleton<ExpenseRegisterMemory>(
+    () => ExpenseRegisterMemory(
+      owner: () => getIt<CurrentUserContext>().ownerKey,
+    ),
+  );
+  getIt.registerFactory<ExpenseRegisterV2Cubit>(
+    () => ExpenseRegisterV2Cubit(
+      source: getIt<ExpenseSnapshotSource>(),
+      memory: getIt<ExpenseRegisterMemory>(),
+      writes: ExpenseWrites(
+        save: getIt<SaveExpenseUseCase>(),
+        declare: getIt<DeclareExpenseUseCase>(),
+        gesture: getIt<ApplyExpenseGestureUseCase>(),
+        withdraw: getIt<WithdrawExpenseUseCase>(),
+        restore: getIt<RestoreExpenseUseCase>(),
+        thread: getIt<LoadExpenseThreadUseCase>(),
+      ),
+      today: () => SchoolTime.today(DateTime.now()),
+    ),
+  );
   getIt.registerFactory<ExpenseQueueCubit>(
     () => ExpenseQueueCubit(
       source: getIt<ExpenseSnapshotSource>(),
@@ -168,6 +192,7 @@ void registerExpenseOffline(GetIt getIt) {
     () => ExpenseDashboardCubit(
       repository: getIt<ExpenseStatsRepository>(),
       memory: getIt<ExpensePeriodMemory>(),
+      registerMemory: getIt<ExpenseRegisterMemory>(),
     ),
   );
 

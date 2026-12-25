@@ -19,7 +19,24 @@ extension ExpenseTypeLocalModelX on ExpenseTypeLocalModel {
     defaultCurrency: defaultCurrency,
     sortOrder: sortOrder,
     active: active,
+    family: _family,
   );
+
+  ExpenseFamily? get _family {
+    final code = familyCode;
+    final name = familyLabel;
+    if (code == null || code.isEmpty || name == null || name.isEmpty) {
+      return null;
+    }
+    final short = familyShortLabel;
+    return ExpenseFamily(
+      code: code,
+      label: name,
+      shortLabel: short == null || short.isEmpty ? name : short,
+      accounts: familyAccounts,
+      sortOrder: familySortOrder,
+    );
+  }
 }
 
 extension ExpenseLocalModelX on ExpenseLocalModel {

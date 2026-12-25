@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_attachment.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_day.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_staff_advance.dart';
@@ -97,6 +98,25 @@ class Expense extends Equatable {
 
   final ExpenseVoucher? voucher;
 
+  // ── La v2 (contrat `DEPENSES_V2_CONTRAT_BACK` §2.2) ─────────────────────
+
+  /// Le dépôt, puis le dernier retour en attente ; une relance ou une
+  /// modification ne le change pas.
+  final DateTime? submittedAt;
+
+  /// `BS-2026-0287`, le bon de sortie ; `null` tant que le serveur n'a pas
+  /// accusé la création (« n° à venir »).
+  final String? slipNumber;
+
+  /// Le motif de « Payer quand même », sinon `null`.
+  final String? insufficientFundsReason;
+
+  /// Approuvée par son propre demandeur.
+  final bool selfApproved;
+
+  /// Une fiche au plus par nature.
+  final List<ExpenseAttachment> attachments;
+
   const Expense({
     required this.id,
     this.number,
@@ -133,6 +153,11 @@ class Expense extends Equatable {
     this.cashDay,
     this.afterClosure = false,
     this.voucher,
+    this.submittedAt,
+    this.slipNumber,
+    this.insufficientFundsReason,
+    this.selfApproved = false,
+    this.attachments = const [],
   });
 
   /// Le montant **dans sa devise d'engagement** — la seule forme sous
@@ -224,5 +249,10 @@ class Expense extends Equatable {
     cashDay,
     afterClosure,
     voucher,
+    submittedAt,
+    slipNumber,
+    insufficientFundsReason,
+    selfApproved,
+    attachments,
   ];
 }

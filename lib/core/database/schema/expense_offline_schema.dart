@@ -32,7 +32,13 @@ const TableSchema refExpenseTypesTable = TableSchema(
       default_currency TEXT NOT NULL,
       sort_order INTEGER NOT NULL DEFAULT 0,
       active INTEGER NOT NULL DEFAULT 1,
-      synced_at INTEGER NOT NULL DEFAULT 0
+      synced_at INTEGER NOT NULL DEFAULT 0,
+      -- La famille de charges (v211), en fin de table.
+      family_code TEXT,
+      family_label TEXT,
+      family_short_label TEXT,
+      family_accounts TEXT,
+      family_sort_order INTEGER NOT NULL DEFAULT 0
     )
   ''',
   createIndexSql: [
@@ -128,7 +134,14 @@ const TableSchema expensesTable = TableSchema(
       voucher_id TEXT,
       voucher_content_type TEXT,
       voucher_size_bytes INTEGER,
-      voucher_uploaded_at TEXT
+      voucher_uploaded_at TEXT,
+      -- La v2 (v211), en fin de table : dépôt, bon de sortie, paiement
+      -- malgré des fonds insuffisants, pièces jointes (fiches en JSON).
+      submitted_at TEXT,
+      disbursement_slip_number TEXT,
+      insufficient_funds_reason TEXT,
+      self_approved INTEGER NOT NULL DEFAULT 0,
+      attachments TEXT
     )
   ''',
   createIndexSql: [
@@ -182,9 +195,26 @@ const TableSchema expenseMessagesTable = TableSchema(
   ],
 );
 
+/// `expense_overview_cache` — la dernière réponse du serveur au tableau de
+/// bord v2, par question (période et ses bornes). Une lecture gardée, jamais
+/// un miroir : hors ligne, la page s'affiche sur elle, datée. Palier v211.
+const TableSchema expenseOverviewCacheTable = TableSchema(
+  name: 'expense_overview_cache',
+  createTableSql: '''
+    CREATE TABLE expense_overview_cache (
+      school_id TEXT NOT NULL,
+      question_key TEXT NOT NULL,
+      payload TEXT NOT NULL,
+      fetched_at INTEGER NOT NULL,
+      PRIMARY KEY (school_id, question_key)
+    )
+  ''',
+);
+
 /// Tables du module Dépenses.
 const List<TableSchema> expenseOfflineTables = [
   refExpenseTypesTable,
   expensesTable,
   expenseMessagesTable,
+  expenseOverviewCacheTable,
 ];

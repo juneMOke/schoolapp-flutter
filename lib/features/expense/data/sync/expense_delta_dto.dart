@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/features/expense/data/local/expense_declaration_row.dart';
+import 'package:school_app_flutter/features/expense/data/local/expense_follow_up_row.dart';
 import 'package:school_app_flutter/features/expense/data/sync/expense_declaration_wire.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_day.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_staff_advance.dart';
@@ -68,6 +69,9 @@ class ExpenseDeltaDto {
   /// demande d'autorisation.
   final ExpenseDeclarationRow declaration;
 
+  /// Les champs de la v2 (contrat §2.2).
+  final ExpenseFollowUpRow followUp;
+
   const ExpenseDeltaDto({
     required this.id,
     this.expenseNumber,
@@ -97,6 +101,7 @@ class ExpenseDeltaDto {
     this.lastMessageAt,
     this.messages = const [],
     this.declaration = ExpenseDeclarationRow.none,
+    this.followUp = ExpenseFollowUpRow.none,
   });
 
   static ExpenseDeltaDto? tryParse(Object? raw) {
@@ -170,6 +175,7 @@ class ExpenseDeltaDto {
       lastMessageAt: instant('lastMessageAt'),
       messages: messages,
       declaration: ExpenseDeclarationWire.parse(raw),
+      followUp: ExpenseFollowUpRow.fromWire(raw),
     );
   }
 }

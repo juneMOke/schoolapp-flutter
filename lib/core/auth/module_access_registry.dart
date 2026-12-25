@@ -271,6 +271,13 @@ const ModuleAccess kExpenseDecideAccess = ModuleAccess([Perm.expenseDecide]);
 /// reste lisible.
 const ModuleAccess kExpensePayAccess = ModuleAccess([Perm.expensePay]);
 
+/// Joindre une pièce facultative à une dépense (v2 §2.4) : celui qui dépose
+/// la demande, ou celui qui la paie.
+const ModuleAccess kExpenseAttachAccess = ModuleAccess([
+  Perm.expenseWrite,
+  Perm.expensePay,
+]);
+
 /// Annuler une décision déjà rendue et ramener la demande en attente
 /// (`POST /sync/expenses/{id}/reopen`).
 ///

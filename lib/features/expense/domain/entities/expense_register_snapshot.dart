@@ -23,11 +23,16 @@ class ExpenseRegisterSnapshot extends Equatable {
   /// Le jour de rentrée qui ouvre l'année scolaire (D2).
   final SchoolYearAnchor anchor;
 
+  /// La rentrée de l'année courante au référentiel ; `null` si elle n'est pas
+  /// datée.
+  final DateTime? yearStart;
+
   const ExpenseRegisterSnapshot({
     required this.types,
     required this.expenses,
     this.usdToCdf,
     this.anchor = SchoolYearAnchor.september,
+    this.yearStart,
   });
 
   static const ExpenseRegisterSnapshot empty = ExpenseRegisterSnapshot(
@@ -47,5 +52,5 @@ class ExpenseRegisterSnapshot extends Equatable {
   ];
 
   @override
-  List<Object?> get props => [types, expenses, usdToCdf, anchor];
+  List<Object?> get props => [types, expenses, usdToCdf, anchor, yearStart];
 }

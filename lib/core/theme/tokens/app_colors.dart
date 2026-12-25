@@ -1689,4 +1689,13 @@ class AppColors {
   static const docCta = [Color(0xFFC46C37), Color(0xFFB4562A)];
   static const docCtaShadow = Color(0x40B85C2B);
   static const docCardLine = Color(0xFFE6EAEE);
+  // ── Dépenses v2 (registre) ────────────────────────────────────────────
+  static const depTileDisbursed = Color(0xFFA8D5B5);
+  static const depTileToPay = Color(0xFF9CC3DE);
+  static const depTilePending = Color(0xFFF1B5A8);
+  static const depTileToVisa = Color(0xFFF0CF9A);
+  static const depTileActive = Color(0x33FFFFFF);
+  static const depDayOpen = Color(0xFFEFF5F9);
+  static const depDayTrack = Color(0xFFEDEFF1);
+  static const depFilterOn = Color(0xFFE9F1F6);
 }

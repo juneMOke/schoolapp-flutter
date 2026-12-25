@@ -72,6 +72,7 @@ abstract final class ExpenseDeltaColumns {
     // attente est donc écrasé par l'état serveur jusqu'à son accusé — la même
     // décision optimiste et restaurable que F22.
     ...d.declaration.toMap(),
+    ...d.followUp.toServerMap(),
   };
 
   /// ⚠️ `last_message_at` n'est **PAS** dans [server], et ce n'est pas un

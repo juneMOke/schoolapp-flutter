@@ -11,6 +11,9 @@ import 'package:school_app_flutter/features/expense/domain/repositories/expense_
 import 'package:school_app_flutter/features/expense/domain/services/expense_period_resolver.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_period_memory.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_state.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_filter.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_handoff.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_period.dart';
 
 class ExpenseDashboardState extends Equatable {
   final ExpenseLoadStatus status;
@@ -73,6 +76,9 @@ class ExpenseDashboardState extends Equatable {
 class ExpenseDashboardCubit extends Cubit<ExpenseDashboardState> {
   final ExpenseStatsRepository _repository;
   final ExpensePeriodMemory _memory;
+
+  /// Où déposer le renvoi vers le Registre v2 ; `null` hors application.
+  final ExpenseRegisterMemory? _registerMemory;
   final DateTime Function() _now;
   int _ticket = 0;
 
@@ -84,9 +90,11 @@ class ExpenseDashboardCubit extends Cubit<ExpenseDashboardState> {
   ExpenseDashboardCubit({
     required ExpenseStatsRepository repository,
     required ExpensePeriodMemory memory,
+    ExpenseRegisterMemory? registerMemory,
     DateTime Function() now = DateTime.now,
   }) : _repository = repository,
        _memory = memory,
+       _registerMemory = registerMemory,
        _now = now,
        super(
          ExpenseDashboardState(
@@ -199,5 +207,10 @@ class ExpenseDashboardCubit extends Cubit<ExpenseDashboardState> {
   );
 
   /// Ouvre le registre filtré sur ce poste, au prochain affichage.
-  void requestRegisterType(String typeId) => _memory.requestTypeFilter(typeId);
+  void requestRegisterType(String typeId) => _registerMemory?.handOff(
+    ExpenseRegisterHandoff(
+      period: ExpenseRegisterPeriod.custom(state.requestedRange),
+      filter: ExpenseRegisterFilter(typeIds: {typeId}),
+    ),
+  );
 }

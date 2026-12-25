@@ -1,6 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/features/expense/data/attachments/expense_attachment_api.dart';
+import 'package:school_app_flutter/features/expense/data/attachments/expense_attachment_dao.dart';
+import 'package:school_app_flutter/features/expense/data/attachments/expense_attachment_outbox_handler.dart';
+import 'package:school_app_flutter/features/expense/data/attachments/expense_attachment_repository_impl.dart';
+import 'package:school_app_flutter/features/expense/domain/repositories/expense_attachment_repository.dart';
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/money/cash_closure_reader.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_declaration_cancellation.dart';
@@ -59,6 +65,8 @@ void registerExpenseDeclaration(GetIt getIt) {
     ),
   );
 
+  registerExpenseAttachments(getIt);
+
   getIt.registerLazySingleton<ExpenseDeclarationDao>(
     () => ExpenseDeclarationDao(getIt<Database>()),
   );
@@ -91,6 +99,38 @@ void registerExpenseDeclaration(GetIt getIt) {
     ExpenseDeclarationOutboxHandler(
       api: getIt<ExpenseDeclarationApi>(),
       dao: getIt<ExpenseDeclarationDao>(),
+      blobs: getIt<ExpenseVoucherBlobs>(),
+      currentUser: getIt<CurrentUserContext>(),
+      extras: getIt<Map<String, dynamic>>(),
+    ),
+  );
+}
+
+/// Les pièces facultatives (v2 §2.4) : même magasin chiffré que la photo du
+/// bon, leur propre entrée d'outbox.
+void registerExpenseAttachments(GetIt getIt) {
+  getIt.registerLazySingleton<ExpenseAttachmentDao>(
+    () => ExpenseAttachmentDao(getIt<Database>()),
+  );
+  getIt.registerLazySingleton<ExpenseAttachmentApi>(
+    () => ExpenseAttachmentApi(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<ExpenseAttachmentRepository>(
+    () => ExpenseAttachmentRepositoryImpl(
+      dao: getIt<ExpenseAttachmentDao>(),
+      api: getIt<ExpenseAttachmentApi>(),
+      blobs: getIt<ExpenseVoucherBlobs>(),
+      outbox: getIt<OutboxDao>(),
+      currentUser: getIt<CurrentUserContext>(),
+      ids: getIt<IdGenerator>(),
+      extras: getIt<Map<String, dynamic>>(),
+      syncEngine: getIt<SyncEngine>(),
+    ),
+  );
+  getIt<SyncEngine>().registerHandler(
+    ExpenseAttachmentOutboxHandler(
+      api: getIt<ExpenseAttachmentApi>(),
+      dao: getIt<ExpenseAttachmentDao>(),
       blobs: getIt<ExpenseVoucherBlobs>(),
       currentUser: getIt<CurrentUserContext>(),
       extras: getIt<Map<String, dynamic>>(),

@@ -730,6 +730,11 @@ class EnrollmentPullRepositoryImpl implements EnrollmentPullRepository {
           sortOrder: index,
           active: type.active,
           syncedAt: syncedAt,
+          familyCode: type.familyCode,
+          familyLabel: type.familyLabel,
+          familyShortLabel: type.familyShortLabel,
+          familyAccounts: type.familyAccounts,
+          familySortOrder: type.familySortOrder,
         ),
     ], schoolId);
     return types.length;
