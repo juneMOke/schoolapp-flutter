@@ -2,6 +2,7 @@ import 'package:school_app_flutter/core/components/results/results_unit_scope.da
 import 'package:school_app_flutter/features/class_results/presentation/widgets/common/class_student_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_hover_lift.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -45,7 +46,7 @@ class ClassLandmarks extends StatelessWidget {
     }
 
     final near = marks.near;
-    final cards = [
+    List<Widget> cards({bool tight = false}) => [
       _Card(
         icon: Icons.trending_up_rounded,
         label: l10n.rcvRise,
@@ -56,6 +57,7 @@ class ClassLandmarks extends StatelessWidget {
         detail: since == null ? '' : l10n.rcvSince(since),
         emptyTitle: since == null ? none : l10n.rcvNoRise,
         emptyDetail: since == null ? noneDetail : l10n.rcvNobodyRises(since),
+        tight: tight,
         onStudent: onStudent,
       ),
       _Card(
@@ -68,6 +70,7 @@ class ClassLandmarks extends StatelessWidget {
         detail: since == null ? '' : l10n.rcvSince(since),
         emptyTitle: since == null ? none : l10n.rcvNoDrop,
         emptyDetail: since == null ? noneDetail : l10n.rcvNobodyDrops(since),
+        tight: tight,
         onStudent: onStudent,
       ),
       _Card(
@@ -83,6 +86,7 @@ class ClassLandmarks extends StatelessWidget {
             : l10n.rcvToPass((header.seuil - near.value).floor()),
         emptyTitle: l10n.rcvNoneUnder,
         emptyDetail: l10n.rcvAllPass,
+        tight: tight,
         onStudent: onStudent,
       ),
     ];
@@ -90,14 +94,21 @@ class ClassLandmarks extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.md,
-        children: cards,
+        children: cards(),
       );
     }
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.md,
-        children: [for (final card in cards) Expanded(child: card)],
+    return LayoutBuilder(
+      builder: (context, box) => IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.md,
+          children: [
+            for (final card in cards(
+              tight: box.maxWidth < AppBreakpoints.classLandmarksAvatarMin,
+            ))
+              Expanded(child: card),
+          ],
+        ),
       ),
     );
   }
@@ -113,6 +124,9 @@ class _Card extends StatelessWidget {
   final String detail;
   final String emptyTitle;
   final String emptyDetail;
+
+  /// Carte étroite : le titre sur toute la largeur, et pas de photo.
+  final bool tight;
   final ValueChanged<String> onStudent;
 
   const _Card({
@@ -125,6 +139,7 @@ class _Card extends StatelessWidget {
     required this.detail,
     required this.emptyTitle,
     required this.emptyDetail,
+    required this.tight,
     required this.onStudent,
   });
 
@@ -175,67 +190,77 @@ class _Card extends StatelessWidget {
     );
   }
 
-  Widget _content(ClassResultsStudent? student) => Row(
-    children: [
-      if (student != null) ...[
-        ClassStudentAvatar(
-          identity: student.identite,
-          size: AppDimensions.rcvLandmarkAvatar,
-        ),
-        const SizedBox(width: AppSpacing.md),
-      ],
-      Expanded(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(icon, size: AppDimensions.rdStateIcon, color: ink),
-                const SizedBox(width: AppSpacing.xs + 1),
-                Flexible(
-                  child: Text(
-                    label,
-                    style: AppTypography.labelMedium.copyWith(
-                      color: ink,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0,
-                    ),
-                  ),
+  Widget _content(ClassResultsStudent? student) {
+    final body = Row(
+      children: [
+        if (student != null && !tight) ...[
+          ClassStudentAvatar(
+            identity: student.identite,
+            size: AppDimensions.rcvLandmarkAvatar,
+          ),
+          const SizedBox(width: AppSpacing.md),
+        ],
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (!tight) _title(),
+              Text(
+                student?.identite.fullName ?? emptyTitle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.titleSmall.copyWith(
+                  color: AppColors.bleuProfond,
+                  fontWeight: FontWeight.w700,
                 ),
-              ],
-            ),
-            Text(
-              student?.identite.fullName ?? emptyTitle,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.titleSmall.copyWith(
-                color: AppColors.bleuProfond,
-                fontWeight: FontWeight.w700,
               ),
-            ),
-            Text(
-              student == null ? emptyDetail : detail,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
-                letterSpacing: 0,
+              Text(
+                student == null ? emptyDetail : detail,
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppColors.textSecondary,
+                  letterSpacing: 0,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-      if (value != null) ...[
-        const SizedBox(width: AppSpacing.sm),
-        Text(
-          value!,
-          style: AppTypography.titleLarge.copyWith(
+        if (value != null) ...[
+          const SizedBox(width: AppSpacing.sm),
+          Text(
+            value!,
+            style: AppTypography.titleLarge.copyWith(
+              color: ink,
+              fontFamily: AppTypography.rdTab.fontFamily,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0,
+            ),
+          ),
+        ],
+      ],
+    );
+    if (!tight) return body;
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [_title(), body],
+    );
+  }
+
+  Widget _title() => Row(
+    children: [
+      Icon(icon, size: AppDimensions.rdStateIcon, color: ink),
+      const SizedBox(width: AppSpacing.xs + 1),
+      Flexible(
+        child: Text(
+          label,
+          style: AppTypography.labelMedium.copyWith(
             color: ink,
-            fontFamily: AppTypography.rdTab.fontFamily,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             letterSpacing: 0,
           ),
         ),
-      ],
+      ),
     ],
   );
 }

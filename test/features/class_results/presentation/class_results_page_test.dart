@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/class_results/presentation/widgets/sections/class_landmarks.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
@@ -135,6 +136,23 @@ void main() {
     expect(find.text('+5 pts'), findsOneWidget);
     expect(find.text('-1 pts'), findsOneWidget);
     expect(find.text('à 1 pt de la réussite'), findsOneWidget);
+    await tester.tap(find.text('Plus proche du seuil'));
+    await tester.pumpAndSettle();
+    expect(h.address['eleve'], studentIdOf(7));
+  });
+
+  testWidgets('sur tablette, un repère laisse la photo à son titre', (
+    tester,
+  ) async {
+    final photos = find.descendant(
+      of: find.byType(ClassLandmarks),
+      matching: find.byType(ClassStudentAvatar),
+    );
+    await h.pump(tester, query: opening);
+    expect(photos, findsNWidgets(3));
+    tester.view.physicalSize = const Size(800, 1280);
+    await tester.pumpAndSettle();
+    expect(photos, findsNothing);
     await tester.tap(find.text('Plus proche du seuil'));
     await tester.pumpAndSettle();
     expect(h.address['eleve'], studentIdOf(7));

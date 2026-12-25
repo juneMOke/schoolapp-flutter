@@ -28,6 +28,10 @@ class AppBreakpoints {
   static const double classRankingScoresMin = 600.0;
   static const double classRankingFullMin = 900.0;
 
+  /// Largeur reçue sous laquelle les trois repères, encore côte à côte,
+  /// laissent la photo : le titre et le nom prennent toute la carte.
+  static const double classLandmarksAvatarMin = classRankingFullMin;
+
   /// Un cours sur une ligne, et la fiche d'un élève sur deux colonnes.
   static const double classCourseRowMin = 560.0;
   static const double classSheetColumnsMin = 640.0;
