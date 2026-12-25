@@ -101,16 +101,19 @@ class ResultsDashboardCubit extends Cubit<ResultsDashboardState> {
           generation: state.generation,
         ),
       ),
-      (dashboard) => emit(
-        ResultsDashboardState(
-          status: ResultsDashboardStatus.success,
-          academicYearId: academicYearId,
-          question: asked,
-          corrected: corrected,
-          dashboard: dashboard,
-          generation: state.generation + 1,
-        ),
-      ),
+      (dashboard) {
+        final answered = asked.answeredBy(dashboard.entete.question);
+        emit(
+          ResultsDashboardState(
+            status: ResultsDashboardStatus.success,
+            academicYearId: academicYearId,
+            question: answered,
+            corrected: corrected || answered != asked,
+            dashboard: dashboard,
+            generation: state.generation + 1,
+          ),
+        );
+      },
     );
   }
 

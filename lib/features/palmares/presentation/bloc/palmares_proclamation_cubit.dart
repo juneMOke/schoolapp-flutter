@@ -111,16 +111,19 @@ class PalmaresProclamationCubit extends Cubit<PalmaresProclamationState> {
           generation: state.generation,
         ),
       ),
-      (value) => emit(
-        PalmaresProclamationState(
-          status: PalmaresLoadStatus.success,
-          academicYearId: academicYearId,
-          question: asked,
-          corrected: corrected,
-          proclamation: value,
-          generation: state.generation + 1,
-        ),
-      ),
+      (value) {
+        final answered = asked.answeredBy(value.entete.base.question);
+        emit(
+          PalmaresProclamationState(
+            status: PalmaresLoadStatus.success,
+            academicYearId: academicYearId,
+            question: answered,
+            corrected: corrected || answered != asked,
+            proclamation: value,
+            generation: state.generation + 1,
+          ),
+        );
+      },
     );
   }
 

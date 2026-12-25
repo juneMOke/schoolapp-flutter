@@ -9,6 +9,7 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_closing_cubit.dart';
 
+import 'package:school_app_flutter/features/results_dashboard/data/wire/results_dashboard_wire.dart';
 import '../fixtures/results_fixtures.dart';
 
 class _Repo extends Mock implements ResultsDashboardRepository {}
@@ -74,6 +75,40 @@ void main() {
 
       expect(cubit.state.question, fallback);
     });
+
+    test(
+      'rythme mixte : le cycle servi d’emblée devient la question',
+      () async {
+        final json = Map<String, dynamic>.from(
+          resultsJson('dashboard_school_v2') as Map,
+        );
+        json['entete'] = {
+          ...Map<String, dynamic>.from(json['entete'] as Map),
+          'scope': 'CYCLE',
+          'scopeId': 'c-1',
+        };
+        final served = ResultsDashboardWire.dashboard(json);
+        when(
+          () => repo.dashboard('ay-1', ResultsQuestion.opening),
+        ).thenAnswer((_) async => Right(served));
+
+        final cubit = ResultsDashboardCubit(repo);
+        await cubit.load('ay-1', ResultsQuestion.opening);
+
+        expect(cubit.state.question, served.entete.question);
+        expect(cubit.state.question.scopeId, 'c-1');
+        expect(cubit.state.corrected, isTrue);
+        verify(() => repo.dashboard(any(), any())).called(1);
+        expect(
+          ResultsQuestion.opening.toQuery('ay-1')['repli'],
+          ResultsQuestion.firstCycleFallback,
+        );
+        expect(
+          cubit.state.question.toQuery('ay-1').containsKey('repli'),
+          isFalse,
+        );
+      },
+    );
 
     test('jamais en boucle : un second refus est une erreur', () async {
       when(() => repo.dashboard(any(), any())).thenAnswer(
