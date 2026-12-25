@@ -481,6 +481,9 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // `expense.decide` la fermerait à celui qui dépose — or il doit y voir sa
     // demande attendre, et pouvoir la relancer ou la retirer.
     MenuConstants.expenseQueueId: ModuleAccess([Perm.expenseRead]),
+    // La Paie vue de la caisse : le droit de la Paie, pas celui des dépenses.
+    // Verser est gardé geste par geste ([kPayrollWriteAccess]).
+    MenuConstants.expenseSalariesId: ModuleAccess([Perm.hrPayRead]),
   },
   // Les trois écrans de la trésorerie se LISENT sous `treasury.read` ; créer,
   // ajuster et clôturer sont gardés geste par geste.

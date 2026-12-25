@@ -25,6 +25,9 @@ class ExpensePeriodTabs extends StatelessWidget {
   final bool overridden;
   final ValueChanged<ExpenseRegisterPeriod> onChanged;
 
+  /// Posées sur un panneau blanc (Dépenses salariales) et non sur le bandeau.
+  final bool light;
+
   const ExpensePeriodTabs({
     super.key,
     required this.period,
@@ -33,6 +36,7 @@ class ExpensePeriodTabs extends StatelessWidget {
     required this.yearStart,
     required this.overridden,
     required this.onChanged,
+    this.light = false,
   });
 
   static const _style = SegmentedTabFilterStyle(
@@ -46,6 +50,21 @@ class ExpensePeriodTabs extends StatelessWidget {
     selectedBackgroundColor: AppColors.blancCasse,
     selectedForegroundColor: AppColors.bleuProfond,
     unselectedForegroundColor: AppColors.kubaBannerOn,
+    selectedShadow: [],
+    minimumTapTarget: AppDimensions.minTouchTarget,
+  );
+
+  static const _lightStyle = SegmentedTabFilterStyle(
+    backgroundColor: AppColors.depDayTrack,
+    borderColor: AppColors.border,
+    borderRadius: AppDimensions.enrollmentDashboardTabsRadius,
+    containerPadding: EdgeInsets.all(AppSpacing.xs),
+    containerHeight: null,
+    itemHeight: AppDimensions.enrollmentDashboardTabMinHeight,
+    itemBorderRadius: AppDimensions.enrollmentDashboardTabRadius,
+    selectedBackgroundColor: AppColors.surfaceRaised,
+    selectedForegroundColor: AppColors.financeInk,
+    unselectedForegroundColor: AppColors.textSecondary,
     selectedShadow: [],
     minimumTapTarget: AppDimensions.minTouchTarget,
   );
@@ -77,7 +96,7 @@ class ExpensePeriodTabs extends StatelessWidget {
         SegmentedTabFilter<ExpenseRegisterScope>(
           semanticsLabel: l10n.depRegPeriodA11y,
           wrap: true,
-          style: _style,
+          style: light ? _lightStyle : _style,
           selected: overridden ? ExpenseRegisterScope.all : period.scope,
           onSelected: _select,
           options: [
@@ -121,7 +140,9 @@ class ExpensePeriodTabs extends StatelessWidget {
               child: Text(
                 ExpenseRegisterLabels.window(context, period, range),
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.kubaBannerOnMuted,
+                  color: light
+                      ? AppColors.textSecondary
+                      : AppColors.kubaBannerOnMuted,
                 ),
               ),
             ),

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
@@ -22,10 +23,11 @@ class SalaryFlow extends Equatable {
   const SalaryFlow._(this.day, this.sortKey, this.disbursement, this.advance);
 
   factory SalaryFlow.salary(PayrollDisbursement d) {
-    final at = DateTime.parse(d.paidAt).toLocal();
+    // Le jour de l'école, celui des clôtures de caisse — pas de la tablette.
+    final at = DateTime.parse(d.paidAt);
     return SalaryFlow._(
-      DateTime(at.year, at.month, at.day),
-      at.toIso8601String(),
+      SchoolTime.today(at),
+      at.toUtc().toIso8601String(),
       d,
       null,
     );

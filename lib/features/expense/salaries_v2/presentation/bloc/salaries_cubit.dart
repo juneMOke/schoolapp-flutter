@@ -132,19 +132,15 @@ class SalariesCubit extends Cubit<SalariesState> {
 
   // ── Versements ────────────────────────────────────────────────────────
 
-  /// Verse à un agent. La règle du reste est rejugée ici et au dépôt.
+  /// Verse à un agent. La règle du reste est rejugée ici et au dépôt. L'écran
+  /// ne bouge qu'à [settle], une fois le tampon passé.
   Future<Either<Failure, Unit>> pay(
     SalaryOrder order,
     PayrollDisbursementDraft draft,
-  ) async {
-    final result = await _disburse(order.view, draft);
-    if (isClosed) return result;
-    await _read(
-      loading: false,
-      lit: result.isRight() ? {draft.staffMemberId} : null,
-    );
-    return result;
-  }
+  ) => _disburse(order.view, draft);
+
+  /// Relit après un versement et éclaire ceux qui viennent d'être payés.
+  Future<void> settle(Set<String> paid) => _read(loading: false, lit: paid);
 
   /// Verse un lot : un versement par agent, la même référence, le même lot.
   /// Un échec n'arrête pas les autres.
@@ -164,9 +160,6 @@ class SalariesCubit extends Cubit<SalariesState> {
       }
     } finally {
       _paying = false;
-    }
-    if (!isClosed) {
-      await _read(loading: false, lit: {for (final agent in paid) agent.id});
     }
     return (paid: paid, failed: failed);
   }

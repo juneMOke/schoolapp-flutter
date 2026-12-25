@@ -252,6 +252,11 @@ class AccueilModulesFactory {
           subMenuId: MenuConstants.expenseQueueId,
           title: l10n.subMenuExpenseQueue,
         ),
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.expenseSalariesId,
+          title: l10n.subMenuExpenseSalaries,
+        ),
       ],
     );
   }

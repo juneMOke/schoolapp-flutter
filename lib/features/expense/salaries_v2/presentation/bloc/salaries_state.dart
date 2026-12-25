@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/domain/entities/expense_period.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salaries_question.dart';
@@ -47,7 +48,11 @@ class SalariesState extends Equatable {
   String nameOf(String staffMemberId) =>
       snapshot.member(staffMemberId)?.fullName ?? staffMemberId;
 
-  DateTime? get _yearStart {
+  /// Les dates de la période du journal ; `null` : toutes.
+  ExpenseDateRange? get range =>
+      question.period.rangeOf(today: view.today, yearStart: yearStart);
+
+  DateTime? get yearStart {
     // La rentrée de l'année en cours, au référentiel.
     DateTime? start;
     for (final year in snapshot.schoolYears) {
@@ -60,7 +65,7 @@ class SalariesState extends Equatable {
 
   /// Les sorties de la période et de la nature, avant le mode.
   List<SalaryFlow> get flowsAllModes =>
-      view.inPeriod(question, yearStart: _yearStart, nameOf: nameOf);
+      view.inPeriod(question, yearStart: yearStart, nameOf: nameOf);
 
   List<SalaryFlow> get flows => [
     for (final flow in flowsAllModes)

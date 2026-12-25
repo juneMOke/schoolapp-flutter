@@ -3631,6 +3631,7 @@ class AppDimensions {
   /// barre des modes, les fenêtres.
   static const double depOrderCardMin = 340.0;
   static const double depSalaryBar = 6.0;
+  static const double depMonthCardMin = 220.0;
   static const double depOrderProgressWidth = 260.0;
   static const double depOrderDialogWidth = 780.0;
   static const double depAgentDialogWidth = 620.0;

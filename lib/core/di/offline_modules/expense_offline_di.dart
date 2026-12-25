@@ -1,3 +1,9 @@
+import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_pull_repository.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read_use_cases.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_money_use_cases.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/presentation/bloc/salaries_cubit.dart';
+import 'package:school_app_flutter/features/staff/domain/usecases/sync_staff_pulls_use_case.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
@@ -183,6 +189,23 @@ void registerExpenseOffline(GetIt getIt) {
         thread: getIt<LoadExpenseThreadUseCase>(),
       ),
       today: () => SchoolTime.today(DateTime.now()),
+    ),
+  );
+  getIt.registerFactory<SalariesCubit>(
+    () => SalariesCubit(
+      load: getIt<LoadPayrollUseCase>(),
+      disburse: getIt<DisbursePayrollUseCase>(),
+      signals: StaffSyncSignals(
+        pulls: SyncStaffPullsUseCase(
+          getIt<PullCoordinator>(),
+          resources: kPayrollScreenResources,
+        ),
+        bus: getIt<PullCompletionBus>(),
+        engine: getIt<SyncEngine>(),
+      ),
+      memory: getIt<ExpenseRegisterMemory>(),
+      ids: getIt<IdGenerator>(),
+      now: () => SchoolTime.today(DateTime.now()),
     ),
   );
   getIt.registerFactory<ExpenseQueueCubit>(
